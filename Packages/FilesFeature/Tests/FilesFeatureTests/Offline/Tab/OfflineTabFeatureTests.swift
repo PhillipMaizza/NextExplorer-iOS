@@ -4,6 +4,7 @@ import FilesClient
 @testable import FilesFeature
 import FilesSettings
 import Foundation
+import Localization
 import Testing
 import TestUtils
 
@@ -129,7 +130,8 @@ struct OfflineTabFeatureTests {
             $0.savedFile.deleteConfirmationItem = nil
         }
         await store.receive(\.savedFile.delegate.failed) {
-            $0.actionErrorMessage = FilesClientError.network("permission denied").userMessage
+            $0.actionErrorMessage = FilesClientError.network("permission denied")
+                .message(titled: L10n.Error.deleteFailed)
         }
 
         #expect(store.state.downloads == [download])

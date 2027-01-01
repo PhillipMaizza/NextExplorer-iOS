@@ -249,6 +249,7 @@ public struct DialogButtons<Leading: View>: View {
     let confirmTitle: String?
     var isConfirmEnabled = true
     var isWorking = false
+    var isCancelEnabled = true
     var confirmIdentifier = ""
     /// `nil` hides Cancel, for a dialog whose only way out is its confirm button.
     var cancelTitle: String? = L10n.Common.cancel
@@ -263,6 +264,7 @@ public struct DialogButtons<Leading: View>: View {
         confirmTitle: String?,
         isConfirmEnabled: Bool = true,
         isWorking: Bool = false,
+        isCancelEnabled: Bool = true,
         confirmIdentifier: String = "",
         cancelTitle: String? = L10n.Common.cancel,
         secondaryTitle: String? = nil,
@@ -275,6 +277,7 @@ public struct DialogButtons<Leading: View>: View {
         self.confirmTitle = confirmTitle
         self.isConfirmEnabled = isConfirmEnabled
         self.isWorking = isWorking
+        self.isCancelEnabled = isCancelEnabled
         self.confirmIdentifier = confirmIdentifier
         self.cancelTitle = cancelTitle
         self.secondaryTitle = secondaryTitle
@@ -318,6 +321,7 @@ public struct DialogButtons<Leading: View>: View {
             Button(cancelTitle, action: onCancel)
                 .buttonStyle(.ds(.secondary, size: Metrics.buttonSize, width: width))
                 .keyboardShortcut(.cancelAction)
+                .disabled(!isCancelEnabled)
         }
     }
 
@@ -338,6 +342,7 @@ public extension DialogButtons where Leading == EmptyView {
         confirmTitle: String?,
         isConfirmEnabled: Bool = true,
         isWorking: Bool = false,
+        isCancelEnabled: Bool = true,
         confirmIdentifier: String = "",
         cancelTitle: String? = L10n.Common.cancel,
         secondaryTitle: String? = nil,
@@ -349,6 +354,7 @@ public extension DialogButtons where Leading == EmptyView {
             confirmTitle: confirmTitle,
             isConfirmEnabled: isConfirmEnabled,
             isWorking: isWorking,
+            isCancelEnabled: isCancelEnabled,
             confirmIdentifier: confirmIdentifier,
             cancelTitle: cancelTitle,
             secondaryTitle: secondaryTitle,

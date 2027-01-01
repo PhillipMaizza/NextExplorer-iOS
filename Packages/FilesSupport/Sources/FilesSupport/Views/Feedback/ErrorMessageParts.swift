@@ -15,6 +15,12 @@ public struct ErrorMessageParts: Equatable {
     ]
 
     public init(_ message: String) {
+        let lines = message.split(separator: "\n", maxSplits: 1).map(String.init)
+        if lines.count > 1 {
+            title = lines[0]
+            advice = lines[1]
+            return
+        }
         guard Self.messagesWithAdvice.contains(message),
               let sentence = message.rangeOfFirstSentence, sentence.upperBound < message.endIndex
         else {

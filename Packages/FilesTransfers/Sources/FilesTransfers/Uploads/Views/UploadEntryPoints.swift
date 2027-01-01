@@ -41,6 +41,7 @@ public struct UploadPickers: ViewModifier {
             title: L10n.Uploads.cameraDeniedTitle,
             message: L10n.Uploads.cameraDeniedMessage,
             confirmTitle: L10n.Common.openSettings,
+            dismissTitle: L10n.Dialog.notNow,
             onConfirm: {
                 picker = nil
                 #if os(iOS)

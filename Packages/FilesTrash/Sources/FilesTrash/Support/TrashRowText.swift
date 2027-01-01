@@ -7,6 +7,8 @@ import NXTFoundation
 
 /// The words a trash row shows beside the name, shared by the list, the Mac table and VoiceOver.
 enum TrashRowText {
+    private static let noBreakSpace = "\u{00A0}"
+
     /// Where it was deleted from: the personal folder or a volume, and the folder inside it.
     static func location(_ item: TrashItem) -> String {
         guard let location = item.location else { return L10n.Trash.locationUnknown }
@@ -15,7 +17,7 @@ enum TrashRowText {
         } else {
             location.name ?? L10n.Trash.locationUnknown
         }
-        return location.parent.isEmpty ? root : "\(root)/\(location.parent)"
+        return location.parent.isEmpty ? root : PathTrail.text("\(root)/\(location.parent)")
     }
 
     private static func isOwnPersonalFolder(_ item: TrashItem) -> Bool {
@@ -63,7 +65,8 @@ enum TrashRowText {
         } else if let days = item.daysUntilRemoval(now: now, calendar: calendar), days > 0,
                   let left = timeLeft(item, now: now, calendar: calendar)
         {
-            parts.append(L10n.Trash.timeLeft(left))
+            let line = L10n.Trash.timeLeft(left).replacingOccurrences(of: " ", with: noBreakSpace)
+            return parts.joined(separator: InspectorMetrics.separator) + "\n" + line
         }
         return parts.joined(separator: InspectorMetrics.separator)
     }

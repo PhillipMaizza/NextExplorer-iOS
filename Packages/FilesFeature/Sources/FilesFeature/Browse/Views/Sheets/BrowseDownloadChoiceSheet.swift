@@ -7,10 +7,7 @@
     private enum Metrics {
         static let contentSpacing: CGFloat = .space24
         static let sectionSpacing: CGFloat = .space8
-        static let rowSpacing: CGFloat = .space12
-        static let rowVerticalPadding: CGFloat = .space16
         static let padding: CGFloat = .space24
-        static let radioSize: CGFloat = .size16
     }
 
     private enum SaveTarget: CaseIterable, Hashable {
@@ -68,19 +65,19 @@
 
         private var options: some View {
             VStack(spacing: 0) {
-                radioRow(
-                    .oneArchive,
-                    icon: IconKit.archiveDocument,
+                DSRadioRow(
                     title: L10n.Browse.downloadOneArchive,
-                    subtitle: archiveName
-                )
+                    subtitle: archiveName,
+                    icon: IconKit.archiveDocument,
+                    isSelected: choice == .oneArchive
+                ) { choice = .oneArchive }
                 Divider()
-                radioRow(
-                    .separateFiles,
-                    icon: IconKit.document,
+                DSRadioRow(
                     title: L10n.Browse.downloadSeparateFiles,
-                    subtitle: L10n.Browse.downloadSeparateFilesHint
-                )
+                    subtitle: L10n.Browse.downloadSeparateFilesHint,
+                    icon: IconKit.document,
+                    isSelected: choice == .separateFiles
+                ) { choice = .separateFiles }
             }
         }
 
@@ -115,43 +112,6 @@
                 }
                 .padding(Metrics.padding)
             }
-        }
-
-        private func radioRow(
-            _ option: BrowseFeature.BulkDownloadChoice,
-            icon: Image,
-            title: String,
-            subtitle: String
-        ) -> some View {
-            let isSelected = option == choice
-            return Button {
-                choice = option
-            } label: {
-                HStack(spacing: Metrics.rowSpacing) {
-                    icon
-                        .resizable()
-                        .scaledToFit()
-                        .foregroundStyle(Color.primaryDS)
-                        .frame(width: Metrics.radioSize, height: Metrics.radioSize)
-                    VStack(alignment: .leading, spacing: .space2) {
-                        Text(title)
-                            .type(.body1(isSelected ? .semibold : .regular), style: .primaryOnSurface)
-                        Text(subtitle)
-                            .type(.body3(.regular), style: .secondary)
-                    }
-                    Spacer()
-                    (isSelected ? IconKit.radioSelected : IconKit.radioUnselected)
-                        .resizable()
-                        .foregroundStyle(isSelected ? Color.accent : Color.fieldBorder)
-                        .frame(width: Metrics.radioSize, height: Metrics.radioSize)
-                }
-                .padding(.vertical, Metrics.rowVerticalPadding)
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(DSPressableButtonStyle())
-            .accessibilityAddTraits(isSelected ? .isSelected : [])
-            .animation(DSMotion.stateFade, value: isSelected)
-            .hapticFeedback(.selection, trigger: isSelected)
         }
     }
 

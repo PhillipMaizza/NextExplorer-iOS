@@ -145,7 +145,7 @@ struct InspectorMoreMenu: View {
         if let version = actions.extractNeedsServer {
             ActionMenuButton(
                 L10n.Browse.actionExtract,
-                subtitle: L10n.Settings.serverNeedsVersion(version),
+                subtitle: L10n.Settings.serverNeeds(version),
                 icon: MenuIcon.extract.image
             ) {}
                 .disabled(true)

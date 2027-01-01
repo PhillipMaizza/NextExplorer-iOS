@@ -126,9 +126,21 @@ import SwiftUI
                 } else {
                     Group { content }
                         .listRowBackground(Color.backgroundSecondary)
+                        .phoneRowInsets()
                 }
             }
             .largeTextLabels()
+        }
+    }
+
+    private extension View {
+        @ViewBuilder
+        func phoneRowInsets() -> some View {
+            if #available(iOS 26.0, *) {
+                listRowInsets(.horizontal, .space16)
+            } else {
+                self
+            }
         }
     }
 #endif

@@ -114,7 +114,6 @@ struct BrowseFolderRows<Menu: View>: View {
                     }
                 } label: {
                     cell(for: item)
-                        .cutRow(store.clipboard?.cutItemPaths.contains(item.id) == true)
                         .dsListSelection(
                             isSelecting: store.isSelecting,
                             isSelected: store.selectedItemIDs.contains(item.id)
@@ -163,6 +162,7 @@ struct BrowseFolderRows<Menu: View>: View {
             isOpening: source.isOpening(item.id, in: store),
             isAvailableOffline: !store.shouldShowDeviceContent && store.offlineItemIDs.contains(item.id),
             isLaunchFolder: store.launchFolder == item.id,
+            isCut: store.clipboard?.cutItemPaths.contains(item.id) == true,
             folderSize: store.folderSizes[item.id]
         )
     }

@@ -17,10 +17,7 @@ enum UserDetailMetrics {
     static let dangerBorderOpacity = 0.3
     static let horizontalPadding: CGFloat = .space16
     static let rowIconSize: CGFloat = .size16
-    static let lockedInfoIconSize: CGFloat = .size12
     static let volumeSheetSpacing: CGFloat = .space24
-    static let badgeHorizontalPadding: CGFloat = .space8
-    static let badgeVerticalPadding: CGFloat = .space2
 }
 
 private typealias Metrics = UserDetailMetrics
@@ -50,13 +47,14 @@ struct Card<Accessory: View, Content: View>: View {
         VStack(alignment: .leading, spacing: Metrics.cardTitleSpacing) {
             if let title {
                 HStack {
-                    DSFieldLabel(title)
+                    DSFieldLabel(title).cardTitleEdge()
                     accessory
                 }
             }
             VStack(alignment: .leading, spacing: Metrics.cardSpacing) {
                 content
             }
+            .shimmersWhenRedacted()
             .padding(Metrics.cardPadding)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(RoundedRectangle(cornerRadius: Metrics.cardCornerRadius).fill(Color.backgroundSecondary))
@@ -69,24 +67,10 @@ struct Card<Accessory: View, Content: View>: View {
     }
 }
 
-struct AccessModeBadge: View {
-    let mode: ShareAccessMode
-
-    var body: some View {
-        Text(mode.title)
-            .type(.caption(.semibold))
-            .foregroundStyle(mode.badgeTint)
-            .padding(.horizontal, Metrics.badgeHorizontalPadding)
-            .padding(.vertical, Metrics.badgeVerticalPadding)
-            .background(Capsule().fill(mode.badgeTint.opacity(.opacityWash)))
-    }
-}
-
 #Preview {
     Card(L10n.UserDetail.volumeSheetTitleNew) {
-        HStack {
-            AccessModeBadge(mode: .readwrite)
-            AccessModeBadge(mode: .readonly)
+        ForEach([ShareAccessMode.readwrite, .readonly], id: \.self) { mode in
+            DSChip(text: mode.title, tone: mode.chipTone, size: .small)
         }
     }
     .padding()

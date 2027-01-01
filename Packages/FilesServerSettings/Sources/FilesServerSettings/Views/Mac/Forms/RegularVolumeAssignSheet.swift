@@ -21,7 +21,7 @@ struct RegularVolumeAssignSheet: View {
         let isEditing = sheet?.isEditing ?? false
         FormSheet(
             title: isEditing ? L10n.UserDetail.volumeSheetTitleEdit : L10n.UserDetail.volumeSheetTitleNew,
-            confirmTitle: isEditing ? L10n.UserDetail.volumeSheetSaveEdit : L10n.UserDetail.volumeSheetSaveNew,
+            confirmTitle: isEditing ? L10n.EditShare.save : L10n.UserDetail.volumeSheetSaveNew,
             isConfirmEnabled: sheet?.isSubmitEnabled ?? false,
             phase: FormSheetPhase(isWorking: sheet?.isSubmitting ?? false),
             errorMessage: sheet?.errorMessage ?? sheet?.labelError ?? sheet?.pathError,

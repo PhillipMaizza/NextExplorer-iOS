@@ -170,7 +170,7 @@
             let action = OfflineBulkAction.resolve(selectedIDs: items.map(\.id), offlineIDs: store.offlineItemIDs)
             if action == .remove || actions(items).canKeepOffline, (action == .remove) == removals {
                 RemovableMenuButton(
-                    title: action?.title ?? L10n.Browse.actionAvailableOffline,
+                    title: action?.title ?? L10n.Browse.actionKeepOffline,
                     icon: action?.icon ?? MenuIcon.keepOffline.image,
                     isRemoval: removals
                 ) {

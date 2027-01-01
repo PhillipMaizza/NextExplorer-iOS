@@ -20,6 +20,7 @@ public struct DSNavigationRow: View {
         /// A trailing secondary string (a size, a current value) and no chevron.
         case detail(String)
         case linkDetail(String)
+        case navigation(value: String)
         case none
     }
 
@@ -29,6 +30,7 @@ public struct DSNavigationRow: View {
         case accent
         case accentIcon
         case destructive
+        case unavailable
     }
 
     private let title: String
@@ -91,18 +93,13 @@ public struct DSNavigationRow: View {
                 DSTitleValueStack { titleText } value: { accessoryView }
             }
         } icon: {
-            if isLoading {
-                DSSpinner(size: .small)
-                    .tint(role.iconColor)
-                    .frame(width: .size20, height: .size20)
-            } else {
-                icon
-                    .resizable()
-                    .scaledToFit()
-                    .foregroundStyle(role.iconColor)
-                    .regularSquare(.size20)
-            }
+            icon
+                .resizable()
+                .scaledToFit()
+                .foregroundStyle(role.iconColor)
+                .regularSquare(.size20)
         }
+        .rowLabels()
         .fullRowHitArea()
         .contentShape(Rectangle())
     }
@@ -121,6 +118,15 @@ public struct DSNavigationRow: View {
 
     @ViewBuilder
     private var accessoryView: some View {
+        if isLoading {
+            DSSpinner(size: .small)
+        } else {
+            accessoryContent
+        }
+    }
+
+    @ViewBuilder
+    private var accessoryContent: some View {
         switch accessory {
         case .chevron:
             DSChevron()
@@ -128,6 +134,11 @@ public struct DSNavigationRow: View {
             detailText(text, trait: .regular, style: .secondary)
         case let .linkDetail(text):
             detailText(text, trait: .semibold, style: .link)
+        case let .navigation(value):
+            HStack(spacing: .space8) {
+                detailText(value, trait: .regular, style: .secondary)
+                DSChevron()
+            }
         case .none:
             EmptyView()
         }
@@ -141,11 +152,15 @@ extension DSNavigationRow.Role {
         case .accent: .link
         case .accentIcon: .primaryOnSurface
         case .destructive: .error
+        case .unavailable: .tertiary
         }
     }
 
     var titleTrait: Typography.Trait {
-        self == .standard || self == .accentIcon ? .regular : .semibold
+        switch self {
+        case .standard, .accentIcon, .unavailable: .regular
+        case .accent, .destructive: .semibold
+        }
     }
 
     var iconColor: Color {
@@ -153,6 +168,7 @@ extension DSNavigationRow.Role {
         case .standard: .secondaryDS
         case .accent, .accentIcon: .accentText
         case .destructive: .negativeText
+        case .unavailable: .tertiaryText
         }
     }
 

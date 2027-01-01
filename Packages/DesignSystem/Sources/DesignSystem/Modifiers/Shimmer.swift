@@ -15,6 +15,22 @@ public extension View {
     func shimmering() -> some View {
         modifier(ShimmerModifier())
     }
+
+    func shimmersWhenRedacted() -> some View {
+        modifier(RedactedShimmerModifier())
+    }
+}
+
+private struct RedactedShimmerModifier: ViewModifier {
+    @Environment(\.redactionReasons) private var redactionReasons
+
+    func body(content: Content) -> some View {
+        if redactionReasons.contains(.placeholder) {
+            content.shimmering()
+        } else {
+            content
+        }
+    }
 }
 
 private struct ShimmerModifier: ViewModifier {

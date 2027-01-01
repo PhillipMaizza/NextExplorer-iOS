@@ -105,7 +105,7 @@
                         Button(L10n.Browse.actionExtract) {}
                             .buttonStyle(.ds(.primary))
                             .disabled(true)
-                        Text(L10n.Settings.serverNeedsVersion(version))
+                        Text(L10n.Settings.serverNeeds(version))
                             .type(.caption(.regular), style: .secondary)
                     }
                     .accessibilityElement(children: .combine)

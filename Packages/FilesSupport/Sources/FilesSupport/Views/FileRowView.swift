@@ -52,6 +52,7 @@ public struct FileRowView: View {
     /// shows a small offline badge so the user can tell what's available without a connection.
     var isAvailableOffline: Bool = false
     var isLaunchFolder = false
+    var isCut = false
     /// Read live so an already visible row updates immediately when the user changes the
     /// date format in Settings, rather than only on the next fetch.
     @AppStorage(AppStorageKeys.dateDisplayFormat) private var dateFormatRaw = DateDisplayFormat.system.rawValue
@@ -123,12 +124,14 @@ public struct FileRowView: View {
         isOpening: Bool = false,
         isAvailableOffline: Bool = false,
         isLaunchFolder: Bool = false,
+        isCut: Bool = false,
         folderSize: Int64? = nil
     ) {
         name = item.name
         isIconDimmed = false
         self.isAvailableOffline = isAvailableOffline
         self.isLaunchFolder = isLaunchFolder
+        self.isCut = isCut
         isDirectory = item.isDirectory
         dateModified = item.hasKnownDate ? item.dateModified : nil
         size = item.isDirectory ? folderSize : item.size
@@ -241,10 +244,15 @@ public struct FileRowView: View {
                     .controlSize(.small)
             }
 
+            if isCut {
+                CutGlyph()
+            }
+
             if isDirectory, areSelectionIndicatorsShown != true {
                 DSChevron()
             }
         }
+        .opacity(isCut ? BrowseTableMetrics.cutRowOpacity : 1)
         .padding(.vertical, .space4)
         .contentShape(Rectangle())
         .animation(

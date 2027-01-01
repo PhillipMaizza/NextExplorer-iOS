@@ -8,6 +8,13 @@ import FilesSupport
 import Localization
 import SwiftUI
 
+#if os(iOS)
+    private enum TitleMetrics {
+        static let buttonRoom: CGFloat = .size44 + .space12
+        static let edgeRoom: CGFloat = .space40
+    }
+#endif
+
 /// The chrome every full screen media preview shares: an inline title whose menu holds the file
 /// actions, a top leading close, and a bottom bar with system share and delete (or those two in
 /// the title menu too, `hasBottomBar: false`). These are
@@ -90,6 +97,7 @@ private struct PreviewChrome: ViewModifier {
     @State private var shareModel = SystemShareModel()
     #if os(iOS)
         @Environment(\.screen) private var screen
+        @State private var pageWidth: CGFloat = .zero
     #endif
 
     private var offlineAction: PreviewOfflineAction? {
@@ -105,7 +113,7 @@ private struct PreviewChrome: ViewModifier {
             } else if let file, file.isVideo {
                 L10n.PreviewToolbar.saveVideo
             } else {
-                L10n.PreviewToolbar.saveToDevice
+                L10n.Browse.actionDownload
             }
         #endif
     }
@@ -135,6 +143,7 @@ private struct PreviewChrome: ViewModifier {
                 .environment(\.macPreviewDownload, onDownload.map(MacPreviewDownload.init))
         #else
             content
+                .onGeometryChange(for: CGFloat.self, of: \.size.width) { pageWidth = $0 }
                 .navigationTitle(title ?? "")
                 .navigationBarTitleDisplayMode(.inline)
                 .modifier(PreviewSubtitle(text: screen.usesPadDesign ? subtitle : nil))
@@ -160,18 +169,20 @@ private struct PreviewChrome: ViewModifier {
     }
 
     #if os(iOS)
+        private var titleWidth: CGFloat {
+            let buttons = [true, onEdit != nil, playbackSpeed != nil, shareModel.isPreparing].count(where: \.self)
+            return max(pageWidth - CGFloat(buttons) * TitleMetrics.buttonRoom - TitleMetrics.edgeRoom, .zero)
+        }
+
         @ToolbarContentBuilder
         private var navigationToolbar: some ToolbarContent {
-            ToolbarItem(placement: .topBarLeading) {
-                Button { onClose() } label: { IconKit.close.foregroundStyle(Color.primaryDS) }
-                    .accessibilityLabelWithTooltip(L10n.PreviewToolbar.close)
-            }
             if !screen.usesPadDesign {
                 ToolbarItem(placement: .principal) {
                     Menu {
                         fileActions(includesShare: !hasBottomBar, includesDelete: !hasBottomBar)
                     } label: {
                         PhoneTitle(title: title ?? "", subtitle: subtitle)
+                            .frame(maxWidth: titleWidth)
                     }
                     .tint(Color.primaryDS)
                 }
@@ -194,6 +205,7 @@ private struct PreviewChrome: ViewModifier {
                         .accessibilityLabel(L10n.Common.loading)
                 }
             }
+            DismissToolbarItem(L10n.PreviewToolbar.close, action: onClose)
             if hasBottomBar {
                 ToolbarItemGroup(placement: .bottomBar) {
                     SystemShareButton(source: shareSource)
@@ -316,8 +328,6 @@ private struct PreviewChrome: ViewModifier {
 
 #if os(iOS)
     private struct PhoneTitle: View {
-        private static let maxWidth: CGFloat = 220
-
         let title: String
         let subtitle: String?
 
@@ -339,7 +349,6 @@ private struct PreviewChrome: ViewModifier {
                     .foregroundStyle(Color.secondaryDS)
                     .accessibilityHidden(true)
             }
-            .frame(maxWidth: Self.maxWidth)
         }
     }
 

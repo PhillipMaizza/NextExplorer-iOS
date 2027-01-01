@@ -50,9 +50,11 @@ public struct TrashSettingsView: View {
     private var zonesSection: some View {
         VStack(alignment: .leading, spacing: ServerSettingsMetrics.contentSpacing) {
             VStack(alignment: .leading, spacing: .space8) {
-                DSFieldLabel(L10n.TrashSettings.zonesHeader)
+                DSFieldLabel(L10n.TrashSettings.zonesHeader).cardTitleEdge()
                 if !store.zones.isEmpty {
-                    zoneRows
+                    zoneRows(store.zonesByUrgency)
+                } else if store.zonesPhase == .loading {
+                    zoneRows(ServerSettingsPlaceholder.zones).skeletonPage()
                 }
             }
             if let zonesError = store.zonesError {
@@ -77,8 +79,8 @@ public struct TrashSettingsView: View {
         }
     }
 
-    private var zoneRows: some View {
-        DividedCardList(items: store.zonesByUrgency, dividerInset: .zero) { zone in
+    private func zoneRows(_ zones: [TrashZone]) -> some View {
+        DividedCardList(items: zones, dividerInset: .zero) { zone in
             NavigationLink {
                 TrashZonePage(zone: zone, violations: store.state.violations(in: zone))
             } label: {

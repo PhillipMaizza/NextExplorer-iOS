@@ -146,7 +146,7 @@ extension APITokensFeatureTests {
     }
 
     @Test
-    func closingATokenSavesItsNewName() async {
+    func savingTheOpenTokensNameKeepsItOpen() async {
         let renamed = APIToken(id: TestAPIToken.id, name: "weekly", scope: .read, createdAt: backup.createdAt)
         let store = makeStore(tokens: [backup, nightly], rename: { renamed })
 
@@ -154,62 +154,59 @@ extension APITokensFeatureTests {
             $0.openTokenID = backup.id
             $0.openTokenName = backup.name
         }
+        #expect(!store.state.isOpenTokenNameUnsaved)
         await store.send(.binding(.set(\.openTokenName, "  weekly "))) { $0.openTokenName = "  weekly " }
-        await store.send(.tokenClosed) {
-            $0.openTokenID = nil
-            $0.nameBeingSaved = .init(id: backup.id, name: "weekly")
-            $0.isWorking = true
-        }
+        await store.send(.tokenNameSaveButtonTapped) { $0.isWorking = true }
         await store.receive(\.renameResponse.success) {
             $0.isWorking = false
-            $0.nameBeingSaved = nil
             $0.tokens = [renamed, nightly]
         }
 
+        #expect(!store.state.isOpenTokenNameUnsaved)
         #expect(renameCalls.value == [RenameCall(id: TestAPIToken.id, name: "weekly")])
     }
 
     @Test(arguments: ["backup", " backup ", "", "  ", String(repeating: "a", count: APITokenLimits.maxNameLength + 1)])
-    func closingATokenWithTheSameOrAnUnusableNameSendsNothing(name: String) async {
+    func theSameOrAnUnusableNameCannotBeSaved(name: String) async {
         let store = makeStore(initial: {
             $0.openTokenID = TestAPIToken.id
             $0.openTokenName = name
         })
 
-        await store.send(.tokenClosed) { $0.openTokenID = nil }
+        await store.send(.tokenNameSaveButtonTapped)
 
         #expect(renameCalls.value.isEmpty)
     }
 
     @Test
-    func closingATokenWhileAnotherActionRunsKeepsItsName() async {
+    func closingATokenDropsItsNewName() async {
+        let store = makeStore(initial: {
+            $0.openTokenID = TestAPIToken.id
+            $0.openTokenName = "weekly"
+            $0.errorMessage = TestFailure.offline
+        })
+
+        await store.send(.tokenClosed) {
+            $0.openTokenID = nil
+            $0.errorMessage = nil
+        }
+
+        #expect(renameCalls.value.isEmpty)
+    }
+
+    @Test
+    func aNameThatWasNotSavedStaysInTheOpenToken() async {
         let store = makeStore(initial: {
             $0.openTokenID = TestAPIToken.id
             $0.openTokenName = "weekly"
             $0.isWorking = true
         })
 
-        await store.send(.tokenClosed) { $0.openTokenID = nil }
-
-        #expect(renameCalls.value.isEmpty)
-    }
-
-    @Test(arguments: [nil, "t9"])
-    func aNameThatWasNotSavedReopensItsTokenUnlessAnotherIsOpen(otherID: APIToken.ID?) async {
-        let store = makeStore(initial: {
-            $0.openTokenID = otherID
-            $0.openTokenName = "other"
-            $0.nameBeingSaved = .init(id: TestAPIToken.id, name: "weekly")
-            $0.isWorking = true
-        })
-
         await store.send(.renameResponse(.failure(.offline))) {
             $0.isWorking = false
-            $0.nameBeingSaved = nil
             $0.errorMessage = FilesClientError.offline.userMessage
-            $0.openTokenID = otherID ?? TestAPIToken.id
-            $0.openTokenName = otherID == nil ? "weekly" : "other"
         }
+        #expect(store.state.isOpenTokenNameUnsaved)
     }
 
     @Test

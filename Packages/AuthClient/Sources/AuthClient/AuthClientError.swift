@@ -7,6 +7,7 @@ public enum AuthClientError: Error, Equatable, Sendable {
     case network(String)
     case decoding(String)
     case keychain(String)
+    case accountNameInUse
     case server(statusCode: Int)
     case noAuthMethodsEnabled
     /// The user dismissed the OIDC web sheet before finishing. A cancellation, not a failure:
@@ -44,7 +45,8 @@ public extension AuthClientError {
         case .sessionExpired, .sessionCookieMissing, .invalidCredentials,
              .server(statusCode: HTTPStatus.unauthorized.rawValue):
             true
-        case .server, .network, .decoding, .keychain, .noAuthMethodsEnabled, .oidcCancelled, .oidcFailed,
+        case .server, .network, .decoding, .keychain, .accountNameInUse, .noAuthMethodsEnabled, .oidcCancelled,
+             .oidcFailed,
              .secondFactorRequired, .invalidCode, .secondFactorExpired, .rateLimited,
              .clientCertificateRequired, .clientCertificateRejected, .untrustedServerCertificate,
              .serverCertificateChanged:

@@ -10,6 +10,10 @@ struct ValueRange {
         min(max(value, bounds.lowerBound), bounds.upperBound)
     }
 
+    func committed(_ typed: String, from value: Int) -> Int {
+        Int(typed).map(clamped) ?? value
+    }
+
     func fraction(of value: Int) -> Double {
         let span = bounds.upperBound - bounds.lowerBound
         guard span > 0 else { return 0 }

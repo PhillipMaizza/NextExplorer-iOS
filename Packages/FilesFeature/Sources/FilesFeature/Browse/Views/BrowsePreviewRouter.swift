@@ -233,8 +233,9 @@ struct BrowsePreviewRouter: View {
                     ? L10n.TextPreview.conflictMessage
                     : L10n.TextPreview.conflictMessageNoVersions,
                 confirmTitle: L10n.TextPreview.conflictOverwrite,
+                dismissTitle: L10n.EditShare.keepEditing,
                 neutralTitle: L10n.TextPreview.conflictReload,
-                role: store.isVersionsEnabled ? .standard : .destructiveEitherWay,
+                role: store.isVersionsEnabled ? .reversible : .destructiveEitherWay,
                 onConfirm: { store.send(.preview(.textSaveOverwriteButtonTapped)) },
                 onNeutral: { store.send(.preview(.textSaveReloadButtonTapped)) },
                 onDismiss: { store.send(.preview(.textSaveConflictDismissed)) }

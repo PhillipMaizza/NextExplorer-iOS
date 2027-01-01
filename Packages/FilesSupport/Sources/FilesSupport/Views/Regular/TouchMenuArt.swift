@@ -57,7 +57,7 @@
             case .move: MoveActionStyle.title
             case .copyTo: L10n.Browse.actionCopyTo
             case .shareLink: L10n.Browse.actionShare
-            case .offline: L10n.Browse.actionAvailableOffline
+            case .offline: L10n.Browse.actionKeepOffline
             case .favorite: L10n.Browse.actionAddToFavorites
             case .delete: L10n.Browse.actionDelete
             }

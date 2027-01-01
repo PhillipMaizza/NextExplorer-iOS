@@ -23,7 +23,11 @@ extension AppFeature {
             showLock(&state, account: account)
             return .none
         case let .accountsLocked(locked):
+            state.unsavedLocks.subtract(locked.map(\.accountID))
             return finishLocking(locked)
+        case let .lockFailed(accountIDs):
+            state.unsavedLocks.formUnion(accountIDs.filter { $0 != state.currentAccountID })
+            return .none
         case let .destination(.locked(.delegate(.signedIn(user, serverURL)))):
             return lockSignedIn(&state, user: user, serverURL: serverURL)
         case .destination(.locked(.delegate(.signOutRequested))):
@@ -42,17 +46,42 @@ extension AppFeature {
         }
     }
 
+    var lockAndRestore: Effect<Action> {
+        let authClient = authClient
+        let localDownloadStore = localDownloadStore
+        let accountCacheWipe = accountCacheWipe
+        return .run { send in
+            let locked = try? await authClient.lockSessions { $0.requireSignIn != nil }
+            let credentials = await authClient.restoreSession().map { restored in
+                restored.requireSignIn == nil ? restored : restored.locked
+            }
+            let scope = credentials.flatMap { localDownloadStore.ownerScope($0.accountID) }
+            await send(.sessionRestoreResponse(credentials, recordedDownloadScope: scope))
+            guard let locked else {
+                let sessions = await (try? authClient.listSessionsOrThrow()) ?? []
+                await send(.lockFailed(Self.unlockedIDs(in: sessions)))
+                return
+            }
+            await Self.endLockedSessions(locked, authClient: authClient, accountCacheWipe: accountCacheWipe)
+        }
+    }
+
+    static func unlockedIDs(in sessions: [SessionCredentials]) -> Set<String> {
+        Set(sessions.filter { $0.requireSignIn != nil && !$0.isLocked }.map(\.accountID))
+    }
+
     private func lockDue(_ state: inout State, away: Duration) -> Effect<Action> {
-        let due = Set(
-            state.accounts
-                .filter { !$0.isLocked && $0.requireSignIn?.lockAfter.locks(after: away) == true }
-                .map(\.id)
-        )
+        let timedOut = state.accounts.filter { $0.requireSignIn?.lockAfter.locks(after: away) == true }.map(\.id)
+        let due = state.unsavedLocks.union(timedOut)
+            .intersection(state.accounts.filter { !$0.isLocked }.map(\.id))
         guard !due.isEmpty else { return .none }
         let authClient = authClient
         let lockDue = Effect<Action>.run { send in
-            let locked = await (try? authClient.lockSessions { due.contains($0.accountID) }) ?? []
-            await send(.accountsLocked(locked))
+            do {
+                try await send(.accountsLocked(authClient.lockSessions { due.contains($0.accountID) }))
+            } catch {
+                await send(.lockFailed(due))
+            }
         }
         guard var account = state.accounts.first(where: { $0.id == state.currentAccountID && due.contains($0.id) })
         else {

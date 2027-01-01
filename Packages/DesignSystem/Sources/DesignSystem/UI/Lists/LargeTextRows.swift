@@ -27,6 +27,35 @@ public struct DSTitleValueStack<Title: View, Value: View>: View {
     }
 }
 
+public enum RowMetrics {
+    public static let iconColumn: CGFloat = .size20 + .space8
+    public static let iconSpacing: CGFloat = .space12
+}
+
+private struct PhoneRowLabelStyle: LabelStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: RowMetrics.iconSpacing) {
+            configuration.icon
+                .frame(minWidth: RowMetrics.iconColumn)
+            configuration.title
+                .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] }
+        }
+    }
+}
+
+private struct RowLabels: ViewModifier {
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.screen) private var screen
+
+    func body(content: Content) -> some View {
+        if screen == .phone, !dynamicTypeSize.isAccessibilitySize {
+            content.labelStyle(PhoneRowLabelStyle())
+        } else {
+            content.largeTextLabels()
+        }
+    }
+}
+
 private struct LargeTextLabelStyle: LabelStyle {
     func makeBody(configuration: Configuration) -> some View {
         HStack(spacing: .space12) {
@@ -50,6 +79,10 @@ private struct LargeTextLabels: ViewModifier {
 }
 
 extension View {
+    func rowLabels() -> some View {
+        modifier(RowLabels())
+    }
+
     func largeTextLabels() -> some View {
         modifier(LargeTextLabels())
     }

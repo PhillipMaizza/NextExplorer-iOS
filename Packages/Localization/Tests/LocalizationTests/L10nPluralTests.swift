@@ -172,8 +172,8 @@ struct L10nPluralTests {
         #expect(en { L10n.Browse.transferCopied(4) } == "Copied 4 items")
         #expect(en { L10n.Favorites.removeConfirm(1) } == "Remove 1 favorite?")
         #expect(en { L10n.Favorites.removeConfirm(3) } == "Remove 3 favorites?")
-        #expect(en { L10n.Uploads.stagingSkipped(1) } == "1 item couldn't be prepared and was left out.")
-        #expect(en { L10n.Uploads.stagingSkipped(2) } == "2 items couldn't be prepared and were left out.")
+        #expect(en { L10n.Uploads.stagingSkipped(1) } == "1 item couldn’t be prepared and was left out.")
+        #expect(en { L10n.Uploads.stagingSkipped(2) } == "2 items couldn’t be prepared and were left out.")
         #expect(en { L10n.Uploads.notifyBody(1) } == "1 file uploaded")
         #expect(en { L10n.Uploads.notifyBody(9) } == "9 files uploaded")
     }

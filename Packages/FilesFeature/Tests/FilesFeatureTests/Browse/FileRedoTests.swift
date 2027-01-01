@@ -199,8 +199,8 @@ struct FileRedoTests {
         await store.redo(holding: answers)
         await store.receive(\.redoResponse.failure) {
             $0.isPerformingFileAction = false
-            $0.fileActionErrorMessage = FilesClientError.offline.userMessage
-            $0.toast.raise(.warning(FilesClientError.offline.userMessage))
+            $0.fileActionErrorMessage = FilesClientError.offline.message(titled: L10n.Error.redoFailed)
+            $0.toast.raise(.warning(FilesClientError.offline.message(titled: L10n.Error.redoFailed)))
         }
         await store.receive(.delegate(.directoryContentsChanged))
     }

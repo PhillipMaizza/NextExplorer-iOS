@@ -8,19 +8,8 @@
         static let tilePadding: CGFloat = .space16
         static let tileContentSpacing: CGFloat = .space4
         static let selectedFillOpacity: Double = .opacityWash
-        static let indicatorSize: CGFloat = .size20
         static let glyphHeight: CGFloat = .size16
         static let glyphColumn: CGFloat = .size24
-        static let rowSpacing: CGFloat = .space16
-        static let textIndent: CGFloat = glyphColumn + rowSpacing
-        /// The list's own side inset, so glyphs line up with the lock and the People row below.
-        static let rowSideInset: CGFloat = .space16 + .space4
-        static let rowInsets = EdgeInsets(
-            top: .space16,
-            leading: rowSideInset,
-            bottom: .space16,
-            trailing: rowSideInset
-        )
     }
 
     /// One pick out of a few described options: rows with a check on iPhone, side by side tiles
@@ -52,70 +41,16 @@
                 .clearRow()
             } else {
                 ForEach(options, id: \.self) { option in
-                    EditShareChoiceRow(
+                    DSRadioRow(
                         title: title(option),
-                        hint: hint(option),
+                        subtitle: hint(option),
                         icon: icon(option),
+                        verticalPadding: .space4,
                         isSelected: option == selection,
                         action: { onSelect(option) }
                     )
                 }
             }
-        }
-    }
-
-    private struct EditShareChoiceRow: View {
-        let title: String
-        let hint: String
-        let icon: Image
-        let isSelected: Bool
-        let action: () -> Void
-
-        var body: some View {
-            Button(action: action) {
-                HStack(spacing: Constants.rowSpacing) {
-                    icon
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: Constants.glyphColumn, height: Constants.glyphHeight)
-                        .foregroundStyle(Color.tertiaryText)
-                    VStack(alignment: .leading, spacing: .space2) {
-                        Text(title).type(.body2(.semibold), style: .primaryOnSurface)
-                        Text(hint).type(.body3(.regular), style: .secondary)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    EditShareCheck(isSelected: isSelected)
-                }
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(DSPressableButtonStyle())
-            .listRowInsets(Constants.rowInsets)
-            .alignmentGuide(.listRowSeparatorLeading) { _ in Constants.textIndent }
-            .accessibilityElement(children: .combine)
-            .accessibilityAddTraits(isSelected ? .isSelected : [])
-            .hapticFeedback(.selection, trigger: isSelected)
-        }
-    }
-
-    /// The pick mark of both layouts: a hollow ring crossfading into a filled dot, which pops as it lands.
-    private struct EditShareCheck: View {
-        let isSelected: Bool
-
-        var body: some View {
-            ZStack {
-                IconKit.radioUnselected
-                    .resizable()
-                    .foregroundStyle(Color.fieldBorder)
-                    .opacity(isSelected ? 0 : 1)
-                IconKit.radioSelected
-                    .resizable()
-                    .foregroundStyle(Color.accent)
-                    .opacity(isSelected ? 1 : 0)
-                    .symbolEffect(.bounce, value: isSelected)
-            }
-            .frame(width: Constants.indicatorSize, height: Constants.indicatorSize)
-            .animation(DSMotion.stateFade, value: isSelected)
-            .accessibilityHidden(true)
         }
     }
 
@@ -137,7 +72,7 @@
                             .frame(width: Constants.glyphColumn, height: Constants.glyphHeight)
                             .foregroundStyle(isSelected ? Color.accentText : Color.tertiaryText)
                         Spacer(minLength: .space8)
-                        EditShareCheck(isSelected: isSelected)
+                        DSSelectionIndicator(isSelected: isSelected, mark: .radio)
                     }
                     Text(title).type(.body2(.semibold), style: .primaryOnSurface)
                     Text(hint).type(.body3(.regular), style: .secondary)

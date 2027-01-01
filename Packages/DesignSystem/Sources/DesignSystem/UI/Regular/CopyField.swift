@@ -20,7 +20,7 @@ public struct CopyField: View {
     private let copiedLabel: String
     private let isCopied: Bool?
     private let lines: Lines
-    private let onCopy: () -> Void
+    private let onCopy: (() -> Void)?
     @State private var hasJustCopied = false
 
     public init(
@@ -29,7 +29,7 @@ public struct CopyField: View {
         copiedLabel: String = L10n.Common.copied,
         isCopied: Bool? = nil,
         lines: Lines = .wrapped,
-        onCopy: @escaping () -> Void
+        onCopy: (() -> Void)? = nil
     ) {
         self.text = text
         self.copyLabel = copyLabel
@@ -45,7 +45,7 @@ public struct CopyField: View {
         copiedLabel: String = L10n.Common.copied,
         isCopied: Bool? = nil,
         lines: Lines = .wrapped,
-        onCopy: @escaping () -> Void
+        onCopy: (() -> Void)? = nil
     ) {
         self.init(
             AttributedString(text),
@@ -71,19 +71,21 @@ public struct CopyField: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .environment(\.layoutDirection, .leftToRight)
-            Button {
-                onCopy()
-                withAnimation(DSMotion.listDiff) { hasJustCopied = true }
-            } label: {
-                EmptyGuideTile(
-                    icon: showsTick ? IconKit.copied : IconKit.copy,
-                    size: .size32,
-                    tone: showsTick ? .positive : .accent
-                )
-                .contentShape(Rectangle())
+            if let onCopy {
+                Button {
+                    onCopy()
+                    withAnimation(DSMotion.listDiff) { hasJustCopied = true }
+                } label: {
+                    EmptyGuideTile(
+                        icon: showsTick ? IconKit.copied : IconKit.copy,
+                        size: .size32,
+                        tone: showsTick ? .positive : .accent
+                    )
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(DSPressableButtonStyle())
+                .accessibilityLabelWithTooltip(showsTick ? copiedLabel : copyLabel)
             }
-            .buttonStyle(DSPressableButtonStyle())
-            .accessibilityLabelWithTooltip(showsTick ? copiedLabel : copyLabel)
         }
         .padding(.leading, .space12)
         .padding(.trailing, .space8)

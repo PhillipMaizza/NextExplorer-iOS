@@ -18,7 +18,6 @@
         let total: TransferQueueTotal?
         let rows: [TransferQueueRow]
         let emptyIcon: Image
-        let emptyMessage: String
         let emptyTitle: String
         let emptyHint: String
         let canClear: Bool
@@ -60,17 +59,12 @@
                 .navigationTitle(L10n.Transfers.title)
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
-                    ToolbarItem(placement: .topBarLeading) {
-                        Button(action: onClose) {
-                            IconKit.close.foregroundStyle(Color.primaryDS)
-                        }
-                        .accessibilityLabel(L10n.Common.close)
-                    }
-                    ToolbarItem(placement: .topBarTrailing) {
+                    ToolbarItem(placement: isRegularLayout ? .topBarTrailing : .topBarLeading) {
                         Button(L10n.Uploads.clear, action: onClear)
                             .tint(Color.primaryDS)
                             .disabled(!canClear)
                     }
+                    DismissToolbarItem(L10n.Common.close, action: onClose)
                 }
             }
         }
@@ -116,11 +110,17 @@
             .accessibilityElement(children: .combine)
         }
 
+        @ViewBuilder
         private var notes: some View {
-            ForEach(rows.notes, id: \.self) { note in
-                DSNote(note.message, kind: .error, actionTitle: note.remedy.buttonTitle) { onRemedy(note.remedy) }
-                    .padding(.horizontal, .space16)
+            let notes = rows.notes
+            Group {
+                if notes.count > 1 {
+                    TransferNotesCard(title: selected.problemsTitle(notes.count), notes: notes, onRemedy: onRemedy)
+                } else if let note = notes.first {
+                    DSNote(note.message, kind: .error, actionTitle: note.remedy.buttonTitle) { onRemedy(note.remedy) }
+                }
             }
+            .padding(.horizontal, .space16)
         }
 
         @ViewBuilder
@@ -129,8 +129,12 @@
                 if isRegularLayout {
                     padEmptyState
                 } else {
-                    EmptyStateView(icon: emptyIcon, message: emptyMessage)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    EmptyGuide(title: emptyTitle) {
+                        EmptyGuideTile(icon: emptyIcon)
+                    } detail: {
+                        GuideBody(emptyHint)
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
             } else {
                 DSGroupedList {
@@ -196,7 +200,7 @@
             if case let .blocked(_, remedy) = row.status, let title = remedy.buttonTitle {
                 Button(title) { onRemedy(remedy) }
             }
-            if let action = row.status.phoneAction {
+            ForEach(row.status.phoneActions, id: \.self) { action in
                 Button(action.label) {
                     switch action {
                     case .cancel, .clear: onCancel(row.id)
@@ -238,23 +242,29 @@
 
         @ViewBuilder
         private func control(_ row: TransferQueueRow) -> some View {
-            let glyph = icon(row.status.phoneControlIcon, color: row.status.phoneControlTint)
             if row.note == nil, case let .blocked(_, remedy) = row.status, let title = remedy.buttonTitle {
-                Button(title) { onRemedy(remedy) }
-                    .buttonStyle(.ds(.secondary, size: .small))
-                    .fixedSize()
+                HStack(spacing: .space12) {
+                    Button(title) { onRemedy(remedy) }
+                        .buttonStyle(.ds(.secondary, size: .small))
+                        .fixedSize()
+                    removeButton(.clear, row: row)
+                }
+            } else if row.status.phoneActions.isEmpty {
+                IconKit.checkmarkCircleFill
+                    .iconFrame(Constants.controlSize)
+                    .foregroundStyle(Color.positive)
             } else {
-                queueControl(row, glyph: glyph)
+                HStack(spacing: .space12) {
+                    ForEach(row.status.phoneActions, id: \.self) { queueControl($0, row: row) }
+                }
             }
         }
 
         @ViewBuilder
-        private func queueControl(_ row: TransferQueueRow, glyph: some View) -> some View {
-            switch row.status.phoneAction {
-            case .cancel:
-                removeButton(.cancel, row: row)
-            case .clear:
-                removeButton(.clear, row: row)
+        private func queueControl(_ action: TransferRowAction, row: TransferQueueRow) -> some View {
+            switch action {
+            case .cancel, .clear:
+                removeButton(action, row: row)
             case .retry:
                 Button { onRetry(row.id) } label: {
                     IconKit.retry
@@ -266,21 +276,12 @@
                         .dsMinimumHitTarget()
                 }
                 .buttonStyle(DSPressableButtonStyle())
-                .accessibilityLabel(TransferRowAction.retry.label)
-            case nil:
-                glyph
+                .accessibilityLabel(action.label)
             }
         }
 
         private func removeButton(_ action: TransferRowAction, row: TransferQueueRow) -> some View {
             DSCloseButton(size: .small, accessibilityLabel: action.label) { onCancel(row.id) }
-        }
-
-        private func icon(_ image: Image, color: Color, size: CGFloat = Constants.controlSize) -> some View {
-            image
-                .resizable().scaledToFit()
-                .foregroundStyle(color)
-                .frame(width: size, height: size)
         }
     }
 
@@ -294,7 +295,6 @@
             ),
             rows: rows,
             emptyIcon: IconKit.upload,
-            emptyMessage: L10n.Uploads.emptyList,
             emptyTitle: L10n.Uploads.emptyTitle,
             emptyHint: L10n.Uploads.emptyHint,
             canClear: !rows.isEmpty,
@@ -335,7 +335,7 @@
             TransferQueueRow(
                 id: UUID(),
                 name: SampleName.photos,
-                status: .blocked(L10n.Error.clientCertificateRejected, .fixCertificate)
+                status: .blocked(L10n.Error.serverCertificateNotTrusted, .fixCertificate)
             ),
         ])
     }

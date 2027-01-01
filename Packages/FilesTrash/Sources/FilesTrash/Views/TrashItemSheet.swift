@@ -17,7 +17,7 @@
                         .buttonStyle(.ds(.primary, width: .full))
                 }
                 if let onRestoreTo {
-                    Button(L10n.Trash.restoreToFolder, action: onRestoreTo)
+                    Button(L10n.Trash.restoreTo, action: onRestoreTo)
                         .buttonStyle(.ds(.secondary, width: .full))
                 }
                 if let onDeletePermanently {

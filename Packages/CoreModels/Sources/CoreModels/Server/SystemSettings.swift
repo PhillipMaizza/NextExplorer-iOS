@@ -49,6 +49,12 @@ public struct AccessRule: Equatable, Sendable, Codable, Identifiable {
     public var path: String
     public var isRecursive: Bool
     public var permission: Permission
+    private var held: AdminHold?
+
+    private struct AdminHold: Equatable, Sendable {
+        let permission: Permission
+        let isHoldingAdmins: Bool
+    }
 
     public enum Permission: String, CaseIterable, Sendable, Codable {
         case readWrite = "rw"
@@ -115,6 +121,7 @@ public struct AccessRule: Equatable, Sendable, Codable, Identifiable {
         case id, path
         case recursive
         case permissions
+        case appliesToAdmins
     }
 
     public init(from decoder: Decoder) throws {
@@ -123,6 +130,8 @@ public struct AccessRule: Equatable, Sendable, Codable, Identifiable {
         path = try container.decode(String.self, forKey: .path)
         isRecursive = try container.value(.recursive, false)
         permission = try container.value(.permissions, .readWrite)
+        held = try container.decodeIfPresent(Bool.self, forKey: .appliesToAdmins)
+            .map { [permission] in AdminHold(permission: permission, isHoldingAdmins: $0) }
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -131,6 +140,9 @@ public struct AccessRule: Equatable, Sendable, Codable, Identifiable {
         try container.encode(path, forKey: .path)
         try container.encode(isRecursive, forKey: .recursive)
         try container.encode(permission, forKey: .permissions)
+        if let held, held.permission == permission {
+            try container.encode(held.isHoldingAdmins, forKey: .appliesToAdmins)
+        }
     }
 }
 

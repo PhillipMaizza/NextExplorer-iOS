@@ -57,4 +57,29 @@ struct SystemSettingsTests {
         let decoded = try JSONDecoder().decode(AccessRule.self, from: data)
         #expect(decoded == rule)
     }
+
+    @Test("A rule keeps whether it holds administrators, until its permission changes", arguments: [true, false])
+    func accessRuleKeepsWhomItHolds(appliesToAdmins: Bool) throws {
+        let stored = AccessRule(id: "r1", path: "a/b", isRecursive: true, permission: .readOnly)
+        var object = try #require(
+            try JSONSerialization.jsonObject(with: JSONEncoder().encode(stored)) as? [String: Any]
+        )
+        object["appliesToAdmins"] = appliesToAdmins
+
+        var rule = try JSONDecoder().decode(AccessRule.self, from: JSONSerialization.data(withJSONObject: object))
+        rule.path = "a/c"
+        rule.permission = .readOnly
+        #expect(try sentAppliesToAdmins(rule) == appliesToAdmins)
+
+        rule.permission = .hidden
+        #expect(try sentAppliesToAdmins(rule) == nil)
+
+        rule.permission = .readOnly
+        #expect(try sentAppliesToAdmins(rule) == appliesToAdmins)
+    }
+
+    private func sentAppliesToAdmins(_ rule: AccessRule) throws -> Bool? {
+        let sent = try JSONSerialization.jsonObject(with: JSONEncoder().encode(rule)) as? [String: Any]
+        return sent?["appliesToAdmins"] as? Bool
+    }
 }

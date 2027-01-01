@@ -29,3 +29,14 @@ public struct PresentedCertificate: Equatable, Sendable {
         )
     }
 }
+
+public extension PresentedCertificate {
+    private static let pairsPerLine = 8
+
+    var fingerprintLines: String {
+        let pairs = fingerprint.split(separator: ":")
+        return stride(from: 0, to: pairs.count, by: Self.pairsPerLine)
+            .map { pairs[$0 ..< min($0 + Self.pairsPerLine, pairs.count)].joined(separator: ":") }
+            .joined(separator: "\n")
+    }
+}

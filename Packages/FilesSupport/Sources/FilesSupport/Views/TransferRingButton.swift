@@ -36,11 +36,12 @@ public extension EnvironmentValues {
     private enum Metrics {
         static let size: CGFloat = .size32
         static let lineWidth: CGFloat = 3
-        static let glyph: CGFloat = .size12
+        static let glyph: CGFloat = .size16
         static let failureGlyph: CGFloat = .size24
         static let trackOpacity: Double = 0.25
         static let minArcFraction = 0.03
         static let percentScale: CGFloat = 0.5
+        static let percent = FloatingPointFormatStyle<Double>.Percent.percent.precision(.fractionLength(0))
     }
 
     private struct TransferRingButton: View {
@@ -76,19 +77,20 @@ public extension EnvironmentValues {
                             .trim(from: 0, to: max(progress, Metrics.minArcFraction))
                             .stroke(tint, style: StrokeStyle(lineWidth: Metrics.lineWidth, lineCap: .round))
                             .rotationEffect(.degrees(-90))
-                        Text(progress, format: .percent.precision(.fractionLength(0)))
-                            .type(.badge, style: .primaryOnSurface)
-                            .minimumScaleFactor(Metrics.percentScale)
-                            .lineLimit(1)
-                            .padding(.space4)
+                        if ring.hasFailures {
+                            IconKit.error
+                                .iconFrame(Metrics.glyph)
+                                .foregroundStyle(Color.negative)
+                        } else {
+                            Text(progress, format: Metrics.percent)
+                                .type(.badge, style: .primaryOnSurface)
+                                .minimumScaleFactor(Metrics.percentScale)
+                                .lineLimit(1)
+                                .padding(.space4)
+                        }
                     }
                 }
                 .frame(width: Metrics.size, height: Metrics.size)
-                .overlay(alignment: .topTrailing) {
-                    if ring.hasFailures, ring.activity != .failed {
-                        Circle().fill(Color.negative).frame(width: .space8, height: .space8)
-                    }
-                }
             }
             .accessibilityLabel(L10n.Transfers.title)
             .accessibilityValue(accessibilityValue)
@@ -102,7 +104,7 @@ public extension EnvironmentValues {
             switch ring.activity {
             case .paused: L10n.Uploads.statusWaiting
             case .failed: ring.failureLabel
-            case .running: progress?.formatted(.percent.precision(.fractionLength(0))) ?? ""
+            case .running: progress?.formatted(Metrics.percent) ?? ""
             }
         }
     }
@@ -120,6 +122,7 @@ public extension EnvironmentValues {
         func body(content: Content) -> some View {
             content.toolbar {
                 if let ring {
+                    PadToolbarSpacer()
                     ToolbarItem(placement: .topBarTrailing) { TransferRingButton(ring: ring) }
                 }
             }

@@ -24,6 +24,20 @@ public enum TransferQueue: String, CaseIterable, Equatable, Sendable, Identifiab
         }
     }
 
+    public var cancelQuestion: String {
+        switch self {
+        case .uploads: L10n.Transfers.cancelUploadsQuestion
+        case .downloads: L10n.Transfers.cancelDownloadsQuestion
+        }
+    }
+
+    public func problemsTitle(_ count: Int) -> String {
+        switch self {
+        case .uploads: L10n.Transfers.uploadProblems(count)
+        case .downloads: L10n.Transfers.downloadProblems(count)
+        }
+    }
+
     public var failedText: String {
         switch self {
         case .uploads: L10n.Uploads.failedGeneric

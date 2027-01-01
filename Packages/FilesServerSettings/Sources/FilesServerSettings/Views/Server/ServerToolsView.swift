@@ -37,6 +37,14 @@ extension ServerCapability {
         }
     }
 
+    var displayName: String {
+        switch name {
+        case "ffmpeg": "FFmpeg"
+        case "ffprobe": "FFprobe"
+        default: name
+        }
+    }
+
     var statusTitle: String {
         switch status {
         case .installed: L10n.ServerTools.installed
@@ -79,45 +87,51 @@ public struct ServerToolsView: View {
     }
 
     public var body: some View {
-        FirstLoadGate(isLoading: store.phase == .loading) {
-            ScrollView {
-                VStack(alignment: .leading, spacing: ServerSettingsMetrics.contentSpacing) {
-                    if store.isUnavailable {
-                        AdminOnlyGuide(message: L10n.ServerTools.unavailable)
-                    } else if let message = store.phase.errorMessage {
-                        EmptyGuide(title: L10n.Common.loadFailedTitle, isEmbedded: true) {
-                            EmptyGuideTile(icon: IconKit.error, tone: .negative)
-                        } detail: {
-                            GuideBody(message)
-                            GuideButton(L10n.Common.retry) { store.send(.onAppear) }
-                                .padding(.top, .space12)
-                        }
-                    } else if store.phase == .loaded {
-                        Card {
-                            VStack(alignment: .leading, spacing: .space12) {
-                                ForEach(store.tools) { tool in
-                                    if tool.id != store.tools.first?.id { Divider() }
-                                    ServerToolRow(tool: tool)
-                                }
-                            }
-                        }
+        ScrollView {
+            VStack(alignment: .leading, spacing: ServerSettingsMetrics.contentSpacing) {
+                if store.isUnavailable {
+                    AdminOnlyGuide(message: L10n.ServerTools.unavailable)
+                } else if let message = store.phase.errorMessage {
+                    EmptyGuide(title: L10n.Common.loadFailedTitle, isEmbedded: true) {
+                        EmptyGuideTile(icon: IconKit.error, tone: .negative)
+                    } detail: {
+                        GuideBody(message)
+                    } actions: {
+                        GuideButton(L10n.Common.retry) { store.send(.onAppear) }
                     }
+                } else if store.phase == .loaded {
+                    toolsCard(store.tools)
+                } else if store.phase == .loading {
+                    toolsCard(ServerSettingsPlaceholder.tools).skeletonPage()
                 }
-                .frame(maxWidth: .infinity)
-                .padding(.horizontal, ServerSettingsMetrics.horizontalPadding)
-                .padding(.vertical, ServerSettingsMetrics.contentSpacing)
             }
-            .guideAlignment(isGuideShown: store.phase != .loaded)
+            .frame(maxWidth: .infinity)
+            .padding(.horizontal, ServerSettingsMetrics.horizontalPadding)
+            .padding(.vertical, ServerSettingsMetrics.contentSpacing)
         }
+        .guideAlignment(isGuideShown: store.phase.errorMessage != nil)
         .backgroundGradient(bottomEdge: .faded)
         .navigationTitle(L10n.ServerTools.navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                InfoSheetButton(title: L10n.ServerTools.navigationTitle, message: L10n.ServerTools.subtitle)
+            if !store.isUnavailable {
+                ToolbarItem(placement: .topBarTrailing) {
+                    InfoSheetButton(title: L10n.ServerTools.navigationTitle, message: L10n.ServerTools.subtitle)
+                }
             }
         }
         .onAppear { store.send(.onAppear) }
+    }
+
+    private func toolsCard(_ tools: [ServerCapability]) -> some View {
+        Card {
+            VStack(alignment: .leading, spacing: .space12) {
+                ForEach(tools) { tool in
+                    if tool.id != tools.first?.id { Divider() }
+                    ServerToolRow(tool: tool)
+                }
+            }
+        }
     }
 }
 
@@ -128,7 +142,7 @@ private struct ServerToolRow: View {
         HStack(alignment: .center, spacing: .space12) {
             VStack(alignment: .leading, spacing: .space4) {
                 HStack(spacing: .space8) {
-                    Text(tool.name).type(.body2(.semibold), style: .primaryOnSurface)
+                    Text(tool.displayName).type(.body2(.semibold), style: .primaryOnSurface)
                     if let version = tool.installedVersion {
                         DSChip(text: version, tone: .gray)
                     }

@@ -167,12 +167,14 @@ extension AppSuites {
             let store = makeStore(AppFeature.State()) { [policyA] in
                 $0.authClient.lockSessions = { _ in throw AuthClientError.network(TestSession.cookieValue) }
                 $0.authClient.restoreSession = { policyA }
+                $0.authClient.listSessionsOrThrow = { [policyA] }
             }
 
             await store.send(.onAppear)
             await store.receive(\.sessionRestoreResponse) {
                 $0.destination = .locked(LockFeature.State(account: lockedSummaryA))
             }
+            await store.receive(\.lockFailed) { $0.unsavedLocks = [AppFixtures.accountA] }
             accountList.open()
             await store.receive(\.accountsRefreshed) {
                 $0.$accounts.withLock { [lockedSummaryA] in $0 = [lockedSummaryA] }

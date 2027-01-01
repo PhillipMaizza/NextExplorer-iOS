@@ -266,7 +266,7 @@ struct UploadsQueueTests: UploadsTestSupport {
         inFlight.progress = 0.5
 
         #expect(state([done]).queueTotal(locale: locale) == TransferQueueTotal(
-            text: L10n.DownloadQueue.bytesOf("1", DownloadProgressText.bytes(1_000_000, locale: locale)),
+            text: L10n.DownloadQueue.bytesOf("1.0", DownloadProgressText.bytes(1_000_000, locale: locale)),
             fraction: 1
         ))
         #expect(state([done, inFlight]).queueTotal(locale: locale) == TransferQueueTotal(

@@ -11,6 +11,7 @@ import SwiftUI
 enum BrowseDeleteCopy {
     static func title(confirming item: FileItem?, check: BrowseFeature.DeleteImpactCheck) -> String {
         guard let item else { return L10n.Browse.deleteConfirmTitle }
+        if let mixedTitle = mixedTitle(check) { return mixedTitle }
         return isTrashBound(check) ? L10n.Trash.moveOneTitle(item.name) : L10n.Browse.deleteConfirmOne(item.name)
     }
 
@@ -18,9 +19,19 @@ enum BrowseDeleteCopy {
         if selected.count == 1, let item = selected.first {
             return title(confirming: item, check: check)
         }
+        if let mixedTitle = mixedTitle(check) { return mixedTitle }
         return isTrashBound(check)
             ? L10n.Trash.moveManyTitle(selected.count)
             : L10n.Browse.deleteConfirmMany(selected.count)
+    }
+
+    private static func mixedTitle(_ check: BrowseFeature.DeleteImpactCheck) -> String? {
+        mixedPlan(check).map { L10n.Trash.moveMixedTitle($0.trashCount, $0.permanentCount) }
+    }
+
+    private static func mixedPlan(_ check: BrowseFeature.DeleteImpactCheck) -> DeleteImpact.TrashPlan? {
+        guard let plan = impact(check)?.trash, plan.trashCount > 0, plan.permanentCount > 0 else { return nil }
+        return plan
     }
 
     private static func isTrashBound(_ check: BrowseFeature.DeleteImpactCheck) -> Bool {
@@ -48,6 +59,11 @@ enum BrowseDeleteCopy {
         return impact(check)?.hasTrashBoundItems == true ? .destructiveEitherWay : .destructive
     }
 
+    private static func confirmTitle(_ check: BrowseFeature.DeleteImpactCheck) -> String {
+        if mixedPlan(check) != nil { return L10n.Trash.moveAndDelete }
+        return isTrashBound(check) ? L10n.Trash.moveToTrash : L10n.Common.delete
+    }
+
     /// The confirmation. Where the trash will take anything, the main button moves to the trash and
     /// a second one deletes for good; otherwise one button deletes, as before the trash.
     static func alert(
@@ -62,7 +78,8 @@ enum BrowseDeleteCopy {
             icon: .delete,
             title: title,
             message: message(check),
-            confirmTitle: isTrashBound ? L10n.Trash.moveToTrash : L10n.Common.delete,
+            confirmTitle: confirmTitle(check),
+            dismissTitle: L10n.Dialog.keepFiles,
             neutralTitle: isTrashBound ? L10n.Trash.deletePermanently : nil,
             role: role(check),
             confirmState: check == .checking ? .preparing : .ready,
@@ -87,7 +104,6 @@ enum BrowseDeleteCopy {
         if let plan = impact?.trash, plan.trashCount > 0 {
             lines.append(plan.retentionDays.map { L10n.Trash.deleteMessage($0) } ?? L10n.Trash.deleteMessageGeneric)
             if plan.permanentCount > 0 {
-                lines.append(L10n.Trash.deleteSomePermanent(plan.permanentCount))
                 lines += plan.permanentReasons.map(\.message)
             }
         } else {
@@ -112,6 +128,7 @@ enum BrowseDeleteCopy {
             title: L10n.Trash.keptTitle,
             message: (kept.map(keptLine) + [L10n.Trash.keptPermanentWarning]).joined(separator: "\n\n"),
             confirmTitle: L10n.Trash.deletePermanently,
+            dismissTitle: L10n.Dialog.keepFiles,
             role: .destructive,
             onConfirm: onDeletePermanently,
             onDismiss: onDismiss

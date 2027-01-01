@@ -31,6 +31,7 @@ public struct SharedView<FolderStack: ViewModifier, Peek: ViewModifier>: View {
     @State private var isSortSheetPresented = false
     @State private var loadingStage = LoadingStage.initial
     @Environment(\.isRegularLayout) private var isRegularLayout
+    @Environment(\.transferRing) private var transferRing
 
     public init(
         store: StoreOf<SharedFeature>,
@@ -102,6 +103,10 @@ public struct SharedView<FolderStack: ViewModifier, Peek: ViewModifier>: View {
         }
     }
 
+    private var hasToolbarButton: Bool {
+        !store.isCurrentSegmentEmpty || transferRing != nil
+    }
+
     private var page: some View {
         VStack(spacing: 0) {
             #if os(macOS)
@@ -145,6 +150,7 @@ public struct SharedView<FolderStack: ViewModifier, Peek: ViewModifier>: View {
                     PinnedTitleSearchHeader(
                         title: L10n.Shared.navigationTitle,
                         searchText: $store.searchQuery.sending(\.searchQueryChanged),
+                        extraTopPadding: hasToolbarButton ? .zero : PinnedTitleMetrics.missingToolbar,
                         shouldShowSearchField: loadingStage.showsSearch(showsSearch, isLoading: isLoading)
                     ) {
                         if case let .cached(fetchedAt) = store.dataSources[store.segment] ?? .live {

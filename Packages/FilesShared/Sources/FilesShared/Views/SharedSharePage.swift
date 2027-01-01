@@ -7,9 +7,7 @@ import FilesSupport
 import Localization
 import SwiftUI
 
-private enum Constants {
-    static let actionHeight: CGFloat = .size48
-}
+private enum Constants {}
 
 /// One share in the item sheet: the item, the copy split button, who it reaches, then its facts
 /// and Edit and Delete. Edit pushes `EditSharePage` on top of it. With me drops every owner control
@@ -93,7 +91,7 @@ struct SharedSharePage: View {
             if let badge {
                 Section {
                     SharedPeopleCircles(badge: badge)
-                        .padding(.vertical, .space4)
+                        .listRowInsets(EdgeInsets())
                 } header: {
                     DSFieldLabel(segment.peopleTitle).listTitleEdge()
                 }
@@ -105,13 +103,13 @@ struct SharedSharePage: View {
                 if isByMe, let note = facts.expiredNote {
                     VStack(alignment: .leading, spacing: 0) {
                         HStack(spacing: .space8) {
-                            Text(facts.expiresTitle).type(.body2(.regular), style: .primaryOnSurface)
+                            Text(facts.expiresTitle).type(.body2(.regular), style: .secondary)
                             IconKit.error
                                 .iconFrame(.size16)
                                 .foregroundStyle(Color.negativeText)
                                 .accessibilityHidden(true)
                             Spacer(minLength: .space8)
-                            Text(facts.expires).type(.body2(.regular), style: .secondary)
+                            Text(facts.expires).type(.body2(.regular), style: .primaryOnSurface)
                         }
                         .accessibilityElement(children: .combine)
                         DSNote(note, kind: .error, surface: .text)
@@ -125,7 +123,7 @@ struct SharedSharePage: View {
                         ForEach(DirectLinkMode.allCases) { Text($0.title).tag($0) }
                     } label: {
                         Text(L10n.CreateShare.directLinkMode)
-                            .type(.body2(.regular), style: .primaryOnSurface)
+                            .type(.body2(.regular), style: .secondary)
                     }
                     .tint(Color.secondaryDS)
                 }
@@ -141,17 +139,19 @@ struct SharedSharePage: View {
 
             if isByMe {
                 Section {
-                    HStack(spacing: .space8) {
-                        action(L10n.Common.edit, style: .primaryOnSurface) { store.send(.editButtonTapped(share)) }
-                        action(L10n.Common.delete, style: .error) { store.send(.deleteButtonTapped(share)) }
+                    HStack(spacing: .space12) {
+                        Button(L10n.Common.edit) { store.send(.editButtonTapped(share)) }
+                            .buttonStyle(.ds(.secondary, width: .full))
+                        Button(L10n.Common.delete, role: .destructive) { store.send(.deleteButtonTapped(share)) }
+                            .buttonStyle(.ds(.secondary, width: .full))
                             .accessibilityIdentifier(AccessibilityIdentifiers.Shared.deleteShare)
                     }
                     .clearRow()
                 }
             }
         }
-        .sharedSheetList()
         .dsDimmed(store.state.isDeleting(share))
+        .sharedSheetList()
         .disabled(store.state.isDeleting(share))
         .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
@@ -163,29 +163,15 @@ struct SharedSharePage: View {
         #endif
     }
 
-    private func fact(_ label: String, _ value: String, style: Typography.TextStyle = .secondary) -> some View {
+    private func fact(_ label: String, _ value: String, style: Typography.TextStyle = .primaryOnSurface) -> some View {
         HStack(spacing: .space12) {
-            Text(label).type(.body2(.regular), style: .primaryOnSurface)
+            Text(label).type(.body2(.regular), style: .secondary)
             Spacer(minLength: .space8)
             Text(value)
                 .type(.body2(.regular), style: style)
                 .multilineTextAlignment(.trailing)
         }
         .accessibilityElement(children: .combine)
-    }
-
-    private func action(_ title: String, style: Typography.TextStyle, perform: @escaping () -> Void) -> some View {
-        Button(action: perform) {
-            Text(title)
-                .type(.body2(.semibold), style: style)
-                .frame(maxWidth: .infinity, minHeight: Constants.actionHeight)
-                .background(
-                    RoundedRectangle(cornerRadius: .radiusCard, style: .continuous)
-                        .fill(Color.backgroundSecondary)
-                )
-                .contentShape(Rectangle())
-        }
-        .buttonStyle(DSPressableButtonStyle())
     }
 }
 

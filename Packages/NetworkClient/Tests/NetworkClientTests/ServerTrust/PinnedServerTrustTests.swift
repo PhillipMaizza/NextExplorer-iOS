@@ -19,6 +19,14 @@ private final class AdjustableNow: Sendable {
 }
 
 struct PinnedServerTrustTests {
+    @Test("The fingerprint is shown in even lines and loses nothing")
+    func fingerprintLines() throws {
+        let certificate = try presented(SelfSignedCertificates.other)
+        let lines = certificate.fingerprintLines.split(separator: "\n")
+        #expect(lines.map { $0.split(separator: ":").count } == [8, 8, 8, 8])
+        #expect(lines.joined(separator: ":") == certificate.fingerprint)
+    }
+
     private let origin = ClientCertificateOrigin(host: TestHost.nasLocal, port: 8443)
     private let url = URL(string: "https://nas.local:8443/api/features")!
     private let clock = AdjustableNow()

@@ -40,7 +40,7 @@ private struct RegularServerToolRow: View {
                 .foregroundStyle(tool.status.tint)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: .space2) {
-                Text(tool.name)
+                Text(tool.displayName)
                     .type(.body2(.regular))
                     .monospaced()
                 if let detail = tool.detail {

@@ -5,6 +5,7 @@ import SwiftUI
 
 struct FilterSearchField<Filters: View>: View {
     let prompt: String
+    var filtersTitle = L10n.Common.filters
     @Binding var query: String
     let isNarrowed: Bool
     let onSubmit: () -> Void
@@ -33,7 +34,7 @@ struct FilterSearchField<Filters: View>: View {
                 VStack(alignment: .leading, spacing: ServerSettingsMetrics.contentSpacing) {
                     DSSheetHeader(
                         icon: IconKit.funnel,
-                        title: L10n.Common.filters,
+                        title: filtersTitle,
                         closeAccessibilityLabel: L10n.Common.close
                     ) { isShowingFilters = false }
                     filters()

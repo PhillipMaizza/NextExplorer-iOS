@@ -120,6 +120,10 @@ public struct CreateShareLinkFeature {
             return true
         }
 
+        var isPasswordMissing: Bool {
+            target == .anyone && isPasswordEnabled && password.isEmpty
+        }
+
         var shareLink: URL? {
             createdShare.flatMap { URL(string: $0.share.shareLink(serverURL: serverURL)) }
         }
@@ -337,7 +341,7 @@ public struct CreateShareLinkFeature {
                 guard state.isCreateEnabled else { return .none }
                 // Turning protection on but leaving the field blank would otherwise send no
                 // password and quietly create an unprotected share, the opposite of intent.
-                if state.target == .anyone, state.isPasswordEnabled, state.password.isEmpty {
+                if state.isPasswordMissing {
                     state.refuse(.passwordRequired)
                     return .none
                 }

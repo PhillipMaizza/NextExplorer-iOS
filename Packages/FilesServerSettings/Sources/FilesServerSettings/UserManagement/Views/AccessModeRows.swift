@@ -12,29 +12,13 @@ struct AccessModeRows: View {
                 if mode != ShareAccessMode.allCases.first {
                     Divider()
                 }
-                row(mode)
+                DSRadioRow(title: mode.title, subtitle: mode.hint, isSelected: selection == mode) {
+                    selection = mode
+                }
             }
         }
         .padding(.horizontal, .space16)
         .dsCard(padding: .zero)
-    }
-
-    private func row(_ mode: ShareAccessMode) -> some View {
-        Button { selection = mode } label: {
-            HStack(spacing: .space12) {
-                DSSelectionIndicator(isSelected: selection == mode, mark: .radio)
-                VStack(alignment: .leading, spacing: .space2) {
-                    Text(mode.title).type(.body2(.regular), style: .primaryOnSurface)
-                    Text(mode.hint).type(.body3(.regular), style: .secondary)
-                }
-                Spacer(minLength: .zero)
-            }
-            .padding(.vertical, .space16)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(DSPressableButtonStyle())
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(selection == mode ? [.isButton, .isSelected] : .isButton)
     }
 }
 

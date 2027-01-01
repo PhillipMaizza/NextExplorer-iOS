@@ -19,16 +19,18 @@ struct SettingsUploadDefaultsSection: View {
                 DSNavigationRow(
                     title: L10n.Settings.uploadDefaultsFolder,
                     icon: IconKit.folder,
-                    accessory: .detail(store.folderTitle)
+                    accessory: .navigation(value: store.folderTitle)
                 ) {
                     store.send(.chooseFolderButtonTapped)
                 }
                 DSToggleRow(
                     title: L10n.Settings.uploadDefaultsWithoutAsking,
+                    subtitle: store.hasFolder ? nil : L10n.Settings.uploadDefaultsNeedsFolder,
                     icon: IconKit.upload,
                     isOn: $store.defaults.shouldUploadWithoutAsking.sending(\.shouldUploadWithoutAskingChanged)
                 )
                 .disabled(!store.hasFolder)
+                .dsDimmed(!store.hasFolder)
                 if store.hasFolder {
                     Button(L10n.Settings.uploadDefaultsClear) { store.send(.askEachTimeButtonTapped) }
                         .type(.body2(.regular), style: .secondary)

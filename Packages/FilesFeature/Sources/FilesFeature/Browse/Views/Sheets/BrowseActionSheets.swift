@@ -127,6 +127,7 @@ struct BrowseActionSheets: ViewModifier {
                 icon: .download,
                 title: L10n.Browse.downloadAsTitle(store.bulkDownloadChoice?.count ?? 0),
                 confirmTitle: L10n.Browse.downloadOneArchive,
+                dismissTitle: L10n.Dialog.dontDownload,
                 neutralTitle: L10n.Browse.downloadSeparateFiles,
                 onConfirm: { store.send(.bulkDownloadChoiceMade(.oneArchive)) },
                 onNeutral: { store.send(.bulkDownloadChoiceMade(.separateFiles)) },

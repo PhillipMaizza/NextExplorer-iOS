@@ -83,7 +83,8 @@ extension OfflineTabView {
                 } else {
                     OfflinePinnedGrid(
                         folders: pinnedCells(isDirectory: true),
-                        files: pinnedCells(isDirectory: false)
+                        files: pinnedCells(isDirectory: false),
+                        hasTrailing: !store.displayedDownloads.isEmpty
                     ) {
                         downloadCells
                     }

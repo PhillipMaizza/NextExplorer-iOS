@@ -59,6 +59,7 @@ public struct DSAlertSheet: View {
     let icon: DSAlertIcon
     let title: String
     let message: String?
+    let code: String?
     let confirmTitle: String
     let dismissTitle: String?
     let neutralTitle: String?
@@ -75,6 +76,7 @@ public struct DSAlertSheet: View {
         icon: DSAlertIcon,
         title: String,
         message: String? = nil,
+        code: String? = nil,
         confirmTitle: String,
         dismissTitle: String? = L10n.Common.cancel,
         neutralTitle: String? = nil,
@@ -89,6 +91,7 @@ public struct DSAlertSheet: View {
         self.icon = icon
         self.title = title
         self.message = message
+        self.code = code
         self.confirmTitle = confirmTitle
         self.dismissTitle = dismissTitle
         self.neutralTitle = neutralTitle
@@ -99,6 +102,10 @@ public struct DSAlertSheet: View {
         self.onConfirm = onConfirm
         self.onNeutral = onNeutral
         self.onDismiss = onDismiss
+    }
+
+    private var isQuestion: Bool {
+        dismissTitle != nil || neutralTitle != nil
     }
 
     public var body: some View {
@@ -115,27 +122,32 @@ public struct DSAlertSheet: View {
                 .disabled(confirmState == .loading)
 
                 prompt
+                if let code {
+                    CopyField(code) { PlatformPasteboard.copy(code) }
+                }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.space24)
         } footer: {
-            DSSheetFooter {
-                VStack(spacing: .space12) {
-                    Button(confirmTitle, action: onConfirm)
-                        .buttonStyle(.ds(role.confirmStyle, width: .full, isLoading: confirmState.isSpinning))
-                        .accessibilityIdentifier(AccessibilityIdentifiers.Alert.confirm)
-                        // As a system alert: Return takes the safe default, never a destructive action.
-                        .keyboardShortcut(role.confirmShortcut)
-                    if let neutralTitle, let onNeutral {
-                        Button(neutralTitle, role: role.neutralRole, action: onNeutral)
-                            .buttonStyle(.ds(.secondary, width: .full))
-                            .disabled(confirmState == .loading)
-                    }
-                    if let dismissTitle {
-                        Button(dismissTitle, action: onDismiss)
-                            .buttonStyle(.ds(.ghost, width: .full))
-                            .keyboardShortcut(.cancelAction)
-                            .disabled(confirmState == .loading)
+            if isQuestion {
+                DSSheetFooter {
+                    VStack(spacing: .space12) {
+                        Button(confirmTitle, action: onConfirm)
+                            .buttonStyle(.ds(role.confirmStyle, width: .full, isLoading: confirmState.isSpinning))
+                            .accessibilityIdentifier(AccessibilityIdentifiers.Alert.confirm)
+                            // As a system alert: Return takes the safe default, never a destructive action.
+                            .keyboardShortcut(role.confirmShortcut)
+                        if let neutralTitle, let onNeutral {
+                            Button(neutralTitle, role: role.neutralRole, action: onNeutral)
+                                .buttonStyle(.ds(.secondary, width: .full))
+                                .disabled(confirmState == .loading)
+                        }
+                        if let dismissTitle {
+                            Button(dismissTitle, action: onDismiss)
+                                .buttonStyle(.ds(.ghost, width: .full))
+                                .keyboardShortcut(.cancelAction)
+                                .disabled(confirmState == .loading)
+                        }
                     }
                 }
             }

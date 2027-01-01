@@ -201,6 +201,37 @@ extension AppSuites {
             )
         }
 
+        @Test("Another person behind the same username ends the session")
+        func validationAnsweredByANamesakeEndsTheSession() async {
+            let namesake = User(id: AppFixtures.userB.id, username: AppFixtures.userA.username, email: nil)
+            let store = makeStore(activeState(AppFixtures.serverA, AppFixtures.userA)) {
+                recorder.installPendingLog(into: &$0)
+            }
+
+            await store.send(.sessionValidationResponse(.success(namesake), credentialsA))
+            await store.receive(\.activeAccountTornDown) {
+                $0.destination = .unauthenticated(.init())
+            }
+            await store.receive(\.accountsRefreshed)
+            await store.finish()
+        }
+
+        @Test("A person renamed on the server keeps the account and its files")
+        func validationAnsweredUnderANewNameKeepsTheAccount() async {
+            let renamed = User(id: AppFixtures.userA.id, username: TestUser.bob, email: nil)
+            let store = makeStore(activeState(AppFixtures.serverA, AppFixtures.userA)) {
+                recorder.installPendingLog(into: &$0)
+            }
+
+            await store.send(.sessionValidationResponse(.success(renamed), credentialsA)) {
+                $0.$downloadScope.withLock { $0 = AppFixtures.downloadScopeA }
+            }
+            await store.receive(\.accountsRefreshed)
+            await store.finish()
+
+            #expect(recorder.events.value == [])
+        }
+
         @Test("Signing out lists the account as pending before removing its session, then wipes it")
         func signOutRecordsThePendingWipeFirst() async {
             let clock = TestClock()

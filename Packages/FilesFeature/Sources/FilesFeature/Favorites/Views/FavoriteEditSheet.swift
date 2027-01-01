@@ -49,7 +49,9 @@ struct FavoriteEditSheet: View {
             .padding(.vertical, Metrics.verticalPadding)
             .animation(DSMotion.quickFade, value: store.page)
         }
-        .dsDiscardGuard(isDirty: store.isDirty)
+        .dsDiscardGuard(isDirty: store.isDirty, canSave: store.isSaveEnabled) {
+            store.send(.saveButtonTapped)
+        }
     }
 
     private var iconTile: some View {
@@ -77,10 +79,6 @@ struct FavoriteEditSheet: View {
         )
         .environment(\.symbolVariants, store.iconVariant)
 
-        if let error = store.errorMessage {
-            DSNote(error, kind: .error)
-        }
-
         DSFieldSection(L10n.Favorites.editNameLabel) {
             DSTextField(
                 store.favorite.folderName,
@@ -103,6 +101,10 @@ struct FavoriteEditSheet: View {
             }
             .environment(\.symbolVariants, store.iconVariant)
             .dsCard()
+        }
+
+        if let error = store.errorMessage {
+            DSNote(error, kind: .error)
         }
 
         Button(L10n.Favorites.editSave) {
@@ -181,9 +183,13 @@ struct FavoriteEditSheet: View {
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
+    private var iconNames: [String] {
+        FavoriteIcon.names(isSolid: store.iconStyleDraft == .solid, keeping: store.iconDraft)
+    }
+
     private var iconGrid: some View {
         LazyVGrid(columns: iconColumns, spacing: .space8) {
-            ForEach(Array(FavoriteIcon.names.enumerated()), id: \.element) { index, name in
+            ForEach(Array(iconNames.enumerated()), id: \.element) { index, name in
                 Button {
                     store.send(.iconSelected(name))
                 } label: {
@@ -204,7 +210,7 @@ struct FavoriteEditSheet: View {
                         )
                 }
                 .buttonStyle(DSPressableButtonStyle())
-                .accessibilityLabel(L10n.Favorites.iconPosition(index + 1, FavoriteIcon.names.count))
+                .accessibilityLabel(L10n.Favorites.iconPosition(index + 1, iconNames.count))
                 .accessibilityAddTraits(store.iconDraft == name ? .isSelected : [])
             }
         }

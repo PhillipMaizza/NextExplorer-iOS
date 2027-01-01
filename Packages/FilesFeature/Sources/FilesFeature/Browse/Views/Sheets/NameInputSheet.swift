@@ -39,6 +39,7 @@ struct NameInputSheet: View {
     let onConfirm: (String) -> Void
     let onCancel: () -> Void
 
+    private let initialName: String
     private let isRenaming: Bool
     @State private var name: String
     @State private var refusal: Refusal?
@@ -77,6 +78,7 @@ struct NameInputSheet: View {
         self.shouldEditEnding = shouldEditEnding
         self.onConfirm = onConfirm
         self.onCancel = onCancel
+        self.initialName = initialName
         isRenaming = !initialName.isEmpty
         _name = State(initialValue: initialName)
     }
@@ -114,7 +116,7 @@ struct NameInputSheet: View {
     private var canSubmit: Bool {
         guard rule == .fileName else { return true }
         return FileNameValidation.isAcceptable(trimmed: trimmedName) && additionalRule?(trimmedName) == nil
-            && refusal?.name != trimmedName
+            && refusal?.name != trimmedName && !(isRenaming && name == initialName)
     }
 
     private var nameBinding: Binding<String> {

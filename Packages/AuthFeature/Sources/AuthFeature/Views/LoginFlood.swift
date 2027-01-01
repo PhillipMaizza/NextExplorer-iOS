@@ -22,11 +22,12 @@ struct LoginFloodSeedKey: PreferenceKey {
 struct LoginFloodCircle: View {
     let seed: CGRect
     @State private var scale: CGFloat = 1
+    @State private var fill = Color.positiveFill
 
     var body: some View {
         GeometryReader { proxy in
             Circle()
-                .fill(Color.accent)
+                .fill(fill)
                 .frame(width: seed.height, height: seed.height)
                 .scaleEffect(scale, anchor: .center)
                 .position(x: seed.midX, y: seed.midY)
@@ -34,6 +35,7 @@ struct LoginFloodCircle: View {
                     let target = coveringScale(in: proxy.size)
                     withAnimation(.easeOut(duration: Constants.duration)) {
                         scale = target
+                        fill = .accent
                     }
                 }
         }

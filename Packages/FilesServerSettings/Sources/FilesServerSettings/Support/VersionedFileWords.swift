@@ -10,7 +10,7 @@ enum VersionedFileWords {
     }
 
     static func location(_ file: VersionedFile) -> String {
-        file.folder.isEmpty ? zone(file.zone) : zone(file.zone) + "/" + file.folder
+        file.folder.isEmpty ? zone(file.zone) : PathTrail.text(zone(file.zone) + "/" + file.folder)
     }
 
     static func summary(_ file: VersionedFile) -> String {
@@ -45,7 +45,7 @@ enum VersionedFileWords {
             parts.append(label)
         }
         if version.isPinned {
-            parts.append(L10n.VersionedFiles.versionPinned)
+            parts.append(L10n.FileInfo.versionKept)
         }
         if version.isAvailable == false {
             parts.append(L10n.VersionedFiles.versionUnavailable)

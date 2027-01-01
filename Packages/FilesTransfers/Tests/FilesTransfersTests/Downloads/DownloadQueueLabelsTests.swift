@@ -64,7 +64,7 @@ struct DownloadQueueLabelsTests {
         #expect(state([]).queueTotal(locale: locale) == nil)
         let total = state([job(.completed, id: 1), job(.queued, id: 2)]).queueTotal(locale: locale)
         #expect(total == TransferQueueTotal(
-            text: L10n.DownloadQueue.bytesOf("2", DownloadProgressText.bytes(4_000_000, locale: locale)),
+            text: L10n.DownloadQueue.bytesOf("2.0", DownloadProgressText.bytes(4_000_000, locale: locale)),
             fraction: 0.5
         ))
     }

@@ -22,7 +22,8 @@ struct LoginDiagnosticsTests {
 
     private let allErrors: [AuthClientError] = [
         .invalidCredentials, .sessionExpired, .sessionCookieMissing, .network("n"), .decoding("d"),
-        .keychain("k"), .server(statusCode: 500), .noAuthMethodsEnabled, .oidcCancelled, .oidcFailed("o"),
+        .keychain("k"), .accountNameInUse, .server(statusCode: 500), .noAuthMethodsEnabled, .oidcCancelled,
+        .oidcFailed("o"),
         .secondFactorRequired, .invalidCode, .secondFactorExpired, .rateLimited,
         .clientCertificateRequired, .clientCertificateRejected,
     ]

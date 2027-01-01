@@ -3,6 +3,7 @@ import CoreModels
 import FilesClient
 @testable import FilesShared
 import Foundation
+import Localization
 import Testing
 import TestUtils
 
@@ -37,7 +38,7 @@ struct SharedFailurePathTests {
 
         await store.send(.sharesResponse(.byMe, .failure(error))) {
             $0.phases[.byMe] = .loaded
-            $0.actionErrorMessage = error.userMessage
+            $0.actionErrorMessage = error.message(titled: L10n.Error.refreshFailed)
         }
         #expect(store.state.byMe.count == 1)
     }

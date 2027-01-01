@@ -58,6 +58,7 @@ struct TrashRestorePrompts: ViewModifier {
             title: L10n.Trash.sharesChooseTitle,
             message: lines.joined(separator: "\n\n"),
             confirmTitle: L10n.Trash.sharesKeep,
+            dismissTitle: L10n.Dialog.dontRestore,
             neutralTitle: L10n.Trash.sharesDrop,
             role: .reversible,
             onConfirm: { store.send(.shareChoiceMade(.restore)) },

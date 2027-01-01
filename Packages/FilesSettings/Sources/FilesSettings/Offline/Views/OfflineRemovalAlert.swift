@@ -15,7 +15,8 @@ public extension View {
                 icon: .offline,
                 title: request?.title ?? "",
                 message: request?.message ?? L10n.Offline.removeItemMessage,
-                confirmTitle: L10n.Offline.removeConfirm,
+                confirmTitle: L10n.Browse.actionRemoveFromOffline,
+                dismissTitle: L10n.Browse.actionKeepOffline,
                 role: .destructive,
                 onConfirm: onConfirm,
                 onDismiss: onCancel

@@ -61,6 +61,8 @@ or an oversized file grows, so older code is never blocked; it is fixed when tou
   denylisted term       a term listed in .git/info/house-rules-denylist (local only, never committed);
                         a line "!prefix" there exempts paths starting with prefix
   localization drift    strings.tsv or a translation changed but the generated files were not regenerated
+  package map           a package under Packages/ with no table row in docs/ARCHITECTURE.md, or a row whose
+                        package is gone
   test determinism      Scripts/check-test-determinism.py on the staged tests
   comment ratchet       Scripts/check-comments.py: no Swift file gains comment lines over its baseline
   lint                  swiftformat and swiftlint on the staged Swift files
@@ -91,6 +93,8 @@ MAX_TEST_LINES = 600
 SUBJECT = re.compile(r"^NXTIOS-\d{4}: \S")
 BRANCH = re.compile(r"^(feature/NXTIOS-\d{4}-[a-z0-9-]+|main|release/.+)$")
 URL = re.compile(r"[a-z]+://\S+")
+ARCHITECTURE = "docs/ARCHITECTURE.md"
+PACKAGE_ROW = re.compile(r"^\| `(\w+)` \|", re.MULTILINE)
 # A dash standing in for a comma or colon: an em or en dash, or a spaced or doubled hyphen.
 PUNCTUATION_DASH = re.compile(r"[\u2014\u2013]|\s--?\s|\w--\w")
 # A MARK separator or a DocC list item opens with a dash that is markup, not punctuation.
@@ -507,6 +511,14 @@ def check_localization(changed, ref):
     return [f"{path}: out of date, run python3 Scripts/gen-l10n.py and stage it" for path in stale]
 
 
+def check_package_map(manifests, document):
+    packages = {path.split("/")[1] for path in manifests if re.fullmatch(r"Packages/[^/]+/Package\.swift", path)}
+    rows = set(PACKAGE_ROW.findall(document))
+    return [f"{ARCHITECTURE}: {name} has no row" for name in sorted(packages - rows)] + [
+        f"{ARCHITECTURE}: {name} has a row but no package" for name in sorted(rows - packages)
+    ]
+
+
 def check_determinism(changed):
     if not any(is_test(path) for path in changed):
         return []
@@ -688,6 +700,9 @@ def main():
         for sha in git("rev-list", "--no-merges", f"{base}..HEAD").split():
             for finding in check_commit_message(git("log", "-1", "--format=%B", sha), denylist):
                 findings.append(f"{sha[:8]}: {finding}")
+
+    if args.staged or args.base:
+        findings += check_package_map(tracked(["Packages"], None), blob(f":{ARCHITECTURE}") or "")
 
     for finding in findings:
         print(finding)

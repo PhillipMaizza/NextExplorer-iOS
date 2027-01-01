@@ -179,11 +179,26 @@
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { listHeight = $0 }
             }
             .scrollBounceBehavior(.basedOnSize)
-            .frame(height: min(listHeight, isLandscape ? Metrics.maxLandscapeListHeight : Metrics.maxListHeight))
+            .frame(height: DSPanelListHeight.shown(
+                content: listHeight,
+                rows: actions.count,
+                limit: isLandscape ? Metrics.maxLandscapeListHeight : Metrics.maxListHeight
+            ))
         }
 
         private func icon(_ action: DSPanelAction) -> some View {
             action.icon.iconFrame(Metrics.icon)
+        }
+    }
+
+    enum DSPanelListHeight {
+        static let inset: CGFloat = .space16
+
+        static func shown(content: CGFloat, rows: Int, limit: CGFloat) -> CGFloat {
+            guard content > limit, rows > 0 else { return content }
+            let row = (content - inset * 2) / CGFloat(rows)
+            let whole = ((limit - inset) / row - 0.5).rounded(.down)
+            return inset + (max(whole, 1) + 0.5) * row
         }
     }
 

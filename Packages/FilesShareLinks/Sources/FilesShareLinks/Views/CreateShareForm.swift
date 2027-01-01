@@ -8,6 +8,7 @@
 
     struct CreateShareForm: View {
         @Bindable var store: StoreOf<CreateShareLinkFeature>
+        let onOpenPeople: () -> Void
 
         var body: some View {
             ScrollViewReader { proxy in
@@ -29,6 +30,7 @@
                     withAnimation(DSMotion.stateFade) { proxy.scrollTo(store.fieldError, anchor: .center) }
                 }
             }
+            .dsDimmed(store.isCreating)
             .sharedSheetList()
             .overlay(alignment: .bottom) { DSBottomFade() }
             .animation(DSMotion.stateFade, value: store.accessChoice)
@@ -60,11 +62,10 @@
                     onSelect: { store.send(.targetChanged($0), animation: DSMotion.stateFade) }
                 )
                 if store.target == .users {
-                    ShareUserSearch(
-                        users: Array(store.shareableUsers),
-                        selectedUserIDs: store.selectedUserIDs,
-                        usersPhase: store.usersPhase,
-                        onToggleUser: { store.send(.userToggled($0)) }
+                    SharePeopleRow(
+                        count: store.selectedUserIDs.count,
+                        isLoading: store.usersPhase == .loading,
+                        onOpen: onOpenPeople
                     )
                 }
             } header: {
@@ -101,7 +102,7 @@
                     DSSecureField(
                         L10n.Common.password,
                         text: $store.password.sending(\.passwordChanged),
-                        prompt: Text(L10n.Common.password).foregroundStyle(Color.tertiaryText),
+                        prompt: Text(L10n.Common.password),
                         error: store.fieldError == .passwordRequired
                             ? EditShareFeature.FieldError.passwordRequired.message
                             : nil
@@ -155,7 +156,8 @@
                 CreateShareLinkFeature()
             } withDependencies: {
                 $0.filesClient = .previewValue
-            }
+            },
+            onOpenPeople: {}
         )
     }
 #endif

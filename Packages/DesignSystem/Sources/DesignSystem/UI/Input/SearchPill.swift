@@ -1,5 +1,4 @@
 import CoreModels
-import DesignSystem
 import Localization
 import SwiftUI
 
@@ -63,7 +62,11 @@ public struct SearchPill<Trailing: View>: View {
         }
         .animation(DSMotion.quickFade, value: text.isEmpty)
         .animation(DSMotion.quickFade, value: isPending)
-        .roundedFieldStyle(isFocused: isFocused.wrappedValue, isBordered: false, cornerRadius: .radiusSearchField)
+        .roundedFieldStyle(
+            isFocused: isFocused.wrappedValue,
+            isBordered: false,
+            cornerRadius: .radiusSearchField
+        )
     }
 }
 

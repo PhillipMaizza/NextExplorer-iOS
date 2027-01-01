@@ -83,7 +83,7 @@ struct OfflineManageRow: View {
     private var subtitle: String {
         let size = usage.sizeBytes.map(FileSizeFormat.string) ?? L10n.Common.loading
         let parent = usage.parentPath
-        let parts = [size, parent.isEmpty ? nil : parent, syncState.title].compactMap(\.self)
+        let parts = [syncState.title, size, parent.isEmpty ? nil : PersonalSpace.trail(parent)].compactMap(\.self)
         return parts.joined(separator: InspectorMetrics.separator)
     }
 
@@ -114,7 +114,7 @@ struct OfflineManageRow: View {
                 thumbnailFile: usage.thumbnailFile,
                 serverURL: serverURL,
                 shouldShowThumbnails: shouldShowThumbnails,
-                customIcon: favorite.map { FavoriteIcon.symbol(for: $0.icon) },
+                customIcon: favorite.map { FavoriteIcon.rowSymbol(for: $0.icon) },
                 customIconTint: favorite.flatMap { FavoriteColor.resolve($0.color) },
                 isCustomIconFilled: favorite.map { FavoriteIcon.isFilled($0.icon) } ?? false,
                 matchedSource: matchedSource

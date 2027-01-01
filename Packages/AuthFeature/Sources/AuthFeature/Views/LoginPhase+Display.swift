@@ -4,8 +4,8 @@ import Localization
 extension LoginFormFeature.SubmitPhase {
     var buttonStyle: DSButtonStyle {
         switch self {
-        case .idle, .submitting, .success: .primary
-        case .codeRequired: .success
+        case .idle, .submitting: .primary
+        case .success, .codeRequired: .success
         case .failure: .failure
         }
     }
@@ -23,7 +23,10 @@ extension LoginFormFeature.ConnectionPhase {
 
 extension LoginFormFeature.OIDCPhase {
     func buttonStyle(isSSOOnly: Bool) -> DSButtonStyle {
-        self == .success || isSSOOnly ? .primary : .secondary
+        switch self {
+        case .success: .success
+        case .idle, .authenticating: isSSOOnly ? .primary : .secondary
+        }
     }
 }
 

@@ -16,7 +16,14 @@ public struct DestinationPickerFeature {
     }
 
     public enum Purpose: Equatable, Sendable {
-        case move, copy, upload, restore, replaceFile, launchFolder
+        case move, copy, upload, restore, replaceFile, launchFolder, accessRule
+
+        var isForFoldersOnly: Bool {
+            switch self {
+            case .launchFolder, .accessRule: true
+            case .move, .copy, .upload, .restore, .replaceFile: false
+            }
+        }
 
         var isPickingFile: Bool {
             self == .replaceFile
@@ -82,7 +89,7 @@ public struct DestinationPickerFeature {
                 state.currentAccess = result.access
                 state.shareName = result.shareInfo?.name
                 state.folders = IdentifiedArray(uniqueElements: Self.choices(from: result.items, for: state))
-                state.files = state.purpose.isPickingFile || state.purpose == .launchFolder || state.directoryPath
+                state.files = state.purpose.isPickingFile || state.purpose.isForFoldersOnly || state.directoryPath
                     .isEmpty
                     ? []
                     : result.items.filter { !$0.isDirectory }.sorted(by: Self.byName)
@@ -283,7 +290,7 @@ public struct DestinationPickerFeature {
         case .replaceFile:
             state.selectedFilePath = id.flatMap { state.folders[id: $0] }
                 .flatMap { $0.isDirectory ? nil : $0.id }
-        case .move, .copy, .launchFolder:
+        case .move, .copy, .launchFolder, .accessRule:
             state.selectedFolderPath = id.flatMap { path in
                 let isFolder = state.folders[id: path]?.isDirectory ?? state.searchResults[id: path]?
                     .isDirectory
@@ -299,7 +306,7 @@ public struct DestinationPickerFeature {
         switch state.purpose {
         case .replaceFile:
             return state.selectedFilePath.map { .send(.delegate(.confirmed(destination: $0))) } ?? .none
-        case .move, .copy, .launchFolder:
+        case .move, .copy, .launchFolder, .accessRule:
             return .send(.delegate(.confirmed(destination: state.transferDestination)))
         case .upload, .restore:
             return .send(.delegate(.confirmed(destination: state.directoryPath)))

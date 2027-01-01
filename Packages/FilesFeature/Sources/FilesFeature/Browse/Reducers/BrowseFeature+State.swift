@@ -203,8 +203,9 @@ extension BrowseFeature.State {
         return selectedFolderCategories.intersection(availableFolderCategories)
     }
 
-    var isFolderFilterUsable: Bool {
-        !isSelecting || !activeFolderCategories.isEmpty
+    var hasSomethingToSearch: Bool {
+        if isSearching || !items.isEmpty { return true }
+        return phase.errorMessage == nil && !(isListingKnown && directoryPath.isEmpty)
     }
 
     var availableFolderCategories: [FileCategory] {

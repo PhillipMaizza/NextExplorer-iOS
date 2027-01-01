@@ -67,7 +67,7 @@ public struct LockFeature {
         }
 
         var isBusy: Bool {
-            ssoPhase == .signingIn || signOut.isRunning
+            ssoPhase == .signingIn || signOut.isRunning || signIn?.isSigningIn == true || pendingSignIn != nil
         }
     }
 
@@ -215,6 +215,7 @@ public struct LockFeature {
                     state.problem = .otherAccount
                     return .none
                 }
+                state.signIn = nil
                 let restart = startSignIn(&state, host: .inline)
                 state.problem = .otherAccount
                 return restart
@@ -274,7 +275,7 @@ public struct LockFeature {
         state.problem = nil
         state.signInHost = host
         state.signIn = LoginFormFeature.State(
-            knownServer: state.account.serverURL,
+            unlocking: state.account.serverURL,
             identifier: [state.account.email, state.account.username]
                 .compactMap(\.self)
                 .first { !$0.isEmpty } ?? ""

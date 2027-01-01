@@ -33,10 +33,6 @@ struct VolumeAssignSheet: View {
                 )
 
                 if let sheet {
-                    if let error = sheet.errorMessage {
-                        DSNote(error, kind: .error)
-                    }
-
                     if !sheet.isEditing {
                         VStack(alignment: .leading, spacing: .space4) {
                             DSFieldLabel(L10n.UserDetail.volumeSheetDirectory)
@@ -69,18 +65,25 @@ struct VolumeAssignSheet: View {
             .padding(.vertical, Metrics.volumeSheetSpacing)
         } footer: {
             DSSheetFooter {
-                Button(
-                    (sheet?.isEditing ?? false)
-                        ? L10n.UserDetail.volumeSheetSaveEdit
-                        : L10n.UserDetail.volumeSheetSaveNew
-                ) {
-                    store.send(.volumeSubmitButtonTapped)
+                VStack(spacing: .space12) {
+                    if let error = sheet?.errorMessage {
+                        DSNote(error, kind: .error)
+                    }
+                    Button(
+                        (sheet?.isEditing ?? false)
+                            ? L10n.EditShare.save
+                            : L10n.UserDetail.volumeSheetSaveNew
+                    ) {
+                        store.send(.volumeSubmitButtonTapped)
+                    }
+                    .buttonStyle(.ds(.primary, width: .full, isLoading: sheet?.isSubmitting ?? false))
+                    .disabled(!store.isVolumeSaveEnabled)
                 }
-                .buttonStyle(.ds(.primary, width: .full, isLoading: sheet?.isSubmitting ?? false))
-                .disabled(!(sheet?.isSubmitEnabled ?? false))
             }
         }
-        .dsDiscardGuard(isDirty: store.isSheetDirty)
+        .dsDiscardGuard(isDirty: store.isSheetDirty, canSave: store.isVolumeSaveEnabled) {
+            store.send(.volumeSubmitButtonTapped)
+        }
         .task { store.send(.volumeBrowseRequested(nil)) }
     }
 
@@ -139,15 +142,11 @@ struct VolumeAssignSheet: View {
                 }
                 .buttonStyle(DSPressableButtonStyle())
                 .accessibilityAddTraits(selectedPath == directory.path ? .isSelected : [])
-                Button {
+                Button(L10n.Browse.open) {
                     store.send(.volumeBrowseRequested(directory.path))
-                } label: {
-                    IconKit.chevronRight.resizable().scaledToFit()
-                        .foregroundStyle(Color.tertiaryText)
-                        .frame(width: .size12, height: .size12)
-                        .dsMinimumHitTarget()
                 }
-                .buttonStyle(DSPressableButtonStyle())
+                .buttonStyle(.ds(.secondary, size: .small))
+                .fixedSize()
                 .accessibilityLabel(L10n.UserDetail.directoryPickerOpen(directory.name))
             }
             if selectedPath == directory.path {

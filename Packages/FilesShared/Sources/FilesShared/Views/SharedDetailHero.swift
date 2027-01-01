@@ -55,7 +55,7 @@ struct SharedDetailHero: View {
 
     static func fullPath(of share: Share) -> String? {
         guard let path = share.trimmedSourcePath, !path.isEmpty else { return nil }
-        return path
+        return PersonalSpace.trail(path)
     }
 
     /// The full path and every share's downloads together, for an item with several shares.

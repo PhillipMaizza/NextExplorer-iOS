@@ -145,7 +145,7 @@
             switch self {
             case .favorites: L10n.EmptyGuide.favoritesBody(L10n.Browse.actionAddToFavorites, L10n.Favorites.actionEdit)
             case .sharedByMe: L10n.EmptyGuide.sharedBody(L10n.Browse.actionShare)
-            case .offline: L10n.EmptyGuide.offlineBody(L10n.Browse.actionAvailableOffline)
+            case .offline: L10n.EmptyGuide.offlineBody(L10n.Browse.actionKeepOffline)
             default: message ?? ""
             }
         }

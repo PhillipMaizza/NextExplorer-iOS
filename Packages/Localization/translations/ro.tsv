@@ -54,9 +54,7 @@ thumbnailSize.medium	Medie
 thumbnailSize.large	Mare
 grid.sectionFolders	Dosare
 grid.sectionFiles	Fișiere
-grid.settingsTitle	Grilă
 grid.settingsButton	Setări grilă
-grid.sizeTitle	Dimensiune
 dateFormat.automatic	Automat
 browse.navigationTitle	Explorează
 browse.scopeThisFolder	Acest dosar
@@ -188,8 +186,6 @@ favorites.removeConfirm#one	Elimini %lld favorit?
 favorites.removeConfirm#few	Elimini %lld favorite?
 favorites.removeConfirm#other	Elimini %lld de favorite?
 favorites.removeMessage	Aceasta doar le elimină de la favorite.
-downloads.errorNameExists	Există deja un fișier cu acest nume.
-downloads.errorInvalidName	Acest nume nu este permis.
 downloads.errorMissing	Acest fișier nu a mai putut fi găsit.
 downloads.errorGeneric	Nu s-a putut finaliza acea acțiune.
 downloads.shareNamed	Partajează %@
@@ -249,7 +245,6 @@ shared.daysLeft#other	%lld de zile rămase
 shared.itemCount#one	%lld element
 shared.itemCount#few	%lld elemente
 shared.itemCount#other	%lld de elemente
-shared.pathStep	%1$@ › %2$@
 common.on	Activat
 common.off	Dezactivat
 common.none	Niciuna
@@ -332,6 +327,8 @@ shared.filteredByPeople#one	Filtrat după %lld persoană
 shared.filteredByPeople#few	Filtrat după %lld persoane
 shared.filteredByPeople#other	Filtrat după %lld de persoane
 shared.deleteNamedTitle	Ștergi „%@”?
+shared.linksExpired	Linkuri expirate: %lld
+shared.pathStep	%1$@ › %2$@
 createShare.title	Creează link de partajare
 createShare.titleCreated	Partajare creată
 createShare.sectionLabel	Etichetă
@@ -339,7 +336,6 @@ createShare.sectionWhoCanAccess	Cine poate accesa
 createShare.addPeople	Adaugă persoane
 createShare.sectionShareLink	Link de partajare
 createShare.togglePasswordProtect	Protejează cu parolă
-createShare.toggleSetExpiration	Setează data de expirare
 createShare.fieldExpires	Expiră
 createShare.submit	Creează link de partajare
 createShare.loadingUsers	Se încarcă utilizatorii…
@@ -380,7 +376,6 @@ editShare.custom	Personalizat
 editShare.neverFooter	Linkul funcționează până îl ștergi.
 editShare.usersHint	Doar persoanele alese, după autentificare.
 editShare.discardTitle	Renunți la modificări?
-editShare.discardMessage	Modificările acestui link nu au fost salvate.
 editShare.discard	Renunță
 editShare.keepEditing	Continuă editarea
 thumbnailSettings.navigationTitle	Miniaturi
@@ -391,12 +386,12 @@ thumbnailSettings.quality	Calitate
 thumbnailSettings.qualityHelp	Mai mare arată mai bine și ocupă mai mult spațiu.
 thumbnailSettings.maxDimension	Dimensiune maximă
 thumbnailSettings.maxDimensionHelp	Cea mai lungă latură a unei miniaturi generate, în pixeli.
-thumbnailSettings.concurrency	Concurență
+thumbnailSettings.concurrency	Miniaturi simultane
 thumbnailSettings.concurrencyHelp	Câte miniaturi construiește serverul deodată.
 thumbnailSettings.unavailable	Setările miniaturilor sunt disponibile doar administratorilor.
 thumbnailSettings.saveButton	Salvează modificările
 accessRules.navigationTitle	Reguli de acces la dosare
-accessRules.subtitle	Suprascrie accesul de citire și scriere pentru anumite căi.
+accessRules.subtitle	O regulă schimbă ce se poate face într-un dosar. Doar citire oprește modificările. Ascuns scoate dosarul din liste.
 accessRules.addRule	Adaugă regulă
 accessRules.errorPath	„%@” nu este calea unui dosar dintr-un volum.
 accessRules.empty	Nicio regulă de acces configurată
@@ -416,6 +411,7 @@ accessRules.removeRule	Eliminați regula
 accessRules.newRule	Regulă nouă
 accessRules.unavailable	Regulile de acces sunt disponibile doar administratorilor.
 accessRules.saveButton	Salvează modificările
+accessRules.editRule	Editează regula
 settings.changesSaved	Modificări salvate
 settings.rowThumbnails	Miniaturi
 settings.rowAccessRules	Reguli de acces la dosare
@@ -426,7 +422,6 @@ settings.sectionDisplay	Afișare
 settings.sectionStorage	Stocare
 settings.sectionServerStorage	Pe server
 settings.serverStorageUsed	%1$@ din %2$@ utilizați
-settings.sectionLicenses	Licențe
 settings.sectionLegal	Aspecte legale
 settings.sectionAdmin	Administrare
 settings.adminGroupAccess	Acces și recuperare
@@ -445,7 +440,7 @@ settings.toggleKeepClipboard	Păstrează elementele după lipire
 settings.toggleKeepClipboardSubtitle	Elementele copiate rămân gata de lipit în alt dosar. Elementele mutate se golesc mereu.
 settings.rowDateFormat	Format dată
 settings.rowLanguage	Limbă
-settings.rowThumbnailSize	Dimensiune miniaturi
+settings.rowThumbnailSize	Dimensiunea grilei
 settings.rowRemoveAllDownloads	Elimină toate descărcările
 settings.rowClearCache	Golește cache-ul
 settings.rowOpenSourceLicenses	Licențe open source
@@ -454,7 +449,7 @@ settings.rowTermsOfUse	Termeni de utilizare
 settings.rowUserManagement	Gestionarea utilizatorilor
 settings.rowChangePassword	Schimbă parola
 settings.rowServer	Server
-settings.rowBranding	Identitate vizuală
+settings.rowBranding	Nume și siglă
 settings.storageFootnote	Acestea afectează doar acest dispozitiv. Nimic de pe server nu se șterge.
 settings.storageFootnoteMac	Golirea cache-ului afectează doar acest Mac; nimic de pe server nu este modificat.
 settings.removeAllDownloadsTitle	Elimini toate descărcările?
@@ -482,6 +477,7 @@ serverDetails.updateButton	Salvează modificările
 serverDetails.logoErrorTooLarge	Acea imagine este prea mare. Alege una sub 2 MB.
 serverDetails.cameraDeniedTitle	Acces la cameră dezactivat
 serverDetails.cameraDeniedMessage	Activează accesul la cameră în Setări pentru a face o fotografie.
+serverDetails.nameHelp	Apare în partea de sus a aplicației web și pe pagina de autentificare. Toți văd schimbarea.
 licenses.navigationTitle	Licențe open source
 fileInfo.navigationTitleFolder	Dosar
 fileInfo.rowKind	Fel
@@ -511,7 +507,6 @@ permissions.titleFor	Permisiuni pentru „%@”
 permissions.sectionMode	Mod
 permissions.numericLabel	Numeric
 permissions.applyToEnclosed	Aplică la elementele conținute
-permissions.apply	Aplică
 permissions.fieldOwner	Proprietar
 permissions.fieldGroup	Grup
 permissions.ownershipNote	Schimbarea proprietății necesită de obicei privilegii de root sau administrator pe server.
@@ -534,6 +529,7 @@ archive.entryTooLarge	Acest element este prea mare pentru a fi deschis.
 archive.passwordProtected	Această arhivă este protejată cu parolă.
 archive.tooManyEntries	Această arhivă conține prea multe elemente pentru a fi deschisă.
 archive.entryEncrypted	Acest fișier este criptat și nu poate fi previzualizat.
+archive.emptyArchiveHint	Nu conține nimic de deschis sau de extras.
 gallery.loadFailed	Nu s-a putut încărca această imagine.
 gallery.passwordProtected	Acest document este protejat cu parolă
 gallery.passwordInvalid	Parolă incorectă.
@@ -546,10 +542,10 @@ userManagement.navigationTitle	Gestionarea utilizatorilor
 userManagement.searchPrompt	Caută utilizatori
 userManagement.createUser	Creează utilizator
 userManagement.badgeAdmin	Administrator
-userManagement.emptyList	Niciun utilizator încă.
+userManagement.emptyList	Niciun utilizator încă
 userManagement.clearSearch	Ștergeți căutarea
-userManagement.noSearchMatches	Niciun utilizator nu corespunde cu „%@”.
-userManagement.sortType	Tip
+userManagement.noSearchMatches	Niciun utilizator nu corespunde cu „%@”
+userManagement.sortType	Rol
 userManagement.sortName	Nume
 userManagement.sortEmail	E-mail
 userManagement.tabProfile	Profil
@@ -563,7 +559,7 @@ userManagement.createPasswordPlaceholder	Cel puțin %lld caractere
 userManagement.createGrantAdminToggle	Fă administrator
 userManagement.createGrantAdminSubtitle	Control complet asupra fișierelor, partajărilor și utilizatorilor. Rolul de administrator nu poate fi retras din aplicație.
 userManagement.createSubmit	Creează utilizator
-userManagement.setPasswordNavigationTitle	Parolă
+userManagement.setPasswordNavigationTitle	Resetează parola
 userManagement.setPasswordNewField	Parolă nouă
 userManagement.setPasswordPlaceholder	Cel puțin %lld caractere
 userManagement.setPasswordResetTitle	Resetează parola
@@ -586,7 +582,7 @@ userManagement.errorUsernameRequired	Numele de utilizator este obligatoriu.
 userManagement.errorUsernameTaken	Acest nume de utilizator este deja folosit.
 userManagement.errorEmailTaken	Această adresă de e-mail este deja folosită.
 userManagement.errorPasswordTooShort	Folosește cel puțin %lld caractere.
-userDetail.fallbackName	Utilizator
+userManagement.emptyListHint	Creează un utilizator ca să dai cuiva acces la acest server.
 userDetail.sectionGeneralInfo	Informații generale
 userDetail.sectionRoles	Roluri și permisiuni
 userDetail.sectionLocalPassword	Parolă locală
@@ -647,7 +643,6 @@ userDetail.volumeSheetLabelField	Etichetă
 userDetail.volumeSheetLabelPlaceholder	Eticheta volumului
 userDetail.volumeSheetAccessMode	Mod de acces
 userDetail.volumeSheetDirectory	Dosar
-userDetail.volumeSheetSaveEdit	Salvează volumul
 userDetail.volumeSheetSaveNew	Atribuie volum
 userDetail.volumeSheetTitleEdit	Editează volumul
 userDetail.volumeSheetTitleNew	Atribuie volum
@@ -665,7 +660,7 @@ previewToolbar.download	Descarcă
 previewToolbar.delete	Șterge
 previewToolbar.share	Partajează
 previewToolbar.rename	Redenumește
-login.serverQuestion	Unde se află instanța ta NextExplorer?
+login.serverQuestion	Care este adresa serverului tău?
 login.otherServerQuestion	Unde este celălalt server?
 login.checkingServer	Se verifică serverul
 login.testConnection	Testează conexiunea
@@ -691,13 +686,14 @@ changePassword.submitButton	Actualizează parola
 changePassword.success	Parola ta a fost actualizată.
 changePassword.errorMinLength	Folosește cel puțin %lld caractere.
 changePassword.errorMismatch	Parolele nu se potrivesc.
-login.portHint	Adaugă un port (de ex. :3000). Majoritatea serverelor de acasă nu ascultă pe portul 80.
+login.portHint	Adaugă un port, de exemplu :3000. Multe servere de acasă nu folosesc portul standard.
 login.errorInvalidServer	Introdu o adresă de server validă.
 login.errorInvalidCredentials	Nume de utilizator sau parolă incorecte.
 login.errorSessionExpired	Sesiunea ta a expirat. Te rugăm să te conectezi din nou.
 login.errorIncomplete	Conectarea nu s-a finalizat. Încearcă din nou.
 login.errorUnreachable	Nu s-a putut contacta acel server. Verifică adresa și încearcă din nou.
 login.errorUnexpectedResponse	Acesta nu este un server NextExplorer. Verifică adresa.
+login.errorAccountNameInUse	O altă persoană cu același nume de utilizator este deja conectată la acest server. Deconectează mai întâi acel cont.
 login.errorKeychain	Nu s-a putut salva sesiunea pe acest dispozitiv.
 login.errorRateLimited	Prea multe încercări. Așteaptă câteva minute și încearcă din nou.
 login.errorServer	Serverul a întâmpinat o problemă (eroare %lld). Încearcă din nou mai târziu.
@@ -706,7 +702,7 @@ browse.nameErrorSeparators	Un nume nu poate conține / sau \.
 browse.searchMatchLineLabel	Linia %lld
 browse.searchTooShort	Tastează cel puțin %lld caractere pentru a căuta în subfoldere.
 browse.searchStoppedEarly	Căutarea s-a oprit la limita de timp. Acestea sunt rezultatele găsite până acum.
-browse.searchFirstOnly	Primele %lld rezultate. Restrânge căutarea pentru a vedea mai multe.
+browse.searchFirstOnly	Se afișează primele %lld rezultate.
 browse.searchShowMore	Afișează mai multe
 browse.searchMatchedByName	Nume
 browse.searchMatchedByContent	Conținut
@@ -733,7 +729,6 @@ favorites.accessibilityBadge	Favorit
 favorites.removeFailedCount#one	%lld favorit nu a putut fi eliminat
 favorites.removeFailedCount#few	%lld favorite nu au putut fi eliminate
 favorites.removeFailedCount#other	%lld de favorite nu au putut fi eliminate
-favorites.unfavorite	Elimină favoritul
 favorites.removeFailedNamed	„%@” nu a putut fi eliminat de la favorite
 favorites.iconPosition	Pictograma %lld din %lld
 login.showPassword	Afișează parola
@@ -778,8 +773,7 @@ tipJar.noteGenerous	Păstrează NextExplorer gratuit pentru toți
 settings.sectionAccounts	Conturi
 settings.addAccount	Adaugă cont
 settings.accountSignOut	Deconectare
-settings.accountSignOutTitle	Deconectare?
-settings.accountSignOutMessage	Deconectezi contul %@? Fișierele offline și descărcările acestui cont sunt eliminate de pe acest dispozitiv. Fișierele de pe server rămân.
+settings.accountSignOutMessage	Fișierele offline și descărcările acestui cont sunt eliminate de pe acest dispozitiv. Fișierele de pe server rămân.
 settings.accountChangeFailed	Conturile tale nu au putut fi modificate acum. Încearcă din nou.
 settings.signOutFailed	Deconectarea nu a reușit acum. Încearcă din nou.
 settings.switchFailed	Schimbarea contului nu a reușit acum. Încearcă din nou.
@@ -788,7 +782,6 @@ settings.accountActiveLabel	%1$@, %2$@, cont activ
 settings.badgeActive	Activ
 
 # ---- offline ----
-common.deselect	Deselectează
 offline.sectionTitle	Offline
 offline.settingsRow	Descarcă fișiere pentru utilizare offline
 offline.footnote	Fișierele descărcate se deschid chiar și fără conexiune.
@@ -796,7 +789,6 @@ offline.available	%@ disponibile offline
 offline.removeRow	Elimină fișierele offline
 offline.removeConfirmTitle	Elimini fișierele offline?
 offline.removeConfirmMessage	Aceasta șterge fișierele salvate pentru utilizare offline pe acest dispozitiv. Fișierele tale de pe server nu sunt afectate.
-offline.removeConfirm	Elimină
 offline.preparing	Se pregătește…
 offline.downloadingName	Se descarcă %@
 offline.progressCount	%lld din %lld fișiere
@@ -949,7 +941,6 @@ media.positionValue	%1$@ din %2$@
 menu.quitTransfersTitle	Închizi NextExplorer?
 menu.quitTransfersMessage	Încărcările sau descărcările sunt încă în curs. Dacă închizi acum, se vor opri.
 menu.quitTransfersConfirm	Închide
-textPreview.unsavedTitle	Salvezi modificările din „%@”?
 textPreview.unsavedMessage	Modificările se pierd dacă nu le salvezi.
 textPreview.dontSave	Nu salva
 browse.showInEnclosingFolder	Arată în dosarul părinte
@@ -963,13 +954,12 @@ settings.clientCertificate	Certificat de client
 settings.clientCertificateNone	Niciunul
 media.clientCertificateUnsupported	Acest format nu poate fi redat în streaming de pe un server care cere un certificat de client.
 clientCertificate.title	Certificat de client
-clientCertificate.intro	Unele servere permit accesul doar dispozitivelor care prezintă un certificat de client (mTLS). Alege fișierul .p12 sau .pfx primit pentru acest server.
+clientCertificate.intro	Unele servere permit accesul doar dispozitivelor care prezintă un certificat de client. Alege fișierul .p12 sau .pfx primit pentru acest server.
 clientCertificate.serverLabel	Server
 clientCertificate.certificateLabel	Certificat
 clientCertificate.none	Niciun certificat instalat
 clientCertificate.issuedBy	Emis de %@
 clientCertificate.expires	Expiră pe %@
-clientCertificate.expired	A expirat pe %@
 clientCertificate.chooseFile	Alege fișierul
 clientCertificate.replace	Înlocuiește certificatul
 clientCertificate.remove	Elimină certificatul
@@ -995,6 +985,7 @@ login.ssoClientCertificateNote	Autentificarea unică deschide Safari. Pentru a o
 settings.clientCertificateExpired	Expirat
 settings.clientCertificateExpiresSoon	Expiră curând
 clientCertificate.expiringSoonWarning	Acest certificat expiră pe %@. Cere unul nou înainte de această dată.
+clientCertificate.installedIntro	Acest dispozitiv arată serverului acest certificat când se conectează.
 browse.actionNewFile	Creează fișier
 browse.newFileTypeHint	Folosește un tip de fișier pe care editorul îl poate deschide, cum ar fi .txt, .md sau .js.
 browse.newFilePlaceholder	notes.txt
@@ -1076,13 +1067,13 @@ unsupportedPreview.noPreview	Nicio previzualizare pentru fișierele %@
 unsupportedPreview.noPreviewForType	Nicio previzualizare pentru acest tip
 uploadSettings.navigationTitle	Încărcări
 uploadSettings.subtitle	Configurează modul în care fișierele sunt trimise către server.
-uploadSettings.chunkedEnable	Activează încărcările fragmentate
-uploadSettings.chunkedEnableHelp	Folosește TUS pentru a trimite fișierele mari prin mai multe cereri mai mici.
-uploadSettings.chunkSize	Dimensiunea fragmentelor
-uploadSettings.chunkSizeHelp	Dimensiunea maximă a fiecărei cereri de încărcare. Păstrează-o sub limita reverse proxy-ului tău. Bucățile mai mici dau un progres mai fluid.
-uploadSettings.chunkSizeValue	%lld MiB
-uploadSettings.autoFallback	Comutare automată la fragmentare
-uploadSettings.autoFallbackHelp	Dacă o încărcare directă eșuează pentru că un reverse proxy refuză dimensiunea, trece automat la încărcări pe bucăți.
+uploadSettings.chunkedEnable	Trimite fișierele mari pe bucăți
+uploadSettings.chunkedEnableHelp	Încărcările mari pleacă în mai multe cereri mai mici (TUS).
+uploadSettings.chunkSize	Dimensiunea bucăților
+uploadSettings.chunkSizeHelp	Dimensiunea maximă a unei bucăți. Ține-o sub limita proxy-ului tău. Bucățile mai mici arată un progres mai uniform.
+uploadSettings.chunkSizeValue	%lld MB
+uploadSettings.autoFallback	Treci la bucăți când e nevoie
+uploadSettings.autoFallbackHelp	Dacă un proxy din fața serverului refuză un fișier din cauza dimensiunii, aplicația îl trimite din nou pe bucăți.
 uploadSettings.unavailable	Setările de încărcare sunt disponibile doar administratorilor.
 uploadSettings.saveButton	Salvează modificările
 ffmpegSettings.navigationTitle	FFmpeg
@@ -1130,19 +1121,19 @@ activityLog.enabledHelp	Conectările, descărcările, încărcările, ștergeril
 activityLog.recordingOn	Înregistrare activată
 activityLog.recordingOff	Înregistrare dezactivată
 activityLog.keptFor	Păstrare: %@
-activityLog.retention	Păstrează (zile)
+activityLog.retention	Păstrează
 activityLog.retentionInvalid	Între 1 și 3650 de zile.
 activityLog.saveButton	Salvează modificările
 activityLog.off	Jurnalul este oprit: nu se înregistrează nimic.
 activityLog.none	Încă nu s-a înregistrat nimic
 activityLog.noMatches	Nimic nu corespunde acestor filtre.
-activityLog.filterAction	Tip
-activityLog.anyAction	Orice tip
+activityLog.filterAction	Activitate
+activityLog.anyAction	Orice activitate
 activityLog.filterOutcome	Rezultat
 activityLog.anyOutcome	Orice rezultat
 activityLog.outcomeOk	Reușit
 activityLog.outcomeRefused	Refuzat
-activityLog.searchPlaceholder	Un nume sau o cale
+activityLog.searchPlaceholder	Caută activitate
 activityLog.refresh	Reîmprospătează
 activityLog.clear	Golește jurnalul
 activityLog.clearTitle	Golești jurnalul?
@@ -1171,16 +1162,16 @@ activityLog.action.fileDelete	Mută în coșul de gunoi
 activityLog.action.fileRestore	Restaurat
 activityLog.action.filePurge	Șters definitiv
 activityLog.action.versionsPurge	Versiuni șterse
-trashSettings.navigationTitle	Coș de gunoi și versiuni
+trashSettings.navigationTitle	Reguli pentru coș și versiuni
 trashSettings.subtitle	Elementele șterse și versiunile anterioare ale fișierelor sunt păstrate într-un spațiu rezervat pe propriul volum și eliminate la finalul retenției sau când este nevoie de acel spațiu.
 trashSettings.trashHeader	Coș de gunoi
 trashSettings.enabled	Trimite elementele șterse în coșul de gunoi
 trashSettings.enabledHelp	Dezactivat, ștergerea elimină definitiv. Elementele aflate deja în coș expiră în continuare.
-trashSettings.retention	Păstrare (zile)
+trashSettings.retention	Păstrare
 trashSettings.retentionHelp	Între 1 și 3650 de zile.
-trashSettings.maxPercent	Cota din fiecare volum (%)
+trashSettings.maxPercent	Cota din fiecare volum
 trashSettings.maxPercentHelp	Cel mult cât poate ocupa coșul de gunoi pe un volum, între 1 și 90 %.
-trashSettings.maxSize	Limită de dimensiune per volum (GiB)
+trashSettings.maxSize	Limită de dimensiune per volum
 trashSettings.maxSizeHelp	Opțional. Se aplică cea mai mică dintre cotă și limită.
 trashSettings.maxSizeNone	Fără limită
 trashSettings.trashInvalid	Verificați valorile: păstrare între 1 și 3650 de zile, cotă între 1 și 90 %, o dimensiune pozitivă sau niciuna.
@@ -1188,12 +1179,12 @@ trashSettings.versionsHeader	Versiuni de fișiere
 trashSettings.versionsSubtitle	Fiecare salvare păstrează ce înlocuiește, fără a copia, în același spațiu rezervat ca și coșul de gunoi. Versiunile vechi sunt rărite în timp.
 trashSettings.versionsEnabled	Păstrați versiunile anterioare ale fișierelor
 trashSettings.versionsEnabledHelp	Independent de coșul de gunoi. Dezactivat, salvările nu mai păstrează nimic nou; versiunile existente rămân până expiră sau sunt șterse.
-trashSettings.keepAllHours	Păstrați toate versiunile (ore)
-trashSettings.hourlyDays	Apoi una pe oră (zile)
-trashSettings.dailyDays	Apoi una pe zi (zile)
+trashSettings.keepAllHours	Păstrați toate versiunile
+trashSettings.hourlyDays	Apoi una pe oră
+trashSettings.dailyDays	Apoi una pe zi
 trashSettings.maxPerFile	Cel mult versiuni per fișier
 trashSettings.maxPerFileSummary	Cel mult versiuni per fișier: %lld
-trashSettings.checkpointMinutes	Punct de control Office (minute)
+trashSettings.checkpointMinutes	Timpul dintre versiuni în Office
 trashSettings.tiersHelp	După aceste trepte se păstrează o versiune pe săptămână. O sesiune de editare office lasă o versiune, plus un punct de control cel mult la acest interval. Versiunile fixate scapă de rărire și de limita per fișier.
 trashSettings.versionsInvalid	Verificați valorile: 1–720 ore, 1–365 zile orare, 1–3650 zile zilnice, 1–1000 versiuni per fișier, un punct de control de 1–1440 minute.
 trashSettings.sharedSpace	Versiunile și coșul de gunoi împart spațiul rezervat al fiecărui volum. Când nu ajunge, pleacă întâi versiunile vechi, apoi elementele din coș, apoi ultima versiune a fiecărui fișier și, la final, versiunile fixate.
@@ -1221,7 +1212,7 @@ trashSettings.runMaintenance	Rulează întreținerea acum
 trashSettings.verifyOk	Coșul de gunoi al fiecărui volum este consecvent.
 trashSettings.verifyIssues	Probleme găsite: %lld
 trashSettings.zoneProblems	Probleme: %lld
-trashSettings.journalHeader	Jurnal
+trashSettings.journalHeader	Istoric
 trashSettings.eventEvicted	„%@” eliminat înainte de sfârșitul păstrării pentru a elibera spațiu
 trashSettings.eventAdopted	„%@” recuperat după o întrerupere
 trashSettings.eventLost	Conținutul lui „%@” lipsea
@@ -1233,10 +1224,10 @@ trashSettings.eventVersionFailed	O versiune nu a putut fi eliminată
 trashSettings.eventVersionLost	Conținutul unei versiuni lipsea
 trashSettings.eventVersionTooLarge	„%@” depășește tot spațiul: ce înlocuia nu a fost păstrat
 trashSettings.eventVersionsBreaker	Prea multe versiuni lipsesc deodată: nu s-a modificat nimic
-versionedFiles.navigationTitle	Versiuni de fișiere
+versionedFiles.navigationTitle	Versiuni păstrate
 versionedFiles.subtitle	Fiecare fișier care are un istoric, oriunde s-ar afla. Arată căi din toate spațiile, inclusiv dosarele personale, deci este doar pentru administratori.
 versionedFiles.summary	Fișiere: %1$lld · Versiuni: %2$lld · %3$@
-versionedFiles.searchPlaceholder	Un nume sau o cale
+versionedFiles.searchPlaceholder	Caută versiuni
 versionedFiles.zone	Volum
 versionedFiles.anyZone	Orice volum
 versionedFiles.stateHeader	Stare
@@ -1244,7 +1235,6 @@ versionedFiles.anyState	Orice stare
 versionedFiles.stateLive	Fișierul este încă acolo
 versionedFiles.stateTrashed	La coșul de gunoi
 versionedFiles.stateOrphaned	Fișier dispărut
-versionedFiles.sortHeader	Sortează după
 versionedFiles.sortBytes	Spațiu ocupat
 versionedFiles.sortVersions	Numărul de versiuni
 versionedFiles.sortNewest	Cea mai recentă
@@ -1255,8 +1245,6 @@ versionedFiles.zoneUnknown	Volum necunoscut
 versionedFiles.zoneKindPersonal	Folderul personal al lui %@
 versionedFiles.zoneKindUserVolume	Volum atribuit %@
 versionedFiles.rowSummary	Versiuni: %1$lld · %2$@
-versionedFiles.newest	Ultima: %@
-versionedFiles.versionPinned	Fixată
 versionedFiles.versionUnavailable	Indisponibilă
 versionedFiles.versionBy	De %@
 versionedFiles.deleteSelectedNone	Ștergeți selecția
@@ -1345,7 +1333,10 @@ login.identifierField	Nume sau e-mail
 searchIndexSettings.placeholder	Backups/2024
 serverSettings.detailSeparator	 · 
 settings.rowAddPassword	Adaugă parola
-trashSettings.violation	%1$@: %2$@
+trashSettings.items	Elemente
+trashSettings.lastCleanUp	Ultima curățare
+trashSettings.zoneMismatch	Coșul de gunoi al acestui volum nu corespunde cu evidența lui. Următoarea curățare rezolvă problema.
+trashSettings.maxSizeInvalid	Introdu o dimensiune peste 0 sau lasă câmpul gol.
 twoFactor.codeAccessibilityLabel	Cod de autentificare
 twoFactor.confirmButton	Verifică și activează
 twoFactor.copyCodesButton	Copiază codurile
@@ -1384,10 +1375,7 @@ twoFactor.leaveCodesMessage	Nu vor mai fi afișate. Fără ele nu te poți conec
 twoFactor.leaveCodesConfirm	Ieși
 twoFactor.addStepTitle	Adaugă un al doilea pas
 twoFactor.lowCodesHint	Obține coduri noi înainte să le termini.
-browse.actionAvailableOffline	Fă disponibil offline
 browse.actionKeepOffline	Păstrează offline
-browse.actionSaveToDevice	Salvează pe dispozitiv
-previewToolbar.saveToDevice	Salvează pe dispozitiv
 downloadQueue.savedToPhotos	Salvat în Fotografii
 downloadQueue.savedToDevice	Salvat pe dispozitivul tău
 downloadQueue.photosAccessDenied	Permite accesul la Fotografii în Setări pentru a salva imagini și videoclipuri.
@@ -1405,8 +1393,7 @@ search.nothingInThisFolder	Nimic din acest dosar nu se numește și nu conține 
 search.showAllEverywhere	Afișează toate rezultatele de peste tot
 search.fromAllFolders	Rezultate din toate dosarele
 search.onlyFolder	Doar %@
-search.typeOneMoreLetter	Mai scrie o literă
-offline.tabEmpty	Încă nu este nimic disponibil offline. Alege „Fă disponibil offline” pentru un fișier sau un dosar.
+offline.tabEmpty	Încă nu este nimic disponibil offline. Alege „Păstrează offline” pentru un fișier sau un dosar.
 offline.removeItemTitle	Elimini „%@” de pe acest dispozitiv?
 offline.removeItemsTitle	Elimini %lld elemente de pe acest dispozitiv?
 offline.removeItemMessage	Aceasta șterge fișierele salvate pentru utilizare offline pe acest dispozitiv. Fișierele tale de pe server nu sunt afectate.
@@ -1421,7 +1408,6 @@ previewToolbar.saveVideo	Salvează videoclipul
 previewToolbar.shareFailed	Acest fișier nu a putut fi partajat
 offline.removeEmptiesFolderMessage	Nimic altceva din „%@” nu rămâne pe acest dispozitiv, așa că și dosarul este eliminat din Offline. Fișierele tale de pe server nu sunt afectate.
 offline.renameOnServerHint	Fișierul este redenumit și pe server.
-offline.keepOffline	Păstrează offline
 offline.removeItemsMessage	Copiile de pe acest dispozitiv se șterg. Fișierele tale de pe server nu sunt afectate.
 offline.added	Adăugat %@
 offline.chooseFiles	Alege fișiere
@@ -1439,9 +1425,6 @@ trash.deleteMessage#one	Coșul de gunoi păstrează elementele șterse până la
 trash.deleteMessage#few	Coșul de gunoi păstrează elementele șterse până la %lld zile, ca să poată fi restaurate.
 trash.deleteMessage#other	Coșul de gunoi păstrează elementele șterse până la %lld de zile, ca să poată fi restaurate.
 trash.deleteMessageGeneric	Elementele șterse pot fi restaurate din coșul de gunoi.
-trash.deleteSomePermanent#one	%lld dintre ele nu poate ajunge în coșul de gunoi și va fi șters definitiv.
-trash.deleteSomePermanent#few	%lld dintre ele nu pot ajunge în coșul de gunoi și vor fi șterse definitiv.
-trash.deleteSomePermanent#other	%lld dintre ele nu pot ajunge în coșul de gunoi și vor fi șterse definitiv.
 trash.reasonDisabled	Coșul de gunoi este dezactivat.
 trash.reasonOtherDevice	Se află pe alt disc decât coșul de gunoi.
 trash.reasonTooLarge	Este mai mare decât întregul coș de gunoi al volumului său.
@@ -1479,7 +1462,7 @@ trash.deletedByUnknown	Necunoscut
 trash.deletedBy	Șters de %@
 trash.deletedThroughShareLink	Șters printr-un link de partajare
 trash.restore	Restaurează
-trash.restoreTo	Restaurează în
+trash.restoreTo	Restaurează într-un dosar
 trash.restoreToTitle	Restaurează în
 trash.restoreHere	Restaurează aici
 trash.restoreFolder	Restaurează tot dosarul
@@ -1511,16 +1494,16 @@ trash.emptied#other	Coș de gunoi golit: %lld elemente eliminate
 trash.leftBehind#one	%lld element nu a putut fi eliminat și este încă acolo.
 trash.leftBehind#few	%lld elemente nu au putut fi eliminate și sunt încă acolo.
 trash.leftBehind#other	%lld elemente nu au putut fi eliminate și sunt încă acolo.
-trash.failureForbidden	Nu mai puteți scrie unde se afla.
-trash.failureBlocked	Acum altceva ocupă locul folderului său.
+trash.failureForbidden	Nu mai ai acces la dosarul lui. Restaurează-l în altul.
+trash.failureBlocked	Un fișier are acum numele dosarului. Restaurează-l în alt loc.
 trash.failureUnavailable	Volumul său nu este disponibil.
-trash.failureBusy	Este deja în lucru.
-trash.failureLost	Conținutul său dispăruse.
+trash.failureBusy	Este în curs de restaurare sau de ștergere. Încearcă din nou imediat.
+trash.failureLost	Fișierul lipsește de pe server.
 trash.failureNotFound	Nu mai este în coșul de gunoi.
 trash.failureDestinationForbidden	Nu poți crea elemente în acel dosar.
-trash.failureInvalidDestination	Acel dosar nu îl poate primi.
+trash.failureInvalidDestination	Nu poți restaura în acel dosar. Alege altul.
 trash.failureCancelled	Restaurarea s-a oprit înainte să ajungă la el.
-trash.failureUnknown	Nu a putut fi procesat.
+trash.failureUnknown	Serverul nu l-a putut restaura. Încearcă din nou.
 trash.sharesBadge	Avea linkuri de partajare
 trash.sharesChooseTitle	Restaurezi și linkurile de partajare?
 trash.sharesChooseMessage#one	%lld link de partajare aparținea celor pe care le restaurați. Nu mai funcționează de la ștergere.
@@ -1564,11 +1547,13 @@ trash.emptyFile	Acest fișier este gol
 trash.inTrash	În coșul de gunoi
 trash.inTrashFor	În coșul de gunoi, au rămas %@
 trash.staysFor	Rămâne timp de
-trash.restoreToFolder	Restaurează într-un dosar
 trash.unavailableNote	Volumul său nu este disponibil, așa că acum nu poate fi restaurat.
 trash.offTitle	Coșul de gunoi este dezactivat
 trash.offBody	Elementele șterse dispar imediat.
 trash.deletedOnDate	Șters %@
+trash.moveMixedTitle	Muți %1$lld în coșul de gunoi și ștergi definitiv %2$lld?
+trash.moveAndDelete	Mută și șterge
+trash.openFolderToRestore	Deschide un dosar ca să restaurezi în el.
 media.audioTrack	Pistă audio
 media.subtitles	Subtitrări
 media.tracks	Audio și subtitrări
@@ -1602,7 +1587,6 @@ login.stepLogIn	Conectează-te
 login.stepCode	Cod
 login.serverAddressLabel	Adresa serverului
 login.serverSubtitle	Adresa la care deschizi NextExplorer în browser.
-login.welcomeBack	Bine ai revenit!
 login.codeTitle	Introdu codul
 login.addClientCertificateHint	Doar dacă serverul îl cere
 login.troubleTitle	Probleme la conectare?
@@ -1615,6 +1599,7 @@ apiTokens.badgeExpiresSoon	Expiră curând
 apiTokens.badgeActive	Activ
 common.decrease	Micșorează
 common.increase	Mărește
+common.valueRange	De la %1$@ la %2$@
 common.moreInfo	Mai multe informații
 common.retryFailed	Reîncearcă fișierele eșuate
 common.filters	Filtre
@@ -1628,6 +1613,7 @@ versionedFiles.versionCount#other	%lld de versiuni
 versionedFiles.confirmDeleteCount#one	Ștergi %lld versiune?
 versionedFiles.confirmDeleteCount#few	Ștergi %lld versiuni?
 versionedFiles.confirmDeleteCount#other	Ștergi %lld de versiuni?
+versionedFiles.filtersTitle	Sortează și filtrează
 fileInfo.sectionSelected	Selectate
 fileInfo.selectionFootnote	Partajarea, versiunile și permisiunile sunt afișate când este selectat un singur element.
 fileInfo.moreSelected	încă %lld
@@ -1641,7 +1627,7 @@ browse.fileCount#other	%lld de fișiere
 browse.contentSummary	%1$@, %2$@
 settings.rowDefaultSort	Sortare implicită
 settings.rowSortOrder	Ordine
-settings.defaultSortFooter	Dosarele pe care nu le-ai sortat se deschid în această ordine.\nUn dosar pe care îl sortezi își păstrează propria ordine pe fiecare dispozitiv conectat la acest server.
+settings.defaultSortFooter	Dosarele noi folosesc această ordine.\nDacă sortezi tu un dosar, el îți păstrează ordinea pe fiecare dispozitiv conectat la acest server.
 settings.sectionSecurity	Securitate
 settings.rowRequireSignIn	Solicită autentificarea
 lock.title	NextExplorer este blocat
@@ -1654,7 +1640,7 @@ lock.errorUnreachable	%@ nu a putut fi contactat. Verifică conexiunea și înce
 lockedSettings.note	%@ este blocat. Setările contului și ale serverului revin după ce te conectezi din nou.
 lockedSettings.showLockScreen	Arată ecranul de blocare
 lockedSettings.accountFooter	Acest cont este blocat și sesiunea sa s-a încheiat. Conectează-te din nou din ecranul de blocare pentru a vedea setările sale și ale serverului.
-requireSignIn.footer	Un cont blocat necesită o nouă conectare, cu cheia ta de securitate dacă este cerută.
+requireSignIn.footer	Când aplicația se blochează, te autentifici la serverul tău ca să o deschizi din nou.
 requireSignIn.sectionLock	Blochează după ieșire
 requireSignIn.appStart	Doar la repornirea aplicației
 requireSignIn.immediately	Imediat
@@ -1687,7 +1673,6 @@ emptyGuide.offlineTitle	Păstrează fișiere pe acest Mac
 emptyGuide.offlineTitleDevice	Păstrează fișiere pe acest dispozitiv
 emptyGuide.offlineBody	Fă clic dreapta pe orice fișier sau dosar în Explorează și alege „%@”.\nDosarele primesc fișierele noi la fiecare sincronizare a aplicației.\n\nFișierele descărcate se deschid chiar și fără conexiune.
 emptyGuide.offlineBodyTouch	Ține apăsat pe orice fișier sau dosar în Explorează și alege „%@”.\nDosarele primesc fișierele noi la fiecare sincronizare a aplicației.\n\nFișierele descărcate se deschid chiar și fără conexiune.
-emptyGuide.accessRulesTitle	Încă nu există reguli pentru dosare
 emptyGuide.accessRulesReadOnly	%@ permite deschiderea unui dosar fără modificarea conținutului.
 emptyGuide.accessRulesHidden	%@ scoate un dosar din toate listele și căutările.
 emptyGuide.readOnlyTitle	Acest dosar este doar pentru citire
@@ -1750,6 +1735,13 @@ fileInfo.rowMatched	Potrivire
 fileInfo.rowLine	Rândul
 fileInfo.quickShowInFolder	Afișează în dosar
 fileInfo.versionDeleteFailed	Versiunea „%@” nu a putut fi ștearsă
+fileInfo.versionsNoneHint	Când acest fișier este salvat din nou, versiunea înlocuită apare aici.
+fileInfo.sectionPhoto	Detalii fotografie
+fileInfo.sectionVideo	Detalii video
+fileInfo.kindDocument	Document Word
+fileInfo.kindSpreadsheet	Foaie de calcul Excel
+fileInfo.kindPresentation	Prezentare PowerPoint
+fileInfo.kindText	Text
 emptyGuide.listFailedTitle	Serverul nu a putut fi contactat
 emptyGuide.listFailedChecks	Verifică aceste lucruri, apoi încearcă din nou:
 emptyGuide.listFailedNetwork	Wi-Fi sau altă rețea este activă
@@ -1763,7 +1755,6 @@ emptyGuide.listFailedNoAccessTitle	Nu ai acces
 emptyGuide.listFailedNoAccessBody	Cere-i administratorului serverului să îi dea acces contului tău.
 emptyGuide.listFailedOtherTitle	Lista nu a putut fi încărcată
 emptyGuide.listFailedOtherBody	Încearcă din nou peste puțin timp. Dacă se repetă, detaliile de mai jos îl ajută pe administratorul serverului.
-emptyGuide.listFailedOtherBodyShort	Încercați din nou peste câteva momente.
 emptyGuide.showDetails	Afișează detaliile
 emptyGuide.hideDetails	Ascunde detaliile
 emptyGuide.noConnection	Fără conexiune
@@ -1777,6 +1768,7 @@ emptyGuide.status504	Timp de așteptare gateway expirat
 emptyGuide.listFailedOfflineBody	Conectează-te la internet sau deschide fișierele offline.
 emptyGuide.localNetworkBlocked	Este posibil ca NextExplorer să nu aibă permisiunea de a folosi rețeaua locală.
 emptyGuide.favoritesBodyCard	Ține apăsat pe un dosar în Explorează, alege Mai multe, apoi %@.
+emptyGuide.listFailedCertificateTitle	Verifică certificatul de client
 macSettings.addAccountOnHeader	Adaugă un cont pe
 macSettings.anotherServer	Alt server
 macSettings.anotherServerDetail	Introdu adresa unui server
@@ -1787,9 +1779,43 @@ common.loadFailedTitle	Nu s-a putut încărca
 common.unavailableTitle	Doar pentru administratori
 dialog.keepFiles	Păstrează fișierele
 dialog.staySignedIn	Rămâi conectat
+dialog.saveChangesTitle	Salvezi modificările?
+dialog.dontRestore	Nu restaura
+dialog.keepInTrash	Lasă în coșul de gunoi
+dialog.keepVolume	Păstrează volumul
+dialog.keepUser	Păstrează utilizatorul
+dialog.keepTwoFactor	Las-o activată
+dialog.keepPasskeys	Păstrează cheile de acces
+dialog.keepAsMember	Păstrează ca membru
+dialog.notNow	Nu acum
+dialog.keepVersions	Păstrează versiunile
+dialog.keepVersion	Păstrează versiunea
+dialog.keepRule	Păstrează regula
+dialog.keepLog	Păstrează jurnalul
+dialog.keepToken	Păstrează tokenul
+dialog.stayHere	Rămâi aici
+dialog.keepDownloads	Păstrează descărcările
+dialog.keepCache	Păstrează memoria cache
+dialog.dontTrust	Nu avea încredere
+dialog.stayOnAccount	Rămâi în acest cont
+dialog.keepLink	Păstrează linkul
+dialog.keepFavorites	Păstrează favoritele
+dialog.leaveAsIs	Lasă așa
+dialog.dontDownload	Nu descărca
+dialog.keepCurrent	Păstrează versiunea actuală
+dialog.keepCertificate	Păstrează certificatul
 error.serverCertificateNotTrusted	Certificatul acestui server nu este de încredere. Verifică-l în setările NextExplorer, la Server.
 error.serverCertificateChanged	Certificatul acestui server s-a schimbat de când l-ai acceptat. Dacă nu te așteptai la asta, nu continua. Verifică-l în setările NextExplorer, la Server.
 error.accountsSignedOutHint	Sesiunea ta pe %@ s-a încheiat
+error.refreshFailed	Nu s-a putut reîmprospăta
+error.deleteFailed	Nu s-a putut șterge
+error.favoriteFailed	Favoritele nu au putut fi actualizate
+error.transferFailed	Nu s-a putut muta sau copia
+error.undoFailed	Nu s-a putut anula acțiunea
+error.redoFailed	Nu s-a putut reface acțiunea
+error.archiveFailed	Nu s-a putut comprima sau extrage
+error.restoreFailed	Nu s-a putut restaura
+error.emptyTrashFailed	Coșul de gunoi nu a putut fi golit
 login.errorServerCertificateNotTrusted	Certificatul acestui server nu este de încredere.
 login.errorServerCertificateChanged	Certificatul acestui server s-a schimbat de când l-ai acceptat. Dacă nu te așteptai la asta, nu continua.
 login.trustCertificateTitle	Ai încredere în acest server?
@@ -1800,7 +1826,6 @@ login.forgotPasswordHint	Ai uitat-o? Administratorul serverului poate seta una n
 login.lostCodesHint	Ți-ai pierdut codurile? Cere-i administratorului serverului să reseteze autentificarea în doi pași.
 login.recoveryTitle	Introdu un cod de recuperare
 login.diagnosticsEmpty	Încă nicio încercare de conectare
-settings.serverNeedsVersion	Necesită serverul %@
 settings.serverNeeds	necesită %@
 settings.serverVersionRow	Versiunea serverului
 settings.serverAddressRow	Adresă
@@ -1816,16 +1841,18 @@ common.defaultValue	Implicit: %@
 common.expanded	Extins
 common.collapsed	Restrâns
 common.emailPlaceholder	nume@exemplu.com
-settings.otherAccounts#one	%lld alt cont
-settings.otherAccounts#few	%lld alte conturi
-settings.otherAccounts#other	%lld de alte conturi
 browse.searchEverywhereTitle	Nu e aici?
 browse.searchEverywhereSubtitle	Caută „%@” în toate dosarele
 transfers.title	Transferuri
-transfers.cancelAllQuestion	Anulezi tot ce nu s-a terminat?
 transfers.keepGoing	Continuă
 transfers.downloads	Descărcări
 transfers.retryAllFailed	Reîncearcă toate cele eșuate
+transfers.cancelUploadsQuestion	Anulezi toate încărcările?
+transfers.cancelDownloadsQuestion	Anulezi toate descărcările?
+transfers.cancelAllMessage	Fișierele terminate rămân.
+transfers.uploadProblems	Probleme care opresc încărcările: %lld
+transfers.downloadProblems	Probleme care opresc descărcările: %lld
+transfers.reviewCertificate	Verifică certificatul
 textPreview.saveFailedMessage	Modificările tale sunt încă aici.
 textPreview.conflictMessageNoVersions	Dacă păstrezi versiunea ta, modificările de pe server se pierd. Sau renunță la modificările tale și încarcă fișierul de pe server.
 browse.launchFolderChangeTitle	Schimbi ce se deschide la pornire?
@@ -1850,7 +1877,6 @@ browse.openTrash	Deschide coșul de gunoi
 settings.toggleShowExtensionWhenRenaming	Afișează extensia la redenumire
 settings.toggleShowExtensionWhenRenamingInfo	Câmpurile de redenumire ascund extensia fișierului, cum ar fi .pdf, și o pun la loc la salvare, astfel încât redenumirea să nu schimbe din greșeală tipul fișierului. Activează pentru a vedea și edita extensia.
 settings.toggleShowExtensionWhenRenamingHint	Când este dezactivat, redenumirea nu poate schimba din greșeală tipul fișierului.
-settings.brandingNameAndLogo	Nume și siglă
 settings.serverFeaturesHeader	Funcții
 settings.storageFootnoteDevice	Golirea memoriei cache afectează doar acest dispozitiv; pe server nu se schimbă nimic.
 settings.sectionPasting	Lipire
@@ -1868,3 +1894,7 @@ serverCertificate.trustNew	Acceptă-l pe cel nou
 settings.switchAccountMessage	Treceți la %1$@ pe %2$@?
 settings.serverOlderNote	Actualizează serverul la %@ sau mai nou pentru a folosi toate funcțiile.
 settings.switchAccount	Schimbă contul
+settings.uploadDefaultsNeedsFolder	Alege mai întâi un dosar implicit.
+settings.groupApp	Aplicație
+settings.groupAdministration	Administrare
+settings.signOutNamedTitle	Deconectezi contul %@?

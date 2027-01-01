@@ -45,11 +45,13 @@ public struct MainTabView: View {
     @State private var layoutSize = CGSize.zero
     @State private var browseOpener: SectionOpener
     @State private var offlineOpener: SectionOpener
+    @State private var certificateOpener: SectionOpener
 
     public init(store: StoreOf<MainTabFeature>) {
         self.store = store
         _browseOpener = State(initialValue: SectionOpener { store.send(.tabSelected(.browse)) })
         _offlineOpener = State(initialValue: SectionOpener { store.send(.tabSelected(.downloads)) })
+        _certificateOpener = State(initialValue: SectionOpener { store.send(.addCertificateRequested) })
     }
 
     public var body: some View {
@@ -106,6 +108,8 @@ public struct MainTabView: View {
                     selected: store.transfers.transferSheet ?? store.transferSheetEntry,
                     onSelect: { store.send(.transfers(.transferSheetPresented($0))) },
                     onSignIn: { store.send(.transferSignInButtonTapped) },
+                    onAddCertificate: { store.send(.addCertificateRequested) },
+                    onReviewCertificate: { store.send(.certificateReviewRequested) },
                     close: { store.send(.transfers(.transferSheetPresented(nil))) }
                 )
             }
@@ -264,6 +268,7 @@ public struct MainTabView: View {
         .environment(\.deviceNetwork, store.session.network)
         .environment(\.showBrowse, browseOpener)
         .environment(\.showOffline, offlineOpener)
+        .environment(\.addCertificate, certificateOpener)
         .environment(\.serverHost, store.browse.root.serverURL.host())
         // The tab bar caches its item views; without a fresh identity when the preference flips,
         // toggling labels off leaves the old titled items on screen. Rebuild on the toggle.

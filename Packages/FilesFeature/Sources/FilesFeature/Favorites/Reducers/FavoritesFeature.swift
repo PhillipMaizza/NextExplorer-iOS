@@ -47,6 +47,10 @@ public struct FavoritesFeature {
             )
         }
 
+        var visibleFavoriteIDs: Set<Favorite.ID> {
+            isSearching ? [] : Set(displayedFavorites.map(\.id))
+        }
+
         var isAllSelected: Bool {
             !displayedFavorites.isEmpty && selectedFavoriteIDs.count == displayedFavorites.count
         }
@@ -140,7 +144,7 @@ public struct FavoritesFeature {
 
         var noResultsMessage: String {
             hasNoMatchingFavorites
-                ? "\(L10n.Search.typeOneMoreLetter). \(SearchHint.tooShort)"
+                ? "\(L10n.EmptyGuide.searchNoMatchesTitle(search.searchQuery)). \(SearchHint.tooShort)"
                 : L10n.EmptyState.noSearchMatches(search.searchQuery)
         }
 

@@ -66,7 +66,7 @@ public struct RegularAccessRulesPane: View {
     }
 
     private var emptyGuide: some View {
-        EmptyGuide(title: L10n.EmptyGuide.accessRulesTitle) {
+        EmptyGuide(title: L10n.AccessRules.empty) {
             EmptyGuideTile(icon: IconKit.accessRules)
         } detail: {
             EmptyGuideBullet(
@@ -148,8 +148,8 @@ public struct RegularAccessRulesPane: View {
         AccessRule(id: "1", path: "Documents/Reports", isRecursive: true, permission: .readOnly),
         AccessRule(id: "2", path: "Private", isRecursive: false, permission: .hidden),
     ]
-    state.loaded = rules
     state.drafts = IdentifiedArray(uniqueElements: rules)
+    state.loaded = state.drafts
     state.phase = .loaded
     return RegularAccessRulesPane(store: Store(initialState: state) { AccessRulesFeature() })
         .previewCanvas(.settingsWindow)

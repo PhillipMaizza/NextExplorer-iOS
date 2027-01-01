@@ -16,6 +16,7 @@ struct DividedCardList<Item: Identifiable, Row: View>: View {
                 }
             }
         }
+        .shimmersWhenRedacted()
         .padding(.horizontal, .space16)
         .dsCard(padding: .zero)
     }

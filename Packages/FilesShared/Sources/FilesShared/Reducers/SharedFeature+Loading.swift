@@ -14,7 +14,7 @@ extension SharedFeature {
             state.phases[segment] = .failure(error)
         } else {
             state.phases[segment] = .loaded
-            state.actionErrorMessage = error.userMessage
+            state.actionErrorMessage = error.message(titled: L10n.Error.refreshFailed)
         }
         return .none
     }

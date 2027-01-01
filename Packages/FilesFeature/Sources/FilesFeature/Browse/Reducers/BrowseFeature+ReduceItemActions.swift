@@ -35,7 +35,7 @@ extension BrowseFeature {
             return .send(.delegate(.favoritesChanged))
 
         case let .favoriteToggleResponse(.failure(error)):
-            state.fileActionErrorMessage = error.userMessage
+            state.fileActionErrorMessage = error.message(titled: L10n.Error.favoriteFailed)
             return .none
 
         case .renameCancelled:

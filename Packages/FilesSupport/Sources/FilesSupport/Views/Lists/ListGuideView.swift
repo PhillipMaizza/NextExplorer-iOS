@@ -75,12 +75,8 @@
             } else if let text = guide.message {
                 message(text)
             }
-            ForEach(Array(guide.bullets.enumerated()), id: \.offset) { _, bullet in
-                if let icon = bullet.icon {
-                    EmptyGuideBullet(icon: icon, text: bullet.text)
-                } else {
-                    message(bullet.text)
-                }
+            if !guide.bullets.isEmpty {
+                message(guide.bullets.map(\.text).joined(separator: " "))
             }
         }
 

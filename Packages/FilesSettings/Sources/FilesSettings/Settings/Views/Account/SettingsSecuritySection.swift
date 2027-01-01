@@ -38,13 +38,17 @@ struct SettingsSecuritySection: View {
                 SettingsValueLabel(
                     title: L10n.Settings.rowRequireSignIn,
                     value: store.requireSignIn?.lockAfter.title ?? L10n.Common.off,
-                    icon: IconKit.key
+                    icon: IconKit.shield
                 )
                 .fullRowHitArea()
             }
             .navigationLinkIndicatorVisibility(.hidden)
             .accessibilityIdentifier(AccessibilityIdentifiers.Settings.requireSignInRow)
             .disabled(store.account.isBusy)
+            DSNavigationRow(title: L10n.ApiTokens.navigationTitle, icon: IconKit.key) {
+                store.send(.security(.apiTokensButtonTapped))
+            }
+            .accessibilityIdentifier(AccessibilityIdentifiers.Settings.apiTokensRow)
         } header: {
             SettingsSectionHeader(L10n.Settings.sectionSecurity)
         }

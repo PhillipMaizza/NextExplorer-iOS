@@ -106,6 +106,7 @@ struct LoginDiagnostics: Equatable, Sendable {
         case let .network(detail): "network error: \(redacted(detail, host: host))"
         case let .decoding(detail): "unexpected response: \(redacted(detail, host: host))"
         case let .keychain(detail): "keychain error: \(redacted(detail, host: host))"
+        case .accountNameInUse: "sign in succeeded but another person with that name is already stored"
         case let .server(statusCode): "server answered \(statusCode)"
         case .noAuthMethodsEnabled: "server has no sign in methods enabled"
         case .oidcCancelled: "single sign on was dismissed"

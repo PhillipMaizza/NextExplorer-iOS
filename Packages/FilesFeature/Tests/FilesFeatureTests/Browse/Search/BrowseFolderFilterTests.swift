@@ -30,16 +30,17 @@ struct BrowseFolderFilterTests {
         #expect(state([folder]).availableFolderCategories.isEmpty)
     }
 
-    @Test("While selecting, the filter only stays when it is narrowing the folder")
-    func theFilterLeavesWhileSelecting() {
-        var state = state([folder, photo, report])
-        #expect(state.isFolderFilterUsable)
+    @Test("Search stays while there is something to find, and leaves a failed or empty start page")
+    func searchLeavesWhenThereIsNothingToFind() {
+        #expect(state([photo]).hasSomethingToSearch)
 
-        state.isSelecting = true
-        #expect(!state.isFolderFilterUsable)
+        var emptyStart = state([])
+        emptyStart.phase = .loaded
+        #expect(!emptyStart.hasSomethingToSearch)
 
-        state.selectedFolderCategories = [.image]
-        #expect(state.isFolderFilterUsable)
+        var failed = state([])
+        failed.phase = .failure(.offline)
+        #expect(!failed.hasSomethingToSearch)
     }
 
     @Test("Picking a kind narrows the folder, and All shows everything again")

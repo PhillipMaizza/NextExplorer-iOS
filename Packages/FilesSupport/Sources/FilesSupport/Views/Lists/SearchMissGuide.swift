@@ -18,6 +18,7 @@ public struct SearchMissGuide: View {
             EmptyGuideTile(icon: IconKit.search)
         } detail: {
             GuideBody(parts.detail ?? L10n.EmptyGuide.searchNoMatchesAnywhereTip)
+        } actions: {
             if let onClear {
                 GuideButton(L10n.EmptyGuide.clearSearch, role: .secondary, action: onClear)
                     .padding(.top, isRegularLayout ? .space12 : .zero)

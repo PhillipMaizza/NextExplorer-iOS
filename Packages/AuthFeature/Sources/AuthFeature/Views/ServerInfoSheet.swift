@@ -123,7 +123,7 @@ struct ServerInfoSheet: View {
                 VStack(alignment: .leading, spacing: .space16) {
                     VStack(alignment: .leading, spacing: .space16) {
                         HStack(alignment: .top) {
-                            EmptyGuideTile(icon: IconKit.serverRack, size: .size36)
+                            EmptyGuideTile(icon: IconKit.serverRack, size: EmptyGuideTile.cardSize)
                             Spacer(minLength: .zero)
                             DSCloseButton(action: onClose)
                         }
@@ -190,7 +190,7 @@ struct ServerInfoSheet: View {
                         withAnimation(DSMotion.pageTransition) { scroll.scrollTo(id: box) }
                     } label: {
                         Circle()
-                            .fill(box == shownBox ? Color.accent : Color.tertiaryText)
+                            .fill(box == shownBox ? Color.accentText : Color.fieldBorder)
                             .frame(width: .space8, height: .space8)
                             .padding(.horizontal, .space4)
                             .padding(.vertical, .space16)

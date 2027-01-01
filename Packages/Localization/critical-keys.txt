@@ -27,7 +27,7 @@ permissions.scopeEveryone
 serverCertificate.changedMessage
 serverCertificate.changedTitle
 serverCertificate.trustNew
-settings.accountSignOutTitle
+settings.signOutNamedTitle
 settings.removeAllDownloadsMessage
 settings.signOutAlertTitle
 settings.signOutButton

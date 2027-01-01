@@ -16,7 +16,7 @@
                 switch self {
                 case .open: L10n.Browse.open
                 case .share: L10n.Browse.actionShare
-                case .offline: L10n.Browse.actionAvailableOffline
+                case .offline: L10n.Browse.actionKeepOffline
                 case .favorite: L10n.Browse.actionAddToFavorites
                 case .delete: L10n.Browse.actionDelete
                 }

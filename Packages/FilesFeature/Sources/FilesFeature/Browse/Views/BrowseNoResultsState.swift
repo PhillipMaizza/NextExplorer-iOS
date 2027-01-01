@@ -26,11 +26,11 @@ struct BrowseNoResultsState: View {
             EmptyGuideTile(icon: IconKit.search, tone: .accent)
         } detail: {
             GuideBody(tip)
+        } actions: {
             if canSearchEverywhere {
                 GuideButton(L10n.Browse.searchEverywhere) {
                     store.send(.search(.searchScopeChanged(.everywhere)))
                 }
-                .padding(.top, .space4)
             }
             GuideButton(L10n.EmptyGuide.clearSearch, role: .secondary) {
                 store.send(.search(.searchQueryChanged("")))
@@ -39,9 +39,7 @@ struct BrowseNoResultsState: View {
     }
 
     private var title: String {
-        store.isSearchTermTooShort
-            ? L10n.Search.typeOneMoreLetter
-            : L10n.EmptyGuide.searchNoMatchesTitle(store.searchQuery)
+        L10n.EmptyGuide.searchNoMatchesTitle(store.searchQuery)
     }
 
     private var canSearchEverywhere: Bool {

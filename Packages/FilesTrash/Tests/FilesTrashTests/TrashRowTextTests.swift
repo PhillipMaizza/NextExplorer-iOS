@@ -30,7 +30,7 @@ struct TrashRowTextTests {
             openPath: "\(PersonalSpace.rootPath)/Shared Folder"
         )
 
-        #expect(TrashRowText.location(item) == "\(L10n.Browse.myFiles)/Shared Folder")
+        #expect(TrashRowText.location(item) == PathTrail.text("\(L10n.Browse.myFiles)/Shared Folder"))
     }
 
     private func item(
@@ -57,10 +57,8 @@ struct TrashRowTextTests {
     @Test("A row says where the item was and how long it has left")
     func daysLeft() {
         let item = item(daysLeft: 2)
-        #expect(subtitle(item) == [
-            TestFolder.docs,
-            L10n.Trash.timeLeft(TrashRowText.timeLeft(item, now: MockDate.date, calendar: calendar) ?? ""),
-        ].joined(separator: InspectorMetrics.separator))
+        let left = L10n.Trash.timeLeft(TrashRowText.timeLeft(item, now: MockDate.date, calendar: calendar) ?? "")
+        #expect(subtitle(item) == "\(TestFolder.docs)\n\(left.replacingOccurrences(of: " ", with: "\u{00A0}"))")
         #expect(TrashRowText.warning(item, now: MockDate.date, calendar: calendar) == nil)
     }
 

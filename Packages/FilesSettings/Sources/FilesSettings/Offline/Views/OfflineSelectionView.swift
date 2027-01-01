@@ -17,6 +17,7 @@ private enum Constants {
 /// Confirming hands the chosen roots back to Settings.
 struct OfflineSelectionView: View {
     @Bindable var store: StoreOf<OfflineSelectionFeature>
+    @Environment(\.screen) private var screen
 
     private var navigationTitle: String {
         store.directoryPath.isEmpty
@@ -33,19 +34,16 @@ struct OfflineSelectionView: View {
             .navigationTitle(navigationTitle)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    if store.canNavigateBack {
+                if store.canNavigateBack {
+                    ToolbarItem(placement: .topBarLeading) {
                         toolbarButton(icon: IconKit.back, label: L10n.Common.back) { store.send(.backButtonTapped) }
-                    } else {
-                        toolbarButton(icon: IconKit.close, label: L10n.Common.close) { store.send(.cancelButtonTapped) }
                     }
                 }
+                if screen == .phone || !store.canNavigateBack {
+                    DismissToolbarItem(L10n.Common.close) { store.send(.cancelButtonTapped) }
+                }
             }
-            .searchable(
-                text: $store.searchQuery.sending(\.searchQueryChanged),
-                placement: .pinned,
-                prompt: L10n.Common.search
-            )
+            .pinnedSearch(text: $store.searchQuery.sending(\.searchQueryChanged))
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 VStack(spacing: 0) {
                     if !store.directoryPath.isEmpty {
@@ -84,7 +82,17 @@ struct OfflineSelectionView: View {
     @ViewBuilder
     private var content: some View {
         if store.phase == .loading, store.items.isEmpty {
-            DSSpinner().frame(maxWidth: .infinity, maxHeight: .infinity)
+            itemList {
+                ForEach(Self.placeholders) { item in
+                    OfflineSelectionRow(
+                        item: item,
+                        isSelected: false,
+                        onToggle: {},
+                        onDrill: {}
+                    )
+                    .skeletonRow(isFirst: item.id == Self.placeholders.first?.id)
+                }
+            }
         } else if let errorMessage = store.phase.errorMessage {
             EmptyStateView(icon: IconKit.error, message: errorMessage) { store.send(.retryButtonTapped) }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -94,7 +102,7 @@ struct OfflineSelectionView: View {
             EmptyStateView(icon: IconKit.search, message: L10n.EmptyState.noSearchMatches(store.searchQuery))
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else {
-            DSGroupedList {
+            itemList {
                 ForEach(store.shownItems) { item in
                     OfflineSelectionRow(
                         item: item,
@@ -108,10 +116,26 @@ struct OfflineSelectionView: View {
                     )
                 }
             }
-            .listStyle(.insetGrouped)
-            .scrollContentBackground(.hidden)
-            .background(Color.backgroundPrimary)
         }
+    }
+
+    private static let placeholders = [6, 12, 4, 9].map { length in
+        FileItem(
+            name: SkeletonEntry.text(length),
+            path: "",
+            dateModified: FileItem.unknownDate,
+            size: .zero,
+            kind: FileItem.directoryKind
+        )
+    }
+
+    private func itemList(@ViewBuilder _ rows: () -> some View) -> some View {
+        DSGroupedList {
+            rows()
+        }
+        .listStyle(.insetGrouped)
+        .scrollContentBackground(.hidden)
+        .background(Color.backgroundPrimary)
     }
 
     private var selectionFooter: some View {

@@ -98,7 +98,9 @@ extension ServerCertificateFeature.Phase {
             icon: .warning,
             title: isChanged ? L10n.ServerCertificate.changedTitle : L10n.Login.trustCertificateTitle,
             message: message,
+            code: offered?.fingerprintLines,
             confirmTitle: isChanged ? L10n.ServerCertificate.trustNew : L10n.Login.trustCertificateButton,
+            dismissTitle: L10n.Dialog.dontTrust,
             role: isChanged ? .reversible : .standard,
             onConfirm: onTrust,
             onDismiss: onDismiss
@@ -108,9 +110,9 @@ extension ServerCertificateFeature.Phase {
     private var message: String {
         switch self {
         case let .untrusted(certificate):
-            L10n.Login.trustCertificateMessage(certificate.subject, certificate.fingerprint)
+            L10n.Login.trustCertificateMessage(certificate.subject, "").trimmed
         case let .changed(certificate):
-            L10n.ServerCertificate.changedMessage(certificate.subject, certificate.fingerprint)
+            L10n.ServerCertificate.changedMessage(certificate.subject, "").trimmed
         case .idle, .checking, .trusted, .unreachable, .notSaved:
             ""
         }

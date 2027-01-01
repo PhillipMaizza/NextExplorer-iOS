@@ -20,7 +20,7 @@ struct TrashZonePage: View {
         ) {
             stateCard
             if !violations.isEmpty {
-                problemNotes
+                DSNote(L10n.TrashSettings.zoneMismatch, kind: .warning)
             }
             if !zone.events.isEmpty {
                 journal
@@ -29,36 +29,27 @@ struct TrashZonePage: View {
     }
 
     private var stateCard: some View {
-        Card {
-            VStack(alignment: .leading, spacing: .space8) {
-                Text(zone.stateLine)
-                    .type(.body2(.semibold), style: zone.isAvailable ? .primaryOnSurface : .error)
+        VStack(alignment: .leading, spacing: .space8) {
+            Card {
+                Text(zone.isAvailable ? L10n.VersionedFiles.sortBytes : zone.stateLine)
+                    .type(.body2(.regular), style: zone.isAvailable ? .primaryOnSurface : .error)
                 TrashZoneUsage(zone: zone)
             }
-            Divider()
-            Text(L10n.TrashSettings.zoneItems(zone.itemCount, ServerSettingsFormat.bytes(zone.usedBytes)))
-                .type(.body2(.regular), style: .primaryOnSurface)
-            Divider()
-            Text(L10n.TrashSettings.zoneVersions(zone.versionCount, ServerSettingsFormat.bytes(zone.versionBytes)))
-                .type(.body2(.regular), style: .primaryOnSurface)
-            Divider()
-            Text(L10n.TrashSettings.lastPass(zone.lastPassLine))
-                .type(.body2(.regular), style: .primaryOnSurface)
+            DSFactCard {
+                DSFactRow(L10n.TrashSettings.items, amount(zone.itemCount, zone.usedBytes))
+                DSFactRow(L10n.Browse.actionVersions, amount(zone.versionCount, zone.versionBytes))
+                DSFactRow(L10n.TrashSettings.lastCleanUp, zone.lastCleanUp)
+            }
         }
     }
 
-    private var problemNotes: some View {
-        VStack(alignment: .leading, spacing: .space8) {
-            DSNote(L10n.TrashSettings.zoneProblems(violations.count), kind: .error)
-            ForEach(Array(violations.filter { !$0.invariant.isEmpty }.enumerated()), id: \.offset) { _, violation in
-                DSNote(L10n.TrashSettings.violation(violation.invariant, violation.detail), kind: .error)
-            }
-        }
+    private func amount(_ count: Int, _ bytes: Int) -> String {
+        ServerSettingsMetrics.joined([count.formatted(), ServerSettingsFormat.bytes(bytes)])
     }
 
     private var journal: some View {
         VStack(alignment: .leading, spacing: .space8) {
-            DSFieldLabel(L10n.TrashSettings.journalHeader)
+            DSFieldLabel(L10n.TrashSettings.journalHeader).cardTitleEdge()
             DividedCardList(items: zone.events, dividerInset: .zero) { event in
                 Text(TrashEventLabel.text(for: event))
                     .type(.body2(.regular), style: .primaryOnSurface)

@@ -1,8 +1,12 @@
+import ClientCertificateFeature
 import ComposableArchitecture
 import CoreModels
 @testable import FilesFeature
+@testable import FilesServerSettings
+@testable import FilesSettings
 import Foundation
 import Localization
+import NetworkClient
 import Testing
 import TestUtils
 
@@ -41,6 +45,48 @@ struct MainTabNoticeTests: MainTabTestSupport {
 
         await store.send(.saveFailed) { $0.saveFailedNotice = L10n.Common.saveFailed }
         await store.send(.saveFailedNoticeDismissed) { $0.saveFailedNotice = nil }
+    }
+
+    @Test("Add certificate from an error closes the queue and opens the certificate sheet in Settings")
+    func addCertificateFromAnError() async {
+        var state = makeState()
+        state.transfers.transferSheet = .uploads
+        let store = makeStore(state)
+
+        await store.send(.addCertificateRequested) {
+            $0.selectedTab = .settings
+            $0.settings.$macCategory.withLock { $0 = .accounts }
+        }
+        await store.receive(\.transfers.transferSheetPresented) { $0.transfers.transferSheet = nil }
+        await store.receive(\.settings.clientCertificateRequested) { $0.settings.pages = [.serverInfo] }
+        await store.receive(\.settings.macCategorySelected)
+        await store.receive(\.settings.security.clientCertificateButtonTapped) {
+            $0.settings.security.clientCertificate = ClientCertificateOrigin(url: $0.settings.serverURL).map {
+                ClientCertificateFeature.State(origin: $0, status: .loading)
+            }
+        }
+    }
+
+    @Test("Review certificate from an error closes the queue and checks the certificate in Settings")
+    func reviewCertificateFromAnError() async {
+        var state = makeState()
+        state.transfers.transferSheet = .uploads
+        let store = makeStore(state)
+        store.dependencies.clientCertificateClient.inspectServer = { _ in .unreachable }
+
+        await store.send(.certificateReviewRequested) {
+            $0.selectedTab = .settings
+            $0.settings.$macCategory.withLock { $0 = .accounts }
+        }
+        await store.receive(\.transfers.transferSheetPresented) { $0.transfers.transferSheet = nil }
+        await store.receive(\.settings.serverCertificateRequested) { $0.settings.pages = [.serverInfo] }
+        await store.receive(\.settings.macCategorySelected)
+        await store.receive(\.settings.serverInfo.certificate.checkButtonTapped) {
+            $0.settings.serverInfo.certificate.phase = .checking
+        }
+        await store.receive(\.settings.serverInfo.certificate.reviewed) {
+            $0.settings.serverInfo.certificate.phase = .unreachable
+        }
     }
 
     @Test("Sign in from a blocked transfer closes the queue and opens sign in for this server")

@@ -12,6 +12,7 @@ private enum Metrics {
 
 public struct RegularTrashSettingsPane: View {
     @Bindable var store: StoreOf<TrashSettingsFeature>
+    @Environment(\.locale) private var locale
 
     public init(store: StoreOf<TrashSettingsFeature>) {
         self.store = store
@@ -49,19 +50,22 @@ public struct RegularTrashSettingsPane: View {
                     isOn: $store.trashDraft.isEnabled.sending(\.trashEnabledChanged)
                 )
                 stepperRow(
-                    L10n.TrashSettings.retention,
+                    SettingsUnit.days.labelled(L10n.TrashSettings.retention, locale: locale),
                     help: L10n.TrashSettings.retentionHelp,
                     text: store.trashDraft.retentionText,
                     range: TrashSettings.retentionRange
                 ) { store.send(.retentionChanged($0)) }
                 stepperRow(
-                    L10n.TrashSettings.maxPercent,
+                    SettingsUnit.percent.labelled(L10n.TrashSettings.maxPercent, locale: locale),
                     help: L10n.TrashSettings.maxPercentHelp,
                     text: store.trashDraft.maxPercentText,
                     range: TrashSettings.maxPercentRange
                 ) { store.send(.maxPercentChanged($0)) }
                 FormRow {
-                    InfoLabel(L10n.TrashSettings.maxSize, info: L10n.TrashSettings.maxSizeHelp)
+                    InfoLabel(
+                        SettingsUnit.gigabytes.labelled(L10n.TrashSettings.maxSize, locale: locale),
+                        info: L10n.TrashSettings.maxSizeHelp
+                    )
                 } control: {
                     DSTextField(
                         L10n.TrashSettings.maxSize,
@@ -91,19 +95,19 @@ public struct RegularTrashSettingsPane: View {
                     isOn: $store.versionsDraft.isEnabled.sending(\.versionsEnabledChanged)
                 )
                 versionRow(
-                    L10n.TrashSettings.keepAllHours,
+                    SettingsUnit.hours.labelled(L10n.TrashSettings.keepAllHours, locale: locale),
                     \.keepAllHoursText,
                     .keepAllHours,
                     VersionsSettings.keepAllHoursRange
                 )
                 versionRow(
-                    L10n.TrashSettings.hourlyDays,
+                    SettingsUnit.days.labelled(L10n.TrashSettings.hourlyDays, locale: locale),
                     \.hourlyDaysText,
                     .hourlyDays,
                     VersionsSettings.hourlyDaysRange
                 )
                 versionRow(
-                    L10n.TrashSettings.dailyDays,
+                    SettingsUnit.days.labelled(L10n.TrashSettings.dailyDays, locale: locale),
                     \.dailyDaysText,
                     .dailyDays,
                     VersionsSettings.dailyDaysRange
@@ -115,7 +119,7 @@ public struct RegularTrashSettingsPane: View {
                     VersionsSettings.maxPerFileRange
                 )
                 versionRow(
-                    L10n.TrashSettings.checkpointMinutes,
+                    SettingsUnit.minutes.labelled(L10n.TrashSettings.checkpointMinutes, locale: locale),
                     \.checkpointMinutesText,
                     .checkpointMinutes,
                     VersionsSettings.sessionCheckpointMinutesRange

@@ -54,9 +54,7 @@ thumbnailSize.medium	中
 thumbnailSize.large	大
 grid.sectionFolders	フォルダ
 grid.sectionFiles	ファイル
-grid.settingsTitle	グリッド
 grid.settingsButton	グリッド設定
-grid.sizeTitle	サイズ
 dateFormat.automatic	自動
 browse.navigationTitle	ブラウズ
 browse.scopeThisFolder	このフォルダ
@@ -174,8 +172,6 @@ favorites.editSave	保存
 favorites.reorderFailed	新しい並び順を保存できませんでした。
 favorites.removeConfirm#other	%lld 件のお気に入りを削除しますか？
 favorites.removeMessage	お気に入りから削除するだけです。
-downloads.errorNameExists	同じ名前のファイルが既に存在します。
-downloads.errorInvalidName	その名前は使用できません。
 downloads.errorMissing	そのファイルは見つからなくなりました。
 downloads.errorGeneric	その操作を完了できませんでした。
 downloads.shareNamed	%@を共有
@@ -233,7 +229,6 @@ shared.filterAll	すべて
 shared.filterAnyone	誰でも
 shared.daysLeft#other	残り%lld日
 shared.itemCount#other	%lld件
-shared.pathStep	%1$@ › %2$@
 common.on	オン
 common.off	オフ
 common.none	なし
@@ -308,6 +303,8 @@ shared.copiedFolderZip	フォルダの ZIP リンクをコピーしました
 shared.copiedDirectFile	ファイルの直接リンクをコピーしました
 shared.filteredByPeople#other	%lld人で絞り込み中
 shared.deleteNamedTitle	「%@」を削除しますか？
+shared.linksExpired	期限切れのリンク：%lld
+shared.pathStep	%1$@ › %2$@
 createShare.title	共有リンクを作成
 createShare.titleCreated	共有を作成しました
 createShare.sectionLabel	ラベル
@@ -315,7 +312,6 @@ createShare.sectionWhoCanAccess	アクセスできる人
 createShare.addPeople	ユーザを追加
 createShare.sectionShareLink	共有リンク
 createShare.togglePasswordProtect	パスワードで保護
-createShare.toggleSetExpiration	有効期限を設定
 createShare.fieldExpires	有効期限
 createShare.submit	共有リンクを作成
 createShare.loadingUsers	ユーザを読み込み中…
@@ -356,7 +352,6 @@ editShare.custom	カスタム
 editShare.neverFooter	削除するまでリンクは有効です。
 editShare.usersHint	選んだユーザーのみ（サインイン後）。
 editShare.discardTitle	変更を破棄しますか？
-editShare.discardMessage	このリンクへの変更は保存されていません。
 editShare.discard	破棄
 editShare.keepEditing	編集を続ける
 thumbnailSettings.navigationTitle	サムネール
@@ -367,12 +362,12 @@ thumbnailSettings.quality	品質
 thumbnailSettings.qualityHelp	高いほど見栄えが良くなり、容量も増えます。
 thumbnailSettings.maxDimension	最大寸法
 thumbnailSettings.maxDimensionHelp	生成されるサムネールの最長辺（ピクセル単位）。
-thumbnailSettings.concurrency	同時実行数
+thumbnailSettings.concurrency	同時に作成するサムネール
 thumbnailSettings.concurrencyHelp	サーバーが一度に生成するサムネールの数。
 thumbnailSettings.unavailable	サムネール設定は管理者のみが利用できます。
 thumbnailSettings.saveButton	変更を保存
 accessRules.navigationTitle	フォルダアクセスルール
-accessRules.subtitle	特定のパスの読み書きアクセスを上書きします。
+accessRules.subtitle	ルールは、1つのフォルダでできることを変更します。「読み出しのみ」は変更を防ぎます。「非表示」はフォルダをリストから外します。
 accessRules.addRule	ルールを追加
 accessRules.errorPath	“%@”はボリューム内のフォルダのパスではありません。
 accessRules.empty	アクセスルールが設定されていません
@@ -392,6 +387,7 @@ accessRules.removeRule	ルールを削除
 accessRules.newRule	新しいルール
 accessRules.unavailable	アクセスルールは管理者のみが利用できます。
 accessRules.saveButton	変更を保存
+accessRules.editRule	ルールを編集
 settings.changesSaved	変更を保存しました
 settings.rowThumbnails	サムネール
 settings.rowAccessRules	フォルダアクセスルール
@@ -402,7 +398,6 @@ settings.sectionDisplay	表示
 settings.sectionStorage	ストレージ
 settings.sectionServerStorage	サーバ上
 settings.serverStorageUsed	%2$@中%1$@を使用
-settings.sectionLicenses	ライセンス
 settings.sectionLegal	法律
 settings.sectionAdmin	管理
 settings.adminGroupAccess	アクセスと復元
@@ -421,7 +416,7 @@ settings.toggleKeepClipboard	ペースト後も項目を保持
 settings.toggleKeepClipboardSubtitle	コピーした項目は別のフォルダにペーストできる状態のまま残ります。移動した項目は常に消去されます。
 settings.rowDateFormat	日付形式
 settings.rowLanguage	言語
-settings.rowThumbnailSize	サムネールサイズ
+settings.rowThumbnailSize	グリッドのサイズ
 settings.rowRemoveAllDownloads	すべてのダウンロードを削除
 settings.rowClearCache	キャッシュを消去
 settings.rowOpenSourceLicenses	オープンソースライセンス
@@ -430,7 +425,7 @@ settings.rowTermsOfUse	利用規約
 settings.rowUserManagement	ユーザ管理
 settings.rowChangePassword	パスワードを変更
 settings.rowServer	サーバー
-settings.rowBranding	ブランディング
+settings.rowBranding	名前とロゴ
 settings.storageFootnote	このデバイスにのみ影響します。サーバ上のものは削除されません。
 settings.storageFootnoteMac	キャッシュの消去はこの Mac にのみ影響し、サーバー上のものには影響しません。
 settings.removeAllDownloadsTitle	すべてのダウンロードを削除しますか？
@@ -458,6 +453,7 @@ serverDetails.updateButton	変更を保存
 serverDetails.logoErrorTooLarge	その画像は大きすぎます。2 MB 未満のものを選択してください。
 serverDetails.cameraDeniedTitle	カメラへのアクセスがオフ
 serverDetails.cameraDeniedMessage	写真を撮るには、設定でカメラへのアクセスをオンにしてください。
+serverDetails.nameHelp	Webアプリの上部とサインインページに表示されます。変更は全員に見えます。
 licenses.navigationTitle	オープンソースライセンス
 fileInfo.navigationTitleFolder	フォルダ
 fileInfo.rowKind	種類
@@ -487,7 +483,6 @@ permissions.titleFor	「%@」のアクセス権
 permissions.sectionMode	モード
 permissions.numericLabel	数値
 permissions.applyToEnclosed	内包する項目に適用
-permissions.apply	適用
 permissions.fieldOwner	所有者
 permissions.fieldGroup	グループ
 permissions.ownershipNote	所有権の変更には通常、サーバー上の root または管理者権限が必要です。
@@ -510,6 +505,7 @@ archive.entryTooLarge	この項目は大きすぎて開けません。
 archive.passwordProtected	このアーカイブはパスワードで保護されています。
 archive.tooManyEntries	このアーカイブは項目が多すぎて開けません。
 archive.entryEncrypted	このファイルは暗号化されているためプレビューできません。
+archive.emptyArchiveHint	開いたり展開したりできるものはありません。
 gallery.loadFailed	この画像を読み込めませんでした。
 gallery.passwordProtected	この書類はパスワードで保護されています
 gallery.passwordInvalid	パスワードが正しくありません。
@@ -522,10 +518,10 @@ userManagement.navigationTitle	ユーザ管理
 userManagement.searchPrompt	ユーザを検索
 userManagement.createUser	ユーザを作成
 userManagement.badgeAdmin	管理者
-userManagement.emptyList	まだユーザはいません。
+userManagement.emptyList	まだユーザはいません
 userManagement.clearSearch	検索を消去
-userManagement.noSearchMatches	「%@」に一致するユーザはいません。
-userManagement.sortType	タイプ
+userManagement.noSearchMatches	「%@」に一致するユーザはいません
+userManagement.sortType	役割
 userManagement.sortName	名前
 userManagement.sortEmail	メール
 userManagement.tabProfile	プロフィール
@@ -539,7 +535,7 @@ userManagement.createPasswordPlaceholder	%lld 文字以上
 userManagement.createGrantAdminToggle	管理者にする
 userManagement.createGrantAdminSubtitle	ファイル、共有、ユーザを完全に管理できます。管理者の権限はアプリから取り消せません。
 userManagement.createSubmit	ユーザを作成
-userManagement.setPasswordNavigationTitle	パスワード
+userManagement.setPasswordNavigationTitle	パスワードをリセット
 userManagement.setPasswordNewField	新しいパスワード
 userManagement.setPasswordPlaceholder	%lld 文字以上
 userManagement.setPasswordResetTitle	パスワードをリセット
@@ -562,7 +558,7 @@ userManagement.errorUsernameRequired	ユーザ名は必須です。
 userManagement.errorUsernameTaken	このユーザー名はすでに使われています。
 userManagement.errorEmailTaken	このメールアドレスはすでに使われています。
 userManagement.errorPasswordTooShort	%lld 文字以上を使用してください。
-userDetail.fallbackName	ユーザ
+userManagement.emptyListHint	ユーザを作成して、このサーバへのアクセスを許可しましょう。
 userDetail.sectionGeneralInfo	一般情報
 userDetail.sectionRoles	役割とアクセス権
 userDetail.sectionLocalPassword	ローカルパスワード
@@ -623,7 +619,6 @@ userDetail.volumeSheetLabelField	ラベル
 userDetail.volumeSheetLabelPlaceholder	ボリュームラベル
 userDetail.volumeSheetAccessMode	アクセスモード
 userDetail.volumeSheetDirectory	フォルダ
-userDetail.volumeSheetSaveEdit	ボリュームを保存
 userDetail.volumeSheetSaveNew	ボリュームを割り当て
 userDetail.volumeSheetTitleEdit	ボリュームを編集
 userDetail.volumeSheetTitleNew	ボリュームを割り当て
@@ -641,7 +636,7 @@ previewToolbar.download	ダウンロード
 previewToolbar.delete	削除
 previewToolbar.share	共有
 previewToolbar.rename	名称変更
-login.serverQuestion	NextExplorer インスタンスはどこにありますか？
+login.serverQuestion	サーバのアドレスは何ですか？
 login.otherServerQuestion	別のサーバーはどこですか？
 login.checkingServer	サーバーを確認中
 login.testConnection	接続をテスト
@@ -667,13 +662,14 @@ changePassword.submitButton	パスワードを更新
 changePassword.success	パスワードを更新しました。
 changePassword.errorMinLength	%lld 文字以上を使用してください。
 changePassword.errorMismatch	パスワードが一致しません。
-login.portHint	ポートを追加してください（例: :3000）。ほとんどのホームラボサーバーは通常のポート 80 で待ち受けていません。
+login.portHint	ポートを追加してください（例：:3000）。家庭用サーバの多くは標準ポートを使いません。
 login.errorInvalidServer	有効なサーバーアドレスを入力してください。
 login.errorInvalidCredentials	ユーザ名またはパスワードが正しくありません。
 login.errorSessionExpired	セッションの有効期限が切れました。再度サインインしてください。
 login.errorIncomplete	サインインが完了しませんでした。もう一度お試しください。
 login.errorUnreachable	そのサーバーに接続できませんでした。アドレスを確認して再試行してください。
 login.errorUnexpectedResponse	NextExplorerサーバではありません。アドレスを確認してください。
+login.errorAccountNameInUse	同じユーザー名の別の人が、このサーバーにすでにサインインしています。先にそのアカウントからサインアウトしてください。
 login.errorKeychain	このデバイスにセッションを保存できませんでした。
 login.errorRateLimited	試行回数が多すぎます。数分待ってから再試行してください。
 login.errorServer	サーバーで問題が発生しました（エラー %lld）。後で再試行してください。
@@ -682,7 +678,7 @@ browse.nameErrorSeparators	名前に / または \ を含めることはでき�
 browse.searchMatchLineLabel	%lld 行目
 browse.searchTooShort	サブフォルダを検索するには、%lld 文字以上入力してください。
 browse.searchStoppedEarly	検索は制限時間で停止しました。これまでに見つかった結果です。
-browse.searchFirstOnly	最初の %lld 件の結果です。さらに表示するには検索を絞り込んでください。
+browse.searchFirstOnly	最初の%lld件を表示しています。
 browse.searchShowMore	さらに表示
 browse.searchMatchedByName	名前
 browse.searchMatchedByContent	内容
@@ -707,7 +703,6 @@ common.copy	コピー
 common.copied	コピーしました
 favorites.accessibilityBadge	お気に入り
 favorites.removeFailedCount#other	お気に入り%lld件を削除できませんでした
-favorites.unfavorite	お気に入りを解除
 favorites.removeFailedNamed	“%@”をお気に入りから削除できませんでした
 favorites.iconPosition	アイコン %lld / %lld
 login.showPassword	パスワードを表示
@@ -752,8 +747,7 @@ tipJar.noteGenerous	NextExplorerをみんなに無料で
 settings.sectionAccounts	アカウント
 settings.addAccount	アカウントを追加
 settings.accountSignOut	サインアウト
-settings.accountSignOutTitle	サインアウトしますか？
-settings.accountSignOutMessage	%@をサインアウトしますか？このアカウントのオフラインファイルとダウンロードはこのデバイスから削除されます。サーバ上のファイルは残ります。
+settings.accountSignOutMessage	このアカウントのオフラインファイルとダウンロードはこのデバイスから削除されます。サーバ上のファイルは残ります。
 settings.accountChangeFailed	現在アカウントを変更できませんでした。もう一度お試しください。
 settings.signOutFailed	現在サインアウトできません。もう一度お試しください。
 settings.switchFailed	現在アカウントを切り替えられません。もう一度お試しください。
@@ -762,7 +756,6 @@ settings.accountActiveLabel	%1$@, %2$@, 使用中のアカウント
 settings.badgeActive	アクティブ
 
 # ---- offline ----
-common.deselect	選択を解除
 offline.sectionTitle	オフライン
 offline.settingsRow	オフライン用にファイルをダウンロード
 offline.footnote	ダウンロードしたファイルは接続がなくても開けます。
@@ -770,7 +763,6 @@ offline.available	%@ をオフラインで利用可能
 offline.removeRow	オフラインファイルを削除
 offline.removeConfirmTitle	オフラインファイルを削除しますか？
 offline.removeConfirmMessage	この端末にオフライン用として保存されたファイルを削除します。サーバー上のファイルには影響しません。
-offline.removeConfirm	削除
 offline.preparing	準備中…
 offline.downloadingName	%@ をダウンロード中
 offline.progressCount	%lld/%lld 個のファイル
@@ -917,7 +909,6 @@ media.positionValue	%1$@ / %2$@
 menu.quitTransfersTitle	NextExplorerを終了しますか？
 menu.quitTransfersMessage	アップロードまたはダウンロードが進行中です。今終了すると停止します。
 menu.quitTransfersConfirm	終了
-textPreview.unsavedTitle	“%@”への変更を保存しますか？
 textPreview.unsavedMessage	保存しないと変更内容は失われます。
 textPreview.dontSave	保存しない
 browse.showInEnclosingFolder	親フォルダに表示
@@ -931,13 +922,12 @@ settings.clientCertificate	クライアント証明書
 settings.clientCertificateNone	なし
 media.clientCertificateUnsupported	クライアント証明書を要求するサーバーからは、この形式をストリーミング再生できません。
 clientCertificate.title	クライアント証明書
-clientCertificate.intro	クライアント証明書 (mTLS) を提示したデバイスだけを受け入れるサーバーがあります。このサーバー用に受け取った .p12 または .pfx ファイルを選択してください。
+clientCertificate.intro	クライアント証明書 を提示したデバイスだけを受け入れるサーバーがあります。このサーバー用に受け取った .p12 または .pfx ファイルを選択してください。
 clientCertificate.serverLabel	サーバー
 clientCertificate.certificateLabel	証明書
 clientCertificate.none	証明書はインストールされていません
 clientCertificate.issuedBy	発行者: %@
 clientCertificate.expires	有効期限: %@
-clientCertificate.expired	期限切れ: %@
 clientCertificate.chooseFile	ファイルを選択
 clientCertificate.replace	証明書を置き換える
 clientCertificate.remove	証明書を削除
@@ -963,6 +953,7 @@ login.ssoClientCertificateNote	シングルサインオンではSafariが開き�
 settings.clientCertificateExpired	期限切れ
 settings.clientCertificateExpiresSoon	まもなく期限切れ
 clientCertificate.expiringSoonWarning	この証明書は %@ に期限切れになります。それまでに新しい証明書を依頼してください。
+clientCertificate.installedIntro	このデバイスは接続時にこの証明書をサーバに提示します。
 browse.actionNewFile	ファイルを作成
 browse.newFileTypeHint	.txt、.md、.js など、エディタで開けるファイル形式を使用してください。
 browse.newFilePlaceholder	notes.txt
@@ -1032,13 +1023,13 @@ unsupportedPreview.noPreview	%@ファイルはプレビューできません
 unsupportedPreview.noPreviewForType	この種類のプレビューはありません
 uploadSettings.navigationTitle	アップロード
 uploadSettings.subtitle	ファイルをサーバーへ送る方法を設定します。
-uploadSettings.chunkedEnable	分割アップロードを有効にする
-uploadSettings.chunkedEnableHelp	TUSを使い、大きなファイルを複数の小さなリクエストに分けて送信します。
+uploadSettings.chunkedEnable	大きなファイルを分割して送信
+uploadSettings.chunkedEnableHelp	大きなアップロードは複数の小さなリクエストで送信されます（TUS）。
 uploadSettings.chunkSize	分割サイズ
-uploadSettings.chunkSizeHelp	各アップロードリクエストの最大サイズです。リバースプロキシの上限より小さくしてください。小さく分けるほど進行状況が滑らかになります。
-uploadSettings.chunkSizeValue	%lld MiB
-uploadSettings.autoFallback	分割へ自動で切り替える
-uploadSettings.autoFallbackHelp	リバースプロキシがサイズを拒否して直接アップロードに失敗した場合、自動的に分割アップロードに切り替えます。
+uploadSettings.chunkSizeHelp	1つの部分の最大サイズです。プロキシの上限より小さくしてください。小さいほど進行状況が滑らかに表示されます。
+uploadSettings.chunkSizeValue	%lld MB
+uploadSettings.autoFallback	必要に応じて分割に切り替える
+uploadSettings.autoFallbackHelp	サーバの手前のプロキシがサイズを理由にファイルを拒否した場合、アプリは分割して送り直します。
 uploadSettings.unavailable	アップロード設定は管理者のみ利用できます。
 uploadSettings.saveButton	変更を保存
 ffmpegSettings.navigationTitle	FFmpeg
@@ -1086,19 +1077,19 @@ activityLog.enabledHelp	オンの間、サインイン、ダウンロード、�
 activityLog.recordingOn	記録オン
 activityLog.recordingOff	記録オフ
 activityLog.keptFor	保存期間：%@
-activityLog.retention	保存期間（日）
+activityLog.retention	保存期間
 activityLog.retentionInvalid	1〜3650日の間で指定してください。
 activityLog.saveButton	変更を保存
 activityLog.off	ログがオフのため、何も記録されていません。
 activityLog.none	まだ何も記録されていません
 activityLog.noMatches	このフィルタに一致するものはありません。
-activityLog.filterAction	種類
-activityLog.anyAction	すべての種類
+activityLog.filterAction	アクティビティ
+activityLog.anyAction	すべてのアクティビティ
 activityLog.filterOutcome	結果
 activityLog.anyOutcome	すべての結果
 activityLog.outcomeOk	成功
 activityLog.outcomeRefused	拒否
-activityLog.searchPlaceholder	名前またはパス
+activityLog.searchPlaceholder	アクティビティを検索
 activityLog.refresh	更新
 activityLog.clear	ログを空にする
 activityLog.clearTitle	ログを空にしますか？
@@ -1127,16 +1118,16 @@ activityLog.action.fileDelete	ゴミ箱に移動
 activityLog.action.fileRestore	復元
 activityLog.action.filePurge	完全に削除
 activityLog.action.versionsPurge	バージョンを削除
-trashSettings.navigationTitle	ゴミ箱とバージョン
+trashSettings.navigationTitle	ゴミ箱とバージョンのルール
 trashSettings.subtitle	削除した項目とファイルの以前のバージョンは、各ボリューム上の予約領域に保存され、保存期間が過ぎるか、その領域が必要になると削除されます。
 trashSettings.trashHeader	ゴミ箱
 trashSettings.enabled	削除した項目をゴミ箱に送る
 trashSettings.enabledHelp	オフにすると、削除した項目は完全に削除されます。すでにゴミ箱にある項目は引き続き期限が切れます。
-trashSettings.retention	保存期間（日）
+trashSettings.retention	保存期間
 trashSettings.retentionHelp	1〜3650日。
-trashSettings.maxPercent	各ボリュームの割合（%）
+trashSettings.maxPercent	各ボリュームの割合
 trashSettings.maxPercentHelp	ゴミ箱がボリューム上で使える最大の割合です（1〜90%）。
-trashSettings.maxSize	ボリュームごとのサイズ上限（GiB）
+trashSettings.maxSize	ボリュームごとのサイズ上限
 trashSettings.maxSizeHelp	任意。割合と上限のうち小さいほうが適用されます。
 trashSettings.maxSizeNone	上限なし
 trashSettings.trashInvalid	値を確認してください。保存期間は1〜3650日、割合は1〜90%、サイズは正の値または空です。
@@ -1144,12 +1135,12 @@ trashSettings.versionsHeader	ファイルのバージョン
 trashSettings.versionsSubtitle	保存のたびに、置き換えられる内容をコピーせずにゴミ箱と同じ予約領域に保持します。古いバージョンは時間とともに間引かれます。
 trashSettings.versionsEnabled	ファイルの以前のバージョンを保持する
 trashSettings.versionsEnabledHelp	ゴミ箱とは独立しています。オフにすると新しい保持は行われず、既存のバージョンは期限切れか削除されるまで残ります。
-trashSettings.keepAllHours	すべてのバージョンを保持（時間）
-trashSettings.hourlyDays	その後は1時間に1つ（日）
-trashSettings.dailyDays	その後は1日に1つ（日）
+trashSettings.keepAllHours	すべてのバージョンを保持
+trashSettings.hourlyDays	その後は1時間に1つ
+trashSettings.dailyDays	その後は1日に1つ
 trashSettings.maxPerFile	ファイルあたりの最大バージョン数
 trashSettings.maxPerFileSummary	ファイルあたりの最大バージョン数：%lld
-trashSettings.checkpointMinutes	Officeのチェックポイント（分）
+trashSettings.checkpointMinutes	Officeでのバージョンの間隔
 trashSettings.tiersHelp	これらの段階の後は週に1バージョンが保持されます。Officeの編集セッションは1バージョンを残し、さらにこの間隔以上の頻度でチェックポイントを残します。ピン留めしたバージョンは間引きとファイルごとの上限の対象外です。
 trashSettings.versionsInvalid	値を確認してください。1〜720時間、1時間あたり1〜365日、1日あたり1〜3650日、ファイルあたり1〜1000バージョン、チェックポイントは1〜1440分です。
 trashSettings.sharedSpace	バージョンとゴミ箱は各ボリュームの予約領域を共有します。足りなくなると、古いバージョン、ゴミ箱の項目、各ファイルの最新バージョン、最後にピン留めしたバージョンの順に削除されます。
@@ -1177,7 +1168,7 @@ trashSettings.runMaintenance	今すぐメンテナンスを実行
 trashSettings.verifyOk	すべてのボリュームのゴミ箱は整合しています。
 trashSettings.verifyIssues	見つかった問題: %lld
 trashSettings.zoneProblems	問題: %lld
-trashSettings.journalHeader	ジャーナル
+trashSettings.journalHeader	履歴
 trashSettings.eventEvicted	領域を空けるため、保存期間前に「%@」を削除しました
 trashSettings.eventAdopted	中断後に「%@」を回復しました
 trashSettings.eventLost	「%@」の内容が見つかりませんでした
@@ -1189,10 +1180,10 @@ trashSettings.eventVersionFailed	バージョンを削除できませんでし�
 trashSettings.eventVersionLost	バージョンの内容が見つかりませんでした
 trashSettings.eventVersionTooLarge	「%@」は領域全体より大きいため、置き換えられた内容は保持されませんでした
 trashSettings.eventVersionsBreaker	一度に多くのバージョンが欠落しています: 何も変更していません
-versionedFiles.navigationTitle	ファイルのバージョン
+versionedFiles.navigationTitle	保存済みのバージョン
 versionedFiles.subtitle	履歴のあるすべてのファイルを場所を問わず表示します。個人フォルダを含むすべての領域のパスが見えるため、管理者専用です。
 versionedFiles.summary	ファイル: %1$lld · バージョン: %2$lld · %3$@
-versionedFiles.searchPlaceholder	名前またはパス
+versionedFiles.searchPlaceholder	バージョンを検索
 versionedFiles.zone	ボリューム
 versionedFiles.anyZone	すべてのボリューム
 versionedFiles.stateHeader	状態
@@ -1200,7 +1191,6 @@ versionedFiles.anyState	すべての状態
 versionedFiles.stateLive	ファイルは存在する
 versionedFiles.stateTrashed	ゴミ箱の中
 versionedFiles.stateOrphaned	ファイルが消えた
-versionedFiles.sortHeader	並べ替え
 versionedFiles.sortBytes	使用容量
 versionedFiles.sortVersions	バージョン数
 versionedFiles.sortNewest	新しい順
@@ -1211,8 +1201,6 @@ versionedFiles.zoneUnknown	不明なボリューム
 versionedFiles.zoneKindPersonal	%@の個人フォルダ
 versionedFiles.zoneKindUserVolume	割り当てられたボリューム %@
 versionedFiles.rowSummary	バージョン: %1$lld · %2$@
-versionedFiles.newest	最新: %@
-versionedFiles.versionPinned	ピン留め
 versionedFiles.versionUnavailable	利用不可
 versionedFiles.versionBy	作成者: %@
 versionedFiles.deleteSelectedNone	選択したものを削除
@@ -1301,7 +1289,10 @@ login.identifierField	名前またはメールアドレス
 searchIndexSettings.placeholder	Backups/2024
 serverSettings.detailSeparator	 · 
 settings.rowAddPassword	パスワードを追加
-trashSettings.violation	%1$@: %2$@
+trashSettings.items	項目
+trashSettings.lastCleanUp	前回のクリーンアップ
+trashSettings.zoneMismatch	このボリュームのゴミ箱が記録と一致しません。次回のクリーンアップで修正されます。
+trashSettings.maxSizeInvalid	0より大きいサイズを入力するか、空のままにしてください。
 twoFactor.codeAccessibilityLabel	認証アプリのコード
 twoFactor.confirmButton	確認してオンにする
 twoFactor.copyCodesButton	コードをコピー
@@ -1338,10 +1329,7 @@ twoFactor.leaveCodesMessage	コードは再表示されません。認証アプ�
 twoFactor.leaveCodesConfirm	終了
 twoFactor.addStepTitle	2つ目の手順を追加
 twoFactor.lowCodesHint	なくなる前に新しいコードを取得してください。
-browse.actionAvailableOffline	オフラインで利用可能にする
 browse.actionKeepOffline	オフラインで保持
-browse.actionSaveToDevice	デバイスに保存
-previewToolbar.saveToDevice	デバイスに保存
 downloadQueue.savedToPhotos	写真に保存しました
 downloadQueue.savedToDevice	デバイスに保存しました
 downloadQueue.photosAccessDenied	画像や動画を保存するには、設定で写真へのアクセスを許可してください。
@@ -1359,8 +1347,7 @@ search.nothingInThisFolder	このフォルダには「%@」という名前のも
 search.showAllEverywhere	すべての場所の結果を表示
 search.fromAllFolders	すべてのフォルダの結果
 search.onlyFolder	%@のみ
-search.typeOneMoreLetter	もう1文字入力してください
-offline.tabEmpty	オフラインで利用できる項目はまだありません。ファイルまたはフォルダで「オフラインで利用可能にする」を選択してください。
+offline.tabEmpty	オフラインで利用できる項目はまだありません。ファイルまたはフォルダで「オフラインで保持」を選択してください。
 offline.removeItemTitle	「%@」をこのデバイスから削除しますか？
 offline.removeItemsTitle	%lld件の項目をこのデバイスから削除しますか？
 offline.removeItemMessage	この端末にオフライン用として保存されたファイルを削除します。サーバー上のファイルには影響しません。
@@ -1375,7 +1362,6 @@ previewToolbar.saveVideo	ビデオを保存
 previewToolbar.shareFailed	このファイルを共有できませんでした
 offline.removeEmptiesFolderMessage	“%@”内の他の項目はこのデバイスに残らないため、フォルダもオフラインから削除されます。サーバ上のファイルには影響しません。
 offline.renameOnServerHint	サーバ上のファイル名も変更されます。
-offline.keepOffline	オフラインのまま保持
 offline.removeItemsMessage	このデバイス上のコピーが削除されます。サーバ上のファイルには影響しません。
 offline.added	%@に追加
 offline.chooseFiles	ファイルを選択
@@ -1391,7 +1377,6 @@ trash.moveToTrash	ゴミ箱に移動
 trash.deletePermanently	完全に削除
 trash.deleteMessage#other	削除した項目は、復元できるように最長%lld日間ゴミ箱に保持されます。
 trash.deleteMessageGeneric	削除した項目はゴミ箱から復元できます。
-trash.deleteSomePermanent#other	そのうち %lld 項目はゴミ箱に移動できず、完全に削除されます。
 trash.reasonDisabled	ゴミ箱はオフです。
 trash.reasonOtherDevice	ゴミ箱とは別のディスクにあります。
 trash.reasonTooLarge	ボリュームのゴミ箱全体より大きいです。
@@ -1421,7 +1406,7 @@ trash.deletedByUnknown	不明
 trash.deletedBy	削除したユーザ：%@
 trash.deletedThroughShareLink	共有リンクから削除
 trash.restore	復元
-trash.restoreTo	復元先を選択
+trash.restoreTo	フォルダに復元
 trash.restoreToTitle	復元先を選択
 trash.restoreHere	ここに復元
 trash.restoreFolder	フォルダ全体を復元
@@ -1439,16 +1424,16 @@ trash.deletedPermanently#other	%lld 項目を完全に削除しました
 trash.notDeleted#other	%lld 項目を削除できませんでした
 trash.emptied#other	ゴミ箱を空にしました：%lld 項目を削除
 trash.leftBehind#other	%lld 項目を削除できず、残っています。
-trash.failureForbidden	元の場所への書き込み権限がなくなりました。
-trash.failureBlocked	元のフォルダの場所に別のものがあります。
+trash.failureForbidden	元のフォルダにアクセスできなくなりました。別のフォルダに復元してください。
+trash.failureBlocked	元のフォルダと同じ名前のファイルがあります。別の場所に復元してください。
 trash.failureUnavailable	この項目のボリュームは利用できません。
-trash.failureBusy	すでに処理中です。
-trash.failureLost	内容が失われていました。
+trash.failureBusy	現在、復元中または削除中です。しばらくしてからもう一度お試しください。
+trash.failureLost	ファイルがサーバにありません。
 trash.failureNotFound	もうゴミ箱にありません。
 trash.failureDestinationForbidden	そのフォルダには項目を作成できません。
-trash.failureInvalidDestination	そのフォルダには入れられません。
+trash.failureInvalidDestination	そのフォルダには復元できません。別のフォルダを選んでください。
 trash.failureCancelled	復元はその項目に到達する前に停止しました。
-trash.failureUnknown	処理できませんでした。
+trash.failureUnknown	サーバで復元できませんでした。もう一度お試しください。
 trash.sharesBadge	共有リンクあり
 trash.sharesChooseTitle	共有リンクも復元しますか？
 trash.sharesChooseMessage#other	復元する内容には共有リンクが %lld 件ありました。削除後は機能していません。
@@ -1478,11 +1463,13 @@ trash.emptyFile	このファイルは空です
 trash.inTrash	ゴミ箱内
 trash.inTrashFor	ゴミ箱内、残り%@
 trash.staysFor	保持期間
-trash.restoreToFolder	フォルダに復元
 trash.unavailableNote	この項目のボリュームが利用できないため、今は復元できません。
 trash.offTitle	ゴミ箱はオフです
 trash.offBody	削除した項目はすぐに消去されます。
 trash.deletedOnDate	%@に削除
+trash.moveMixedTitle	%1$lld項目をゴミ箱に移動し、%2$lld項目を完全に削除しますか？
+trash.moveAndDelete	移動して削除
+trash.openFolderToRestore	復元先のフォルダを開いてください。
 media.audioTrack	音声トラック
 media.subtitles	字幕
 media.tracks	音声と字幕
@@ -1512,7 +1499,6 @@ login.stepLogIn	ログイン
 login.stepCode	コード
 login.serverAddressLabel	サーバのアドレス
 login.serverSubtitle	ブラウザで NextExplorer を開くときのアドレスです。
-login.welcomeBack	おかえりなさい！
 login.codeTitle	コードを入力
 login.addClientCertificateHint	サーバから求められた場合のみ
 login.troubleTitle	サインインできませんか？
@@ -1525,6 +1511,7 @@ apiTokens.badgeExpiresSoon	まもなく期限切れ
 apiTokens.badgeActive	有効
 common.decrease	減らす
 common.increase	増やす
+common.valueRange	%1$@〜%2$@
 common.moreInfo	詳細情報
 common.retryFailed	失敗したファイルを再試行
 common.filters	フィルタ
@@ -1534,6 +1521,7 @@ versionedFiles.pathHeader	パス
 versionedFiles.versionsHeader	バージョン
 versionedFiles.versionCount#other	%lld件のバージョン
 versionedFiles.confirmDeleteCount#other	%lld件のバージョンを削除しますか？
+versionedFiles.filtersTitle	並べ替えとフィルタ
 fileInfo.sectionSelected	選択中
 fileInfo.selectionFootnote	共有、バージョン、アクセス権は項目を1つ選択すると表示されます。
 fileInfo.moreSelected	ほか %lld 件
@@ -1543,7 +1531,7 @@ browse.fileCount#other	%lld個のファイル
 browse.contentSummary	%1$@、%2$@
 settings.rowDefaultSort	デフォルトの並べ替え
 settings.rowSortOrder	順序
-settings.defaultSortFooter	並べ替えていないフォルダはこの順序で開きます。\n並べ替えたフォルダは、このサーバにサインインしているすべてのデバイスで独自の順序を保ちます。
+settings.defaultSortFooter	新しいフォルダにはこの順序が使われます。\n自分で並べ替えたフォルダは、このサーバにサインインしているすべてのデバイスでその順序を保ちます。
 settings.sectionSecurity	セキュリティ
 settings.rowRequireSignIn	サインインを要求
 lock.title	NextExplorer はロックされています
@@ -1556,7 +1544,7 @@ lock.errorUnreachable	%@に接続できませんでした。接続を確認し�
 lockedSettings.note	%@ はロック中です。もう一度サインインすると、アカウントとサーバの設定が戻ります。
 lockedSettings.showLockScreen	ロック画面を表示
 lockedSettings.accountFooter	このアカウントはロック中で、セッションは終了しています。設定とサーバの設定を見るには、ロック画面からもう一度サインインしてください。
-requireSignIn.footer	ロックされたアカウントには再度のサインインが必要です。求められた場合はセキュリティキーも使います。
+requireSignIn.footer	アプリがロックされたら、サーバにサインインして再び開きます。
 requireSignIn.sectionLock	離れた後にロック
 requireSignIn.appStart	アプリの再起動時のみ
 requireSignIn.immediately	すぐに
@@ -1589,7 +1577,6 @@ emptyGuide.offlineTitle	このMacにファイルを保持
 emptyGuide.offlineTitleDevice	このデバイスにファイルを保持
 emptyGuide.offlineBody	ブラウズで任意のファイルまたはフォルダを右クリックして「%@」を選択します。\nフォルダはアプリが同期するたびに新しいファイルを取り込みます。\n\nダウンロードしたファイルは接続がなくても開けます。
 emptyGuide.offlineBodyTouch	ブラウズで任意のファイルまたはフォルダを長押しして「%@」を選択します。\nフォルダはアプリが同期するたびに新しいファイルを取り込みます。\n\nダウンロードしたファイルは接続がなくても開けます。
-emptyGuide.accessRulesTitle	フォルダのルールはまだありません
 emptyGuide.accessRulesReadOnly	「%@」はフォルダを開けますが、中身は変更できません。
 emptyGuide.accessRulesHidden	「%@」はフォルダをすべての一覧と検索から外します。
 emptyGuide.readOnlyTitle	このフォルダは読み取り専用です
@@ -1652,6 +1639,13 @@ fileInfo.rowMatched	一致
 fileInfo.rowLine	行
 fileInfo.quickShowInFolder	フォルダで表示
 fileInfo.versionDeleteFailed	バージョン“%@”を削除できませんでした
+fileInfo.versionsNoneHint	このファイルが再び保存されると、置き換えられたバージョンがここに表示されます。
+fileInfo.sectionPhoto	写真の詳細
+fileInfo.sectionVideo	ビデオの詳細
+fileInfo.kindDocument	Word書類
+fileInfo.kindSpreadsheet	Excelスプレッドシート
+fileInfo.kindPresentation	PowerPointプレゼンテーション
+fileInfo.kindText	テキスト
 emptyGuide.listFailedTitle	サーバに接続できませんでした
 emptyGuide.listFailedChecks	次を確認してから、もう一度お試しください:
 emptyGuide.listFailedNetwork	Wi-Fiまたは他のネットワークがオン
@@ -1665,7 +1659,6 @@ emptyGuide.listFailedNoAccessTitle	アクセス権がありません
 emptyGuide.listFailedNoAccessBody	アカウントにアクセス権を付与するよう、サーバの管理者に依頼してください。
 emptyGuide.listFailedOtherTitle	このリストを読み込めませんでした
 emptyGuide.listFailedOtherBody	しばらくしてからもう一度お試しください。繰り返し起きる場合は、下の詳細がサーバの管理者の役に立ちます。
-emptyGuide.listFailedOtherBodyShort	しばらくしてからもう一度お試しください。
 emptyGuide.showDetails	詳細を表示
 emptyGuide.hideDetails	詳細を隠す
 emptyGuide.noConnection	接続なし
@@ -1679,6 +1672,7 @@ emptyGuide.status504	ゲートウェイタイムアウト
 emptyGuide.listFailedOfflineBody	インターネットに接続するか、オフラインファイルを開いてください。
 emptyGuide.localNetworkBlocked	NextExplorerにローカルネットワークの使用が許可されていない可能性があります。
 emptyGuide.favoritesBodyCard	“ブラウズ”でフォルダを長押しし、“その他”、%@の順に選びます。
+emptyGuide.listFailedCertificateTitle	クライアント証明書を確認してください
 macSettings.addAccountOnHeader	アカウントを追加するサーバ
 macSettings.anotherServer	ほかのサーバ
 macSettings.anotherServerDetail	サーバのアドレスを入力
@@ -1689,9 +1683,43 @@ common.loadFailedTitle	読み込めませんでした
 common.unavailableTitle	管理者のみ
 dialog.keepFiles	ファイルを残す
 dialog.staySignedIn	サインインしたままにする
+dialog.saveChangesTitle	変更を保存しますか？
+dialog.dontRestore	復元しない
+dialog.keepInTrash	ゴミ箱に残す
+dialog.keepVolume	ボリュームを残す
+dialog.keepUser	ユーザを残す
+dialog.keepTwoFactor	オンのままにする
+dialog.keepPasskeys	パスキーを残す
+dialog.keepAsMember	メンバーのままにする
+dialog.notNow	今はしない
+dialog.keepVersions	バージョンを残す
+dialog.keepVersion	このバージョンを残す
+dialog.keepRule	ルールを残す
+dialog.keepLog	ログを残す
+dialog.keepToken	トークンを残す
+dialog.stayHere	ここにとどまる
+dialog.keepDownloads	ダウンロードを残す
+dialog.keepCache	キャッシュを残す
+dialog.dontTrust	信頼しない
+dialog.stayOnAccount	このアカウントのままにする
+dialog.keepLink	リンクを残す
+dialog.keepFavorites	お気に入りを残す
+dialog.leaveAsIs	そのままにする
+dialog.dontDownload	ダウンロードしない
+dialog.keepCurrent	現在のバージョンを残す
+dialog.keepCertificate	証明書を残す
 error.serverCertificateNotTrusted	このサーバの証明書は信頼されていません。NextExplorerの設定の“サーバ”で確認してください。
 error.serverCertificateChanged	このサーバの証明書は、信頼した後に変更されています。心当たりがない場合は続けないでください。NextExplorerの設定の“サーバ”で確認してください。
 error.accountsSignedOutHint	%@でのセッションが終了しました
+error.refreshFailed	更新できませんでした
+error.deleteFailed	削除できませんでした
+error.favoriteFailed	お気に入りを更新できませんでした
+error.transferFailed	移動またはコピーできませんでした
+error.undoFailed	取り消せませんでした
+error.redoFailed	やり直せませんでした
+error.archiveFailed	圧縮または展開できませんでした
+error.restoreFailed	復元できませんでした
+error.emptyTrashFailed	ゴミ箱を空にできませんでした
 login.errorServerCertificateNotTrusted	このサーバの証明書は信頼されていません。
 login.errorServerCertificateChanged	このサーバの証明書は、信頼した後に変更されています。心当たりがない場合は続けないでください。
 login.trustCertificateTitle	このサーバーを信頼しますか？
@@ -1702,7 +1730,6 @@ login.forgotPasswordHint	お忘れですか？サーバの管理者が新しい�
 login.lostCodesHint	コードをなくしましたか？サーバの管理者に2 要素認証のリセットを依頼してください。
 login.recoveryTitle	復旧コードを入力
 login.diagnosticsEmpty	サインインの試行はまだありません
-settings.serverNeedsVersion	サーバー %@ が必要
 settings.serverNeeds	%@ が必要
 settings.serverVersionRow	サーバーのバージョン
 settings.serverAddressRow	アドレス
@@ -1718,14 +1745,18 @@ common.defaultValue	デフォルト: %@
 common.expanded	展開済み
 common.collapsed	折りたたみ済み
 common.emailPlaceholder	name@example.com
-settings.otherAccounts#other	他の%lld件のアカウント
 browse.searchEverywhereTitle	見つかりませんか?
 browse.searchEverywhereSubtitle	すべてのフォルダで「%@」を検索
 transfers.title	転送
-transfers.cancelAllQuestion	完了していないものをすべてキャンセルしますか？
 transfers.keepGoing	続ける
 transfers.downloads	ダウンロード
 transfers.retryAllFailed	失敗したものをすべて再試行
+transfers.cancelUploadsQuestion	すべてのアップロードをキャンセルしますか？
+transfers.cancelDownloadsQuestion	すべてのダウンロードをキャンセルしますか？
+transfers.cancelAllMessage	完了したファイルは残ります。
+transfers.uploadProblems	%lld件の問題でアップロードが止まっています
+transfers.downloadProblems	%lld件の問題でダウンロードが止まっています
+transfers.reviewCertificate	証明書を確認
 textPreview.saveFailedMessage	変更内容はまだここに残っています。
 textPreview.conflictMessageNoVersions	自分のバージョンを残すと、サーバ上の変更は失われます。または、編集内容を破棄してサーバのファイルを読み込みます。
 browse.launchFolderChangeTitle	起動時に開く場所を変更しますか？
@@ -1750,7 +1781,6 @@ browse.openTrash	ゴミ箱を開く
 settings.toggleShowExtensionWhenRenaming	名前変更時に拡張子を表示
 settings.toggleShowExtensionWhenRenamingInfo	名前の変更欄では .pdf などのファイル拡張子を隠し、保存時に元に戻すため、名前の変更でファイルの種類が誤って変わることはありません。拡張子を表示して編集するにはオンにします。
 settings.toggleShowExtensionWhenRenamingHint	オフの場合、名前を変更してもファイルの種類が誤って変わることはありません。
-settings.brandingNameAndLogo	名前とロゴ
 settings.serverFeaturesHeader	機能
 settings.storageFootnoteDevice	キャッシュの消去はこのデバイスにのみ影響します。サーバー上のものは変更されません。
 settings.sectionPasting	ペースト
@@ -1768,3 +1798,7 @@ serverCertificate.trustNew	新しい証明書を信頼
 settings.switchAccountMessage	%2$@の%1$@に切り替えますか?
 settings.serverOlderNote	すべての機能を使うには、サーバを%@以降にアップデートしてください。
 settings.switchAccount	アカウントを切り替え
+settings.uploadDefaultsNeedsFolder	先にデフォルトのフォルダを選んでください。
+settings.groupApp	アプリ
+settings.groupAdministration	管理
+settings.signOutNamedTitle	%@をサインアウトしますか？

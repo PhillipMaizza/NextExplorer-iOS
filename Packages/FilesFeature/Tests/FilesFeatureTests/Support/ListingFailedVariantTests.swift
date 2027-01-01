@@ -17,6 +17,7 @@ struct ListingFailedVariantTests {
             (.serverProblem, .connected, .serverProblem),
             (.serverProblem, .disconnected, .serverProblem),
             (.noAccess, .disconnected, .noAccess),
+            (.clientCertificate, .connected, .clientCertificate),
             (.other, .disconnected, .other),
         ]
     )

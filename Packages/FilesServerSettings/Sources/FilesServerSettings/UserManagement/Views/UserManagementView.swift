@@ -19,6 +19,13 @@ public struct UserManagementView: View {
     public var body: some View {
         DSGroupedList {
             Section {
+                if store.phase == .loading, store.users.isEmpty {
+                    ForEach(ServerSettingsPlaceholder.users) { user in
+                        UserRow(user: user)
+                            .skeletonRow(isFirst: user.id == ServerSettingsPlaceholder.users.first?.id)
+                            .listRowBackground(Color.backgroundSecondary)
+                    }
+                }
                 ForEach(store.displayedUsers) { user in
                     Button {
                         store.send(.userButtonTapped(user.id))
@@ -36,15 +43,11 @@ public struct UserManagementView: View {
         .backgroundGradient(bottomEdge: .faded)
         .dismissKeyboardOnTap()
         .overlay { overlay }
-        .safeAreaInset(edge: .top, spacing: 0) {
-            PinnedTitleSearchHeader(
-                title: L10n.UserManagement.navigationTitle,
-                searchText: $store.searchQuery.sending(\.searchQueryChanged),
-                prompt: L10n.UserManagement.searchPrompt
-            )
-        }
-        // Title lives in the pinned header (see `PinnedTitleSearchHeader`).
-        .navigationTitle("")
+        .pinnedSearch(
+            text: $store.searchQuery.sending(\.searchQueryChanged),
+            prompt: L10n.UserManagement.searchPrompt
+        )
+        .navigationTitle(L10n.UserManagement.navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
         .prefersToolbarItemsInVerticalBar()
         .toolbar {
@@ -100,18 +103,20 @@ public struct UserManagementView: View {
 
     @ViewBuilder
     private var overlay: some View {
-        if store.phase == .loading, store.users.isEmpty {
-            DSSpinner()
-        } else if let error = store.phase.errorMessage, store.users.isEmpty {
+        if let error = store.phase.errorMessage, store.users.isEmpty {
             EmptyGuide(title: L10n.Common.loadFailedTitle) {
                 EmptyGuideTile(icon: IconKit.error, tone: .negative)
             } detail: {
                 GuideBody(error)
+            } actions: {
                 GuideButton(L10n.Common.retry) { store.send(.refreshRequested) }
-                    .padding(.top, .space4)
             }
-        } else if store.users.isEmpty {
-            EmptyStateView(icon: IconKit.people, message: L10n.UserManagement.emptyList)
+        } else if store.users.isEmpty, store.phase == .loaded {
+            EmptyGuide(title: L10n.UserManagement.emptyList) {
+                EmptyGuideTile(icon: IconKit.people)
+            } detail: {
+                GuideBody(L10n.UserManagement.emptyListHint)
+            }
         } else if store.isSearchWithoutResults {
             EmptyStateView(icon: IconKit.search, message: L10n.UserManagement.noSearchMatches(store.searchQuery))
         }
@@ -148,7 +153,7 @@ struct LabeledField<Content: View>: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: .space4) {
+        VStack(alignment: .leading, spacing: .space8) {
             if let help {
                 DSHelpLabel(title, help: help)
             } else {

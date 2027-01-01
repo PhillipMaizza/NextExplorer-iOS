@@ -9,15 +9,14 @@
             guard state.isSelecting, !state.selectedFavoriteIDs.isEmpty, state.canActOnSelection else { return [] }
             let offline = state.selectedOfflineAction ?? .add
             let keep = DSPanelAction(
-                offline == .add ? L10n.Offline.keepOffline : offline.title,
-                accessibilityTitle: offline.title,
+                offline.title,
                 icon: offline.icon,
                 isEnabled: state.selectedOfflineAction != nil,
                 trigger: .run { self.send(.bulkOfflineButtonTapped) }
             )
             guard state.dataSource == .live else { return [keep] }
             return [keep, DSPanelAction(
-                L10n.Favorites.unfavorite,
+                L10n.Common.remove,
                 accessibilityTitle: L10n.Favorites.actionRemoveFromFavorites,
                 icon: IconKit.unfavorite,
                 role: .destructive,

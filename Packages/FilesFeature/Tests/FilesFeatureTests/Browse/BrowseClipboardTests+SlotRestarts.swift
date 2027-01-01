@@ -96,9 +96,14 @@ extension BrowseClipboardTests {
     }
 
     func endRestart(_ store: TestStoreOf<BrowseFeature>, _ restart: SlotRestart, error: FilesClientError) async {
+        let message = switch restart {
+        case .delete, .keptDelete: error.message(titled: L10n.Error.deleteFailed)
+        case .extraction: error.message(titled: L10n.Error.archiveFailed)
+        case .create, .duplicate: error.userMessage
+        }
         let shown: (inout BrowseFeature.State) -> Void = {
-            $0.fileActionErrorMessage = error.userMessage
-            $0.toast.raise(.warning(error.userMessage))
+            $0.fileActionErrorMessage = message
+            $0.toast.raise(.warning(message))
         }
         switch restart {
         case .duplicate:

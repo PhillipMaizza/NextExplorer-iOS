@@ -59,11 +59,9 @@ struct TipJarSheet: View {
     private var content: some View {
         switch store.productsPhase {
         case .idle, .loading:
-            VStack(spacing: Metrics.rowSpacing) {
-                ForEach(TipProductID.all, id: \.self) { id in
-                    tierRow(TipProduct(id: id, displayName: L10n.TipJar.title, displayPrice: Metrics.placeholderPrice))
-                }
-            }
+            tierCard(TipProductID.all.map {
+                TipProduct(id: $0, displayName: L10n.TipJar.title, displayPrice: Metrics.placeholderPrice)
+            })
             .redacted(reason: .placeholder)
             .shimmering()
             .allowsHitTesting(false)
@@ -73,12 +71,21 @@ struct TipJarSheet: View {
             Button(L10n.Common.retry) { store.send(.retryButtonTapped) }
                 .buttonStyle(.ds(.secondary, width: .full))
         case .loaded:
-            VStack(spacing: Metrics.rowSpacing) {
-                ForEach(store.products) { product in
-                    tierRow(product)
+            tierCard(Array(store.products))
+        }
+    }
+
+    private func tierCard(_ products: [TipProduct]) -> some View {
+        VStack(spacing: .zero) {
+            ForEach(products) { product in
+                if product.id != products.first?.id {
+                    Divider()
                 }
+                tierRow(product)
             }
         }
+        .padding(.horizontal, Metrics.rowHorizontalPadding)
+        .dsCard(padding: .zero)
     }
 
     private func tierRow(_ product: TipProduct) -> some View {
@@ -96,11 +103,8 @@ struct TipJarSheet: View {
                 }
             }
             .padding(.vertical, Metrics.rowVerticalPadding)
-            .padding(.horizontal, Metrics.rowHorizontalPadding)
             .frame(maxWidth: .infinity)
-            .background(
-                RoundedRectangle(cornerRadius: .radiusControl).fill(Color.backgroundSecondary)
-            )
+            .contentShape(Rectangle())
         }
         .buttonStyle(DSPressableButtonStyle())
         .disabled(store.purchasingID != nil && store.purchasingID != product.id)

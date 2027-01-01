@@ -50,7 +50,7 @@ public struct AuthClient: Sendable {
     ) async throws -> [SessionCredentials]
     public var endSession: @Sendable (_ credentials: SessionCredentials) async -> Void
     public var setRequireSignIn: @Sendable (_ accountID: String, _ requireSignIn: RequireSignIn?) async throws -> Void
-    public var setProfile: @Sendable (_ accountID: String, _ displayName: String?, _ isAdmin: Bool) async throws -> Void
+    public var setProfile: @Sendable (_ accountID: String, _ user: User) async throws -> Void
     public var fetchLogo: @Sendable (_ logoURL: URL) async throws -> Data
     public var useSession: @Sendable (_ credentials: SessionCredentials) -> Void
 }

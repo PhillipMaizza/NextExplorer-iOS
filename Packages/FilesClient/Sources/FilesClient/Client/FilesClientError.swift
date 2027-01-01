@@ -63,6 +63,7 @@ public extension FilesClientError {
         switch self {
         case .offline, .network, .timedOut: .unreachable
         case .forbidden: .noAccess
+        case .clientCertificateRequired, .clientCertificateRejected: .clientCertificate
         case let .server(statusCode), let .serverMessage(statusCode, _):
             HTTPStatus.serverError.contains(statusCode) ? .serverProblem : .other
         default: .other

@@ -468,5 +468,23 @@ class IndexIsolationTests(unittest.TestCase):
                     os.environ["GIT_INDEX_FILE"] = real_index
             self.assertEqual(index.read_bytes(), before)
 
+
+class PackageMapTests(unittest.TestCase):
+    MANIFESTS = ["Packages/FilesArchive/Package.swift", "Packages/FilesArchiveReader/Package.swift"]
+
+    def test_a_longer_name_does_not_cover_a_missing_package(self):
+        document = "`FilesArchive` in prose\n| `FilesArchiveReader` | Reads zip |\n"
+        self.assertEqual(
+            check.check_package_map(self.MANIFESTS, document), ["docs/ARCHITECTURE.md: FilesArchive has no row"]
+        )
+
+    def test_a_row_whose_package_is_gone_is_reported(self):
+        document = "| `FilesArchive` | a |\n| `FilesArchiveReader` | b |\n| `Gone` | c |\n"
+        self.assertEqual(
+            check.check_package_map(self.MANIFESTS, document),
+            ["docs/ARCHITECTURE.md: Gone has a row but no package"],
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

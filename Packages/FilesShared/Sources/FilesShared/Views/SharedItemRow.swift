@@ -22,7 +22,7 @@ private enum Constants {
 
 /// One shared file or folder on the Shared list: icon, name and parent folder, who each share
 /// reaches in the top right corner (By me) or the sharer under the name (With me), and the
-/// nearest countdown on its own line. Fully expired items fade. Tap opens the item sheet.
+/// nearest countdown on its own line. Tap opens the item sheet.
 struct SharedItemRow: View {
     let item: SharedFeature.Item
     let serverURL: URL
@@ -33,28 +33,21 @@ struct SharedItemRow: View {
 
     var body: some View {
         Button(action: onTap) {
-            HStack(alignment: .top, spacing: .space12) {
+            HStack(spacing: .space12) {
                 SharedItemIcon(share: item.shares[0], name: item.name, serverURL: serverURL, isByMe: isByMe)
                     .frame(width: Constants.iconSize, height: Constants.iconSize)
-                    .dimmedWhenExpired(item.isExpired)
-
                 VStack(alignment: .leading, spacing: .space2) {
-                    HStack(alignment: .top, spacing: .space8) {
-                        Text(item.title)
-                            .type(.body2(.semibold), style: .primaryOnSurface)
-                            .lineLimit(Constants.titleLines)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .layoutPriority(1)
-                            .dimmedWhenExpired(item.isExpired)
-                        Spacer(minLength: .space4)
-                        if isByMe {
-                            SharedAudienceBadgeRow(badges: item.badges)
-                        }
-                    }
+                    Text(item.title)
+                        .type(.body2(.semibold), style: item.isExpired ? .secondary : .primaryOnSurface)
+                        .lineLimit(Constants.titleLines)
+                        .fixedSize(horizontal: false, vertical: true)
                     locationText
                     sharerAndExpiry
                 }
                 .frame(maxWidth: .infinity, minHeight: Constants.iconSize, alignment: .leading)
+                if isByMe {
+                    SharedAudienceBadgeRow(badges: item.badges)
+                }
             }
             .padding(.horizontal, .space16)
             .padding(.vertical, .space16)
@@ -75,14 +68,12 @@ struct SharedItemRow: View {
         HStack(spacing: .space8) {
             if !isByMe, let sharer = item.badges.first?.people.first {
                 AvatarView.person(sharer.name, size: Constants.sharerAvatarSize)
-                    .dimmedWhenExpired(item.isExpired)
                     .accessibilityHidden(true)
                 HStack(spacing: .zero) {
                     Text(sharer.name)
                         .type(.body3(.regular), style: .secondary)
                         .lineLimit(1)
-                        .dimmedWhenExpired(item.isExpired)
-                    if daysLeft != nil {
+                    if hasExpiryText {
                         Text(verbatim: InspectorMetrics.separator)
                             .type(.body3(.regular), style: .secondary)
                     }
@@ -97,11 +88,34 @@ struct SharedItemRow: View {
 
     @ViewBuilder
     private var countdown: some View {
-        if let daysLeft {
-            Text(L10n.Shared.daysLeft(daysLeft))
-                .type(.caption(.semibold), style: .warning)
-                .fixedSize()
+        if item.isExpired {
+            Text(L10n.Shared.metaExpired)
+                .type(.caption(.semibold), style: .error)
+        } else {
+            HStack(spacing: .zero) {
+                if let daysLeft {
+                    Text(L10n.Shared.daysLeft(daysLeft))
+                        .type(.caption(.semibold), style: .warning)
+                }
+                if daysLeft != nil, expiredCount > 0 {
+                    Text(verbatim: InspectorMetrics.separator)
+                        .type(.caption(.regular), style: .secondary)
+                }
+                if expiredCount > 0 {
+                    Text(L10n.Shared.linksExpired(expiredCount))
+                        .type(.caption(.semibold), style: .error)
+                }
+            }
+            .fixedSize()
         }
+    }
+
+    private var expiredCount: Int {
+        item.badges.count { $0.expiry == .expired }
+    }
+
+    private var hasExpiryText: Bool {
+        item.isExpired || daysLeft != nil || expiredCount > 0
     }
 
     @ViewBuilder

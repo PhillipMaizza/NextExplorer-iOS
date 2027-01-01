@@ -17,6 +17,8 @@ struct LoadFailureTests {
         ),
         (.server(statusCode: HTTPStatus.conflict.rawValue), .other),
         (.forbidden(message: nil), .noAccess),
+        (.clientCertificateRequired, .clientCertificate),
+        (.clientCertificateRejected, .clientCertificate),
         (.decoding(TestFailure.badResponse), .other),
         (.sessionExpired, .other),
     ])

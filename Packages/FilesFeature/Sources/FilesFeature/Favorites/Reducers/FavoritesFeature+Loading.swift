@@ -13,7 +13,7 @@ extension FavoritesFeature {
             state.phase = .failure(error)
         } else {
             state.phase = .loaded
-            state.actionErrorMessage = error.userMessage
+            state.actionErrorMessage = error.message(titled: L10n.Error.refreshFailed)
         }
         return .none
     }

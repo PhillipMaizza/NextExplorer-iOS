@@ -33,7 +33,7 @@ extension FileActionsMenu {
         #elseif os(iOS)
             MenuAction(
                 L10n.Browse.actionExtract,
-                subtitle: L10n.Settings.serverNeedsVersion(version),
+                subtitle: L10n.Settings.serverNeeds(version),
                 MenuIcon.extract.image
             ) {}
         #endif

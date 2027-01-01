@@ -46,7 +46,6 @@ enum SettingsMenuEntry: CaseIterable {
     case offline
     case administration
     case users
-    case developers
     case licenses
 
     var title: String {
@@ -59,8 +58,7 @@ enum SettingsMenuEntry: CaseIterable {
         case .offline: L10n.Offline.sectionTitle
         case .administration: L10n.Settings.sectionAdmin
         case .users: L10n.Settings.rowUserManagement
-        case .developers: L10n.ApiTokens.navigationTitle
-        case .licenses: L10n.Settings.sectionLicenses
+        case .licenses: L10n.Licenses.navigationTitle
         }
     }
 
@@ -74,15 +72,12 @@ enum SettingsMenuEntry: CaseIterable {
         case .offline: IconKit.availableOffline
         case .administration: IconKit.serverRack
         case .users: IconKit.people
-        case .developers: IconKit.key
         case .licenses: IconKit.kindCode
         }
     }
 
     var accessibilityIdentifier: String {
         switch self {
-        // Kept from when API Tokens was its own row, so the token UI tests still find it.
-        case .developers: AccessibilityIdentifiers.Settings.apiTokensRow
         case .general: AccessibilityIdentifiers.Settings.page(.general)
         case .display: AccessibilityIdentifiers.Settings.page(.display)
         case .folders: AccessibilityIdentifiers.Settings.page(.folders)
@@ -94,13 +89,27 @@ enum SettingsMenuEntry: CaseIterable {
         case .licenses: AccessibilityIdentifiers.Settings.page(.licenses)
         }
     }
+}
 
-    var isAdminOnly: Bool {
-        self == .administration || self == .users
+enum SettingsMenuGroup: CaseIterable {
+    case app
+    case files
+    case administration
+
+    var title: String {
+        switch self {
+        case .app: L10n.Settings.groupApp
+        case .files: L10n.Settings.sectionFiles
+        case .administration: L10n.Settings.groupAdministration
+        }
     }
 
-    var isAboutTheApp: Bool {
-        self == .licenses
+    var entries: [SettingsMenuEntry] {
+        switch self {
+        case .app: [.general, .display]
+        case .files: [.folders, .sharedFiles, .storage, .offline]
+        case .administration: [.administration, .users]
+        }
     }
 }
 
@@ -134,30 +143,27 @@ struct SettingsMenuSection: View {
     let store: StoreOf<SettingsFeature>
     let onOpen: (SettingsPage) -> Void
 
-    private var entries: [SettingsMenuEntry] {
-        SettingsMenuEntry.allCases.filter { !$0.isAdminOnly || store.user.isAdmin }
-    }
-
     var body: some View {
-        Section {
-            rows(entries.filter { !$0.isAboutTheApp })
+        ForEach(
+            SettingsMenuGroup.allCases.filter { $0 != .administration || store.user.isAdmin },
+            id: \.self
+        ) { group in
+            Section {
+                ForEach(group.entries, id: \.self, content: row)
+            } header: {
+                SettingsSectionHeader(group.title)
+            }
+            .listRowBackground(Color.backgroundSecondary)
         }
-        .listRowBackground(Color.backgroundSecondary)
         SupportSettingsSection(filter: SettingsSearchFilter(query: ""))
-        LegalSettingsSection(filter: SettingsSearchFilter(query: ""))
-        Section {
-            rows(entries.filter(\.isAboutTheApp))
-        }
-        .listRowBackground(Color.backgroundSecondary)
+        LegalSettingsSection(filter: SettingsSearchFilter(query: "")) { row(.licenses) }
     }
 
-    private func rows(_ entries: [SettingsMenuEntry]) -> some View {
-        ForEach(entries, id: \.self) { entry in
-            DSNavigationRow(title: entry.title, icon: entry.icon) {
-                open(entry)
-            }
-            .accessibilityIdentifier(entry.accessibilityIdentifier)
+    private func row(_ entry: SettingsMenuEntry) -> some View {
+        DSNavigationRow(title: entry.title, icon: entry.icon) {
+            open(entry)
         }
+        .accessibilityIdentifier(entry.accessibilityIdentifier)
     }
 
     private func open(_ entry: SettingsMenuEntry) {
@@ -175,7 +181,6 @@ struct SettingsMenuSection: View {
             }
         case .administration: onOpen(.administration)
         case .users: store.send(.admin(.paneOpened(.users)))
-        case .developers: store.send(.security(.apiTokensButtonTapped))
         case .licenses: onOpen(.licenses)
         }
     }
@@ -256,9 +261,15 @@ extension View {
 #if os(iOS)
     private struct SettingsSectionSpacing: ViewModifier {
         @Environment(\.isRegularLayout) private var isRegularLayout
+        @Environment(\.isSettingsSubpage) private var isSettingsSubpage
+
+        private var spacing: ListSectionSpacing {
+            if isRegularLayout { return .custom(.space40) }
+            return isSettingsSubpage ? .custom(.space32) : .default
+        }
 
         func body(content: Content) -> some View {
-            content.listSectionSpacing(isRegularLayout ? .custom(.space40) : .default)
+            content.listSectionSpacing(spacing)
         }
     }
 #endif

@@ -162,7 +162,7 @@ extension FavoritesFeature {
 
         case let .removeResponse(id, .failure(error)):
             state.removingIDs.remove(id)
-            state.actionErrorMessage = error.userMessage
+            state.actionErrorMessage = error.message(titled: L10n.Error.favoriteFailed)
             return .none
 
         case let .editButtonTapped(favorite):
@@ -214,6 +214,10 @@ extension FavoritesFeature {
 
         case let .search(.delegate(.failed(message))):
             state.actionErrorMessage = message
+            return .none
+
+        case .search(.searchQueryChanged):
+            state.selectedFavoriteIDs.formIntersection(state.visibleFavoriteIDs)
             return .none
 
         case .search:

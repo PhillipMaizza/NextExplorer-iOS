@@ -18,13 +18,36 @@ struct DSKeepsSheetOpen: PreferenceKey {
 }
 
 public extension View {
-    func dsDiscardGuard(isDirty: Bool) -> some View {
-        modifier(DSDiscardGuard(isDirty: isDirty))
+    func dsDiscardGuard(isDirty: Bool, canSave: Bool, onSave: @escaping () -> Void) -> some View {
+        modifier(DSDiscardGuard(isDirty: isDirty, canSave: canSave, onSave: onSave))
+    }
+}
+
+public extension DSAlertSheet {
+    static func unsavedChanges(
+        canSave: Bool = true,
+        onSave: @escaping () -> Void = {},
+        onDiscard: @escaping () -> Void,
+        onCancel: @escaping () -> Void
+    ) -> DSAlertSheet {
+        DSAlertSheet(
+            icon: canSave ? .rename : .warning,
+            title: canSave ? L10n.Dialog.saveChangesTitle : L10n.EditShare.discardTitle,
+            message: L10n.TextPreview.unsavedMessage,
+            confirmTitle: canSave ? L10n.Common.save : L10n.EditShare.discard,
+            neutralTitle: canSave ? L10n.TextPreview.dontSave : nil,
+            role: canSave ? .standard : .destructive,
+            onConfirm: canSave ? onSave : onDiscard,
+            onNeutral: canSave ? onDiscard : nil,
+            onDismiss: onCancel
+        )
     }
 }
 
 private struct DSDiscardGuard: ViewModifier {
     let isDirty: Bool
+    let canSave: Bool
+    let onSave: () -> Void
     @State private var pendingClose: (() -> Void)?
 
     func body(content: Content) -> some View {
@@ -33,18 +56,18 @@ private struct DSDiscardGuard: ViewModifier {
             .preference(key: DSKeepsSheetOpen.self, value: isDirty)
             .interactiveDismissDisabled(isDirty)
             .dsAlert(isPresented: .constant(pendingClose != nil)) {
-                DSAlertSheet(
-                    icon: .warning,
-                    title: L10n.EditShare.discardTitle,
-                    confirmTitle: L10n.EditShare.discard,
-                    dismissTitle: L10n.EditShare.keepEditing,
-                    role: .destructive,
-                    onConfirm: {
+                .unsavedChanges(
+                    canSave: canSave,
+                    onSave: {
+                        pendingClose = nil
+                        onSave()
+                    },
+                    onDiscard: {
                         let close = pendingClose
                         pendingClose = nil
                         close?()
                     },
-                    onDismiss: { pendingClose = nil }
+                    onCancel: { pendingClose = nil }
                 )
             }
     }
@@ -60,6 +83,6 @@ private struct DSDiscardGuard: ViewModifier {
             }
             .padding(.space24)
         }
-        .dsDiscardGuard(isDirty: !text.isEmpty)
+        .dsDiscardGuard(isDirty: !text.isEmpty, canSave: true, onSave: {})
     }
 }

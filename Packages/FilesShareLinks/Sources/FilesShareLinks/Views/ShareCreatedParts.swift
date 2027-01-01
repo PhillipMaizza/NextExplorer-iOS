@@ -43,7 +43,7 @@ struct ShareRecipientList: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: .space8) {
-            DSFieldLabel(title)
+            DSFieldLabel(title).cardTitleEdge()
             Group {
                 if recipients.isEmpty {
                     audienceRow
@@ -71,17 +71,13 @@ struct ShareRecipientList: View {
     }
 
     private var people: some View {
-        ScrollView(.horizontal) {
-            HStack(alignment: .top, spacing: .space12) {
-                ForEach(recipients) { user in
-                    SharePersonTile(name: user.displayLabel)
-                        .accessibilityElement(children: .ignore)
-                        .accessibilityLabel(user.displayLabel)
-                }
+        SharePeopleStrip {
+            ForEach(recipients) { user in
+                SharePersonTile(name: user.displayLabel)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(user.displayLabel)
             }
-            .padding(.space16)
         }
-        .scrollIndicators(.hidden)
     }
 }
 

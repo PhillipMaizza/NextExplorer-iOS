@@ -27,6 +27,7 @@ struct ServerSettingsFormatTests {
 
     @Test func bytesUseTheFileCountStyle() {
         #expect(ServerSettingsFormat.bytes(TestValue.kilobyte) == "1 KB")
+        #expect(ServerSettingsFormat.bytes(.zero) == "0 bytes")
     }
 
     @Test func aVersionSizeReadsInTheFileCountStyle() {

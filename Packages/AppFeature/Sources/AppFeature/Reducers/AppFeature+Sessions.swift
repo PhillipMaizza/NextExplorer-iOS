@@ -49,9 +49,10 @@ extension AppFeature {
 
     func validated(_ state: inout State, user: User, credentials: SessionCredentials) -> Effect<Action> {
         guard credentials.accountID == state.currentAccountID else { return .none }
-        guard credentials.username == nil || credentials.username == user.username else {
+        guard credentials.belongs(to: user) else {
             return tearDownExpired(state, accountID: credentials.accountID)
         }
+        let user = user.named(credentials.username)
         state.clearSessionExpiry()
         state.returnAccountID = nil
         let recordOwner = beginDownloadScope(
@@ -88,10 +89,10 @@ extension AppFeature {
         if state.returnAccountID == nil {
             state.returnAccountID = leavingAccountID
         }
-        if credentials.isLocked {
+        if credentials.isLocked || state.unsavedLocks.contains(credentials.accountID) {
             return .concatenate(
                 stopOfflineWork(leaving: leavingAccountID),
-                .send(.lockShown(AccountSummary(credentials, isActive: true))),
+                .send(.lockShown(AccountSummary(credentials.locked, isActive: true))),
                 refreshAccounts
             )
         }
@@ -127,10 +128,24 @@ extension AppFeature {
         state.didAuthenticateFromLogin = true
         state.destination = authenticatedDestination(serverURL: serverURL, user: user, accountID: accountID)
         let purge = purgeLocalData(.keepingActiveTransfers)
+        let accountCacheWipe = accountCacheWipe
+        let authClient = authClient
         return .merge(
             refreshAccounts,
-            .run { _ in purge() }
-                .concatenate(with: recordOwner),
+            .run { send in
+                let sessions = try? await authClient.listSessionsOrThrow()
+                let others = sessions?.filter { $0.accountID != accountID }
+                if others?.isEmpty == true {
+                    purge()
+                    return
+                }
+                await accountCacheWipe.finishPending(authClient: authClient)
+                let unlockedIDs = Self.unlockedIDs(in: others ?? [])
+                if !unlockedIDs.isEmpty {
+                    await send(.lockFailed(unlockedIDs))
+                }
+            }
+            .concatenate(with: recordOwner),
             pruneClientCertificates(keeping: serverURL)
         )
     }

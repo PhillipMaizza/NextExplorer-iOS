@@ -24,6 +24,10 @@ extension DestinationPickerFeature.State {
         showsItems && purpose != .upload
     }
 
+    var needsRestoreFolder: Bool {
+        purpose == .restore && directoryPath.isEmpty
+    }
+
     var showsRestoreGuide: Bool {
         purpose == .restore
     }
@@ -55,7 +59,7 @@ extension DestinationPickerFeature.State {
     var showsItems: Bool {
         switch purpose {
         case .move, .copy, .upload: !items.isEmpty
-        case .restore, .replaceFile, .launchFolder: false
+        case .restore, .replaceFile, .launchFolder, .accessRule: false
         }
     }
 
@@ -117,7 +121,12 @@ extension DestinationPickerFeature.State {
 
     var phoneRecentRows: [PickerFolderRow] {
         displayedRecents.map {
-            PickerFolderRow(id: $0, title: ($0 as NSString).lastPathComponent, subtitle: $0, glyph: IconKit.time)
+            PickerFolderRow(
+                id: $0,
+                title: ($0 as NSString).lastPathComponent,
+                subtitle: PersonalSpace.trail($0),
+                glyph: IconKit.time
+            )
         }
     }
 
@@ -132,7 +141,8 @@ extension DestinationPickerFeature.State {
     }
 
     var phoneFoldersTitle: String? {
-        showsShortcuts ? openFolderName.map { L10n.Browse.destinationPickerInside($0) } : nil
+        guard showsShortcuts else { return nil }
+        return openFolderName.map { L10n.Browse.destinationPickerInside($0) } ?? L10n.Browse.destinationPickerLocations
     }
 
     var phoneFolderRows: [PickerFolderRow] {
@@ -146,7 +156,7 @@ extension DestinationPickerFeature.State {
 
     var phoneSearchRows: [PickerFolderRow] {
         searchResults.map {
-            PickerFolderRow(id: $0.id, title: $0.name, subtitle: $0.path.isEmpty ? nil : $0.path)
+            PickerFolderRow(id: $0.id, title: $0.name, subtitle: $0.path.isEmpty ? nil : PersonalSpace.trail($0.path))
         }
     }
 

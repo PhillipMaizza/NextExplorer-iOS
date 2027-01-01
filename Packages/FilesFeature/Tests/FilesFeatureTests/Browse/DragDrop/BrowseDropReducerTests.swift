@@ -261,8 +261,8 @@ struct BrowseDropReducerTests {
         await store.receive(\.transfer.transferResponse.failure) {
             $0.isPerformingFileAction = false
             $0.transfer.phase = .failed(movingRetry([report], to: TestPath.docsArchive).resolved(.keepBoth))
-            $0.transfer.transferErrorMessage = rejection.userMessage
-            $0.toast.raise(.transferFailed(rejection.userMessage))
+            $0.transfer.transferErrorMessage = rejection.message(titled: L10n.Error.transferFailed)
+            $0.toast.raise(.transferFailed(rejection.message(titled: L10n.Error.transferFailed)))
         }
         await store.receive(\.transfer.delegate.failed)
     }

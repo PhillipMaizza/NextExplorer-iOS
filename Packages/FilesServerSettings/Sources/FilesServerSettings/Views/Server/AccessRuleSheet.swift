@@ -1,6 +1,8 @@
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
+import FilesSupport
+import FolderPickerFeature
 import Localization
 import SwiftUI
 
@@ -10,30 +12,27 @@ struct AccessRuleSheet: View {
 
     var body: some View {
         DSDynamicHeightSheet(maxHeightFraction: DSSheetHeight.tallFraction) {
-            VStack(alignment: .leading, spacing: .space16) {
+            VStack(alignment: .leading, spacing: .space24) {
                 DSSheetHeader(
                     icon: IconKit.folder,
-                    title: store.original?.path ?? L10n.AccessRules.newRule,
+                    title: store.isNew ? L10n.AccessRules.newRule : L10n.AccessRules.editRule,
                     closeAccessibilityLabel: L10n.Common.close,
                     leading: AnyView(FolderTile(size: EmptyGuideTile.cardSize)),
                     onClose: onClose
                 )
-                LabeledField(L10n.ShareUpload.folderLabel) {
-                    DSTextField(
-                        L10n.ShareUpload.folderLabel,
-                        text: $store.rule.path.sending(\.pathChanged),
-                        prompt: Text(L10n.AccessRules.pathPlaceholder)
+                DSNavigationRow(
+                    title: L10n.ShareUpload.folderLabel,
+                    icon: IconKit.folder,
+                    accessory: .navigation(
+                        value: store.rule.isBlank
+                            ? L10n.Uploads.reviewChooseFolder
+                            : PersonalSpace.trail(store.rule.path)
                     )
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
-                    .environment(\.hasOuterFieldLabel, true)
-                    .leftToRightText()
-                    .onSubmit { store.send(.saveButtonTapped) }
+                ) {
+                    store.send(.folderButtonTapped)
                 }
-                if let message = store.errorMessage {
-                    DSNote(message, kind: .error)
-                }
-                Card {
+                .dsCard()
+                Card(L10n.CreateShare.summaryAccess) {
                     ChoiceRowList(
                         items: AccessRule.Permission.allCases,
                         title: \.title,
@@ -54,6 +53,9 @@ struct AccessRuleSheet: View {
         } footer: {
             DSSheetFooter {
                 VStack(spacing: .space8) {
+                    if let message = store.failureMessage {
+                        DSNote(message, kind: .error)
+                    }
                     Button(store.isNew ? L10n.AccessRules.addRule : L10n.AccessRules.saveButton) {
                         store.send(.saveButtonTapped)
                     }
@@ -68,13 +70,19 @@ struct AccessRuleSheet: View {
             }
         }
         .interactiveDismissDisabled(store.isSaving)
-        .dsDiscardGuard(isDirty: store.isDirty)
+        .sheet(item: $store.scope(state: \.folderPicker, action: \.folderPicker)) {
+            DestinationPickerView(store: $0)
+        }
+        .dsDiscardGuard(isDirty: store.isDirty, canSave: store.isSaveEnabled) {
+            store.send(.saveButtonTapped)
+        }
         .dsAlert(isPresented: .shown(store.phase == .confirmingRemoval)) {
             DSAlertSheet(
                 icon: .delete,
                 title: L10n.AccessRules.removeTitle,
                 message: L10n.AccessRules.removeMessage(store.rule.path),
                 confirmTitle: L10n.AccessRules.removeRule,
+                dismissTitle: L10n.Dialog.keepRule,
                 role: .destructive,
                 onConfirm: { store.send(.removeConfirmed) },
                 onDismiss: { store.send(.removeCancelled) }
@@ -85,7 +93,7 @@ struct AccessRuleSheet: View {
 
 #Preview("Edit") {
     AccessRuleSheet(
-        store: Store(initialState: .init(editing: AccessRule(
+        store: Store(initialState: .init(serverURL: ServerSettingsPreview.serverURL, editing: AccessRule(
             id: "1",
             path: "Documents/Reports",
             isRecursive: true,
@@ -97,7 +105,9 @@ struct AccessRuleSheet: View {
 
 #Preview("New, dark") {
     AccessRuleSheet(
-        store: Store(initialState: .init(newRuleID: "1")) { AccessRuleEditorFeature() },
+        store: Store(initialState: .init(serverURL: ServerSettingsPreview.serverURL, newRuleID: "1")) {
+            AccessRuleEditorFeature()
+        },
         onClose: {}
     )
     .preferredColorScheme(.dark)

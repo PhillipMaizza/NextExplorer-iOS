@@ -108,7 +108,7 @@
                 hasDot: info.showsOlderServerDot(on: category),
                 action: { store.send(.macCategorySelected(category)) },
                 trailing: {
-                    if let note = info.shortServerNote(for: category) {
+                    if let note = info.serverNote(for: category) {
                         Text(note).type(.body3(.regular), style: .secondary).lineLimit(1)
                     }
                 }

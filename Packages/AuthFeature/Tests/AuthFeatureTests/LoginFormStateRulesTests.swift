@@ -1,7 +1,18 @@
 @testable import AuthFeature
+import Localization
 import Testing
+import TestUtils
 
 struct LoginFormStateRulesTests {
+    @Test("Only a form that can change the address asks to check it")
+    func unreachableServer() {
+        let editable = LoginFormFeature.State(knownServer: TestHost.serverURL)
+        let locked = LoginFormFeature.State(unlocking: TestHost.serverURL, identifier: TestAccount.username)
+
+        #expect(LoginFormFeature.message(for: .network(""), on: editable.messagePage) == L10n.Login.errorUnreachable)
+        #expect(LoginFormFeature.message(for: .network(""), on: locked.messagePage) == L10n.Error.offline)
+    }
+
     @Test("Each field is marked invalid only by its own highlight or by both", arguments: [
         (LoginFormFeature.InvalidFieldHighlight.none, false, false),
         (.identifier, true, false),

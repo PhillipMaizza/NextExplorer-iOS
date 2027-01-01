@@ -35,6 +35,7 @@ extension ListingFailedVariant {
              .other: message.firstMatch(of: Self.statusCodePattern).flatMap { Int($0.1) }.map(GuideStatus.code)
         case .offline: GuideStatus(chip: L10n.Tab.offline, name: L10n.EmptyGuide.noConnection)
         case .unreachable: GuideStatus(chip: L10n.EmptyGuide.noResponse, name: nil)
+        case .clientCertificate: nil
         }
     }
 }

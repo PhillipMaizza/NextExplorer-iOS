@@ -1,5 +1,7 @@
 import ComposableArchitecture
 import CoreModels
+import FolderPickerFeature
+import Foundation
 import Localization
 
 @Reducer
@@ -13,16 +15,20 @@ public struct AccessRuleEditorFeature {
 
     @ObservableState
     public struct State: Equatable {
+        let serverURL: URL
         let original: AccessRule?
         var rule: AccessRule
         var phase = Phase.editing
+        @Presents var folderPicker: DestinationPickerFeature.State?
 
-        init(editing rule: AccessRule) {
+        init(serverURL: URL, editing rule: AccessRule) {
+            self.serverURL = serverURL
             original = rule
             self.rule = rule
         }
 
-        init(newRuleID: AccessRule.ID) {
+        init(serverURL: URL, newRuleID: AccessRule.ID) {
+            self.serverURL = serverURL
             original = nil
             rule = AccessRule(id: newRuleID, path: "", isRecursive: true, permission: .readOnly)
         }
@@ -32,7 +38,7 @@ public struct AccessRuleEditorFeature {
         }
 
         var isDirty: Bool {
-            rule != original ?? Self(newRuleID: rule.id).rule
+            rule != original ?? Self(serverURL: serverURL, newRuleID: rule.id).rule
         }
 
         var isSaving: Bool {
@@ -43,16 +49,15 @@ public struct AccessRuleEditorFeature {
             rule.isPathAccepted && rule != original && !isSaving
         }
 
-        var errorMessage: String? {
-            if case let .failed(message) = phase {
-                return message
-            }
-            return rule.isBlank || rule.isPathAccepted ? nil : L10n.AccessRules.errorPath(rule.path)
+        var failureMessage: String? {
+            guard case let .failed(message) = phase else { return nil }
+            return message
         }
     }
 
     public enum Action: Equatable, Sendable {
-        case pathChanged(String)
+        case folderButtonTapped
+        case folderPicker(PresentationAction<DestinationPickerFeature.Action>)
         case permissionSelected(AccessRule.Permission)
         case recursiveChanged(Bool)
         case saveButtonTapped
@@ -71,9 +76,25 @@ public struct AccessRuleEditorFeature {
     public var body: some ReducerOf<Self> {
         Reduce { state, action in
             switch action {
-            case let .pathChanged(path):
+            case .folderButtonTapped:
+                guard !state.isSaving else { return .none }
+                state.folderPicker = DestinationPickerFeature.State(
+                    serverURL: state.serverURL,
+                    accessRuleStartingAt: (state.rule.path as NSString).deletingLastPathComponent
+                )
+                return .none
+
+            case let .folderPicker(.presented(.delegate(.confirmed(path)))):
+                state.folderPicker = nil
                 state.rule.path = path
                 state.phase = .editing
+                return .none
+
+            case .folderPicker(.presented(.delegate(.cancelled))):
+                state.folderPicker = nil
+                return .none
+
+            case .folderPicker:
                 return .none
 
             case let .permissionSelected(permission):
@@ -113,6 +134,9 @@ public struct AccessRuleEditorFeature {
             case .delegate:
                 return .none
             }
+        }
+        .ifLet(\.$folderPicker, action: \.folderPicker) {
+            DestinationPickerFeature()
         }
     }
 }

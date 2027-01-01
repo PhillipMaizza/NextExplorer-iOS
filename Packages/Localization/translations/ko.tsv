@@ -54,9 +54,7 @@ thumbnailSize.medium	보통
 thumbnailSize.large	크게
 grid.sectionFolders	폴더
 grid.sectionFiles	파일
-grid.settingsTitle	격자
 grid.settingsButton	격자 설정
-grid.sizeTitle	크기
 dateFormat.automatic	자동
 browse.navigationTitle	탐색
 browse.scopeThisFolder	이 폴더
@@ -174,8 +172,6 @@ favorites.editSave	저장
 favorites.reorderFailed	새 순서를 저장할 수 없습니다.
 favorites.removeConfirm#other	즐겨찾기 %lld개를 제거할까요?
 favorites.removeMessage	즐겨찾기에서만 제거됩니다.
-downloads.errorNameExists	같은 이름의 파일이 이미 있습니다.
-downloads.errorInvalidName	해당 이름은 허용되지 않습니다.
 downloads.errorMissing	해당 파일을 더 이상 찾을 수 없습니다.
 downloads.errorGeneric	해당 작업을 완료할 수 없습니다.
 downloads.shareNamed	%@ 공유
@@ -233,7 +229,6 @@ shared.filterAll	전체
 shared.filterAnyone	누구나
 shared.daysLeft#other	%lld일 남음
 shared.itemCount#other	항목 %lld개
-shared.pathStep	%1$@ › %2$@
 common.on	켬
 common.off	끔
 common.none	없음
@@ -308,6 +303,8 @@ shared.copiedFolderZip	폴더 ZIP 링크가 복사됨
 shared.copiedDirectFile	직접 파일 링크가 복사됨
 shared.filteredByPeople#other	%lld명으로 필터링됨
 shared.deleteNamedTitle	“%@”을(를) 삭제할까요?
+shared.linksExpired	만료된 링크: %lld
+shared.pathStep	%1$@ › %2$@
 createShare.title	공유 링크 만들기
 createShare.titleCreated	공유가 생성됨
 createShare.sectionLabel	레이블
@@ -315,7 +312,6 @@ createShare.sectionWhoCanAccess	접근할 수 있는 사람
 createShare.addPeople	사용자 추가
 createShare.sectionShareLink	공유 링크
 createShare.togglePasswordProtect	비밀번호 보호
-createShare.toggleSetExpiration	만료 날짜 설정
 createShare.fieldExpires	만료
 createShare.submit	공유 링크 만들기
 createShare.loadingUsers	사용자 불러오는 중…
@@ -356,7 +352,6 @@ editShare.custom	사용자 지정
 editShare.neverFooter	삭제할 때까지 링크가 유지됩니다.
 editShare.usersHint	선택한 사람만, 로그인 후.
 editShare.discardTitle	변경 사항을 버리시겠습니까?
-editShare.discardMessage	이 링크의 변경 사항이 저장되지 않았습니다.
 editShare.discard	버리기
 editShare.keepEditing	계속 편집
 thumbnailSettings.navigationTitle	썸네일
@@ -367,12 +362,12 @@ thumbnailSettings.quality	품질
 thumbnailSettings.qualityHelp	높을수록 더 좋아 보이고 더 많은 공간을 사용합니다.
 thumbnailSettings.maxDimension	최대 크기
 thumbnailSettings.maxDimensionHelp	생성된 썸네일의 가장 긴 변, 픽셀 단위.
-thumbnailSettings.concurrency	동시 처리
+thumbnailSettings.concurrency	동시에 만드는 썸네일
 thumbnailSettings.concurrencyHelp	서버가 한 번에 만드는 썸네일 수.
 thumbnailSettings.unavailable	썸네일 설정은 관리자만 사용할 수 있습니다.
 thumbnailSettings.saveButton	변경 사항 저장
 accessRules.navigationTitle	폴더 접근 규칙
-accessRules.subtitle	특정 경로에 대한 읽기 및 쓰기 접근을 재정의합니다.
+accessRules.subtitle	규칙은 한 폴더에서 할 수 있는 작업을 바꿉니다. 읽기 전용은 변경을 막습니다. 숨김은 목록에서 폴더를 제거합니다.
 accessRules.addRule	규칙 추가
 accessRules.errorPath	‘%@’은(는) 볼륨 안에 있는 폴더의 경로가 아닙니다.
 accessRules.empty	구성된 접근 규칙이 없습니다
@@ -392,6 +387,7 @@ accessRules.removeRule	규칙 제거
 accessRules.newRule	새로운 규칙
 accessRules.unavailable	접근 규칙은 관리자만 사용할 수 있습니다.
 accessRules.saveButton	변경 사항 저장
+accessRules.editRule	규칙 편집
 settings.changesSaved	변경 사항이 저장됨
 settings.rowThumbnails	썸네일
 settings.rowAccessRules	폴더 접근 규칙
@@ -402,7 +398,6 @@ settings.sectionDisplay	디스플레이
 settings.sectionStorage	저장 공간
 settings.sectionServerStorage	서버에 있음
 settings.serverStorageUsed	%2$@ 중 %1$@ 사용됨
-settings.sectionLicenses	라이선스
 settings.sectionLegal	법률
 settings.sectionAdmin	관리
 settings.adminGroupAccess	접근 및 복구
@@ -421,7 +416,7 @@ settings.toggleKeepClipboard	붙여넣기 후 항목 유지
 settings.toggleKeepClipboardSubtitle	복사한 항목은 다른 폴더에 붙여넣을 수 있도록 유지됩니다. 이동한 항목은 항상 지워집니다.
 settings.rowDateFormat	날짜 형식
 settings.rowLanguage	언어
-settings.rowThumbnailSize	썸네일 크기
+settings.rowThumbnailSize	격자 크기
 settings.rowRemoveAllDownloads	모든 다운로드 제거
 settings.rowClearCache	캐시 지우기
 settings.rowOpenSourceLicenses	오픈 소스 라이선스
@@ -430,7 +425,7 @@ settings.rowTermsOfUse	이용약관
 settings.rowUserManagement	사용자 관리
 settings.rowChangePassword	비밀번호 변경
 settings.rowServer	서버
-settings.rowBranding	브랜딩
+settings.rowBranding	이름 및 로고
 settings.storageFootnote	이 기기에만 적용됩니다. 서버에서는 아무것도 삭제되지 않습니다.
 settings.storageFootnoteMac	캐시를 지워도 이 Mac에만 적용되며 서버에는 영향을 주지 않습니다.
 settings.removeAllDownloadsTitle	모든 다운로드를 제거할까요?
@@ -458,6 +453,7 @@ serverDetails.updateButton	변경 사항 저장
 serverDetails.logoErrorTooLarge	이미지가 너무 큽니다. 2MB 미만의 이미지를 선택하세요.
 serverDetails.cameraDeniedTitle	카메라 접근 꺼짐
 serverDetails.cameraDeniedMessage	사진을 촬영하려면 설정에서 카메라 접근을 켜세요.
+serverDetails.nameHelp	웹 앱 상단과 로그인 페이지에 표시됩니다. 변경 사항은 모두에게 보입니다.
 licenses.navigationTitle	오픈 소스 라이선스
 fileInfo.navigationTitleFolder	폴더
 fileInfo.rowKind	종류
@@ -487,7 +483,6 @@ permissions.titleFor	“%@” 권한
 permissions.sectionMode	모드
 permissions.numericLabel	숫자
 permissions.applyToEnclosed	포함된 항목에 적용
-permissions.apply	적용
 permissions.fieldOwner	소유자
 permissions.fieldGroup	그룹
 permissions.ownershipNote	소유권을 변경하려면 보통 서버에서 root 또는 관리자 권한이 필요합니다.
@@ -510,6 +505,7 @@ archive.entryTooLarge	이 항목은 너무 커서 열 수 없습니다.
 archive.passwordProtected	이 압축 파일은 암호로 보호되어 있습니다.
 archive.tooManyEntries	이 압축 파일에는 항목이 너무 많아 열 수 없습니다.
 archive.entryEncrypted	이 파일은 암호화되어 있어 미리 볼 수 없습니다.
+archive.emptyArchiveHint	열거나 압축을 풀 항목이 없습니다.
 gallery.loadFailed	이 이미지를 불러올 수 없습니다.
 gallery.passwordProtected	이 문서는 암호로 보호되어 있습니다
 gallery.passwordInvalid	암호가 올바르지 않습니다.
@@ -522,10 +518,10 @@ userManagement.navigationTitle	사용자 관리
 userManagement.searchPrompt	사용자 검색
 userManagement.createUser	사용자 만들기
 userManagement.badgeAdmin	관리자
-userManagement.emptyList	아직 사용자가 없습니다.
+userManagement.emptyList	아직 사용자가 없습니다
 userManagement.clearSearch	검색 지우기
-userManagement.noSearchMatches	“%@”과(와) 일치하는 사용자가 없습니다.
-userManagement.sortType	유형
+userManagement.noSearchMatches	“%@”과(와) 일치하는 사용자가 없습니다
+userManagement.sortType	역할
 userManagement.sortName	이름
 userManagement.sortEmail	이메일
 userManagement.tabProfile	프로필
@@ -539,7 +535,7 @@ userManagement.createPasswordPlaceholder	최소 %lld자
 userManagement.createGrantAdminToggle	관리자로 지정
 userManagement.createGrantAdminSubtitle	파일, 공유, 사용자를 모두 제어할 수 있습니다. 앱에서는 관리자 권한을 해제할 수 없습니다.
 userManagement.createSubmit	사용자 만들기
-userManagement.setPasswordNavigationTitle	비밀번호
+userManagement.setPasswordNavigationTitle	비밀번호 재설정
 userManagement.setPasswordNewField	새 비밀번호
 userManagement.setPasswordPlaceholder	최소 %lld자
 userManagement.setPasswordResetTitle	비밀번호 재설정
@@ -562,7 +558,7 @@ userManagement.errorUsernameRequired	사용자 이름이 필요합니다.
 userManagement.errorUsernameTaken	이미 사용 중인 사용자 이름입니다.
 userManagement.errorEmailTaken	이미 사용 중인 이메일입니다.
 userManagement.errorPasswordTooShort	최소 %lld자를 사용하세요.
-userDetail.fallbackName	사용자
+userManagement.emptyListHint	사용자를 만들어 다른 사람에게 이 서버의 접근 권한을 주세요.
 userDetail.sectionGeneralInfo	일반 정보
 userDetail.sectionRoles	역할 및 권한
 userDetail.sectionLocalPassword	로컬 비밀번호
@@ -623,7 +619,6 @@ userDetail.volumeSheetLabelField	레이블
 userDetail.volumeSheetLabelPlaceholder	볼륨 레이블
 userDetail.volumeSheetAccessMode	접근 모드
 userDetail.volumeSheetDirectory	폴더
-userDetail.volumeSheetSaveEdit	볼륨 저장
 userDetail.volumeSheetSaveNew	볼륨 할당
 userDetail.volumeSheetTitleEdit	볼륨 편집
 userDetail.volumeSheetTitleNew	볼륨 할당
@@ -641,7 +636,7 @@ previewToolbar.download	다운로드
 previewToolbar.delete	삭제
 previewToolbar.share	공유
 previewToolbar.rename	이름 변경
-login.serverQuestion	NextExplorer 인스턴스는 어디에 있나요?
+login.serverQuestion	서버 주소가 무엇인가요?
 login.otherServerQuestion	다른 서버는 어디에 있나요?
 login.checkingServer	서버 확인 중
 login.testConnection	연결 테스트
@@ -667,13 +662,14 @@ changePassword.submitButton	비밀번호 업데이트
 changePassword.success	비밀번호가 업데이트되었습니다.
 changePassword.errorMinLength	최소 %lld자를 사용하세요.
 changePassword.errorMismatch	비밀번호가 일치하지 않습니다.
-login.portHint	포트를 추가하세요 (예: :3000). 대부분의 홈랩 서버는 기본 포트 80에서 수신 대기하지 않습니다.
+login.portHint	포트를 추가하세요(예: :3000). 많은 가정용 서버는 표준 포트를 사용하지 않습니다.
 login.errorInvalidServer	유효한 서버 주소를 입력하세요.
 login.errorInvalidCredentials	잘못된 사용자 이름 또는 비밀번호입니다.
 login.errorSessionExpired	세션이 만료되었습니다. 다시 로그인하세요.
 login.errorIncomplete	로그인이 완료되지 않았습니다. 다시 시도하세요.
 login.errorUnreachable	해당 서버에 연결할 수 없습니다. 주소를 확인하고 다시 시도하세요.
 login.errorUnexpectedResponse	NextExplorer 서버가 아닙니다. 주소를 확인하세요.
+login.errorAccountNameInUse	같은 사용자 이름을 쓰는 다른 사람이 이미 이 서버에 로그인되어 있습니다. 먼저 그 계정에서 로그아웃하세요.
 login.errorKeychain	이 기기에 세션을 저장할 수 없습니다.
 login.errorRateLimited	시도가 너무 많습니다. 몇 분 기다린 후 다시 시도하세요.
 login.errorServer	서버에 문제가 발생했습니다 (오류 %lld). 나중에 다시 시도하세요.
@@ -682,7 +678,7 @@ browse.nameErrorSeparators	이름에는 / 또는 \를 포함할 수 없습니다
 browse.searchMatchLineLabel	%lld번째 줄
 browse.searchTooShort	하위 폴더를 검색하려면 %lld자 이상 입력하세요.
 browse.searchStoppedEarly	검색이 시간 제한에 도달해 중단되었습니다. 지금까지 찾은 결과입니다.
-browse.searchFirstOnly	처음 %lld개 결과입니다. 더 보려면 검색 범위를 좁히세요.
+browse.searchFirstOnly	처음 %lld개 결과를 표시합니다.
 browse.searchShowMore	더 보기
 browse.searchMatchedByName	이름
 browse.searchMatchedByContent	내용
@@ -707,7 +703,6 @@ common.copy	복사
 common.copied	복사됨
 favorites.accessibilityBadge	즐겨찾기
 favorites.removeFailedCount#other	즐겨찾기 %lld개를 제거할 수 없음
-favorites.unfavorite	즐겨찾기 해제
 favorites.removeFailedNamed	즐겨찾기에서 ‘%@’을(를) 제거할 수 없음
 favorites.iconPosition	아이콘 %lld/%lld
 login.showPassword	비밀번호 표시
@@ -752,8 +747,7 @@ tipJar.noteGenerous	모두를 위해 NextExplorer를 무료로 유지
 settings.sectionAccounts	계정
 settings.addAccount	계정 추가
 settings.accountSignOut	로그아웃
-settings.accountSignOutTitle	로그아웃하시겠어요?
-settings.accountSignOutMessage	%@ 계정에서 로그아웃하시겠습니까? 이 계정의 오프라인 파일과 다운로드가 이 기기에서 제거됩니다. 서버의 파일은 유지됩니다.
+settings.accountSignOutMessage	이 계정의 오프라인 파일과 다운로드가 이 기기에서 제거됩니다. 서버의 파일은 유지됩니다.
 settings.accountChangeFailed	지금은 계정을 변경할 수 없습니다. 다시 시도해 주세요.
 settings.signOutFailed	지금은 로그아웃할 수 없습니다. 다시 시도해 주세요.
 settings.switchFailed	지금은 계정을 전환할 수 없습니다. 다시 시도해 주세요.
@@ -762,7 +756,6 @@ settings.accountActiveLabel	%1$@, %2$@, 활성 계정
 settings.badgeActive	활성
 
 # ---- offline ----
-common.deselect	선택 해제
 offline.sectionTitle	오프라인
 offline.settingsRow	오프라인 사용을 위해 파일 다운로드
 offline.footnote	다운로드한 파일은 연결이 없어도 열 수 있습니다.
@@ -770,7 +763,6 @@ offline.available	%@ 오프라인 사용 가능
 offline.removeRow	오프라인 파일 제거
 offline.removeConfirmTitle	오프라인 파일을 제거할까요?
 offline.removeConfirmMessage	이 기기에 오프라인 사용을 위해 저장된 파일을 삭제합니다. 서버의 파일은 영향을 받지 않습니다.
-offline.removeConfirm	제거
 offline.preparing	준비 중…
 offline.downloadingName	%@ 다운로드 중
 offline.progressCount	%lld/%lld개 파일
@@ -917,7 +909,6 @@ media.positionValue	%1$@ / %2$@
 menu.quitTransfersTitle	NextExplorer를 종료하시겠습니까?
 menu.quitTransfersMessage	업로드 또는 다운로드가 아직 진행 중입니다. 지금 종료하면 중단됩니다.
 menu.quitTransfersConfirm	종료
-textPreview.unsavedTitle	“%@”의 변경 사항을 저장하시겠습니까?
 textPreview.unsavedMessage	저장하지 않으면 변경 사항이 사라집니다.
 textPreview.dontSave	저장 안 함
 browse.showInEnclosingFolder	상위 폴더에서 보기
@@ -931,13 +922,12 @@ settings.clientCertificate	클라이언트 인증서
 settings.clientCertificateNone	없음
 media.clientCertificateUnsupported	클라이언트 인증서를 요청하는 서버에서는 이 형식을 스트리밍할 수 없습니다.
 clientCertificate.title	클라이언트 인증서
-clientCertificate.intro	일부 서버는 클라이언트 인증서(mTLS)를 제시하는 기기만 허용합니다. 이 서버용으로 받은 .p12 또는 .pfx 파일을 선택하세요.
+clientCertificate.intro	일부 서버는 클라이언트 인증서를 제시하는 기기만 허용합니다. 이 서버용으로 받은 .p12 또는 .pfx 파일을 선택하세요.
 clientCertificate.serverLabel	서버
 clientCertificate.certificateLabel	인증서
 clientCertificate.none	설치된 인증서 없음
 clientCertificate.issuedBy	발급자: %@
 clientCertificate.expires	만료일: %@
-clientCertificate.expired	만료됨: %@
 clientCertificate.chooseFile	파일 선택
 clientCertificate.replace	인증서 교체
 clientCertificate.remove	인증서 제거
@@ -963,6 +953,7 @@ login.ssoClientCertificateNote	싱글 사인온은 Safari를 엽니다. 사용�
 settings.clientCertificateExpired	만료됨
 settings.clientCertificateExpiresSoon	곧 만료
 clientCertificate.expiringSoonWarning	이 인증서는 %@에 만료됩니다. 그 전에 새 인증서를 요청하세요.
+clientCertificate.installedIntro	이 기기는 연결할 때 서버에 이 인증서를 제시합니다.
 browse.actionNewFile	파일 생성
 browse.newFileTypeHint	.txt, .md, .js처럼 편집기에서 열 수 있는 파일 형식을 사용하세요.
 browse.newFilePlaceholder	notes.txt
@@ -1032,13 +1023,13 @@ unsupportedPreview.noPreview	%@ 파일은 미리 볼 수 없습니다
 unsupportedPreview.noPreviewForType	이 유형은 미리보기가 없음
 uploadSettings.navigationTitle	업로드
 uploadSettings.subtitle	파일을 서버로 전송하는 방식을 설정합니다.
-uploadSettings.chunkedEnable	청크 업로드 활성화
-uploadSettings.chunkedEnableHelp	TUS를 사용하여 대용량 파일을 여러 개의 작은 요청으로 나누어 전송합니다.
-uploadSettings.chunkSize	청크 크기
-uploadSettings.chunkSizeHelp	각 업로드 요청의 최대 크기입니다. 리버스 프록시의 제한보다 작게 유지하세요. 작게 나눌수록 진행이 더 부드럽습니다.
-uploadSettings.chunkSizeValue	%lld MiB
-uploadSettings.autoFallback	청크 업로드로 자동 전환
-uploadSettings.autoFallbackHelp	리버스 프록시가 크기를 거부해 직접 업로드가 실패하면 자동으로 분할 업로드로 전환합니다.
+uploadSettings.chunkedEnable	큰 파일을 나누어 보내기
+uploadSettings.chunkedEnableHelp	큰 업로드는 여러 개의 작은 요청으로 전송됩니다(TUS).
+uploadSettings.chunkSize	조각 크기
+uploadSettings.chunkSizeHelp	한 조각의 최대 크기입니다. 프록시 제한보다 작게 유지하세요. 조각이 작을수록 진행 상황이 더 매끄럽게 표시됩니다.
+uploadSettings.chunkSizeValue	%lld MB
+uploadSettings.autoFallback	필요하면 나누어 보내기로 전환
+uploadSettings.autoFallbackHelp	서버 앞의 프록시가 크기 때문에 파일을 거부하면 앱이 파일을 나누어 다시 보냅니다.
 uploadSettings.unavailable	업로드 설정은 관리자만 사용할 수 있습니다.
 uploadSettings.saveButton	변경 사항 저장
 ffmpegSettings.navigationTitle	FFmpeg
@@ -1086,19 +1077,19 @@ activityLog.enabledHelp	켜져 있는 동안 로그인, 다운로드, 업로드,
 activityLog.recordingOn	기록 켜짐
 activityLog.recordingOff	기록 꺼짐
 activityLog.keptFor	보관 기간: %@
-activityLog.retention	보관 기간(일)
+activityLog.retention	보관 기간
 activityLog.retentionInvalid	1일에서 3650일 사이.
 activityLog.saveButton	변경 사항 저장
 activityLog.off	로그가 꺼져 있어 아무것도 기록되지 않습니다.
 activityLog.none	아직 기록된 항목이 없습니다
 activityLog.noMatches	이 필터와 일치하는 항목이 없습니다.
-activityLog.filterAction	종류
-activityLog.anyAction	모든 종류
+activityLog.filterAction	활동
+activityLog.anyAction	모든 활동
 activityLog.filterOutcome	결과
 activityLog.anyOutcome	모든 결과
 activityLog.outcomeOk	성공
 activityLog.outcomeRefused	거부됨
-activityLog.searchPlaceholder	이름 또는 경로
+activityLog.searchPlaceholder	활동 검색
 activityLog.refresh	새로 고침
 activityLog.clear	로그 비우기
 activityLog.clearTitle	로그를 비울까요?
@@ -1127,16 +1118,16 @@ activityLog.action.fileDelete	휴지통으로 이동
 activityLog.action.fileRestore	복원
 activityLog.action.filePurge	영구 삭제
 activityLog.action.versionsPurge	버전 삭제됨
-trashSettings.navigationTitle	휴지통 및 버전
+trashSettings.navigationTitle	휴지통 및 버전 규칙
 trashSettings.subtitle	삭제된 항목과 파일의 이전 버전은 해당 볼륨의 예약 공간에 보관되며, 보존 기간이 끝나거나 공간이 필요할 때 제거됩니다.
 trashSettings.trashHeader	휴지통
 trashSettings.enabled	삭제한 항목을 휴지통으로 보내기
 trashSettings.enabledHelp	끄면 삭제 시 영구적으로 제거됩니다. 이미 휴지통에 있는 항목은 계속 만료됩니다.
-trashSettings.retention	보관 기간(일)
+trashSettings.retention	보관 기간
 trashSettings.retentionHelp	1일부터 3650일까지.
-trashSettings.maxPercent	각 볼륨에서의 비율(%)
+trashSettings.maxPercent	각 볼륨에서의 비율
 trashSettings.maxPercentHelp	휴지통이 한 볼륨에서 차지할 수 있는 최대치, 1~90%.
-trashSettings.maxSize	볼륨당 크기 제한(GiB)
+trashSettings.maxSize	볼륨당 크기 제한
 trashSettings.maxSizeHelp	선택 사항. 비율과 제한 중 작은 값이 적용됩니다.
 trashSettings.maxSizeNone	제한 없음
 trashSettings.trashInvalid	값을 확인하세요: 보관 기간 1~3650일, 비율 1~90%, 양수 크기 또는 비워 두기.
@@ -1144,12 +1135,12 @@ trashSettings.versionsHeader	파일 버전
 trashSettings.versionsSubtitle	저장할 때마다 대체되는 내용을 복사 없이 휴지통과 같은 예약 공간에 보관합니다. 오래된 버전은 시간이 지나며 간격을 두고 정리됩니다.
 trashSettings.versionsEnabled	파일의 이전 버전 보관
 trashSettings.versionsEnabledHelp	휴지통과 별개로 동작합니다. 끄면 저장해도 새로 보관되지 않으며, 기존 버전은 만료되거나 삭제될 때까지 남습니다.
-trashSettings.keepAllHours	모든 버전 보관 (시간)
-trashSettings.hourlyDays	이후 시간당 하나 (일)
-trashSettings.dailyDays	이후 하루에 하나 (일)
+trashSettings.keepAllHours	모든 버전 보관
+trashSettings.hourlyDays	이후 시간당 하나
+trashSettings.dailyDays	이후 하루에 하나
 trashSettings.maxPerFile	파일당 최대 버전 수
 trashSettings.maxPerFileSummary	파일당 최대 버전 수: %lld
-trashSettings.checkpointMinutes	오피스 체크포인트 (분)
+trashSettings.checkpointMinutes	Office 버전 간격
 trashSettings.tiersHelp	이 단계 이후에는 주당 하나의 버전이 보관됩니다. 오피스 편집 세션은 하나의 버전을 남기며, 이 간격보다 자주 체크포인트를 만들지 않습니다. 고정된 버전은 간격 정리와 파일당 한도에서 제외됩니다.
 trashSettings.versionsInvalid	값을 확인하세요: 1~720시간, 시간 단위 1~365일, 일 단위 1~3650일, 파일당 1~1000개 버전, 체크포인트 1~1440분.
 trashSettings.sharedSpace	버전과 휴지통은 각 볼륨의 예약 공간을 함께 사용합니다. 공간이 부족하면 오래된 버전, 휴지통 항목, 각 파일의 최신 버전 순으로 제거되며 고정된 버전은 마지막에 제거됩니다.
@@ -1189,10 +1180,10 @@ trashSettings.eventVersionFailed	버전을 제거하지 못했습니다
 trashSettings.eventVersionLost	버전의 내용이 없었습니다
 trashSettings.eventVersionTooLarge	“%@”이(가) 전체 공간보다 커서 대체된 내용을 보관하지 않았습니다
 trashSettings.eventVersionsBreaker	한꺼번에 너무 많은 버전이 사라져 아무것도 변경하지 않았습니다
-versionedFiles.navigationTitle	파일 버전
+versionedFiles.navigationTitle	저장된 버전
 versionedFiles.subtitle	기록이 있는 모든 파일을 위치와 상관없이 보여 줍니다. 개인 폴더를 포함해 모든 공간의 경로가 표시되므로 관리자 전용입니다.
 versionedFiles.summary	파일: %1$lld · 버전: %2$lld · %3$@
-versionedFiles.searchPlaceholder	이름 또는 경로
+versionedFiles.searchPlaceholder	버전 검색
 versionedFiles.zone	볼륨
 versionedFiles.anyZone	모든 볼륨
 versionedFiles.stateHeader	상태
@@ -1200,7 +1191,6 @@ versionedFiles.anyState	모든 상태
 versionedFiles.stateLive	파일이 아직 있음
 versionedFiles.stateTrashed	휴지통
 versionedFiles.stateOrphaned	파일이 사라짐
-versionedFiles.sortHeader	정렬 기준
 versionedFiles.sortBytes	사용 용량
 versionedFiles.sortVersions	버전 수
 versionedFiles.sortNewest	최근
@@ -1211,8 +1201,6 @@ versionedFiles.zoneUnknown	알 수 없는 볼륨
 versionedFiles.zoneKindPersonal	%@의 개인 폴더
 versionedFiles.zoneKindUserVolume	할당된 볼륨 %@
 versionedFiles.rowSummary	버전: %1$lld · %2$@
-versionedFiles.newest	최신: %@
-versionedFiles.versionPinned	고정됨
 versionedFiles.versionUnavailable	사용 불가
 versionedFiles.versionBy	작성자: %@
 versionedFiles.deleteSelectedNone	선택 항목 삭제
@@ -1301,7 +1289,10 @@ login.identifierField	이름 또는 이메일
 searchIndexSettings.placeholder	Backups/2024
 serverSettings.detailSeparator	 · 
 settings.rowAddPassword	비밀번호 추가
-trashSettings.violation	%1$@: %2$@
+trashSettings.items	항목
+trashSettings.lastCleanUp	마지막 정리
+trashSettings.zoneMismatch	이 볼륨의 휴지통이 기록과 일치하지 않습니다. 다음 정리 때 수정됩니다.
+trashSettings.maxSizeInvalid	0보다 큰 크기를 입력하거나 비워 두세요.
 twoFactor.codeAccessibilityLabel	인증 앱 코드
 twoFactor.confirmButton	확인하고 켜기
 twoFactor.copyCodesButton	코드 복사
@@ -1338,10 +1329,7 @@ twoFactor.leaveCodesMessage	코드는 다시 표시되지 않습니다. 인증 �
 twoFactor.leaveCodesConfirm	나가기
 twoFactor.addStepTitle	두 번째 단계 추가
 twoFactor.lowCodesHint	코드가 떨어지기 전에 새 코드를 받으세요.
-browse.actionAvailableOffline	오프라인에서 사용할 수 있게 하기
 browse.actionKeepOffline	오프라인으로 유지
-browse.actionSaveToDevice	기기에 저장
-previewToolbar.saveToDevice	기기에 저장
 downloadQueue.savedToPhotos	사진에 저장됨
 downloadQueue.savedToDevice	기기에 저장됨
 downloadQueue.photosAccessDenied	이미지와 비디오를 저장하려면 설정에서 사진 접근을 허용하세요.
@@ -1359,8 +1347,7 @@ search.nothingInThisFolder	이 폴더에는 “%@” 이름이거나 이를 포�
 search.showAllEverywhere	모든 위치의 결과 보기
 search.fromAllFolders	모든 폴더의 결과
 search.onlyFolder	%@만
-search.typeOneMoreLetter	한 글자 더 입력하세요
-offline.tabEmpty	오프라인으로 사용할 수 있는 항목이 아직 없습니다. 파일이나 폴더에서 “오프라인에서 사용할 수 있게 하기”을(를) 선택하세요.
+offline.tabEmpty	오프라인으로 사용할 수 있는 항목이 아직 없습니다. 파일이나 폴더에서 “오프라인으로 유지”을(를) 선택하세요.
 offline.removeItemTitle	이 기기에서 “%@”을(를) 제거할까요?
 offline.removeItemsTitle	이 기기에서 %lld개 항목을 제거할까요?
 offline.removeItemMessage	이 기기에 오프라인 사용을 위해 저장된 파일을 삭제합니다. 서버의 파일은 영향을 받지 않습니다.
@@ -1375,7 +1362,6 @@ previewToolbar.saveVideo	비디오 저장
 previewToolbar.shareFailed	이 파일을 공유할 수 없음
 offline.removeEmptiesFolderMessage	‘%@’의 다른 항목이 이 기기에 남지 않으므로 폴더도 오프라인에서 제거됩니다. 서버의 파일에는 영향을 주지 않습니다.
 offline.renameOnServerHint	서버의 파일 이름도 변경됩니다.
-offline.keepOffline	오프라인으로 유지
 offline.removeItemsMessage	이 기기의 사본이 삭제됩니다. 서버의 파일에는 영향을 주지 않습니다.
 offline.added	%@ 추가됨
 offline.chooseFiles	파일 선택
@@ -1391,7 +1377,6 @@ trash.moveToTrash	휴지통으로 이동
 trash.deletePermanently	영구 삭제
 trash.deleteMessage#other	휴지통은 삭제한 항목을 복원할 수 있도록 최대 %lld일 동안 보관합니다.
 trash.deleteMessageGeneric	삭제된 항목은 휴지통에서 복원할 수 있습니다.
-trash.deleteSomePermanent#other	그중 %lld개는 휴지통으로 이동할 수 없어 영구 삭제됩니다.
 trash.reasonDisabled	휴지통이 꺼져 있습니다.
 trash.reasonOtherDevice	휴지통과 다른 디스크에 있습니다.
 trash.reasonTooLarge	볼륨의 휴지통 전체보다 큽니다.
@@ -1421,7 +1406,7 @@ trash.deletedByUnknown	알 수 없음
 trash.deletedBy	삭제한 사람: %@
 trash.deletedThroughShareLink	공유 링크를 통해 삭제됨
 trash.restore	복원
-trash.restoreTo	다른 위치에 복원
+trash.restoreTo	폴더로 복원
 trash.restoreToTitle	다른 위치에 복원
 trash.restoreHere	여기에 복원
 trash.restoreFolder	폴더 전체 복원
@@ -1439,16 +1424,16 @@ trash.deletedPermanently#other	항목 %lld개 영구 삭제됨
 trash.notDeleted#other	항목 %lld개를 삭제할 수 없음
 trash.emptied#other	휴지통을 비웠습니다: 항목 %lld개 삭제됨
 trash.leftBehind#other	항목 %lld개를 삭제할 수 없어 아직 남아 있습니다.
-trash.failureForbidden	원래 위치에 더 이상 쓸 수 없습니다.
-trash.failureBlocked	원래 폴더 자리에 이제 다른 것이 있습니다.
+trash.failureForbidden	원래 폴더에 더 이상 접근할 수 없습니다. 다른 폴더로 복원하세요.
+trash.failureBlocked	원래 폴더의 이름을 가진 파일이 있습니다. 다른 위치로 복원하세요.
 trash.failureUnavailable	해당 볼륨을 사용할 수 없습니다.
-trash.failureBusy	이미 처리 중입니다.
-trash.failureLost	내용이 사라졌습니다.
+trash.failureBusy	지금 복원 또는 삭제 중입니다. 잠시 후 다시 시도하세요.
+trash.failureLost	서버에 파일이 없습니다.
 trash.failureNotFound	더 이상 휴지통에 없습니다.
 trash.failureDestinationForbidden	그 폴더에는 항목을 만들 수 없습니다.
-trash.failureInvalidDestination	그 폴더에는 넣을 수 없습니다.
+trash.failureInvalidDestination	해당 폴더로 복원할 수 없습니다. 다른 폴더를 선택하세요.
 trash.failureCancelled	복원이 이 항목에 이르기 전에 중지되었습니다.
-trash.failureUnknown	처리할 수 없습니다.
+trash.failureUnknown	서버가 복원하지 못했습니다. 다시 시도하세요.
 trash.sharesBadge	공유 링크가 있었음
 trash.sharesChooseTitle	공유 링크도 복원하시겠습니까?
 trash.sharesChooseMessage#other	복원하는 항목에 공유 링크 %lld개가 있었습니다. 삭제된 뒤로 작동하지 않습니다.
@@ -1478,11 +1463,13 @@ trash.emptyFile	이 파일은 비어 있음
 trash.inTrash	휴지통에 있음
 trash.inTrashFor	휴지통에 있음, %@ 남음
 trash.staysFor	보관 기간
-trash.restoreToFolder	폴더로 복원
 trash.unavailableNote	해당 볼륨을 사용할 수 없어 지금은 복원할 수 없습니다.
 trash.offTitle	휴지통이 꺼져 있음
 trash.offBody	삭제한 항목은 바로 제거됩니다.
 trash.deletedOnDate	%@ 삭제됨
+trash.moveMixedTitle	%1$lld개를 휴지통으로 이동하고 %2$lld개를 영구 삭제할까요?
+trash.moveAndDelete	이동 및 삭제
+trash.openFolderToRestore	복원할 폴더를 여세요.
 media.audioTrack	오디오 트랙
 media.subtitles	자막
 media.tracks	오디오 및 자막
@@ -1512,7 +1499,6 @@ login.stepLogIn	로그인
 login.stepCode	코드
 login.serverAddressLabel	서버 주소
 login.serverSubtitle	브라우저에서 NextExplorer를 여는 주소입니다.
-login.welcomeBack	다시 오신 것을 환영합니다!
 login.codeTitle	코드 입력
 login.addClientCertificateHint	서버에서 요청할 때만
 login.troubleTitle	로그인에 문제가 있나요?
@@ -1525,6 +1511,7 @@ apiTokens.badgeExpiresSoon	곧 만료
 apiTokens.badgeActive	활성
 common.decrease	감소
 common.increase	증가
+common.valueRange	%1$@~%2$@
 common.moreInfo	추가 정보
 common.retryFailed	실패한 파일 다시 시도
 common.filters	필터
@@ -1534,6 +1521,7 @@ versionedFiles.pathHeader	경로
 versionedFiles.versionsHeader	버전
 versionedFiles.versionCount#other	버전 %lld개
 versionedFiles.confirmDeleteCount#other	버전 %lld개를 삭제하시겠습니까?
+versionedFiles.filtersTitle	정렬 및 필터
 fileInfo.sectionSelected	선택됨
 fileInfo.selectionFootnote	공유, 버전 및 권한은 항목을 하나만 선택하면 표시됩니다.
 fileInfo.moreSelected	외 %lld개
@@ -1543,7 +1531,7 @@ browse.fileCount#other	파일 %lld개
 browse.contentSummary	%1$@, %2$@
 settings.rowDefaultSort	기본 정렬
 settings.rowSortOrder	순서
-settings.defaultSortFooter	정렬하지 않은 폴더는 이 순서로 열립니다.\n정렬한 폴더는 이 서버에 로그인된 모든 기기에서 자체 순서를 유지합니다.
+settings.defaultSortFooter	새 폴더는 이 순서를 사용합니다.\n직접 정렬한 폴더는 이 서버에 로그인한 모든 기기에서 그 순서를 유지합니다.
 settings.sectionSecurity	보안
 settings.rowRequireSignIn	로그인 요구
 lock.title	NextExplorer가 잠겨 있습니다
@@ -1556,7 +1544,7 @@ lock.errorUnreachable	%@에 연결할 수 없습니다. 연결을 확인하고 �
 lockedSettings.note	%@이(가) 잠겨 있습니다. 다시 로그인하면 계정 및 서버 설정이 돌아옵니다.
 lockedSettings.showLockScreen	잠금 화면 보기
 lockedSettings.accountFooter	이 계정은 잠겨 있으며 세션이 종료되었습니다. 계정 및 서버 설정을 보려면 잠금 화면에서 다시 로그인하세요.
-requireSignIn.footer	잠긴 계정은 다시 로그인해야 하며, 로그인 시 요청되면 보안 키도 필요합니다.
+requireSignIn.footer	앱이 잠기면 서버에 로그인하여 다시 엽니다.
 requireSignIn.sectionLock	나간 후 잠그기
 requireSignIn.appStart	앱을 다시 시작할 때만
 requireSignIn.immediately	즉시
@@ -1589,7 +1577,6 @@ emptyGuide.offlineTitle	이 Mac에 파일 보관
 emptyGuide.offlineTitleDevice	이 기기에 파일 보관
 emptyGuide.offlineBody	탐색에서 아무 파일이나 폴더를 오른쪽 클릭하고 ‘%@’를 선택하세요.\n폴더는 앱이 동기화할 때마다 새 파일을 받아옵니다.\n\n다운로드한 파일은 연결이 없어도 열 수 있습니다.
 emptyGuide.offlineBodyTouch	탐색에서 아무 파일이나 폴더를 길게 누르고 ‘%@’를 선택하세요.\n폴더는 앱이 동기화할 때마다 새 파일을 받아옵니다.\n\n다운로드한 파일은 연결이 없어도 열 수 있습니다.
-emptyGuide.accessRulesTitle	아직 폴더 규칙이 없습니다
 emptyGuide.accessRulesReadOnly	%@은(는) 폴더를 열 수 있지만 내용은 바꿀 수 없게 합니다.
 emptyGuide.accessRulesHidden	%@은(는) 폴더를 모든 목록과 검색에서 제외합니다.
 emptyGuide.readOnlyTitle	이 폴더는 읽기 전용입니다
@@ -1652,6 +1639,13 @@ fileInfo.rowMatched	일치
 fileInfo.rowLine	줄
 fileInfo.quickShowInFolder	폴더에서 보기
 fileInfo.versionDeleteFailed	버전 ‘%@’을(를) 삭제할 수 없음
+fileInfo.versionsNoneHint	이 파일이 다시 저장되면 교체된 버전이 여기에 표시됩니다.
+fileInfo.sectionPhoto	사진 세부사항
+fileInfo.sectionVideo	비디오 세부사항
+fileInfo.kindDocument	Word 문서
+fileInfo.kindSpreadsheet	Excel 스프레드시트
+fileInfo.kindPresentation	PowerPoint 프레젠테이션
+fileInfo.kindText	텍스트
 emptyGuide.listFailedTitle	서버에 연결할 수 없음
 emptyGuide.listFailedChecks	다음을 확인한 후 다시 시도하세요:
 emptyGuide.listFailedNetwork	Wi-Fi 또는 다른 네트워크가 켜져 있음
@@ -1665,7 +1659,6 @@ emptyGuide.listFailedNoAccessTitle	접근 권한이 없습니다
 emptyGuide.listFailedNoAccessBody	서버 관리자에게 계정 접근 권한을 요청하세요.
 emptyGuide.listFailedOtherTitle	이 목록을 불러올 수 없음
 emptyGuide.listFailedOtherBody	잠시 후 다시 시도하세요. 계속 발생하면 아래 세부사항이 서버 관리자에게 도움이 됩니다.
-emptyGuide.listFailedOtherBodyShort	잠시 후 다시 시도하세요.
 emptyGuide.showDetails	세부사항 보기
 emptyGuide.hideDetails	세부사항 숨기기
 emptyGuide.noConnection	연결 없음
@@ -1679,6 +1672,7 @@ emptyGuide.status504	게이트웨이 시간 초과
 emptyGuide.listFailedOfflineBody	인터넷에 연결하거나 오프라인 파일을 여세요.
 emptyGuide.localNetworkBlocked	NextExplorer에 로컬 네트워크 사용이 허용되지 않았을 수 있습니다.
 emptyGuide.favoritesBodyCard	탐색에서 폴더를 길게 터치하고 ‘더 보기’를 선택한 다음 %@을(를) 선택하세요.
+emptyGuide.listFailedCertificateTitle	클라이언트 인증서를 확인하세요
 macSettings.addAccountOnHeader	계정 추가 위치
 macSettings.anotherServer	다른 서버
 macSettings.anotherServerDetail	서버 주소 입력
@@ -1689,9 +1683,43 @@ common.loadFailedTitle	불러오지 못했습니다
 common.unavailableTitle	관리자 전용
 dialog.keepFiles	파일 유지
 dialog.staySignedIn	로그인 유지
+dialog.saveChangesTitle	변경 사항을 저장할까요?
+dialog.dontRestore	복원 안 함
+dialog.keepInTrash	휴지통에 두기
+dialog.keepVolume	볼륨 유지
+dialog.keepUser	사용자 유지
+dialog.keepTwoFactor	켜진 상태로 유지
+dialog.keepPasskeys	패스키 유지
+dialog.keepAsMember	멤버로 유지
+dialog.notNow	나중에
+dialog.keepVersions	버전 유지
+dialog.keepVersion	이 버전 유지
+dialog.keepRule	규칙 유지
+dialog.keepLog	로그 유지
+dialog.keepToken	토큰 유지
+dialog.stayHere	여기 머무르기
+dialog.keepDownloads	다운로드 유지
+dialog.keepCache	캐시 유지
+dialog.dontTrust	신뢰 안 함
+dialog.stayOnAccount	이 계정에 머무르기
+dialog.keepLink	링크 유지
+dialog.keepFavorites	즐겨찾기 유지
+dialog.leaveAsIs	그대로 두기
+dialog.dontDownload	다운로드 안 함
+dialog.keepCurrent	현재 버전 유지
+dialog.keepCertificate	인증서 유지
 error.serverCertificateNotTrusted	이 서버의 인증서를 신뢰할 수 없습니다. NextExplorer 설정의 ‘서버’에서 확인하세요.
 error.serverCertificateChanged	신뢰한 이후 이 서버의 인증서가 변경되었습니다. 예상하지 못한 변경이라면 계속하지 마세요. NextExplorer 설정의 ‘서버’에서 확인하세요.
 error.accountsSignedOutHint	%@의 세션이 종료됨
+error.refreshFailed	새로 고칠 수 없음
+error.deleteFailed	삭제할 수 없음
+error.favoriteFailed	즐겨찾기를 업데이트할 수 없음
+error.transferFailed	이동하거나 복사할 수 없음
+error.undoFailed	실행 취소할 수 없음
+error.redoFailed	다시 실행할 수 없음
+error.archiveFailed	압축하거나 풀 수 없음
+error.restoreFailed	복원할 수 없음
+error.emptyTrashFailed	휴지통을 비울 수 없음
 login.errorServerCertificateNotTrusted	이 서버의 인증서를 신뢰할 수 없습니다.
 login.errorServerCertificateChanged	신뢰한 이후 이 서버의 인증서가 변경되었습니다. 예상하지 못한 변경이라면 계속하지 마세요.
 login.trustCertificateTitle	이 서버를 신뢰하시겠습니까?
@@ -1702,7 +1730,6 @@ login.forgotPasswordHint	잊으셨나요? 서버 관리자가 새 암호를 설�
 login.lostCodesHint	코드를 잃어버리셨나요? 서버 관리자에게 2단계 인증 재설정을 요청하세요.
 login.recoveryTitle	복구 코드 입력
 login.diagnosticsEmpty	아직 로그인 시도 없음
-settings.serverNeedsVersion	서버 %@ 필요
 settings.serverNeeds	%@ 필요
 settings.serverVersionRow	서버 버전
 settings.serverAddressRow	주소
@@ -1718,14 +1745,18 @@ common.defaultValue	기본값: %@
 common.expanded	펼쳐짐
 common.collapsed	접힘
 common.emailPlaceholder	name@example.com
-settings.otherAccounts#other	다른 계정 %lld개
 browse.searchEverywhereTitle	여기에 없나요?
 browse.searchEverywhereSubtitle	모든 폴더에서 “%@” 검색
 transfers.title	전송
-transfers.cancelAllQuestion	완료되지 않은 항목을 모두 취소하시겠습니까?
 transfers.keepGoing	계속하기
 transfers.downloads	다운로드
 transfers.retryAllFailed	실패한 항목 모두 다시 시도
+transfers.cancelUploadsQuestion	모든 업로드를 취소할까요?
+transfers.cancelDownloadsQuestion	모든 다운로드를 취소할까요?
+transfers.cancelAllMessage	완료된 파일은 유지됩니다.
+transfers.uploadProblems	문제 %lld개로 업로드가 중단됨
+transfers.downloadProblems	문제 %lld개로 다운로드가 중단됨
+transfers.reviewCertificate	인증서 검토
 textPreview.saveFailedMessage	변경 사항이 아직 여기에 있습니다.
 textPreview.conflictMessageNoVersions	내 버전을 유지하면 서버의 변경 사항이 사라집니다. 또는 편집 내용을 버리고 서버의 파일을 불러오세요.
 browse.launchFolderChangeTitle	실행 시 열리는 폴더를 변경할까요?
@@ -1750,7 +1781,6 @@ browse.openTrash	휴지통 열기
 settings.toggleShowExtensionWhenRenaming	이름 변경 시 확장자 표시
 settings.toggleShowExtensionWhenRenamingInfo	이름 변경 입력란은 .pdf 같은 파일 확장자를 숨기고 저장할 때 다시 붙여, 이름을 바꾸다가 파일 형식이 실수로 바뀌지 않게 합니다. 확장자를 보고 편집하려면 켜세요.
 settings.toggleShowExtensionWhenRenamingHint	꺼져 있으면 이름을 변경해도 파일 유형이 실수로 바뀌지 않습니다.
-settings.brandingNameAndLogo	이름 및 로고
 settings.serverFeaturesHeader	기능
 settings.storageFootnoteDevice	캐시를 지우면 이 기기에만 영향을 주며 서버에서는 아무것도 바뀌지 않습니다.
 settings.sectionPasting	붙여넣기
@@ -1768,3 +1798,7 @@ serverCertificate.trustNew	새 인증서 신뢰
 settings.switchAccountMessage	%2$@의 %1$@(으)로 전환하시겠습니까?
 settings.serverOlderNote	모든 기능을 사용하려면 서버를 %@ 이상으로 업데이트하세요.
 settings.switchAccount	계정 전환
+settings.uploadDefaultsNeedsFolder	먼저 기본 폴더를 선택하세요.
+settings.groupApp	앱
+settings.groupAdministration	관리
+settings.signOutNamedTitle	%@ 계정에서 로그아웃하시겠습니까?

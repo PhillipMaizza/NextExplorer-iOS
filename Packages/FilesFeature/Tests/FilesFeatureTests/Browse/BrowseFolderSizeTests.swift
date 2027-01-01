@@ -5,6 +5,7 @@ import FilesClient
 import FilesSupport
 import FilesSupportTestSupport
 import Foundation
+import Localization
 import Testing
 import TestUtils
 
@@ -158,9 +159,10 @@ struct BrowseFolderSizeTests {
         await store.receive(\.folderSizes.folderSizeRefreshResponse) {
             $0.folderSizing.refreshingFolderSizeIDs = [docs.id]
         }
-        await store.receive(.folderSizes(.delegate(.refreshFailed(FilesClientError.rateLimited.userMessage)))) {
-            $0.fileActionErrorMessage = FilesClientError.rateLimited.userMessage
-            $0.toast.raise(.warning(FilesClientError.rateLimited.userMessage))
+        let message = FilesClientError.rateLimited.message(titled: L10n.Error.refreshFailed)
+        await store.receive(.folderSizes(.delegate(.refreshFailed(message)))) {
+            $0.fileActionErrorMessage = message
+            $0.toast.raise(.warning(message))
         }
     }
 
@@ -253,7 +255,9 @@ struct BrowseFolderSizeTests {
         }
         #expect(refreshed.value == [docs.id])
     }
+}
 
+extension BrowseFolderSizeTests {
     @Test("A refused rescan is reported, clears the waiting and is not offered again for that folder")
     func refusedRefreshIsReported() async {
         let store = BrowseFixtures.store(loadedState()) {
@@ -270,9 +274,10 @@ struct BrowseFolderSizeTests {
             $0.folderSizing.refreshingFolderSizeIDs = []
             $0.folderSizing.refusedFolderSizeRefreshIDs = [docs.id]
         }
-        await store.receive(.folderSizes(.delegate(.refreshFailed(TestFailure.excluded)))) {
-            $0.fileActionErrorMessage = TestFailure.excluded
-            $0.toast.raise(.warning(TestFailure.excluded))
+        let message = "\(L10n.Error.refreshFailed)\n\(TestFailure.excluded)"
+        await store.receive(.folderSizes(.delegate(.refreshFailed(message)))) {
+            $0.fileActionErrorMessage = message
+            $0.toast.raise(.warning(message))
         }
         #expect(!store.state.offersFolderSizeRefresh(docs))
     }

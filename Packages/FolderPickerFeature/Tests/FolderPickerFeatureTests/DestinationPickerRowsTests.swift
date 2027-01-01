@@ -58,7 +58,7 @@ struct DestinationPickerRowsTests: DestinationPickerTestHelpers {
         state.searchResults = [summerFolderResult(path: ""), summerFolderResult(path: TestFolder.work)]
 
         #expect(state.phoneRecentRows.map(\.id) == [TestPath.documentsReports])
-        #expect(state.phoneRecentRows.map(\.subtitle) == [TestPath.documentsReports])
+        #expect(state.phoneRecentRows.map(\.subtitle) == [PersonalSpace.trail(TestPath.documentsReports)])
         #expect(state.phoneLocationRows.map(\.title) == [TestFolder.work])
         #expect(state.phoneFolderRows.map(\.title) == [SampleName.photos])
         #expect(state.phoneSearchRows.map(\.title) == [PickerConstants.summerFolder, PickerConstants.summerFolder])

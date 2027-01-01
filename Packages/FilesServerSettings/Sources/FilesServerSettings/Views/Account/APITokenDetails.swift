@@ -10,6 +10,8 @@ struct APITokenDetails: View {
     let nameError: String?
     let errorMessage: String?
     let isWorking: Bool
+    var isNameUnsaved = false
+    var onSave: () -> Void = {}
     let onRevoke: () -> Void
     let onClose: () -> Void
 
@@ -23,6 +25,7 @@ struct APITokenDetails: View {
                 )
                 DSTextField(L10n.ApiTokens.fieldName, text: $name, prompt: Text(token.name), error: nameError)
                     .submitLabel(.done)
+                    .onSubmit(onSave)
                 if let errorMessage {
                     DSNote(errorMessage, kind: .error)
                 }
@@ -40,8 +43,17 @@ struct APITokenDetails: View {
             .padding(.space24)
         } footer: {
             DSSheetFooter {
-                Button(L10n.ApiTokens.revokeAction, role: .destructive, action: onRevoke)
-                    .buttonStyle(.ds(.secondary, width: .full, isLoading: isWorking))
+                VStack(spacing: .space12) {
+                    if isNameUnsaved {
+                        Button(L10n.Common.save, action: onSave)
+                            .buttonStyle(.ds(.primary, width: .full, isLoading: isWorking))
+                            .transition(.opacity)
+                    }
+                    Button(L10n.ApiTokens.revokeAction, role: .destructive, action: onRevoke)
+                        .buttonStyle(.ds(.secondary, width: .full, isLoading: isWorking && !isNameUnsaved))
+                        .disabled(isWorking)
+                }
+                .animation(DSMotion.stateFade, value: isNameUnsaved)
             }
         }
     }

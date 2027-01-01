@@ -4,7 +4,6 @@ import DesignSystem
 import FilesSupport
 import Localization
 import SwiftUI
-import UniformTypeIdentifiers
 
 private enum Constants {
     static let valueLines = 2
@@ -87,20 +86,22 @@ struct FileInfoDetails: View {
             }
 
             if let usage, usage.isMeaningful {
-                card {
-                    DSFieldLabel(L10n.FileInfo.sectionServerDisk)
-                    DSUsageBar(fraction: usage.fraction)
-                        .padding(.vertical, .space4)
-                    Text(L10n.FileInfo.diskFreeOf(
-                        FileSizeFormat.string(usage.free),
-                        FileSizeFormat.string(usage.capacity)
-                    ))
-                    .type(.body3(.regular), style: .secondary)
+                factsCard {
+                    VStack(alignment: .leading, spacing: .space8) {
+                        DSFieldLabel(L10n.FileInfo.sectionServerDisk)
+                        DSUsageBar(fraction: usage.fraction)
+                            .padding(.vertical, .space4)
+                        Text(L10n.FileInfo.diskFreeOf(
+                            FileSizeFormat.string(usage.free),
+                            FileSizeFormat.string(usage.capacity)
+                        ))
+                        .type(.body3(.regular), style: .secondary)
+                    }
                 }
             }
 
             if let image = metadata.image {
-                mediaCard {
+                mediaCard(L10n.FileInfo.sectionPhoto) {
                     if let width = image.width, let height = image.height {
                         row(L10n.FileInfo.rowDimensions, "\(width) × \(height)")
                     }
@@ -125,7 +126,7 @@ struct FileInfoDetails: View {
             }
 
             if let video = metadata.video {
-                mediaCard {
+                mediaCard(L10n.FileInfo.sectionVideo) {
                     if let width = video.width, let height = video.height {
                         row(L10n.FileInfo.rowDimensions, "\(width) × \(height)")
                     }
@@ -240,10 +241,11 @@ struct FileInfoDetails: View {
     }
 
     @ViewBuilder
-    private func mediaCard(@ViewBuilder _ content: () -> some View) -> some View {
+    private func mediaCard(_ title: String, @ViewBuilder _ content: () -> some View) -> some View {
         if layout == .phone {
             VStack(alignment: .leading, spacing: .space8) {
-                DSFieldLabel(L10n.Settings.sectionInfo)
+                DSFieldLabel(title)
+                    .cardTitleEdge()
                     .accessibilityAddTraits(.isHeader)
                 factsCard(content)
             }
@@ -277,7 +279,7 @@ struct FileInfoDetails: View {
     private func kindTitle(for metadata: FileMetadata) -> String {
         metadata.isDirectory
             ? L10n.FileInfo.navigationTitleFolder
-            : UTType(filenameExtension: metadata.kind).flatMap(\.localizedDescription) ?? metadata.kind.uppercased()
+            : FileKindName.title(metadata.kind)
     }
 
     @ViewBuilder

@@ -83,9 +83,9 @@ extension AppSuites {
         func freshSignIn() async {
             let wipeFinished = AsyncGate()
             let store = makeStore(AppFeature.State(destination: .unauthenticated(.init()))) {
-                $0.authClient.listSessionsOrThrow = {
-                    try await wipeFinished.wait()
-                    return []
+                $0.clientCertificateClient.removeAll = { [recorder] origins in
+                    try? await wipeFinished.wait()
+                    recorder.record(.certificatesKept(origins))
                 }
                 $0.sessionScratchStore.purge = { [recorder] scope in
                     recorder.record(.scratchPurged(scope))
@@ -111,6 +111,36 @@ extension AppSuites {
                 ] + WipeRecorder.prune(origins: [AppFixtures.originA], accounts: []),
                 "scratch files keep active transfers and the certificate the sign in just used survives"
             )
+        }
+
+        @Test(
+            "A sign in from the login screen keeps every account's files while another is stored, or the stored ones can't be read",
+            arguments: [nil, [AppFixtures.credentials(AppFixtures.serverB, TestUser.bob)]]
+        )
+        func signInKeepsTheOtherAccounts(stored: [SessionCredentials]?) async {
+            let store = makeStore(AppFeature.State(destination: .unauthenticated(.init()))) {
+                $0.authClient.listSessionsOrThrow = {
+                    guard let stored else { throw AuthClientError.network(TestSession.cookieValue) }
+                    return stored
+                }
+            }
+
+            await store.send(.destination(.unauthenticated(.delegate(.authenticated(
+                AppFixtures.userA,
+                AppFixtures.serverA
+            ))))) {
+                $0.$downloadScope.withLock { $0 = AppFixtures.downloadScopeA }
+                $0.didAuthenticateFromLogin = true
+                $0.destination = AppFixtures.confirmed(AppFixtures.serverA, AppFixtures.userA)
+            }
+            await store.receive(\.accountsRefreshed)
+            await store.finish()
+
+            let pruned = WipeRecorder.prune(
+                origins: [AppFixtures.originA, AppFixtures.originB],
+                accounts: [AppFixtures.accountB]
+            )
+            #expect(recorder.events.value == (stored == nil ? [] : pruned))
         }
 
         @Test(

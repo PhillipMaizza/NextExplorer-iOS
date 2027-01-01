@@ -103,6 +103,7 @@
                     VersionFormat.date($0.modifiedAt, format: DateDisplayFormat(rawValue: dateFormatRaw) ?? .system)
                 ) },
                 confirmTitle: L10n.FileInfo.restoreConfirm,
+                dismissTitle: L10n.Dialog.keepCurrent,
                 onConfirm: {
                     if let version {
                         store.send(.restoreConfirmed(version))
@@ -119,6 +120,7 @@
                 title: L10n.FileInfo.deleteTitle,
                 message: L10n.FileInfo.deleteMessage,
                 confirmTitle: L10n.Common.delete,
+                dismissTitle: L10n.Dialog.keepVersion,
                 role: .destructive,
                 onConfirm: {
                     if let version {

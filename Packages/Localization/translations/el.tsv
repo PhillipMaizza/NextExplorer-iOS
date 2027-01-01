@@ -17,7 +17,6 @@ common.copied	Αντιγράφηκε
 common.download	Λήψη
 common.sort	Ταξινόμηση
 common.select	Επιλογή
-common.deselect	Αποεπιλογή
 common.search	Αναζήτηση
 common.password	Κωδικός πρόσβασης
 common.never	Ποτέ
@@ -57,9 +56,7 @@ thumbnailSize.medium	Μεσαίο
 thumbnailSize.large	Μεγάλο
 grid.sectionFolders	Φάκελοι
 grid.sectionFiles	Αρχεία
-grid.settingsTitle	Πλέγμα
 grid.settingsButton	Ρυθμίσεις πλέγματος
-grid.sizeTitle	Μέγεθος
 dateFormat.automatic	Αυτόματα
 browse.navigationTitle	Περιήγηση
 browse.scopeThisFolder	Αυτός ο φάκελος
@@ -187,11 +184,8 @@ favorites.removeConfirm#other	Αφαίρεση %lld αγαπημένων;
 favorites.removeMessage	Αυτό τα αφαιρεί μόνο από τα Αγαπημένα.
 favorites.removeFailedCount#one	Δεν ήταν δυνατή η αφαίρεση %lld αγαπημένου
 favorites.removeFailedCount#other	Δεν ήταν δυνατή η αφαίρεση %lld αγαπημένων
-favorites.unfavorite	Αφαίρεση αγαπημένου
 favorites.removeFailedNamed	Δεν ήταν δυνατή η αφαίρεση του «%@» από τα Αγαπημένα
 favorites.iconPosition	Εικονίδιο %lld από %lld
-downloads.errorNameExists	Υπάρχει ήδη αρχείο με αυτό το όνομα.
-downloads.errorInvalidName	Αυτό το όνομα δεν επιτρέπεται.
 downloads.errorMissing	Το αρχείο δεν βρέθηκε πλέον.
 downloads.errorGeneric	Δεν ήταν δυνατή η ολοκλήρωση της ενέργειας.
 downloads.shareNamed	Κοινοποίηση: %@
@@ -254,7 +248,6 @@ shared.daysLeft#one	Απομένει %lld ημέρα
 shared.daysLeft#other	Απομένουν %lld ημέρες
 shared.itemCount#one	%lld στοιχείο
 shared.itemCount#other	%lld στοιχεία
-shared.pathStep	%1$@ › %2$@
 common.on	Ενεργό
 common.off	Ανενεργό
 common.none	Καμία
@@ -333,6 +326,8 @@ shared.copiedDirectFile	Ο άμεσος σύνδεσμος αρχείου αντ
 shared.filteredByPeople#one	Φιλτράρισμα κατά %lld άτομο
 shared.filteredByPeople#other	Φιλτράρισμα κατά %lld άτομα
 shared.deleteNamedTitle	Διαγραφή του «%@»;
+shared.linksExpired	Σύνδεσμοι που έληξαν: %lld
+shared.pathStep	%1$@ › %2$@
 createShare.title	Δημιουργία συνδέσμου κοινοποίησης
 createShare.titleCreated	Η κοινοποίηση δημιουργήθηκε
 createShare.sectionLabel	Ετικέτα
@@ -340,7 +335,6 @@ createShare.sectionWhoCanAccess	Ποιος έχει πρόσβαση
 createShare.addPeople	Προσθήκη ατόμων
 createShare.sectionShareLink	Σύνδεσμος κοινοποίησης
 createShare.togglePasswordProtect	Προστασία με κωδικό πρόσβασης
-createShare.toggleSetExpiration	Ορισμός ημερομηνίας λήξης
 createShare.fieldExpires	Λήγει
 createShare.submit	Δημιουργία συνδέσμου κοινοποίησης
 createShare.loadingUsers	Φόρτωση χρηστών…
@@ -381,7 +375,6 @@ editShare.custom	Προσαρμογή
 editShare.neverFooter	Ο σύνδεσμος λειτουργεί μέχρι να τον διαγράψετε.
 editShare.usersHint	Μόνο τα άτομα που επιλέγετε, αφού συνδεθούν.
 editShare.discardTitle	Απόρριψη αλλαγών;
-editShare.discardMessage	Οι αλλαγές σας σε αυτόν τον σύνδεσμο δεν έχουν αποθηκευτεί.
 editShare.discard	Απόρριψη
 editShare.keepEditing	Συνέχεια επεξεργασίας
 thumbnailSettings.navigationTitle	Μικρογραφίες
@@ -392,19 +385,19 @@ thumbnailSettings.quality	Ποιότητα
 thumbnailSettings.qualityHelp	Μεγαλύτερη τιμή φαίνεται καλύτερη και καταλαμβάνει περισσότερο χώρο.
 thumbnailSettings.maxDimension	Μέγιστη διάσταση
 thumbnailSettings.maxDimensionHelp	Η μεγαλύτερη πλευρά μιας μικρογραφίας που δημιουργείται, σε pixel.
-thumbnailSettings.concurrency	Ταυτόχρονες εργασίες
+thumbnailSettings.concurrency	Μικρογραφίες ταυτόχρονα
 thumbnailSettings.concurrencyHelp	Πόσες μικρογραφίες δημιουργεί ο διακομιστής ταυτόχρονα.
 thumbnailSettings.unavailable	Οι ρυθμίσεις μικρογραφιών είναι διαθέσιμες μόνο στους διαχειριστές.
 thumbnailSettings.saveButton	Αποθήκευση αλλαγών
 uploadSettings.navigationTitle	Μεταφορτώσεις
 uploadSettings.subtitle	Ορίστε πώς αποστέλλονται τα αρχεία στον διακομιστή.
-uploadSettings.chunkedEnable	Ενεργοποίηση τμηματικών μεταφορτώσεων
-uploadSettings.chunkedEnableHelp	Χρησιμοποιεί το TUS για την αποστολή μεγάλων αρχείων με πολλά μικρότερα αιτήματα.
+uploadSettings.chunkedEnable	Αποστολή μεγάλων αρχείων σε τμήματα
+uploadSettings.chunkedEnableHelp	Οι μεγάλες μεταφορτώσεις στέλνονται ως πολλά μικρότερα αιτήματα (TUS).
 uploadSettings.chunkSize	Μέγεθος τμήματος
-uploadSettings.chunkSizeHelp	Το μέγιστο μέγεθος κάθε αιτήματος μεταφόρτωσης. Κρατήστε το κάτω από το όριο του αντίστροφου διακομιστή μεσολάβησης. Τα μικρότερα τμήματα δίνουν πιο ομαλή πρόοδο.
-uploadSettings.chunkSizeValue	%lld MiB
-uploadSettings.autoFallback	Αυτόματη εναλλαγή σε τμηματική
-uploadSettings.autoFallbackHelp	Αν μια άμεση μεταφόρτωση αποτύχει επειδή ένας αντίστροφος διακομιστής μεσολάβησης απορρίπτει το μέγεθος, γίνεται αυτόματη εναλλαγή σε τμηματική μεταφόρτωση.
+uploadSettings.chunkSizeHelp	Το μέγιστο μέγεθος ενός τμήματος. Κρατήστε το κάτω από το όριο του διακομιστή μεσολάβησης. Μικρότερα τμήματα δείχνουν πιο ομαλή πρόοδο.
+uploadSettings.chunkSizeValue	%lld MB
+uploadSettings.autoFallback	Αποστολή σε τμήματα όταν χρειάζεται
+uploadSettings.autoFallbackHelp	Αν ένας διακομιστής μεσολάβησης απορρίψει ένα αρχείο λόγω μεγέθους, η εφαρμογή το στέλνει ξανά σε τμήματα.
 uploadSettings.unavailable	Οι ρυθμίσεις μεταφόρτωσης είναι διαθέσιμες μόνο στους διαχειριστές.
 uploadSettings.saveButton	Αποθήκευση αλλαγών
 ffmpegSettings.subtitle	Επιλέξτε τα εκτελέσιμα FFmpeg και FFprobe που χρησιμοποιούνται για προεπισκοπήσεις και μεταδεδομένα πολυμέσων.
@@ -453,19 +446,19 @@ activityLog.enabledHelp	Οι συνδέσεις, οι λήψεις, οι μετ�
 activityLog.recordingOn	Καταγραφή ενεργή
 activityLog.recordingOff	Καταγραφή ανενεργή
 activityLog.keptFor	Διατήρηση: %@
-activityLog.retention	Διατήρηση για (ημέρες)
+activityLog.retention	Διατήρηση για
 activityLog.retentionInvalid	Από 1 έως 3650 ημέρες.
 activityLog.saveButton	Αποθήκευση αλλαγών
 activityLog.off	Η καταγραφή είναι απενεργοποιημένη, επομένως δεν καταγράφεται τίποτα.
 activityLog.none	Δεν έχει καταγραφεί ακόμη τίποτα
 activityLog.noMatches	Τίποτα δεν ταιριάζει με αυτά τα φίλτρα.
-activityLog.filterAction	Είδος
-activityLog.anyAction	Οποιοδήποτε είδος
+activityLog.filterAction	Δραστηριότητα
+activityLog.anyAction	Οποιαδήποτε δραστηριότητα
 activityLog.filterOutcome	Αποτέλεσμα
 activityLog.anyOutcome	Οποιοδήποτε αποτέλεσμα
 activityLog.outcomeOk	Επιτυχία
 activityLog.outcomeRefused	Απορρίφθηκε
-activityLog.searchPlaceholder	Ένα όνομα ή μια διαδρομή
+activityLog.searchPlaceholder	Αναζήτηση δραστηριότητας
 activityLog.refresh	Ανανέωση
 activityLog.clear	Εκκαθάριση αρχείου καταγραφής
 activityLog.clearTitle	Εκκαθάριση του αρχείου καταγραφής;
@@ -494,16 +487,16 @@ activityLog.action.fileDelete	Μεταφορά στον κάδο
 activityLog.action.fileRestore	Επαναφέρθηκε
 activityLog.action.filePurge	Αφαιρέθηκε οριστικά
 activityLog.action.versionsPurge	Οι εκδόσεις διαγράφηκαν
-trashSettings.navigationTitle	Κάδος απορριμμάτων και εκδόσεις
+trashSettings.navigationTitle	Κανόνες κάδου και εκδόσεων
 trashSettings.subtitle	Τα διαγραμμένα στοιχεία και οι προηγούμενες εκδόσεις αρχείων φυλάσσονται σε δεσμευμένο χώρο στον δικό τους τόμο και αφαιρούνται μετά την περίοδο διατήρησής τους ή όταν χρειάζεται ο χώρος.
 trashSettings.trashHeader	Κάδος απορριμμάτων
 trashSettings.enabled	Αποστολή διαγραμμένων στοιχείων στον κάδο απορριμμάτων
 trashSettings.enabledHelp	Όταν είναι απενεργοποιημένο, η διαγραφή αφαιρεί τα στοιχεία οριστικά. Τα στοιχεία που βρίσκονται ήδη στον κάδο εξακολουθούν να λήγουν.
-trashSettings.retention	Περίοδος διατήρησης (ημέρες)
+trashSettings.retention	Περίοδος διατήρησης
 trashSettings.retentionHelp	Από 1 έως 3650 ημέρες.
-trashSettings.maxPercent	Μερίδιο κάθε τόμου (%)
+trashSettings.maxPercent	Μερίδιο κάθε τόμου
 trashSettings.maxPercentHelp	Το μέγιστο που μπορεί να καταλαμβάνει ο κάδος σε έναν τόμο, από 1 έως 90%.
-trashSettings.maxSize	Όριο μεγέθους ανά τόμο (GiB)
+trashSettings.maxSize	Όριο μεγέθους ανά τόμο
 trashSettings.maxSizeHelp	Προαιρετικό. Ισχύει το μικρότερο μεταξύ του μεριδίου και του ορίου.
 trashSettings.maxSizeNone	Χωρίς όριο
 trashSettings.trashInvalid	Ελέγξτε τις τιμές: διατήρηση από 1 έως 3650 ημέρες, μερίδιο από 1 έως 90%, θετικό μέγεθος ή κανένα.
@@ -511,12 +504,12 @@ trashSettings.versionsHeader	Εκδόσεις αρχείων
 trashSettings.versionsSubtitle	Κάθε αποθήκευση διατηρεί αυτό που αντικαθιστά, χωρίς αντιγραφή, στον ίδιο δεσμευμένο χώρο με τον κάδο. Οι παλαιότερες εκδόσεις αραιώνουν με τον χρόνο.
 trashSettings.versionsEnabled	Διατήρηση προηγούμενων εκδόσεων αρχείων
 trashSettings.versionsEnabledHelp	Ανεξάρτητο από τον κάδο. Όταν είναι απενεργοποιημένο, οι αποθηκεύσεις δεν διατηρούν τίποτα νέο· οι υπάρχουσες εκδόσεις παραμένουν μέχρι να λήξουν ή να διαγραφούν.
-trashSettings.keepAllHours	Διατήρηση κάθε έκδοσης (ώρες)
-trashSettings.hourlyDays	Έπειτα μία ανά ώρα (ημέρες)
-trashSettings.dailyDays	Έπειτα μία ανά ημέρα (ημέρες)
+trashSettings.keepAllHours	Διατήρηση κάθε έκδοσης
+trashSettings.hourlyDays	Έπειτα μία ανά ώρα
+trashSettings.dailyDays	Έπειτα μία ανά ημέρα
 trashSettings.maxPerFile	Μέγιστος αριθμός εκδόσεων ανά αρχείο
 trashSettings.maxPerFileSummary	Μέγιστος αριθμός εκδόσεων ανά αρχείο: %lld
-trashSettings.checkpointMinutes	Σημείο ελέγχου Office (λεπτά)
+trashSettings.checkpointMinutes	Χρόνος μεταξύ εκδόσεων στο Office
 trashSettings.tiersHelp	Μετά από αυτά τα επίπεδα, διατηρείται μία έκδοση ανά εβδομάδα. Μια συνεδρία επεξεργασίας Office αφήνει μία έκδοση, συν ένα σημείο ελέγχου το πολύ τόσο συχνά. Οι καρφιτσωμένες εκδόσεις ξεφεύγουν από την αραίωση και το όριο ανά αρχείο.
 trashSettings.versionsInvalid	Ελέγξτε τις τιμές: 1 έως 720 ώρες, 1 έως 365 ημέρες ανά ώρα, 1 έως 3650 ημέρες ανά ημέρα, 1 έως 1000 εκδόσεις ανά αρχείο, σημείο ελέγχου από 1 έως 1440 λεπτά.
 trashSettings.sharedSpace	Οι εκδόσεις και ο κάδος μοιράζονται τον δεσμευμένο χώρο κάθε τόμου. Όταν αυτός λιγοστεύει, φεύγουν πρώτα οι παλαιότερες εκδόσεις, μετά τα στοιχεία του κάδου, μετά η τελευταία έκδοση κάθε αρχείου και τέλος οι καρφιτσωμένες εκδόσεις.
@@ -544,7 +537,7 @@ trashSettings.runMaintenance	Εκτέλεση συντήρησης τώρα
 trashSettings.verifyOk	Ο κάδος κάθε τόμου είναι συνεπής.
 trashSettings.verifyIssues	Προβλήματα που βρέθηκαν: %lld
 trashSettings.zoneProblems	Προβλήματα: %lld
-trashSettings.journalHeader	Ημερολόγιο
+trashSettings.journalHeader	Ιστορικό
 trashSettings.eventEvicted	Το «%@» αφαιρέθηκε πριν από τη λήξη της διατήρησής του για να ελευθερωθεί χώρος
 trashSettings.eventAdopted	Το «%@» ανακτήθηκε μετά από διακοπή
 trashSettings.eventLost	Στο «%@» έλειπε το περιεχόμενο
@@ -556,10 +549,10 @@ trashSettings.eventVersionFailed	Δεν ήταν δυνατή η αφαίρεσ�
 trashSettings.eventVersionLost	Σε μια έκδοση έλειπε το περιεχόμενο
 trashSettings.eventVersionTooLarge	Το «%@» είναι μεγαλύτερο από ολόκληρο τον χώρο: αυτό που αντικατέστησε δεν διατηρήθηκε
 trashSettings.eventVersionsBreaker	Λείπουν πάρα πολλές εκδόσεις ταυτόχρονα: δεν άλλαξε τίποτα
-versionedFiles.navigationTitle	Εκδόσεις αρχείων
+versionedFiles.navigationTitle	Αποθηκευμένες εκδόσεις
 versionedFiles.subtitle	Κάθε αρχείο που έχει ιστορικό, οπουδήποτε κι αν βρίσκεται. Εμφανίζει διαδρομές από όλους τους χώρους, συμπεριλαμβανομένων των προσωπικών φακέλων, γι' αυτό είναι μόνο για διαχειριστές.
 versionedFiles.summary	Αρχεία: %1$lld · Εκδόσεις: %2$lld · %3$@
-versionedFiles.searchPlaceholder	Ένα όνομα ή μια διαδρομή
+versionedFiles.searchPlaceholder	Αναζήτηση εκδόσεων
 versionedFiles.zone	Τόμος
 versionedFiles.anyZone	Οποιοσδήποτε τόμος
 versionedFiles.stateHeader	Κατάσταση
@@ -567,7 +560,6 @@ versionedFiles.anyState	Οποιαδήποτε κατάσταση
 versionedFiles.stateLive	Το αρχείο υπάρχει ακόμη
 versionedFiles.stateTrashed	Στον κάδο
 versionedFiles.stateOrphaned	Το αρχείο χάθηκε
-versionedFiles.sortHeader	Ταξινόμηση κατά
 versionedFiles.sortBytes	Χώρος που χρησιμοποιείται
 versionedFiles.sortVersions	Αριθμός εκδόσεων
 versionedFiles.sortNewest	Πιο πρόσφατα
@@ -578,8 +570,6 @@ versionedFiles.zoneUnknown	Άγνωστος τόμος
 versionedFiles.zoneKindPersonal	Προσωπικός φάκελος του %@
 versionedFiles.zoneKindUserVolume	Εκχωρημένος τόμος %@
 versionedFiles.rowSummary	Εκδόσεις: %1$lld · %2$@
-versionedFiles.newest	Τελευταία: %@
-versionedFiles.versionPinned	Καρφιτσωμένη
 versionedFiles.versionUnavailable	Μη διαθέσιμη
 versionedFiles.versionBy	Από %@
 versionedFiles.deleteSelectedNone	Διαγραφή επιλεγμένων
@@ -592,7 +582,7 @@ versionedFiles.previous	Προηγούμενο
 versionedFiles.next	Επόμενο
 versionedFiles.pageRange	%1$lld έως %2$lld από %3$lld
 accessRules.navigationTitle	Κανόνες πρόσβασης φακέλων
-accessRules.subtitle	Παράκαμψη πρόσβασης ανάγνωσης και εγγραφής για συγκεκριμένες διαδρομές.
+accessRules.subtitle	Ένας κανόνας αλλάζει το τι μπορεί να κάνει κάποιος σε έναν φάκελο. Το «Μόνο ανάγνωση» εμποδίζει τις αλλαγές. Το «Κρυφός» αφαιρεί τον φάκελο από τις λίστες.
 accessRules.addRule	Προσθήκη κανόνα
 accessRules.errorPath	Το «%@» δεν είναι η διαδρομή ενός φακέλου μέσα σε τόμο.
 accessRules.empty	Δεν έχουν ρυθμιστεί κανόνες πρόσβασης
@@ -612,6 +602,7 @@ accessRules.removeRule	Αφαίρεση κανόνα
 accessRules.newRule	Νέος κανόνας
 accessRules.unavailable	Οι κανόνες πρόσβασης είναι διαθέσιμοι μόνο στους διαχειριστές.
 accessRules.saveButton	Αποθήκευση αλλαγών
+accessRules.editRule	Επεξεργασία κανόνα
 settings.changesSaved	Οι αλλαγές αποθηκεύτηκαν
 settings.rowThumbnails	Μικρογραφίες
 settings.rowAccessRules	Κανόνες πρόσβασης φακέλων
@@ -622,7 +613,6 @@ settings.sectionDisplay	Προβολή
 settings.sectionStorage	Αποθηκευτικός χώρος
 settings.sectionServerStorage	Στον διακομιστή
 settings.serverStorageUsed	Χρησιμοποιούνται %1$@ από %2$@
-settings.sectionLicenses	Άδειες χρήσης
 settings.sectionLegal	Νομικά
 settings.sectionAdmin	Διαχείριση
 settings.adminGroupAccess	Πρόσβαση και ανάκτηση
@@ -642,7 +632,7 @@ settings.toggleKeepClipboard	Διατήρηση στοιχείων μετά τη
 settings.toggleKeepClipboardSubtitle	Τα αντιγραμμένα στοιχεία παραμένουν έτοιμα για επικόλληση σε άλλον φάκελο. Τα μετακινημένα στοιχεία εκκαθαρίζονται πάντα.
 settings.rowDateFormat	Μορφή ημερομηνίας
 settings.rowLanguage	Γλώσσα
-settings.rowThumbnailSize	Μέγεθος μικρογραφιών
+settings.rowThumbnailSize	Μέγεθος πλέγματος
 settings.rowRemoveAllDownloads	Αφαίρεση όλων των λήψεων
 settings.rowClearCache	Εκκαθάριση προσωρινής μνήμης
 settings.rowOpenSourceLicenses	Άδειες χρήσης ανοικτού κώδικα
@@ -652,7 +642,7 @@ settings.rowUserManagement	Διαχείριση χρηστών
 settings.rowChangePassword	Αλλαγή κωδικού πρόσβασης
 settings.rowAddPassword	Προσθήκη κωδικού πρόσβασης
 settings.rowServer	Διακομιστής
-settings.rowBranding	Εταιρική ταυτότητα
+settings.rowBranding	Όνομα και λογότυπο
 settings.storageFootnote	Αυτά επηρεάζουν μόνο αυτήν τη συσκευή. Δεν διαγράφεται τίποτα από τον διακομιστή.
 settings.storageFootnoteMac	Η εκκαθάριση της προσωρινής μνήμης επηρεάζει μόνο αυτό το Mac· τίποτα στον διακομιστή δεν αγγίζεται.
 settings.removeAllDownloadsTitle	Αφαίρεση όλων των λήψεων;
@@ -669,8 +659,7 @@ settings.signingOut	Αποσύνδεση…
 settings.sectionAccounts	Λογαριασμοί
 settings.addAccount	Προσθήκη λογαριασμού
 settings.accountSignOut	Αποσύνδεση
-settings.accountSignOutTitle	Αποσύνδεση;
-settings.accountSignOutMessage	Να αποσυνδεθεί ο λογαριασμός %@; Τα αρχεία εκτός σύνδεσης και οι λήψεις αυτού του λογαριασμού αφαιρούνται από αυτήν τη συσκευή. Τα αρχεία στον διακομιστή παραμένουν.
+settings.accountSignOutMessage	Τα αρχεία εκτός σύνδεσης και οι λήψεις αυτού του λογαριασμού αφαιρούνται από αυτήν τη συσκευή. Τα αρχεία στον διακομιστή παραμένουν.
 settings.accountChangeFailed	Δεν ήταν δυνατή η αλλαγή των λογαριασμών σας αυτήν τη στιγμή. Δοκιμάστε ξανά.
 settings.signOutFailed	Δεν ήταν δυνατή η αποσύνδεση αυτήν τη στιγμή. Δοκιμάστε ξανά.
 settings.switchFailed	Δεν ήταν δυνατή η εναλλαγή λογαριασμού αυτήν τη στιγμή. Δοκιμάστε ξανά.
@@ -693,6 +682,7 @@ serverDetails.updateButton	Αποθήκευση αλλαγών
 serverDetails.logoErrorTooLarge	Αυτή η εικόνα είναι πολύ μεγάλη. Επιλέξτε μία κάτω από 2 MB.
 serverDetails.cameraDeniedTitle	Η πρόσβαση στην κάμερα είναι ανενεργή
 serverDetails.cameraDeniedMessage	Ενεργοποιήστε την πρόσβαση στην κάμερα στις Ρυθμίσεις για να τραβήξετε φωτογραφία.
+serverDetails.nameHelp	Εμφανίζεται στο πάνω μέρος της εφαρμογής ιστού και στη σελίδα σύνδεσης. Όλοι βλέπουν την αλλαγή.
 licenses.navigationTitle	Άδειες χρήσης ανοικτού κώδικα
 fileInfo.navigationTitleFolder	Φάκελος
 fileInfo.rowKind	Είδος
@@ -722,7 +712,6 @@ permissions.titleFor	Δικαιώματα για «%@»
 permissions.sectionMode	Λειτουργία
 permissions.numericLabel	Αριθμητικό
 permissions.applyToEnclosed	Εφαρμογή στα περιεχόμενα στοιχεία
-permissions.apply	Εφαρμογή
 permissions.fieldOwner	Ιδιοκτήτης
 permissions.fieldGroup	Ομάδα
 permissions.ownershipNote	Η αλλαγή ιδιοκτησίας απαιτεί συνήθως δικαιώματα root ή διαχειριστή στον διακομιστή.
@@ -745,6 +734,7 @@ archive.entryTooLarge	Αυτό το στοιχείο είναι πολύ μεγ�
 archive.passwordProtected	Αυτό το αρχείο συμπίεσης προστατεύεται με κωδικό.
 archive.tooManyEntries	Αυτό το αρχείο συμπίεσης περιέχει πάρα πολλά στοιχεία για να ανοίξει.
 archive.entryEncrypted	Αυτό το αρχείο είναι κρυπτογραφημένο και δεν μπορεί να προβληθεί.
+archive.emptyArchiveHint	Δεν περιέχει τίποτα για άνοιγμα ή εξαγωγή.
 gallery.loadFailed	Δεν ήταν δυνατή η φόρτωση αυτής της εικόνας.
 gallery.passwordProtected	Αυτό το έγγραφο προστατεύεται με κωδικό πρόσβασης
 gallery.passwordInvalid	Λανθασμένος κωδικός πρόσβασης.
@@ -753,17 +743,16 @@ gallery.decodeFailed	Το αρχείο μπορεί να είναι κατεστ
 gallery.checkConnection	Ελέγξτε τη σύνδεση και δοκιμάστε ξανά.
 textPreview.saved	Αποθηκεύτηκε
 textPreview.loadFailed	Δεν ήταν δυνατή η φόρτωση αυτού του αρχείου. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.
-textPreview.unsavedTitle	Αποθήκευση αλλαγών στο «%@»;
 textPreview.unsavedMessage	Οι αλλαγές σας χάνονται αν δεν τις αποθηκεύσετε.
 textPreview.dontSave	Να μην γίνει αποθήκευση
 userManagement.navigationTitle	Διαχείριση χρηστών
 userManagement.searchPrompt	Αναζήτηση χρηστών
 userManagement.createUser	Δημιουργία χρήστη
 userManagement.badgeAdmin	Διαχειριστής
-userManagement.emptyList	Δεν υπάρχουν ακόμη χρήστες.
+userManagement.emptyList	Δεν υπάρχουν ακόμη χρήστες
 userManagement.clearSearch	Απαλοιφή αναζήτησης
-userManagement.noSearchMatches	Κανένας χρήστης δεν ταιριάζει με «%@».
-userManagement.sortType	Τύπος
+userManagement.noSearchMatches	Κανένας χρήστης δεν ταιριάζει με «%@»
+userManagement.sortType	Ρόλος
 userManagement.sortName	Όνομα
 userManagement.sortEmail	Email
 userManagement.tabProfile	Προφίλ
@@ -777,7 +766,7 @@ userManagement.createPasswordPlaceholder	Τουλάχιστον %lld χαρακ�
 userManagement.createGrantAdminToggle	Ορισμός ως διαχειριστή
 userManagement.createGrantAdminSubtitle	Πλήρης έλεγχος σε αρχεία, κοινοποιήσεις και χρήστες. Οι διαχειριστές δεν μπορούν να υποβιβαστούν από την εφαρμογή.
 userManagement.createSubmit	Δημιουργία χρήστη
-userManagement.setPasswordNavigationTitle	Κωδικός πρόσβασης
+userManagement.setPasswordNavigationTitle	Επαναφορά κωδικού πρόσβασης
 userManagement.setPasswordNewField	Νέος κωδικός πρόσβασης
 userManagement.setPasswordPlaceholder	Τουλάχιστον %lld χαρακτήρες
 userManagement.setPasswordResetTitle	Επαναφορά κωδικού πρόσβασης
@@ -800,7 +789,7 @@ userManagement.errorUsernameRequired	Απαιτείται όνομα χρήστ�
 userManagement.errorUsernameTaken	Αυτό το όνομα χρήστη χρησιμοποιείται ήδη.
 userManagement.errorEmailTaken	Αυτό το email χρησιμοποιείται ήδη.
 userManagement.errorPasswordTooShort	Χρησιμοποιήστε τουλάχιστον %lld χαρακτήρες.
-userDetail.fallbackName	Χρήστης
+userManagement.emptyListHint	Δημιουργήστε έναν χρήστη για να δώσετε σε κάποιον πρόσβαση σε αυτόν τον διακομιστή.
 userDetail.sectionGeneralInfo	Γενικές πληροφορίες
 userDetail.sectionRoles	Ρόλοι και δικαιώματα
 userDetail.sectionLocalPassword	Τοπικός κωδικός πρόσβασης
@@ -861,7 +850,6 @@ userDetail.volumeSheetLabelField	Ετικέτα
 userDetail.volumeSheetLabelPlaceholder	Ετικέτα τόμου
 userDetail.volumeSheetAccessMode	Λειτουργία πρόσβασης
 userDetail.volumeSheetDirectory	Φάκελος
-userDetail.volumeSheetSaveEdit	Αποθήκευση τόμου
 userDetail.volumeSheetSaveNew	Εκχώρηση τόμου
 userDetail.volumeSheetTitleEdit	Επεξεργασία τόμου
 userDetail.volumeSheetTitleNew	Εκχώρηση τόμου
@@ -879,7 +867,7 @@ previewToolbar.download	Λήψη
 previewToolbar.delete	Διαγραφή
 previewToolbar.share	Κοινοποίηση
 previewToolbar.rename	Μετονομασία
-login.serverQuestion	Πού βρίσκεται το NextExplorer σας;
+login.serverQuestion	Ποια είναι η διεύθυνση του διακομιστή σας;
 login.otherServerQuestion	Πού είναι ο άλλος διακομιστής;
 login.checkingServer	Έλεγχος του διακομιστή
 login.serverInfoAccessibility	Σχετικά με τη σύνδεση σε διακομιστή
@@ -1014,13 +1002,14 @@ apiTokens.renameSave	Αποθήκευση
 apiTokens.revokeTitle	Ανάκληση διακριτικού;
 apiTokens.revokeMessage	Ό,τι χρησιμοποιεί το «%@» θα σταματήσει να λειτουργεί αμέσως. Αυτό δεν μπορεί να αναιρεθεί.
 apiTokens.revokeConfirm	Ανάκληση
-login.portHint	Προσθέστε μια θύρα (π.χ. :3000). Οι περισσότεροι διακομιστές homelab δεν ακούν στην απλή θύρα 80.
+login.portHint	Προσθέστε μια θύρα, για παράδειγμα :3000. Πολλοί οικιακοί διακομιστές δεν χρησιμοποιούν την τυπική θύρα.
 login.errorInvalidServer	Εισαγάγετε μια έγκυρη διεύθυνση διακομιστή.
 login.errorInvalidCredentials	Λανθασμένο όνομα χρήστη ή κωδικός πρόσβασης.
 login.errorSessionExpired	Η συνεδρία σας έληξε. Συνδεθείτε ξανά.
 login.errorIncomplete	Η σύνδεση δεν ολοκληρώθηκε. Δοκιμάστε ξανά.
 login.errorUnreachable	Δεν ήταν δυνατή η επικοινωνία με αυτόν τον διακομιστή. Ελέγξτε τη διεύθυνση και δοκιμάστε ξανά.
 login.errorUnexpectedResponse	Αυτός δεν είναι διακομιστής NextExplorer. Ελέγξτε τη διεύθυνση.
+login.errorAccountNameInUse	Ένα άλλο άτομο με το ίδιο όνομα χρήστη είναι ήδη συνδεδεμένο σε αυτόν τον διακομιστή. Αποσύνδεσε πρώτα εκείνον τον λογαριασμό.
 login.errorKeychain	Δεν ήταν δυνατή η αποθήκευση της συνεδρίας σας σε αυτήν τη συσκευή.
 login.errorRateLimited	Πάρα πολλές προσπάθειες. Περιμένετε λίγα λεπτά και δοκιμάστε ξανά.
 login.ssoButton	Σύνδεση με SSO
@@ -1046,7 +1035,7 @@ browse.nameErrorSeparators	Ένα όνομα δεν μπορεί να περιέ
 browse.searchMatchLineLabel	Γραμμή %lld
 browse.searchTooShort	Πληκτρολογήστε τουλάχιστον %lld χαρακτήρες για αναζήτηση σε υποφακέλους.
 browse.searchStoppedEarly	Η αναζήτηση σταμάτησε στο χρονικό της όριο. Αυτά είναι τα αποτελέσματα που βρέθηκαν μέχρι τώρα.
-browse.searchFirstOnly	Πρώτα %lld αποτελέσματα. Περιορίστε την αναζήτηση για να δείτε περισσότερα.
+browse.searchFirstOnly	Εμφανίζονται τα πρώτα %lld αποτελέσματα.
 browse.searchShowMore	Εμφάνιση περισσότερων
 browse.searchMatchedByName	Όνομα
 browse.searchMatchedByContent	Περιεχόμενο
@@ -1085,7 +1074,6 @@ offline.available	%@ διαθέσιμα εκτός σύνδεσης
 offline.removeRow	Αφαίρεση αρχείων εκτός σύνδεσης
 offline.removeConfirmTitle	Αφαίρεση αρχείων εκτός σύνδεσης;
 offline.removeConfirmMessage	Αυτό διαγράφει τα αρχεία που έχουν αποθηκευτεί για χρήση εκτός σύνδεσης σε αυτήν τη συσκευή. Τα αρχεία σας στον διακομιστή δεν επηρεάζονται.
-offline.removeConfirm	Αφαίρεση
 offline.preparing	Προετοιμασία…
 offline.downloadingName	Λήψη του %@
 offline.progressCount	%lld από %lld αρχεία
@@ -1246,13 +1234,12 @@ media.audioTrack	Κομμάτι ήχου
 media.subtitles	Υπότιτλοι
 media.tracks	Ήχος και υπότιτλοι
 clientCertificate.title	Πιστοποιητικό πελάτη
-clientCertificate.intro	Ορισμένοι διακομιστές δέχονται μόνο συσκευές που παρουσιάζουν πιστοποιητικό πελάτη (mTLS). Επιλέξτε το αρχείο .p12 ή .pfx που σας δόθηκε για αυτόν τον διακομιστή.
+clientCertificate.intro	Ορισμένοι διακομιστές δέχονται μόνο συσκευές που παρουσιάζουν πιστοποιητικό πελάτη. Επιλέξτε το αρχείο .p12 ή .pfx που σας δόθηκε για αυτόν τον διακομιστή.
 clientCertificate.serverLabel	Διακομιστής
 clientCertificate.certificateLabel	Πιστοποιητικό
 clientCertificate.none	Δεν έχει εγκατασταθεί πιστοποιητικό
 clientCertificate.issuedBy	Εκδόθηκε από %@
 clientCertificate.expires	Λήγει %@
-clientCertificate.expired	Έληξε %@
 clientCertificate.chooseFile	Επιλογή αρχείου
 clientCertificate.replace	Αντικατάσταση πιστοποιητικού
 clientCertificate.remove	Αφαίρεση πιστοποιητικού
@@ -1282,6 +1269,7 @@ login.ssoClientCertificateNote	Το Single sign-on ανοίγει το Safari. �
 settings.clientCertificateExpired	Έληξε
 settings.clientCertificateExpiresSoon	Λήγει σύντομα
 clientCertificate.expiringSoonWarning	Αυτό το πιστοποιητικό λήγει στις %@. Ζητήστε νέο πριν από τότε.
+clientCertificate.installedIntro	Αυτή η συσκευή δείχνει αυτό το πιστοποιητικό στον διακομιστή όταν συνδέεται.
 shareUpload.title	Μεταφόρτωση στο NextExplorer
 shareUpload.accountLabel	Λογαριασμός
 shareUpload.folderLabel	Φάκελος
@@ -1354,12 +1342,12 @@ serverSettings.featureOffUseSwitch	Ενεργοποιήστε την με τον
 serverSettings.featureOffHowTo	Για να την ενεργοποιήσετε, ορίστε το %@ και κάντε επανεκκίνηση του κοντέινερ.
 trashSettings.environmentNote	Οι προεπιλογές προέρχονται από τα TRASH_ENABLED, TRASH_RETENTION_DAYS, TRASH_MAX_PERCENT και TRASH_MAX_SIZE.
 trashSettings.versionsEnvironmentNote	Οι προεπιλογές προέρχονται από τα VERSIONS_ENABLED, VERSIONS_KEEP_ALL_HOURS, VERSIONS_HOURLY_DAYS, VERSIONS_DAILY_DAYS, VERSIONS_MAX_PER_FILE και VERSIONS_SESSION_CHECKPOINT_MINUTES.
-trashSettings.violation	%1$@: %2$@
+trashSettings.items	Στοιχεία
+trashSettings.lastCleanUp	Τελευταία εκκαθάριση
+trashSettings.zoneMismatch	Ο κάδος αυτού του τόμου δεν συμφωνεί με τα στοιχεία του. Η επόμενη εκκαθάριση το διορθώνει.
+trashSettings.maxSizeInvalid	Εισαγάγετε μέγεθος πάνω από 0 ή αφήστε το κενό.
 versionedFiles.refresh	Ανανέωση
-browse.actionAvailableOffline	Διάθεση εκτός σύνδεσης
 browse.actionKeepOffline	Διατήρηση εκτός σύνδεσης
-browse.actionSaveToDevice	Αποθήκευση στη συσκευή
-previewToolbar.saveToDevice	Αποθήκευση στη συσκευή
 downloadQueue.savedToPhotos	Αποθηκεύτηκε στις Φωτογραφίες
 downloadQueue.savedToDevice	Αποθηκεύτηκε στη συσκευή σας
 downloadQueue.photosAccessDenied	Επιτρέψτε την πρόσβαση στις Φωτογραφίες από τις Ρυθμίσεις για να αποθηκεύετε εικόνες και βίντεο.
@@ -1377,8 +1365,7 @@ search.nothingInThisFolder	Τίποτα σε αυτόν τον φάκελο δε
 search.showAllEverywhere	Εμφάνιση όλων των αποτελεσμάτων παντού
 search.fromAllFolders	Αποτελέσματα από όλους τους φακέλους
 search.onlyFolder	Μόνο %@
-search.typeOneMoreLetter	Πληκτρολογήστε ακόμη ένα γράμμα
-offline.tabEmpty	Τίποτα δεν είναι διαθέσιμο εκτός σύνδεσης ακόμη. Επιλέξτε «Διάθεση εκτός σύνδεσης» σε ένα αρχείο ή φάκελο.
+offline.tabEmpty	Τίποτα δεν είναι διαθέσιμο εκτός σύνδεσης ακόμη. Επιλέξτε «Διατήρηση εκτός σύνδεσης» σε ένα αρχείο ή φάκελο.
 offline.removeItemTitle	Κατάργηση του «%@» από αυτή τη συσκευή;
 offline.removeItemsTitle	Κατάργηση %lld στοιχείων από αυτή τη συσκευή;
 offline.removeItemMessage	Αυτό διαγράφει τα αρχεία που έχουν αποθηκευτεί για χρήση εκτός σύνδεσης σε αυτήν τη συσκευή. Τα αρχεία σας στον διακομιστή δεν επηρεάζονται.
@@ -1393,7 +1380,6 @@ previewToolbar.saveVideo	Αποθήκευση βίντεο
 previewToolbar.shareFailed	Δεν ήταν δυνατή η κοινοποίηση αυτού του αρχείου
 offline.removeEmptiesFolderMessage	Τίποτα άλλο από το «%@» δεν παραμένει σε αυτήν τη συσκευή, οπότε και ο φάκελος αφαιρείται από τα Εκτός σύνδεσης. Τα αρχεία σας στον διακομιστή δεν επηρεάζονται.
 offline.renameOnServerHint	Το αρχείο μετονομάζεται και στον διακομιστή.
-offline.keepOffline	Διατήρηση εκτός σύνδεσης
 offline.removeItemsMessage	Τα αντίγραφα σε αυτήν τη συσκευή διαγράφονται. Τα αρχεία σας στον διακομιστή δεν επηρεάζονται.
 offline.added	Προστέθηκε %@
 offline.chooseFiles	Επιλογή αρχείων
@@ -1410,8 +1396,6 @@ trash.deletePermanently	Οριστική διαγραφή
 trash.deleteMessage#one	Ο κάδος διατηρεί τα διαγραμμένα στοιχεία έως %lld ημέρα, ώστε να μπορούν να επαναφερθούν.
 trash.deleteMessage#other	Ο κάδος διατηρεί τα διαγραμμένα στοιχεία έως %lld ημέρες, ώστε να μπορούν να επαναφερθούν.
 trash.deleteMessageGeneric	Τα διαγραμμένα στοιχεία μπορούν να επανέλθουν από τον κάδο.
-trash.deleteSomePermanent#one	%lld από αυτά δεν μπορεί να πάει στον κάδο και θα διαγραφεί οριστικά.
-trash.deleteSomePermanent#other	%lld από αυτά δεν μπορούν να πάνε στον κάδο και θα διαγραφούν οριστικά.
 trash.reasonDisabled	Ο κάδος είναι απενεργοποιημένος.
 trash.reasonOtherDevice	Βρίσκεται σε διαφορετικό δίσκο από τον κάδο.
 trash.reasonTooLarge	Είναι μεγαλύτερο από ολόκληρο τον κάδο του τόμου του.
@@ -1445,7 +1429,7 @@ trash.deletedByUnknown	Άγνωστος
 trash.deletedBy	Διαγράφηκε από %@
 trash.deletedThroughShareLink	Διαγράφηκε μέσω συνδέσμου κοινής χρήσης
 trash.restore	Επαναφορά
-trash.restoreTo	Επαναφορά σε
+trash.restoreTo	Επαναφορά σε φάκελο
 trash.restoreToTitle	Επαναφορά σε
 trash.restoreHere	Επαναφορά εδώ
 trash.restoreFolder	Επαναφορά ολόκληρου του φακέλου
@@ -1470,16 +1454,16 @@ trash.emptied#one	Ο κάδος άδειασε: αφαιρέθηκε %lld στο
 trash.emptied#other	Ο κάδος άδειασε: αφαιρέθηκαν %lld στοιχεία
 trash.leftBehind#one	%lld στοιχείο δεν αφαιρέθηκε και είναι ακόμα εκεί.
 trash.leftBehind#other	%lld στοιχεία δεν αφαιρέθηκαν και είναι ακόμα εκεί.
-trash.failureForbidden	Δεν μπορείτε πλέον να γράψετε εκεί που ήταν.
-trash.failureBlocked	Κάτι βρίσκεται πλέον εκεί που ήταν ο φάκελός του.
+trash.failureForbidden	Δεν έχετε πλέον πρόσβαση στον φάκελό του. Επαναφέρετέ το σε άλλον.
+trash.failureBlocked	Ένα αρχείο έχει τώρα το όνομα του φακέλου του. Επαναφέρετέ το αλλού.
 trash.failureUnavailable	Ο τόμος του δεν είναι διαθέσιμος.
-trash.failureBusy	Ήδη γίνεται επεξεργασία του.
-trash.failureLost	Το περιεχόμενό του είχε χαθεί.
+trash.failureBusy	Γίνεται επαναφορά ή διαγραφή του αυτή τη στιγμή. Δοκιμάστε ξανά σε λίγο.
+trash.failureLost	Το αρχείο λείπει από τον διακομιστή.
 trash.failureNotFound	Δεν βρίσκεται πλέον στον κάδο.
 trash.failureDestinationForbidden	Δεν μπορείτε να δημιουργήσετε στοιχεία σε αυτόν τον φάκελο.
-trash.failureInvalidDestination	Αυτός ο φάκελος δεν μπορεί να το δεχτεί.
+trash.failureInvalidDestination	Δεν μπορείτε να κάνετε επαναφορά σε αυτόν τον φάκελο. Επιλέξτε άλλον.
 trash.failureCancelled	Η επαναφορά σταμάτησε πριν φτάσει σε αυτό.
-trash.failureUnknown	Δεν ήταν δυνατή η επεξεργασία του.
+trash.failureUnknown	Ο διακομιστής δεν μπόρεσε να το επαναφέρει. Δοκιμάστε ξανά.
 trash.sharesBadge	Είχε συνδέσμους κοινής χρήσης
 trash.sharesChooseTitle	Επαναφορά και των συνδέσμων κοινοποίησης;
 trash.sharesChooseMessage#one	%lld σύνδεσμος κοινής χρήσης ανήκε σε αυτό που επαναφέρετε. Δεν λειτουργεί από τη διαγραφή.
@@ -1516,11 +1500,13 @@ trash.emptyFile	Αυτό το αρχείο είναι κενό
 trash.inTrash	Στον κάδο
 trash.inTrashFor	Στον κάδο, απομένουν %@
 trash.staysFor	Παραμένει για
-trash.restoreToFolder	Επαναφορά σε φάκελο
 trash.unavailableNote	Ο τόμος του δεν είναι διαθέσιμος, οπότε δεν μπορεί να επαναφερθεί τώρα.
 trash.offTitle	Ο κάδος είναι ανενεργός
 trash.offBody	Τα στοιχεία που διαγράφετε αφαιρούνται αμέσως.
 trash.deletedOnDate	Διαγράφηκε %@
+trash.moveMixedTitle	Μετακίνηση %1$lld στον κάδο και οριστική διαγραφή %2$lld;
+trash.moveAndDelete	Μετακίνηση και διαγραφή
+trash.openFolderToRestore	Ανοίξτε έναν φάκελο για επαναφορά σε αυτόν.
 emptyState.dropHintFiles	Μπορείτε επίσης να σύρετε αρχεία εδώ από τα Αρχεία ή τις Φωτογραφίες.
 emptyState.dropHintFinder	Μπορείτε επίσης να σύρετε αρχεία εδώ από το Finder.
 login.stepServer	Διακομιστής
@@ -1528,7 +1514,6 @@ login.stepLogIn	Σύνδεση
 login.stepCode	Κωδικός
 login.serverAddressLabel	Διεύθυνση διακομιστή
 login.serverSubtitle	Η διεύθυνση όπου ανοίγετε το NextExplorer σε πρόγραμμα περιήγησης.
-login.welcomeBack	Καλώς ήρθατε ξανά!
 login.codeTitle	Εισαγάγετε τον κωδικό
 login.addClientCertificateHint	Μόνο αν το ζητήσει ο διακομιστής σας
 login.troubleTitle	Πρόβλημα με τη σύνδεση;
@@ -1541,6 +1526,7 @@ apiTokens.badgeExpiresSoon	Λήγει σύντομα
 apiTokens.badgeActive	Ενεργό
 common.decrease	Μείωση
 common.increase	Αύξηση
+common.valueRange	%1$@ έως %2$@
 common.moreInfo	Περισσότερες πληροφορίες
 common.retryFailed	Νέα προσπάθεια για τα αποτυχημένα αρχεία
 common.filters	Φίλτρα
@@ -1552,6 +1538,7 @@ versionedFiles.versionCount#one	%lld έκδοση
 versionedFiles.versionCount#other	%lld εκδόσεις
 versionedFiles.confirmDeleteCount#one	Διαγραφή %lld έκδοσης;
 versionedFiles.confirmDeleteCount#other	Διαγραφή %lld εκδόσεων;
+versionedFiles.filtersTitle	Ταξινόμηση και φίλτρα
 fileInfo.sectionSelected	Επιλεγμένα
 fileInfo.selectionFootnote	Η κοινή χρήση, οι εκδόσεις και τα δικαιώματα εμφανίζονται όταν επιλέγετε ένα στοιχείο.
 fileInfo.moreSelected	Ακόμη %lld
@@ -1563,7 +1550,7 @@ browse.fileCount#other	%lld αρχεία
 browse.contentSummary	%1$@, %2$@
 settings.rowDefaultSort	Προεπιλεγμένη ταξινόμηση
 settings.rowSortOrder	Σειρά
-settings.defaultSortFooter	Οι φάκελοι που δεν έχετε ταξινομήσει ανοίγουν με αυτή τη σειρά.\nΈνας φάκελος που ταξινομείτε κρατά τη δική του σειρά σε κάθε συσκευή συνδεδεμένη σε αυτόν τον διακομιστή.
+settings.defaultSortFooter	Οι νέοι φάκελοι χρησιμοποιούν αυτήν τη σειρά.\nΑν ταξινομήσετε εσείς έναν φάκελο, διατηρεί τη σειρά σας σε κάθε συσκευή που είναι συνδεδεμένη σε αυτόν τον διακομιστή.
 settings.sectionSecurity	Ασφάλεια
 settings.rowRequireSignIn	Απαίτηση σύνδεσης
 lock.title	Το NextExplorer είναι κλειδωμένο
@@ -1576,7 +1563,7 @@ lock.errorUnreachable	Δεν ήταν δυνατή η επικοινωνία μ�
 lockedSettings.note	Ο λογαριασμός %@ είναι κλειδωμένος. Οι ρυθμίσεις λογαριασμού και διακομιστή επιστρέφουν όταν συνδεθείτε ξανά.
 lockedSettings.showLockScreen	Εμφάνιση οθόνης κλειδώματος
 lockedSettings.accountFooter	Αυτός ο λογαριασμός είναι κλειδωμένος και η συνεδρία του έληξε. Συνδεθείτε ξανά από την οθόνη κλειδώματος για να δείτε τις ρυθμίσεις του και του διακομιστή.
-requireSignIn.footer	Ένας κλειδωμένος λογαριασμός χρειάζεται νέα σύνδεση, με το κλειδί ασφαλείας σας αν ζητηθεί κατά τη σύνδεση.
+requireSignIn.footer	Όταν η εφαρμογή κλειδώνει, συνδέεστε στον διακομιστή σας για να την ανοίξετε ξανά.
 requireSignIn.sectionLock	Κλείδωμα μετά την έξοδο
 requireSignIn.appStart	Μόνο όταν επανεκκινείται η εφαρμογή
 requireSignIn.immediately	Αμέσως
@@ -1617,7 +1604,6 @@ emptyGuide.offlineTitle	Κρατήστε αρχεία σε αυτό το Mac
 emptyGuide.offlineTitleDevice	Κρατήστε αρχεία σε αυτή τη συσκευή
 emptyGuide.offlineBody	Κάντε δεξί κλικ σε οποιοδήποτε αρχείο ή φάκελο στην Περιήγηση και επιλέξτε «%@».\nΟι φάκελοι παίρνουν τα νέα αρχεία σε κάθε συγχρονισμό της εφαρμογής.\n\nΤα αρχεία που έχουν ληφθεί ανοίγουν ακόμη και χωρίς σύνδεση.
 emptyGuide.offlineBodyTouch	Πατήστε παρατεταμένα οποιοδήποτε αρχείο ή φάκελο στην Περιήγηση και επιλέξτε «%@».\nΟι φάκελοι παίρνουν τα νέα αρχεία σε κάθε συγχρονισμό της εφαρμογής.\n\nΤα αρχεία που έχουν ληφθεί ανοίγουν ακόμη και χωρίς σύνδεση.
-emptyGuide.accessRulesTitle	Δεν υπάρχουν ακόμη κανόνες φακέλων
 emptyGuide.accessRulesReadOnly	Η «%@» επιτρέπει το άνοιγμα ενός φακέλου χωρίς αλλαγές στο περιεχόμενό του.
 emptyGuide.accessRulesHidden	Η «%@» αφαιρεί έναν φάκελο από κάθε λίστα και αναζήτηση.
 emptyGuide.readOnlyTitle	Αυτός ο φάκελος είναι μόνο για ανάγνωση
@@ -1685,6 +1671,13 @@ fileInfo.rowMatched	Αντιστοιχία
 fileInfo.rowLine	Γραμμή
 fileInfo.quickShowInFolder	Εμφάνιση στον φάκελο
 fileInfo.versionDeleteFailed	Δεν ήταν δυνατή η διαγραφή της έκδοσης «%@»
+fileInfo.versionsNoneHint	Όταν αυτό το αρχείο αποθηκευτεί ξανά, η έκδοση που αντικαθίσταται θα εμφανιστεί εδώ.
+fileInfo.sectionPhoto	Στοιχεία φωτογραφίας
+fileInfo.sectionVideo	Στοιχεία βίντεο
+fileInfo.kindDocument	Έγγραφο Word
+fileInfo.kindSpreadsheet	Υπολογιστικό φύλλο Excel
+fileInfo.kindPresentation	Παρουσίαση PowerPoint
+fileInfo.kindText	Κείμενο
 emptyGuide.listFailedTitle	Δεν ήταν δυνατή η σύνδεση με τον διακομιστή
 emptyGuide.listFailedChecks	Ελέγξτε τα παρακάτω και δοκιμάστε ξανά:
 emptyGuide.listFailedNetwork	Το Wi-Fi ή άλλο δίκτυο είναι ενεργό
@@ -1698,7 +1691,6 @@ emptyGuide.listFailedNoAccessTitle	Δεν έχετε πρόσβαση
 emptyGuide.listFailedNoAccessBody	Ζητήστε από τον διαχειριστή του διακομιστή να δώσει πρόσβαση στον λογαριασμό σας.
 emptyGuide.listFailedOtherTitle	Δεν ήταν δυνατή η φόρτωση της λίστας
 emptyGuide.listFailedOtherBody	Δοκιμάστε ξανά σε λίγο. Αν συνεχίσει να συμβαίνει, οι παρακάτω λεπτομέρειες βοηθούν τον διαχειριστή του διακομιστή.
-emptyGuide.listFailedOtherBodyShort	Δοκιμάστε ξανά σε λίγο.
 emptyGuide.showDetails	Εμφάνιση λεπτομερειών
 emptyGuide.hideDetails	Απόκρυψη λεπτομερειών
 emptyGuide.noConnection	Χωρίς σύνδεση
@@ -1712,6 +1704,7 @@ emptyGuide.status504	Λήξη χρόνου πύλης
 emptyGuide.listFailedOfflineBody	Συνδεθείτε στο διαδίκτυο ή ανοίξτε τα αρχεία σας εκτός σύνδεσης.
 emptyGuide.localNetworkBlocked	Το NextExplorer ίσως δεν έχει άδεια χρήσης του τοπικού δικτύου.
 emptyGuide.favoritesBodyCard	Αγγίξτε παρατεταμένα έναν φάκελο στην Περιήγηση, επιλέξτε Περισσότερα και μετά %@.
+emptyGuide.listFailedCertificateTitle	Ελέγξτε το πιστοποιητικό πελάτη σας
 macSettings.addAccountOnHeader	Προσθήκη λογαριασμού σε
 macSettings.anotherServer	Άλλος διακομιστής
 macSettings.anotherServerDetail	Εισαγάγετε διεύθυνση διακομιστή
@@ -1722,9 +1715,43 @@ common.loadFailedTitle	Αδυναμία φόρτωσης
 common.unavailableTitle	Μόνο για διαχειριστές
 dialog.keepFiles	Διατήρηση αρχείων
 dialog.staySignedIn	Παραμονή σε σύνδεση
+dialog.saveChangesTitle	Αποθήκευση των αλλαγών;
+dialog.dontRestore	Χωρίς επαναφορά
+dialog.keepInTrash	Να μείνει στον κάδο
+dialog.keepVolume	Διατήρηση τόμου
+dialog.keepUser	Διατήρηση χρήστη
+dialog.keepTwoFactor	Να μείνει ενεργό
+dialog.keepPasskeys	Διατήρηση κλειδιών πρόσβασης
+dialog.keepAsMember	Να παραμείνει μέλος
+dialog.notNow	Όχι τώρα
+dialog.keepVersions	Διατήρηση εκδόσεων
+dialog.keepVersion	Διατήρηση έκδοσης
+dialog.keepRule	Διατήρηση κανόνα
+dialog.keepLog	Διατήρηση αρχείου καταγραφής
+dialog.keepToken	Διατήρηση διακριτικού
+dialog.stayHere	Παραμονή εδώ
+dialog.keepDownloads	Διατήρηση λήψεων
+dialog.keepCache	Διατήρηση προσωρινής μνήμης
+dialog.dontTrust	Χωρίς εμπιστοσύνη
+dialog.stayOnAccount	Παραμονή σε αυτόν τον λογαριασμό
+dialog.keepLink	Διατήρηση συνδέσμου
+dialog.keepFavorites	Διατήρηση αγαπημένων
+dialog.leaveAsIs	Να μείνει ως έχει
+dialog.dontDownload	Χωρίς λήψη
+dialog.keepCurrent	Διατήρηση τρέχουσας έκδοσης
+dialog.keepCertificate	Διατήρηση πιστοποιητικού
 error.serverCertificateNotTrusted	Το πιστοποιητικό αυτού του διακομιστή δεν είναι αξιόπιστο. Ελέγξτε το στις ρυθμίσεις του NextExplorer, στην ενότητα Διακομιστής.
 error.serverCertificateChanged	Το πιστοποιητικό αυτού του διακομιστή άλλαξε από τότε που το εμπιστευτήκατε. Αν δεν το περιμένατε, μη συνεχίσετε. Ελέγξτε το στις ρυθμίσεις του NextExplorer, στην ενότητα Διακομιστής.
 error.accountsSignedOutHint	Η συνεδρία σας στο %@ έληξε
+error.refreshFailed	Η ανανέωση απέτυχε
+error.deleteFailed	Η διαγραφή απέτυχε
+error.favoriteFailed	Η ενημέρωση των αγαπημένων απέτυχε
+error.transferFailed	Η μετακίνηση ή η αντιγραφή απέτυχε
+error.undoFailed	Η αναίρεση απέτυχε
+error.redoFailed	Η επανάληψη απέτυχε
+error.archiveFailed	Η συμπίεση ή η εξαγωγή απέτυχε
+error.restoreFailed	Η επαναφορά απέτυχε
+error.emptyTrashFailed	Το άδειασμα του κάδου απέτυχε
 login.errorServerCertificateNotTrusted	Το πιστοποιητικό αυτού του διακομιστή δεν είναι αξιόπιστο.
 login.errorServerCertificateChanged	Το πιστοποιητικό αυτού του διακομιστή άλλαξε από τότε που το εμπιστευτήκατε. Αν δεν το περιμένατε, μη συνεχίσετε.
 login.trustCertificateTitle	Εμπιστοσύνη σε αυτόν τον διακομιστή;
@@ -1735,7 +1762,6 @@ login.forgotPasswordHint	Τον ξεχάσατε; Ο διαχειριστής τ
 login.lostCodesHint	Χάσατε τους κωδικούς σας; Ζητήστε από τον διαχειριστή του διακομιστή σας να επαναφέρει τον έλεγχο ταυτότητας δύο βημάτων.
 login.recoveryTitle	Εισαγάγετε έναν κωδικό ανάκτησης
 login.diagnosticsEmpty	Δεν υπάρχουν ακόμη προσπάθειες σύνδεσης
-settings.serverNeedsVersion	Απαιτεί διακομιστή %@
 settings.serverNeeds	απαιτεί %@
 settings.serverVersionRow	Έκδοση διακομιστή
 settings.serverAddressRow	Διεύθυνση
@@ -1752,15 +1778,18 @@ common.pair	%1$@, %2$@
 common.expanded	Αναπτυγμένο
 common.collapsed	Συμπτυγμένο
 common.emailPlaceholder	name@example.com
-settings.otherAccounts#one	%lld άλλος λογαριασμός
-settings.otherAccounts#other	%lld άλλοι λογαριασμοί
 browse.searchEverywhereTitle	Δεν είναι εδώ;
 browse.searchEverywhereSubtitle	Αναζήτηση του «%@» σε όλους τους φακέλους
 transfers.title	Μεταφορές
-transfers.cancelAllQuestion	Ακύρωση όλων όσα δεν έχουν ολοκληρωθεί;
 transfers.keepGoing	Συνέχεια
 transfers.downloads	Λήψεις
 transfers.retryAllFailed	Νέα προσπάθεια για όλα τα αποτυχημένα
+transfers.cancelUploadsQuestion	Ακύρωση όλων των μεταφορτώσεων;
+transfers.cancelDownloadsQuestion	Ακύρωση όλων των λήψεων;
+transfers.cancelAllMessage	Τα ολοκληρωμένα αρχεία παραμένουν.
+transfers.uploadProblems	%lld προβλήματα σταματούν τις μεταφορτώσεις
+transfers.downloadProblems	%lld προβλήματα σταματούν τις λήψεις
+transfers.reviewCertificate	Έλεγχος πιστοποιητικού
 textPreview.saveFailedMessage	Οι αλλαγές σας είναι ακόμα εδώ.
 textPreview.conflictMessageNoVersions	Αν κρατήσετε τη δική σας έκδοση, οι αλλαγές στον διακομιστή χάνονται. Ή απορρίψτε τις αλλαγές σας και φορτώστε το αρχείο του διακομιστή.
 browse.launchFolderChangeTitle	Αλλαγή του τι ανοίγει κατά την εκκίνηση;
@@ -1785,7 +1814,6 @@ browse.openTrash	Άνοιγμα κάδου
 settings.toggleShowExtensionWhenRenaming	Εμφάνιση επέκτασης κατά τη μετονομασία
 settings.toggleShowExtensionWhenRenamingInfo	Τα πεδία μετονομασίας κρύβουν την επέκταση αρχείου, όπως .pdf, και την επαναφέρουν κατά την αποθήκευση, ώστε η μετονομασία να μην αλλάζει κατά λάθος τον τύπο του αρχείου. Ενεργοποιήστε το για να βλέπετε και να επεξεργάζεστε την επέκταση.
 settings.toggleShowExtensionWhenRenamingHint	Όταν είναι ανενεργό, η μετονομασία δεν μπορεί να αλλάξει κατά λάθος τον τύπο ενός αρχείου.
-settings.brandingNameAndLogo	Όνομα και λογότυπο
 settings.serverFeaturesHeader	Λειτουργίες
 settings.storageFootnoteDevice	Η εκκαθάριση της κρυφής μνήμης επηρεάζει μόνο αυτήν τη συσκευή· τίποτα δεν αλλάζει στον διακομιστή.
 settings.sectionPasting	Επικόλληση
@@ -1794,6 +1822,10 @@ settings.switchAccountTitle	Αλλαγή λογαριασμού;
 settings.switchAccountMessage	Αλλαγή σε %1$@ στο %2$@;
 settings.serverOlderNote	Ενημερώστε τον διακομιστή στην έκδοση %@ ή νεότερη για να χρησιμοποιήσετε όλες τις λειτουργίες.
 settings.switchAccount	Εναλλαγή λογαριασμού
+settings.uploadDefaultsNeedsFolder	Επιλέξτε πρώτα έναν προεπιλεγμένο φάκελο.
+settings.groupApp	Εφαρμογή
+settings.groupAdministration	Διαχείριση
+settings.signOutNamedTitle	Να αποσυνδεθεί ο λογαριασμός %@;
 serverTools.unavailable	Τα εργαλεία διακομιστή είναι διαθέσιμα μόνο σε διαχειριστές.
 serverTools.navigationTitle	Εργαλεία διακομιστή
 serverTools.subtitle	Προαιρετικά προγράμματα που χρησιμοποιεί ο διακομιστής για μικρογραφίες, αναζήτηση και αρχειοθήκες.

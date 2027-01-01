@@ -160,13 +160,23 @@ public struct TrashRestoreFeature {
                 return .send(.delegate(.finished))
 
             case let .undoResponse(.failure(error)):
-                state.notice = TrashNotice.after(state.notice, title: error.userMessage, kind: .failure)
+                state.notice = TrashNotice.after(
+                    state.notice,
+                    title: L10n.Error.undoFailed,
+                    reason: error.userMessage,
+                    kind: .failure
+                )
                 return .send(.delegate(.finished))
 
             case let .response(.failure(error)):
                 state.phase = .idle
                 state.undoable = []
-                state.notice = TrashNotice.after(state.notice, title: error.userMessage, kind: .failure)
+                state.notice = TrashNotice.after(
+                    state.notice,
+                    title: L10n.Error.restoreFailed,
+                    reason: error.userMessage,
+                    kind: .failure
+                )
                 return .send(.delegate(.finished))
 
             case .delegate:

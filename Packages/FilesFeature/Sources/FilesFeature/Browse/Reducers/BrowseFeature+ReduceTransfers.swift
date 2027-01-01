@@ -7,6 +7,12 @@ import ShareUploads
 import SwiftUI
 
 extension BrowseFeature {
+    private func reversalFailed(_ state: inout State, message: String) -> Effect<Action> {
+        state.isPerformingFileAction = false
+        state.fileActionErrorMessage = message
+        return .send(.delegate(.directoryContentsChanged))
+    }
+
     func reduceSelectionActions(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .redoResponse(.success(entry)):
@@ -15,10 +21,11 @@ extension BrowseFeature {
             state.selectChanged(entry, isUndone: false)
             return contentsChanged(by: entry)
 
-        case let .undoResponse(.failure(error)), let .redoResponse(.failure(error)):
-            state.isPerformingFileAction = false
-            state.fileActionErrorMessage = error.userMessage
-            return .send(.delegate(.directoryContentsChanged))
+        case let .undoResponse(.failure(error)):
+            return reversalFailed(&state, message: error.message(titled: L10n.Error.undoFailed))
+
+        case let .redoResponse(.failure(error)):
+            return reversalFailed(&state, message: error.message(titled: L10n.Error.redoFailed))
 
         case .duplicateSelectionButtonTapped:
             let items = state.selectedItems

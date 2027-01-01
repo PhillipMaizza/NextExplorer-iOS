@@ -85,18 +85,11 @@ public struct ServerInfoFeature {
             category == .serverInfo && !missingFeatures.isEmpty
         }
 
-        func shortServerNote(for category: SettingsCategory) -> String? {
-            guard let requirement = category.serverRequirement, missingFeatures.contains(requirement) else {
-                return nil
-            }
-            return L10n.Settings.serverNeeds(requirement.neededVersion)
-        }
-
         func serverNote(for category: SettingsCategory) -> String? {
             guard let requirement = category.serverRequirement, missingFeatures.contains(requirement) else {
                 return nil
             }
-            return L10n.Settings.serverNeedsVersion(requirement.neededVersion)
+            return L10n.Settings.serverNeeds(requirement.neededVersion)
         }
     }
 

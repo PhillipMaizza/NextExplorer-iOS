@@ -4,6 +4,7 @@ import FilesClient
 @testable import FilesFeature
 import FilesSupportTestSupport
 import Foundation
+import Localization
 import NetworkClient
 import Testing
 import TestUtils
@@ -80,7 +81,7 @@ struct BrowseFolderSizesFeatureTests {
             $0.refreshingFolderSizeIDs = []
             $0.refusedFolderSizeRefreshIDs = [docs.id]
         }
-        await store.receive(.delegate(.refreshFailed(TestFailure.excluded)))
+        await store.receive(.delegate(.refreshFailed("\(L10n.Error.refreshFailed)\n\(TestFailure.excluded)")))
     }
 
     @Test("A rescan that fails for another reason reports up without marking the folder")
@@ -93,7 +94,8 @@ struct BrowseFolderSizesFeatureTests {
 
         await store.send(.refreshRequested(docs.id, listing)) { $0.refreshingFolderSizeIDs = [docs.id] }
         await store.receive(\.folderSizeRefreshResponse) { $0.refreshingFolderSizeIDs = [] }
-        await store.receive(.delegate(.refreshFailed(FilesClientError.rateLimited.userMessage)))
+        await store
+            .receive(.delegate(.refreshFailed(FilesClientError.rateLimited.message(titled: L10n.Error.refreshFailed))))
     }
 
     @Test("A rescan the server took asks the screen for its listing, to read the sizes again")

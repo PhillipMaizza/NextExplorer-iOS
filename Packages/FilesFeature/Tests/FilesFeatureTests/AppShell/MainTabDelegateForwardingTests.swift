@@ -70,6 +70,25 @@ struct MainTabDelegateForwardingTests: MainTabTestSupport {
         await store.receive(\.offline.pinnedRootsRemoved)
     }
 
+    @Test("Settings Sync Again asks the offline child to sync")
+    func settingsResyncReachesTheOfflineChild() async {
+        let state = makeState { $0.offline.$progress.withLock { $0.phase = .downloading } }
+        let store = makeStore(state)
+
+        await store.send(.settings(.delegate(.resyncOffline)))
+        await store.receive(\.offline.resyncButtonTapped)
+    }
+
+    @Test("Open Download Queue in Settings shows the downloads sheet")
+    func settingsOpensTheDownloadQueue() async {
+        let store = makeStore()
+
+        await store.send(.settings(.delegate(.openDownloadQueue)))
+        await store.receive(\.transfers.transferSheetPresented) {
+            $0.transfers.transferSheet = .downloads
+        }
+    }
+
     #if os(macOS)
         @Test("Open Trash from any section switches to the Trash tab", arguments: [
             MainTabFeature.Action.browse(.delegate(.openTrashButtonTapped)),

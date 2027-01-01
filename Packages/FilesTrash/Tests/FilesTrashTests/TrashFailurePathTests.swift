@@ -3,6 +3,7 @@ import CoreModels
 import FilesClient
 @testable import FilesTrash
 import Foundation
+import Localization
 import Testing
 import TestUtils
 
@@ -19,7 +20,12 @@ extension TrashFeatureTests {
 
         await store.send(.purgeResponse(.failure(serverError))) {
             $0.confirmPhase = .idle
-            $0.notice = TrashNotice(title: serverError.userMessage, reason: nil, kind: .failure, sequence: 1)
+            $0.notice = TrashNotice(
+                title: L10n.Error.deleteFailed,
+                reason: serverError.userMessage,
+                kind: .failure,
+                sequence: 1
+            )
         }
         await store.receive(\.loadResponse.success)
     }
@@ -32,7 +38,12 @@ extension TrashFeatureTests {
 
         await store.send(.emptyResponse(.failure(serverError))) {
             $0.confirmPhase = .idle
-            $0.notice = TrashNotice(title: serverError.userMessage, reason: nil, kind: .failure, sequence: 1)
+            $0.notice = TrashNotice(
+                title: L10n.Error.emptyTrashFailed,
+                reason: serverError.userMessage,
+                kind: .failure,
+                sequence: 1
+            )
         }
         await store.receive(\.loadResponse.success)
     }

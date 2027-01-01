@@ -42,9 +42,7 @@ public struct SkeletonFileRows: View {
                 lineLabel: entry.secondLine,
                 kind: entry.isDirectory ? nil : ""
             )
-            .redacted(reason: .placeholder)
-            .shimmering()
-            .spokenAsLoading(isFirst: index == 0)
+            .skeletonRow(isFirst: index == 0)
             .listRowBackground(Color.backgroundSecondary)
         }
     }
@@ -66,10 +64,23 @@ public struct SkeletonGridCells: View {
                 subtitle: entry.subtitle
             )
             .dsGridTile()
-            .redacted(reason: .placeholder)
-            .shimmering()
-            .spokenAsLoading(isFirst: index == 0)
+            .skeletonRow(isFirst: index == 0)
         }
+    }
+}
+
+public extension View {
+    func skeletonRow(isFirst: Bool = true) -> some View {
+        redacted(reason: .placeholder)
+            .shimmering()
+            .allowsHitTesting(false)
+            .spokenAsLoading(isFirst: isFirst)
+    }
+
+    func skeletonPage() -> some View {
+        redacted(reason: .placeholder)
+            .allowsHitTesting(false)
+            .spokenAsLoading()
     }
 }
 

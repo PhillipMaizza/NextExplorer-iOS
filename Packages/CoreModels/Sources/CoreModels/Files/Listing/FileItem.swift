@@ -65,17 +65,18 @@ public struct FileItem: Codable, Equatable, Identifiable, Sendable {
     ]
     // Rich documents outside the server's `PREVIEWABLE_EXTENSIONS` that QuickLook
     // (`QLPreviewController`) renders natively once the raw bytes are on disk: Word, Excel,
-    // PowerPoint, the OpenDocument trio, and RTF. They come down via the unrestricted
+    // PowerPoint, the OpenDocument trio, RTF, Pages and Numbers. They come down via the unrestricted
     // `POST /api/files/download` (`downloadRawFile`), never `GET /api/preview` (which 415s
     // them). RTF in particular must land here: the text editor would otherwise show its raw
     // `\rtf1\ansi...` markup.
     private static let officeDocumentExtensions: Set<String> = [
-        "doc", "docx", "xls", "xlsx", "ppt", "pptx", "odt", "ods", "odp", "rtf",
+        "doc", "docx", "xls", "xlsx", "ppt", "pptx", "odt", "ods", "odp", "rtf", "pages", "numbers",
     ]
+    private static let modelExtension = "usdz"
     public static let fontExtensions: Set<String> = ["ttf", "otf", "woff", "woff2"]
     private static let knownBinaryExtensions: Set<String> = fontExtensions.union([
         "exe", "msi", "apk", "dmg", "pkg", "deb", "rpm",
-        "psd", "ai", "fig", "sketch",
+        "psd", "ai", "fig", "sketch", "epub",
         "db", "sqlite", "sqlite3",
         "bin", "iso", "dll", "dylib", "so", "class", "jar", "a", "o",
     ])
@@ -124,7 +125,7 @@ public struct FileItem: Codable, Equatable, Identifiable, Sendable {
         lowercaseKind == "svg"
     }
 
-    /// Office/rich documents (Word, Excel, PowerPoint, OpenDocument, RTF): QuickLook renders
+    /// Office/rich documents (`officeDocumentExtensions`): QuickLook renders
     /// these natively, but unlike images/PDF they're outside `PREVIEWABLE_EXTENSIONS`, so they
     /// come down via the generic `POST /api/download` (`FilesClient.downloadRawFile`), not
     /// `GET /api/preview`. Note the real path is `/api/download`, not `/api/files/download`:
@@ -133,6 +134,10 @@ public struct FileItem: Codable, Equatable, Identifiable, Sendable {
     /// once already.
     public var isOfficeDocument: Bool {
         Self.officeDocumentExtensions.contains(lowercaseKind)
+    }
+
+    public var isDownloadedRawForPreview: Bool {
+        isOfficeDocument || lowercaseKind == Self.modelExtension
     }
 
     public var isPreviewedOnAppBackground: Bool {
@@ -206,11 +211,11 @@ public struct FileItem: Codable, Equatable, Identifiable, Sendable {
     }
 
     /// Kinds that download, then open in `QLPreviewController`: images/RAW/PDF via `GET /api/preview`
-    /// (`FilesClient.previewFile`), Word documents via the unrestricted
+    /// (`FilesClient.previewFile`), office documents and 3D models via the unrestricted
     /// `POST /api/files/download` (`FilesClient.downloadRawFile`) instead: see
-    /// `isOfficeDocument`.
+    /// `isDownloadedRawForPreview`.
     public var isPreviewableViaDownload: Bool {
-        isImage || isRawImage || isPDF || isOfficeDocument
+        isImage || isRawImage || isPDF || isDownloadedRawForPreview
     }
 
     /// Whether tapping this file should attempt any preview/edit UI at all. `false` for

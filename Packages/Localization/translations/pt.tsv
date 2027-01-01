@@ -54,9 +54,7 @@ thumbnailSize.medium	Média
 thumbnailSize.large	Grande
 grid.sectionFolders	Pastas
 grid.sectionFiles	Ficheiros
-grid.settingsTitle	Grelha
 grid.settingsButton	Definições da grelha
-grid.sizeTitle	Tamanho
 dateFormat.automatic	Automático
 browse.navigationTitle	Explorar
 browse.scopeThisFolder	Esta pasta
@@ -181,8 +179,6 @@ favorites.reorderFailed	Não foi possível guardar a nova ordem.
 favorites.removeConfirm#one	Remover %lld favorito?
 favorites.removeConfirm#other	Remover %lld favoritos?
 favorites.removeMessage	Isto apenas os remove dos Favoritos.
-downloads.errorNameExists	Já existe um ficheiro com esse nome.
-downloads.errorInvalidName	Esse nome não é permitido.
 downloads.errorMissing	Já não foi possível encontrar esse ficheiro.
 downloads.errorGeneric	Não foi possível concluir essa ação.
 downloads.shareNamed	Partilhar %@
@@ -243,7 +239,6 @@ shared.daysLeft#one	Falta %lld dia
 shared.daysLeft#other	Faltam %lld dias
 shared.itemCount#one	%lld item
 shared.itemCount#other	%lld itens
-shared.pathStep	%1$@ › %2$@
 common.on	Ativado
 common.off	Desativado
 common.none	Nenhuma
@@ -322,6 +317,8 @@ shared.copiedDirectFile	Ligação direta do ficheiro copiada
 shared.filteredByPeople#one	Filtrado por %lld pessoa
 shared.filteredByPeople#other	Filtrado por %lld pessoas
 shared.deleteNamedTitle	Eliminar “%@”?
+shared.linksExpired	Ligações expiradas: %lld
+shared.pathStep	%1$@ › %2$@
 createShare.title	Criar ligação de partilha
 createShare.titleCreated	Partilha criada
 createShare.sectionLabel	Etiqueta
@@ -329,7 +326,6 @@ createShare.sectionWhoCanAccess	Quem pode aceder
 createShare.addPeople	Adicionar pessoas
 createShare.sectionShareLink	Ligação de partilha
 createShare.togglePasswordProtect	Proteger com palavra-passe
-createShare.toggleSetExpiration	Definir data de validade
 createShare.fieldExpires	Expira
 createShare.submit	Criar ligação de partilha
 createShare.loadingUsers	A carregar utilizadores…
@@ -370,7 +366,6 @@ editShare.custom	Personalizado
 editShare.neverFooter	A ligação funciona até a eliminar.
 editShare.usersHint	Apenas as pessoas que escolher, depois de iniciarem sessão.
 editShare.discardTitle	Descartar alterações?
-editShare.discardMessage	As suas alterações a esta ligação não foram guardadas.
 editShare.discard	Descartar
 editShare.keepEditing	Continuar a editar
 thumbnailSettings.navigationTitle	Miniaturas
@@ -381,12 +376,12 @@ thumbnailSettings.quality	Qualidade
 thumbnailSettings.qualityHelp	Mais alta fica melhor e ocupa mais espaço.
 thumbnailSettings.maxDimension	Dimensão máxima
 thumbnailSettings.maxDimensionHelp	Lado mais longo de uma miniatura gerada, em pixels.
-thumbnailSettings.concurrency	Concorrência
+thumbnailSettings.concurrency	Miniaturas em simultâneo
 thumbnailSettings.concurrencyHelp	Quantas miniaturas o servidor gera ao mesmo tempo.
 thumbnailSettings.unavailable	As definições de miniaturas só estão disponíveis para administradores.
 thumbnailSettings.saveButton	Guardar alterações
 accessRules.navigationTitle	Regras de acesso a pastas
-accessRules.subtitle	Substitua o acesso de leitura e escrita para caminhos específicos.
+accessRules.subtitle	Uma regra altera o que se pode fazer numa pasta. Só leitura impede alterações. Oculta retira a pasta das listas.
 accessRules.addRule	Adicionar regra
 accessRules.errorPath	“%@” não é o caminho de uma pasta dentro de um volume.
 accessRules.empty	Nenhuma regra de acesso configurada
@@ -406,6 +401,7 @@ accessRules.removeRule	Remover regra
 accessRules.newRule	Nova regra
 accessRules.unavailable	As regras de acesso só estão disponíveis para administradores.
 accessRules.saveButton	Guardar alterações
+accessRules.editRule	Editar regra
 settings.changesSaved	Alterações guardadas
 settings.rowThumbnails	Miniaturas
 settings.rowAccessRules	Regras de acesso a pastas
@@ -416,7 +412,6 @@ settings.sectionDisplay	Ecrã
 settings.sectionStorage	Armazenamento
 settings.sectionServerStorage	No servidor
 settings.serverStorageUsed	%1$@ de %2$@ utilizados
-settings.sectionLicenses	Licenças
 settings.sectionLegal	Aspetos legais
 settings.sectionAdmin	Administração
 settings.adminGroupAccess	Acesso e recuperação
@@ -434,7 +429,7 @@ settings.toggleShowExtensions	Mostrar extensões de ficheiro
 settings.toggleKeepClipboard	Manter itens após colar
 settings.toggleKeepClipboardSubtitle	Os itens copiados ficam prontos para colar noutra pasta. Os itens movidos são sempre limpos.
 settings.rowDateFormat	Formato de data
-settings.rowThumbnailSize	Tamanho da miniatura
+settings.rowThumbnailSize	Tamanho da grelha
 settings.rowRemoveAllDownloads	Remover todas as transferências
 settings.rowClearCache	Limpar cache
 settings.rowOpenSourceLicenses	Licenças de código aberto
@@ -443,7 +438,7 @@ settings.rowTermsOfUse	Termos de utilização
 settings.rowUserManagement	Gestão de utilizadores
 settings.rowChangePassword	Alterar palavra-passe
 settings.rowServer	Servidor
-settings.rowBranding	Identidade visual
+settings.rowBranding	Nome e logótipo
 settings.storageFootnote	Isto afeta apenas este dispositivo. Nada é eliminado no servidor.
 settings.storageFootnoteMac	Limpar o cache afeta apenas este Mac; nada no servidor é alterado.
 settings.removeAllDownloadsTitle	Remover todas as transferências?
@@ -471,6 +466,7 @@ serverDetails.updateButton	Guardar alterações
 serverDetails.logoErrorTooLarge	Essa imagem é demasiado grande. Escolha uma com menos de 2 MB.
 serverDetails.cameraDeniedTitle	Acesso à câmara desativado
 serverDetails.cameraDeniedMessage	Ative o acesso à câmara nas Definições para tirar uma foto.
+serverDetails.nameHelp	Aparece no topo da app web e na página de início de sessão. Todos veem a alteração.
 licenses.navigationTitle	Licenças de código aberto
 fileInfo.navigationTitleFolder	Pasta
 fileInfo.rowKind	Tipo
@@ -500,7 +496,6 @@ permissions.titleFor	Permissões de “%@”
 permissions.sectionMode	Modo
 permissions.numericLabel	Numérico
 permissions.applyToEnclosed	Aplicar aos itens contidos
-permissions.apply	Aplicar
 permissions.fieldOwner	Proprietário
 permissions.fieldGroup	Grupo
 permissions.ownershipNote	Alterar a propriedade normalmente requer privilégios de root ou de administrador no servidor.
@@ -523,6 +518,7 @@ archive.entryTooLarge	Este item é demasiado grande para abrir.
 archive.passwordProtected	Este arquivo está protegido por palavra-passe.
 archive.tooManyEntries	Este arquivo contém demasiados itens para ser aberto.
 archive.entryEncrypted	Este ficheiro está encriptado e não pode ser pré-visualizado.
+archive.emptyArchiveHint	Não contém nada para abrir ou extrair.
 gallery.loadFailed	Não foi possível carregar esta imagem.
 gallery.passwordProtected	Este documento está protegido por palavra-passe
 gallery.passwordInvalid	Palavra-passe incorreta.
@@ -535,10 +531,10 @@ userManagement.navigationTitle	Gestão de utilizadores
 userManagement.searchPrompt	Pesquisar utilizadores
 userManagement.createUser	Criar utilizador
 userManagement.badgeAdmin	Administrador
-userManagement.emptyList	Ainda não há utilizadores.
+userManagement.emptyList	Ainda não há utilizadores
 userManagement.clearSearch	Limpar pesquisa
-userManagement.noSearchMatches	Nenhum utilizador corresponde a “%@”.
-userManagement.sortType	Tipo
+userManagement.noSearchMatches	Nenhum utilizador corresponde a “%@”
+userManagement.sortType	Função
 userManagement.sortName	Nome
 userManagement.sortEmail	E-mail
 userManagement.tabProfile	Perfil
@@ -552,7 +548,7 @@ userManagement.createPasswordPlaceholder	Pelo menos %lld caracteres
 userManagement.createGrantAdminToggle	Tornar administrador
 userManagement.createGrantAdminSubtitle	Controlo total sobre ficheiros, ligações e utilizadores. Não é possível despromover administradores a partir da app.
 userManagement.createSubmit	Criar utilizador
-userManagement.setPasswordNavigationTitle	Palavra-passe
+userManagement.setPasswordNavigationTitle	Repor palavra-passe
 userManagement.setPasswordNewField	Nova palavra-passe
 userManagement.setPasswordPlaceholder	Pelo menos %lld caracteres
 userManagement.setPasswordResetTitle	Repor palavra-passe
@@ -575,7 +571,7 @@ userManagement.errorUsernameRequired	O nome de utilizador é obrigatório.
 userManagement.errorUsernameTaken	Este nome de utilizador já está a ser utilizado.
 userManagement.errorEmailTaken	Este e-mail já está a ser utilizado.
 userManagement.errorPasswordTooShort	Use pelo menos %lld caracteres.
-userDetail.fallbackName	Utilizador
+userManagement.emptyListHint	Crie um utilizador para dar a alguém acesso a este servidor.
 userDetail.sectionGeneralInfo	Informações gerais
 userDetail.sectionRoles	Funções e permissões
 userDetail.sectionLocalPassword	Palavra-passe local
@@ -636,7 +632,6 @@ userDetail.volumeSheetLabelField	Etiqueta
 userDetail.volumeSheetLabelPlaceholder	Etiqueta do volume
 userDetail.volumeSheetAccessMode	Modo de acesso
 userDetail.volumeSheetDirectory	Pasta
-userDetail.volumeSheetSaveEdit	Guardar volume
 userDetail.volumeSheetSaveNew	Atribuir volume
 userDetail.volumeSheetTitleEdit	Editar volume
 userDetail.volumeSheetTitleNew	Atribuir volume
@@ -654,7 +649,7 @@ previewToolbar.download	Transferir
 previewToolbar.delete	Eliminar
 previewToolbar.share	Partilhar
 previewToolbar.rename	Mudar o nome
-login.serverQuestion	Onde está a sua instância do NextExplorer?
+login.serverQuestion	Qual é o endereço do seu servidor?
 login.otherServerQuestion	Onde está o outro servidor?
 login.checkingServer	A verificar o servidor
 login.testConnection	Testar ligação
@@ -680,13 +675,14 @@ changePassword.submitButton	Atualizar palavra-passe
 changePassword.success	A sua palavra-passe foi atualizada.
 changePassword.errorMinLength	Use pelo menos %lld caracteres.
 changePassword.errorMismatch	As palavras-passe não coincidem.
-login.portHint	Adicione uma porta (por ex. :3000). A maioria dos servidores domésticos não escuta na porta 80.
+login.portHint	Adicione uma porta, por exemplo :3000. Muitos servidores domésticos não usam a porta padrão.
 login.errorInvalidServer	Introduza um endereço de servidor válido.
 login.errorInvalidCredentials	Nome de utilizador ou palavra-passe incorretos.
 login.errorSessionExpired	A sua sessão expirou. Inicie sessão novamente.
 login.errorIncomplete	O início de sessão não foi concluído. Tente novamente.
 login.errorUnreachable	Não foi possível contactar esse servidor. Verifique o endereço e tente novamente.
 login.errorUnexpectedResponse	Este não é um servidor NextExplorer. Verifique o endereço.
+login.errorAccountNameInUse	Outra pessoa com o mesmo nome de utilizador já tem sessão iniciada neste servidor. Termine primeiro a sessão dessa conta.
 login.errorKeychain	Não foi possível guardar a sua sessão neste dispositivo.
 login.errorRateLimited	Demasiadas tentativas. Aguarde alguns minutos e tente novamente.
 login.errorServer	O servidor teve um problema (erro %lld). Tente novamente mais tarde.
@@ -695,7 +691,7 @@ browse.nameErrorSeparators	Um nome não pode conter / ou \.
 browse.searchMatchLineLabel	Linha %lld
 browse.searchTooShort	Escreva pelo menos %lld caracteres para pesquisar subpastas.
 browse.searchStoppedEarly	A pesquisa parou no limite de tempo. Estes são os resultados encontrados até agora.
-browse.searchFirstOnly	Primeiros %lld resultados. Refine a pesquisa para ver mais.
+browse.searchFirstOnly	A mostrar os primeiros %lld resultados.
 browse.searchShowMore	Mostrar mais
 browse.searchMatchedByName	Nome
 browse.searchMatchedByContent	Conteúdo
@@ -722,7 +718,6 @@ common.copied	Copiado
 favorites.accessibilityBadge	Favorito
 favorites.removeFailedCount#one	Não foi possível remover %lld favorito
 favorites.removeFailedCount#other	Não foi possível remover %lld favoritos
-favorites.unfavorite	Remover favorito
 favorites.removeFailedNamed	Não foi possível remover “%@” dos Favoritos
 favorites.iconPosition	Ícone %lld de %lld
 login.showPassword	Mostrar senha
@@ -767,8 +762,7 @@ tipJar.noteGenerous	Mantém o NextExplorer gratuito para todos
 settings.sectionAccounts	Contas
 settings.addAccount	Adicionar conta
 settings.accountSignOut	Terminar sessão
-settings.accountSignOutTitle	Terminar sessão?
-settings.accountSignOutMessage	Terminar a sessão de %@? Os ficheiros offline e as transferências desta conta são removidos deste dispositivo. Os ficheiros no servidor permanecem.
+settings.accountSignOutMessage	Os ficheiros offline e as transferências desta conta são removidos deste dispositivo. Os ficheiros no servidor permanecem.
 settings.accountChangeFailed	Não foi possível alterar as suas contas agora. Tente novamente.
 settings.signOutFailed	Não foi possível terminar a sessão agora. Tente novamente.
 settings.switchFailed	Não foi possível mudar de conta agora. Tente novamente.
@@ -777,7 +771,6 @@ settings.accountActiveLabel	%1$@, %2$@, conta ativa
 settings.badgeActive	Ativa
 
 # ---- offline ----
-common.deselect	Desmarcar
 offline.sectionTitle	Offline
 offline.settingsRow	Transferir ficheiros para utilização offline
 offline.footnote	Os ficheiros transferidos abrem mesmo sem ligação.
@@ -785,7 +778,6 @@ offline.available	%@ disponíveis offline
 offline.removeRow	Remover ficheiros offline
 offline.removeConfirmTitle	Remover ficheiros offline?
 offline.removeConfirmMessage	Isto elimina os ficheiros guardados para utilização offline neste dispositivo. Os seus ficheiros no servidor não são afetados.
-offline.removeConfirm	Remover
 offline.preparing	A preparar…
 offline.downloadingName	A transferir %@
 offline.progressCount	%lld de %lld ficheiros
@@ -933,7 +925,6 @@ media.positionValue	%1$@ de %2$@
 menu.quitTransfersTitle	Encerrar o NextExplorer?
 menu.quitTransfersMessage	Ainda há envios ou downloads em andamento. Encerrar agora irá interrompê-los.
 menu.quitTransfersConfirm	Encerrar
-textPreview.unsavedTitle	Guardar as alterações a “%@”?
 textPreview.unsavedMessage	As suas alterações perdem-se se não as guardar.
 textPreview.dontSave	Não guardar
 browse.showInEnclosingFolder	Mostrar na Pasta Contentora
@@ -947,13 +938,12 @@ settings.clientCertificate	Certificado de cliente
 settings.clientCertificateNone	Nenhum
 media.clientCertificateUnsupported	Este formato não pode ser transmitido a partir de um servidor que pede um certificado de cliente.
 clientCertificate.title	Certificado de cliente
-clientCertificate.intro	Alguns servidores só aceitam dispositivos que apresentam um certificado de cliente (mTLS). Escolha o ficheiro .p12 ou .pfx que recebeu para este servidor.
+clientCertificate.intro	Alguns servidores só aceitam dispositivos que apresentam um certificado de cliente. Escolha o ficheiro .p12 ou .pfx que recebeu para este servidor.
 clientCertificate.serverLabel	Servidor
 clientCertificate.certificateLabel	Certificado
 clientCertificate.none	Nenhum certificado instalado
 clientCertificate.issuedBy	Emitido por %@
 clientCertificate.expires	Expira a %@
-clientCertificate.expired	Expirou a %@
 clientCertificate.chooseFile	Escolher ficheiro
 clientCertificate.replace	Substituir certificado
 clientCertificate.remove	Remover certificado
@@ -979,6 +969,7 @@ login.ssoClientCertificateNote	O início de sessão único abre o Safari. Para o
 settings.clientCertificateExpired	Expirado
 settings.clientCertificateExpiresSoon	Expira em breve
 clientCertificate.expiringSoonWarning	Este certificado expira a %@. Peça um novo antes dessa data.
+clientCertificate.installedIntro	Este dispositivo mostra este certificado ao servidor quando se liga.
 browse.actionNewFile	Criar ficheiro
 browse.newFileTypeHint	Use um tipo de ficheiro que o editor consiga abrir, como .txt, .md ou .js.
 browse.newFilePlaceholder	notes.txt
@@ -1054,13 +1045,13 @@ unsupportedPreview.noPreview	Sem pré-visualização para ficheiros %@
 unsupportedPreview.noPreviewForType	Sem pré-visualização para este tipo
 uploadSettings.navigationTitle	Envios
 uploadSettings.subtitle	Configure a forma como os ficheiros são enviados para o servidor.
-uploadSettings.chunkedEnable	Ativar envios por partes
-uploadSettings.chunkedEnableHelp	Utiliza o TUS para enviar ficheiros grandes em vários pedidos mais pequenos.
+uploadSettings.chunkedEnable	Enviar ficheiros grandes por partes
+uploadSettings.chunkedEnableHelp	Os envios grandes seguem em vários pedidos mais pequenos (TUS).
 uploadSettings.chunkSize	Tamanho das partes
-uploadSettings.chunkSizeHelp	Tamanho máximo de cada pedido de envio. Mantenha-o abaixo do limite do seu proxy inverso. Partes mais pequenas dão um progresso mais fluido.
-uploadSettings.chunkSizeValue	%lld MiB
-uploadSettings.autoFallback	Mudar automaticamente para partes
-uploadSettings.autoFallbackHelp	Se um envio direto falhar porque um proxy inverso rejeita o tamanho, muda automaticamente para envios por partes.
+uploadSettings.chunkSizeHelp	O tamanho máximo de uma parte. Mantenha-o abaixo do limite do seu proxy. Partes mais pequenas dão um progresso mais regular.
+uploadSettings.chunkSizeValue	%lld MB
+uploadSettings.autoFallback	Mudar para partes quando necessário
+uploadSettings.autoFallbackHelp	Se um proxy à frente do servidor recusar um ficheiro pelo tamanho, a app envia-o de novo por partes.
 uploadSettings.unavailable	As definições de envio só estão disponíveis para administradores.
 uploadSettings.saveButton	Guardar alterações
 ffmpegSettings.navigationTitle	FFmpeg
@@ -1108,19 +1099,19 @@ activityLog.enabledHelp	Inícios de sessão, transferências, envios, eliminaç�
 activityLog.recordingOn	Registo ativado
 activityLog.recordingOff	Registo desativado
 activityLog.keptFor	Mantido durante %@
-activityLog.retention	Manter durante (dias)
+activityLog.retention	Manter durante
 activityLog.retentionInvalid	Entre 1 e 3650 dias.
 activityLog.saveButton	Guardar alterações
 activityLog.off	O registo está desativado, pelo que nada está a ser registado.
 activityLog.none	Ainda nada registado
 activityLog.noMatches	Nada corresponde a estes filtros.
-activityLog.filterAction	Tipo
-activityLog.anyAction	Qualquer tipo
+activityLog.filterAction	Atividade
+activityLog.anyAction	Qualquer atividade
 activityLog.filterOutcome	Resultado
 activityLog.anyOutcome	Qualquer resultado
 activityLog.outcomeOk	Com êxito
 activityLog.outcomeRefused	Recusado
-activityLog.searchPlaceholder	Um nome ou um caminho
+activityLog.searchPlaceholder	Procurar atividade
 activityLog.refresh	Atualizar
 activityLog.clear	Esvaziar o registo
 activityLog.clearTitle	Esvaziar o registo?
@@ -1149,16 +1140,16 @@ activityLog.action.fileDelete	Mover para a reciclagem
 activityLog.action.fileRestore	Restaurado
 activityLog.action.filePurge	Removido definitivamente
 activityLog.action.versionsPurge	Versões eliminadas
-trashSettings.navigationTitle	Reciclagem e versões
+trashSettings.navigationTitle	Regras da reciclagem e das versões
 trashSettings.subtitle	Os itens eliminados e as versões anteriores dos ficheiros ficam num espaço reservado no seu próprio volume e são removidos após o período de retenção ou quando esse espaço é necessário.
 trashSettings.trashHeader	Reciclagem
 trashSettings.enabled	Enviar os itens eliminados para a reciclagem
 trashSettings.enabledHelp	Desativado, eliminar remove os itens definitivamente. Os que já estão na reciclagem continuam a expirar.
-trashSettings.retention	Retenção (dias)
+trashSettings.retention	Retenção
 trashSettings.retentionHelp	De 1 a 3650 dias.
-trashSettings.maxPercent	Parte de cada volume (%)
+trashSettings.maxPercent	Parte de cada volume
 trashSettings.maxPercentHelp	O máximo que a reciclagem pode ocupar num volume, de 1 a 90%.
-trashSettings.maxSize	Limite de tamanho por volume (GiB)
+trashSettings.maxSize	Limite de tamanho por volume
 trashSettings.maxSizeHelp	Opcional. Aplica-se o menor entre a parte e o limite.
 trashSettings.maxSizeNone	Sem limite
 trashSettings.trashInvalid	Verifique os valores: retenção de 1 a 3650 dias, parte de 1 a 90%, um tamanho positivo ou nenhum.
@@ -1166,12 +1157,12 @@ trashSettings.versionsHeader	Versões dos ficheiros
 trashSettings.versionsSubtitle	Cada gravação mantém o que substitui, sem copiar, no mesmo espaço reservado da reciclagem. As versões mais antigas vão sendo reduzidas com o tempo.
 trashSettings.versionsEnabled	Manter versões anteriores dos ficheiros
 trashSettings.versionsEnabledHelp	Independente da reciclagem. Desativado, as gravações não mantêm nada de novo; as versões existentes ficam até expirarem ou serem eliminadas.
-trashSettings.keepAllHours	Manter todas as versões (horas)
-trashSettings.hourlyDays	Depois uma por hora (dias)
-trashSettings.dailyDays	Depois uma por dia (dias)
+trashSettings.keepAllHours	Manter todas as versões
+trashSettings.hourlyDays	Depois uma por hora
+trashSettings.dailyDays	Depois uma por dia
 trashSettings.maxPerFile	Máximo de versões por ficheiro
 trashSettings.maxPerFileSummary	Máximo de versões por ficheiro: %lld
-trashSettings.checkpointMinutes	Ponto de controlo do Office (minutos)
+trashSettings.checkpointMinutes	Tempo entre versões no Office
 trashSettings.tiersHelp	Depois destes escalões, mantém-se uma versão por semana. Uma sessão de edição do Office deixa uma versão, mais um ponto de controlo no máximo com esta frequência. As versões afixadas escapam à redução e ao limite por ficheiro.
 trashSettings.versionsInvalid	Verifique os valores: 1 a 720 horas, 1 a 365 dias por hora, 1 a 3650 dias por dia, 1 a 1000 versões por ficheiro, um ponto de controlo de 1 a 1440 minutos.
 trashSettings.sharedSpace	As versões e a reciclagem partilham o espaço reservado de cada volume. Quando escasseia, saem primeiro as versões mais antigas, depois os itens da reciclagem, depois a última versão de cada ficheiro e, por fim, as versões afixadas.
@@ -1199,7 +1190,7 @@ trashSettings.runMaintenance	Executar manutenção agora
 trashSettings.verifyOk	A reciclagem de cada volume está consistente.
 trashSettings.verifyIssues	Problemas encontrados: %lld
 trashSettings.zoneProblems	Problemas: %lld
-trashSettings.journalHeader	Registo de eventos
+trashSettings.journalHeader	Histórico
 trashSettings.eventEvicted	«%@» removido antes do fim da retenção para libertar espaço
 trashSettings.eventAdopted	«%@» recuperado após uma interrupção
 trashSettings.eventLost	A «%@» faltava o conteúdo
@@ -1211,10 +1202,10 @@ trashSettings.eventVersionFailed	Não foi possível remover uma versão
 trashSettings.eventVersionLost	A uma versão faltava o conteúdo
 trashSettings.eventVersionTooLarge	«%@» é maior do que todo o espaço: o que substituía não foi mantido
 trashSettings.eventVersionsBreaker	Faltam demasiadas versões de uma só vez: nada foi alterado
-versionedFiles.navigationTitle	Versões dos ficheiros
+versionedFiles.navigationTitle	Versões guardadas
 versionedFiles.subtitle	Todos os ficheiros que têm um histórico, onde quer que estejam. Mostra caminhos de todos os espaços, incluindo pastas pessoais, pelo que é apenas para administradores.
 versionedFiles.summary	Ficheiros: %1$lld · Versões: %2$lld · %3$@
-versionedFiles.searchPlaceholder	Um nome ou um caminho
+versionedFiles.searchPlaceholder	Procurar versões
 versionedFiles.zone	Volume
 versionedFiles.anyZone	Qualquer volume
 versionedFiles.stateHeader	Estado
@@ -1222,7 +1213,6 @@ versionedFiles.anyState	Qualquer estado
 versionedFiles.stateLive	O ficheiro ainda existe
 versionedFiles.stateTrashed	Na reciclagem
 versionedFiles.stateOrphaned	Ficheiro desaparecido
-versionedFiles.sortHeader	Ordenar por
 versionedFiles.sortBytes	Espaço utilizado
 versionedFiles.sortVersions	Número de versões
 versionedFiles.sortNewest	Mais recente
@@ -1233,8 +1223,6 @@ versionedFiles.zoneUnknown	Volume desconhecido
 versionedFiles.zoneKindPersonal	Pasta pessoal de %@
 versionedFiles.zoneKindUserVolume	Volume atribuído %@
 versionedFiles.rowSummary	Versões: %1$lld · %2$@
-versionedFiles.newest	Última: %@
-versionedFiles.versionPinned	Afixada
 versionedFiles.versionUnavailable	Indisponível
 versionedFiles.versionBy	Por %@
 versionedFiles.deleteSelectedNone	Eliminar seleção
@@ -1323,7 +1311,10 @@ login.identifierField	Nome ou e-mail
 searchIndexSettings.placeholder	Backups/2024
 serverSettings.detailSeparator	 · 
 settings.rowAddPassword	Adicionar palavra-passe
-trashSettings.violation	%1$@: %2$@
+trashSettings.items	Itens
+trashSettings.lastCleanUp	Última limpeza
+trashSettings.zoneMismatch	A reciclagem deste volume não corresponde aos seus registos. A próxima limpeza corrige isto.
+trashSettings.maxSizeInvalid	Introduza um tamanho acima de 0 ou deixe vazio.
 twoFactor.codeAccessibilityLabel	Código da aplicação de autenticação
 twoFactor.confirmButton	Verificar e ativar
 twoFactor.copyCodesButton	Copiar códigos
@@ -1361,10 +1352,7 @@ twoFactor.leaveCodesMessage	Não voltarão a ser mostrados. Sem eles, não poder
 twoFactor.leaveCodesConfirm	Sair
 twoFactor.addStepTitle	Adicione um segundo passo
 twoFactor.lowCodesHint	Obtenha novos códigos antes que se esgotem.
-browse.actionAvailableOffline	Tornar disponível offline
 browse.actionKeepOffline	Manter offline
-browse.actionSaveToDevice	Guardar no dispositivo
-previewToolbar.saveToDevice	Guardar no dispositivo
 downloadQueue.savedToPhotos	Guardado em Fotos
 downloadQueue.savedToDevice	Guardado no seu dispositivo
 downloadQueue.photosAccessDenied	Permita o acesso a Fotos nas Definições para guardar imagens e vídeos.
@@ -1382,8 +1370,7 @@ search.nothingInThisFolder	Nada nesta pasta se chama ou contém “%@”.
 search.showAllEverywhere	Mostrar todos os resultados em todo o lado
 search.fromAllFolders	Resultados de todas as pastas
 search.onlyFolder	Apenas %@
-search.typeOneMoreLetter	Escreva mais uma letra
-offline.tabEmpty	Ainda não há nada disponível offline. Escolha “Tornar disponível offline” num ficheiro ou pasta.
+offline.tabEmpty	Ainda não há nada disponível offline. Escolha “Manter offline” num ficheiro ou pasta.
 offline.removeItemTitle	Remover “%@” deste dispositivo?
 offline.removeItemsTitle	Remover %lld itens deste dispositivo?
 offline.removeItemMessage	Isto elimina os ficheiros guardados para utilização offline neste dispositivo. Os seus ficheiros no servidor não são afetados.
@@ -1398,7 +1385,6 @@ previewToolbar.saveVideo	Guardar vídeo
 previewToolbar.shareFailed	Não foi possível partilhar este ficheiro
 offline.removeEmptiesFolderMessage	Nada mais de “%@” fica neste dispositivo, por isso a pasta também é removida do Offline. Os seus ficheiros no servidor não são afetados.
 offline.renameOnServerHint	Isto também muda o nome do ficheiro no servidor.
-offline.keepOffline	Manter offline
 offline.removeItemsMessage	As cópias neste dispositivo são eliminadas. Os seus ficheiros no servidor não são afetados.
 offline.added	Adicionado %@
 offline.chooseFiles	Escolher ficheiros
@@ -1415,8 +1401,6 @@ trash.deletePermanently	Eliminar definitivamente
 trash.deleteMessage#one	A reciclagem guarda os itens eliminados até %lld dia para que possam ser restaurados.
 trash.deleteMessage#other	A reciclagem guarda os itens eliminados até %lld dias para que possam ser restaurados.
 trash.deleteMessageGeneric	Os itens eliminados podem ser restaurados da reciclagem.
-trash.deleteSomePermanent#one	%lld deles não pode ir para a reciclagem e será eliminado definitivamente.
-trash.deleteSomePermanent#other	%lld deles não podem ir para a reciclagem e serão eliminados definitivamente.
 trash.reasonDisabled	A reciclagem está desativado.
 trash.reasonOtherDevice	Está num disco diferente do disco da reciclagem.
 trash.reasonTooLarge	É maior do que toda a reciclagem do seu volume.
@@ -1450,7 +1434,7 @@ trash.deletedByUnknown	Desconhecido
 trash.deletedBy	Eliminado por %@
 trash.deletedThroughShareLink	Apagado através de uma ligação de partilha
 trash.restore	Restaurar
-trash.restoreTo	Restaurar para
+trash.restoreTo	Restaurar numa pasta
 trash.restoreToTitle	Restaurar para
 trash.restoreHere	Restaurar aqui
 trash.restoreFolder	Restaurar a pasta inteira
@@ -1475,16 +1459,16 @@ trash.emptied#one	Reciclagem esvaziada: %lld item removido
 trash.emptied#other	Reciclagem esvaziada: %lld itens removidos
 trash.leftBehind#one	Não foi possível remover %lld item, que continua lá.
 trash.leftBehind#other	Não foi possível remover %lld itens, que continuam lá.
-trash.failureForbidden	Já não pode escrever onde estava.
-trash.failureBlocked	Algo ocupa agora o lugar da sua pasta.
+trash.failureForbidden	Já não tem acesso à pasta. Restaure para outra.
+trash.failureBlocked	Um ficheiro tem agora o nome da pasta. Restaure para outro local.
 trash.failureUnavailable	O volume não está disponível.
-trash.failureBusy	Já está a ser tratado.
-trash.failureLost	O seu conteúdo tinha desaparecido.
+trash.failureBusy	Está a ser restaurado ou eliminado neste momento. Tente novamente daqui a pouco.
+trash.failureLost	O ficheiro não está no servidor.
 trash.failureNotFound	Já não está na reciclagem.
 trash.failureDestinationForbidden	Não pode criar itens nessa pasta.
-trash.failureInvalidDestination	Essa pasta não o pode receber.
+trash.failureInvalidDestination	Não pode restaurar para essa pasta. Escolha outra.
 trash.failureCancelled	O restauro parou antes de lá chegar.
-trash.failureUnknown	Não foi possível tratá-lo.
+trash.failureUnknown	O servidor não conseguiu restaurar. Tente novamente.
 trash.sharesBadge	Tinha ligações de partilha
 trash.sharesChooseTitle	Restaurar também as ligações de partilha?
 trash.sharesChooseMessage#one	%lld ligação de partilha pertencia ao que está a restaurar. Deixou de funcionar desde a eliminação.
@@ -1521,11 +1505,13 @@ trash.emptyFile	Este ficheiro está vazio
 trash.inTrash	Na reciclagem
 trash.inTrashFor	Na reciclagem, restam %@
 trash.staysFor	Fica durante
-trash.restoreToFolder	Restaurar numa pasta
 trash.unavailableNote	O volume não está disponível, por isso não é possível restaurar agora.
 trash.offTitle	A reciclagem está desativada
 trash.offBody	Ao eliminar, os itens são removidos de imediato.
 trash.deletedOnDate	Eliminado %@
+trash.moveMixedTitle	Mover %1$lld para a reciclagem e eliminar %2$lld de vez?
+trash.moveAndDelete	Mover e eliminar
+trash.openFolderToRestore	Abra uma pasta para restaurar nela.
 media.audioTrack	Faixa de áudio
 media.subtitles	Legendas
 media.tracks	Áudio e legendas
@@ -1557,7 +1543,6 @@ login.stepLogIn	Iniciar sessão
 login.stepCode	Código
 login.serverAddressLabel	Endereço do servidor
 login.serverSubtitle	O endereço onde abre o NextExplorer no navegador.
-login.welcomeBack	Bem-vindo de volta!
 login.codeTitle	Introduza o código
 login.addClientCertificateHint	Só se o servidor o pedir
 login.troubleTitle	Problemas ao iniciar sessão?
@@ -1570,6 +1555,7 @@ apiTokens.badgeExpiresSoon	Expira em breve
 apiTokens.badgeActive	Ativo
 common.decrease	Diminuir
 common.increase	Aumentar
+common.valueRange	De %1$@ a %2$@
 common.moreInfo	Mais informações
 common.retryFailed	Tentar novamente os ficheiros falhados
 common.filters	Filtros
@@ -1581,6 +1567,7 @@ versionedFiles.versionCount#one	%lld versão
 versionedFiles.versionCount#other	%lld versões
 versionedFiles.confirmDeleteCount#one	Eliminar %lld versão?
 versionedFiles.confirmDeleteCount#other	Eliminar %lld versões?
+versionedFiles.filtersTitle	Ordenar e filtrar
 fileInfo.sectionSelected	Selecionados
 fileInfo.selectionFootnote	A partilha, as versões e as permissões são mostradas quando um único item está selecionado.
 fileInfo.moreSelected	mais %lld
@@ -1592,7 +1579,7 @@ browse.fileCount#other	%lld ficheiros
 browse.contentSummary	%1$@, %2$@
 settings.rowDefaultSort	Ordenação predefinida
 settings.rowSortOrder	Ordem
-settings.defaultSortFooter	As pastas que não ordenou abrem por esta ordem.\nUma pasta que ordena mantém a sua própria ordem em todos os dispositivos com sessão iniciada neste servidor.
+settings.defaultSortFooter	As novas pastas usam esta ordem.\nSe ordenar uma pasta, ela mantém a sua ordem em todos os dispositivos com sessão iniciada neste servidor.
 settings.sectionSecurity	Segurança
 settings.rowRequireSignIn	Exigir início de sessão
 lock.title	O NextExplorer está bloqueado
@@ -1605,7 +1592,7 @@ lock.errorUnreachable	Não foi possível contactar %@. Verifique a sua ligação
 lockedSettings.note	%@ está bloqueada. As definições da conta e do servidor voltam depois de iniciar sessão de novo.
 lockedSettings.showLockScreen	Mostrar ecrã de bloqueio
 lockedSettings.accountFooter	Esta conta está bloqueada e a sessão terminou. Inicie sessão de novo no ecrã de bloqueio para ver as definições dela e do servidor.
-requireSignIn.footer	Uma conta bloqueada exige um novo início de sessão, com a sua chave de segurança se esta for pedida.
+requireSignIn.footer	Quando a app bloqueia, inicia sessão no seu servidor para a voltar a abrir.
 requireSignIn.sectionLock	Bloquear ao sair
 requireSignIn.appStart	Apenas quando a app reiniciar
 requireSignIn.immediately	Imediatamente
@@ -1638,7 +1625,6 @@ emptyGuide.offlineTitle	Manter ficheiros neste Mac
 emptyGuide.offlineTitleDevice	Manter ficheiros neste dispositivo
 emptyGuide.offlineBody	Clique com o botão direito em qualquer ficheiro ou pasta em Explorar e escolha «%@».\nAs pastas recebem ficheiros novos sempre que a app sincroniza.\n\nOs ficheiros transferidos abrem mesmo sem ligação.
 emptyGuide.offlineBodyTouch	Toque sem soltar em qualquer ficheiro ou pasta em Explorar e escolha «%@».\nAs pastas recebem ficheiros novos sempre que a app sincroniza.\n\nOs ficheiros transferidos abrem mesmo sem ligação.
-emptyGuide.accessRulesTitle	Ainda sem regras de pastas
 emptyGuide.accessRulesReadOnly	%@ permite abrir uma pasta, mas não alterar o conteúdo.
 emptyGuide.accessRulesHidden	%@ retira uma pasta de todas as listas e pesquisas.
 emptyGuide.readOnlyTitle	Esta pasta é só de leitura
@@ -1701,6 +1687,13 @@ fileInfo.rowMatched	Correspondência
 fileInfo.rowLine	Linha
 fileInfo.quickShowInFolder	Mostrar na pasta
 fileInfo.versionDeleteFailed	Não foi possível eliminar a versão “%@”
+fileInfo.versionsNoneHint	Quando este ficheiro for guardado de novo, a versão substituída aparece aqui.
+fileInfo.sectionPhoto	Detalhes da foto
+fileInfo.sectionVideo	Detalhes do vídeo
+fileInfo.kindDocument	Documento do Word
+fileInfo.kindSpreadsheet	Folha de cálculo do Excel
+fileInfo.kindPresentation	Apresentação do PowerPoint
+fileInfo.kindText	Texto
 emptyGuide.listFailedTitle	Não foi possível contactar o servidor
 emptyGuide.listFailedChecks	Verifique estes pontos e tente novamente:
 emptyGuide.listFailedNetwork	O Wi-Fi ou outra rede está ativo
@@ -1714,7 +1707,6 @@ emptyGuide.listFailedNoAccessTitle	Não tem acesso
 emptyGuide.listFailedNoAccessBody	Peça ao administrador do servidor que dê acesso à sua conta.
 emptyGuide.listFailedOtherTitle	Não foi possível carregar esta lista
 emptyGuide.listFailedOtherBody	Tente novamente daqui a pouco. Se continuar a acontecer, os detalhes abaixo ajudam o administrador do servidor.
-emptyGuide.listFailedOtherBodyShort	Tente novamente dentro de momentos.
 emptyGuide.showDetails	Mostrar detalhes
 emptyGuide.hideDetails	Ocultar detalhes
 emptyGuide.noConnection	Sem ligação
@@ -1728,6 +1720,7 @@ emptyGuide.status504	Tempo limite do gateway esgotado
 emptyGuide.listFailedOfflineBody	Ligue-se à internet ou abra os seus ficheiros offline.
 emptyGuide.localNetworkBlocked	O NextExplorer pode não ter permissão para usar a rede local.
 emptyGuide.favoritesBodyCard	Toque sem soltar numa pasta em Explorar, escolha Mais e depois %@.
+emptyGuide.listFailedCertificateTitle	Verifique o seu certificado de cliente
 macSettings.addAccountOnHeader	Adicionar uma conta em
 macSettings.anotherServer	Outro servidor
 macSettings.anotherServerDetail	Introduza o endereço de um servidor
@@ -1738,9 +1731,43 @@ common.loadFailedTitle	Não foi possível carregar
 common.unavailableTitle	Apenas para administradores
 dialog.keepFiles	Manter ficheiros
 dialog.staySignedIn	Manter sessão iniciada
+dialog.saveChangesTitle	Guardar as alterações?
+dialog.dontRestore	Não restaurar
+dialog.keepInTrash	Manter na reciclagem
+dialog.keepVolume	Manter volume
+dialog.keepUser	Manter utilizador
+dialog.keepTwoFactor	Manter ativada
+dialog.keepPasskeys	Manter chaves de acesso
+dialog.keepAsMember	Manter como membro
+dialog.notNow	Agora não
+dialog.keepVersions	Manter versões
+dialog.keepVersion	Manter versão
+dialog.keepRule	Manter regra
+dialog.keepLog	Manter o registo
+dialog.keepToken	Manter token
+dialog.stayHere	Ficar aqui
+dialog.keepDownloads	Manter transferências
+dialog.keepCache	Manter cache
+dialog.dontTrust	Não confiar
+dialog.stayOnAccount	Ficar nesta conta
+dialog.keepLink	Manter ligação
+dialog.keepFavorites	Manter favoritos
+dialog.leaveAsIs	Deixar como está
+dialog.dontDownload	Não transferir
+dialog.keepCurrent	Manter a versão atual
+dialog.keepCertificate	Manter certificado
 error.serverCertificateNotTrusted	O certificado deste servidor não é fidedigno. Reveja-o nas definições do NextExplorer, em Servidor.
 error.serverCertificateChanged	O certificado deste servidor mudou desde que confiou nele. Se não esperava isto, não continue. Reveja-o nas definições do NextExplorer, em Servidor.
 error.accountsSignedOutHint	A sua sessão terminou em %@
+error.refreshFailed	Não foi possível atualizar
+error.deleteFailed	Não foi possível eliminar
+error.favoriteFailed	Não foi possível atualizar os favoritos
+error.transferFailed	Não foi possível mover ou copiar
+error.undoFailed	Não foi possível desfazer
+error.redoFailed	Não foi possível refazer
+error.archiveFailed	Não foi possível comprimir ou extrair
+error.restoreFailed	Não foi possível restaurar
+error.emptyTrashFailed	Não foi possível esvaziar a reciclagem
 login.errorServerCertificateNotTrusted	O certificado deste servidor não é fidedigno.
 login.errorServerCertificateChanged	O certificado deste servidor mudou desde que confiou nele. Se não esperava isto, não continue.
 login.trustCertificateTitle	Confiar neste servidor?
@@ -1751,7 +1778,6 @@ login.forgotPasswordHint	Esqueceu-se? O administrador do servidor pode definir u
 login.lostCodesHint	Perdeu os seus códigos? Peça ao administrador do servidor que reponha a autenticação de dois fatores.
 login.recoveryTitle	Introduza um código de recuperação
 login.diagnosticsEmpty	Ainda não há tentativas de início de sessão
-settings.serverNeedsVersion	Requer o servidor %@
 settings.serverNeeds	requer %@
 settings.serverVersionRow	Versão do servidor
 settings.serverAddressRow	Endereço
@@ -1767,15 +1793,18 @@ common.defaultValue	Predefinição: %@
 common.expanded	Expandido
 common.collapsed	Recolhido
 common.emailPlaceholder	nome@exemplo.com
-settings.otherAccounts#one	%lld outra conta
-settings.otherAccounts#other	%lld outras contas
 browse.searchEverywhereTitle	Não está aqui?
 browse.searchEverywhereSubtitle	Pesquisar “%@” em todas as pastas
 transfers.title	Transferências
-transfers.cancelAllQuestion	Cancelar tudo o que não terminou?
 transfers.keepGoing	Continuar
 transfers.downloads	Transferências recebidas
 transfers.retryAllFailed	Tentar novamente tudo o que falhou
+transfers.cancelUploadsQuestion	Cancelar todos os envios?
+transfers.cancelDownloadsQuestion	Cancelar todas as transferências?
+transfers.cancelAllMessage	Os ficheiros concluídos mantêm-se.
+transfers.uploadProblems	%lld problemas impedem os seus envios
+transfers.downloadProblems	%lld problemas impedem as suas transferências
+transfers.reviewCertificate	Rever certificado
 textPreview.saveFailedMessage	As suas alterações continuam aqui.
 textPreview.conflictMessageNoVersions	Se mantiver a sua versão, as alterações no servidor perdem-se. Ou rejeite as suas edições e carregue o ficheiro do servidor.
 browse.launchFolderChangeTitle	Alterar o que abre ao iniciar?
@@ -1800,7 +1829,6 @@ browse.openTrash	Abrir reciclagem
 settings.toggleShowExtensionWhenRenaming	Mostrar extensão ao mudar o nome
 settings.toggleShowExtensionWhenRenamingInfo	Os campos de mudar o nome escondem a extensão do ficheiro, como .pdf, e repõem-na ao guardar, para que mudar o nome não altere por engano o tipo do ficheiro. Ative para ver e editar a extensão.
 settings.toggleShowExtensionWhenRenamingHint	Quando desativado, mudar o nome não altera o tipo do ficheiro por acidente.
-settings.brandingNameAndLogo	Nome e logótipo
 settings.serverFeaturesHeader	Funcionalidades
 settings.storageFootnoteDevice	Limpar a cache só afeta este dispositivo; nada muda no servidor.
 settings.sectionPasting	Colar
@@ -1818,3 +1846,7 @@ serverCertificate.trustNew	Confiar no novo
 settings.switchAccountMessage	Mudar para %1$@ em %2$@?
 settings.serverOlderNote	Atualize o servidor para %@ ou posterior para usar todas as funcionalidades.
 settings.switchAccount	Mudar de conta
+settings.uploadDefaultsNeedsFolder	Escolha primeiro uma pasta predefinida.
+settings.groupApp	App
+settings.groupAdministration	Administração
+settings.signOutNamedTitle	Terminar a sessão de %@?

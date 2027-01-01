@@ -47,22 +47,12 @@ struct LoginCertificateStatus: View {
     #if os(iOS)
         private var iosBody: some View {
             VStack(alignment: .leading, spacing: .space8) {
-                HStack(spacing: .space8) {
-                    IconKit.certificate
-                        .foregroundStyle(Color.accentText)
-                        .accessibilityHidden(true)
-                    Text(L10n.Login.usingClientCertificate(summary.subject))
-                        .type(.body3(.regular), style: .primaryOnSurface)
-                        .lineLimit(2)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    Button(L10n.Login.changeClientCertificate, action: onChange)
-                        .buttonStyle(.borderless)
-                        .type(.body3(.semibold), style: .custom(.accentText))
-                }
-                .padding(.space12)
-                .background(
-                    RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                        .fill(Color.regularRow)
+                DSNote(
+                    L10n.Login.usingClientCertificate(summary.subject),
+                    kind: .info,
+                    actionTitle: L10n.Login.changeClientCertificate,
+                    actionStyle: .link,
+                    action: onChange
                 )
                 ClientCertificateExpiryWarning(summary: summary)
             }

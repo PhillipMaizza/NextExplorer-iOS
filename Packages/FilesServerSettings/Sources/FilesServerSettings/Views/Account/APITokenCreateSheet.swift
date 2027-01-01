@@ -23,7 +23,7 @@ struct APITokenCreateSheet: View {
 
     var body: some View {
         DSDynamicHeightSheet(maxHeightFraction: DSSheetHeight.tallFraction) {
-            VStack(alignment: .leading, spacing: Metrics.sectionSpacing) {
+            VStack(alignment: .leading, spacing: .space24) {
                 DSSheetHeader(
                     icon: IconKit.key,
                     title: L10n.ApiTokens.formTitle,
@@ -83,7 +83,9 @@ struct APITokenCreateSheet: View {
             }
         }
         .interactiveDismissDisabled(store.isWorking)
-        .dsDiscardGuard(isDirty: store.isCreateDirty)
+        .dsDiscardGuard(isDirty: store.isCreateDirty, canSave: store.isCreateEnabled) {
+            store.send(.createSubmitted)
+        }
         .onAppear { field = .name }
     }
 

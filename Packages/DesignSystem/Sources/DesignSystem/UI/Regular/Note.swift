@@ -27,11 +27,11 @@ private extension VerticalAlignment {
 }
 
 private extension ViewDimensions {
-    func iconCenter(isBesideTitle: Bool) -> CGFloat {
+    func iconCenter(isOnFirstLine: Bool) -> CGFloat {
         let baselines = self[.lastTextBaseline] - self[.firstTextBaseline]
         let lineHeight = height - baselines
         let isTall = baselines > lineHeight * DSGlyphAlignment.centredLineGaps
-        return isBesideTitle || isTall
+        return isOnFirstLine || isTall
             ? self[.firstTextBaseline] - DSGlyphAlignment.baselineDrop
             : self[VerticalAlignment.center]
     }
@@ -104,6 +104,10 @@ public struct DSNote: View {
         self.action = actionTitle.map { ($0, action) }
     }
 
+    private var isActionStacked: Bool {
+        action != nil && screen == .phone
+    }
+
     private enum ActionPlacement {
         case trailing
         case below
@@ -111,7 +115,7 @@ public struct DSNote: View {
 
     public var body: some View {
         Group {
-            if action == nil {
+            if action == nil || screen == .phone {
                 content(placement: .below)
             } else {
                 ViewThatFits(in: .horizontal) {
@@ -142,7 +146,8 @@ public struct DSNote: View {
     }
 
     private func message(placement: ActionPlacement) -> some View {
-        HStack(alignment: .noteIcon, spacing: .space8) {
+        let isOnFirstLine = title != nil || isActionStacked
+        return HStack(alignment: .noteIcon, spacing: .space8) {
             if alignment == .leading, surface != .text {
                 (icon ?? kind.icon)
                     .iconFrame(surface == .plain ? .size12 : .size14)
@@ -166,7 +171,7 @@ public struct DSNote: View {
                 }
             }
             .frame(maxWidth: placement == .trailing || alignment == .center ? nil : .infinity, alignment: .leading)
-            .alignmentGuide(.noteIcon) { $0.iconCenter(isBesideTitle: title != nil) }
+            .alignmentGuide(.noteIcon) { $0.iconCenter(isOnFirstLine: isOnFirstLine) }
         }
     }
 
@@ -179,7 +184,7 @@ public struct DSNote: View {
 
     @ViewBuilder
     private func actionButton(_ action: (title: String, run: () -> Void)) -> some View {
-        switch actionStyle {
+        switch screen == .phone ? .link : actionStyle {
         case .button:
             Button(action.title, action: action.run)
                 .buttonStyle(.ds(.secondary, size: .small))

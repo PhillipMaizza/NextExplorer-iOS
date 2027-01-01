@@ -4,13 +4,14 @@ import Localization
 import SwiftUI
 
 enum ListingFailedVariant {
-    case offline, unreachable, serverProblem, noAccess, folderMissing, other
+    case offline, unreachable, serverProblem, noAccess, clientCertificate, folderMissing, other
 
     init(_ reason: LoadFailure, network: DeviceNetwork) {
         switch reason {
         case .unreachable: self = network == .disconnected ? .offline : .unreachable
         case .serverProblem: self = .serverProblem
         case .noAccess: self = .noAccess
+        case .clientCertificate: self = .clientCertificate
         case .other: self = .other
         }
     }
@@ -19,6 +20,7 @@ enum ListingFailedVariant {
         switch self {
         case .offline: IconKit.availableOffline
         case .noAccess: IconKit.lock
+        case .clientCertificate: IconKit.singleSignOn
         case .folderMissing: IconKit.folder
         case .unreachable, .serverProblem, .other: IconKit.error
         }
@@ -34,17 +36,19 @@ enum ListingFailedVariant {
         case .unreachable: L10n.EmptyGuide.listFailedTitle
         case .serverProblem: L10n.EmptyGuide.serverProblemTitle
         case .noAccess: L10n.EmptyGuide.listFailedNoAccessTitle
+        case .clientCertificate: L10n.EmptyGuide.listFailedCertificateTitle
         case .folderMissing: L10n.EmptyGuide.folderMissingTitle
         case .other: L10n.EmptyGuide.listFailedOtherTitle
         }
     }
 
-    var body: String {
+    func body(message: String) -> String {
         switch self {
         case .offline: L10n.EmptyGuide.listFailedOfflineBody
         case .unreachable: L10n.EmptyGuide.listFailedChecks
         case .serverProblem: L10n.EmptyGuide.listFailedServerBody
         case .noAccess: L10n.EmptyGuide.listFailedNoAccessBody
+        case .clientCertificate: message
         case .folderMissing: L10n.EmptyGuide.folderMissingBody
         case .other: L10n.EmptyGuide.listFailedOtherBody
         }

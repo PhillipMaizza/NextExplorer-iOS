@@ -1,10 +1,11 @@
 import CoreModels
+import FilesSupport
 import Foundation
 import Localization
 
 enum ServerSettingsFormat {
     static func bytes(_ count: Int) -> String {
-        ByteCountFormatter.string(fromByteCount: Int64(count), countStyle: .file)
+        DownloadProgressText.bytes(Int64(count), locale: .current)
     }
 
     static func dateAndTime(_ date: Date) -> String {
@@ -28,6 +29,10 @@ extension TrashZone {
 
     var budgetLine: String {
         budgetBytes.map(ServerSettingsFormat.bytes) ?? L10n.TrashSettings.noBudget
+    }
+
+    var lastCleanUp: String {
+        ServerSettingsFormat.dateAndTime(iso: lastPass?.at) ?? L10n.TrashSettings.never
     }
 
     public var lastPassLine: String {

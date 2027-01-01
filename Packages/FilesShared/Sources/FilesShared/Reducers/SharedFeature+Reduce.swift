@@ -213,7 +213,7 @@ extension SharedFeature {
 
         case let .deleteResponse(id, .failure(error)):
             state.deletingIDs.remove(id)
-            state.actionErrorMessage = error.userMessage
+            state.actionErrorMessage = error.message(titled: L10n.Error.deleteFailed)
             return .none
 
         default:

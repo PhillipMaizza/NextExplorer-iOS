@@ -106,8 +106,8 @@ struct TrashRestoreUndoTests {
         await store.send(.undoButtonTapped) { $0.undoable = [] }
         await store.receive(\.undoResponse.failure) {
             $0.notice = TrashNotice(
-                title: FilesClientError.offline.userMessage,
-                reason: nil,
+                title: L10n.Error.undoFailed,
+                reason: FilesClientError.offline.userMessage,
                 kind: .failure,
                 sequence: 2
             )

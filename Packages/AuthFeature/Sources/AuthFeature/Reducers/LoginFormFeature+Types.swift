@@ -28,6 +28,11 @@ public extension LoginFormFeature {
         case secondFactor
     }
 
+    enum Address: Equatable, Sendable {
+        case editable
+        case fixed
+    }
+
     enum ConnectionPhase: Equatable, Sendable {
         case idle
         case testing
@@ -206,6 +211,10 @@ public extension LoginFormFeature {
             submitPhase == .success || secondFactor.phase == .success
         }
 
+        var isSigningIn: Bool {
+            submitPhase == .submitting || oidcPhase != .idle || secondFactor.phase == .submitting || hasSignedIn
+        }
+
         var showsMissingPortHint: Bool {
             guard scheme == .http else { return false }
             let trimmed = host.trimmed
@@ -223,6 +232,7 @@ public extension LoginFormFeature {
         var branding: Branding?
         var certificate: LoginCertificateFeature.State
         var browserSession: OIDCBrowserSession = .shared
+        var address = Address.editable
         var notice: Notice?
         var alreadyAdded: AccountSummary?
 
@@ -260,6 +270,11 @@ public extension LoginFormFeature {
             self.certificate = certificate
         }
 
+        init(unlocking serverURL: URL, identifier: String) {
+            self.init(knownServer: serverURL, identifier: identifier)
+            address = .fixed
+        }
+
         public init(knownServer serverURL: URL, identifier: String = "") {
             self.init(
                 scheme: serverURL.scheme == URLScheme.http.rawValue ? .http : .https,
@@ -273,6 +288,10 @@ public extension LoginFormFeature {
             self.init(knownServer: account.serverURL, identifier: account.username)
             browserSession = .shared
             notice = .sessionEnded
+        }
+
+        var messagePage: Page {
+            address == .fixed ? .credentials : currentPage
         }
 
         var serverHost: String? {

@@ -4,6 +4,23 @@ import Testing
 import TestUtils
 
 struct FavoriteAppearanceTests {
+    @Test("Only an unset or plain folder icon counts as the default folder", arguments: [
+        (String?.none, true),
+        ("outline:FolderIcon", true),
+        ("solid:FolderIcon", false),
+        ("outline:StarIcon", false),
+    ])
+    func folderDefault(token: String?, isDefault: Bool) {
+        #expect(FavoriteIcon.isFolderDefault(token) == isDefault)
+    }
+
+    @Test("Icons without an outline are offered in Solid, or when already chosen")
+    func outlineLeavesSolidOnlyIconsOut() {
+        #expect(FavoriteIcon.names(isSolid: true, keeping: FavoriteIcon.fallbackName) == FavoriteIcon.names)
+        #expect(!FavoriteIcon.names(isSolid: false, keeping: FavoriteIcon.fallbackName).contains("PhotoIcon"))
+        #expect(FavoriteIcon.names(isSolid: false, keeping: "PhotoIcon").contains("PhotoIcon"))
+    }
+
     @Test
     func favoriteColorResolvesPaletteEntriesAndArbitraryHex() {
         #expect(FavoriteColor.resolve(nil) == nil)

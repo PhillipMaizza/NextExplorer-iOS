@@ -90,11 +90,11 @@ struct OfflineTabRenameAndDeleteTests {
     nonisolated static let renameFailures = [
         FailureCase(
             error: CocoaError(.fileWriteFileExists),
-            expected: .serverMessage(statusCode: 0, message: L10n.Downloads.errorNameExists)
+            expected: .serverMessage(statusCode: 0, message: L10n.Browse.transferConflictMessageOne(TestFile.newPDF))
         ),
         FailureCase(
             error: CocoaError(.fileWriteInvalidFileName),
-            expected: .serverMessage(statusCode: 0, message: L10n.Downloads.errorInvalidName)
+            expected: .serverMessage(statusCode: 0, message: L10n.Browse.nameErrorSeparators)
         ),
         FailureCase(
             error: CocoaError(.fileNoSuchFile),
@@ -240,7 +240,7 @@ struct OfflineTabRenameAndDeleteTests {
 
         await store.send(.downloadsResponse(.failure(.offline))) {
             $0.phase = .loaded
-            $0.actionErrorMessage = FilesClientError.offline.userMessage
+            $0.actionErrorMessage = FilesClientError.offline.message(titled: L10n.Error.refreshFailed)
         }
 
         #expect(store.state.downloads == [item])

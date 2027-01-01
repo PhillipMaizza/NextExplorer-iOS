@@ -67,8 +67,12 @@
                 if history.rights.canSee {
                     list(history)
                 } else {
-                    EmptyStateView(icon: IconKit.versions, message: L10n.FileInfo.versionsNone)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    EmptyGuide(title: L10n.FileInfo.versionsNone) {
+                        EmptyGuideTile(icon: IconKit.versions)
+                    } detail: {
+                        GuideBody(L10n.FileInfo.versionsNoneHint)
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
             } else if store.failedLoads.contains(item.id) {
                 EmptyStateView(icon: IconKit.error, message: L10n.FileInfo.versionsLoadFailed) {
@@ -76,8 +80,8 @@
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                DSSpinner()
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                list(Self.placeholder)
+                    .skeletonPage()
             }
         }
 
@@ -90,6 +94,7 @@
                         badge: L10n.FileInfo.versionCurrent,
                         badgeTone: .amber
                     )
+                    .shimmersWhenRedacted()
                     .listRowBackground(rowFill)
                 } header: {
                     DSFieldLabel(item.name).listTitleEdge()
@@ -125,6 +130,7 @@
                             subtitle: version.rowSubtitle,
                             badge: version.keptBadge
                         )
+                        .shimmersWhenRedacted()
                         if store.openingVersionID == version.id {
                             DSSpinner().controlSize(.small)
                         }
@@ -159,6 +165,15 @@
         private var loadRequest: VersionsFeature.Action {
             .loadRequested(item: item, serverURL: serverURL, account: account)
         }
+
+        private static let placeholder = FileVersionHistory(
+            isEnabled: true,
+            versions: (0 ..< 4).map {
+                FileVersion(id: String($0), size: .zero, modifiedAt: .distantPast, capturedAt: .distantPast)
+            },
+            totalBytes: .zero,
+            rights: .init(canSee: true, canDownload: true, canRestore: true, canRemove: true)
+        )
 
         static func days(_ versions: [FileVersion]) -> [(day: Date, versions: [FileVersion])] {
             let calendar = Calendar.current

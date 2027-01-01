@@ -58,7 +58,7 @@ extension BrowseFeature {
     func reduceCompress(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .archive(.delegate(.failed(error))):
-            state.fileActionErrorMessage = error.userMessage
+            state.fileActionErrorMessage = error.message(titled: L10n.Error.archiveFailed)
             return refetchAfterAmbiguousFailure(&state, error)
 
         case let .compressButtonTapped(item):

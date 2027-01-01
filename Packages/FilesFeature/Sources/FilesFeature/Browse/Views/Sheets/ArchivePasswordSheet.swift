@@ -28,16 +28,17 @@
                         onClose: { onCancel() }
                     )
                     VStack(alignment: .leading, spacing: Metrics.fieldSpacing) {
+                        DSFieldLabel(L10n.Browse.archivePasswordPlaceholder)
                         DSSecureField(
                             L10n.Browse.archivePasswordPlaceholder,
                             text: $password,
-                            prompt: Text(L10n.Browse.archivePasswordPlaceholder),
                             error: prompt.isInvalid ? L10n.Browse.archivePasswordInvalid : nil
                         )
                         .focused($isFocused)
                         .submitLabel(.go)
                         .onSubmit(submit)
                     }
+                    .environment(\.hasOuterFieldLabel, true)
                     .animation(DSMotion.quickFade, value: prompt.invalidAttempts)
                     Button(L10n.Browse.actionExtract, action: submit)
                         .buttonStyle(.ds(.primary, width: .full, isLoading: isBusy))

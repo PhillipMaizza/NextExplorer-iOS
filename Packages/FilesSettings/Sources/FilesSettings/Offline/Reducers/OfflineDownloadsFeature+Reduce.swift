@@ -7,19 +7,21 @@ import Localization
 import NetworkClient
 
 extension OfflineDownloadsFeature {
-    func pinRoots(_ roots: [FileItem], in state: inout State, store: OfflineFileStore) {
+    func pinRoots(_ roots: [FileItem], in state: inout State, store: OfflineFileStore) -> Set<String> {
         let existingRoots = store.pinnedRoots()
         let existingPaths = Set(existingRoots.map(\.path))
         let newRoots = roots.map { OfflinePinnedRoot(path: $0.id, isDirectory: $0.isDirectory) }
-        state.pendingPinPaths.formUnion(Set(newRoots.map(\.path)).subtracting(existingPaths))
+        let newPins = Set(newRoots.map(\.path)).subtracting(existingPaths)
+        state.pendingPinPaths.formUnion(newPins)
         store.setPinnedRoots(Self.mergedRoots(existing: existingRoots, adding: newRoots))
+        return newPins
     }
 
-    static func refusal(_ walk: OfflineWalkResult, freeBytes: Int64) -> Action? {
+    static func refusal(_ walk: OfflineWalkResult, freeBytes: Int64, newPins: Set<String>) -> Action? {
         if walk.files.isEmpty, walk.hasIncompleteWalk {
             return .waitingForNetwork
         }
-        return fits(walk.files, freeBytes: freeBytes) ? nil : .insufficientSpace
+        return fits(walk.files, freeBytes: freeBytes) ? nil : .insufficientSpace(newPins: newPins)
     }
 
     static func fits(_ files: [FileItem], freeBytes: Int64) -> Bool {
@@ -29,16 +31,24 @@ extension OfflineDownloadsFeature {
     func beginDownload(_ state: inout State, roots: [FileItem]) -> Effect<Action> {
         let offlineFileStore = offlineFileStore.pinned(to: state.scope)
         guard !roots.isEmpty else { return .none }
+        let isJoiningRun = state.progress.isActive
         state.$progress.withLock {
             $0 = OfflineDownloadProgress()
             $0.phase = .preparing
         }
+        let newPins = pinRoots(roots, in: &state, store: offlineFileStore)
+        return isJoiningRun
+            ? syncPinnedRoots(state: &state, shouldAnnounceWhenNothingPending: true, newPins: newPins)
+            : download(roots, newPins: newPins, state: state)
+    }
+
+    private func download(_ roots: [FileItem], newPins: Set<String>, state: State) -> Effect<Action> {
+        let offlineFileStore = offlineFileStore.pinned(to: state.scope)
         let serverURL = state.serverURL
         let scope = state.scope
         let filesClient = filesClient
         let deviceStorage = deviceStorage
         let now = date.now
-        pinRoots(roots, in: &state, store: offlineFileStore)
         return .run { send in
             try await CacheAccountScope.withPinned(scope) {
                 let walk = try await Self.walk(
@@ -46,7 +56,7 @@ extension OfflineDownloadsFeature {
                     onListing: Self.listingSink(offlineFileStore, fetchedAt: now)
                 )
                 let files = walk.files
-                if let refusal = Self.refusal(walk, freeBytes: deviceStorage.freeBytes()) {
+                if let refusal = Self.refusal(walk, freeBytes: deviceStorage.freeBytes(), newPins: newPins) {
                     await send(refusal)
                     return
                 }
@@ -196,19 +206,18 @@ extension OfflineDownloadsFeature {
             state.$progress.withLock { $0.phase = .failed(message) }
             return .send(.delegate(.runChanged(.failed)))
 
-        case .insufficientSpace:
+        case let .insufficientSpace(newPins):
             offlineFileStore.setInterrupted(false)
             state.$progress.withLock { $0.phase = .failed(L10n.Offline.selectionInsufficientSpace) }
-            return rollBackPendingPins(&state)
+            return .concatenate(rollBack(newPins, &state), .send(.delegate(.runChanged(.failed))))
 
         default:
             return reduceCancelTappedAndDismissStatusTapped(&state, action)
         }
     }
 
-    func rollBackPendingPins(_ state: inout State) -> Effect<Action> {
+    func rollBack(_ rolledBack: Set<String>, _ state: inout State) -> Effect<Action> {
         let offlineFileStore = offlineFileStore.pinned(to: state.scope)
-        let rolledBack = state.pendingPinPaths
         state.pendingPinPaths = []
         guard !rolledBack.isEmpty else { return .none }
         return .run { _ in
@@ -223,7 +232,7 @@ extension OfflineDownloadsFeature {
         case .cancelButtonTapped:
             offlineFileStore.setInterrupted(false)
             state.resetProgress()
-            return .concatenate(.cancel(id: CancelID(scope: state.scope)), rollBackPendingPins(&state))
+            return .concatenate(.cancel(id: CancelID(scope: state.scope)), rollBack(state.pendingPinPaths, &state))
 
         case .dismissStatusButtonTapped:
             state.resetProgress()

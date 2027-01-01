@@ -19,7 +19,8 @@ private struct DownloadDeleteAlerts: ViewModifier {
                     icon: .offline,
                     title: store.deleteConfirmationTitle,
                     message: OfflineRemovalRequest.message(count: 1),
-                    confirmTitle: L10n.Offline.removeConfirm,
+                    confirmTitle: L10n.Browse.actionRemoveFromOffline,
+                    dismissTitle: L10n.Browse.actionKeepOffline,
                     role: .destructive,
                     onConfirm: { store.send(.savedFile(.deleteConfirmed)) },
                     onDismiss: { store.send(.savedFile(.deleteCancelled)) }
@@ -30,7 +31,8 @@ private struct DownloadDeleteAlerts: ViewModifier {
                     icon: .offline,
                     title: store.bulkDeleteConfirmationTitle,
                     message: OfflineRemovalRequest.message(count: store.selectedCount),
-                    confirmTitle: L10n.Offline.removeConfirm,
+                    confirmTitle: L10n.Browse.actionRemoveFromOffline,
+                    dismissTitle: L10n.Browse.actionKeepOffline,
                     role: .destructive,
                     onConfirm: { store.send(.bulkDeleteConfirmed) },
                     onDismiss: { store.send(.bulkDeleteCancelled) }

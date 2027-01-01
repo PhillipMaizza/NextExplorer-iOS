@@ -240,7 +240,7 @@ struct BrowseTransferFeatureTests {
         }
         await store.receive(\.transferResponse.failure) {
             $0.phase = .failed(replacing)
-            $0.transferErrorMessage = refusal.userMessage
+            $0.transferErrorMessage = refusal.message(titled: L10n.Error.transferFailed)
         }
         await store.receive(.delegate(.failed(refusal)))
     }
@@ -268,7 +268,7 @@ struct BrowseTransferFeatureTests {
         }
         await store.receive(\.transferResponse.failure) {
             $0.phase = .failed(landing)
-            $0.transferErrorMessage = Constants.failure.userMessage
+            $0.transferErrorMessage = Constants.failure.message(titled: L10n.Error.transferFailed)
         }
         await store.receive(.delegate(.failed(Constants.failure)))
         await store.send(.run(landing, onScreen: [], screenWork: [])) {

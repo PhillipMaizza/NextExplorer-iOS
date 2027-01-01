@@ -54,9 +54,7 @@ thumbnailSize.medium	中
 thumbnailSize.large	大
 grid.sectionFolders	文件夹
 grid.sectionFiles	文件
-grid.settingsTitle	网格
 grid.settingsButton	网格设置
-grid.sizeTitle	大小
 dateFormat.automatic	自动
 browse.navigationTitle	浏览
 browse.scopeThisFolder	此文件夹
@@ -174,8 +172,6 @@ favorites.editSave	保存
 favorites.reorderFailed	无法保存新顺序。
 favorites.removeConfirm#other	移除 %lld 个收藏？
 favorites.removeMessage	这仅会将它们从收藏中移除。
-downloads.errorNameExists	同名文件已存在。
-downloads.errorInvalidName	该名称不允许使用。
 downloads.errorMissing	无法再找到该文件。
 downloads.errorGeneric	无法完成该操作。
 downloads.shareNamed	共享 %@
@@ -233,7 +229,6 @@ shared.filterAll	全部
 shared.filterAnyone	任何人
 shared.daysLeft#other	剩余 %lld 天
 shared.itemCount#other	%lld 个项目
-shared.pathStep	%1$@ › %2$@
 common.on	开
 common.off	关
 common.none	无
@@ -308,6 +303,8 @@ shared.copiedFolderZip	已拷贝文件夹 ZIP 链接
 shared.copiedDirectFile	已拷贝直接文件链接
 shared.filteredByPeople#other	已按 %lld 人过滤
 shared.deleteNamedTitle	删除“%@”？
+shared.linksExpired	已过期的链接：%lld
+shared.pathStep	%1$@ › %2$@
 createShare.title	创建共享链接
 createShare.titleCreated	已创建共享
 createShare.sectionLabel	标签
@@ -315,7 +312,6 @@ createShare.sectionWhoCanAccess	谁可以访问
 createShare.addPeople	添加用户
 createShare.sectionShareLink	共享链接
 createShare.togglePasswordProtect	密码保护
-createShare.toggleSetExpiration	设置到期日期
 createShare.fieldExpires	到期
 createShare.submit	创建共享链接
 createShare.loadingUsers	正在加载用户…
@@ -356,7 +352,6 @@ editShare.custom	自定义
 editShare.neverFooter	链接在你删除前一直有效。
 editShare.usersHint	仅限你选择的人，登录后可用。
 editShare.discardTitle	放弃更改？
-editShare.discardMessage	你对此链接的修改尚未保存。
 editShare.discard	放弃
 editShare.keepEditing	继续编辑
 thumbnailSettings.navigationTitle	缩略图
@@ -367,12 +362,12 @@ thumbnailSettings.quality	质量
 thumbnailSettings.qualityHelp	越高看起来越好，占用空间也越多。
 thumbnailSettings.maxDimension	最大尺寸
 thumbnailSettings.maxDimensionHelp	生成的缩略图最长边，以像素为单位。
-thumbnailSettings.concurrency	并发数
+thumbnailSettings.concurrency	同时生成的缩略图
 thumbnailSettings.concurrencyHelp	服务器一次生成多少个缩略图。
 thumbnailSettings.unavailable	缩略图设置仅对管理员可用。
 thumbnailSettings.saveButton	保存更改
 accessRules.navigationTitle	文件夹访问规则
-accessRules.subtitle	覆盖特定路径的读写访问权限。
+accessRules.subtitle	规则会更改可在某个文件夹中执行的操作。“只读”会阻止更改。“隐藏”会将文件夹从列表中移除。
 accessRules.addRule	添加规则
 accessRules.errorPath	“%@”不是卷内文件夹的路径。
 accessRules.empty	未配置访问规则
@@ -392,6 +387,7 @@ accessRules.removeRule	移除规则
 accessRules.newRule	新规则
 accessRules.unavailable	访问规则仅对管理员可用。
 accessRules.saveButton	保存更改
+accessRules.editRule	编辑规则
 settings.changesSaved	已保存更改
 settings.rowThumbnails	缩略图
 settings.rowAccessRules	文件夹访问规则
@@ -402,7 +398,6 @@ settings.sectionDisplay	显示
 settings.sectionStorage	存储
 settings.sectionServerStorage	在服务器上
 settings.serverStorageUsed	已使用 %1$@，共 %2$@
-settings.sectionLicenses	许可证
 settings.sectionLegal	法律
 settings.sectionAdmin	管理
 settings.adminGroupAccess	访问与恢复
@@ -421,7 +416,7 @@ settings.toggleKeepClipboard	粘贴后保留项目
 settings.toggleKeepClipboardSubtitle	拷贝的项目会保持可粘贴到其他文件夹的状态。移动的项目始终会被清除。
 settings.rowDateFormat	日期格式
 settings.rowLanguage	语言
-settings.rowThumbnailSize	缩略图大小
+settings.rowThumbnailSize	网格大小
 settings.rowRemoveAllDownloads	移除所有下载
 settings.rowClearCache	清除缓存
 settings.rowOpenSourceLicenses	开源许可证
@@ -430,7 +425,7 @@ settings.rowTermsOfUse	使用条款
 settings.rowUserManagement	用户管理
 settings.rowChangePassword	更改密码
 settings.rowServer	服务器
-settings.rowBranding	品牌设置
+settings.rowBranding	名称和标志
 settings.storageFootnote	这些操作只影响此设备，不会删除服务器上的任何内容。
 settings.storageFootnoteMac	清除缓存只影响此 Mac，不会改动服务器上的任何内容。
 settings.removeAllDownloadsTitle	移除所有下载？
@@ -458,6 +453,7 @@ serverDetails.updateButton	保存更改
 serverDetails.logoErrorTooLarge	该图像过大。请选择小于 2 MB 的图像。
 serverDetails.cameraDeniedTitle	相机访问已关闭
 serverDetails.cameraDeniedMessage	请在“设置”中开启相机访问以便拍照。
+serverDetails.nameHelp	显示在网页版顶部和登录页面上。所有人都会看到更改。
 licenses.navigationTitle	开源许可证
 fileInfo.navigationTitleFolder	文件夹
 fileInfo.rowKind	种类
@@ -487,7 +483,6 @@ permissions.titleFor	“%@”的权限
 permissions.sectionMode	模式
 permissions.numericLabel	数字
 permissions.applyToEnclosed	应用于所含项目
-permissions.apply	应用
 permissions.fieldOwner	所有者
 permissions.fieldGroup	组
 permissions.ownershipNote	更改所有权通常需要服务器上的 root 或管理员权限。
@@ -510,6 +505,7 @@ archive.entryTooLarge	此项目过大，无法打开。
 archive.passwordProtected	此压缩包受密码保护。
 archive.tooManyEntries	此压缩包包含的项目过多，无法打开。
 archive.entryEncrypted	此文件已加密，无法预览。
+archive.emptyArchiveHint	其中没有可打开或解压的内容。
 gallery.loadFailed	无法加载此图像。
 gallery.passwordProtected	此文档受密码保护
 gallery.passwordInvalid	密码不正确。
@@ -522,10 +518,10 @@ userManagement.navigationTitle	用户管理
 userManagement.searchPrompt	搜索用户
 userManagement.createUser	创建用户
 userManagement.badgeAdmin	管理员
-userManagement.emptyList	暂无用户。
+userManagement.emptyList	暂无用户
 userManagement.clearSearch	清除搜索
-userManagement.noSearchMatches	没有与“%@”匹配的用户。
-userManagement.sortType	类型
+userManagement.noSearchMatches	没有与“%@”匹配的用户
+userManagement.sortType	角色
 userManagement.sortName	名称
 userManagement.sortEmail	电子邮件
 userManagement.tabProfile	个人资料
@@ -539,7 +535,7 @@ userManagement.createPasswordPlaceholder	至少 %lld 个字符
 userManagement.createGrantAdminToggle	设为管理员
 userManagement.createGrantAdminSubtitle	完全控制文件、共享和用户。无法在 App 中取消管理员权限。
 userManagement.createSubmit	创建用户
-userManagement.setPasswordNavigationTitle	密码
+userManagement.setPasswordNavigationTitle	重置密码
 userManagement.setPasswordNewField	新密码
 userManagement.setPasswordPlaceholder	至少 %lld 个字符
 userManagement.setPasswordResetTitle	重置密码
@@ -562,7 +558,7 @@ userManagement.errorUsernameRequired	用户名为必填项。
 userManagement.errorUsernameTaken	此用户名已被使用。
 userManagement.errorEmailTaken	此电子邮件已被使用。
 userManagement.errorPasswordTooShort	请至少使用 %lld 个字符。
-userDetail.fallbackName	用户
+userManagement.emptyListHint	创建用户，让他人可以访问此服务器。
 userDetail.sectionGeneralInfo	常规信息
 userDetail.sectionRoles	角色与权限
 userDetail.sectionLocalPassword	本地密码
@@ -623,7 +619,6 @@ userDetail.volumeSheetLabelField	标签
 userDetail.volumeSheetLabelPlaceholder	卷标签
 userDetail.volumeSheetAccessMode	访问模式
 userDetail.volumeSheetDirectory	文件夹
-userDetail.volumeSheetSaveEdit	保存卷
 userDetail.volumeSheetSaveNew	分配卷
 userDetail.volumeSheetTitleEdit	编辑卷
 userDetail.volumeSheetTitleNew	分配卷
@@ -641,7 +636,7 @@ previewToolbar.download	下载
 previewToolbar.delete	删除
 previewToolbar.share	共享
 previewToolbar.rename	重命名
-login.serverQuestion	您的 NextExplorer 实例在哪里？
+login.serverQuestion	你的服务器地址是什么？
 login.otherServerQuestion	另一台服务器在哪里？
 login.checkingServer	正在检查服务器
 login.testConnection	测试连接
@@ -667,13 +662,14 @@ changePassword.submitButton	更新密码
 changePassword.success	您的密码已更新。
 changePassword.errorMinLength	请至少使用 %lld 个字符。
 changePassword.errorMismatch	密码不匹配。
-login.portHint	添加端口（例如 :3000）。大多数家庭服务器不会在默认的 80 端口上监听。
+login.portHint	请添加端口，例如 :3000。许多家用服务器不使用标准端口。
 login.errorInvalidServer	请输入有效的服务器地址。
 login.errorInvalidCredentials	用户名或密码不正确。
 login.errorSessionExpired	您的会话已过期。请重新登录。
 login.errorIncomplete	登录未完成。请重试。
 login.errorUnreachable	无法连接到该服务器。请检查地址后重试。
 login.errorUnexpectedResponse	这不是 NextExplorer 服务器。请检查地址。
+login.errorAccountNameInUse	另一位使用相同用户名的人已登录此服务器。请先退出该账户。
 login.errorKeychain	无法在此设备上保存您的会话。
 login.errorRateLimited	尝试次数过多。请等待几分钟后重试。
 login.errorServer	服务器遇到问题（错误 %lld）。请稍后重试。
@@ -682,7 +678,7 @@ browse.nameErrorSeparators	名称不能包含 / 或 \。
 browse.searchMatchLineLabel	第 %lld 行
 browse.searchTooShort	至少输入 %lld 个字符以搜索子文件夹。
 browse.searchStoppedEarly	搜索已达到时间限制而停止。以下是目前找到的结果。
-browse.searchFirstOnly	前 %lld 个结果。缩小搜索范围以查看更多。
+browse.searchFirstOnly	正在显示前 %lld 个结果。
 browse.searchShowMore	显示更多
 browse.searchMatchedByName	名称
 browse.searchMatchedByContent	内容
@@ -707,7 +703,6 @@ common.copy	复制
 common.copied	已复制
 favorites.accessibilityBadge	收藏
 favorites.removeFailedCount#other	无法移除 %lld 个收藏
-favorites.unfavorite	取消收藏
 favorites.removeFailedNamed	无法将“%@”从收藏中移除
 favorites.iconPosition	图标 %lld/%lld
 login.showPassword	显示密码
@@ -752,8 +747,7 @@ tipJar.noteGenerous	让 NextExplorer 对所有人免费
 settings.sectionAccounts	账户
 settings.addAccount	添加账户
 settings.accountSignOut	退出登录
-settings.accountSignOutTitle	退出登录？
-settings.accountSignOutMessage	要退出登录 %@ 吗？此账户的离线文件和下载会从此设备移除。服务器上的文件会保留。
+settings.accountSignOutMessage	此账户的离线文件和下载会从此设备移除。服务器上的文件会保留。
 settings.accountChangeFailed	暂时无法更改您的账户，请重试。
 settings.signOutFailed	暂时无法退出登录，请重试。
 settings.switchFailed	暂时无法切换账户，请重试。
@@ -762,7 +756,6 @@ settings.accountActiveLabel	%1$@, %2$@, 当前账户
 settings.badgeActive	使用中
 
 # ---- offline ----
-common.deselect	取消选择
 offline.sectionTitle	离线
 offline.settingsRow	下载文件以供离线使用
 offline.footnote	已下载的文件即使没有网络也能打开。
@@ -770,7 +763,6 @@ offline.available	%@ 可离线使用
 offline.removeRow	移除离线文件
 offline.removeConfirmTitle	移除离线文件？
 offline.removeConfirmMessage	这将删除此设备上为离线使用保存的文件。服务器上的文件不受影响。
-offline.removeConfirm	移除
 offline.preparing	正在准备…
 offline.downloadingName	正在下载 %@
 offline.progressCount	%lld/%lld 个文件
@@ -917,7 +909,6 @@ media.positionValue	%1$@ / %2$@
 menu.quitTransfersTitle	要退出 NextExplorer 吗？
 menu.quitTransfersMessage	上传或下载仍在进行中。现在退出将会停止它们。
 menu.quitTransfersConfirm	退出
-textPreview.unsavedTitle	要存储对“%@”的更改吗？
 textPreview.unsavedMessage	如果不存储，你的更改将会丢失。
 textPreview.dontSave	不存储
 browse.showInEnclosingFolder	在所在文件夹中显示
@@ -931,13 +922,12 @@ settings.clientCertificate	客户端证书
 settings.clientCertificateNone	无
 media.clientCertificateUnsupported	无法从要求客户端证书的服务器流式播放此格式。
 clientCertificate.title	客户端证书
-clientCertificate.intro	有些服务器只允许出示客户端证书 (mTLS) 的设备访问。请选择为此服务器提供给您的 .p12 或 .pfx 文件。
+clientCertificate.intro	有些服务器只允许出示客户端证书 的设备访问。请选择为此服务器提供给您的 .p12 或 .pfx 文件。
 clientCertificate.serverLabel	服务器
 clientCertificate.certificateLabel	证书
 clientCertificate.none	未安装证书
 clientCertificate.issuedBy	颁发者：%@
 clientCertificate.expires	到期：%@
-clientCertificate.expired	已于 %@ 过期
 clientCertificate.chooseFile	选取文件
 clientCertificate.replace	替换证书
 clientCertificate.remove	移除证书
@@ -963,6 +953,7 @@ login.ssoClientCertificateNote	单点登录会打开 Safari。要使用它，还
 settings.clientCertificateExpired	已过期
 settings.clientCertificateExpiresSoon	即将过期
 clientCertificate.expiringSoonWarning	此证书将于 %@ 过期。请在此之前申请新的证书。
+clientCertificate.installedIntro	此设备连接时会向服务器出示此证书。
 browse.actionNewFile	创建文件
 browse.newFileTypeHint	请使用编辑器可以打开的文件类型，例如 .txt、.md 或 .js。
 browse.newFilePlaceholder	notes.txt
@@ -1032,13 +1023,13 @@ unsupportedPreview.noPreview	%@ 文件无法预览
 unsupportedPreview.noPreviewForType	此类型没有预览
 uploadSettings.navigationTitle	上传
 uploadSettings.subtitle	配置文件发送到服务器的方式。
-uploadSettings.chunkedEnable	启用分块上传
-uploadSettings.chunkedEnableHelp	使用 TUS 通过多个较小的请求发送大文件。
+uploadSettings.chunkedEnable	分块发送大文件
+uploadSettings.chunkedEnableHelp	大文件会通过多个较小的请求发送（TUS）。
 uploadSettings.chunkSize	分块大小
-uploadSettings.chunkSizeHelp	每个上传请求的最大大小。请保持在反向代理的限制以下。分块越小，进度越平滑。
-uploadSettings.chunkSizeValue	%lld MiB
-uploadSettings.autoFallback	自动回退到分块上传
-uploadSettings.autoFallbackHelp	如果直接上传因反向代理拒绝该大小而失败，则自动切换为分块上传。
+uploadSettings.chunkSizeHelp	单个分块的最大大小。请保持低于代理的限制。分块越小，进度越平滑。
+uploadSettings.chunkSizeValue	%lld MB
+uploadSettings.autoFallback	需要时改用分块
+uploadSettings.autoFallbackHelp	如果服务器前的代理因大小拒绝文件，App 会分块重新发送。
 uploadSettings.unavailable	上传设置仅管理员可用。
 uploadSettings.saveButton	保存更改
 ffmpegSettings.navigationTitle	FFmpeg
@@ -1086,19 +1077,19 @@ activityLog.enabledHelp	开启期间，登录、下载、上传、删除、还�
 activityLog.recordingOn	记录已开启
 activityLog.recordingOff	记录已关闭
 activityLog.keptFor	保留 %@
-activityLog.retention	保留（天）
+activityLog.retention	保留
 activityLog.retentionInvalid	1 到 3650 天之间。
 activityLog.saveButton	保存更改
 activityLog.off	日志已关闭，没有记录任何内容。
 activityLog.none	尚未记录任何内容
 activityLog.noMatches	没有符合这些筛选条件的内容。
-activityLog.filterAction	类型
-activityLog.anyAction	所有类型
+activityLog.filterAction	活动
+activityLog.anyAction	所有活动
 activityLog.filterOutcome	结果
 activityLog.anyOutcome	任何结果
 activityLog.outcomeOk	成功
 activityLog.outcomeRefused	被拒绝
-activityLog.searchPlaceholder	名称或路径
+activityLog.searchPlaceholder	搜索活动
 activityLog.refresh	刷新
 activityLog.clear	清空日志
 activityLog.clearTitle	清空日志？
@@ -1127,16 +1118,16 @@ activityLog.action.fileDelete	移至回收站
 activityLog.action.fileRestore	还原
 activityLog.action.filePurge	永久删除
 activityLog.action.versionsPurge	版本已删除
-trashSettings.navigationTitle	回收站和版本
+trashSettings.navigationTitle	回收站和版本规则
 trashSettings.subtitle	已删除的项目和文件的历史版本保存在其所在卷的预留空间中，在保留期结束或需要该空间时移除。
 trashSettings.trashHeader	回收站
 trashSettings.enabled	将删除的项目移至回收站
 trashSettings.enabledHelp	关闭后，删除将永久移除项目。回收站中已有的项目仍会到期。
-trashSettings.retention	保留期（天）
+trashSettings.retention	保留期
 trashSettings.retentionHelp	1 至 3650 天。
-trashSettings.maxPercent	每个卷的占比（%）
+trashSettings.maxPercent	每个卷的占比
 trashSettings.maxPercentHelp	回收站在一个卷上最多可占用的比例，1 至 90%。
-trashSettings.maxSize	每个卷的大小上限（GiB）
+trashSettings.maxSize	每个卷的大小上限
 trashSettings.maxSizeHelp	可选。占比与上限取较小者。
 trashSettings.maxSizeNone	无上限
 trashSettings.trashInvalid	请检查数值：保留期 1 至 3650 天，占比 1 至 90%，正数大小或留空。
@@ -1144,12 +1135,12 @@ trashSettings.versionsHeader	文件版本
 trashSettings.versionsSubtitle	每次保存都会保留被替换的内容，不复制，存放在与回收站相同的预留空间中。旧版本会随时间逐步稀疏。
 trashSettings.versionsEnabled	保留文件的历史版本
 trashSettings.versionsEnabledHelp	独立于回收站。关闭后保存不再保留新内容；已有版本保留到过期或被删除。
-trashSettings.keepAllHours	保留所有版本（小时）
-trashSettings.hourlyDays	然后每小时一个（天）
-trashSettings.dailyDays	然后每天一个（天）
+trashSettings.keepAllHours	保留所有版本
+trashSettings.hourlyDays	然后每小时一个
+trashSettings.dailyDays	然后每天一个
 trashSettings.maxPerFile	每个文件最多版本数
 trashSettings.maxPerFileSummary	每个文件最多版本数：%lld
-trashSettings.checkpointMinutes	办公文档检查点（分钟）
+trashSettings.checkpointMinutes	Office 中的版本间隔
 trashSettings.tiersHelp	超过这些阶段后，每周保留一个版本。一次办公文档编辑会话保留一个版本，检查点不会比此间隔更频繁。已固定的版本不受稀疏和每文件上限影响。
 trashSettings.versionsInvalid	请检查数值：1–720 小时，每小时 1–365 天，每天 1–3650 天，每个文件 1–1000 个版本，检查点 1–1440 分钟。
 trashSettings.sharedSpace	版本与回收站共用每个卷的预留空间。空间不足时，依次移除旧版本、回收站项目、每个文件的最新版本，最后才是已固定的版本。
@@ -1177,7 +1168,7 @@ trashSettings.runMaintenance	立即运行维护
 trashSettings.verifyOk	每个卷的回收站均一致。
 trashSettings.verifyIssues	发现的问题：%lld
 trashSettings.zoneProblems	问题：%lld
-trashSettings.journalHeader	日志
+trashSettings.journalHeader	历史记录
 trashSettings.eventEvicted	为释放空间，“%@” 在保留期结束前被删除
 trashSettings.eventAdopted	中断后恢复了 “%@”
 trashSettings.eventLost	“%@” 的内容缺失
@@ -1189,10 +1180,10 @@ trashSettings.eventVersionFailed	无法移除一个版本
 trashSettings.eventVersionLost	一个版本的内容缺失
 trashSettings.eventVersionTooLarge	“%@”大于整个空间：被替换的内容未保留
 trashSettings.eventVersionsBreaker	同时缺失的版本过多：未做任何更改
-versionedFiles.navigationTitle	文件版本
+versionedFiles.navigationTitle	已存储的版本
 versionedFiles.subtitle	所有有历史记录的文件，无论在何处。这里会显示所有空间的路径，包括个人文件夹，因此仅限管理员使用。
 versionedFiles.summary	文件：%1$lld · 版本：%2$lld · %3$@
-versionedFiles.searchPlaceholder	名称或路径
+versionedFiles.searchPlaceholder	搜索版本
 versionedFiles.zone	卷
 versionedFiles.anyZone	任何卷
 versionedFiles.stateHeader	状态
@@ -1200,7 +1191,6 @@ versionedFiles.anyState	任何状态
 versionedFiles.stateLive	文件仍在
 versionedFiles.stateTrashed	在回收站
 versionedFiles.stateOrphaned	文件已丢失
-versionedFiles.sortHeader	排序方式
 versionedFiles.sortBytes	占用空间
 versionedFiles.sortVersions	版本数量
 versionedFiles.sortNewest	最新
@@ -1211,8 +1201,6 @@ versionedFiles.zoneUnknown	未知的卷
 versionedFiles.zoneKindPersonal	%@ 的个人文件夹
 versionedFiles.zoneKindUserVolume	分配的卷 %@
 versionedFiles.rowSummary	版本：%1$lld · %2$@
-versionedFiles.newest	最新：%@
-versionedFiles.versionPinned	已固定
 versionedFiles.versionUnavailable	不可用
 versionedFiles.versionBy	作者：%@
 versionedFiles.deleteSelectedNone	删除所选
@@ -1301,7 +1289,10 @@ login.identifierField	用户名或电子邮件
 searchIndexSettings.placeholder	Backups/2024
 serverSettings.detailSeparator	 · 
 settings.rowAddPassword	添加密码
-trashSettings.violation	%1$@: %2$@
+trashSettings.items	项目
+trashSettings.lastCleanUp	上次清理
+trashSettings.zoneMismatch	此卷的回收站与其记录不一致。下次清理会修复此问题。
+trashSettings.maxSizeInvalid	请输入大于 0 的大小，或留空。
 twoFactor.codeAccessibilityLabel	验证器验证码
 twoFactor.confirmButton	验证并开启
 twoFactor.copyCodesButton	拷贝恢复码
@@ -1338,10 +1329,7 @@ twoFactor.leaveCodesMessage	代码不会再次显示。如果丢失身份验证�
 twoFactor.leaveCodesConfirm	离开
 twoFactor.addStepTitle	添加第二步验证
 twoFactor.lowCodesHint	请在用完之前获取新代码。
-browse.actionAvailableOffline	设为可离线使用
 browse.actionKeepOffline	保留离线副本
-browse.actionSaveToDevice	存储到设备
-previewToolbar.saveToDevice	存储到设备
 downloadQueue.savedToPhotos	已存储到“照片”
 downloadQueue.savedToDevice	已存储到你的设备
 downloadQueue.photosAccessDenied	请在“设置”中允许访问“照片”，以存储图片和视频。
@@ -1359,8 +1347,7 @@ search.nothingInThisFolder	此文件夹中没有名称为或包含“%@”的内
 search.showAllEverywhere	显示所有位置的结果
 search.fromAllFolders	来自所有文件夹的结果
 search.onlyFolder	仅 %@
-search.typeOneMoreLetter	请再输入一个字母
-offline.tabEmpty	目前还没有可离线使用的内容。请在文件或文件夹上选择“设为可离线使用”。
+offline.tabEmpty	目前还没有可离线使用的内容。请在文件或文件夹上选择“保留离线副本”。
 offline.removeItemTitle	要将“%@”从此设备移除吗？
 offline.removeItemsTitle	要从此设备移除 %lld 个项目吗？
 offline.removeItemMessage	这将删除此设备上为离线使用保存的文件。服务器上的文件不受影响。
@@ -1375,7 +1362,6 @@ previewToolbar.saveVideo	存储视频
 previewToolbar.shareFailed	无法共享此文件
 offline.removeEmptiesFolderMessage	“%@”中不会再有其他内容留在此设备上，因此该文件夹也会从离线文件中移除。服务器上的文件不受影响。
 offline.renameOnServerHint	服务器上的文件也会重新命名。
-offline.keepOffline	保持离线可用
 offline.removeItemsMessage	此设备上的副本会被删除。服务器上的文件不受影响。
 offline.added	添加于 %@
 offline.chooseFiles	选取文件
@@ -1391,7 +1377,6 @@ trash.moveToTrash	移至回收站
 trash.deletePermanently	永久删除
 trash.deleteMessage#other	回收站最多保留已删除的项目 %lld 天，以便恢复。
 trash.deleteMessageGeneric	已删除的项目可以从回收站恢复。
-trash.deleteSomePermanent#other	其中 %lld 项无法移至回收站，将被永久删除。
 trash.reasonDisabled	回收站已关闭。
 trash.reasonOtherDevice	它与回收站不在同一磁盘上。
 trash.reasonTooLarge	它比所在卷的整个回收站还大。
@@ -1421,7 +1406,7 @@ trash.deletedByUnknown	未知
 trash.deletedBy	删除者：%@
 trash.deletedThroughShareLink	通过共享链接删除
 trash.restore	还原
-trash.restoreTo	还原到
+trash.restoreTo	恢复到文件夹
 trash.restoreToTitle	还原到
 trash.restoreHere	恢复到此处
 trash.restoreFolder	还原整个文件夹
@@ -1439,16 +1424,16 @@ trash.deletedPermanently#other	已永久删除 %lld 项
 trash.notDeleted#other	%lld 项无法删除
 trash.emptied#other	回收站已清空：删除了 %lld 项
 trash.leftBehind#other	%lld 项无法删除，仍在回收站中。
-trash.failureForbidden	你已无法写入其原位置。
-trash.failureBlocked	其文件夹的位置现在已被其他内容占用。
+trash.failureForbidden	你已无权访问其文件夹。请还原到其他文件夹。
+trash.failureBlocked	现在有文件使用了其文件夹的名称。请还原到其他位置。
 trash.failureUnavailable	其所在的卷不可用。
-trash.failureBusy	它正在处理中。
-trash.failureLost	其内容已消失。
+trash.failureBusy	正在还原或删除。请稍后重试。
+trash.failureLost	服务器上缺少该文件。
 trash.failureNotFound	它已不在回收站中。
 trash.failureDestinationForbidden	你无法在该文件夹中创建项目。
-trash.failureInvalidDestination	该文件夹无法接收它。
+trash.failureInvalidDestination	无法还原到该文件夹。请选择其他文件夹。
 trash.failureCancelled	恢复在处理到它之前已停止。
-trash.failureUnknown	无法处理。
+trash.failureUnknown	服务器无法还原。请重试。
 trash.sharesBadge	曾有共享链接
 trash.sharesChooseTitle	也要恢复共享链接吗？
 trash.sharesChooseMessage#other	你要还原的内容有 %lld 个共享链接，自删除起已失效。
@@ -1478,11 +1463,13 @@ trash.emptyFile	此文件为空
 trash.inTrash	在回收站中
 trash.inTrashFor	在回收站中，剩余 %@
 trash.staysFor	保留时间
-trash.restoreToFolder	恢复到文件夹
 trash.unavailableNote	其所在的卷不可用，因此现在无法恢复。
 trash.offTitle	回收站已关闭
 trash.offBody	删除的项目会立即移除。
 trash.deletedOnDate	删除于 %@
+trash.moveMixedTitle	要将 %1$lld 项移到回收站并永久删除 %2$lld 项吗？
+trash.moveAndDelete	移动并删除
+trash.openFolderToRestore	打开要还原到的文件夹。
 media.audioTrack	音轨
 media.subtitles	字幕
 media.tracks	音频和字幕
@@ -1512,7 +1499,6 @@ login.stepLogIn	登录
 login.stepCode	验证码
 login.serverAddressLabel	服务器地址
 login.serverSubtitle	你在浏览器中打开 NextExplorer 的地址。
-login.welcomeBack	欢迎回来！
 login.codeTitle	输入验证码
 login.addClientCertificateHint	仅在服务器要求时
 login.troubleTitle	登录遇到问题？
@@ -1525,6 +1511,7 @@ apiTokens.badgeExpiresSoon	即将过期
 apiTokens.badgeActive	有效
 common.decrease	减少
 common.increase	增加
+common.valueRange	%1$@ 至 %2$@
 common.moreInfo	更多信息
 common.retryFailed	重试失败的文件
 common.filters	筛选
@@ -1534,6 +1521,7 @@ versionedFiles.pathHeader	路径
 versionedFiles.versionsHeader	版本
 versionedFiles.versionCount#other	%lld 个版本
 versionedFiles.confirmDeleteCount#other	要删除 %lld 个版本吗？
+versionedFiles.filtersTitle	排序和筛选
 fileInfo.sectionSelected	已选择
 fileInfo.selectionFootnote	选择单个项目时会显示共享、版本和权限。
 fileInfo.moreSelected	另外 %lld 个
@@ -1543,7 +1531,7 @@ browse.fileCount#other	%lld 个文件
 browse.contentSummary	%1$@，%2$@
 settings.rowDefaultSort	默认排序
 settings.rowSortOrder	顺序
-settings.defaultSortFooter	未排序的文件夹按此顺序打开。\n你排序过的文件夹会在登录此服务器的每台设备上保持自己的顺序。
+settings.defaultSortFooter	新文件夹使用此顺序。\n如果你自己对文件夹排序，它会在登录此服务器的每台设备上保留你的顺序。
 settings.sectionSecurity	安全
 settings.rowRequireSignIn	要求登录
 lock.title	NextExplorer 已锁定
@@ -1556,7 +1544,7 @@ lock.errorUnreachable	无法连接 %@。请检查网络连接，然后重试。
 lockedSettings.note	%@ 已锁定。重新登录后，账户和服务器设置会恢复。
 lockedSettings.showLockScreen	显示锁定屏幕
 lockedSettings.accountFooter	此账户已锁定，会话已结束。请在锁定屏幕重新登录，以查看其设置和服务器设置。
-requireSignIn.footer	锁定的账户需要重新登录；如果登录时要求，还需使用安全密钥。
+requireSignIn.footer	App 锁定后，你需要登录服务器才能再次打开。
 requireSignIn.sectionLock	离开后锁定
 requireSignIn.appStart	仅在 App 重新启动时
 requireSignIn.immediately	立即
@@ -1589,7 +1577,6 @@ emptyGuide.offlineTitle	将文件保留在这台 Mac 上
 emptyGuide.offlineTitleDevice	将文件保留在这台设备上
 emptyGuide.offlineBody	在“浏览”中右键点按任意文件或文件夹并选择“%@”。\n每次 App 同步时，文件夹都会获取新文件。\n\n已下载的文件即使没有网络也能打开。
 emptyGuide.offlineBodyTouch	在“浏览”中按住任意文件或文件夹并选择“%@”。\n每次 App 同步时，文件夹都会获取新文件。\n\n已下载的文件即使没有网络也能打开。
-emptyGuide.accessRulesTitle	还没有文件夹规则
 emptyGuide.accessRulesReadOnly	“%@”允许打开文件夹，但不能更改其中的内容。
 emptyGuide.accessRulesHidden	“%@”会把文件夹从所有列表和搜索中移除。
 emptyGuide.readOnlyTitle	此文件夹为只读
@@ -1652,6 +1639,13 @@ fileInfo.rowMatched	匹配
 fileInfo.rowLine	行
 fileInfo.quickShowInFolder	在文件夹中显示
 fileInfo.versionDeleteFailed	无法删除版本“%@”
+fileInfo.versionsNoneHint	此文件再次保存时，被替换的版本会显示在这里。
+fileInfo.sectionPhoto	照片详情
+fileInfo.sectionVideo	视频详情
+fileInfo.kindDocument	Word 文档
+fileInfo.kindSpreadsheet	Excel 电子表格
+fileInfo.kindPresentation	PowerPoint 演示文稿
+fileInfo.kindText	文本
 emptyGuide.listFailedTitle	无法连接服务器
 emptyGuide.listFailedChecks	请检查以下几项，然后重试：
 emptyGuide.listFailedNetwork	Wi-Fi 或其他网络已打开
@@ -1665,7 +1659,6 @@ emptyGuide.listFailedNoAccessTitle	你没有访问权限
 emptyGuide.listFailedNoAccessBody	请让服务器管理员授予你的账户访问权限。
 emptyGuide.listFailedOtherTitle	无法载入此列表
 emptyGuide.listFailedOtherBody	请稍后重试。如果问题持续出现，下方的详细信息可帮助服务器管理员。
-emptyGuide.listFailedOtherBodyShort	请稍后重试。
 emptyGuide.showDetails	显示详细信息
 emptyGuide.hideDetails	隐藏详细信息
 emptyGuide.noConnection	无连接
@@ -1679,6 +1672,7 @@ emptyGuide.status504	网关超时
 emptyGuide.listFailedOfflineBody	请连接互联网，或打开你的离线文件。
 emptyGuide.localNetworkBlocked	NextExplorer 可能未获准使用本地网络。
 emptyGuide.favoritesBodyCard	在“浏览”中按住文件夹，选择“更多”，然后选择 %@。
+emptyGuide.listFailedCertificateTitle	请检查你的客户端证书
 macSettings.addAccountOnHeader	添加账户到
 macSettings.anotherServer	其他服务器
 macSettings.anotherServerDetail	输入服务器地址
@@ -1689,9 +1683,43 @@ common.loadFailedTitle	无法加载
 common.unavailableTitle	仅限管理员
 dialog.keepFiles	保留文件
 dialog.staySignedIn	保持登录
+dialog.saveChangesTitle	要保存更改吗？
+dialog.dontRestore	不还原
+dialog.keepInTrash	留在回收站
+dialog.keepVolume	保留卷
+dialog.keepUser	保留用户
+dialog.keepTwoFactor	保持开启
+dialog.keepPasskeys	保留通行密钥
+dialog.keepAsMember	保留为成员
+dialog.notNow	以后再说
+dialog.keepVersions	保留版本
+dialog.keepVersion	保留此版本
+dialog.keepRule	保留规则
+dialog.keepLog	保留日志
+dialog.keepToken	保留令牌
+dialog.stayHere	留在此处
+dialog.keepDownloads	保留下载
+dialog.keepCache	保留缓存
+dialog.dontTrust	不信任
+dialog.stayOnAccount	留在此账户
+dialog.keepLink	保留链接
+dialog.keepFavorites	保留收藏
+dialog.leaveAsIs	保持原样
+dialog.dontDownload	不下载
+dialog.keepCurrent	保留当前版本
+dialog.keepCertificate	保留证书
 error.serverCertificateNotTrusted	此服务器的证书不受信任。请在 NextExplorer 设置的“服务器”中检查。
 error.serverCertificateChanged	自你信任以来，此服务器的证书已更改。如果这不在你的预料之中，请勿继续。请在 NextExplorer 设置的“服务器”中检查。
 error.accountsSignedOutHint	你在 %@ 上的会话已结束
+error.refreshFailed	无法刷新
+error.deleteFailed	无法删除
+error.favoriteFailed	无法更新收藏
+error.transferFailed	无法移动或拷贝
+error.undoFailed	无法撤销
+error.redoFailed	无法重做
+error.archiveFailed	无法压缩或解压
+error.restoreFailed	无法还原
+error.emptyTrashFailed	无法清空回收站
 login.errorServerCertificateNotTrusted	此服务器的证书不受信任。
 login.errorServerCertificateChanged	自你信任以来，此服务器的证书已更改。如果这不在你的预料之中，请勿继续。
 login.trustCertificateTitle	信任此服务器？
@@ -1702,7 +1730,6 @@ login.forgotPasswordHint	忘记了？服务器管理员可以设置新密码。
 login.lostCodesHint	代码丢失了？请让服务器管理员重置双重身份验证。
 login.recoveryTitle	输入恢复代码
 login.diagnosticsEmpty	还没有登录尝试
-settings.serverNeedsVersion	需要服务器 %@
 settings.serverNeeds	需要 %@
 settings.serverVersionRow	服务器版本
 settings.serverAddressRow	地址
@@ -1718,14 +1745,18 @@ common.defaultValue	默认值：%@
 common.expanded	已展开
 common.collapsed	已折叠
 common.emailPlaceholder	name@example.com
-settings.otherAccounts#other	另外 %lld 个账户
 browse.searchEverywhereTitle	这里没有?
 browse.searchEverywhereSubtitle	在所有文件夹中搜索“%@”
 transfers.title	传输
-transfers.cancelAllQuestion	要取消所有未完成的项目吗？
 transfers.keepGoing	继续
 transfers.downloads	下载
 transfers.retryAllFailed	重试所有失败项
+transfers.cancelUploadsQuestion	要取消所有上传吗？
+transfers.cancelDownloadsQuestion	要取消所有下载吗？
+transfers.cancelAllMessage	已完成的文件会保留。
+transfers.uploadProblems	%lld 个问题导致上传停止
+transfers.downloadProblems	%lld 个问题导致下载停止
+transfers.reviewCertificate	检查证书
 textPreview.saveFailedMessage	你的更改仍在这里。
 textPreview.conflictMessageNoVersions	保留你的版本会丢失服务器上的更改。或者放弃你的编辑，载入服务器上的文件。
 browse.launchFolderChangeTitle	要更改启动时打开的内容吗？
@@ -1750,7 +1781,6 @@ browse.openTrash	打开回收站
 settings.toggleShowExtensionWhenRenaming	重命名时显示扩展名
 settings.toggleShowExtensionWhenRenamingInfo	重命名输入框会隐藏 .pdf 等文件扩展名，并在保存时补回，避免重命名时意外更改文件类型。打开后可查看并编辑扩展名。
 settings.toggleShowExtensionWhenRenamingHint	关闭时，重命名不会意外更改文件类型。
-settings.brandingNameAndLogo	名称和标志
 settings.serverFeaturesHeader	功能
 settings.storageFootnoteDevice	清除缓存只影响此设备；服务器上的内容不会改变。
 settings.sectionPasting	粘贴
@@ -1768,3 +1798,7 @@ serverCertificate.trustNew	信任新证书
 settings.switchAccountMessage	切换到 %2$@ 上的 %1$@？
 settings.serverOlderNote	请将服务器更新到 %@ 或更高版本，以使用所有功能。
 settings.switchAccount	切换账户
+settings.uploadDefaultsNeedsFolder	请先选择默认文件夹。
+settings.groupApp	App
+settings.groupAdministration	管理
+settings.signOutNamedTitle	要退出登录 %@ 吗？

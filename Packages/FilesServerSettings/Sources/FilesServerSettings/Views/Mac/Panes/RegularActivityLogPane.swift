@@ -19,6 +19,7 @@ private enum Metrics {
 /// emptying it.
 public struct RegularActivityLogPane: View {
     @Bindable var store: StoreOf<ActivityLogFeature>
+    @Environment(\.locale) private var locale
 
     public init(store: StoreOf<ActivityLogFeature>) {
         self.store = store
@@ -50,7 +51,7 @@ public struct RegularActivityLogPane: View {
     private var settingsGroup: some View {
         FormGroup {
             RegularSwitchRow(L10n.ActivityLog.enabled, isOn: $store.draft.isEnabled.sending(\.enabledChanged))
-            FormRow(L10n.ActivityLog.retention) {
+            FormRow(SettingsUnit.days.labelled(L10n.ActivityLog.retention, locale: locale)) {
                 RegularStepper(
                     label: L10n.ActivityLog.retention,
                     value: store.retentionDays ?? ActivitySettings.defaultRetentionDays,

@@ -64,7 +64,7 @@ extension BrowseFeature {
             return applyDeleteResult(&state, result)
 
         case let .delete(.delegate(.failed(error))):
-            state.fileActionErrorMessage = error.userMessage
+            state.fileActionErrorMessage = error.message(titled: L10n.Error.deleteFailed)
             return refetchAfterAmbiguousFailure(&state, error)
 
         default:

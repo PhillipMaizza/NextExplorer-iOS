@@ -180,7 +180,9 @@ struct DocumentThumbnailStoreTests {
         #expect(!DocumentThumbnailStore.isEligible(item(size: 0)))
         #expect(DocumentThumbnailStore.isEligible(item(size: 10 * megabyte, kind: TestKind.word)))
         #expect(!DocumentThumbnailStore.isEligible(item(size: 10 * megabyte + 1, kind: TestKind.word)))
-        #expect(DocumentThumbnailStore.isEligible(item(size: 5, kind: "pages")))
+        #expect(DocumentThumbnailStore.isEligible(item(size: 5, kind: TestKind.pages)))
+        #expect(DocumentThumbnailStore.isEligible(item(size: 5, kind: TestKind.usdz)))
+        #expect(DocumentThumbnailStore.isEligible(item(size: 5, kind: TestKind.epub)))
         #expect(!DocumentThumbnailStore.isEligible(item(size: 0, kind: TestKind.word)))
         #expect(!DocumentThumbnailStore.isEligible(item(size: 5, kind: TestKind.archive)))
     }

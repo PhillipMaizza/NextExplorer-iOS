@@ -16,7 +16,7 @@ struct RequireSignInView: View {
             Section {
                 DSToggleRow(
                     title: L10n.RequireSignIn.toggle,
-                    icon: IconKit.key,
+                    icon: IconKit.shield,
                     isOn: $store.isRequiringSignIn.sending(\.security.requireSignInToggled)
                 )
                 .accessibilityIdentifier(AccessibilityIdentifiers.Settings.requireSignInToggle)
@@ -30,7 +30,11 @@ struct RequireSignInView: View {
             if let requireSignIn {
                 Section {
                     ForEach(RequireSignIn.LockAfter.allCases, id: \.self) { lockAfter in
-                        SettingsRadioRow(title: lockAfter.title, isSelected: lockAfter == requireSignIn.lockAfter) {
+                        DSRadioRow(
+                            title: lockAfter.title,
+                            verticalPadding: .space4,
+                            isSelected: lockAfter == requireSignIn.lockAfter
+                        ) {
                             store.send(.security(.lockAfterChanged(lockAfter)))
                         }
                     }

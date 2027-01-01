@@ -122,7 +122,7 @@ public enum IconKit {
     public static let link = Image("link", bundle: .module).renderingMode(.template)
     public static let people = Image("people", bundle: .module).renderingMode(.template)
     public static let copy = Image("copy", bundle: .module).renderingMode(.template)
-    static let copied = Image("copied", bundle: .module).renderingMode(.template)
+    public static let copied = Image("copied", bundle: .module).renderingMode(.template)
     public static let cut = Image("cut", bundle: .module).renderingMode(.template)
     public static let duplicate = Image("duplicate", bundle: .module).renderingMode(.template)
     /// Stage an item on the clipboard to move (the "Move" file action, paired with "Copy").

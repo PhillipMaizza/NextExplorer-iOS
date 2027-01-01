@@ -148,7 +148,8 @@ enum AppFixtures {
             cookiePath: "/",
             isCookieSecure: true,
             expiresAt: nil,
-            username: username
+            username: username,
+            userID: [userA, userB].first { $0.username == username }?.id
         )
     }
 

@@ -26,22 +26,25 @@ private enum Metrics {
     static let bulletIconBaselineDrop: CGFloat = 5
 }
 
-public struct EmptyGuide<Art: View, Detail: View>: View {
+public struct EmptyGuide<Art: View, Detail: View, Actions: View>: View {
     private let title: String
     private let isEmbedded: Bool
     private let art: () -> Art
     private let detail: () -> Detail
+    private let actions: () -> Actions
 
     public init(
         title: String,
         isEmbedded: Bool = false,
         @ViewBuilder art: @escaping () -> Art,
-        @ViewBuilder detail: @escaping () -> Detail
+        @ViewBuilder detail: @escaping () -> Detail,
+        @ViewBuilder actions: @escaping () -> Actions = { EmptyView() }
     ) {
         self.title = title
         self.isEmbedded = isEmbedded
         self.art = art
         self.detail = detail
+        self.actions = actions
     }
 
     #if os(iOS)
@@ -62,8 +65,11 @@ public struct EmptyGuide<Art: View, Detail: View>: View {
                         Text(title)
                             .type(RegularGuideMetrics.titleType, style: .primaryOnSurface)
                             .accessibilityAddTraits(.isHeader)
-                        detail()
-                            .frame(maxWidth: RegularGuideMetrics.bodyMaxWidth)
+                        Group {
+                            detail()
+                            actions()
+                        }
+                        .frame(maxWidth: RegularGuideMetrics.bodyMaxWidth)
                     }
                     .fixedSize(horizontal: false, vertical: true)
                 }
@@ -80,9 +86,18 @@ public struct EmptyGuide<Art: View, Detail: View>: View {
     }
 
     private var cardContent: some View {
-        VStack(spacing: .space16) {
-            art().padding(.top, .space8)
-            textBlock(alignment: .center, titleType: .headline3, titleSpacing: .space4)
+        VStack(spacing: .space24) {
+            VStack(spacing: .space16) {
+                art().padding(.top, .space8)
+                VStack(spacing: .space8) {
+                    header(.headline3)
+                    detail()
+                }
+                .fixedSize(horizontal: false, vertical: true)
+            }
+            if Actions.self != EmptyView.self {
+                VStack(spacing: .space8) { actions() }
+            }
         }
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)
@@ -98,22 +113,18 @@ public struct EmptyGuide<Art: View, Detail: View>: View {
     }
 
     private var text: some View {
-        textBlock(alignment: .leading)
-    }
-
-    private func textBlock(
-        alignment: HorizontalAlignment,
-        titleType: Typography.TextType = .headline2,
-        titleSpacing: CGFloat = .space12
-    ) -> some View {
-        VStack(alignment: alignment, spacing: titleSpacing) {
-            Text(title)
-                .type(titleType)
-                .foregroundStyle(Color.primaryDS)
-                .accessibilityAddTraits(.isHeader)
-            VStack(alignment: alignment, spacing: .space12) { detail() }
+        VStack(alignment: .leading, spacing: .space12) {
+            header(.headline2)
+            detail()
+            actions()
         }
         .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private func header(_ type: Typography.TextType) -> some View {
+        Text(title)
+            .type(type, style: .primaryOnSurface)
+            .accessibilityAddTraits(.isHeader)
     }
 }
 
@@ -186,39 +197,21 @@ public struct EmptyGuideBullet: View {
         self.text = text
     }
 
-    private var showsIcon: Bool {
-        #if os(iOS)
-            !isRegularLayout
-        #else
-            true
-        #endif
-    }
-
     public var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: .space8) {
-            if showsIcon {
+            #if os(macOS)
                 icon
                     .resizable()
                     .scaledToFit()
-                    .guideBulletSquare
+                    .regularSquare(.size16)
                     .foregroundStyle(Color.secondaryDS)
                     .alignmentGuide(.firstTextBaseline) { $0[VerticalAlignment.center] + Metrics.bulletIconBaselineDrop
                     }
                     .accessibilityHidden(true)
-            }
+            #endif
             Text(text)
                 .type(guideBodyType(isRegularLayout: isRegularLayout), style: .secondary)
         }
-    }
-}
-
-private extension View {
-    var guideBulletSquare: some View {
-        #if os(macOS)
-            regularSquare(.size16)
-        #elseif os(iOS)
-            frame(width: .size16, height: .size16)
-        #endif
     }
 }
 

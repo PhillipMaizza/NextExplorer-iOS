@@ -5,6 +5,10 @@ import FilesSupport
 import Localization
 
 extension TrashFeature {
+    static func refreshFailed(_ error: FilesClientError, after previous: TrashNotice?) -> TrashNotice {
+        .after(previous, title: L10n.Error.refreshFailed, reason: error.userMessage, kind: .failure)
+    }
+
     static func notice(
         after result: Result<TrashActionResult, FilesClientError>,
         previous: TrashNotice?
@@ -29,7 +33,7 @@ extension TrashFeature {
                 kind: result.succeeded.isEmpty ? .failure : (result.failed.isEmpty ? .success : .partial)
             )
         case let .failure(error):
-            return .after(previous, title: error.userMessage, kind: .failure)
+            return .after(previous, title: L10n.Error.deleteFailed, reason: error.userMessage, kind: .failure)
         }
     }
 
@@ -49,7 +53,7 @@ extension TrashFeature {
                 kind: summary.leftBehind == 0 ? .success : (summary.purged == 0 ? .failure : .partial)
             )
         case let .failure(error):
-            return .after(previous, title: error.userMessage, kind: .failure)
+            return .after(previous, title: L10n.Error.emptyTrashFailed, reason: error.userMessage, kind: .failure)
         }
     }
 }

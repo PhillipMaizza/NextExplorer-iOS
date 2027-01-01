@@ -154,7 +154,7 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
             ),
             CodeFailureCase(
                 mode: .authenticator, code: TestAccount.totpCode, error: .network(TestFailure.offline),
-                message: L10n.Login.errorUnreachable,
+                message: L10n.Error.offline,
                 expectedCode: TestAccount.totpCode, expectedMode: .authenticator,
                 sendingLog: "code: sending, 6 digits", resultLog: "code: network error: offline"
             ),

@@ -109,8 +109,8 @@ struct BrowseTransferConflictTests {
                 items: [incoming], destination: SampleName.documents, operation: .copy, shouldClearClipboard: true,
                 resolution: .replace, itemsToReplace: [existing]
             ))
-            $0.transfer.transferErrorMessage = L10n.Trash.replaceKept(existing.name)
-            $0.toast.raise(.transferFailed(L10n.Trash.replaceKept(existing.name)))
+            $0.transfer.transferErrorMessage = "\(L10n.Error.transferFailed)\n\(L10n.Trash.replaceKept(existing.name))"
+            $0.toast.raise(.transferFailed("\(L10n.Error.transferFailed)\n\(L10n.Trash.replaceKept(existing.name))"))
         }
         await store.receive(\.transfer.delegate.failed)
     }

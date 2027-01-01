@@ -93,6 +93,7 @@ struct LockFeatureTests {
                 identifier: TestAccount.email
             )
             login.browserSession = .ephemeral
+            login.address = .fixed
             $0.signIn = login
         }
         await store.receive(\.signIn.presented.testConnectionButtonTapped) {
@@ -123,6 +124,7 @@ struct LockFeatureTests {
                 identifier: TestAccount.username
             )
             login.browserSession = .ephemeral
+            login.address = .fixed
             $0.signIn = login
         }
         await store.receive(\.signIn.presented.testConnectionButtonTapped) {
@@ -192,6 +194,7 @@ struct LockFeatureTests {
             identifier: TestAccount.username
         )
         login.browserSession = .ephemeral
+        login.address = .fixed
 
         await store.send(.inlineSignInStarted) { [login] in
             $0.signInHost = .inline
@@ -337,6 +340,22 @@ struct LockFeatureTests {
         await store.send(.signOutConfirmed) { $0.signOut = .running }
         await store.receive(\.delegate.signOutRequested)
         await store.send(.signOutCancelled)
+    }
+
+    @Test(
+        "While the inline sign in is on its way or has landed, the lock offers no way to another account",
+        arguments: [LoginFormFeature.SubmitPhase.submitting, .success]
+    )
+    func runningInlineSignInHoldsTheLock(phase: LoginFormFeature.SubmitPhase) async {
+        var state = lockState(.local)
+        state.signIn = LoginFormFeature.State(host: TestHost.nextExplorer, submitPhase: phase)
+        state.signInHost = .inline
+        let store = makeStore(state)
+
+        await store.send(.accountButtonTapped(TestAccountID.secondServerBob))
+        await store.send(.signOutButtonTapped)
+        await store.send(.addAccountButtonTapped(on: nil))
+        await store.send(.changeServerButtonTapped)
     }
 }
 
