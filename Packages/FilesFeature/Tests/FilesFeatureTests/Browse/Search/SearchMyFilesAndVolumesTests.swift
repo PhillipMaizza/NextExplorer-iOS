@@ -92,6 +92,7 @@ struct SearchMyFilesAndVolumesTests {
             $0.search.searchPhase = .loaded
             $0.search.searchResults = [myHit]
             $0.search.searchAnsweredTerm = Constants.query
+            $0.search.searchAnsweredScope = .everywhere
         }
         gate.open()
         await store.receive(\.search.searchVolumesResponse) {
@@ -115,6 +116,7 @@ struct SearchMyFilesAndVolumesTests {
         await store.receive(\.search.searchResultsResponse) {
             $0.search.searchPhase = .loaded
             $0.search.searchAnsweredTerm = Constants.query
+            $0.search.searchAnsweredScope = .everywhere
         }
 
         #expect(asked.value.map(\.path) == [""])
@@ -171,6 +173,7 @@ struct SearchMyFilesAndVolumesTests {
             $0.search.searchPhase = .loaded
             $0.search.searchResults = [myHit]
             $0.search.searchAnsweredTerm = Constants.query
+            $0.search.searchAnsweredScope = .everywhere
         }
         gate.open()
         await store.receive(\.search.searchVolumesResponse) {

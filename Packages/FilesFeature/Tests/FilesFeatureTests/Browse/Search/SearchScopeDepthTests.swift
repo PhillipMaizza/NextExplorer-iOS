@@ -105,6 +105,7 @@ struct SearchScopeDepthTests {
         await store.receive(\.search.searchResultsResponse) {
             $0.search.searchPhase = .loaded
             $0.search.searchAnsweredTerm = Constants.query
+            $0.search.searchAnsweredScope = .everywhere
         }
         #expect(searchedPaths.value == [TestPath.filesDocuments] + Constants.elsewherePaths + [""])
     }

@@ -98,6 +98,11 @@ struct BrowseSearchTests {
     func matchingFavoritesShowInstantlyWithinTheScope() async {
         var state = BrowseFixtures.state(SampleName.photos, title: SampleName.photos)
         state.favoritePaths = ["Photos/Trips/Vacation 2024", "Work/Vacation Plans", "Photos/Album"]
+        let inPhotos = SearchResultItem(
+            name: Constants.vacation2024,
+            path: TestSearch.deepHitPath,
+            kind: SearchResultItem.directoryKind
+        )
         let clock = TestClock()
         let store = BrowseFixtures.store(state) {
             $0.continuousClock = clock
@@ -109,11 +114,7 @@ struct BrowseSearchTests {
             $0.search.searchQuery = TestSearch.term
         }
         await store.receiveSearchStart {
-            $0.search.searchResults = [SearchResultItem(
-                name: Constants.vacation2024,
-                path: TestSearch.deepHitPath,
-                kind: SearchResultItem.directoryKind
-            )]
+            $0.search.searchResults = [inPhotos]
             $0.search.searchPhase = .loading
         }
         // "Everywhere": every matching favorite. A tap asks at once, replacing the pending search.
@@ -122,11 +123,7 @@ struct BrowseSearchTests {
         }
         await store.receiveSearchStart {
             $0.search.searchResults = [
-                SearchResultItem(
-                    name: Constants.vacation2024,
-                    path: TestSearch.deepHitPath,
-                    kind: SearchResultItem.directoryKind
-                ),
+                inPhotos,
                 SearchResultItem(
                     name: "Vacation Plans",
                     path: TestFolder.work,
@@ -136,6 +133,7 @@ struct BrowseSearchTests {
         }
         await store.receive(\.search.searchResultsResponse) {
             $0.search.searchAnsweredTerm = TestSearch.term
+            $0.search.searchAnsweredScope = .everywhere
             $0.search.searchPhase = .loaded
             $0.search.searchResults = []
         }
@@ -224,6 +222,7 @@ struct BrowseSearchTests {
         await clock.advance(by: FilesClient.searchDebounce)
         await store.receive(\.search.searchResultsResponse) {
             $0.search.searchAnsweredTerm = TestSearch.term
+            $0.search.searchAnsweredScope = .everywhere
             $0.search.searchPhase = .loaded
             $0.search.searchResults = [result]
         }

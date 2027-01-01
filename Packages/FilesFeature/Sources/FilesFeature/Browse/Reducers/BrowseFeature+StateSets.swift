@@ -237,7 +237,7 @@ public extension BrowseFeature.State {
     }
 
     var elsewhereResults: [SearchResultItem] {
-        search.elsewhereResults
+        search.visibleElsewhereResults(showingHidden: preferences.shouldShowHiddenFiles)
     }
 
     internal var volumeSearch: BrowseFeature.VolumeSearch {

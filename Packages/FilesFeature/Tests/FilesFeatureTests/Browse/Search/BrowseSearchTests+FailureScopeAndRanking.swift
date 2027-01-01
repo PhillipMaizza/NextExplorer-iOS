@@ -59,7 +59,50 @@ extension BrowseSearchTests {
         await store.receive(\.search.searchResultsResponse) {
             $0.search.searchPhase = .loaded
             $0.search.searchAnsweredTerm = TestSearch.term
+            $0.search.searchAnsweredScope = .everywhere
             $0.search.searchResults = [result]
+        }
+    }
+
+    @Test("A search that fails after the scope changed drops the answer of the scope before")
+    func aFailedSearchInAnotherScopeDropsTheEarlierAnswer() async {
+        var state = BrowseFixtures.state(TestFolder.docs)
+        let result = SearchResultItem(
+            name: SampleName.vacationJPG,
+            path: SampleName.photos,
+            kind: SearchResultItem.fileKind
+        )
+        state.search.searchQuery = TestSearch.term
+        let answer = SearchPage(items: [result])
+        let fails = LockIsolated(false)
+        let store = BrowseFixtures.store(state) {
+            $0.continuousClock = TestClock()
+            $0.filesClient.search = { _, _, _, _ in
+                if fails.value {
+                    throw FilesClientError.rateLimited
+                }
+                return answer
+            }
+        }
+        await store.send(.search(.searchScopeChanged(.everywhere))) { $0.search.searchScope = .everywhere }
+        await store.receiveSearchStart {
+            $0.search.searchResults = []
+            $0.search.searchPhase = .loading
+        }
+        await store.receive(\.search.searchResultsResponse) {
+            $0.search.searchPhase = .loaded
+            $0.search.searchAnsweredTerm = TestSearch.term
+            $0.search.searchAnsweredScope = .everywhere
+            $0.search.searchResults = [result]
+        }
+
+        fails.setValue(true)
+        await store.send(.search(.searchScopeChanged(.thisFolder))) { $0.search.searchScope = .thisFolder }
+        await store.receiveSearchStart { $0.search.searchPhase = .loading }
+        await store.receive(\.search.searchResultsResponse) {
+            $0.search.searchPhase = .failed(L10n.Browse.searchFailed)
+            $0.search.searchAnsweredTerm = nil
+            $0.search.searchResults = []
         }
     }
 
@@ -147,6 +190,7 @@ extension BrowseSearchTests {
         await clock.advance(by: FilesClient.searchDebounce)
         await store.receive(\.search.searchResultsResponse) {
             $0.search.searchAnsweredTerm = Constants.zeta
+            $0.search.searchAnsweredScope = .everywhere
             $0.search.searchPhase = .loaded
             $0.search.searchResults = [closest, content]
             $0.search.searchShortfall = .firstOnly(count: 100)
@@ -200,6 +244,7 @@ extension BrowseSearchTests {
         await clock.advance(by: FilesClient.searchDebounce)
         await store.receive(\.search.searchResultsResponse) {
             $0.search.searchAnsweredTerm = TestSearch.term
+            $0.search.searchAnsweredScope = .everywhere
             $0.search.searchPhase = .loaded
             $0.search.searchResults = [hit]
             $0.search.searchShortfall = .stoppedEarly

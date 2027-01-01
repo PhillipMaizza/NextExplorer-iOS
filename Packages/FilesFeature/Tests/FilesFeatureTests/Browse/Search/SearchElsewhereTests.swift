@@ -68,6 +68,16 @@ import FilesSupportTestSupport
             #expect(store.state.isShowingElsewhereResults)
         }
 
+        @Test("Hidden files found elsewhere show only when hidden files do", arguments: [(false, 1), (true, 2)])
+        func hiddenFilesElsewhere(showsHidden: Bool, count: Int) {
+            var state = BrowseFixtures.state(SampleName.photos, title: SampleName.photos)
+            let hidden = SearchResultItem(name: ".secret", path: TestFolder.docs, kind: SearchResultItem.fileKind)
+            state.search.elsewhereResults = [elsewhereHit, hidden]
+            state.search.elsewherePhase = .loaded
+            state.$preferences.withLock { $0[.showHiddenFiles] = showsHidden }
+            #expect(state.elsewhereResults.count == count)
+        }
+
         @Test("A failed look everywhere leaves the folder's no matches with its own button")
         func aFailedLookEverywhereIsSaid() async {
             let clock = TestClock()
@@ -134,6 +144,7 @@ import FilesSupportTestSupport
                 $0.search.searchPhase = .loaded
                 $0.search.searchResults = [elsewhereHit]
                 $0.search.searchAnsweredTerm = TestSearch.term
+                $0.search.searchAnsweredScope = .everywhere
             }
         }
     }
