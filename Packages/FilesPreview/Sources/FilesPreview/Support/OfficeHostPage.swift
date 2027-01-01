@@ -11,6 +11,7 @@ enum OfficeHostPage {
         case state
         case outdated
         case close
+        case failed
     }
 
     enum Field {
@@ -37,6 +38,7 @@ enum OfficeHostPage {
         <script>
         (function () {
           var post = function (message) { window.webkit.messageHandlers.\(messageHandler).postMessage(message); };
+          if (!window.DocsAPI) { post({ \(Field.event): "\(EventName.failed.rawValue)" }); return; }
           var bytes = Uint8Array.from(atob("\(config)"), function (c) { return c.charCodeAt(0); });
           var config = JSON.parse(new TextDecoder().decode(bytes));
           config.events = {
@@ -68,6 +70,8 @@ enum OfficeHostPage {
             return .outdatedVersion
         case .close:
             return .requestClose
+        case .failed:
+            return .failed
         }
     }
 

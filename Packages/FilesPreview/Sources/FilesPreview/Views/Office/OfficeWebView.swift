@@ -73,6 +73,10 @@ struct OfficeWebView {
             loadedLaunch?.isDocumentServer(url) ?? false
         }
 
+        func webViewWebContentProcessDidTerminate(_: WKWebView) {
+            onEvent(.failed)
+        }
+
         func webView(
             _: WKWebView,
             decidePolicyFor navigationAction: WKNavigationAction

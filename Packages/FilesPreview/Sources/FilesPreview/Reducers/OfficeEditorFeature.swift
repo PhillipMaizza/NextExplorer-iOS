@@ -3,6 +3,7 @@ import CoreModels
 import FilesClient
 import FilesSupport
 import Foundation
+import Localization
 
 @Reducer
 public struct OfficeEditorFeature {
@@ -41,6 +42,7 @@ public struct OfficeEditorFeature {
         case documentStateChanged(isModified: Bool)
         case outdatedVersion
         case requestClose
+        case failed
     }
 
     public enum Action: Equatable, Sendable {
@@ -119,13 +121,14 @@ public struct OfficeEditorFeature {
 
             case .editor(.outdatedVersion):
                 guard !state.isClosing else { return .none }
-                let ending = state.sessionID.map { endSession(state, sessionID: $0) } ?? .none
-                return .merge(
-                    .cancel(id: CancelID.heartbeat),
-                    .cancel(id: CancelID.autoSave),
-                    ending,
-                    open(&state)
-                )
+                return .merge(stopEditing(state), open(&state))
+
+            case .editor(.failed):
+                guard !state.isClosing else { return .none }
+                let stop = stopEditing(state)
+                state.launch = nil
+                state.phase = .failed(L10n.Error.network)
+                return stop
 
             case .editor(.requestClose), .closeButtonTapped:
                 guard !state.isClosing else { return .none }
@@ -153,6 +156,14 @@ public struct OfficeEditorFeature {
                 return .none
             }
         }
+    }
+
+    private func stopEditing(_ state: State) -> Effect<Action> {
+        .merge(
+            .cancel(id: CancelID.heartbeat),
+            .cancel(id: CancelID.autoSave),
+            state.sessionID.map { endSession(state, sessionID: $0) } ?? .none
+        )
     }
 
     private func open(_ state: inout State) -> Effect<Action> {

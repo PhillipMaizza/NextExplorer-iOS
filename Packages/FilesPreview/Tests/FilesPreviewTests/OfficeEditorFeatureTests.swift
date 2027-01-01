@@ -194,6 +194,33 @@ struct OfficeEditorFeatureTests {
         #expect(Set(calls.value) == [.end(Constants.session), .open(.edit, .light)])
     }
 
+    @Test("An editor that cannot load ends its session and offers Retry, which opens the file again")
+    func aFailedEditorOffersRetry() async {
+        let fresh = Self.launch(sessionID: Constants.nextSession)
+        let store = makeStore(loaded(sessionID: Constants.session)) { fresh }
+
+        await store.send(.editor(.failed)) {
+            $0.launch = nil
+            $0.phase = .failed(L10n.Error.network)
+        }
+        await store.send(.retryButtonTapped) { $0.phase = .loading }
+        await store.receive(\.launchResponse.success) {
+            $0.launch = fresh
+            $0.phase = .loaded
+        }
+        #expect(Set(calls.value) == [.end(Constants.session), .open(.edit, .light)])
+    }
+
+    @Test("A failure while the editor closes changes nothing")
+    func aFailureWhileClosingIsIgnored() async {
+        var state = loaded(sessionID: Constants.session)
+        state.isClosing = true
+        let store = makeStore(state) { throw FilesClientError.offline }
+
+        await store.send(.editor(.failed))
+        #expect(calls.value.isEmpty)
+    }
+
     @Test("The title bar says view only, or how saving is going, once the editor has launched", arguments: [
         (false, String?.none, OfficeEditorFeature.SaveState.saved, String?.none),
         (true, nil, .saving, L10n.OfficeEditor.viewOnly),
