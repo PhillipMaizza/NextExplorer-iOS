@@ -89,17 +89,14 @@
                 }
                 .background { MacFullScreenReader(isFullScreen: $isFullScreen) }
                 .onGeometryChange(for: CGFloat.self) { $0.size.width.rounded() } action: { windowWidth = $0 }
-                .toolbar {
-                    ToolbarItem(placement: .primaryAction) {
-                        if isFullScreen {
-                            topBar.frame(width: MacTopBar.fullScreenWidth(window: windowWidth))
-                        } else {
-                            Color.clear
-                                .frame(width: .borderWidthHairline, height: .borderWidthHairline)
-                                .accessibilityHidden(true)
-                        }
+                .plainToolbarItem(placement: .primaryAction) {
+                    if isFullScreen {
+                        topBar.frame(width: MacTopBar.fullScreenWidth(window: windowWidth))
+                    } else {
+                        Color.clear
+                            .frame(width: .borderWidthHairline, height: .borderWidthHairline)
+                            .accessibilityHidden(true)
                     }
-                    .plainToolbarItem()
                 }
                 .toolbar(removing: .title)
                 .toolbarBackground(Color.regularChrome, for: .windowToolbar)

@@ -70,7 +70,7 @@ extension TestStoreOf<BrowseFeature> {
 
 /// Builders the `BrowseFeature` reducer tests share: items, state, and a store whose unlisted
 /// dependencies fail the test when touched.
-enum BrowseFixtures {
+extension BrowseFixtures {
     /// What a screen hands the app shell, for the tests that follow requests upward.
     static let upload = PendingUpload(
         id: UUID(0),
@@ -101,33 +101,12 @@ enum BrowseFixtures {
         canDownload: true
     )
 
-    /// The kind is the file extension unless given, which is how the server labels files.
     /// The server's hit below the photos folder that no local listing holds.
     static let deepSearchHit = SearchResultItem(
         name: TestSearch.deepHitName,
         path: TestSearch.deepHitPath,
         kind: SearchResultItem.fileKind
     )
-
-    static func file(
-        _ name: String,
-        in path: String = "",
-        kind: String? = nil,
-        size: Int64 = 0,
-        modified: Date = MockDate.date
-    ) -> FileItem {
-        FileItem(
-            name: name,
-            path: path,
-            dateModified: modified,
-            size: size,
-            kind: kind ?? (name as NSString).pathExtension
-        )
-    }
-
-    static func folder(_ name: String, in path: String = "") -> FileItem {
-        FileItem(name: name, path: path, dateModified: MockDate.date, size: 0, kind: FileItem.directoryKind)
-    }
 
     static func favorite(_ path: String, position: Int = 0) -> Favorite {
         Favorite(

@@ -95,16 +95,6 @@ extension SearchShortfall {
     }
 }
 
-extension SearchMatchKind {
-    var title: String {
-        switch self {
-        case .name: L10n.Browse.searchMatchedByName
-        case .contents: L10n.Browse.searchMatchedByContent
-        case .both: L10n.Browse.searchMatchedByBoth
-        }
-    }
-}
-
 #Preview("Too short") {
     SearchStatusFooter(message: SearchStatusFooter.tooShortMessage, canShowMore: false, onShowMore: {})
         .previewCanvasWidth(.sheet)

@@ -145,7 +145,7 @@ public struct AppFeature {
     @Dependency(\.shareUploads) var shareUploads
     @Dependency(\.date) var date
     @Dependency(\.backgroundObservers) var backgroundObservers
-    @Dependency(\.appWindows) var appWindows
+    @Dependency(\.mainWindow) var mainWindow
     private enum ObserverID { case tipTransactions, uploadNotificationTaps }
 
     public init() {}
@@ -325,9 +325,9 @@ public struct AppFeature {
                 return .send(.destination(.authenticated(.mainTab(.sharedFilesReceived))))
 
             case .tipJarRequested:
-                let appWindows = appWindows
+                let mainWindow = mainWindow
                 let bringWindowForward = Effect<Action>.run { _ in
-                    await appWindows.bringMainWindowForward()
+                    await mainWindow.activateAndBringForward()
                 }
                 guard case .authenticated = state.destination else {
                     state.tipJar = TipJarFeature.State()

@@ -1,0 +1,85 @@
+import DesignSystem
+import SwiftUI
+
+public struct SkeletonEntry: Hashable, Sendable {
+    public init(name: String, isDirectory: Bool = false, subtitle: String? = nil) {
+        self.name = name
+
+        self.isDirectory = isDirectory
+
+        self.subtitle = subtitle
+    }
+
+    public let name: String
+    var isDirectory = false
+    var subtitle: String?
+
+    public static func text(_ count: Int) -> String {
+        String(repeating: "M", count: count)
+    }
+}
+
+/// Redacted `FileRowView` stand ins that sit in the same `List` as the real rows: never a separate
+/// scroll container, which fights the navigation bar's large title. The shine is suppressed under
+/// Reduce Motion.
+public struct SkeletonFileRows: View {
+    public init(entries: [SkeletonEntry]) {
+        self.entries = entries
+    }
+
+    let entries: [SkeletonEntry]
+
+    public var body: some View {
+        ForEach(Array(entries.enumerated()), id: \.offset) { _, entry in
+            FileRowView(
+                name: entry.name,
+                isDirectory: entry.isDirectory,
+                subtitle: entry.subtitle,
+                kind: entry.isDirectory ? nil : ""
+            )
+            .redacted(reason: .placeholder)
+            .shimmering()
+            .listRowBackground(Color.backgroundSecondary)
+        }
+    }
+}
+
+public struct SkeletonGridCells: View {
+    public init(entries: [SkeletonEntry]) {
+        self.entries = entries
+    }
+
+    let entries: [SkeletonEntry]
+
+    public var body: some View {
+        ForEach(Array(entries.enumerated()), id: \.offset) { _, entry in
+            GridCellView(name: entry.name, isDirectory: entry.isDirectory, kind: entry.isDirectory ? nil : "")
+                .dsGridTile()
+                .redacted(reason: .placeholder)
+                .shimmering()
+        }
+    }
+}
+
+#Preview("Folder rows") {
+    List {
+        SkeletonFileRows(entries: [6, 12, 4].map { SkeletonEntry(name: SkeletonEntry.text($0), isDirectory: true) })
+    }
+}
+
+#Preview("File rows") {
+    List {
+        SkeletonFileRows(entries: [8, 13, 6].map { SkeletonEntry(
+            name: SkeletonEntry.text($0),
+            subtitle: SkeletonEntry.text(9)
+        ) })
+    }
+}
+
+#Preview("Grid cells") {
+    ScrollView {
+        FileGrid {
+            SkeletonGridCells(entries: [6, 12, 4, 9].map { SkeletonEntry(name: SkeletonEntry.text($0)) })
+        }
+    }
+}

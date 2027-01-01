@@ -32,16 +32,18 @@
                 host?.hide(owner: owner)
                 return
             }
-            let card = ArchivePeekCard(
-                store: child,
-                onExtract: browse.state.actions(for: archive).canExtract
-                    ? { paths in
-                        dismiss()
-                        browse.send(.extractButtonTapped(archive, entryPaths: paths))
-                    }
-                    : nil,
-                onClose: dismiss
-            )
+            let actions = browse.state.actions(for: archive)
+            let extract: ArchivePeekExtract = if let version = actions.extractNeedsServer {
+                .needsServer(version)
+            } else if actions.canExtract {
+                .available { paths in
+                    dismiss()
+                    browse.send(.extractButtonTapped(archive, entryPaths: paths))
+                }
+            } else {
+                .hidden
+            }
+            let card = ArchivePeekCard(store: child, extract: extract, onClose: dismiss)
             host?.show(card, owner: owner, onClose: dismiss)
         }
     }

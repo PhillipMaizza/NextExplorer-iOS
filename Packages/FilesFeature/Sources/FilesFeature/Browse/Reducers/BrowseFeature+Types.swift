@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import FilesClient
+import FilesSupport
 import Foundation
 import Localization
 import NetworkClient
@@ -65,49 +66,8 @@ public extension BrowseFeature {
         }
     }
 
-    /// How `displayedItems` orders a folder's contents. Folders always sort before files
-    /// regardless of option; this only decides the order within each of those two groups.
-    enum SortOption: String, Hashable, Sendable, CaseIterable {
-        case name, size, dateModified, kind
-
-        var title: String {
-            switch self {
-            case .name: L10n.Sort.name
-            case .size: L10n.Sort.size
-            case .dateModified: L10n.Sort.dateModified
-            case .kind: L10n.Sort.kind
-            }
-        }
-
-        var icon: Image {
-            switch self {
-            case .name: IconKit.textformat
-            case .size: IconKit.size
-            case .dateModified: IconKit.calendar
-            case .kind: IconKit.tag
-            }
-        }
-    }
-
-    /// Which way `sortOption` orders each group. Applies uniformly regardless of option:
-    /// e.g. `.size` + `.ascending` is smallest first, `.size` + `.descending` is largest first.
-    enum SortDirection: String, Hashable, Sendable, CaseIterable {
-        case ascending, descending
-
-        var title: String {
-            switch self {
-            case .ascending: L10n.Sort.ascending
-            case .descending: L10n.Sort.descending
-            }
-        }
-
-        var icon: Image {
-            switch self {
-            case .ascending: IconKit.sortAscending
-            case .descending: IconKit.sortDescending
-            }
-        }
-    }
+    typealias SortOption = FilesSupport.SortOption
+    typealias SortDirection = FilesSupport.SortDirection
 
     struct FavoriteToggleResult: Equatable, Sendable {
         public let path: String
@@ -348,9 +308,3 @@ extension BrowseScreenScoped {
 }
 
 extension BrowseFeature.State: BrowseScreenScoped {}
-
-extension IdentifiedArrayOf where Element: Identifiable, ID == Element.ID {
-    static func firstWins(_ elements: some Sequence<Element>) -> Self {
-        IdentifiedArray(elements, id: \.id, uniquingIDsWith: { first, _ in first })
-    }
-}

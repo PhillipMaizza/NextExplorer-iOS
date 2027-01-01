@@ -1,4 +1,5 @@
 @testable import FilesFeature
+@testable import FilesSupport
 import Testing
 
 /// The range a finger slide picks, before any screen applies it.

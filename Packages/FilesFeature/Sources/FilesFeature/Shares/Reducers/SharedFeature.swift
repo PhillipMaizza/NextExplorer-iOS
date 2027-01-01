@@ -29,7 +29,7 @@ public struct SharedFeature {
         case name
         case expiration
 
-        var title: String {
+        public var title: String {
             switch self {
             case .dateShared: L10n.Sort.dateShared
             case .name: L10n.Sort.name
@@ -37,7 +37,7 @@ public struct SharedFeature {
             }
         }
 
-        var icon: Image {
+        public var icon: Image {
             switch self {
             case .dateShared: IconKit.calendar
             case .name: IconKit.textformat

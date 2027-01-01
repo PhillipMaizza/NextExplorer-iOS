@@ -1,5 +1,4 @@
 import CoreModels
-import Localization
 
 struct FileItemActions: Equatable {
     var canDownload = false
@@ -49,7 +48,7 @@ extension BrowseFeature.State {
             canCompress: access.canCompress && !isRoot,
             canExtract: isSingle && canExtract(first) && access.canExtract,
             extractNeedsServer: isSingle && access.canExtract && needsNewerServerToExtract(first)
-                ? L10n.Settings.serverNeeds(ServerFeatureRequirement.archives.neededVersion)
+                ? ServerFeatureRequirement.archives.neededVersion
                 : nil,
             canShare: access.canShare && isOnServer && !isRoot,
             canDelete: access.canDelete && !isRoot

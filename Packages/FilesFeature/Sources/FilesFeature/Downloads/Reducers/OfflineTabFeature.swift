@@ -14,7 +14,7 @@ public struct OfflineTabFeature {
     public enum SortOption: String, Hashable, Sendable, CaseIterable {
         case name, size, dateAdded
 
-        var title: String {
+        public var title: String {
             switch self {
             case .name: L10n.Sort.name
             case .size: L10n.Sort.size
@@ -22,7 +22,7 @@ public struct OfflineTabFeature {
             }
         }
 
-        var icon: Image {
+        public var icon: Image {
             switch self {
             case .name: IconKit.textformat
             case .size: IconKit.size

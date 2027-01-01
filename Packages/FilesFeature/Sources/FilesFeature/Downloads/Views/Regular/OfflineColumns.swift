@@ -115,28 +115,6 @@ struct OfflineCell: View {
     }
 }
 
-enum OfflinePreviewData {
-    static let pinned = [
-        OfflinePinnedRootUsage(
-            root: OfflinePinnedRoot(path: SampleName.documents, isDirectory: true),
-            sizeBytes: 45_000_000
-        ),
-        OfflinePinnedRootUsage(
-            root: OfflinePinnedRoot(path: "Photos/trip.jpg", isDirectory: false),
-            sizeBytes: 3_200_000
-        ),
-    ]
-
-    static let saved = [
-        LocalDownload(
-            url: URL(fileURLWithPath: "/tmp/report.pdf"),
-            fileName: SampleName.reportPDF,
-            size: 1_200_000,
-            modifiedDate: Date()
-        ),
-    ]
-}
-
 #Preview("Cells") {
     VStack(alignment: .leading, spacing: .space12) {
         ForEach(OfflineTableRow.rows(pinned: OfflinePreviewData.pinned, saved: OfflinePreviewData.saved)) { row in

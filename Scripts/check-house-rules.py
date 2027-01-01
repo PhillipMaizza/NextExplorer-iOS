@@ -112,7 +112,7 @@ NEGATED_PLATFORM = re.compile(r"#(if|elseif)\s+!os\(")
 ITEM_REBUILD = re.compile(r"\bsupportsThumbnail:\s*\w+\.supportsThumbnail\b")
 # Values that already have one home, and the file that is that home.
 SHARED_LITERALS = (
-    (re.compile(r"(?<![\w.])(86_?400|3_?600)(?![\w.])|\b60 \* 60\b"), "TimeInterval.hour or .day", "Support/ByteSize.swift"),
+    (re.compile(r"(?<![\w.])(86_?400|3_?600)(?![\w.])|\b60 \* 60\b"), "TimeInterval.hour or .day", "TimeInterval+Units.swift"),
     (re.compile(r'"[^"]*(\u00b7|\\u\{00B7\})[^"]*"'), "InspectorMetrics.separator", "UI/Regular/InspectorKit.swift"),
     (re.compile(r"\bstatusCode\s*[=!]=\s*\d{3}\b"), "an HTTPStatus case", "HTTPStatus.swift"),
 )
@@ -123,7 +123,7 @@ VIEW_BASELINE = set(json.loads((ROOT / "Scripts/view-rules-baseline.json").read_
 CHILD_BASELINE = set(json.loads((ROOT / "Scripts/child-calls-baseline.json").read_text())) if (ROOT / "Scripts/child-calls-baseline.json").exists() else set()
 CHILD_CALL = re.compile(r"\b[A-Z]\w*Feature\(\)\.[a-z]\w*\(")
 VIEW_RULE_MESSAGES = ("reads a dependency", "leaf view takes a store", "ad hoc Binding", "outside a Views folder")
-FEATURE_SOURCES = re.compile(r"^Packages/\w+Feature/Sources/")
+FEATURE_SOURCES = re.compile(r"^Packages/(\w+Feature|FilesSupport|FilesSettings)/Sources/")
 LEAF_VIEW_FILE = re.compile(r"(Row|Cell|Tile|Card|Button|Chip|Badge|Label|Header|Item)s?\w*\.swift$")
 STORE_PARAMETER = re.compile(r"\b(let|var)\s+\w+\s*:\s*StoreOf<")
 AD_HOC_BINDING = re.compile(r"\bBinding\(\s*get:")

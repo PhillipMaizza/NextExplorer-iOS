@@ -9,6 +9,7 @@ let package = Package(
     ],
     dependencies: [
         .package(path: "../TestUtils"),
+        .package(path: "../NXTUtils"),
         .package(path: "../AppStorageKeys"),
         .package(path: "../Localization"),
         .package(path: "../CoreModels"),
@@ -16,7 +17,11 @@ let package = Package(
     targets: [
         .target(
             name: "DesignSystem",
-            dependencies: ["AppStorageKeys", "Localization", "CoreModels"],
+            dependencies: [
+                "AppStorageKeys", "Localization", "CoreModels",
+                .product(name: "NXTSwiftUI", package: "NXTUtils"),
+                .product(name: "NXTAppKit", package: "NXTUtils", condition: .when(platforms: [.macOS])),
+            ],
             resources: [
                 .process("Resources/Colors.xcassets"),
                 .process("Resources/Images.xcassets"),

@@ -174,13 +174,28 @@ struct FileActionsMenu: View {
                 store.send(.extractHereButtonTapped(item))
             }
         }
-        if let note = actions.extractNeedsServer {
-            MenuAction("\(L10n.Browse.actionExtract) (\(note))", MenuIcon.extract.image) {}
+        if let version = actions.extractNeedsServer {
+            extractUnavailable(version)
                 .disabled(true)
         }
         MenuAction(L10n.Browse.actionCompress, MenuIcon.compress.image) {
             store.send(.compressButtonTapped(item))
         }
+    }
+
+    private func extractUnavailable(_ version: String) -> MenuAction {
+        #if os(macOS)
+            MenuAction(
+                "\(L10n.Browse.actionExtract) (\(L10n.Settings.serverNeeds(version)))",
+                MenuIcon.extract.image
+            ) {}
+        #elseif os(iOS)
+            MenuAction(
+                L10n.Browse.actionExtract,
+                subtitle: L10n.Settings.serverNeedsVersion(version),
+                MenuIcon.extract.image
+            ) {}
+        #endif
     }
 
     private static var shouldSaveKeptCopyLocally: Bool {

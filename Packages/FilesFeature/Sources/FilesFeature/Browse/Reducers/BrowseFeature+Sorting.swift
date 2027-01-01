@@ -54,13 +54,6 @@ extension BrowseFeature {
         }
     }
 
-    static func sortedAlphabetically(_ items: [FileItem]) -> [FileItem] {
-        items.sorted { lhs, rhs in
-            guard lhs.isDirectory == rhs.isDirectory else { return lhs.isDirectory }
-            return lhs.name.localizedCaseInsensitiveCompare(rhs.name) == .orderedAscending
-        }
-    }
-
     static func sorted(
         _ items: some Collection<FileItem>,
         by option: SortOption,

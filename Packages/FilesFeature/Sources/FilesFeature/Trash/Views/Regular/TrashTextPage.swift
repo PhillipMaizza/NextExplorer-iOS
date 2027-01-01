@@ -39,12 +39,11 @@ struct TrashTextPage: View {
                         .frame(width: .zero, height: .zero)
                         .accessibilityHidden(true)
                 }
-                ToolbarItem(placement: .topBarTrailing) {
-                    HStack(spacing: .space8) { tools }
-                        .labelStyle(.titleAndIcon)
-                        .fixedSize()
-                }
-                .plainToolbarItem()
+            }
+            .plainToolbarItem(placement: .topBarTrailing) {
+                HStack(spacing: .space8) { tools }
+                    .labelStyle(.titleAndIcon)
+                    .fixedSize()
             }
         #endif
     }

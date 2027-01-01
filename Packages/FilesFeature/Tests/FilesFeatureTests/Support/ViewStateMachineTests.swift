@@ -1,4 +1,6 @@
 @testable import FilesFeature
+@testable import FilesSettings
+@testable import FilesSupport
 import Testing
 
 struct ViewStateMachineTests {

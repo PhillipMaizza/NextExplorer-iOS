@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreGraphics
 import CoreModels
 @testable import FilesFeature
+@testable import FilesSupport
 import Testing
 import TestUtils
 

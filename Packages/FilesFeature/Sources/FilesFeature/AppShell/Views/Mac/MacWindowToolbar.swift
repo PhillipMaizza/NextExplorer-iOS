@@ -18,16 +18,13 @@
 
         func body(content: Content) -> some View {
             content
-                .toolbar {
-                    ToolbarItem(placement: .primaryAction) {
-                        MacWindowActions(
-                            upload: upload,
-                            refresh: refresh,
-                            isShared: sharedSegment != nil,
-                            openInspector: openInspector
-                        )
-                    }
-                    .plainToolbarItem()
+                .plainToolbarItem(placement: .primaryAction) {
+                    MacWindowActions(
+                        upload: upload,
+                        refresh: refresh,
+                        isShared: sharedSegment != nil,
+                        openInspector: openInspector
+                    )
                 }
         }
     }

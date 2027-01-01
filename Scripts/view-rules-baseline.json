@@ -10,8 +10,8 @@
   "Packages/FilesFeature/Sources/FilesFeature/Preview/Views/Documents/TextDocumentBody.swift",
   "Packages/FilesFeature/Sources/FilesFeature/Preview/Views/Gallery/FileGalleryPage.swift",
   "Packages/FilesFeature/Sources/FilesFeature/Preview/Views/Gallery/GalleryFetchedPage.swift",
-  "Packages/FilesFeature/Sources/FilesFeature/Thumbnails/Views/DocumentThumbnailImage.swift",
-  "Packages/FilesFeature/Sources/FilesFeature/Thumbnails/Views/ServerLogoThumbnail.swift",
-  "Packages/FilesFeature/Sources/FilesFeature/Thumbnails/Views/ThumbnailImage.swift",
-  "Packages/FilesFeature/Sources/FilesFeature/Thumbnails/Views/VideoThumbnail.swift"
+  "Packages/FilesSupport/Sources/FilesSupport/Thumbnails/Views/DocumentThumbnailImage.swift",
+  "Packages/FilesSupport/Sources/FilesSupport/Thumbnails/Views/ServerLogoThumbnail.swift",
+  "Packages/FilesSupport/Sources/FilesSupport/Thumbnails/Views/ThumbnailImage.swift",
+  "Packages/FilesSupport/Sources/FilesSupport/Thumbnails/Views/VideoThumbnail.swift"
 ]
