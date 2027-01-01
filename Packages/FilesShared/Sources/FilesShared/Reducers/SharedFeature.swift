@@ -43,7 +43,7 @@ public struct SharedFeature {
             switch self {
             case .dateShared: IconKit.calendar
             case .name: IconKit.textformat
-            case .expiration: IconKit.time
+            case .expiration: IconKit.calendar
             }
         }
     }
@@ -98,6 +98,8 @@ public struct SharedFeature {
             @Dependency(\.cacheScope) var cacheScopeSource
             cacheScope = cacheScopeSource.current()
         }
+
+        var failureDetails = FailureDetails.hidden
 
         var phase: DataPhase {
             phase(for: segment)
@@ -200,6 +202,7 @@ public struct SharedFeature {
         case searchQueryChanged(String)
         case filterChanged(Segment, Filter)
         case refreshRequested
+        case failureDetailsButtonTapped
         case byMeRefreshRequested
         case sortOptionChanged(SortOption)
         case sortDirectionChanged(SortDirection)

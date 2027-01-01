@@ -15,18 +15,21 @@ private enum Constants {
 /// correctly measured height: instead.
 public struct FileInfoLoadingSheet: View {
     let item: FileItem
+    let serverURL: URL?
     let onDismiss: () -> Void
 
     public init(
         item: FileItem,
+        serverURL: URL? = nil,
         onDismiss: @escaping () -> Void
     ) {
         self.item = item
+        self.serverURL = serverURL
         self.onDismiss = onDismiss
     }
 
     public var body: some View {
-        FileInfoSheet(item: item, metadata: nil, errorMessage: nil, onDismiss: onDismiss) {
+        FileInfoSheet(item: item, metadata: nil, errorMessage: nil, serverURL: serverURL, onDismiss: onDismiss) {
             DSSpinner()
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, Constants.progressVerticalPadding)

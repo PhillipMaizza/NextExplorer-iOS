@@ -15,10 +15,19 @@
         let store: StoreOf<VersionsFeature>
 
         @State private var phase: DataPhase = .loading
+        @Environment(\.screen) private var screen
+
+        private var pageFill: Color {
+            screen.usesPadDesign ? .backgroundSecondary : .backgroundPrimary
+        }
+
+        private var rowFill: Color {
+            screen.usesPadDesign ? .regularRow : .backgroundSecondary
+        }
 
         var body: some View {
             content
-                .background(Color.backgroundPrimary)
+                .background(pageFill)
                 .navigationTitle(L10n.FileInfo.sectionVersions)
                 .navigationBarTitleDisplayMode(.inline)
                 .modifier(VersionsDialogs(store: store))
@@ -30,7 +39,7 @@
             if let history = store.state.history(for: item), history.rights.canSee {
                 list(history)
             } else if let failure = phase.errorMessage {
-                EmptyStateView(icon: IconKit.warning, message: failure) {
+                EmptyStateView(icon: IconKit.error, message: failure) {
                     Task { await load() }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -38,7 +47,7 @@
                 DSSpinner()
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                EmptyStateView(icon: IconKit.time, message: L10n.FileInfo.versionsNone)
+                EmptyStateView(icon: IconKit.versions, message: L10n.FileInfo.versionsNone)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
@@ -51,7 +60,7 @@
                         subtitle: FileSizeFormat.string(item.size),
                         badge: L10n.FileInfo.versionCurrent
                     )
-                    .listRowBackground(Color.backgroundSecondary)
+                    .listRowBackground(rowFill)
                 } header: {
                     DSFieldLabel(item.name)
                 } footer: {
@@ -68,7 +77,7 @@
                     Section {
                         ForEach(group.versions) { version in
                             row(version, rights: history.rights)
-                                .listRowBackground(Color.backgroundSecondary)
+                                .listRowBackground(rowFill)
                         }
                     } header: {
                         DSFieldLabel(group.day.formatted(date: .complete, time: .omitted))
@@ -91,10 +100,10 @@
                     Menu {
                         VersionActions(store: store, rights: rights, version: version)
                     } label: {
-                        IconKit.moreOptions
-                            .foregroundStyle(Color.primaryDS)
+                        IconKit.ellipsis
+                            .foregroundStyle(Color.secondaryDS)
                             .frame(width: .size44, height: .size44)
-                            .background(Color.backgroundPrimary, in: Circle())
+                            .contentShape(Rectangle())
                     }
                     .accessibilityLabel(L10n.FileInfo.versionActions)
                 }

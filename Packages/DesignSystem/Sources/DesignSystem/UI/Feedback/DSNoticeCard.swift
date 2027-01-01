@@ -33,7 +33,7 @@ public struct DSNoticeCard: View {
             }
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, minHeight: .size40, alignment: .leading)
-            DSIconButton(IconKit.close, label: L10n.Common.close, size: .mini, tint: .secondaryDS, action: onClose)
+            DSCloseButton(size: .small, action: onClose)
                 .frame(height: .size40)
                 .accessibilityIdentifier(AccessibilityIdentifiers.Toast.close)
         }
@@ -42,8 +42,8 @@ public struct DSNoticeCard: View {
         .background {
             let shape = RoundedRectangle(cornerRadius: .radiusCard, style: .continuous)
             shape.fill(Color.regularRaisedSurface)
-                .overlay(shape.fill(message.tint.opacity(.opacityFaint)))
-                .overlay(shape.strokeBorder(message.tint.opacity(.opacityHalf), lineWidth: .borderWidthHairline))
+                .overlay(shape.fill(message.cardTint.opacity(.opacityFaint)))
+                .overlay(shape.strokeBorder(message.cardTint.opacity(.opacityHalf), lineWidth: .borderWidthHairline))
                 .elevation(.level4, alpha: colorScheme == .dark ? Elevation.defaultAlpha : 0)
         }
         .accessibilityElement(children: .contain)
@@ -51,14 +51,12 @@ public struct DSNoticeCard: View {
 
     private var halo: some View {
         Circle()
-            .fill(message.tint.opacity(.opacityFaint))
-            .frame(width: .size40, height: .size40)
+            .fill(message.cardTint.opacity(.opacityFaint))
+            .regularSquare(.size40)
             .overlay {
                 if let icon = message.icon {
                     icon
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: .iconSmall, height: .iconSmall)
+                        .iconFrame(.iconSmall)
                         .foregroundStyle(message.tint)
                 } else {
                     DSSpinner(size: .small)
@@ -69,9 +67,7 @@ public struct DSNoticeCard: View {
 
     @ViewBuilder
     private func transferProgress(_ transfer: DSToastMessage.Transfer) -> some View {
-        ProgressView(value: transfer.fraction)
-            .progressViewStyle(.linear)
-            .tint(Color.positive)
+        DSProgressBar(value: transfer.fraction)
             .padding(.vertical, .space4)
         if let fraction = transfer.fraction {
             Text(fraction.formatted(.percent.precision(.fractionLength(0))))

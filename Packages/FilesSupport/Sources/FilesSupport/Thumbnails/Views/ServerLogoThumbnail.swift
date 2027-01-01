@@ -8,7 +8,7 @@ import SwiftUI
     import UIKit
 #endif
 
-/// The server's logo as a circle: the branding image once it loads, `IconKit.server`
+/// The server's logo as a circle: the branding image once it loads, `IconKit.serverRack`
 /// until then / on failure / when no custom logo is set. Fetches `branding.appLogoUrl` with a
 /// plain `URLSession` request: one small image, refetched when the URL changes.
 public struct ServerLogoThumbnail: View {
@@ -51,7 +51,7 @@ public struct ServerLogoThumbnail: View {
         } else if let fetched {
             Image(platformImage: fetched).resizable().scaledToFill()
         } else {
-            IconKit.server
+            IconKit.serverRack
                 .resizable().scaledToFit()
                 .foregroundStyle(Color.secondaryDS)
                 .padding(size * 0.2)

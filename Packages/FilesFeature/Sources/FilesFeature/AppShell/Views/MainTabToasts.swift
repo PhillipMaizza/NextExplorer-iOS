@@ -131,8 +131,7 @@ struct MainTabToasts: ViewModifier {
                             timeLeft: DownloadProgressText.timeLeft(
                                 store.uploads.estimatedSecondsRemaining,
                                 locale: locale
-                            ),
-                            hasFailures: store.uploads.failedCount > 0
+                            )
                         ),
                         cancelTitle: queue.cancelTitle,
                         cancel: { store.send(.uploads(.cancelAllButtonTapped)) }

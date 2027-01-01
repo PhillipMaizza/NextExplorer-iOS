@@ -204,9 +204,9 @@ import FilesSupport
                 }
                 HStack(spacing: .space8) {
                     Button(L10n.LockedSettings.showLockScreen, action: onShowLockScreen)
-                        .buttonStyle(.regularDS(.primary))
+                        .buttonStyle(.ds(.primary))
                     Button(L10n.MacSettings.signOut, role: .destructive, action: onSignOut)
-                        .buttonStyle(.regularDS(.secondary))
+                        .buttonStyle(.ds(.secondary))
                 }
             }
         }

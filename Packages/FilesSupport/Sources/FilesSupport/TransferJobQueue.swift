@@ -19,6 +19,10 @@ public extension TransferJobQueue {
         jobs.filter(\.status.isFailed).count
     }
 
+    var canRetryFailed: Bool {
+        jobs.contains { $0.status.canRetry }
+    }
+
     var isBarVisible: Bool {
         isActive || failedCount > 0
     }
@@ -69,7 +73,7 @@ public extension TransferJobQueue {
     }
 
     mutating func requeueFailed(id: UUID? = nil, reset: (inout Job) -> Void) -> Bool {
-        let failed = jobs.filter { $0.status.isFailed && (id == nil || $0.id == id) }
+        let failed = jobs.filter { $0.status.canRetry && (id == nil || $0.id == id) }
         for job in failed {
             guard var requeued = jobs[id: job.id] else { continue }
             requeued.status = .queued

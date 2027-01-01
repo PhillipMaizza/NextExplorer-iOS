@@ -60,9 +60,10 @@ extension OfflineTabView {
             }
         }
         .listStyle(.insetGrouped)
+        .contentMargins(.top, .space4, for: .scrollContent)
         .scrollContentBackground(.hidden)
         .modifier(dragToSelect)
-        .backgroundGradient()
+        .backgroundGradient(bottomEdge: .faded)
         .dismissKeyboardOnTap()
     }
 
@@ -86,7 +87,7 @@ extension OfflineTabView {
             .animation(listPhase == .content ? DSMotion.listDiff : nil, value: store.displayedDownloads)
         }
         .modifier(dragToSelect)
-        .backgroundGradient()
+        .backgroundGradient(bottomEdge: .faded)
         .dismissKeyboardOnTap()
     }
 
@@ -160,6 +161,8 @@ extension OfflineTabView {
             emptyMessage: L10n.Offline.tabEmpty,
             noResultsMessage: L10n.EmptyState.noSearchMatches(store.searchQuery),
             guide: .offline,
+            failureDetails: store.failureDetails,
+            onFailureDetailsTapped: { store.send(.failureDetailsButtonTapped) },
             onRetry: { store.send(.refreshButtonTapped) }
         )
         .environment(\.showOffline, nil)

@@ -36,6 +36,7 @@ public struct ThumbnailSettingsFeature {
         case qualityChanged(Int)
         case concurrencyChanged(Int)
         case saveButtonTapped
+        case discardButtonTapped
         case saveResponse(Result<ThumbnailSettings, FilesClientError>)
         case delegate(Delegate)
 
@@ -88,6 +89,10 @@ public struct ThumbnailSettingsFeature {
 
             case let .concurrencyChanged(value):
                 state.form.edit { $0.concurrency = value.clamped(to: ThumbnailSettings.concurrencyRange) }
+                return .none
+
+            case .discardButtonTapped:
+                state.form.discard()
                 return .none
 
             case .saveButtonTapped:

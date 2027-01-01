@@ -199,6 +199,10 @@ extension BrowseFeature.State {
         return selectedFolderCategories.intersection(availableFolderCategories)
     }
 
+    var isFolderFilterUsable: Bool {
+        !isSelecting || !activeFolderCategories.isEmpty
+    }
+
     var availableFolderCategories: [FileCategory] {
         let present = Set(visibleItems.map(Self.category(of:)))
         guard present.count > 1 else { return [] }

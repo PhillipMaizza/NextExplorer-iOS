@@ -12,19 +12,35 @@ private enum Constants {
 /// secondary ring when not, with a bounce on change and a scale/opacity transition on
 /// insertion. Shared by the browse, favorites and downloads lists and the share user pickers.
 public struct DSSelectionIndicator: View {
+    public enum Mark {
+        case check
+        case radio
+    }
+
     private let isSelected: Bool
+    private let mark: Mark
     private let size: CGFloat
 
-    public init(isSelected: Bool, size: CGFloat = .size20) {
+    public init(isSelected: Bool, mark: Mark = .check, size: CGFloat = .size20) {
         self.isSelected = isSelected
+        self.mark = mark
         self.size = size
     }
 
+    private var icon: Image {
+        switch (isSelected, mark) {
+        case (false, _): IconKit.radioUnselected
+        case (true, .check): IconKit.checkmarkCircleFill
+        case (true, .radio): IconKit.radioSelected
+        }
+    }
+
     public var body: some View {
-        (isSelected ? IconKit.checkmarkCircleFill : IconKit.radioUnselected)
+        icon
             .resizable()
             .scaledToFit()
-            .foregroundStyle(isSelected ? Color.accent : Color.secondaryDS)
+            .symbolRenderingMode(mark == .check ? .palette : .monochrome)
+            .foregroundStyle(isSelected ? mark == .check ? Color.onAccent : .accent : Color.secondaryDS, Color.accent)
             .frame(width: size, height: size)
             .symbolEffect(.bounce, options: .speed(Constants.bounceSpeed), value: isSelected)
             .transition(.scale.combined(with: .opacity))
@@ -32,6 +48,10 @@ public struct DSSelectionIndicator: View {
 }
 
 public extension View {
+    func accentCheckmark() -> some View {
+        symbolRenderingMode(.palette).foregroundStyle(Color.onAccent, Color.accent)
+    }
+
     /// A list row's selection circle on its leading edge. It is always part of the row, only
     /// narrowed to nothing outside select mode, so entering it slides the row over instead of
     /// rebuilding the row, which made the list flash.

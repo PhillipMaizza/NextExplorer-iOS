@@ -62,6 +62,7 @@ public struct FormColumns<Leading: View, Trailing: View>: View {
 }
 
 public struct FormGroup<Content: View>: View {
+    @Environment(\.regularInsetFill) private var fill
     private let title: String?
     private let info: [String]
     private let content: () -> Content
@@ -83,7 +84,7 @@ public struct FormGroup<Content: View>: View {
                 }
             }
             FormRows(content: content)
-                .background(Constants.groupShape.fill(Color.regularRow))
+                .background(Constants.groupShape.fill(fill))
                 .clipShape(Constants.groupShape)
         }
     }
@@ -218,7 +219,7 @@ public struct FormSheetRow<Content: View>: View {
         case .stacked:
             VStack(alignment: .leading, spacing: .space8) {
                 Text(title).type(.body3(.semibold), style: .secondary)
-                fields
+                fields.environment(\.hasOuterFieldLabel, true)
             }
         }
     }
@@ -228,20 +229,6 @@ public struct FormSheetRow<Content: View>: View {
             content()
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-    }
-}
-
-public struct ControlNote: View {
-    private let lines: [String]
-
-    public init(_ lines: String...) {
-        self.lines = lines
-    }
-
-    public var body: some View {
-        VStack(alignment: .leading, spacing: .space2) {
-            ForEach(lines, id: \.self) { Text($0).type(.body3(.regular), style: .secondary) }
-        }
     }
 }
 
@@ -265,7 +252,6 @@ public struct ControlNote: View {
     Form {
         FormSheetRow("Name") {
             DSTextField("Name", text: .constant(""), prompt: "A name")
-            ControlNote("Shown to everyone with the link.")
         }
         FormSheetRow("Expiry") {
             FormRowTitle(title: "90 days", subtitle: "Renew any time.")

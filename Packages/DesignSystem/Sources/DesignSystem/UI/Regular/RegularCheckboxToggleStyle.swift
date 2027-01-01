@@ -2,7 +2,7 @@ import SwiftUI
 
 private enum Constants {
     static let glyphSize: CGFloat = 9
-    static let roundGlyphSize: CGFloat = 7
+    static let roundGlyphSize: CGFloat = .size12
 }
 
 public struct RegularCheckboxToggleStyle: ToggleStyle {
@@ -26,7 +26,7 @@ private struct RegularCheckbox: View {
     let configuration: ToggleStyleConfiguration
     let shape: RegularCheckboxToggleStyle.Shape
 
-    private var side: CGFloat { shape == .round ? .size12 : .size16 }
+    private var side: CGFloat { shape == .round ? .size20 : .size16 }
     private var glyph: CGFloat { shape == .round ? Constants.roundGlyphSize : Constants.glyphSize }
 
     @ViewBuilder
@@ -41,7 +41,7 @@ private struct RegularCheckbox: View {
         outline
             .fill(configuration.isOn ? Color.accent : Color.regularField)
             .overlay(outline.strokeBorder(
-                configuration.isOn ? Color.clear : Color.regularLine,
+                configuration.isOn ? Color.clear : Color.fieldBorder,
                 lineWidth: .borderWidthHairline
             ))
             .overlay {
@@ -50,11 +50,11 @@ private struct RegularCheckbox: View {
                         .resizable()
                         .scaledToFit()
                         .fontWeight(.bold)
-                        .frame(width: glyph, height: glyph)
+                        .regularSquare(glyph)
                         .foregroundStyle(Color.onAccent)
                 }
             }
-            .frame(width: side, height: side)
+            .regularSquare(side)
     }
 
     var body: some View {
@@ -68,8 +68,9 @@ private struct RegularCheckbox: View {
                     .foregroundStyle(Color.regularChromeText)
             }
             .contentShape(Rectangle())
+            .dsMinimumHitTarget()
         }
-        .buttonStyle(.plain)
+        .buttonStyle(DSPressableButtonStyle())
         .regularDisabledDim()
         .accessibilityRepresentation {
             Toggle(isOn: configuration.$isOn) { configuration.label }

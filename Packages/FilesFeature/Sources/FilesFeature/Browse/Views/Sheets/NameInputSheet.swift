@@ -119,22 +119,18 @@ struct NameInputSheet: View {
             onCancel: onCancel,
             onConfirm: submit
         ) {
-            let fieldText = placeholder ?? label
-            FormSheetRow(L10n.Browse.renameNamePlaceholder) {
+            FormSheetRow(label) {
                 DSTextField(
-                    fieldText,
+                    label,
                     text: nameBinding,
-                    prompt: fieldText,
-                    isInvalid: validationError != nil
+                    prompt: Text(placeholder ?? ""),
+                    error: validationError
                 )
                 .focused($isFieldFocused)
                 .autocorrectionDisabled()
                 .onSubmit(submit)
-                if let line = validationError ?? hint {
-                    Text(line)
-                        .type(.body3(.regular), style: validationError == nil ? .secondary : .error)
-                        .contentTransition(.opacity)
-                        .animation(DSMotion.stateFade, value: line)
+                if validationError == nil, let hint {
+                    DSNote(hint, kind: .info)
                         .regularDialogReveal()
                 }
             }
@@ -146,25 +142,20 @@ struct NameInputSheet: View {
         DSDynamicHeightSheet(maxHeightFraction: DSSheetHeight.tallFraction, isResizable: false) {
             VStack(alignment: .leading, spacing: Constants.contentSpacing) {
                 DSSheetHeader(icon: icon, title: title, closeAccessibilityLabel: L10n.Common.close, onClose: onCancel)
-                VStack(alignment: .leading, spacing: .space8) {
-                    DSTextField(
-                        label,
-                        text: nameBinding,
-                        prompt: placeholder.map { Text($0) },
-                        focused: $isFieldFocused
-                    )
-                    .textInputAutocapitalization(shouldCapitalizeWords ? .words : .never)
-                    .autocorrectionDisabled()
-                    .submitLabel(.done)
-                    .onSubmit(submit)
-                    if let validationError {
-                        DSNote(validationError, kind: .error)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .transition(.opacity)
-                    }
-                }
+                DSTextField(
+                    label,
+                    text: nameBinding,
+                    prompt: Text(placeholder ?? ""),
+                    error: validationError,
+                    focused: $isFieldFocused
+                )
+                .textInputAutocapitalization(shouldCapitalizeWords ? .words : .never)
+                .autocorrectionDisabled()
+                .submitLabel(.done)
+                .onSubmit(submit)
                 .animation(DSMotion.quickFade, value: validationError)
-                DSButton(confirmTitle, style: .primary, isLoading: isBusy, action: submit)
+                Button(confirmTitle, action: submit)
+                    .buttonStyle(.ds(.primary, width: .full, isLoading: isBusy))
                     .disabled(!canSubmit)
             }
             .padding(.horizontal, Constants.horizontalPadding)

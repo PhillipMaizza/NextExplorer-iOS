@@ -62,10 +62,8 @@ enum TrashRowText {
             parts.append(timeLeft)
         }
         parts.append(L10n.Trash.deletedBy(deletedBy(item)))
-        if item.shareCount > 0 {
-            parts.append(L10n.Trash.sharesBadge)
-        }
-        return parts.joined(separator: InspectorMetrics.separator) + "\n" + location(item)
+        let place = [location(item)] + (item.shareCount > 0 ? [L10n.Trash.sharesBadge] : [])
+        return [parts, place].map { $0.joined(separator: InspectorMetrics.separator) }.joined(separator: "\n")
     }
 
     /// The extension a row's file icon is chosen by.

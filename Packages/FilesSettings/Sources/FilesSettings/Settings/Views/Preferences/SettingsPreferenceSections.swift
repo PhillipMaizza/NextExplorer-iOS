@@ -156,7 +156,6 @@ struct DisplaySettingsSection: View {
             L10n.Settings.toggleShowThumbnails,
             L10n.Settings.rowThumbnailSize,
             L10n.Settings.toggleShowExtensions,
-            L10n.Settings.toggleShowExtensionWhenRenaming,
             L10n.Settings.toggleShowTabLabels,
         ]) {
             Section {
@@ -212,20 +211,12 @@ struct DisplaySettingsSection: View {
                         isOn: $shouldShowFilenameExtensions
                     )
                 }
-                if filter.matches(L10n.Settings.toggleShowExtensionWhenRenaming) {
-                    DSToggleRow(
-                        title: L10n.Settings.toggleShowExtensionWhenRenaming,
-                        icon: IconKit.rename,
-                        onInfo: { store.send(.renameExtensionInfoButtonTapped) },
-                        isOn: $shouldShowExtensionWhenRenaming
-                    )
-                }
                 // Tab labels only exist on the bottom tab bar (compact). iPad uses the sidebar,
                 // so the toggle is meaningless there.
                 if !Platform.isMac, !isSplitViewDetail, filter.matches(L10n.Settings.toggleShowTabLabels) {
                     DSToggleRow(
                         title: L10n.Settings.toggleShowTabLabels,
-                        icon: IconKit.tabBrowse,
+                        icon: IconKit.folder,
                         isOn: $shouldShowTabLabels
                     )
                 }
@@ -233,17 +224,17 @@ struct DisplaySettingsSection: View {
                 SettingsSectionHeader(L10n.Settings.sectionDisplay)
             }
             .listRowBackground(Color.backgroundSecondary)
-            .dsSheet(isPresented: .shown(
-                store.prompt == .renameExtensionInfo,
-                onDismiss: { store.send(.promptDismissed(.renameExtensionInfo)) }
-            )) {
-                DSInfoSheet(
+        }
+        if filter.matches(L10n.Settings.toggleShowExtensionWhenRenaming) {
+            Section {
+                DSToggleRow(
                     title: L10n.Settings.toggleShowExtensionWhenRenaming,
-                    message: L10n.Settings.toggleShowExtensionWhenRenamingInfo
-                ) {
-                    store.send(.promptDismissed(.renameExtensionInfo))
-                }
+                    subtitle: L10n.Settings.toggleShowExtensionWhenRenamingHint,
+                    icon: IconKit.rename,
+                    isOn: $shouldShowExtensionWhenRenaming
+                )
             }
+            .listRowBackground(Color.backgroundSecondary)
         }
     }
 }
@@ -262,8 +253,8 @@ struct StorageSettingsSection: View {
             L10n.Settings.rowRemoveAllDownloads,
             L10n.Settings.rowClearCache,
         ]) {
-            Section {
-                if !Platform.isMac, filter.matches(L10n.Settings.toggleKeepClipboard) {
+            if !Platform.isMac, filter.matches(L10n.Settings.toggleKeepClipboard) {
+                Section {
                     DSToggleRow(
                         title: L10n.Settings.toggleKeepClipboard,
                         subtitle: L10n.Settings.toggleKeepClipboardSubtitle,
@@ -271,12 +262,15 @@ struct StorageSettingsSection: View {
                         isOn: $shouldKeepClipboardAfterCopy
                     )
                 }
+                .listRowBackground(Color.backgroundSecondary)
+            }
+            Section {
                 if !Platform.isMac, filter.matches(L10n.Settings.rowRemoveAllDownloads) {
                     DSNavigationRow(
                         title: L10n.Settings.rowRemoveAllDownloads,
                         icon: IconKit.delete,
                         accessory: .detail(FileSizeFormat.string(store.storage.downloadsSize)),
-                        role: .accent
+                        role: store.storage.hasDownloads ? .accent : .standard
                     ) {
                         store.send(.storage(.removeAllDownloadsButtonTapped))
                     }
@@ -288,7 +282,7 @@ struct StorageSettingsSection: View {
                         title: L10n.Settings.rowClearCache,
                         icon: IconKit.delete,
                         accessory: .detail(FileSizeFormat.string(store.storage.cacheSize)),
-                        role: .accent
+                        role: store.storage.cacheSize > 0 ? .accent : .standard
                     ) {
                         store.send(.storage(.clearCacheButtonTapped))
                     }
@@ -319,7 +313,7 @@ struct LegalSettingsSection: View {
         if filter.anyMatch([L10n.Settings.rowPrivacyPolicy, L10n.Settings.rowTermsOfUse]) {
             Section {
                 if filter.matches(L10n.Settings.rowPrivacyPolicy) {
-                    legalRow(title: L10n.Settings.rowPrivacyPolicy, icon: IconKit.shield, link: AppLinks.privacy)
+                    legalRow(title: L10n.Settings.rowPrivacyPolicy, icon: IconKit.handRaised, link: AppLinks.privacy)
                 }
                 if filter.matches(L10n.Settings.rowTermsOfUse) {
                     legalRow(title: L10n.Settings.rowTermsOfUse, icon: IconKit.document, link: AppLinks.terms)

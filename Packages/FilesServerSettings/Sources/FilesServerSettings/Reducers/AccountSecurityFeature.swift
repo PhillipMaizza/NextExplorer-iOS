@@ -4,6 +4,7 @@ import CoreModels
 import DesignSystem
 import FilesClient
 import Foundation
+import Localization
 import NetworkClient
 
 @Reducer
@@ -15,6 +16,7 @@ public struct AccountSecurityFeature {
         public var passwordStatus = PasswordStatus.unknown
         var localSignInStatus = LocalSignInStatus.unknown
         var clientCertificateStatus = ClientCertificateFeature.Status.loading
+        public var passwordToast: DSToastNotice?
         @Presents public var changePassword: ChangePasswordFeature.State?
         @Presents public var twoFactor: TwoFactorFeature.State?
         @Presents public var apiTokens: APITokensFeature.State?
@@ -47,6 +49,11 @@ public struct AccountSecurityFeature {
             shouldShowPasswordRow && (passwordStatus == .present || passwordStatus == .unconfirmed)
         }
 
+        public var clientCertificateName: String? {
+            guard case let .installed(summary) = clientCertificateStatus else { return nil }
+            return summary.subject
+        }
+
         public var clientCertificateDetail: String {
             @Dependency(\.date.now) var now
             return clientCertificateStatus.settingsDetail(now: now)
@@ -65,6 +72,7 @@ public struct AccountSecurityFeature {
         case authStatusResponse(Result<AuthStatus, FilesClientError>)
         case changePasswordButtonTapped
         case changePassword(PresentationAction<ChangePasswordFeature.Action>)
+        case passwordToastDismissed
         case twoFactorButtonTapped
         case twoFactor(PresentationAction<TwoFactorFeature.Action>)
         case apiTokensButtonTapped
@@ -167,6 +175,16 @@ public struct AccountSecurityFeature {
             state.changePassword = nil
             return .none
 
+        case .changePassword(.presented(.delegate(.passwordChanged))):
+            guard Device.isPhone else { return .none }
+            state.changePassword = nil
+            state.passwordToast = DSToastNotice(L10n.UserManagement.toastPasswordUpdated, after: state.passwordToast)
+            return .none
+
+        case .passwordToastDismissed:
+            state.passwordToast = nil
+            return .none
+
         case .twoFactorButtonTapped:
             state.twoFactor = TwoFactorFeature.State(serverURL: state.serverURL)
             return .none
@@ -178,6 +196,13 @@ public struct AccountSecurityFeature {
             )
             return .none
 
+        default:
+            return reduceRequireSignIn(&state, action)
+        }
+    }
+
+    func reduceRequireSignIn(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
         case let .requireSignInToggled(isOn):
             return setRequireSignIn(&state, isOn ? RequireSignIn() : nil)
 
@@ -247,7 +272,7 @@ public struct AccountSecurityFeature {
 
         case .changePassword, .twoFactor, .apiTokens, .clientCertificate, .delegate,
              .signInStatusRequested, .appeared, .statusReloadRequested, .authMethodsResponse, .authStatusResponse,
-             .changePasswordButtonTapped, .twoFactorButtonTapped, .apiTokensButtonTapped,
+             .changePasswordButtonTapped, .passwordToastDismissed, .twoFactorButtonTapped, .apiTokensButtonTapped,
              .requireSignInToggled, .lockAfterChanged, .shouldKeepOfflineFilesChanged:
             return .none
         }

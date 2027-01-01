@@ -117,15 +117,23 @@ struct SearchResultDisplayTests {
             .enclosingFolderTitle == FilesFeatureTestValue.workFolder)
     }
 
+    @Test("A hit in the text names its line, one without a line number shows the text alone")
+    func theFindingNamesTheLine() {
+        #expect(searchResultFinding(hit(matchLine: Constants.codeLine, matchLineNumber: 12)) ==
+            L10n.Browse.searchFoundInLine(12, Constants.codeLine))
+        #expect(searchResultFinding(hit(matchLine: Constants.codeLine)) == Constants.codeLine)
+        #expect(searchResultFinding(hit(matchLine: nil)) == nil)
+    }
+
     @Test("A hit says where it lives from the root")
     func aHitSaysWhereItLives() {
         #expect(searchResultLocation(SearchResultItem(
             name: SampleName.notesText,
             path: TestPath.documentsWork,
             kind: Constants.kind
-        )) == "/Documents/Work")
+        )) == PersonalSpace.trail(TestPath.documentsWork))
         #expect(searchResultLocation(SearchResultItem(name: SampleName.notesText, path: "", kind: Constants.kind)) ==
-            "/")
+            L10n.Browse.navigationTitle)
     }
 
     struct FailureCase: Sendable {

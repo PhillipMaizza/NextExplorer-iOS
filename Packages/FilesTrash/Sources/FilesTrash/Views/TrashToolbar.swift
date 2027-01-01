@@ -43,14 +43,6 @@ struct TrashToolbar: ToolbarContent {
                 }
             }
         #endif
-        if store.isSelecting {
-            TrashSelectionToolbar(
-                isDisabled: store.selectedIDs.isEmpty || store.isBusy,
-                onRestore: { store.send(.restoreButtonTapped(store.selectedItems)) },
-                onRestoreTo: { store.send(.restoreToButtonTapped(store.selectedItems)) },
-                onDelete: { store.send(.deletePermanentlyButtonTapped(store.selectedItems)) }
-            )
-        }
     }
 }
 

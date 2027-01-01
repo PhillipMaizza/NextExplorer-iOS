@@ -13,8 +13,16 @@ struct OfflineManageView: View {
     var body: some View {
         Group {
             if store.isEmpty {
-                EmptyStateView(icon: IconKit.availableOffline, message: L10n.Offline.manageEmpty)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                EmptyCard(
+                    icons: EmptyCardIcons(
+                        leading: [IconKit.film, IconKit.document],
+                        highlighted: IconKit.availableOffline,
+                        trailing: [IconKit.photo, IconKit.music]
+                    ),
+                    title: L10n.Offline.manageEmptyTitle,
+                    message: ListGuide.offline.touchInstruction
+                )
+                .padding(.horizontal, .space16)
             } else {
                 DSGroupedList {
                     Section {
@@ -36,7 +44,7 @@ struct OfflineManageView: View {
                 .scrollContentBackground(.hidden)
             }
         }
-        .backgroundGradient()
+        .backgroundGradient(bottomEdge: .faded)
         .navigationTitle(L10n.Offline.manageTitle)
         .navigationBarTitleDisplayMode(.inline)
         .task { store.send(.onAppear) }

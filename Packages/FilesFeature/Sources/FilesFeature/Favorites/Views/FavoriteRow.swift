@@ -98,9 +98,9 @@ struct FavoriteGridCell<Menu: View>: View {
 }
 
 extension Favorite {
-    /// Where the favorite lives, shown under its name in the grid: its path without the leading slash.
     var locationText: String {
-        String(path.drop { $0 == "/" })
+        let path = String(path.drop { $0 == "/" }) as NSString
+        return InspectorLocation.trail(parent: path.deletingLastPathComponent)
     }
 }
 

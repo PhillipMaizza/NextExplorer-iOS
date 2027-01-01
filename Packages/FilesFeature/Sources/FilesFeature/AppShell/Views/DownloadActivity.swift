@@ -157,7 +157,7 @@
                 id: TransferQueue.downloads.rawValue,
                 icon: TransferQueue.downloads.icon,
                 transfer: .init(
-                    .init(fraction: fraction, fileName: fileName, timeLeft: timeLeft, hasFailures: hasFailures),
+                    .init(fraction: fraction, fileName: fileName, timeLeft: timeLeft),
                     cancelTitle: TransferQueue.downloads.cancelTitle,
                     cancel: cancel
                 ),

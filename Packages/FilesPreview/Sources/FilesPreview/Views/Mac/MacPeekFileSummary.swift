@@ -64,7 +64,7 @@
             HStack(alignment: .top, spacing: .space12) {
                 if let onRetry {
                     Button(L10n.Common.retry, action: onRetry)
-                        .buttonStyle(.regularDS(.outline))
+                        .buttonStyle(.ds(.secondary))
                 }
                 MacOpenWithSplitButton(source: .remote(item, serverURL: serverURL))
             }

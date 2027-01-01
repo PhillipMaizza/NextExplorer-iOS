@@ -92,6 +92,10 @@ public struct ActivityEvent: Equatable, Sendable, Decodable, Identifiable {
 
 /// What the activity page filters by. An empty value means "any".
 public struct ActivityFilter: Equatable, Sendable {
+    public var isNarrowed: Bool {
+        action != nil || outcome != nil
+    }
+
     public var action: String?
     public var outcome: ActivityOutcome?
     public var query: String

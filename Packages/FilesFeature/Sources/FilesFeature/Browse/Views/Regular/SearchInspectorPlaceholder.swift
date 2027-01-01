@@ -13,7 +13,7 @@ struct SearchInspectorPlaceholder: View {
             VStack(spacing: .space12) {
                 EmptyGuideTile(icon: IconKit.search, size: Metrics.tileSize)
                 Text(L10n.Browse.searchInspectorTitle)
-                    .type(.label3, style: .primaryOnSurface)
+                    .type(.body2(.semibold), style: .primaryOnSurface)
                 Text(L10n.Browse.searchInspectorTip)
                     .type(.body3(.regular), style: .secondary)
             }

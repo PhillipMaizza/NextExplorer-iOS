@@ -27,58 +27,45 @@ public struct ChangePasswordView: View {
     public var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Metrics.groupSpacing) {
-                DSNote(store.mode.intro, kind: .info)
-
                 if let error = store.errorMessage {
                     DSNote(error, kind: .error)
                 }
-                if store.hasSucceeded {
-                    DSNote(L10n.ChangePassword.success, kind: .success)
-                }
 
                 if store.mode == .change {
-                    LabeledField(L10n.ChangePassword.fieldCurrentPassword, uppercased: false) {
+                    LabeledField(L10n.ChangePassword.fieldCurrentPassword) {
                         DSSecureField(
                             L10n.ChangePassword.fieldCurrentPassword,
-                            text: $store.currentPassword.sending(\.currentPasswordChanged)
+                            text: $store.currentPassword.sending(\.currentPasswordChanged),
+                            prompt: Text("")
                         )
                         .textContentType(.password)
                     }
                 }
 
                 VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
-                    LabeledField(
-                        L10n.ChangePassword.fieldNewPasswordLabel,
-                        error: newPasswordErrorText,
-                        uppercased: false
-                    ) {
+                    LabeledField(L10n.ChangePassword.fieldNewPasswordLabel) {
                         DSSecureField(
                             L10n.ChangePassword.fieldNewPasswordPrompt(CredentialRules.minimumPasswordLength),
-                            text: $store.newPassword.sending(\.newPasswordChanged)
+                            text: $store.newPassword.sending(\.newPasswordChanged),
+                            error: newPasswordErrorText
                         )
                         .textContentType(.newPassword)
                     }
-                    LabeledField(
-                        L10n.ChangePassword.fieldConfirmPasswordLabel,
-                        error: confirmErrorText,
-                        uppercased: false
-                    ) {
+                    LabeledField(L10n.ChangePassword.fieldConfirmPasswordLabel) {
                         DSSecureField(
                             L10n.ChangePassword.fieldConfirmPassword,
-                            text: $store.confirmPassword.sending(\.confirmPasswordChanged)
+                            text: $store.confirmPassword.sending(\.confirmPasswordChanged),
+                            error: confirmErrorText
                         )
                         .textContentType(.newPassword)
                         .onSubmit { store.send(.submitButtonTapped) }
                     }
                 }
 
-                DSButton(
-                    store.mode.submitTitle,
-                    style: .primary,
-                    isLoading: store.isSubmitting
-                ) {
+                Button(store.mode.submitTitle) {
                     store.send(.submitButtonTapped)
                 }
+                .buttonStyle(.ds(.primary, width: .full, isLoading: store.isSubmitting))
                 .disabled(!store.isSubmitEnabled)
                 .padding(.top, .space4)
                 .formActionAlignment()
@@ -86,9 +73,14 @@ public struct ChangePasswordView: View {
             .padding(.horizontal, Metrics.horizontalPadding)
             .padding(.vertical, Metrics.contentSpacing)
         }
-        .backgroundGradient()
+        .backgroundGradient(bottomEdge: .faded)
         .navigationTitle(store.mode.title)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                InfoSheetButton(title: store.mode.title, message: store.mode.intro)
+            }
+        }
         .scrollDismissesKeyboard(.interactively)
     }
 

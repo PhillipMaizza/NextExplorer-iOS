@@ -6,7 +6,12 @@ public extension EnvironmentValues {
 
 public extension View {
     func regularSheetSurface() -> some View {
-        presentationBackground(Color.regularCard)
+        #if os(iOS)
+            presentationBackground(Color.backgroundPrimary)
+                .environment(\.regularInsetFill, Color.backgroundSecondary)
+        #else
+            presentationBackground(Color.regularCard)
+        #endif
     }
 }
 
@@ -48,6 +53,7 @@ public struct DSNote: View {
     private let alignment: Alignment
     private let title: String?
     private let icon: Image?
+    private let messageStyle: Typography.TextStyle?
     private let actionStyle: ActionStyle
     @Environment(\.screen) private var screen
     private let action: (title: String, run: () -> Void)?
@@ -59,6 +65,7 @@ public struct DSNote: View {
         alignment: Alignment = .leading,
         title: String? = nil,
         icon: Image? = nil,
+        messageStyle: Typography.TextStyle? = nil,
         actionTitle: String? = nil,
         actionStyle: ActionStyle = .button,
         action: @escaping () -> Void = {}
@@ -69,6 +76,7 @@ public struct DSNote: View {
         self.surface = surface
         self.alignment = alignment
         self.title = title
+        self.messageStyle = messageStyle
         self.icon = icon
         self.action = actionTitle.map { ($0, action) }
     }
@@ -93,23 +101,13 @@ public struct DSNote: View {
         .padding(surface == .tinted ? .space12 : .zero)
         .background(
             RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                .fill(surface == .tinted ? kind.tint.opacity(.opacityTint) : .clear)
+                .fill(surface == .tinted ? kind.fill : .clear)
         )
         .accessibilityElement(children: action == nil ? .combine : .contain)
     }
 
-    private func isCentred(_ placement: ActionPlacement) -> Bool {
-        if placement == .trailing {
-            return true
-        }
-        return title == nil && action == nil
-    }
-
     private func content(placement: ActionPlacement) -> some View {
-        HStack(
-            alignment: isCentred(placement) ? .center : .firstTextBaseline,
-            spacing: .space8
-        ) {
+        HStack(alignment: .firstTextBaseline, spacing: .space8) {
             if alignment == .leading, surface != .text {
                 (icon ?? kind.icon)
                     .iconFrame(surface == .plain ? .iconXSmall : .iconSmall)
@@ -119,23 +117,17 @@ public struct DSNote: View {
             }
             VStack(alignment: .leading, spacing: .space4) {
                 if let title {
-                    Text(title).type(.body2(.semibold))
+                    Text(title)
+                        .type(.body2(.semibold))
+                        .multilineTextAlignment(alignment == .center ? .center : .leading)
                 }
                 Text(text)
-                    .type(.body3(.regular), style: textStyle)
+                    .type(.body3(.regular), style: messageStyle ?? textStyle)
                     .multilineTextAlignment(alignment == .center ? .center : .leading)
                     .fixedSize(horizontal: placement == .trailing, vertical: true)
                 if let action, placement == .below {
-                    if screen.usesPadDesign {
-                        HStack(spacing: .zero) {
-                            Spacer(minLength: .zero)
-                            actionButton(action).fixedSize()
-                        }
-                        .padding(.top, .space12)
-                    } else {
-                        actionButton(action).fixedSize()
-                            .padding(.top, .space4)
-                    }
+                    actionButton(action).fixedSize()
+                        .padding(.top, screen.usesPadDesign ? .space12 : .space4)
                 }
             }
             .frame(maxWidth: placement == .trailing || alignment == .center ? nil : .infinity, alignment: .leading)
@@ -159,7 +151,7 @@ public struct DSNote: View {
         switch actionStyle {
         case .button:
             Button(action.title, action: action.run)
-                .buttonStyle(.regularDS(.primary, size: .small))
+                .buttonStyle(.ds(.secondary, size: .small))
         case .link:
             Button(action: action.run) {
                 Text(action.title).type(.body3(.semibold), style: .link)
@@ -176,6 +168,13 @@ extension DSNote.Kind {
         case .warning: IconKit.warningFill
         case .info: IconKit.infoFill
         case .success: IconKit.checkmarkCircleFill
+        }
+    }
+
+    var fill: Color {
+        switch self {
+        case .warning: .accent.opacity(.opacityWash)
+        case .error, .info, .success: tint.opacity(.opacityTint)
         }
     }
 

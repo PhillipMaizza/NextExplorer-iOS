@@ -48,26 +48,24 @@ struct FavoriteEditDialog: View {
     }
 
     private var nameRow: some View {
-        HStack(alignment: .top, spacing: .space12) {
-            FolderTile(
-                size: Metrics.tile,
-                glyph: FavoriteIcon.symbol(for: store.iconDraft),
-                tint: store.tint
-            )
-            .symbolVariant(store.iconVariant)
-            .contentTransition(.symbolEffect(.replace))
-            .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: .space4) {
-                Text(L10n.Favorites.editNameLabel)
-                    .type(.body2(.semibold), style: .secondary)
+        VStack(alignment: .leading, spacing: .space4) {
+            HStack(spacing: .space12) {
+                FolderTile(
+                    size: Metrics.tile,
+                    glyph: FavoriteIcon.symbol(for: store.iconDraft),
+                    tint: store.tint
+                )
+                .symbolVariant(store.iconVariant)
+                .contentTransition(.symbolEffect(.replace))
+                .accessibilityHidden(true)
                 DSTextField(
                     L10n.Favorites.editNameLabel,
                     text: $store.nameDraft.sending(\.nameChanged),
                     prompt: store.favorite.folderName,
-                    isInvalid: store.nameErrorText != nil
+                    error: store.nameErrorText
                 )
                 .autocorrectionDisabled()
-                DSFieldError(message: store.nameErrorText)
+                .environment(\.hasOuterFieldLabel, true)
             }
         }
     }

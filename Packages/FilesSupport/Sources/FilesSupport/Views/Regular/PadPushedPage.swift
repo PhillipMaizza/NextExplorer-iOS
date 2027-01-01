@@ -82,7 +82,7 @@
     #Preview("Pushed page") {
         NavigationStack {
             PadPushedPage(title: "Morgan Diaz", subtitle: "morgan@example.com", onBack: {}) {
-                Button(SampleName.saveChanges) {}.buttonStyle(.regularDS(.primary))
+                Button(SampleName.saveChanges) {}.buttonStyle(.ds(.primary))
             } content: {
                 FormPage {
                     FormGroup("General Info") {

@@ -78,10 +78,11 @@ public struct FileSummaryView<Action: View>: View {
                     .type(.headline3, style: .primaryOnSurface)
                     .multilineTextAlignment(.center)
                     .lineLimit(3)
-                Text(item.previewTypeText)
-                    .type(.body2(.regular), style: .secondary)
-                Text(FileSizeFormat.string(item.size))
-                    .type(.body2(.regular), style: .secondary)
+                Text(
+                    [item.previewTypeText, FileSizeFormat.string(item.size)]
+                        .joined(separator: InspectorMetrics.separator)
+                )
+                .type(.body2(.regular), style: .secondary)
             }
 
             if let message {
@@ -136,7 +137,10 @@ public extension FileSummaryView where Action == EmptyView {
     FileSummaryView(
         item: FileItem(name: "photos.zip", path: "", dateModified: .distantPast, size: 52_428_800, kind: "zip")
     ) {
-        DSButton(L10n.Browse.open, icon: IconKit.openInApp, style: .primary) {}
+        Button {} label: {
+            DSButtonLabel(L10n.Browse.open, icon: IconKit.openInApp)
+        }
+        .buttonStyle(.ds(.primary, width: .full))
     }
 }
 

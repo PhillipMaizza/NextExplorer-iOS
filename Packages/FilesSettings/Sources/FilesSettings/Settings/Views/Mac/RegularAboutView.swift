@@ -68,20 +68,24 @@ struct RegularAboutContent: View {
                             RegularFormIconLabel(L10n.Settings.creditsLikeApp, icon: IconKit.coffee)
                         } control: {
                             Button(L10n.Settings.creditsBuyCoffee, action: onTip)
-                                .buttonStyle(.regularDS(.primary, size: .small))
+                                .buttonStyle(.ds(.primary, size: .small))
                         }
                     }
                     RegularFormLinkRow(L10n.Settings.rowRateApp, icon: IconKit.star) { requestReview() }
                     RegularFormLinkRow(
                         L10n.MacSettings.support,
-                        icon: IconKit.regularSidebarHelp,
+                        icon: IconKit.help,
                         destination: .external
                     ) {
                         openURL(AppLinks.supportMail)
                     }
                 }
                 FormGroup {
-                    RegularFormLinkRow(L10n.Settings.rowPrivacyPolicy, icon: IconKit.shield, destination: .external) {
+                    RegularFormLinkRow(
+                        L10n.Settings.rowPrivacyPolicy,
+                        icon: IconKit.handRaised,
+                        destination: .external
+                    ) {
                         openURL(AppLinks.privacy)
                     }
                     RegularFormLinkRow(L10n.Settings.rowTermsOfUse, icon: IconKit.document, destination: .external) {

@@ -78,13 +78,13 @@ enum SettingsMenuEntry: CaseIterable {
         case .display: IconKit.paintbrush
         case .folders: IconKit.folder
         case .sharedFiles: IconKit.upload
-        case .storage: IconKit.storage
+        case .storage: IconKit.drive
         case .offline: IconKit.availableOffline
         case .administration: IconKit.serverRack
         case .users: IconKit.people
         case .developers: IconKit.key
         case .support: IconKit.help
-        case .legal: IconKit.shield
+        case .legal: IconKit.handRaised
         case .licenses: IconKit.document
         }
     }
@@ -203,7 +203,7 @@ struct SettingsSubpage<Content: View>: View {
         }
         .scrollContentBackground(.hidden)
         .settingsSectionSpacing()
-        .backgroundGradient()
+        .backgroundGradient(bottomEdge: .faded)
         .environment(\.isSettingsSubpage, true)
         .navigationTitle(title)
         #if os(iOS)
@@ -217,7 +217,7 @@ struct SettingsSubpage<Content: View>: View {
         DSGroupedList {
             SettingsMenuSection(store: .settingsMenuPreview(isAdmin: true), onOpen: { _ in })
         }
-        .backgroundGradient()
+        .backgroundGradient(bottomEdge: .faded)
     }
 }
 
@@ -226,7 +226,7 @@ struct SettingsSubpage<Content: View>: View {
         DSGroupedList {
             SettingsMenuSection(store: .settingsMenuPreview(isAdmin: false), onOpen: { _ in })
         }
-        .backgroundGradient()
+        .backgroundGradient(bottomEdge: .faded)
     }
 }
 

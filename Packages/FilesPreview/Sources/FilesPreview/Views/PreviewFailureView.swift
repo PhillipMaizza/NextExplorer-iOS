@@ -95,7 +95,7 @@ public struct PreviewDownload: Equatable {
                     Label {
                         Text(message)
                     } icon: {
-                        IconKit.warning
+                        IconKit.error
                             .resizable()
                             .scaledToFit()
                             .frame(width: Metrics.noticeIconSize, height: Metrics.noticeIconSize)
@@ -109,7 +109,7 @@ public struct PreviewDownload: Equatable {
                         }
                         if let onDownload {
                             Button(L10n.Browse.actionDownload, action: onDownload.perform)
-                                .buttonStyle(.regularDS(.secondary))
+                                .buttonStyle(.ds(.secondary))
                         }
                     }
                     .padding(.top, .space8)

@@ -98,12 +98,12 @@
                 case let .available(onExtract):
                     if store.canExtract {
                         Button(L10n.Browse.actionExtract) { onExtract(store.extractPaths) }
-                            .buttonStyle(.regularDS(.primary))
+                            .buttonStyle(.ds(.primary))
                     }
                 case let .needsServer(version):
                     VStack(alignment: .trailing, spacing: .space4) {
                         Button(L10n.Browse.actionExtract) {}
-                            .buttonStyle(.regularDS(.primary))
+                            .buttonStyle(.ds(.primary))
                             .disabled(true)
                         Text(L10n.Settings.serverNeedsVersion(version))
                             .type(.caption(.regular), style: .secondary)
@@ -227,7 +227,7 @@
                     }
                     if index == names.count - 1 {
                         Text(name)
-                            .type(.subtitle2)
+                            .type(.body2(.regular))
                             .lineLimit(1)
                             .truncationMode(.middle)
                     } else {

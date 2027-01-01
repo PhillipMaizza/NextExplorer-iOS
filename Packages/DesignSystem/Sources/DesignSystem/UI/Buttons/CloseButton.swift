@@ -58,70 +58,69 @@ enum DSHitTarget {
 }
 
 public struct DSCloseButton: View {
-    public enum Style: Sendable {
-        case glass
-        case dialog
+    public enum Size: Sendable {
+        case regular
+        case small
+
+        var side: CGFloat {
+            switch self {
+            case .regular: .size32
+            case .small: .size24
+            }
+        }
+
+        var glyph: CGFloat {
+            switch self {
+            case .regular: .iconXSmall
+            case .small: Constants.smallGlyph
+            }
+        }
     }
 
-    private let style: Style
-    private let action: () -> Void
-    private let accessibilityLabel: String
+    private enum Constants {
+        static let smallGlyph: CGFloat = 9
+    }
+
     private let icon: Image
+    private let size: Size
+    private let accessibilityLabel: String
+    private let action: () -> Void
 
     public init(
         icon: Image = IconKit.close,
-        style: Style = .glass,
+        size: Size = .regular,
         accessibilityLabel: String = L10n.Common.close,
         action: @escaping () -> Void
     ) {
         self.icon = icon
-        self.style = style
+        self.size = size
         self.accessibilityLabel = accessibilityLabel
         self.action = action
     }
 
     public var body: some View {
-        switch style {
-        case .glass:
-            Button(action: action) {
-                glyph(Color.primaryDS)
-                    .padding(.space8)
-                    .dsGlass(isInteractive: true, in: Circle())
-                    .dsMinimumHitTarget()
-            }
-            .buttonStyle(DSPressableButtonStyle())
-            .accessibilityLabel(accessibilityLabel)
-        case .dialog:
-            Button(action: action) {
-                glyph(Color.regularChromeSecondary)
-                    .frame(width: .size32, height: .size32)
-                    .background(Circle().fill(Color.regularChromeButton))
-            }
-            .buttonStyle(DSPressableButtonStyle())
-            .keyboardShortcut(.cancelAction)
-            .accessibilityLabel(accessibilityLabel)
+        Button(action: action) {
+            icon
+                .resizable()
+                .scaledToFit()
+                .fontWeight(size == .small ? .bold : .regular)
+                .regularSquare(size.glyph)
+                .foregroundStyle(Color.regularChromeSecondary)
+                .regularSquare(size.side)
+                .background(Circle().fill(Color.buttonFill))
+                .contentShape(Circle())
+                .dsMinimumHitTarget()
         }
-    }
-
-    private func glyph(_ color: Color) -> some View {
-        icon
-            .resizable()
-            .scaledToFit()
-            .foregroundStyle(color)
-            .frame(width: .iconXSmall, height: .iconXSmall)
+        .buttonStyle(DSPressableButtonStyle())
+        .accessibilityLabelWithTooltip(accessibilityLabel)
     }
 }
 
-#Preview {
-    ZStack {
-        Color.black
-        DSCloseButton(action: {})
-    }
-}
-
-#Preview("Styles") {
+#Preview("Sizes") {
     HStack(spacing: .space16) {
-        DSCloseButton(style: .dialog) {}
+        DSCloseButton {}
+        DSCloseButton(size: .small) {}
+        DSCloseButton(icon: IconKit.back) {}
     }
     .padding(.space24)
 }

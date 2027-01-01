@@ -37,23 +37,6 @@
         }
 
         private final class FlatHeaderView: NSTableHeaderView {
-            override func viewDidMoveToWindow() {
-                super.viewDidMoveToWindow()
-                paintCard()
-            }
-
-            override func viewDidChangeEffectiveAppearance() {
-                super.viewDidChangeEffectiveAppearance()
-                paintCard()
-            }
-
-            private func paintCard() {
-                wantsLayer = true
-                effectiveAppearance.performAsCurrentDrawingAppearance {
-                    layer?.backgroundColor = NSColor(Color.regularCard).cgColor
-                }
-            }
-
             private func drawArrow(ascending: Bool, in frame: NSRect) {
                 let symbol = ascending ? "chevron.up" : "chevron.down"
                 let configuration = NSImage.SymbolConfiguration(pointSize: Metrics.arrowSize, weight: .semibold)
@@ -76,6 +59,8 @@
 
             override func draw(_: NSRect) {
                 guard let table = tableView else { return }
+                NSColor(Color.regularCard).setFill()
+                bounds.fill()
                 NSColor.separatorColor.setFill()
                 NSRect(x: 0, y: bounds.height - 1, width: bounds.width, height: 1).fill()
                 let sort = table.sortDescriptors.first

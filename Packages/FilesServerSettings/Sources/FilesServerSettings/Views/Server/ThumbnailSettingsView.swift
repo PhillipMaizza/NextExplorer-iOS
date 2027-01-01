@@ -26,31 +26,28 @@ public struct ThumbnailSettingsView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: ServerSettingsMetrics.contentSpacing) {
                     if store.form.isUnavailable {
-                        DSNote(L10n.ThumbnailSettings.unavailable, kind: .error)
+                        AdminOnlyGuide(message: L10n.ThumbnailSettings.unavailable)
                     } else if !store.form.isLoadingFirstTime {
                         formCard
 
                         if let error = store.form.errorMessage ?? store.form.phase.errorMessage {
                             DSNote(error, kind: .error)
                         }
-
-                        DSSaveButton(
-                            L10n.ThumbnailSettings.saveButton,
-                            isSaving: store.form.isSaving,
-                            isDirty: store.isDirty,
-                            isEnabled: store.isSaveEnabled
-                        ) {
-                            store.send(.saveButtonTapped)
-                        }
-                        .padding(.top, .space4)
-                        .formActionAlignment()
                     }
                 }
                 .padding(.horizontal, ServerSettingsMetrics.horizontalPadding)
                 .padding(.vertical, ServerSettingsMetrics.contentSpacing)
             }
         }
-        .backgroundGradient()
+        .backgroundGradient(bottomEdge: .faded)
+        .settingsSaveBar(SettingsSaveBar(
+            saveTitle: L10n.ThumbnailSettings.saveButton,
+            isSaving: store.form.isSaving,
+            isSaveEnabled: store.isSaveEnabled,
+            isDirty: store.isDirty,
+            onSave: { store.send(.saveButtonTapped) },
+            onDiscard: { store.send(.discardButtonTapped) }
+        ))
         .navigationTitle(L10n.ThumbnailSettings.navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -133,9 +130,9 @@ public struct ThumbnailSettingsView: View {
     ) -> some View {
         VStack(alignment: .leading, spacing: Metrics.rowSpacing) {
             Card {
-                Stepper(
+                LargeTextStepper(
                     value: .forwarding(value, to: onChange),
-                    in: option.range,
+                    range: option.range,
                     step: option.step
                 ) {
                     HStack(spacing: Metrics.rowIconSpacing) {

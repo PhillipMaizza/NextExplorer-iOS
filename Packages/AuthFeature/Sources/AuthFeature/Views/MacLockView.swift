@@ -79,9 +79,10 @@ struct MacLockView<Actions: View>: View {
                 DSNote(problem.message(account: store.account), kind: .error)
                     .accessibilityIdentifier(AccessibilityIdentifiers.Lock.problem)
             }
-            DSButton(L10n.Settings.signOutButton, style: .ghost) {
+            Button(L10n.Settings.signOutButton) {
                 store.send(.signOutButtonTapped)
             }
+            .buttonStyle(.ds(.ghost, width: .full))
             .accessibilityIdentifier(AccessibilityIdentifiers.Lock.signOutButton)
             .disabled(store.isBusy)
             .padding(.bottom, .space24)
@@ -274,10 +275,7 @@ private struct MacLockAddAccountLabel: View {
                 .type(.body2(.regular))
                 .foregroundStyle(Color.regularChromeText)
             Spacer(minLength: .zero)
-            IconKit.chevronRight
-                .iconFrame(.iconXSmall)
-                .foregroundStyle(Color.regularChromeSecondary)
-                .accessibilityHidden(true)
+            DSChevron()
         }
         .padding(.horizontal, .space12)
         .lockMinHeight(Constants.accountRowHeight)

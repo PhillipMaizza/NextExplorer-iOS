@@ -157,6 +157,11 @@ public struct DSDynamicHeightSheet<Content: View, Header: View, Footer: View>: V
         if hasFooter {
             VStack(spacing: 0) {
                 measuredContent
+                    .overlay(alignment: .bottom) {
+                        if isScrollable {
+                            DSBottomFade()
+                        }
+                    }
                 footer.measuredHeight { footerHeight = $0 }
             }
         } else {

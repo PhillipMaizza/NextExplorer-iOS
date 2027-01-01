@@ -70,9 +70,8 @@ public struct DSToastMessage: Equatable, Identifiable {
         }
     }
 
-    var sharedCardText: String {
-        guard presentation == .notice, let detail else { return text }
-        return text + "\n" + detail
+    var cardTint: Color {
+        tint == .attention ? .accent : tint
     }
 
     var isSuccess: Bool {
@@ -89,7 +88,6 @@ public struct DSToastMessage: Equatable, Identifiable {
         let fraction: Double?
         let fileName: String?
         let timeLeft: String?
-        let hasFailures: Bool
         let cancelTitle: String
         let cancel: () -> Void
 
@@ -97,13 +95,11 @@ public struct DSToastMessage: Equatable, Identifiable {
             let fraction: Double?
             let fileName: String?
             let timeLeft: String?
-            let hasFailures: Bool
 
-            public init(fraction: Double?, fileName: String?, timeLeft: String?, hasFailures: Bool = false) {
+            public init(fraction: Double?, fileName: String?, timeLeft: String?) {
                 self.fraction = fraction
                 self.fileName = fileName
                 self.timeLeft = timeLeft
-                self.hasFailures = hasFailures
             }
         }
 
@@ -117,15 +113,13 @@ public struct DSToastMessage: Equatable, Identifiable {
             fraction = progress.fraction
             fileName = progress.fileName
             timeLeft = progress.timeLeft
-            hasFailures = progress.hasFailures
             self.cancelTitle = cancelTitle
             self.cancel = cancel
         }
     }
 
-    /// A brief, auto dismissing warning style toast.
-    public init(icon: Image, text: String, id: String = UUID().uuidString) {
-        self.init(.warning, id: id, icon: icon, text: text, tint: .negativeText)
+    public static func briefFailure(_ text: String, id: String = UUID().uuidString) -> DSToastMessage {
+        DSToastMessage(.warning, id: id, icon: IconKit.errorFill, text: text, tint: .negativeText)
     }
 
     /// A persistent progress toast: no auto dismiss timer at all, since there's no fixed
@@ -135,6 +129,23 @@ public struct DSToastMessage: Equatable, Identifiable {
         // Keyed by its text, not a fresh id: callers rebuild it from state on every render, and a new
         // id each time would restart the presenter swap forever. With no timer, reuse is harmless.
         DSToastMessage(.progress, id: progressIDPrefix + text, icon: nil, text: text, tint: .tertiaryDS)
+    }
+
+    public static func downloading(
+        _ text: String,
+        actionTitle: String,
+        id: String,
+        action: @escaping () -> Void
+    ) -> DSToastMessage {
+        DSToastMessage(
+            .success,
+            id: id,
+            icon: IconKit.download,
+            text: text,
+            tint: .tertiaryDS,
+            actionTitle: actionTitle,
+            action: action
+        )
     }
 
     /// A brief, auto dismissing success confirmation (e.g. "Saved to Documents"). `actionTitle`/
@@ -212,7 +223,7 @@ public struct DSToastMessage: Equatable, Identifiable {
             id: id,
             icon: icon,
             text: text,
-            tint: .accentText,
+            tint: .accent,
             actionTitle: action?.title,
             action: action?.run,
             transfer: transfer
@@ -259,7 +270,6 @@ public struct DSToastMessage: Equatable, Identifiable {
             && lhs.transfer?.fraction == rhs.transfer?.fraction
             && lhs.transfer?.fileName == rhs.transfer?.fileName
             && lhs.transfer?.timeLeft == rhs.transfer?.timeLeft
-            && lhs.transfer?.hasFailures == rhs.transfer?.hasFailures
             && lhs.transfer?.phase == rhs.transfer?.phase
     }
 }

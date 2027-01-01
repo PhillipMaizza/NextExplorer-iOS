@@ -53,7 +53,7 @@
                 let folder = FileItem(
                     name: freeName(name.isEmpty ? Constants.untitledFolder : name, in: path),
                     path: path,
-                    dateModified: Date(),
+                    dateModified: UITestSupport.referenceDate,
                     size: 0,
                     kind: FileItem.directoryKind
                 )
@@ -70,7 +70,7 @@
                 let file = FileItem(
                     name: freeName(name, in: path),
                     path: path,
-                    dateModified: Date(),
+                    dateModified: UITestSupport.referenceDate,
                     size: size,
                     kind: suffix.isEmpty ? FileItem.unknownKind : suffix
                 )
@@ -97,7 +97,7 @@
                     dropSubtree(item.id)
                     guard !permanent else { return DeleteOutcome.Entry(path: item.id, status: .deleted) }
                     nextTrashID += 1
-                    let deletedAt = Date()
+                    let deletedAt = UITestSupport.referenceDate
                     let trashed = TrashItem(
                         id: Constants.trashIDPrefix + String(nextTrashID),
                         name: item.name,
@@ -164,7 +164,7 @@
             locked {
                 let name = (path as NSString).lastPathComponent
                 let item = folders[(path as NSString).deletingLastPathComponent]?.first { $0.name == name }
-                let date = item?.dateModified ?? Date()
+                let date = item?.dateModified ?? UITestSupport.referenceDate
                 if let item, !item.isDirectory {
                     return FileMetadata(
                         path: path,
@@ -205,7 +205,7 @@
                 let archive = FileItem(
                     name: freeName("\(base).\(Constants.archiveExtension)", in: folder),
                     path: folder,
-                    dateModified: Date(),
+                    dateModified: UITestSupport.referenceDate,
                     size: 0,
                     kind: Constants.archiveExtension
                 )

@@ -18,7 +18,7 @@ struct OfflineWaitingNote: View {
             if let onResync {
                 Button(action: onResync) {
                     Text(L10n.Offline.resyncRow)
-                        .type(.label4, style: .link)
+                        .type(.body3(.semibold), style: .link)
                 }
                 .buttonStyle(.plain)
             }

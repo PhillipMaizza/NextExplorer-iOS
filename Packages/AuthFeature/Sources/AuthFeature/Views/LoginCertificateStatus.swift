@@ -16,7 +16,7 @@ struct LoginCertificateStatus: View {
         #if os(macOS)
             VStack(alignment: .leading, spacing: .space8) {
                 HStack(spacing: .space12) {
-                    IconKit.accessRules
+                    IconKit.certificate
                         .foregroundStyle(Color.accent)
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: .space2) {
@@ -30,7 +30,7 @@ struct LoginCertificateStatus: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .accessibilityElement(children: .combine)
                     Button(L10n.Login.changeClientCertificate, action: onChange)
-                        .buttonStyle(.regularDS(.secondary, size: .small))
+                        .buttonStyle(.ds(.secondary, size: .small))
                 }
                 .padding(.space12)
                 .background(
@@ -48,7 +48,7 @@ struct LoginCertificateStatus: View {
         private var iosBody: some View {
             VStack(alignment: .leading, spacing: .space8) {
                 HStack(spacing: .space8) {
-                    IconKit.accessRules
+                    IconKit.certificate
                         .foregroundStyle(Color.accent)
                         .accessibilityHidden(true)
                     Text(L10n.Login.usingClientCertificate(summary.subject))

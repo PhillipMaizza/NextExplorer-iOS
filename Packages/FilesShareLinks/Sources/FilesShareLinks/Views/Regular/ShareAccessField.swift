@@ -50,7 +50,7 @@ struct ShareVersionsOptions: View {
         )
         ToggleOption(
             L10n.CreateShare.versionsDownload,
-            icon: IconKit.time,
+            icon: IconKit.versions,
             isOn: permissions.canDownloadVersions
         )
         .disabled(!permissions.wrappedValue.showsVersions)

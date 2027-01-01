@@ -42,7 +42,7 @@ struct UploadFileRow: View {
                 }
             }
             Spacer(minLength: Metrics.rowSpacing)
-            DSIconButton(IconKit.close, label: L10n.Common.remove, size: .mini, tint: .secondaryDS, action: onRemove)
+            DSCloseButton(size: .small, accessibilityLabel: L10n.Common.remove, action: onRemove)
         }
         .frame(minHeight: Metrics.rowHeight)
         .contextMenu {

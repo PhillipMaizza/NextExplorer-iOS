@@ -21,6 +21,8 @@ extension View {
                 noResultsMessage: store.state.noResultsMessage(for: segment),
                 pullOffset: 0,
                 guide: segment.guide,
+                failureDetails: store.failureDetails,
+                onFailureDetailsTapped: { store.send(.failureDetailsButtonTapped) },
                 onRetry: { store.send(.refreshRequested) }
             )
         }

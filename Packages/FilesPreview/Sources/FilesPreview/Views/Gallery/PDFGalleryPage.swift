@@ -22,14 +22,13 @@
                     DSSecureField(
                         L10n.Gallery.passwordPlaceholder,
                         text: $password,
-                        prompt: Text(L10n.Gallery.passwordPlaceholder)
+                        prompt: Text(L10n.Gallery.passwordPlaceholder),
+                        error: isRejected ? L10n.Gallery.passwordInvalid : nil
                     )
                     .submitLabel(.go)
                     .onSubmit(submit)
-                    if isRejected {
-                        DSNote(L10n.Gallery.passwordInvalid, kind: .error)
-                    }
-                    DSButton(L10n.Browse.open, style: .primary, action: submit)
+                    Button(L10n.Browse.open, action: submit)
+                        .buttonStyle(.ds(.primary, width: .full))
                         .disabled(password.isEmpty)
                 }
                 .frame(maxWidth: 360)
@@ -57,6 +56,12 @@
         @State private var phase = Phase.loading
         @State private var pill: PageCount?
         @State private var attempt = PasswordAttempt.fresh
+        @State private var parseCount = 0
+
+        private struct ParseRequest: Equatable {
+            let fileURL: URL
+            let count: Int
+        }
 
         private enum Phase {
             case loading
@@ -101,12 +106,15 @@
                         }
                     }
                 case .failed:
-                    PreviewErrorView(message: L10n.EmptyState.loadFailed)
+                    PreviewErrorView(message: L10n.Archive.openFailed) {
+                        phase = .loading
+                        parseCount += 1
+                    }
                 }
             }
             .overlay(alignment: .topLeading) { pageLabel }
-            .background(Color(uiColor: .secondarySystemBackground))
-            .task(id: fileURL) {
+            .background(Color.backgroundPrimary)
+            .task(id: ParseRequest(fileURL: fileURL, count: parseCount)) {
                 let url = fileURL
                 let parsed = await Task.detached(priority: .userInitiated) {
                     PDFDocument(url: url).map(PDFDocumentBox.init)
@@ -233,7 +241,7 @@
             pdfView.autoScales = true
             pdfView.displaysPageBreaks = true
             pdfView.pageShadowsEnabled = true
-            pdfView.backgroundColor = .secondarySystemBackground
+            pdfView.backgroundColor = UIColor(Color.backgroundPrimary)
             view = pdfView
         }
     }

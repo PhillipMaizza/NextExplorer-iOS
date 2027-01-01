@@ -37,9 +37,10 @@ select.selectAll	모두 선택
 select.deselectAll	모두 선택 해제
 select.listView	목록 보기
 select.gridView	격자 보기
-emptyState.folderEmpty	이 폴더는 비어 있습니다.
+emptyState.folderEmpty	이 폴더는 비어 있습니다
+emptyState.folderEmptyBody	사진, 문서, 비디오 등 여기에 보관하고 싶은 것을 추가하세요.
 emptyState.loadFailed	서버에 연결할 수 없습니다.
-emptyState.noSearchMatches	“%@”에 대한 결과가 없습니다.
+emptyState.noSearchMatches	“%@”에 대한 결과가 없습니다
 accessMode.readonly	읽기 전용
 accessMode.readwrite	읽기 및 쓰기
 shareTarget.anyone	링크가 있는 모든 사용자
@@ -99,7 +100,7 @@ browse.deleteMessage	이 작업은 취소할 수 없습니다.
 browse.deleteLinkedSharesOne	여기를 가리키는 공유 링크 1개도 함께 삭제됩니다.
 browse.deleteLinkedSharesMany	여기를 가리키는 공유 링크 %lld개도 함께 삭제됩니다.
 browse.deleteLinkedSharesUnavailable	여기를 가리키는 링크를 확인할 수 없습니다. 존재하는 링크는 작동을 멈춥니다.
-browse.searchNoMatchesInFolder	“%@”에 대한 결과가 없습니다.
+browse.searchNoMatchesInFolder	“%@”에 대한 결과가 없습니다
 browse.searchEverywhere	모든 위치에서 검색
 browse.searchFailed	검색할 수 없습니다. 연결을 확인하고 다시 시도하세요.
 browse.progressExtracting	압축 푸는 중…
@@ -114,8 +115,9 @@ browse.destinationPickerMoveTitle	이동할 위치
 browse.destinationPickerConfirmMove	여기로 이동
 browse.destinationPickerCopyTitle	복사할 위치
 browse.destinationPickerConfirmCopy	여기로 복사
+browse.destinationPickerInside	%@ 안
 browse.actionMoveTo	이동할 위치
-browse.actionCopyTo	복사할 위치
+browse.actionCopyTo	폴더로 복사
 browse.destinationPickerNoFolders	여기에 폴더가 없습니다
 browse.destinationPickerLoadFailed	폴더를 불러올 수 없습니다.
 browse.destinationPickerRecent	최근 항목
@@ -144,7 +146,9 @@ browse.transferCopied#other	항목 %lld개 복사함
 browse.transferMovedWithSkipped#other	항목 %1$lld개 이동, %2$lld개 건너뜀
 browse.transferCopiedWithSkipped#other	항목 %1$lld개 복사, %2$lld개 건너뜀
 browse.transferConflictTitle	항목을 교체할까요?
+browse.transferConflictTitleOne	“%@”을(를) 대치하시겠습니까?
 browse.transferConflictMessageOne	“%@”이(가) 이 폴더에 이미 있습니다.
+browse.transferConflictMessageNamed	이 폴더에 이미 있습니다.
 browse.transferConflictMessageMany	항목 %lld개가 이 폴더에 이미 있습니다.
 browse.transferConflictReplace	교체
 browse.transferConflictKeepBoth	둘 다 유지
@@ -195,11 +199,13 @@ uploads.cameraDeniedTitle	카메라 접근 권한 필요
 uploads.cameraDeniedMessage	사진이나 동영상을 촬영하려면 설정에서 카메라 접근을 허용하세요.
 uploads.destinationTitle	업로드할 위치
 uploads.destinationConfirm	여기에 업로드
+uploads.reviewPickFolderHint	이 파일을 업로드할 폴더를 선택하세요.
+uploads.destinationRootNotice	루트 폴더에는 파일을 업로드할 수 없습니다. 업로드할 폴더를 여세요.
 uploads.reviewTitleOne	파일 1개 업로드
 uploads.reviewTitleMany	파일 %lld개 업로드
 uploads.reviewSameName	이름 중복
 uploads.reviewSameNameNote	이름이 같은 파일이 있습니다. 하나의 이름을 바꾸거나 제거하세요.
-uploads.reviewSectionPath	경로
+uploads.reviewSectionPath	폴더
 uploads.reviewTotal	합계 %@
 uploads.reviewChooseFolder	폴더 선택
 uploads.reviewUploadButton	업로드
@@ -222,6 +228,8 @@ uploads.completeMany	파일 %lld개 업로드됨
 uploads.failedGeneric	이 파일을 업로드할 수 없습니다.
 uploads.clear	지우기
 uploads.emptyList	아직 업로드가 없습니다.
+uploads.emptyTitle	아직 업로드가 없습니다
+uploads.emptyHint	업로드하는 파일이 진행 상황과 함께 여기에 표시됩니다.
 uploads.cancelAll	모든 업로드 취소
 shared.navigationTitle	공유됨
 shared.segmentByMe	내가 공유
@@ -373,6 +381,7 @@ thumbnailSettings.saveButton	변경 사항 저장
 accessRules.navigationTitle	폴더 접근 규칙
 accessRules.subtitle	특정 경로에 대한 읽기 및 쓰기 접근을 재정의합니다.
 accessRules.addRule	규칙 추가
+accessRules.errorPath	‘%@’은(는) 볼륨 안에 있는 폴더의 경로가 아닙니다.
 accessRules.empty	구성된 접근 규칙이 없습니다.
 accessRules.emptyHint	경로 접근을 재정의하려면 규칙을 추가하세요.
 accessRules.pathLabel	경로
@@ -382,6 +391,12 @@ accessRules.permissionReadWrite	읽기 및 쓰기
 accessRules.permissionReadOnly	읽기 전용
 accessRules.permissionHidden	숨김
 accessRules.remove	제거
+accessRules.removeMessage	‘%@’에 다시 일반 접근 권한이 적용됩니다.
+accessRules.removeTitle	이 규칙을 제거하시겠습니까?
+accessRules.onlyThisFolder	이 폴더만
+accessRules.withSubfolders	하위 폴더 포함
+accessRules.removeRule	규칙 제거
+accessRules.newRule	새로운 규칙
 accessRules.unavailable	접근 규칙은 관리자만 사용할 수 있습니다.
 accessRules.saveButton	변경 사항 저장
 settings.changesSaved	변경 사항이 저장됨
@@ -456,6 +471,7 @@ fileInfo.navigationTitleFolder	폴더
 fileInfo.rowKind	종류
 fileInfo.rowSize	크기
 fileInfo.rowLocation	위치
+fileInfo.rowCoordinates	좌표
 fileInfo.rowDateModified	수정한 날짜
 fileInfo.rowDateCreated	생성한 날짜
 fileInfo.rowContains	포함 항목
@@ -474,15 +490,16 @@ fileInfo.rowDateTaken	촬영한 날짜
 fileInfo.rowDuration	재생 시간
 fileInfo.partialScan	부분 스캔을 집계함: 이 폴더는 매우 큽니다.
 permissions.title	권한
+permissions.errorAccountName	문자, 숫자, ‘.’, ‘-’, ‘_’만 사용하고 문자, 숫자 또는 ‘_’로 시작하세요.
 permissions.titleFor	“%@” 권한
 permissions.sectionMode	모드
 permissions.numericLabel	숫자
 permissions.applyToEnclosed	포함된 항목에 적용
-permissions.applyPermissions	권한 적용
+permissions.apply	적용
 permissions.fieldOwner	소유자
 permissions.fieldGroup	그룹
 permissions.ownershipNote	소유권을 변경하려면 보통 서버에서 root 또는 관리자 권한이 필요합니다.
-permissions.applyOwnership	소유권 적용
+permissions.modeSavedOwnershipFailed	모드는 저장되었지만 소유자와 그룹은 저장되지 않았습니다.
 permissions.scopeOwner	소유자
 permissions.scopeGroup	그룹
 permissions.scopeOthers	기타
@@ -492,7 +509,8 @@ permissions.rightExecute	실행
 permissions.rightOpen	열기
 permissions.rightRun	실행
 permissions.scopeEveryone	모든 사용자
-archive.emptyFolder	이 폴더는 비어 있습니다.
+archive.emptyFolder	이 폴더는 비어 있습니다
+archive.emptyArchive	이 압축 파일은 비어 있습니다.
 archive.unreadable	이 압축 파일은 비어 있거나 읽을 수 없습니다.
 archive.openFailed	이 파일을 열 수 없습니다.
 archive.openArchiveFailed	이 압축 파일을 열 수 없습니다.
@@ -501,6 +519,9 @@ archive.passwordProtected	이 압축 파일은 암호로 보호되어 있습니�
 archive.tooManyEntries	이 압축 파일에는 항목이 너무 많아 열 수 없습니다.
 archive.entryEncrypted	이 파일은 암호화되어 있어 미리 볼 수 없습니다.
 gallery.loadFailed	이 이미지를 불러올 수 없습니다.
+gallery.passwordProtected	이 문서는 암호로 보호되어 있습니다.
+gallery.passwordPlaceholder	비밀번호
+gallery.passwordInvalid	암호가 올바르지 않습니다.
 gallery.loadFailedTitle	%@을(를) 불러올 수 없습니다
 gallery.decodeFailed	파일이 손상되었거나 이 Mac에서 읽을 수 없는 형식일 수 있습니다.
 gallery.checkConnection	연결을 확인한 후 다시 시도하세요.
@@ -511,6 +532,7 @@ userManagement.searchPrompt	사용자 검색
 userManagement.createUser	사용자 만들기
 userManagement.badgeAdmin	관리자
 userManagement.emptyList	아직 사용자가 없습니다.
+userManagement.clearSearch	검색 지우기
 userManagement.noSearchMatches	“%@”과(와) 일치하는 사용자가 없습니다.
 userManagement.sortType	유형
 userManagement.sortName	이름
@@ -547,6 +569,8 @@ userManagement.toastVolumeRemoved	볼륨이 제거됨
 userManagement.errorEmailRequired	이메일이 필요합니다.
 userManagement.errorEmailInvalid	유효한 이메일 주소를 입력하세요.
 userManagement.errorUsernameRequired	사용자 이름이 필요합니다.
+userManagement.errorUsernameTaken	이미 사용 중인 사용자 이름입니다.
+userManagement.errorEmailTaken	이미 사용 중인 이메일입니다.
 userManagement.errorPasswordTooShort	최소 %lld자를 사용하세요.
 userDetail.fallbackName	사용자
 userDetail.sectionGeneralInfo	일반 정보
@@ -578,6 +602,9 @@ userDetail.dangerZoneRemoveUser	사용자 제거
 userDetail.volumesNone	할당된 볼륨이 없습니다.
 userDetail.volumesNoneSubtitle	이 사용자는 기본 공유 공간만 볼 수 있습니다.
 userDetail.volumesAssign	볼륨 할당
+userDetail.volumeErrorLabelTaken	이 사용자에게 같은 이름의 볼륨이 이미 있습니다.
+userDetail.volumeErrorPathTaken	이 폴더는 이미 이 사용자에게 할당되었습니다.
+userDetail.volumeErrorReservedLabel	‘%@’은(는) 서버가 사용하는 이름입니다. 다른 이름을 선택하세요.
 userDetail.volumesFootnote	볼륨은 사용자에게 기본 공유 공간 외부의 디렉터리에 대한 접근을 제공합니다. 볼륨을 제거해도 파일은 삭제되지 않습니다.
 userDetail.volumeEditAccessibility	%@ 편집
 userDetail.volumeRemoveAccessibility	%@ 제거
@@ -668,6 +695,7 @@ browse.searchShowMore	더 보기
 browse.searchMatchedByName	이름
 browse.searchMatchedByContent	내용
 browse.searchMatchedByBoth	이름 및 내용
+browse.searchFoundInLine	%1$lld행에서 찾음: “%2$@”
 createShare.errorPasswordRequired	비밀번호를 입력하거나 비밀번호 보호를 끄세요.
 filter.all	모든 유형
 filter.folders	폴더
@@ -698,6 +726,10 @@ login.serverInfoNeedCertificateDetail	서버에 필요하다고 안내받은 경
 login.serverInfoTitle	서버란 무엇인가요?
 login.serverInfoBody	NextExplorer는 사용자 소유의 NextExplorer 서버에 연결합니다. 관리자가 서버를 운영하고 계정을 만든 후 웹 주소를 알려줍니다. 로그인하려면 해당 주소를 입력하세요.\n\n아직 서버가 없나요? 설치 가이드에서 직접 호스팅하는 방법을 확인하세요.
 login.serverInfoGuide	설치 가이드 열기
+login.serverInfoSetupTitle	직접 설정하기
+login.serverInfoAdminTitle	다른 사람이 설정해 주었습니다
+login.serverInfoAdminBody	서버의 웹 주소와 계정을 물어본 다음 여기에 입력하세요.
+login.serverInfoBack	로그인으로 돌아가기
 login.ssoButton	SSO로 로그인
 login.ssoOnlyNote	이 서버는 통합 로그인을 사용합니다. 보안 창에서 조직 계정으로 로그인합니다.
 login.errorSso	싱글 사인온을 완료하지 못했습니다. 다시 시도해 주세요.
@@ -743,7 +775,7 @@ offline.downloadingName	%@ 다운로드 중
 offline.progressCount	%lld/%lld개 파일
 offline.downloadFailed	오프라인 다운로드를 완료하지 못했습니다.
 offline.selectionTitle	오프라인용으로 다운로드
-offline.selectionEmpty	이 폴더는 비어 있습니다.
+offline.selectionEmpty	이 폴더는 비어 있습니다
 offline.selectionLoadFailed	이 폴더를 불러오지 못했습니다.
 offline.selectionEstimate	예상 다운로드 크기
 offline.selectionDownload	다운로드
@@ -753,6 +785,7 @@ offline.badgeAvailable	오프라인 사용 가능
 offline.manageRow	오프라인 파일 관리
 offline.manageTitle	오프라인 파일
 offline.manageEmpty	오프라인 사용을 위해 다운로드된 항목이 없습니다.
+offline.manageEmptyTitle	아직 다운로드한 항목이 없습니다
 offline.preferOfflineToggle	다운로드한 사본 재생
 offline.preferOfflineSubtitle	사용 가능할 때 스트리밍 대신 다운로드한 동영상을 사용합니다.
 offline.tunnelSpeedNote	원격 터널을 통해 서버에 연결하면 다운로드가 느려질 수 있습니다. 큰 파일은 같은 네트워크에 연결한 뒤 서버의 로컬 주소를 사용하세요.
@@ -789,6 +822,8 @@ browse.today	오늘
 browse.yesterday	어제
 downloadQueue.navigationTitle	다운로드 대기열
 downloadQueue.emptyList	진행 중인 다운로드가 없습니다.
+downloadQueue.emptyTitle	아직 다운로드가 없습니다
+downloadQueue.emptyHint	다운로드하는 파일이 진행 상황과 함께 여기에 표시됩니다.
 downloadQueue.statusSaved	저장됨
 downloadQueue.cancelAll	모든 다운로드 취소
 downloadQueue.barFailedOne	다운로드 1개 실패
@@ -891,7 +926,7 @@ login.addClientCertificate	인증서 추가
 login.manageClientCertificate	인증서 관리
 settings.clientCertificate	클라이언트 인증서
 settings.clientCertificateNone	없음
-media.clientCertificateUnsupported	클라이언트 인증서를 요청하는 서버에서는 이 형식을 스트리밍할 수 없습니다. 파일을 다운로드하여 재생하세요.
+media.clientCertificateUnsupported	클라이언트 인증서를 요청하는 서버에서는 이 형식을 스트리밍할 수 없습니다.
 clientCertificate.title	클라이언트 인증서
 clientCertificate.intro	일부 서버는 클라이언트 인증서(mTLS)를 제시하는 기기만 허용합니다. 이 서버용으로 받은 .p12 또는 .pfx 파일을 선택하세요.
 clientCertificate.serverLabel	서버
@@ -963,6 +998,7 @@ settings.uploadDefaultsWithoutAsking	묻지 않고 업로드
 settings.uploadDefaultsFooter	다른 앱에서 NextExplorer로 공유한 사진과 파일은 이 폴더에서 시작합니다. 묻지 않고 업로드를 켜면 바로 이곳에 업로드됩니다.
 settings.uploadDefaultsClear	매번 묻기
 common.change	변경
+common.add	추가
 shareUpload.sessionUnreadable	이 기기에서 NextExplorer 로그인 정보를 읽지 못했습니다. NextExplorer를 한 번 연 다음 다시 공유하세요.
 shareUpload.keepOpen	준비가 끝날 때까지 이 화면을 열어 두세요.
 shareUpload.checking	%@ 연결 확인 중…
@@ -1139,16 +1175,16 @@ trashSettings.verifyOk	모든 볼륨의 휴지통이 일관됩니다.
 trashSettings.verifyIssues	발견된 문제: %lld
 trashSettings.zoneProblems	문제: %lld
 trashSettings.journalHeader	기록
-trashSettings.eventEvicted	공간 확보를 위해 보관 기간 전에 "%@" 삭제됨
-trashSettings.eventAdopted	중단 후 "%@" 복구됨
-trashSettings.eventLost	"%@"의 내용이 없었음
-trashSettings.eventFailed	"%@"을(를) 삭제할 수 없음
+trashSettings.eventEvicted	공간 확보를 위해 보관 기간 전에 “%@” 삭제됨
+trashSettings.eventAdopted	중단 후 “%@” 복구됨
+trashSettings.eventLost	“%@”의 내용이 없었음
+trashSettings.eventFailed	“%@”을(를) 삭제할 수 없음
 trashSettings.eventBreaker	한꺼번에 너무 많은 항목이 사라짐: 아무것도 변경하지 않음
-trashSettings.eventForgotten	관리자가 "%@"을(를) 잊음
-trashSettings.eventVersionEvicted	공간 확보를 위해 "%@"의 버전을 제거했습니다
+trashSettings.eventForgotten	관리자가 “%@”을(를) 잊음
+trashSettings.eventVersionEvicted	공간 확보를 위해 “%@”의 버전을 제거했습니다
 trashSettings.eventVersionFailed	버전을 제거하지 못했습니다
 trashSettings.eventVersionLost	버전의 내용이 없었습니다
-trashSettings.eventVersionTooLarge	"%@"이(가) 전체 공간보다 커서 대체된 내용을 보관하지 않았습니다
+trashSettings.eventVersionTooLarge	“%@”이(가) 전체 공간보다 커서 대체된 내용을 보관하지 않았습니다
 trashSettings.eventVersionsBreaker	한꺼번에 너무 많은 버전이 사라져 아무것도 변경하지 않았습니다
 versionedFiles.navigationTitle	파일 버전
 versionedFiles.subtitle	기록이 있는 모든 파일을 위치와 상관없이 보여 줍니다. 개인 폴더를 포함해 모든 공간의 경로가 표시되므로 관리자 전용입니다.
@@ -1179,7 +1215,7 @@ versionedFiles.versionBy	작성자: %@
 versionedFiles.deleteSelectedNone	선택 항목 삭제
 versionedFiles.deleteSelected	선택 항목 삭제 (%lld)
 versionedFiles.deleteAll	모든 버전 삭제
-versionedFiles.confirmAllTitle	"%@"의 모든 버전을 삭제할까요?
+versionedFiles.confirmAllTitle	“%@”의 모든 버전을 삭제할까요?
 versionedFiles.confirmSomeTitle	선택한 버전(%lld)을 삭제할까요?
 versionedFiles.confirmMessage	삭제한 버전은 복구할 수 없습니다.
 versionedFiles.confirmDelete	삭제
@@ -1210,6 +1246,7 @@ apiTokens.fieldAccess	접근
 apiTokens.fieldExpiry	만료
 apiTokens.fieldLastUsed	마지막 사용
 apiTokens.fieldCreated	생성일
+apiTokens.fieldStatus	상태
 apiTokens.fieldName	이름
 apiTokens.fieldPassword	내 비밀번호
 apiTokens.formTitle	새 API 토큰
@@ -1243,6 +1280,7 @@ changePassword.addNavigationTitle	비밀번호 추가
 changePassword.addSubmitButton	비밀번호 추가
 ffmpegSettings.ffmpegPlaceholder	/usr/local/bin/ffmpeg
 ffmpegSettings.ffprobePlaceholder	/usr/local/bin/ffprobe
+ffmpegSettings.ffprobeTitle	FFprobe
 login.codeField	코드
 login.codeIntroAuthenticator	이 계정은 두 번째 단계가 필요합니다. 인증 앱의 6자리 코드를 입력하세요.
 login.codeIntroRecovery	복구 코드 중 하나를 입력하세요. 각 코드는 한 번만 사용할 수 있습니다.
@@ -1324,8 +1362,8 @@ trash.title	휴지통
 trash.searchPrompt	휴지통 검색
 trash.moveToTrash	휴지통으로 이동
 trash.deletePermanently	영구 삭제
-trash.deleteMessage#other	휴지통으로 이동하며, 휴지통은 삭제된 항목을 %lld일 동안 보관하므로 복원할 수 있습니다.
-trash.deleteMessageGeneric	휴지통으로 이동하며, 삭제된 항목은 휴지통에서 복원할 수 있습니다.
+trash.deleteMessage#other	휴지통은 삭제된 항목을 %lld일 동안 보관하므로 복원할 수 있습니다.
+trash.deleteMessageGeneric	삭제된 항목은 휴지통에서 복원할 수 있습니다.
 trash.deleteSomePermanent#other	그중 %lld개는 휴지통으로 이동할 수 없어 영구 삭제됩니다.
 trash.reasonDisabled	휴지통이 꺼져 있습니다.
 trash.reasonOtherDevice	볼륨의 휴지통과 다른 디스크에 있습니다.
@@ -1365,7 +1403,7 @@ trash.confirmDeleteMessage#other	항목 %lld개가 영구 삭제됩니다. 이 �
 trash.confirmEmptyTitle	휴지통을 비우시겠습니까?
 trash.confirmEmptyMessage	휴지통의 모든 항목이 영구 삭제됩니다. 이 작업은 되돌릴 수 없습니다.
 trash.restored#other	항목 %lld개 복원됨
-trash.renamed	"%1$@"은(는) 이름이 이미 사용 중이어서 "%2$@"(으)로 복원되었습니다.
+trash.renamed	“%1$@”은(는) 이름이 이미 사용 중이어서 “%2$@”(으)로 복원되었습니다.
 trash.notRestored#other	항목 %lld개를 복원할 수 없음.
 trash.deletedPermanently#other	항목 %lld개 영구 삭제됨
 trash.notDeleted#other	항목 %lld개를 삭제할 수 없음.
@@ -1391,7 +1429,7 @@ trash.sharesRestored#other	공유 링크 %lld개를 되살렸습니다
 trash.sharesDropped#other	공유 링크 %lld개를 삭제했습니다
 trash.loadFailed	휴지통을 불러올 수 없습니다.
 trash.folderLoadFailed	이 폴더를 열 수 없습니다.
-trash.folderEmpty	이 폴더는 비어 있습니다.
+trash.folderEmpty	이 폴더는 비어 있습니다
 trash.restoring	복원하는 중…
 trash.columnOriginalLocation	원래 위치
 trash.columnDeletedBy	삭제한 사람
@@ -1402,6 +1440,7 @@ media.subtitles	자막
 media.tracks	오디오 및 자막
 serverTools.navigationTitle	서버 도구
 serverTools.subtitle	서버가 썸네일, 검색, 압축 파일에 사용하는 선택 프로그램입니다.
+serverTools.unavailable	서버 도구는 관리자만 사용할 수 있습니다.
 serverTools.installed	설치됨
 serverTools.missing	없음
 serverTools.notUsed	사용 안 함
@@ -1414,6 +1453,10 @@ shareUpload.startedDeferred	NextExplorer용으로 저장했습니다. 앱을 열
 menu.goToFolderPlaceholder	문서/보고서
 menu.toggleSidebar	사이드바 보기 전환
 menu.hideInspector	속성 보기 숨기기
+menu.newFolder	폴더 만들기
+menu.newFile	파일 생성
+menu.getInfo	정보 보기
+menu.selectAll	모두 선택
 emptyState.dropHintFiles	파일 또는 사진 앱에서 파일을 여기로 드래그할 수도 있습니다.
 emptyState.dropHintFinder	Finder에서 파일을 여기로 드래그할 수도 있습니다.
 login.stepServer	서버
@@ -1436,6 +1479,7 @@ common.decrease	감소
 common.increase	증가
 common.moreInfo	추가 정보
 common.retryFailed	실패한 항목 재시도
+common.filters	필터
 common.clearFinished	완료된 항목 지우기
 versionedFiles.pathHeader	경로
 versionedFiles.versionsHeader	버전
@@ -1477,11 +1521,14 @@ requireSignIn.toggle	로그인 요구
 emptyGuide.goToBrowse	탐색으로 이동
 emptyGuide.favoritesTitle	클릭 한 번으로 폴더 열기
 emptyGuide.favoritesTitleTouch	탭 한 번으로 폴더 열기
+emptyGuide.favoritesTitleCard	즐겨 찾는 폴더를 골라보세요
 emptyGuide.favoritesBody	탐색에서 폴더를 오른쪽 클릭하고 ‘%1$@’를 선택하세요.\n여기에 표시되며, ‘%2$@’로 이름, 색상, 아이콘을 지정할 수 있습니다.
 emptyGuide.favoritesBodyTouch	탐색에서 폴더를 길게 누르고 ‘%1$@’를 선택하세요.\n여기에 표시되며, ‘%2$@’로 이름, 색상, 아이콘을 지정할 수 있습니다.
 emptyGuide.sharedTitle	링크로 공유
+emptyGuide.sharedTitleCard	아직 공유한 항목이 없습니다
 emptyGuide.sharedBody	탐색에서 파일이나 폴더를 오른쪽 클릭하고 ‘%@’를 선택하세요.\n링크가 여기에 표시되며, 누가 언제까지 열 수 있는지도 보입니다.
 emptyGuide.sharedBodyTouch	탐색에서 파일이나 폴더를 길게 누르고 ‘%@’를 선택하세요.\n링크가 여기에 표시되며, 누가 언제까지 열 수 있는지도 보입니다.
+emptyGuide.sharedBodyCard	탐색에서 만든 링크가 열 수 있는 사람과 함께 여기에 표시됩니다.
 emptyGuide.sharedWithMeTitle	아직 공유받은 항목이 없습니다
 emptyGuide.offlineTitle	이 Mac에 파일 보관
 emptyGuide.offlineTitleDevice	이 기기에 파일 보관
@@ -1560,6 +1607,17 @@ emptyGuide.listFailedNoAccessTitle	접근 권한이 없습니다
 emptyGuide.listFailedNoAccessBody	서버 관리자에게 계정 접근 권한을 요청하세요.
 emptyGuide.listFailedOtherTitle	이 목록을 불러올 수 없음
 emptyGuide.listFailedOtherBody	잠시 후 다시 시도하세요. 계속 발생하면 아래 세부사항이 서버 관리자에게 도움이 됩니다.
+emptyGuide.listFailedOtherBodyShort	잠시 후 다시 시도하세요.
+emptyGuide.showDetails	세부사항 보기
+emptyGuide.hideDetails	세부사항 숨기기
+emptyGuide.noConnection	연결 없음
+emptyGuide.noResponse	응답 없음
+emptyGuide.status403	금지됨
+emptyGuide.status404	찾을 수 없음
+emptyGuide.status500	내부 서버 오류
+emptyGuide.status502	잘못된 게이트웨이
+emptyGuide.status503	서비스를 사용할 수 없음
+emptyGuide.status504	게이트웨이 시간 초과
 macSettings.addAccountOnHeader	계정 추가 위치
 macSettings.anotherServer	다른 서버
 macSettings.anotherServerDetail	서버 주소 입력
@@ -1607,3 +1665,11 @@ browse.launchFolderInfoTitle	홈 폴더
 browse.launchFolderInfoMessage	이 폴더는 앱을 실행할 때 열립니다. 변경하려면 다른 폴더의 더보기 메뉴에서 실행 시 열기를 선택하세요.
 settings.toggleShowExtensionWhenRenaming	이름 변경 시 확장자 표시
 settings.toggleShowExtensionWhenRenamingInfo	이름 변경 입력란은 .pdf 같은 파일 확장자를 숨기고 저장할 때 다시 붙여, 이름을 바꾸다가 파일 형식이 실수로 바뀌지 않게 합니다. 확장자를 보고 편집하려면 켜세요.
+settings.toggleShowExtensionWhenRenamingHint	꺼져 있으면 이름을 변경해도 파일 유형이 실수로 바뀌지 않습니다.
+settings.brandingNameAndLogo	이름 및 로고
+settings.serverFeaturesHeader	기능
+settings.storageFootnoteDevice	캐시를 지우면 이 기기에만 영향을 주며 서버에서는 아무것도 바뀌지 않습니다.
+settings.sectionPasting	붙여넣기
+settings.moreAccountsBadge	+%lld
+settings.switchAccountTitle	계정을 전환하시겠습니까?
+settings.switchAccountMessage	%2$@의 %1$@(으)로 전환하시겠습니까?

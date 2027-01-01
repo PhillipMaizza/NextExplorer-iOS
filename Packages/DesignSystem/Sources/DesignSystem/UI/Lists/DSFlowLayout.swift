@@ -90,7 +90,7 @@ public struct DSFlowLayout: Layout {
     DSFlowLayout(horizontalSpacing: .space8, verticalSpacing: .space8, isRowCentered: true) {
         ForEach(["Create Folder", "Create File", "Paste 3 items"], id: \.self) { title in
             Text(title)
-                .type(.label4)
+                .type(.body3(.semibold))
                 .padding(.horizontal, .space12)
                 .padding(.vertical, .space8)
                 .background(Capsule().fill(Color.backgroundSecondary))

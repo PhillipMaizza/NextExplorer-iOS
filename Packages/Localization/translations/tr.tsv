@@ -40,11 +40,12 @@ select.selectAll	Tümünü Seç
 select.deselectAll	Tüm Seçimi Kaldır
 select.listView	Liste Görünümü
 select.gridView	Izgara Görünümü
-emptyState.folderEmpty	Bu klasör boş.
+emptyState.folderEmpty	Bu klasör boş
+emptyState.folderEmptyBody	Fotoğraf, belge, video veya burada saklamak istediğiniz herhangi bir şeyi ekleyin.
 emptyState.loadFailed	Sunucuya ulaşılamadı.
-emptyState.noSearchMatches	“%@” için eşleşme yok.
-accessMode.readonly	Salt Okunur
-accessMode.readwrite	Okuma ve Yazma
+emptyState.noSearchMatches	“%@” için eşleşme yok
+accessMode.readonly	Salt okunur
+accessMode.readwrite	Okuma ve yazma
 shareTarget.anyone	Bağlantıya sahip herkes
 shareTarget.users	Belirli kullanıcılar
 directLinkMode.auto	Otomatik
@@ -106,7 +107,7 @@ browse.deleteMessage	Bu işlem geri alınamaz.
 browse.deleteLinkedSharesOne	Bu işlem ayrıca buraya işaret eden 1 paylaşım bağlantısını da kaldırır.
 browse.deleteLinkedSharesMany	Bu işlem ayrıca buraya işaret eden %lld paylaşım bağlantısını da kaldırır.
 browse.deleteLinkedSharesUnavailable	Buraya işaret eden paylaşım bağlantıları denetlenemedi. Var olanlar çalışmayı durduracak.
-browse.searchNoMatchesInFolder	“%@” için eşleşme yok.
+browse.searchNoMatchesInFolder	“%@” için eşleşme yok
 browse.searchEverywhere	Her yerde ara
 browse.searchFailed	Arama yapılamadı. Bağlantınızı kontrol edip tekrar deneyin.
 browse.progressExtracting	Arşivden çıkarılıyor…
@@ -121,8 +122,9 @@ browse.destinationPickerMoveTitle	Şuraya taşı
 browse.destinationPickerConfirmMove	Buraya Taşı
 browse.destinationPickerCopyTitle	Şuraya kopyala
 browse.destinationPickerConfirmCopy	Buraya Kopyala
+browse.destinationPickerInside	%@ içinde
 browse.actionMoveTo	Şuraya taşı
-browse.actionCopyTo	Şuraya kopyala
+browse.actionCopyTo	Klasöre kopyala
 browse.destinationPickerNoFolders	Burada klasör yok
 browse.destinationPickerLoadFailed	Klasörler yüklenemedi.
 browse.destinationPickerMoveItems#one	%lld Öğeyi Taşı
@@ -154,7 +156,9 @@ browse.transferMovedWithSkipped#other	%1$lld öğe taşındı, %2$lld atlandı
 browse.transferCopiedWithSkipped#one	%1$lld öğe kopyalandı, %2$lld atlandı
 browse.transferCopiedWithSkipped#other	%1$lld öğe kopyalandı, %2$lld atlandı
 browse.transferConflictTitle	Öğeler değiştirilsin mi?
-browse.transferConflictMessageOne	"%@" bu klasörde zaten var.
+browse.transferConflictTitleOne	“%@” değiştirilsin mi?
+browse.transferConflictMessageOne	“%@” bu klasörde zaten var.
+browse.transferConflictMessageNamed	Bu klasörde zaten var.
 browse.transferConflictMessageMany	%lld öğe bu klasörde zaten var.
 browse.transferConflictReplace	Değiştir
 browse.transferConflictKeepBoth	İkisini de Tut
@@ -208,11 +212,13 @@ uploads.cameraDeniedTitle	Kamera erişimi gerekli
 uploads.cameraDeniedMessage	Fotoğraf veya video çekmek için Ayarlar'da kamera erişimine izin verin.
 uploads.destinationTitle	Şuraya yükle
 uploads.destinationConfirm	Buraya yükle
+uploads.reviewPickFolderHint	Bu dosyaların yükleneceği klasörü seçin.
+uploads.destinationRootNotice	Dosyalar kök klasöre yüklenemez. Yüklemek için bir klasör açın.
 uploads.reviewTitleOne	1 dosya yükle
 uploads.reviewTitleMany	%lld dosya yükle
 uploads.reviewSameName	Aynı ad
 uploads.reviewSameNameNote	Bazı dosyaların adı aynı. Birinin adını değiştirin veya kaldırın.
-uploads.reviewSectionPath	Yol
+uploads.reviewSectionPath	Klasör
 uploads.reviewTotal	Toplam %@
 uploads.reviewChooseFolder	Bir klasör seçin
 uploads.reviewUploadButton	Yükle
@@ -236,6 +242,8 @@ uploads.completeMany	%lld dosya yüklendi
 uploads.failedGeneric	Bu dosya yüklenemedi.
 uploads.clear	Temizle
 uploads.emptyList	Henüz yükleme yok.
+uploads.emptyTitle	Henüz yükleme yok
+uploads.emptyHint	Yüklediğiniz dosyalar ilerleme durumuyla burada görünür.
 uploads.cancelAll	Tüm yüklemeleri iptal et
 shared.navigationTitle	Paylaşılanlar
 shared.segmentByMe	Benim paylaştıklarım
@@ -322,6 +330,7 @@ shared.metaSharedBy	Paylaşan
 shared.metaSharedWith	Paylaşılan kişi
 shared.anyoneWithLink	Bağlantıya sahip herkes
 shared.actionShareLink	Paylaşım bağlantısı
+shared.moreRecipients	+%lld
 shared.copiedShareLink	Paylaşım bağlantısı kopyalandı
 shared.copiedFolderZip	Klasör ZIP bağlantısı kopyalandı
 shared.copiedDirectFile	Doğrudan dosya bağlantısı kopyalandı
@@ -394,6 +403,7 @@ uploadSettings.chunkedEnable	Parçalı yüklemeyi etkinleştir
 uploadSettings.chunkedEnableHelp	Büyük dosyaları birden çok küçük istekle göndermek için TUS kullanır.
 uploadSettings.chunkSize	Parça boyutu
 uploadSettings.chunkSizeHelp	Her yükleme isteğinin en büyük boyutu. Bunu ters proxy sınırınızın altında tutun. Daha küçük parçalar daha akıcı ilerleme sağlar.
+uploadSettings.chunkSizeValue	%lld MiB
 uploadSettings.autoFallback	Parçalıya otomatik geçiş
 uploadSettings.autoFallbackHelp	Ters proxy gövde boyutunu reddettiği için doğrudan yükleme başarısız olursa, otomatik olarak parçalı yüklemeye geçilir.
 uploadSettings.unavailable	Yükleme ayarları yalnızca yöneticiler tarafından kullanılabilir.
@@ -406,6 +416,7 @@ ffmpegSettings.invalid	Her iki yol da / ile başlayan mutlak kapsayıcı yollar�
 ffmpegSettings.defaultHelp	Ortamdaki FFMPEG_PATH veya FFPROBE_PATH'i, ardından paketlenmiş çalıştırılabilir dosyayı kullanmak için yolu boş bırakın. Değişiklikler hemen uygulanır.
 ffmpegSettings.unavailable	FFmpeg ayarları yalnızca yöneticiler tarafından kullanılabilir.
 ffmpegSettings.saveButton	Değişiklikleri Kaydet
+ffmpegSettings.ffprobeTitle	FFprobe
 ffmpegSettings.detected	Algılandı: %@
 searchIndexSettings.navigationTitle	Arama Dizini
 searchIndexSettings.subtitle	Yolları içerik dizinlemesinin dışında tutun.
@@ -415,6 +426,7 @@ searchIndexSettings.locked	Ortamda %@ tarafından ayarlandı, bu yüzden burada 
 searchIndexSettings.environment	Ortam tarafından tanımlanan hariç tutmalar
 searchIndexSettings.additional	Ek hariç tutmalar
 searchIndexSettings.none	Yapılandırılmış yol yok
+searchIndexSettings.placeholder	Backups/2024
 searchIndexSettings.addButton	Ekle
 searchIndexSettings.unavailable	Arama dizini ayarları yalnızca yöneticiler tarafından kullanılabilir.
 searchIndexSettings.saveButton	Değişiklikleri Kaydet
@@ -430,6 +442,7 @@ folderSizeSettings.locked	Ortamda %@ tarafından ayarlandı, bu yüzden burada d
 folderSizeSettings.environment	Ortam tarafından tanımlanan hariç tutmalar
 folderSizeSettings.additional	Ek hariç tutmalar
 folderSizeSettings.none	Yapılandırılmış yol yok
+folderSizeSettings.placeholder	Stacks/docker/overlay2
 folderSizeSettings.addButton	Ekle
 folderSizeSettings.unavailable	Klasör boyutu ayarları yalnızca yöneticiler tarafından kullanılabilir.
 folderSizeSettings.saveButton	Değişiklikleri Kaydet
@@ -529,16 +542,16 @@ trashSettings.verifyOk	Her birimin çöp kutusu tutarlı.
 trashSettings.verifyIssues	Bulunan sorunlar: %lld
 trashSettings.zoneProblems	Sorunlar: %lld
 trashSettings.journalHeader	Günlük
-trashSettings.eventEvicted	"%@" yer açmak için saklama süresi dolmadan kaldırıldı
-trashSettings.eventAdopted	"%@" bir kesintiden sonra kurtarıldı
-trashSettings.eventLost	"%@" içeriği eksikti
-trashSettings.eventFailed	"%@" kaldırılamadı
+trashSettings.eventEvicted	“%@” yer açmak için saklama süresi dolmadan kaldırıldı
+trashSettings.eventAdopted	“%@” bir kesintiden sonra kurtarıldı
+trashSettings.eventLost	“%@” içeriği eksikti
+trashSettings.eventFailed	“%@” kaldırılamadı
 trashSettings.eventBreaker	Aynı anda çok fazla öğe eksik: hiçbir şey değiştirilmedi
-trashSettings.eventForgotten	"%@" bir yönetici tarafından unutuldu
-trashSettings.eventVersionEvicted	"%@" öğesinin bir sürümü yer açmak için kaldırıldı
+trashSettings.eventForgotten	“%@” bir yönetici tarafından unutuldu
+trashSettings.eventVersionEvicted	“%@” öğesinin bir sürümü yer açmak için kaldırıldı
 trashSettings.eventVersionFailed	Bir sürüm kaldırılamadı
 trashSettings.eventVersionLost	Bir sürümün içeriği eksikti
-trashSettings.eventVersionTooLarge	"%@" tüm alandan büyük: değiştirdiği içerik korunmadı
+trashSettings.eventVersionTooLarge	“%@” tüm alandan büyük: değiştirdiği içerik korunmadı
 trashSettings.eventVersionsBreaker	Aynı anda çok fazla sürüm eksik: hiçbir şey değiştirilmedi
 versionedFiles.navigationTitle	Dosya Sürümleri
 versionedFiles.subtitle	Geçmişi olan her dosya, nerede olursa olsun. Kişisel klasörler dahil her alandaki yolları gösterir, bu yüzden yalnızca yöneticilere yöneliktir.
@@ -569,7 +582,7 @@ versionedFiles.versionBy	Ekleyen: %@
 versionedFiles.deleteSelectedNone	Seçilenleri Sil
 versionedFiles.deleteSelected	Seçilenleri Sil (%lld)
 versionedFiles.deleteAll	Tüm Sürümleri Sil
-versionedFiles.confirmAllTitle	"%@" öğesinin her sürümü silinsin mi?
+versionedFiles.confirmAllTitle	“%@” öğesinin her sürümü silinsin mi?
 versionedFiles.confirmSomeTitle	Seçilen sürümler (%lld) silinsin mi?
 versionedFiles.confirmMessage	Silinen sürümler geri getirilemez.
 versionedFiles.confirmDelete	Sil
@@ -579,20 +592,29 @@ versionedFiles.pageRange	%1$lld ile %2$lld arası, toplam %3$lld
 accessRules.navigationTitle	Klasör Erişim Kuralları
 accessRules.subtitle	Belirli yollar için okuma ve yazma erişimini geçersiz kılın.
 accessRules.addRule	Kural Ekle
+accessRules.errorPath	“%@” bir birimin içindeki bir klasörün yolu değil.
 accessRules.empty	Yapılandırılmış erişim kuralı yok.
 accessRules.emptyHint	Bir yol için erişimi geçersiz kılmak üzere kural ekleyin.
 accessRules.pathLabel	Yol
+accessRules.pathPlaceholder	Documents/Reports
 accessRules.recursive	Alt Klasörlere Uygula
-accessRules.permissionReadWrite	Okuma ve Yazma
-accessRules.permissionReadOnly	Salt Okunur
+accessRules.permissionReadWrite	Okuma ve yazma
+accessRules.permissionReadOnly	Salt okunur
 accessRules.permissionHidden	Gizli
 accessRules.remove	Kaldır
+accessRules.removeMessage	“%@” için yeniden olağan erişim geçerli olur.
+accessRules.removeTitle	Bu kural kaldırılsın mı?
+accessRules.onlyThisFolder	Yalnızca bu klasör
+accessRules.withSubfolders	Alt klasörlerle
+accessRules.removeRule	Kuralı kaldır
+accessRules.newRule	Yeni kural
 accessRules.unavailable	Erişim kuralları yalnızca yöneticiler tarafından kullanılabilir.
 accessRules.saveButton	Değişiklikleri Kaydet
 settings.changesSaved	Değişiklikler kaydedildi
 settings.rowThumbnails	Küçük Resimler
 settings.rowAccessRules	Klasör Erişim Kuralları
 settings.navigationTitle	Ayarlar
+settings.appVersion	v. %1$@ (b. %2$@)
 settings.sectionGeneral	Genel
 settings.sectionDisplay	Görünüm
 settings.sectionStorage	Depolama
@@ -660,6 +682,7 @@ serverDetails.changeLogo	Simgeyi Değiştir
 serverDetails.takePhoto	Fotoğraf Çek
 serverDetails.chooseFromGallery	Galeriden Yükle
 serverDetails.nameLabel	Sunucu Adı
+serverDetails.namePlaceholder	Explorer
 serverDetails.nameErrorEmpty	Sunucu adı boş olamaz.
 serverDetails.urlLabel	Sunucu URL'si
 serverDetails.urlFootnote	NextExplorer örneğinizin kurulu olduğu adres. Değiştirmek için oturumu kapatıp sunucuyu yeniden ekleyin.
@@ -672,6 +695,7 @@ fileInfo.navigationTitleFolder	Klasör
 fileInfo.rowKind	Tür
 fileInfo.rowSize	Boyut
 fileInfo.rowLocation	Konum
+fileInfo.rowCoordinates	Koordinatlar
 fileInfo.rowDateModified	Değiştirilme Tarihi
 fileInfo.rowDateCreated	Oluşturulma Tarihi
 fileInfo.rowContains	İçerik
@@ -690,15 +714,16 @@ fileInfo.rowDateTaken	Çekim Tarihi
 fileInfo.rowDuration	Süre
 fileInfo.partialScan	Kısmi tarama sayıldı: bu klasör çok büyük.
 permissions.title	İzinler
+permissions.errorAccountName	Yalnızca harf, rakam, “.”, “-” ve “_” kullanın; bir harf, rakam veya “_” ile başlayın.
 permissions.titleFor	“%@” izinleri
 permissions.sectionMode	Mod
 permissions.numericLabel	Sayısal
 permissions.applyToEnclosed	İçindeki öğelere uygula
-permissions.applyPermissions	İzinleri Uygula
+permissions.apply	Uygula
 permissions.fieldOwner	Sahip
 permissions.fieldGroup	Grup
 permissions.ownershipNote	Sahipliği değiştirmek genellikle sunucuda root veya yönetici ayrıcalıkları gerektirir.
-permissions.applyOwnership	Sahipliği Uygula
+permissions.modeSavedOwnershipFailed	Mod kaydedildi, ancak sahip ve grup kaydedilmedi.
 permissions.scopeOwner	Sahip
 permissions.scopeGroup	Grup
 permissions.scopeOthers	Diğerleri
@@ -708,7 +733,8 @@ permissions.rightExecute	Çalıştırma
 permissions.rightOpen	Aç
 permissions.rightRun	Çalıştır
 permissions.scopeEveryone	Herkes
-archive.emptyFolder	Bu klasör boş.
+archive.emptyFolder	Bu klasör boş
+archive.emptyArchive	Bu arşiv boş.
 archive.unreadable	Bu arşiv boş veya okunamıyor.
 archive.openFailed	Bu dosya açılamadı.
 archive.openArchiveFailed	Bu arşiv açılamadı.
@@ -717,6 +743,9 @@ archive.passwordProtected	Bu arşiv parola ile korunuyor.
 archive.tooManyEntries	Bu arşiv açılamayacak kadar çok öğe içeriyor.
 archive.entryEncrypted	Bu dosya şifreli ve önizlenemiyor.
 gallery.loadFailed	Bu görsel yüklenemedi.
+gallery.passwordProtected	Bu belge parola korumalı.
+gallery.passwordPlaceholder	Parola
+gallery.passwordInvalid	Yanlış parola.
 gallery.loadFailedTitle	%@ yüklenemedi
 gallery.decodeFailed	Dosya hasarlı olabilir veya bu Mac'in okuyamadığı bir biçimde olabilir.
 gallery.checkConnection	Bağlantıyı kontrol edip yeniden deneyin.
@@ -730,6 +759,7 @@ userManagement.searchPrompt	Kullanıcı ara
 userManagement.createUser	Kullanıcı Oluştur
 userManagement.badgeAdmin	Yönetici
 userManagement.emptyList	Henüz kullanıcı yok.
+userManagement.clearSearch	Aramayı temizle
 userManagement.noSearchMatches	“%@” ile eşleşen kullanıcı yok.
 userManagement.sortType	Tür
 userManagement.sortName	Ad
@@ -739,6 +769,7 @@ userManagement.tabSecurity	Güvenlik
 userManagement.tabVolumes	Birimler
 userManagement.createNavigationTitle	Kullanıcı Oluştur
 userManagement.createEmailField	E-posta
+userManagement.createEmailPlaceholder	name@example.com
 userManagement.createUsernameField	Kullanıcı adı (isteğe bağlı)
 userManagement.createUsernamePlaceholder	E-postadan türetilir
 userManagement.createPasswordPlaceholder	En az %lld karakter
@@ -755,6 +786,9 @@ userManagement.setPasswordSetIntro	%@ kullanıcısına SSO olmadan oturum açabi
 userManagement.toastProfileUpdated	Profil güncellendi
 userManagement.toastAdminGranted	Yönetici yetkisi verildi
 userManagement.toastUserRemoved	Kullanıcı kaldırıldı
+userManagement.toastUnlocked	Hesabın kilidi açıldı
+userManagement.toastTwoFactorReset	İki faktörlü doğrulama sıfırlandı
+userManagement.toastPasskeysRemoved	Geçiş anahtarları kaldırıldı
 userManagement.toastUserCreated	Kullanıcı oluşturuldu
 userManagement.toastPasswordUpdated	Parola güncellendi
 userManagement.toastVolumeSaved	Birim kaydedildi
@@ -762,6 +796,8 @@ userManagement.toastVolumeRemoved	Birim kaldırıldı
 userManagement.errorEmailRequired	E-posta gerekli.
 userManagement.errorEmailInvalid	Geçerli bir e-posta adresi girin.
 userManagement.errorUsernameRequired	Kullanıcı adı gerekli.
+userManagement.errorUsernameTaken	Bu kullanıcı adı zaten kullanılıyor.
+userManagement.errorEmailTaken	Bu e-posta zaten kullanılıyor.
 userManagement.errorPasswordTooShort	En az %lld karakter kullanın.
 userDetail.fallbackName	Kullanıcı
 userDetail.sectionGeneralInfo	Genel Bilgiler
@@ -774,6 +810,7 @@ userDetail.profileDisplayNamePlaceholder	Görünen ad
 userDetail.profileUsernameField	Kullanıcı adı
 userDetail.profileUsernamePlaceholder	Kullanıcı adı
 userDetail.profileEmailField	E-posta
+userDetail.profileEmailPlaceholder	name@example.com
 userDetail.profileSave	Değişiklikleri Kaydet
 userDetail.roleAdmin	Yönetici
 userDetail.roleAdminSubtitle	Dosyalar, paylaşımlar ve kullanıcılar üzerinde tam denetim.
@@ -792,6 +829,9 @@ userDetail.dangerZoneRemoveUser	Kullanıcıyı Kaldır
 userDetail.volumesNone	Atanmış birim yok.
 userDetail.volumesNoneSubtitle	Bu kullanıcı yalnızca varsayılan paylaşılan alanı görür.
 userDetail.volumesAssign	Birim Ata
+userDetail.volumeErrorLabelTaken	Bu kullanıcının bu adda bir birimi zaten var.
+userDetail.volumeErrorPathTaken	Bu klasör zaten bu kullanıcıya atanmış.
+userDetail.volumeErrorReservedLabel	Sunucu “%@” adını kendine ayırıyor. Başka bir ad seçin.
 userDetail.volumesFootnote	Birimler, kullanıcıya varsayılan paylaşılan alanın dışındaki bir dizine erişim verir. Bir birimi kaldırmak dosyaları asla silmez.
 userDetail.volumeEditAccessibility	%@ öğesini düzenle
 userDetail.volumeRemoveAccessibility	%@ öğesini kaldır
@@ -799,6 +839,20 @@ userDetail.removeVolumeTitle	Birim Kaldırılsın mı?
 userDetail.removeVolumeMessage	%@ bu kullanıcıdan çıkarıldı. Dizinin kendisine dokunulmaz.
 userDetail.removeUserTitle	Kullanıcı Kaldırılsın mı?
 userDetail.removeUserMessage	%@ erişimini hemen kaybeder. Sunucudaki dosyaları silinmez.
+userDetail.sectionAccountRecovery	Hesap Kurtarma
+userDetail.lockTitle	Oturum Açma Kilidi
+userDetail.lockedUntil	Çok fazla başarısız oturum açma denemesi nedeniyle şu zamana kadar kilitli: %@.
+userDetail.lockRelease	Kilidi Aç
+userDetail.twoFactorTitle	İki Faktörlü Doğrulama
+userDetail.twoFactorOn	Açık. Kullanıcı aygıtını ve kurtarma kodlarını kaybettiyse sıfırlayın.
+userDetail.twoFactorReset	Sıfırla
+userDetail.passkeysTitle	Geçiş Anahtarları
+userDetail.passkeysSubtitle	Tüm geçiş anahtarlarını kaldırır. Kullanıcı parolasıyla oturum açar ve ardından yeni bir geçiş anahtarı ekleyebilir.
+userDetail.passkeysRemove	Tümünü Kaldır
+userDetail.resetTwoFactorTitle	İki faktörlü doğrulama sıfırlansın mı?
+userDetail.resetTwoFactorMessage	%@ yeniden ayarlayana kadar ikinci adım olmadan oturum açabilir.
+userDetail.resetPasskeysTitle	Geçiş anahtarları kaldırılsın mı?
+userDetail.resetPasskeysMessage	%@ kullanıcısının tüm geçiş anahtarları kaldırılır. Parolayla oturum açar.
 userDetail.grantAdminTitle	Yönetici Yetkisi Verilsin mi?
 userDetail.grantAdminMessage	%@, dosyalar, paylaşımlar ve kullanıcılar üzerinde tam denetime sahip bir yönetici olur. Yöneticilerin yetkisi uygulamadan alınamaz.
 userDetail.volumeSheetLabelField	Etiket
@@ -834,6 +888,10 @@ login.serverInfoNeedCertificateDetail	Yalnızca sunucunun gerektirdiği söyleni
 login.serverInfoTitle	Sunucu nedir?
 login.serverInfoBody	NextExplorer kendi NextExplorer sunucunuza bağlanır. Sunucuyu bir yönetici çalıştırır, hesapları oluşturur ve web adresini sizinle paylaşır. Oturum açmak için bu adresi girin.\n\nHenüz sunucunuz yok mu? Kurulum kılavuzu nasıl barındıracağınızı gösterir.
 login.serverInfoGuide	Kurulum kılavuzunu aç
+login.serverInfoSetupTitle	Kendi sunucumu kurmak istiyorum
+login.serverInfoAdminTitle	Biri benim için kurdu
+login.serverInfoAdminBody	Sunucunun web adresini ve hesabınızı isteyin, ardından buraya girin.
+login.serverInfoBack	Oturum açmaya dön
 login.testConnection	Bağlantıyı sına
 login.identifierField	E-posta veya kullanıcı adı
 login.passwordField	Parola
@@ -916,6 +974,7 @@ apiTokens.fieldAccess	Erişim
 apiTokens.fieldExpiry	Son kullanma
 apiTokens.fieldLastUsed	Son kullanım
 apiTokens.fieldCreated	Oluşturuldu
+apiTokens.fieldStatus	Durum
 apiTokens.expiry30	30 gün sonra
 apiTokens.expiry90	90 gün sonra
 apiTokens.expiryYear	1 yıl sonra
@@ -932,7 +991,7 @@ apiTokens.issuedDone	Kopyaladım
 apiTokens.renameTitle	Belirteci Yeniden Adlandır
 apiTokens.renameSave	Kaydet
 apiTokens.revokeTitle	Belirteç Geçersiz Kılınsın mı?
-apiTokens.revokeMessage	"%@" kullanan her şey hemen çalışmayı durdurur. Bu işlem geri alınamaz.
+apiTokens.revokeMessage	“%@” kullanan her şey hemen çalışmayı durdurur. Bu işlem geri alınamaz.
 apiTokens.revokeConfirm	Geçersiz Kıl
 login.portHint	Bir bağlantı noktası ekleyin (ör. :3000). Çoğu ev laboratuvarı sunucusu düz 80 numaralı bağlantı noktasını dinlemez.
 login.errorInvalidServer	Geçerli bir sunucu adresi girin.
@@ -971,6 +1030,7 @@ browse.searchShowMore	Daha Fazla Göster
 browse.searchMatchedByName	Ad
 browse.searchMatchedByContent	İçerik
 browse.searchMatchedByBoth	Ad ve İçerik
+browse.searchFoundInLine	%1$lld. satırda bulundu: “%2$@”
 createShare.errorPasswordRequired	Bir parola girin veya parola korumasını kapatın.
 login.errorServer	Sunucuda bir sorun oluştu (hata %lld). Lütfen daha sonra tekrar deneyin.
 filter.all	Tüm Türler
@@ -1007,7 +1067,7 @@ offline.downloadingName	%@ indiriliyor
 offline.progressCount	%lld / %lld dosya
 offline.downloadFailed	Çevrimdışı indirme tamamlanamadı.
 offline.selectionTitle	Çevrimdışı İçin İndir
-offline.selectionEmpty	Bu klasör boş.
+offline.selectionEmpty	Bu klasör boş
 offline.selectionLoadFailed	Bu klasör yüklenemedi.
 offline.selectionEstimate	Tahmini İndirme
 offline.selectionDownload	İndir
@@ -1017,6 +1077,7 @@ offline.badgeAvailable	Çevrimdışı kullanılabilir
 offline.manageRow	Çevrimdışı Dosyaları Yönet
 offline.manageTitle	Çevrimdışı Dosyalar
 offline.manageEmpty	Çevrimdışı kullanım için indirilen bir şey yok.
+offline.manageEmptyTitle	Henüz bir şey indirilmedi
 offline.preferOfflineToggle	İndirilen Kopyaları Oynat
 offline.preferOfflineSubtitle	İndirilmiş bir video varsa akış yerine onu kullan.
 offline.tunnelSpeedNote	Sunucunuza uzak bir tünel üzerinden ulaşmak indirmeleri yavaşlatabilir. Büyük dosyalar için aynı ağa bağlanın ve sunucunuzun yerel adresini kullanın.
@@ -1056,6 +1117,8 @@ browse.today	Bugün
 browse.yesterday	Dün
 downloadQueue.navigationTitle	İndirme Kuyruğu
 downloadQueue.emptyList	Devam eden indirme yok.
+downloadQueue.emptyTitle	Henüz indirme yok
+downloadQueue.emptyHint	İndirdiğiniz dosyalar ilerleme durumuyla burada görünür.
 downloadQueue.statusSaved	Kaydedildi
 downloadQueue.cancelAll	Tüm indirmeleri iptal et
 downloadQueue.barFailedOne	1 indirme başarısız
@@ -1107,6 +1170,9 @@ fileInfo.newLink	Yeni Bağlantı
 fileInfo.versionCurrent	Geçerli
 fileInfo.quickFavorite	Favori
 fileInfo.versionActions	Sürüm eylemleri
+fileInfo.versionViewText	Metni görüntüle
+fileInfo.versionTextTruncated	Bu sürümün ilk bölümü gösteriliyor.
+fileInfo.versionReplaced	%@ değiştirildi.
 fileInfo.versionDownload	İndir
 fileInfo.versionSaveCopy	Kopya Olarak Kaydet
 fileInfo.versionRename	Yeniden Adlandır
@@ -1117,6 +1183,9 @@ fileInfo.versionUnpin	Bu Sürümü Saklamayı Bırak
 fileInfo.versionKept	Saklanıyor
 fileInfo.versionDelete	Sil
 fileInfo.versionRestored	%@ dosyasının önceki bir sürümü geri yüklendi.
+fileInfo.versionReplace	Başka bir dosyayı değiştir
+fileInfo.replaceTitle	Bu dosya değiştirilsin mi?
+fileInfo.replaceMessage	%1$@, %2$@ tarihli sürümle değiştirilir. Şu anki içeriği bir sürüm olarak saklanır.
 fileInfo.deleteTitle	Bu sürüm silinsin mi?
 fileInfo.deleteAll	Tüm Sürümleri Sil
 fileInfo.deleteAllTitle	Tüm sürümler silinsin mi?
@@ -1125,6 +1194,7 @@ macSettings.choose	Seç
 menu.forward	İleri
 menu.goToFolder	Klasöre Git
 menu.goToFolderTitle	Klasöre git:
+menu.goToFolderPlaceholder	Documents/Reports
 menu.copyPath	Yolu Kopyala
 menu.recentFolders	Son Klasörler
 menu.clearRecent	Menüyü Temizle
@@ -1137,13 +1207,21 @@ menu.quitTransfersMessage	Yüklemeler veya indirmeler hâlâ sürüyor. Şimdi �
 menu.quitTransfersConfirm	Çık
 menu.toggleSidebar	Kenar çubuğunu göster veya gizle
 menu.hideInspector	Denetçiyi Gizle
+menu.newFolder	Klasör Oluştur
+menu.newFile	Dosya Oluştur
+menu.getInfo	Bilgi Al
+menu.selectAll	Tümünü Seç
 media.play	Oynat
 media.pause	Duraklat
 media.position	Oynatma Konumu
 media.positionValue	%1$@ / %2$@
-media.clientCertificateUnsupported	Bu biçim, istemci sertifikası isteyen bir sunucudan akış olarak oynatılamaz. Oynatmak için dosyayı indirin.
+media.clientCertificateUnsupported	Bu biçim, istemci sertifikası isteyen bir sunucudan akış olarak oynatılamaz.
+media.audioTrack	Ses Parçası
+media.subtitles	Altyazılar
+media.tracks	Ses ve Altyazılar
 clientCertificate.title	İstemci Sertifikası
 clientCertificate.intro	Bazı sunucular yalnızca istemci sertifikası (mTLS) sunan cihazlara izin verir. Bu sunucu için size verilen .p12 veya .pfx dosyasını seçin.
+clientCertificate.serverLabel	Sunucu
 clientCertificate.certificateLabel	Sertifika
 clientCertificate.none	Yüklü sertifika yok
 clientCertificate.issuedBy	Veren: %@
@@ -1153,6 +1231,7 @@ clientCertificate.chooseFile	Dosya Seç
 clientCertificate.replace	Sertifikayı Değiştir
 clientCertificate.remove	Sertifikayı Kaldır
 clientCertificate.install	Yükle
+clientCertificate.fileLabel	Dosya
 clientCertificate.passwordLabel	Dosya Parolası
 clientCertificate.passwordPrompt	Dosyanın dışa aktarıldığı parola
 clientCertificate.chooseAnother	Başka Dosya Seç
@@ -1216,6 +1295,7 @@ settings.uploadDefaultsWithoutAsking	Sormadan Yükle
 settings.uploadDefaultsFooter	Diğer uygulamalardan NextExplorer'a paylaştığınız fotoğraflar ve dosyalar bu klasörde başlar. Sormadan Yükle açıkken doğrudan buraya yüklenir.
 settings.uploadDefaultsClear	Her Seferinde Sor
 common.change	Değiştir
+common.add	Ekle
 shareUpload.sessionUnreadable	NextExplorer bu cihazdaki oturumunuzu okuyamadı. NextExplorer'ı bir kez açın, sonra tekrar paylaşın.
 shareUpload.keepOpen	Hazırlama bitene kadar bunu açık tutun.
 shareUpload.checking	%@ bağlantısı denetleniyor…
@@ -1252,6 +1332,7 @@ serverSettings.featureOffUseSwitch	Yukarıdaki anahtarla açın.
 serverSettings.featureOffHowTo	Açmak için %@ değerini ayarlayıp kapsayıcıyı yeniden başlatın.
 trashSettings.environmentNote	Varsayılan değerler TRASH_ENABLED, TRASH_RETENTION_DAYS, TRASH_MAX_PERCENT ve TRASH_MAX_SIZE değişkenlerinden gelir.
 trashSettings.versionsEnvironmentNote	Varsayılan değerler VERSIONS_ENABLED, VERSIONS_KEEP_ALL_HOURS, VERSIONS_HOURLY_DAYS, VERSIONS_DAILY_DAYS, VERSIONS_MAX_PER_FILE ve VERSIONS_SESSION_CHECKPOINT_MINUTES değişkenlerinden gelir.
+trashSettings.violation	%1$@: %2$@
 versionedFiles.refresh	Yenile
 browse.actionAvailableOffline	Çevrimdışı kullanılabilir
 browse.actionKeepOffline	Çevrimdışı Tut
@@ -1294,9 +1375,9 @@ trash.title	Çöp Kutusu
 trash.searchPrompt	Çöp kutusunda ara
 trash.moveToTrash	Çöp Kutusuna Taşı
 trash.deletePermanently	Kalıcı Olarak Sil
-trash.deleteMessage#one	Çöp kutusuna gider; çöp kutusu silinen öğeleri geri yüklenebilmeleri için %lld gün saklar.
-trash.deleteMessage#other	Çöp kutusuna gider; çöp kutusu silinen öğeleri geri yüklenebilmeleri için %lld gün saklar.
-trash.deleteMessageGeneric	Çöp kutusuna gider; silinen öğeler oradan geri yüklenebilir.
+trash.deleteMessage#one	Çöp kutusu silinen öğeleri geri yüklenebilmeleri için %lld gün saklar.
+trash.deleteMessage#other	Çöp kutusu silinen öğeleri geri yüklenebilmeleri için %lld gün saklar.
+trash.deleteMessageGeneric	Silinen öğeler çöp kutusundan geri yüklenebilir.
 trash.deleteSomePermanent#one	Bunlardan %lld tanesi çöp kutusuna gidemez ve kalıcı olarak silinir.
 trash.deleteSomePermanent#other	Bunlardan %lld tanesi çöp kutusuna gidemez ve kalıcı olarak silinir.
 trash.reasonDisabled	Çöp kutusu kapalı.
@@ -1377,7 +1458,7 @@ trash.sharesDropped#one	%lld paylaşım bağlantısı silindi
 trash.sharesDropped#other	%lld paylaşım bağlantısı silindi
 trash.loadFailed	Çöp kutusu yüklenemedi.
 trash.folderLoadFailed	Bu klasör açılamadı.
-trash.folderEmpty	Bu klasör boş.
+trash.folderEmpty	Bu klasör boş
 trash.restoring	Geri yükleniyor…
 trash.columnOriginalLocation	Özgün Konum
 trash.columnDeletedBy	Silen
@@ -1405,6 +1486,7 @@ common.decrease	Azalt
 common.increase	Artır
 common.moreInfo	Daha Fazla Bilgi
 common.retryFailed	Başarısızları Yeniden Dene
+common.filters	Filtreler
 common.clearFinished	Bitenleri Temizle
 versionedFiles.pathHeader	Yol
 versionedFiles.versionsHeader	Sürümler
@@ -1441,6 +1523,14 @@ requireSignIn.fiveMinutes	5 dakika sonra
 requireSignIn.keepOfflineFiles	Çevrimdışı Dosyaları Koru
 requireSignIn.keepOfflineFilesFooter	Kapalıyken kilitleme bu hesabın çevrimdışı dosyalarını ve önbelleğe alınmış klasörlerini de bu cihazdan kaldırır.
 shareUpload.locked	NextExplorer kilitli. Uygulamayı aç, yeniden oturum aç ve sonra tekrar paylaş.
+shareUpload.deferredTitle	Büyük dosyalar bekliyor
+shareUpload.deferredBody#one	%lld büyük dosyayı yüklemek için NextExplorer’ı açın.
+shareUpload.deferredBody#other	%lld büyük dosyayı yüklemek için NextExplorer’ı açın.
+shareUpload.failureTooLarge#one	%lld dosya yüklenmedi. Sunucu bağlantınız bu kadar büyük dosyaları reddediyor. Yeniden paylaşın; NextExplorer dosyayı parçalar hâlinde gönderir.
+shareUpload.failureTooLarge#other	%lld dosya yüklenmedi. Sunucu bağlantınız bu kadar büyük dosyaları reddediyor. Yeniden paylaşın; NextExplorer dosyaları parçalar hâlinde gönderir.
+shareUpload.startedDeferred	NextExplorer için kaydedildi. Büyük dosyalarınızı yüklemek için uygulamayı açın.
+shareUpload.failedItemLine	%1$@: %2$@
+shareUpload.accountSummary	%1$@ · %2$@
 requireSignIn.navigationTitle	Oturum Açmayı İste
 requireSignIn.toggle	Oturum Açmayı İste
 
@@ -1448,11 +1538,14 @@ requireSignIn.toggle	Oturum Açmayı İste
 emptyGuide.goToBrowse	Gözat’a git
 emptyGuide.favoritesTitle	Klasörler bir tık uzakta
 emptyGuide.favoritesTitleTouch	Klasörler bir dokunuş uzakta
+emptyGuide.favoritesTitleCard	Favori klasörlerinizi seçin
 emptyGuide.favoritesBody	Gözat’ta bir klasöre sağ tıklayıp “%1$@” seçeneğini seçin.\nBurada görünür ve “%2$@” ona kendi adını, rengini ve simgesini verir.
 emptyGuide.favoritesBodyTouch	Gözat’ta bir klasörü basılı tutup “%1$@” seçeneğini seçin.\nBurada görünür ve “%2$@” ona kendi adını, rengini ve simgesini verir.
 emptyGuide.sharedTitle	Bağlantıyla paylaş
+emptyGuide.sharedTitleCard	Henüz hiçbir şey paylaşılmadı
 emptyGuide.sharedBody	Gözat’ta bir dosyaya veya klasöre sağ tıklayıp “%@” seçeneğini seçin.\nBağlantısı burada, kimin ne zamana kadar açabileceğiyle birlikte görünür.
 emptyGuide.sharedBodyTouch	Gözat’ta bir dosyayı veya klasörü basılı tutup “%@” seçeneğini seçin.\nBağlantısı burada, kimin ne zamana kadar açabileceğiyle birlikte görünür.
+emptyGuide.sharedBodyCard	Gözat bölümünde oluşturduğunuz bağlantılar, kimlerin açabileceğiyle birlikte burada görünür.
 emptyGuide.sharedWithMeTitle	Henüz sizinle bir şey paylaşılmadı
 emptyGuide.offlineTitle	Dosyaları bu Mac’te tut
 emptyGuide.offlineTitleDevice	Dosyaları bu cihazda tut
@@ -1513,6 +1606,11 @@ officeEditor.saving	Kaydediliyor…
 officeEditor.saved	Tüm değişiklikler kaydedildi
 officeEditor.viewOnly	Yalnızca görüntüleme
 browse.actionPreview	Önizleme
+browse.actionRefreshSize	Boyutu Yenile
+browse.newFilePlaceholder	notes.txt
+browse.destinationPickerRecent	Son Kullanılanlar
+browse.destinationPickerReplaceTitle	Hangi dosya değiştirilsin?
+browse.progressDeleting	Siliniyor…
 browse.searchInspectorTitle	Sonuç seçilmedi
 browse.searchInspectorTip	Nerede olduğunu ve nasıl eşleştiğini görmek için bir sonuç seçin.
 fileInfo.rowMatched	Eşleşme
@@ -1531,6 +1629,17 @@ emptyGuide.listFailedNoAccessTitle	Erişiminiz yok
 emptyGuide.listFailedNoAccessBody	Sunucu yöneticisinden hesabınıza erişim vermesini isteyin.
 emptyGuide.listFailedOtherTitle	Bu liste yüklenemedi
 emptyGuide.listFailedOtherBody	Biraz sonra yeniden deneyin. Tekrarlarsa aşağıdaki ayrıntılar sunucu yöneticisine yardımcı olur.
+emptyGuide.listFailedOtherBodyShort	Birazdan tekrar deneyin.
+emptyGuide.showDetails	Ayrıntıları Göster
+emptyGuide.hideDetails	Ayrıntıları Gizle
+emptyGuide.noConnection	Bağlantı yok
+emptyGuide.noResponse	Yanıt yok
+emptyGuide.status403	Yasak
+emptyGuide.status404	Bulunamadı
+emptyGuide.status500	Sunucu iç hatası
+emptyGuide.status502	Hatalı ağ geçidi
+emptyGuide.status503	Hizmet kullanılamıyor
+emptyGuide.status504	Ağ geçidi zaman aşımı
 macSettings.addAccountOnHeader	Şurada hesap ekle
 macSettings.anotherServer	Başka Sunucu
 macSettings.anotherServerDetail	Sunucu adresi girin
@@ -1562,6 +1671,7 @@ settings.serverFeatureFolderSizes	Klasör Boyutları
 settings.serverOlderNote	Bu sunucu, uygulamanın beklediğinden eski.
 excludedPaths.newPath	Yeni yol ekle
 common.defaultValue	Varsayılan: %@
+common.pair	%1$@, %2$@
 settings.otherAccounts#one	%lld diğer hesap
 settings.otherAccounts#other	%lld diğer hesap
 browse.searchEverywhereTitle	Burada yok mu?
@@ -1579,3 +1689,23 @@ browse.launchFolderInfoTitle	Ana Klasör
 browse.launchFolderInfoMessage	Bu klasör uygulamayı açtığınızda açılır. Değiştirmek için başka bir klasörün Daha Fazla menüsünden Açılışta Aç seçeneğini seçin.
 settings.toggleShowExtensionWhenRenaming	Yeniden adlandırırken uzantıyı göster
 settings.toggleShowExtensionWhenRenamingInfo	Yeniden adlandırma alanları .pdf gibi dosya uzantısını gizler ve kaydederken geri ekler; böylece yeniden adlandırma dosyanın türünü yanlışlıkla değiştirmez. Uzantıyı görmek ve düzenlemek için açın.
+settings.toggleShowExtensionWhenRenamingHint	Kapalıyken, yeniden adlandırma dosya türünü yanlışlıkla değiştiremez.
+settings.brandingNameAndLogo	Ad ve Logo
+settings.serverFeaturesHeader	Özellikler
+settings.storageFootnoteDevice	Önbelleği temizlemek yalnızca bu aygıtı etkiler; sunucudaki hiçbir şey değişmez.
+settings.sectionPasting	Yapıştırma
+settings.moreAccountsBadge	+%lld
+settings.switchAccountTitle	Hesap değiştirilsin mi?
+settings.switchAccountMessage	%2$@ üzerindeki %1$@ hesabına geçilsin mi?
+serverTools.unavailable	Sunucu araçları yalnızca yöneticiler tarafından kullanılabilir.
+serverTools.navigationTitle	Sunucu Araçları
+serverTools.subtitle	Sunucunun küçük resimler, arama ve arşivler için kullandığı isteğe bağlı programlar.
+serverTools.installed	Yüklü
+serverTools.missing	Eksik
+serverTools.notUsed	Kullanılmıyor
+serverTools.package	Paket: %@
+serverTools.missingFormats	Açılamıyor: %@
+ffmpegSettings.navigationTitle	FFmpeg
+ffmpegSettings.ffmpegPlaceholder	/usr/local/bin/ffmpeg
+ffmpegSettings.ffprobePlaceholder	/usr/local/bin/ffprobe
+serverSettings.detailSeparator	 · 

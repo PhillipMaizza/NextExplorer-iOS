@@ -50,7 +50,8 @@ struct ServerInfoSheet: View {
         VStack(alignment: .leading, spacing: FormSheetMetrics.spacing) {
             HStack(alignment: .top, spacing: .space12) {
                 DialogHeading(title: L10n.Login.serverInfoTitle, message: paragraphs.first)
-                DSCloseButton(style: .dialog, action: onClose)
+                DSCloseButton(action: onClose)
+                    .keyboardShortcut(.cancelAction)
             }
             HStack(alignment: .top, spacing: .space12) {
                 if let setup = paragraphs.dropFirst().first {
@@ -66,7 +67,7 @@ struct ServerInfoSheet: View {
                     icon: IconKit.chat,
                     title: L10n.Login.serverInfoAdminTitle,
                     text: L10n.Login.serverInfoAdminBody,
-                    button: (L10n.Login.serverInfoBack, .outline),
+                    button: (L10n.Login.serverInfoBack, .secondary),
                     action: onClose
                 )
             }
@@ -101,7 +102,7 @@ struct ServerInfoSheet: View {
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: .zero)
             Button(button.title, action: action)
-                .buttonStyle(.regularDS(button.style, size: FormSheetMetrics.buttonSize))
+                .buttonStyle(.ds(button.style, size: FormSheetMetrics.buttonSize))
         }
         .padding(.space16)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -146,15 +147,16 @@ struct ServerInfoSheet: View {
             ScrollView(.horizontal) {
                 HStack(spacing: .space12) {
                     box(icon: IconKit.key, title: L10n.Login.serverInfoAdminTitle) {
-                        need(IconKit.globe, L10n.Login.serverInfoNeedAddress, L10n.Login.serverInfoNeedAddressDetail)
+                        need(IconKit.web, L10n.Login.serverInfoNeedAddress, L10n.Login.serverInfoNeedAddressDetail)
                         need(IconKit.person, L10n.Login.serverInfoNeedAccount, L10n.Login.serverInfoNeedAccountDetail)
                         need(
-                            IconKit.shield,
+                            IconKit.certificate,
                             L10n.Login.serverInfoNeedCertificate,
                             L10n.Login.serverInfoNeedCertificateDetail
                         )
                         Spacer(minLength: .zero)
-                        DSButton(L10n.Login.serverInfoBack, style: .primary, action: onClose)
+                        Button(L10n.Login.serverInfoBack, action: onClose)
+                            .buttonStyle(.ds(.primary, width: .full))
                     }
                     .id(InfoBox.signIn)
                     box(icon: IconKit.serverRack, title: L10n.Login.serverInfoSetupTitle) {
@@ -164,7 +166,8 @@ struct ServerInfoSheet: View {
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                         Spacer(minLength: .zero)
-                        DSButton(L10n.Login.serverInfoGuide, style: .outline, action: openGuide)
+                        Button(L10n.Login.serverInfoGuide, action: openGuide)
+                            .buttonStyle(.ds(.secondary, width: .full))
                     }
                     .id(InfoBox.setUp)
                 }

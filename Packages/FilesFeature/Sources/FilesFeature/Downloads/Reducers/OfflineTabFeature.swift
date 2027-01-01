@@ -28,7 +28,7 @@ public struct OfflineTabFeature {
         public var icon: Image {
             switch self {
             case .name: IconKit.textformat
-            case .size: IconKit.size
+            case .size: IconKit.drive
             case .dateAdded: IconKit.calendar
             }
         }
@@ -40,6 +40,7 @@ public struct OfflineTabFeature {
         /// The load lifecycle: `.idle` → `.loaded` / `.failed` (the initial scan is local and
         /// synchronous, so `.loading` only ever shows during an explicit refresh).
         var phase: DataPhase = .idle
+        var failureDetails = FailureDetails.hidden
         /// A failed delete, or a refresh failure over an already populated list, surfaced as a
         /// toast rather than the full screen `phase.errorMessage`.
         var actionErrorMessage: String?
@@ -94,6 +95,7 @@ public struct OfflineTabFeature {
         case onAppear
         case sortSheetButtonTapped
         case refreshButtonTapped
+        case failureDetailsButtonTapped
         case allDownloadsRemoved
         case downloadsResponse(Result<[LocalDownload], FilesClientError>)
         case savedFile(SavedFileActionsFeature.Action)

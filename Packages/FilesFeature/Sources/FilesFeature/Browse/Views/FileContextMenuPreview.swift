@@ -1,3 +1,4 @@
+import AppStorageKeys
 import CoreModels
 import DesignSystem
 import FilesSupport
@@ -13,12 +14,35 @@ struct FileContextMenuPreview: View {
     let item: FileItem
     let serverURL: URL
     let shouldShowThumbnails: Bool
+    @AppStorage(AppStorageKeys.dateDisplayFormat) private var dateFormatRaw = DateDisplayFormat.system.rawValue
+
+    private var dateFormat: DateDisplayFormat {
+        DateDisplayFormat(rawValue: dateFormatRaw) ?? .system
+    }
 
     var body: some View {
-        GridCellView(item: item, serverURL: serverURL, shouldShowThumbnails: shouldShowThumbnails)
-            .padding(.space16)
-            .frame(width: Constants.width)
-            .background(Color.backgroundSecondary)
+        Group {
+            if item.isDirectory {
+                VStack(alignment: .leading, spacing: .space12) {
+                    FolderTile(size: .size44)
+                    VStack(alignment: .leading, spacing: .space2) {
+                        Text(item.name)
+                            .type(.body3(.semibold), style: .primaryOnSurface)
+                            .lineLimit(2)
+                        if item.hasKnownDate {
+                            Text(dateFormat.string(from: item.dateModified))
+                                .type(.caption(.regular), style: .secondary)
+                        }
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            } else {
+                GridCellView(item: item, serverURL: serverURL, shouldShowThumbnails: shouldShowThumbnails)
+            }
+        }
+        .padding(.space16)
+        .frame(width: Constants.width)
+        .background(Color.backgroundSecondary)
     }
 }
 

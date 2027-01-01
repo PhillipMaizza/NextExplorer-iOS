@@ -5,7 +5,6 @@
 
     private enum Metrics {
         static let tileSize: CGFloat = .size64
-        static let wideTileSize: CGFloat = .size96
     }
 
     public struct ListGuideView: View {
@@ -18,37 +17,33 @@
         @Environment(\.showBrowse) private var showBrowse
         @State private var isLandscape = false
 
-        private var isWide: Bool {
-            isRegularLayout && isLandscape
-        }
-
         public var body: some View {
-            Group {
-                if isRegularLayout, guide.usesRegularGuide {
-                    RegularEmptyGuide(
-                        title: title,
-                        isWide: isLandscape,
-                        showsBrowse: guide.touchAction != nil,
-                        artWidth: guide.touchAction == nil ? Metrics.wideTileSize : TouchMenuArt.width
-                    ) {
-                        if let touchAction = guide.touchAction {
-                            TouchMenuArt(lit: touchAction)
-                        } else {
-                            EmptyGuideTile(icon: guide.icon, size: Metrics.wideTileSize)
-                        }
-                    } detail: {
-                        regularDetail
+            if isRegularLayout, guide.usesRegularGuide, let touchAction = guide.touchAction {
+                RegularEmptyGuide(title: title, isWide: isLandscape) {
+                    TouchMenuArt(lit: touchAction)
+                } detail: {
+                    regularDetail
+                }
+                .onGeometryChange(for: Bool.self) { $0.size.width > $0.size.height } action: { isLandscape = $0 }
+            } else if !isRegularLayout, let card = guide.card {
+                EmptyCard(icons: card.icons, title: card.title, message: card.message) {
+                    if guide.touchAction != nil, let showBrowse {
+                        Button(L10n.EmptyGuide.goToBrowse) { showBrowse() }
+                            .buttonStyle(.ds(.primary, width: .full))
                     }
-                } else {
-                    EmptyGuide(title: title, isWide: isWide) {
-                        EmptyGuideTile(icon: guide.icon, size: isWide ? Metrics.wideTileSize : Metrics.tileSize)
-                    } detail: {
+                }
+            } else {
+                EmptyGuide(title: title) {
+                    EmptyGuideTile(icon: guide.icon, size: Metrics.tileSize)
+                } detail: {
+                    if isRegularLayout, guide.usesRegularGuide {
+                        regularDetail
+                    } else {
                         detail
                     }
-                    .accessibilityElement(children: .combine)
                 }
+                .accessibilityElement(children: .combine)
             }
-            .onGeometryChange(for: Bool.self) { $0.size.width > $0.size.height } action: { isLandscape = $0 }
         }
 
         @ViewBuilder
@@ -70,7 +65,7 @@
         }
 
         private var title: String {
-            guide.touchTitle(isRegularLayout: isRegularLayout)
+            guide.touchTitle
         }
 
         @ViewBuilder
@@ -85,14 +80,6 @@
                     EmptyGuideBullet(icon: icon, text: bullet.text)
                 } else {
                     message(bullet.text)
-                }
-            }
-            if !isRegularLayout, let touchAction = guide.touchAction {
-                GuideMenuSlice(lit: touchAction)
-                    .padding(.top, .space16)
-                if let showBrowse {
-                    GuideButton(L10n.EmptyGuide.goToBrowse) { showBrowse() }
-                        .padding(.top, .space16)
                 }
             }
         }

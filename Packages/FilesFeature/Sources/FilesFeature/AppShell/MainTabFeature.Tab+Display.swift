@@ -28,33 +28,22 @@ extension MainTabFeature.Tab {
 
     var macSidebarIcon: Image {
         switch self {
-        case .browse: IconKit.regularSidebarBrowse
+        case .browse: IconKit.folder
         case .favorites: IconKit.regularSidebarFavorites
-        case .shared: IconKit.regularSidebarShared
-        case .downloads: IconKit.regularSidebarOffline
-        case .settings: IconKit.regularSidebarSettings
-        case .trash: IconKit.regularSidebarTrash
+        case .shared: IconKit.link
+        case .downloads: IconKit.availableOffline
+        case .settings: IconKit.gearshape
+        case .trash: IconKit.delete
         }
     }
 
     func icon(isSelected: Bool) -> Image {
         switch self {
-        case .browse: isSelected ? IconKit.tabBrowseFill : IconKit.tabBrowse
-        case .favorites: isSelected ? IconKit.tabFavoritesFill : IconKit.tabFavorites
-        case .shared: isSelected ? IconKit.tabShareFill : IconKit.tabShare
-        case .downloads: isSelected ? IconKit.tabDownloadsFill : IconKit.tabDownloads
-        case .settings: isSelected ? IconKit.tabSettingsFill : IconKit.tabSettings
-        case .trash: IconKit.delete
-        }
-    }
-
-    func smallIcon(isSelected: Bool) -> Image {
-        switch self {
-        case .browse: isSelected ? IconKit.tabBrowseFillSmall : IconKit.tabBrowseSmall
-        case .favorites: isSelected ? IconKit.tabFavoritesFillSmall : IconKit.tabFavoritesSmall
-        case .shared: isSelected ? IconKit.tabShareFillSmall : IconKit.tabShareSmall
-        case .downloads: isSelected ? IconKit.tabDownloadsFillSmall : IconKit.tabDownloadsSmall
-        case .settings: isSelected ? IconKit.tabSettingsFillSmall : IconKit.tabSettingsSmall
+        case .browse: isSelected ? IconKit.tabBrowseFill : IconKit.folder
+        case .favorites: isSelected ? IconKit.starFill : IconKit.star
+        case .shared: IconKit.link
+        case .downloads: IconKit.availableOffline
+        case .settings: isSelected ? IconKit.tabSettingsFill : IconKit.gearshape
         case .trash: IconKit.delete
         }
     }

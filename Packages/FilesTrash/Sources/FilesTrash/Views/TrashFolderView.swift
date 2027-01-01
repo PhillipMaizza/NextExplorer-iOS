@@ -18,7 +18,7 @@ struct TrashFolderView: View {
     var body: some View {
         content
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .backgroundGradient()
+            .backgroundGradient(bottomEdge: .faded)
         #if os(macOS)
             .safeAreaInset(edge: .top, spacing: .zero) { paneHeader }
             .navigationBarBackButtonHidden()
@@ -46,6 +46,7 @@ struct TrashFolderView: View {
         #if os(macOS)
             .navigationDestination(isPresented: textBinding) { textPage }
         #else
+            .selectionPanel(selectionPanelActions)
             .navigationDestination(isPresented: isRegularLayout ? textBinding : .constant(false)) { textPage }
             .sheet(isPresented: isRegularLayout ? .constant(false) : textBinding) {
                 TrashTextSheet(state: store.text) { store.send(.textDismissed) }
@@ -76,6 +77,8 @@ struct TrashFolderView: View {
         TrashPhaseContent(
             phase: store.phase,
             isEmpty: store.entries.isEmpty,
+            failureDetails: store.failureDetails,
+            onFailureDetailsTapped: { store.send(.failureDetailsButtonTapped) },
             onRetry: { store.send(.retryButtonTapped) }
         ) {
             EmptyGuide(title: L10n.Trash.folderEmpty) {
@@ -84,7 +87,7 @@ struct TrashFolderView: View {
                 EmptyGuideBullet(icon: IconKit.restore, text: L10n.EmptyGuide.trashRestore)
                 EmptyGuideBullet(icon: IconKit.link, text: L10n.EmptyGuide.trashShareLinks)
                 Button(L10n.Trash.restoreFolder) { store.send(.restoreFolderButtonTapped) }
-                    .buttonStyle(.regularDS(.primary))
+                    .buttonStyle(.ds(.primary))
                     .disabled(store.restore.isRestoring)
                     .padding(.top, .space8)
             }
@@ -163,7 +166,7 @@ struct TrashFolderView: View {
         ) {
             if !store.entries.isEmpty {
                 Button(L10n.Trash.restoreFolder) { store.send(.restoreFolderButtonTapped) }
-                    .buttonStyle(.regularDS(.secondary))
+                    .buttonStyle(.ds(.secondary))
                     .disabled(store.restore.isRestoring)
             }
         }
@@ -193,14 +196,18 @@ struct TrashFolderView: View {
                 .accessibilityLabel(L10n.Common.edit)
                 .disabled(store.restore.isRestoring)
             }
-            if store.isSelecting {
-                TrashSelectionToolbar(
-                    isDisabled: store.selectedNames.isEmpty || store.restore.isRestoring,
-                    onRestore: { store.send(.restoreButtonTapped(store.selectedEntries)) },
-                    onRestoreTo: { store.send(.restoreToButtonTapped(store.selectedEntries)) },
-                    onDelete: nil
-                )
-            }
+        }
+    #endif
+
+    #if os(iOS)
+        private var selectionPanelActions: [DSPanelAction] {
+            guard store.isSelecting, !store.selectedNames.isEmpty else { return [] }
+            return TrashSelectionPanel.actions(
+                isEnabled: !store.restore.isRestoring,
+                onRestore: { store.send(.restoreButtonTapped(store.selectedEntries)) },
+                onRestoreTo: { store.send(.restoreToButtonTapped(store.selectedEntries)) },
+                onDelete: nil
+            )
         }
     #endif
 

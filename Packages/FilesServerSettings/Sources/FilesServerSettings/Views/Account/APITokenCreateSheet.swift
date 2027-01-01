@@ -21,7 +21,7 @@ struct APITokenCreateSheet: View {
                     if !store.isPasswordRequired {
                         noPasswordWarning
                     }
-                    LabeledField(L10n.ApiTokens.fieldName, uppercased: false) {
+                    LabeledField(L10n.ApiTokens.fieldName) {
                         DSTextField(
                             L10n.ApiTokens.fieldName,
                             text: $store.createName,
@@ -31,13 +31,13 @@ struct APITokenCreateSheet: View {
                         .accessibilityIdentifier(AccessibilityIdentifiers.Settings.apiTokenNameField)
                         .onSubmit { store.send(.createSubmitted) }
                     }
-                    LabeledField(L10n.ApiTokens.fieldAccess, uppercased: false) {
+                    LabeledField(L10n.ApiTokens.fieldAccess) {
                         DSSegmentedControl(options: APIToken.Scope.allCases, selection: $store.createScope) { $0.title }
                     }
                     if store.createScope == .write {
                         DSNote(L10n.ApiTokens.scopeWriteWarning, kind: .warning)
                     }
-                    LabeledField(L10n.ApiTokens.fieldExpiry, uppercased: false) {
+                    LabeledField(L10n.ApiTokens.fieldExpiry) {
                         ChoiceRowList(
                             items: APITokensFeature.Expiry.allCases,
                             title: \.title,
@@ -47,7 +47,7 @@ struct APITokenCreateSheet: View {
                         .dsCard()
                     }
                     if store.isPasswordRequired {
-                        LabeledField(L10n.ApiTokens.fieldPassword, uppercased: false) {
+                        LabeledField(L10n.ApiTokens.fieldPassword, help: L10n.ApiTokens.passwordHint) {
                             DSSecureField(
                                 L10n.ApiTokens.fieldPassword,
                                 text: $store.createPassword,
@@ -55,14 +55,14 @@ struct APITokenCreateSheet: View {
                             )
                             .textContentType(.password)
                         }
-                        DSNote(L10n.ApiTokens.passwordHint, kind: .info)
                     }
                     if let message = store.errorMessage {
                         DSNote(message, kind: .error)
                     }
-                    DSButton(L10n.ApiTokens.createSubmit, style: .primary, isLoading: store.isWorking) {
+                    Button(L10n.ApiTokens.createSubmit) {
                         store.send(.createSubmitted)
                     }
+                    .buttonStyle(.ds(.primary, width: .full, isLoading: store.isWorking))
                     .disabled(!store.isCreateEnabled)
                     .formActionAlignment()
                 }

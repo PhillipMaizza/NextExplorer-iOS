@@ -55,7 +55,10 @@
                     .ignoresSafeArea()
             case .document, .archive:
                 FileSummaryView(item: item) {
-                    DSButton(L10n.Browse.open, icon: IconKit.openInApp, style: .primary, action: onOpen)
+                    Button(action: onOpen) {
+                        DSButtonLabel(L10n.Browse.open, icon: IconKit.openInApp)
+                    }
+                    .buttonStyle(.ds(.primary, width: .full))
                 }
                 .ignoresSafeArea()
             case .unsupported:

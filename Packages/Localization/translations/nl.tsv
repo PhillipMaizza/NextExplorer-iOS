@@ -37,10 +37,11 @@ select.selectAll	Alles selecteren
 select.deselectAll	Selectie opheffen
 select.listView	Lijstweergave
 select.gridView	Rasterweergave
-emptyState.folderEmpty	Deze map is leeg.
+emptyState.folderEmpty	Deze map is leeg
+emptyState.folderEmptyBody	Voeg foto's, documenten, video's of iets anders toe dat je hier wilt bewaren.
 emptyState.loadFailed	Kan de server niet bereiken.
-emptyState.noSearchMatches	Geen resultaten voor “%@”.
-accessMode.readonly	Alleen-lezen
+emptyState.noSearchMatches	Geen resultaten voor “%@”
+accessMode.readonly	Alleen lezen
 accessMode.readwrite	Lezen en schrijven
 shareTarget.anyone	Iedereen met de link
 shareTarget.users	Specifieke gebruikers
@@ -99,7 +100,7 @@ browse.deleteMessage	Dit kan niet ongedaan worden gemaakt.
 browse.deleteLinkedSharesOne	Hiermee wordt ook 1 deellink verwijderd die hierheen verwijst.
 browse.deleteLinkedSharesMany	Hiermee worden ook %lld deellinks verwijderd die hierheen verwijzen.
 browse.deleteLinkedSharesUnavailable	Kan de links die hierheen verwijzen niet controleren. Bestaande links werken niet meer.
-browse.searchNoMatchesInFolder	Geen resultaten voor “%@”.
+browse.searchNoMatchesInFolder	Geen resultaten voor “%@”
 browse.searchEverywhere	Overal zoeken
 browse.searchFailed	Zoeken mislukt. Controleer je verbinding en probeer het opnieuw.
 browse.progressExtracting	Uitpakken…
@@ -114,8 +115,9 @@ browse.destinationPickerMoveTitle	Verplaatsen naar
 browse.destinationPickerConfirmMove	Hierheen verplaatsen
 browse.destinationPickerCopyTitle	Kopiëren naar
 browse.destinationPickerConfirmCopy	Hierheen kopiëren
+browse.destinationPickerInside	In %@
 browse.actionMoveTo	Verplaatsen naar
-browse.actionCopyTo	Kopiëren naar
+browse.actionCopyTo	Kopieer naar map
 browse.destinationPickerNoFolders	Geen mappen hier
 browse.destinationPickerLoadFailed	Kan de mappen niet laden.
 browse.destinationPickerRecent	Recent
@@ -150,7 +152,9 @@ browse.transferMovedWithSkipped#other	%1$lld items verplaatst, %2$lld overgeslag
 browse.transferCopiedWithSkipped#one	%1$lld item gekopieerd, %2$lld overgeslagen
 browse.transferCopiedWithSkipped#other	%1$lld items gekopieerd, %2$lld overgeslagen
 browse.transferConflictTitle	Items vervangen?
-browse.transferConflictMessageOne	"%@" bestaat al in deze map.
+browse.transferConflictTitleOne	‘%@’ vervangen?
+browse.transferConflictMessageOne	‘%@’ bestaat al in deze map.
+browse.transferConflictMessageNamed	Dit bestaat al in deze map.
 browse.transferConflictMessageMany	%lld items bestaan al in deze map.
 browse.transferConflictReplace	Vervangen
 browse.transferConflictKeepBoth	Beide behouden
@@ -202,11 +206,13 @@ uploads.cameraDeniedTitle	Cameratoegang vereist
 uploads.cameraDeniedMessage	Sta cameratoegang toe in Instellingen om een foto of video te maken.
 uploads.destinationTitle	Uploaden naar
 uploads.destinationConfirm	Hierheen uploaden
+uploads.reviewPickFolderHint	Kies een map om deze bestanden naar te uploaden.
+uploads.destinationRootNotice	Bestanden kunnen niet naar de hoofdmap worden geüpload. Open een map om naar te uploaden.
 uploads.reviewTitleOne	1 bestand uploaden
 uploads.reviewTitleMany	%lld bestanden uploaden
 uploads.reviewSameName	Zelfde naam
 uploads.reviewSameNameNote	Sommige bestanden hebben dezelfde naam. Hernoem er een of verwijder het.
-uploads.reviewSectionPath	Pad
+uploads.reviewSectionPath	Map
 uploads.reviewTotal	Totaal %@
 uploads.reviewChooseFolder	Kies een map
 uploads.reviewUploadButton	Uploaden
@@ -230,6 +236,8 @@ uploads.completeMany	%lld bestanden geüpload
 uploads.failedGeneric	Kan dit bestand niet uploaden.
 uploads.clear	Wissen
 uploads.emptyList	Nog geen uploads.
+uploads.emptyTitle	Nog geen uploads
+uploads.emptyHint	Bestanden die je uploadt, verschijnen hier met hun voortgang.
 uploads.cancelAll	Alle uploads annuleren
 shared.navigationTitle	Gedeeld
 shared.segmentByMe	Door mij
@@ -386,15 +394,22 @@ thumbnailSettings.saveButton	Wijzigingen bewaren
 accessRules.navigationTitle	Toegangsregels voor mappen
 accessRules.subtitle	Overschrijf lees- en schrijftoegang voor specifieke paden.
 accessRules.addRule	Regel toevoegen
+accessRules.errorPath	“%@” is geen pad van een map in een volume.
 accessRules.empty	Geen toegangsregels geconfigureerd.
 accessRules.emptyHint	Voeg een regel toe om de toegang tot een pad te overschrijven.
 accessRules.pathLabel	Pad
 accessRules.pathPlaceholder	Documenten/Rapporten
 accessRules.recursive	Toepassen op submappen
 accessRules.permissionReadWrite	Lezen en schrijven
-accessRules.permissionReadOnly	Alleen-lezen
+accessRules.permissionReadOnly	Alleen lezen
 accessRules.permissionHidden	Verborgen
 accessRules.remove	Verwijderen
+accessRules.removeMessage	Voor “%@” geldt weer de gewone toegang.
+accessRules.removeTitle	Deze regel verwijderen?
+accessRules.onlyThisFolder	Alleen deze map
+accessRules.withSubfolders	Met submappen
+accessRules.removeRule	Regel verwijderen
+accessRules.newRule	Nieuwe regel
 accessRules.unavailable	Toegangsregels zijn alleen beschikbaar voor beheerders.
 accessRules.saveButton	Wijzigingen bewaren
 settings.changesSaved	Wijzigingen bewaard
@@ -469,6 +484,7 @@ fileInfo.navigationTitleFolder	Map
 fileInfo.rowKind	Soort
 fileInfo.rowSize	Grootte
 fileInfo.rowLocation	Locatie
+fileInfo.rowCoordinates	Coördinaten
 fileInfo.rowDateModified	Wijzigingsdatum
 fileInfo.rowDateCreated	Aanmaakdatum
 fileInfo.rowContains	Bevat
@@ -487,15 +503,16 @@ fileInfo.rowDateTaken	Opnamedatum
 fileInfo.rowDuration	Duur
 fileInfo.partialScan	Gedeeltelijke scan geteld: deze map is erg groot.
 permissions.title	Rechten
+permissions.errorAccountName	Gebruik alleen letters, cijfers, ‘.’, ‘-’ en ‘_’, beginnend met een letter, een cijfer of ‘_’.
 permissions.titleFor	Rechten voor “%@”
 permissions.sectionMode	Modus
 permissions.numericLabel	Numeriek
 permissions.applyToEnclosed	Toepassen op ingesloten items
-permissions.applyPermissions	Rechten toepassen
+permissions.apply	Pas toe
 permissions.fieldOwner	Eigenaar
 permissions.fieldGroup	Groep
 permissions.ownershipNote	Eigendom wijzigen vereist meestal root- of beheerdersrechten op de server.
-permissions.applyOwnership	Eigendom toepassen
+permissions.modeSavedOwnershipFailed	De modus is bewaard, maar de eigenaar en groep niet.
 permissions.scopeOwner	Eigenaar
 permissions.scopeGroup	Groep
 permissions.scopeOthers	Anderen
@@ -505,7 +522,8 @@ permissions.rightExecute	Uitvoeren
 permissions.rightOpen	Openen
 permissions.rightRun	Uitvoeren
 permissions.scopeEveryone	Iedereen
-archive.emptyFolder	Deze map is leeg.
+archive.emptyFolder	Deze map is leeg
+archive.emptyArchive	Dit archief is leeg.
 archive.unreadable	Dit archief is leeg of kan niet worden gelezen.
 archive.openFailed	Kan dit bestand niet openen.
 archive.openArchiveFailed	Kan dit archief niet openen.
@@ -514,6 +532,9 @@ archive.passwordProtected	Dit archief is beveiligd met een wachtwoord.
 archive.tooManyEntries	Dit archief bevat te veel onderdelen om te openen.
 archive.entryEncrypted	Dit bestand is versleuteld en kan niet worden bekeken.
 gallery.loadFailed	Kan deze afbeelding niet laden.
+gallery.passwordProtected	Dit document is beveiligd met een wachtwoord.
+gallery.passwordPlaceholder	Wachtwoord
+gallery.passwordInvalid	Onjuist wachtwoord.
 gallery.loadFailedTitle	Kan %@ niet laden
 gallery.decodeFailed	Het bestand is mogelijk beschadigd of heeft een formaat dat deze Mac niet kan lezen.
 gallery.checkConnection	Controleer de verbinding en probeer het opnieuw.
@@ -524,6 +545,7 @@ userManagement.searchPrompt	Gebruikers zoeken
 userManagement.createUser	Gebruiker aanmaken
 userManagement.badgeAdmin	Beheerder
 userManagement.emptyList	Nog geen gebruikers.
+userManagement.clearSearch	Zoekopdracht wissen
 userManagement.noSearchMatches	Geen gebruikers komen overeen met “%@”.
 userManagement.sortType	Type
 userManagement.sortName	Naam
@@ -560,6 +582,8 @@ userManagement.toastVolumeRemoved	Volume verwijderd
 userManagement.errorEmailRequired	E-mail is vereist.
 userManagement.errorEmailInvalid	Voer een geldig e-mailadres in.
 userManagement.errorUsernameRequired	Gebruikersnaam is vereist.
+userManagement.errorUsernameTaken	Deze gebruikersnaam is al in gebruik.
+userManagement.errorEmailTaken	Dit e-mailadres is al in gebruik.
 userManagement.errorPasswordTooShort	Gebruik minstens %lld tekens.
 userDetail.fallbackName	Gebruiker
 userDetail.sectionGeneralInfo	Algemene info
@@ -591,6 +615,9 @@ userDetail.dangerZoneRemoveUser	Gebruiker verwijderen
 userDetail.volumesNone	Geen volumes toegewezen.
 userDetail.volumesNoneSubtitle	Deze gebruiker ziet alleen de standaard gedeelde ruimte.
 userDetail.volumesAssign	Volume toewijzen
+userDetail.volumeErrorLabelTaken	Deze gebruiker heeft al een volume met deze naam.
+userDetail.volumeErrorPathTaken	Deze map is al aan deze gebruiker toegewezen.
+userDetail.volumeErrorReservedLabel	De server houdt “%@” voor zichzelf. Kies een andere naam.
 userDetail.volumesFootnote	Volumes geven een gebruiker toegang tot een map buiten de standaard gedeelde ruimte. Een volume verwijderen wist nooit bestanden.
 userDetail.volumeEditAccessibility	%@ wijzigen
 userDetail.volumeRemoveAccessibility	%@ verwijderen
@@ -681,6 +708,7 @@ browse.searchShowMore	Meer tonen
 browse.searchMatchedByName	Naam
 browse.searchMatchedByContent	Inhoud
 browse.searchMatchedByBoth	Naam en inhoud
+browse.searchFoundInLine	Gevonden in regel %1$lld: ‘%2$@’
 createShare.errorPasswordRequired	Voer een wachtwoord in of schakel wachtwoordbeveiliging uit.
 filter.all	Alle types
 filter.folders	Mappen
@@ -711,6 +739,10 @@ login.serverInfoNeedCertificateDetail	Alleen als ze zeggen dat de server dat ver
 login.serverInfoTitle	Wat is een server?
 login.serverInfoBody	NextExplorer maakt verbinding met je eigen NextExplorer-server. Een beheerder beheert de server, maakt accounts aan en deelt het webadres met je. Voer dat adres in om in te loggen.\n\nNog geen server? De installatiegids laat zien hoe je er zelf een host.
 login.serverInfoGuide	Installatiegids openen
+login.serverInfoSetupTitle	Zelf een server opzetten
+login.serverInfoAdminTitle	Iemand heeft hem voor mij opgezet
+login.serverInfoAdminBody	Vraag naar het webadres van de server en je account en vul die hier in.
+login.serverInfoBack	Terug naar inloggen
 login.ssoButton	Aanmelden met SSO
 login.ssoOnlyNote	Deze server gebruikt single sign-on. Je logt in met het account van je organisatie in een beveiligd venster.
 login.errorSso	Eenmalige aanmelding is niet voltooid. Probeer het opnieuw.
@@ -756,7 +788,7 @@ offline.downloadingName	%@ wordt gedownload
 offline.progressCount	%lld van %lld bestanden
 offline.downloadFailed	De offline download kon niet worden voltooid.
 offline.selectionTitle	Downloaden voor offline
-offline.selectionEmpty	Deze map is leeg.
+offline.selectionEmpty	Deze map is leeg
 offline.selectionLoadFailed	Deze map kon niet worden geladen.
 offline.selectionEstimate	Geschatte download
 offline.selectionDownload	Downloaden
@@ -766,6 +798,7 @@ offline.badgeAvailable	Offline beschikbaar
 offline.manageRow	Offline bestanden beheren
 offline.manageTitle	Offline bestanden
 offline.manageEmpty	Er is niets gedownload voor offline gebruik.
+offline.manageEmptyTitle	Nog niets gedownload
 offline.preferOfflineToggle	Gedownloade kopieën afspelen
 offline.preferOfflineSubtitle	Een gedownloade video gebruiken in plaats van streamen wanneer die beschikbaar is.
 offline.tunnelSpeedNote	Toegang tot je server via een externe tunnel kan downloads vertragen. Verbind voor grote bestanden met hetzelfde netwerk en gebruik het lokale adres van je server.
@@ -802,6 +835,8 @@ browse.today	Vandaag
 browse.yesterday	Gisteren
 downloadQueue.navigationTitle	Downloadwachtrij
 downloadQueue.emptyList	Geen downloads bezig.
+downloadQueue.emptyTitle	Nog geen downloads
+downloadQueue.emptyHint	Bestanden die je downloadt, verschijnen hier met hun voortgang.
 downloadQueue.statusSaved	Opgeslagen
 downloadQueue.cancelAll	Alle downloads annuleren
 downloadQueue.barFailedOne	1 download mislukt
@@ -905,7 +940,7 @@ login.addClientCertificate	Certificaat toevoegen
 login.manageClientCertificate	Certificaat beheren
 settings.clientCertificate	Clientcertificaat
 settings.clientCertificateNone	Geen
-media.clientCertificateUnsupported	Dit formaat kan niet worden gestreamd vanaf een server die om een clientcertificaat vraagt. Download het bestand om het af te spelen.
+media.clientCertificateUnsupported	Dit formaat kan niet worden gestreamd vanaf een server die om een clientcertificaat vraagt.
 clientCertificate.title	Clientcertificaat
 clientCertificate.intro	Sommige servers laten alleen apparaten toe die een clientcertificaat tonen (mTLS). Kies het .p12- of .pfx-bestand dat je voor deze server hebt gekregen.
 clientCertificate.serverLabel	Server
@@ -983,6 +1018,7 @@ settings.uploadDefaultsWithoutAsking	Uploaden zonder te vragen
 settings.uploadDefaultsFooter	Foto’s en bestanden die je vanuit andere apps met NextExplorer deelt, beginnen in deze map. Met Uploaden zonder te vragen aan gaan ze er direct naartoe.
 settings.uploadDefaultsClear	Elke keer vragen
 common.change	Wijzig
+common.add	Toevoegen
 shareUpload.sessionUnreadable	NextExplorer kon je aanmelding op dit apparaat niet lezen. Open NextExplorer één keer en deel daarna opnieuw.
 shareUpload.keepOpen	Houd dit open tot het voorbereiden klaar is.
 shareUpload.checking	Verbinding met %@ controleren…
@@ -1159,16 +1195,16 @@ trashSettings.verifyOk	De prullenbak van elk volume is consistent.
 trashSettings.verifyIssues	Gevonden problemen: %lld
 trashSettings.zoneProblems	Problemen: %lld
 trashSettings.journalHeader	Logboek
-trashSettings.eventEvicted	"%@" vóór het einde van de bewaartermijn gewist om ruimte vrij te maken
-trashSettings.eventAdopted	"%@" hersteld na een onderbreking
-trashSettings.eventLost	Van "%@" ontbrak de inhoud
-trashSettings.eventFailed	"%@" kon niet worden gewist
+trashSettings.eventEvicted	‘%@’ vóór het einde van de bewaartermijn gewist om ruimte vrij te maken
+trashSettings.eventAdopted	‘%@’ hersteld na een onderbreking
+trashSettings.eventLost	Van ‘%@’ ontbrak de inhoud
+trashSettings.eventFailed	‘%@’ kon niet worden gewist
 trashSettings.eventBreaker	Te veel items tegelijk verdwenen: er is niets gewijzigd
-trashSettings.eventForgotten	"%@" vergeten door een beheerder
-trashSettings.eventVersionEvicted	Een versie van "%@" gewist om ruimte vrij te maken
+trashSettings.eventForgotten	‘%@’ vergeten door een beheerder
+trashSettings.eventVersionEvicted	Een versie van ‘%@’ gewist om ruimte vrij te maken
 trashSettings.eventVersionFailed	Een versie kon niet worden gewist
 trashSettings.eventVersionLost	Van een versie ontbrak de inhoud
-trashSettings.eventVersionTooLarge	"%@" is groter dan de volledige ruimte: wat het verving, is niet bewaard
+trashSettings.eventVersionTooLarge	‘%@’ is groter dan de volledige ruimte: wat het verving, is niet bewaard
 trashSettings.eventVersionsBreaker	Te veel versies tegelijk verdwenen: er is niets gewijzigd
 versionedFiles.navigationTitle	Bestandsversies
 versionedFiles.subtitle	Elk bestand met een geschiedenis, waar het ook staat. Het toont paden uit alle ruimtes, inclusief persoonlijke mappen, dus het is alleen voor beheerders.
@@ -1230,6 +1266,7 @@ apiTokens.fieldAccess	Toegang
 apiTokens.fieldExpiry	Verloopt
 apiTokens.fieldLastUsed	Laatst gebruikt
 apiTokens.fieldCreated	Aangemaakt
+apiTokens.fieldStatus	Status
 apiTokens.fieldName	Naam
 apiTokens.fieldPassword	Je wachtwoord
 apiTokens.formTitle	Nieuw API-token
@@ -1263,6 +1300,7 @@ changePassword.addNavigationTitle	Wachtwoord toevoegen
 changePassword.addSubmitButton	Wachtwoord toevoegen
 ffmpegSettings.ffmpegPlaceholder	/usr/local/bin/ffmpeg
 ffmpegSettings.ffprobePlaceholder	/usr/local/bin/ffprobe
+ffmpegSettings.ffprobeTitle	FFprobe
 login.codeField	Code
 login.codeIntroAuthenticator	Voor dit account is een tweede stap nodig. Voer de 6-cijferige code uit je authenticatie-app in.
 login.codeIntroRecovery	Voer een van je herstelcodes in. Elke code werkt maar één keer.
@@ -1344,9 +1382,9 @@ trash.title	Prullenbak
 trash.searchPrompt	Zoeken in prullenmand
 trash.moveToTrash	Naar prullenbak verplaatsen
 trash.deletePermanently	Definitief verwijderen
-trash.deleteMessage#one	Het gaat naar de prullenbak, die verwijderde onderdelen %lld dag bewaart zodat ze teruggezet kunnen worden.
-trash.deleteMessage#other	Het gaat naar de prullenbak, die verwijderde onderdelen %lld dagen bewaart zodat ze teruggezet kunnen worden.
-trash.deleteMessageGeneric	Het gaat naar de prullenbak, waaruit verwijderde onderdelen teruggezet kunnen worden.
+trash.deleteMessage#one	De prullenbak bewaart verwijderde onderdelen %lld dag zodat ze teruggezet kunnen worden.
+trash.deleteMessage#other	De prullenbak bewaart verwijderde onderdelen %lld dagen zodat ze teruggezet kunnen worden.
+trash.deleteMessageGeneric	Verwijderde onderdelen kunnen uit de prullenbak worden teruggezet.
 trash.deleteSomePermanent#one	%lld ervan kan niet naar de prullenbak en wordt definitief verwijderd.
 trash.deleteSomePermanent#other	%lld ervan kunnen niet naar de prullenbak en worden definitief verwijderd.
 trash.reasonDisabled	De prullenbak is uitgeschakeld.
@@ -1393,7 +1431,7 @@ trash.confirmEmptyTitle	Prullenbak leegmaken?
 trash.confirmEmptyMessage	Alles in uw prullenbak wordt definitief gewist. Dit kan niet ongedaan worden gemaakt.
 trash.restored#one	%lld item teruggezet
 trash.restored#other	%lld items teruggezet
-trash.renamed	"%1$@" is teruggezet als "%2$@": de naam was al in gebruik.
+trash.renamed	‘%1$@’ is teruggezet als ‘%2$@’: de naam was al in gebruik.
 trash.notRestored#one	%lld item kon niet worden teruggezet.
 trash.notRestored#other	%lld items konden niet worden teruggezet.
 trash.deletedPermanently#one	%lld item definitief verwijderd
@@ -1427,7 +1465,7 @@ trash.sharesDropped#one	%lld deellink verwijderd
 trash.sharesDropped#other	%lld deellinks verwijderd
 trash.loadFailed	De prullenbak kon niet worden geladen.
 trash.folderLoadFailed	Deze map kon niet worden geopend.
-trash.folderEmpty	Deze map is leeg.
+trash.folderEmpty	Deze map is leeg
 trash.restoring	Terugzetten…
 trash.columnOriginalLocation	Oorspronkelijke locatie
 trash.columnDeletedBy	Verwijderd door
@@ -1438,6 +1476,7 @@ media.subtitles	Ondertitels
 media.tracks	Audio en ondertitels
 serverTools.navigationTitle	Servertools
 serverTools.subtitle	Optionele programma's die de server gebruikt voor miniaturen, zoeken en archieven.
+serverTools.unavailable	Serverhulpmiddelen zijn alleen beschikbaar voor beheerders.
 serverTools.installed	Geïnstalleerd
 serverTools.missing	Ontbreekt
 serverTools.notUsed	Niet gebruikt
@@ -1452,6 +1491,10 @@ shareUpload.startedDeferred	Bewaard voor NextExplorer. Open de app om je grote b
 menu.goToFolderPlaceholder	Documenten/Rapporten
 menu.toggleSidebar	Toon of verberg navigatiekolom
 menu.hideInspector	Verberg inspector
+menu.newFolder	Map maken
+menu.newFile	Bestand maken
+menu.getInfo	Toon info
+menu.selectAll	Alles selecteren
 emptyState.dropHintFiles	Je kunt ook bestanden hierheen slepen vanuit Bestanden of Foto's.
 emptyState.dropHintFinder	Je kunt ook bestanden hierheen slepen vanuit de Finder.
 login.stepServer	Server
@@ -1474,6 +1517,7 @@ common.decrease	Verlagen
 common.increase	Verhogen
 common.moreInfo	Meer info
 common.retryFailed	Mislukte opnieuw proberen
+common.filters	Filters
 common.clearFinished	Voltooide wissen
 versionedFiles.pathHeader	Pad
 versionedFiles.versionsHeader	Versies
@@ -1517,11 +1561,14 @@ requireSignIn.toggle	Inloggen vereisen
 emptyGuide.goToBrowse	Naar Verkennen
 emptyGuide.favoritesTitle	Mappen op één klik afstand
 emptyGuide.favoritesTitleTouch	Mappen op één tik afstand
+emptyGuide.favoritesTitleCard	Kies je favoriete mappen
 emptyGuide.favoritesBody	Klik in Verkennen met de rechtermuisknop op een map en kies ‘%1$@’.\nHij verschijnt hier, en met ‘%2$@’ geef je hem een eigen naam, kleur en symbool.
 emptyGuide.favoritesBodyTouch	Houd in Verkennen een map ingedrukt en kies ‘%1$@’.\nHij verschijnt hier, en met ‘%2$@’ geef je hem een eigen naam, kleur en symbool.
 emptyGuide.sharedTitle	Delen met een link
+emptyGuide.sharedTitleCard	Nog niets gedeeld
 emptyGuide.sharedBody	Klik in Verkennen met de rechtermuisknop op een bestand of map en kies ‘%@’.\nDe link verschijnt hier, met wie hem kan openen en tot wanneer.
 emptyGuide.sharedBodyTouch	Houd in Verkennen een bestand of map ingedrukt en kies ‘%@’.\nDe link verschijnt hier, met wie hem kan openen en tot wanneer.
+emptyGuide.sharedBodyCard	Links die je in Verkennen maakt, verschijnen hier, met wie ze kan openen.
 emptyGuide.sharedWithMeTitle	Nog niets met je gedeeld
 emptyGuide.offlineTitle	Bestanden op deze Mac bewaren
 emptyGuide.offlineTitleDevice	Bestanden op dit apparaat bewaren
@@ -1600,6 +1647,17 @@ emptyGuide.listFailedNoAccessTitle	Je hebt geen toegang
 emptyGuide.listFailedNoAccessBody	Vraag de beheerder van de server om je account toegang te geven.
 emptyGuide.listFailedOtherTitle	Kan deze lijst niet laden
 emptyGuide.listFailedOtherBody	Probeer het zo opnieuw. Blijft het gebeuren, dan helpen de details hieronder de beheerder van de server.
+emptyGuide.listFailedOtherBodyShort	Probeer het zo opnieuw.
+emptyGuide.showDetails	Toon details
+emptyGuide.hideDetails	Verberg details
+emptyGuide.noConnection	Geen verbinding
+emptyGuide.noResponse	Geen reactie
+emptyGuide.status403	Verboden
+emptyGuide.status404	Niet gevonden
+emptyGuide.status500	Interne serverfout
+emptyGuide.status502	Ongeldige gateway
+emptyGuide.status503	Service niet beschikbaar
+emptyGuide.status504	Gateway-time-out
 macSettings.addAccountOnHeader	Account toevoegen op
 macSettings.anotherServer	Andere server
 macSettings.anotherServerDetail	Voer een serveradres in
@@ -1648,3 +1706,11 @@ browse.launchFolderInfoTitle	Thuismap
 browse.launchFolderInfoMessage	Deze map opent bij het starten van de app. Kies Open bij starten in het Meer menu van een andere map om dit te wijzigen.
 settings.toggleShowExtensionWhenRenaming	Extensie tonen bij hernoemen
 settings.toggleShowExtensionWhenRenamingInfo	Velden voor hernoemen verbergen de bestandsextensie, zoals .pdf, en zetten die bij het bewaren terug, zodat hernoemen niet per ongeluk het type van het bestand wijzigt. Zet dit aan om de extensie te zien en te bewerken.
+settings.toggleShowExtensionWhenRenamingHint	Als dit uit staat, kan een nieuwe naam het bestandstype niet per ongeluk wijzigen.
+settings.brandingNameAndLogo	Naam en logo
+settings.serverFeaturesHeader	Functies
+settings.storageFootnoteDevice	Het legen van de cache geldt alleen voor dit apparaat; op de server verandert er niets.
+settings.sectionPasting	Plakken
+settings.moreAccountsBadge	+%lld
+settings.switchAccountTitle	Van account wisselen?
+settings.switchAccountMessage	Overschakelen naar %1$@ op %2$@?

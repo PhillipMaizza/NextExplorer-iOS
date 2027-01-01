@@ -67,7 +67,7 @@ struct RegularSecuritySection: View {
 
     private func actionButton(_ title: String, action: @escaping () -> Void) -> some View {
         Button(title, action: action)
-            .buttonStyle(.regularDS(.secondary, size: .small))
+            .buttonStyle(.ds(.secondary, size: .small))
             .fixedSize()
     }
 }

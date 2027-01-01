@@ -38,7 +38,6 @@
 
         @State private var store: StoreOf<ArchiveBrowserFeature>
         @State private var toastMessage: DSToastMessage?
-        @Environment(\.isRegularLayout) private var isRegularLayout
 
         private var item: FileItem {
             store.archive
@@ -121,7 +120,7 @@
             }
             .onChange(of: entryFailure) { _, failure in
                 guard let failure else { return }
-                toastMessage = DSToastMessage(icon: IconKit.errorFill, text: failure)
+                toastMessage = .briefFailure(failure)
                 store.send(.backButtonTapped)
             }
             .task { store.send(.task) }
@@ -147,7 +146,7 @@
                     .accessibilityLabel(L10n.Common.back)
                 }
             }
-            ToolbarItem(placement: .topBarTrailing) {
+            ToolbarItem(placement: store.path.isEmpty ? .topBarLeading : .topBarTrailing) {
                 Button { onDismiss() } label: {
                     IconKit.close.foregroundStyle(Color.primaryDS)
                 }
@@ -158,10 +157,9 @@
         @ViewBuilder
         private var content: some View {
             if let failure = store.phase.errorMessage {
-                EmptyStateView(icon: IconKit.warning, message: failure, isEmbedded: isRegularLayout) {
+                EmptyStateView(icon: IconKit.error, message: failure) {
                     store.send(.retryButtonTapped)
                 }
-                .padding(.horizontal, .space16)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if store.phase != .loaded {
                 DSSpinner()

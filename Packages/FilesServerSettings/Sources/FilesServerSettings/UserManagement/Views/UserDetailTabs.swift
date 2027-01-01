@@ -17,7 +17,7 @@ struct ProfileTabView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
             Card(L10n.UserDetail.sectionGeneralInfo) {
-                LabeledField(L10n.UserDetail.profileDisplayNameField, uppercased: false) {
+                LabeledField(L10n.UserDetail.profileDisplayNameField) {
                     DSTextField(
                         L10n.UserDetail.profileDisplayNamePlaceholder,
                         text: $store.editDisplayName
@@ -25,27 +25,21 @@ struct ProfileTabView: View {
                     .autocorrectionDisabled()
                     .onSubmit { store.send(.saveProfileButtonTapped) }
                 }
-                LabeledField(
-                    L10n.UserDetail.profileUsernameField,
-                    error: store.isProfileDirty ? store.profileUsernameError : nil,
-                    uppercased: false
-                ) {
+                LabeledField(L10n.UserDetail.profileUsernameField) {
                     DSTextField(
                         L10n.UserDetail.profileUsernamePlaceholder,
-                        text: $store.editUsername
+                        text: $store.editUsername,
+                        error: store.isProfileDirty ? store.profileUsernameError : nil
                     )
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                     .onSubmit { store.send(.saveProfileButtonTapped) }
                 }
-                LabeledField(
-                    L10n.UserDetail.profileEmailField,
-                    error: store.isProfileDirty ? store.profileEmailError : nil,
-                    uppercased: false
-                ) {
+                LabeledField(L10n.UserDetail.profileEmailField) {
                     DSTextField(
                         L10n.UserDetail.profileEmailPlaceholder,
-                        text: $store.editEmail
+                        text: $store.editEmail,
+                        error: store.isProfileDirty ? store.profileEmailError : nil
                     )
                     .keyboardType(.emailAddress)
                     .textInputAutocapitalization(.never)
@@ -94,7 +88,8 @@ struct ProfileTabView: View {
                         Spacer(minLength: 0)
                     }
                 } else {
-                    DSButton(L10n.UserDetail.roleGrantAdmin, style: .secondary) { store.send(.grantAdminButtonTapped) }
+                    Button(L10n.UserDetail.roleGrantAdmin) { store.send(.grantAdminButtonTapped) }
+                        .buttonStyle(.ds(.secondary, width: .full))
                 }
             }
 
@@ -109,9 +104,12 @@ struct ProfileTabView: View {
             DSNote(L10n.UserDetail.dangerZoneTitle, kind: .error)
             Text(L10n.UserDetail.dangerZoneSubtitle)
                 .type(.body3(.regular), style: .secondary)
-            DSButton(L10n.UserDetail.dangerZoneRemoveUser, icon: IconKit.delete, style: .failure) {
+            Button {
                 store.send(.deleteUserButtonTapped(user))
+            } label: {
+                DSButtonLabel(L10n.UserDetail.dangerZoneRemoveUser, icon: IconKit.delete)
             }
+            .buttonStyle(.ds(.failure, width: .full))
         }
         .padding(Metrics.cardPadding)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -148,12 +146,10 @@ struct SecurityTabView: View {
                     .type(.body3(.regular), style: .secondary)
                     Spacer(minLength: .space8)
                 }
-                DSButton(
-                    user.hasLocalPassword ? L10n.UserDetail.passwordReset : L10n.UserDetail.passwordSet,
-                    style: .secondary
-                ) {
+                Button(user.hasLocalPassword ? L10n.UserDetail.passwordReset : L10n.UserDetail.passwordSet) {
                     store.send(.setPasswordButtonTapped)
                 }
+                .buttonStyle(.ds(.secondary, width: .full))
             }
 
             if !store.isOwnAccount {
@@ -173,9 +169,10 @@ struct SecurityTabView: View {
                                     }
                                     Spacer(minLength: .space8)
                                 }
-                                DSButton(row.reset.actionTitle, style: .secondary) {
+                                Button(row.reset.actionTitle) {
                                     store.send(.securityResetButtonTapped(row.reset))
                                 }
+                                .buttonStyle(.ds(.secondary, width: .full))
                                 .disabled(store.isResettingSecurity)
                             }
                         }
@@ -186,7 +183,7 @@ struct SecurityTabView: View {
             Card(L10n.UserDetail.sectionSSO) {
                 if user.oidcMethods.isEmpty {
                     HStack(spacing: .space8) {
-                        IconKit.cloud
+                        IconKit.singleSignOn
                             .resizable().scaledToFit()
                             .foregroundStyle(Color.tertiaryDS)
                             .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)
@@ -195,7 +192,7 @@ struct SecurityTabView: View {
                 } else {
                     ForEach(Array(user.oidcMethods.enumerated()), id: \.offset) { _, method in
                         HStack(spacing: .space8) {
-                            IconKit.cloud
+                            IconKit.singleSignOn
                                 .resizable().scaledToFit()
                                 .foregroundStyle(Color.secondaryDS)
                                 .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)
@@ -243,12 +240,16 @@ struct VolumesTabView: View {
                     .padding(.vertical, .space8)
                 } else {
                     ForEach(store.volumes) { volume in
+                        if volume.id != store.volumes.first?.id { Divider() }
                         volumeRow(volume)
                     }
                 }
-                DSButton(L10n.UserDetail.volumesAssign, icon: IconKit.plus, style: .secondary) {
+                Button {
                     store.send(.addVolumeButtonTapped)
+                } label: {
+                    DSButtonLabel(L10n.UserDetail.volumesAssign, icon: IconKit.plus)
                 }
+                .buttonStyle(.ds(.secondary, width: .full))
                 .padding(.top, .space4)
             }
         }
@@ -256,30 +257,30 @@ struct VolumesTabView: View {
 
     private func volumeRow(_ volume: UserVolume) -> some View {
         HStack(spacing: .space12) {
-            IconKit.folder
-                .resizable().scaledToFit()
-                .foregroundStyle(Color.secondaryDS)
-                .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)
+            FolderTile(size: .size32)
             VStack(alignment: .leading, spacing: .space2) {
                 Text(volume.label).type(.body2(.semibold), style: .primaryOnSurface).lineLimit(1)
                 Text(volume.path).type(.caption(.regular), style: .tertiary).lineLimit(1).truncationMode(.middle)
+                AccessModeBadge(mode: volume.accessMode)
+                    .padding(.top, .space4)
             }
             Spacer(minLength: .space8)
-            AccessModeBadge(mode: volume.accessMode)
-            Button { store.send(.editVolumeButtonTapped(volume)) } label: {
-                IconKit.rename.resizable().scaledToFit()
+            Menu {
+                Button { store.send(.editVolumeButtonTapped(volume)) } label: {
+                    Label { Text(L10n.Common.edit) } icon: { IconKit.rename }
+                }
+                .tint(Color.primaryDS)
+                Button(role: .destructive) { store.send(.removeVolumeButtonTapped(volume)) } label: {
+                    Label { Text(L10n.Common.remove) } icon: { IconKit.delete }
+                }
+                .tint(Color.red)
+            } label: {
+                IconKit.ellipsis
                     .foregroundStyle(Color.secondaryDS)
-                    .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)
+                    .frame(width: .size44, height: .size44)
+                    .contentShape(Rectangle())
             }
-            .buttonStyle(DSPressableButtonStyle())
-            .accessibilityLabel(L10n.UserDetail.volumeEditAccessibility(volume.label))
-            Button { store.send(.removeVolumeButtonTapped(volume)) } label: {
-                IconKit.delete.resizable().scaledToFit()
-                    .foregroundStyle(Color.negative)
-                    .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)
-            }
-            .buttonStyle(DSPressableButtonStyle())
-            .accessibilityLabel(L10n.UserDetail.volumeRemoveAccessibility(volume.label))
+            .accessibilityLabel(L10n.ApiTokens.menuAccessibilityLabel(volume.label))
         }
         .padding(.vertical, .space8)
     }

@@ -62,7 +62,9 @@ struct ServerToolsFeatureTests {
         }
 
         await store.send(.onAppear) { $0.phase = .loading }
-        await store.receive(\.loadResponse) { $0.phase = .failed(FilesClientError.forbidden(message: nil).userMessage) }
+        await store.receive(\.loadResponse) {
+            $0.phase = .failed(FilesClientError.forbidden(message: nil).userMessage, reason: .noAccess)
+        }
         await store.send(.onAppear) { $0.phase = .loading }
         await store.receive(\.loadResponse) {
             $0.tools = tools
@@ -84,5 +86,20 @@ struct ServerToolsFeatureTests {
             $0.tools = [ripgrep, archive, tools[0], tools[1]]
             $0.phase = .loaded
         }
+    }
+
+    @Test(arguments: [(FilesClientError.forbidden(message: nil), true), (FilesClientError.offline, false)])
+    func onlyARefusedLoadSaysTheToolsAreForAdministrators(error: FilesClientError, isUnavailable: Bool) async {
+        let store = TestStore(initialState: ServerToolsFeature.State(serverURL: SettingsTestSupport.serverURL)) {
+            ServerToolsFeature()
+        } withDependencies: {
+            $0.filesClient.fetchCapabilities = { _ in throw error }
+        }
+
+        await store.send(.onAppear) { $0.phase = .loading }
+        await store.receive(\.loadResponse) {
+            $0.phase = .failed(error.userMessage, reason: error.loadFailure)
+        }
+        #expect(store.state.isUnavailable == isUnavailable)
     }
 }

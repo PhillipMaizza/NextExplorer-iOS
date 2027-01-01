@@ -31,8 +31,9 @@ public struct UserManagementView: View {
             }
         }
         .listStyle(.insetGrouped)
+        .contentMargins(.top, .space4, for: .scrollContent)
         .scrollContentBackground(.hidden)
-        .backgroundGradient()
+        .backgroundGradient(bottomEdge: .faded)
         .dismissKeyboardOnTap()
         .overlay { overlay }
         .safeAreaInset(edge: .top, spacing: 0) {
@@ -103,7 +104,7 @@ public struct UserManagementView: View {
             DSSpinner()
         } else if let error = store.phase.errorMessage, store.users.isEmpty {
             EmptyStateView(
-                icon: IconKit.warning,
+                icon: IconKit.error,
                 message: error
             ) {
                 store.send(.refreshRequested)
@@ -136,24 +137,39 @@ public struct UserManagementView: View {
 /// row shared by the user management sheets and the detail Profile tab.
 struct LabeledField<Content: View>: View {
     let title: String
-    var error: String?
-    var isUppercased = true
+    let help: String?
     @ViewBuilder let content: Content
+    @State private var isHelpShown = false
 
-    init(_ title: String, error: String? = nil, uppercased: Bool = true, @ViewBuilder content: () -> Content) {
+    init(_ title: String, help: String? = nil, @ViewBuilder content: () -> Content) {
         self.title = title
-        self.error = error
-        isUppercased = uppercased
+        self.help = help
         self.content = content()
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: .space4) {
-            DSFieldLabel(title, uppercased: isUppercased)
-            content
-            if let error {
-                DSNote(error, kind: .error)
+            if let help {
+                Button { isHelpShown = true } label: {
+                    HStack(spacing: .space4) {
+                        DSFieldLabel(title)
+                        IconKit.help
+                            .iconFrame(.iconXSmall)
+                            .foregroundStyle(Color.secondaryText)
+                    }
+                }
+                .buttonStyle(DSPressableButtonStyle())
+                .accessibilityHint(help)
+                .popover(isPresented: $isHelpShown) {
+                    Text(help)
+                        .type(.body3(.regular), style: .primaryOnSurface)
+                        .padding(.space16)
+                        .presentationCompactAdaptation(.popover)
+                }
+            } else {
+                DSFieldLabel(title)
             }
+            content
         }
         .environment(\.hasOuterFieldLabel, true)
     }

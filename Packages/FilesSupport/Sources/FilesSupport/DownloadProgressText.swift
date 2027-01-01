@@ -17,7 +17,7 @@ public enum DownloadProgressText {
     }
 
     public static func bytes(_ count: Int64, locale: Locale) -> String {
-        count.formatted(.byteCount(style: .file).locale(locale))
+        count.formatted(.byteCount(style: .file, spellsOutZero: false).locale(locale)).replacing("kB", with: "KB")
     }
 
     public static func duration(_ seconds: Double, locale: Locale) -> String {

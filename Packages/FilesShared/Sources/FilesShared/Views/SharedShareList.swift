@@ -35,7 +35,8 @@ struct SharedShareList: View {
                     subtitle: subtitle,
                     serverURL: store.serverURL,
                     isByMe: true,
-                    isExpired: item.isExpired
+                    isExpired: item.isExpired,
+                    onClose: { store.send(.detailDismissed) }
                 )
                 .clearRow()
             }
@@ -62,6 +63,9 @@ struct SharedShareList: View {
             }
         }
         .sharedSheetList()
+        #if os(iOS)
+            .toolbar(.hidden, for: .navigationBar)
+        #endif
     }
 
     private var subtitle: String {

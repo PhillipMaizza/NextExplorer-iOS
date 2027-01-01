@@ -22,7 +22,11 @@ struct FileActionsMenu: View {
     /// Where a failed Mac "Open With" reports, since the menu has closed by then.
     var onOpenWithFailed: @MainActor @Sendable (String) -> Void = { _ in }
 
-    private var actions: FileItemActions {
+    #if os(iOS)
+        @Environment(\.isRegularLayout) private var isRegularLayout
+    #endif
+
+    var actions: FileItemActions {
         store.state.actions(for: item)
     }
 
@@ -44,6 +48,19 @@ struct FileActionsMenu: View {
         // otherwise cascade into the menu and color every icon/label gold instead of the
         // system's normal label color: only removals and Delete stand out, in red.
         // Device content offers only actions on kept files.
+        #if os(macOS)
+            groupedActions
+        #elseif os(iOS)
+            if isRegularLayout {
+                groupedActions
+            } else {
+                shortActions
+            }
+        #endif
+    }
+
+    @ViewBuilder
+    private var groupedActions: some View {
         Section { aboutActions }
         Section { editActions }
         #if os(macOS)
@@ -60,17 +77,12 @@ struct FileActionsMenu: View {
         #endif
         Section {
             keepActions(removals: true)
-            if actions.canDelete {
-                RemovableMenuButton(title: L10n.Browse.actionDelete, icon: MenuIcon.delete.image, isRemoval: true) {
-                    store.send(.deleteButtonTapped(item))
-                }
-                .regularMenuShortcut(.delete)
-            }
+            deleteAction
         }
     }
 
     @ViewBuilder
-    private var previewAction: some View {
+    var previewAction: some View {
         if store.state.canOpenInOfficeEditor(item) {
             MenuAction(L10n.Browse.actionPreview, MenuIcon.preview.image) {
                 store.send(.preview(.previewWithoutEditorButtonTapped(item)))
@@ -83,30 +95,52 @@ struct FileActionsMenu: View {
         #if os(iOS)
             previewAction
         #endif
+        getInfoAction
+        #if os(macOS)
+            if isGetInfoAvailable, !store.shouldShowDeviceContent {
+                BrowseVersionsMenu(store: store, item: item)
+                    .tint(.primaryDS)
+            }
+            renameAction
+        #elseif os(iOS)
+            versionsAction
+        #endif
+        permissionsAction
+        openInBrowserAction
+    }
+
+    @ViewBuilder
+    var getInfoAction: some View {
         if isGetInfoAvailable, !store.shouldShowDeviceContent {
             MenuAction(L10n.Browse.actionGetInfo, MenuIcon.getInfo.image) {
                 store.send(.inspector(.infoButtonTapped(item)))
             }
             .regularMenuShortcut("i")
-            #if os(macOS)
-                BrowseVersionsMenu(store: store, item: item)
-                    .tint(.primaryDS)
-            #else
-                if store.isVersionsEnabled, !item.isDirectory {
-                    MenuAction(L10n.Browse.actionVersions, MenuIcon.versions.image) {
-                        store.send(.versionsButtonTapped(item))
-                    }
-                }
-            #endif
         }
-        #if os(macOS)
-            renameAction
-        #endif
+    }
+
+    #if os(iOS)
+        @ViewBuilder
+        var versionsAction: some View {
+            if isGetInfoAvailable, !store.shouldShowDeviceContent, store.isVersionsEnabled, !item.isDirectory {
+                MenuAction(L10n.Browse.actionVersions, MenuIcon.versions.image) {
+                    store.send(.versionsButtonTapped(item))
+                }
+            }
+        }
+    #endif
+
+    @ViewBuilder
+    var permissionsAction: some View {
         if actions.canEditPermissions {
             MenuAction(L10n.Browse.actionPermissions, MenuIcon.permissions.image) {
                 store.send(.permissionsButtonTapped(item))
             }
         }
+    }
+
+    @ViewBuilder
+    var openInBrowserAction: some View {
         if item.isHTML, !store.shouldShowDeviceContent {
             MenuAction(L10n.Browse.actionOpenInBrowser, MenuIcon.openInBrowser.image) {
                 store.send(.preview(.openInBrowserButtonTapped(item)))
@@ -115,12 +149,17 @@ struct FileActionsMenu: View {
     }
 
     @ViewBuilder
-    private var editActions: some View {
+    var refreshSizeAction: some View {
         if store.state.offersFolderSizeRefresh(item) {
             MenuAction(L10n.Browse.actionRefreshSize, MenuIcon.refresh.image) {
                 store.send(.folderSizeRefreshButtonTapped(item.id))
             }
         }
+    }
+
+    @ViewBuilder
+    private var editActions: some View {
+        refreshSizeAction
         #if os(iOS)
             renameAction
             if actions.canCompress {
@@ -128,10 +167,7 @@ struct FileActionsMenu: View {
             }
         #endif
         if actions.canCopy {
-            MenuAction(L10n.Browse.actionCopy, MenuIcon.copy.image) {
-                store.send(.copyButtonTapped(item), animation: DSMotion.listDiff)
-            }
-            .regularMenuShortcut("c")
+            copyAction
             #if os(macOS)
                 if actions.canDuplicate {
                     MenuAction(L10n.Browse.actionDuplicate, MenuIcon.duplicate.image) {
@@ -148,58 +184,50 @@ struct FileActionsMenu: View {
                     .regularMenuShortcut("x")
                 }
             #endif
-            if actions.canMove {
-                MenuAction(MoveActionStyle.title, MenuIcon.move.image) {
-                    store.send(.moveButtonTapped(item), animation: DSMotion.listDiff)
-                }
-            }
-            MenuAction(L10n.Browse.actionCopyTo, MenuIcon.copyTo.image) {
-                store.send(.copyToButtonTapped(item))
+            moveAction
+            copyToAction
+        }
+    }
+
+    var copyAction: some View {
+        MenuAction(L10n.Browse.actionCopy, MenuIcon.copy.image) {
+            store.send(.copyButtonTapped(item), animation: DSMotion.listDiff)
+        }
+        .regularMenuShortcut("c")
+    }
+
+    @ViewBuilder
+    var moveAction: some View {
+        if actions.canMove {
+            MenuAction(MoveActionStyle.title, MenuIcon.move.image) {
+                store.send(.moveButtonTapped(item), animation: DSMotion.listDiff)
             }
         }
     }
 
+    var copyToAction: some View {
+        MenuAction(L10n.Browse.actionCopyTo, MenuIcon.copyTo.image) {
+            store.send(.copyToButtonTapped(item))
+        }
+    }
+
     @ViewBuilder
-    private var renameAction: some View {
+    var deleteAction: some View {
+        if actions.canDelete {
+            RemovableMenuButton(title: L10n.Browse.actionDelete, icon: MenuIcon.delete.image, isRemoval: true) {
+                store.send(.deleteButtonTapped(item))
+            }
+            .regularMenuShortcut(.delete)
+        }
+    }
+
+    @ViewBuilder
+    var renameAction: some View {
         if actions.canRename {
             MenuAction(L10n.Browse.actionRename, MenuIcon.rename.image) {
                 store.send(.renameButtonTapped(item))
             }
         }
-    }
-
-    @ViewBuilder
-    private var archiveActions: some View {
-        if actions.canExtract {
-            MenuAction(L10n.Browse.actionExtract, MenuIcon.extract.image) {
-                store.send(.extractButtonTapped(item))
-            }
-            MenuAction(L10n.Browse.actionExtractHere, MenuIcon.extract.image) {
-                store.send(.extractHereButtonTapped(item))
-            }
-        }
-        if let version = actions.extractNeedsServer {
-            extractUnavailable(version)
-                .disabled(true)
-        }
-        MenuAction(L10n.Browse.actionCompress, MenuIcon.compress.image) {
-            store.send(.compressButtonTapped(item))
-        }
-    }
-
-    private func extractUnavailable(_ version: String) -> MenuAction {
-        #if os(macOS)
-            MenuAction(
-                "\(L10n.Browse.actionExtract) (\(L10n.Settings.serverNeeds(version)))",
-                MenuIcon.extract.image
-            ) {}
-        #elseif os(iOS)
-            MenuAction(
-                L10n.Browse.actionExtract,
-                subtitle: L10n.Settings.serverNeedsVersion(version),
-                MenuIcon.extract.image
-            ) {}
-        #endif
     }
 
     private static var shouldSaveKeptCopyLocally: Bool {
@@ -216,7 +244,7 @@ struct FileActionsMenu: View {
     }
 
     @ViewBuilder
-    private var sendActions: some View {
+    var sendActions: some View {
         #if os(macOS)
             if store.shouldShowDeviceContent, isKept, !item.isDirectory {
                 MacLocalFileMenuItems(
@@ -247,6 +275,12 @@ struct FileActionsMenu: View {
     /// Available Offline and Favorites. Taking an item off either reads as a removal: red, like Delete.
     @ViewBuilder
     private func keepActions(removals: Bool) -> some View {
+        offlineAction(removals: removals)
+        folderMarkActions(removals: removals)
+    }
+
+    @ViewBuilder
+    func offlineAction(removals: Bool) -> some View {
         if isKept == removals, isKept || actions.canKeepOffline {
             // A file kept through a pinned folder removes that folder, after a confirmation naming it.
             RemovableMenuButton(
@@ -257,7 +291,11 @@ struct FileActionsMenu: View {
                 store.send(.offlineToggleButtonTapped(item))
             }
         }
-        // Only folders can be favorited: the server 400s on anything else.
+    }
+
+    /// Only folders can be favorited: the server 400s on anything else.
+    @ViewBuilder
+    func folderMarkActions(removals: Bool) -> some View {
         if item.isDirectory, !store.shouldShowDeviceContent, store.favoritePaths.contains(item.id) == removals {
             let favorite = FavoriteToggle(isFavorite: removals)
             RemovableMenuButton(

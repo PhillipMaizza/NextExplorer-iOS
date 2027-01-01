@@ -113,7 +113,7 @@ public struct RegularTwoFactorSheet: View {
                     onConfirm: onClose
                 ) {
                     Button(L10n.TwoFactor.turnOffButton, role: .destructive) { store.send(.turnOffButtonTapped) }
-                        .buttonStyle(.regularDS(.secondary, size: FormSheetMetrics.buttonSize))
+                        .buttonStyle(.ds(.secondary, size: FormSheetMetrics.buttonSize))
                         .disabled(store.isWorking)
                 }
             }
@@ -126,22 +126,41 @@ public struct RegularTwoFactorSheet: View {
             ) { store.send(.confirmButtonTapped) }
         case let .showingRecoveryCodes(codes):
             let text = codes.joined(separator: "\n")
-            HStack(spacing: .space8) {
-                Spacer()
-                Button(L10n.TwoFactor.copyCodesButton) { PlatformPasteboard.copySecret(text) }
-                    .buttonStyle(.regularDS(.outline, size: FormSheetMetrics.buttonSize))
-                ShareLink(item: text) { Text(L10n.TwoFactor.shareCodesButton) }
-                    .buttonStyle(.regularDS(.outline, size: FormSheetMetrics.buttonSize))
-                Button(L10n.TwoFactor.recoveryDoneButton) { store.send(.recoveryCodesDoneButtonTapped) }
-                    .buttonStyle(.regularDS(.primary, size: FormSheetMetrics.buttonSize))
-                    .keyboardShortcut(.defaultAction)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: .space8) {
+                    copyAndShareButtons(text)
+                    recoveryDoneButton()
+                }
+                .frame(maxWidth: .infinity, alignment: .trailing)
+                VStack(spacing: .space8) {
+                    HStack(spacing: .space8) { copyAndShareButtons(text, maxWidth: .infinity) }
+                    recoveryDoneButton(maxWidth: .infinity)
+                }
             }
         }
     }
 
+    @ViewBuilder
+    private func copyAndShareButtons(_ text: String, maxWidth: CGFloat? = nil) -> some View {
+        Button { PlatformPasteboard.copySecret(text) } label: {
+            Text(L10n.TwoFactor.copyCodesButton).frame(maxWidth: maxWidth)
+        }
+        .buttonStyle(.ds(.secondary, size: FormSheetMetrics.buttonSize))
+        ShareLink(item: text) { Text(L10n.TwoFactor.shareCodesButton).frame(maxWidth: maxWidth) }
+            .buttonStyle(.ds(.secondary, size: FormSheetMetrics.buttonSize))
+    }
+
+    private func recoveryDoneButton(maxWidth: CGFloat? = nil) -> some View {
+        Button { store.send(.recoveryCodesDoneButtonTapped) } label: {
+            Text(L10n.TwoFactor.recoveryDoneButton).frame(maxWidth: maxWidth)
+        }
+        .buttonStyle(.ds(.primary, size: FormSheetMetrics.buttonSize))
+        .keyboardShortcut(.defaultAction)
+    }
+
     private func statusBox(_ status: TwoFactorFeature.Phase.Status) -> some View {
         HStack(alignment: .top, spacing: .space12) {
-            IconKit.shield
+            IconKit.twoFactor
                 .resizable()
                 .scaledToFit()
                 .frame(width: Metrics.statusIconSize, height: Metrics.statusIconSize)
@@ -228,10 +247,10 @@ public struct RegularTwoFactorSheet: View {
                 DSSpinner(size: .small)
             }
             Button(L10n.Common.cancel) { store.send(.passwordPromptCancelled) }
-                .buttonStyle(.regularDS(.secondary, size: FormSheetMetrics.buttonSize))
+                .buttonStyle(.ds(.secondary, size: FormSheetMetrics.buttonSize))
                 .keyboardShortcut(.cancelAction)
             Button(L10n.TwoFactor.passwordConfirmButton) { store.send(.passwordPromptConfirmed) }
-                .buttonStyle(.regularDS(prompt.action.confirmStyle, size: FormSheetMetrics.buttonSize))
+                .buttonStyle(.ds(prompt.action.confirmStyle, size: FormSheetMetrics.buttonSize))
                 .keyboardShortcut(.defaultAction)
                 .disabled(!store.isPasswordPromptConfirmEnabled || store.isWorking)
         }

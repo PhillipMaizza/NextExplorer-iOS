@@ -38,7 +38,7 @@ struct EmptyFolderTile: View {
                 }
             }
             Text(title)
-                .type(.label4)
+                .type(.body3(.semibold))
                 .foregroundStyle(Color.primaryDS)
                 .multilineTextAlignment(.leading)
                 .lineLimit(2)
@@ -59,9 +59,9 @@ struct EmptyFolderTile: View {
 }
 
 enum EmptyFolderMetrics {
-    static let compactMaxWidth: CGFloat = 360
     static let padMaxWidth: CGFloat = 560
     static let macMaxWidth: CGFloat = 400
+    static let dropHintMaxWidth: CGFloat = 300
     static let padColumns = 4
     static let macColumns = 2
     static let tileMinHeight: CGFloat = .size72

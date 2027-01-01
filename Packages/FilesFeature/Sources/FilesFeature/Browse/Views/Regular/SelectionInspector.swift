@@ -47,8 +47,7 @@ struct SelectionInspector: View {
                     InspectorRow(L10n.FileInfo.rowModified, modifiedRange(summary.modified), valueLineLimit: 2)
                 }
                 selectedList(items)
-                Text(L10n.FileInfo.selectionFootnote)
-                    .type(.caption(.regular), style: .secondary)
+                DSNote(L10n.FileInfo.selectionFootnote, kind: .info)
             }
             .padding(InspectorMetrics.padding)
         }
@@ -98,7 +97,7 @@ struct SelectionInspector: View {
                 icon: MenuIcon.favorite(isOn: availability.isAllFavorite).image,
                 title: L10n.FileInfo.quickFavorite,
                 isOn: availability.isAllFavorite,
-                isEnabled: availability.hasLoadedFavorites
+                isEnabled: availability.canChangeFavorite
             ) { store.send(.bulkFavoriteButtonTapped) })
         }
         return actions

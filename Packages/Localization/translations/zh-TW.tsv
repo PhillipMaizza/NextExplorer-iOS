@@ -37,11 +37,12 @@ select.selectAll	全選
 select.deselectAll	取消全選
 select.listView	列表顯示方式
 select.gridView	網格顯示方式
-emptyState.folderEmpty	此檔案夾是空的。
+emptyState.folderEmpty	此檔案夾是空的
+emptyState.folderEmptyBody	加入照片、文件、影片或任何你想存放在這裡的內容。
 emptyState.loadFailed	無法連線到伺服器。
-emptyState.noSearchMatches	沒有「%@」的結果。
+emptyState.noSearchMatches	沒有「%@」的結果
 accessMode.readonly	唯讀
-accessMode.readwrite	讀寫
+accessMode.readwrite	讀取和寫入
 shareTarget.anyone	任何擁有連結的人
 shareTarget.users	特定使用者
 directLinkMode.auto	自動
@@ -99,7 +100,7 @@ browse.deleteMessage	此操作無法還原。
 browse.deleteLinkedSharesOne	這也會移除 1 個指向此處的共享連結。
 browse.deleteLinkedSharesMany	這也會移除 %lld 個指向此處的共享連結。
 browse.deleteLinkedSharesUnavailable	無法檢查指向此處的連結。現有連結將停止運作。
-browse.searchNoMatchesInFolder	沒有「%@」的結果。
+browse.searchNoMatchesInFolder	沒有「%@」的結果
 browse.searchEverywhere	在所有位置搜尋
 browse.searchFailed	無法搜尋。請檢查連線後重試。
 browse.progressExtracting	正在解壓縮…
@@ -114,8 +115,9 @@ browse.destinationPickerMoveTitle	移動到
 browse.destinationPickerConfirmMove	移動到此處
 browse.destinationPickerCopyTitle	拷貝到
 browse.destinationPickerConfirmCopy	拷貝到此處
+browse.destinationPickerInside	在 %@ 中
 browse.actionMoveTo	移動到
-browse.actionCopyTo	拷貝到
+browse.actionCopyTo	拷貝到檔案夾
 browse.destinationPickerNoFolders	此處沒有檔案夾
 browse.destinationPickerLoadFailed	無法載入檔案夾。
 browse.destinationPickerRecent	最近使用
@@ -144,7 +146,9 @@ browse.transferCopied#other	已拷貝 %lld 個項目
 browse.transferMovedWithSkipped#other	已移動 %1$lld 個項目，略過 %2$lld 個
 browse.transferCopiedWithSkipped#other	已拷貝 %1$lld 個項目，略過 %2$lld 個
 browse.transferConflictTitle	取代項目？
+browse.transferConflictTitleOne	要取代「%@」嗎？
 browse.transferConflictMessageOne	「%@」已存在於此檔案夾中。
+browse.transferConflictMessageNamed	此檔案夾中已有此項目。
 browse.transferConflictMessageMany	%lld 個項目已存在於此檔案夾中。
 browse.transferConflictReplace	取代
 browse.transferConflictKeepBoth	兩者都保留
@@ -195,11 +199,13 @@ uploads.cameraDeniedTitle	需要相機取用權限
 uploads.cameraDeniedMessage	請在「設定」中允許相機取用，以便拍照或錄影。
 uploads.destinationTitle	上傳到
 uploads.destinationConfirm	上傳到此處
+uploads.reviewPickFolderHint	請選擇要將這些檔案上傳到的檔案夾。
+uploads.destinationRootNotice	無法將檔案上傳到根檔案夾。請打開要上傳到的檔案夾。
 uploads.reviewTitleOne	上傳 1 個檔案
 uploads.reviewTitleMany	上傳 %lld 個檔案
 uploads.reviewSameName	名稱相同
 uploads.reviewSameNameNote	有些檔案名稱相同。請重新命名其中一個，或將其移除。
-uploads.reviewSectionPath	路徑
+uploads.reviewSectionPath	資料夾
 uploads.reviewTotal	總計 %@
 uploads.reviewChooseFolder	選擇一個檔案夾
 uploads.reviewUploadButton	上傳
@@ -222,6 +228,8 @@ uploads.completeMany	已上傳 %lld 個檔案
 uploads.failedGeneric	無法上傳此檔案。
 uploads.clear	清除
 uploads.emptyList	尚無上傳。
+uploads.emptyTitle	尚無上傳項目
+uploads.emptyHint	你上傳的檔案會顯示在這裡，並附上即時進度。
 uploads.cancelAll	取消所有上傳
 shared.navigationTitle	共享
 shared.segmentByMe	由我共享
@@ -373,15 +381,22 @@ thumbnailSettings.saveButton	儲存更改
 accessRules.navigationTitle	檔案夾取用規則
 accessRules.subtitle	覆寫特定路徑的讀寫取用權限。
 accessRules.addRule	加入規則
+accessRules.errorPath	「%@」不是卷宗內檔案夾的路徑。
 accessRules.empty	未設定取用規則。
 accessRules.emptyHint	加入規則以覆寫對某路徑的取用權限。
 accessRules.pathLabel	路徑
 accessRules.pathPlaceholder	文件/報告
 accessRules.recursive	套用至子檔案夾
-accessRules.permissionReadWrite	讀寫
+accessRules.permissionReadWrite	讀取和寫入
 accessRules.permissionReadOnly	唯讀
 accessRules.permissionHidden	隱藏
 accessRules.remove	移除
+accessRules.removeMessage	「%@」將重新套用一般取用權限。
+accessRules.removeTitle	要移除此規則嗎？
+accessRules.onlyThisFolder	僅此檔案夾
+accessRules.withSubfolders	包含子檔案夾
+accessRules.removeRule	移除規則
+accessRules.newRule	新規則
 accessRules.unavailable	取用規則僅對管理員可用。
 accessRules.saveButton	儲存更改
 settings.changesSaved	已儲存變更
@@ -456,6 +471,7 @@ fileInfo.navigationTitleFolder	檔案夾
 fileInfo.rowKind	種類
 fileInfo.rowSize	大小
 fileInfo.rowLocation	位置
+fileInfo.rowCoordinates	座標
 fileInfo.rowDateModified	修改日期
 fileInfo.rowDateCreated	建立日期
 fileInfo.rowContains	包含
@@ -474,15 +490,16 @@ fileInfo.rowDateTaken	拍攝日期
 fileInfo.rowDuration	時間長度
 fileInfo.partialScan	已計入部分掃描：此檔案夾非常大。
 permissions.title	權限
+permissions.errorAccountName	只能使用字母、數字、「.」、「-」和「_」，並以字母、數字或「_」開頭。
 permissions.titleFor	「%@」的權限
 permissions.sectionMode	模式
 permissions.numericLabel	數字
 permissions.applyToEnclosed	套用至所含項目
-permissions.applyPermissions	套用權限
+permissions.apply	套用
 permissions.fieldOwner	擁有者
 permissions.fieldGroup	群組
 permissions.ownershipNote	更改擁有權通常需要伺服器上的 root 或管理員權限。
-permissions.applyOwnership	套用擁有權
+permissions.modeSavedOwnershipFailed	模式已儲存，但擁有者和群組未儲存。
 permissions.scopeOwner	擁有者
 permissions.scopeGroup	群組
 permissions.scopeOthers	其他
@@ -492,7 +509,8 @@ permissions.rightExecute	執行
 permissions.rightOpen	打開
 permissions.rightRun	執行
 permissions.scopeEveryone	所有人
-archive.emptyFolder	此檔案夾是空的。
+archive.emptyFolder	此檔案夾是空的
+archive.emptyArchive	此封存檔是空的。
 archive.unreadable	此壓縮檔是空的或無法讀取。
 archive.openFailed	無法打開此檔案。
 archive.openArchiveFailed	無法打開此壓縮檔。
@@ -501,6 +519,9 @@ archive.passwordProtected	此壓縮檔受密碼保護。
 archive.tooManyEntries	此壓縮檔包含的項目過多，無法開啟。
 archive.entryEncrypted	此檔案已加密，無法預覽。
 gallery.loadFailed	無法載入此圖像。
+gallery.passwordProtected	此文件受密碼保護。
+gallery.passwordPlaceholder	密碼
+gallery.passwordInvalid	密碼不正確。
 gallery.loadFailedTitle	無法載入「%@」
 gallery.decodeFailed	檔案可能已損毀，或格式是這台 Mac 無法讀取的。
 gallery.checkConnection	請檢查連線，然後再試一次。
@@ -511,6 +532,7 @@ userManagement.searchPrompt	搜尋使用者
 userManagement.createUser	建立使用者
 userManagement.badgeAdmin	管理員
 userManagement.emptyList	尚無使用者。
+userManagement.clearSearch	清除搜尋
 userManagement.noSearchMatches	沒有與「%@」相符的使用者。
 userManagement.sortType	類型
 userManagement.sortName	名稱
@@ -547,6 +569,8 @@ userManagement.toastVolumeRemoved	卷宗已移除
 userManagement.errorEmailRequired	電子郵件為必填項。
 userManagement.errorEmailInvalid	請輸入有效的電子郵件位址。
 userManagement.errorUsernameRequired	使用者名稱為必填項。
+userManagement.errorUsernameTaken	此使用者名稱已被使用。
+userManagement.errorEmailTaken	此電子郵件已被使用。
 userManagement.errorPasswordTooShort	請至少使用 %lld 個字元。
 userDetail.fallbackName	使用者
 userDetail.sectionGeneralInfo	一般資訊
@@ -578,6 +602,9 @@ userDetail.dangerZoneRemoveUser	移除使用者
 userDetail.volumesNone	未指派卷宗。
 userDetail.volumesNoneSubtitle	此使用者僅能看到預設共享空間。
 userDetail.volumesAssign	指派卷宗
+userDetail.volumeErrorLabelTaken	此使用者已有同名的卷宗。
+userDetail.volumeErrorPathTaken	此檔案夾已指派給此使用者。
+userDetail.volumeErrorReservedLabel	伺服器保留「%@」供自己使用。請選擇其他名稱。
 userDetail.volumesFootnote	卷宗可讓使用者取用預設共享空間之外的目錄。移除卷宗絕不會刪除檔案。
 userDetail.volumeEditAccessibility	編輯 %@
 userDetail.volumeRemoveAccessibility	移除 %@
@@ -668,6 +695,7 @@ browse.searchShowMore	顯示更多
 browse.searchMatchedByName	名稱
 browse.searchMatchedByContent	內容
 browse.searchMatchedByBoth	名稱和內容
+browse.searchFoundInLine	在第 %1$lld 行找到：「%2$@」
 createShare.errorPasswordRequired	請輸入密碼或關閉密碼保護。
 filter.all	所有類型
 filter.folders	檔案夾
@@ -698,6 +726,10 @@ login.serverInfoNeedCertificateDetail	僅當對方表示伺服器需要時
 login.serverInfoTitle	什麼是伺服器？
 login.serverInfoBody	NextExplorer 會連線到你自己的 NextExplorer 伺服器。管理員負責運行伺服器、建立帳戶並與你分享其網址。輸入該網址即可登入。\n\n還沒有伺服器？安裝指南會教你如何自行架設。
 login.serverInfoGuide	開啟安裝指南
+login.serverInfoSetupTitle	自行設定伺服器
+login.serverInfoAdminTitle	別人已幫我設定好
+login.serverInfoAdminBody	向對方索取伺服器的網址和你的帳號，然後在此輸入。
+login.serverInfoBack	返回登入
 login.ssoButton	使用 SSO 登入
 login.ssoOnlyNote	此伺服器使用單一登入。你將在安全視窗中使用組織帳號登入。
 login.errorSso	單一登入未完成。請重試。
@@ -743,7 +775,7 @@ offline.downloadingName	正在下載 %@
 offline.progressCount	%lld/%lld 個檔案
 offline.downloadFailed	無法完成離線下載。
 offline.selectionTitle	下載以供離線使用
-offline.selectionEmpty	此資料夾是空的。
+offline.selectionEmpty	此資料夾是空的
 offline.selectionLoadFailed	無法載入此資料夾。
 offline.selectionEstimate	預估下載量
 offline.selectionDownload	下載
@@ -753,6 +785,7 @@ offline.badgeAvailable	可離線使用
 offline.manageRow	管理離線檔案
 offline.manageTitle	離線檔案
 offline.manageEmpty	沒有為離線使用下載任何內容。
+offline.manageEmptyTitle	尚未下載任何內容
 offline.preferOfflineToggle	播放已下載的副本
 offline.preferOfflineSubtitle	可用時使用已下載的影片而非串流播放。
 offline.tunnelSpeedNote	透過遠端通道存取伺服器可能會拖慢下載速度。下載大型檔案時，請連線到相同網路並使用伺服器的本機位址。
@@ -789,6 +822,8 @@ browse.today	今天
 browse.yesterday	昨天
 downloadQueue.navigationTitle	下載佇列
 downloadQueue.emptyList	沒有進行中的下載。
+downloadQueue.emptyTitle	尚無下載項目
+downloadQueue.emptyHint	你下載的檔案會顯示在這裡，並附上即時進度。
 downloadQueue.statusSaved	已儲存
 downloadQueue.cancelAll	取消所有下載
 downloadQueue.barFailedOne	1 個下載失敗
@@ -891,7 +926,7 @@ login.addClientCertificate	加入憑證
 login.manageClientCertificate	管理憑證
 settings.clientCertificate	用戶端憑證
 settings.clientCertificateNone	無
-media.clientCertificateUnsupported	無法從要求用戶端憑證的伺服器串流播放此格式。請下載檔案後播放。
+media.clientCertificateUnsupported	無法從要求用戶端憑證的伺服器串流播放此格式。
 clientCertificate.title	用戶端憑證
 clientCertificate.intro	有些伺服器只允許出示用戶端憑證 (mTLS) 的裝置存取。請選擇為此伺服器提供給你的 .p12 或 .pfx 檔案。
 clientCertificate.serverLabel	伺服器
@@ -963,6 +998,7 @@ settings.uploadDefaultsWithoutAsking	上傳時不詢問
 settings.uploadDefaultsFooter	你從其他 App 分享到 NextExplorer 的照片與檔案會從這個資料夾開始。開啟「上傳時不詢問」後，它們會直接上傳到這裡。
 settings.uploadDefaultsClear	每次詢問
 common.change	更改
+common.add	新增
 shareUpload.sessionUnreadable	NextExplorer 無法讀取此裝置上的登入資訊。請先開啟一次 NextExplorer,然後再次分享。
 shareUpload.keepOpen	準備完成前請保持此視窗開啟。
 shareUpload.checking	正在檢查與 %@ 的連線…
@@ -1139,12 +1175,12 @@ trashSettings.verifyOk	每個卷宗的資源回收筒皆一致。
 trashSettings.verifyIssues	發現的問題：%lld
 trashSettings.zoneProblems	問題：%lld
 trashSettings.journalHeader	紀錄
-trashSettings.eventEvicted	為釋放空間，"%@" 在保留期結束前被刪除
-trashSettings.eventAdopted	中斷後已復原 "%@"
-trashSettings.eventLost	"%@" 的內容遺失
-trashSettings.eventFailed	無法刪除 "%@"
+trashSettings.eventEvicted	為釋放空間，「%@」 在保留期結束前被刪除
+trashSettings.eventAdopted	中斷後已復原 「%@」
+trashSettings.eventLost	「%@」 的內容遺失
+trashSettings.eventFailed	無法刪除 「%@」
 trashSettings.eventBreaker	同時遺失的項目過多：未做任何變更
-trashSettings.eventForgotten	管理員已忘記 "%@"
+trashSettings.eventForgotten	管理員已忘記 「%@」
 trashSettings.eventVersionEvicted	為釋放空間移除了「%@」的一個版本
 trashSettings.eventVersionFailed	無法移除一個版本
 trashSettings.eventVersionLost	一個版本的內容遺失
@@ -1210,6 +1246,7 @@ apiTokens.fieldAccess	取用權限
 apiTokens.fieldExpiry	到期
 apiTokens.fieldLastUsed	上次使用
 apiTokens.fieldCreated	建立時間
+apiTokens.fieldStatus	狀態
 apiTokens.fieldName	名稱
 apiTokens.fieldPassword	您的密碼
 apiTokens.formTitle	新增 API 權杖
@@ -1243,6 +1280,7 @@ changePassword.addNavigationTitle	新增密碼
 changePassword.addSubmitButton	新增密碼
 ffmpegSettings.ffmpegPlaceholder	/usr/local/bin/ffmpeg
 ffmpegSettings.ffprobePlaceholder	/usr/local/bin/ffprobe
+ffmpegSettings.ffprobeTitle	FFprobe
 login.codeField	驗證碼
 login.codeIntroAuthenticator	此帳號需要進行第二步驗證。請輸入驗證器 App 中的 6 位數驗證碼。
 login.codeIntroRecovery	輸入您的其中一組復原碼。每組復原碼只能使用一次。
@@ -1324,8 +1362,8 @@ trash.title	資源回收筒
 trash.searchPrompt	搜尋垃圾桶
 trash.moveToTrash	移至資源回收筒
 trash.deletePermanently	永久刪除
-trash.deleteMessage#other	它會移到資源回收筒，資源回收筒會將已刪除項目保留 %lld 天，以便回復。
-trash.deleteMessageGeneric	它會移到資源回收筒，已刪除的項目可從資源回收筒回復。
+trash.deleteMessage#other	資源回收筒會將已刪除項目保留 %lld 天，以便回復。
+trash.deleteMessageGeneric	已刪除的項目可以從資源回收筒回復。
 trash.deleteSomePermanent#other	其中 %lld 個項目無法移至資源回收筒，將被永久刪除。
 trash.reasonDisabled	資源回收筒已關閉。
 trash.reasonOtherDevice	它與所在磁碟區的資源回收筒不在同一顆磁碟上。
@@ -1365,7 +1403,7 @@ trash.confirmDeleteMessage#other	%lld 個項目將被永久刪除。此動作無
 trash.confirmEmptyTitle	清空資源回收筒？
 trash.confirmEmptyMessage	資源回收筒中的所有內容都將被永久刪除。此動作無法還原。
 trash.restored#other	已還原 %lld 個項目
-trash.renamed	"%1$@" 已還原為 "%2$@"：原名稱已被使用。
+trash.renamed	「%1$@」 已還原為 「%2$@」：原名稱已被使用。
 trash.notRestored#other	%lld 個項目無法還原.
 trash.deletedPermanently#other	已永久刪除 %lld 個項目
 trash.notDeleted#other	%lld 個項目無法刪除.
@@ -1391,7 +1429,7 @@ trash.sharesRestored#other	已恢復 %lld 個分享連結
 trash.sharesDropped#other	已刪除 %lld 個分享連結
 trash.loadFailed	無法載入資源回收筒。
 trash.folderLoadFailed	無法開啟此資料夾。
-trash.folderEmpty	此資料夾是空的。
+trash.folderEmpty	此資料夾是空的
 trash.restoring	正在回復…
 trash.columnOriginalLocation	原始位置
 trash.columnDeletedBy	刪除者
@@ -1402,6 +1440,7 @@ media.subtitles	字幕
 media.tracks	音訊和字幕
 serverTools.navigationTitle	伺服器工具
 serverTools.subtitle	伺服器用於縮圖、搜尋和壓縮檔的選用程式。
+serverTools.unavailable	伺服器工具僅供管理員使用。
 serverTools.installed	已安裝
 serverTools.missing	缺少
 serverTools.notUsed	未使用
@@ -1414,6 +1453,10 @@ shareUpload.startedDeferred	已為 NextExplorer 儲存。請打開 App 上傳大
 menu.goToFolderPlaceholder	文件/報告
 menu.toggleSidebar	顯示或隱藏側邊欄
 menu.hideInspector	隱藏檢閱器
+menu.newFolder	建立檔案夾
+menu.newFile	建立檔案
+menu.getInfo	顯示簡介
+menu.selectAll	全選
 emptyState.dropHintFiles	你也可以從「檔案」或「照片」將檔案拖移到這裡。
 emptyState.dropHintFinder	你也可以從「Finder」將檔案拖移到這裡。
 login.stepServer	伺服器
@@ -1436,6 +1479,7 @@ common.decrease	減少
 common.increase	增加
 common.moreInfo	更多資訊
 common.retryFailed	重試失敗項目
+common.filters	篩選
 common.clearFinished	清除已完成
 versionedFiles.pathHeader	路徑
 versionedFiles.versionsHeader	版本
@@ -1477,11 +1521,14 @@ requireSignIn.toggle	要求登入
 emptyGuide.goToBrowse	前往瀏覽
 emptyGuide.favoritesTitle	一鍵直達資料夾
 emptyGuide.favoritesTitleTouch	輕點一下直達資料夾
+emptyGuide.favoritesTitleCard	選擇你喜愛的檔案夾
 emptyGuide.favoritesBody	在「瀏覽」中右鍵點按資料夾並選擇「%1$@」。\n它會顯示在這裡，用「%2$@」可為它設定名稱、顏色和圖示。
 emptyGuide.favoritesBodyTouch	在「瀏覽」中按住資料夾並選擇「%1$@」。\n它會顯示在這裡，用「%2$@」可為它設定名稱、顏色和圖示。
 emptyGuide.sharedTitle	透過連結分享
+emptyGuide.sharedTitleCard	尚未分享任何內容
 emptyGuide.sharedBody	在「瀏覽」中右鍵點按檔案或資料夾並選擇「%@」。\n連結會顯示在這裡，並註明誰可以開啟以及期限。
 emptyGuide.sharedBodyTouch	在「瀏覽」中按住檔案或資料夾並選擇「%@」。\n連結會顯示在這裡，並註明誰可以開啟以及期限。
+emptyGuide.sharedBodyCard	你在「瀏覽」中建立的連結會顯示在這裡，並標明誰可以打開。
 emptyGuide.sharedWithMeTitle	還沒有人與你分享內容
 emptyGuide.offlineTitle	將檔案保留在這台 Mac 上
 emptyGuide.offlineTitleDevice	將檔案保留在這台裝置上
@@ -1560,6 +1607,17 @@ emptyGuide.listFailedNoAccessTitle	你沒有存取權
 emptyGuide.listFailedNoAccessBody	請伺服器管理者為你的帳號授予存取權。
 emptyGuide.listFailedOtherTitle	無法載入此列表
 emptyGuide.listFailedOtherBody	請稍後再試一次。如果持續發生，下方的詳細資訊可以協助伺服器管理者。
+emptyGuide.listFailedOtherBodyShort	請稍後再試。
+emptyGuide.showDetails	顯示詳細資訊
+emptyGuide.hideDetails	隱藏詳細資訊
+emptyGuide.noConnection	無連線
+emptyGuide.noResponse	無回應
+emptyGuide.status403	禁止存取
+emptyGuide.status404	找不到
+emptyGuide.status500	伺服器內部錯誤
+emptyGuide.status502	閘道錯誤
+emptyGuide.status503	服務無法使用
+emptyGuide.status504	閘道逾時
 macSettings.addAccountOnHeader	新增帳號至
 macSettings.anotherServer	其他伺服器
 macSettings.anotherServerDetail	輸入伺服器位址
@@ -1607,3 +1665,11 @@ browse.launchFolderInfoTitle	主資料夾
 browse.launchFolderInfoMessage	此資料夾會在啟動 App 時開啟。若要變更，請在其他資料夾的「更多」選單中選擇「啟動時開啟」。
 settings.toggleShowExtensionWhenRenaming	重新命名時顯示副檔名
 settings.toggleShowExtensionWhenRenamingInfo	重新命名欄位會隱藏 .pdf 等副檔名，並在儲存時補回，避免重新命名時意外更改檔案類型。開啟後即可檢視並編輯副檔名。
+settings.toggleShowExtensionWhenRenamingHint	關閉時，重新命名不會意外更改檔案類型。
+settings.brandingNameAndLogo	名稱與標誌
+settings.serverFeaturesHeader	功能
+settings.storageFootnoteDevice	清除快取只會影響此裝置；伺服器上的內容不會改變。
+settings.sectionPasting	貼上
+settings.moreAccountsBadge	+%lld
+settings.switchAccountTitle	要切換帳號嗎？
+settings.switchAccountMessage	要切換到 %2$@ 上的 %1$@ 嗎？

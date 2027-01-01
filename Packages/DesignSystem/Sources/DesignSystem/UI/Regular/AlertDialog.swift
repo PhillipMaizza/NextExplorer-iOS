@@ -3,7 +3,13 @@ import Localization
 import SwiftUI
 
 private enum Constants {
-    static let width: CGFloat = 280
+    #if os(iOS)
+        static let width: CGFloat = 340
+        static let buttonSize = DSButtonSize.small
+    #else
+        static let width: CGFloat = 280
+        static let buttonSize = DSButtonSize.large
+    #endif
 }
 
 public struct AlertDialog<Accessory: View>: View {
@@ -15,7 +21,7 @@ public struct AlertDialog<Accessory: View>: View {
     let title: String
     let message: String?
     let confirmTitle: String
-    let cancelTitle: String
+    let cancelTitle: String?
     let neutralTitle: String?
     let isDestructive: Bool
     let confirmState: ConfirmState
@@ -23,20 +29,13 @@ public struct AlertDialog<Accessory: View>: View {
     let onConfirm: () -> Void
     let onNeutral: (() -> Void)?
     let onCancel: () -> Void
-    var dismissStyleOverride: DSButtonStyle?
-
-    public func quietDismiss() -> Self {
-        var copy = self
-        copy.dismissStyleOverride = .ghost
-        return copy
-    }
 
     public init(
         icon: DSAlertIcon,
         title: String,
         message: String?,
         confirmTitle: String,
-        cancelTitle: String = L10n.Common.cancel,
+        cancelTitle: String? = L10n.Common.cancel,
         neutralTitle: String? = nil,
         isDestructive: Bool = true,
         confirmState: ConfirmState = .ready,
@@ -65,9 +64,13 @@ public struct AlertDialog<Accessory: View>: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: .size24, height: .size24)
-                .foregroundStyle(isDestructive ? Color.regularTagRed : Color.regularTagBlue)
+                .foregroundStyle(isDestructive ? Color.negative : Color.accent)
                 .frame(width: .size56, height: .size56)
-                .background(isDestructive ? Color.regularTagRedFill : Color.regularTagBlueFill)
+                .background(
+                    isDestructive
+                        ? Color.negative.opacity(.opacityFaint)
+                        : Color.accent.opacity(.opacityTint)
+                )
                 .clipShape(RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous))
                 .padding(.bottom, .space4)
                 .accessibilityHidden(true)
@@ -81,34 +84,34 @@ public struct AlertDialog<Accessory: View>: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
             accessory
+                .environment(\.fieldSize, FieldSize.stackedDialog)
+                .environment(\.hasOuterFieldLabel, true)
                 .multilineTextAlignment(.leading)
-                .padding(.top, .space4)
+                .padding(.vertical, .space4)
             VStack(spacing: .space8) {
-                Button(action: onConfirm) {
-                    ZStack {
-                        Text(confirmTitle).opacity(confirmState == .loading ? 0 : 1)
-                        if confirmState == .loading {
-                            DSSpinner(size: .small, color: isDestructive ? .white : .black)
-                        }
-                    }
-                    .frame(maxWidth: .infinity, minHeight: .size32)
-                }
-                .buttonStyle(.regularDS(isDestructive ? .failure : .primary, size: .small))
+                button(
+                    confirmTitle,
+                    style: isDestructive ? .failure : .primary,
+                    isLoading: confirmState == .loading,
+                    action: onConfirm
+                )
                 .keyboardShortcut(isDestructive ? nil : .defaultAction)
                 .disabled(confirmState == .disabled)
                 .accessibilityIdentifier(AccessibilityIdentifiers.Alert.confirm)
                 if let neutralTitle, let onNeutral {
-                    button(neutralTitle, style: role.neutralStyle, action: onNeutral)
+                    button(neutralTitle, style: .secondary, action: onNeutral)
                 }
-                button(
-                    cancelTitle,
-                    style: dismissStyleOverride ?? role.dismissStyle(hasNeutralAction: neutralTitle != nil),
-                    action: onCancel
-                )
-                .keyboardShortcut(.cancelAction)
+                if let cancelTitle {
+                    button(
+                        cancelTitle,
+                        style: .ghost,
+                        action: onCancel
+                    )
+                    .keyboardShortcut(.cancelAction)
+                }
             }
             .disabled(confirmState == .loading)
-            .padding(.top, .space8)
+            .padding(.top, .space16)
         }
         .multilineTextAlignment(.center)
         .padding(.top, .space24)
@@ -127,11 +130,16 @@ public struct AlertDialog<Accessory: View>: View {
         isDestructive ? .destructive : .standard
     }
 
-    private func button(_ title: String, style: DSButtonStyle, action: @escaping () -> Void) -> some View {
+    private func button(
+        _ title: String,
+        style: DSButtonStyle,
+        isLoading: Bool = false,
+        action: @escaping () -> Void
+    ) -> some View {
         Button(action: action) {
-            Text(title).frame(maxWidth: .infinity, minHeight: .size32)
+            Text(title).frame(maxWidth: .infinity)
         }
-        .buttonStyle(.regularDS(style, size: .small))
+        .buttonStyle(.ds(style, size: Constants.buttonSize, isLoading: isLoading))
     }
 }
 
@@ -141,7 +149,7 @@ public extension AlertDialog where Accessory == EmptyView {
         title: String,
         message: String?,
         confirmTitle: String,
-        cancelTitle: String = L10n.Common.cancel,
+        cancelTitle: String? = L10n.Common.cancel,
         neutralTitle: String? = nil,
         isDestructive: Bool = true,
         confirmState: ConfirmState = .ready,
@@ -169,7 +177,7 @@ public extension AlertDialog where Accessory == EmptyView {
 #Preview("Alert") {
     AlertDialog(
         icon: .delete,
-        title: "Revoke Token?",
+        title: "Revoke token?",
         message: "Anything using \"home automation\" will stop working right away. This can't be undone.",
         confirmTitle: "Revoke",
         onConfirm: {},
@@ -181,7 +189,7 @@ public extension AlertDialog where Accessory == EmptyView {
 #Preview("Alert with a third choice") {
     AlertDialog(
         icon: .signOut,
-        title: "Sign Out?",
+        title: "Sign out?",
         message: nil,
         confirmTitle: "Sign Out",
         neutralTitle: "Sign Out and Keep Offline Files",
@@ -195,7 +203,7 @@ public extension AlertDialog where Accessory == EmptyView {
 #Preview("Alert working") {
     AlertDialog(
         icon: .delete,
-        title: "Empty the Trash?",
+        title: "Empty the trash?",
         message: "Everything in the trash is deleted for good.",
         confirmTitle: "Empty Trash",
         confirmState: .loading,
@@ -216,11 +224,11 @@ public extension AlertDialog where Accessory == EmptyView {
             onConfirm: {},
             onCancel: {},
             accessory: {
-                VStack(alignment: .leading, spacing: .space4) {
-                    DSSecureField("Archive password", text: .constant("secret"), isInvalid: true)
-                    Text("Incorrect password, or the archive is damaged.")
-                        .type(.caption(.regular), style: .error)
-                }
+                DSSecureField(
+                    "Archive password",
+                    text: .constant("secret"),
+                    error: "Incorrect password, or the archive is damaged."
+                )
             }
         )
         .background(Color.regularCard)

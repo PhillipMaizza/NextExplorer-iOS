@@ -41,7 +41,7 @@ public extension EnvironmentValues {
                             .trim(from: 0, to: ring.hasFailures ? 1 : max(progress, 0.03))
                             .stroke(tint, style: StrokeStyle(lineWidth: Metrics.lineWidth, lineCap: .round))
                             .rotationEffect(.degrees(-90))
-                        Text(Int((progress * 100).rounded()), format: .number)
+                        Text(progress, format: .percent.precision(.fractionLength(0)))
                             .type(.caption(.bold), style: .primaryOnSurface)
                             .minimumScaleFactor(0.5)
                             .lineLimit(1)

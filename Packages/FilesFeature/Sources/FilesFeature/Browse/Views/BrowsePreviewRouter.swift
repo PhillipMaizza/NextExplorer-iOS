@@ -232,7 +232,6 @@ struct BrowsePreviewRouter: View {
                 message: L10n.TextPreview.conflictMessage,
                 confirmTitle: L10n.TextPreview.conflictOverwrite,
                 neutralTitle: L10n.TextPreview.conflictReload,
-                neutralStyle: .accentOutline,
                 role: .destructive,
                 onConfirm: { store.send(.preview(.textSaveOverwriteButtonTapped)) },
                 onNeutral: { store.send(.preview(.textSaveReloadButtonTapped)) },

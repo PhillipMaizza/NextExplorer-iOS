@@ -81,7 +81,7 @@ public struct TopBarSearch: View {
                     text.wrappedValue = $0
                 }
             ),
-            prompt: Text(prompt)
+            prompt: Text(prompt).foregroundStyle(Color.tertiaryText)
                 .foregroundStyle(Color.regularChromeSecondary)
         )
         .textFieldStyle(.plain)
@@ -163,7 +163,7 @@ public struct TopBarSearch: View {
         @ViewBuilder content: () -> some View
     ) -> some View {
         HStack(spacing: .space8) {
-            IconKit.regularToolbarSearch.toolbarGlyph()
+            IconKit.search.toolbarGlyph()
             content()
             trailing
         }

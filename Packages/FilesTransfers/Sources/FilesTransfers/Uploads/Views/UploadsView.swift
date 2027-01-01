@@ -30,7 +30,7 @@
                 rows: rows,
                 emptyMessage: L10n.Uploads.emptyList,
                 canClear: store.hasCompletedJobs,
-                canRetryFailed: store.failedCount > 0,
+                canRetryFailed: store.canRetryFailed,
                 onCancel: cancel,
                 onRetry: retry,
                 onUploadMore: onUploadMore,

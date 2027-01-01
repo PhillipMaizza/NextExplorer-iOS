@@ -65,18 +65,22 @@ struct FavoriteEditSheet: View {
             DSNote(error, kind: .error)
         }
 
-        DSFieldSection(L10n.Favorites.editNameLabel, error: store.nameErrorText) {
-            DSTextField(store.favorite.folderName, text: $store.nameDraft.sending(\.nameChanged))
-                .textInputAutocapitalization(.words)
-                .autocorrectionDisabled()
-                .submitLabel(.done)
+        DSFieldSection(L10n.Favorites.editNameLabel) {
+            DSTextField(
+                store.favorite.folderName,
+                text: $store.nameDraft.sending(\.nameChanged),
+                error: store.nameErrorText
+            )
+            .textInputAutocapitalization(.words)
+            .autocorrectionDisabled()
+            .submitLabel(.done)
         }
 
         DSFieldSection(L10n.Favorites.editColorLabel) { colorRow }
 
         DSFieldSection(L10n.Favorites.editIconLabel) {
             DSNavigationRow(
-                title: store.iconStyleDraft.title,
+                title: L10n.ServerDetails.changeLogo,
                 icon: FavoriteIcon.symbol(for: store.iconDraft)
             ) {
                 store.send(.iconPickerOpened)
@@ -85,9 +89,10 @@ struct FavoriteEditSheet: View {
             .dsCard()
         }
 
-        DSButton(L10n.Favorites.editSave, style: .primary, isLoading: store.isSaving) {
+        Button(L10n.Favorites.editSave) {
             store.send(.saveButtonTapped)
         }
+        .buttonStyle(.ds(.primary, width: .full, isLoading: store.isSaving))
         .disabled(!store.isSaveEnabled)
     }
 

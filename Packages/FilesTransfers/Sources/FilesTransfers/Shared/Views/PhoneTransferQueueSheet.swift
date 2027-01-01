@@ -79,16 +79,23 @@
             if hasRunning || canRetryFailed {
                 VStack(spacing: .space8) {
                     if canRetryFailed {
-                        DSButton(L10n.Transfers.retryAllFailed, style: .primary, action: onRetryFailed)
+                        Button(L10n.Transfers.retryAllFailed, action: onRetryFailed)
+                            .buttonStyle(.ds(.primary, width: .full))
                     }
                     if hasRunning {
-                        DSButton(cancelAllTitle, style: .destructiveText, action: onCancelAll)
+                        Button(cancelAllTitle, action: onCancelAll)
+                            .buttonStyle(.ds(.destructiveText, width: .full))
                     }
                 }
                 .padding(.horizontal, .space16)
                 .padding(.vertical, .space8)
                 .frame(maxWidth: .infinity)
                 .background(isRegularLayout ? Color.regularCard : Color.backgroundPrimary)
+                .overlay(alignment: .top) {
+                    if !isRegularLayout {
+                        DSBottomFade().offset(y: -.space24)
+                    }
+                }
             }
         }
 
@@ -128,7 +135,7 @@
                     .type(.body2(.regular), style: .secondary)
                     .multilineTextAlignment(.center)
                 Button(L10n.Tab.browse, action: onClose)
-                    .buttonStyle(.regularDS(.primary))
+                    .buttonStyle(.ds(.primary))
                     .padding(.top, .space8)
             }
             .padding(.horizontal, .space32)
@@ -155,7 +162,7 @@
 
         private func textStyle(_ status: TransferQueueRow.Status) -> Typography.TextStyle {
             switch status {
-            case .failed: .error
+            case .failed, .rejected: .error
             case .blocked: .link
             case .waiting, .running, .done: .secondary
             }
@@ -164,7 +171,7 @@
         @ViewBuilder
         private func subtitle(_ status: TransferQueueRow.Status) -> some View {
             switch status {
-            case .waiting, .done, .failed, .blocked:
+            case .waiting, .done, .failed, .blocked, .rejected:
                 if let text = status.captionText {
                     Text(text)
                         .type(.body3(.regular), style: textStyle(status))
@@ -172,14 +179,8 @@
                 }
             case let .running(progress, detail):
                 VStack(alignment: .leading, spacing: Constants.textSpacing) {
-                    Group {
-                        if let progress {
-                            ProgressView(value: progress).tint(Color.positive)
-                        } else {
-                            IndeterminateProgressBar()
-                        }
-                    }
-                    .padding(.top, .space8)
+                    DSProgressBar(value: progress)
+                        .padding(.top, .space8)
                     if let detail {
                         Text(detail)
                             .type(.body3(.regular), style: .secondary)
@@ -195,9 +196,9 @@
             let glyph = icon(row.status.phoneControlIcon, color: row.status.phoneControlTint)
             switch row.status.phoneAction {
             case .cancel:
-                DSIconButton(IconKit.close, label: TransferRowAction.cancel.label, size: .mini, tint: .secondaryDS) {
-                    onCancel(row.id)
-                }
+                removeButton(.cancel, row: row)
+            case .clear:
+                removeButton(.clear, row: row)
             case .retry:
                 Button { onRetry(row.id) } label: {
                     IconKit.retry
@@ -209,9 +210,13 @@
                 }
                 .buttonStyle(DSPressableButtonStyle())
                 .accessibilityLabel(TransferRowAction.retry.label)
-            case .clear, nil:
+            case nil:
                 glyph
             }
+        }
+
+        private func removeButton(_ action: TransferRowAction, row: TransferQueueRow) -> some View {
+            DSCloseButton(size: .small, accessibilityLabel: action.label) { onCancel(row.id) }
         }
 
         private func icon(_ image: Image, color: Color, size: CGFloat = Constants.controlSize) -> some View {

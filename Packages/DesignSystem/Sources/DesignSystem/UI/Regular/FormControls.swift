@@ -2,16 +2,10 @@ import SwiftUI
 
 private enum Constants {
     static let calendarWidth: CGFloat = 280
+    static let besideFieldMaxWidth: CGFloat = 200
     static let focusHaloWidth: CGFloat = 3
     static let focusHaloOpacity: Double = 0.32
-    static let shape = RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
-    static var phoneShape: RoundedRectangle {
-        if #available(iOS 26.0, *) {
-            RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous)
-        } else {
-            shape
-        }
-    }
+    static let shape = RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
 }
 
 public enum FieldSize: Sendable {
@@ -27,6 +21,15 @@ public enum FieldSize: Sendable {
         case .flexible: nil
         case .touch: .xxLarge
         }
+    }
+
+    var shape: RoundedRectangle {
+        let radius: CGFloat = switch self {
+        case .regular, .flexible: .radiusControl
+        case .compact: .radiusSmall
+        case .touch: if #available(iOS 26.0, *) { .radiusMedium } else { .radiusControl }
+        }
+        return RoundedRectangle(cornerRadius: radius, style: .continuous)
     }
 
     var verticalPadding: CGFloat {
@@ -55,31 +58,87 @@ public enum FieldSize: Sendable {
 
 extension EnvironmentValues {
     @Entry var fieldSize = FieldSize.platform
+    @Entry var isBesideField = false
+}
+
+enum FieldState {
+    case idle
+    case focused
+    case invalid
+
+    init(isFocused: Bool, isInvalid: Bool) {
+        self = isInvalid ? .invalid : isFocused ? .focused : .idle
+    }
+
+    var borderColor: Color {
+        switch self {
+        case .idle: .fieldBorder
+        case .focused: .accent
+        case .invalid: .negative
+        }
+    }
+
+    var borderWidth: CGFloat {
+        switch self {
+        case .idle: .borderWidthHairline
+        case .focused, .invalid: .borderWidthFocused
+        }
+    }
+}
+
+extension View {
+    func fieldOutline(_ state: FieldState, in shape: some InsettableShape) -> some View {
+        background(
+            shape
+                .stroke(
+                    Color.accent.opacity(Constants.focusHaloOpacity),
+                    lineWidth: Constants.focusHaloWidth
+                )
+                .opacity(state == .focused ? 1 : 0)
+        )
+        .overlay(shape.strokeBorder(state.borderColor, lineWidth: state.borderWidth))
+    }
+
+    func invalidFieldMark(isShown: Bool, trailing: CGFloat) -> some View {
+        HStack(spacing: .zero) {
+            self
+            if isShown {
+                IconKit.errorFill
+                    .iconFrame(.iconSmall)
+                    .foregroundStyle(Color.negativeText)
+                    .padding(.trailing, trailing)
+                    .accessibilityHidden(true)
+                    .transition(.opacity)
+            }
+        }
+    }
+
+    func fieldErrorBelow(_ error: String?) -> some View {
+        VStack(alignment: .leading, spacing: .space8) {
+            alignmentGuide(VerticalAlignment.center) { $0[VerticalAlignment.center] }
+            if let error {
+                DSNote(error, kind: .error)
+                    .contentTransition(.opacity)
+                    .regularDialogReveal()
+            }
+        }
+        .animation(DSMotion.stateFade, value: error)
+    }
 }
 
 public extension View {
+    func popupsMatchFields() -> some View {
+        environment(\.isBesideField, true)
+    }
+
     func regularFieldChrome(isFocused: Bool, isInvalid: Bool = false, size: FieldSize = .regular) -> some View {
-        let isPhoneField = size == .touch
-        let shape = isPhoneField ? Constants.phoneShape : Constants.shape
-        let ring = isInvalid ? Color.negative : Color.accentText
-        return tint(Color.accent)
+        let shape = size.shape
+        return invalidFieldMark(isShown: isInvalid, trailing: .space12)
+            .tint(Color.accent)
             .padding(.vertical, size.verticalPadding)
             .regularMinHeight(points: size.height?.points ?? .zero)
-            .background(shape.fill(isPhoneField ? Color.backgroundSecondary : Color.regularField))
-            .background(
-                shape
-                    .stroke(
-                        ring.opacity(Constants.focusHaloOpacity),
-                        lineWidth: Constants.focusHaloWidth
-                    )
-                    .opacity(isFocused && !isInvalid ? 1 : 0)
-            )
-            .overlay(
-                shape.strokeBorder(
-                    isInvalid || isFocused ? ring : (isPhoneField ? Color.borderPrimary : .regularLine),
-                    lineWidth: .borderWidthHairline
-                )
-            )
+            .background(shape.fill(Color.regularField))
+            .fieldOutline(FieldState(isFocused: isFocused, isInvalid: isInvalid), in: shape)
             .focusEffectDisabled()
             .regularDisabledDim()
     }
@@ -148,7 +207,7 @@ public struct PopupMenu<Items: View>: View {
             PopupLabel(valueLabel: valueLabel, shouldFillWidth: shouldFillWidth)
         }
         .menuStyle(.button)
-        .buttonStyle(.plain)
+        .buttonStyle(DSPressableButtonStyle())
         .menuIndicator(.hidden)
         .fixedSize(horizontal: !shouldFillWidth, vertical: true)
         .regularDisabledDim()
@@ -209,8 +268,14 @@ private extension DatePicker {
 
 private struct PopupLabel: View {
     @Environment(\.isRegularLayout) private var isRegularLayout
+    @Environment(\.isBesideField) private var isBesideField
+    @Environment(\.fieldSize) private var fieldSize
     let valueLabel: String
     let shouldFillWidth: Bool
+
+    private var shape: RoundedRectangle {
+        isBesideField ? fieldSize.shape : Constants.shape
+    }
 
     var body: some View {
         HStack(spacing: .space8) {
@@ -226,10 +291,11 @@ private struct PopupLabel: View {
         }
         .padding(.leading, isRegularLayout ? .space16 : .space12)
         .padding(.trailing, isRegularLayout ? .space12 : .space8)
-        .regularMinHeight(.regular)
-        .background(Constants.shape.fill(Color.regularField))
-        .overlay(Constants.shape.strokeBorder(Color.regularLine, lineWidth: .borderWidthHairline))
-        .contentShape(Constants.shape)
+        .frame(maxWidth: isBesideField ? Constants.besideFieldMaxWidth : nil)
+        .regularMinHeight(isBesideField ? fieldSize.height ?? .regular : .regular)
+        .background(shape.fill(Color.regularField))
+        .overlay(shape.strokeBorder(Color.fieldBorder, lineWidth: .borderWidthHairline))
+        .contentShape(shape)
     }
 }
 
@@ -255,6 +321,8 @@ private struct PopupLabel: View {
         }
         .disabled(true)
     }
+    .popupsMatchFields()
+    .environment(\.fieldSize, .regular)
     .padding()
     .background(Color.regularCard)
 }

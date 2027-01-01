@@ -56,50 +56,40 @@ extension BrowseQuickAction {
     }
 }
 
-/// The select mode bar: restore in place, restore into a folder, delete for good.
-struct TrashSelectionToolbar: ToolbarContent {
-    let isDisabled: Bool
-    let onRestore: () -> Void
-    let onRestoreTo: () -> Void
-    let onDelete: (() -> Void)?
-
-    var body: some ToolbarContent {
-        ToolbarItem(placement: .bottomBar) {
-            SelectionToolbarButton(
-                icon: MenuIcon.restore.image,
-                accessibilityLabel: L10n.Trash.restore,
-                isDisabled: isDisabled,
-                action: onRestore
-            )
-        }
-        ToolbarItem(placement: .bottomBar) {
-            Spacer()
-        }
-        ToolbarItem(placement: .bottomBar) {
-            SelectionToolbarButton(
-                icon: MenuIcon.restoreTo.image,
-                accessibilityLabel: L10n.Trash.restoreTo,
-                isDisabled: isDisabled,
-                action: onRestoreTo
-            )
-        }
-        if let onDelete {
-            ToolbarItem(placement: .bottomBar) {
-                Spacer()
-            }
-            ToolbarItem(placement: .bottomBar) {
-                SelectionToolbarButton(
-                    icon: MenuIcon.delete.image,
-                    role: .destructive,
-                    tint: .negative,
-                    accessibilityLabel: L10n.Trash.deletePermanently,
-                    isDisabled: isDisabled,
-                    action: onDelete
-                )
-            }
+#if os(iOS)
+    enum TrashSelectionPanel {
+        static func actions(
+            isEnabled: Bool,
+            onRestore: @escaping () -> Void,
+            onRestoreTo: @escaping () -> Void,
+            onDelete: (() -> Void)?
+        ) -> [DSPanelAction] {
+            let restore = [
+                DSPanelAction(
+                    L10n.Trash.restore,
+                    icon: MenuIcon.restore.image,
+                    isEnabled: isEnabled,
+                    trigger: .run(onRestore)
+                ),
+                DSPanelAction(
+                    L10n.Trash.restoreTo,
+                    icon: MenuIcon.restoreTo.image,
+                    isEnabled: isEnabled,
+                    trigger: .run(onRestoreTo)
+                ),
+            ]
+            guard let onDelete else { return restore }
+            return restore + [DSPanelAction(
+                L10n.Common.delete,
+                accessibilityTitle: L10n.Trash.deletePermanently,
+                icon: MenuIcon.delete.image,
+                role: .destructive,
+                isEnabled: isEnabled,
+                trigger: .run(onDelete)
+            )]
         }
     }
-}
+#endif
 
 /// The confirmations of Delete Permanently, Forget and Empty Trash.
 @MainActor
@@ -132,26 +122,6 @@ enum TrashConfirmation {
             .contextMenu { TrashItemMenu(item: TrashPreviewData.items[2], store: TrashPreviewData.trash()) }
     }
 }
-
-#if os(iOS)
-    #Preview("Selection bar") {
-        NavigationStack {
-            Color.backgroundPrimary
-                .toolbar {
-                    TrashSelectionToolbar(isDisabled: false, onRestore: {}, onRestoreTo: {}, onDelete: {})
-                }
-        }
-    }
-
-    #Preview("Selection bar, nothing picked") {
-        NavigationStack {
-            Color.backgroundPrimary
-                .toolbar {
-                    TrashSelectionToolbar(isDisabled: true, onRestore: {}, onRestoreTo: {}, onDelete: nil)
-                }
-        }
-    }
-#endif
 
 #Preview("Delete confirmation") {
     Color.clear.sheet(isPresented: .constant(true)) {

@@ -37,11 +37,12 @@ select.selectAll	すべて選択
 select.deselectAll	選択をすべて解除
 select.listView	リスト表示
 select.gridView	グリッド表示
-emptyState.folderEmpty	このフォルダは空です。
+emptyState.folderEmpty	このフォルダは空です
+emptyState.folderEmptyBody	写真、書類、ビデオなど、ここに保管したいものを追加しましょう。
 emptyState.loadFailed	サーバーに接続できませんでした。
-emptyState.noSearchMatches	「%@」の結果がありません。
-accessMode.readonly	読み出しのみ
-accessMode.readwrite	読み書き
+emptyState.noSearchMatches	「%@」の結果がありません
+accessMode.readonly	読み取り専用
+accessMode.readwrite	読み取りと書き込み
 shareTarget.anyone	リンクを知っている全員
 shareTarget.users	特定のユーザ
 directLinkMode.auto	自動
@@ -99,7 +100,7 @@ browse.deleteMessage	この操作は取り消せません。
 browse.deleteLinkedSharesOne	ここを指す共有リンク 1 件も削除されます。
 browse.deleteLinkedSharesMany	ここを指す共有リンク %lld 件も削除されます。
 browse.deleteLinkedSharesUnavailable	ここを指すリンクを確認できませんでした。存在するリンクは機能しなくなります。
-browse.searchNoMatchesInFolder	「%@」の結果がありません。
+browse.searchNoMatchesInFolder	「%@」の結果がありません
 browse.searchEverywhere	すべての場所を検索
 browse.searchFailed	検索できませんでした。接続を確認して再試行してください。
 browse.progressExtracting	展開中…
@@ -114,8 +115,9 @@ browse.destinationPickerMoveTitle	移動先
 browse.destinationPickerConfirmMove	ここに移動
 browse.destinationPickerCopyTitle	コピー先
 browse.destinationPickerConfirmCopy	ここにコピー
+browse.destinationPickerInside	%@内
 browse.actionMoveTo	移動先
-browse.actionCopyTo	コピー先
+browse.actionCopyTo	フォルダにコピー
 browse.destinationPickerNoFolders	ここにフォルダはありません
 browse.destinationPickerLoadFailed	フォルダを読み込めませんでした。
 browse.destinationPickerRecent	最近使った項目
@@ -144,7 +146,9 @@ browse.transferCopied#other	%lld 項目をコピーしました
 browse.transferMovedWithSkipped#other	%1$lld 項目を移動、%2$lld 項目をスキップ
 browse.transferCopiedWithSkipped#other	%1$lld 項目をコピー、%2$lld 項目をスキップ
 browse.transferConflictTitle	項目を置き換えますか？
+browse.transferConflictTitleOne	「%@」を置き換えますか？
 browse.transferConflictMessageOne	「%@」はこのフォルダに既に存在します。
+browse.transferConflictMessageNamed	このフォルダにすでに存在します。
 browse.transferConflictMessageMany	%lld 項目がこのフォルダに既に存在します。
 browse.transferConflictReplace	置き換える
 browse.transferConflictKeepBoth	両方を残す
@@ -195,11 +199,13 @@ uploads.cameraDeniedTitle	カメラへのアクセスが必要です
 uploads.cameraDeniedMessage	写真やビデオを撮るには、設定でカメラへのアクセスを許可してください。
 uploads.destinationTitle	アップロード先
 uploads.destinationConfirm	ここにアップロード
+uploads.reviewPickFolderHint	これらのファイルのアップロード先フォルダを選択してください。
+uploads.destinationRootNotice	ルートフォルダにはファイルをアップロードできません。アップロード先のフォルダを開いてください。
 uploads.reviewTitleOne	1 個のファイルをアップロード
 uploads.reviewTitleMany	%lld 個のファイルをアップロード
 uploads.reviewSameName	同じ名前
 uploads.reviewSameNameNote	同じ名前のファイルがあります。名前を変更するか、どちらかを削除してください。
-uploads.reviewSectionPath	パス
+uploads.reviewSectionPath	フォルダ
 uploads.reviewTotal	合計 %@
 uploads.reviewChooseFolder	フォルダを選択
 uploads.reviewUploadButton	アップロード
@@ -222,6 +228,8 @@ uploads.completeMany	%lld 個のファイルをアップロードしました
 uploads.failedGeneric	このファイルをアップロードできませんでした。
 uploads.clear	消去
 uploads.emptyList	まだアップロードはありません。
+uploads.emptyTitle	アップロードはまだありません
+uploads.emptyHint	アップロードしたファイルは、進行状況とともにここに表示されます。
 uploads.cancelAll	すべてのアップロードをキャンセル
 shared.navigationTitle	共有
 shared.segmentByMe	自分から
@@ -373,15 +381,22 @@ thumbnailSettings.saveButton	変更を保存
 accessRules.navigationTitle	フォルダアクセスルール
 accessRules.subtitle	特定のパスの読み書きアクセスを上書きします。
 accessRules.addRule	ルールを追加
+accessRules.errorPath	“%@”はボリューム内のフォルダのパスではありません。
 accessRules.empty	アクセスルールが設定されていません。
 accessRules.emptyHint	パスのアクセスを上書きするルールを追加します。
 accessRules.pathLabel	パス
 accessRules.pathPlaceholder	書類/レポート
 accessRules.recursive	サブフォルダに適用
-accessRules.permissionReadWrite	読み書き
-accessRules.permissionReadOnly	読み出しのみ
+accessRules.permissionReadWrite	読み取りと書き込み
+accessRules.permissionReadOnly	読み取り専用
 accessRules.permissionHidden	非表示
 accessRules.remove	取り除く
+accessRules.removeMessage	“%@”には通常のアクセス権が再び適用されます。
+accessRules.removeTitle	このルールを削除しますか?
+accessRules.onlyThisFolder	このフォルダのみ
+accessRules.withSubfolders	サブフォルダを含む
+accessRules.removeRule	ルールを削除
+accessRules.newRule	新しいルール
 accessRules.unavailable	アクセスルールは管理者のみが利用できます。
 accessRules.saveButton	変更を保存
 settings.changesSaved	変更を保存しました
@@ -456,6 +471,7 @@ fileInfo.navigationTitleFolder	フォルダ
 fileInfo.rowKind	種類
 fileInfo.rowSize	サイズ
 fileInfo.rowLocation	場所
+fileInfo.rowCoordinates	座標
 fileInfo.rowDateModified	変更日
 fileInfo.rowDateCreated	作成日
 fileInfo.rowContains	内容
@@ -474,15 +490,16 @@ fileInfo.rowDateTaken	撮影日
 fileInfo.rowDuration	再生時間
 fileInfo.partialScan	部分スキャンを集計しました: このフォルダは非常に大きいです。
 permissions.title	アクセス権
+permissions.errorAccountName	使用できるのは文字、数字、“.”、“-”、“_”のみです。先頭は文字、数字、または“_”にしてください。
 permissions.titleFor	「%@」のアクセス権
 permissions.sectionMode	モード
 permissions.numericLabel	数値
 permissions.applyToEnclosed	内包する項目に適用
-permissions.applyPermissions	アクセス権を適用
+permissions.apply	適用
 permissions.fieldOwner	所有者
 permissions.fieldGroup	グループ
 permissions.ownershipNote	所有権の変更には通常、サーバー上の root または管理者権限が必要です。
-permissions.applyOwnership	所有権を適用
+permissions.modeSavedOwnershipFailed	モードは保存されましたが、所有者とグループは保存されませんでした。
 permissions.scopeOwner	所有者
 permissions.scopeGroup	グループ
 permissions.scopeOthers	その他
@@ -492,7 +509,8 @@ permissions.rightExecute	実行
 permissions.rightOpen	開く
 permissions.rightRun	実行
 permissions.scopeEveryone	全員
-archive.emptyFolder	このフォルダは空です。
+archive.emptyFolder	このフォルダは空です
+archive.emptyArchive	このアーカイブは空です。
 archive.unreadable	このアーカイブは空か、読み取れません。
 archive.openFailed	このファイルを開けませんでした。
 archive.openArchiveFailed	このアーカイブを開けませんでした。
@@ -501,6 +519,9 @@ archive.passwordProtected	このアーカイブはパスワードで保護され
 archive.tooManyEntries	このアーカイブは項目が多すぎて開けません。
 archive.entryEncrypted	このファイルは暗号化されているためプレビューできません。
 gallery.loadFailed	この画像を読み込めませんでした。
+gallery.passwordProtected	この書類はパスワードで保護されています。
+gallery.passwordPlaceholder	パスワード
+gallery.passwordInvalid	パスワードが正しくありません。
 gallery.loadFailedTitle	%@を読み込めませんでした
 gallery.decodeFailed	ファイルが破損しているか、このMacで読み取れない形式の可能性があります。
 gallery.checkConnection	接続を確認して、もう一度お試しください。
@@ -511,6 +532,7 @@ userManagement.searchPrompt	ユーザを検索
 userManagement.createUser	ユーザを作成
 userManagement.badgeAdmin	管理者
 userManagement.emptyList	まだユーザはいません。
+userManagement.clearSearch	検索を消去
 userManagement.noSearchMatches	「%@」に一致するユーザはいません。
 userManagement.sortType	タイプ
 userManagement.sortName	名前
@@ -547,6 +569,8 @@ userManagement.toastVolumeRemoved	ボリュームを削除しました
 userManagement.errorEmailRequired	メールは必須です。
 userManagement.errorEmailInvalid	有効なメールアドレスを入力してください。
 userManagement.errorUsernameRequired	ユーザ名は必須です。
+userManagement.errorUsernameTaken	このユーザー名はすでに使われています。
+userManagement.errorEmailTaken	このメールアドレスはすでに使われています。
 userManagement.errorPasswordTooShort	%lld 文字以上を使用してください。
 userDetail.fallbackName	ユーザ
 userDetail.sectionGeneralInfo	一般情報
@@ -578,6 +602,9 @@ userDetail.dangerZoneRemoveUser	ユーザを削除
 userDetail.volumesNone	割り当て済みのボリュームはありません。
 userDetail.volumesNoneSubtitle	このユーザはデフォルトの共有スペースのみを表示できます。
 userDetail.volumesAssign	ボリュームを割り当て
+userDetail.volumeErrorLabelTaken	このユーザーには同じ名前のボリュームがすでにあります。
+userDetail.volumeErrorPathTaken	このフォルダはすでにこのユーザーに割り当てられています。
+userDetail.volumeErrorReservedLabel	“%@”はサーバーが使用します。別の名前を選んでください。
 userDetail.volumesFootnote	ボリュームは、デフォルトの共有スペース外のディレクトリへのアクセスをユーザに付与します。ボリュームを削除してもファイルは決して削除されません。
 userDetail.volumeEditAccessibility	%@ を編集
 userDetail.volumeRemoveAccessibility	%@ を削除
@@ -668,6 +695,7 @@ browse.searchShowMore	さらに表示
 browse.searchMatchedByName	名前
 browse.searchMatchedByContent	内容
 browse.searchMatchedByBoth	名前と内容
+browse.searchFoundInLine	%1$lld行目に一致：「%2$@」
 createShare.errorPasswordRequired	パスワードを入力するか、パスワード保護をオフにしてください。
 filter.all	すべてのタイプ
 filter.folders	フォルダ
@@ -698,6 +726,10 @@ login.serverInfoNeedCertificateDetail	サーバーに必要だと言われた場
 login.serverInfoTitle	サーバーとは？
 login.serverInfoBody	NextExplorer はあなた自身の NextExplorer サーバーに接続します。管理者がサーバーを運用し、アカウントを作成して、その Web アドレスを共有します。そのアドレスを入力してサインインしてください。\n\nまだサーバーがありませんか？セットアップガイドが自分でホストする方法を説明します。
 login.serverInfoGuide	セットアップガイドを開く
+login.serverInfoSetupTitle	自分で設定する
+login.serverInfoAdminTitle	ほかの人が設定してくれた
+login.serverInfoAdminBody	サーバーのWebアドレスとアカウントを教えてもらい、ここに入力してください。
+login.serverInfoBack	サインインに戻る
 login.ssoButton	SSO でサインイン
 login.ssoOnlyNote	このサーバはシングルサインオンを使用しています。安全なウインドウで組織のアカウントを使ってサインインします。
 login.errorSso	シングルサインオンを完了できませんでした。もう一度お試しください。
@@ -743,7 +775,7 @@ offline.downloadingName	%@ をダウンロード中
 offline.progressCount	%lld/%lld 個のファイル
 offline.downloadFailed	オフラインダウンロードを完了できませんでした。
 offline.selectionTitle	オフライン用にダウンロード
-offline.selectionEmpty	このフォルダは空です。
+offline.selectionEmpty	このフォルダは空です
 offline.selectionLoadFailed	このフォルダを読み込めませんでした。
 offline.selectionEstimate	推定ダウンロード量
 offline.selectionDownload	ダウンロード
@@ -753,6 +785,7 @@ offline.badgeAvailable	オフラインで利用可能
 offline.manageRow	オフラインファイルを管理
 offline.manageTitle	オフラインファイル
 offline.manageEmpty	オフライン用にダウンロードされたものはありません。
+offline.manageEmptyTitle	まだ何もダウンロードされていません
 offline.preferOfflineToggle	ダウンロードしたコピーを再生
 offline.preferOfflineSubtitle	利用可能な場合はストリーミングの代わりにダウンロードした動画を使用します。
 offline.tunnelSpeedNote	リモートトンネル経由でサーバーに接続するとダウンロードが遅くなることがあります。大きなファイルの場合は、同じネットワークに接続してサーバーのローカルアドレスを使用してください。
@@ -789,6 +822,8 @@ browse.today	今日
 browse.yesterday	昨日
 downloadQueue.navigationTitle	ダウンロードキュー
 downloadQueue.emptyList	進行中のダウンロードはありません。
+downloadQueue.emptyTitle	ダウンロードはまだありません
+downloadQueue.emptyHint	ダウンロードしたファイルは、進行状況とともにここに表示されます。
 downloadQueue.statusSaved	保存済み
 downloadQueue.cancelAll	すべてのダウンロードをキャンセル
 downloadQueue.barFailedOne	1 件のダウンロードが失敗しました
@@ -891,7 +926,7 @@ login.addClientCertificate	証明書を追加
 login.manageClientCertificate	証明書を管理
 settings.clientCertificate	クライアント証明書
 settings.clientCertificateNone	なし
-media.clientCertificateUnsupported	クライアント証明書を要求するサーバーからは、この形式をストリーミング再生できません。ファイルをダウンロードして再生してください。
+media.clientCertificateUnsupported	クライアント証明書を要求するサーバーからは、この形式をストリーミング再生できません。
 clientCertificate.title	クライアント証明書
 clientCertificate.intro	クライアント証明書 (mTLS) を提示したデバイスだけを受け入れるサーバーがあります。このサーバー用に受け取った .p12 または .pfx ファイルを選択してください。
 clientCertificate.serverLabel	サーバー
@@ -963,6 +998,7 @@ settings.uploadDefaultsWithoutAsking	確認せずにアップロード
 settings.uploadDefaultsFooter	ほかのアプリからNextExplorerに共有した写真やファイルは、このフォルダから始まります。「確認せずにアップロード」をオンにすると、そのままここにアップロードされます。
 settings.uploadDefaultsClear	毎回確認
 common.change	変更
+common.add	追加
 shareUpload.sessionUnreadable	このデバイスでNextExplorerのサインイン情報を読み取れませんでした。NextExplorerを一度開いてから、もう一度共有してください。
 shareUpload.keepOpen	準備が終わるまでこの画面を開いたままにしてください。
 shareUpload.checking	%@への接続を確認しています…
@@ -1210,6 +1246,7 @@ apiTokens.fieldAccess	アクセス
 apiTokens.fieldExpiry	有効期限
 apiTokens.fieldLastUsed	最終使用
 apiTokens.fieldCreated	作成日
+apiTokens.fieldStatus	状態
 apiTokens.fieldName	名前
 apiTokens.fieldPassword	あなたのパスワード
 apiTokens.formTitle	新規 API トークン
@@ -1243,6 +1280,7 @@ changePassword.addNavigationTitle	パスワードを追加
 changePassword.addSubmitButton	パスワードを追加
 ffmpegSettings.ffmpegPlaceholder	/usr/local/bin/ffmpeg
 ffmpegSettings.ffprobePlaceholder	/usr/local/bin/ffprobe
+ffmpegSettings.ffprobeTitle	FFprobe
 login.codeField	コード
 login.codeIntroAuthenticator	このアカウントでは2段階目の認証が必要です。認証アプリに表示される 6 桁のコードを入力してください。
 login.codeIntroRecovery	リカバリーコードを1つ入力してください。各コードは1回のみ使えます。
@@ -1324,8 +1362,8 @@ trash.title	ゴミ箱
 trash.searchPrompt	ゴミ箱を検索
 trash.moveToTrash	ゴミ箱に移動
 trash.deletePermanently	完全に削除
-trash.deleteMessage#other	ゴミ箱に移動します。ゴミ箱は削除した項目を %lld 日間保管するので、復元できます。
-trash.deleteMessageGeneric	ゴミ箱に移動します。削除した項目はゴミ箱から復元できます。
+trash.deleteMessage#other	ゴミ箱は削除した項目を %lld 日間保管するので、復元できます。
+trash.deleteMessageGeneric	削除した項目はゴミ箱から復元できます。
 trash.deleteSomePermanent#other	そのうち %lld 項目はゴミ箱に移動できず、完全に削除されます。
 trash.reasonDisabled	ゴミ箱はオフです。
 trash.reasonOtherDevice	ボリュームのゴミ箱とは別のディスクにあります。
@@ -1391,7 +1429,7 @@ trash.sharesRestored#other	共有リンク %lld 件を戻しました
 trash.sharesDropped#other	共有リンク %lld 件を削除しました
 trash.loadFailed	ゴミ箱を読み込めませんでした。
 trash.folderLoadFailed	このフォルダを開けませんでした。
-trash.folderEmpty	このフォルダは空です。
+trash.folderEmpty	このフォルダは空です
 trash.restoring	復元中…
 trash.columnOriginalLocation	元の場所
 trash.columnDeletedBy	削除したユーザ
@@ -1402,6 +1440,7 @@ media.subtitles	字幕
 media.tracks	音声と字幕
 serverTools.navigationTitle	サーバーツール
 serverTools.subtitle	サーバーがサムネイル、検索、アーカイブに使う任意のプログラムです。
+serverTools.unavailable	サーバーツールは管理者のみ利用できます。
 serverTools.installed	インストール済み
 serverTools.missing	未インストール
 serverTools.notUsed	未使用
@@ -1414,6 +1453,10 @@ shareUpload.startedDeferred	NextExplorer 用に保存しました。アプリを
 menu.goToFolderPlaceholder	書類/レポート
 menu.toggleSidebar	サイドバーの表示を切り替える
 menu.hideInspector	インスペクタを隠す
+menu.newFolder	フォルダを作成
+menu.newFile	ファイルを作成
+menu.getInfo	情報を見る
+menu.selectAll	すべて選択
 emptyState.dropHintFiles	「ファイル」や「写真」からファイルをここにドラッグすることもできます。
 emptyState.dropHintFinder	Finderからファイルをここにドラッグすることもできます。
 login.stepServer	サーバー
@@ -1436,6 +1479,7 @@ common.decrease	減らす
 common.increase	増やす
 common.moreInfo	詳細情報
 common.retryFailed	失敗した項目を再試行
+common.filters	フィルタ
 common.clearFinished	完了した項目を消去
 versionedFiles.pathHeader	パス
 versionedFiles.versionsHeader	バージョン
@@ -1477,11 +1521,14 @@ requireSignIn.toggle	サインインを要求
 emptyGuide.goToBrowse	ブラウズへ移動
 emptyGuide.favoritesTitle	フォルダにワンクリックで
 emptyGuide.favoritesTitleTouch	フォルダにワンタップで
+emptyGuide.favoritesTitleCard	お気に入りのフォルダを選びましょう
 emptyGuide.favoritesBody	ブラウズでフォルダを右クリックして「%1$@」を選択します。\nここに表示され、「%2$@」で名前、色、アイコンを設定できます。
 emptyGuide.favoritesBodyTouch	ブラウズでフォルダを長押しして「%1$@」を選択します。\nここに表示され、「%2$@」で名前、色、アイコンを設定できます。
 emptyGuide.sharedTitle	リンクで共有
+emptyGuide.sharedTitleCard	まだ何も共有していません
 emptyGuide.sharedBody	ブラウズでファイルまたはフォルダを右クリックして「%@」を選択します。\nリンクがここに表示され、誰がいつまで開けるかもわかります。
 emptyGuide.sharedBodyTouch	ブラウズでファイルまたはフォルダを長押しして「%@」を選択します。\nリンクがここに表示され、誰がいつまで開けるかもわかります。
+emptyGuide.sharedBodyCard	「ブラウズ」で作成したリンクが、開ける人と一緒にここに表示されます。
 emptyGuide.sharedWithMeTitle	まだ共有されているものはありません
 emptyGuide.offlineTitle	このMacにファイルを保持
 emptyGuide.offlineTitleDevice	このデバイスにファイルを保持
@@ -1560,6 +1607,17 @@ emptyGuide.listFailedNoAccessTitle	アクセス権がありません
 emptyGuide.listFailedNoAccessBody	サーバの管理者にアカウントへのアクセス権の付与を依頼してください。
 emptyGuide.listFailedOtherTitle	このリストを読み込めませんでした
 emptyGuide.listFailedOtherBody	しばらくしてからもう一度お試しください。繰り返し起きる場合は、下の詳細がサーバの管理者の役に立ちます。
+emptyGuide.listFailedOtherBodyShort	しばらくしてからもう一度お試しください。
+emptyGuide.showDetails	詳細を表示
+emptyGuide.hideDetails	詳細を隠す
+emptyGuide.noConnection	接続なし
+emptyGuide.noResponse	応答なし
+emptyGuide.status403	禁止
+emptyGuide.status404	見つかりません
+emptyGuide.status500	サーバー内部エラー
+emptyGuide.status502	不正なゲートウェイ
+emptyGuide.status503	サービス利用不可
+emptyGuide.status504	ゲートウェイタイムアウト
 macSettings.addAccountOnHeader	アカウントを追加するサーバ
 macSettings.anotherServer	ほかのサーバ
 macSettings.anotherServerDetail	サーバのアドレスを入力
@@ -1607,3 +1665,11 @@ browse.launchFolderInfoTitle	ホームフォルダ
 browse.launchFolderInfoMessage	このフォルダはアプリの起動時に開きます。変更するには、別のフォルダの「その他」メニューで「起動時に開く」を選びます。
 settings.toggleShowExtensionWhenRenaming	名前変更時に拡張子を表示
 settings.toggleShowExtensionWhenRenamingInfo	名前の変更欄では .pdf などのファイル拡張子を隠し、保存時に元に戻すため、名前の変更でファイルの種類が誤って変わることはありません。拡張子を表示して編集するにはオンにします。
+settings.toggleShowExtensionWhenRenamingHint	オフの場合、名前を変更してもファイルの種類が誤って変わることはありません。
+settings.brandingNameAndLogo	名前とロゴ
+settings.serverFeaturesHeader	機能
+settings.storageFootnoteDevice	キャッシュの消去はこのデバイスにのみ影響します。サーバー上のものは変更されません。
+settings.sectionPasting	ペースト
+settings.moreAccountsBadge	+%lld
+settings.switchAccountTitle	アカウントを切り替えますか?
+settings.switchAccountMessage	%2$@の%1$@に切り替えますか?

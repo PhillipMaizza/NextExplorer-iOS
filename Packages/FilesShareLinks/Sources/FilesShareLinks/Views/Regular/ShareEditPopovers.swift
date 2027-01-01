@@ -56,10 +56,10 @@ struct ShareEditPopover<Content: View>: View {
             HStack(spacing: .space8) {
                 Spacer()
                 Button(L10n.Common.cancel, action: onCancel)
-                    .buttonStyle(.regularDS(.secondary, size: Metrics.buttonSize))
+                    .buttonStyle(.ds(.secondary, size: Metrics.buttonSize))
                     .keyboardShortcut(.cancelAction)
                 Button(L10n.Common.save, action: onSave)
-                    .buttonStyle(.regularDS(.primary, size: Metrics.buttonSize))
+                    .buttonStyle(.ds(.primary, size: Metrics.buttonSize))
                     .keyboardShortcut(.defaultAction)
                     .disabled(!(isSaveEnabled ?? store.isSaveEnabled))
             }
@@ -107,7 +107,7 @@ public struct ShareExpiryPopover: View {
                 HStack(spacing: .space8) {
                     ForEach(ExpiryShortcut.allCases, id: \.self) { shortcut in
                         Button(shortcut.title) { store.send(.expiryDaysButtonTapped(shortcut.rawValue)) }
-                            .buttonStyle(.regularDS(.secondary, size: Metrics.buttonSize))
+                            .buttonStyle(.ds(.secondary, size: Metrics.buttonSize))
                             .fixedSize()
                     }
                 }

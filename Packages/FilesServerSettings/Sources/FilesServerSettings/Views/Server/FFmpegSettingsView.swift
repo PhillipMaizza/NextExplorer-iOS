@@ -51,23 +51,14 @@ public struct FFmpegSettingsView: View {
                 DSNote(L10n.FfmpegSettings.invalid, kind: .error)
             }
         }
-        .safeAreaInset(edge: .bottom, spacing: .zero) {
-            if store.form.showsForm {
-                DSSaveButton(
-                    L10n.FfmpegSettings.saveButton,
-                    isSaving: store.form.isSaving,
-                    isDirty: store.isDirty,
-                    isEnabled: store.isSaveEnabled
-                ) {
-                    store.send(.saveButtonTapped)
-                }
-                .formActionAlignment()
-                .padding(.horizontal, ServerSettingsMetrics.horizontalPadding)
-                .padding(.vertical, .space8)
-                .frame(maxWidth: .infinity)
-                .background(Color.backgroundPrimary)
-            }
-        }
+        .settingsSaveBar(SettingsSaveBar(
+            saveTitle: L10n.FfmpegSettings.saveButton,
+            isSaving: store.form.isSaving,
+            isSaveEnabled: store.isSaveEnabled,
+            isDirty: store.isDirty,
+            onSave: { store.send(.saveButtonTapped) },
+            onDiscard: { store.send(.discardButtonTapped) }
+        ))
     }
 
     private func section(title: String, version: String?, field: some View) -> some View {
@@ -82,7 +73,7 @@ public struct FFmpegSettingsView: View {
 
     private func pathField(title: String, placeholder: String, text: Binding<String>) -> some View {
         VStack(alignment: .leading, spacing: ServerSettingsMetrics.rowSpacing) {
-            DSFieldLabel(title, uppercased: false)
+            DSFieldLabel(title)
             DSTextField(title, text: text, prompt: Text(placeholder))
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()

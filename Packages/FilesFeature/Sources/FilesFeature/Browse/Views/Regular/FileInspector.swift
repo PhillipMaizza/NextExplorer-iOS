@@ -259,7 +259,7 @@ struct FileInspector<More: View>: View {
                 InspectorRow(L10n.FileInfo.rowDateTaken, date(dateTaken))
             }
             if let gps = image.gps {
-                InspectorRow(L10n.FileInfo.rowLocation, String(format: "%.4f, %.4f", gps.lat, gps.lon))
+                InspectorRow(L10n.FileInfo.rowCoordinates, String(format: "%.4f, %.4f", gps.lat, gps.lon))
             }
         }
     }
@@ -268,7 +268,7 @@ struct FileInspector<More: View>: View {
         VStack(alignment: .leading, spacing: .space8) {
             InspectorSectionHeader(title: L10n.FileInfo.sectionServerDisk)
             VStack(alignment: .leading, spacing: .space8) {
-                RegularProgressBar(value: usage.fraction)
+                DSProgressBar(value: usage.fraction)
                 Text(L10n.FileInfo.diskFreeOf(Self.bytes(usage.free), Self.bytes(usage.capacity)))
                     .type(.body3(.regular), style: .secondary)
             }

@@ -9,20 +9,17 @@ public struct DSToggleRow: View {
     private let title: String
     private let subtitle: String?
     private let icon: Image?
-    private let onInfo: (() -> Void)?
     @Binding private var isOn: Bool
 
     public init(
         title: String,
         subtitle: String? = nil,
         icon: Image? = nil,
-        onInfo: (() -> Void)? = nil,
         isOn: Binding<Bool>
     ) {
         self.title = title
         self.subtitle = subtitle
         self.icon = icon
-        self.onInfo = onInfo
         _isOn = isOn
     }
 
@@ -33,25 +30,13 @@ public struct DSToggleRow: View {
                 .resizable()
                 .scaledToFit()
                 .foregroundStyle(Color.secondaryDS)
-                .frame(width: .size20, height: .size20)
-        }
-    }
-
-    private var titleLine: some View {
-        HStack(spacing: .space8) {
-            Text(title).type(.body2(.regular), style: .primaryOnSurface)
-            #if os(iOS)
-                if let onInfo {
-                    DSInfoButton(action: onInfo)
-                        .buttonStyle(.plain)
-                }
-            #endif
+                .regularSquare(.size20)
         }
     }
 
     private var texts: some View {
         VStack(alignment: .leading, spacing: .space2) {
-            titleLine
+            Text(title).type(.body2(.regular), style: .primaryOnSurface)
             if let subtitle {
                 Text(subtitle).type(.body3(.regular), style: .secondary)
             }
@@ -75,7 +60,9 @@ public struct DSToggleRow: View {
     public var body: some View {
         Toggle(isOn: $isOn) {
             label
-            #if os(macOS)
+            #if os(iOS)
+                .largeTextLabels()
+            #elseif os(macOS)
                 // Stretch the label so the switch sits at the trailing edge, as on iOS, and let a
                 // click anywhere on it flip the switch: a Mac switch otherwise only takes clicks on
                 // itself.

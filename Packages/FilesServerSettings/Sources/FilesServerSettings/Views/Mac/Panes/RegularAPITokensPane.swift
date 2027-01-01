@@ -108,7 +108,7 @@ private struct RegularAPITokenRow: View {
             .fill(Color.regularSegment)
             .frame(width: Metrics.tileSize, height: Metrics.tileSize)
             .overlay {
-                IconKit.keyHorizontal
+                IconKit.key
                     .resizable()
                     .scaledToFit()
                     .frame(width: Metrics.tileGlyph, height: Metrics.tileGlyph)

@@ -25,21 +25,14 @@ public struct DSAlertSheet: View {
     public enum Role {
         case standard
         case destructive
+        case reversible
 
         var headerTone: EmptyGuideTile.Tone {
-            self == .destructive ? .negative : .accent
+            self == .standard ? .accent : .negative
         }
 
         var confirmStyle: DSButtonStyle {
             self == .destructive ? .failure : .primary
-        }
-
-        var neutralStyle: DSButtonStyle {
-            self == .destructive ? .destructiveOutline : .outline
-        }
-
-        func dismissStyle(hasNeutralAction: Bool) -> DSButtonStyle {
-            self == .destructive || hasNeutralAction ? .ghost : .outline
         }
 
         var confirmShortcut: KeyboardShortcut? {
@@ -51,9 +44,8 @@ public struct DSAlertSheet: View {
     let title: String
     let message: String?
     let confirmTitle: String
-    let dismissTitle: String
+    let dismissTitle: String?
     let neutralTitle: String?
-    let neutralStyle: DSButtonStyle?
     let role: Role
     let isConfirmLoading: Bool
     let isDismissedByTappingOutside: Bool
@@ -68,9 +60,8 @@ public struct DSAlertSheet: View {
         title: String,
         message: String? = nil,
         confirmTitle: String,
-        dismissTitle: String = L10n.Common.cancel,
+        dismissTitle: String? = L10n.Common.cancel,
         neutralTitle: String? = nil,
-        neutralStyle: DSButtonStyle? = nil,
         role: Role = .standard,
         isConfirmLoading: Bool = false,
         isDismissedByTappingOutside: Bool = false,
@@ -85,7 +76,6 @@ public struct DSAlertSheet: View {
         self.confirmTitle = confirmTitle
         self.dismissTitle = dismissTitle
         self.neutralTitle = neutralTitle
-        self.neutralStyle = neutralStyle
         self.role = role
         self.isConfirmLoading = isConfirmLoading
         self.isDismissedByTappingOutside = isDismissedByTappingOutside
@@ -117,17 +107,22 @@ public struct DSAlertSheet: View {
         } footer: {
             DSSheetFooter {
                 VStack(spacing: .space12) {
-                    DSButton(confirmTitle, style: role.confirmStyle, isLoading: isConfirmLoading, action: onConfirm)
+                    Button(confirmTitle, action: onConfirm)
+                        .buttonStyle(.ds(role.confirmStyle, width: .full, isLoading: isConfirmLoading))
                         .accessibilityIdentifier(AccessibilityIdentifiers.Alert.confirm)
                         // As a system alert: Return takes the safe default, never a destructive action.
                         .keyboardShortcut(role.confirmShortcut)
                     if let neutralTitle, let onNeutral {
-                        DSButton(neutralTitle, style: neutralStyle ?? role.neutralStyle, action: onNeutral)
+                        Button(neutralTitle, role: role == .reversible ? .destructive : nil, action: onNeutral)
+                            .buttonStyle(.ds(.secondary, width: .full))
                             .disabled(isConfirmLoading)
                     }
-                    DSButton(dismissTitle, style: .ghost, action: onDismiss)
-                        .keyboardShortcut(.cancelAction)
-                        .disabled(isConfirmLoading)
+                    if let dismissTitle {
+                        Button(dismissTitle, action: onDismiss)
+                            .buttonStyle(.ds(.ghost, width: .full))
+                            .keyboardShortcut(.cancelAction)
+                            .disabled(isConfirmLoading)
+                    }
                 }
             }
         }
@@ -161,7 +156,7 @@ public struct DSAlertSheet: View {
     Color.clear.sheet(isPresented: .constant(true)) {
         DSAlertSheet(
             icon: .signOut,
-            title: "Sign Out?",
+            title: "Sign out?",
             message: "You'll need to sign in again to access your files.",
             confirmTitle: "Log Out",
             onConfirm: {},
@@ -204,7 +199,7 @@ public struct DSAlertSheet: View {
     Color.clear.sheet(isPresented: .constant(true)) {
         DSAlertSheet(
             icon: .signOut,
-            title: "Sign Out?",
+            title: "Sign out?",
             message: "You'll need to sign in again to access your files.",
             confirmTitle: "Log Out",
             isConfirmLoading: true,

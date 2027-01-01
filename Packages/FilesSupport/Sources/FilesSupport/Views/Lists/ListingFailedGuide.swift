@@ -5,7 +5,9 @@ import SampleData
 import SwiftUI
 
 private enum Metrics {
+    static let detailsMaxWidth: CGFloat = 420
     #if os(macOS)
+        static let bodyMaxWidth: CGFloat = 300
         static let maxWidth: CGFloat = 420
         static let tileSize: CGFloat = .size72
         static let spacing: CGFloat = .space12
@@ -23,17 +25,18 @@ private enum Metrics {
             .body3(.regular)
         }
     #else
-        static let maxWidth: CGFloat = 620
-        static let tileSize: CGFloat = .size112
-        static let spacing: CGFloat = .space16
+        static let bodyMaxWidth = RegularGuideMetrics.bodyMaxWidth
+        static let maxWidth = RegularGuideMetrics.maxWidth
+        static let tileSize = RegularGuideMetrics.tileSize
+        static let spacing = RegularGuideMetrics.spacing
         static let buttonIconSize: CGFloat = .size20
         static let buttonSize: DSButtonSize = .large
         static var titleType: Typography.TextType {
-            .headline2
+            RegularGuideMetrics.titleType
         }
 
         static var bodyType: Typography.TextType {
-            .subtitle1
+            RegularGuideMetrics.bodyType
         }
 
         static var detailType: Typography.TextType {
@@ -56,10 +59,10 @@ enum ListingFailedVariant {
 
     var icon: Image {
         switch self {
-        case .offline: IconKit.regularSidebarOffline
+        case .offline: IconKit.availableOffline
         case .noAccess: IconKit.lock
         case .folderMissing: IconKit.folder
-        case .unreachable, .serverProblem, .other: IconKit.warning
+        case .unreachable, .serverProblem, .other: IconKit.error
         }
     }
 
@@ -103,19 +106,27 @@ enum ListingFailedVariant {
 }
 
 public struct ListingFailedGuide: View {
-    public init(message: String, reason: LoadFailure, failureGuide: ListGuide? = nil, onRetry: @escaping () -> Void) {
+    public init(
+        message: String,
+        reason: LoadFailure,
+        failureGuide: ListGuide? = nil,
+        details: FailureDetails = .hidden,
+        onDetailsTapped: @escaping () -> Void = {},
+        onRetry: @escaping () -> Void
+    ) {
         self.message = message
-
         self.reason = reason
-
         self.failureGuide = failureGuide
-
+        self.details = details
+        self.onDetailsTapped = onDetailsTapped
         self.onRetry = onRetry
     }
 
     let message: String
     let reason: LoadFailure
     var failureGuide: ListGuide?
+    let details: FailureDetails
+    let onDetailsTapped: () -> Void
     let onRetry: () -> Void
     @Environment(\.showOffline) private var showOffline
     @Environment(\.serverHost) private var serverHost
@@ -144,61 +155,148 @@ public struct ListingFailedGuide: View {
         ScrollOrCentreGuide { column(isCard: false) }
     }
 
+    private func columnAlignment(isCard: Bool) -> HorizontalAlignment {
+        #if os(iOS)
+            isCard ? .leading : .center
+        #else
+            .leading
+        #endif
+    }
+
     private func column(isCard: Bool) -> some View {
-        VStack(alignment: .leading, spacing: Metrics.spacing) {
+        VStack(alignment: columnAlignment(isCard: isCard), spacing: Metrics.spacing) {
             EmptyGuideTile(icon: variant.icon, size: Metrics.tileSize, tone: variant.tone)
-            VStack(alignment: .leading, spacing: .space8) {
-                Text(variant.title)
-                    .type(isCard ? .headline3 : Metrics.titleType, style: .primaryOnSurface)
-                Text(variant.body)
-                    .type(isCard ? .body2(.regular) : Metrics.bodyType, style: .secondary)
-                if variant.hasChecks {
-                    checkList(isCard: isCard)
+            #if os(iOS)
+                .overlay(alignment: .topTrailing) {
+                    if !isCard {
+                        statusChip
+                    }
                 }
-            }
-            .accessibilityElement(children: .combine)
+            #endif
+            explanation(isCard: isCard)
             if isCard {
-                if message.firstMatch(of: Self.statusCodePattern) != nil {
-                    details
+                if showsCardDetails {
+                    messageDetails
                 }
                 buttons(isCard: true)
                     .padding(.top, .space24)
             } else {
                 buttons(isCard: false)
                     .padding(.top, .space4)
-                #if os(iOS)
-                    if message.firstMatch(of: Self.statusCodePattern) != nil {
-                        details
-                    }
+                #if os(macOS)
+                    messageDetails
                 #else
-                    details
+                    statusDisclosure
                 #endif
             }
         }
+        .multilineTextAlignment(columnAlignment(isCard: isCard) == .center ? .center : .leading)
         .fixedSize(horizontal: false, vertical: true)
-        .frame(maxWidth: isCard ? nil : Metrics.maxWidth, alignment: .leading)
+        .frame(maxWidth: isCard ? nil : Metrics.maxWidth)
         .padding(.horizontal, isCard ? .zero : .space32)
         .padding(.vertical, isCard ? .zero : .space24)
+        .padding(.bottom, isCard ? .zero : .size96)
+        .frame(maxWidth: isCard ? nil : .infinity, maxHeight: isCard ? nil : .infinity)
         .animation(DSMotion.stateFade, value: network)
     }
 
-    private static let statusCodePattern = /\s*\((\d{3})\)/
+    private func explanation(isCard: Bool) -> some View {
+        VStack(alignment: columnAlignment(isCard: isCard), spacing: .space8) {
+            Text(variant.title)
+                .type(isCard ? .headline3 : Metrics.titleType, style: .primaryOnSurface)
+            Text(
+                variant == .other && isCard && !showsCardDetails
+                    ? L10n.EmptyGuide.listFailedOtherBodyShort
+                    : variant.body
+            )
+            .type(isCard ? .body2(.regular) : Metrics.bodyType, style: .secondary)
+            .frame(maxWidth: isCard ? nil : Metrics.bodyMaxWidth)
+            if variant.hasChecks {
+                checkList(isCard: isCard)
+            }
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    private var showsCardDetails: Bool {
+        variant != .folderMissing && message.firstMatch(of: ListingFailedVariant.statusCodePattern) != nil
+    }
+
+    private var status: GuideStatus? {
+        variant.status(message: message)
+    }
 
     @ViewBuilder
-    private var details: some View {
-        if let code = message.firstMatch(of: Self.statusCodePattern) {
+    private var statusChip: some View {
+        if let status {
+            codeChip(status.chip)
+                .padding(.space2)
+                .background(Color.regularCard, in: Capsule())
+                .offset(x: .space12, y: -.space8)
+        }
+    }
+
+    private func codeChip(_ text: String) -> some View {
+        Text(text)
+            .type(.body3(.semibold), style: .custom(.white))
+            .padding(.horizontal, .space8)
+            .padding(.vertical, .space2)
+            .background(Color.negative, in: Capsule())
+    }
+
+    @ViewBuilder
+    private var statusDisclosure: some View {
+        if status != nil || variant == .other {
+            VStack(spacing: .space8) {
+                Button(action: onDetailsTapped) {
+                    HStack(spacing: .space4) {
+                        Text(details == .shown ? L10n.EmptyGuide.hideDetails : L10n.EmptyGuide.showDetails)
+                        (details == .shown ? IconKit.chevronUp : IconKit.chevronDown)
+                            .imageScale(.small)
+                            .accessibilityHidden(true)
+                    }
+                    .type(.body2(.semibold), style: .tertiary)
+                    .padding(.vertical, .space8)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(DSPressableButtonStyle())
+                if details == .shown {
+                    if let status {
+                        HStack(spacing: .space8) {
+                            codeChip(status.chip)
+                            if let name = status.name {
+                                Text(name)
+                                    .type(Metrics.detailType, style: .secondary)
+                            }
+                        }
+                        .accessibilityElement(children: .combine)
+                    }
+                    if variant == .other {
+                        Text(message)
+                            .type(Metrics.detailType, style: .secondary)
+                    }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var messageDetails: some View {
+        if let code = message.firstMatch(of: ListingFailedVariant.statusCodePattern) {
             HStack(spacing: .space12) {
                 DSChip(text: String(code.1), tone: .red)
-                Text(message.replacing(Self.statusCodePattern, with: ""))
+                Text(message.replacing(ListingFailedVariant.statusCodePattern, with: ""))
                     .type(.body2(.semibold), style: .primaryOnSurface)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
             .padding(.horizontal, .space16)
             .padding(.vertical, .space16)
             .background(Color.regularRow, in: RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous))
+            .frame(maxWidth: Metrics.detailsMaxWidth, alignment: .leading)
             .accessibilityElement(children: .combine)
         } else {
             DSNote(message, kind: variant == .offline ? .warning : .error)
+                .frame(maxWidth: Metrics.detailsMaxWidth, alignment: .leading)
         }
     }
 
@@ -232,7 +330,7 @@ public struct ListingFailedGuide: View {
     private var regularButtons: some View {
         HStack(spacing: .space12) {
             Button(L10n.Common.retry, action: onRetry)
-                .buttonStyle(.regularDS(.primary, size: Metrics.buttonSize))
+                .buttonStyle(.ds(.primary, size: Metrics.buttonSize))
             if variant.shouldOfferOffline, let showOffline {
                 Button {
                     showOffline()
@@ -240,14 +338,14 @@ public struct ListingFailedGuide: View {
                     Label {
                         Text(L10n.EmptyGuide.openOffline)
                     } icon: {
-                        IconKit.regularSidebarOffline
+                        IconKit.availableOffline
                             .resizable()
                             .scaledToFit()
                             .frame(width: Metrics.buttonIconSize, height: Metrics.buttonIconSize)
                     }
                     .labelStyle(.titleAndIcon)
                 }
-                .buttonStyle(.regularDS(.outline, size: Metrics.buttonSize))
+                .buttonStyle(.ds(.secondary, size: Metrics.buttonSize))
             }
         }
     }
@@ -257,10 +355,11 @@ private struct GuidePreview: View {
     let reason: LoadFailure
     var network: DeviceNetwork = .connected
     var failureGuide: ListGuide?
+    var details = FailureDetails.hidden
     let message: String
 
     var body: some View {
-        ListingFailedGuide(message: message, reason: reason, failureGuide: failureGuide) {}
+        ListingFailedGuide(message: message, reason: reason, failureGuide: failureGuide, details: details) {}
             .environment(\.serverHost, SampleServer.host)
             .environment(\.showOffline, SectionOpener {})
             .environment(\.deviceNetwork, network)
@@ -289,6 +388,10 @@ private struct GuidePreview: View {
 
 #Preview("Folder missing") {
     GuidePreview(reason: .other, failureGuide: .folderMissing, message: L10n.Error.server(404))
+}
+
+#Preview("Folder missing, details shown") {
+    GuidePreview(reason: .other, failureGuide: .folderMissing, details: .shown, message: L10n.Error.server(404))
 }
 
 #Preview("Other, dark") {

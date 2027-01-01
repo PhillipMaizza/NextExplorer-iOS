@@ -65,6 +65,18 @@ struct DestinationPickerRowsTests: DestinationPickerTestHelpers {
         #expect(state.phoneSearchRows.map(\.subtitle) == [nil, TestFolder.work])
     }
 
+    @Test("The folders inside an open folder say where they are, the top level and a lone list need no heading")
+    func phoneFoldersTitle() {
+        var state = state()
+        state.locations = [folder(TestFolder.work)]
+        state.directoryPath = ""
+        #expect(state.phoneFoldersTitle == nil)
+        state.directoryPath = TestPath.documentsWork
+        #expect(state.phoneFoldersTitle == L10n.Browse.destinationPickerInside(TestFolder.work))
+        state.locations = []
+        #expect(state.phoneFoldersTitle == nil)
+    }
+
     @Test("Sidebar rows mark the open recent and the location the browser sits inside")
     func sidebarRows() {
         var state = state()

@@ -69,7 +69,7 @@
                 .type(.body1(.regular), style: .secondary)
             if let destination, let open = opener(for: destination) {
                 Button(destination.title) { open() }
-                    .buttonStyle(.regularDS(.primary))
+                    .buttonStyle(.ds(.primary))
                     .padding(.top, .space4)
             }
         }
@@ -125,14 +125,14 @@
                                     .frame(width: Metrics.bulletIconSize, height: Metrics.bulletIconSize)
                             }
                         }
-                        .buttonStyle(.regularDS(.primary))
+                        .buttonStyle(.ds(.primary))
                     }
                     if let accessRules {
                         Button(L10n.EmptyGuide.openAccessRules(L10n.AccessRules.navigationTitle)) {
                             accessRules()
                             openSettings()
                         }
-                        .buttonStyle(.regularDS(.outline))
+                        .buttonStyle(.ds(.secondary))
                     }
                 }
                 .padding(.top, .space8)

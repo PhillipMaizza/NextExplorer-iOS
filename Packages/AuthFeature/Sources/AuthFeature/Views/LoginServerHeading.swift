@@ -62,7 +62,7 @@ struct LoginServerHeading: View {
 
     private var changeButton: some View {
         Button(L10n.Common.change, action: onChange)
-            .buttonStyle(.regularDS(.outline, size: .small))
+            .buttonStyle(.ds(.secondary, size: .small))
             .padding(.space12)
             .accessibilityValue(host)
             .accessibilityIdentifier(AccessibilityIdentifiers.Login.backButton)
@@ -96,7 +96,7 @@ private extension LoginServerHeading {
                     .lineLimit(1)
                     .truncationMode(.middle)
             } icon: {
-                (isWarned ? IconKit.warningFill : IconKit.accessRules)
+                (isWarned ? IconKit.warningFill : IconKit.lock)
                     .foregroundStyle(isWarned ? Color.attention : Color.accent)
                     .swapInPlace(isWarned)
             }

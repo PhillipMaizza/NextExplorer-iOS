@@ -165,6 +165,10 @@ public struct VersionedFilesPage: Equatable, Sendable, Decodable {
 }
 
 public struct VersionedFilesFilter: Equatable, Sendable {
+    public var isNarrowed: Bool {
+        zoneID != nil || state != nil || sort != VersionedFilesFilter().sort
+    }
+
     public var query: String
     public var zoneID: String?
     public var state: VersionedFileState?

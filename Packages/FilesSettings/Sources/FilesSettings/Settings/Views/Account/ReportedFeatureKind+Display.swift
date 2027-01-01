@@ -16,7 +16,7 @@ extension ReportedFeature.Kind {
         switch self {
         case .office: IconKit.document
         case .trash: IconKit.delete
-        case .versions: IconKit.archiveDocument
+        case .versions: IconKit.versions
         case .searchIndex: IconKit.search
         }
     }

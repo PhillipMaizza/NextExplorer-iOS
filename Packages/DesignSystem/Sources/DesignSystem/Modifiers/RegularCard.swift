@@ -27,10 +27,20 @@ public extension View {
     }
 
     func regularGroupedRows() -> some View {
-        background(
-            RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous)
-                .fill(Color.regularRow)
-        )
+        regularInsetBackground(RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous))
+    }
+
+    func regularInsetBackground(_ shape: some Shape) -> some View {
+        modifier(RegularInsetBackground(shape: shape))
+    }
+}
+
+private struct RegularInsetBackground<S: Shape>: ViewModifier {
+    let shape: S
+    @Environment(\.regularInsetFill) private var fill
+
+    func body(content: Content) -> some View {
+        content.background(shape.fill(fill))
     }
 }
 

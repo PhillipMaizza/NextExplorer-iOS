@@ -70,7 +70,7 @@ public extension FilesClientError {
     }
 }
 
-extension FilesClientError {
+public extension FilesClientError {
     /// The server or a proxy in front of it refused the request for its size (413).
     var isPayloadTooLarge: Bool {
         statusCode.map { $0 == HTTPStatus.payloadTooLarge } ?? false

@@ -10,11 +10,14 @@
         static func installTreeMocks(into client: inout FilesClient, scenario: Scenario) {
             installAccountMocks(into: &client)
             installShareMocks(into: &client)
-            installFavoriteMocks(into: &client, now: Date())
-            installAdminMocks(into: &client, now: Date())
+            installFavoriteMocks(into: &client, now: UITestSupport.referenceDate)
+            installAdminMocks(into: &client, now: UITestSupport.referenceDate)
             let store = scenario == .gallery
                 ? MockFileTree(seed: ["": galleryRoot, galleryFolderName: galleryItems])
-                : MockFileTree(seed: MockBrowseTree.seed(now: Date()), trash: MockBrowseTree.trash(now: Date()))
+                : MockFileTree(
+                    seed: MockBrowseTree.seed(now: UITestSupport.referenceDate),
+                    trash: MockBrowseTree.trash(now: UITestSupport.referenceDate)
+                )
             if scenario == .gallery {
                 installGalleryFiles(into: &client)
             } else {

@@ -76,7 +76,7 @@
 
         func makeBody(configuration: Configuration) -> some View {
             configuration.label
-                .type(.label4)
+                .type(.body3(.semibold))
                 .foregroundStyle(isSelected ? Color.primaryInverted : Color.regularChromeText)
                 .padding(.horizontal, .space12)
                 .frame(height: Metrics.chipHeight)

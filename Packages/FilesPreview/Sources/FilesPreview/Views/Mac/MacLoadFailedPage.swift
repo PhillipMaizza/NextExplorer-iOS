@@ -46,10 +46,10 @@
                     .multilineTextAlignment(.center)
                 HStack(spacing: .space12) {
                     Button(L10n.Common.retry, action: onRetry)
-                        .buttonStyle(.regularDS(.primary))
+                        .buttonStyle(.ds(.primary))
                     if let download {
                         Button(L10n.Common.download, action: download.perform)
-                            .buttonStyle(.regularDS(.outline))
+                            .buttonStyle(.ds(.secondary))
                     }
                 }
                 .padding(.top, .space8)
@@ -63,7 +63,7 @@
                 .fill(Color.negative)
                 .frame(width: Metrics.badgeSize, height: Metrics.badgeSize)
                 .overlay {
-                    IconKit.warning
+                    IconKit.error
                         .resizable()
                         .scaledToFit()
                         .foregroundStyle(.white)

@@ -33,15 +33,10 @@ public enum Typography {
         case headline3
         case headline4
         case subtitle1
-        case subtitle2
         case body1(Trait)
         case body2(Trait)
         case body3(Trait)
         case caption(Trait)
-        case label1
-        case label2
-        case label3
-        case label4
         case badge
 
         /// Lazily registers the font on first access. Previews never run `NextExplorerApp.init()`,
@@ -56,15 +51,10 @@ public enum Typography {
             case .headline3: 24
             case .headline4: 20
             case .subtitle1: 20
-            case .subtitle2: 16
             case .body1: 18
             case .body2: 16
             case .body3: 14
             case .caption: 12
-            case .label1: 24
-            case .label2: 20
-            case .label3: 16
-            case .label4: 14
             case .badge: 10
             }
         }
@@ -77,14 +67,9 @@ public enum Typography {
             case .headline3: .semibold
             case .headline4: .semibold
             case .subtitle1: .regular
-            case .subtitle2: .regular
             case let .body1(trait), let .body2(trait),
                  let .body3(trait), let .caption(trait):
                 trait.weight
-            case .label1: .semibold
-            case .label2: .semibold
-            case .label3: .semibold
-            case .label4: .semibold
             case .badge: .heavy
             }
         }
@@ -117,10 +102,9 @@ public enum Typography {
             switch self {
             case .display, .headline1: .largeTitle
             case .headline2, .headline3: .title
-            case .headline4, .subtitle1, .label1: .title2
-            case .label2: .title3
-            case .subtitle2, .body1, .body2, .label3: .body
-            case .body3, .label4: .subheadline
+            case .headline4, .subtitle1: .title2
+            case .body1, .body2: .body
+            case .body3: .subheadline
             case .caption, .badge: .caption
             }
         }
@@ -132,10 +116,10 @@ public enum Typography {
                 switch self {
                 case .display, .headline1: .largeTitle
                 case .headline2: .title
-                case .headline3, .label1: .title2
-                case .headline4, .subtitle1, .label2: .title3
-                case .subtitle2, .body1, .body2, .label3: .body
-                case .body3, .label4: .callout
+                case .headline3: .title2
+                case .headline4, .subtitle1: .title3
+                case .body1, .body2: .body
+                case .body3: .callout
                 case .caption, .badge: .caption
                 }
             }

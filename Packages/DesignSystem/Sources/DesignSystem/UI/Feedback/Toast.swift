@@ -16,6 +16,7 @@ final class DSToastPresenter {
     private(set) var visiblePlacement = DSToastPlacement.screen
     private(set) var visibleInset: CGFloat = 0
     private(set) var host = Host.absent
+    var panelHeight: CGFloat = 0
     private(set) var touch = Touch.free
     @ObservationIgnored private var requests: [Request] = []
     @ObservationIgnored private var appeared: [UUID] = []
@@ -268,7 +269,10 @@ private struct DSToastHostOverlay: View {
             Color.clear
                 .allowsHitTesting(false)
             if presenter.isDrawnByHost, let message = presenter.visibleMessage {
-                DSToastCardView(message: message, extraBottomInset: clearance + presenter.visibleInset)
+                DSToastCardView(
+                    message: message,
+                    extraBottomInset: max(clearance, presenter.panelHeight) + presenter.visibleInset
+                )
             }
         }
         .animation(DSMotion.toast, value: presenter.visibleID)
@@ -358,9 +362,10 @@ public extension View {
 }
 
 #Preview("Warning") {
-    @Previewable @State var message: DSToastMessage? = DSToastMessage(
-        icon: IconKit.errorFill,
-        text: "Unsupported file type"
+    @Previewable @State var message: DSToastMessage? = .notice(
+        "You're signed out",
+        reason: "Add the account again to open its files.",
+        style: .warning
     )
 
     Color.backgroundPrimary

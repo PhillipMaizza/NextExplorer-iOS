@@ -7,6 +7,14 @@ public struct TransferQueueRow: Identifiable {
         case done(String)
         case failed(String)
         case blocked(String)
+        case rejected(String)
+
+        public var isUnfinished: Bool {
+            switch self {
+            case .waiting, .running: true
+            case .done, .failed, .blocked, .rejected: false
+            }
+        }
     }
 
     public let id: UUID

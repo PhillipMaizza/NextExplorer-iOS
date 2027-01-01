@@ -13,6 +13,12 @@ public func searchResultSnippet(_ result: SearchResultItem) -> String? {
     return line
 }
 
+public func searchResultFinding(_ result: SearchResultItem) -> String? {
+    guard let snippet = searchResultSnippet(result) else { return nil }
+    guard let lineNumber = result.matchLineNumber else { return snippet }
+    return L10n.Browse.searchFoundInLine(lineNumber, snippet)
+}
+
 /// The small "Line N" label shown under a content match's snippet. `nil` when the hit is a
 /// filename match or the server reported no line number.
 func searchResultLineLabel(_ result: SearchResultItem) -> String? {
@@ -20,9 +26,8 @@ func searchResultLineLabel(_ result: SearchResultItem) -> String? {
     return L10n.Browse.searchMatchLineLabel(lineNumber)
 }
 
-/// Where a hit lives, as the web client shows it under the name: its folder from the root.
 public func searchResultLocation(_ result: SearchResultItem) -> String {
-    "/" + result.path
+    InspectorLocation.trail(parent: result.path)
 }
 
 /// What a failed search says: the server's own words when it gave some, as the web client shows

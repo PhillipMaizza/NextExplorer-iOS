@@ -202,11 +202,7 @@ public struct EditShareFeature {
             case let .expiryPresetButtonTapped(preset):
                 state.expiryPreset = preset
                 clear(.pastExpiration, in: &state)
-                if let component = preset.component,
-                   let presetDate = calendar.date(byAdding: component, value: 1, to: state.openedAt)
-                {
-                    state.expiresAt = presetDate
-                }
+                state.expiresAt = preset.date(after: state.openedAt, calendar: calendar) ?? state.expiresAt
                 return .none
 
             case let .expiryDaysButtonTapped(days):
@@ -323,5 +319,9 @@ extension EditShareFeature.ExpiryPreset {
         case .month: .month
         case .never, .custom: nil
         }
+    }
+
+    func date(after start: Date, calendar: Calendar) -> Date? {
+        component.flatMap { calendar.date(byAdding: $0, value: 1, to: start) }
     }
 }

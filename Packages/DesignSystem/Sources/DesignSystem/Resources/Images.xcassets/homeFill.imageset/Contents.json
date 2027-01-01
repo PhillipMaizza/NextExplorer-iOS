@@ -1,0 +1,20 @@
+{
+  "images": [
+    {
+      "filename": "homeFill.svg",
+      "idiom": "universal"
+    },
+    {
+      "filename": "homeFill-mac.svg",
+      "idiom": "mac"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  },
+  "properties": {
+    "preserves-vector-representation": true,
+    "template-rendering-intent": "template"
+  }
+}

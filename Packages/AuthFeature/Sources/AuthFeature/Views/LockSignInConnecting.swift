@@ -16,7 +16,8 @@ struct LockSignInConnecting: View {
                 if let errorMessage, !errorMessage.isEmpty {
                     DSNote(errorMessage, kind: .error)
                 }
-                DSButton(L10n.Common.retry, style: .primary, size: .medium, action: onRetry)
+                Button(L10n.Common.retry, action: onRetry)
+                    .buttonStyle(.ds(.primary, width: .full))
             } else {
                 DSSpinner()
                     .accessibilityLabel(L10n.Common.loading)

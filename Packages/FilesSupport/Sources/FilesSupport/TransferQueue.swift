@@ -12,8 +12,8 @@ public enum TransferQueue: String, CaseIterable, Equatable, Sendable, Identifiab
 
     public var icon: Image {
         switch self {
-        case .uploads: IconKit.uploadFill
-        case .downloads: IconKit.downloadFill
+        case .uploads: IconKit.upload
+        case .downloads: IconKit.download
         }
     }
 
@@ -34,7 +34,7 @@ public enum TransferQueue: String, CaseIterable, Equatable, Sendable, Identifiab
             id: rawValue,
             icon: icon,
             transfer: .init(
-                .init(fraction: nil, fileName: nil, timeLeft: nil, hasFailures: true),
+                .init(fraction: nil, fileName: nil, timeLeft: nil),
                 phase: .finished,
                 cancelTitle: L10n.Common.clear,
                 cancel: clear

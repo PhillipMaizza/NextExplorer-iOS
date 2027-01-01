@@ -37,11 +37,12 @@ select.selectAll	Markera alla
 select.deselectAll	Avmarkera alla
 select.listView	Listvy
 select.gridView	Rutnätsvy
-emptyState.folderEmpty	Den här mappen är tom.
+emptyState.folderEmpty	Den här mappen är tom
+emptyState.folderEmptyBody	Lägg till bilder, dokument, videor eller något annat du vill ha här.
 emptyState.loadFailed	Det gick inte att nå servern.
-emptyState.noSearchMatches	Inga träffar för ”%@”.
-accessMode.readonly	Skrivskyddad
-accessMode.readwrite	Läs och skriv
+emptyState.noSearchMatches	Inga träffar för ”%@”
+accessMode.readonly	Endast läsning
+accessMode.readwrite	Läsa och skriva
 shareTarget.anyone	Alla med länken
 shareTarget.users	Specifika användare
 directLinkMode.auto	Automatisk
@@ -99,7 +100,7 @@ browse.deleteMessage	Det här kan inte ångras.
 browse.deleteLinkedSharesOne	Detta tar även bort 1 delningslänk som pekar hit.
 browse.deleteLinkedSharesMany	Detta tar även bort %lld delningslänkar som pekar hit.
 browse.deleteLinkedSharesUnavailable	Det gick inte att kontrollera länkar som pekar hit. De som finns slutar fungera.
-browse.searchNoMatchesInFolder	Inga träffar för ”%@”.
+browse.searchNoMatchesInFolder	Inga träffar för ”%@”
 browse.searchEverywhere	Sök överallt
 browse.searchFailed	Sökningen misslyckades. Kontrollera anslutningen och försök igen.
 browse.progressExtracting	Extraherar…
@@ -114,8 +115,9 @@ browse.destinationPickerMoveTitle	Flytta till
 browse.destinationPickerConfirmMove	Flytta hit
 browse.destinationPickerCopyTitle	Kopiera till
 browse.destinationPickerConfirmCopy	Kopiera hit
+browse.destinationPickerInside	I %@
 browse.actionMoveTo	Flytta till
-browse.actionCopyTo	Kopiera till
+browse.actionCopyTo	Kopiera till mapp
 browse.destinationPickerNoFolders	Inga mappar här
 browse.destinationPickerLoadFailed	Det gick inte att läsa in mapparna.
 browse.destinationPickerRecent	Senaste
@@ -150,7 +152,9 @@ browse.transferMovedWithSkipped#other	Flyttade %1$lld objekt, hoppade över %2$l
 browse.transferCopiedWithSkipped#one	Kopierade %1$lld objekt, hoppade över %2$lld
 browse.transferCopiedWithSkipped#other	Kopierade %1$lld objekt, hoppade över %2$lld
 browse.transferConflictTitle	Ersätt objekt?
+browse.transferConflictTitleOne	Ersätt ”%@”?
 browse.transferConflictMessageOne	”%@” finns redan i den här mappen.
+browse.transferConflictMessageNamed	Det finns redan i den här mappen.
 browse.transferConflictMessageMany	%lld objekt finns redan i den här mappen.
 browse.transferConflictReplace	Ersätt
 browse.transferConflictKeepBoth	Behåll båda
@@ -202,11 +206,13 @@ uploads.cameraDeniedTitle	Kameraåtkomst krävs
 uploads.cameraDeniedMessage	Tillåt kameraåtkomst i Inställningar för att ta ett foto eller en video.
 uploads.destinationTitle	Ladda upp till
 uploads.destinationConfirm	Ladda upp här
+uploads.reviewPickFolderHint	Välj en mapp att ladda upp filerna till.
+uploads.destinationRootNotice	Filer kan inte laddas upp till rotmappen. Öppna en mapp att ladda upp till.
 uploads.reviewTitleOne	Ladda upp 1 fil
 uploads.reviewTitleMany	Ladda upp %lld filer
 uploads.reviewSameName	Samma namn
 uploads.reviewSameNameNote	Vissa filer har samma namn. Byt namn på en av dem eller ta bort den.
-uploads.reviewSectionPath	Sökväg
+uploads.reviewSectionPath	Mapp
 uploads.reviewTotal	Totalt %@
 uploads.reviewChooseFolder	Välj en mapp
 uploads.reviewUploadButton	Ladda upp
@@ -230,6 +236,8 @@ uploads.completeMany	%lld filer uppladdade
 uploads.failedGeneric	Det gick inte att ladda upp den här filen.
 uploads.clear	Rensa
 uploads.emptyList	Inga uppladdningar än.
+uploads.emptyTitle	Inga uppladdningar ännu
+uploads.emptyHint	Filer du laddar upp visas här med förlopp.
 uploads.cancelAll	Avbryt alla uppladdningar
 shared.navigationTitle	Delade
 shared.segmentByMe	Av mig
@@ -386,15 +394,22 @@ thumbnailSettings.saveButton	Spara ändringar
 accessRules.navigationTitle	Åtkomstregler för mappar
 accessRules.subtitle	Åsidosätt läs- och skrivåtkomst för specifika sökvägar.
 accessRules.addRule	Lägg till regel
+accessRules.errorPath	”%@” är inte sökvägen till en mapp i en volym.
 accessRules.empty	Inga åtkomstregler konfigurerade.
 accessRules.emptyHint	Lägg till en regel för att åsidosätta åtkomst till en sökväg.
 accessRules.pathLabel	Sökväg
 accessRules.pathPlaceholder	Dokument/Rapporter
 accessRules.recursive	Tillämpa på undermappar
-accessRules.permissionReadWrite	Läs och skriv
-accessRules.permissionReadOnly	Skrivskyddad
+accessRules.permissionReadWrite	Läsa och skriva
+accessRules.permissionReadOnly	Endast läsning
 accessRules.permissionHidden	Dold
 accessRules.remove	Ta bort
+accessRules.removeMessage	Vanlig åtkomst gäller för ”%@” igen.
+accessRules.removeTitle	Ta bort den här regeln?
+accessRules.onlyThisFolder	Bara den här mappen
+accessRules.withSubfolders	Med undermappar
+accessRules.removeRule	Ta bort regel
+accessRules.newRule	Ny regel
 accessRules.unavailable	Åtkomstregler är endast tillgängliga för administratörer.
 accessRules.saveButton	Spara ändringar
 settings.changesSaved	Ändringar sparade
@@ -469,6 +484,7 @@ fileInfo.navigationTitleFolder	Mapp
 fileInfo.rowKind	Sort
 fileInfo.rowSize	Storlek
 fileInfo.rowLocation	Plats
+fileInfo.rowCoordinates	Koordinater
 fileInfo.rowDateModified	Ändringsdatum
 fileInfo.rowDateCreated	Skapad datum
 fileInfo.rowContains	Innehåller
@@ -487,15 +503,16 @@ fileInfo.rowDateTaken	Tagen datum
 fileInfo.rowDuration	Längd
 fileInfo.partialScan	Räknade en delvis genomsökning: den här mappen är mycket stor.
 permissions.title	Behörigheter
+permissions.errorAccountName	Använd bara bokstäver, siffror, ”.”, ”-” och ”_”, och börja med en bokstav, en siffra eller ”_”.
 permissions.titleFor	Behörigheter för ”%@”
 permissions.sectionMode	Läge
 permissions.numericLabel	Numeriskt
 permissions.applyToEnclosed	Tillämpa på inneslutna objekt
-permissions.applyPermissions	Tillämpa behörigheter
+permissions.apply	Använd
 permissions.fieldOwner	Ägare
 permissions.fieldGroup	Grupp
 permissions.ownershipNote	Att ändra ägarskap kräver oftast root- eller administratörsbehörighet på servern.
-permissions.applyOwnership	Tillämpa ägarskap
+permissions.modeSavedOwnershipFailed	Läget sparades, men inte ägare och grupp.
 permissions.scopeOwner	Ägare
 permissions.scopeGroup	Grupp
 permissions.scopeOthers	Andra
@@ -505,7 +522,8 @@ permissions.rightExecute	Kör
 permissions.rightOpen	Öppna
 permissions.rightRun	Kör
 permissions.scopeEveryone	Alla
-archive.emptyFolder	Den här mappen är tom.
+archive.emptyFolder	Den här mappen är tom
+archive.emptyArchive	Arkivet är tomt.
 archive.unreadable	Det här arkivet är tomt eller kan inte läsas.
 archive.openFailed	Det gick inte att öppna den här filen.
 archive.openArchiveFailed	Det gick inte att öppna det här arkivet.
@@ -514,6 +532,9 @@ archive.passwordProtected	Det här arkivet är skyddat med ett lösenord.
 archive.tooManyEntries	Det här arkivet innehåller för många objekt för att öppnas.
 archive.entryEncrypted	Den här filen är krypterad och kan inte förhandsvisas.
 gallery.loadFailed	Det gick inte att läsa in den här bilden.
+gallery.passwordProtected	Dokumentet är lösenordsskyddat.
+gallery.passwordPlaceholder	Lösenord
+gallery.passwordInvalid	Fel lösenord.
 gallery.loadFailedTitle	Det gick inte att läsa in %@
 gallery.decodeFailed	Filen kan vara skadad eller i ett format som den här datorn inte kan läsa.
 gallery.checkConnection	Kontrollera anslutningen och försök igen.
@@ -524,6 +545,7 @@ userManagement.searchPrompt	Sök användare
 userManagement.createUser	Skapa användare
 userManagement.badgeAdmin	Administratör
 userManagement.emptyList	Inga användare än.
+userManagement.clearSearch	Rensa sökning
 userManagement.noSearchMatches	Inga användare matchar ”%@”.
 userManagement.sortType	Typ
 userManagement.sortName	Namn
@@ -560,6 +582,8 @@ userManagement.toastVolumeRemoved	Volym borttagen
 userManagement.errorEmailRequired	E-post krävs.
 userManagement.errorEmailInvalid	Ange en giltig e-postadress.
 userManagement.errorUsernameRequired	Användarnamn krävs.
+userManagement.errorUsernameTaken	Användarnamnet används redan.
+userManagement.errorEmailTaken	E-postadressen används redan.
 userManagement.errorPasswordTooShort	Använd minst %lld tecken.
 userDetail.fallbackName	Användare
 userDetail.sectionGeneralInfo	Allmän info
@@ -591,6 +615,9 @@ userDetail.dangerZoneRemoveUser	Ta bort användare
 userDetail.volumesNone	Inga volymer tilldelade.
 userDetail.volumesNoneSubtitle	Den här användaren ser bara det delade standardutrymmet.
 userDetail.volumesAssign	Tilldela volym
+userDetail.volumeErrorLabelTaken	Användaren har redan en volym med det här namnet.
+userDetail.volumeErrorPathTaken	Mappen är redan tilldelad den här användaren.
+userDetail.volumeErrorReservedLabel	Servern behåller ”%@” för sig själv. Välj ett annat namn.
 userDetail.volumesFootnote	Volymer ger en användare åtkomst till en katalog utanför det delade standardutrymmet. Att ta bort en volym raderar aldrig filer.
 userDetail.volumeEditAccessibility	Redigera %@
 userDetail.volumeRemoveAccessibility	Ta bort %@
@@ -681,6 +708,7 @@ browse.searchShowMore	Visa fler
 browse.searchMatchedByName	Namn
 browse.searchMatchedByContent	Innehåll
 browse.searchMatchedByBoth	Namn och innehåll
+browse.searchFoundInLine	Hittades på rad %1$lld: ”%2$@”
 createShare.errorPasswordRequired	Ange ett lösenord eller stäng av lösenordsskydd.
 filter.all	Alla typer
 filter.folders	Mappar
@@ -711,6 +739,10 @@ login.serverInfoNeedCertificateDetail	Bara om de säger att servern kräver det
 login.serverInfoTitle	Vad är en server?
 login.serverInfoBody	NextExplorer ansluter till din egen NextExplorer-server. En administratör sköter servern, skapar konton och delar dess webbadress med dig. Ange den adressen för att logga in.\n\nIngen server ännu? Installationsguiden visar hur du är värd för en själv.
 login.serverInfoGuide	Öppna installationsguiden
+login.serverInfoSetupTitle	Konfigurera min egen
+login.serverInfoAdminTitle	Någon har konfigurerat den åt mig
+login.serverInfoAdminBody	Be om serverns webbadress och ditt konto och ange dem här.
+login.serverInfoBack	Tillbaka till inloggning
 login.ssoButton	Logga in med SSO
 login.ssoOnlyNote	Den här servern använder enkel inloggning. Du loggar in med organisationens konto i ett säkert fönster.
 login.errorSso	Enkel inloggning slutfördes inte. Försök igen.
@@ -756,7 +788,7 @@ offline.downloadingName	Hämtar %@
 offline.progressCount	%lld av %lld filer
 offline.downloadFailed	Offlinehämtningen kunde inte slutföras.
 offline.selectionTitle	Hämta för offline
-offline.selectionEmpty	Den här mappen är tom.
+offline.selectionEmpty	Den här mappen är tom
 offline.selectionLoadFailed	Den här mappen kunde inte läsas in.
 offline.selectionEstimate	Uppskattad hämtning
 offline.selectionDownload	Hämta
@@ -766,6 +798,7 @@ offline.badgeAvailable	Tillgängligt offline
 offline.manageRow	Hantera offlinefiler
 offline.manageTitle	Offlinefiler
 offline.manageEmpty	Inget är hämtat för offlineanvändning.
+offline.manageEmptyTitle	Inget hämtat ännu
 offline.preferOfflineToggle	Spela upp hämtade kopior
 offline.preferOfflineSubtitle	Använd en hämtad video i stället för att strömma när den finns.
 offline.tunnelSpeedNote	Att nå servern via en fjärrtunnel kan göra nedladdningar långsamma. Anslut till samma nätverk och använd serverns lokala adress för stora filer.
@@ -802,6 +835,8 @@ browse.today	Idag
 browse.yesterday	Igår
 downloadQueue.navigationTitle	Nedladdningskö
 downloadQueue.emptyList	Inga pågående nedladdningar.
+downloadQueue.emptyTitle	Inga hämtningar ännu
+downloadQueue.emptyHint	Filer du hämtar visas här med förlopp.
 downloadQueue.statusSaved	Sparad
 downloadQueue.cancelAll	Avbryt alla nedladdningar
 downloadQueue.barFailedOne	1 nedladdning misslyckades
@@ -905,7 +940,7 @@ login.addClientCertificate	Lägg till certifikat
 login.manageClientCertificate	Hantera certifikat
 settings.clientCertificate	Klientcertifikat
 settings.clientCertificateNone	Inget
-media.clientCertificateUnsupported	Det här formatet kan inte strömmas från en server som ber om ett klientcertifikat. Hämta filen för att spela upp den.
+media.clientCertificateUnsupported	Det här formatet kan inte strömmas från en server som ber om ett klientcertifikat.
 clientCertificate.title	Klientcertifikat
 clientCertificate.intro	Vissa servrar släpper bara in enheter som visar upp ett klientcertifikat (mTLS). Välj den .p12- eller .pfx-fil du fick för den här servern.
 clientCertificate.serverLabel	Server
@@ -983,6 +1018,7 @@ settings.uploadDefaultsWithoutAsking	Ladda upp utan att fråga
 settings.uploadDefaultsFooter	Bilder och filer du delar till NextExplorer från andra appar börjar i den här mappen. Med Ladda upp utan att fråga påslaget hamnar de direkt där.
 settings.uploadDefaultsClear	Fråga varje gång
 common.change	Ändra
+common.add	Lägg till
 shareUpload.sessionUnreadable	NextExplorer kunde inte läsa din inloggning på den här enheten. Öppna NextExplorer en gång och dela sedan igen.
 shareUpload.keepOpen	Låt det här vara öppet tills förberedelsen är klar.
 shareUpload.checking	Kontrollerar anslutningen till %@…
@@ -1159,12 +1195,12 @@ trashSettings.verifyOk	Varje volyms papperskorg är konsekvent.
 trashSettings.verifyIssues	Hittade problem: %lld
 trashSettings.zoneProblems	Problem: %lld
 trashSettings.journalHeader	Logg
-trashSettings.eventEvicted	"%@" togs bort före lagringstidens slut för att frigöra utrymme
-trashSettings.eventAdopted	"%@" återhämtades efter ett avbrott
-trashSettings.eventLost	Innehållet i "%@" saknades
-trashSettings.eventFailed	"%@" kunde inte tas bort
+trashSettings.eventEvicted	”%@” togs bort före lagringstidens slut för att frigöra utrymme
+trashSettings.eventAdopted	”%@” återhämtades efter ett avbrott
+trashSettings.eventLost	Innehållet i ”%@” saknades
+trashSettings.eventFailed	”%@” kunde inte tas bort
 trashSettings.eventBreaker	För många objekt saknades på en gång: inget ändrades
-trashSettings.eventForgotten	"%@" glömdes av en administratör
+trashSettings.eventForgotten	”%@” glömdes av en administratör
 trashSettings.eventVersionEvicted	En version av ”%@” togs bort för att frigöra utrymme
 trashSettings.eventVersionFailed	En version kunde inte tas bort
 trashSettings.eventVersionLost	En version saknade sitt innehåll
@@ -1230,6 +1266,7 @@ apiTokens.fieldAccess	Åtkomst
 apiTokens.fieldExpiry	Går ut
 apiTokens.fieldLastUsed	Senast använd
 apiTokens.fieldCreated	Skapad
+apiTokens.fieldStatus	Status
 apiTokens.fieldName	Namn
 apiTokens.fieldPassword	Ditt lösenord
 apiTokens.formTitle	Ny API-token
@@ -1263,6 +1300,7 @@ changePassword.addNavigationTitle	Lägg till lösenord
 changePassword.addSubmitButton	Lägg till lösenord
 ffmpegSettings.ffmpegPlaceholder	/usr/local/bin/ffmpeg
 ffmpegSettings.ffprobePlaceholder	/usr/local/bin/ffprobe
+ffmpegSettings.ffprobeTitle	FFprobe
 login.codeField	Kod
 login.codeIntroAuthenticator	Det här kontot kräver ett andra steg. Ange den sexsiffriga koden från din autentiseringsapp.
 login.codeIntroRecovery	Ange en av dina återställningskoder. Varje kod fungerar bara en gång.
@@ -1344,9 +1382,9 @@ trash.title	Papperskorg
 trash.searchPrompt	Sök i papperskorgen
 trash.moveToTrash	Flytta till papperskorgen
 trash.deletePermanently	Radera permanent
-trash.deleteMessage#one	Det hamnar i papperskorgen, som sparar raderade objekt i %lld dag så att de kan återställas.
-trash.deleteMessage#other	Det hamnar i papperskorgen, som sparar raderade objekt i %lld dagar så att de kan återställas.
-trash.deleteMessageGeneric	Det hamnar i papperskorgen, där raderade objekt kan återställas.
+trash.deleteMessage#one	Papperskorgen sparar raderade objekt i %lld dag så att de kan återställas.
+trash.deleteMessage#other	Papperskorgen sparar raderade objekt i %lld dagar så att de kan återställas.
+trash.deleteMessageGeneric	Raderade objekt kan återställas från papperskorgen.
 trash.deleteSomePermanent#one	%lld av dem kan inte flyttas till papperskorgen och raderas permanent.
 trash.deleteSomePermanent#other	%lld av dem kan inte flyttas till papperskorgen och raderas permanent.
 trash.reasonDisabled	Papperskorgen är avstängd.
@@ -1393,7 +1431,7 @@ trash.confirmEmptyTitle	Töm papperskorgen?
 trash.confirmEmptyMessage	Allt i din papperskorg tas bort permanent. Åtgärden går inte att ångra.
 trash.restored#one	%lld objekt återställt
 trash.restored#other	%lld objekt återställda
-trash.renamed	"%1$@" återställdes som "%2$@": namnet var upptaget.
+trash.renamed	”%1$@” återställdes som ”%2$@”: namnet var upptaget.
 trash.notRestored#one	%lld objekt kunde inte återställas.
 trash.notRestored#other	%lld objekt kunde inte återställas.
 trash.deletedPermanently#one	%lld objekt raderat permanent
@@ -1427,7 +1465,7 @@ trash.sharesDropped#one	%lld delningslänk borttagen
 trash.sharesDropped#other	%lld delningslänkar borttagna
 trash.loadFailed	Papperskorgen kunde inte läsas in.
 trash.folderLoadFailed	Mappen kunde inte öppnas.
-trash.folderEmpty	Den här mappen är tom.
+trash.folderEmpty	Den här mappen är tom
 trash.restoring	Återställer…
 trash.columnOriginalLocation	Ursprunglig plats
 trash.columnDeletedBy	Raderad av
@@ -1438,6 +1476,7 @@ media.subtitles	Undertexter
 media.tracks	Ljud och undertexter
 serverTools.navigationTitle	Serververktyg
 serverTools.subtitle	Valfria program som servern använder för miniatyrer, sökning och arkiv.
+serverTools.unavailable	Serververktyg är bara tillgängliga för administratörer.
 serverTools.installed	Installerat
 serverTools.missing	Saknas
 serverTools.notUsed	Används inte
@@ -1452,6 +1491,10 @@ shareUpload.startedDeferred	Sparat för NextExplorer. Öppna appen för att ladd
 menu.goToFolderPlaceholder	Dokument/Rapporter
 menu.toggleSidebar	Visa eller göm sidofält
 menu.hideInspector	Göm inspektör
+menu.newFolder	Skapa mapp
+menu.newFile	Skapa fil
+menu.getInfo	Visa info
+menu.selectAll	Markera alla
 emptyState.dropHintFiles	Du kan också dra filer hit från Filer eller Bilder.
 emptyState.dropHintFinder	Du kan också dra filer hit från Finder.
 login.stepServer	Server
@@ -1474,6 +1517,7 @@ common.decrease	Minska
 common.increase	Öka
 common.moreInfo	Mer information
 common.retryFailed	Försök igen med misslyckade
+common.filters	Filter
 common.clearFinished	Rensa färdiga
 versionedFiles.pathHeader	Sökväg
 versionedFiles.versionsHeader	Versioner
@@ -1517,11 +1561,14 @@ requireSignIn.toggle	Kräv inloggning
 emptyGuide.goToBrowse	Gå till Bläddra
 emptyGuide.favoritesTitle	Mappar ett klick bort
 emptyGuide.favoritesTitleTouch	Mappar ett tryck bort
+emptyGuide.favoritesTitleCard	Välj dina favoritmappar
 emptyGuide.favoritesBody	Högerklicka på en mapp i Bläddra och välj ”%1$@”.\nDen visas här, och med ”%2$@” ger du den ett eget namn, en färg och en symbol.
 emptyGuide.favoritesBodyTouch	Håll fingret på en mapp i Bläddra och välj ”%1$@”.\nDen visas här, och med ”%2$@” ger du den ett eget namn, en färg och en symbol.
 emptyGuide.sharedTitle	Dela med en länk
+emptyGuide.sharedTitleCard	Inget delat ännu
 emptyGuide.sharedBody	Högerklicka på en fil eller mapp i Bläddra och välj ”%@”.\nLänken visas här, med vem som kan öppna den och till när.
 emptyGuide.sharedBodyTouch	Håll fingret på en fil eller mapp i Bläddra och välj ”%@”.\nLänken visas här, med vem som kan öppna den och till när.
+emptyGuide.sharedBodyCard	Länkar som du skapar i Bläddra visas här, med vem som kan öppna dem.
 emptyGuide.sharedWithMeTitle	Inget har delats med dig än
 emptyGuide.offlineTitle	Behåll filer på den här Macen
 emptyGuide.offlineTitleDevice	Behåll filer på den här enheten
@@ -1600,6 +1647,17 @@ emptyGuide.listFailedNoAccessTitle	Du har inte åtkomst
 emptyGuide.listFailedNoAccessBody	Be serverns administratör att ge ditt konto åtkomst.
 emptyGuide.listFailedOtherTitle	Det gick inte att läsa in listan
 emptyGuide.listFailedOtherBody	Försök igen om en stund. Om det fortsätter hjälper informationen nedan serverns administratör.
+emptyGuide.listFailedOtherBodyShort	Försök igen om en stund.
+emptyGuide.showDetails	Visa detaljer
+emptyGuide.hideDetails	Dölj detaljer
+emptyGuide.noConnection	Ingen anslutning
+emptyGuide.noResponse	Inget svar
+emptyGuide.status403	Förbjudet
+emptyGuide.status404	Hittades inte
+emptyGuide.status500	Internt serverfel
+emptyGuide.status502	Felaktig gateway
+emptyGuide.status503	Tjänsten är inte tillgänglig
+emptyGuide.status504	Tidsgräns för gateway
 macSettings.addAccountOnHeader	Lägg till ett konto på
 macSettings.anotherServer	En annan server
 macSettings.anotherServerDetail	Ange en serveradress
@@ -1648,3 +1706,11 @@ browse.launchFolderInfoTitle	Hemmapp
 browse.launchFolderInfoMessage	Den här mappen öppnas när du startar appen. Ändra genom att välja Öppna vid start i Mer menyn för en annan mapp.
 settings.toggleShowExtensionWhenRenaming	Visa filändelse vid namnbyte
 settings.toggleShowExtensionWhenRenamingInfo	Fälten för namnbyte döljer filändelsen, till exempel .pdf, och sätter tillbaka den vid sparning, så att ett namnbyte inte av misstag ändrar filtypen. Slå på för att se och redigera ändelsen.
+settings.toggleShowExtensionWhenRenamingHint	När det är av kan ett namnbyte inte ändra filens typ av misstag.
+settings.brandingNameAndLogo	Namn och logotyp
+settings.serverFeaturesHeader	Funktioner
+settings.storageFootnoteDevice	Att rensa cachen påverkar bara den här enheten; inget på servern ändras.
+settings.sectionPasting	Inklistring
+settings.moreAccountsBadge	+%lld
+settings.switchAccountTitle	Byta konto?
+settings.switchAccountMessage	Byta till %1$@ på %2$@?

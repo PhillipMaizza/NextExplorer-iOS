@@ -43,16 +43,17 @@ public struct CreateShareLinkFeature {
         var target: ShareTarget = .anyone
         var isPasswordEnabled = false
         var password = ""
-        var isExpiryEnabled = false
+        var expiryPreset = EditShareFeature.ExpiryPreset.never
         var expiresAt: Date
         /// Set once the user changes the expiry toggle or date, so a late arriving
         /// preferences fetch doesn't stomp on their choice.
         var hasTouchedExpiry = false
 
         var step: Step = .form
-        /// What the form says went wrong: a field left inconsistent, the user list failing to
-        /// load, or the server refusing the link. Several sources, so it lives beside `step`.
+        /// What the form says went wrong as a whole: the server refusing the link.
         var errorMessage: String?
+        var fieldError: EditShareFeature.FieldError?
+        var refusedSubmits = 0
         var directLinkMode: DirectLinkMode = .auto
         var copied: CopiedField?
 
@@ -135,6 +136,21 @@ public struct CreateShareLinkFeature {
             }
         }
 
+        mutating func refuse(_ error: EditShareFeature.FieldError) {
+            fieldError = error
+            refusedSubmits += 1
+        }
+
+        mutating func expiryTouched() {
+            hasTouchedExpiry = true
+            clearErrors()
+        }
+
+        mutating func clearErrors() {
+            errorMessage = nil
+            fieldError = nil
+        }
+
         var recipients: [User] {
             shareableUsers.filter { selectedUserIDs.contains($0.id) }
         }
@@ -142,6 +158,10 @@ public struct CreateShareLinkFeature {
         var recipientNames: String {
             let names = recipients.map(\.displayLabel)
             return names.isEmpty ? L10n.CreateShare.summarySpecificPeople : names.joined(separator: ", ")
+        }
+
+        var isExpiryEnabled: Bool {
+            expiryPreset != .never
         }
 
         var expiryChipText: String? {
@@ -164,6 +184,7 @@ public struct CreateShareLinkFeature {
         case passwordEnabledChanged(Bool)
         case passwordChanged(String)
         case expiryEnabledChanged(Bool)
+        case expiryPresetButtonTapped(EditShareFeature.ExpiryPreset)
         case expiresAtChanged(Date)
         case directLinkModeChanged(DirectLinkMode)
         case userToggled(User.ID)
@@ -199,15 +220,11 @@ public struct CreateShareLinkFeature {
                     if let preferences = try? await filesClient.fetchPreferences(serverURL) {
                         await send(.preferencesResponse(preferences))
                     }
-                    guard shouldCheckWritability else { return }
-                    if isDirectory {
-                        guard let listing = try? await filesClient.browse(serverURL, source) else { return }
-                        await send(.writabilityResponse(listing.access.canWrite))
-                    } else {
-                        guard let listing = try? await filesClient.browse(serverURL, folder) else { return }
-                        let item = listing.items.first { $0.name == name }
-                        await send(.writabilityResponse(listing.access.canWrite && item?.readOnly == nil))
-                    }
+                    guard shouldCheckWritability,
+                          let listing = try? await filesClient.browse(serverURL, isDirectory ? source : folder)
+                    else { return }
+                    let isReadOnly = !isDirectory && listing.items.first { $0.name == name }?.readOnly != nil
+                    await send(.writabilityResponse(listing.access.canWrite && !isReadOnly))
                 }
 
             case let .writabilityResponse(isWritable):
@@ -229,7 +246,7 @@ public struct CreateShareLinkFeature {
                       let expiration = preferences.defaultShareExpiration,
                       let expiresAt = expiration.expirationDate(from: date.now, calendar: calendar)
                 else { return .none }
-                state.isExpiryEnabled = true
+                state.expiryPreset = .custom
                 state.expiresAt = expiresAt
                 return .none
 
@@ -240,7 +257,7 @@ public struct CreateShareLinkFeature {
             case let .accessChoiceChanged(choice):
                 state.permissions = choice.applied(to: state.permissions, from: state.accessChoice)
                 state.accessChoice = choice
-                state.errorMessage = nil
+                state.clearErrors()
                 return .none
 
             case let .permissionsChanged(permissions):
@@ -251,7 +268,7 @@ public struct CreateShareLinkFeature {
                 state.target = target
                 state.permissions.showsVersions = target == .users
                 state.permissions.canDownloadVersions = target == .users
-                state.errorMessage = nil
+                state.clearErrors()
                 return state.loadUsersIfNeeded(filesClient, as: Action.shareableUsersResponse)
 
             case let .shareableUsersResponse(result):
@@ -264,24 +281,29 @@ public struct CreateShareLinkFeature {
 
             case let .passwordEnabledChanged(isEnabled):
                 state.isPasswordEnabled = isEnabled
-                state.errorMessage = nil
+                state.clearErrors()
                 return .none
 
             case let .passwordChanged(password):
                 state.password = password
-                state.errorMessage = nil
+                state.clearErrors()
                 return .none
 
             case let .expiryEnabledChanged(isEnabled):
-                state.isExpiryEnabled = isEnabled
-                state.hasTouchedExpiry = true
-                state.errorMessage = nil
+                state.expiryPreset = isEnabled ? .custom : .never
+                state.expiryTouched()
+                return .none
+
+            case let .expiryPresetButtonTapped(preset):
+                state.expiryPreset = preset
+                state.expiresAt = preset.date(after: date.now, calendar: calendar) ?? state.expiresAt
+                state.expiryTouched()
                 return .none
 
             case let .expiresAtChanged(date):
                 state.expiresAt = date
-                state.hasTouchedExpiry = true
-                state.errorMessage = nil
+                if state.isExpiryEnabled { state.expiryPreset = .custom }
+                state.expiryTouched()
                 return .none
 
             case let .directLinkModeChanged(mode):
@@ -309,15 +331,15 @@ public struct CreateShareLinkFeature {
                 // Turning protection on but leaving the field blank would otherwise send no
                 // password and quietly create an unprotected share, the opposite of intent.
                 if state.target == .anyone, state.isPasswordEnabled, state.password.isEmpty {
-                    state.errorMessage = L10n.CreateShare.errorPasswordRequired
+                    state.refuse(.passwordRequired)
                     return .none
                 }
                 if state.isExpiryEnabled, state.expiresAt <= date.now {
-                    state.errorMessage = L10n.CreateShare.errorPastExpiration
+                    state.refuse(.pastExpiration)
                     return .none
                 }
                 state.step = .creating
-                state.errorMessage = nil
+                state.clearErrors()
                 let request = CreateShareLinkRequest(
                     sourcePath: state.sourcePath,
                     label: state.label.trimmed.isEmpty

@@ -172,11 +172,11 @@ struct LoginSecondFactorPage: View {
     private var codeModeButton: some View {
         #if os(macOS)
             Button(secondFactor.codeMode.switchTitle) { store.send(.secondFactor(.toggleCodeModeButtonTapped)) }
-                .buttonStyle(.regularDS(.tertiary, size: .small))
+                .buttonStyle(.ds(.tertiary, size: .small))
                 .frame(maxWidth: .infinity)
                 .accessibilityIdentifier(AccessibilityIdentifiers.Login.codeModeButton)
         #else
-            LoginLinkButton(title: secondFactor.codeMode.switchTitle) {
+            LoginLinkButton(title: secondFactor.codeMode.switchTitle, style: .custom(.accentText)) {
                 store.send(.secondFactor(.toggleCodeModeButtonTapped))
             }
             .frame(maxWidth: .infinity)
@@ -202,7 +202,7 @@ struct LoginSecondFactorPage: View {
             DSFieldContainer(label: L10n.Login.codeField, isFocused: isCodeFocused) {
                 TextField(
                     text: Bindable(secondFactor).code,
-                    prompt: Text(verbatim: Constants.recoveryCodePlaceholder).foregroundStyle(Color.secondaryText)
+                    prompt: Text(verbatim: Constants.recoveryCodePlaceholder).foregroundStyle(Color.tertiaryText)
                 ) {
                     EmptyView()
                 }

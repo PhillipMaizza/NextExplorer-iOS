@@ -242,7 +242,7 @@ private struct SplitCardShape: Shape {
                 }
             }
         } tools: {
-            Button(SampleName.saveChanges) {}.buttonStyle(.regularDS(.primary))
+            Button(SampleName.saveChanges) {}.buttonStyle(.ds(.primary))
         }
         .background(Color.regularChrome)
         .previewCanvas(.settingsPane)

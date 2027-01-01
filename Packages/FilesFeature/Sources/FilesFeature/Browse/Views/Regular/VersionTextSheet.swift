@@ -45,6 +45,8 @@ struct VersionTextSheet: View {
             .padding(Metrics.padding)
         }
         .frame(width: Metrics.width, height: Metrics.height)
+        .regularSheetSurface()
+        .presentationSizing(.fitted)
     }
 }
 

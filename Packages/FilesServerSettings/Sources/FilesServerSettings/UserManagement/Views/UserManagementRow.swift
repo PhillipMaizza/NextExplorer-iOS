@@ -40,10 +40,7 @@ struct UserRow: View {
 
             AuthMethodChips(methods: user.authMethods)
 
-            IconKit.chevronRight
-                .resizable().scaledToFit()
-                .foregroundStyle(Color.tertiaryDS)
-                .frame(width: Metrics.authIconSize, height: Metrics.authIconSize)
+            DSChevron()
         }
         .padding(.vertical, .space4)
         .contentShape(Rectangle())
@@ -68,7 +65,7 @@ struct AuthMethodChips: View {
     var body: some View {
         HStack(spacing: -Metrics.authIconSize / 2) {
             ForEach(Array(methods.enumerated()), id: \.offset) { _, method in
-                (method.isPassword ? IconKit.key : IconKit.cloud)
+                (method.isPassword ? IconKit.key : IconKit.singleSignOn)
                     .resizable().scaledToFit()
                     .foregroundStyle(Color.secondaryDS)
                     .frame(width: Metrics.authIconSize, height: Metrics.authIconSize)

@@ -25,9 +25,16 @@ public struct TrashSettingsView: View {
         ) {
             trashCard
             versionsCard
-            saveRow
             zonesSection
         }
+        .settingsSaveBar(SettingsSaveBar(
+            saveTitle: L10n.TrashSettings.saveButton,
+            isSaving: store.isSaving,
+            isSaveEnabled: store.isSaveEnabled,
+            isDirty: store.isDirty,
+            onSave: { store.send(.saveButtonTapped) },
+            onDiscard: { store.send(.discardButtonTapped) }
+        ))
     }
 
     // MARK: Trash
@@ -124,26 +131,6 @@ public struct TrashSettingsView: View {
         }
     }
 
-    private var saveRow: some View {
-        VStack(spacing: ServerSettingsMetrics.rowSpacing) {
-            DSSaveButton(
-                L10n.TrashSettings.saveButton,
-                isSaving: store.isSaving,
-                isDirty: store.isDirty,
-                isEnabled: store.isSaveEnabled
-            ) {
-                store.send(.saveButtonTapped)
-            }
-            if store.isDirty {
-                DSButton(L10n.TrashSettings.discardButton, style: .secondary) {
-                    store.send(.discardButtonTapped)
-                }
-            }
-        }
-        .padding(.top, .space4)
-        .formActionAlignment()
-    }
-
     // MARK: Volumes
 
     private var zonesSection: some View {
@@ -163,13 +150,15 @@ public struct TrashSettingsView: View {
             }
             verificationSummary
             VStack(spacing: ServerSettingsMetrics.rowSpacing) {
-                DSButton(L10n.TrashSettings.verify, style: .secondary, isLoading: store.isVerifying) {
+                Button(L10n.TrashSettings.verify) {
                     store.send(.verifyButtonTapped)
                 }
+                .buttonStyle(.ds(.secondary, width: .full, isLoading: store.isVerifying))
                 .disabled(store.zones.isEmpty)
-                DSButton(L10n.TrashSettings.runMaintenance, style: .secondary, isLoading: store.isMaintaining) {
+                Button(L10n.TrashSettings.runMaintenance) {
                     store.send(.maintenanceButtonTapped)
                 }
+                .buttonStyle(.ds(.secondary, width: .full, isLoading: store.isMaintaining))
             }
             .formActionAlignment()
         }

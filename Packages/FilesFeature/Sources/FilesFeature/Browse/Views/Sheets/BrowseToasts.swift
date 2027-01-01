@@ -54,11 +54,11 @@ struct BrowseToasts: ViewModifier {
         let id = store.toast.id
         return switch store.toast.kind {
         case nil: nil
-        case let .warning(text): DSToastMessage(icon: IconKit.errorFill, text: text, id: id)
+        case let .warning(text): .briefFailure(text, id: id)
         case let .success(text): .success(text, id: id)
         case let .failure(text): .failure(text, id: id)
         case let .downloaded(text, isInPreview):
-            .success(text, actionTitle: L10n.Browse.open, id: id) {
+            .downloading(text, actionTitle: L10n.Browse.open, id: id) {
                 // From a preview, close the cover first, then switch tabs after a settle.
                 store.send(isInPreview ? .previewDownloadsToastButtonTapped : .delegate(.openDownloadsButtonTapped))
             }

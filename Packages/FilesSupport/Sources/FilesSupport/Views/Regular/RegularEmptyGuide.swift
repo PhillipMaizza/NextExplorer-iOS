@@ -5,7 +5,6 @@
 
     private enum Metrics {
         static let wideSpacing: CGFloat = .size64
-        static let tileSpacing: CGFloat = .space24
         static let tallSpacing: CGFloat = .space32
         static let tallMaxWidth: CGFloat = 560
         static let copyMaxWidth: CGFloat = 520
@@ -17,8 +16,6 @@
     struct RegularEmptyGuide<Art: View, Detail: View>: View {
         let title: String
         let isWide: Bool
-        let showsBrowse: Bool
-        var artWidth: CGFloat = TouchMenuArt.width
         @ViewBuilder let art: () -> Art
         @ViewBuilder let detail: () -> Detail
         @Environment(\.showBrowse) private var showBrowse
@@ -26,13 +23,13 @@
         var body: some View {
             Group {
                 if isWide {
-                    HStack(spacing: artWidth == TouchMenuArt.width ? Metrics.wideSpacing : Metrics.tileSpacing) {
-                        art().frame(width: artWidth)
+                    HStack(spacing: Metrics.wideSpacing) {
+                        art().frame(width: TouchMenuArt.width)
                         copy
                     }
                 } else {
                     VStack(alignment: .leading, spacing: Metrics.tallSpacing) {
-                        art().frame(width: artWidth, alignment: .leading)
+                        art().frame(width: TouchMenuArt.width, alignment: .leading)
                         copy
                     }
                     .frame(maxWidth: Metrics.tallMaxWidth, alignment: .leading)
@@ -51,9 +48,9 @@
                     detail()
                 }
                 .accessibilityElement(children: .combine)
-                if showsBrowse, let showBrowse {
+                if let showBrowse {
                     Button(L10n.EmptyGuide.goToBrowse) { showBrowse() }
-                        .buttonStyle(.regularDS(.primary, size: .large))
+                        .buttonStyle(.ds(.primary, size: .large))
                         .padding(.top, Metrics.buttonTopGap)
                 }
             }

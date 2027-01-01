@@ -6,52 +6,35 @@ private enum Constants {
     static let criticalThreshold: Double = 0.9
 }
 
-/// A slim capsule meter for "X of Y used" figures (server disk usage). `fraction` is clamped
+/// The progress bar for "X of Y used" figures (server disk usage). `fraction` is clamped
 /// to `0...1`; the fill runs green → amber → red as the space fills up.
 public struct DSUsageBar: View {
     private let fraction: Double
-    private let height: CGFloat
 
     /// Drives the fill so it grows in from empty on first appear, and eases to a new value on change.
     @State private var displayFraction: Double = 0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    public init(fraction: Double, height: CGFloat = .size6) {
+    public init(fraction: Double) {
         self.fraction = min(1, max(0, fraction))
-        self.height = height
     }
 
-    private var fillColor: Color {
+    private var state: DSProgressState {
         switch fraction {
-        case ..<Constants.cautionThreshold: .positive
-        case ..<Constants.criticalThreshold: .attention
-        default: .negative
+        case ..<Constants.cautionThreshold: .done
+        case ..<Constants.criticalThreshold: .running
+        default: .failed
         }
     }
 
     public var body: some View {
-        GeometryReader { proxy in
-            ZStack(alignment: .leading) {
-                Capsule().fill(Color.borderPrimary.opacity(.opacityDim))
-                Capsule()
-                    .fill(fillColor)
-                    .frame(width: max(height, proxy.size.width * displayFraction))
-                    .animation(
-                        reduceMotion ? nil : DSMotion.appear,
-                        value: displayFraction
-                    )
-                    .animation(
-                        reduceMotion ? nil : DSMotion.appear,
-                        value: fillColor
-                    )
-            }
-        }
-        .frame(height: height)
-        // Starts at 0 (see `displayFraction`), so this first assignment grows the fill in from empty.
-        .onAppear { displayFraction = fraction }
-        .onChange(of: fraction) { _, new in displayFraction = new }
-        .accessibilityElement()
-        .accessibilityValue(Text(fraction, format: .percent.precision(.fractionLength(0))))
+        DSProgressBar(value: displayFraction, state: state)
+            .animation(reduceMotion ? nil : DSMotion.appear, value: displayFraction)
+            // Starts at 0 (see `displayFraction`), so this first assignment grows the fill in from empty.
+            .onAppear { displayFraction = fraction }
+            .onChange(of: fraction) { _, new in displayFraction = new }
+            .accessibilityElement()
+            .accessibilityValue(Text(fraction, format: .percent.precision(.fractionLength(0))))
     }
 }
 

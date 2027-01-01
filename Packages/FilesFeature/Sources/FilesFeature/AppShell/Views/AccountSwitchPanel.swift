@@ -247,10 +247,7 @@ private struct AccountAddRow: View {
                     .type(.body2(.regular))
                     .foregroundStyle(Color.primaryDS)
                 Spacer(minLength: .zero)
-                IconKit.chevronRight
-                    .iconFrame(.iconXSmall)
-                    .foregroundStyle(Color.secondaryDS)
-                    .accessibilityHidden(true)
+                DSChevron()
             }
             .padding(.horizontal, .space12)
             .frame(maxWidth: .infinity, minHeight: Metrics.accountRowHeight)

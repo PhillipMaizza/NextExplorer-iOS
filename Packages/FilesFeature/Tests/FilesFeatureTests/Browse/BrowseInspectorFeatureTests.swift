@@ -90,6 +90,27 @@ struct BrowseInspectorFeatureTests {
         }
     }
 
+    @Test("Retry in the info sheet loads the shown item again, and does nothing once it is closed")
+    func retryLoadsTheShownItemAgain() async {
+        let loaded = metadata(of: report, size: report.size)
+        var initial = state()
+        initial.infoItem = report
+        initial.infoPhase = .failed(FilesClientError.offline.userMessage)
+        let store = TestStore(initialState: initial) { BrowseInspectorFeature() } withDependencies: {
+            $0.filesClient.fetchMetadata = { _, _ in loaded }
+        }
+
+        await store.send(.infoRetryButtonTapped) { $0.infoPhase = .loading }
+        await store.receive(\.infoMetadataResponse.success) {
+            $0.infoPhase = .loaded
+            $0.infoMetadata = loaded
+            $0.infoItem = report.changing(dateModified: loaded.dateModified, size: loaded.size)
+        }
+
+        let closed = TestStore(initialState: state()) { BrowseInspectorFeature() }
+        await closed.send(.infoRetryButtonTapped)
+    }
+
     @Test("A disk usage of all zeros, as a denied path answers, is not kept")
     func aDeniedUsageIsDropped() async {
         var initial = state()

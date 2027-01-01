@@ -33,7 +33,7 @@
                 HStack {
                     Spacer(minLength: .space8)
                     Button(L10n.Search.showAllEverywhere, action: onShowEverywhere)
-                        .buttonStyle(.regularDS(.secondary, size: .small))
+                        .buttonStyle(.ds(.secondary, size: .small))
                 }
                 .padding(.horizontal, .space12)
                 .padding(.vertical, .space8)

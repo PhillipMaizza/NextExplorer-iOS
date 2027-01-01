@@ -100,7 +100,7 @@ struct OfflineSettingsSection: View {
                 SettingsSectionHeader(L10n.Offline.sectionTitle)
             } footer: {
                 if !filter.isActive {
-                    VStack(alignment: .leading, spacing: .space2) {
+                    VStack(alignment: .leading, spacing: .space8) {
                         Text(footerText)
                         Text(L10n.Offline.tunnelSpeedNote)
                     }
@@ -139,8 +139,7 @@ struct OfflineSettingsSection: View {
                     .frame(height: Constants.preparingBarHeight)
                     .shimmering()
             } else {
-                ProgressView(value: progress.fractionComplete)
-                    .tint(Color.accent)
+                DSProgressBar(value: progress.fractionComplete)
             }
             HStack {
                 Text(L10n.Offline.progressCount(progress.currentFileNumber, progress.filesTotal))
@@ -151,7 +150,7 @@ struct OfflineSettingsSection: View {
                     store.send(.offline(.cancelOfflineDownloadButtonTapped))
                 } label: {
                     Text(L10n.Common.cancel)
-                        .type(.label4, style: .link)
+                        .type(.body3(.semibold), style: .link)
                 }
                 .buttonStyle(.plain)
             }

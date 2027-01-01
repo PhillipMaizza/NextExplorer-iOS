@@ -25,7 +25,7 @@
             var icon: Image {
                 switch self {
                 case .open: IconKit.open
-                case .share: IconKit.regularSidebarShared
+                case .share: IconKit.link
                 case .offline: IconKit.download
                 case .favorite: IconKit.star
                 case .delete: IconKit.delete

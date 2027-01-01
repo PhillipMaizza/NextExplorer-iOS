@@ -36,7 +36,7 @@ struct ClientCertificateMacForm: View {
             onConfirm: confirmAction
         ) {
             VStack(alignment: .leading, spacing: .zero) {
-                CertificateFact(label: L10n.ClientCertificate.serverLabel, icon: IconKit.server) {
+                CertificateFact(label: L10n.ClientCertificate.serverLabel, icon: IconKit.serverRack) {
                     Text(store.serverName)
                         .type(.body1(.semibold))
                         .textSelection(.enabled)
@@ -62,7 +62,7 @@ struct ClientCertificateMacForm: View {
                                     .truncationMode(.middle)
                                 Spacer(minLength: .zero)
                                 Button(L10n.ClientCertificate.chooseAnother) { store.send(.chooseFileButtonTapped) }
-                                    .buttonStyle(.regularDS(.primary, size: .small))
+                                    .buttonStyle(.ds(.primary, size: .small))
                             }
                         }
                     }

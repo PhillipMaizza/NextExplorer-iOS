@@ -12,14 +12,26 @@
         static let galleryFolderName = "Gallery"
 
         static let galleryRoot = [
-            FileItem(name: galleryFolderName, path: "", dateModified: Date(), size: 0, kind: FileItem.directoryKind),
+            FileItem(
+                name: galleryFolderName,
+                path: "",
+                dateModified: UITestSupport.referenceDate,
+                size: 0,
+                kind: FileItem.directoryKind
+            ),
         ]
 
         /// The `gallery` scenario's folder: one file per gallery page kind, named so they list in
         /// this order, and a subfolder the gallery skips but a move can target. Mirrors
         /// `GalleryUITests.Fixture` in the test target.
         static let galleryItems: [FileItem] = galleryRows.map { row in
-            FileItem(name: row.name, path: galleryFolderName, dateModified: Date(), size: row.size, kind: row.kind)
+            FileItem(
+                name: row.name,
+                path: galleryFolderName,
+                dateModified: UITestSupport.referenceDate,
+                size: row.size,
+                kind: row.kind
+            )
         }
 
         private struct GalleryRow {

@@ -4,6 +4,7 @@
     import CoreModels
     import DesignSystem
     import Localization
+    import NXTSwiftUI
     import SwiftUI
 
     private enum Constants {
@@ -46,10 +47,10 @@
 
         var body: some View {
             Picker(selection: $viewModeRaw.animation(DSMotion.contentReveal)) {
-                IconKit.listBullet
+                IconKit.listBullet.sized(.size20)
                     .accessibilityLabel(L10n.Select.listView)
                     .tag(FileListViewMode.list.rawValue)
-                IconKit.squareGrid
+                IconKit.squareGrid.sized(.size20)
                     .accessibilityLabel(L10n.Select.gridView)
                     .tag(FileListViewMode.grid.rawValue)
             } label: {
@@ -90,7 +91,7 @@
         var body: some View {
             VStack(alignment: .leading, spacing: Constants.spacing) {
                 Text(L10n.Grid.settingsTitle)
-                    .type(.label3, style: .primaryOnSurface)
+                    .type(.body2(.semibold), style: .primaryOnSurface)
                 VStack(alignment: .leading, spacing: Constants.sectionSpacing) {
                     DSFieldLabel(L10n.Grid.sizeTitle)
                     GridSizeTiles()

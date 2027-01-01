@@ -26,7 +26,7 @@ public enum TrashSortOption: String, Hashable, Sendable, CaseIterable {
     public var icon: Image {
         switch self {
         case .name, .location, .deletedBy: IconKit.textformat
-        case .size: IconKit.size
+        case .size: IconKit.drive
         case .deletedOn, .removed: IconKit.calendar
         }
     }

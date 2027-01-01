@@ -26,8 +26,8 @@ struct SearchResultRow: View {
         FileRowView(
             name: result.name,
             isDirectory: result.isDirectory,
-            subtitle: searchResultSnippet(result) ?? (shownItem == nil ? searchResultLocation(result) : nil),
-            lineLabel: searchResultRowLabel(result),
+            subtitle: searchResultFinding(result) ?? (shownItem == nil ? searchResultLocation(result) : nil),
+            lineLabel: searchResultFinding(result) == nil ? searchResultRowLabel(result) : nil,
             isFavorite: isFavorite,
             kind: result.displayKind,
             thumbnailFile: result.thumbnailFile,

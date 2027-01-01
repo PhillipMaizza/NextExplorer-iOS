@@ -6,27 +6,44 @@ import NXTFoundation
 import SwiftUI
 
 /// The Settings row for the client certificate presented to this account's server (mTLS),
-/// with the installed certificate's name as its value. Opens the shared certificate sheet.
+/// titled with the installed certificate's name. Opens the shared certificate sheet.
 struct SettingsClientCertificateRow: View {
+    let name: String?
     let detail: String
     let isDisabled: Bool
     let onTap: () -> Void
 
     var body: some View {
-        DSNavigationRow(
-            title: L10n.Settings.clientCertificate,
-            icon: IconKit.accessRules,
-            accessory: .linkDetail(detail),
-            action: onTap
-        )
-        .disabled(isDisabled)
+        HStack(spacing: .space16) {
+            IconKit.certificate
+                .resizable()
+                .scaledToFit()
+                .foregroundStyle(Color.secondaryDS)
+                .regularSquare(.size20)
+            VStack(alignment: .leading, spacing: .space2) {
+                Text(name ?? L10n.Settings.clientCertificate)
+                    .type(.body2(.regular), style: .primaryOnSurface)
+                    .lineLimit(1)
+                if name != nil, detail != name {
+                    Text(detail).type(.body3(.regular), style: .warning)
+                }
+            }
+            Spacer(minLength: .space8)
+            Button(name == nil ? L10n.Common.add : L10n.Common.change, action: onTap)
+                .buttonStyle(.ds(.secondary, size: .small))
+                .disabled(isDisabled)
+        }
     }
 }
 
 @MainActor
 private func previewRow(_ status: ClientCertificateFeature.Status) -> some View {
     List {
-        SettingsClientCertificateRow(detail: status.settingsDetail(now: Date()), isDisabled: false) {}
+        SettingsClientCertificateRow(
+            name: status == .empty ? nil : SampleName.exampleIPhone,
+            detail: status.settingsDetail(now: Date()),
+            isDisabled: false
+        ) {}
     }
 }
 

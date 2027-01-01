@@ -65,19 +65,22 @@ public struct LockView: View {
     private var unlockButton: some View {
         Group {
             if store.shouldUnlockWithSSO {
-                DSButton(
-                    L10n.Login.ssoButton,
-                    icon: IconKit.person,
-                    style: .primary,
-                    size: Self.unlockButtonSize,
-                    isLoading: store.ssoPhase == .signingIn
-                ) {
+                Button {
                     store.send(.ssoButtonTapped)
+                } label: {
+                    DSButtonLabel(L10n.Login.ssoButton, icon: IconKit.singleSignOn)
                 }
+                .buttonStyle(.ds(
+                    .primary,
+                    size: Self.unlockButtonSize,
+                    width: .full,
+                    isLoading: store.ssoPhase == .signingIn
+                ))
             } else {
-                DSButton(L10n.Lock.signIn, style: .primary, size: Self.unlockButtonSize) {
+                Button(L10n.Lock.signIn) {
                     store.send(.signInButtonTapped)
                 }
+                .buttonStyle(.ds(.primary, size: Self.unlockButtonSize, width: .full))
             }
         }
         .accessibilityIdentifier(AccessibilityIdentifiers.Lock.unlockButton)
@@ -85,9 +88,10 @@ public struct LockView: View {
     }
 
     private var signOutButton: some View {
-        DSButton(L10n.Settings.signOutButton, style: .ghost, isLoading: showsSignOutSpinner) {
+        Button(L10n.Settings.signOutButton) {
             store.send(.signOutButtonTapped)
         }
+        .buttonStyle(.ds(.ghost, width: .full, isLoading: showsSignOutSpinner))
         .accessibilityIdentifier(AccessibilityIdentifiers.Lock.signOutButton)
         .disabled(store.isBusy)
     }

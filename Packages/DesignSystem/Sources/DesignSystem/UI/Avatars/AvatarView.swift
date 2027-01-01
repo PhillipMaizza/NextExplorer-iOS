@@ -19,18 +19,18 @@ public struct AvatarView: View {
     let displayName: String
     let imageURL: URL?
     let size: CGFloat
-    /// A per person fill with white initials, sized to the circle; nil keeps the accent look.
-    let tint: Color?
+    /// Picks a per person tint, with initials sized to the circle; nil keeps the accent look.
+    let tintKey: String?
 
-    init(displayName: String, imageURL: URL? = nil, size: CGFloat, tint: Color? = nil) {
+    init(displayName: String, imageURL: URL? = nil, size: CGFloat, tintKey: String? = nil) {
         self.displayName = displayName
         self.imageURL = imageURL
         self.size = size
-        self.tint = tint
+        self.tintKey = tintKey
     }
 
     public static func person(_ name: String, size: CGFloat) -> AvatarView {
-        AvatarView(displayName: name, size: size, tint: Color.categorical(for: name))
+        AvatarView(displayName: name, size: size, tintKey: name)
     }
 
     private var initials: String {
@@ -61,13 +61,12 @@ public struct AvatarView: View {
 
     private var initialsView: some View {
         Circle()
-            .fill(tint ?? Color.accent)
+            .fill(tintKey.map(Color.categoricalFill) ?? Color.accent)
             .overlay {
-                if tint != nil {
-                    AvatarLabel(text: initials, size: size, color: Color.white)
+                if let tintKey {
+                    AvatarLabel(text: initials, size: size, color: Color.categoricalText(for: tintKey))
                 } else {
-                    Text(initials)
-                        .type(.body1(.bold), style: .primaryOnSurface)
+                    AvatarLabel(text: initials, size: size, color: .onAccent)
                 }
             }
     }

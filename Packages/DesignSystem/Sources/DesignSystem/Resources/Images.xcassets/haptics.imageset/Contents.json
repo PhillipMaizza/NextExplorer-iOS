@@ -1,0 +1,20 @@
+{
+  "images": [
+    {
+      "filename": "haptics.svg",
+      "idiom": "universal"
+    },
+    {
+      "filename": "haptics-mac.svg",
+      "idiom": "mac"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  },
+  "properties": {
+    "preserves-vector-representation": true,
+    "template-rendering-intent": "template"
+  }
+}

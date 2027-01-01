@@ -72,6 +72,12 @@ public struct ActivityLogFeature {
             return draft.isEnabled != loadedSettings.isEnabled || retentionDays != loadedSettings.retentionDays
         }
 
+        mutating func resetDraft() {
+            guard let loadedSettings else { return }
+            draft.isEnabled = loadedSettings.isEnabled
+            draft.retentionText = String(loadedSettings.retentionDays)
+        }
+
         public var isSaveSettingsEnabled: Bool {
             isSettingsDirty && isRetentionValid && settingsStatus == .ready
         }
@@ -103,6 +109,7 @@ public struct ActivityLogFeature {
         case enabledChanged(Bool)
         case retentionChanged(String)
         case saveSettingsButtonTapped
+        case discardSettingsButtonTapped
         case saveSettingsResponse(Result<ActivitySettings, FilesClientError>)
         case actionFilterChanged(String?)
         case outcomeFilterChanged(ActivityOutcome?)
@@ -175,8 +182,7 @@ public struct ActivityLogFeature {
                 let untouched = !state.isSettingsDirty
                 state.loadedSettings = activity
                 if untouched {
-                    state.draft.isEnabled = activity.isEnabled
-                    state.draft.retentionText = String(activity.retentionDays)
+                    state.resetDraft()
                 }
                 return .none
 
@@ -223,6 +229,11 @@ public struct ActivityLogFeature {
                 state.settingsError = nil
                 return .none
 
+            case .discardSettingsButtonTapped:
+                state.resetDraft()
+                state.settingsError = nil
+                return .none
+
             case .saveSettingsButtonTapped:
                 guard state.isSaveSettingsEnabled, let days = state.retentionDays else { return .none }
                 state.settingsStatus = .saving
@@ -246,8 +257,7 @@ public struct ActivityLogFeature {
             case let .saveSettingsResponse(.success(activity)):
                 state.settingsStatus = .ready
                 state.loadedSettings = activity
-                state.draft.isEnabled = activity.isEnabled
-                state.draft.retentionText = String(activity.retentionDays)
+                state.resetDraft()
                 return loadPage(&state, more: false)
 
             case let .saveSettingsResponse(.failure(error)):

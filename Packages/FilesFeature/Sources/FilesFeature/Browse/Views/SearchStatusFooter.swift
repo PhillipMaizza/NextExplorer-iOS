@@ -30,15 +30,15 @@ struct SearchStatusFooter: View {
                 Spacer(minLength: .space8)
                 if canShowMore {
                     Button(L10n.Browse.searchShowMore, action: onShowMore)
-                        .buttonStyle(.regularDS(.secondary, size: .small))
+                        .buttonStyle(.ds(.secondary, size: .small))
                 }
                 if let onSearchEverywhere {
                     Button(L10n.Browse.searchEverywhere, action: onSearchEverywhere)
-                        .buttonStyle(.regularDS(.secondary, size: .small))
+                        .buttonStyle(.ds(.secondary, size: .small))
                 }
                 if let onRetry {
                     Button(L10n.Common.retry, action: onRetry)
-                        .buttonStyle(.regularDS(.secondary, size: .small))
+                        .buttonStyle(.ds(.secondary, size: .small))
                 }
             }
             .padding(.horizontal, .space12)
@@ -82,11 +82,7 @@ struct SearchStatusFooter: View {
                             .lineLimit(2)
                     }
                     Spacer(minLength: .space8)
-                    IconKit.chevronRight
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: .iconXSmall, height: .iconXSmall)
-                        .foregroundStyle(Color.secondaryText)
+                    DSChevron()
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, .space16)

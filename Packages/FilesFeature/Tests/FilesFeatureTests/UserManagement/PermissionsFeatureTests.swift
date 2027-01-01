@@ -255,7 +255,7 @@ struct PermissionsFeatureTests {
             $0.grid[.others] = [.read, .write, .execute]
             $0.numericDraft = "757"
         }
-        await store.send(.applyModeButtonTapped) { $0.saveStep = .savingMode }
+        await store.send(.saveButtonTapped) { $0.saveStep = .savingMode }
         await store.receive(\.modeResponse.success) { $0.saveStep = .idle }
         await store.receive(\.onAppear) { $0.phase = .loading }
         await store.receive(\.permissionsResponse.success) {

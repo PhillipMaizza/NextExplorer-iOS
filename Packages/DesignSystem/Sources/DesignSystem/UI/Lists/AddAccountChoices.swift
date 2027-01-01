@@ -12,9 +12,9 @@ struct AddAccountChoiceLabel: View {
         HStack(spacing: .space12) {
             switch choice {
             case let .server(server):
-                ServerInitialTile(initial: server.initial, tint: Color.categorical(for: server.host), size: tileSize)
+                ServerInitialTile(initial: server.initial, tintKey: server.host, size: tileSize)
             case .anotherServer:
-                EmptyGuideTile(icon: IconKit.globe, size: tileSize, tone: .neutral)
+                EmptyGuideTile(icon: IconKit.web, size: tileSize, tone: .neutral)
             }
             VStack(alignment: .leading, spacing: .zero) {
                 Text(choice.title)
@@ -72,17 +72,17 @@ enum AddAccountChoice: Identifiable, Equatable {
 
 private struct ServerInitialTile: View {
     let initial: Character?
-    let tint: Color
+    let tintKey: String
     let size: CGFloat
 
     var body: some View {
         if let initial {
             Text(String(initial))
                 .type(.body2(.bold))
-                .foregroundStyle(Color.white)
+                .foregroundStyle(Color.categoricalText(for: tintKey))
                 .frame(width: size, height: size)
                 .background(
-                    tint,
+                    Color.categoricalFill(for: tintKey),
                     in: RoundedRectangle(cornerRadius: size * .tileCornerRatio, style: .continuous)
                 )
                 .accessibilityHidden(true)

@@ -26,7 +26,7 @@ struct CreateShareLinkDialog: View {
             confirmTitle: L10n.CreateShare.submit,
             isConfirmEnabled: store.isCreateEnabled,
             phase: FormSheetPhase(isWorking: store.isCreating),
-            errorMessage: store.errorMessage ?? store.usersPhase.errorMessage,
+            errorMessage: store.fieldError?.message ?? store.errorMessage ?? store.usersPhase.errorMessage,
             width: ShareFormMetrics.sheetWidth,
             layout: .stacked,
             onCancel: { dismiss() },
@@ -72,9 +72,9 @@ struct CreateShareLinkDialog: View {
             onConfirm: { dismiss() }
         ) {
             HStack(spacing: .space8) {
-                CopyBox(shareLink.absoluteString, icon: IconKit.link, isProminent: true)
+                CopyField(shareLink.absoluteString) { PlatformPasteboard.copy(shareLink.absoluteString) }
                 ShareLink(item: shareLink) { IconKit.share }
-                    .buttonStyle(.regularDS(.secondary))
+                    .buttonStyle(.ds(.secondary))
                     .accessibilityLabel(L10n.Common.share)
             }
             ShareSettingsChips(share: created.share, expiryText: store.expiryChipText)
@@ -138,7 +138,8 @@ public struct EditShareDialog: View {
                 isExpiryOn: $store.isExpiryEnabled.sending(\.expiryEnabledChanged),
                 expiresAt: $store.expiresAt.sending(\.expiresAtChanged)
             ) {
-                CopyBox(store.share.shareLink(serverURL: store.serverURL), icon: IconKit.link)
+                let link = store.share.shareLink(serverURL: store.serverURL)
+                CopyField(link) { PlatformPasteboard.copy(link) }
             }
         }
         .task { store.send(.task) }

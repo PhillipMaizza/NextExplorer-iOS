@@ -103,10 +103,12 @@
                         LockPhoneRow(name: other.displayName, detail: other.serverHost) {
                             AvatarView.person(other.displayName, size: Constants.rowAvatarSize)
                         } trailing: {
-                            DSButton(L10n.Settings.switchAccountButton, style: .tertiary, size: .small) {
+                            Button(L10n.Settings.switchAccountButton) {
                                 store.send(.accountButtonTapped(other.id))
                             }
+                            .buttonStyle(.ds(.tertiary, width: .full))
                             .fixedSize()
+                            .padding(.trailing, -.space16)
                         }
                         Divider()
                     }

@@ -54,7 +54,7 @@ struct LoginServerAddressField<HostField: View>: View {
 
     @ViewBuilder
     private var fieldLabel: some View {
-        let label = DSFieldLabel(L10n.Login.serverAddressLabel, uppercased: false)
+        let label = DSFieldLabel(L10n.Login.serverAddressLabel)
         if let showInfo {
             Button(action: showInfo) {
                 HStack(spacing: .space4) {

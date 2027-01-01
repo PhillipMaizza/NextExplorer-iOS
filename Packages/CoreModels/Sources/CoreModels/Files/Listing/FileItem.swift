@@ -135,6 +135,10 @@ public struct FileItem: Codable, Equatable, Identifiable, Sendable {
         Self.officeDocumentExtensions.contains(lowercaseKind)
     }
 
+    public var isPreviewedOnAppBackground: Bool {
+        !isImage && !isRawImage && !isVideo
+    }
+
     /// A PDF. The server refuses to thumbnail these (`backend/src/routes/thumbnails.js`
     /// rejects the `pdf` extension outright), so the client renders the first page itself
     /// from the downloaded file, see `DocumentThumbnailImage`.

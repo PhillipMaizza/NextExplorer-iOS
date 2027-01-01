@@ -41,18 +41,11 @@ public extension View {
 }
 
 public extension Color {
-    static let regularTagGreen = Color("RegularTagGreen", bundle: .module)
-    static let regularTagGreenFill = Color("RegularTagGreenFill", bundle: .module)
-    static let regularTagRed = Color("RegularTagRed", bundle: .module)
-    static let regularTagRedFill = Color("RegularTagRedFill", bundle: .module)
-    static let regularTagAmber = Color("RegularTagAmber", bundle: .module)
-    static let regularTagAmberFill = Color("RegularTagAmberFill", bundle: .module)
     static let regularTagGray = Color("RegularTagGray", bundle: .module)
     static let regularTagGrayFill = Color("RegularTagGrayFill", bundle: .module)
     static let regularButtonRaised = Color("RegularButtonRaised", bundle: .module)
     static let regularRaisedSurface = Color("RegularRaisedSurface", bundle: .module)
     static let regularTagBlue = Color("RegularTagBlue", bundle: .module)
-    static let regularTagBlueFill = Color("RegularTagBlueFill", bundle: .module)
     static let regularChromeTertiary = Color("RegularChromeTertiary", bundle: .module)
     static let regularChromeDisabled = Color.regularChromeSecondary.opacity(.opacityMuted)
     #if os(macOS)
@@ -75,7 +68,7 @@ public extension ColorScheme {
         #if os(macOS)
             cardFill
         #else
-            if self == .light {
+            if self == .light || !isRegular {
                 surfaceFill(isRegular: isRegular)
             } else {
                 Color.primaryDS.opacity(.opacitySelection)

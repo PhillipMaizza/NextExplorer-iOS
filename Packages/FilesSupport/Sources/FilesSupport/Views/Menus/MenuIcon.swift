@@ -63,11 +63,11 @@ public enum MenuIcon {
         case .unfavorite: IconKit.unfavorite
         case .delete: IconKit.delete
         case .restore: IconKit.restore
-        case .restoreTo: IconKit.folder
+        case .restoreTo: IconKit.restoreTo
         case .newFolder: IconKit.newFolder
         case .newFile: IconKit.newFile
         case .upload: IconKit.upload
-        case .versions: IconKit.time
+        case .versions: IconKit.versions
         }
     }
 }

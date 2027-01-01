@@ -37,10 +37,11 @@ select.selectAll	تحديد الكل
 select.deselectAll	إلغاء تحديد الكل
 select.listView	عرض القائمة
 select.gridView	عرض الشبكة
-emptyState.folderEmpty	هذا المجلد فارغ.
+emptyState.folderEmpty	هذا المجلد فارغ
+emptyState.folderEmptyBody	أضِف صورًا أو مستندات أو مقاطع فيديو أو أي شيء آخر تريد الاحتفاظ به هنا.
 emptyState.loadFailed	تعذّر الوصول إلى الخادم.
-emptyState.noSearchMatches	لا نتائج لـ ‏«%@».
-accessMode.readonly	للقراءة فقط
+emptyState.noSearchMatches	لا نتائج لـ ‏«%@»
+accessMode.readonly	قراءة فقط
 accessMode.readwrite	قراءة وكتابة
 shareTarget.anyone	أي شخص لديه الرابط
 shareTarget.users	مستخدمون محددون
@@ -99,7 +100,7 @@ browse.deleteMessage	لا يمكن التراجع عن هذا الإجراء.
 browse.deleteLinkedSharesOne	يؤدي هذا أيضًا إلى إزالة رابط مشاركة واحد يشير إلى هنا.
 browse.deleteLinkedSharesMany	يؤدي هذا أيضًا إلى إزالة %lld رابط مشاركة تشير إلى هنا.
 browse.deleteLinkedSharesUnavailable	تعذّر التحقق من الروابط التي تشير إلى هنا. أي روابط موجودة ستتوقف عن العمل.
-browse.searchNoMatchesInFolder	لا نتائج لـ ‏«%@».
+browse.searchNoMatchesInFolder	لا نتائج لـ ‏«%@»
 browse.searchEverywhere	البحث في كل مكان
 browse.searchFailed	تعذّر البحث. تحقق من اتصالك وأعد المحاولة.
 browse.progressExtracting	جارٍ الاستخراج…
@@ -114,8 +115,9 @@ browse.destinationPickerMoveTitle	نقل إلى
 browse.destinationPickerConfirmMove	النقل إلى هنا
 browse.destinationPickerCopyTitle	نسخ إلى
 browse.destinationPickerConfirmCopy	النسخ إلى هنا
+browse.destinationPickerInside	في %@
 browse.actionMoveTo	نقل إلى
-browse.actionCopyTo	نسخ إلى
+browse.actionCopyTo	نسخ إلى مجلد
 browse.destinationPickerNoFolders	لا مجلدات هنا
 browse.destinationPickerLoadFailed	تعذّر تحميل المجلدات.
 browse.destinationPickerRecent	الأخيرة
@@ -174,7 +176,9 @@ browse.transferCopiedWithSkipped#few	تم نسخ %1$lld عناصر، وتم تخ
 browse.transferCopiedWithSkipped#many	تم نسخ %1$lld عنصرًا، وتم تخطي %2$lld
 browse.transferCopiedWithSkipped#other	تم نسخ %1$lld عنصر، وتم تخطي %2$lld
 browse.transferConflictTitle	استبدال العناصر؟
+browse.transferConflictTitleOne	هل تريد استبدال «%@»؟
 browse.transferConflictMessageOne	‏«%@» موجود بالفعل في هذا المجلد.
+browse.transferConflictMessageNamed	إنه موجود بالفعل في هذا المجلد.
 browse.transferConflictMessageMany	%lld عنصر موجود بالفعل في هذا المجلد.
 browse.transferConflictReplace	استبدال
 browse.transferConflictKeepBoth	الاحتفاظ بكليهما
@@ -234,7 +238,7 @@ uploads.reviewTitleOne	رفع ملف واحد
 uploads.reviewTitleMany	رفع %lld ملف
 uploads.reviewSameName	الاسم نفسه
 uploads.reviewSameNameNote	بعض الملفات تحمل الاسم نفسه. أعد تسمية أحدها أو احذفه.
-uploads.reviewSectionPath	المسار
+uploads.reviewSectionPath	المجلد
 uploads.reviewTotal	الإجمالي %@
 uploads.reviewChooseFolder	اختر مجلدًا
 uploads.reviewUploadButton	رفع
@@ -438,15 +442,22 @@ thumbnailSettings.saveButton	حفظ التغييرات
 accessRules.navigationTitle	قواعد الوصول إلى المجلدات
 accessRules.subtitle	تجاوز وصول القراءة والكتابة لمسارات محددة.
 accessRules.addRule	إضافة قاعدة
+accessRules.errorPath	“%@” ليس مسار مجلد داخل وحدة تخزين.
 accessRules.empty	لا قواعد وصول مُهيأة.
 accessRules.emptyHint	أضف قاعدة لتجاوز الوصول إلى مسار.
 accessRules.pathLabel	المسار
 accessRules.pathPlaceholder	المستندات/التقارير
 accessRules.recursive	تطبيق على المجلدات الفرعية
 accessRules.permissionReadWrite	قراءة وكتابة
-accessRules.permissionReadOnly	للقراءة فقط
+accessRules.permissionReadOnly	قراءة فقط
 accessRules.permissionHidden	مخفي
 accessRules.remove	إزالة
+accessRules.removeMessage	سيُطبَّق الوصول المعتاد على “%@” مجددًا.
+accessRules.removeTitle	إزالة هذه القاعدة؟
+accessRules.onlyThisFolder	هذا المجلد فقط
+accessRules.withSubfolders	مع المجلدات الفرعية
+accessRules.removeRule	إزالة القاعدة
+accessRules.newRule	قاعدة جديدة
 accessRules.unavailable	قواعد الوصول متاحة للمسؤولين فقط.
 accessRules.saveButton	حفظ التغييرات
 settings.changesSaved	تم حفظ التغييرات
@@ -521,6 +532,7 @@ fileInfo.navigationTitleFolder	مجلد
 fileInfo.rowKind	النوع
 fileInfo.rowSize	الحجم
 fileInfo.rowLocation	الموقع
+fileInfo.rowCoordinates	الإحداثيات
 fileInfo.rowDateModified	تاريخ التعديل
 fileInfo.rowDateCreated	تاريخ الإنشاء
 fileInfo.rowContains	يحتوي على
@@ -539,15 +551,16 @@ fileInfo.rowDateTaken	تاريخ الالتقاط
 fileInfo.rowDuration	المدة
 fileInfo.partialScan	تم احتساب فحص جزئي: هذا المجلد كبير جدًا.
 permissions.title	الأذونات
+permissions.errorAccountName	استخدم الأحرف والأرقام و“.” و“-” و“_” فقط، وابدأ بحرف أو رقم أو “_”.
 permissions.titleFor	أذونات “%@”
 permissions.sectionMode	الوضع
 permissions.numericLabel	رقمي
 permissions.applyToEnclosed	تطبيق على العناصر المضمّنة
-permissions.applyPermissions	تطبيق الأذونات
+permissions.apply	تطبيق
 permissions.fieldOwner	المالك
 permissions.fieldGroup	المجموعة
 permissions.ownershipNote	عادةً ما يتطلب تغيير الملكية صلاحيات الجذر أو المسؤول على الخادم.
-permissions.applyOwnership	تطبيق الملكية
+permissions.modeSavedOwnershipFailed	تم حفظ الوضع، لكن لم يتغير المالك أو المجموعة.
 permissions.scopeOwner	المالك
 permissions.scopeGroup	المجموعة
 permissions.scopeOthers	الآخرون
@@ -557,7 +570,8 @@ permissions.rightExecute	تنفيذ
 permissions.rightOpen	فتح
 permissions.rightRun	تشغيل
 permissions.scopeEveryone	الجميع
-archive.emptyFolder	هذا المجلد فارغ.
+archive.emptyFolder	هذا المجلد فارغ
+archive.emptyArchive	هذا الأرشيف فارغ.
 archive.unreadable	هذا الأرشيف فارغ أو لا يمكن قراءته.
 archive.openFailed	تعذّر فتح هذا الملف.
 archive.openArchiveFailed	تعذّر فتح هذا الأرشيف.
@@ -566,6 +580,9 @@ archive.passwordProtected	هذا الأرشيف محمي بكلمة مرور.
 archive.tooManyEntries	يحتوي هذا الأرشيف على عناصر كثيرة جدًا لفتحه.
 archive.entryEncrypted	هذا الملف مشفّر ولا يمكن معاينته.
 gallery.loadFailed	تعذّر تحميل هذه الصورة.
+gallery.passwordProtected	هذا المستند محمي بكلمة مرور.
+gallery.passwordPlaceholder	كلمة السر
+gallery.passwordInvalid	كلمة المرور غير صحيحة.
 gallery.loadFailedTitle	تعذّر تحميل %@
 gallery.decodeFailed	قد يكون الملف تالفًا أو بتنسيق لا يستطيع هذا الـ Mac قراءته.
 gallery.checkConnection	تحقق من الاتصال وحاول مرة أخرى.
@@ -576,6 +593,7 @@ userManagement.searchPrompt	البحث عن مستخدمين
 userManagement.createUser	إنشاء مستخدم
 userManagement.badgeAdmin	مسؤول
 userManagement.emptyList	لا مستخدمين بعد.
+userManagement.clearSearch	مسح البحث
 userManagement.noSearchMatches	لا مستخدمين يطابقون ‏«%@».
 userManagement.sortType	النوع
 userManagement.sortName	الاسم
@@ -612,6 +630,8 @@ userManagement.toastVolumeRemoved	تمت إزالة وحدة التخزين
 userManagement.errorEmailRequired	البريد الإلكتروني مطلوب.
 userManagement.errorEmailInvalid	أدخل عنوان بريد إلكتروني صالحًا.
 userManagement.errorUsernameRequired	اسم المستخدم مطلوب.
+userManagement.errorUsernameTaken	اسم المستخدم هذا مستخدم بالفعل.
+userManagement.errorEmailTaken	هذا البريد الإلكتروني مستخدم بالفعل.
 userManagement.errorPasswordTooShort	استخدم %lld حرفًا على الأقل.
 userDetail.fallbackName	مستخدم
 userDetail.sectionGeneralInfo	معلومات عامة
@@ -643,6 +663,9 @@ userDetail.dangerZoneRemoveUser	إزالة المستخدم
 userDetail.volumesNone	لا وحدات تخزين معيّنة.
 userDetail.volumesNoneSubtitle	يرى هذا المستخدم المساحة المشتركة الافتراضية فقط.
 userDetail.volumesAssign	تعيين وحدة تخزين
+userDetail.volumeErrorLabelTaken	لدى هذا المستخدم وحدة تخزين بهذا الاسم بالفعل.
+userDetail.volumeErrorPathTaken	هذا المجلد مخصص لهذا المستخدم بالفعل.
+userDetail.volumeErrorReservedLabel	يحتفظ الخادم بالاسم “%@” لنفسه. اختر اسمًا آخر.
 userDetail.volumesFootnote	تمنح وحدات التخزين المستخدم وصولاً إلى دليل خارج المساحة المشتركة الافتراضية. إزالة وحدة تخزين لا تحذف الملفات أبدًا.
 userDetail.volumeEditAccessibility	تحرير %@
 userDetail.volumeRemoveAccessibility	إزالة %@
@@ -733,6 +756,7 @@ browse.searchShowMore	عرض المزيد
 browse.searchMatchedByName	الاسم
 browse.searchMatchedByContent	المحتوى
 browse.searchMatchedByBoth	الاسم والمحتوى
+browse.searchFoundInLine	وُجد في السطر %1$lld: «%2$@»
 createShare.errorPasswordRequired	أدخل كلمة سر أو أوقف الحماية بكلمة سر.
 filter.all	جميع الأنواع
 filter.folders	المجلدات
@@ -763,6 +787,10 @@ login.serverInfoNeedCertificateDetail	فقط إذا قالوا إن الخادم
 login.serverInfoTitle	ما هو الخادم؟
 login.serverInfoBody	يتصل NextExplorer بخادم NextExplorer الخاص بك. يقوم المسؤول بتشغيل الخادم وإنشاء الحسابات ومشاركة عنوانه الإلكتروني معك. أدخل هذا العنوان لتسجيل الدخول.\n\nليس لديك خادم بعد؟ يوضح لك دليل الإعداد كيفية استضافة واحد.
 login.serverInfoGuide	فتح دليل الإعداد
+login.serverInfoSetupTitle	إعداد خادم خاص بي
+login.serverInfoAdminTitle	أعدّه شخص آخر لي
+login.serverInfoAdminBody	اطلب عنوان الويب للخادم وبيانات حسابك، ثم أدخلها هنا.
+login.serverInfoBack	العودة إلى تسجيل الدخول
 login.ssoButton	تسجيل الدخول عبر SSO
 login.ssoOnlyNote	يستخدم هذا الخادم تسجيل الدخول الموحّد. سجّل الدخول بحساب مؤسستك في نافذة آمنة.
 login.errorSso	لم تكتمل عملية الدخول الموحّد. يرجى المحاولة مرة أخرى.
@@ -808,7 +836,7 @@ offline.downloadingName	جارٍ تنزيل %@
 offline.progressCount	%lld من %lld ملف
 offline.downloadFailed	تعذّر إكمال التنزيل دون اتصال.
 offline.selectionTitle	تنزيل للاستخدام دون اتصال
-offline.selectionEmpty	هذا المجلد فارغ.
+offline.selectionEmpty	هذا المجلد فارغ
 offline.selectionLoadFailed	تعذّر تحميل هذا المجلد.
 offline.selectionEstimate	التنزيل المقدّر
 offline.selectionDownload	تنزيل
@@ -818,6 +846,7 @@ offline.badgeAvailable	متاح دون اتصال
 offline.manageRow	إدارة الملفات دون اتصال
 offline.manageTitle	الملفات دون اتصال
 offline.manageEmpty	لا يوجد شيء تم تنزيله للاستخدام دون اتصال.
+offline.manageEmptyTitle	لم يتم تنزيل أي شيء بعد
 offline.preferOfflineToggle	تشغيل النسخ التي جرى تنزيلها
 offline.preferOfflineSubtitle	استخدم مقطع فيديو تم تنزيله بدلاً من البث عندما يكون متاحًا.
 offline.tunnelSpeedNote	قد يؤدي الوصول إلى خادمك عبر نفق بعيد إلى إبطاء التنزيلات. للملفات الكبيرة، اتصل بالشبكة نفسها واستخدم العنوان المحلي لخادمك.
@@ -854,6 +883,8 @@ browse.today	اليوم
 browse.yesterday	أمس
 downloadQueue.navigationTitle	قائمة التنزيل
 downloadQueue.emptyList	لا توجد تنزيلات قيد التقدم.
+downloadQueue.emptyTitle	لا توجد تنزيلات بعد
+downloadQueue.emptyHint	تظهر هنا الملفات التي تنزّلها مع تقدم التنزيل.
 downloadQueue.statusSaved	تم الحفظ
 downloadQueue.cancelAll	إلغاء جميع التنزيلات
 downloadQueue.barFailedOne	فشل تنزيل واحد
@@ -893,6 +924,10 @@ uploads.notifyBody#one	تم رفع %lld ملف
 uploads.notifyBody#two	تم رفع %lld ملفين
 uploads.notifyBody#few	تم رفع %lld ملفات
 uploads.notifyBody#many	تم رفع %lld ملفًا
+uploads.reviewPickFolderHint	اختر مجلدًا لرفع هذه الملفات إليه.
+uploads.destinationRootNotice	لا يمكن رفع الملفات إلى المجلد الجذر. افتح مجلدًا للرفع إليه.
+uploads.emptyTitle	لا توجد عمليات رفع بعد
+uploads.emptyHint	تظهر هنا الملفات التي ترفعها مع تقدم الرفع.
 uploads.notifyBody#other	تم رفع %lld ملف
 uploads.summary	تم رفع %1$lld من %2$lld
 uploads.uploadMore	رفع ملفات أخرى
@@ -961,7 +996,7 @@ login.addClientCertificate	إضافة شهادة
 login.manageClientCertificate	إدارة الشهادة
 settings.clientCertificate	شهادة العميل
 settings.clientCertificateNone	لا شيء
-media.clientCertificateUnsupported	لا يمكن بث هذا التنسيق من خادم يطلب شهادة عميل. نزّل الملف لتشغيله.
+media.clientCertificateUnsupported	لا يمكن بث هذا التنسيق من خادم يطلب شهادة عميل.
 clientCertificate.title	شهادة العميل
 clientCertificate.intro	تسمح بعض الخوادم فقط بالأجهزة التي تقدّم شهادة عميل (mTLS). اختر ملف .p12 أو .pfx الذي حصلت عليه لهذا الخادم.
 clientCertificate.serverLabel	الخادم
@@ -1063,6 +1098,7 @@ settings.uploadDefaultsWithoutAsking	الرفع دون سؤال
 settings.uploadDefaultsFooter	تبدأ الصور والملفات التي تشاركها مع NextExplorer من التطبيقات الأخرى في هذا المجلد. عند تفعيل الرفع دون سؤال، تُرفع إليه مباشرة.
 settings.uploadDefaultsClear	السؤال في كل مرة
 common.change	تغيير
+common.add	إضافة
 shareUpload.sessionUnreadable	تعذّر على NextExplorer قراءة تسجيل دخولك على هذا الجهاز. افتح NextExplorer مرة واحدة ثم شارك مرة أخرى.
 shareUpload.keepOpen	أبقِ هذه النافذة مفتوحة حتى ينتهي التحضير.
 shareUpload.checking	جارٍ التحقق من الاتصال بـ %@…
@@ -1310,6 +1346,7 @@ apiTokens.fieldAccess	الوصول
 apiTokens.fieldExpiry	تنتهي الصلاحية
 apiTokens.fieldLastUsed	آخر استخدام
 apiTokens.fieldCreated	تاريخ الإنشاء
+apiTokens.fieldStatus	الحالة
 apiTokens.fieldName	الاسم
 apiTokens.fieldPassword	كلمة السر الخاصة بك
 apiTokens.formTitle	رمز API جديد
@@ -1343,6 +1380,7 @@ changePassword.addNavigationTitle	إضافة كلمة سر
 changePassword.addSubmitButton	إضافة كلمة سر
 ffmpegSettings.ffmpegPlaceholder	/usr/local/bin/ffmpeg
 ffmpegSettings.ffprobePlaceholder	/usr/local/bin/ffprobe
+ffmpegSettings.ffprobeTitle	FFprobe
 login.codeField	الرمز
 login.codeIntroAuthenticator	يطلب هذا الحساب خطوة ثانية. أدخل الرمز المكوّن من 6 أرقام من تطبيق المصادقة.
 login.codeIntroRecovery	أدخل أحد رموز الاسترداد. يعمل كل رمز مرة واحدة فقط.
@@ -1424,13 +1462,13 @@ trash.title	سلة المحذوفات
 trash.searchPrompt	البحث في المهملات
 trash.moveToTrash	نقل إلى سلة المحذوفات
 trash.deletePermanently	حذف نهائي
-trash.deleteMessage#zero	سينتقل إلى سلة المحذوفات التي تحتفظ بالعناصر المحذوفة (عدد الأيام: %lld) ليمكن استعادتها.
-trash.deleteMessage#one	سينتقل إلى سلة المحذوفات التي تحتفظ بالعناصر المحذوفة (عدد الأيام: %lld) ليمكن استعادتها.
-trash.deleteMessage#two	سينتقل إلى سلة المحذوفات التي تحتفظ بالعناصر المحذوفة (عدد الأيام: %lld) ليمكن استعادتها.
-trash.deleteMessage#few	سينتقل إلى سلة المحذوفات التي تحتفظ بالعناصر المحذوفة (عدد الأيام: %lld) ليمكن استعادتها.
-trash.deleteMessage#many	سينتقل إلى سلة المحذوفات التي تحتفظ بالعناصر المحذوفة (عدد الأيام: %lld) ليمكن استعادتها.
-trash.deleteMessage#other	سينتقل إلى سلة المحذوفات التي تحتفظ بالعناصر المحذوفة (عدد الأيام: %lld) ليمكن استعادتها.
-trash.deleteMessageGeneric	سينتقل إلى سلة المحذوفات التي يمكن استعادة العناصر المحذوفة منها.
+trash.deleteMessage#zero	تحتفظ سلة المحذوفات بالعناصر المحذوفة (عدد الأيام: %lld) ليمكن استعادتها.
+trash.deleteMessage#one	تحتفظ سلة المحذوفات بالعناصر المحذوفة (عدد الأيام: %lld) ليمكن استعادتها.
+trash.deleteMessage#two	تحتفظ سلة المحذوفات بالعناصر المحذوفة (عدد الأيام: %lld) ليمكن استعادتها.
+trash.deleteMessage#few	تحتفظ سلة المحذوفات بالعناصر المحذوفة (عدد الأيام: %lld) ليمكن استعادتها.
+trash.deleteMessage#many	تحتفظ سلة المحذوفات بالعناصر المحذوفة (عدد الأيام: %lld) ليمكن استعادتها.
+trash.deleteMessage#other	تحتفظ سلة المحذوفات بالعناصر المحذوفة (عدد الأيام: %lld) ليمكن استعادتها.
+trash.deleteMessageGeneric	يمكن استعادة العناصر المحذوفة من سلة المحذوفات.
 trash.deleteSomePermanent#zero	عناصر لا يمكن نقلها إلى سلة المحذوفات وستُحذف نهائيًا: %lld.
 trash.deleteSomePermanent#one	عناصر لا يمكن نقلها إلى سلة المحذوفات وستُحذف نهائيًا: %lld.
 trash.deleteSomePermanent#two	عناصر لا يمكن نقلها إلى سلة المحذوفات وستُحذف نهائيًا: %lld.
@@ -1571,7 +1609,7 @@ trash.sharesDropped#many	روابط مشاركة حُذفت: %lld
 trash.sharesDropped#other	روابط مشاركة حُذفت: %lld
 trash.loadFailed	تعذّر تحميل سلة المحذوفات.
 trash.folderLoadFailed	تعذّر فتح هذا المجلد.
-trash.folderEmpty	هذا المجلد فارغ.
+trash.folderEmpty	هذا المجلد فارغ
 trash.restoring	جارٍ الاستعادة…
 trash.columnOriginalLocation	الموقع الأصلي
 trash.columnDeletedBy	حذفه
@@ -1582,6 +1620,7 @@ media.subtitles	الترجمة
 media.tracks	الصوت والترجمة
 serverTools.navigationTitle	أدوات الخادم
 serverTools.subtitle	برامج اختيارية يستخدمها الخادم للصور المصغرة والبحث والأرشيفات.
+serverTools.unavailable	أدوات الخادم متاحة للمسؤولين فقط.
 serverTools.installed	مثبّت
 serverTools.missing	مفقود
 serverTools.notUsed	غير مستخدم
@@ -1604,6 +1643,10 @@ shareUpload.startedDeferred	تم الحفظ لـ NextExplorer. افتح التط
 menu.goToFolderPlaceholder	المستندات/التقارير
 menu.toggleSidebar	إظهار أو إخفاء الشريط الجانبي
 menu.hideInspector	إخفاء المفتش
+menu.newFolder	إنشاء مجلد
+menu.newFile	إنشاء ملف
+menu.getInfo	معلومات
+menu.selectAll	تحديد الكل
 emptyState.dropHintFiles	يمكنك أيضًا سحب الملفات إلى هنا من الملفات أو الصور.
 emptyState.dropHintFinder	يمكنك أيضًا سحب الملفات إلى هنا من Finder.
 login.stepServer	الخادم
@@ -1626,6 +1669,7 @@ common.decrease	تقليل
 common.increase	زيادة
 common.moreInfo	مزيد من المعلومات
 common.retryFailed	إعادة محاولة الفاشلة
+common.filters	عوامل التصفية
 common.clearFinished	مسح المكتملة
 versionedFiles.pathHeader	المسار
 versionedFiles.versionsHeader	الإصدارات
@@ -1677,11 +1721,14 @@ requireSignIn.toggle	طلب تسجيل الدخول
 emptyGuide.goToBrowse	الانتقال إلى تصفح
 emptyGuide.favoritesTitle	مجلداتك على بُعد نقرة
 emptyGuide.favoritesTitleTouch	مجلداتك على بُعد لمسة
+emptyGuide.favoritesTitleCard	اختر مجلداتك المفضلة
 emptyGuide.favoritesBody	انقر بزر الماوس الأيمن على مجلد في تصفح واختر «%1$@».\nسيظهر هنا، ويمنحه «%2$@» اسمًا ولونًا وأيقونة خاصة به.
 emptyGuide.favoritesBodyTouch	المس مع الاستمرار مجلدًا في تصفح واختر «%1$@».\nسيظهر هنا، ويمنحه «%2$@» اسمًا ولونًا وأيقونة خاصة به.
 emptyGuide.sharedTitle	المشاركة عبر رابط
+emptyGuide.sharedTitleCard	لم تتم مشاركة أي شيء بعد
 emptyGuide.sharedBody	انقر بزر الماوس الأيمن على ملف أو مجلد في تصفح واختر «%@».\nيظهر رابطه هنا، مع من يمكنه فتحه وحتى متى.
 emptyGuide.sharedBodyTouch	المس مع الاستمرار ملفًا أو مجلدًا في تصفح واختر «%@».\nيظهر رابطه هنا، مع من يمكنه فتحه وحتى متى.
+emptyGuide.sharedBodyCard	تظهر هنا الروابط التي تنشئها في «تصفح»، مع من يمكنه فتحها.
 emptyGuide.sharedWithMeTitle	لم يُشارَك معك شيء بعد
 emptyGuide.offlineTitle	احتفظ بالملفات على هذا الـ Mac
 emptyGuide.offlineTitleDevice	احتفظ بالملفات على هذا الجهاز
@@ -1760,6 +1807,17 @@ emptyGuide.listFailedNoAccessTitle	ليس لديك صلاحية الوصول
 emptyGuide.listFailedNoAccessBody	اطلب من مسؤول الخادم منح حسابك صلاحية الوصول.
 emptyGuide.listFailedOtherTitle	تعذر تحميل هذه القائمة
 emptyGuide.listFailedOtherBody	حاول مرة أخرى بعد قليل. إذا تكرر ذلك، فالتفاصيل أدناه تساعد مسؤول الخادم.
+emptyGuide.listFailedOtherBodyShort	حاول مرة أخرى بعد قليل.
+emptyGuide.showDetails	عرض التفاصيل
+emptyGuide.hideDetails	إخفاء التفاصيل
+emptyGuide.noConnection	لا يوجد اتصال
+emptyGuide.noResponse	لا توجد استجابة
+emptyGuide.status403	محظور
+emptyGuide.status404	غير موجود
+emptyGuide.status500	خطأ داخلي في الخادم
+emptyGuide.status502	بوابة غير صالحة
+emptyGuide.status503	الخدمة غير متاحة
+emptyGuide.status504	انتهت مهلة البوابة
 macSettings.addAccountOnHeader	إضافة حساب على
 macSettings.anotherServer	خادم آخر
 macSettings.anotherServerDetail	أدخل عنوان خادم
@@ -1812,3 +1870,11 @@ browse.launchFolderInfoTitle	المجلد الرئيسي
 browse.launchFolderInfoMessage	يُفتح هذا المجلد عند تشغيل التطبيق. لتغييره، اختر «فتح عند التشغيل» من قائمة المزيد لمجلد آخر.
 settings.toggleShowExtensionWhenRenaming	إظهار الامتداد عند إعادة التسمية
 settings.toggleShowExtensionWhenRenamingInfo	تخفي حقول إعادة التسمية امتداد الملف مثل .pdf وتعيده عند الحفظ، فلا تغيّر إعادة التسمية نوع الملف بالخطأ. فعّل هذا الخيار لرؤية الامتداد وتعديله.
+settings.toggleShowExtensionWhenRenamingHint	عند الإيقاف، لا يمكن لإعادة التسمية تغيير نوع الملف عن طريق الخطأ.
+settings.brandingNameAndLogo	الاسم والشعار
+settings.serverFeaturesHeader	الميزات
+settings.storageFootnoteDevice	مسح ذاكرة التخزين المؤقت يؤثر في هذا الجهاز فقط؛ لا يتغير شيء على الخادم.
+settings.sectionPasting	اللصق
+settings.moreAccountsBadge	+%lld
+settings.switchAccountTitle	تبديل الحساب؟
+settings.switchAccountMessage	هل تريد التبديل إلى %1$@ على %2$@؟

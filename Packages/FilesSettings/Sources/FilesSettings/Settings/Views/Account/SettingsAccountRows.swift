@@ -33,21 +33,13 @@ struct AccountHeroRow: View {
         HStack(spacing: Constants.rowSpacing) {
             identity
             Button(action: onServer) {
-                IconKit.tabSettings
+                IconKit.gearshape
                     .resizable()
                     .scaledToFit()
                     .frame(width: Constants.gearGlyph, height: Constants.gearGlyph)
                     .foregroundStyle(Color.primaryDS)
                     .frame(width: Constants.gearSize, height: Constants.gearSize)
-                    .background {
-                        Circle()
-                            .fill(Color.regularButtonRaised)
-                            .overlay(Circle().strokeBorder(
-                                Color.secondaryDS.opacity(.opacityTint),
-                                lineWidth: .borderWidthHairline
-                            ))
-                            .elevation(.level4)
-                    }
+                    .background(Color.buttonFill, in: Circle())
                     .overlay(alignment: .topTrailing) {
                         if showsOlderServerDot {
                             NewFilesDot()
@@ -75,7 +67,7 @@ struct AccountHeroRow: View {
         }
         .overlay(alignment: .bottomLeading) {
             if let badge {
-                AccountBadgeView(badge: badge)
+                AccountBadgeView(badge: badge, isShown: disclosure != .expanded)
                     .offset(y: Constants.stackRing)
                     .accessibilityHidden(true)
             }
@@ -105,9 +97,7 @@ struct DisclosureChevron: View {
     }
 
     var body: some View {
-        IconKit.chevronRight
-            .iconFrame(.iconXSmall)
-            .foregroundStyle(Color.secondaryDS)
+        DSChevron()
             .rotationEffect(isExpanded ? expandedAngle : .zero)
             .animation(DSMotion.listDiff, value: isExpanded)
     }
@@ -167,6 +157,7 @@ struct AddAccountRow: View {
 
 struct AccountBadgeView: View {
     let badge: AccountBadge
+    let isShown: Bool
     @Environment(\.colorScheme) private var colorScheme
 
     private var width: CGFloat {
@@ -191,6 +182,9 @@ struct AccountBadgeView: View {
                     .overlay(Capsule().stroke(Color.backgroundSecondary, lineWidth: Constants.stackRing))
             }
         }
+        .scaleEffect(isShown ? 1 : .zero)
+        .opacity(isShown ? 1 : 0)
+        .animation(DSMotion.listDiff, value: isShown)
         .offset(x: Constants.avatarSize - width + Constants.badgeReach)
     }
 }

@@ -4,25 +4,31 @@ import Foundation
 
 public enum L10n {
     public enum AccessMode {
-        public static var readonly: String { tr("accessMode.readonly") }  // "Read Only"
-        public static var readwrite: String { tr("accessMode.readwrite") }  // "Read & Write"
+        public static var readonly: String { tr("accessMode.readonly") }  // "Read only"
+        public static var readwrite: String { tr("accessMode.readwrite") }  // "Read and write"
     }
     public enum AccessRules {
-        public static var addRule: String { tr("accessRules.addRule") }  // "Add Rule"
+        public static var addRule: String { tr("accessRules.addRule") }  // "Add rule"
         public static var empty: String { tr("accessRules.empty") }  // "No access rules configured."
         public static var emptyHint: String { tr("accessRules.emptyHint") }  // "Add a rule to override access for a path."
         public static func errorPath(_ a0: CVarArg) -> String { tr("accessRules.errorPath", a0) }
         public static var navigationTitle: String { tr("accessRules.navigationTitle") }  // "Folder Access Rules"
+        public static var newRule: String { tr("accessRules.newRule") }  // "New rule"
+        public static var onlyThisFolder: String { tr("accessRules.onlyThisFolder") }  // "Only this folder"
         public static var pathLabel: String { tr("accessRules.pathLabel") }  // "Path"
         public static var pathPlaceholder: String { tr("accessRules.pathPlaceholder") }  // "Documents/Reports"
         public static var permissionHidden: String { tr("accessRules.permissionHidden") }  // "Hidden"
-        public static var permissionReadOnly: String { tr("accessRules.permissionReadOnly") }  // "Read Only"
-        public static var permissionReadWrite: String { tr("accessRules.permissionReadWrite") }  // "Read & Write"
+        public static var permissionReadOnly: String { tr("accessRules.permissionReadOnly") }  // "Read only"
+        public static var permissionReadWrite: String { tr("accessRules.permissionReadWrite") }  // "Read and write"
         public static var recursive: String { tr("accessRules.recursive") }  // "Apply to Subfolders"
         public static var remove: String { tr("accessRules.remove") }  // "Remove"
-        public static var saveButton: String { tr("accessRules.saveButton") }  // "Save Changes"
+        public static func removeMessage(_ a0: CVarArg) -> String { tr("accessRules.removeMessage", a0) }
+        public static var removeRule: String { tr("accessRules.removeRule") }  // "Remove rule"
+        public static var removeTitle: String { tr("accessRules.removeTitle") }  // "Remove this rule?"
+        public static var saveButton: String { tr("accessRules.saveButton") }  // "Save changes"
         public static var subtitle: String { tr("accessRules.subtitle") }  // "Override read and write access for specific paths."
         public static var unavailable: String { tr("accessRules.unavailable") }  // "Access rules are only available to administrators."
+        public static var withSubfolders: String { tr("accessRules.withSubfolders") }  // "With subfolders"
     }
     public enum ActivityLog {
         public static var actionAccountPasskey: String { tr("activityLog.action.accountPasskey") }  // "Passkey changed"
@@ -46,8 +52,8 @@ public enum L10n {
         public static var actionVersionsPurge: String { tr("activityLog.action.versionsPurge") }  // "Versions deleted"
         public static var anyAction: String { tr("activityLog.anyAction") }  // "Any kind"
         public static var anyOutcome: String { tr("activityLog.anyOutcome") }  // "Any outcome"
-        public static var clear: String { tr("activityLog.clear") }  // "Empty the Log"
-        public static var clearConfirm: String { tr("activityLog.clearConfirm") }  // "Empty the Log"
+        public static var clear: String { tr("activityLog.clear") }  // "Empty the log"
+        public static var clearConfirm: String { tr("activityLog.clearConfirm") }  // "Empty the log"
         public static var clearMessage: String { tr("activityLog.clearMessage") }  // "Every recorded line is deleted. This cannot be undone."
         public static var clearTitle: String { tr("activityLog.clearTitle") }  // "Empty the log?"
         public static var enabled: String { tr("activityLog.enabled") }  // "Record Activity"
@@ -55,7 +61,7 @@ public enum L10n {
         public static var filterAction: String { tr("activityLog.filterAction") }  // "Kind"
         public static var filterOutcome: String { tr("activityLog.filterOutcome") }  // "Outcome"
         public static func fromAddress(_ a0: CVarArg) -> String { tr("activityLog.fromAddress", a0) }
-        public static var more: String { tr("activityLog.more") }  // "Show More"
+        public static var more: String { tr("activityLog.more") }  // "Show more"
         public static var navigationTitle: String { tr("activityLog.navigationTitle") }  // "Activity Log"
         public static var noMatches: String { tr("activityLog.noMatches") }  // "Nothing matches these filters."
         public static var none: String { tr("activityLog.none") }  // "Nothing recorded yet."
@@ -66,7 +72,7 @@ public enum L10n {
         public static var refusedSuffix: String { tr("activityLog.refusedSuffix") }  // "Refused"
         public static var retention: String { tr("activityLog.retention") }  // "Keep For (days)"
         public static var retentionInvalid: String { tr("activityLog.retentionInvalid") }  // "Between 1 and 3650 days."
-        public static var saveButton: String { tr("activityLog.saveButton") }  // "Save Changes"
+        public static var saveButton: String { tr("activityLog.saveButton") }  // "Save changes"
         public static var searchPlaceholder: String { tr("activityLog.searchPlaceholder") }  // "A name or a path"
         public static var subtitle: String { tr("activityLog.subtitle") }
         public static var unavailable: String { tr("activityLog.unavailable") }  // "The activity log is only available to administrators."
@@ -77,7 +83,7 @@ public enum L10n {
         public static var badgeExpiresSoon: String { tr("apiTokens.badgeExpiresSoon") }  // "Expires soon"
         public static var copiedToken: String { tr("apiTokens.copiedToken") }  // "Copied"
         public static var copyToken: String { tr("apiTokens.copyToken") }  // "Copy Token"
-        public static var createSubmit: String { tr("apiTokens.createSubmit") }  // "Create Token"
+        public static var createSubmit: String { tr("apiTokens.createSubmit") }  // "Create token"
         public static func created(_ a0: CVarArg) -> String { tr("apiTokens.created", a0) }
         public static var emptyMessage: String { tr("apiTokens.emptyMessage") }  // "Create one to let a script use your account."
         public static var emptyTitle: String { tr("apiTokens.emptyTitle") }  // "No API tokens"
@@ -93,9 +99,10 @@ public enum L10n {
         public static var fieldLastUsed: String { tr("apiTokens.fieldLastUsed") }  // "Last used"
         public static var fieldName: String { tr("apiTokens.fieldName") }  // "Name"
         public static var fieldPassword: String { tr("apiTokens.fieldPassword") }  // "Your password"
+        public static var fieldStatus: String { tr("apiTokens.fieldStatus") }  // "Status"
         public static var formTitle: String { tr("apiTokens.formTitle") }  // "New API Token"
         public static var intro: String { tr("apiTokens.intro") }
-        public static var issuedDone: String { tr("apiTokens.issuedDone") }  // "I've Copied It"
+        public static var issuedDone: String { tr("apiTokens.issuedDone") }  // "I've copied it"
         public static var issuedIntro: String { tr("apiTokens.issuedIntro") }
         public static var issuedTitle: String { tr("apiTokens.issuedTitle") }  // "Copy your token"
         public static func lastUsed(_ a0: CVarArg) -> String { tr("apiTokens.lastUsed", a0) }
@@ -106,7 +113,7 @@ public enum L10n {
         public static var navigationTitle: String { tr("apiTokens.navigationTitle") }  // "API Tokens"
         public static var neverExpires: String { tr("apiTokens.neverExpires") }  // "Never expires"
         public static var neverUsed: String { tr("apiTokens.neverUsed") }  // "Never used"
-        public static var newButton: String { tr("apiTokens.newButton") }  // "New Token"
+        public static var newButton: String { tr("apiTokens.newButton") }  // "New token"
         public static var noPasswordWarning: String { tr("apiTokens.noPasswordWarning") }
         public static var passwordHint: String { tr("apiTokens.passwordHint") }  // "Enter your password to create a token."
         public static var renameAction: String { tr("apiTokens.renameAction") }  // "Rename"
@@ -115,7 +122,7 @@ public enum L10n {
         public static var revokeAction: String { tr("apiTokens.revokeAction") }  // "Revoke"
         public static var revokeConfirm: String { tr("apiTokens.revokeConfirm") }  // "Revoke"
         public static func revokeMessage(_ a0: CVarArg) -> String { tr("apiTokens.revokeMessage", a0) }
-        public static var revokeTitle: String { tr("apiTokens.revokeTitle") }  // "Revoke Token?"
+        public static var revokeTitle: String { tr("apiTokens.revokeTitle") }  // "Revoke token?"
         public static var scopeRead: String { tr("apiTokens.scopeRead") }  // "Read only"
         public static var scopeWrite: String { tr("apiTokens.scopeWrite") }  // "Read and write"
         public static var scopeWriteWarning: String { tr("apiTokens.scopeWriteWarning") }
@@ -127,7 +134,7 @@ public enum L10n {
     }
     public enum Archive {
         public static var emptyArchive: String { tr("archive.emptyArchive") }  // "This archive is empty."
-        public static var emptyFolder: String { tr("archive.emptyFolder") }  // "This folder is empty."
+        public static var emptyFolder: String { tr("archive.emptyFolder") }  // "This folder is empty"
         public static var entryEncrypted: String { tr("archive.entryEncrypted") }  // "This file is encrypted and can't be previewed."
         public static var entryTooLarge: String { tr("archive.entryTooLarge") }  // "This item is too large to open."
         public static var openArchiveFailed: String { tr("archive.openArchiveFailed") }  // "Couldn't open this archive."
@@ -137,39 +144,39 @@ public enum L10n {
         public static var unreadable: String { tr("archive.unreadable") }  // "This archive is empty or can't be read."
     }
     public enum Browse {
-        public static var actionAddToFavorites: String { tr("browse.actionAddToFavorites") }  // "Add to Favorites"
-        public static var actionAvailableOffline: String { tr("browse.actionAvailableOffline") }  // "Available Offline"
+        public static var actionAddToFavorites: String { tr("browse.actionAddToFavorites") }  // "Add to favorites"
+        public static var actionAvailableOffline: String { tr("browse.actionAvailableOffline") }  // "Available offline"
         public static var actionClearClipboard: String { tr("browse.actionClearClipboard") }  // "Clear clipboard"
         public static var actionCompress: String { tr("browse.actionCompress") }  // "Compress"
         public static var actionCopy: String { tr("browse.actionCopy") }  // "Copy"
-        public static var actionCopyTo: String { tr("browse.actionCopyTo") }  // "Copy To"
+        public static var actionCopyTo: String { tr("browse.actionCopyTo") }  // "Copy to folder"
         public static var actionCut: String { tr("browse.actionCut") }  // "Cut"
         public static var actionDelete: String { tr("browse.actionDelete") }  // "Delete"
         public static var actionDownload: String { tr("browse.actionDownload") }  // "Download"
         public static var actionDuplicate: String { tr("browse.actionDuplicate") }  // "Duplicate"
         public static var actionExtract: String { tr("browse.actionExtract") }  // "Extract"
         public static var actionExtractHere: String { tr("browse.actionExtractHere") }  // "Extract here"
-        public static var actionGetInfo: String { tr("browse.actionGetInfo") }  // "Get Info"
+        public static var actionGetInfo: String { tr("browse.actionGetInfo") }  // "Get info"
         public static var actionKeepOffline: String { tr("browse.actionKeepOffline") }  // "Keep Offline"
         public static var actionMove: String { tr("browse.actionMove") }  // "Move"
-        public static var actionMoveTo: String { tr("browse.actionMoveTo") }  // "Move To"
-        public static var actionNewFile: String { tr("browse.actionNewFile") }  // "Create File"
-        public static var actionNewFolder: String { tr("browse.actionNewFolder") }  // "Create Folder"
-        public static var actionOpenAtLaunch: String { tr("browse.actionOpenAtLaunch") }  // "Open at Launch"
-        public static var actionOpenInBrowser: String { tr("browse.actionOpenInBrowser") }  // "Open in Browser"
+        public static var actionMoveTo: String { tr("browse.actionMoveTo") }  // "Move to"
+        public static var actionNewFile: String { tr("browse.actionNewFile") }  // "Create file"
+        public static var actionNewFolder: String { tr("browse.actionNewFolder") }  // "Create folder"
+        public static var actionOpenAtLaunch: String { tr("browse.actionOpenAtLaunch") }  // "Open at launch"
+        public static var actionOpenInBrowser: String { tr("browse.actionOpenInBrowser") }  // "Open in browser"
         public static var actionPaste: String { tr("browse.actionPaste") }  // "Paste"
         public static func actionPasteCount(_ a0: CVarArg) -> String { tr("browse.actionPasteCount", a0) }
         public static var actionPasteHere: String { tr("browse.actionPasteHere") }  // "Paste here"
         public static var actionPasteIntoFolder: String { tr("browse.actionPasteIntoFolder") }  // "Paste into folder"
         public static var actionPermissions: String { tr("browse.actionPermissions") }  // "Permissions"
         public static var actionPreview: String { tr("browse.actionPreview") }  // "Preview"
-        public static var actionRefreshSize: String { tr("browse.actionRefreshSize") }  // "Refresh Size"
-        public static var actionRemoveFromFavorites: String { tr("browse.actionRemoveFromFavorites") }  // "Remove from Favorites"
-        public static var actionRemoveFromOffline: String { tr("browse.actionRemoveFromOffline") }  // "Remove from Offline"
+        public static var actionRefreshSize: String { tr("browse.actionRefreshSize") }  // "Refresh size"
+        public static var actionRemoveFromFavorites: String { tr("browse.actionRemoveFromFavorites") }  // "Remove from favorites"
+        public static var actionRemoveFromOffline: String { tr("browse.actionRemoveFromOffline") }  // "Remove from offline"
         public static var actionRename: String { tr("browse.actionRename") }  // "Rename"
-        public static var actionSaveToDevice: String { tr("browse.actionSaveToDevice") }  // "Save to Device"
+        public static var actionSaveToDevice: String { tr("browse.actionSaveToDevice") }  // "Save to device"
         public static var actionShare: String { tr("browse.actionShare") }  // "Create share link"
-        public static var actionShowAllVersions: String { tr("browse.actionShowAllVersions") }  // "Show All Versions"
+        public static var actionShowAllVersions: String { tr("browse.actionShowAllVersions") }  // "Show all versions"
         public static var actionStopOpeningAtLaunch: String { tr("browse.actionStopOpeningAtLaunch") }  // "Stop Opening at Launch"
         public static var actionVersions: String { tr("browse.actionVersions") }  // "Versions"
         public static var archivePasswordInvalid: String { tr("browse.archivePasswordInvalid") }  // "Incorrect password, or the archive is damaged."
@@ -192,10 +199,11 @@ public enum L10n {
         public static var deleteMessage: String { tr("browse.deleteMessage") }  // "This can't be undone."
         public static func destinationPickerAlreadyThere(_ a0: CVarArg) -> String { tr("browse.destinationPickerAlreadyThere", a0) }
         public static var destinationPickerChooseFolder: String { tr("browse.destinationPickerChooseFolder") }  // "Choose a folder"
-        public static var destinationPickerConfirmCopy: String { tr("browse.destinationPickerConfirmCopy") }  // "Copy Here"
-        public static var destinationPickerConfirmMove: String { tr("browse.destinationPickerConfirmMove") }  // "Move Here"
+        public static var destinationPickerConfirmCopy: String { tr("browse.destinationPickerConfirmCopy") }  // "Copy here"
+        public static var destinationPickerConfirmMove: String { tr("browse.destinationPickerConfirmMove") }  // "Move here"
         public static func destinationPickerCopyItems(_ a0: CVarArg) -> String { tr("browse.destinationPickerCopyItems", a0) }
         public static var destinationPickerCopyTitle: String { tr("browse.destinationPickerCopyTitle") }  // "Copy To"
+        public static func destinationPickerInside(_ a0: CVarArg) -> String { tr("browse.destinationPickerInside", a0) }
         public static func destinationPickerInto(_ a0: CVarArg) -> String { tr("browse.destinationPickerInto", a0) }
         public static var destinationPickerIntoItself: String { tr("browse.destinationPickerIntoItself") }  // "A folder can't go inside itself"
         public static var destinationPickerLoadFailed: String { tr("browse.destinationPickerLoadFailed") }  // "Couldn't load folders."
@@ -205,20 +213,20 @@ public enum L10n {
         public static var destinationPickerNoFolders: String { tr("browse.destinationPickerNoFolders") }  // "No folders here"
         public static var destinationPickerNoRights: String { tr("browse.destinationPickerNoRights") }  // "You can't add these items here"
         public static var destinationPickerRecent: String { tr("browse.destinationPickerRecent") }  // "Recent"
-        public static var destinationPickerReplaceTitle: String { tr("browse.destinationPickerReplaceTitle") }  // "Replace Which File?"
+        public static var destinationPickerReplaceTitle: String { tr("browse.destinationPickerReplaceTitle") }  // "Replace which file?"
         public static func downloadAsTitle(_ a0: CVarArg) -> String { tr("browse.downloadAsTitle", a0) }
-        public static var downloadOneArchive: String { tr("browse.downloadOneArchive") }  // "One Archive"
+        public static var downloadOneArchive: String { tr("browse.downloadOneArchive") }  // "One archive"
         public static var downloadSaveTo: String { tr("browse.downloadSaveTo") }  // "Save to"
         public static func downloadSavedAllTo(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("browse.downloadSavedAllTo", a0, a1) }
         public static func downloadSavedTo(_ a0: CVarArg) -> String { tr("browse.downloadSavedTo", a0) }
-        public static var downloadSeparateFiles: String { tr("browse.downloadSeparateFiles") }  // "Separate Files"
+        public static var downloadSeparateFiles: String { tr("browse.downloadSeparateFiles") }  // "Separate files"
         public static var downloadSeparateFilesHint: String { tr("browse.downloadSeparateFilesHint") }  // "Each folder comes as its own zip."
         public static var downloadToFilesApp: String { tr("browse.downloadToFilesApp") }  // "Files"
         public static var downloadToShareSheet: String { tr("browse.downloadToShareSheet") }  // "Share"
         public static func fileCount(_ a0: CVarArg) -> String { tr("browse.fileCount", a0) }
         public static func folderCount(_ a0: CVarArg) -> String { tr("browse.folderCount", a0) }
-        public static var launchFolderChangeConfirm: String { tr("browse.launchFolderChangeConfirm") }  // "Change Home Folder"
-        public static var launchFolderChangeKeep: String { tr("browse.launchFolderChangeKeep") }  // "Keep the Old One"
+        public static var launchFolderChangeConfirm: String { tr("browse.launchFolderChangeConfirm") }  // "Change home folder"
+        public static var launchFolderChangeKeep: String { tr("browse.launchFolderChangeKeep") }  // "Keep the old one"
         public static func launchFolderChangeMessage(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("browse.launchFolderChangeMessage", a0, a1) }
         public static var launchFolderChangeTitle: String { tr("browse.launchFolderChangeTitle") }  // "Change the home folder?"
         public static var launchFolderInfoMessage: String { tr("browse.launchFolderInfoMessage") }
@@ -256,6 +264,7 @@ public enum L10n {
         public static var searchEverywhereTitle: String { tr("browse.searchEverywhereTitle") }  // "Not here?"
         public static var searchFailed: String { tr("browse.searchFailed") }  // "Couldn't search. Check your connection and try again."
         public static func searchFirstOnly(_ a0: CVarArg) -> String { tr("browse.searchFirstOnly", a0) }
+        public static func searchFoundInLine(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("browse.searchFoundInLine", a0, a1) }
         public static var searchInspectorTip: String { tr("browse.searchInspectorTip") }  // "Select a result to see where it is and how it matched."
         public static var searchInspectorTitle: String { tr("browse.searchInspectorTitle") }  // "No Result Selected"
         public static func searchMatchLineLabel(_ a0: CVarArg) -> String { tr("browse.searchMatchLineLabel", a0) }
@@ -263,18 +272,20 @@ public enum L10n {
         public static var searchMatchedByContent: String { tr("browse.searchMatchedByContent") }  // "Contents"
         public static var searchMatchedByName: String { tr("browse.searchMatchedByName") }  // "Name"
         public static func searchNoMatchesInFolder(_ a0: CVarArg) -> String { tr("browse.searchNoMatchesInFolder", a0) }
-        public static var searchShowMore: String { tr("browse.searchShowMore") }  // "Show More"
+        public static var searchShowMore: String { tr("browse.searchShowMore") }  // "Show more"
         public static var searchStoppedEarly: String { tr("browse.searchStoppedEarly") }
         public static func searchTooShort(_ a0: CVarArg) -> String { tr("browse.searchTooShort", a0) }
         public static var sectionPersonal: String { tr("browse.sectionPersonal") }  // "Personal"
         public static var showInEnclosingFolder: String { tr("browse.showInEnclosingFolder") }  // "Show in Enclosing Folder"
         public static var showInFinder: String { tr("browse.showInFinder") }  // "Show in Finder"
         public static var today: String { tr("browse.today") }  // "Today"
-        public static var transferConflictKeepBoth: String { tr("browse.transferConflictKeepBoth") }  // "Keep Both"
+        public static var transferConflictKeepBoth: String { tr("browse.transferConflictKeepBoth") }  // "Keep both"
         public static func transferConflictMessageMany(_ a0: CVarArg) -> String { tr("browse.transferConflictMessageMany", a0) }
+        public static var transferConflictMessageNamed: String { tr("browse.transferConflictMessageNamed") }  // "It already exists in this folder."
         public static func transferConflictMessageOne(_ a0: CVarArg) -> String { tr("browse.transferConflictMessageOne", a0) }
         public static var transferConflictReplace: String { tr("browse.transferConflictReplace") }  // "Replace"
         public static var transferConflictTitle: String { tr("browse.transferConflictTitle") }  // "Replace items?"
+        public static func transferConflictTitleOne(_ a0: CVarArg) -> String { tr("browse.transferConflictTitleOne", a0) }
         public static func transferCopied(_ a0: CVarArg) -> String { tr("browse.transferCopied", a0) }
         public static func transferCopiedWithSkipped(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("browse.transferCopiedWithSkipped", a0, a1) }
         public static func transferMoved(_ a0: CVarArg) -> String { tr("browse.transferMoved", a0) }
@@ -294,12 +305,12 @@ public enum L10n {
         public static func fieldNewPasswordPrompt(_ a0: CVarArg) -> String { tr("changePassword.fieldNewPasswordPrompt", a0) }
         public static var intro: String { tr("changePassword.intro") }
         public static var navigationTitle: String { tr("changePassword.navigationTitle") }  // "Change Password"
-        public static var submitButton: String { tr("changePassword.submitButton") }  // "Update Password"
+        public static var submitButton: String { tr("changePassword.submitButton") }  // "Update password"
         public static var success: String { tr("changePassword.success") }  // "Your password has been updated."
     }
     public enum ClientCertificate {
         public static var certificateLabel: String { tr("clientCertificate.certificateLabel") }  // "Certificate"
-        public static var chooseAnother: String { tr("clientCertificate.chooseAnother") }  // "Choose Another File"
+        public static var chooseAnother: String { tr("clientCertificate.chooseAnother") }  // "Choose another file"
         public static var chooseFile: String { tr("clientCertificate.chooseFile") }  // "Choose File"
         public static var errorInvalidFile: String { tr("clientCertificate.errorInvalidFile") }  // "This isn't a valid .p12 or .pfx certificate file."
         public static var errorNoIdentity: String { tr("clientCertificate.errorNoIdentity") }
@@ -318,7 +329,7 @@ public enum L10n {
         public static var none: String { tr("clientCertificate.none") }  // "No certificate installed"
         public static var passwordLabel: String { tr("clientCertificate.passwordLabel") }  // "File Password"
         public static var passwordPrompt: String { tr("clientCertificate.passwordPrompt") }  // "The password the file was exported with"
-        public static var remove: String { tr("clientCertificate.remove") }  // "Remove Certificate"
+        public static var remove: String { tr("clientCertificate.remove") }  // "Remove certificate"
         public static var removeConfirm: String { tr("clientCertificate.removeConfirm") }  // "Remove"
         public static func removeMessage(_ a0: CVarArg) -> String { tr("clientCertificate.removeMessage", a0) }
         public static var removeTitle: String { tr("clientCertificate.removeTitle") }  // "Remove certificate?"
@@ -327,11 +338,12 @@ public enum L10n {
         public static var title: String { tr("clientCertificate.title") }  // "Client Certificate"
     }
     public enum Common {
+        public static var add: String { tr("common.add") }  // "Add"
         public static var back: String { tr("common.back") }  // "Back"
         public static var cancel: String { tr("common.cancel") }  // "Cancel"
         public static var change: String { tr("common.change") }  // "Change"
         public static var clear: String { tr("common.clear") }  // "Clear"
-        public static var clearFinished: String { tr("common.clearFinished") }  // "Clear Finished"
+        public static var clearFinished: String { tr("common.clearFinished") }  // "Clear finished"
         public static var close: String { tr("common.close") }  // "Close"
         public static var copied: String { tr("common.copied") }  // "Copied"
         public static var copy: String { tr("common.copy") }  // "Copy"
@@ -343,6 +355,7 @@ public enum L10n {
         public static var done: String { tr("common.done") }  // "Done"
         public static var download: String { tr("common.download") }  // "Download"
         public static var edit: String { tr("common.edit") }  // "Edit"
+        public static var filters: String { tr("common.filters") }  // "Filters"
         public static var increase: String { tr("common.increase") }  // "Increase"
         public static var loadFailedTitle: String { tr("common.loadFailedTitle") }  // "Couldn't load"
         public static var loading: String { tr("common.loading") }  // "Loading…"
@@ -357,8 +370,8 @@ public enum L10n {
         public static func pair(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("common.pair", a0, a1) }
         public static var password: String { tr("common.password") }  // "Password"
         public static var remove: String { tr("common.remove") }  // "Remove"
-        public static var retry: String { tr("common.retry") }  // "Try Again"
-        public static var retryFailed: String { tr("common.retryFailed") }  // "Retry Failed"
+        public static var retry: String { tr("common.retry") }  // "Try again"
+        public static var retryFailed: String { tr("common.retryFailed") }  // "Retry failed"
         public static var save: String { tr("common.save") }  // "Save"
         public static var saveFailed: String { tr("common.saveFailed") }  // "Couldn't save. Try again."
         public static var saveFailedTitle: String { tr("common.saveFailedTitle") }  // "Couldn't save"
@@ -397,7 +410,7 @@ public enum L10n {
         public static var sectionLabel: String { tr("createShare.sectionLabel") }  // "Label"
         public static var sectionShareLink: String { tr("createShare.sectionShareLink") }  // "Share Link"
         public static var sectionWhoCanAccess: String { tr("createShare.sectionWhoCanAccess") }  // "Who can access"
-        public static var submit: String { tr("createShare.submit") }  // "Create Share Link"
+        public static var submit: String { tr("createShare.submit") }  // "Create share link"
         public static var summaryAccess: String { tr("createShare.summaryAccess") }  // "Access"
         public static var summaryExpires: String { tr("createShare.summaryExpires") }  // "Expires"
         public static var summaryPasswordProtected: String { tr("createShare.summaryPasswordProtected") }  // "Protected"
@@ -466,7 +479,7 @@ public enum L10n {
         public static var keepEditing: String { tr("editShare.keepEditing") }  // "Keep editing"
         public static var neverFooter: String { tr("editShare.neverFooter") }  // "The link keeps working until you delete it."
         public static var passwordKeepHint: String { tr("editShare.passwordKeepHint") }  // "Leave blank to keep the current password"
-        public static var save: String { tr("editShare.save") }  // "Save Changes"
+        public static var save: String { tr("editShare.save") }  // "Save changes"
         public static var saved: String { tr("editShare.saved") }  // "Changes saved"
         public static var title: String { tr("editShare.title") }  // "Edit Share Link"
         public static var usersHint: String { tr("editShare.usersHint") }  // "Only the people you pick, after they sign in."
@@ -481,29 +494,34 @@ public enum L10n {
         public static var browseRootUnassignedBody: String { tr("emptyGuide.browseRootUnassignedBody") }
         public static var browseRootUnassignedTitle: String { tr("emptyGuide.browseRootUnassignedTitle") }  // "No volumes assigned."
         public static var browseRootVolumeFolders: String { tr("emptyGuide.browseRootVolumeFolders") }
-        public static var clearSearch: String { tr("emptyGuide.clearSearch") }  // "Clear Search"
+        public static var clearSearch: String { tr("emptyGuide.clearSearch") }  // "Clear search"
         public static func errorCode(_ a0: CVarArg) -> String { tr("emptyGuide.errorCode", a0) }
         public static func favoritesBody(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("emptyGuide.favoritesBody", a0, a1) }
         public static func favoritesBodyTouch(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("emptyGuide.favoritesBodyTouch", a0, a1) }
         public static var favoritesTitle: String { tr("emptyGuide.favoritesTitle") }  // "Keep folders one click away"
+        public static var favoritesTitleCard: String { tr("emptyGuide.favoritesTitleCard") }  // "Pick your favorite folders"
         public static var favoritesTitleTouch: String { tr("emptyGuide.favoritesTitleTouch") }  // "Keep folders one tap away"
         public static var folderMissingBody: String { tr("emptyGuide.folderMissingBody") }
         public static var folderMissingTitle: String { tr("emptyGuide.folderMissingTitle") }  // "This folder isn't here"
-        public static var goBack: String { tr("emptyGuide.goBack") }  // "Go Back"
+        public static var goBack: String { tr("emptyGuide.goBack") }  // "Go back"
         public static var goToBrowse: String { tr("emptyGuide.goToBrowse") }  // "Go to Browse"
         public static var goToShared: String { tr("emptyGuide.goToShared") }  // "Go to Shared"
+        public static var hideDetails: String { tr("emptyGuide.hideDetails") }  // "Hide Details"
         public static var listFailedChecks: String { tr("emptyGuide.listFailedChecks") }  // "Check these, then try again:"
         public static var listFailedNetwork: String { tr("emptyGuide.listFailedNetwork") }  // "Wi-Fi or another network is on"
         public static var listFailedNoAccessBody: String { tr("emptyGuide.listFailedNoAccessBody") }  // "Ask the server's admin to give your account access."
         public static var listFailedNoAccessTitle: String { tr("emptyGuide.listFailedNoAccessTitle") }  // "You don't have access"
         public static var listFailedOfflineTitle: String { tr("emptyGuide.listFailedOfflineTitle") }  // "You're offline"
         public static var listFailedOtherBody: String { tr("emptyGuide.listFailedOtherBody") }
+        public static var listFailedOtherBodyShort: String { tr("emptyGuide.listFailedOtherBodyShort") }  // "Try again in a moment."
         public static var listFailedOtherTitle: String { tr("emptyGuide.listFailedOtherTitle") }  // "Couldn't load this list"
         public static func listFailedServer(_ a0: CVarArg) -> String { tr("emptyGuide.listFailedServer", a0) }
         public static var listFailedServerBody: String { tr("emptyGuide.listFailedServerBody") }  // "It may be busy or restarting, so trying again usually works."
         public static func listFailedStep(_ a0: CVarArg) -> String { tr("emptyGuide.listFailedStep", a0) }
         public static var listFailedTitle: String { tr("emptyGuide.listFailedTitle") }  // "Couldn't reach the server"
         public static var listFailedVPN: String { tr("emptyGuide.listFailedVPN") }  // "VPN is connected, if the server needs one"
+        public static var noConnection: String { tr("emptyGuide.noConnection") }  // "No connection"
+        public static var noResponse: String { tr("emptyGuide.noResponse") }  // "No response"
         public static func offlineBody(_ a0: CVarArg) -> String { tr("emptyGuide.offlineBody", a0) }
         public static func offlineBodyTouch(_ a0: CVarArg) -> String { tr("emptyGuide.offlineBodyTouch", a0) }
         public static var offlineTitle: String { tr("emptyGuide.offlineTitle") }  // "Keep files on this Mac"
@@ -522,9 +540,18 @@ public enum L10n {
         public static var serverProblemBody: String { tr("emptyGuide.serverProblemBody") }
         public static var serverProblemTitle: String { tr("emptyGuide.serverProblemTitle") }  // "The server ran into a problem"
         public static func sharedBody(_ a0: CVarArg) -> String { tr("emptyGuide.sharedBody", a0) }
+        public static var sharedBodyCard: String { tr("emptyGuide.sharedBodyCard") }
         public static func sharedBodyTouch(_ a0: CVarArg) -> String { tr("emptyGuide.sharedBodyTouch", a0) }
         public static var sharedTitle: String { tr("emptyGuide.sharedTitle") }  // "Share with a link"
+        public static var sharedTitleCard: String { tr("emptyGuide.sharedTitleCard") }  // "Nothing shared yet"
         public static var sharedWithMeTitle: String { tr("emptyGuide.sharedWithMeTitle") }  // "Nothing shared with you yet"
+        public static var showDetails: String { tr("emptyGuide.showDetails") }  // "Show Details"
+        public static var status403: String { tr("emptyGuide.status403") }  // "Forbidden"
+        public static var status404: String { tr("emptyGuide.status404") }  // "Not found"
+        public static var status500: String { tr("emptyGuide.status500") }  // "Internal server error"
+        public static var status502: String { tr("emptyGuide.status502") }  // "Bad gateway"
+        public static var status503: String { tr("emptyGuide.status503") }  // "Service unavailable"
+        public static var status504: String { tr("emptyGuide.status504") }  // "Gateway timeout"
         public static var trashRestore: String { tr("emptyGuide.trashRestore") }
         public static var trashShareLinks: String { tr("emptyGuide.trashShareLinks") }
         public static var trashTitle: String { tr("emptyGuide.trashTitle") }  // "The trash is empty"
@@ -532,7 +559,8 @@ public enum L10n {
     public enum EmptyState {
         public static var dropHintFiles: String { tr("emptyState.dropHintFiles") }  // "You can also drag files here from Files or Photos."
         public static var dropHintFinder: String { tr("emptyState.dropHintFinder") }  // "You can also drag files here from Finder."
-        public static var folderEmpty: String { tr("emptyState.folderEmpty") }  // "This folder is empty."
+        public static var folderEmpty: String { tr("emptyState.folderEmpty") }  // "This folder is empty"
+        public static var folderEmptyBody: String { tr("emptyState.folderEmptyBody") }
         public static var loadFailed: String { tr("emptyState.loadFailed") }  // "Couldn't reach the server."
         public static func noSearchMatches(_ a0: CVarArg) -> String { tr("emptyState.noSearchMatches", a0) }
     }
@@ -559,7 +587,7 @@ public enum L10n {
     public enum Favorites {
         public static var accessibilityBadge: String { tr("favorites.accessibilityBadge") }  // "Favorite"
         public static var actionEdit: String { tr("favorites.actionEdit") }  // "Edit"
-        public static var actionRemoveFromFavorites: String { tr("favorites.actionRemoveFromFavorites") }  // "Remove from Favorites"
+        public static var actionRemoveFromFavorites: String { tr("favorites.actionRemoveFromFavorites") }  // "Remove from favorites"
         public static var editColorBlue: String { tr("favorites.editColorBlue") }  // "Blue"
         public static var editColorDefault: String { tr("favorites.editColorDefault") }  // "Default"
         public static var editColorGreen: String { tr("favorites.editColorGreen") }  // "Green"
@@ -595,20 +623,20 @@ public enum L10n {
         public static var ffprobeTitle: String { tr("ffmpegSettings.ffprobeTitle") }  // "FFprobe"
         public static var invalid: String { tr("ffmpegSettings.invalid") }
         public static var navigationTitle: String { tr("ffmpegSettings.navigationTitle") }  // "FFmpeg"
-        public static var saveButton: String { tr("ffmpegSettings.saveButton") }  // "Save Changes"
+        public static var saveButton: String { tr("ffmpegSettings.saveButton") }  // "Save changes"
         public static var subtitle: String { tr("ffmpegSettings.subtitle") }
         public static var unavailable: String { tr("ffmpegSettings.unavailable") }  // "FFmpeg settings are only available to administrators."
     }
     public enum FileInfo {
         public static func dateRange(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("fileInfo.dateRange", a0, a1) }
-        public static var deleteAll: String { tr("fileInfo.deleteAll") }  // "Delete All Versions"
+        public static var deleteAll: String { tr("fileInfo.deleteAll") }  // "Delete all versions"
         public static var deleteAllTitle: String { tr("fileInfo.deleteAllTitle") }  // "Delete all versions?"
         public static var deleteMessage: String { tr("fileInfo.deleteMessage") }
         public static var deleteTitle: String { tr("fileInfo.deleteTitle") }  // "Delete this version?"
         public static func diskFreeOf(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("fileInfo.diskFreeOf", a0, a1) }
         public static func moreSelected(_ a0: CVarArg) -> String { tr("fileInfo.moreSelected", a0) }
         public static var navigationTitleFolder: String { tr("fileInfo.navigationTitleFolder") }  // "Folder"
-        public static var newLink: String { tr("fileInfo.newLink") }  // "New Link"
+        public static var newLink: String { tr("fileInfo.newLink") }  // "New link"
         public static var notShared: String { tr("fileInfo.notShared") }  // "No share links"
         public static var partialScan: String { tr("fileInfo.partialScan") }  // "Counted a partial scan: this folder is very large."
         public static var quickFavorite: String { tr("fileInfo.quickFavorite") }  // "Favorite"
@@ -616,12 +644,13 @@ public enum L10n {
         public static var renamePlaceholder: String { tr("fileInfo.renamePlaceholder") }  // "Version name"
         public static var renameTitle: String { tr("fileInfo.renameTitle") }  // "Rename Version"
         public static func replaceMessage(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("fileInfo.replaceMessage", a0, a1) }
-        public static var replaceTitle: String { tr("fileInfo.replaceTitle") }  // "Replace This File?"
+        public static var replaceTitle: String { tr("fileInfo.replaceTitle") }  // "Replace this file?"
         public static var restoreConfirm: String { tr("fileInfo.restoreConfirm") }  // "Restore"
         public static func restoreMessage(_ a0: CVarArg) -> String { tr("fileInfo.restoreMessage", a0) }
         public static var restoreTitle: String { tr("fileInfo.restoreTitle") }  // "Restore this version?"
         public static var rowCamera: String { tr("fileInfo.rowCamera") }  // "Camera"
         public static var rowContains: String { tr("fileInfo.rowContains") }  // "Contains"
+        public static var rowCoordinates: String { tr("fileInfo.rowCoordinates") }  // "Coordinates"
         public static var rowCreated: String { tr("fileInfo.rowCreated") }  // "Created"
         public static var rowDateCreated: String { tr("fileInfo.rowDateCreated") }  // "Date Created"
         public static var rowDateModified: String { tr("fileInfo.rowDateModified") }  // "Date Modified"
@@ -650,16 +679,16 @@ public enum L10n {
         public static var versionDelete: String { tr("fileInfo.versionDelete") }  // "Delete"
         public static var versionDownload: String { tr("fileInfo.versionDownload") }  // "Download"
         public static var versionKept: String { tr("fileInfo.versionKept") }  // "Kept"
-        public static var versionPin: String { tr("fileInfo.versionPin") }  // "Keep This Version"
+        public static var versionPin: String { tr("fileInfo.versionPin") }  // "Keep this version"
         public static var versionRename: String { tr("fileInfo.versionRename") }  // "Rename"
-        public static var versionReplace: String { tr("fileInfo.versionReplace") }  // "Replace Another File"
+        public static var versionReplace: String { tr("fileInfo.versionReplace") }  // "Replace another file"
         public static func versionReplaced(_ a0: CVarArg) -> String { tr("fileInfo.versionReplaced", a0) }
         public static var versionRestore: String { tr("fileInfo.versionRestore") }  // "Restore"
         public static func versionRestored(_ a0: CVarArg) -> String { tr("fileInfo.versionRestored", a0) }
-        public static var versionSaveCopy: String { tr("fileInfo.versionSaveCopy") }  // "Save as Copy"
+        public static var versionSaveCopy: String { tr("fileInfo.versionSaveCopy") }  // "Save as copy"
         public static var versionTextTruncated: String { tr("fileInfo.versionTextTruncated") }  // "Showing the first part of this version."
         public static var versionUnpin: String { tr("fileInfo.versionUnpin") }  // "Stop Keeping This Version"
-        public static var versionViewText: String { tr("fileInfo.versionViewText") }  // "View Text"
+        public static var versionViewText: String { tr("fileInfo.versionViewText") }  // "View text"
         public static var versionsLoadFailed: String { tr("fileInfo.versionsLoadFailed") }
         public static var versionsNone: String { tr("fileInfo.versionsNone") }  // "No earlier versions"
     }
@@ -687,7 +716,7 @@ public enum L10n {
         public static var placeholder: String { tr("folderSizeSettings.placeholder") }  // "Stacks/docker/overlay2"
         public static var running: String { tr("folderSizeSettings.running") }  // "Measure Folder Sizes"
         public static var runningHelp: String { tr("folderSizeSettings.runningHelp") }
-        public static var saveButton: String { tr("folderSizeSettings.saveButton") }  // "Save Changes"
+        public static var saveButton: String { tr("folderSizeSettings.saveButton") }  // "Save changes"
         public static var subtitle: String { tr("folderSizeSettings.subtitle") }  // "Exclude paths from folder size calculation and indexing."
         public static var unavailable: String { tr("folderSizeSettings.unavailable") }  // "Folder size settings are only available to administrators."
     }
@@ -719,7 +748,7 @@ public enum L10n {
     public enum Lock {
         public static func otherAccount(_ a0: CVarArg) -> String { tr("lock.otherAccount", a0) }
         public static var selectOrAddAccount: String { tr("lock.selectOrAddAccount") }  // "Select or Add Account"
-        public static var signIn: String { tr("lock.signIn") }  // "Sign In"
+        public static var signIn: String { tr("lock.signIn") }  // "Sign in"
         public static var status: String { tr("lock.status") }  // "Locked"
         public static var subtitle: String { tr("lock.subtitle") }  // "Sign in again to open your files."
         public static var title: String { tr("lock.title") }  // "NextExplorer is locked"
@@ -727,7 +756,7 @@ public enum L10n {
     public enum LockedSettings {
         public static var accountFooter: String { tr("lockedSettings.accountFooter") }
         public static func note(_ a0: CVarArg) -> String { tr("lockedSettings.note", a0) }
-        public static var showLockScreen: String { tr("lockedSettings.showLockScreen") }  // "Show Lock Screen"
+        public static var showLockScreen: String { tr("lockedSettings.showLockScreen") }  // "Show lock screen"
     }
     public enum Login {
         public static var addClientCertificate: String { tr("login.addClientCertificate") }  // "Add Certificate"
@@ -753,7 +782,7 @@ public enum L10n {
         public static var errorInvalidCode: String { tr("login.errorInvalidCode") }  // "That code is not right."
         public static var errorInvalidCredentials: String { tr("login.errorInvalidCredentials") }  // "Incorrect username or password."
         public static var errorInvalidServer: String { tr("login.errorInvalidServer") }  // "Enter a valid server address."
-        public static var errorKeychain: String { tr("login.errorKeychain") }  // "Could not save your session on this device."
+        public static var errorKeychain: String { tr("login.errorKeychain") }  // "Couldn't save your session on this device."
         public static var errorNoAuthMethods: String { tr("login.errorNoAuthMethods") }  // "This server has no sign-in methods enabled."
         public static var errorRateLimited: String { tr("login.errorRateLimited") }  // "Too many attempts. Please wait a few minutes and try again."
         public static var errorSecondFactorExpired: String { tr("login.errorSecondFactorExpired") }  // "That sign in expired. Enter your password again."
@@ -763,10 +792,10 @@ public enum L10n {
         public static var errorSessionExpired: String { tr("login.errorSessionExpired") }  // "Your session expired. Please sign in again."
         public static var errorSso: String { tr("login.errorSso") }  // "Single sign-on didn't complete. Please try again."
         public static var errorUnexpectedResponse: String { tr("login.errorUnexpectedResponse") }  // "Unexpected response from server."
-        public static var errorUnreachable: String { tr("login.errorUnreachable") }
+        public static var errorUnreachable: String { tr("login.errorUnreachable") }  // "Couldn't reach that server. Check the address and try again."
         public static var hidePassword: String { tr("login.hidePassword") }  // "Hide Password"
         public static var identifierField: String { tr("login.identifierField") }  // "Email or username"
-        public static var manageClientCertificate: String { tr("login.manageClientCertificate") }  // "Manage Certificate"
+        public static var manageClientCertificate: String { tr("login.manageClientCertificate") }  // "Manage certificate"
         public static var orDivider: String { tr("login.orDivider") }  // "or"
         public static var otherServerQuestion: String { tr("login.otherServerQuestion") }  // "Where's the other server?"
         public static var passwordField: String { tr("login.passwordField") }  // "Password"
@@ -799,26 +828,26 @@ public enum L10n {
         public static var ssoClientCertificateNote: String { tr("login.ssoClientCertificateNote") }
         public static var ssoOnlyNote: String { tr("login.ssoOnlyNote") }
         public static var stepCode: String { tr("login.stepCode") }  // "Code"
-        public static var stepLogIn: String { tr("login.stepLogIn") }  // "Log In"
+        public static var stepLogIn: String { tr("login.stepLogIn") }  // "Sign In"
         public static var stepServer: String { tr("login.stepServer") }  // "Server"
-        public static var submit: String { tr("login.submit") }  // "Log In"
+        public static var submit: String { tr("login.submit") }  // "Sign in"
         public static var testConnection: String { tr("login.testConnection") }  // "Test connection"
         public static var troubleTitle: String { tr("login.troubleTitle") }  // "Trouble signing in?"
         public static var trustCertificateButton: String { tr("login.trustCertificateButton") }  // "Trust and Continue"
         public static func trustCertificateMessage(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("login.trustCertificateMessage", a0, a1) }
-        public static var trustCertificateTitle: String { tr("login.trustCertificateTitle") }  // "Trust This Server?"
+        public static var trustCertificateTitle: String { tr("login.trustCertificateTitle") }  // "Trust this server?"
         public static func usingClientCertificate(_ a0: CVarArg) -> String { tr("login.usingClientCertificate", a0) }
         public static var welcomeBack: String { tr("login.welcomeBack") }  // "Welcome back!"
     }
     public enum MacSettings {
         public static var accountSettings: String { tr("macSettings.accountSettings") }  // "Account Settings"
-        public static var addAccount: String { tr("macSettings.addAccount") }  // "Add Account"
+        public static var addAccount: String { tr("macSettings.addAccount") }  // "Add account"
         public static var addAccountOnHeader: String { tr("macSettings.addAccountOnHeader") }  // "Add an Account on"
         public static var anotherServer: String { tr("macSettings.anotherServer") }  // "Another Server"
         public static var anotherServerDetail: String { tr("macSettings.anotherServerDetail") }  // "Enter a server address"
         public static var cache: String { tr("macSettings.cache") }  // "Cache"
         public static var cachedFiles: String { tr("macSettings.cachedFiles") }  // "Cached Files"
-        public static var changePassword: String { tr("macSettings.changePassword") }  // "Change Password"
+        public static var changePassword: String { tr("macSettings.changePassword") }  // "Change password"
         public static var choose: String { tr("macSettings.choose") }  // "Choose"
         public static var email: String { tr("macSettings.email") }  // "Email"
         public static var icon: String { tr("macSettings.icon") }  // "Icon"
@@ -826,11 +855,11 @@ public enum L10n {
         public static var role: String { tr("macSettings.role") }  // "Role"
         public static var roleAdmin: String { tr("macSettings.roleAdmin") }  // "Administrator"
         public static var roleUser: String { tr("macSettings.roleUser") }  // "User"
-        public static var signOut: String { tr("macSettings.signOut") }  // "Sign Out"
+        public static var signOut: String { tr("macSettings.signOut") }  // "Sign out"
         public static var status: String { tr("macSettings.status") }  // "Status"
         public static var statusSignedIn: String { tr("macSettings.statusSignedIn") }  // "Signed In"
         public static var support: String { tr("macSettings.support") }  // "Help & Support"
-        public static var switchAccount: String { tr("macSettings.switchAccount") }  // "Switch to This Account"
+        public static var switchAccount: String { tr("macSettings.switchAccount") }  // "Switch to this account"
         public static var switchAccountHeader: String { tr("macSettings.switchAccountHeader") }  // "Switch Account"
         public static var username: String { tr("macSettings.username") }  // "Username"
     }
@@ -854,11 +883,14 @@ public enum L10n {
         public static var copyPath: String { tr("menu.copyPath") }  // "Copy Path"
         public static var enclosingFolder: String { tr("menu.enclosingFolder") }  // "Enclosing Folder"
         public static var forward: String { tr("menu.forward") }  // "Forward"
+        public static var getInfo: String { tr("menu.getInfo") }  // "Get Info"
         public static var go: String { tr("menu.go") }  // "Go"
         public static var goToFolder: String { tr("menu.goToFolder") }  // "Go to Folder"
         public static var goToFolderPlaceholder: String { tr("menu.goToFolderPlaceholder") }  // "Documents/Reports"
         public static var goToFolderTitle: String { tr("menu.goToFolderTitle") }  // "Go to the folder:"
         public static var hideInspector: String { tr("menu.hideInspector") }  // "Hide Inspector"
+        public static var newFile: String { tr("menu.newFile") }  // "Create File"
+        public static var newFolder: String { tr("menu.newFolder") }  // "Create Folder"
         public static var quitTransfersConfirm: String { tr("menu.quitTransfersConfirm") }  // "Quit"
         public static var quitTransfersMessage: String { tr("menu.quitTransfersMessage") }
         public static var quitTransfersTitle: String { tr("menu.quitTransfersTitle") }  // "Quit NextExplorer?"
@@ -866,6 +898,7 @@ public enum L10n {
         public static var recentFolders: String { tr("menu.recentFolders") }  // "Recent Folders"
         public static var redo: String { tr("menu.redo") }  // "Redo"
         public static var refresh: String { tr("menu.refresh") }  // "Refresh"
+        public static var selectAll: String { tr("menu.selectAll") }  // "Select All"
         public static var showAll: String { tr("menu.showAll") }  // "Show All"
         public static var support: String { tr("menu.support") }  // "NextExplorer Support"
         public static var toggleSidebar: String { tr("menu.toggleSidebar") }  // "Show or Hide Sidebar"
@@ -886,6 +919,7 @@ public enum L10n {
         public static func downloadingName(_ a0: CVarArg) -> String { tr("offline.downloadingName", a0) }
         public static var footnote: String { tr("offline.footnote") }  // "Downloaded files open even without a connection."
         public static var manageEmpty: String { tr("offline.manageEmpty") }  // "Nothing is downloaded for offline use."
+        public static var manageEmptyTitle: String { tr("offline.manageEmptyTitle") }  // "Nothing downloaded yet"
         public static var manageRow: String { tr("offline.manageRow") }  // "Manage Offline Files"
         public static var manageTitle: String { tr("offline.manageTitle") }  // "Offline Files"
         public static var newFilesBadge: String { tr("offline.newFilesBadge") }  // "New files available offline"
@@ -895,20 +929,20 @@ public enum L10n {
         public static func progressCount(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("offline.progressCount", a0, a1) }
         public static var removeConfirm: String { tr("offline.removeConfirm") }  // "Remove"
         public static var removeConfirmMessage: String { tr("offline.removeConfirmMessage") }
-        public static var removeConfirmTitle: String { tr("offline.removeConfirmTitle") }  // "Remove Offline Files?"
+        public static var removeConfirmTitle: String { tr("offline.removeConfirmTitle") }  // "Remove offline files?"
         public static func removeEmptiesFolderMessage(_ a0: CVarArg) -> String { tr("offline.removeEmptiesFolderMessage", a0) }
         public static var removeItemMessage: String { tr("offline.removeItemMessage") }
         public static func removeItemTitle(_ a0: CVarArg) -> String { tr("offline.removeItemTitle", a0) }
         public static func removeItemsTitle(_ a0: CVarArg) -> String { tr("offline.removeItemsTitle", a0) }
-        public static var removeRow: String { tr("offline.removeRow") }  // "Remove Offline Files"
-        public static var resyncRow: String { tr("offline.resyncRow") }  // "Update Offline Files"
+        public static var removeRow: String { tr("offline.removeRow") }  // "Remove offline files"
+        public static var resyncRow: String { tr("offline.resyncRow") }  // "Update offline files"
         public static var rowUpdateFailed: String { tr("offline.rowUpdateFailed") }  // "Couldn't update"
         public static var rowUpdating: String { tr("offline.rowUpdating") }  // "Updating…"
         public static var rowWaitingForNetwork: String { tr("offline.rowWaitingForNetwork") }  // "Waiting for network"
         public static var sectionSavedEarlier: String { tr("offline.sectionSavedEarlier") }  // "Saved earlier"
         public static var sectionTitle: String { tr("offline.sectionTitle") }  // "Offline"
         public static var selectionDownload: String { tr("offline.selectionDownload") }  // "Download"
-        public static var selectionEmpty: String { tr("offline.selectionEmpty") }  // "This folder is empty."
+        public static var selectionEmpty: String { tr("offline.selectionEmpty") }  // "This folder is empty"
         public static var selectionEstimate: String { tr("offline.selectionEstimate") }  // "Estimated Download"
         public static var selectionInsufficientSpace: String { tr("offline.selectionInsufficientSpace") }  // "Not enough free space on this device"
         public static var selectionLoadFailed: String { tr("offline.selectionLoadFailed") }  // "This folder couldn't be loaded."
@@ -922,20 +956,20 @@ public enum L10n {
     public enum OpenWith {
         public static var failed: String { tr("openWith.failed") }  // "Couldn't open this file."
         public static func openIn(_ a0: CVarArg) -> String { tr("openWith.openIn", a0) }
-        public static var openWith: String { tr("openWith.openWith") }  // "Open With"
+        public static var openWith: String { tr("openWith.openWith") }  // "Open with"
         public static var print: String { tr("openWith.print") }  // "Print"
-        public static var viewAsText: String { tr("openWith.viewAsText") }  // "View as Text"
+        public static var viewAsText: String { tr("openWith.viewAsText") }  // "View as text"
     }
     public enum PdfPreview {
         public static func pageIndicator(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("pdfPreview.pageIndicator", a0, a1) }
     }
     public enum Permissions {
-        public static var applyOwnership: String { tr("permissions.applyOwnership") }  // "Apply Ownership"
-        public static var applyPermissions: String { tr("permissions.applyPermissions") }  // "Apply Permissions"
+        public static var apply: String { tr("permissions.apply") }  // "Apply"
         public static var applyToEnclosed: String { tr("permissions.applyToEnclosed") }  // "Apply to enclosed items"
         public static var errorAccountName: String { tr("permissions.errorAccountName") }
         public static var fieldGroup: String { tr("permissions.fieldGroup") }  // "Group"
         public static var fieldOwner: String { tr("permissions.fieldOwner") }  // "Owner"
+        public static var modeSavedOwnershipFailed: String { tr("permissions.modeSavedOwnershipFailed") }  // "The mode was saved, but not the owner or group."
         public static var numericLabel: String { tr("permissions.numericLabel") }  // "Numeric"
         public static var ownershipNote: String { tr("permissions.ownershipNote") }
         public static var rightExecute: String { tr("permissions.rightExecute") }  // "Execute"
@@ -994,29 +1028,29 @@ public enum L10n {
         public static var placeholder: String { tr("searchIndexSettings.placeholder") }  // "Backups/2024"
         public static var running: String { tr("searchIndexSettings.running") }  // "Keep a Search Index"
         public static var runningHelp: String { tr("searchIndexSettings.runningHelp") }
-        public static var saveButton: String { tr("searchIndexSettings.saveButton") }  // "Save Changes"
+        public static var saveButton: String { tr("searchIndexSettings.saveButton") }  // "Save changes"
         public static var subtitle: String { tr("searchIndexSettings.subtitle") }  // "Exclude paths from content indexing."
         public static var unavailable: String { tr("searchIndexSettings.unavailable") }  // "Search index settings are only available to administrators."
     }
     public enum Select {
-        public static var deselectAll: String { tr("select.deselectAll") }  // "Deselect All"
-        public static var gridView: String { tr("select.gridView") }  // "Grid View"
-        public static var listView: String { tr("select.listView") }  // "List View"
-        public static var selectAll: String { tr("select.selectAll") }  // "Select All"
+        public static var deselectAll: String { tr("select.deselectAll") }  // "Deselect all"
+        public static var gridView: String { tr("select.gridView") }  // "Grid view"
+        public static var listView: String { tr("select.listView") }  // "List view"
+        public static var selectAll: String { tr("select.selectAll") }  // "Select all"
         public static var slideTipMessage: String { tr("select.slideTipMessage") }
         public static var slideTipTitle: String { tr("select.slideTipTitle") }  // "Slide to Select"
     }
     public enum ServerDetails {
         public static var cameraDeniedMessage: String { tr("serverDetails.cameraDeniedMessage") }  // "Turn on camera access in Settings to take a photo."
         public static var cameraDeniedTitle: String { tr("serverDetails.cameraDeniedTitle") }  // "Camera Access Off"
-        public static var changeLogo: String { tr("serverDetails.changeLogo") }  // "Change Icon"
-        public static var chooseFromGallery: String { tr("serverDetails.chooseFromGallery") }  // "Upload from Gallery"
+        public static var changeLogo: String { tr("serverDetails.changeLogo") }  // "Change icon"
+        public static var chooseFromGallery: String { tr("serverDetails.chooseFromGallery") }  // "Upload from gallery"
         public static var logoErrorTooLarge: String { tr("serverDetails.logoErrorTooLarge") }  // "That image is too large. Pick one under 2 MB."
         public static var nameErrorEmpty: String { tr("serverDetails.nameErrorEmpty") }  // "Server name can't be empty."
         public static var nameLabel: String { tr("serverDetails.nameLabel") }  // "Server Name"
         public static var namePlaceholder: String { tr("serverDetails.namePlaceholder") }  // "Explorer"
         public static var takePhoto: String { tr("serverDetails.takePhoto") }  // "Take Photo"
-        public static var updateButton: String { tr("serverDetails.updateButton") }  // "Update Server"
+        public static var updateButton: String { tr("serverDetails.updateButton") }  // "Update server"
         public static var urlFootnote: String { tr("serverDetails.urlFootnote") }
         public static var urlLabel: String { tr("serverDetails.urlLabel") }  // "Server URL"
     }
@@ -1035,13 +1069,14 @@ public enum L10n {
         public static var notUsed: String { tr("serverTools.notUsed") }  // "Not used"
         public static func package(_ a0: CVarArg) -> String { tr("serverTools.package", a0) }
         public static var subtitle: String { tr("serverTools.subtitle") }
+        public static var unavailable: String { tr("serverTools.unavailable") }  // "Server tools are only available to administrators."
     }
     public enum Settings {
         public static func accountActiveLabel(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("settings.accountActiveLabel", a0, a1) }
         public static var accountChangeFailed: String { tr("settings.accountChangeFailed") }  // "Couldn't change your accounts right now. Please try again."
-        public static var accountSignOut: String { tr("settings.accountSignOut") }  // "Sign Out"
+        public static var accountSignOut: String { tr("settings.accountSignOut") }  // "Sign out"
         public static func accountSignOutMessage(_ a0: CVarArg) -> String { tr("settings.accountSignOutMessage", a0) }
-        public static var accountSignOutTitle: String { tr("settings.accountSignOutTitle") }  // "Sign Out?"
+        public static var accountSignOutTitle: String { tr("settings.accountSignOutTitle") }  // "Sign out?"
         public static var addAccount: String { tr("settings.addAccount") }  // "Add Account"
         public static var adminGroupAccess: String { tr("settings.adminGroupAccess") }  // "Access and Recovery"
         public static var adminGroupMonitoring: String { tr("settings.adminGroupMonitoring") }  // "Monitoring"
@@ -1051,7 +1086,7 @@ public enum L10n {
         public static var changesSaved: String { tr("settings.changesSaved") }  // "Changes saved"
         public static var clearCacheConfirm: String { tr("settings.clearCacheConfirm") }  // "Clear"
         public static var clearCacheMessage: String { tr("settings.clearCacheMessage") }
-        public static var clearCacheTitle: String { tr("settings.clearCacheTitle") }  // "Clear Cache?"
+        public static var clearCacheTitle: String { tr("settings.clearCacheTitle") }  // "Clear cache?"
         public static var clientCertificate: String { tr("settings.clientCertificate") }  // "Client Certificate"
         public static var clientCertificateExpired: String { tr("settings.clientCertificateExpired") }  // "Expired"
         public static var clientCertificateExpiresSoon: String { tr("settings.clientCertificateExpiresSoon") }  // "Expires soon"
@@ -1074,15 +1109,15 @@ public enum L10n {
         public static func moreAccountsBadge(_ a0: CVarArg) -> String { tr("settings.moreAccountsBadge", a0) }
         public static var navigationTitle: String { tr("settings.navigationTitle") }  // "Settings"
         public static func otherAccounts(_ a0: CVarArg) -> String { tr("settings.otherAccounts", a0) }
-        public static var removeAllDownloadsConfirm: String { tr("settings.removeAllDownloadsConfirm") }  // "Remove All"
+        public static var removeAllDownloadsConfirm: String { tr("settings.removeAllDownloadsConfirm") }  // "Remove all"
         public static var removeAllDownloadsMessage: String { tr("settings.removeAllDownloadsMessage") }
-        public static var removeAllDownloadsTitle: String { tr("settings.removeAllDownloadsTitle") }  // "Remove All Downloads?"
+        public static var removeAllDownloadsTitle: String { tr("settings.removeAllDownloadsTitle") }  // "Remove all downloads?"
         public static var rowAccessRules: String { tr("settings.rowAccessRules") }  // "Folder Access Rules"
         public static var rowAddPassword: String { tr("settings.rowAddPassword") }  // "Add Password"
         public static var rowAppearance: String { tr("settings.rowAppearance") }  // "Appearance"
         public static var rowBranding: String { tr("settings.rowBranding") }  // "Branding"
         public static var rowChangePassword: String { tr("settings.rowChangePassword") }  // "Change Password"
-        public static var rowClearCache: String { tr("settings.rowClearCache") }  // "Clear Cache"
+        public static var rowClearCache: String { tr("settings.rowClearCache") }  // "Clear cache"
         public static var rowDateFormat: String { tr("settings.rowDateFormat") }  // "Date Format"
         public static var rowDefaultSort: String { tr("settings.rowDefaultSort") }  // "Default Sort"
         public static var rowLanguage: String { tr("settings.rowLanguage") }  // "Language"
@@ -1128,8 +1163,8 @@ public enum L10n {
         public static var serverOlderNote: String { tr("settings.serverOlderNote") }  // "This server is older than the app expects."
         public static func serverStorageUsed(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("settings.serverStorageUsed", a0, a1) }
         public static var serverVersionRow: String { tr("settings.serverVersionRow") }  // "Server version"
-        public static var signOutAlertTitle: String { tr("settings.signOutAlertTitle") }  // "Sign Out?"
-        public static var signOutButton: String { tr("settings.signOutButton") }  // "Sign Out"
+        public static var signOutAlertTitle: String { tr("settings.signOutAlertTitle") }  // "Sign out?"
+        public static var signOutButton: String { tr("settings.signOutButton") }  // "Sign out"
         public static var signOutMessage: String { tr("settings.signOutMessage") }
         public static func signOutOfAccount(_ a0: CVarArg) -> String { tr("settings.signOutOfAccount", a0) }
         public static var signingOut: String { tr("settings.signingOut") }  // "Signing Out…"
@@ -1138,7 +1173,7 @@ public enum L10n {
         public static var storageFootnoteMac: String { tr("settings.storageFootnoteMac") }
         public static var switchAccountButton: String { tr("settings.switchAccountButton") }  // "Switch"
         public static func switchAccountMessage(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("settings.switchAccountMessage", a0, a1) }
-        public static var switchAccountTitle: String { tr("settings.switchAccountTitle") }  // "Switch Account?"
+        public static var switchAccountTitle: String { tr("settings.switchAccountTitle") }  // "Switch account?"
         public static var toggleHaptics: String { tr("settings.toggleHaptics") }  // "Haptics"
         public static var toggleKeepClipboard: String { tr("settings.toggleKeepClipboard") }  // "Keep Items After Paste"
         public static var toggleKeepClipboardSubtitle: String { tr("settings.toggleKeepClipboardSubtitle") }
@@ -1147,12 +1182,13 @@ public enum L10n {
         public static var toggleRenderHTML: String { tr("settings.toggleRenderHTML") }  // "Render HTML Pages"
         public static var toggleRenderMarkdown: String { tr("settings.toggleRenderMarkdown") }  // "Render Markdown Files"
         public static var toggleShowExtensionWhenRenaming: String { tr("settings.toggleShowExtensionWhenRenaming") }  // "Show Extension When Renaming"
+        public static var toggleShowExtensionWhenRenamingHint: String { tr("settings.toggleShowExtensionWhenRenamingHint") }  // "When off, a rename can't change a file's type by accident."
         public static var toggleShowExtensionWhenRenamingInfo: String { tr("settings.toggleShowExtensionWhenRenamingInfo") }
         public static var toggleShowExtensions: String { tr("settings.toggleShowExtensions") }  // "Show Filename Extensions"
         public static var toggleShowHiddenFiles: String { tr("settings.toggleShowHiddenFiles") }  // "Show Hidden Files"
         public static var toggleShowTabLabels: String { tr("settings.toggleShowTabLabels") }  // "Show Tab Labels"
         public static var toggleShowThumbnails: String { tr("settings.toggleShowThumbnails") }  // "Show Thumbnails"
-        public static var uploadDefaultsClear: String { tr("settings.uploadDefaultsClear") }  // "Ask Each Time"
+        public static var uploadDefaultsClear: String { tr("settings.uploadDefaultsClear") }  // "Ask each time"
         public static var uploadDefaultsFolder: String { tr("settings.uploadDefaultsFolder") }  // "Default Folder"
         public static var uploadDefaultsFolderNone: String { tr("settings.uploadDefaultsFolderNone") }  // "Ask Each Time"
         public static var uploadDefaultsFooter: String { tr("settings.uploadDefaultsFooter") }
@@ -1187,7 +1223,7 @@ public enum L10n {
         public static func failureTooLarge(_ a0: CVarArg) -> String { tr("shareUpload.failureTooLarge", a0) }
         public static func failureUnauthorized(_ a0: CVarArg) -> String { tr("shareUpload.failureUnauthorized", a0) }
         public static func fallbackItemName(_ a0: CVarArg) -> String { tr("shareUpload.fallbackItemName", a0) }
-        public static var folderChoose: String { tr("shareUpload.folderChoose") }  // "Choose a Folder"
+        public static var folderChoose: String { tr("shareUpload.folderChoose") }  // "Choose a folder"
         public static var folderHint: String { tr("shareUpload.folderHint") }  // "Opens the folder picker."
         public static var folderLabel: String { tr("shareUpload.folderLabel") }  // "Folder"
         public static var insufficientSpace: String { tr("shareUpload.insufficientSpace") }
@@ -1238,7 +1274,7 @@ public enum L10n {
         public static func daysLeft(_ a0: CVarArg) -> String { tr("shared.daysLeft", a0) }
         public static var deleteLink: String { tr("shared.deleteLink") }  // "Delete Link"
         public static var deleteMessage: String { tr("shared.deleteMessage") }
-        public static var deleteTitle: String { tr("shared.deleteTitle") }  // "Delete Share Link?"
+        public static var deleteTitle: String { tr("shared.deleteTitle") }  // "Delete share link?"
         public static var direct: String { tr("shared.direct") }  // "Direct"
         public static var directDownloadDetail: String { tr("shared.directDownloadDetail") }  // "Always saves the file"
         public static var directDownloadLink: String { tr("shared.directDownloadLink") }  // "Direct download link"
@@ -1334,7 +1370,7 @@ public enum L10n {
         public static var conflictOverwrite: String { tr("textPreview.conflictOverwrite") }  // "Overwrite"
         public static var conflictReload: String { tr("textPreview.conflictReload") }  // "Reload"
         public static func conflictTitle(_ a0: CVarArg) -> String { tr("textPreview.conflictTitle", a0) }
-        public static var dontSave: String { tr("textPreview.dontSave") }  // "Don't Save"
+        public static var dontSave: String { tr("textPreview.dontSave") }  // "Don't save"
         public static var loadFailed: String { tr("textPreview.loadFailed") }
         public static var saveFailedMessage: String { tr("textPreview.saveFailedMessage") }  // "Your changes are still here."
         public static var saveFailedTitle: String { tr("textPreview.saveFailedTitle") }  // "Couldn't save"
@@ -1347,12 +1383,12 @@ public enum L10n {
         public static var concurrencyHelp: String { tr("thumbnailSettings.concurrencyHelp") }  // "How many thumbnails the server builds at once."
         public static var enable: String { tr("thumbnailSettings.enable") }  // "Generate Thumbnails"
         public static var enableHelp: String { tr("thumbnailSettings.enableHelp") }  // "Turn off to serve full images everywhere instead."
-        public static var maxDimension: String { tr("thumbnailSettings.maxDimension") }  // "Max Dimension"
+        public static var maxDimension: String { tr("thumbnailSettings.maxDimension") }  // "Max size"
         public static var maxDimensionHelp: String { tr("thumbnailSettings.maxDimensionHelp") }  // "Longest edge of a generated thumbnail, in pixels."
         public static var navigationTitle: String { tr("thumbnailSettings.navigationTitle") }  // "Thumbnails"
         public static var quality: String { tr("thumbnailSettings.quality") }  // "Quality"
         public static var qualityHelp: String { tr("thumbnailSettings.qualityHelp") }  // "Higher looks better and uses more space."
-        public static var saveButton: String { tr("thumbnailSettings.saveButton") }  // "Save Changes"
+        public static var saveButton: String { tr("thumbnailSettings.saveButton") }  // "Save changes"
         public static var subtitle: String { tr("thumbnailSettings.subtitle") }
         public static var unavailable: String { tr("thumbnailSettings.unavailable") }  // "Thumbnail settings are only available to administrators."
     }
@@ -1384,13 +1420,13 @@ public enum L10n {
         public static var columnOriginalLocation: String { tr("trash.columnOriginalLocation") }  // "Original Location"
         public static var columnRemoved: String { tr("trash.columnRemoved") }  // "Removed"
         public static func confirmDeleteMessage(_ a0: CVarArg) -> String { tr("trash.confirmDeleteMessage", a0) }
-        public static var confirmDeleteTitle: String { tr("trash.confirmDeleteTitle") }  // "Delete Permanently?"
+        public static var confirmDeleteTitle: String { tr("trash.confirmDeleteTitle") }  // "Delete permanently?"
         public static var confirmEmptyMessage: String { tr("trash.confirmEmptyMessage") }
-        public static var confirmEmptyTitle: String { tr("trash.confirmEmptyTitle") }  // "Empty the Trash?"
+        public static var confirmEmptyTitle: String { tr("trash.confirmEmptyTitle") }  // "Empty the trash?"
         public static func deleteLinkedShares(_ a0: CVarArg) -> String { tr("trash.deleteLinkedShares", a0) }
         public static func deleteMessage(_ a0: CVarArg) -> String { tr("trash.deleteMessage", a0) }
-        public static var deleteMessageGeneric: String { tr("trash.deleteMessageGeneric") }  // "It goes to the trash, where deleted items can be restored."
-        public static var deletePermanently: String { tr("trash.deletePermanently") }  // "Delete Permanently"
+        public static var deleteMessageGeneric: String { tr("trash.deleteMessageGeneric") }  // "Deleted items can be restored from the trash."
+        public static var deletePermanently: String { tr("trash.deletePermanently") }  // "Delete permanently"
         public static func deleteSomePermanent(_ a0: CVarArg) -> String { tr("trash.deleteSomePermanent", a0) }
         public static func deletedBy(_ a0: CVarArg) -> String { tr("trash.deletedBy", a0) }
         public static var deletedByShareLink: String { tr("trash.deletedByShareLink") }  // "Share link"
@@ -1410,18 +1446,18 @@ public enum L10n {
         public static var failureLost: String { tr("trash.failureLost") }  // "Its content had disappeared."
         public static var failureNotFound: String { tr("trash.failureNotFound") }  // "It is no longer in the trash."
         public static var failureUnavailable: String { tr("trash.failureUnavailable") }  // "Its volume is not available."
-        public static var failureUnknown: String { tr("trash.failureUnknown") }  // "It could not be handled."
-        public static var folderEmpty: String { tr("trash.folderEmpty") }  // "This folder is empty."
-        public static var folderLoadFailed: String { tr("trash.folderLoadFailed") }  // "This folder could not be opened."
+        public static var failureUnknown: String { tr("trash.failureUnknown") }  // "It couldn't be handled."
+        public static var folderEmpty: String { tr("trash.folderEmpty") }  // "This folder is empty"
+        public static var folderLoadFailed: String { tr("trash.folderLoadFailed") }  // "This folder couldn't be opened."
         public static var forget: String { tr("trash.forget") }  // "Forget"
         public static func keptReason(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("trash.keptReason", a0, a1) }
-        public static var keptTitle: String { tr("trash.keptTitle") }  // "Could Not Go to the Trash"
+        public static var keptTitle: String { tr("trash.keptTitle") }  // "Couldn't go to the trash"
         public static func keptTooLarge(_ a0: CVarArg, _ a1: CVarArg, _ a2: CVarArg) -> String { tr("trash.keptTooLarge", a0, a1, a2) }
         public static func leftBehind(_ a0: CVarArg) -> String { tr("trash.leftBehind", a0) }
-        public static var loadFailed: String { tr("trash.loadFailed") }  // "The trash could not be loaded."
+        public static var loadFailed: String { tr("trash.loadFailed") }  // "The trash couldn't be loaded."
         public static var locationPersonal: String { tr("trash.locationPersonal") }  // "Personal folder"
         public static var locationUnknown: String { tr("trash.locationUnknown") }  // "Unknown location"
-        public static var moveToTrash: String { tr("trash.moveToTrash") }  // "Move to Trash"
+        public static var moveToTrash: String { tr("trash.moveToTrash") }  // "Move to trash"
         public static func movedToTrash(_ a0: CVarArg) -> String { tr("trash.movedToTrash", a0) }
         public static func notDeleted(_ a0: CVarArg) -> String { tr("trash.notDeleted", a0) }
         public static func notRestored(_ a0: CVarArg) -> String { tr("trash.notRestored", a0) }
@@ -1438,7 +1474,7 @@ public enum L10n {
         public static func renamed(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("trash.renamed", a0, a1) }
         public static func replaceKept(_ a0: CVarArg) -> String { tr("trash.replaceKept", a0) }
         public static var restore: String { tr("trash.restore") }  // "Restore"
-        public static var restoreFolder: String { tr("trash.restoreFolder") }  // "Restore Whole Folder"
+        public static var restoreFolder: String { tr("trash.restoreFolder") }  // "Restore whole folder"
         public static var restoreHere: String { tr("trash.restoreHere") }  // "Restore Here"
         public static var restoreTo: String { tr("trash.restoreTo") }  // "Restore To"
         public static var restoreToTitle: String { tr("trash.restoreToTitle") }  // "Restore To"
@@ -1448,10 +1484,10 @@ public enum L10n {
         public static var sharesBadge: String { tr("trash.sharesBadge") }  // "Shared"
         public static var sharesChooseElsewhere: String { tr("trash.sharesChooseElsewhere") }  // "Brought back, they will point to the new location."
         public static func sharesChooseMessage(_ a0: CVarArg) -> String { tr("trash.sharesChooseMessage", a0) }
-        public static var sharesChooseTitle: String { tr("trash.sharesChooseTitle") }  // "What About the Share Links?"
-        public static var sharesDrop: String { tr("trash.sharesDrop") }  // "Delete the Share Links"
+        public static var sharesChooseTitle: String { tr("trash.sharesChooseTitle") }  // "What about the share links?"
+        public static var sharesDrop: String { tr("trash.sharesDrop") }  // "Delete the share links"
         public static func sharesDropped(_ a0: CVarArg) -> String { tr("trash.sharesDropped", a0) }
-        public static var sharesKeep: String { tr("trash.sharesKeep") }  // "Restore the Share Links"
+        public static var sharesKeep: String { tr("trash.sharesKeep") }  // "Restore the share links"
         public static func sharesRestored(_ a0: CVarArg) -> String { tr("trash.sharesRestored", a0) }
         public static func subtitle(_ a0: CVarArg) -> String { tr("trash.subtitle", a0) }
         public static var title: String { tr("trash.title") }  // "Trash"
@@ -1472,7 +1508,7 @@ public enum L10n {
         public static func eventForgotten(_ a0: CVarArg) -> String { tr("trashSettings.eventForgotten", a0) }
         public static func eventLost(_ a0: CVarArg) -> String { tr("trashSettings.eventLost", a0) }
         public static func eventVersionEvicted(_ a0: CVarArg) -> String { tr("trashSettings.eventVersionEvicted", a0) }
-        public static var eventVersionFailed: String { tr("trashSettings.eventVersionFailed") }  // "A version could not be removed"
+        public static var eventVersionFailed: String { tr("trashSettings.eventVersionFailed") }  // "A version couldn't be removed"
         public static var eventVersionLost: String { tr("trashSettings.eventVersionLost") }  // "A version was missing its content"
         public static func eventVersionTooLarge(_ a0: CVarArg) -> String { tr("trashSettings.eventVersionTooLarge", a0) }
         public static var eventVersionsBreaker: String { tr("trashSettings.eventVersionsBreaker") }  // "Too many versions missing at once: nothing was changed"
@@ -1492,8 +1528,8 @@ public enum L10n {
         public static var noBudget: String { tr("trashSettings.noBudget") }  // "no limit"
         public static var retention: String { tr("trashSettings.retention") }  // "Retention (days)"
         public static var retentionHelp: String { tr("trashSettings.retentionHelp") }  // "From 1 to 3650 days."
-        public static var runMaintenance: String { tr("trashSettings.runMaintenance") }  // "Run Maintenance Now"
-        public static var saveButton: String { tr("trashSettings.saveButton") }  // "Save Changes"
+        public static var runMaintenance: String { tr("trashSettings.runMaintenance") }  // "Run maintenance now"
+        public static var saveButton: String { tr("trashSettings.saveButton") }  // "Save changes"
         public static var sharedSpace: String { tr("trashSettings.sharedSpace") }
         public static var subtitle: String { tr("trashSettings.subtitle") }
         public static var tiersHelp: String { tr("trashSettings.tiersHelp") }
@@ -1525,14 +1561,14 @@ public enum L10n {
     }
     public enum TwoFactor {
         public static var codeAccessibilityLabel: String { tr("twoFactor.codeAccessibilityLabel") }  // "Authenticator code"
-        public static var confirmButton: String { tr("twoFactor.confirmButton") }  // "Verify and Turn On"
-        public static var copyCodesButton: String { tr("twoFactor.copyCodesButton") }  // "Copy Codes"
+        public static var confirmButton: String { tr("twoFactor.confirmButton") }  // "Verify and turn on"
+        public static var copyCodesButton: String { tr("twoFactor.copyCodesButton") }  // "Copy codes"
         public static var copyKeyAccessibilityLabel: String { tr("twoFactor.copyKeyAccessibilityLabel") }  // "Copy setup key"
         public static var enrollIntro: String { tr("twoFactor.enrollIntro") }
         public static var keyLabel: String { tr("twoFactor.keyLabel") }  // "Setup Key"
         public static var manageButton: String { tr("twoFactor.manageButton") }  // "Manage"
         public static var navigationTitle: String { tr("twoFactor.navigationTitle") }  // "Two-Factor Authentication"
-        public static var newCodesButton: String { tr("twoFactor.newCodesButton") }  // "Get New Recovery Codes"
+        public static var newCodesButton: String { tr("twoFactor.newCodesButton") }  // "Get new recovery codes"
         public static var offIntro: String { tr("twoFactor.offIntro") }
         public static var offTitle: String { tr("twoFactor.offTitle") }  // "Two-factor authentication is off"
         public static var onTitle: String { tr("twoFactor.onTitle") }  // "Two-factor authentication is on"
@@ -1542,12 +1578,12 @@ public enum L10n {
         public static var passwordTurnOffIntro: String { tr("twoFactor.passwordTurnOffIntro") }  // "Enter your password to turn off two-factor authentication."
         public static var qrAccessibilityLabel: String { tr("twoFactor.qrAccessibilityLabel") }  // "QR code for your authenticator app"
         public static func recoveryCodesLeft(_ a0: CVarArg) -> String { tr("twoFactor.recoveryCodesLeft", a0) }
-        public static var recoveryDoneButton: String { tr("twoFactor.recoveryDoneButton") }  // "I've Saved Them"
+        public static var recoveryDoneButton: String { tr("twoFactor.recoveryDoneButton") }  // "I've saved them"
         public static var recoveryIntro: String { tr("twoFactor.recoveryIntro") }
         public static var recoveryTitle: String { tr("twoFactor.recoveryTitle") }  // "Save your recovery codes"
         public static var shareCodesButton: String { tr("twoFactor.shareCodesButton") }  // "Share Codes"
-        public static var turnOffButton: String { tr("twoFactor.turnOffButton") }  // "Turn Off"
-        public static var turnOnButton: String { tr("twoFactor.turnOnButton") }  // "Turn On"
+        public static var turnOffButton: String { tr("twoFactor.turnOffButton") }  // "Turn off"
+        public static var turnOnButton: String { tr("twoFactor.turnOnButton") }  // "Turn on"
     }
     public enum UnsupportedPreview {
         public static var cannotOpen: String { tr("unsupportedPreview.cannotOpen") }  // "This app can't open this type of file."
@@ -1564,14 +1600,14 @@ public enum L10n {
         public static var chunkedEnable: String { tr("uploadSettings.chunkedEnable") }  // "Enable Chunked Uploads"
         public static var chunkedEnableHelp: String { tr("uploadSettings.chunkedEnableHelp") }
         public static var navigationTitle: String { tr("uploadSettings.navigationTitle") }  // "Uploads"
-        public static var saveButton: String { tr("uploadSettings.saveButton") }  // "Save Changes"
+        public static var saveButton: String { tr("uploadSettings.saveButton") }  // "Save changes"
         public static var subtitle: String { tr("uploadSettings.subtitle") }  // "Configure how files are sent to the server."
         public static var unavailable: String { tr("uploadSettings.unavailable") }  // "Upload settings are only available to administrators."
     }
     public enum Uploads {
-        public static var actionTakePhoto: String { tr("uploads.actionTakePhoto") }  // "Take Photo or Video"
-        public static var actionUploadFromFiles: String { tr("uploads.actionUploadFromFiles") }  // "Upload from Files"
-        public static var actionUploadFromPhotos: String { tr("uploads.actionUploadFromPhotos") }  // "Upload from Gallery"
+        public static var actionTakePhoto: String { tr("uploads.actionTakePhoto") }  // "Take photo or video"
+        public static var actionUploadFromFiles: String { tr("uploads.actionUploadFromFiles") }  // "Upload from files"
+        public static var actionUploadFromPhotos: String { tr("uploads.actionUploadFromPhotos") }  // "Upload from gallery"
         public static func barFailedMany(_ a0: CVarArg) -> String { tr("uploads.barFailedMany", a0) }
         public static var barFailedOne: String { tr("uploads.barFailedOne") }  // "1 upload failed"
         public static func barTitleMany(_ a0: CVarArg) -> String { tr("uploads.barTitleMany", a0) }
@@ -1582,7 +1618,7 @@ public enum L10n {
         public static var clear: String { tr("uploads.clear") }  // "Clear"
         public static var complete: String { tr("uploads.complete") }  // "Upload complete"
         public static func completeMany(_ a0: CVarArg) -> String { tr("uploads.completeMany", a0) }
-        public static var destinationConfirm: String { tr("uploads.destinationConfirm") }  // "Upload Here"
+        public static var destinationConfirm: String { tr("uploads.destinationConfirm") }  // "Upload here"
         public static var destinationRootNotice: String { tr("uploads.destinationRootNotice") }
         public static var destinationTitle: String { tr("uploads.destinationTitle") }  // "Upload To"
         public static var discardConfirm: String { tr("uploads.discardConfirm") }  // "Discard"
@@ -1604,7 +1640,7 @@ public enum L10n {
         public static func reviewPreviewFile(_ a0: CVarArg) -> String { tr("uploads.reviewPreviewFile", a0) }
         public static var reviewSameName: String { tr("uploads.reviewSameName") }  // "Same name"
         public static var reviewSameNameNote: String { tr("uploads.reviewSameNameNote") }  // "Some files share a name. Rename or remove one."
-        public static var reviewSectionPath: String { tr("uploads.reviewSectionPath") }  // "Path"
+        public static var reviewSectionPath: String { tr("uploads.reviewSectionPath") }  // "Folder"
         public static func reviewTitleMany(_ a0: CVarArg) -> String { tr("uploads.reviewTitleMany", a0) }
         public static var reviewTitleOne: String { tr("uploads.reviewTitleOne") }  // "Upload 1 file"
         public static func reviewTotal(_ a0: CVarArg) -> String { tr("uploads.reviewTotal", a0) }
@@ -1616,16 +1652,16 @@ public enum L10n {
         public static var uploadMore: String { tr("uploads.uploadMore") }  // "Upload More Files"
     }
     public enum UserDetail {
-        public static var dangerZoneRemoveUser: String { tr("userDetail.dangerZoneRemoveUser") }  // "Remove User"
+        public static var dangerZoneRemoveUser: String { tr("userDetail.dangerZoneRemoveUser") }  // "Remove user"
         public static var dangerZoneSubtitle: String { tr("userDetail.dangerZoneSubtitle") }
         public static var dangerZoneTitle: String { tr("userDetail.dangerZoneTitle") }  // "Danger Zone"
         public static var directoryPickerFailed: String { tr("userDetail.directoryPickerFailed") }  // "Couldn't list directories."
         public static var directoryPickerGoUp: String { tr("userDetail.directoryPickerGoUp") }  // "Go up one directory"
         public static func directoryPickerOpen(_ a0: CVarArg) -> String { tr("userDetail.directoryPickerOpen", a0) }
-        public static var directoryPickerUseThis: String { tr("userDetail.directoryPickerUseThis") }  // "Use This Directory"
+        public static var directoryPickerUseThis: String { tr("userDetail.directoryPickerUseThis") }  // "Use this directory"
         public static var fallbackName: String { tr("userDetail.fallbackName") }  // "User"
         public static func grantAdminMessage(_ a0: CVarArg) -> String { tr("userDetail.grantAdminMessage", a0) }
-        public static var grantAdminTitle: String { tr("userDetail.grantAdminTitle") }  // "Grant Admin?"
+        public static var grantAdminTitle: String { tr("userDetail.grantAdminTitle") }  // "Grant admin?"
         public static var lockRelease: String { tr("userDetail.lockRelease") }  // "Unlock"
         public static var lockTitle: String { tr("userDetail.lockTitle") }  // "Sign In Lock"
         public static func lockedUntil(_ a0: CVarArg) -> String { tr("userDetail.lockedUntil", a0) }
@@ -1633,28 +1669,28 @@ public enum L10n {
         public static var passkeysSubtitle: String { tr("userDetail.passkeysSubtitle") }
         public static var passkeysTitle: String { tr("userDetail.passkeysTitle") }  // "Passkeys"
         public static var passwordHasLocal: String { tr("userDetail.passwordHasLocal") }  // "This user signs in with an email and password."
-        public static var passwordReset: String { tr("userDetail.passwordReset") }  // "Reset Password"
+        public static var passwordReset: String { tr("userDetail.passwordReset") }  // "Reset password"
         public static var passwordSSOOnly: String { tr("userDetail.passwordSSOOnly") }  // "This user has no local password and signs in with SSO only."
-        public static var passwordSet: String { tr("userDetail.passwordSet") }  // "Set Password"
+        public static var passwordSet: String { tr("userDetail.passwordSet") }  // "Set password"
         public static var profileDisplayNameField: String { tr("userDetail.profileDisplayNameField") }  // "Display Name"
         public static var profileDisplayNamePlaceholder: String { tr("userDetail.profileDisplayNamePlaceholder") }  // "Display name"
         public static var profileEmailField: String { tr("userDetail.profileEmailField") }  // "Email"
         public static var profileEmailPlaceholder: String { tr("userDetail.profileEmailPlaceholder") }  // "name@example.com"
-        public static var profileSave: String { tr("userDetail.profileSave") }  // "Save Changes"
+        public static var profileSave: String { tr("userDetail.profileSave") }  // "Save changes"
         public static var profileUsernameField: String { tr("userDetail.profileUsernameField") }  // "Username"
         public static var profileUsernamePlaceholder: String { tr("userDetail.profileUsernamePlaceholder") }  // "Username"
         public static func removeUserMessage(_ a0: CVarArg) -> String { tr("userDetail.removeUserMessage", a0) }
-        public static var removeUserTitle: String { tr("userDetail.removeUserTitle") }  // "Remove User?"
+        public static var removeUserTitle: String { tr("userDetail.removeUserTitle") }  // "Remove user?"
         public static func removeVolumeMessage(_ a0: CVarArg) -> String { tr("userDetail.removeVolumeMessage", a0) }
-        public static var removeVolumeTitle: String { tr("userDetail.removeVolumeTitle") }  // "Remove Volume?"
+        public static var removeVolumeTitle: String { tr("userDetail.removeVolumeTitle") }  // "Remove volume?"
         public static func resetPasskeysMessage(_ a0: CVarArg) -> String { tr("userDetail.resetPasskeysMessage", a0) }
-        public static var resetPasskeysTitle: String { tr("userDetail.resetPasskeysTitle") }  // "Remove Passkeys?"
+        public static var resetPasskeysTitle: String { tr("userDetail.resetPasskeysTitle") }  // "Remove passkeys?"
         public static func resetTwoFactorMessage(_ a0: CVarArg) -> String { tr("userDetail.resetTwoFactorMessage", a0) }
-        public static var resetTwoFactorTitle: String { tr("userDetail.resetTwoFactorTitle") }  // "Reset Two Factor?"
+        public static var resetTwoFactorTitle: String { tr("userDetail.resetTwoFactorTitle") }  // "Reset two-factor?"
         public static var roleAdmin: String { tr("userDetail.roleAdmin") }  // "Administrator"
         public static var roleAdminLocked: String { tr("userDetail.roleAdminLocked") }  // "Administrators can't be demoted from the app."
         public static var roleAdminSubtitle: String { tr("userDetail.roleAdminSubtitle") }  // "Full control over files, shares and users."
-        public static var roleGrantAdmin: String { tr("userDetail.roleGrantAdmin") }  // "Grant Admin"
+        public static var roleGrantAdmin: String { tr("userDetail.roleGrantAdmin") }  // "Grant admin"
         public static var sectionAccountRecovery: String { tr("userDetail.sectionAccountRecovery") }  // "Account Recovery"
         public static var sectionAssignedVolumes: String { tr("userDetail.sectionAssignedVolumes") }  // "Assigned Volumes"
         public static var sectionGeneralInfo: String { tr("userDetail.sectionGeneralInfo") }  // "General Info"
@@ -1676,26 +1712,26 @@ public enum L10n {
         public static var volumeSheetDirectory: String { tr("userDetail.volumeSheetDirectory") }  // "Directory"
         public static var volumeSheetLabelField: String { tr("userDetail.volumeSheetLabelField") }  // "Label"
         public static var volumeSheetLabelPlaceholder: String { tr("userDetail.volumeSheetLabelPlaceholder") }  // "Volume label"
-        public static var volumeSheetSaveEdit: String { tr("userDetail.volumeSheetSaveEdit") }  // "Save Volume"
-        public static var volumeSheetSaveNew: String { tr("userDetail.volumeSheetSaveNew") }  // "Assign Volume"
+        public static var volumeSheetSaveEdit: String { tr("userDetail.volumeSheetSaveEdit") }  // "Save volume"
+        public static var volumeSheetSaveNew: String { tr("userDetail.volumeSheetSaveNew") }  // "Assign volume"
         public static var volumeSheetTitleEdit: String { tr("userDetail.volumeSheetTitleEdit") }  // "Edit Volume"
         public static var volumeSheetTitleNew: String { tr("userDetail.volumeSheetTitleNew") }  // "Assign Volume"
-        public static var volumesAssign: String { tr("userDetail.volumesAssign") }  // "Assign Volume"
+        public static var volumesAssign: String { tr("userDetail.volumesAssign") }  // "Assign volume"
         public static var volumesFootnote: String { tr("userDetail.volumesFootnote") }
         public static var volumesNone: String { tr("userDetail.volumesNone") }  // "No volumes assigned."
         public static var volumesNoneSubtitle: String { tr("userDetail.volumesNoneSubtitle") }  // "This user only sees the default shared space."
     }
     public enum UserManagement {
         public static var badgeAdmin: String { tr("userManagement.badgeAdmin") }  // "Admin"
-        public static var clearSearch: String { tr("userManagement.clearSearch") }  // "Clear Search"
+        public static var clearSearch: String { tr("userManagement.clearSearch") }  // "Clear search"
         public static var createEmailField: String { tr("userManagement.createEmailField") }  // "Email"
         public static var createEmailPlaceholder: String { tr("userManagement.createEmailPlaceholder") }  // "name@example.com"
         public static var createGrantAdminSubtitle: String { tr("userManagement.createGrantAdminSubtitle") }  // "Full control over files, shares and users."
         public static var createGrantAdminToggle: String { tr("userManagement.createGrantAdminToggle") }  // "Grant Admin Access"
         public static var createNavigationTitle: String { tr("userManagement.createNavigationTitle") }  // "Create User"
         public static func createPasswordPlaceholder(_ a0: CVarArg) -> String { tr("userManagement.createPasswordPlaceholder", a0) }
-        public static var createSubmit: String { tr("userManagement.createSubmit") }  // "Create User"
-        public static var createUser: String { tr("userManagement.createUser") }  // "Create User"
+        public static var createSubmit: String { tr("userManagement.createSubmit") }  // "Create user"
+        public static var createUser: String { tr("userManagement.createUser") }  // "Create user"
         public static var createUsernameField: String { tr("userManagement.createUsernameField") }  // "Username (optional)"
         public static var createUsernamePlaceholder: String { tr("userManagement.createUsernamePlaceholder") }  // "Derived from email"
         public static var emptyList: String { tr("userManagement.emptyList") }  // "No users yet."
@@ -1739,10 +1775,10 @@ public enum L10n {
         public static var confirmDelete: String { tr("versionedFiles.confirmDelete") }  // "Delete"
         public static var confirmMessage: String { tr("versionedFiles.confirmMessage") }  // "Deleted versions cannot be recovered."
         public static func confirmSomeTitle(_ a0: CVarArg) -> String { tr("versionedFiles.confirmSomeTitle", a0) }
-        public static var deleteAll: String { tr("versionedFiles.deleteAll") }  // "Delete All Versions"
-        public static var deleteFailed: String { tr("versionedFiles.deleteFailed") }
+        public static var deleteAll: String { tr("versionedFiles.deleteAll") }  // "Delete all versions"
+        public static var deleteFailed: String { tr("versionedFiles.deleteFailed") }  // "Some versions couldn't be deleted. Check them and try again."
         public static func deleteSelected(_ a0: CVarArg) -> String { tr("versionedFiles.deleteSelected", a0) }
-        public static var deleteSelectedNone: String { tr("versionedFiles.deleteSelectedNone") }  // "Delete Selected"
+        public static var deleteSelectedNone: String { tr("versionedFiles.deleteSelectedNone") }  // "Delete selected"
         public static var navigationTitle: String { tr("versionedFiles.navigationTitle") }  // "File Versions"
         public static func newest(_ a0: CVarArg) -> String { tr("versionedFiles.newest", a0) }
         public static var next: String { tr("versionedFiles.next") }  // "Next"

@@ -14,7 +14,6 @@ private enum Constants {
     static let openingDimOpacity: Double = .opacityDim
     static let fullOpacity: Double = 1
     static let previewWidth: CGFloat = 120
-    static let denseTextScale: CGFloat = 0.8
     #if os(macOS)
         static let captionInset: CGFloat = .space4
     #elseif os(iOS)
@@ -55,7 +54,6 @@ struct FileGridTile<Picture: View>: View {
                     isFavorite: isFavorite,
                     isAvailableOffline: isAvailableOffline
                 )
-                .minimumScaleFactor(isRoomy ? 1 : Constants.denseTextScale)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 caption
             }
@@ -87,11 +85,11 @@ struct FileGridTile<Picture: View>: View {
                 HStack(spacing: Constants.overlayInset) {
                     if selection != .off {
                         DSSelectionIndicator(isSelected: selection.isHighlighted, size: Constants.selectionSize)
-                            .background(Circle().fill(
-                                isRegularLayout
-                                    ? colorScheme.gridTileFill(isRegular: true)
-                                    : Color.backgroundPrimary
-                            ))
+                            .background {
+                                if !isRegularLayout {
+                                    Circle().fill(Color.backgroundPrimary)
+                                }
+                            }
                     }
                 }
                 .padding(Constants.overlayInset)
@@ -107,7 +105,6 @@ struct FileGridTile<Picture: View>: View {
         Text(sizeText ?? "")
             .type(.caption(.regular), style: .secondary)
             .lineLimit(1)
-            .minimumScaleFactor(isRoomy ? 1 : Constants.denseTextScale)
     }
 }
 

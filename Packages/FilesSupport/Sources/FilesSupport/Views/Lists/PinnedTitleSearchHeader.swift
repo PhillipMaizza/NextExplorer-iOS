@@ -6,6 +6,7 @@ import SwiftUI
 
 private enum Constants {
     static let fadeHeight: CGFloat = .space8
+    static let titleMinimumScale: CGFloat = 0.7
 }
 
 /// A large title and an always visible search field pinned ABOVE the scrolling list, instead of
@@ -133,7 +134,7 @@ public struct PinnedTitleSearchHeader<Accessory: View>: View {
         .background(Color.regularCard)
         .overlay(alignment: .bottom) {
             if isSearchPending {
-                RegularProgressBar(value: nil)
+                DSProgressBar(value: nil)
                     .accessibilityLabel(L10n.Common.loading)
                     .allowsHitTesting(false)
             }
@@ -149,6 +150,7 @@ public struct PinnedTitleSearchHeader<Accessory: View>: View {
                     .contentTransition(.numericText())
                     .animation(DSMotion.selectModeStep, value: shownTitle)
                     .lineLimit(1)
+                    .minimumScaleFactor(Constants.titleMinimumScale)
                 #if os(iOS)
                     .popoverTip(shouldShowSlideTip ? SlideToSelectTip() : nil, arrowEdge: .top)
                     .tipImageStyle(Color.accent)
@@ -205,7 +207,7 @@ public struct PinnedTitleSearchHeader<Accessory: View>: View {
                 }
             TextField(
                 text: $searchText,
-                prompt: Text(prompt).foregroundColor(Color.secondaryDS)
+                prompt: Text(prompt).foregroundStyle(Color.tertiaryText)
             ) { EmptyView() }
                 .focused($isFocused)
                 .type(.body1(.regular))

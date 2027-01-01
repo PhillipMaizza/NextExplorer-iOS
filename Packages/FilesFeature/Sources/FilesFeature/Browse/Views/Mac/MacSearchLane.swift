@@ -23,13 +23,13 @@
                         .lineLimit(1)
                     if let onRetry = lane.onRetry {
                         Button(L10n.Common.retry, action: onRetry)
-                            .buttonStyle(.regularDS(.secondary, size: .small))
+                            .buttonStyle(.ds(.secondary, size: .small))
                     }
                 } else if lane.phase == .loading {
                     DSSpinner(size: .small)
                 } else if let onShowMore = lane.onShowMore {
                     Button(L10n.Browse.searchShowMore, action: onShowMore)
-                        .buttonStyle(.regularDS(.secondary, size: .small))
+                        .buttonStyle(.ds(.secondary, size: .small))
                 }
             }
             .padding(.top, .space12)

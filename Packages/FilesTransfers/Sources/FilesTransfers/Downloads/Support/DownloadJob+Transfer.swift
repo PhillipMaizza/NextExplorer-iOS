@@ -11,6 +11,7 @@ extension DownloadQueueFeature.DownloadJob {
         case .completed: .done(savedLabel())
         case let .failed(message), let .interrupted(message): .failed(message)
         case let .blocked(message): .blocked(message)
+        case let .rejected(message): .rejected(message)
         }
     }
 }

@@ -65,7 +65,7 @@ public struct ShareStatTile: View {
     public var body: some View {
         VStack(alignment: .leading, spacing: .space2) {
             Text(value)
-                .type(.label3)
+                .type(.body2(.semibold))
                 .lineLimit(Metrics.valueLineLimit)
                 .minimumScaleFactor(Metrics.valueMinimumScale)
                 .fixedSize(horizontal: false, vertical: true)

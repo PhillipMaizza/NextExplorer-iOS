@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
+import FilesSupport
 import Localization
 import SampleData
 import SwiftUI
@@ -15,7 +16,6 @@ private enum Metrics {
     static let codeColumns = 2
     static let lowRecoveryCodes = 2
     static let codeSpacing: CGFloat = .space16
-    static let passwordPlaceholder = "••••••"
 }
 
 /// Turn two factor authentication on or off for the signed in account, mirroring the web
@@ -34,10 +34,10 @@ public struct TwoFactorView: View {
             VStack(alignment: .leading, spacing: Metrics.sectionSpacing) {
                 switch store.phase {
                 case .loading:
-                    DSSpinner().frame(maxWidth: .infinity)
+                    PageSpinner()
                 case let .failed(message):
                     EmptyGuide(title: L10n.TwoFactor.navigationTitle, isEmbedded: true) {
-                        EmptyGuideTile(icon: IconKit.warning, tone: .negative)
+                        EmptyGuideTile(icon: IconKit.error, tone: .negative)
                     } detail: {
                         GuideBody(message)
                         GuideButton(L10n.Common.retry) { store.send(.retryButtonTapped) }
@@ -56,7 +56,7 @@ public struct TwoFactorView: View {
             .padding(.horizontal, Metrics.horizontalPadding)
             .padding(.vertical, Metrics.contentSpacing)
         }
-        .backgroundGradient()
+        .backgroundGradient(bottomEdge: .faded)
         .navigationTitle(L10n.TwoFactor.navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
         .scrollDismissesKeyboard(.interactively)
@@ -68,7 +68,7 @@ public struct TwoFactorView: View {
     private var offSection: some View {
         VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
             EmptyGuide(title: L10n.TwoFactor.offTitle, isEmbedded: true) {
-                EmptyGuideTile(icon: IconKit.shield)
+                EmptyGuideTile(icon: IconKit.twoFactor)
             } detail: {
                 GuideBody(L10n.TwoFactor.offIntro)
                 GuideButton(L10n.TwoFactor.turnOnButton) { store.send(.turnOnButtonTapped) }
@@ -83,20 +83,23 @@ public struct TwoFactorView: View {
         VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
             DSNote(
                 L10n.TwoFactor.recoveryCodesLeft(recoveryCodesLeft),
-                kind: recoveryCodesLeft <= Metrics.lowRecoveryCodes ? .warning : .success,
-                title: L10n.TwoFactor.onTitle
+                kind: .success,
+                title: L10n.TwoFactor.onTitle,
+                messageStyle: recoveryCodesLeft <= Metrics.lowRecoveryCodes ? .custom(.attention) : nil
             )
             errorCard
             if let prompt = store.passwordPrompt {
                 passwordPrompt(prompt)
             } else {
-                DSButton(L10n.TwoFactor.newCodesButton, style: .secondary) {
+                Button(L10n.TwoFactor.newCodesButton) {
                     store.send(.newRecoveryCodesButtonTapped)
                 }
+                .buttonStyle(.ds(.secondary, width: .full))
                 .formActionAlignment()
-                DSButton(L10n.TwoFactor.turnOffButton, style: .tertiary) {
+                Button(L10n.TwoFactor.turnOffButton) {
                     store.send(.turnOffButtonTapped)
                 }
+                .buttonStyle(.ds(.tertiary, width: .full))
                 .formActionAlignment()
             }
         }
@@ -107,8 +110,8 @@ public struct TwoFactorView: View {
             DSNote(L10n.TwoFactor.enrollIntro, kind: .info)
             QRCodeView(png: store.qrCodePNG, accessibilityLabel: L10n.TwoFactor.qrAccessibilityLabel)
                 .frame(maxWidth: .infinity)
-            LabeledField(L10n.TwoFactor.keyLabel, uppercased: false) {
-                DSCopyField(value: setup.secret, isCopied: false) { PlatformPasteboard.copySecret(setup.secret) }
+            LabeledField(L10n.TwoFactor.keyLabel) {
+                CopyField(setup.secret) { PlatformPasteboard.copySecret(setup.secret) }
             }
             DSCodeBoxes(
                 code: $store.code.sending(\.codeChanged),
@@ -120,14 +123,16 @@ public struct TwoFactorView: View {
             )
             .onSubmit { store.send(.confirmButtonTapped) }
             errorCard
-            DSButton(L10n.TwoFactor.confirmButton, style: .primary, isLoading: store.isWorking) {
+            Button(L10n.TwoFactor.confirmButton) {
                 store.send(.confirmButtonTapped)
             }
+            .buttonStyle(.ds(.primary, width: .full, isLoading: store.isWorking))
             .disabled(store.code.count != CredentialRules.authenticatorCodeLength)
             .formActionAlignment()
-            DSButton(L10n.Common.cancel, style: .tertiary) {
+            Button(L10n.Common.cancel) {
                 store.send(.cancelSetupButtonTapped)
             }
+            .buttonStyle(.ds(.ghost, width: .full))
             .formActionAlignment()
         }
     }
@@ -149,18 +154,19 @@ public struct TwoFactorView: View {
                     }
                 }
             }
-            HStack(spacing: .space12) {
-                ShareLink(item: text) {
-                    DSButtonLabel(L10n.TwoFactor.shareCodesButton, style: .outline)
-                }
-                .buttonStyle(.plain)
-                DSButton(L10n.TwoFactor.copyCodesButton, style: .outline) {
+            DSButtonPair {
+                Button(L10n.TwoFactor.copyCodesButton) {
                     PlatformPasteboard.copySecret(text)
                 }
+                .buttonStyle(.ds(.secondary, width: .full))
+            } other: {
+                ShareLink(item: text) { Text(L10n.TwoFactor.shareCodesButton) }
+                    .buttonStyle(.ds(.secondary, width: .full))
             }
-            DSButton(L10n.TwoFactor.recoveryDoneButton, style: .primary) {
+            Button(L10n.TwoFactor.recoveryDoneButton) {
                 store.send(.recoveryCodesDoneButtonTapped)
             }
+            .buttonStyle(.ds(.primary, width: .full))
             .formActionAlignment()
         }
     }
@@ -168,27 +174,25 @@ public struct TwoFactorView: View {
     private func passwordPrompt(_ prompt: TwoFactorFeature.PasswordPrompt) -> some View {
         VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
             DSNote(prompt.action.message, kind: prompt.action.noteKind)
-            LabeledField(L10n.TwoFactor.passwordField, uppercased: false) {
+            LabeledField(L10n.TwoFactor.passwordField) {
                 DSSecureField(
                     L10n.TwoFactor.passwordField,
                     text: $store.promptPassword,
-                    prompt: Text(verbatim: Metrics.passwordPlaceholder)
+                    prompt: Text(verbatim: ServerSettingsMetrics.maskedPassword)
                 )
                 .textContentType(.password)
                 .onSubmit { store.send(.passwordPromptConfirmed) }
             }
-            DSButton(
-                L10n.TwoFactor.passwordConfirmButton,
-                style: prompt.action.touchConfirmStyle,
-                isLoading: store.isWorking
-            ) {
+            Button(L10n.TwoFactor.passwordConfirmButton) {
                 store.send(.passwordPromptConfirmed)
             }
+            .buttonStyle(.ds(prompt.action.touchConfirmStyle, width: .full, isLoading: store.isWorking))
             .disabled(!store.isPasswordPromptConfirmEnabled)
             .formActionAlignment()
-            DSButton(L10n.Common.cancel, style: .tertiary) {
+            Button(L10n.Common.cancel) {
                 store.send(.passwordPromptCancelled)
             }
+            .buttonStyle(.ds(.ghost, width: .full))
             .formActionAlignment()
         }
     }

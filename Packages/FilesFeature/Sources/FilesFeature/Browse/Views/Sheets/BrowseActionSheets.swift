@@ -36,20 +36,7 @@ struct BrowseActionSheets: ViewModifier {
             .dsSheet(item: isFrontmost ? $shareTarget : .constant(nil)) { shareSheet($0) }
             .dsAlert(isPresented: .shown(isTransferConflictShown)) { transferConflictAlert }
         #if os(iOS)
-            .dsSheet(item: infoBinding) {
-                BrowseInfoSheetContent(
-                    phase: $0,
-                    metadata: store.infoMetadata,
-                    usage: store.infoUsage,
-                    errorMessage: store.infoErrorMessage,
-                    isVersionsEnabled: store.isVersionsEnabled,
-                    serverURL: store.serverURL,
-                    account: store.cacheScope,
-                    versions: store.scope(state: \.infoSheetVersions, action: \.infoSheetVersions),
-                    onDismiss: { store.send(.inspector(.infoDismissed)) },
-                    onShowAllVersions: { store.send(.versionsButtonTapped($0)) }
-                )
-            }
+            .dsSheet(item: infoBinding) { infoSheet($0) }
             .navigationDestination(item: versionsBinding) { versionsPage($0) }
             .dsSheet(isPresented: .shown(
                 store.bulkDownloadChoice != nil && isFrontmost,
@@ -67,6 +54,24 @@ struct BrowseActionSheets: ViewModifier {
             .dsAlert(isPresented: .shown(store.bulkDownloadChoice != nil && isFrontmost)) { bulkDownloadAlert }
         #endif
     }
+
+    #if os(iOS)
+        private func infoSheet(_ phase: BrowseInfoSheetPhase) -> some View {
+            BrowseInfoSheetContent(
+                phase: phase,
+                metadata: store.infoMetadata,
+                usage: store.infoUsage,
+                errorMessage: store.infoErrorMessage,
+                isVersionsEnabled: store.isVersionsEnabled,
+                serverURL: store.serverURL,
+                account: store.cacheScope,
+                versions: store.scope(state: \.infoSheetVersions, action: \.infoSheetVersions),
+                onRetry: { store.send(.inspector(.infoRetryButtonTapped)) },
+                onDismiss: { store.send(.inspector(.infoDismissed)) },
+                onShowAllVersions: { store.send(.versionsButtonTapped($0)) }
+            )
+        }
+    #endif
 
     private func destinationPicker(_ pickerStore: StoreOf<DestinationPickerFeature>) -> some View {
         DestinationPickerView(store: pickerStore)
@@ -247,7 +252,6 @@ struct BrowseActionSheets: ViewModifier {
             icon: IconKit.rename,
             title: L10n.Browse.renameTitle,
             label: L10n.Browse.renameLabel,
-            placeholder: L10n.Browse.renameNamePlaceholder,
             confirmTitle: L10n.Common.save,
             initialName: naming.initialName,
             isBusy: store.isPerformingFileAction,

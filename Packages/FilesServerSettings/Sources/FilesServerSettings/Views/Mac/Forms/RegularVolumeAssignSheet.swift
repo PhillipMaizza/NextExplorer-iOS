@@ -84,7 +84,7 @@ struct RegularVolumeAssignSheet: View {
             Spacer(minLength: .zero)
             if let current = listing?.current {
                 Button(L10n.UserDetail.directoryPickerUseThis) { store.send(.volumePathSelected(current)) }
-                    .buttonStyle(.regularDS(.secondary, size: .small))
+                    .buttonStyle(.ds(.secondary, size: .small))
             }
         }
         .padding(.vertical, .space8)
@@ -135,9 +135,7 @@ struct RegularVolumeAssignSheet: View {
             ItemIcon(kind: "", isDirectory: true)
             Text(directory.name).lineLimit(1)
             Spacer(minLength: .zero)
-            IconKit.chevronRight
-                .imageScale(.small)
-                .foregroundStyle(Color.regularChromeSecondary)
+            DSChevron()
         }
         .foregroundStyle(Color.regularChromeText)
         .regularListRow(isSelected: isSelected)

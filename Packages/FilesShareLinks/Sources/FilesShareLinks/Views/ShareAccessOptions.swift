@@ -38,7 +38,7 @@
             DSToggleRow(
                 title: L10n.CreateShare.versionsVisible,
                 subtitle: L10n.CreateShare.versionsVisibleHint,
-                icon: IconKit.restore,
+                icon: IconKit.versions,
                 isOn: permissions.showsVersions
             )
             DSToggleRow(

@@ -68,4 +68,9 @@ struct DownloadQueueLabelsTests {
             DownloadProgressText.bytes(4_000_000, locale: locale)
         ))
     }
+
+    @Test("Nothing received yet reads as a number, never as a spelled out zero")
+    func zeroBytesIsANumber() {
+        #expect(DownloadProgressText.bytes(0, locale: MockDate.english) == "0 bytes")
+    }
 }

@@ -46,8 +46,8 @@ struct SharedSharePage: View {
         item.badges.first { $0.id == share.id }
     }
 
-    private var sharerName: String {
-        badge?.people.first?.name ?? store.state.sharedByLabel(for: share)
+    private var title: String {
+        isPushed ? share.trimmedLabel ?? item.title : item.title
     }
 
     var body: some View {
@@ -57,13 +57,12 @@ struct SharedSharePage: View {
                 SharedDetailHero(
                     share: share,
                     iconName: item.name,
-                    title: isPushed ? share.trimmedLabel ?? item.title : item.title,
-                    subtitle: isByMe
-                        ? SharedDetailHero.fullPath(of: share) ?? item.title
-                        : L10n.Shared.fromSharer(sharerName),
+                    title: title,
+                    subtitle: isByMe ? SharedDetailHero.fullPath(of: share) ?? item.title : nil,
                     serverURL: store.serverURL,
                     isByMe: isByMe,
-                    isExpired: isExpired
+                    isExpired: isExpired,
+                    onClose: isPushed ? nil : { store.send(.detailDismissed) }
                 )
                 .clearRow()
                 if isByMe {
@@ -82,7 +81,7 @@ struct SharedSharePage: View {
 
             if let badge {
                 Section {
-                    SharedPeopleCircles(badge: badge, subtitle: isByMe ? nil : L10n.Shared.controlsShare(sharerName))
+                    SharedPeopleCircles(badge: badge)
                         .padding(.vertical, .space4)
                 } header: {
                     DSFieldLabel(segment.peopleTitle)
@@ -113,7 +112,9 @@ struct SharedSharePage: View {
             }
 
             Section {
-                fact(L10n.Shared.metaLabel, facts.label)
+                if isByMe || facts.label != title {
+                    fact(L10n.Shared.metaLabel, facts.label)
+                }
                 fact(segment.dateLabel, facts.created)
                 if isByMe {
                     fact(L10n.Shared.metaLastOpened, facts.lastOpened)
@@ -138,6 +139,7 @@ struct SharedSharePage: View {
         .navigationTitle(isPushed ? item.title : "")
         .navigationBarTitleDisplayMode(.inline)
         #if os(iOS)
+            .toolbar(isPushed ? .automatic : .hidden, for: .navigationBar)
             .navigationDestination(item: $store.scope(state: \.edit, action: \.edit)) { editStore in
                 EditSharePage(store: editStore)
             }

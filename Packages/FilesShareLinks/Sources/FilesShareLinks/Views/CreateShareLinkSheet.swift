@@ -67,7 +67,7 @@ public struct CreateShareLinkSheet: View {
     private var sheetHeader: some View {
         DSSheetHeader(
             icon: IconKit.link,
-            title: store.createdShare != nil ? L10n.CreateShare.titleCreated : L10n.CreateShare.title,
+            title: store.createdShare == nil ? L10n.CreateShare.title : nil,
             closeAccessibilityLabel: L10n.Common.close,
             onClose: { dismiss() }
         )
@@ -91,23 +91,30 @@ public struct CreateShareLinkSheet: View {
         DSSheetFooter {
             if store.createdShare != nil {
                 if let onViewShares {
-                    HStack(spacing: .space12) {
-                        DSButton(L10n.CreateShare.viewInShared, style: .ghost) {
+                    DSButtonPair {
+                        Button(L10n.Common.done) { dismiss() }
+                            .buttonStyle(.ds(.primary, width: .full))
+                    } other: {
+                        Button(L10n.CreateShare.viewInShared) {
                             dismiss()
                             onViewShares()
                         }
-                        DSButton(L10n.Common.done, style: .primary) { dismiss() }
+                        .buttonStyle(.ds(.ghost, width: .full))
                     }
                 } else {
-                    DSButton(L10n.Common.done, style: .primary) { dismiss() }
+                    Button(L10n.Common.done) { dismiss() }
+                        .buttonStyle(.ds(.primary, width: .full))
                 }
             } else {
-                HStack(spacing: .space12) {
-                    DSButton(L10n.Common.cancel, style: .ghost) { dismiss() }
-                    DSButton(L10n.CreateShare.submit, style: .primary, isLoading: store.isCreating) {
+                DSButtonPair {
+                    Button(L10n.CreateShare.submit) {
                         store.send(.createButtonTapped)
                     }
+                    .buttonStyle(.ds(.primary, width: .full, isLoading: store.isCreating))
                     .disabled(!store.isCreateEnabled)
+                } other: {
+                    Button(L10n.Common.cancel) { dismiss() }
+                        .buttonStyle(.ds(.ghost, width: .full))
                 }
             }
         }
@@ -127,12 +134,11 @@ public struct CreateShareLinkSheet: View {
 
                 VStack(alignment: .leading, spacing: Constants.sectionSpacing) {
                     HStack(spacing: .space8) {
-                        Text(
+                        DSFieldLabel(
                             created.share.isDirectory
                                 ? L10n.CreateShare.directFolderLink
                                 : L10n.CreateShare.directFileLink
                         )
-                        .type(.body2(.semibold), style: .primaryOnSurface)
                         Spacer()
                         Picker(
                             L10n.CreateShare.directLinkMode,
@@ -197,14 +203,14 @@ public struct CreateShareLinkSheet: View {
 
     private func section(_ title: String, @ViewBuilder content: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: Constants.sectionSpacing) {
-            DSFieldLabel(title, uppercased: false)
+            DSFieldLabel(title)
             content()
         }
         .environment(\.hasOuterFieldLabel, true)
     }
 
     private func linkField(value: String, field: CopiedField) -> some View {
-        DSCopyField(value: value, isCopied: store.copied == field) {
+        CopyField(value, isCopied: store.copied == field) {
             store.send(.copyButtonTapped(field), animation: DSMotion.quickFade)
         }
     }

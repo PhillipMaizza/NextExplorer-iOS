@@ -82,9 +82,11 @@ public struct ServerToolsView: View {
         FirstLoadGate(isLoading: store.phase == .loading) {
             ScrollView {
                 VStack(alignment: .leading, spacing: ServerSettingsMetrics.contentSpacing) {
-                    if let message = store.phase.errorMessage {
+                    if store.isUnavailable {
+                        AdminOnlyGuide(message: L10n.ServerTools.unavailable)
+                    } else if let message = store.phase.errorMessage {
                         EmptyGuide(title: L10n.Common.loadFailedTitle, isEmbedded: true) {
-                            EmptyGuideTile(icon: IconKit.warning, tone: .negative)
+                            EmptyGuideTile(icon: IconKit.error, tone: .negative)
                         } detail: {
                             GuideBody(message)
                             GuideButton(L10n.Common.retry) { store.send(.onAppear) }
@@ -106,7 +108,7 @@ public struct ServerToolsView: View {
                 .padding(.vertical, ServerSettingsMetrics.contentSpacing)
             }
         }
-        .backgroundGradient()
+        .backgroundGradient(bottomEdge: .faded)
         .navigationTitle(L10n.ServerTools.navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

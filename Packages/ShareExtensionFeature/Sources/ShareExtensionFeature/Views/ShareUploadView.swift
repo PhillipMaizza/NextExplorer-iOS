@@ -145,7 +145,7 @@ struct ShareUploadFolderButton: View {
                     .lineLimit(Metrics.singleLine)
                     .truncationMode(.head)
                 Spacer()
-                IconKit.chevronRight.foregroundStyle(Color.secondaryDS)
+                DSChevron()
             }
             .dsCard()
         }

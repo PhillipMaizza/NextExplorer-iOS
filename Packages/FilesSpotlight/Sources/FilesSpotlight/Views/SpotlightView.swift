@@ -87,30 +87,34 @@
                     DSSpinner()
                         .frame(width: .iconMedium, height: .iconMedium)
                 } else {
-                    IconKit.regularToolbarSearch
+                    IconKit.search
                         .resizable()
                         .scaledToFit()
                         .foregroundStyle(Color.secondaryDS)
                         .frame(width: .iconMedium, height: .iconMedium)
                         .accessibilityHidden(true)
                 }
-                TextField(L10n.Spotlight.placeholder, text: $store.query.sending(\.queryChanged))
-                    .textFieldStyle(.plain)
-                    .tint(Color.accent)
-                    .type(.subtitle1)
-                    .focused($isFieldFocused)
-                    .accessibilityIdentifier(AccessibilityIdentifiers.Search.spotlightField)
-                    .onSubmit { store.send(.submitted) }
-                    .onKeyPress(.downArrow) {
-                        keyboardMouseLocation = NSEvent.mouseLocation
-                        store.send(.selectionMoved(.down))
-                        return .handled
-                    }
-                    .onKeyPress(.upArrow) {
-                        keyboardMouseLocation = NSEvent.mouseLocation
-                        store.send(.selectionMoved(.up))
-                        return .handled
-                    }
+                TextField(
+                    L10n.Spotlight.placeholder,
+                    text: $store.query.sending(\.queryChanged),
+                    prompt: Text(L10n.Spotlight.placeholder).foregroundStyle(Color.tertiaryText)
+                )
+                .textFieldStyle(.plain)
+                .tint(Color.accent)
+                .type(.subtitle1)
+                .focused($isFieldFocused)
+                .accessibilityIdentifier(AccessibilityIdentifiers.Search.spotlightField)
+                .onSubmit { store.send(.submitted) }
+                .onKeyPress(.downArrow) {
+                    keyboardMouseLocation = NSEvent.mouseLocation
+                    store.send(.selectionMoved(.down))
+                    return .handled
+                }
+                .onKeyPress(.upArrow) {
+                    keyboardMouseLocation = NSEvent.mouseLocation
+                    store.send(.selectionMoved(.up))
+                    return .handled
+                }
             }
             .padding(.horizontal, .space24)
             .regularMinHeight(points: Constants.fieldHeight)

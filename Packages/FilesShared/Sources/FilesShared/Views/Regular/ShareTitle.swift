@@ -30,7 +30,7 @@ struct ShareTitle: View {
             TextField(
                 L10n.CreateShare.sectionLabel,
                 text: .forwarding(editStore.label, to: { editStore.send(.labelChanged($0)) }),
-                prompt: Text(name)
+                prompt: Text(name).foregroundStyle(Color.tertiaryText)
             )
             .textFieldStyle(.plain)
             .type(.headline4)

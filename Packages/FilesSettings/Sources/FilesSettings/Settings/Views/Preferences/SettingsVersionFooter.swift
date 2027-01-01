@@ -29,7 +29,7 @@ struct SettingsVersionFooter: View {
                     .scaledToFit()
                     .frame(width: Constants.versionLogoSize, height: Constants.versionLogoSize)
                 Text(AppDiagnostics.versionText)
-                    .type(.label4, style: .tertiary)
+                    .type(.body3(.semibold), style: .tertiary)
             }
             VStack(spacing: .space4) {
                 // `.body3(.regular)` is the same 14pt/subheadline metrics as label4 but
@@ -40,7 +40,7 @@ struct SettingsVersionFooter: View {
                 Button {
                     store.send(.tipJarButtonTapped)
                 } label: {
-                    tipPrompt.type(.label4, style: .tertiary)
+                    tipPrompt.type(.body3(.semibold), style: .tertiary)
                 }
                 .buttonStyle(.plain)
             }

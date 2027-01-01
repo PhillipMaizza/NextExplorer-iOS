@@ -21,7 +21,7 @@ struct RegularSettingsHeaderTools: View {
                         .accessibilityHidden(true)
                 }
             }
-            .buttonStyle(.regularDS(.secondary))
+            .buttonStyle(.ds(.secondary))
             .fixedSize()
             .disabled(isDisabled)
         case let .newToken(isDisabled):
@@ -32,14 +32,14 @@ struct RegularSettingsHeaderTools: View {
                     IconKit.plus
                 }
             }
-            .buttonStyle(.regularDS(.primary))
+            .buttonStyle(.ds(.primary))
             .disabled(isDisabled)
         case .createUser:
             Button { onTap(.createUser) } label: {
                 Label { Text(L10n.UserManagement.createUser) } icon: { IconKit.plus }
                     .labelStyle(.titleAndIcon)
             }
-            .buttonStyle(.regularDS(.primary))
+            .buttonStyle(.ds(.primary))
         case let .save(save):
             saveButton(save)
         case let .buttonAndSave(button, save):
@@ -48,7 +48,7 @@ struct RegularSettingsHeaderTools: View {
                     DSSpinner(size: .small)
                 }
                 Button(button.title, role: button.role) { onTap(button.tap) }
-                    .buttonStyle(.regularDS(.secondary))
+                    .buttonStyle(.ds(.secondary))
                     .disabled(button.isDisabled)
                 saveButton(save)
             }

@@ -46,26 +46,29 @@ struct FileInfoDetails: View {
             switch layout {
             case .facts:
                 facts
-                card { row(L10n.FileInfo.rowLocation, metadata.path) }
+                if metadata.directory == nil {
+                    card { row(L10n.FileInfo.rowLocation, location) }
+                }
             case .phone:
                 card {
-                    stackedPair(
-                        (L10n.FileInfo.rowKind, kindTitle(for: metadata)),
-                        (L10n.FileInfo.rowSize, FileSizeFormat.string(metadata.size))
-                    )
+                    stackedPair((L10n.FileInfo.rowKind, kindTitle(for: metadata)), sizeOrLocation)
                     Divider()
                     stackedPair(
                         (L10n.FileInfo.rowDateModified, formatted(metadata.dateModified)),
                         (L10n.FileInfo.rowDateCreated, formatted(metadata.dateCreated))
                     )
-                    Divider()
-                    stackedValue(L10n.FileInfo.rowLocation, metadata.path)
+                    if metadata.directory == nil {
+                        Divider()
+                        stackedValue(L10n.FileInfo.rowLocation, location)
+                    }
                 }
             case .rows:
                 card {
                     row(L10n.FileInfo.rowKind, kindTitle(for: metadata))
-                    row(L10n.FileInfo.rowSize, FileSizeFormat.string(metadata.size))
-                    row(L10n.FileInfo.rowLocation, metadata.path)
+                    if metadata.directory == nil {
+                        row(L10n.FileInfo.rowSize, FileSizeFormat.string(metadata.size))
+                    }
+                    row(L10n.FileInfo.rowLocation, location)
                     row(L10n.FileInfo.rowDateModified, formatted(metadata.dateModified))
                     row(L10n.FileInfo.rowDateCreated, formatted(metadata.dateCreated))
                 }
@@ -73,8 +76,8 @@ struct FileInfoDetails: View {
 
             if let directory = metadata.directory {
                 card {
-                    row(L10n.FileInfo.rowFiles, "\(directory.fileCount)")
-                    row(L10n.FileInfo.rowFolders, "\(directory.dirCount)")
+                    row(L10n.FileInfo.rowFiles, directory.fileCount.formatted())
+                    row(L10n.FileInfo.rowFolders, directory.dirCount.formatted())
                     row(L10n.FileInfo.rowTotalSize, FileSizeFormat.string(directory.totalSize))
                     if directory.isTruncated {
                         Text(L10n.FileInfo.partialScan)
@@ -86,7 +89,7 @@ struct FileInfoDetails: View {
 
             if let usage, usage.isMeaningful {
                 card {
-                    DSFieldLabel(L10n.FileInfo.sectionServerDisk, uppercased: false)
+                    DSFieldLabel(L10n.FileInfo.sectionServerDisk)
                     DSUsageBar(fraction: usage.fraction)
                         .padding(.vertical, .space4)
                     Text(L10n.FileInfo.diskFreeOf(
@@ -117,7 +120,7 @@ struct FileInfoDetails: View {
                         )
                     }
                     if let gps = image.gps {
-                        row(L10n.FileInfo.rowLocation, String(format: "%.4f, %.4f", gps.lat, gps.lon))
+                        row(L10n.FileInfo.rowCoordinates, String(format: "%.4f, %.4f", gps.lat, gps.lon))
                     }
                 }
             }
@@ -133,6 +136,16 @@ struct FileInfoDetails: View {
                 }
             }
         }
+    }
+
+    private var location: String {
+        InspectorLocation.trail(parent: (metadata.path as NSString).deletingLastPathComponent)
+    }
+
+    private var sizeOrLocation: (String, String) {
+        metadata.directory == nil
+            ? (L10n.FileInfo.rowSize, FileSizeFormat.string(metadata.size))
+            : (L10n.FileInfo.rowLocation, location)
     }
 
     private enum Layout { case facts, phone, rows }
@@ -180,7 +193,7 @@ struct FileInfoDetails: View {
             spacing: Constants.cardSpacing
         ) {
             fact(L10n.FileInfo.rowKind, kindTitle(for: metadata))
-            fact(L10n.FileInfo.rowSize, FileSizeFormat.string(metadata.size))
+            fact(sizeOrLocation.0, sizeOrLocation.1)
             fact(L10n.FileInfo.rowDateModified, formatted(metadata.dateModified))
             fact(L10n.FileInfo.rowDateCreated, formatted(metadata.dateCreated))
         }
@@ -191,7 +204,7 @@ struct FileInfoDetails: View {
             Text(label)
                 .type(.body3(.regular), style: .secondary)
             Text(value)
-                .type(.label3, style: .primaryOnSurface)
+                .type(.body2(.semibold), style: .primaryOnSurface)
                 .lineLimit(1)
         }
         .frame(maxWidth: .infinity, alignment: .leading)

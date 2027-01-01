@@ -1,7 +1,13 @@
 import CoreModels
 import DesignSystem
 import Localization
+import NXTSwiftUI
 import SwiftUI
+
+private enum Constants {
+    static let iconSize: CGFloat = 26
+    static let titledIconSize: CGFloat = 21
+}
 
 /// A tab bar item: the title with a smaller glyph when "Show Tab Labels" is on, the full size icon on
 /// its own otherwise. The title carries the accessibility label in both modes.
@@ -9,7 +15,6 @@ struct MainTabBarLabel: View {
     let shouldShowTitle: Bool
     let title: String
     let icon: Image
-    let smallIcon: Image
     let identifier: String
 
     var body: some View {
@@ -17,21 +22,15 @@ struct MainTabBarLabel: View {
             Label {
                 Text(title)
             } icon: {
-                tabIcon(smallIcon)
+                icon.sized(Constants.titledIconSize)
             }
             .accessibilityLabel(title)
             .accessibilityIdentifier(identifier)
         } else {
-            tabIcon(icon)
+            icon.sized(Constants.iconSize)
                 .accessibilityLabel(title)
                 .accessibilityIdentifier(identifier)
         }
-    }
-
-    private func tabIcon(_ image: Image) -> some View {
-        image
-            .resizable()
-            .scaledToFit()
     }
 }
 
@@ -41,7 +40,6 @@ extension MainTabBarLabel {
             shouldShowTitle: shouldShowTitle,
             title: tab.title,
             icon: tab.icon(isSelected: isSelected),
-            smallIcon: tab.smallIcon(isSelected: isSelected),
             identifier: tab.accessibilityIdentifier
         )
     }
@@ -51,8 +49,7 @@ extension MainTabBarLabel {
     MainTabBarLabel(
         shouldShowTitle: false,
         title: L10n.Tab.offline,
-        icon: IconKit.tabDownloads,
-        smallIcon: IconKit.tabDownloadsSmall,
+        icon: IconKit.availableOffline,
         identifier: AccessibilityIdentifiers.Tab.downloads
     )
     .frame(width: .space32, height: .space32)
@@ -62,8 +59,7 @@ extension MainTabBarLabel {
     MainTabBarLabel(
         shouldShowTitle: true,
         title: L10n.Tab.offline,
-        icon: IconKit.tabDownloads,
-        smallIcon: IconKit.tabDownloadsSmall,
+        icon: IconKit.availableOffline,
         identifier: AccessibilityIdentifiers.Tab.downloads
     )
 }

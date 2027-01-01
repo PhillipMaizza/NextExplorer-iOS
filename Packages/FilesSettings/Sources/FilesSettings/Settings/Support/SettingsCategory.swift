@@ -133,10 +133,10 @@ public enum SettingsCategory: String, CaseIterable, Identifiable, Sendable {
     var icon: Image {
         switch self {
         case .accounts: IconKit.account
-        case .appearance: IconKit.appearance
-        case .files: IconKit.folder
-        case .folders: IconKit.home
-        case .storage: IconKit.storage
+        case .appearance: IconKit.paintbrush
+        case .files: IconKit.document
+        case .folders: IconKit.folder
+        case .storage: IconKit.drive
         case .apiTokens: IconKit.key
         case .serverInfo: IconKit.serverRack
         case .branding: IconKit.rename
@@ -145,12 +145,12 @@ public enum SettingsCategory: String, CaseIterable, Identifiable, Sendable {
         case .accessRules: IconKit.accessRules
         case .uploads: IconKit.upload
         case .searchIndex: IconKit.search
-        case .folderSize: IconKit.folder
+        case .folderSize: IconKit.folderSize
         case .ffmpeg: IconKit.film
         case .activity: IconKit.time
         case .serverTools: IconKit.gearshape
         case .trash: IconKit.delete
-        case .versions: IconKit.archiveDocument
+        case .versions: IconKit.versions
         case .about: IconKit.info
         }
     }

@@ -31,7 +31,7 @@
             Button {
                 isPresented = true
             } label: {
-                IconKit.gridOptions
+                IconKit.sliders
                     .foregroundStyle(Color.primaryDS)
             }
             .buttonStyle(DSPressableButtonStyle())
@@ -52,7 +52,7 @@
             DSDynamicHeightSheet {
                 VStack(alignment: .leading, spacing: Constants.contentSpacing) {
                     DSSheetHeader(
-                        icon: IconKit.gridOptions,
+                        icon: IconKit.sliders,
                         title: L10n.Grid.settingsTitle,
                         closeAccessibilityLabel: L10n.Common.close,
                         onClose: onDismiss

@@ -266,6 +266,7 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
         "A blank code, or a code submitted outside the code page, is never sent",
         arguments: [
             BlockedSubmitCase(page: .secondFactor, code: ""),
+            BlockedSubmitCase(page: .secondFactor, code: "12345"),
             BlockedSubmitCase(page: .secondFactor, code: TestValue.blank),
             BlockedSubmitCase(page: .secondFactor, code: "\n"),
             BlockedSubmitCase(page: .credentials, code: TestAccount.totpCode),

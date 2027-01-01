@@ -21,7 +21,7 @@
                 VStack(alignment: .leading, spacing: .space2) {
                     if let title {
                         Text(title)
-                            .type(.subtitle2)
+                            .type(.body2(.regular))
                             .lineLimit(1)
                             .truncationMode(.middle)
                     }
@@ -74,7 +74,7 @@
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .macPreviewBar(title: SampleName.notesText, onClose: {}) {
                 Button(L10n.Common.edit) {}
-                    .buttonStyle(.regularDS(.primary))
+                    .buttonStyle(.ds(.primary))
             }
             .previewCanvas(.dialog)
     }

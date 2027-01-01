@@ -44,23 +44,21 @@ public struct DSSaveButton: View {
     }
 
     private var button: some View {
-        DSAnimatedButton(phase: phase, isCollapsed: phase != .idle, action: action) {
-            ZStack {
-                switch phase {
-                case .idle:
-                    Text(title)
-                        .type(.label3)
-                        .foregroundStyle(DSButtonStyle.primary.foregroundColor)
-                case .saving:
-                    DSSpinner(size: .small, color: DSButtonStyle.primary.foregroundColor)
-                case .saved:
-                    IconKit.checkmark
-                        .iconFrame(.iconSmall)
-                        .bold()
-                        .foregroundStyle(DSButtonStyle.primary.foregroundColor)
+        Button(action: action) {
+            Text(title)
+                .opacity(phase == .saved ? 0 : 1)
+                .overlay {
+                    if phase == .saved {
+                        IconKit.checkmark
+                            .iconFrame(.iconSmall)
+                            .bold()
+                            .transition(.opacity)
+                    }
                 }
-            }
         }
+        .buttonStyle(.ds(.primary, width: .full, isLoading: phase == .saving))
+        .animation(DSMotion.stateFade, value: phase)
+        .allowsHitTesting(phase == .idle)
         .disabled(!isSaveEnabled && phase == .idle)
         .accessibilityLabel(title)
         .onChange(of: isSaving) {

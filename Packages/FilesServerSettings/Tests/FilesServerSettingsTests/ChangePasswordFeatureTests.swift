@@ -183,6 +183,7 @@ struct ChangePasswordFeatureTests {
             $0.confirmPassword = ""
             $0.phase = .succeeded
         }
+        await store.receive(.delegate(.passwordChanged))
         #expect(changeCalls.value == [ChangeCall(current: "old-pass", new: "the-new-one")])
     }
 
@@ -198,6 +199,7 @@ struct ChangePasswordFeatureTests {
             $0.confirmPassword = ""
             $0.phase = .succeeded
         }
+        await store.receive(.delegate(.passwordChanged))
         await store.finish()
         #expect(addCalls.value.isEmpty)
     }
@@ -273,6 +275,7 @@ struct ChangePasswordFeatureTests {
             $0.confirmPassword = ""
             $0.phase = .succeeded
         }
+        await store.receive(.delegate(.passwordChanged))
         #expect(attempts.value == 2)
     }
 }

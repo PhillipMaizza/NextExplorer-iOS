@@ -103,13 +103,14 @@ public struct PickerSidebar: View {
                 }
                 if !locationRows.isEmpty {
                     heading(L10n.Browse.destinationPickerLocations)
-                        .padding(.top, recentRows.isEmpty ? .zero : .space8)
+                        .padding(.top, recentRows.isEmpty ? .zero : Metrics.sectionGap)
                     ForEach(locationRows) { location in
                         row(location) { onLocation(location.id) }
                     }
                 }
             }
-            .padding(.space8)
+            .padding(.vertical, .space8)
+            .padding(.horizontal, .space16)
         }
         .frame(width: Metrics.sidebarWidth)
         .background(Color.regularRow)

@@ -96,6 +96,7 @@ public struct ChangePasswordFeature {
         public enum Delegate: Equatable, Sendable {
             /// The account now has a password, so the Settings row stops offering to add one.
             case passwordAdded
+            case passwordChanged
         }
     }
 
@@ -147,7 +148,7 @@ public struct ChangePasswordFeature {
                 state.newPassword = ""
                 state.confirmPassword = ""
                 state.phase = .succeeded
-                return state.mode == .add ? .send(.delegate(.passwordAdded)) : .none
+                return .send(.delegate(state.mode == .add ? .passwordAdded : .passwordChanged))
 
             case let .response(.failure(error)):
                 state.phase = .failed(error.userMessage)

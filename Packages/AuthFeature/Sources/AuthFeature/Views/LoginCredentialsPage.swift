@@ -99,7 +99,7 @@ struct LoginCredentialsPage: View {
                 VStack(alignment: .leading, spacing: .space8) {
                     LoginSSOButton(
                         phase: store.oidcPhase,
-                        isSSOOnly: isSSOOnly && screen.isRegular,
+                        isSSOOnly: isSSOOnly,
                         buttonRect: $ssoButtonRect,
                         action: { submit(.singleSignOn) }
                     )
@@ -191,7 +191,7 @@ struct LoginCredentialsPage: View {
 
     private func labeled(_ label: String, @ViewBuilder field: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: .space4) {
-            DSFieldLabel(label, uppercased: false)
+            DSFieldLabel(label)
                 .accessibilityHidden(true)
             field()
         }
@@ -226,7 +226,7 @@ struct LoginCredentialsPage: View {
                 text: $store.identifier,
                 // `verbatim` so the email shaped placeholder isn't markdown/link inferred (iOS 18
                 // renders an inferred email as a blue link, ignoring the prompt's own color).
-                prompt: Text(verbatim: Constants.identifierPrompt).foregroundStyle(Color.secondaryText)
+                prompt: Text(verbatim: Constants.identifierPrompt).foregroundStyle(Color.tertiaryText)
             ) {
                 EmptyView()
             }
@@ -262,7 +262,7 @@ struct LoginCredentialsPage: View {
                         text: $store.password,
                         prompt: screen == .phone
                             ? nil
-                            : Text(Constants.maskedPasswordPlaceholder).foregroundColor(Color.secondaryText)
+                            : Text(Constants.maskedPasswordPlaceholder).foregroundStyle(Color.tertiaryText)
                     ) {
                         EmptyView()
                     }
@@ -281,7 +281,7 @@ struct LoginCredentialsPage: View {
                         text: $store.password,
                         prompt: screen == .phone
                             ? nil
-                            : Text(Constants.maskedPasswordPlaceholder).foregroundColor(Color.secondaryText)
+                            : Text(Constants.maskedPasswordPlaceholder).foregroundStyle(Color.tertiaryText)
                     ) {
                         EmptyView()
                     }

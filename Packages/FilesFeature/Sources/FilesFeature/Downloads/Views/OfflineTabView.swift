@@ -139,21 +139,10 @@ struct OfflineTabView: FileListModeView {
                     }
                 }
                 .modifier(OfflineSortSheet(store: store, isPresented: $store.isSortSheetPresented))
+                .selectionPanel(selectionPanelActions)
             #endif
                 .selectModeChrome(isSelecting: store.isSelecting)
                 .prefersToolbarItemsInVerticalBar()
-                .toolbar {
-                    // The bar's actions only once something is picked, never greyed out over nothing.
-                    if !isPadTable, store.isSelecting, store.selectedCount > 0 {
-                        OfflineSelectionToolbar(
-                            selectedPinnedPaths: store.state
-                                .selectedPinnedPaths(among: displayedPinned.map(\.root.path)),
-                            selectedDownloadURLs: store.selectedDownloadURLs,
-                            onRemoveFromOffline: { offlineStore.send(.removeSelectionButtonTapped(paths: $0)) },
-                            onDelete: { store.send(.bulkDeleteButtonTapped) }
-                        )
-                    }
-                }
                 .downloadDeleteAlerts(store: store)
                 .offlineRemovalAlert(
                     offlineStore.removal,

@@ -45,7 +45,7 @@ struct RegularOfflineManagePane: View {
                     Label { Text(L10n.Settings.sectionStorage) } icon: { IconKit.back }
                         .labelStyle(.titleAndIcon)
                 })
-                .buttonStyle(.regularDS(.secondary))
+                .buttonStyle(.ds(.secondary))
             #endif
         }
         .navigationTitle(L10n.Offline.manageTitle)
@@ -77,7 +77,7 @@ struct RegularOfflineManagePane: View {
                 Button(L10n.Common.remove, role: .destructive) {
                     store.send(.removeButtonTapped(path: usage.root.path))
                 }
-                .buttonStyle(.regularDS(.secondary, size: .small))
+                .buttonStyle(.ds(.secondary, size: .small))
             }
         }
     }

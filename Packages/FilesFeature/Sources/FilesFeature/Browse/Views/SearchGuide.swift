@@ -80,7 +80,7 @@ struct SearchGuideButton: View {
                 Text(title)
             }
         }
-        .buttonStyle(.regularDS(isPrimary ? .primary : .secondary, size: Metrics.buttonSize))
+        .buttonStyle(.ds(isPrimary ? .primary : .secondary, size: Metrics.buttonSize))
     }
 }
 
@@ -99,7 +99,7 @@ struct SearchGuideButton: View {
 
 #Preview("Failed, dark") {
     SearchGuide(
-        icon: IconKit.warning,
+        icon: IconKit.error,
         tone: .negative,
         title: L10n.EmptyGuide.searchFailedTitle,
         tip: L10n.Browse.searchFailed

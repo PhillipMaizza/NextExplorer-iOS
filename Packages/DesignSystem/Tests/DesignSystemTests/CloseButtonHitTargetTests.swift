@@ -29,6 +29,15 @@ import Testing
             #expect(appliesHitTarget(DSCloseButton(action: {})))
         }
 
+        @Test("every small control applies the hit target")
+        func smallControlsApplyIt() {
+            #expect(appliesHitTarget(DSCloseButton(size: .small, action: {})))
+            #expect(appliesHitTarget(DSIconButton(IconKit.close, label: "Close", size: .tiny) {}))
+            #expect(appliesHitTarget(Button("Save") {}.buttonStyle(.ds(.primary, size: .small))))
+            #expect(appliesHitTarget(Toggle("Subfolders", isOn: .constant(false)).toggleStyle(.regularCheckbox)))
+            #expect(appliesHitTarget(RegularStepper(label: "Size", value: 1, range: 0 ... 2, step: 1) { _ in }))
+        }
+
         @Test("DSSheetHeader applies the hit target to its close button")
         func sheetHeaderAppliesIt() {
             #expect(appliesHitTarget(DSSheetHeader(
@@ -66,7 +75,7 @@ import Testing
         @Test("DSCloseButton keeps the layout size it had before the hit target was added")
         func closeButtonLayoutIsUnchanged() throws {
             let button = try #require(renderedSize(DSCloseButton(action: {})))
-            let side = CGFloat.iconXSmall + 2 * CGFloat.space8
+            let side = CGFloat.size32
             #expect(side < DSHitTarget.minimumSize)
             #expect(button == CGSize(width: side, height: side))
         }

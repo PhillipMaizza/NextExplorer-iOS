@@ -49,7 +49,7 @@ extension TransferQueueRow.Status {
     var isPending: Bool {
         switch self {
         case .waiting, .running: true
-        case .done, .failed, .blocked: false
+        case .done, .failed, .blocked, .rejected: false
         }
     }
 
@@ -64,7 +64,7 @@ extension TransferQueueRow.Status {
                 tint: Color.positiveText,
                 label: L10n.Common.done
             )
-        case .failed: TransferStatusBadge(icon: IconKit.errorFill, tint: Color.negativeText, label: nil)
+        case .failed, .rejected: TransferStatusBadge(icon: IconKit.errorFill, tint: Color.negativeText, label: nil)
         case .blocked: TransferStatusBadge(icon: IconKit.errorFill, tint: Color.accentText, label: nil)
         case .waiting, .running: nil
         }
@@ -73,7 +73,7 @@ extension TransferQueueRow.Status {
     var macActions: [TransferRowAction] {
         switch self {
         case .waiting, .running: [.cancel]
-        case .done: [.clear]
+        case .done, .rejected: [.clear]
         case .failed, .blocked: [.retry, .clear]
         }
     }
@@ -82,13 +82,14 @@ extension TransferQueueRow.Status {
         switch self {
         case .waiting, .running: .cancel
         case .done: nil
+        case .rejected: .clear
         case .failed, .blocked: .retry
         }
     }
 
     var phoneControlIcon: Image {
         switch self {
-        case .waiting, .running: IconKit.closeCircle
+        case .waiting, .running, .rejected: IconKit.closeCircle
         case .done: IconKit.checkmarkCircleFill
         case .failed, .blocked: IconKit.retry
         }
@@ -96,7 +97,7 @@ extension TransferQueueRow.Status {
 
     var phoneControlTint: Color {
         switch self {
-        case .waiting, .running: Color.secondaryDS
+        case .waiting, .running, .rejected: Color.secondaryDS
         case .done: Color.positive
         case .failed, .blocked: Color.accent
         }
@@ -105,7 +106,7 @@ extension TransferQueueRow.Status {
     var captionText: String? {
         switch self {
         case .waiting: L10n.Uploads.statusWaiting
-        case let .done(text), let .failed(text), let .blocked(text): text
+        case let .done(text), let .failed(text), let .blocked(text), let .rejected(text): text
         case .running: nil
         }
     }

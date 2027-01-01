@@ -13,8 +13,8 @@ extension DSAlertSheet {
     ) -> DSAlertSheet {
         DSAlertSheet(
             icon: .warning,
-            title: L10n.Browse.transferConflictTitle,
-            message: transferConflictMessage(conflict),
+            title: conflict?.title ?? L10n.Browse.transferConflictTitle,
+            message: conflict?.message,
             confirmTitle: L10n.Browse.transferConflictReplace,
             neutralTitle: L10n.Browse.transferConflictKeepBoth,
             role: .destructive,
@@ -23,12 +23,15 @@ extension DSAlertSheet {
             onDismiss: { onResolve(nil) }
         )
     }
+}
 
-    private static func transferConflictMessage(_ conflict: BrowseFeature.TransferConflict?) -> String {
-        guard let conflict else { return "" }
-        return conflict.count == 1
-            ? L10n.Browse.transferConflictMessageOne(conflict.firstName)
-            : L10n.Browse.transferConflictMessageMany(conflict.count)
+extension BrowseFeature.TransferConflict {
+    var title: String {
+        count == 1 ? L10n.Browse.transferConflictTitleOne(firstName) : L10n.Browse.transferConflictTitle
+    }
+
+    var message: String {
+        count == 1 ? L10n.Browse.transferConflictMessageNamed : L10n.Browse.transferConflictMessageMany(count)
     }
 }
 

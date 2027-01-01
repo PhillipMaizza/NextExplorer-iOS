@@ -39,8 +39,9 @@
         @State private var contentHeight: CGFloat = .zero
         @FocusState private var isFocused: Bool
 
-        private var progressTint: Color {
-            summary.failure == nil ? .positive : .accent
+        private var progressState: DSProgressState {
+            if rows.contains(where: \.status.isUnfinished) { return .running }
+            return summary.failure == nil ? .done : .failed
         }
 
         var body: some View {
@@ -86,7 +87,7 @@
                     )
                 }
                 if let progress {
-                    RegularProgressBar(value: progress, tint: progressTint)
+                    DSProgressBar(value: progress, state: progressState)
                 }
             }
         }
@@ -176,12 +177,12 @@
                         Text(L10n.Uploads.uploadMore)
                     }
                 }
-                .buttonStyle(.regularDS(.outline))
+                .buttonStyle(.ds(.secondary))
                 .fixedSize()
             }
             if canRetryFailed {
                 Button(L10n.Common.retryFailed, action: onRetryFailed)
-                    .buttonStyle(.regularDS(.outline))
+                    .buttonStyle(.ds(.secondary))
                     .fixedSize()
             }
         }
@@ -189,11 +190,11 @@
         @ViewBuilder
         private var trailingButtons: some View {
             Button(L10n.Common.clearFinished, action: onClear)
-                .buttonStyle(.regularDS(.outline))
+                .buttonStyle(.ds(.secondary))
                 .disabled(!canClear)
                 .fixedSize()
             Button(L10n.Common.done, action: onClose)
-                .buttonStyle(.regularDS(.primary))
+                .buttonStyle(.ds(.primary))
                 .keyboardShortcut(.defaultAction)
                 .fixedSize()
         }
@@ -202,9 +203,9 @@
         private func statusDetail(_ status: TransferQueueRow.Status) -> some View {
             switch status {
             case let .running(progress, _):
-                RegularProgressBar(value: progress, tint: progressTint)
+                DSProgressBar(value: progress)
                     .padding(.top, .space4)
-            case let .failed(message):
+            case let .failed(message), let .rejected(message):
                 DSNote(message, kind: .error, surface: .text)
                     .lineLimit(2)
                     .help(message)

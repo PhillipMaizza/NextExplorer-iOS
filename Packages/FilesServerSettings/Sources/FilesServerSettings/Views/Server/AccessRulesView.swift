@@ -5,10 +5,6 @@ import FilesSupport
 import Localization
 import SwiftUI
 
-private enum Metrics {
-    static let ruleSpacing: CGFloat = .space24
-}
-
 /// Admin only editor for the server's path access rules, pushed from the Settings admin
 /// section. Mirrors the web client's `SettingsAccessControl.vue`.
 public struct AccessRulesView: View {
@@ -23,10 +19,10 @@ public struct AccessRulesView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: ServerSettingsMetrics.contentSpacing) {
                     if store.isUnavailable {
-                        DSNote(L10n.AccessRules.unavailable, kind: .error)
+                        AdminOnlyGuide(message: L10n.AccessRules.unavailable)
                     } else if let message = store.phase.errorMessage, store.drafts.isEmpty {
                         EmptyGuide(title: L10n.Common.loadFailedTitle, isEmbedded: true) {
-                            EmptyGuideTile(icon: IconKit.warning, tone: .negative)
+                            EmptyGuideTile(icon: IconKit.error, tone: .negative)
                         } detail: {
                             GuideBody(message)
                             GuideButton(L10n.Common.retry) { store.send(.onAppear) }
@@ -36,32 +32,20 @@ public struct AccessRulesView: View {
                         if store.drafts.isEmpty {
                             emptyState
                         } else {
-                            ForEach(store.drafts) { rule in
-                                ruleCard(rule)
-                            }
+                            ruleList
                         }
 
                         if !store.drafts.isEmpty {
-                            DSButton(L10n.AccessRules.addRule, icon: IconKit.plus, style: .secondary) {
-                                store.send(.addRuleButtonTapped, animation: DSMotion.listDiff)
+                            Button {
+                                store.send(.newRuleButtonTapped)
+                            } label: {
+                                DSButtonLabel(L10n.AccessRules.addRule, icon: IconKit.plus)
                             }
+                            .buttonStyle(.ds(.secondary, width: .full))
                         }
 
-                        if let error = store.errorMessage ?? store.pathError ?? store.phase.errorMessage {
+                        if let error = store.errorMessage ?? store.phase.errorMessage {
                             DSNote(error, kind: .error)
-                        }
-
-                        if store.isDirty {
-                            DSSaveButton(
-                                L10n.AccessRules.saveButton,
-                                isSaving: store.isSaving,
-                                isDirty: store.isDirty,
-                                isEnabled: store.isSaveEnabled
-                            ) {
-                                store.send(.saveButtonTapped)
-                            }
-                            .padding(.top, .space4)
-                            .formActionAlignment()
                         }
                     }
                 }
@@ -69,7 +53,7 @@ public struct AccessRulesView: View {
                 .padding(.vertical, ServerSettingsMetrics.contentSpacing)
             }
         }
-        .backgroundGradient()
+        .backgroundGradient(bottomEdge: .faded)
         .navigationTitle(L10n.AccessRules.navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
         .scrollDismissesKeyboard(.interactively)
@@ -81,72 +65,28 @@ public struct AccessRulesView: View {
             }
         }
         .onAppear { store.send(.onAppear) }
+        .dsSheet(item: $store.scope(state: \.editor, action: \.editor)) { editorStore in
+            AccessRuleSheet(store: editorStore) { store.send(.editor(.dismiss)) }
+        }
+    }
+
+    private var ruleList: some View {
+        DividedCardList(items: store.drafts.elements, dividerInset: AccessRuleRow.textInset) { rule in
+            AccessRuleRow(rule: rule) { store.send(.ruleTapped(rule.id)) }
+        }
     }
 
     private var emptyState: some View {
         EmptyGuide(title: L10n.AccessRules.empty, isEmbedded: true) {
-            EmptyGuideTile(icon: IconKit.shield)
+            EmptyGuideTile(icon: IconKit.accessRules)
         } detail: {
             GuideBody(L10n.AccessRules.emptyHint)
             DSNote(L10n.AccessRules.subtitle, kind: .info)
             GuideButton(L10n.AccessRules.addRule) {
-                store.send(.addRuleButtonTapped, animation: DSMotion.listDiff)
+                store.send(.newRuleButtonTapped)
             }
             .padding(.top, .space4)
         }
-    }
-
-    private func pathField(_ rule: AccessRule) -> some View {
-        VStack(alignment: .leading, spacing: .space4) {
-            DSFieldLabel(L10n.AccessRules.pathLabel, uppercased: false)
-            DSTextField(
-                L10n.AccessRules.pathLabel,
-                text: $store[pathOf: rule.id],
-                prompt: Text(L10n.AccessRules.pathPlaceholder)
-            )
-            .textInputAutocapitalization(.never)
-            .autocorrectionDisabled()
-            .environment(\.hasOuterFieldLabel, true)
-            .onSubmit { store.send(.saveButtonTapped) }
-        }
-    }
-
-    private func removeButton(_ rule: AccessRule) -> some View {
-        HStack {
-            Spacer()
-            Button(role: .destructive) {
-                store.send(.removeRule(id: rule.id), animation: DSMotion.listDiff)
-            } label: {
-                Text(L10n.AccessRules.remove).type(.body2(.semibold))
-                    .foregroundStyle(Color.negative)
-            }
-            .buttonStyle(DSPressableButtonStyle())
-        }
-    }
-
-    private func ruleCard(_ rule: AccessRule) -> some View {
-        VStack(alignment: .leading, spacing: Metrics.ruleSpacing) {
-            pathField(rule)
-
-            VStack(alignment: .leading, spacing: .space8) {
-                DSToggleRow(
-                    title: L10n.AccessRules.recursive,
-                    isOn: $store[isRecursiveOf: rule.id]
-                )
-                Divider()
-                ChoiceRowList(
-                    items: AccessRule.Permission.allCases,
-                    title: \.title,
-                    isSelected: { store.state[permissionOf: rule.id] == $0 },
-                    onSelect: { $store[permissionOf: rule.id].wrappedValue = $0 }
-                )
-            }
-
-            removeButton(rule)
-        }
-        .padding(.space16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(RoundedRectangle(cornerRadius: .radiusCard).fill(Color.backgroundSecondary))
     }
 }
 

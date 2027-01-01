@@ -61,6 +61,7 @@ public struct ActionMenuRow: View {
     let icon: Image
     var accessory = ActionMenuAccessory.none
     var isDestructive = false
+    @Environment(\.isEnabled) private var isEnabled
     @State private var isHovered = false
     public init(
         _ title: String,
@@ -83,18 +84,19 @@ public struct ActionMenuRow: View {
                 .scaledToFit()
                 .regularSquare(Metrics.rowIconSize)
                 .foregroundStyle(labelColor)
+                .opacity(isEnabled ? 1 : .opacityMuted)
             VStack(alignment: .leading, spacing: .space2) {
                 Text(title)
                     .type(Self.titleType)
                     .foregroundStyle(labelColor)
-                    .lineLimit(1)
+                    .opacity(isEnabled ? 1 : .opacityMuted)
                 if let subtitle {
                     Text(subtitle)
                         .type(.caption(.regular), style: .secondary)
-                        .lineLimit(1)
                 }
             }
-            .padding(.vertical, subtitle == nil ? .zero : .space4)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.vertical, .space4)
             Spacer(minLength: .space12)
             switch accessory {
             case .none:
@@ -102,12 +104,14 @@ public struct ActionMenuRow: View {
             case let .shortcut(keys):
                 Text(keys)
                     .type(.body3(.regular), style: .secondary)
+                    .opacity(isEnabled ? 1 : .opacityMuted)
             case .submenu:
                 IconKit.chevronRight
                     .resizable()
                     .scaledToFit()
                     .regularSquare(Metrics.chevronSize)
                     .foregroundStyle(Color.regularChromeSecondary)
+                    .opacity(isEnabled ? 1 : .opacityMuted)
             }
         }
         .regularContextMenuRow(isHighlighted: isHovered)
@@ -157,7 +161,7 @@ public struct ActionMenuButton: View {
         Button(action: close) {
             ActionMenuRow(title, subtitle: subtitle, icon: icon, accessory: accessory, isDestructive: isDestructive)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(DSPressableButtonStyle())
         .containerValue(\.regularActionMenuItem, ActionMenuItem(title: title, icon: icon, action: action))
     }
 
@@ -258,7 +262,6 @@ private struct MenuRowChrome: ViewModifier {
                     .fill(isHighlighted && isEnabled ? Color.regularMenuHover : Color.clear)
             )
             .contentShape(Rectangle())
-            .opacity(isEnabled ? 1 : .opacityDim)
     }
 }
 

@@ -12,7 +12,6 @@ enum SharedRowMetrics {
 
 private enum Constants {
     static let iconSize: CGFloat = .size36
-    static let folderGlyphSize: CGFloat = 30
     static var dividerInset: CGFloat {
         .space16 + iconSize + .space12
     }
@@ -60,7 +59,9 @@ struct SharedItemRow: View {
             .padding(.vertical, .space16)
             .overlay(alignment: .top) {
                 if shouldShowDivider {
-                    Divider().padding(.leading, Constants.dividerInset)
+                    Divider()
+                        .padding(.leading, Constants.dividerInset)
+                        .padding(.trailing, .space16)
                 }
             }
             .contentShape(Rectangle())
@@ -119,14 +120,10 @@ struct SharedItemIcon: View {
     let name: String
     let serverURL: URL
     let isByMe: Bool
-    var folderGlyphSize: CGFloat = Constants.folderGlyphSize
 
     var body: some View {
         if share.isDirectory {
-            IconKit.folderFill
-                .resizable().scaledToFit()
-                .foregroundStyle(Color.accent)
-                .frame(width: folderGlyphSize, height: folderGlyphSize)
+            FolderTile(size: Constants.iconSize)
         } else if let thumbnailPath {
             ThumbnailImage(
                 serverURL: serverURL,

@@ -13,6 +13,10 @@ public struct ServerToolsFeature {
         var tools: [ServerCapability] = []
         var phase: DataPhase = .idle
 
+        var isUnavailable: Bool {
+            if case .failed(_, .noAccess) = phase { true } else { false }
+        }
+
         init(serverURL: URL) {
             self.serverURL = serverURL
         }
@@ -50,7 +54,7 @@ public struct ServerToolsFeature {
                 return .none
 
             case let .loadResponse(.failure(error)):
-                state.phase = .failed(error.userMessage)
+                state.phase = .failed(error.userMessage, reason: error.loadFailure)
                 return .none
             }
         }

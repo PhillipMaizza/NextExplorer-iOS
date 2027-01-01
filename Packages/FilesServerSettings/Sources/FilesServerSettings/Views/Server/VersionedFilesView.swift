@@ -34,8 +34,8 @@ public struct VersionedFilesView: View {
             isRefreshing: store.isReloading,
             onAppear: { store.send(.onAppear) }
         ) {
+            searchField
             summary
-            filtersCard
             filesList
             pager
         }
@@ -47,25 +47,27 @@ public struct VersionedFilesView: View {
     @ViewBuilder
     private var summary: some View {
         if let page = store.page {
-            DSNote(L10n.VersionedFiles.summary(
+            Text(L10n.VersionedFiles.summary(
                 page.total,
                 page.totalVersions,
                 ServerSettingsFormat.bytes(page.totalBytes)
-            ), kind: .warning)
+            ))
+            .type(.body3(.regular), style: .secondary)
         }
     }
 
-    @ViewBuilder
-    private var filtersCard: some View {
-        DSTextField(
-            L10n.Common.search,
-            text: $store.filter.query.sending(\.queryChanged),
-            prompt: Text(L10n.VersionedFiles.searchPlaceholder)
+    private var searchField: some View {
+        FilterSearchField(
+            prompt: L10n.VersionedFiles.searchPlaceholder,
+            query: $store.filter.query.sending(\.queryChanged),
+            isNarrowed: store.filter.isNarrowed,
+            onSubmit: { store.send(.searchSubmitted) },
+            filters: { filterCards }
         )
-        .textInputAutocapitalization(.never)
-        .autocorrectionDisabled()
-        .submitLabel(.search)
-        .onSubmit { store.send(.searchSubmitted) }
+    }
+
+    @ViewBuilder
+    private var filterCards: some View {
         if let zones = store.page?.zones, !zones.isEmpty {
             Card(L10n.VersionedFiles.zone) {
                 ChoiceMenuRow(
@@ -170,16 +172,17 @@ public struct VersionedFilesView: View {
                 onSelect: { store.send(.versionToggled(fileID: file.id, versionID: $0)) }
             )
             let count = store.selection[file.id]?.count ?? 0
-            DSButton(
-                count == 0 ? L10n.VersionedFiles.deleteSelectedNone : L10n.VersionedFiles.deleteSelected(count),
-                style: .secondary
-            ) {
+            Button(count == 0 ? L10n.VersionedFiles.deleteSelectedNone : L10n.VersionedFiles.deleteSelected(count)) {
                 store.send(.deleteSelectedButtonTapped(fileID: file.id))
             }
+            .buttonStyle(.ds(.secondary, width: .full))
             .disabled(count == 0 || store.isWorking)
-            DSButton(L10n.VersionedFiles.deleteAll, icon: IconKit.delete, style: .failure, isLoading: store.isWorking) {
+            Button {
                 store.send(.deleteAllButtonTapped(fileID: file.id))
+            } label: {
+                DSButtonLabel(L10n.VersionedFiles.deleteAll, icon: IconKit.delete)
             }
+            .buttonStyle(.ds(.failure, width: .full, isLoading: store.isWorking))
             .disabled(store.isWorking)
         } else {
             DSSpinner()
@@ -196,13 +199,15 @@ public struct VersionedFilesView: View {
                 Text(L10n.VersionedFiles.pageRange(page.firstShown, page.lastShown, page.total))
                     .type(.body3(.regular), style: .secondary)
                 HStack(spacing: ServerSettingsMetrics.rowSpacing) {
-                    DSButton(L10n.VersionedFiles.previous, style: .secondary) {
+                    Button(L10n.VersionedFiles.previous) {
                         store.send(.previousPageButtonTapped)
                     }
+                    .buttonStyle(.ds(.secondary, width: .full))
                     .disabled(!page.hasPrevious || store.isReloading)
-                    DSButton(L10n.VersionedFiles.next, style: .secondary) {
+                    Button(L10n.VersionedFiles.next) {
                         store.send(.nextPageButtonTapped)
                     }
+                    .buttonStyle(.ds(.secondary, width: .full))
                     .disabled(!page.hasNext || store.isReloading)
                 }
             }

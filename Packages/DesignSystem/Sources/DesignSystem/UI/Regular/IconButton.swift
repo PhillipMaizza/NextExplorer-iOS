@@ -3,7 +3,6 @@ import SwiftUI
 
 public struct DSIconButton: View {
     private enum Metrics {
-        static let miniGlyph: CGFloat = 9
         static let tinySide: CGFloat = .size20
         static let tinyGlyph: CGFloat = .space8
     }
@@ -11,14 +10,12 @@ public struct DSIconButton: View {
     public enum Size {
         case regular
         case compact
-        case mini
         case tiny
 
         var side: CGFloat {
             switch self {
             case .regular: ControlHeight.large.points
             case .compact: ControlHeight.regular.points
-            case .mini: ControlHeight.mini.points
             case .tiny: Metrics.tinySide
             }
         }
@@ -27,13 +24,12 @@ public struct DSIconButton: View {
             switch self {
             case .regular: .iconSmall
             case .compact: .iconXSmall
-            case .mini: Metrics.miniGlyph
             case .tiny: Metrics.tinyGlyph
             }
         }
 
         var weight: Font.Weight {
-            self == .mini || self == .tiny ? .bold : .regular
+            self == .tiny ? .bold : .regular
         }
     }
 
@@ -63,6 +59,7 @@ public struct DSIconButton: View {
     public var body: some View {
         Button(action: action) {
             IconGlyph(icon, isFilled: isFilled, size: size, tint: tint)
+                .dsMinimumHitTarget()
         }
         .buttonStyle(DSPressableButtonStyle())
         .accessibilityLabelWithTooltip(label)
@@ -111,8 +108,6 @@ public struct IconGlyph: View {
         DSIconButton(IconKit.ellipsis, label: L10n.Common.more) {}
         DSIconButton(IconKit.close, label: L10n.Common.close, isFilled: false) {}
         DSIconButton(IconKit.close, label: L10n.Common.close, size: .compact) {}
-        DSIconButton(IconKit.retry, label: L10n.Common.retry, size: .mini, tint: .accentText) {}
-        DSIconButton(IconKit.close, label: L10n.Common.close, size: .mini, tint: .secondaryDS) {}
         DSIconButton(IconKit.close, label: L10n.Common.remove, size: .tiny, tint: .secondaryDS) {}
     }
     .padding(.space16)

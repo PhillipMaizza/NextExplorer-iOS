@@ -30,6 +30,18 @@ struct BrowseFolderFilterTests {
         #expect(state([folder]).availableFolderCategories.isEmpty)
     }
 
+    @Test("While selecting, the filter only stays when it is narrowing the folder")
+    func theFilterLeavesWhileSelecting() {
+        var state = state([folder, photo, report])
+        #expect(state.isFolderFilterUsable)
+
+        state.isSelecting = true
+        #expect(!state.isFolderFilterUsable)
+
+        state.selectedFolderCategories = [.image]
+        #expect(state.isFolderFilterUsable)
+    }
+
     @Test("Picking a kind narrows the folder, and All shows everything again")
     func pickingAKindNarrowsTheFolder() async {
         let store = BrowseFixtures.store(state([folder, photo, report]))

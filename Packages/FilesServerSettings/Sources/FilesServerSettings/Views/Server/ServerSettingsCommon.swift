@@ -8,6 +8,30 @@ import NXTFoundation
 import SampleData
 import SwiftUI
 
+private enum Metrics {
+    static let spinnerPageShare: CGFloat = 0.8
+}
+
+struct PageSpinner: View {
+    var body: some View {
+        DSSpinner()
+            .frame(maxWidth: .infinity)
+            .containerRelativeFrame(.vertical) { height, _ in height * Metrics.spinnerPageShare }
+    }
+}
+
+struct AdminOnlyGuide: View {
+    let message: String
+
+    var body: some View {
+        EmptyGuide(title: L10n.Common.unavailableTitle, isEmbedded: true) {
+            EmptyGuideTile(icon: IconKit.lock, tone: .negative)
+        } detail: {
+            GuideBody(message)
+        }
+    }
+}
+
 /// The scrolling page every admin settings screen shares: a subtitle, the page's own cards, an
 /// optional error, and a spinner over a first load that has nothing to show yet.
 struct ServerSettingsPage<Content: View>: View {
@@ -36,7 +60,7 @@ struct ServerSettingsPage<Content: View>: View {
         FirstLoadGate(isLoading: isLoadingFirstTime) {
             scrollingContent
         }
-        .backgroundGradient()
+        .backgroundGradient(bottomEdge: .faded)
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -63,14 +87,10 @@ struct ServerSettingsPage<Content: View>: View {
         ScrollView {
             VStack(alignment: .leading, spacing: ServerSettingsMetrics.contentSpacing) {
                 if isUnavailable {
-                    EmptyGuide(title: L10n.Common.unavailableTitle, isEmbedded: true) {
-                        EmptyGuideTile(icon: IconKit.handRaised, tone: .negative)
-                    } detail: {
-                        GuideBody(unavailableMessage)
-                    }
+                    AdminOnlyGuide(message: unavailableMessage)
                 } else if let failureMessage {
                     EmptyGuide(title: L10n.Common.loadFailedTitle, isEmbedded: true) {
-                        EmptyGuideTile(icon: IconKit.warning, tone: .negative)
+                        EmptyGuideTile(icon: IconKit.error, tone: .negative)
                     } detail: {
                         GuideBody(failureMessage)
                         GuideButton(L10n.Common.retry, action: onAppear)
@@ -97,19 +117,10 @@ struct ServerSettingsPage<Content: View>: View {
     }
 }
 
-/// The small red tag the shares list puts beside an expired link, for a line that was refused.
 struct RefusedTag: View {
     var body: some View {
-        Text(L10n.ActivityLog.refusedSuffix.uppercased())
-            .type(.caption(.semibold), style: .error)
-            .padding(.horizontal, ServerSettingsMetrics.tagHorizontalPadding)
-            .padding(.vertical, ServerSettingsMetrics.tagVerticalPadding)
-            .background(
-                RoundedRectangle(cornerRadius: .radiusXSmall)
-                    .fill(Color.negative.opacity(ServerSettingsMetrics.tagFillOpacity))
-            )
+        DSChip(text: L10n.ActivityLog.refusedSuffix.localizedCapitalized, tone: .red)
             .fixedSize()
-            .accessibilityLabel(L10n.ActivityLog.refusedSuffix)
     }
 }
 
@@ -172,7 +183,8 @@ struct ChoiceRow: View {
                 .opacity(isSelected ? 0 : 1)
             (indicator == .radio ? IconKit.radioSelected : IconKit.checkmarkCircleFill)
                 .resizable()
-                .foregroundStyle(Color.accent)
+                .symbolRenderingMode(.palette)
+                .foregroundStyle(indicator == .radio ? Color.accent : Color.onAccent, Color.accent)
                 .opacity(isSelected ? 1 : 0)
         }
         .frame(width: ServerSettingsMetrics.indicatorSize, height: ServerSettingsMetrics.indicatorSize)
@@ -287,6 +299,11 @@ struct SettingsNumberField: View {
     @Binding var text: String
     var keyboard: UIKeyboardType = .numberPad
 
+    var hint: String? {
+        let parts = [help, defaultValue.map { L10n.Common.defaultValue(String($0)) }].compactMap(\.self)
+        return parts.isEmpty ? nil : parts.joined(separator: " ")
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: ServerSettingsMetrics.rowSpacing) {
             if showsTitle {
@@ -300,11 +317,8 @@ struct SettingsNumberField: View {
             .keyboardType(keyboard)
             .autocorrectionDisabled()
             .environment(\.hasOuterFieldLabel, true)
-            if let help {
-                Text(help).type(.body3(.regular), style: .tertiary)
-            }
-            if let defaultValue {
-                Text(L10n.Common.defaultValue(String(defaultValue))).type(.body3(.regular), style: .tertiary)
+            if let hint {
+                Text(hint).type(.body3(.regular), style: .tertiary)
             }
         }
     }

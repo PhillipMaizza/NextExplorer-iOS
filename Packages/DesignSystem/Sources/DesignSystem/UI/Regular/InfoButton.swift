@@ -27,6 +27,7 @@ public struct InfoButton: View {
                 .foregroundStyle(Color.regularChromeSecondary)
                 .padding(.space2)
                 .contentShape(Rectangle())
+                .dsMinimumHitTarget()
         }
         .buttonStyle(DSPressableButtonStyle())
         .accessibilityLabel(L10n.Common.moreInfo)

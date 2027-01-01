@@ -62,6 +62,8 @@ public struct ListStateOverlay: View {
         noResultsMessage: String,
         pullOffset: CGFloat = 0,
         guide: ListGuide? = nil,
+        failureDetails: FailureDetails = .hidden,
+        onFailureDetailsTapped: @escaping () -> Void = {},
         onRetry: @escaping () -> Void
     ) {
         self.phase = phase
@@ -71,6 +73,8 @@ public struct ListStateOverlay: View {
         self.noResultsMessage = noResultsMessage
         self.pullOffset = pullOffset
         self.guide = guide
+        self.failureDetails = failureDetails
+        self.onFailureDetailsTapped = onFailureDetailsTapped
         self.onRetry = onRetry
     }
 
@@ -82,6 +86,8 @@ public struct ListStateOverlay: View {
     let noResultsMessage: String
     var pullOffset: CGFloat = 0
     var guide: ListGuide?
+    let failureDetails: FailureDetails
+    let onFailureDetailsTapped: () -> Void
     let onRetry: () -> Void
 
     public var body: some View {
@@ -91,6 +97,8 @@ public struct ListStateOverlay: View {
             ListingFailedGuide(
                 message: loadPhase.errorMessage ?? "",
                 reason: loadPhase.failure ?? .other,
+                details: failureDetails,
+                onDetailsTapped: onFailureDetailsTapped,
                 onRetry: onRetry
             )
             .shown(phase == .error && loadPhase.errorMessage != nil)

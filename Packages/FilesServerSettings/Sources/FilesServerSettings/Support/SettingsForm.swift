@@ -40,6 +40,12 @@ public struct SettingsForm<Value: Equatable>: Equatable, ServerSettingsFormState
         errorMessage = nil
     }
 
+    mutating func discard() {
+        guard let loaded else { return }
+        draft = loaded
+        errorMessage = nil
+    }
+
     mutating func saving() {
         phase = .saving
         errorMessage = nil

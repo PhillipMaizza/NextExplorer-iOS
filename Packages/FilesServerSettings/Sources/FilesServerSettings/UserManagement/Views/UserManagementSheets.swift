@@ -29,31 +29,30 @@ struct CreateUserSheet: View {
                     if let error = sheet.errorMessage {
                         DSNote(error, kind: .error)
                     }
-                    LabeledField(L10n.UserManagement.createEmailField, error: sheet.emailError, uppercased: false) {
+                    LabeledField(L10n.UserManagement.createEmailField) {
                         DSTextField(
                             L10n.UserManagement.createEmailPlaceholder,
-                            text: $store.createEmail
+                            text: $store.createEmail,
+                            error: sheet.emailError
                         )
                         .keyboardType(.emailAddress)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                     }
-                    LabeledField(
-                        L10n.UserManagement.createUsernameField,
-                        error: sheet.usernameError,
-                        uppercased: false
-                    ) {
+                    LabeledField(L10n.UserManagement.createUsernameField) {
                         DSTextField(
                             L10n.UserManagement.createUsernamePlaceholder,
-                            text: $store.createUsername
+                            text: $store.createUsername,
+                            error: sheet.usernameError
                         )
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                     }
-                    LabeledField(L10n.Common.password, error: sheet.passwordError, uppercased: false) {
+                    LabeledField(L10n.Common.password) {
                         DSSecureField(
                             L10n.UserManagement.createPasswordPlaceholder(CredentialRules.minimumPasswordLength),
-                            text: $store.createPassword
+                            text: $store.createPassword,
+                            error: sheet.passwordError
                         )
                         .onSubmit { store.send(.createSubmitButtonTapped) }
                     }
@@ -70,13 +69,10 @@ struct CreateUserSheet: View {
             .padding(.vertical, Metrics.sheetContentSpacing)
         } footer: {
             DSSheetFooter {
-                DSButton(
-                    L10n.UserManagement.createSubmit,
-                    style: .primary,
-                    isLoading: store.createSheet?.isSubmitting ?? false
-                ) {
+                Button(L10n.UserManagement.createSubmit) {
                     store.send(.createSubmitButtonTapped)
                 }
+                .buttonStyle(.ds(.primary, width: .full, isLoading: store.createSheet?.isSubmitting ?? false))
                 .disabled(!(store.createSheet?.isSubmitEnabled ?? false))
             }
         }
@@ -110,14 +106,11 @@ struct SetPasswordSheet: View {
                     )
                     .type(.body3(.regular), style: .secondary)
 
-                    LabeledField(
-                        L10n.UserManagement.setPasswordNewField,
-                        error: sheet.passwordError,
-                        uppercased: false
-                    ) {
+                    LabeledField(L10n.UserManagement.setPasswordNewField) {
                         DSSecureField(
                             L10n.UserManagement.setPasswordPlaceholder(CredentialRules.minimumPasswordLength),
-                            text: $store.newPassword
+                            text: $store.newPassword,
+                            error: sheet.passwordError
                         )
                         .onSubmit { store.send(.passwordSubmitButtonTapped) }
                     }
@@ -127,15 +120,14 @@ struct SetPasswordSheet: View {
             .padding(.vertical, Metrics.sheetContentSpacing)
         } footer: {
             DSSheetFooter {
-                DSButton(
+                Button(
                     (store.passwordSheet?.hasExistingPassword ?? false)
                         ? L10n.UserManagement.setPasswordResetTitle
-                        : L10n.UserManagement.setPasswordSetTitle,
-                    style: .primary,
-                    isLoading: store.passwordSheet?.isSubmitting ?? false
+                        : L10n.UserManagement.setPasswordSetTitle
                 ) {
                     store.send(.passwordSubmitButtonTapped)
                 }
+                .buttonStyle(.ds(.primary, width: .full, isLoading: store.passwordSheet?.isSubmitting ?? false))
                 .disabled(!(store.passwordSheet?.isSubmitEnabled ?? false))
             }
         }

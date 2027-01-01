@@ -23,7 +23,7 @@ extension LoginFormFeature.ConnectionPhase {
 
 extension LoginFormFeature.OIDCPhase {
     func buttonStyle(isSSOOnly: Bool) -> DSButtonStyle {
-        self == .success || isSSOOnly ? .primary : .outline
+        self == .success || isSSOOnly ? .primary : .secondary
     }
 }
 
@@ -60,9 +60,9 @@ extension LoginFormFeature.CodeMode {
 }
 
 extension LoginFormFeature.URLScheme {
-    var hostPlaceholder: String {
+    func hostPlaceholder(isShort: Bool) -> String {
         switch self {
-        case .https: "nextexplorer.example.com"
+        case .https: isShort ? "example.com" : "nextexplorer.example.com"
         case .http: "192.168.1.50:3000"
         }
     }

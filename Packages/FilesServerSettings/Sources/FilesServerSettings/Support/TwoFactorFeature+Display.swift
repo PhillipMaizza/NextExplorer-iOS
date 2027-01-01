@@ -60,8 +60,8 @@ extension TwoFactorFeature.Phase {
             Status(
                 title: L10n.TwoFactor.onTitle,
                 detail: L10n.TwoFactor.recoveryCodesLeft(recoveryCodesLeft),
-                fill: .regularTagGreenFill,
-                tint: .regularTagGreen
+                fill: .positiveText.opacity(.opacityFaint),
+                tint: .positiveText
             )
         case .loading, .failed, .enrolling, .showingRecoveryCodes:
             nil

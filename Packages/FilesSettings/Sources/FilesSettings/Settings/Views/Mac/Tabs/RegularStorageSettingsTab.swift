@@ -7,7 +7,6 @@ import Localization
 import SwiftUI
 
 private enum Metrics {
-    static let usageBarHeight: CGFloat = .size12
     static let previewOfflineSizeBytes: Int64 = 48_000_000
     #if os(macOS)
         static var usageType: Typography.TextType {
@@ -92,7 +91,7 @@ struct RegularStorageSettingsTab: View {
                 Text(usage.usedCaption)
                     .type(Metrics.usageType)
                     .monospacedDigit()
-                DSUsageBar(fraction: usage.fraction, height: Metrics.usageBarHeight)
+                DSUsageBar(fraction: usage.fraction)
             } else if row.usage == nil {
                 DSSpinner(size: .small)
             }
@@ -118,7 +117,7 @@ struct RegularStorageSettingsTab: View {
                 Spacer(minLength: .zero)
             } control: {
                 Button(L10n.Settings.rowClearCache) { store.send(.storage(.clearCacheButtonTapped)) }
-                    .buttonStyle(.regularDS(.secondary, size: .small))
+                    .buttonStyle(.ds(.secondary, size: .small))
                     .disabled(store.storage.clearCachePhase.isRunning || store.storage.cacheSize == 0)
             }
         }
@@ -144,15 +143,13 @@ struct RegularStorageSettingsTab: View {
                     }
                 } control: {
                     Button(L10n.Offline.settingsRow) { store.send(.offline(.offlineDownloadButtonTapped)) }
-                        .buttonStyle(.regularDS(.secondary, size: .small))
+                        .buttonStyle(.ds(.secondary, size: .small))
                 }
             }
             if !progress.isActive, store.offline.offlineSize > 0 {
                 Button { store.send(.offline(.offlineManageButtonTapped)) } label: {
                     FormRow(L10n.Offline.manageRow) {
-                        IconKit.chevronRight
-                            .imageScale(.small)
-                            .foregroundStyle(Color.regularChromeSecondary)
+                        DSChevron()
                     }
                     .contentShape(Rectangle())
                 }
@@ -180,11 +177,11 @@ struct RegularStorageSettingsTab: View {
                 FormRow {
                     HStack(spacing: .space8) {
                         Button(L10n.Offline.resyncRow) { store.send(.offline(.resyncOfflineButtonTapped)) }
-                            .buttonStyle(.regularDS(.secondary, size: .small))
+                            .buttonStyle(.ds(.secondary, size: .small))
                         Button(L10n.Offline.removeRow, role: .destructive) {
                             store.send(.offline(.removeOfflineButtonTapped))
                         }
-                        .buttonStyle(.regularDS(.secondary, size: .small))
+                        .buttonStyle(.ds(.secondary, size: .small))
                     }
                 } control: {
                     EmptyView()
@@ -220,16 +217,16 @@ private struct RegularOfflineProgress: View {
                 Spacer(minLength: .zero)
                 RegularTransferProgressLabel(timeLeft: timeLeft, fraction: fraction)
             }
-            RegularProgressBar(value: fraction, tint: .positive)
+            DSProgressBar(value: fraction)
             HStack(spacing: .space8) {
                 Text(L10n.Offline.progressCount(progress.currentFileNumber, progress.filesTotal))
                     .type(.body3(.regular), style: .secondary)
                     .monospacedDigit()
                 Spacer()
                 Button(L10n.Menu.showAll, action: onShowAll)
-                    .buttonStyle(.regularDS(.secondary, size: .small))
+                    .buttonStyle(.ds(.secondary, size: .small))
                 Button(L10n.Common.cancel, action: onCancel)
-                    .buttonStyle(.regularDS(.secondary, size: .small))
+                    .buttonStyle(.ds(.secondary, size: .small))
             }
         }
     }

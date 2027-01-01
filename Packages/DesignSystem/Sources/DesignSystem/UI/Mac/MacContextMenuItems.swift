@@ -131,7 +131,7 @@
                     }
                 }
             }
-            .buttonStyle(.plain)
+            .buttonStyle(DSPressableButtonStyle())
         }
 
         private func activate() {
@@ -157,6 +157,7 @@
         func body(content: Content) -> some View {
             content
                 .regularContextMenuRow(isHighlighted: isHighlighted)
+                .regularDisabledDim()
                 .onHover { isOver in
                     isHovered = isOver
                     if let index {
@@ -226,6 +227,7 @@
         var body: some View {
             MacSubmenuRowContent(label: label)
                 .regularContextMenuRow(isHighlighted: isHovered)
+                .regularDisabledDim()
                 .onHover { isHovered = $0 }
         }
     }

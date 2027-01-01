@@ -136,7 +136,13 @@ private struct PreviewChrome: ViewModifier {
                 .navigationTitle(title ?? "")
                 .navigationBarTitleDisplayMode(.inline)
                 .modifier(PreviewSubtitle(text: subtitle))
-                .toolbarBackground(.bar, for: .navigationBar, .bottomBar)
+                .toolbarBackground(
+                    file?.isPreviewedOnAppBackground == true
+                        ? AnyShapeStyle(Color.backgroundPrimary)
+                        : AnyShapeStyle(.bar),
+                    for: .navigationBar,
+                    .bottomBar
+                )
                 .toolbarBackgroundVisibility(hasFrostedBars ? .visible : .hidden, for: .navigationBar)
                 .toolbarBackgroundVisibility(hasFrostedBars ? .visible : .automatic, for: .bottomBar)
                 .toolbarTitleMenu {

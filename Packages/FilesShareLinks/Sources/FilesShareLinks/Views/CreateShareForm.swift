@@ -10,17 +10,24 @@
         @Bindable var store: StoreOf<CreateShareLinkFeature>
 
         var body: some View {
-            DSGroupedList {
-                if let errorMessage = store.errorMessage ?? store.usersPhase.errorMessage {
-                    Section { DSNote(errorMessage, kind: .error).clearRow() }
+            ScrollViewReader { proxy in
+                DSGroupedList {
+                    if let errorMessage = store.errorMessage ?? store.usersPhase.errorMessage {
+                        Section { DSNote(errorMessage, kind: .error).clearRow() }
+                    }
+                    labelSection
+                    audienceSection
+                    accessSection
+                    if store.target == .anyone {
+                        passwordSection
+                            .id(EditShareFeature.FieldError.passwordRequired)
+                    }
+                    expirySection
+                        .id(EditShareFeature.FieldError.pastExpiration)
                 }
-                labelSection
-                audienceSection
-                accessSection
-                if store.target == .anyone {
-                    passwordSection
+                .onChange(of: store.refusedSubmits) {
+                    withAnimation(DSMotion.stateFade) { proxy.scrollTo(store.fieldError, anchor: .center) }
                 }
-                expirySection
             }
             .sharedSheetList()
             .animation(DSMotion.stateFade, value: store.accessChoice)
@@ -33,7 +40,7 @@
                 TextField(
                     L10n.CreateShare.sectionLabel,
                     text: $store.label.sending(\.labelChanged),
-                    prompt: Text(verbatim: store.itemName)
+                    prompt: Text(verbatim: store.itemName).foregroundStyle(Color.tertiaryText)
                 )
                 .type(.body2(.regular), style: .primaryOnSurface)
                 .autocorrectionDisabled()
@@ -41,7 +48,6 @@
                 .submitLabel(.done)
             } header: {
                 DSFieldLabel(L10n.CreateShare.sectionLabel)
-                    .padding(.leading, -.space4)
             }
         }
 
@@ -60,7 +66,6 @@
                 }
             } header: {
                 DSFieldLabel(L10n.CreateShare.sectionWhoCanAccess)
-                    .padding(.leading, -.space4)
             }
         }
 
@@ -93,7 +98,7 @@
                     SecureField(
                         L10n.Common.password,
                         text: $store.password.sending(\.passwordChanged),
-                        prompt: Text(L10n.Common.password)
+                        prompt: Text(L10n.Common.password).foregroundStyle(Color.tertiaryText)
                     )
                     .type(.body2(.regular), style: .primaryOnSurface)
                     .textContentType(.newPassword)
@@ -101,16 +106,19 @@
                 }
             } header: {
                 DSFieldLabel(L10n.Common.password)
+            } footer: {
+                if let error = store.fieldError, error == .passwordRequired {
+                    DSNote(error.message, kind: .error)
+                }
             }
         }
 
         private var expirySection: some View {
             Section {
-                DSToggleRow(
-                    title: L10n.CreateShare.toggleSetExpiration,
-                    icon: IconKit.calendar,
-                    isOn: $store.isExpiryEnabled.sending(\.expiryEnabledChanged)
-                )
+                ExpiryPresetChips(selected: store.expiryPreset) {
+                    store.send(.expiryPresetButtonTapped($0), animation: DSMotion.stateFade)
+                }
+                .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] }
                 if store.isExpiryEnabled {
                     DatePicker(
                         L10n.CreateShare.fieldExpires,
@@ -123,6 +131,10 @@
                 }
             } header: {
                 DSFieldLabel(L10n.CreateShare.summaryExpires)
+            } footer: {
+                if let error = store.fieldError, error == .pastExpiration {
+                    DSNote(error.message, kind: .error)
+                }
             }
         }
     }

@@ -34,8 +34,57 @@
 
         @State private var choice = BrowseFeature.BulkDownloadChoice.oneArchive
         @State private var target = SaveTarget.files
+        @Environment(\.isRegularLayout) private var isRegularLayout
 
         var body: some View {
+            if isRegularLayout {
+                regularBody
+            } else {
+                phoneBody
+            }
+        }
+
+        private var regularBody: some View {
+            FormSheet(
+                title: L10n.Browse.downloadAsTitle(count),
+                confirmTitle: L10n.Common.download,
+                onCancel: onCancel,
+                onConfirm: { onSave(choice, target.destination) }
+            ) {
+                VStack(spacing: Metrics.sectionSpacing) {
+                    options
+                        .regularGroupedRows()
+                    FormSheetRow(L10n.Browse.downloadSaveTo) {
+                        DSSegmentedControl(
+                            L10n.Browse.downloadSaveTo,
+                            options: SaveTarget.allCases,
+                            selection: $target,
+                            isFullWidth: true
+                        ) { $0.title }
+                    }
+                }
+            }
+        }
+
+        private var options: some View {
+            VStack(spacing: 0) {
+                radioRow(
+                    .oneArchive,
+                    icon: IconKit.archiveDocument,
+                    title: L10n.Browse.downloadOneArchive,
+                    subtitle: archiveName
+                )
+                Divider()
+                radioRow(
+                    .separateFiles,
+                    icon: IconKit.document,
+                    title: L10n.Browse.downloadSeparateFiles,
+                    subtitle: L10n.Browse.downloadSeparateFilesHint
+                )
+            }
+        }
+
+        private var phoneBody: some View {
             DSDynamicHeightSheet {
                 VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
                     DSSheetHeader(
@@ -44,22 +93,8 @@
                         closeAccessibilityLabel: L10n.Common.cancel,
                         onClose: onCancel
                     )
-                    VStack(spacing: 0) {
-                        radioRow(
-                            .oneArchive,
-                            icon: IconKit.archiveDocument,
-                            title: L10n.Browse.downloadOneArchive,
-                            subtitle: archiveName
-                        )
-                        Divider()
-                        radioRow(
-                            .separateFiles,
-                            icon: IconKit.document,
-                            title: L10n.Browse.downloadSeparateFiles,
-                            subtitle: L10n.Browse.downloadSeparateFilesHint
-                        )
-                    }
-                    .dsCard()
+                    options
+                        .dsCard()
                     VStack(alignment: .leading, spacing: Metrics.sectionSpacing) {
                         DSFieldLabel(L10n.Browse.downloadSaveTo)
                             .accessibilityAddTraits(.isHeader)
@@ -70,9 +105,12 @@
                             isFullWidth: true
                         ) { $0.title }
                     }
-                    DSButton(L10n.Common.download, icon: IconKit.download, size: .large) {
+                    Button {
                         onSave(choice, target.destination)
+                    } label: {
+                        DSButtonLabel(L10n.Common.download, icon: IconKit.download)
                     }
+                    .buttonStyle(.ds(.primary, size: .large, width: .full))
                 }
                 .padding(Metrics.padding)
             }

@@ -47,7 +47,9 @@ public extension View {
 
 public extension Image {
     func toolbarGlyph() -> some View {
-        iconFrame(Constants.iconSize)
+        resizable()
+            .scaledToFit()
+            .frame(width: Constants.iconSize, height: Constants.iconSize)
     }
 }
 

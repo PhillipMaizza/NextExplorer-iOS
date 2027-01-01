@@ -1,91 +1,56 @@
 import SwiftUI
 
-/// Shared style/size vocabulary for every button in the design system:
-/// `DSButton` and `DSAnimatedButton` both key off these.
 public enum DSButtonStyle: CaseIterable, Hashable, Sendable {
     /// Filled accent background: primary call to action.
     case primary
-    /// Filled surface background: secondary action.
+    /// Light neutral fill, neutral text: the action beside a filled one.
     case secondary
     /// Transparent background, accent text: low emphasis inline action.
     case tertiary
     /// Transparent, no border, no lift, neutral text: a dismiss ("Cancel") that shouldn't
     /// compete with the primary CTA beside it. Unlike `.tertiary` the label isn't accent.
     case ghost
-    /// Clear background, hairline border, neutral text: a lighter dismiss than `.secondary`
-    /// (which fills a surface) for pairing beside a filled primary without competing with it.
-    case outline
     /// Filled positive background: confirms a completed action.
     case success
     /// Filled negative background: flags a failed action.
     case failure
-    /// Fixed dark charcoal fill, white text: SSO/secondary CTAs that should read as a
-    /// distinct, high contrast brand element in both light and dark mode, rather than
-    /// flipping to whichever color currently contrasts with the background.
-    case inverted
-    case accentOutline
-    case destructiveOutline
     case destructiveText
 
-    var backgroundColor: Color {
+    var disabledOpacity: Double {
+        self == .primary ? 1 : .opacityDim
+    }
+
+    func backgroundColor(isEnabled: Bool = true) -> Color {
         switch self {
-        case .primary: .accent
-        case .secondary:
-            #if os(iOS)
-                .clear
-            #else
-                .backgroundSecondary
-            #endif
-        case .tertiary, .ghost, .outline, .accentOutline, .destructiveOutline, .destructiveText: .clear
-        case .success: .positive
-        case .failure: .negative
-        case .inverted: Color(white: Constants.invertedFillWhite)
+        case .primary: isEnabled ? .accent : .unavailableFill
+        case .secondary: .buttonFill
+        case .tertiary, .ghost, .destructiveText: .clear
+        case .success: .positiveFill
+        case .failure: .negativeFill
         }
     }
 
-    var foregroundColor: Color {
+    func labelColor(isEnabled: Bool = true, isDestructive: Bool = false, tone: ButtonTone = .neutral) -> Color {
         switch self {
-        // `.accent` is a pale gold: white text on it fails contrast in both appearances,
-        // so its label stays fixed dark rather than following the semantic on fill color.
-        case .primary: .black
-        case .success, .failure, .inverted: .white
-        case .secondary, .outline: .primaryDS
-        case .ghost: .secondaryDS
-        case .tertiary, .accentOutline: .accentText
-        case .destructiveOutline, .destructiveText: .negativeText
+        case .primary: isEnabled ? .onAccent : .unavailableText
+        case .success, .failure: .white
+        case .secondary: isDestructive ? .negativeText : tone.labelColor
+        case .ghost: isDestructive ? .negativeText : .regularChromeText
+        case .tertiary: isDestructive ? .negativeText : .accentText
+        case .destructiveText: .negativeText
         }
     }
+}
 
-    var borderColor: Color {
+public enum ButtonTone: CaseIterable, Sendable {
+    case neutral
+    case accent
+
+    var labelColor: Color {
         switch self {
-        case .outline: Self.hairline
-        #if os(iOS)
-            case .secondary: Self.hairline
-        #endif
-        case .accentOutline: .accent
-        case .destructiveOutline: Color.negative.opacity(Constants.destructiveBorderOpacity)
-        default: .clear
+        case .neutral: .regularChromeText
+        case .accent: .accentText
         }
-    }
-
-    private static var outlined: Set<DSButtonStyle> {
-        #if os(iOS)
-            [.secondary, .outline, .accentOutline, .destructiveOutline]
-        #else
-            [.outline, .accentOutline, .destructiveOutline]
-        #endif
-    }
-
-    var borderLineWidth: CGFloat {
-        Self.outlined.contains(self) ? .borderWidthHairline : 0
-    }
-
-    private static var hairline: Color {
-        #if os(macOS)
-            .regularLine
-        #else
-            .borderPrimary
-        #endif
     }
 }
 
@@ -94,20 +59,77 @@ public enum DSButtonSize: CaseIterable, Hashable, Sendable {
     case medium
     case small
 
-    var height: CGFloat {
+    var touchHeight: ControlHeight {
         switch self {
-        case .large: .size48
-        case .medium: .size44
-        case .small: .size36
+        case .large: .xxLarge
+        case .medium: .xLarge
+        case .small: .medium
         }
+    }
+
+    var pointerHeight: ControlHeight {
+        switch self {
+        case .large: .regular
+        case .medium: .small
+        case .small: .mini
+        }
+    }
+
+    var touchPadding: CGFloat {
+        switch self {
+        case .large: .space24
+        case .medium: 20
+        case .small: .space16
+        }
+    }
+
+    var pointerPadding: CGFloat {
+        switch self {
+        case .large: .space16
+        case .medium: .space12
+        case .small: .space8
+        }
+    }
+
+    var textType: Typography.TextType {
+        self == .small ? .body3(.semibold) : .body2(.semibold)
+    }
+}
+
+public enum DSButtonWidth: Sendable {
+    case fitting
+    case full
+
+    func height(for size: DSButtonSize) -> ControlHeight {
+        #if os(iOS)
+            size.touchHeight
+        #else
+            self == .full ? size.touchHeight : size.pointerHeight
+        #endif
+    }
+
+    func horizontalPadding(for size: DSButtonSize) -> CGFloat {
+        guard self == .fitting else { return .space16 }
+        #if os(iOS)
+            return size.touchPadding
+        #else
+            return size.pointerPadding
+        #endif
+    }
+
+    var maximum: CGFloat? {
+        self == .full ? .infinity : nil
     }
 }
 
 private enum Constants {
     static let loadingOpacity: Double = 0.7
-    static let destructiveBorderOpacity: Double = 0.5
-    /// Fixed dark charcoal fill for `.inverted`, deliberately not theme adaptive.
-    static let invertedFillWhite: Double = 0.15
+    static let lineLimit = 2
+    #if os(iOS)
+        static let verticalPadding: CGFloat = .space8
+    #else
+        static let verticalPadding: CGFloat = .space4
+    #endif
 }
 
 /// A plain tappable row, icon or button that shrinks a little while pressed, without any of
@@ -120,95 +142,118 @@ public struct DSPressableButtonStyle: ButtonStyle {
     }
 }
 
-/// The app's standard rectangular button: corners match the web client's `rounded-xl`
-/// inputs/buttons (`.radiusControl`, 12pt). Use this for any plain tap action; reach for
-/// `DSAnimatedButton` instead when the action is async and should show a spinner/success
-/// state in place.
-public struct DSButton: View {
-    @Environment(\.isEnabled) private var isEnabled
+public struct DSFilledButtonStyle: ButtonStyle {
+    let style: DSButtonStyle
+    let size: DSButtonSize
+    let width: DSButtonWidth
+    let tone: ButtonTone
+    let isLoading: Bool
 
-    private let title: String
-    private let icon: Image?
-    private let style: DSButtonStyle
-    private let size: DSButtonSize
-    private let isLoading: Bool
-    private let action: () -> Void
+    public func makeBody(configuration: Configuration) -> some View {
+        FilledButtonBody(
+            label: configuration.label,
+            isPressed: configuration.isPressed,
+            isDestructive: configuration.role == .destructive,
+            chrome: self
+        )
+    }
+}
 
-    public init(
-        _ title: String,
-        icon: Image? = nil,
-        style: DSButtonStyle = .primary,
+public extension ButtonStyle where Self == DSFilledButtonStyle {
+    static func ds(
+        _ style: DSButtonStyle = .secondary,
         size: DSButtonSize = .medium,
-        isLoading: Bool = false,
-        action: @escaping () -> Void
-    ) {
-        self.title = title
-        self.icon = icon
-        self.style = style
-        self.size = size
-        self.isLoading = isLoading
-        self.action = action
+        width: DSButtonWidth = .fitting,
+        tone: ButtonTone = .neutral,
+        isLoading: Bool = false
+    ) -> DSFilledButtonStyle {
+        DSFilledButtonStyle(style: style, size: size, width: width, tone: tone, isLoading: isLoading)
+    }
+}
+
+private struct FilledButtonBody<Label: View>: View {
+    let label: Label
+    let isPressed: Bool
+    let isDestructive: Bool
+    let chrome: DSFilledButtonStyle
+    @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    private var isDrawnEnabled: Bool {
+        isEnabled || chrome.isLoading
     }
 
-    public var body: some View {
-        Button(action: action) {
-            DSButtonLabel(title, icon: icon, style: style, size: size, isLoading: isLoading)
-        }
-        .buttonStyle(DSPressableButtonStyle())
-        .allowsHitTesting(isEnabled && !isLoading)
-        .opacity(!isEnabled ? .opacityDim : isLoading ? Constants.loadingOpacity : 1)
-        .animation(DSMotion.quickFade, value: isLoading)
+    private var labelColor: Color {
+        chrome.style.labelColor(isEnabled: isDrawnEnabled, isDestructive: isDestructive, tone: chrome.tone)
+    }
+
+    var body: some View {
+        label
+            .type(chrome.size.textType)
+            .multilineTextAlignment(.center)
+            .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : Constants.lineLimit)
+            .opacity(chrome.isLoading ? 0 : 1)
+            .overlay {
+                if chrome.isLoading {
+                    DSSpinner(size: .small, color: labelColor)
+                }
+            }
+            .foregroundStyle(labelColor)
+            .padding(.horizontal, chrome.width.horizontalPadding(for: chrome.size))
+            .padding(.vertical, Constants.verticalPadding)
+            .frame(maxWidth: chrome.width.maximum)
+            .fixedSize(horizontal: false, vertical: true)
+            .regularMinHeight(chrome.width.height(for: chrome.size))
+            .background(ButtonShape.pill.fill(chrome.style.backgroundColor(isEnabled: isDrawnEnabled)))
+            .modifier(ButtonInteraction(
+                shape: ButtonShape.pill,
+                isPressed: isPressed,
+                disabledOpacity: chrome.isLoading ? 1 : chrome.style.disabledOpacity
+            ))
+            .opacity(chrome.isLoading ? Constants.loadingOpacity : 1)
+            .dsMinimumHitTarget()
+            .allowsHitTesting(!chrome.isLoading)
+            .animation(DSMotion.quickFade, value: chrome.isLoading)
     }
 }
 
 public struct DSButtonLabel: View {
     private let title: String
-    private let icon: Image?
-    private let style: DSButtonStyle
-    private let size: DSButtonSize
-    private let isLoading: Bool
+    private let icon: Image
 
-    public init(
-        _ title: String,
-        icon: Image? = nil,
-        style: DSButtonStyle = .primary,
-        size: DSButtonSize = .medium,
-        isLoading: Bool = false
-    ) {
+    public init(_ title: String, icon: Image) {
         self.title = title
         self.icon = icon
-        self.style = style
-        self.size = size
-        self.isLoading = isLoading
     }
 
     public var body: some View {
         HStack(spacing: .space8) {
-            if isLoading {
-                DSSpinner(size: .small, color: style == .ghost ? .accentText : style.foregroundColor)
-            } else {
-                if let icon {
-                    icon.iconFrame(.iconSmall)
-                }
-                Text(title)
-                    .multilineTextAlignment(.center)
-            }
+            icon.iconFrame(.iconSmall)
+            Text(title)
         }
-        .type(.label3)
-        .foregroundStyle(style.foregroundColor)
-        .frame(maxWidth: .infinity)
-        // `minHeight`, not a fixed height: at large Dynamic Type / Bold Text the label grows
-        // taller and the pill grows with it instead of clipping the text.
-        .fixedSize(horizontal: false, vertical: true)
-        .frame(minHeight: size.height)
-        .background(chromeShape.fill(style.backgroundColor))
-        .overlay(chromeShape.stroke(style.borderColor, lineWidth: style.borderLineWidth))
-        .frame(minHeight: .size44)
-        .contentShape(Rectangle())
+    }
+}
+
+public struct DSButtonPair<Main: View, Other: View>: View {
+    private let main: Main
+    private let other: Other
+
+    public init(@ViewBuilder main: () -> Main, @ViewBuilder other: () -> Other) {
+        self.main = main()
+        self.other = other()
     }
 
-    private var chromeShape: some Shape {
-        Capsule()
+    public var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: .space12) {
+                other
+                main
+            }
+            VStack(spacing: .space8) {
+                main
+                other
+            }
+        }
     }
 }
 
@@ -224,6 +269,7 @@ public struct DSAnimatedButton<Content: View, Phase: Equatable>: View {
     private let size: DSButtonSize
     private let action: () -> Void
     private let content: Content
+    @ControlScale private var scale
 
     public init(
         phase: Phase,
@@ -241,10 +287,18 @@ public struct DSAnimatedButton<Content: View, Phase: Equatable>: View {
         self.content = content()
     }
 
+    private var height: CGFloat {
+        _scale.height(size.touchHeight.points)
+    }
+
     public var body: some View {
         GeometryReader { proxy in
             Button(action: action) {
                 content
+                    .foregroundStyle(style.labelColor(isEnabled: isEnabled))
+                    .multilineTextAlignment(.center)
+                    .lineLimit(Constants.lineLimit)
+                    .padding(.horizontal, isCollapsed ? .zero : .space16)
                     .animation(DSMotion.quickFade, value: phase)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     // Without this, only the pixels the label actually draws (the text glyphs)
@@ -254,15 +308,14 @@ public struct DSAnimatedButton<Content: View, Phase: Equatable>: View {
             }
             .buttonStyle(DSPressableButtonStyle())
             .allowsHitTesting(!isCollapsed && isEnabled)
-            .opacity(isEnabled ? 1 : .opacityDim)
+            .opacity(isEnabled ? 1 : style.disabledOpacity)
             .animation(DSMotion.quickFade, value: isEnabled)
             .modifier(
                 MorphingButtonChrome(
                     progress: isCollapsed ? 1 : 0,
                     expandedWidth: proxy.size.width,
-                    height: size.height,
-                    fillColor: style.backgroundColor,
-                    borderColor: style.borderColor
+                    height: height,
+                    fillColor: style.backgroundColor(isEnabled: isEnabled)
                 )
             )
             .frame(maxWidth: .infinity)
@@ -271,7 +324,7 @@ public struct DSAnimatedButton<Content: View, Phase: Equatable>: View {
                 value: isCollapsed
             )
         }
-        .frame(height: size.height)
+        .frame(height: height)
     }
 }
 
@@ -282,7 +335,6 @@ struct MorphingButtonChrome: Animatable, ViewModifier {
     let expandedWidth: CGFloat
     let height: CGFloat
     let fillColor: Color
-    let borderColor: Color
 
     nonisolated var animatableData: CGFloat {
         get { progress }
@@ -301,18 +353,25 @@ struct MorphingButtonChrome: Animatable, ViewModifier {
         content
             .frame(width: width, height: height)
             .background(Capsule().fill(fillColor))
-            .overlay(Capsule().strokeBorder(borderColor, lineWidth: .borderWidthHairline))
     }
 }
 
 #Preview("Button styles") {
     VStack(spacing: .space12) {
         ForEach(DSButtonStyle.allCases, id: \.self) { style in
-            DSButton(String(describing: style).capitalized, style: style) {}
+            Button(String(describing: style).capitalized) {}
+                .buttonStyle(.ds(style, width: .full))
         }
-        DSButton("Loading", isLoading: true) {}
-        DSButton("Disabled") {}
+        Button("Loading") {}
+            .buttonStyle(.ds(.primary, width: .full, isLoading: true))
+        Button("Unavailable") {}
+            .buttonStyle(.ds(.primary, width: .full))
             .disabled(true)
+        DSButtonPair {
+            Button("Save") {}.buttonStyle(.ds(.primary, width: .full))
+        } other: {
+            Button("Cancel") {}.buttonStyle(.ds(.ghost, width: .full))
+        }
     }
     .padding(.space24)
 }

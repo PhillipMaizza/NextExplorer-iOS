@@ -36,16 +36,13 @@ public struct DSFieldContainer<Content: View>: View {
 }
 
 /// The label above a form field or section, small, semibold, `secondaryDS`, so every
-/// labelled field and section across the app reads the same. Uppercased by default for
-/// section headers; pass `uppercased: false` for a form whose labels would otherwise shout.
+/// labelled field and section across the app reads the same.
 public struct DSFieldLabel: View {
     private let text: String
-    private let isUppercased: Bool
     @Environment(\.isGroupedListNativeForm) private var isNativeForm
 
-    public init(_ text: String, uppercased: Bool = true) {
+    public init(_ text: String) {
         self.text = text
-        isUppercased = uppercased
     }
 
     public var body: some View {
@@ -62,19 +59,16 @@ public struct DSFieldLabel: View {
         } else {
             Text(text)
                 .type(.body3(.semibold), style: .secondary)
-                .textCase(isUppercased ? .uppercase : nil)
         }
     }
 }
 
 public struct DSFieldSection<Content: View>: View {
     private let title: String
-    private let error: String?
     private let content: Content
 
-    public init(_ title: String, error: String? = nil, @ViewBuilder content: () -> Content) {
+    public init(_ title: String, @ViewBuilder content: () -> Content) {
         self.title = title
-        self.error = error
         self.content = content()
     }
 
@@ -82,9 +76,6 @@ public struct DSFieldSection<Content: View>: View {
         VStack(alignment: .leading, spacing: Device.isPhone ? .space12 : .space8) {
             DSFieldLabel(title)
             content.environment(\.hasOuterFieldLabel, true)
-            if let error {
-                DSNote(error, kind: .error)
-            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -99,7 +90,7 @@ public struct DSTextField: View {
     private let title: String
     @Binding private var text: String
     private let prompt: Text?
-    private let isInvalid: Bool
+    private let error: String?
     private let focus: FocusState<Bool>.Binding?
     @FocusState private var isOwnFocused: Bool
     @Environment(\.fieldSize) private var fieldSize
@@ -109,18 +100,18 @@ public struct DSTextField: View {
         _ title: String,
         text: Binding<String>,
         prompt: Text? = nil,
-        isInvalid: Bool = false,
+        error: String? = nil,
         focused focus: FocusState<Bool>.Binding? = nil
     ) {
         self.title = title
         _text = text
-        self.prompt = prompt.map { $0.foregroundStyle(Color.regularChromeSecondary) }
-        self.isInvalid = isInvalid
+        self.prompt = prompt
+        self.error = error
         self.focus = focus
     }
 
-    public init(_ title: String, text: Binding<String>, prompt: String, isInvalid: Bool = false) {
-        self.init(title, text: text, prompt: Text(prompt), isInvalid: isInvalid)
+    public init(_ title: String, text: Binding<String>, prompt: String, error: String? = nil) {
+        self.init(title, text: text, prompt: prompt == title ? nil : Text(prompt), error: error)
     }
 
     private var isFocused: Bool { focus?.wrappedValue ?? isOwnFocused }
@@ -135,14 +126,14 @@ public struct DSTextField: View {
                         .padding(.leading, .space4)
                         .accessibilityHidden(true)
                 }
-                box(prompt: prompt)
+                box(prompt: .fieldHint(prompt, title: title, isLabelled: true))
             }
         } else {
-            box(prompt: prompt)
+            box(prompt: .fieldHint(prompt, title: title, isLabelled: hasOuterLabel))
         }
     }
 
-    private func box(prompt: Text?) -> some View {
+    private func box(prompt: Text) -> some View {
         field(prompt: prompt)
             .textFieldStyle(.plain)
             .labelsHidden()
@@ -152,16 +143,23 @@ public struct DSTextField: View {
             .type(.body2(.regular))
             .foregroundStyle(Color.primaryDS)
             .padding(.horizontal, .space12)
-            .regularFieldChrome(isFocused: isFocused, isInvalid: isInvalid, size: fieldSize)
+            .regularFieldChrome(isFocused: isFocused, isInvalid: error != nil, size: fieldSize)
+            .fieldErrorBelow(error)
     }
 
     @ViewBuilder
-    private func field(prompt: Text?) -> some View {
+    private func field(prompt: Text) -> some View {
         if let focus {
             TextField(title, text: $text, prompt: prompt).focused(focus)
         } else {
             TextField(title, text: $text, prompt: prompt).focused($isOwnFocused)
         }
+    }
+}
+
+extension Text {
+    static func fieldHint(_ hint: Text?, title: String, isLabelled: Bool) -> Text {
+        (hint ?? Text(isLabelled ? "" : title)).foregroundStyle(Color.tertiaryText)
     }
 }
 
@@ -178,21 +176,17 @@ public extension EnvironmentValues {
 
         var body: some View {
             VStack(alignment: .leading, spacing: .space16) {
-                VStack(alignment: .leading, spacing: .space4) {
-                    DSFieldLabel("Folder name")
+                DSFieldSection("Folder name") {
                     DSTextField("Folder name", text: $name)
                 }
-                VStack(alignment: .leading, spacing: .space4) {
-                    DSFieldLabel("Label")
+                DSFieldSection("Label") {
                     DSTextField("Label", text: $filled)
                 }
-                VStack(alignment: .leading, spacing: .space4) {
-                    DSFieldLabel("Search")
+                DSFieldSection("Search") {
                     DSTextField("Search", text: $name, focused: $isFocused)
                         .task { isFocused = true }
                 }
-                VStack(alignment: .leading, spacing: .space4) {
-                    DSFieldLabel("Password")
+                DSFieldSection("Password") {
                     DSSecureField("Password", text: $secret)
                 }
             }

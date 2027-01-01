@@ -20,7 +20,7 @@ struct LaunchFolderAlerts: ViewModifier {
             title: L10n.Browse.launchFolderInfoTitle,
             message: L10n.Browse.launchFolderInfoMessage,
             confirmTitle: L10n.Common.done,
-            dismissTitle: L10n.Common.close,
+            dismissTitle: nil,
             isDismissedByTappingOutside: true,
             onConfirm: { store.send(.infoDismissed) },
             onDismiss: { store.send(.infoDismissed) }

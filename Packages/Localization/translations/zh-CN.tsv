@@ -37,11 +37,12 @@ select.selectAll	全选
 select.deselectAll	取消全选
 select.listView	列表视图
 select.gridView	网格视图
-emptyState.folderEmpty	此文件夹为空。
+emptyState.folderEmpty	此文件夹为空
+emptyState.folderEmptyBody	添加照片、文稿、视频或任何你想保存在这里的内容。
 emptyState.loadFailed	无法连接到服务器。
-emptyState.noSearchMatches	没有“%@”的结果。
+emptyState.noSearchMatches	没有“%@”的结果
 accessMode.readonly	只读
-accessMode.readwrite	读写
+accessMode.readwrite	读取和写入
 shareTarget.anyone	任何拥有链接的人
 shareTarget.users	特定用户
 directLinkMode.auto	自动
@@ -99,7 +100,7 @@ browse.deleteMessage	此操作无法撤销。
 browse.deleteLinkedSharesOne	这还会移除 1 个指向此处的共享链接。
 browse.deleteLinkedSharesMany	这还会移除 %lld 个指向此处的共享链接。
 browse.deleteLinkedSharesUnavailable	无法检查指向此处的链接。现有链接将停止工作。
-browse.searchNoMatchesInFolder	没有“%@”的结果。
+browse.searchNoMatchesInFolder	没有“%@”的结果
 browse.searchEverywhere	在所有位置搜索
 browse.searchFailed	无法搜索。请检查连接后重试。
 browse.progressExtracting	正在解压…
@@ -114,8 +115,9 @@ browse.destinationPickerMoveTitle	移动到
 browse.destinationPickerConfirmMove	移动到此处
 browse.destinationPickerCopyTitle	拷贝到
 browse.destinationPickerConfirmCopy	拷贝到此处
+browse.destinationPickerInside	在 %@ 中
 browse.actionMoveTo	移动到
-browse.actionCopyTo	拷贝到
+browse.actionCopyTo	拷贝到文件夹
 browse.destinationPickerNoFolders	此处没有文件夹
 browse.destinationPickerLoadFailed	无法加载文件夹。
 browse.destinationPickerRecent	最近使用
@@ -144,7 +146,9 @@ browse.transferCopied#other	已拷贝 %lld 项
 browse.transferMovedWithSkipped#other	已移动 %1$lld 项，跳过 %2$lld 项
 browse.transferCopiedWithSkipped#other	已拷贝 %1$lld 项，跳过 %2$lld 项
 browse.transferConflictTitle	替换项目？
+browse.transferConflictTitleOne	要替换“%@”吗？
 browse.transferConflictMessageOne	“%@”已存在于此文件夹中。
+browse.transferConflictMessageNamed	此文件夹中已存在该项目。
 browse.transferConflictMessageMany	%lld 项已存在于此文件夹中。
 browse.transferConflictReplace	替换
 browse.transferConflictKeepBoth	两者都保留
@@ -195,11 +199,13 @@ uploads.cameraDeniedTitle	需要相机访问权限
 uploads.cameraDeniedMessage	请在“设置”中允许相机访问，以便拍照或录像。
 uploads.destinationTitle	上传到
 uploads.destinationConfirm	上传到此处
+uploads.reviewPickFolderHint	请选择要将这些文件上传到的文件夹。
+uploads.destinationRootNotice	无法将文件上传到根文件夹。请打开要上传到的文件夹。
 uploads.reviewTitleOne	上传 1 个文件
 uploads.reviewTitleMany	上传 %lld 个文件
 uploads.reviewSameName	名称相同
 uploads.reviewSameNameNote	有些文件名称相同。请重命名其中一个，或将其移除。
-uploads.reviewSectionPath	路径
+uploads.reviewSectionPath	文件夹
 uploads.reviewTotal	总计 %@
 uploads.reviewChooseFolder	选择一个文件夹
 uploads.reviewUploadButton	上传
@@ -222,6 +228,8 @@ uploads.completeMany	已上传 %lld 个文件
 uploads.failedGeneric	无法上传此文件。
 uploads.clear	清除
 uploads.emptyList	暂无上传。
+uploads.emptyTitle	尚无上传
+uploads.emptyHint	你上传的文件会显示在这里，并附带实时进度。
 uploads.cancelAll	取消所有上传
 shared.navigationTitle	共享
 shared.segmentByMe	由我共享
@@ -373,15 +381,22 @@ thumbnailSettings.saveButton	保存更改
 accessRules.navigationTitle	文件夹访问规则
 accessRules.subtitle	覆盖特定路径的读写访问权限。
 accessRules.addRule	添加规则
+accessRules.errorPath	“%@”不是卷内文件夹的路径。
 accessRules.empty	未配置访问规则。
 accessRules.emptyHint	添加规则以覆盖对某路径的访问权限。
 accessRules.pathLabel	路径
 accessRules.pathPlaceholder	文稿/报告
 accessRules.recursive	应用于子文件夹
-accessRules.permissionReadWrite	读写
+accessRules.permissionReadWrite	读取和写入
 accessRules.permissionReadOnly	只读
 accessRules.permissionHidden	隐藏
 accessRules.remove	移除
+accessRules.removeMessage	“%@”将重新使用常规访问权限。
+accessRules.removeTitle	移除此规则？
+accessRules.onlyThisFolder	仅此文件夹
+accessRules.withSubfolders	包含子文件夹
+accessRules.removeRule	移除规则
+accessRules.newRule	新规则
 accessRules.unavailable	访问规则仅对管理员可用。
 accessRules.saveButton	保存更改
 settings.changesSaved	已保存更改
@@ -456,6 +471,7 @@ fileInfo.navigationTitleFolder	文件夹
 fileInfo.rowKind	种类
 fileInfo.rowSize	大小
 fileInfo.rowLocation	位置
+fileInfo.rowCoordinates	坐标
 fileInfo.rowDateModified	修改日期
 fileInfo.rowDateCreated	创建日期
 fileInfo.rowContains	包含
@@ -474,15 +490,16 @@ fileInfo.rowDateTaken	拍摄日期
 fileInfo.rowDuration	时长
 fileInfo.partialScan	已计入部分扫描：此文件夹非常大。
 permissions.title	权限
+permissions.errorAccountName	只能使用字母、数字、“.”、“-”和“_”，并以字母、数字或“_”开头。
 permissions.titleFor	“%@”的权限
 permissions.sectionMode	模式
 permissions.numericLabel	数字
 permissions.applyToEnclosed	应用于所含项目
-permissions.applyPermissions	应用权限
+permissions.apply	应用
 permissions.fieldOwner	所有者
 permissions.fieldGroup	组
 permissions.ownershipNote	更改所有权通常需要服务器上的 root 或管理员权限。
-permissions.applyOwnership	应用所有权
+permissions.modeSavedOwnershipFailed	模式已保存，但所有者和群组未保存。
 permissions.scopeOwner	所有者
 permissions.scopeGroup	组
 permissions.scopeOthers	其他
@@ -492,7 +509,8 @@ permissions.rightExecute	执行
 permissions.rightOpen	打开
 permissions.rightRun	运行
 permissions.scopeEveryone	所有人
-archive.emptyFolder	此文件夹为空。
+archive.emptyFolder	此文件夹为空
+archive.emptyArchive	此归档为空。
 archive.unreadable	此压缩包为空或无法读取。
 archive.openFailed	无法打开此文件。
 archive.openArchiveFailed	无法打开此压缩包。
@@ -501,6 +519,9 @@ archive.passwordProtected	此压缩包受密码保护。
 archive.tooManyEntries	此压缩包包含的项目过多，无法打开。
 archive.entryEncrypted	此文件已加密，无法预览。
 gallery.loadFailed	无法加载此图像。
+gallery.passwordProtected	此文档受密码保护。
+gallery.passwordPlaceholder	密码
+gallery.passwordInvalid	密码不正确。
 gallery.loadFailedTitle	无法载入“%@”
 gallery.decodeFailed	文件可能已损坏，或格式是这台 Mac 无法读取的。
 gallery.checkConnection	请检查连接，然后重试。
@@ -511,6 +532,7 @@ userManagement.searchPrompt	搜索用户
 userManagement.createUser	创建用户
 userManagement.badgeAdmin	管理员
 userManagement.emptyList	暂无用户。
+userManagement.clearSearch	清除搜索
 userManagement.noSearchMatches	没有与“%@”匹配的用户。
 userManagement.sortType	类型
 userManagement.sortName	名称
@@ -547,6 +569,8 @@ userManagement.toastVolumeRemoved	卷已移除
 userManagement.errorEmailRequired	电子邮件为必填项。
 userManagement.errorEmailInvalid	请输入有效的电子邮件地址。
 userManagement.errorUsernameRequired	用户名为必填项。
+userManagement.errorUsernameTaken	此用户名已被使用。
+userManagement.errorEmailTaken	此电子邮件已被使用。
 userManagement.errorPasswordTooShort	请至少使用 %lld 个字符。
 userDetail.fallbackName	用户
 userDetail.sectionGeneralInfo	常规信息
@@ -578,6 +602,9 @@ userDetail.dangerZoneRemoveUser	移除用户
 userDetail.volumesNone	未分配卷。
 userDetail.volumesNoneSubtitle	此用户仅能看到默认共享空间。
 userDetail.volumesAssign	分配卷
+userDetail.volumeErrorLabelTaken	此用户已有同名卷。
+userDetail.volumeErrorPathTaken	此文件夹已分配给此用户。
+userDetail.volumeErrorReservedLabel	服务器保留“%@”供自己使用。请选择其他名称。
 userDetail.volumesFootnote	卷可让用户访问默认共享空间之外的目录。移除卷绝不会删除文件。
 userDetail.volumeEditAccessibility	编辑 %@
 userDetail.volumeRemoveAccessibility	移除 %@
@@ -668,6 +695,7 @@ browse.searchShowMore	显示更多
 browse.searchMatchedByName	名称
 browse.searchMatchedByContent	内容
 browse.searchMatchedByBoth	名称和内容
+browse.searchFoundInLine	在第 %1$lld 行找到：“%2$@”
 createShare.errorPasswordRequired	请输入密码或关闭密码保护。
 filter.all	所有类型
 filter.folders	文件夹
@@ -698,6 +726,10 @@ login.serverInfoNeedCertificateDetail	仅当对方说服务器需要时
 login.serverInfoTitle	什么是服务器？
 login.serverInfoBody	NextExplorer 连接到你自己的 NextExplorer 服务器。管理员负责运行服务器、创建账户并与你分享其网址。输入该网址即可登录。\n\n还没有服务器？安装指南将教你如何自行搭建。
 login.serverInfoGuide	打开安装指南
+login.serverInfoSetupTitle	自己设置服务器
+login.serverInfoAdminTitle	别人已为我设置好
+login.serverInfoAdminBody	向对方索取服务器的网址和你的账户，然后在此输入。
+login.serverInfoBack	返回登录
 login.ssoButton	使用 SSO 登录
 login.ssoOnlyNote	此服务器使用单点登录。你将在安全窗口中使用组织账户登录。
 login.errorSso	单点登录未完成。请重试。
@@ -743,7 +775,7 @@ offline.downloadingName	正在下载 %@
 offline.progressCount	%lld/%lld 个文件
 offline.downloadFailed	无法完成离线下载。
 offline.selectionTitle	下载以供离线使用
-offline.selectionEmpty	此文件夹为空。
+offline.selectionEmpty	此文件夹为空
 offline.selectionLoadFailed	无法加载此文件夹。
 offline.selectionEstimate	预计下载量
 offline.selectionDownload	下载
@@ -753,6 +785,7 @@ offline.badgeAvailable	可离线使用
 offline.manageRow	管理离线文件
 offline.manageTitle	离线文件
 offline.manageEmpty	没有为离线使用下载任何内容。
+offline.manageEmptyTitle	尚未下载任何内容
 offline.preferOfflineToggle	播放已下载的副本
 offline.preferOfflineSubtitle	可用时使用已下载的视频而非流式播放。
 offline.tunnelSpeedNote	通过远程隧道访问服务器可能会降低下载速度。下载大文件时，请连接到同一网络并使用服务器的本地地址。
@@ -789,6 +822,8 @@ browse.today	今天
 browse.yesterday	昨天
 downloadQueue.navigationTitle	下载队列
 downloadQueue.emptyList	没有进行中的下载。
+downloadQueue.emptyTitle	尚无下载
+downloadQueue.emptyHint	你下载的文件会显示在这里，并附带实时进度。
 downloadQueue.statusSaved	已保存
 downloadQueue.cancelAll	取消所有下载
 downloadQueue.barFailedOne	1 个下载失败
@@ -891,7 +926,7 @@ login.addClientCertificate	添加证书
 login.manageClientCertificate	管理证书
 settings.clientCertificate	客户端证书
 settings.clientCertificateNone	无
-media.clientCertificateUnsupported	无法从要求客户端证书的服务器流式播放此格式。请下载文件后播放。
+media.clientCertificateUnsupported	无法从要求客户端证书的服务器流式播放此格式。
 clientCertificate.title	客户端证书
 clientCertificate.intro	有些服务器只允许出示客户端证书 (mTLS) 的设备访问。请选择为此服务器提供给您的 .p12 或 .pfx 文件。
 clientCertificate.serverLabel	服务器
@@ -963,6 +998,7 @@ settings.uploadDefaultsWithoutAsking	上传时不询问
 settings.uploadDefaultsFooter	你从其他 App 共享到 NextExplorer 的照片和文件会从这个文件夹开始。打开“上传时不询问”后，它们会直接上传到这里。
 settings.uploadDefaultsClear	每次询问
 common.change	更改
+common.add	添加
 shareUpload.sessionUnreadable	NextExplorer 无法读取此设备上的登录信息。请先打开一次 NextExplorer,然后再次分享。
 shareUpload.keepOpen	准备完成前请保持此窗口打开。
 shareUpload.checking	正在检查与 %@ 的连接…
@@ -1139,12 +1175,12 @@ trashSettings.verifyOk	每个卷的回收站均一致。
 trashSettings.verifyIssues	发现的问题：%lld
 trashSettings.zoneProblems	问题：%lld
 trashSettings.journalHeader	日志
-trashSettings.eventEvicted	为释放空间，"%@" 在保留期结束前被删除
-trashSettings.eventAdopted	中断后恢复了 "%@"
-trashSettings.eventLost	"%@" 的内容缺失
-trashSettings.eventFailed	无法删除 "%@"
+trashSettings.eventEvicted	为释放空间，“%@” 在保留期结束前被删除
+trashSettings.eventAdopted	中断后恢复了 “%@”
+trashSettings.eventLost	“%@” 的内容缺失
+trashSettings.eventFailed	无法删除 “%@”
 trashSettings.eventBreaker	同时缺失的项目过多：未做任何更改
-trashSettings.eventForgotten	管理员忘记了 "%@"
+trashSettings.eventForgotten	管理员忘记了 “%@”
 trashSettings.eventVersionEvicted	为释放空间移除了“%@”的一个版本
 trashSettings.eventVersionFailed	无法移除一个版本
 trashSettings.eventVersionLost	一个版本的内容缺失
@@ -1210,6 +1246,7 @@ apiTokens.fieldAccess	访问权限
 apiTokens.fieldExpiry	到期
 apiTokens.fieldLastUsed	上次使用
 apiTokens.fieldCreated	创建时间
+apiTokens.fieldStatus	状态
 apiTokens.fieldName	名称
 apiTokens.fieldPassword	您的密码
 apiTokens.formTitle	新建 API 令牌
@@ -1243,6 +1280,7 @@ changePassword.addNavigationTitle	添加密码
 changePassword.addSubmitButton	添加密码
 ffmpegSettings.ffmpegPlaceholder	/usr/local/bin/ffmpeg
 ffmpegSettings.ffprobePlaceholder	/usr/local/bin/ffprobe
+ffmpegSettings.ffprobeTitle	FFprobe
 login.codeField	验证码
 login.codeIntroAuthenticator	此账户需要进行第二步验证。请输入验证器 App 中的 6 位验证码。
 login.codeIntroRecovery	输入您的一个恢复码。每个恢复码只能使用一次。
@@ -1324,8 +1362,8 @@ trash.title	回收站
 trash.searchPrompt	搜索废纸篓
 trash.moveToTrash	移至回收站
 trash.deletePermanently	永久删除
-trash.deleteMessage#other	它会进入回收站，回收站会将已删除项目保留 %lld 天，以便恢复。
-trash.deleteMessageGeneric	它会进入回收站，已删除的项目可从回收站恢复。
+trash.deleteMessage#other	回收站会将已删除项目保留 %lld 天，以便恢复。
+trash.deleteMessageGeneric	已删除的项目可以从回收站恢复。
 trash.deleteSomePermanent#other	其中 %lld 项无法移至回收站，将被永久删除。
 trash.reasonDisabled	回收站已关闭。
 trash.reasonOtherDevice	它与所在卷的回收站不在同一磁盘上。
@@ -1365,7 +1403,7 @@ trash.confirmDeleteMessage#other	%lld 项将被永久删除。此操作无法撤
 trash.confirmEmptyTitle	清空回收站？
 trash.confirmEmptyMessage	回收站中的所有内容都将被永久删除。此操作无法撤销。
 trash.restored#other	已还原 %lld 项
-trash.renamed	"%1$@" 已还原为 "%2$@"：原名称已被占用。
+trash.renamed	“%1$@” 已还原为 “%2$@”：原名称已被占用。
 trash.notRestored#other	%lld 项无法还原.
 trash.deletedPermanently#other	已永久删除 %lld 项
 trash.notDeleted#other	%lld 项无法删除.
@@ -1391,7 +1429,7 @@ trash.sharesRestored#other	已恢复 %lld 个共享链接
 trash.sharesDropped#other	已删除 %lld 个共享链接
 trash.loadFailed	无法加载回收站。
 trash.folderLoadFailed	无法打开此文件夹。
-trash.folderEmpty	此文件夹为空。
+trash.folderEmpty	此文件夹为空
 trash.restoring	正在恢复…
 trash.columnOriginalLocation	原位置
 trash.columnDeletedBy	删除者
@@ -1402,6 +1440,7 @@ media.subtitles	字幕
 media.tracks	音频和字幕
 serverTools.navigationTitle	服务器工具
 serverTools.subtitle	服务器用于缩略图、搜索和压缩包的可选程序。
+serverTools.unavailable	服务器工具仅供管理员使用。
 serverTools.installed	已安装
 serverTools.missing	缺失
 serverTools.notUsed	未使用
@@ -1414,6 +1453,10 @@ shareUpload.startedDeferred	已为 NextExplorer 保存。请打开应用上传�
 menu.goToFolderPlaceholder	文稿/报告
 menu.toggleSidebar	显示或隐藏边栏
 menu.hideInspector	隐藏检查器
+menu.newFolder	新建文件夹
+menu.newFile	创建文件
+menu.getInfo	显示简介
+menu.selectAll	全选
 emptyState.dropHintFiles	你也可以从“文件”或“照片”将文件拖到这里。
 emptyState.dropHintFinder	你也可以从“访达”将文件拖到这里。
 login.stepServer	服务器
@@ -1436,6 +1479,7 @@ common.decrease	减少
 common.increase	增加
 common.moreInfo	更多信息
 common.retryFailed	重试失败项
+common.filters	筛选
 common.clearFinished	清除已完成
 versionedFiles.pathHeader	路径
 versionedFiles.versionsHeader	版本
@@ -1477,11 +1521,14 @@ requireSignIn.toggle	要求登录
 emptyGuide.goToBrowse	前往浏览
 emptyGuide.favoritesTitle	一键直达文件夹
 emptyGuide.favoritesTitleTouch	轻点一下直达文件夹
+emptyGuide.favoritesTitleCard	选择你喜爱的文件夹
 emptyGuide.favoritesBody	在“浏览”中右键点按文件夹并选择“%1$@”。\n它会显示在这里，用“%2$@”可为它设置名称、颜色和图标。
 emptyGuide.favoritesBodyTouch	在“浏览”中按住文件夹并选择“%1$@”。\n它会显示在这里，用“%2$@”可为它设置名称、颜色和图标。
 emptyGuide.sharedTitle	通过链接共享
+emptyGuide.sharedTitleCard	尚未共享任何内容
 emptyGuide.sharedBody	在“浏览”中右键点按文件或文件夹并选择“%@”。\n链接会显示在这里，并注明谁可以打开以及有效期限。
 emptyGuide.sharedBodyTouch	在“浏览”中按住文件或文件夹并选择“%@”。\n链接会显示在这里，并注明谁可以打开以及有效期限。
+emptyGuide.sharedBodyCard	你在“浏览”中创建的链接会显示在这里，并标明谁可以打开。
 emptyGuide.sharedWithMeTitle	还没有人与你共享内容
 emptyGuide.offlineTitle	将文件保留在这台 Mac 上
 emptyGuide.offlineTitleDevice	将文件保留在这台设备上
@@ -1560,6 +1607,17 @@ emptyGuide.listFailedNoAccessTitle	你没有访问权限
 emptyGuide.listFailedNoAccessBody	请让服务器管理员为你的账户授予访问权限。
 emptyGuide.listFailedOtherTitle	无法载入此列表
 emptyGuide.listFailedOtherBody	请稍后重试。如果反复出现，下方的详细信息可以帮助服务器管理员。
+emptyGuide.listFailedOtherBodyShort	请稍后重试。
+emptyGuide.showDetails	显示详细信息
+emptyGuide.hideDetails	隐藏详细信息
+emptyGuide.noConnection	无连接
+emptyGuide.noResponse	无响应
+emptyGuide.status403	禁止访问
+emptyGuide.status404	未找到
+emptyGuide.status500	服务器内部错误
+emptyGuide.status502	网关错误
+emptyGuide.status503	服务不可用
+emptyGuide.status504	网关超时
 macSettings.addAccountOnHeader	添加账户到
 macSettings.anotherServer	其他服务器
 macSettings.anotherServerDetail	输入服务器地址
@@ -1607,3 +1665,11 @@ browse.launchFolderInfoTitle	主文件夹
 browse.launchFolderInfoMessage	此文件夹会在启动 App 时打开。要更改它，请在其他文件夹的“更多”菜单中选择“启动时打开”。
 settings.toggleShowExtensionWhenRenaming	重命名时显示扩展名
 settings.toggleShowExtensionWhenRenamingInfo	重命名输入框会隐藏 .pdf 等文件扩展名，并在保存时补回，避免重命名时意外更改文件类型。打开后可查看并编辑扩展名。
+settings.toggleShowExtensionWhenRenamingHint	关闭时，重命名不会意外更改文件类型。
+settings.brandingNameAndLogo	名称和标志
+settings.serverFeaturesHeader	功能
+settings.storageFootnoteDevice	清除缓存只影响此设备；服务器上的内容不会改变。
+settings.sectionPasting	粘贴
+settings.moreAccountsBadge	+%lld
+settings.switchAccountTitle	切换账户？
+settings.switchAccountMessage	切换到 %2$@ 上的 %1$@？

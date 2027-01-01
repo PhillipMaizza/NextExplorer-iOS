@@ -13,6 +13,7 @@ private enum Metrics {
     static let bottomPadding: CGFloat = .space48
     static let footerSpacing: CGFloat = .space12
     static let passwordPlaceholder = "••••••"
+    static let passwordFieldID = "password"
 }
 
 /// Installs, replaces or removes the client certificate for one server. A native form sheet on
@@ -70,7 +71,11 @@ public struct ClientCertificateSheet: View {
 
     private var phoneBody: some View {
         DSDynamicHeightSheet(maxHeightFraction: DSSheetHeight.tallFraction, dragIndicator: .hidden) {
-            phoneForm
+            ScrollViewReader { proxy in
+                phoneForm
+                    .onChange(of: store.failure) { showPasswordField(proxy) }
+                    .onChange(of: store.pendingFile?.name) { showPasswordField(proxy) }
+            }
         } footer: {
             DSSheetFooter {
                 VStack(spacing: Metrics.footerSpacing) {
@@ -80,10 +85,15 @@ public struct ClientCertificateSheet: View {
         }
     }
 
+    private func showPasswordField(_ proxy: ScrollViewProxy) {
+        guard store.pendingFile != nil else { return }
+        withAnimation(DSMotion.stateFade) { proxy.scrollTo(Metrics.passwordFieldID, anchor: .center) }
+    }
+
     private var phoneForm: some View {
         VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
             DSSheetHeader(
-                icon: IconKit.shield,
+                icon: IconKit.certificate,
                 title: L10n.ClientCertificate.title,
                 closeAccessibilityLabel: L10n.Common.close
             ) {
@@ -93,7 +103,7 @@ public struct ClientCertificateSheet: View {
                 .type(.body3(.regular), style: .secondary)
                 .fixedSize(horizontal: false, vertical: true)
 
-            if let failure = store.failure {
+            if let failure = store.failure, failure != .wrongPassword {
                 DSNote(failure.message, kind: .error)
             }
 
@@ -125,11 +135,13 @@ public struct ClientCertificateSheet: View {
                     DSSecureField(
                         L10n.ClientCertificate.passwordLabel,
                         text: $store.passphrase.sending(\.passphraseChanged),
-                        prompt: Text(verbatim: Metrics.passwordPlaceholder)
+                        prompt: Text(verbatim: Metrics.passwordPlaceholder),
+                        error: store.failure == .wrongPassword ? store.failure?.message : nil
                     )
                     .submitLabel(.done)
                     .onSubmit { store.send(.installButtonTapped) }
                 }
+                .id(Metrics.passwordFieldID)
             }
         }
         .padding(.horizontal, Metrics.horizontalPadding)
@@ -140,23 +152,27 @@ public struct ClientCertificateSheet: View {
     @ViewBuilder
     private var footerButtons: some View {
         if store.pendingFile != nil {
-            DSButton(store.confirmButton.title, style: .primary, isLoading: store.isImporting) {
+            Button(store.confirmButton.title) {
                 store.send(.installButtonTapped)
             }
+            .buttonStyle(.ds(.primary, width: .full, isLoading: store.isImporting))
             .disabled(!store.isConfirmButtonEnabled)
-            DSButton(L10n.ClientCertificate.chooseAnother, style: .tertiary) {
+            Button(L10n.ClientCertificate.chooseAnother) {
                 store.send(.chooseFileButtonTapped)
             }
+            .buttonStyle(.ds(.tertiary, width: .full))
             .disabled(store.isImporting)
         } else {
-            DSButton(store.confirmButton.title, style: .primary) {
+            Button(store.confirmButton.title) {
                 store.send(.chooseFileButtonTapped)
             }
+            .buttonStyle(.ds(.primary, width: .full))
             .disabled(!store.isConfirmButtonEnabled)
             if store.installedSummary != nil {
-                DSButton(L10n.ClientCertificate.remove, style: .destructiveText) {
+                Button(L10n.ClientCertificate.remove) {
                     store.send(.removeButtonTapped)
                 }
+                .buttonStyle(.ds(.destructiveText, width: .full))
             }
         }
     }

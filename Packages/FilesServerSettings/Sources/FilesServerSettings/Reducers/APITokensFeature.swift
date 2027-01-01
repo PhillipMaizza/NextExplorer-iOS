@@ -60,6 +60,11 @@ public struct APITokensFeature {
         var issued: IssuedAPIToken?
         var rename: Rename?
         var tokenPendingRevoke: APIToken?
+        var openTokenID: APIToken.ID?
+
+        var openToken: APIToken? {
+            tokens.first { $0.id == openTokenID }
+        }
 
         var now: Date {
             @Dependency(\.date.now) var now
@@ -123,6 +128,8 @@ public struct APITokensFeature {
         case createSubmitted
         case createResponse(Result<IssuedAPIToken, FilesClientError>)
         case issuedDismissed
+        case tokenTapped(APIToken)
+        case tokenClosed
         case renameButtonTapped(APIToken)
         case renameCancelled
         case renameSubmitted
@@ -234,6 +241,15 @@ public struct APITokensFeature {
                 state.issued = nil
                 return .none
 
+            case let .tokenTapped(token):
+                state.openTokenID = token.id
+                return .none
+
+            case .tokenClosed:
+                state.openTokenID = nil
+                state.errorMessage = nil
+                return .none
+
             case let .renameButtonTapped(token):
                 guard !state.isWorking else { return .none }
                 state.errorMessage = nil
@@ -306,6 +322,7 @@ public struct APITokensFeature {
             case let .revokeResponse(.success(id)):
                 state.isWorking = false
                 state.tokens.removeAll { $0.id == id }
+                state.openTokenID = nil
                 return .none
 
             case let .revokeResponse(.failure(error)):

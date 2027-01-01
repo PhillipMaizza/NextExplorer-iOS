@@ -12,20 +12,17 @@ public extension Color {
     /// Text, icons and spinners on an `accent` fill, which stays light in both appearances.
     static let onAccent = Color.black
     static let primaryDS = Color("TextPrimary", bundle: .module)
-    static let secondaryDS = Color("TextSecondary", bundle: .module)
+    static let secondaryDS = Color.regularChromeSecondary
     /// Tertiary text, dimmer than `secondaryDS`, no asset of its own so it stays a
     /// derived tone rather than a third hand tuned light/dark pair to maintain.
     static let tertiaryDS = Color.secondaryDS.opacity(.opacityMuted)
-    #if os(macOS)
-        static let secondaryText = Color.regularChromeSecondary
-        static let tertiaryText = Color.regularChromeTertiary
-    #else
-        static let secondaryText = Color.secondaryDS
-        static let tertiaryText = Color.tertiaryDS
-    #endif
+    static let secondaryText = Color.regularChromeSecondary
+    static let tertiaryText = Color.regularChromeTertiary
     static let positive = Color("Success", bundle: .module)
-    static let attention = Color("Warning", bundle: .module)
+    static let attention = Color.accentText
     static let negative = Color("Danger", bundle: .module)
+    static let positiveFill = Color("SuccessFill", bundle: .module)
+    static let negativeFill = Color("DangerFill", bundle: .module)
     /// Danger/success tuned for use AS TEXT: lighter in dark mode so error/success copy stays
     /// AA legible on the elevated dark `backgroundSecondary` surface, where the saturated fill
     /// colors fall below 4.5:1. `Color.negative`/`Color.positive` stay the fill/icon colors,
@@ -34,7 +31,11 @@ public extension Color {
     static let positiveText = Color("SuccessText", bundle: .module)
     static let backgroundPrimary = Color("Background", bundle: .module)
     static let backgroundSecondary = Color("Surface", bundle: .module)
-    /// Default element divider/border (input fields, dividers).
+    /// Default element divider/border.
     static let borderPrimary = Color("Border", bundle: .module)
+    static let fieldBorder = Color("FieldBorder", bundle: .module)
+    static let buttonFill = Color("ButtonFill", bundle: .module)
+    static let unavailableFill = Color("UnavailableFill", bundle: .module)
+    static let unavailableText = Color("UnavailableText", bundle: .module)
     static let primaryInverted = Color("TextPrimaryInverted", bundle: .module)
 }

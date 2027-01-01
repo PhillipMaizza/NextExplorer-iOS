@@ -22,13 +22,13 @@
                         MacGuideButton(title: L10n.EmptyGuide.goBack, icon: IconKit.regularToolbarBack) {
                             previousFolder()
                         }
-                        .buttonStyle(.regularDS(.primary))
+                        .buttonStyle(.ds(.primary))
                     }
                     if let enclosingFolder {
                         MacGuideButton(title: L10n.Menu.enclosingFolder, icon: IconKit.regularToolbarUp) {
                             enclosingFolder()
                         }
-                        .buttonStyle(.regularDS(.outline))
+                        .buttonStyle(.ds(.secondary))
                     }
                 }
                 .padding(.top, .space8)
@@ -43,20 +43,20 @@
 
         var body: some View {
             EmptyGuide(title: L10n.EmptyGuide.serverProblemTitle) {
-                EmptyGuideTile(icon: IconKit.warning)
+                EmptyGuideTile(icon: IconKit.error)
             } detail: {
                 Text(L10n.EmptyGuide.serverProblemBody)
                     .type(.body1(.regular), style: .secondary)
                 HStack(spacing: .space8) {
                     if let retry {
-                        MacGuideButton(title: L10n.Common.retry, icon: IconKit.toolbarRefresh) { retry() }
-                            .buttonStyle(.regularDS(.primary))
+                        MacGuideButton(title: L10n.Common.retry, icon: IconKit.retry) { retry() }
+                            .buttonStyle(.ds(.primary))
                     }
                     if let previousFolder {
                         MacGuideButton(title: L10n.EmptyGuide.goBack, icon: IconKit.regularToolbarBack) {
                             previousFolder()
                         }
-                        .buttonStyle(.regularDS(.outline))
+                        .buttonStyle(.ds(.secondary))
                     }
                 }
                 .padding(.top, .space8)

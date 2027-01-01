@@ -42,23 +42,20 @@ public struct ServerDetailsView: View {
                 if let error = store.errorMessage {
                     DSNote(error, kind: .error)
                 }
-
-                DSSaveButton(
-                    L10n.ServerDetails.updateButton,
-                    isSaving: store.isSaving,
-                    isDirty: store.isDirty,
-                    isEnabled: store.isSaveEnabled
-                ) {
-                    store.send(.updateButtonTapped)
-                }
-                .padding(.top, .space4)
-                .formActionAlignment()
             }
             .padding(.horizontal, Metrics.horizontalPadding)
             .padding(.top, Metrics.logoSize / 2 + Metrics.contentSpacing)
             .padding(.bottom, Metrics.contentSpacing)
         }
-        .backgroundGradient()
+        .backgroundGradient(bottomEdge: .faded)
+        .settingsSaveBar(SettingsSaveBar(
+            saveTitle: L10n.ServerDetails.updateButton,
+            isSaving: store.isSaving,
+            isSaveEnabled: store.isSaveEnabled,
+            isDirty: store.isDirty,
+            onSave: { store.send(.updateButtonTapped) },
+            onDiscard: { store.send(.discardButtonTapped) }
+        ))
         .navigationTitle(L10n.Settings.rowBranding)
         .navigationBarTitleDisplayMode(.inline)
         .scrollDismissesKeyboard(.interactively)
@@ -99,11 +96,12 @@ public struct ServerDetailsView: View {
     private var detailsCard: some View {
         Card {
             VStack(spacing: Metrics.sectionSpacing) {
-                section(L10n.ServerDetails.nameLabel, error: store.nameError) {
+                section(L10n.ServerDetails.nameLabel) {
                     DSTextField(
                         L10n.ServerDetails.nameLabel,
                         text: $store.nameDraft.sending(\.nameChanged),
-                        prompt: Text(L10n.ServerDetails.namePlaceholder)
+                        prompt: Text(L10n.ServerDetails.namePlaceholder),
+                        error: store.nameError
                     )
                     .textInputAutocapitalization(.words)
                     .autocorrectionDisabled()
@@ -129,17 +127,10 @@ public struct ServerDetailsView: View {
         }
     }
 
-    private func section(
-        _ title: String,
-        error: String? = nil,
-        @ViewBuilder content: () -> some View
-    ) -> some View {
+    private func section(_ title: String, @ViewBuilder content: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: Metrics.fieldSpacing) {
-            DSFieldLabel(title, uppercased: false)
+            DSFieldLabel(title)
             content()
-            if let error {
-                DSNote(error, kind: .error)
-            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

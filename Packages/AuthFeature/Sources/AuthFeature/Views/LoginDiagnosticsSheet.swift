@@ -62,7 +62,8 @@ struct LoginDiagnosticsSheet: View {
             HStack {
                 Text(L10n.Login.diagnosticsTitle).type(.headline4)
                 Spacer(minLength: .zero)
-                DSCloseButton(style: .dialog, action: onClose)
+                DSCloseButton(action: onClose)
+                    .keyboardShortcut(.cancelAction)
             }
             console
             Text(L10n.Login.diagnosticsIntro)
@@ -78,7 +79,7 @@ struct LoginDiagnosticsSheet: View {
                     }
                     .frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.regularDS(.outline, size: FormSheetMetrics.buttonSize))
+                .buttonStyle(.ds(.secondary, size: FormSheetMetrics.buttonSize))
                 Button {
                     PlatformPasteboard.copy(text)
                 } label: {
@@ -89,7 +90,7 @@ struct LoginDiagnosticsSheet: View {
                     }
                     .frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.regularDS(.primary, size: FormSheetMetrics.buttonSize))
+                .buttonStyle(.ds(.primary, size: FormSheetMetrics.buttonSize))
                 .keyboardShortcut(.defaultAction)
             }
         }
@@ -163,14 +164,14 @@ struct LoginDiagnosticsSheet: View {
             } footer: {
                 DSSheetFooter {
                     VStack(spacing: .space12) {
-                        DSButton(L10n.Common.copy, icon: IconKit.copy, style: .primary) {
+                        Button {
                             PlatformPasteboard.copy(text)
+                        } label: {
+                            DSButtonLabel(L10n.Common.copy, icon: IconKit.copy)
                         }
-                        ShareLink(item: text) {
-                            Text(L10n.Common.share)
-                                .frame(maxWidth: .infinity, minHeight: .size48)
-                        }
-                        .buttonStyle(.regularDS(.ghost))
+                        .buttonStyle(.ds(.primary, width: .full))
+                        ShareLink(item: text) { Text(L10n.Common.share) }
+                            .buttonStyle(.ds(.ghost, size: .large, width: .full))
                     }
                 }
             }

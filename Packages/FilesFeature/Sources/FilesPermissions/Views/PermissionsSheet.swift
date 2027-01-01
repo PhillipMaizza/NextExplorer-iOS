@@ -63,9 +63,10 @@ package struct PermissionsSheet: View {
         VStack(alignment: .leading, spacing: Constants.contentSpacing) {
             if let loadError = store.phase.errorMessage {
                 DSNote(loadError, kind: .error)
-                DSButton(L10n.Common.retry, style: .secondary) {
+                Button(L10n.Common.retry) {
                     store.send(.retryButtonTapped)
                 }
+                .buttonStyle(.ds(.secondary, width: .full))
             }
 
             if store.phase == .loading, store.permissions == nil {
@@ -90,19 +91,11 @@ package struct PermissionsSheet: View {
                 if let actionError = store.actionError {
                     DSNote(actionError, kind: .error)
                 }
-                DSButton(
-                    L10n.Permissions.applyOwnership,
-                    style: .secondary,
-                    isLoading: store.saveStep.isSavingOwnership
-                ) {
-                    store.send(.applyOwnershipButtonTapped)
+                Button(L10n.Permissions.apply) {
+                    store.send(.saveButtonTapped)
                 }
-                .disabled(!store.isOwnershipDirty || store.saveStep.isSavingMode)
-
-                DSButton(L10n.Permissions.applyPermissions, style: .primary, isLoading: store.saveStep.isSavingMode) {
-                    store.send(.applyModeButtonTapped)
-                }
-                .disabled(!store.isModeDirty || store.saveStep.isSavingOwnership)
+                .buttonStyle(.ds(.primary, width: .full, isLoading: store.saveStep.isBusy))
+                .disabled(!store.isDirty)
             }
         }
     }
@@ -178,7 +171,7 @@ package struct PermissionsSheet: View {
     private var ownershipSection: some View {
         VStack(alignment: .leading, spacing: Constants.sectionSpacing) {
             VStack(alignment: .leading, spacing: .space4) {
-                DSFieldLabel(L10n.Permissions.fieldOwner, uppercased: false)
+                DSFieldLabel(L10n.Permissions.fieldOwner)
                 DSTextField(
                     L10n.Permissions.fieldOwner,
                     text: $store.ownerDraft.sending(\.ownerDraftChanged)
@@ -189,14 +182,14 @@ package struct PermissionsSheet: View {
             .environment(\.hasOuterFieldLabel, true)
 
             VStack(alignment: .leading, spacing: .space4) {
-                DSFieldLabel(L10n.Permissions.fieldGroup, uppercased: false)
+                DSFieldLabel(L10n.Permissions.fieldGroup)
                 DSTextField(
                     L10n.Permissions.fieldGroup,
                     text: $store.groupDraft.sending(\.groupDraftChanged)
                 )
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
-                .onSubmit { store.send(.applyOwnershipButtonTapped) }
+                .onSubmit { store.send(.saveButtonTapped) }
             }
             .environment(\.hasOuterFieldLabel, true)
 

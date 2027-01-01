@@ -112,7 +112,7 @@ public struct FileTypeIcon: View {
 
     private static func mediaGlyph(_ kind: String) -> Image? {
         if FileItem.isArchiveKind(kind) || Constants.javaArchiveKinds.contains(kind) {
-            return IconKit.kindArchive
+            return IconKit.archiveDocument
         }
         if FileItem.isImageKind(kind) || FileItem.isRawImageKind(kind) {
             return IconKit.photo
@@ -131,7 +131,7 @@ public struct FileTypeIcon: View {
             return IconKit.kindInstaller
         }
         if FileItem.fontExtensions.contains(kind) {
-            return IconKit.kindFont
+            return IconKit.textformat
         }
         if Constants.databaseKinds.contains(kind) {
             return IconKit.kindDatabase

@@ -6,7 +6,7 @@ import SampleData
 import SwiftUI
 
 private enum Constants {
-    static let rowIconSize: CGFloat = .iconMedium
+    static let rowIconSize: CGFloat = .size32
     static let chevronSize: CGFloat = .iconSmall
     /// Uneven placeholder widths, so the redacted rows do not line up as one flat column.
     static let skeletonNames = [7, 12, 5, 10, 8, 14].map { String(repeating: "M", count: $0) }
@@ -44,6 +44,8 @@ public struct DestinationPickerView: View {
     #if os(iOS)
         private var pickerBody: some View {
             content
+                .scrollContentBackground(.hidden)
+                .background(Color.backgroundPrimary)
                 .navigationTitle(store.navigationTitle)
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
@@ -73,13 +75,6 @@ public struct DestinationPickerView: View {
                             .accessibilityLabel(L10n.Browse.newFolderTitle)
                         }
                     }
-                    ToolbarItem(placement: .topBarTrailing) {
-                        Button { store.send(.confirmButtonTapped) } label: {
-                            toolbarIcon(IconKit.checkmark, color: store.canConfirm ? Color.accent : Color.tertiaryDS)
-                        }
-                        .disabled(!store.canConfirm)
-                        .accessibilityLabel(store.purpose.confirmTitle)
-                    }
                 }
                 .searchable(
                     text: $store.searchQuery.sending(\.searchQueryChanged),
@@ -104,7 +99,13 @@ public struct DestinationPickerView: View {
                                 store.send(.breadcrumbButtonTapped(path: path))
                             }
                         }
+                        Button(store.purpose.confirmTitle) { store.send(.confirmButtonTapped) }
+                            .buttonStyle(.ds(.primary, width: .full))
+                            .disabled(!store.canConfirm)
+                            .padding(.horizontal, .space16)
+                            .padding(.vertical, .space8)
                     }
+                    .dsBottomBarBackground()
                 }
                 .animation(DSMotion.stateFade, value: store.refusalMessage)
                 .dsSheet(item: $store.scope(state: \.newFolder, action: \.newFolder)) { folderStore in
@@ -138,12 +139,12 @@ public struct DestinationPickerView: View {
                 DSSpinner()
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             case let .failed(message):
-                EmptyStateView(icon: IconKit.warning, message: message) {
+                EmptyStateView(icon: IconKit.error, message: message) {
                     store.send(.retryButtonTapped)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             case let .searchFailed(message):
-                EmptyStateView(icon: IconKit.warning, message: message)
+                EmptyStateView(icon: IconKit.error, message: message)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             case .noFolders:
                 EmptyStateView(icon: IconKit.folder, message: L10n.Browse.destinationPickerNoFolders)
@@ -160,6 +161,17 @@ public struct DestinationPickerView: View {
                 .listStyle(.insetGrouped)
             case .folders:
                 DSGroupedList {
+                    if !store.phoneFolderRows.isEmpty {
+                        Section {
+                            ForEach(store.phoneFolderRows) { row in
+                                openButton(row)
+                            }
+                        } header: {
+                            if let title = store.phoneFoldersTitle {
+                                Text(title)
+                            }
+                        }
+                    }
                     if store.showsRecentsSection {
                         Section(L10n.Browse.destinationPickerRecent) {
                             ForEach(store.phoneRecentRows) { row in
@@ -172,11 +184,6 @@ public struct DestinationPickerView: View {
                             ForEach(store.phoneLocationRows) { row in
                                 Button { store.send(.locationButtonTapped(row.id)) } label: { folderRow(row) }
                             }
-                        }
-                    }
-                    Section {
-                        ForEach(store.phoneFolderRows) { row in
-                            openButton(row)
                         }
                     }
                 }
@@ -200,13 +207,9 @@ public struct DestinationPickerView: View {
             folderRow(row.title, subtitle: row.subtitle, icon: row.glyph)
         }
 
-        private func folderRow(_ name: String, subtitle: String?, icon: Image = IconKit.folder) -> some View {
+        private func folderRow(_ name: String, subtitle: String?, icon: Image = IconKit.folderFill) -> some View {
             HStack(spacing: .space12) {
-                icon
-                    .resizable()
-                    .scaledToFit()
-                    .foregroundStyle(Color.accent)
-                    .frame(width: Constants.rowIconSize, height: Constants.rowIconSize)
+                FolderTile(size: Constants.rowIconSize, glyph: icon)
                 VStack(alignment: .leading, spacing: .space2) {
                     Text(name)
                         .type(.body2(.regular), style: .primaryOnSurface)

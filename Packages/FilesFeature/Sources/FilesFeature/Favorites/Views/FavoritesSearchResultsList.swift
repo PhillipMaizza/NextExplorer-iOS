@@ -59,7 +59,7 @@ struct FavoritesSearchResultsList: View {
                         }
                     )
                 }
-                .backgroundGradient()
+                .backgroundGradient(bottomEdge: .faded)
             }
         #elseif os(iOS)
             if isRegularLayout {
@@ -97,8 +97,9 @@ struct FavoritesSearchResultsList: View {
             }
         }
         .listStyle(.insetGrouped)
+        .contentMargins(.top, .space4, for: .scrollContent)
         .scrollContentBackground(.hidden)
-        .backgroundGradient()
+        .backgroundGradient(bottomEdge: .faded)
         .scrollPullOffset($pullOffset)
         .dismissKeyboardOnTap()
     }

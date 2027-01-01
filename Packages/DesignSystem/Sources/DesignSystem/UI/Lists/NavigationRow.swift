@@ -14,7 +14,7 @@ private enum Constants {
 /// For a switch use `DSToggleRow`; for a plain push segue a `NavigationLink` in a `List` is
 /// already full width and needs nothing from here.
 public struct DSNavigationRow: View {
-    public enum Accessory {
+    public enum Accessory: Equatable {
         /// Disclosure chevron: the row pushes a screen.
         case chevron
         /// A trailing secondary string (a size, a current value) and no chevron.
@@ -67,12 +67,20 @@ public struct DSNavigationRow: View {
         }
     }
 
+    private var titleText: some View {
+        Text(title).type(.body2(role.titleTrait), style: role.titleStyle)
+    }
+
     private var rowLabel: some View {
         Label {
-            HStack(spacing: .space8) {
-                Text(title).type(.body2(role.titleTrait), style: role.titleStyle)
-                Spacer(minLength: .space8)
-                accessoryView
+            if accessory == .chevron {
+                HStack(spacing: .space8) {
+                    titleText
+                    Spacer(minLength: .space8)
+                    accessoryView
+                }
+            } else {
+                DSTitleValueStack { titleText } value: { accessoryView }
             }
         } icon: {
             if isLoading {
@@ -84,19 +92,11 @@ public struct DSNavigationRow: View {
                     .resizable()
                     .scaledToFit()
                     .foregroundStyle(role.iconColor)
-                    .frame(width: .size20, height: .size20)
+                    .regularSquare(.size20)
             }
         }
         .fullRowHitArea()
         .contentShape(Rectangle())
-    }
-
-    private var chevron: some View {
-        IconKit.chevronRight
-            .resizable()
-            .scaledToFit()
-            .foregroundStyle(Color.tertiaryDS)
-            .frame(width: .iconXSmall, height: .iconXSmall)
     }
 
     /// A numeric text transition so a changing value (a cache/offline size after a clear)
@@ -115,7 +115,7 @@ public struct DSNavigationRow: View {
     private var accessoryView: some View {
         switch accessory {
         case .chevron:
-            chevron
+            DSChevron()
         case let .detail(text):
             detailText(text, trait: .regular, style: .secondary)
         case let .linkDetail(text):
@@ -160,7 +160,7 @@ extension DSNavigationRow.Role {
         DSNavigationRow(title: "Clear Cache", icon: IconKit.delete, accessory: .detail("128 MB"), role: .accent) {}
         DSNavigationRow(
             title: "Server",
-            icon: IconKit.server,
+            icon: IconKit.serverRack,
             accessory: .detail("files.a-very-long-subdomain.example.com:8443")
         ) {}
         DSNavigationRow(title: "Sign Out", icon: IconKit.signOut, accessory: .none, role: .destructive) {}
