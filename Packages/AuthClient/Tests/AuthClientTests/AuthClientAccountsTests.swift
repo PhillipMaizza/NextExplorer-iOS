@@ -185,6 +185,29 @@ struct AuthClientAccountsTests: AuthClientLiveHarness {
         #expect(logouts.values == [TestSession.cookieHeader])
     }
 
+    @Test("a sign out the server could not process is repeated, one it answered is not", arguments: [
+        (HTTPStatus.internalServerError, 2),
+        (.badGateway, 2),
+        (.serviceUnavailable, 2),
+        (.notFound, 1),
+    ])
+    func aSignOutTheServerCouldNotProcessIsRepeated(status: HTTPStatus, expected: Int) async throws {
+        let fixture = try makeFixture()
+        let attempts = Recorded<String>()
+        let client = makeClient(cookieStorage: fixture.cookieStorage, keychainClient: fixture.keychain) { request in
+            attempts.add(request.value(forHTTPHeaderField: TestHTTP.cookie) ?? "")
+            let url = try #require(request.url)
+            return try (Data(), #require(HTTPURLResponse(
+                url: url, statusCode: status.rawValue, httpVersion: nil, headerFields: nil
+            )))
+        }
+
+        _ = try await client.removeAccount(fixture.first.accountID)
+        await client.finishLogouts()
+
+        #expect(attempts.values == Array(repeating: fixture.first.cookieHeader, count: expected))
+    }
+
     @Test("a sign out does not wait for the ones other servers still miss")
     func aSignOutOnlyCallsItsOwnServer() async throws {
         let fixture = try makeFixture()

@@ -35,6 +35,15 @@ public enum AuthClientError: Error, Equatable, Sendable {
     case serverCertificateChanged
 }
 
+extension AuthClientError {
+    var mayHaveMissedTheServer: Bool {
+        if case let .server(statusCode) = self {
+            return statusCode >= HTTPStatus.internalServerError.rawValue
+        }
+        return isUnreachable
+    }
+}
+
 public extension AuthClientError {
     var isUnreachable: Bool {
         if case .network = self { true } else { false }
