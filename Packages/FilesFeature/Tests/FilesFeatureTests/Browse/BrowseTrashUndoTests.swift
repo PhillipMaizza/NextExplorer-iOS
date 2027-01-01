@@ -18,6 +18,7 @@ struct BrowseTrashUndoTests {
 
     private let photo = BrowseFixtures.file(SampleName.vacationJPG, in: TestFolder.docs)
     private let notes = BrowseFixtures.file(TestFile.aText, in: TestFolder.docs)
+    private let answers = AsyncGate(isOpen: true)
 
     func installTrashFakes(
         _ deps: inout DependencyValues,
@@ -60,15 +61,13 @@ struct BrowseTrashUndoTests {
         let store = BrowseFixtures.store(state) {
             $0.directoryCacheStore = .inMemory()
             installTrashFakes(&$0, deletes: deletes, restored: restored, trashID: trashID)
+            $0.holdFileActions(answers)
         }
         let trashed = FileUndoEntry(.trashed([.init(item: photo, trashID: Constants.firstTrashID)]))
 
         await confirmDelete(store, trashed: trashed)
 
-        await store.send(.undoTapped) {
-            $0.$undoStack.withLock { $0 = [] }
-            $0.isPerformingFileAction = true
-        }
+        await store.undo(holding: answers)
         await store.receive(\.undoResponse.success) {
             $0.isPerformingFileAction = false
             $0.$redoStack.withLock { $0 = [trashed] }
@@ -78,10 +77,7 @@ struct BrowseTrashUndoTests {
         #expect(restored.value == [.items([Constants.firstTrashID])])
 
         trashID.setValue(Constants.secondTrashID)
-        await store.send(.redoTapped) {
-            $0.$redoStack.withLock { $0 = [] }
-            $0.isPerformingFileAction = true
-        }
+        await store.redo(holding: answers)
         await store.receive(\.redoResponse.success) {
             $0.isPerformingFileAction = false
             $0.$undoStack.withLock {
@@ -116,12 +112,10 @@ struct BrowseTrashUndoTests {
             $0.filesClient.restoreTrash = { _, _, _, _, _ in
                 TrashActionResult(items: [.init(key: Constants.firstTrashID, status: .blocked)])
             }
+            $0.holdFileActions(answers)
         }
 
-        await store.send(.undoTapped) {
-            $0.$undoStack.withLock { $0 = [] }
-            $0.isPerformingFileAction = true
-        }
+        await store.undo(holding: answers)
         await store.receive(\.undoResponse.failure) {
             $0.isPerformingFileAction = false
             $0.fileActionErrorMessage = L10n.Trash.failureBlocked
