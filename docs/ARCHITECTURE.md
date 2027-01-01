@@ -5,7 +5,7 @@ One multiplatform app for iPhone, iPad and Mac, built with SwiftUI and [The Comp
 ## Targets
 
 * `NextExplorer/` is the app: scenes, menu commands and system entry points around `AppFeature`.
-* `NextExplorerShare/` is the share extension for all three platforms. It links `ShareExtensionFeature`, `FolderPickerFeature`, `ShareUploads` and `DesignSystem`, never `FilesFeature`: an extension has a small memory limit.
+* `NextExplorerShare/` is the share extension for all three platforms. It links `ShareExtensionFeature` and `DesignSystem`, and through them `FolderPickerFeature` and `ShareUploads`, never `FilesFeature`: an extension has a small memory limit.
 * `NextExplorerUITests/` holds the UI tests; `Mac*` files are the Mac suite.
 
 ## Packages
@@ -47,8 +47,8 @@ Layers are listed from the bottom up. `Scripts/check-house-rules.py` fails when 
 | Package | Owns |
 |---|---|
 | `ClientCertificateFeature` | Importing and managing the client certificate of a server |
-| `FolderPickerFeature` | The folder picker behind Move To, Copy To, uploads, restores, access rules and assigned volumes |
-| `TipJarFeature` | The tip jar |
+| `FolderPickerFeature` | The folder picker behind Move to, Copy to, uploads, restores, access rules and assigned volumes |
+| `TipJarFeature` | The "Support the project" page: tips and free ways to help |
 | `FilesSupport` | Pieces the Files packages share: lists, selection, sorting, thumbnails, formats |
 
 ### Files features

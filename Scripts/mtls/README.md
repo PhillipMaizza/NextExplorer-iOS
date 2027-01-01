@@ -53,7 +53,7 @@ Certificate Trust Settings.
 ## 4. Sign in
 
 1. Enter `https://localhost:8443` (simulator) or `https://192.168.1.187:3662` (homelab).
-2. Test Connection fails with "This server asks for a client certificate" and offers Add Certificate.
+2. Test connection fails with "This server asks for a client certificate" and offers Add certificate.
 3. Pick `client.p12` (drop it into the Files app first on the simulator), enter `nextexplorer`.
 4. The connection test reruns on its own and continues to sign in.
 

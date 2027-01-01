@@ -61,14 +61,14 @@ A real Mac app: a sidebar, sortable Finder style tables, an inspector, peek with
     <td align="center">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="Screenshots/mac-search-dark.webp" />
-        <img src="Screenshots/mac-search-light.webp" width="400" alt="Search results matching file names and file contents, with the matching line" />
+        <img src="Screenshots/mac-search-light.webp" width="400" alt="Search results with type filters, each saying whether the name or the text matched and on which line" />
       </picture>
       <br/><sub><b>Search names and contents</b></sub>
     </td>
     <td align="center">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="Screenshots/mac-shared-dark.webp" />
-        <img src="Screenshots/mac-shared-light.webp" width="400" alt="Share links with the people they are shared with, expiry dates and download counts" />
+        <img src="Screenshots/mac-shared-light.webp" width="400" alt="Files shared with you: who shared each one, when it expires and when it arrived" />
       </picture>
       <br/><sub><b>Shared</b></sub>
     </td>
@@ -91,7 +91,30 @@ A real Mac app: a sidebar, sortable Finder style tables, an inspector, peek with
   </tr>
 </table>
 
-### iPhone and iPad
+### iPad
+
+A sidebar, sortable tables, and a file's details next to your list.
+
+<table>
+  <tr>
+    <td align="center">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="Screenshots/ipad-browse-dark.webp" />
+        <img src="Screenshots/ipad-browse-light.webp" width="400" alt="Browsing a folder on the iPad: sidebar, type filters and a sortable table" />
+      </picture>
+      <br/><sub><b>Browse</b></sub>
+    </td>
+    <td align="center">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="Screenshots/ipad-favorites-dark.webp" />
+        <img src="Screenshots/ipad-favorites-light.webp" width="400" alt="Favorite folders on the iPad, each with its own icon and colour" />
+      </picture>
+      <br/><sub><b>Favorites</b></sub>
+    </td>
+  </tr>
+</table>
+
+### iPhone
 
 <table>
   <tr>
@@ -112,7 +135,7 @@ A real Mac app: a sidebar, sortable Finder style tables, an inspector, peek with
     <td align="center">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="Screenshots/iphone-shared-dark.webp" />
-        <img src="Screenshots/iphone-shared-light.webp" width="160" alt="Shared by me and with me, filtered by person" />
+        <img src="Screenshots/iphone-shared-light.webp" width="160" alt="Shared by me, filtered by person" />
       </picture>
       <br/><sub><b>Shared</b></sub>
     </td>
@@ -126,7 +149,7 @@ A real Mac app: a sidebar, sortable Finder style tables, an inspector, peek with
     <td align="center">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="Screenshots/iphone-settings-dark.webp" />
-        <img src="Screenshots/iphone-settings-light.webp" width="160" alt="Settings with accounts, security and server options" />
+        <img src="Screenshots/iphone-settings-light.webp" width="160" alt="Display settings: appearance, thumbnails, grid size, file extensions and tab labels" />
       </picture>
       <br/><sub><b>Settings</b></sub>
     </td>
@@ -138,12 +161,12 @@ A real Mac app: a sidebar, sortable Finder style tables, an inspector, peek with
 
 ### Files
 
-- **Browse and preview.** Folders, documents, photos, video, audio, code and archives in one library, with rich previews and a swipeable media gallery. MKV, AVI, WebM, FLAC and other formats play through a built in VLC based player, at the playback speed you choose.
-- **Readable previews.** Markdown renders, JSON, XML and plist files are laid out readably, and text previews show line numbers.
+- **Browse and preview.** Folders, documents, photos, video, audio, code and archives in one library, with rich previews and a swipeable media gallery. MKV, AVI, WebM, FLAC and other formats play through a built in VLC based player, at the playback speed you choose. On iPhone and iPad, switch any folder between a list and a grid.
+- **Readable previews.** Markdown renders, JSON, XML and plist files are laid out readably, text previews show line numbers, and password protected PDFs open right in the app.
 - **Edit in place.** Edit text and code files with syntax highlighting, and documents, spreadsheets and presentations in ONLYOFFICE straight from the app when your server offers it.
-- **Archives.** Open zip and rar archives without downloading them, including password protected zips, open any file inside, and Extract Here on the server.
+- **Archives.** Open zip and rar archives without downloading them, including password protected zips, open any file inside, and extract here, on the server.
 - **File versions.** Browse a file's history, preview and download an older version, restore it or copy it to a new file.
-- **Organize.** Move To and Copy To with a folder picker that can create folders and says why a folder can't take the items, rename, duplicate, and Move to Trash that can be undone. The Trash lists what was deleted and restores it.
+- **Organize.** Move and copy with a folder picker that can create folders and says why a folder can't take the items, rename, duplicate, and move to trash, which can be undone. The Trash lists what was deleted and restores it.
 - **Find it fast.** Search by name or full text across every folder, with the matching line, and filter by kind.
 - **Your own order.** Each folder remembers its sort, in sync with the web app, with a default sort for the rest. Pick a folder to open at launch, per account.
 
@@ -151,14 +174,14 @@ A real Mac app: a sidebar, sortable Finder style tables, an inspector, peek with
 
 - **Share links.** View only, Can download, Can edit or custom permissions, with passwords and expiry dates, plus direct links for single files. See what you shared and what others shared with you, filtered by person.
 - **Favorites.** Star the folders and files you reach for; a favorite follows its folder when it is renamed or moved.
-- **Uploads and downloads.** One transfers panel with live progress, retry and cancel, and notifications when they finish. A transfer that waits for you says what it needs: a sign in, a setting or a certificate. Upload photos and videos from the camera, or send files to NextExplorer from any app's share sheet.
+- **Uploads and downloads.** One transfers panel with live progress, retry and cancel, and notifications when they finish. An upload that loses its connection waits and tries again. A transfer that waits for you says what it needs: a sign in, a setting or a certificate. Upload photos and videos from the camera, or send files to NextExplorer from any app's share sheet.
 - **Works offline.** Keep chosen files and folders on the device to open with no connection; folders pick up new files each time the app syncs. Recent folders stay readable when the connection drops and refresh when you are back.
 
 ### Accounts and security
 
 - **Sign in your way.** Username and password with two factor codes, or single sign on and passkeys through your own identity provider.
 - **Several accounts.** Sign in to more than one server, or more than one account on the same server, and switch between them, even from the lock screen. Each account keeps its own session, files and caches. Admin accounts are marked.
-- **Require Sign In.** Lock the app per account, at launch or after time away, and unlock with your password or single sign on.
+- **Require sign in.** Lock the app per account, at launch or after time away, and unlock with your password or single sign on.
 - **Client certificates.** For servers behind a proxy that asks for one, import a certificate per server.
 - **Account security.** Change your password, turn two factor authentication on or off with a QR code and recovery codes, and create, rename and revoke API tokens for your scripts.
 
@@ -169,7 +192,8 @@ A real Mac app: a sidebar, sortable Finder style tables, an inspector, peek with
 ### Everywhere
 
 - **Everyone's app.** 30 languages, with full right to left support for Arabic and Hebrew, complete VoiceOver and Dynamic Type support, and colours that follow Increase Contrast.
-- **iPhone and iPad.** A universal layout with a sidebar on larger screens.
+- **iPhone.** Your files up front, with the actions you need within reach.
+- **iPad.** A sidebar, sortable tables and a file's details next to your list.
 - **A real Mac app.** Sortable tables, peek with Space, one inspector for details, versions and permissions, drag and drop with Finder and between windows, menus, keyboard shortcuts, mouse back and forward buttons, tabs and windows that stay in sync, and downloads saved anywhere you choose.
 
 
@@ -197,7 +221,7 @@ Some choices worth calling out:
 - **Heavy work stays off the main thread.** Image decode, large reads, parsing and archive work run detached. Downloads stream instead of buffering into memory.
 - **Cancellation is not failure.** A tab switch or scroll away cancels a load cleanly, without flashing an error.
 - **Offline cache is fallback only and account safe.** Stale while revalidate on disk, wiped on every sign out, session expiry and fresh sign in, so one account's data never leaks into the next.
-- **Tested without luck.** Swift Testing and `TestStore` suites with no real clocks, dates or random values, seeded property tests for every validator, and XCUITest suites for iPhone and Mac against a mocked server.
+- **Tested without luck.** Swift Testing and `TestStore` suites with no real clocks, dates or random values, seeded property tests for every validator, and XCUITest suites for iPhone, iPad and Mac against a mocked server.
 
 </details>
 
