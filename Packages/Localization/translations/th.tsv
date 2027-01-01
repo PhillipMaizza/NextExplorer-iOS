@@ -1676,7 +1676,7 @@ dialog.leaveAsIs	ปล่อยไว้ตามเดิม
 dialog.dontDownload	ไม่ดาวน์โหลด
 dialog.keepCurrent	เก็บเวอร์ชันปัจจุบันไว้
 dialog.keepCertificate	เก็บใบรับรองไว้
-error.serverCertificateNotTrusted	ใบรับรองของเซิร์ฟเวอร์นี้ไม่น่าเชื่อถือ ตรวจสอบได้ในการตั้งค่าของ NextExplorer ในส่วนเซิร์ฟเวอร์
+error.serverCertificateNotTrusted	ใบรับรองของเซิร์ฟเวอร์นี้ไม่น่าเชื่อถือ ตรวจสอบได้ในการตั้งค่าของ NextExplorer ในส่วนเซิร์ฟเวอร์ หากคุณดูแลเซิร์ฟเวอร์ โปรดตรวจสอบว่าเซิร์ฟเวอร์ส่งใบรับรองตัวกลางมาด้วย
 error.serverCertificateChanged	ใบรับรองของเซิร์ฟเวอร์นี้เปลี่ยนไปตั้งแต่คุณเชื่อถือ หากคุณไม่ได้คาดไว้ อย่าดำเนินการต่อ ตรวจสอบได้ในการตั้งค่าของ NextExplorer ในส่วนเซิร์ฟเวอร์
 error.accountsSignedOutHint	เซสชันของคุณบน %@ สิ้นสุดแล้ว
 error.refreshFailed	รีเฟรชไม่ได้

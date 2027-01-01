@@ -1692,7 +1692,7 @@ dialog.leaveAsIs	保持原樣
 dialog.dontDownload	不下載
 dialog.keepCurrent	保留目前版本
 dialog.keepCertificate	保留憑證
-error.serverCertificateNotTrusted	此伺服器的憑證不受信任。請在 NextExplorer 設定的「伺服器」中檢查。
+error.serverCertificateNotTrusted	此伺服器的憑證不受信任。請在 NextExplorer 設定的「伺服器」中檢查。如果伺服器由你管理，請檢查它是否也傳送了中繼憑證。
 error.serverCertificateChanged	自你信任後，此伺服器的憑證已更改。如果這不在你的預期中，請勿繼續。請在 NextExplorer 設定的「伺服器」中檢查。
 error.accountsSignedOutHint	你在 %@ 的工作階段已結束
 error.refreshFailed	無法重新整理

@@ -1676,7 +1676,7 @@ dialog.leaveAsIs	Để nguyên
 dialog.dontDownload	Không tải xuống
 dialog.keepCurrent	Giữ phiên bản hiện tại
 dialog.keepCertificate	Giữ chứng chỉ
-error.serverCertificateNotTrusted	Chứng chỉ của máy chủ này không đáng tin cậy. Hãy xem lại trong cài đặt của NextExplorer, mục Máy chủ.
+error.serverCertificateNotTrusted	Chứng chỉ của máy chủ này không đáng tin cậy. Hãy xem lại trong cài đặt của NextExplorer, mục Máy chủ. Nếu bạn quản lý máy chủ, hãy kiểm tra xem máy chủ có gửi cả chứng chỉ trung gian không.
 error.serverCertificateChanged	Chứng chỉ của máy chủ này đã thay đổi kể từ khi bạn tin cậy. Nếu bạn không lường trước điều đó, đừng tiếp tục. Hãy xem lại trong cài đặt của NextExplorer, mục Máy chủ.
 error.accountsSignedOutHint	Phiên của bạn trên %@ đã kết thúc
 error.refreshFailed	Không thể làm mới

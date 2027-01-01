@@ -1737,7 +1737,7 @@ dialog.leaveAsIs	Laisser tel quel
 dialog.dontDownload	Ne pas télécharger
 dialog.keepCurrent	Garder la version actuelle
 dialog.keepCertificate	Garder le certificat
-error.serverCertificateNotTrusted	Le certificat de ce serveur n’est pas approuvé. Vérifiez-le dans les réglages de NextExplorer, sous Serveur.
+error.serverCertificateNotTrusted	Le certificat de ce serveur n’est pas approuvé. Vérifiez-le dans les réglages de NextExplorer, sous Serveur. Si vous gérez le serveur, vérifiez qu’il envoie aussi son certificat intermédiaire.
 error.serverCertificateChanged	Le certificat de ce serveur a changé depuis que vous l’avez approuvé. Si vous ne vous y attendiez pas, ne continuez pas. Vérifiez-le dans les réglages de NextExplorer, sous Serveur.
 error.accountsSignedOutHint	Votre session sur %@ a pris fin
 error.refreshFailed	Actualisation impossible

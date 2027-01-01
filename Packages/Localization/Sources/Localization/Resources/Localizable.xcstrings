@@ -113975,181 +113975,181 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This server’s certificate is not trusted. Review it in NextExplorer’s settings, under Server."
+            "value": "This server’s certificate is not trusted. Review it in NextExplorer’s settings, under Server. If you run the server, check that it also sends its intermediate certificate."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "شهادة هذا الخادم غير موثوق بها. راجعها في إعدادات NextExplorer ضمن “الخادم”."
+            "value": "شهادة هذا الخادم غير موثوق بها. راجعها في إعدادات NextExplorer ضمن “الخادم”. إذا كنت تدير الخادم، فتأكد من أنه يرسل شهادته الوسيطة أيضًا."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Certifikát tohoto serveru není důvěryhodný. Zkontrolujte ho v nastavení NextExploreru v části Server."
+            "value": "Certifikát tohoto serveru není důvěryhodný. Zkontrolujte ho v nastavení NextExploreru v části Server. Pokud server spravujete, ověřte, že posílá i zprostředkující certifikát."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Serverens certifikat er ikke godkendt. Gennemse det i indstillingerne for NextExplorer under Server."
+            "value": "Serverens certifikat er ikke godkendt. Gennemse det i indstillingerne for NextExplorer under Server. Hvis du driver serveren, så tjek, at den også sender sit mellemliggende certifikat."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dem Zertifikat dieses Servers wird nicht vertraut. Prüfe es in den Einstellungen von NextExplorer unter „Server“."
+            "value": "Dem Zertifikat dieses Servers wird nicht vertraut. Prüfe es in den Einstellungen von NextExplorer unter „Server“. Wenn du den Server betreibst, prüfe, ob er auch sein Zwischenzertifikat sendet."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Το πιστοποιητικό αυτού του διακομιστή δεν είναι αξιόπιστο. Ελέγξτε το στις ρυθμίσεις του NextExplorer, στην ενότητα Διακομιστής."
+            "value": "Το πιστοποιητικό αυτού του διακομιστή δεν είναι αξιόπιστο. Ελέγξτε το στις ρυθμίσεις του NextExplorer, στην ενότητα Διακομιστής. Αν διαχειρίζεστε τον διακομιστή, ελέγξτε ότι στέλνει και το ενδιάμεσο πιστοποιητικό του."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El certificado de este servidor no es de confianza. Revísalo en los ajustes de NextExplorer, en Servidor."
+            "value": "El certificado de este servidor no es de confianza. Revísalo en los ajustes de NextExplorer, en Servidor. Si administras el servidor, comprueba que también envíe su certificado intermedio."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tämän palvelimen varmenteeseen ei luoteta. Tarkista se NextExplorerin asetusten Palvelin-kohdasta."
+            "value": "Tämän palvelimen varmenteeseen ei luoteta. Tarkista se NextExplorerin asetusten Palvelin-kohdasta. Jos ylläpidät palvelinta, tarkista, että se lähettää myös välivarmenteensa."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le certificat de ce serveur n’est pas approuvé. Vérifiez-le dans les réglages de NextExplorer, sous Serveur."
+            "value": "Le certificat de ce serveur n’est pas approuvé. Vérifiez-le dans les réglages de NextExplorer, sous Serveur. Si vous gérez le serveur, vérifiez qu’il envoie aussi son certificat intermédiaire."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "האישור של השרת הזה אינו מהימן. בדקו אותו בהגדרות NextExplorer, תחת ״שרת״."
+            "value": "האישור של השרת הזה אינו מהימן. בדקו אותו בהגדרות NextExplorer, תחת ״שרת״. אם אתם מנהלים את השרת, ודאו שהוא שולח גם את אישור הביניים שלו."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "इस सर्वर का सर्टिफ़िकेट विश्वसनीय नहीं है। NextExplorer की सेटिंग्स में, सर्वर के अंतर्गत इसकी समीक्षा करें।"
+            "value": "इस सर्वर का सर्टिफ़िकेट विश्वसनीय नहीं है। NextExplorer की सेटिंग्स में, सर्वर के अंतर्गत इसकी समीक्षा करें। अगर सर्वर आप चलाते हैं, तो जाँचें कि वह अपना इंटरमीडिएट सर्टिफ़िकेट भी भेजता है।"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "A kiszolgáló tanúsítványa nem megbízható. Ellenőrizze a NextExplorer beállításaiban, a Kiszolgáló alatt."
+            "value": "A kiszolgáló tanúsítványa nem megbízható. Ellenőrizze a NextExplorer beállításaiban, a Kiszolgáló alatt. Ha Ön üzemelteti a kiszolgálót, ellenőrizze, hogy a köztes tanúsítványát is elküldi-e."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sertifikat server ini tidak dipercaya. Tinjau di pengaturan NextExplorer, pada bagian Server."
+            "value": "Sertifikat server ini tidak dipercaya. Tinjau di pengaturan NextExplorer, pada bagian Server. Jika Anda mengelola server ini, pastikan server juga mengirim sertifikat perantaranya."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Il certificato di questo server non è attendibile. Controllalo nelle impostazioni di NextExplorer, in Server."
+            "value": "Il certificato di questo server non è attendibile. Controllalo nelle impostazioni di NextExplorer, in Server. Se gestisci il server, controlla che invii anche il certificato intermedio."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "このサーバの証明書は信頼されていません。NextExplorerの設定の“サーバ”で確認してください。"
+            "value": "このサーバの証明書は信頼されていません。NextExplorerの設定の“サーバ”で確認してください。サーバを管理している場合は、中間証明書も送信されているか確認してください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 서버의 인증서를 신뢰할 수 없습니다. NextExplorer 설정의 ‘서버’에서 확인하세요."
+            "value": "이 서버의 인증서를 신뢰할 수 없습니다. NextExplorer 설정의 ‘서버’에서 확인하세요. 서버를 직접 운영한다면 중간 인증서도 함께 보내는지 확인하세요."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sertifikatet til serveren er ikke klarert. Se gjennom det i innstillingene for NextExplorer, under Server."
+            "value": "Sertifikatet til serveren er ikke klarert. Se gjennom det i innstillingene for NextExplorer, under Server. Hvis du drifter serveren, sjekk at den også sender mellomsertifikatet sitt."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Het certificaat van deze server wordt niet vertrouwd. Controleer het in de instellingen van NextExplorer, onder Server."
+            "value": "Het certificaat van deze server wordt niet vertrouwd. Controleer het in de instellingen van NextExplorer, onder Server. Als je de server beheert, controleer dan of die ook het tussenliggende certificaat meestuurt."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Certyfikat tego serwera nie jest zaufany. Sprawdź go w ustawieniach NextExplorer, w sekcji Serwer."
+            "value": "Certyfikat tego serwera nie jest zaufany. Sprawdź go w ustawieniach NextExplorer, w sekcji Serwer. Jeśli zarządzasz serwerem, sprawdź, czy wysyła też certyfikat pośredni."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "O certificado deste servidor não é fidedigno. Reveja-o nas definições do NextExplorer, em Servidor."
+            "value": "O certificado deste servidor não é fidedigno. Reveja-o nas definições do NextExplorer, em Servidor. Se gere o servidor, verifique se este também envia o certificado intermédio."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O certificado deste servidor não é confiável. Revise-o nas configurações do NextExplorer, em Servidor."
+            "value": "O certificado deste servidor não é confiável. Revise-o nas configurações do NextExplorer, em Servidor. Se você administra o servidor, verifique se ele também envia o certificado intermediário."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Certificatul acestui server nu este de încredere. Verifică-l în setările NextExplorer, la Server."
+            "value": "Certificatul acestui server nu este de încredere. Verifică-l în setările NextExplorer, la Server. Dacă administrezi serverul, verifică dacă trimite și certificatul intermediar."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Сертификат этого сервера не является доверенным. Проверьте его в настройках NextExplorer, в разделе «Сервер»."
+            "value": "Сертификат этого сервера не является доверенным. Проверьте его в настройках NextExplorer, в разделе «Сервер». Если вы управляете сервером, проверьте, что он отправляет и промежуточный сертификат."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Serverns certifikat är inte betrott. Granska det i inställningarna för NextExplorer, under Server."
+            "value": "Serverns certifikat är inte betrott. Granska det i inställningarna för NextExplorer, under Server. Om du driver servern, kontrollera att den även skickar sitt mellanliggande certifikat."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ใบรับรองของเซิร์ฟเวอร์นี้ไม่น่าเชื่อถือ ตรวจสอบได้ในการตั้งค่าของ NextExplorer ในส่วนเซิร์ฟเวอร์"
+            "value": "ใบรับรองของเซิร์ฟเวอร์นี้ไม่น่าเชื่อถือ ตรวจสอบได้ในการตั้งค่าของ NextExplorer ในส่วนเซิร์ฟเวอร์ หากคุณดูแลเซิร์ฟเวอร์ โปรดตรวจสอบว่าเซิร์ฟเวอร์ส่งใบรับรองตัวกลางมาด้วย"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu sunucunun sertifikası güvenilir değil. NextExplorer ayarlarında, Sunucu altında inceleyin."
+            "value": "Bu sunucunun sertifikası güvenilir değil. NextExplorer ayarlarında, Sunucu altında inceleyin. Sunucuyu siz yönetiyorsanız, ara sertifikasını da gönderdiğinden emin olun."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Сертифікат цього сервера не є довіреним. Перевірте його в налаштуваннях NextExplorer, у розділі «Сервер»."
+            "value": "Сертифікат цього сервера не є довіреним. Перевірте його в налаштуваннях NextExplorer, у розділі «Сервер». Якщо ви керуєте сервером, перевірте, чи надсилає він також проміжний сертифікат."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chứng chỉ của máy chủ này không đáng tin cậy. Hãy xem lại trong cài đặt của NextExplorer, mục Máy chủ."
+            "value": "Chứng chỉ của máy chủ này không đáng tin cậy. Hãy xem lại trong cài đặt của NextExplorer, mục Máy chủ. Nếu bạn quản lý máy chủ, hãy kiểm tra xem máy chủ có gửi cả chứng chỉ trung gian không."
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "此服务器的证书不受信任。请在 NextExplorer 设置的“服务器”中检查。"
+            "value": "此服务器的证书不受信任。请在 NextExplorer 设置的“服务器”中检查。如果服务器由你管理，请检查它是否也发送了中间证书。"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "此伺服器的憑證不受信任。請在 NextExplorer 設定的「伺服器」中檢查。"
+            "value": "此伺服器的憑證不受信任。請在 NextExplorer 設定的「伺服器」中檢查。如果伺服器由你管理，請檢查它是否也傳送了中繼憑證。"
           }
         }
       }

@@ -1737,7 +1737,7 @@ dialog.leaveAsIs	So lassen
 dialog.dontDownload	Nicht laden
 dialog.keepCurrent	Aktuelle Version behalten
 dialog.keepCertificate	Zertifikat behalten
-error.serverCertificateNotTrusted	Dem Zertifikat dieses Servers wird nicht vertraut. Prüfe es in den Einstellungen von NextExplorer unter „Server“.
+error.serverCertificateNotTrusted	Dem Zertifikat dieses Servers wird nicht vertraut. Prüfe es in den Einstellungen von NextExplorer unter „Server“. Wenn du den Server betreibst, prüfe, ob er auch sein Zwischenzertifikat sendet.
 error.serverCertificateChanged	Das Zertifikat dieses Servers hat sich geändert, seit du ihm vertraut hast. Wenn du das nicht erwartet hast, fahre nicht fort. Prüfe es in den Einstellungen von NextExplorer unter „Server“.
 error.accountsSignedOutHint	Deine Sitzung auf %@ ist abgelaufen
 error.refreshFailed	Aktualisieren fehlgeschlagen

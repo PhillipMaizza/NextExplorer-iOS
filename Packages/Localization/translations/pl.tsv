@@ -1827,7 +1827,7 @@ dialog.leaveAsIs	Zostaw bez zmian
 dialog.dontDownload	Nie pobieraj
 dialog.keepCurrent	Zachowaj bieżącą wersję
 dialog.keepCertificate	Zachowaj certyfikat
-error.serverCertificateNotTrusted	Certyfikat tego serwera nie jest zaufany. Sprawdź go w ustawieniach NextExplorer, w sekcji Serwer.
+error.serverCertificateNotTrusted	Certyfikat tego serwera nie jest zaufany. Sprawdź go w ustawieniach NextExplorer, w sekcji Serwer. Jeśli zarządzasz serwerem, sprawdź, czy wysyła też certyfikat pośredni.
 error.serverCertificateChanged	Certyfikat tego serwera zmienił się od czasu, gdy mu zaufano. Jeśli to niespodziewane, nie kontynuuj. Sprawdź go w ustawieniach NextExplorer, w sekcji Serwer.
 error.accountsSignedOutHint	Twoja sesja na %@ zakończyła się
 error.refreshFailed	Nie udało się odświeżyć

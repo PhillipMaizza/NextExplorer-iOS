@@ -1737,7 +1737,7 @@ dialog.leaveAsIs	Låt vara
 dialog.dontDownload	Hämta inte
 dialog.keepCurrent	Behåll nuvarande version
 dialog.keepCertificate	Behåll certifikat
-error.serverCertificateNotTrusted	Serverns certifikat är inte betrott. Granska det i inställningarna för NextExplorer, under Server.
+error.serverCertificateNotTrusted	Serverns certifikat är inte betrott. Granska det i inställningarna för NextExplorer, under Server. Om du driver servern, kontrollera att den även skickar sitt mellanliggande certifikat.
 error.serverCertificateChanged	Serverns certifikat har ändrats sedan du litade på det. Fortsätt inte om du inte väntade dig det. Granska det i inställningarna för NextExplorer, under Server.
 error.accountsSignedOutHint	Din session avslutades på %@
 error.refreshFailed	Det gick inte att uppdatera

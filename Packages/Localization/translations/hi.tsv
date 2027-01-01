@@ -1737,7 +1737,7 @@ dialog.leaveAsIs	ऐसे ही रहने दें
 dialog.dontDownload	डाउनलोड न करें
 dialog.keepCurrent	मौजूदा संस्करण रखें
 dialog.keepCertificate	सर्टिफ़िकेट रखें
-error.serverCertificateNotTrusted	इस सर्वर का सर्टिफ़िकेट विश्वसनीय नहीं है। NextExplorer की सेटिंग्स में, सर्वर के अंतर्गत इसकी समीक्षा करें।
+error.serverCertificateNotTrusted	इस सर्वर का सर्टिफ़िकेट विश्वसनीय नहीं है। NextExplorer की सेटिंग्स में, सर्वर के अंतर्गत इसकी समीक्षा करें। अगर सर्वर आप चलाते हैं, तो जाँचें कि वह अपना इंटरमीडिएट सर्टिफ़िकेट भी भेजता है।
 error.serverCertificateChanged	आपके भरोसा करने के बाद से इस सर्वर का सर्टिफ़िकेट बदल गया है। अगर आपको इसकी उम्मीद नहीं थी, तो आगे न बढ़ें। NextExplorer की सेटिंग्स में, सर्वर के अंतर्गत इसकी समीक्षा करें।
 error.accountsSignedOutHint	%@ पर आपका सत्र समाप्त हो गया
 error.refreshFailed	रीफ़्रेश नहीं हो सका

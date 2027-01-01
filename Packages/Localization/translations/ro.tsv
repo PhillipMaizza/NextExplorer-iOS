@@ -1782,7 +1782,7 @@ dialog.leaveAsIs	Lasă așa
 dialog.dontDownload	Nu descărca
 dialog.keepCurrent	Păstrează versiunea actuală
 dialog.keepCertificate	Păstrează certificatul
-error.serverCertificateNotTrusted	Certificatul acestui server nu este de încredere. Verifică-l în setările NextExplorer, la Server.
+error.serverCertificateNotTrusted	Certificatul acestui server nu este de încredere. Verifică-l în setările NextExplorer, la Server. Dacă administrezi serverul, verifică dacă trimite și certificatul intermediar.
 error.serverCertificateChanged	Certificatul acestui server s-a schimbat de când l-ai acceptat. Dacă nu te așteptai la asta, nu continua. Verifică-l în setările NextExplorer, la Server.
 error.accountsSignedOutHint	Sesiunea ta pe %@ s-a încheiat
 error.refreshFailed	Nu s-a putut reîmprospăta

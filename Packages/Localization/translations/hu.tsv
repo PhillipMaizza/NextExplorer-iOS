@@ -1721,7 +1721,7 @@ dialog.leaveAsIs	Maradjon így
 dialog.dontDownload	Ne töltse le
 dialog.keepCurrent	Jelenlegi verzió megtartása
 dialog.keepCertificate	Tanúsítvány megtartása
-error.serverCertificateNotTrusted	A kiszolgáló tanúsítványa nem megbízható. Ellenőrizze a NextExplorer beállításaiban, a Kiszolgáló alatt.
+error.serverCertificateNotTrusted	A kiszolgáló tanúsítványa nem megbízható. Ellenőrizze a NextExplorer beállításaiban, a Kiszolgáló alatt. Ha Ön üzemelteti a kiszolgálót, ellenőrizze, hogy a köztes tanúsítványát is elküldi-e.
 error.serverCertificateChanged	A kiszolgáló tanúsítványa megváltozott, mióta megbízhatónak jelölte. Ha erre nem számított, ne folytassa. Ellenőrizze a NextExplorer beállításaiban, a Kiszolgáló alatt.
 error.accountsSignedOutHint	A munkamenete véget ért itt: %@
 error.refreshFailed	Nem sikerült frissíteni

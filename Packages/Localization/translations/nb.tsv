@@ -1721,7 +1721,7 @@ dialog.leaveAsIs	La det være
 dialog.dontDownload	Ikke last ned
 dialog.keepCurrent	Behold gjeldende versjon
 dialog.keepCertificate	Behold sertifikat
-error.serverCertificateNotTrusted	Sertifikatet til serveren er ikke klarert. Se gjennom det i innstillingene for NextExplorer, under Server.
+error.serverCertificateNotTrusted	Sertifikatet til serveren er ikke klarert. Se gjennom det i innstillingene for NextExplorer, under Server. Hvis du drifter serveren, sjekk at den også sender mellomsertifikatet sitt.
 error.serverCertificateChanged	Sertifikatet til serveren er endret siden du klarerte det. Ikke fortsett hvis du ikke ventet det. Se gjennom det i innstillingene for NextExplorer, under Server.
 error.accountsSignedOutHint	Økten din på %@ er avsluttet
 error.refreshFailed	Kunne ikke oppdatere

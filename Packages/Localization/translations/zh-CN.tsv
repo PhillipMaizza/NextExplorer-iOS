@@ -1692,7 +1692,7 @@ dialog.leaveAsIs	保持原样
 dialog.dontDownload	不下载
 dialog.keepCurrent	保留当前版本
 dialog.keepCertificate	保留证书
-error.serverCertificateNotTrusted	此服务器的证书不受信任。请在 NextExplorer 设置的“服务器”中检查。
+error.serverCertificateNotTrusted	此服务器的证书不受信任。请在 NextExplorer 设置的“服务器”中检查。如果服务器由你管理，请检查它是否也发送了中间证书。
 error.serverCertificateChanged	自你信任以来，此服务器的证书已更改。如果这不在你的预料之中，请勿继续。请在 NextExplorer 设置的“服务器”中检查。
 error.accountsSignedOutHint	你在 %@ 上的会话已结束
 error.refreshFailed	无法刷新

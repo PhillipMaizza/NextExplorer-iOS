@@ -1810,7 +1810,7 @@ dialog.leaveAsIs	Nechat tak
 dialog.dontDownload	Nestahovat
 dialog.keepCurrent	Ponechat aktuální verzi
 dialog.keepCertificate	Ponechat certifikát
-error.serverCertificateNotTrusted	Certifikát tohoto serveru není důvěryhodný. Zkontrolujte ho v nastavení NextExploreru v části Server.
+error.serverCertificateNotTrusted	Certifikát tohoto serveru není důvěryhodný. Zkontrolujte ho v nastavení NextExploreru v části Server. Pokud server spravujete, ověřte, že posílá i zprostředkující certifikát.
 error.serverCertificateChanged	Certifikát tohoto serveru se od chvíle, kdy jste mu začali důvěřovat, změnil. Pokud jste to nečekali, nepokračujte. Zkontrolujte ho v nastavení NextExploreru v části Server.
 error.accountsSignedOutHint	Vaše relace na %@ skončila
 error.refreshFailed	Obnovení seznamu se nezdařilo

@@ -1765,7 +1765,7 @@ dialog.leaveAsIs	להשאיר כמו שזה
 dialog.dontDownload	לא להוריד
 dialog.keepCurrent	השארת הגרסה הנוכחית
 dialog.keepCertificate	השארת האישור
-error.serverCertificateNotTrusted	האישור של השרת הזה אינו מהימן. בדקו אותו בהגדרות NextExplorer, תחת ״שרת״.
+error.serverCertificateNotTrusted	האישור של השרת הזה אינו מהימן. בדקו אותו בהגדרות NextExplorer, תחת ״שרת״. אם אתם מנהלים את השרת, ודאו שהוא שולח גם את אישור הביניים שלו.
 error.serverCertificateChanged	האישור של השרת הזה השתנה מאז שנתתם בו אמון. אם לא ציפיתם לכך, אל תמשיכו. בדקו אותו בהגדרות NextExplorer, תחת ״שרת״.
 error.accountsSignedOutHint	הסשן שלכם ב־%@ הסתיים
 error.refreshFailed	לא ניתן היה לרענן

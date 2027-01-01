@@ -1676,7 +1676,7 @@ dialog.leaveAsIs	Biarkan apa adanya
 dialog.dontDownload	Jangan unduh
 dialog.keepCurrent	Pertahankan versi saat ini
 dialog.keepCertificate	Pertahankan sertifikat
-error.serverCertificateNotTrusted	Sertifikat server ini tidak dipercaya. Tinjau di pengaturan NextExplorer, pada bagian Server.
+error.serverCertificateNotTrusted	Sertifikat server ini tidak dipercaya. Tinjau di pengaturan NextExplorer, pada bagian Server. Jika Anda mengelola server ini, pastikan server juga mengirim sertifikat perantaranya.
 error.serverCertificateChanged	Sertifikat server ini berubah sejak Anda memercayainya. Jika Anda tidak menduganya, jangan lanjutkan. Tinjau di pengaturan NextExplorer, pada bagian Server.
 error.accountsSignedOutHint	Sesi Anda di %@ berakhir
 error.refreshFailed	Tidak dapat menyegarkan

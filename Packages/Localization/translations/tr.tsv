@@ -1721,7 +1721,7 @@ dialog.leaveAsIs	Olduğu gibi bırak
 dialog.dontDownload	İndirme
 dialog.keepCurrent	Geçerli sürümü koru
 dialog.keepCertificate	Sertifikayı koru
-error.serverCertificateNotTrusted	Bu sunucunun sertifikası güvenilir değil. NextExplorer ayarlarında, Sunucu altında inceleyin.
+error.serverCertificateNotTrusted	Bu sunucunun sertifikası güvenilir değil. NextExplorer ayarlarında, Sunucu altında inceleyin. Sunucuyu siz yönetiyorsanız, ara sertifikasını da gönderdiğinden emin olun.
 error.serverCertificateChanged	Bu sunucunun sertifikası, güvendiğinizden bu yana değişti. Bunu beklemiyorsanız devam etmeyin. NextExplorer ayarlarında, Sunucu altında inceleyin.
 error.accountsSignedOutHint	%@ üzerindeki oturumunuz sona erdi
 error.refreshFailed	Yenilenemedi

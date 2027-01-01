@@ -1692,7 +1692,7 @@ dialog.leaveAsIs	그대로 두기
 dialog.dontDownload	다운로드 안 함
 dialog.keepCurrent	현재 버전 유지
 dialog.keepCertificate	인증서 유지
-error.serverCertificateNotTrusted	이 서버의 인증서를 신뢰할 수 없습니다. NextExplorer 설정의 ‘서버’에서 확인하세요.
+error.serverCertificateNotTrusted	이 서버의 인증서를 신뢰할 수 없습니다. NextExplorer 설정의 ‘서버’에서 확인하세요. 서버를 직접 운영한다면 중간 인증서도 함께 보내는지 확인하세요.
 error.serverCertificateChanged	신뢰한 이후 이 서버의 인증서가 변경되었습니다. 예상하지 못한 변경이라면 계속하지 마세요. NextExplorer 설정의 ‘서버’에서 확인하세요.
 error.accountsSignedOutHint	%@의 세션이 종료됨
 error.refreshFailed	새로 고칠 수 없음
