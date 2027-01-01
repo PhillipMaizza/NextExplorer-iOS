@@ -27,12 +27,12 @@ struct TrashToolbar: ToolbarContent {
                 ),
                 actions: SelectSortActions(
                     toggleSelectMode: { store.send(.selectModeToggled) },
-                    toggleSelectAll: { store.send(.selectAllTapped) }
+                    toggleSelectAll: { store.send(.selectAllButtonTapped) }
                 ),
                 extraMenuItems: {
                     Divider()
                     RemovableMenuButton(title: L10n.Trash.emptyTrash, icon: IconKit.delete, isRemoval: true) {
-                        store.send(.emptyTrashTapped)
+                        store.send(.emptyTrashButtonTapped)
                     }
                     .disabled(store.items.isEmpty || store.isBusy)
                 }
@@ -45,9 +45,9 @@ struct TrashToolbar: ToolbarContent {
         if store.isSelecting {
             TrashSelectionToolbar(
                 isDisabled: store.selectedIDs.isEmpty || store.isBusy,
-                onRestore: { store.send(.restoreTapped(store.selectedItems)) },
-                onRestoreTo: { store.send(.restoreToTapped(store.selectedItems)) },
-                onDelete: { store.send(.deletePermanentlyTapped(store.selectedItems)) }
+                onRestore: { store.send(.restoreButtonTapped(store.selectedItems)) },
+                onRestoreTo: { store.send(.restoreToButtonTapped(store.selectedItems)) },
+                onDelete: { store.send(.deletePermanentlyButtonTapped(store.selectedItems)) }
             )
         }
     }

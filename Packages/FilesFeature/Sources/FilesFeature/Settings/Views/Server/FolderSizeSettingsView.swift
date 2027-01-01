@@ -50,7 +50,7 @@ struct FolderSizeSettingsView: View {
                 checkedPaths: store.draftPaths,
                 newPath: $store.newPath.sending(\.newPathChanged),
                 isEnabled: store.choice != .off,
-                onAdd: { store.send(.addPathTapped) },
+                onAdd: { store.send(.addPathButtonTapped) },
                 onToggle: { store.send(.pathToggled($0)) }
             )
 
@@ -60,8 +60,8 @@ struct FolderSizeSettingsView: View {
                 isSaving: store.isSaving,
                 isSaveEnabled: store.isSaveEnabled,
                 isDirty: store.isDirty,
-                onSave: { store.send(.saveTapped) },
-                onDiscard: { store.send(.discardTapped) }
+                onSave: { store.send(.saveButtonTapped) },
+                onDiscard: { store.send(.discardButtonTapped) }
             )
         }
     }

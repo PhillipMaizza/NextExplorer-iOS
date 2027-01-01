@@ -73,7 +73,7 @@ extension VersionsFeature {
                 _ = try await client.updateVersion(serverURL, path, version.id, nil, !version.isPinned)
             }
 
-        case let .saveCopyTapped(version, target):
+        case let .saveCopyButtonTapped(version, target):
             guard let folder = (target ?? state.item)?.path else { return .none }
             return perform(&state, on: target, changesFiles: true) { client, serverURL, path, _ in
                 _ = try await client.copyVersion(serverURL, path, version.id, folder)

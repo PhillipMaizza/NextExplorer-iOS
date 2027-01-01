@@ -24,7 +24,7 @@ struct BrowseListContent<Menu: View>: View {
             DSGroupedList {
                 if store.shouldShowPersonalSpace {
                     Section {
-                        PersonalSpaceRow { store.send(.personalSpaceTapped) }
+                        PersonalSpaceRow { store.send(.personalSpaceButtonTapped) }
                             .listRowBackground(Color.backgroundSecondary)
                     } header: {
                         BrowseRootSectionHeader(title: L10n.Browse.sectionPersonal)
@@ -123,7 +123,7 @@ struct BrowseGridContent<Menu: View>: View {
                         if store.shouldShowPersonalSpace {
                             section(L10n.Browse.sectionPersonal) {
                                 FileGrid(.folders) {
-                                    PersonalSpaceGridCell { store.send(.personalSpaceTapped) }
+                                    PersonalSpaceGridCell { store.send(.personalSpaceButtonTapped) }
                                 }
                             }
                         }

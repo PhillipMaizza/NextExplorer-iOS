@@ -149,7 +149,7 @@ struct SearchScopeDepthTests {
         initial.search.searchQuery = Constants.query
         let store = BrowseFixtures.store(initial)
 
-        await store.send(.searchResultTapped(SearchResultItem(
+        await store.send(.searchResultButtonTapped(SearchResultItem(
             name: Constants.taxes,
             path: Constants.otherFolder,
             kind: SearchResultItem.directoryKind

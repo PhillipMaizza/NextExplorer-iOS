@@ -42,7 +42,7 @@ struct RegularServerSettingsPane: View {
                         prompt: L10n.ServerDetails.namePlaceholder
                     )
                     .frame(width: Metrics.nameFieldWidth)
-                    .onSubmit { store.send(.updateTapped) }
+                    .onSubmit { store.send(.updateButtonTapped) }
                 }
                 if let nameError = store.nameError {
                     DSNote(nameError, kind: .error)

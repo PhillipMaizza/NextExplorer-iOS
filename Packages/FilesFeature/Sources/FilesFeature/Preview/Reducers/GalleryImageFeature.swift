@@ -80,7 +80,7 @@ struct GalleryImageFeature: Reducer {
     @CasePathable
     enum Action {
         case loadRequested(Load)
-        case retryTapped
+        case retryButtonTapped
         case phaseChanged(GalleryImagePhase)
     }
 
@@ -107,7 +107,7 @@ struct GalleryImageFeature: Reducer {
             guard case .loading = state.phase else { return .none }
             return .run { send in await self.load(load, send: send) }
 
-        case .retryTapped:
+        case .retryButtonTapped:
             state.phase = .loading
             state.attempt += 1
             return .none

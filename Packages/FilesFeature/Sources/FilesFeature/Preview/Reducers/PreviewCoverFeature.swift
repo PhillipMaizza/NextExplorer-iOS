@@ -11,7 +11,7 @@ public struct PreviewCoverFeature {
 
     public enum Action: Equatable, Sendable {
         case opened(BrowseFeature.State, item: FileItem)
-        case viewSharesTapped
+        case viewSharesButtonTapped
         case closeRequested
         case host(PresentationAction<BrowseFeature.Action>)
         case delegate(Delegate)
@@ -42,9 +42,9 @@ public struct PreviewCoverFeature {
         switch action {
         case let .opened(host, item):
             state.host = host
-            return .send(.host(.presented(.rowTapped(item))))
+            return .send(.host(.presented(.rowButtonTapped(item))))
 
-        case .viewSharesTapped:
+        case .viewSharesButtonTapped:
             guard state.host?.hasOpenOfficeEditor != true else {
                 return .merge(.send(.delegate(.goToSharedTab)), .send(.host(.presented(.previewDismissed))))
             }
@@ -92,7 +92,7 @@ public struct PreviewCoverFeature {
             return .send(.delegate(.removed))
 
         case .openFolder, .openPath, .revealInFolder, .favoritesChanged, .uploadRequested,
-             .directoryContentsChanged, .openDownloadsTapped, .openTrashTapped, .keptFolderEmptied,
+             .directoryContentsChanged, .openDownloadsButtonTapped, .openTrashButtonTapped, .keptFolderEmptied,
              .contentsChanged, .listingAnswered:
             return .none
         }

@@ -32,7 +32,7 @@ struct TrashTableView: View {
                         inset: PaneInset.sectionHeader,
                         bottom: PaneInset.listGap
                     ) {
-                        Button(role: .destructive) { store.send(.emptyTrashTapped) } label: {
+                        Button(role: .destructive) { store.send(.emptyTrashButtonTapped) } label: {
                             Label { Text(L10n.Trash.emptyTrash) } icon: { MenuIcon.delete.image }
                         }
                         .buttonStyle(.regularDS(.destructiveOutline))
@@ -72,8 +72,8 @@ struct TrashTableView: View {
             crumbs: [PathCrumb(title: L10n.Trash.title, path: "/")],
             removal: item.flatMap { TrashRowText.removal($0, now: store.now, calendar: store.calendar) },
             isBusy: store.isBusy,
-            onRestore: item.map { item in { store.send(.restoreTapped([item])) } },
-            onDelete: item.map { item in { store.send(.deletePermanentlyTapped([item])) } },
+            onRestore: item.map { item in { store.send(.restoreButtonTapped([item])) } },
+            onDelete: item.map { item in { store.send(.deletePermanentlyButtonTapped([item])) } },
             onCrumbTapped: { _ in store.send(.textDismissed) }
         )
         .paneContentInset()
@@ -110,7 +110,7 @@ struct TrashTableView: View {
             isEmpty: store.items.isEmpty,
             searchMiss: store.searchMiss,
             showsTableSkeleton: true,
-            onRetry: { store.send(.retryTapped) }
+            onRetry: { store.send(.retryButtonTapped) }
         ) {
             emptyGuide
         } loaded: {
@@ -168,7 +168,7 @@ struct TrashTableView: View {
             }
             .openShortcut(isEnabled: isFocused) { open(selection) }
             #if os(macOS)
-                .onDeleteCommand { store.send(.deletePermanentlyTapped(items(selection))) }
+                .onDeleteCommand { store.send(.deletePermanentlyButtonTapped(items(selection))) }
             #endif
                 .boardTable()
                 .measuredTableWidth($width)
@@ -215,22 +215,22 @@ struct TrashTableView: View {
             if picked.count == 1, let item = picked.first {
                 TrashItemMenu(item: item, store: store)
             } else if !picked.isEmpty {
-                Button { store.send(.restoreTapped(picked)) } label: {
+                Button { store.send(.restoreButtonTapped(picked)) } label: {
                     Label { Text(L10n.Trash.restore) } icon: { MenuIcon.restore.image }
                 }
-                Button { store.send(.restoreToTapped(picked)) } label: {
+                Button { store.send(.restoreToButtonTapped(picked)) } label: {
                     Label { Text(L10n.Trash.restoreTo) } icon: { MenuIcon.restoreTo.image }
                 }
                 Divider()
                 RemovableMenuButton(title: L10n.Trash.deletePermanently, icon: MenuIcon.delete.image, isRemoval: true) {
-                    store.send(.deletePermanentlyTapped(picked))
+                    store.send(.deletePermanentlyButtonTapped(picked))
                 }
             }
         }
 
         private func open(_ ids: Set<TrashItem.ID>) {
             if ids.count == 1, let id = ids.first, let item = store.items[id: id] {
-                store.send(.itemTapped(item))
+                store.send(.itemButtonTapped(item))
             }
         }
 

@@ -40,9 +40,13 @@
                     ),
                     actions: SelectSortActions(
                         toggleSelectMode: { store.send(.selectModeToggled) },
-                        toggleSelectAll: { store.send(store.isAllSelected ? .deselectAllTapped : .selectAllTapped) },
+                        toggleSelectAll: { store.send(
+                            store.isAllSelected
+                                ? .deselectAllButtonTapped
+                                : .selectAllButtonTapped
+                        ) },
                         toggleViewMode: onToggleViewMode,
-                        trash: showsTrash ? { store.send(.trashTapped) } : nil
+                        trash: showsTrash ? { store.send(.trashButtonTapped) } : nil
                     ),
                     clipboardMenu: {
                         if store.isClipboardMenuShown {
@@ -51,7 +55,7 @@
                                 canPaste: store.canPasteHere,
                                 onPaste: {
                                     store.send(
-                                        .pasteTapped(keepItemsAfterCopy: shouldKeepClipboard),
+                                        .pasteButtonTapped(keepItemsAfterCopy: shouldKeepClipboard),
                                         animation: DSMotion.listDiff
                                     )
                                 },

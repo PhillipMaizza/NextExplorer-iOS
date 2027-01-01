@@ -45,7 +45,7 @@ struct TrashFolderFeatureTests {
             $0.phase = .loaded
             $0.entries = [summer]
         }
-        await store.send(.entryTapped(summer)) {
+        await store.send(.entryButtonTapped(summer)) {
             $0.path = "Summer"
             $0.phase = .loading
             $0.entries = []
@@ -55,7 +55,7 @@ struct TrashFolderFeatureTests {
             $0.entries = [beach]
         }
         #expect(store.state.title == "Summer")
-        await store.send(.upTapped) {
+        await store.send(.upButtonTapped) {
             $0.path = ""
             $0.phase = .loading
             $0.entries = []
@@ -87,8 +87,8 @@ struct TrashFolderFeatureTests {
             }
         }
 
-        await store.send(.crumbTapped(path: "Summer/Day 1"))
-        await store.send(.crumbTapped(path: "")) {
+        await store.send(.crumbButtonTapped(path: "Summer/Day 1"))
+        await store.send(.crumbButtonTapped(path: "")) {
             $0.path = ""
             $0.phase = .loading
         }
@@ -106,8 +106,8 @@ struct TrashFolderFeatureTests {
         state.selectedNames = [beach.id]
         let store = TestStore(initialState: state) { TrashFolderFeature() }
 
-        await store.send(.selectAllTapped) { $0.selectedNames = [beach.id, itinerary.id] }
-        await store.send(.selectAllTapped) { $0.selectedNames = [] }
+        await store.send(.selectAllButtonTapped) { $0.selectedNames = [beach.id, itinerary.id] }
+        await store.send(.selectAllButtonTapped) { $0.selectedNames = [] }
     }
 
     @Test("Select All over an empty folder picks nothing")
@@ -116,7 +116,7 @@ struct TrashFolderFeatureTests {
         state.mode = .selecting
         let store = TestStore(initialState: state) { TrashFolderFeature() }
 
-        await store.send(.selectAllTapped)
+        await store.send(.selectAllButtonTapped)
     }
 
     @Test("An answer for a folder no longer shown is dropped")
@@ -162,7 +162,7 @@ struct TrashFolderFeatureTests {
                 .fetchTrashEntries = { _, _, path in TrashFolderListing(item: folder, path: path, entries: []) }
         }
 
-        await store.send(.restoreTapped([beach, itinerary]))
+        await store.send(.restoreButtonTapped([beach, itinerary]))
         await store.receive(\.restore.restore) { $0.restore.phase = .inPlace }
         await store.receive(\.restore.response.success) {
             $0.restore.phase = .idle
@@ -190,7 +190,7 @@ struct TrashFolderFeatureTests {
             }
         }
 
-        await store.send(.restoreFolderTapped) { $0.mode = .restoringWholeFolder }
+        await store.send(.restoreFolderButtonTapped) { $0.mode = .restoringWholeFolder }
         await store.receive(\.restore.restore) {
             $0.restore.awaitingShareChoice = .init(target: .items(["t2"]), destination: nil, shareCount: 1)
         }
@@ -214,7 +214,7 @@ struct TrashFolderFeatureTests {
             TrashFolderFeature()
         }
 
-        await store.send(.restoreFolderTapped) { $0.mode = .restoringWholeFolder }
+        await store.send(.restoreFolderButtonTapped) { $0.mode = .restoringWholeFolder }
         await store.receive(\.restore.restore) {
             $0.restore.awaitingShareChoice = .init(target: .items(["t2"]), destination: nil, shareCount: 1)
         }
@@ -238,7 +238,7 @@ struct TrashFolderFeatureTests {
             }
         }
 
-        await store.send(.entryTapped(itinerary)) {
+        await store.send(.entryButtonTapped(itinerary)) {
             $0.text = .loading(.init(itemID: folder.id, path: "Summer/itinerary.md", name: "itinerary.md"))
         }
         await store.receive(\.textResponse.failure) {
@@ -266,5 +266,18 @@ struct TrashFolderFeatureTests {
                 $0.text = .closed
             }
         }
+    }
+}
+
+extension TrashFolderFeatureTests {
+    @Test("Ticking an entry selects it and ticking it again clears it")
+    func selectionToggles() async {
+        let store = TestStore(initialState: TrashFolderFeature.State(serverURL: TestHost.serverURL, item: folder)) {
+            TrashFolderFeature()
+        }
+
+        await store.send(.selectionToggled("a")) { $0.selectedNames = ["a"] }
+        await store.send(.selectionToggled("b")) { $0.selectedNames = ["a", "b"] }
+        await store.send(.selectionToggled("a")) { $0.selectedNames = ["b"] }
     }
 }

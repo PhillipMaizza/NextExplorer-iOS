@@ -42,7 +42,7 @@ struct OfflineTabView: FileListModeView {
     }
 
     func pinnedTapped(_ root: OfflinePinnedRoot) {
-        store.send(store.isSelecting ? .pinnedSelectionToggled(path: root.path) : .pinnedItemTapped(root))
+        store.send(store.isSelecting ? .pinnedSelectionToggled(path: root.path) : .pinnedItemButtonTapped(root))
     }
 
     /// The one screen state, derived from the store: skeleton until the first response lands
@@ -96,7 +96,7 @@ struct OfflineTabView: FileListModeView {
                     store: store,
                     offlineStore: offlineStore,
                     pinned: displayedPinned
-                ) { store.send(.savedFile(.downloadPreviewTapped($0))) }
+                ) { store.send(.savedFile(.downloadPreviewButtonTapped($0))) }
             )
             // No refresh control: the tab lists what is on the device, read again on appear and
             // whenever an offline run finishes; there is nothing on the server to sync.
@@ -128,7 +128,7 @@ struct OfflineTabView: FileListModeView {
                             hasItems: !store.downloads.isEmpty || !offlineStore.isEmpty,
                             pinnedPaths: displayedPinned.map(\.root.path),
                             isGridView: viewMode == .grid,
-                            onSort: { store.send(.sortSheetTapped) },
+                            onSort: { store.send(.sortSheetButtonTapped) },
                             onToggleViewMode: {
                                 withAnimation(DSMotion.contentReveal) {
                                     viewModeRaw = viewMode.toggled.rawValue
@@ -148,8 +148,8 @@ struct OfflineTabView: FileListModeView {
                             selectedPinnedPaths: store.state
                                 .selectedPinnedPaths(among: displayedPinned.map(\.root.path)),
                             selectedDownloadURLs: store.selectedDownloadURLs,
-                            onRemoveFromOffline: { offlineStore.send(.removeSelectionTapped(paths: $0)) },
-                            onDelete: { store.send(.bulkDeleteTapped) }
+                            onRemoveFromOffline: { offlineStore.send(.removeSelectionButtonTapped(paths: $0)) },
+                            onDelete: { store.send(.bulkDeleteButtonTapped) }
                         )
                     }
                 }

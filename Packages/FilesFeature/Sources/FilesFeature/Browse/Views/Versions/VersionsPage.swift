@@ -98,7 +98,7 @@
             }
             .swipeActions(edge: .trailing) {
                 if rights.canRestore, version.isAvailable != false {
-                    Button(L10n.FileInfo.restoreConfirm) { store.send(.restoreTapped(version)) }
+                    Button(L10n.FileInfo.restoreConfirm) { store.send(.restoreButtonTapped(version)) }
                         .tint(Color.accent)
                 }
             }

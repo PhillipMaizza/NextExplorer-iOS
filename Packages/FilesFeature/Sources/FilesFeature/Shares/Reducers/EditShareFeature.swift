@@ -123,16 +123,16 @@ public struct EditShareFeature {
         case targetChanged(ShareTarget)
         case wantsPasswordChanged(Bool)
         case newPasswordChanged(String)
-        case expiryPresetTapped(ExpiryPreset)
-        case expiryDaysTapped(Int)
+        case expiryPresetButtonTapped(ExpiryPreset)
+        case expiryDaysButtonTapped(Int)
         case expiryEnabledChanged(Bool)
         case expiresAtChanged(Date)
         case userToggled(User.ID)
         case shareableUsersResponse(Result<[User], FilesClientError>)
-        case cancelTapped
+        case cancelButtonTapped
         case discardConfirmed
         case discardCancelled
-        case saveTapped
+        case saveButtonTapped
         case saveResponse(Result<Share, FilesClientError>)
         case labelEditEnded
         case delegate(Delegate)
@@ -199,7 +199,7 @@ public struct EditShareFeature {
                 clear(.passwordRequired, in: &state)
                 return .none
 
-            case let .expiryPresetTapped(preset):
+            case let .expiryPresetButtonTapped(preset):
                 state.expiryPreset = preset
                 clear(.pastExpiration, in: &state)
                 if let component = preset.component,
@@ -209,7 +209,7 @@ public struct EditShareFeature {
                 }
                 return .none
 
-            case let .expiryDaysTapped(days):
+            case let .expiryDaysButtonTapped(days):
                 state.expiryPreset = .custom
                 clear(.pastExpiration, in: &state)
                 if let presetDate = calendar.date(byAdding: .day, value: days, to: state.openedAt) {
@@ -228,7 +228,7 @@ public struct EditShareFeature {
                 clear(.pastExpiration, in: &state)
                 return .none
 
-            case .cancelTapped:
+            case .cancelButtonTapped:
                 guard !state.isSaving else { return .none }
                 guard state.hasEdits else { return leave() }
                 state.stage = .confirmingDiscard
@@ -246,7 +246,7 @@ public struct EditShareFeature {
                 }
                 return leave()
 
-            case .saveTapped:
+            case .saveButtonTapped:
                 guard state.isSaveEnabled else { return .none }
                 if state.isPasswordMissing {
                     state.fieldError = .passwordRequired
@@ -291,7 +291,7 @@ public struct EditShareFeature {
             case .labelEditEnded:
                 guard state.presentation == .popover(.label) else { return .none }
                 if state.hasChanges, !state.trimmedLabel.isEmpty {
-                    return .send(.saveTapped)
+                    return .send(.saveButtonTapped)
                 }
                 return .send(.delegate(.dismissed))
 

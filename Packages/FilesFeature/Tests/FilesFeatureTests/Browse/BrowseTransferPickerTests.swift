@@ -92,7 +92,7 @@ struct BrowseTransferPickerTests {
 
     @Test("Retry with nothing to retry does nothing")
     func retryWithoutPending() async {
-        await BrowseFixtures.store(BrowseFixtures.state(TestFolder.docs)).send(.retryTransferTapped)
+        await BrowseFixtures.store(BrowseFixtures.state(TestFolder.docs)).send(.retryTransferButtonTapped)
     }
 
     @Test("Swiping the picker away dismisses it and transfers nothing")

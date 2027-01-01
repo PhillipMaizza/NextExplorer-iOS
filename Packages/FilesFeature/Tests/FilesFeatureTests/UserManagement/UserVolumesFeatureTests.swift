@@ -62,7 +62,7 @@ struct UserVolumesFeatureTests {
             }
         }
 
-        await store.send(.addVolumeTapped) {
+        await store.send(.addVolumeButtonTapped) {
             $0.sheet = .init(userID: "2", otherVolumes: [projects])
         }
         await store.send(.volumePathSelected("/srv/media")) {
@@ -71,7 +71,7 @@ struct UserVolumesFeatureTests {
         }
         await store.send(.binding(.set(\.volumeLabel, "Media"))) { $0.sheet?.label = "Media" }
         await store.send(.binding(.set(\.volumeAccessMode, .readonly))) { $0.sheet?.accessMode = .readonly }
-        await store.send(.volumeSubmitTapped) { $0.sheet?.isSubmitting = true }
+        await store.send(.volumeSubmitButtonTapped) { $0.sheet?.isSubmitting = true }
         await store.receive(\.volumeResponse.success) {
             $0.sheet = nil
             $0.volumes = [projects, media]
@@ -84,8 +84,8 @@ struct UserVolumesFeatureTests {
     func pickingAPathKeepsATypedLabelAndInvalidSheetsDoNotSubmit() async {
         let store = makeStore(volumes: [projects])
 
-        await store.send(.addVolumeTapped) { $0.sheet = .init(userID: "2", otherVolumes: [projects]) }
-        await store.send(.volumeSubmitTapped)
+        await store.send(.addVolumeButtonTapped) { $0.sheet = .init(userID: "2", otherVolumes: [projects]) }
+        await store.send(.volumeSubmitButtonTapped)
         await store.send(.binding(.set(\.volumeLabel, "Typed"))) { $0.sheet?.label = "Typed" }
         await store.send(.volumePathSelected("/srv/other")) { $0.sheet?.selectedPath = "/srv/other" }
         await store.send(.volumeSheetDismissed) { $0.sheet = nil }
@@ -105,7 +105,7 @@ struct UserVolumesFeatureTests {
             }
         }
 
-        await store.send(.editVolumeTapped(projects)) {
+        await store.send(.editVolumeButtonTapped(projects)) {
             $0.sheet = .init(
                 userID: "2",
                 editingVolumeID: "v1",
@@ -116,7 +116,7 @@ struct UserVolumesFeatureTests {
         }
         await store.send(.binding(.set(\.volumeLabel, "Work"))) { $0.sheet?.label = "Work" }
         await store.send(.binding(.set(\.volumeAccessMode, .readonly))) { $0.sheet?.accessMode = .readonly }
-        await store.send(.volumeSubmitTapped) { $0.sheet?.isSubmitting = true }
+        await store.send(.volumeSubmitButtonTapped) { $0.sheet?.isSubmitting = true }
         await store.receive(\.volumeResponse.success) {
             $0.sheet = nil
             $0.volumes = [renamed]
@@ -130,12 +130,12 @@ struct UserVolumesFeatureTests {
         let failure = failure
         let store = makeStore { $0.addUserVolume = { _, _, _ in throw failure } }
 
-        await store.send(.addVolumeTapped) { $0.sheet = .init(userID: "2") }
+        await store.send(.addVolumeButtonTapped) { $0.sheet = .init(userID: "2") }
         await store.send(.volumePathSelected("/srv/a")) {
             $0.sheet?.selectedPath = "/srv/a"
             $0.sheet?.label = "a"
         }
-        await store.send(.volumeSubmitTapped) { $0.sheet?.isSubmitting = true }
+        await store.send(.volumeSubmitButtonTapped) { $0.sheet?.isSubmitting = true }
         await store.receive(\.volumeResponse.failure) {
             $0.sheet?.isSubmitting = false
             $0.sheet?.errorMessage = failure.userMessage
@@ -156,7 +156,7 @@ struct UserVolumesFeatureTests {
             }
         }
 
-        await store.send(.addVolumeTapped) { $0.sheet = .init(userID: "2") }
+        await store.send(.addVolumeButtonTapped) { $0.sheet = .init(userID: "2") }
         await store.send(.volumeBrowseRequested("/srv")) { $0.sheet?.browsePhase = .loading }
         await store.receive(\.volumeBrowseLoaded) {
             $0.sheet?.listing = listing
@@ -173,7 +173,7 @@ struct UserVolumesFeatureTests {
     func browsingIsSkippedWhileEditing() async {
         let store = makeStore(volumes: [projects])
 
-        await store.send(.editVolumeTapped(projects)) {
+        await store.send(.editVolumeButtonTapped(projects)) {
             $0.sheet = .init(
                 userID: "2",
                 editingVolumeID: "v1",
@@ -192,10 +192,10 @@ struct UserVolumesFeatureTests {
             client.removeUserVolume = { _, _, id in removed.withValue { $0.append(id) } }
         }
 
-        await store.send(.removeVolumeTapped(projects)) { $0.volumeToRemove = projects }
+        await store.send(.removeVolumeButtonTapped(projects)) { $0.volumeToRemove = projects }
         await store.send(.removeVolumeCancelled) { $0.volumeToRemove = nil }
         await store.send(.removeVolumeConfirmed)
-        await store.send(.removeVolumeTapped(projects)) { $0.volumeToRemove = projects }
+        await store.send(.removeVolumeButtonTapped(projects)) { $0.volumeToRemove = projects }
         await store.send(.removeVolumeConfirmed) {
             $0.volumeToRemove = nil
             $0.removingVolumeIDs = ["v1"]
@@ -227,12 +227,12 @@ struct UserVolumesFeatureTests {
             }
         }
 
-        await store.send(.removeVolumeTapped(projects)) { $0.volumeToRemove = projects }
+        await store.send(.removeVolumeButtonTapped(projects)) { $0.volumeToRemove = projects }
         await store.send(.removeVolumeConfirmed) {
             $0.volumeToRemove = nil
             $0.removingVolumeIDs = ["v1"]
         }
-        await store.send(.removeVolumeTapped(projects)) { $0.volumeToRemove = projects }
+        await store.send(.removeVolumeButtonTapped(projects)) { $0.volumeToRemove = projects }
         await store.send(.removeVolumeConfirmed) { $0.volumeToRemove = nil }
         gate.open()
         await store.receive(\.removeVolumeResponse) {
@@ -248,7 +248,7 @@ struct UserVolumesFeatureTests {
         let failure = failure
         let store = makeStore(volumes: [projects]) { $0.removeUserVolume = { _, _, _ in throw failure } }
 
-        await store.send(.removeVolumeTapped(projects)) { $0.volumeToRemove = projects }
+        await store.send(.removeVolumeButtonTapped(projects)) { $0.volumeToRemove = projects }
         await store.send(.removeVolumeConfirmed) {
             $0.volumeToRemove = nil
             $0.removingVolumeIDs = ["v1"]

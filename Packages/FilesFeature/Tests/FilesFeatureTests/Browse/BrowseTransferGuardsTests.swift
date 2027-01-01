@@ -69,7 +69,7 @@ struct BrowseTransferGuardsTests {
         .conflict(BrowseFeature.TransferConflict(retry: Constants.retry, collidingItems: [Constants.incoming])),
     ])
     func cancelOutsideARun(phase: BrowseFeature.TransferPhase) async {
-        await store(phase).send(.transferCancelTapped)
+        await store(phase).send(.transferCancelButtonTapped)
     }
 
     @Test("Replace with nothing to replace skips the trash and just transfers")

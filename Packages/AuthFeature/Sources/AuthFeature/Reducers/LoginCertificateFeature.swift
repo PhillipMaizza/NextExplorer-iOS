@@ -28,7 +28,7 @@ public struct LoginCertificateFeature {
 
     public enum Action: Equatable, Sendable {
         case buttonTapped
-        case changeTapped(ClientCertificateOrigin)
+        case changeButtonTapped(ClientCertificateOrigin)
         case lookUpRequested(ClientCertificateOrigin?)
         case inUseLoaded(ClientCertificateSummary?)
         case sheet(PresentationAction<ClientCertificateFeature.Action>)
@@ -51,7 +51,7 @@ public struct LoginCertificateFeature {
                 state.sheet = ClientCertificateFeature.State(origin: prompt.origin)
                 return .none
 
-            case let .changeTapped(origin):
+            case let .changeButtonTapped(origin):
                 state.sheet = ClientCertificateFeature.State(
                     origin: origin,
                     status: state.inUse.map(ClientCertificateFeature.Status.installed) ?? .loading

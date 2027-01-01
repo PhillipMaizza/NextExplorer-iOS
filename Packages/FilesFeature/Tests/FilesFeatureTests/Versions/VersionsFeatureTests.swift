@@ -81,7 +81,7 @@ struct VersionsFeatureTests {
 
         await load(store, item)
         let version = try #require(store.state.history?.versions.first)
-        store.send(.restoreTapped(version))
+        store.send(.restoreButtonTapped(version))
         let restore = store.send(.restoreConfirmed(version))
         await restore.finish()
 
@@ -102,7 +102,7 @@ struct VersionsFeatureTests {
         let version = try #require(store.state.history?.versions.first)
 
         #expect(store.state.canViewText)
-        await store.send(.viewTextTapped(version)).finish()
+        await store.send(.viewTextButtonTapped(version)).finish()
 
         #expect(store.state.textPreview?.content == "body")
         #expect(store.state.textPreview?.id == version.id)
@@ -119,7 +119,7 @@ struct VersionsFeatureTests {
         await load(store, Self.file(TestFile.aText))
         let version = try #require(store.state.history?.versions.first)
 
-        await store.send(.viewTextTapped(version)).finish()
+        await store.send(.viewTextButtonTapped(version)).finish()
 
         #expect(store.state.textPreview == nil)
         #expect(store.state.errorMessage == "Too large to read as text.")
@@ -145,7 +145,7 @@ struct VersionsFeatureTests {
         await load(store, item)
         let version = try #require(store.state.history?.versions.first)
 
-        store.send(.replaceTapped(version))
+        store.send(.replaceButtonTapped(version))
         #expect(store.state.replacePicker != nil)
 
         store.send(.replacePicker(.presented(.delegate(.confirmed(destination: TestPath.docsNotes)))))
@@ -168,7 +168,7 @@ struct VersionsFeatureTests {
         await load(store, Self.file(TestFile.aText))
         let version = try #require(store.state.history?.versions.first)
 
-        store.send(.replaceTapped(version))
+        store.send(.replaceButtonTapped(version))
         store.send(.replacePicker(.presented(.delegate(.cancelled))))
 
         #expect(store.state.replacePicker == nil)
@@ -208,7 +208,7 @@ struct VersionsFeatureTests {
         await load(store, Self.file(TestFile.aText))
         let version = try #require(store.state.history?.versions.first)
 
-        await store.send(.viewTextTapped(version)).finish()
+        await store.send(.viewTextButtonTapped(version)).finish()
 
         #expect(store.state.textPreview?.isTruncated == true)
         #expect(store.state.textPreview?.content.count == 200_000)
@@ -237,7 +237,7 @@ struct VersionsFeatureTests {
 
         await store.send(.replaceConfirmed(replacement)).finish()
         #expect(store.state.statusMessage != nil)
-        store.send(.viewTextTapped(version))
+        store.send(.viewTextButtonTapped(version))
         #expect(store.state.statusMessage == nil)
     }
 

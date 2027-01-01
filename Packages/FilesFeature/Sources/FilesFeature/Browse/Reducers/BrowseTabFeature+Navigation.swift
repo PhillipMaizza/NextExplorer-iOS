@@ -33,13 +33,13 @@ extension BrowseTabFeature {
             if let cameFrom = state.visibleFolder.items[id: old.directoryPath] {
                 guard isBackAllowed else { return .none }
                 effects.append(sendToVisibleFolder(state, .tableSelectionChanged([cameFrom.id])))
-                effects.append(sendToVisibleFolder(state, .inspector(.infoTapped(cameFrom))))
+                effects.append(sendToVisibleFolder(state, .inspector(.infoButtonTapped(cameFrom))))
             } else if let entered = ([state.root] + Array(state.path))
                 .lazy
                 .compactMap({ $0.items[id: new.directoryPath] })
                 .first
             {
-                effects.append(sendToVisibleFolder(state, .inspector(.infoTapped(entered))))
+                effects.append(sendToVisibleFolder(state, .inspector(.infoButtonTapped(entered))))
             }
             if new.screenID != nil, state.root.isInspectorOpen {
                 effects.append(.send(.root(.inspector(.infoDismissed))))
@@ -100,16 +100,16 @@ extension BrowseTabFeature {
     func runCommand(_ command: FolderCommand, in state: State) -> Effect<Action> {
         switch command {
         case .cut:
-            return Self.sendToVisibleFolder(state, .cutSelectionTapped)
+            return Self.sendToVisibleFolder(state, .cutSelectionButtonTapped)
         case .copy:
-            return Self.sendToVisibleFolder(state, .copySelectionTapped)
+            return Self.sendToVisibleFolder(state, .copySelectionButtonTapped)
         case let .paste(keepItemsAfterCopy):
-            return Self.sendToVisibleFolder(state, .pasteTapped(keepItemsAfterCopy: keepItemsAfterCopy))
+            return Self.sendToVisibleFolder(state, .pasteButtonTapped(keepItemsAfterCopy: keepItemsAfterCopy))
         case .delete:
-            return Self.sendToVisibleFolder(state, .deleteSelectionTapped)
+            return Self.sendToVisibleFolder(state, .deleteSelectionButtonTapped)
         case .selectAll:
             let folder = state.visibleFolder
-            let selectAll = Self.sendToVisibleFolder(state, .selectAllTapped)
+            let selectAll = Self.sendToVisibleFolder(state, .selectAllButtonTapped)
             if folder.isSelecting {
                 return selectAll
             }

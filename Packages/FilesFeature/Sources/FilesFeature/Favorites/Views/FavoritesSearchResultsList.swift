@@ -43,12 +43,12 @@ struct FavoritesSearchResultsList: View {
                         sections: store.searchResultSections,
                         favoritePaths: Set(store.favorites.map(\.path)),
                         serverURL: store.preferences.shouldShowThumbnails ? store.serverURL : nil,
-                        onOpen: { store.send(.searchResultTapped($0)) },
+                        onOpen: { store.send(.searchResultButtonTapped($0)) },
                         fileActions: { result in
                             SearchResultMenu(
                                 result: result,
-                                onOpen: { store.send(.searchResultTapped(result)) },
-                                onShowInFolder: { store.send(.searchResultEnclosingFolderTapped(result)) }
+                                onOpen: { store.send(.searchResultButtonTapped(result)) },
+                                onShowInFolder: { store.send(.searchResultEnclosingFolderButtonTapped(result)) }
                             )
                         }
                     )
@@ -103,7 +103,7 @@ struct FavoritesSearchResultsList: View {
         return ForEach(results) { result in
             DSFlashingListRow {
                 Button {
-                    store.send(.searchResultTapped(result))
+                    store.send(.searchResultButtonTapped(result))
                 } label: {
                     SearchResultRow(result: result, matchedSource: zoom?.source(for: result.id))
                 }
@@ -111,8 +111,8 @@ struct FavoritesSearchResultsList: View {
                 .contextMenu {
                     SearchResultMenu(
                         result: result,
-                        onOpen: { store.send(.searchResultTapped(result)) },
-                        onShowInFolder: { store.send(.searchResultEnclosingFolderTapped(result)) }
+                        onOpen: { store.send(.searchResultButtonTapped(result)) },
+                        onShowInFolder: { store.send(.searchResultEnclosingFolderButtonTapped(result)) }
                     )
                 }
                 .listRowSeparator(result.id == firstID ? .hidden : .visible, edges: .top)

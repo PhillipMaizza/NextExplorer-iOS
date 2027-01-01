@@ -102,7 +102,7 @@ struct TwoFactorFeatureTests {
 
         await store.send(.task)
         await store.receive(\.statusResponse.failure) { $0.phase = .failed(L10n.Error.rateLimited) }
-        await store.send(.retryTapped) { $0.phase = .loading }
+        await store.send(.retryButtonTapped) { $0.phase = .loading }
         await store.receive(\.statusResponse.success) { $0.phase = .on(recoveryCodesLeft: 3) }
         #expect(attempts.value == 2)
     }
@@ -113,7 +113,7 @@ struct TwoFactorFeatureTests {
     func turningOnShowsTheSecretAndAsksForACode() async {
         let store = makeStore(phase: .off, beginSetup: { [setup] in setup })
 
-        await store.send(.turnOnTapped) { $0.isWorking = true }
+        await store.send(.turnOnButtonTapped) { $0.isWorking = true }
         await store.receive(\.setupResponse.success) {
             $0.isWorking = false
             $0.phase = .enrolling(setup)
@@ -126,7 +126,7 @@ struct TwoFactorFeatureTests {
     func cancellingEnrolmentDropsTheRenderedCode() async {
         let store = makeStore(phase: .enrolling(setup), initial: { $0.qrCodePNG = Data(Self.pngSignature) })
 
-        await store.send(.cancelSetupTapped) {
+        await store.send(.cancelSetupButtonTapped) {
             $0.phase = .off
             $0.qrCodePNG = nil
         }
@@ -140,7 +140,7 @@ struct TwoFactorFeatureTests {
             throw FilesClientError.serverMessage(statusCode: 403, message: "Sign in with your password to set this up")
         })
 
-        await store.send(.turnOnTapped) { $0.isWorking = true }
+        await store.send(.turnOnButtonTapped) { $0.isWorking = true }
         await store.receive(\.setupResponse.failure) {
             $0.isWorking = false
             $0.errorMessage = "Sign in with your password to set this up"
@@ -152,7 +152,7 @@ struct TwoFactorFeatureTests {
     func turnOnIsIgnoredWhenAlreadyOn() async {
         let store = makeStore(phase: .on(recoveryCodesLeft: 1), beginSetup: { [setup] in setup })
 
-        await store.send(.turnOnTapped)
+        await store.send(.turnOnButtonTapped)
         #expect(setupCalls.value == 0)
     }
 
@@ -160,7 +160,7 @@ struct TwoFactorFeatureTests {
     func turnOnIsIgnoredWhileWorking() async {
         let store = makeStore(phase: .off, beginSetup: { [setup] in setup }, initial: { $0.isWorking = true })
 
-        await store.send(.turnOnTapped)
+        await store.send(.turnOnButtonTapped)
         #expect(setupCalls.value == 0)
     }
 
@@ -193,7 +193,7 @@ struct TwoFactorFeatureTests {
         let store = makeStore(phase: .enrolling(setup))
 
         await store.send(.codeChanged(TestValue.shortCode)) { $0.code = TestValue.shortCode }
-        await store.send(.confirmTapped)
+        await store.send(.confirmButtonTapped)
         #expect(confirmCalls.value.isEmpty)
     }
 
@@ -202,7 +202,7 @@ struct TwoFactorFeatureTests {
         let store = makeStore(phase: .enrolling(setup), confirm: { [codes] in codes })
 
         await store.send(.codeChanged(TestAccount.totpCode)) { $0.code = TestAccount.totpCode }
-        await store.receive(\.confirmTapped) { $0.isWorking = true }
+        await store.receive(\.confirmButtonTapped) { $0.isWorking = true }
         await store.receive(\.confirmResponse.success) {
             $0.isWorking = false
             $0.code = ""
@@ -216,7 +216,7 @@ struct TwoFactorFeatureTests {
         let store = makeStore(phase: .enrolling(setup), confirm: { [codes] in codes })
 
         await store.send(.codeChanged("1234567890")) { $0.code = TestAccount.totpCode }
-        await store.receive(\.confirmTapped) { $0.isWorking = true }
+        await store.receive(\.confirmButtonTapped) { $0.isWorking = true }
         await store.receive(\.confirmResponse.success) {
             $0.isWorking = false
             $0.code = ""
@@ -231,7 +231,7 @@ struct TwoFactorFeatureTests {
         let store = makeStore(phase: .enrolling(setup), confirm: { throw failure })
 
         await store.send(.codeChanged("111111")) { $0.code = "111111" }
-        await store.receive(\.confirmTapped) { $0.isWorking = true }
+        await store.receive(\.confirmButtonTapped) { $0.isWorking = true }
         await store.receive(\.confirmResponse.failure) {
             $0.isWorking = false
             $0.code = ""
@@ -245,7 +245,7 @@ struct TwoFactorFeatureTests {
         let store = makeStore(phase: .enrolling(setup), confirm: { throw FilesClientError.rateLimited })
 
         await store.send(.codeChanged("111111")) { $0.code = "111111" }
-        await store.receive(\.confirmTapped) { $0.isWorking = true }
+        await store.receive(\.confirmButtonTapped) { $0.isWorking = true }
         await store.receive(\.confirmResponse.failure) {
             $0.isWorking = false
             $0.errorMessage = L10n.Error.rateLimited
@@ -258,7 +258,7 @@ struct TwoFactorFeatureTests {
         let store = makeStore(phase: .enrolling(setup), confirm: { [codes] in codes }, initial: { $0.isWorking = true })
 
         await store.send(.codeChanged(TestAccount.totpCode)) { $0.code = TestAccount.totpCode }
-        await store.send(.confirmTapped)
+        await store.send(.confirmButtonTapped)
         #expect(confirmCalls.value.isEmpty)
     }
 
@@ -277,7 +277,7 @@ struct TwoFactorFeatureTests {
             $0.errorMessage = "x"
         })
 
-        await store.send(.cancelSetupTapped) {
+        await store.send(.cancelSetupButtonTapped) {
             $0.phase = .off
             $0.code = ""
             $0.errorMessage = nil
@@ -293,8 +293,8 @@ struct TwoFactorFeatureTests {
         })
 
         await store.send(.codeChanged(TestAccount.totpCode)) { $0.code = TestAccount.totpCode }
-        await store.receive(\.confirmTapped) { $0.isWorking = true }
-        await store.send(.cancelSetupTapped) {
+        await store.receive(\.confirmButtonTapped) { $0.isWorking = true }
+        await store.send(.cancelSetupButtonTapped) {
             $0.phase = .off
             $0.code = ""
             $0.isWorking = false
@@ -309,14 +309,14 @@ struct TwoFactorFeatureTests {
     func doneAfterTheCodesAreShownLandsOnOnWithTheirCount() async {
         let store = makeStore(phase: .showingRecoveryCodes(codes))
 
-        await store.send(.recoveryCodesDoneTapped) { $0.phase = .on(recoveryCodesLeft: 2) }
+        await store.send(.recoveryCodesDoneButtonTapped) { $0.phase = .on(recoveryCodesLeft: 2) }
     }
 
     @Test
     func doneIsIgnoredWhenNoCodesAreShown() async {
         let store = makeStore(phase: .off)
 
-        await store.send(.recoveryCodesDoneTapped)
+        await store.send(.recoveryCodesDoneButtonTapped)
     }
 
     // MARK: Password prompt

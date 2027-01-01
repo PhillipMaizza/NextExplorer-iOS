@@ -73,7 +73,7 @@ public struct BrowseTabFeature {
 
         public enum Delegate: Equatable, Sendable {
             case favoritesChanged
-            case openDownloadsTapped
+            case openDownloadsButtonTapped
             case goToSharedTab
             case openSharedWithMe
             case openOutsideShare(path: String, title: String)
@@ -83,7 +83,7 @@ public struct BrowseTabFeature {
             case offlineUnpinRequested(path: String)
             case saveRequested([DownloadSaveRequest])
             /// Mac: the trash lives in the sidebar, outside this tab.
-            case openTrashTapped
+            case openTrashButtonTapped
             case launchFolderMissing
         }
     }
@@ -134,13 +134,13 @@ public struct BrowseTabFeature {
                 guard let id = state.path.ids.last,
                       state.path[id: id]?.directoryPath.isEmpty == false
                 else { return .none }
-                return .send(.path(.element(id: id, action: .newFolderTapped)))
+                return .send(.path(.element(id: id, action: .newFolderButtonTapped)))
 
             case .newFileInVisibleFolder:
                 guard let id = state.path.ids.last,
                       state.path[id: id]?.directoryPath.isEmpty == false
                 else { return .none }
-                return .send(.path(.element(id: id, action: .newFileTapped)))
+                return .send(.path(.element(id: id, action: .newFileButtonTapped)))
 
             case .goForward:
                 state.goForward()
@@ -188,8 +188,8 @@ public struct BrowseTabFeature {
             case let .receiveSharedFiles(urls):
                 return Self.sendToVisibleFolder(state, .uploads(.receiveSharedFiles(urls)))
 
-            case .root(.delegate(.openDownloadsTapped)):
-                return .send(.delegate(.openDownloadsTapped))
+            case .root(.delegate(.openDownloadsButtonTapped)):
+                return .send(.delegate(.openDownloadsButtonTapped))
 
             case .root(.delegate(.goToSharedTab)),
                  .path(.element(id: _, action: .delegate(.goToSharedTab))):
@@ -215,12 +215,15 @@ public struct BrowseTabFeature {
                  let .path(.element(id: _, action: .delegate(.saveRequested(requests)))):
                 return .send(.delegate(.saveRequested(requests)))
 
-            case .root(.delegate(.openTrashTapped)), .path(.element(id: _, action: .delegate(.openTrashTapped))):
+            case .root(.delegate(.openTrashButtonTapped)), .path(.element(
+                id: _,
+                action: .delegate(.openTrashButtonTapped)
+            )):
                 return .send(.openTrash)
 
             case .openTrash:
                 #if os(macOS)
-                    return .send(.delegate(.openTrashTapped))
+                    return .send(.delegate(.openTrashButtonTapped))
                 #else
                     state.forwardStack = []
                     state.path.removeAll()
@@ -259,8 +262,8 @@ public struct BrowseTabFeature {
             case .path(.element(id: _, action: .delegate(.favoritesChanged))):
                 return .send(.delegate(.favoritesChanged))
 
-            case .path(.element(id: _, action: .delegate(.openDownloadsTapped))):
-                return .send(.delegate(.openDownloadsTapped))
+            case .path(.element(id: _, action: .delegate(.openDownloadsButtonTapped))):
+                return .send(.delegate(.openDownloadsButtonTapped))
 
             case let .directoryOpenRequested(path, _) where path == ReceivedShareSpace.rootPath:
                 return .send(.delegate(.openSharedWithMe))

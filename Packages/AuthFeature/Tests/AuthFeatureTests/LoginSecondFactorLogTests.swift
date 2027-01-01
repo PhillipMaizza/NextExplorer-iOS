@@ -75,12 +75,12 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
         state.errorMessage = TestValue.outdated
         let store = Support.makeStore(state, clock: TestClock())
 
-        await store.send(.secondFactor(.toggleCodeModeTapped)) {
+        await store.send(.secondFactor(.toggleCodeModeButtonTapped)) {
             $0.secondFactor.codeMode = .recovery
             $0.secondFactor.code = ""
             $0.errorMessage = nil
         }
-        await store.send(.secondFactor(.toggleCodeModeTapped)) { $0.secondFactor.codeMode = .authenticator }
+        await store.send(.secondFactor(.toggleCodeModeButtonTapped)) { $0.secondFactor.codeMode = .authenticator }
     }
 
     @Test("Toggling the mode cancels the pending dismissal of the error it cleared")
@@ -97,7 +97,7 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
             $0.errorMessage = L10n.Login.errorInvalidCode
             $0.secondFactor.code = ""
         }
-        await store.send(.secondFactor(.toggleCodeModeTapped)) {
+        await store.send(.secondFactor(.toggleCodeModeButtonTapped)) {
             $0.secondFactor.codeMode = .recovery
             $0.errorMessage = nil
         }

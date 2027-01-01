@@ -116,12 +116,12 @@ extension OfflineTabFeature {
             state.selectedDownloadIDs = downloadIDs.intersection(state.downloads.map(\.id))
             return .none
 
-        case let .selectAllTapped(pinnedPaths):
+        case let .selectAllButtonTapped(pinnedPaths):
             state.selectedDownloadIDs = Set(state.displayedDownloads.map(\.id))
             state.selectedPinnedPaths = Set(pinnedPaths)
             return .none
 
-        case .deselectAllTapped:
+        case .deselectAllButtonTapped:
             state.clearSelection()
             return .none
 
@@ -144,7 +144,7 @@ extension OfflineTabFeature {
             state.selectedPinnedPaths.formIntersection(paths)
             return .none
 
-        case .bulkDeleteTapped:
+        case .bulkDeleteButtonTapped:
             guard !state.selectedDownloadIDs.isEmpty else { return .none }
             state.bulkDeletePhase = .confirming
             return .none
@@ -167,8 +167,9 @@ extension OfflineTabFeature {
             }
             return .none
 
-        case let .pinnedItemTapped(root):
-            return .send(root.isDirectory ? .openFolderTapped(path: root.path) : .pinnedFileTapped(path: root.path))
+        case let .pinnedItemButtonTapped(root):
+            guard root.isDirectory else { return .send(.pinnedFileButtonTapped(path: root.path)) }
+            return .send(.openFolderButtonTapped(path: root.path))
 
         default:
             return reduceOpenFolderTappedAndPinnedFileTapped(&state, action)
@@ -177,11 +178,11 @@ extension OfflineTabFeature {
 
     func reduceOpenFolderTappedAndPinnedFileTapped(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .openFolderTapped(path):
+        case let .openFolderButtonTapped(path):
             let name = (path as NSString).lastPathComponent
             return .send(.stack(.folderJumped(path: path, title: name.isEmpty ? path : name)))
 
-        case let .pinnedFileTapped(path):
+        case let .pinnedFileButtonTapped(path):
             guard let serverURL = state.serverURL else { return .none }
             let name = (path as NSString).lastPathComponent
             let parent = (path as NSString).deletingLastPathComponent
@@ -231,7 +232,7 @@ extension OfflineTabFeature {
             .send(.delegate(.goToSharedTab))
 
         case .previewCover(.delegate(.hostSharesRequested)):
-            .send(.previewCover(.viewSharesTapped))
+            .send(.previewCover(.viewSharesButtonTapped))
 
         case .previewCover:
             .none
@@ -264,8 +265,8 @@ extension OfflineTabFeature {
         case .stack(.delegate(.browse(.goToSharedTab))):
             .send(.delegate(.goToSharedTab))
 
-        case .stack(.delegate(.browse(.openTrashTapped))):
-            .send(.delegate(.openTrashTapped))
+        case .stack(.delegate(.browse(.openTrashButtonTapped))):
+            .send(.delegate(.openTrashButtonTapped))
 
         default:
             reduceOfflineRunPhaseChangedAndSortHeaderTapped(&state, action)
@@ -286,12 +287,12 @@ extension OfflineTabFeature {
             state.inspectedLocalFile = InspectedLocalFile(rowID: rowID, url: url)
             return .none
 
-        case let .sortHeaderTapped(option):
+        case let .sortHeaderButtonTapped(option):
             state.sortDirection = state.sortDirection.afterTapping(option, current: state.sortOption)
             state.sortOption = option
             return .none
 
-        case .sortSheetTapped:
+        case .sortSheetButtonTapped:
             state.isSortSheetPresented = true
             return .none
 

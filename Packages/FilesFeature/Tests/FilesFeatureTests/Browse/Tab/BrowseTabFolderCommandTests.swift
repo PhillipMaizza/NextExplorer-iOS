@@ -30,7 +30,7 @@ struct BrowseTabFolderCommandTests: MainTabTestSupport {
 
         await store.send(.commandInVisibleFolder(.selectAll))
         await store.receive(\.root.selectModeToggled) { $0.root.isSelecting = true }
-        await store.receive(\.root.selectAllTapped) { $0.root.selectedItemIDs = [photo.id, notes.id] }
+        await store.receive(\.root.selectAllButtonTapped) { $0.root.selectedItemIDs = [photo.id, notes.id] }
     }
 
     @Test("Select All in a folder with nothing to select leaves select mode off")
@@ -52,7 +52,7 @@ struct BrowseTabFolderCommandTests: MainTabTestSupport {
         await store.send(.commandInVisibleFolder(.copy)) {
             $0.root.$clipboard.withLock { $0 = FileClipboard(items: [photo], operation: .copy) }
         }
-        await store.receive(\.path[id: id].copySelectionTapped) {
+        await store.receive(\.path[id: id].copySelectionButtonTapped) {
             $0.path[id: id]?.clipboardStagedMessage = L10n.Browse.clipboardCopiedOne(TestFile.aPhoto)
             #if os(iOS)
                 $0.path[id: id]?.toast.raise(.success(L10n.Browse.clipboardCopiedOne(TestFile.aPhoto)))

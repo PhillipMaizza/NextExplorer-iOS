@@ -57,13 +57,13 @@ struct TrashFolderView: View {
             crumbs: [Self.trashListCrumb] + store.crumbs,
             removal: TrashRowText.removal(store.item, now: store.now, calendar: store.calendar),
             isBusy: store.restore.isRestoring,
-            onRestore: store.openedEntry.map { entry in { store.send(.restoreTapped([entry])) } },
+            onRestore: store.openedEntry.map { entry in { store.send(.restoreButtonTapped([entry])) } },
             onCrumbTapped: { crumb in
                 store.send(.textDismissed)
                 if crumb == Self.trashListCrumb {
                     dismiss()
                 } else {
-                    store.send(.crumbTapped(path: crumb.path))
+                    store.send(.crumbButtonTapped(path: crumb.path))
                 }
             }
         )
@@ -71,13 +71,17 @@ struct TrashFolderView: View {
     }
 
     private var content: some View {
-        TrashPhaseContent(phase: store.phase, isEmpty: store.entries.isEmpty, onRetry: { store.send(.retryTapped) }) {
+        TrashPhaseContent(
+            phase: store.phase,
+            isEmpty: store.entries.isEmpty,
+            onRetry: { store.send(.retryButtonTapped) }
+        ) {
             EmptyGuide(title: L10n.Trash.folderEmpty) {
                 EmptyGuideTile(icon: IconKit.folder)
             } detail: {
                 EmptyGuideBullet(icon: IconKit.restore, text: L10n.EmptyGuide.trashRestore)
                 EmptyGuideBullet(icon: IconKit.link, text: L10n.EmptyGuide.trashShareLinks)
-                Button(L10n.Trash.restoreFolder) { store.send(.restoreFolderTapped) }
+                Button(L10n.Trash.restoreFolder) { store.send(.restoreFolderButtonTapped) }
                     .buttonStyle(.regularDS(.primary))
                     .disabled(store.restore.isRestoring)
                     .padding(.top, .space8)
@@ -110,7 +114,7 @@ struct TrashFolderView: View {
                 isSelected: store.selectedNames.contains(entry.id),
                 isFirst: isFirst,
                 isLast: isLast,
-                onTap: { store.send(.entryTapped(entry)) }
+                onTap: { store.send(.entryButtonTapped(entry)) }
             ) {
                 FileRowView(
                     name: entry.name,
@@ -122,7 +126,7 @@ struct TrashFolderView: View {
                 )
             } trailingSwipe: {
                 if !store.isSelecting {
-                    Button { store.send(.restoreTapped([entry])) } label: {
+                    Button { store.send(.restoreButtonTapped([entry])) } label: {
                         IconKit.restore
                     }
                     .tint(.accent)
@@ -130,16 +134,16 @@ struct TrashFolderView: View {
                 }
             } contextMenu: {
                 if !store.isSelecting {
-                    Button { store.send(.restoreTapped([entry])) } label: {
+                    Button { store.send(.restoreButtonTapped([entry])) } label: {
                         Label { Text(L10n.Trash.restore) } icon: { IconKit.restore }
                     }
-                    Button { store.send(.restoreToTapped([entry])) } label: {
+                    Button { store.send(.restoreToButtonTapped([entry])) } label: {
                         Label { Text(L10n.Trash.restoreTo) } icon: { IconKit.restoreTo }
                     }
                 }
             }
             .disabled(store.restore.isRestoring)
-            .accessibilityAction(named: L10n.Trash.restore) { store.send(.restoreTapped([entry])) }
+            .accessibilityAction(named: L10n.Trash.restore) { store.send(.restoreButtonTapped([entry])) }
         }
     #endif
 
@@ -153,14 +157,14 @@ struct TrashFolderView: View {
                 if crumb == Self.trashListCrumb {
                     dismiss()
                 } else {
-                    store.send(.crumbTapped(path: crumb.path))
+                    store.send(.crumbButtonTapped(path: crumb.path))
                 }
             },
             inset: PaneInset.sectionHeader,
             bottom: PaneInset.listGap
         ) {
             if !store.entries.isEmpty {
-                Button(L10n.Trash.restoreFolder) { store.send(.restoreFolderTapped) }
+                Button(L10n.Trash.restoreFolder) { store.send(.restoreFolderButtonTapped) }
                     .buttonStyle(.regularDS(.secondary))
                     .disabled(store.restore.isRestoring)
             }
@@ -172,7 +176,7 @@ struct TrashFolderView: View {
         private var toolbar: some ToolbarContent {
             if store.canGoUp {
                 ToolbarItem(placement: .navigation) {
-                    Button { store.send(.upTapped) } label: {
+                    Button { store.send(.upButtonTapped) } label: {
                         Label { Text(L10n.Common.back) } icon: { IconKit.levelUp }
                     }
                 }
@@ -183,7 +187,7 @@ struct TrashFolderView: View {
                         store.send(.selectModeToggled)
                     }
                     .disabled(store.entries.isEmpty)
-                    Button { store.send(.restoreFolderTapped) } label: {
+                    Button { store.send(.restoreFolderButtonTapped) } label: {
                         Label { Text(L10n.Trash.restoreFolder) } icon: { IconKit.restore }
                     }
                 } label: {
@@ -195,8 +199,8 @@ struct TrashFolderView: View {
             if store.isSelecting {
                 TrashSelectionToolbar(
                     isDisabled: store.selectedNames.isEmpty || store.restore.isRestoring,
-                    onRestore: { store.send(.restoreTapped(store.selectedEntries)) },
-                    onRestoreTo: { store.send(.restoreToTapped(store.selectedEntries)) },
+                    onRestore: { store.send(.restoreButtonTapped(store.selectedEntries)) },
+                    onRestoreTo: { store.send(.restoreToButtonTapped(store.selectedEntries)) },
                     onDelete: nil
                 )
             }

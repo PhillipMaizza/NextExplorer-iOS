@@ -29,14 +29,14 @@ public struct DownloadQueueFeature {
         case startNextIfIdle
         case progress(id: UUID, TransferProgress)
         case downloadResponse(id: UUID, Result<URL, FilesClientError>)
-        case cancelJobTapped(id: UUID)
-        case cancelAllTapped
+        case cancelJobButtonTapped(id: UUID)
+        case cancelAllButtonTapped
         /// The signed in account changed: the transfer of the account left stops and what it staged goes.
         case accountLeft
-        case retryTapped(id: UUID)
-        case retryAllFailedTapped
-        case clearFinishedTapped
-        case clearCompletedTapped
+        case retryButtonTapped(id: UUID)
+        case retryAllFailedButtonTapped
+        case clearFinishedButtonTapped
+        case clearCompletedButtonTapped
         case delegate(Delegate)
 
         @CasePathable
@@ -145,7 +145,7 @@ public struct DownloadQueueFeature {
                 }
                 return .concatenate(saved, .send(.delegate(.queueFinished(state.finishSummary))))
 
-            case let .cancelJobTapped(id):
+            case let .cancelJobButtonTapped(id):
                 discardStaged(state.jobs[id: id].map { [$0] } ?? [])
                 let wasPending = state.jobs[id: id].map { !$0.status.isTerminal } ?? false
                 state.jobs.remove(id: id)
@@ -156,7 +156,7 @@ public struct DownloadQueueFeature {
                     : .none
                 return .merge(.cancel(id: CancelID.job(id)), .send(.startNextIfIdle), finished, emptied(state))
 
-            case .cancelAllTapped:
+            case .cancelAllButtonTapped:
                 discardStaged(Array(state.jobs))
                 let cancels = state.jobs.map { Effect<Action>.cancel(id: CancelID.job($0.id)) }
                 let finished: Effect<Action> = state.isActive && state.savedCount > 0
@@ -169,13 +169,13 @@ public struct DownloadQueueFeature {
                 let deviceSaver = deviceSaver
                 return .merge(.cancel(id: CancelID.transfers), .run { _ in deviceSaver.discardAll() })
 
-            case let .retryTapped(id):
+            case let .retryButtonTapped(id):
                 guard state.jobs[id: id]?.status.isFailed == true else { return .none }
                 state.jobs[id: id]?.status = .queued
                 state.jobs[id: id]?.resetTransfer(startedAt: nil)
                 return .send(.startNextIfIdle)
 
-            case .retryAllFailedTapped:
+            case .retryAllFailedButtonTapped:
                 let failed = state.jobs.filter(\.status.isFailed)
                 guard !failed.isEmpty else { return .none }
                 for job in failed {
@@ -184,11 +184,11 @@ public struct DownloadQueueFeature {
                 }
                 return .send(.startNextIfIdle)
 
-            case .clearFinishedTapped:
+            case .clearFinishedButtonTapped:
                 state.jobs.removeAll { $0.status.isTerminal }
                 return emptied(state)
 
-            case .clearCompletedTapped:
+            case .clearCompletedButtonTapped:
                 state.jobs.removeAll { $0.status == .completed }
                 return emptied(state)
 

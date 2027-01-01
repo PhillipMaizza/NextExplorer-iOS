@@ -155,7 +155,7 @@ import CoreModels
                     if let refreshVisibleScreen {
                         refreshVisibleScreen()
                     } else {
-                        send(.refreshMenuTapped)
+                        send(.refreshMenuButtonTapped)
                     }
                 }
                 .keyboardShortcut("r")

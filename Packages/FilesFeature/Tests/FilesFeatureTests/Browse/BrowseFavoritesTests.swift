@@ -184,7 +184,7 @@ struct BrowseFavoritesTests {
             $0.filesClient.removeFavorite = { _, path in removedPaths.withValue { $0.append(path) } }
         }
 
-        await store.send(.bulkFavoriteTapped) {
+        await store.send(.bulkFavoriteButtonTapped) {
             $0.isBulkActionInFlight = true
         }
         await store.receive(\.bulkFavoriteResponse) {
@@ -213,7 +213,7 @@ struct BrowseFavoritesTests {
             }
         }
 
-        await store.send(.bulkFavoriteTapped) {
+        await store.send(.bulkFavoriteButtonTapped) {
             $0.isBulkActionInFlight = true
         }
         await store.receive(\.bulkFavoriteResponse) {
@@ -236,7 +236,7 @@ struct BrowseFavoritesTests {
         // No addFavorite or removeFavorite override: a request fails the test as unimplemented.
         let store = BrowseFixtures.store(state)
 
-        await store.send(.bulkFavoriteTapped)
+        await store.send(.bulkFavoriteButtonTapped)
     }
 
     // MARK: A favorites fetch that fails

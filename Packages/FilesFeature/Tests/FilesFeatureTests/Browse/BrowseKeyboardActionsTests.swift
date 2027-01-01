@@ -51,7 +51,7 @@ struct BrowseKeyboardActionsTests {
     func copySelectionStagesEverySelectedItemInListOrder() async {
         let store = makeStore(items: [first, second, third], selected: [third, first])
 
-        await store.send(.copySelectionTapped) {
+        await store.send(.copySelectionButtonTapped) {
             $0.$clipboard.withLock { $0 = FileClipboard(items: [first, third], operation: .copy) }
             $0.clipboardStagedMessage = L10n.Browse.clipboardCopiedMany(2)
             #if os(iOS)
@@ -64,7 +64,7 @@ struct BrowseKeyboardActionsTests {
     func cutSelectionStagesAMove() async {
         let store = makeStore(items: [first], selected: [first])
 
-        await store.send(.cutSelectionTapped) {
+        await store.send(.cutSelectionButtonTapped) {
             $0.$clipboard.withLock { $0 = FileClipboard(items: [first], operation: .move) }
             $0.clipboardStagedMessage = L10n.Browse.clipboardCutOne(TestFile.aText)
             #if os(iOS)
@@ -74,7 +74,7 @@ struct BrowseKeyboardActionsTests {
     }
 
     @Test("Cut and Delete are ignored without the right to delete", arguments: [
-        BrowseFeature.Action.cutSelectionTapped, .deleteSelectionTapped,
+        BrowseFeature.Action.cutSelectionButtonTapped, .deleteSelectionButtonTapped,
     ])
     func cutAndDeleteAreIgnoredWithoutDeletePermission(action: BrowseFeature.Action) async {
         let store = makeStore(items: [first], selected: [first], access: access(canDelete: false))
@@ -90,8 +90,8 @@ struct BrowseKeyboardActionsTests {
             $0.filesClient.deleteImpact = { _, _ in DeleteImpact(shareCount: 0) }
         }
 
-        await store.send(.deleteSelectionTapped)
-        await store.receive(.deleteTapped(first))
+        await store.send(.deleteSelectionButtonTapped)
+        await store.receive(.deleteButtonTapped(first))
         await store.receive(\.delete.deleteRequested) {
             $0.delete.phase = .confirming(.item(first), .checking)
         }
@@ -106,8 +106,8 @@ struct BrowseKeyboardActionsTests {
             $0.filesClient.deleteImpact = { _, _ in DeleteImpact(shareCount: 0) }
         }
 
-        await store.send(.deleteSelectionTapped)
-        await store.receive(.bulkDeleteTapped)
+        await store.send(.deleteSelectionButtonTapped)
+        await store.receive(.bulkDeleteButtonTapped)
         await store.receive(\.delete.deleteRequested) {
             $0.delete.phase = .confirming(.selection([first, second]), .checking)
         }
@@ -119,14 +119,14 @@ struct BrowseKeyboardActionsTests {
     @Test("Rename needs exactly one selected item and the right to write")
     func renameSelectionNeedsExactlyOneItemAndWriteAccess() async {
         let several = makeStore(items: [first, second], selected: [first, second])
-        await several.send(.renameSelectionTapped)
+        await several.send(.renameSelectionButtonTapped)
 
         let readOnly = makeStore(items: [first], selected: [first], access: access(canWrite: false))
-        await readOnly.send(.renameSelectionTapped)
+        await readOnly.send(.renameSelectionButtonTapped)
 
         let single = makeStore(items: [first], selected: [first])
-        await single.send(.renameSelectionTapped)
-        await single.receive(.renameTapped(first)) {
+        await single.send(.renameSelectionButtonTapped)
+        await single.receive(.renameButtonTapped(first)) {
             $0.renameSheetItem = first
         }
     }
@@ -140,7 +140,7 @@ struct BrowseKeyboardActionsTests {
         state.inspector.infoItem = first
         let store = BrowseFixtures.store(state)
 
-        await store.send(.infoSelectionTapped)
+        await store.send(.infoSelectionButtonTapped)
         await store.receive(\.inspector.infoDismissed) {
             $0.inspector.infoItem = nil
         }
@@ -161,8 +161,8 @@ struct BrowseKeyboardActionsTests {
         #expect(folder.id == TestFolder.docs)
         #expect(folder.isDirectory)
 
-        await store.send(.infoSelectionTapped)
-        await store.receive(\.inspector.infoTapped) {
+        await store.send(.infoSelectionButtonTapped)
+        await store.receive(\.inspector.infoButtonTapped) {
             $0.inspector.infoItem = folder
             $0.inspector.infoPhase = .loading
         }
@@ -173,7 +173,7 @@ struct BrowseKeyboardActionsTests {
         usageGate.open()
         await store.receive(\.inspector.infoUsageResponse.failure)
 
-        await store.send(.infoSelectionTapped)
+        await store.send(.infoSelectionButtonTapped)
         await store.receive(\.inspector.infoDismissed) {
             $0.inspector.infoItem = nil
             $0.inspector.infoPhase = .idle

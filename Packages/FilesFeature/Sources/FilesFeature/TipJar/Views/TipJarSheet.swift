@@ -63,7 +63,7 @@ struct TipJarSheet: View {
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, Metrics.verticalPadding)
         case .failed:
-            DSButton(L10n.Common.retry, style: .outline, size: .medium) { store.send(.retryTapped) }
+            DSButton(L10n.Common.retry, style: .outline, size: .medium) { store.send(.retryButtonTapped) }
         case .loaded:
             VStack(spacing: Metrics.rowSpacing) {
                 ForEach(store.products) { product in
@@ -75,7 +75,7 @@ struct TipJarSheet: View {
 
     private func tierRow(_ product: TipProduct) -> some View {
         Button {
-            store.send(.tipTapped(product.id))
+            store.send(.tipButtonTapped(product.id))
         } label: {
             HStack(spacing: Metrics.emojiToTitle) {
                 Text(product.emoji).type(.body1(.regular))

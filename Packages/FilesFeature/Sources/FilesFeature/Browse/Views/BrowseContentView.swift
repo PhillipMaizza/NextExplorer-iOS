@@ -82,7 +82,7 @@ struct BrowseContentView: View {
             store.send(.previewDismissed)
             return
         }
-        store.send(.rowTapped(item))
+        store.send(.rowButtonTapped(item))
     }
 
     var body: some View {

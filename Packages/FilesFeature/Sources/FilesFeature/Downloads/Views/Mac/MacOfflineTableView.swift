@@ -162,7 +162,7 @@
         private func open(_ row: OfflineTableRow) {
             switch row {
             case let .pinned(usage):
-                store.send(.pinnedItemTapped(usage.root))
+                store.send(.pinnedItemButtonTapped(usage.root))
             case let .saved(download):
                 onPreview(download)
             }
@@ -177,15 +177,15 @@
             let downloads = selected.compactMap(\.saved)
             guard paths.isEmpty || downloads.isEmpty else { return }
             if !paths.isEmpty {
-                offlineStore.send(.removeSelectionTapped(paths: paths), animation: DSMotion.listDiff)
+                offlineStore.send(.removeSelectionButtonTapped(paths: paths), animation: DSMotion.listDiff)
             } else if downloads.count == 1, let download = downloads.first {
-                store.send(.savedFile(.deleteTapped(download)))
+                store.send(.savedFile(.deleteButtonTapped(download)))
             } else if downloads.count > 1 {
-                store.send(.deselectAllTapped)
+                store.send(.deselectAllButtonTapped)
                 for download in downloads {
                     store.send(.itemSelectionToggled(download.id))
                 }
-                store.send(.bulkDeleteTapped)
+                store.send(.bulkDeleteButtonTapped)
             }
         }
     }

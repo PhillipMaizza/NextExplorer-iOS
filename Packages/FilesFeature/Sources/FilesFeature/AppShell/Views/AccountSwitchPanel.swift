@@ -66,8 +66,8 @@ struct AccountSwitchPanel: View {
                 ForEach(store.accountRows) { account in
                     AccountSwitchRow(
                         account: account,
-                        onSwitch: { dismissThen { store.send(.account(.switchAccountTapped(account.id))) } },
-                        onRemove: { confirm(.account(.removeAccountTapped(account))) }
+                        onSwitch: { dismissThen { store.send(.account(.switchAccountButtonTapped(account.id))) } },
+                        onRemove: { confirm(.account(.removeAccountButtonTapped(account))) }
                     )
                 }
             }
@@ -130,7 +130,7 @@ struct AccountSwitchPanel: View {
             let showsHeader = false
         #endif
         return AddAccountChoiceList(servers: store.accountRows.servers, showsHeader: showsHeader) { serverURL in
-            dismissThen { store.send(.account(.addAccountTapped(on: serverURL))) }
+            dismissThen { store.send(.account(.addAccountButtonTapped(on: serverURL))) }
         }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(L10n.MacSettings.addAccountOnHeader)

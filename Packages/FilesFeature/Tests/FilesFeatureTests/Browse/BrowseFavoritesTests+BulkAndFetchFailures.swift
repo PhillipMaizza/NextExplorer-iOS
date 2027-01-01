@@ -25,7 +25,7 @@ extension BrowseFavoritesTests {
             }
         }
 
-        await store.send(.bulkFavoriteTapped) {
+        await store.send(.bulkFavoriteButtonTapped) {
             $0.isBulkActionInFlight = true
         }
         await store.receive(\.bulkFavoriteResponse) {
@@ -46,7 +46,7 @@ extension BrowseFavoritesTests {
         state.selectedItemIDs = [vacation.id]
         let store = BrowseFixtures.store(state)
 
-        await store.send(.bulkFavoriteTapped)
+        await store.send(.bulkFavoriteButtonTapped)
     }
 
     @Test("A bulk favorite where every request fails changes nothing and reports them all")
@@ -61,7 +61,7 @@ extension BrowseFavoritesTests {
             $0.filesClient.addFavorite = { _, _ in throw FilesClientError.offline }
         }
 
-        await store.send(.bulkFavoriteTapped) {
+        await store.send(.bulkFavoriteButtonTapped) {
             $0.isBulkActionInFlight = true
         }
         await store.receive(\.bulkFavoriteResponse) {

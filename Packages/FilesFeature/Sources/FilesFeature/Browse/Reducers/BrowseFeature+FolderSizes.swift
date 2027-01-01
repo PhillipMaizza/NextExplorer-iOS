@@ -10,7 +10,7 @@ extension BrowseFeature {
 
     func reduceFolderSizeDelegates(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .folderSizeRefreshTapped(id):
+        case let .folderSizeRefreshButtonTapped(id):
             return .send(.folderSizes(.refreshRequested(id, state.folderSizeListing)))
 
         case let .folderSizes(.delegate(.refreshFailed(message))):

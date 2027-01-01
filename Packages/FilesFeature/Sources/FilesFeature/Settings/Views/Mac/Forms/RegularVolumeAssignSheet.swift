@@ -31,7 +31,7 @@ struct RegularVolumeAssignSheet: View {
             errorMessage: sheet?.errorMessage ?? sheet?.labelError ?? sheet?.pathError,
             width: Metrics.width,
             onCancel: { store.send(.volumeSheetDismissed) },
-            onConfirm: { store.send(.volumeSubmitTapped) }
+            onConfirm: { store.send(.volumeSubmitButtonTapped) }
         ) {
             FormSheetRow(L10n.UserDetail.volumeSheetLabelField) {
                 DSTextField(

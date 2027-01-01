@@ -36,7 +36,7 @@ struct LocalCopyFeature: Reducer {
     @CasePathable
     enum Action {
         case downloadRequested(FileItem, serverURL: URL)
-        case retryTapped
+        case retryButtonTapped
         case downloaded(URL)
         case downloadFailed(String)
     }
@@ -61,7 +61,7 @@ struct LocalCopyFeature: Reducer {
                 }
             }
 
-        case .retryTapped:
+        case .retryButtonTapped:
             state.phase = .downloading
             state.attempt += 1
             return .none

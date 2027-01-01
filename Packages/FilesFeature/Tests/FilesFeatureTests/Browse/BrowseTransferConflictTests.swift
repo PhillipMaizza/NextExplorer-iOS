@@ -35,7 +35,7 @@ struct BrowseTransferConflictTests {
     }
 
     private func pasteAndStopAtThePrompt(_ store: TestStoreOf<BrowseFeature>) async {
-        await store.send(.pasteTapped(keepItemsAfterCopy: false))
+        await store.send(.pasteButtonTapped(keepItemsAfterCopy: false))
         await store.receive(\.transfer.run) {
             $0.transfer.phase = .conflict(BrowseFeature.TransferConflict(retry: askRetry, collidingItems: [existing]))
         }
@@ -173,7 +173,7 @@ struct BrowseTransferConflictTests {
             }
         }
 
-        await store.send(.pasteTapped(keepItemsAfterCopy: true))
+        await store.send(.pasteButtonTapped(keepItemsAfterCopy: true))
         await store.receive(\.transfer.run) {
             $0.isPerformingFileAction = true
             $0.transfer.phase = .running(BrowseFeature.TransferRetry(

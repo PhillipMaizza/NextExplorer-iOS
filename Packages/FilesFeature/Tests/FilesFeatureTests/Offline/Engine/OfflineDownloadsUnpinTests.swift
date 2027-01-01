@@ -67,10 +67,10 @@ struct OfflineDownloadsUnpinTests: OfflineDownloadsTestSupport {
             }
         )
 
-        let task = run.store.send(.resyncTapped)
+        let task = run.store.send(.resyncButtonTapped)
         var iterator = stop.started.makeAsyncIterator()
         _ = await iterator.next()
-        await run.store.send(.unpinTapped(path: Constants.rootA)).finish()
+        await run.store.send(.unpinButtonTapped(path: Constants.rootA)).finish()
         await task.finish()
 
         #expect(stop.wasCancelled.value)
@@ -103,7 +103,7 @@ struct OfflineDownloadsUnpinTests: OfflineDownloadsTestSupport {
             configure: { [self] in $0.connectivity = online }
         )
 
-        await run.store.send(.unpinTapped(path: Constants.rootA)).finish()
+        await run.store.send(.unpinButtonTapped(path: Constants.rootA)).finish()
 
         #expect(calls.value == 0)
         #expect(offline.pinnedRoots().map(\.path) == [Constants.rootB])
@@ -139,7 +139,7 @@ struct OfflineDownloadsUnpinTests: OfflineDownloadsTestSupport {
             }
         )
 
-        let task = run.store.send(.resyncTapped)
+        let task = run.store.send(.resyncButtonTapped)
         var iterator = stop.started.makeAsyncIterator()
         _ = await iterator.next()
         offline.removeRoot(Constants.rootA)

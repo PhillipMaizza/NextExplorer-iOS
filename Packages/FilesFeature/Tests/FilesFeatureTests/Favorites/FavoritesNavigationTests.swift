@@ -57,7 +57,7 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
 
     @Test("A pushed screen's favorites, downloads and Shared requests bubble up as delegates", arguments: [
         (BrowseFeature.Action.Delegate.favoritesChanged, FavoritesFeature.Action.Delegate.favoritesChanged),
-        (.openDownloadsTapped, .openDownloadsTapped),
+        (.openDownloadsButtonTapped, .openDownloadsButtonTapped),
         (.goToSharedTab, .goToSharedTab),
     ])
     func aPushedScreensRequestBubblesUpAsADelegate(
@@ -229,11 +229,11 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
             ])
         }
 
-        await store.send(.searchResultTapped(result))
+        await store.send(.searchResultButtonTapped(result))
         await store.receive(\.previewCover.opened) {
             $0.previewCover.host = .previewHost(for: kept, serverURL: serverURL, folderTitle: SampleName.photos)
         }
-        await store.receive(\.previewCover.host.rowTapped)
+        await store.receive(\.previewCover.host.rowButtonTapped)
         await store.receive(\.previewCover.host.preview.opened)
         await store.send(.previewCover(.host(.presented(.previewDismissed))))
         await store.receive(.previewCover(.host(.presented(.preview(.dismissed))))) {

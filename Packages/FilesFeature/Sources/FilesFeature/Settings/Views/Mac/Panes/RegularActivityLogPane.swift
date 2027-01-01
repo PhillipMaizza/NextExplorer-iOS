@@ -95,7 +95,7 @@ struct RegularActivityLogPane: View {
                 Text(L10n.ActivityLog.outcomeRefused).tag(ActivityOutcome?.some(.refused))
             }
             Spacer(minLength: .zero)
-            RegularRefreshButton(phase: store.refreshPhase) { store.send(.refreshTapped) }
+            RegularRefreshButton(phase: store.refreshPhase) { store.send(.refreshButtonTapped) }
         }
         .disabled(!store.isLogEnabled && store.events.isEmpty)
     }
@@ -111,7 +111,7 @@ struct RegularActivityLogPane: View {
                     RegularActivityEventRow(event: event, isShaded: index.isMultiple(of: 2))
                 }
                 if store.canLoadMore {
-                    Button { store.send(.loadMoreTapped) } label: {
+                    Button { store.send(.loadMoreButtonTapped) } label: {
                         Text(L10n.ActivityLog.more)
                             .type(.body2(.semibold), style: .secondary)
                             .padding(.horizontal, .space16)

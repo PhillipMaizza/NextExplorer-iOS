@@ -55,17 +55,17 @@ struct TrashFolderModeTests {
         .selecting,
         .restoringWholeFolder,
     ], [false, true])
-    func restoreFolderTapped(from: Mode, isRestoring: Bool) async {
+    func restoreFolderButtonTapped(from: Mode, isRestoring: Bool) async {
         let store = store(from, isRestoring: isRestoring)
 
         guard !isRestoring else {
-            await store.send(.restoreFolderTapped)
+            await store.send(.restoreFolderButtonTapped)
             return
         }
         if from == .restoringWholeFolder {
-            await store.send(.restoreFolderTapped)
+            await store.send(.restoreFolderButtonTapped)
         } else {
-            await store.send(.restoreFolderTapped) { $0.mode = .restoringWholeFolder }
+            await store.send(.restoreFolderButtonTapped) { $0.mode = .restoringWholeFolder }
         }
         await store.receive(\.restore.restore) {
             $0.restore.awaitingShareChoice = .init(target: .items(["t2"]), destination: nil, shareCount: 1)

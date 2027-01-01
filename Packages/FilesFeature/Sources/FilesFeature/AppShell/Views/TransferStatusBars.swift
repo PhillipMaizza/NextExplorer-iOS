@@ -32,8 +32,8 @@ struct TransferStatusBars: View {
         if case let .failed(message) = progress.phase {
             TransferFailedBar(
                 label: message,
-                onRetry: { store.send(.offline(.resyncTapped), animation: DSMotion.stateFade) },
-                onDismiss: { store.send(.offline(.dismissStatusTapped), animation: DSMotion.stateFade) },
+                onRetry: { store.send(.offline(.resyncButtonTapped), animation: DSMotion.stateFade) },
+                onDismiss: { store.send(.offline(.dismissStatusButtonTapped), animation: DSMotion.stateFade) },
                 onTap: {}
             )
         } else {
@@ -46,7 +46,7 @@ struct TransferStatusBars: View {
                     : nil,
                 cancelLabel: L10n.Common.cancel,
                 onTap: {},
-                onCancelAll: { store.send(.offline(.cancelTapped), animation: DSMotion.stateFade) }
+                onCancelAll: { store.send(.offline(.cancelButtonTapped), animation: DSMotion.stateFade) }
             )
         }
     }
@@ -60,13 +60,13 @@ struct TransferStatusBars: View {
                 progress: store.uploads.currentJob?.progress ?? 0,
                 cancelLabel: L10n.Uploads.cancelAll,
                 onTap: { store.send(.transfers(.transferSheetPresented(.uploads))) },
-                onCancelAll: { store.send(.uploads(.cancelAllTapped), animation: DSMotion.stateFade) }
+                onCancelAll: { store.send(.uploads(.cancelAllButtonTapped), animation: DSMotion.stateFade) }
             )
         } else {
             TransferFailedBar(
                 label: TransferFailureText.uploads(store.uploads.failedCount),
-                onRetry: { store.send(.uploads(.retryAllFailedTapped), animation: DSMotion.stateFade) },
-                onDismiss: { store.send(.uploads(.clearFinishedTapped), animation: DSMotion.stateFade) },
+                onRetry: { store.send(.uploads(.retryAllFailedButtonTapped), animation: DSMotion.stateFade) },
+                onDismiss: { store.send(.uploads(.clearFinishedButtonTapped), animation: DSMotion.stateFade) },
                 onTap: { store.send(.transfers(.transferSheetPresented(.uploads))) }
             )
         }
@@ -83,13 +83,13 @@ struct TransferStatusBars: View {
                 detail: queue.currentJob.flatMap { DownloadProgressText.detail(for: $0, locale: locale) },
                 cancelLabel: L10n.DownloadQueue.cancelAll,
                 onTap: { store.send(.transfers(.transferSheetPresented(.downloads))) },
-                onCancelAll: { store.send(.downloadQueue(.cancelAllTapped), animation: DSMotion.stateFade) }
+                onCancelAll: { store.send(.downloadQueue(.cancelAllButtonTapped), animation: DSMotion.stateFade) }
             )
         } else {
             TransferFailedBar(
                 label: TransferFailureText.downloads(queue.failedCount),
-                onRetry: { store.send(.downloadQueue(.retryAllFailedTapped), animation: DSMotion.stateFade) },
-                onDismiss: { store.send(.downloadQueue(.clearFinishedTapped), animation: DSMotion.stateFade) },
+                onRetry: { store.send(.downloadQueue(.retryAllFailedButtonTapped), animation: DSMotion.stateFade) },
+                onDismiss: { store.send(.downloadQueue(.clearFinishedButtonTapped), animation: DSMotion.stateFade) },
                 onTap: { store.send(.transfers(.transferSheetPresented(.downloads))) }
             )
         }

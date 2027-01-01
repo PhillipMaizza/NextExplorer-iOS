@@ -72,7 +72,7 @@ struct ShareAccessChoiceTests {
             }
         }
 
-        await store.send(.createTapped) { $0.step = .creating }
+        await store.send(.createButtonTapped) { $0.step = .creating }
         await store.receive(\.createResponse.failure) {
             $0.step = .form
             $0.errorMessage = FilesClientError.offline.userMessage

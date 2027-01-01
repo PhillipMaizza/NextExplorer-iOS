@@ -14,7 +14,7 @@ struct UserManagementView: View {
             Section {
                 ForEach(store.displayedUsers) { user in
                     Button {
-                        store.send(.userTapped(user.id))
+                        store.send(.userButtonTapped(user.id))
                     } label: {
                         UserRow(user: user)
                     }
@@ -53,14 +53,14 @@ struct UserManagementView: View {
                         isDisabled: store.users.isEmpty
                     )
                 #else
-                    SortToolbarButton(isDisabled: store.users.isEmpty) { store.send(.sortSheetTapped) }
+                    SortToolbarButton(isDisabled: store.users.isEmpty) { store.send(.sortSheetButtonTapped) }
                 #endif
             }
             if #available(iOS 26.0, macOS 26.0, *) {
                 ToolbarSpacer(.fixed, placement: .topBarTrailing)
             }
             ToolbarItem(placement: .topBarTrailing) {
-                Button { store.send(.createUserTapped) } label: {
+                Button { store.send(.createUserButtonTapped) } label: {
                     IconKit.plus.foregroundStyle(Color.primaryDS)
                 }
                 .accessibilityLabel(L10n.UserManagement.createUser)

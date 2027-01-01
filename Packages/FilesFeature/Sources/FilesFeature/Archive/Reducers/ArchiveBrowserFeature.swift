@@ -85,8 +85,8 @@ public struct ArchiveBrowserFeature {
         case sourceResolved(Result<Source, Failure>)
         case levelResponse(inside: String, Result<[ArchiveListingEntry], Failure>)
         case folderOpened(String)
-        case crumbTapped(Int)
-        case backTapped
+        case crumbButtonTapped(Int)
+        case backButtonTapped
         case fileOpened(ArchiveListingEntry)
         case stepped(Int)
         case entryResponse(path: String, Result<URL, Failure>)
@@ -96,7 +96,7 @@ public struct ArchiveBrowserFeature {
         case textResponse(path: String, ArchiveEntryText)
         case assetRequested(String)
         case assetResolved(entry: String, relativePath: String, URL?)
-        case retryTapped
+        case retryButtonTapped
         case closed
     }
 
@@ -143,13 +143,13 @@ public struct ArchiveBrowserFeature {
                 state.path.append(name)
                 return .merge(.cancel(id: CancelID.entry), loadLevel(&state))
 
-            case let .crumbTapped(index):
+            case let .crumbButtonTapped(index):
                 guard index <= state.path.count else { return .none }
                 state.entry = nil
                 state.path = Array(state.path.prefix(index))
                 return .merge(.cancel(id: CancelID.entry), loadLevel(&state))
 
-            case .backTapped:
+            case .backButtonTapped:
                 if state.entry != nil {
                     state.entry = nil
                     return .cancel(id: CancelID.entry)
@@ -221,7 +221,7 @@ public struct ArchiveBrowserFeature {
                 state.entry?.assets[relativePath] = url
                 return .none
 
-            case .retryTapped:
+            case .retryButtonTapped:
                 if let entry = state.entry, let file = state.files.first(where: { $0.path == entry.path }) {
                     return .send(.fileOpened(file))
                 }

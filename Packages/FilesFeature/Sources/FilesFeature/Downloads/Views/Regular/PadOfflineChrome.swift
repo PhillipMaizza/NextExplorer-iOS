@@ -23,7 +23,11 @@
                 isBarShown: store.isSelecting && store.selectedCount > 0,
                 onToggle: { store.send(.selectModeToggled, animation: DSMotion.selectModeStep) },
                 onSelectAll: {
-                    store.send(isAllSelected ? .deselectAllTapped : .selectAllTapped(pinnedPaths: pinnedPaths))
+                    store.send(
+                        isAllSelected
+                            ? .deselectAllButtonTapped
+                            : .selectAllButtonTapped(pinnedPaths: pinnedPaths)
+                    )
                 },
                 grid: PadGridControls(
                     isGrid: $isGrid,
@@ -52,7 +56,7 @@
                     OfflineBulkAction.remove.title,
                     OfflineBulkAction.remove.icon
                 ) {
-                    offlineStore.send(.removeSelectionTapped(paths: selectedPinned))
+                    offlineStore.send(.removeSelectionButtonTapped(paths: selectedPinned))
                 }
                 .accessibilityIdentifier(AccessibilityIdentifiers.Offline.removeSelection)
             }
@@ -62,7 +66,7 @@
                 }
                 .buttonStyle(.plain)
                 PadSelectionBarItem(L10n.Common.delete, IconKit.delete, role: .destructive) {
-                    store.send(.bulkDeleteTapped)
+                    store.send(.bulkDeleteButtonTapped)
                 }
             }
         }

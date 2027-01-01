@@ -86,7 +86,7 @@ struct DestinationPickerFeatureTests: DestinationPickerTestHelpers {
 
         let store = TestStore(initialState: state) { DestinationPickerFeature() }
 
-        await store.send(.confirmTapped)
+        await store.send(.confirmButtonTapped)
         await store.receive(.delegate(.confirmed(destination: PickerConstants.documentsReports)))
     }
 
@@ -105,21 +105,21 @@ struct DestinationPickerFeatureTests: DestinationPickerTestHelpers {
 
         #expect(store.state.canNavigateBack == false)
 
-        await store.send(.folderTapped(folder(SampleName.documents))) {
+        await store.send(.folderButtonTapped(folder(SampleName.documents))) {
             startLoading(&$0, at: SampleName.documents, history: [""])
         }
         await store.receive(\.foldersResponse.success) { finishLoadChild(&$0, of: SampleName.documents) }
         #expect(store.state.canNavigateBack == true)
 
-        await store.send(.folderTapped(folder(TestFolder.reports, path: SampleName.documents))) {
+        await store.send(.folderButtonTapped(folder(TestFolder.reports, path: SampleName.documents))) {
             startLoading(&$0, at: PickerConstants.documentsReports, history: ["", SampleName.documents])
         }
         await store.receive(\.foldersResponse.success) { finishLoadChild(&$0, of: PickerConstants.documentsReports) }
 
-        await store.send(.backTapped) { startLoading(&$0, at: SampleName.documents, history: [""]) }
+        await store.send(.backButtonTapped) { startLoading(&$0, at: SampleName.documents, history: [""]) }
         await store.receive(\.foldersResponse.success) { finishLoadChild(&$0, of: SampleName.documents) }
 
-        await store.send(.backTapped) { startLoading(&$0, at: "", history: []) }
+        await store.send(.backButtonTapped) { startLoading(&$0, at: "", history: []) }
         await store.receive(\.foldersResponse.success) { finishLoadChild(&$0, of: "") }
         #expect(store.state.canNavigateBack == false)
     }
@@ -137,7 +137,7 @@ struct DestinationPickerFeatureTests: DestinationPickerTestHelpers {
             $0.filesClient.browse = { _, _ in BrowseResult(items: [], access: access(), path: "") }
         }
 
-        await store.send(.breadcrumbTapped(path: "A")) {
+        await store.send(.breadcrumbButtonTapped(path: "A")) {
             $0.directoryPath = "A"
             $0.navigationHistory = [""]
             $0.phase = .loading
@@ -167,7 +167,7 @@ struct DestinationPickerFeatureTests: DestinationPickerTestHelpers {
         }
         await store.receive(\.recentsResponse)
         await store.receive(\.locationsResponse)
-        await store.send(.retryTapped) { $0.phase = .loading }
+        await store.send(.retryButtonTapped) { $0.phase = .loading }
         await store.receive(\.foldersResponse.failure) {
             $0.phase = .failed(L10n.Browse.destinationPickerLoadFailed)
         }
@@ -186,7 +186,7 @@ struct DestinationPickerFeatureTests: DestinationPickerTestHelpers {
 
         let store = TestStore(initialState: state) { DestinationPickerFeature() }
 
-        await store.send(.confirmTapped)
+        await store.send(.confirmButtonTapped)
         await store.receive(.delegate(.confirmed(destination: SampleName.documents)))
     }
 
@@ -237,5 +237,17 @@ struct DestinationPickerFeatureTests: DestinationPickerTestHelpers {
         #expect(state.directoryPath == PickerConstants.documentsReports)
         // Confirming right here would be a no-op move into the item's own parent.
         #expect(state.canConfirm == false)
+    }
+}
+
+extension DestinationPickerFeatureTests {
+    @Test("Cancel tells the parent the picker was cancelled and changes nothing else")
+    func cancelButtonReportsCancelled() async {
+        let store = TestStore(initialState: DestinationPickerFeature.State(serverURL: serverURL, items: [])) {
+            DestinationPickerFeature()
+        }
+
+        await store.send(.cancelButtonTapped)
+        await store.receive(.delegate(.cancelled))
     }
 }

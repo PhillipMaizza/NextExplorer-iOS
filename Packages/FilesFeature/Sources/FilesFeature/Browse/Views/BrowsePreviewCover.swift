@@ -38,7 +38,7 @@ struct BrowsePreviewCover: View {
         .environment(
             \.previewDownload,
             store.state.actions(for: item).canDownload
-                ? PreviewDownload(id: item.id) { store.send(.downloadTapped(item)) }
+                ? PreviewDownload(id: item.id) { store.send(.downloadButtonTapped(item)) }
                 : nil
         )
         // The preview stays put through downloads and renames: their result

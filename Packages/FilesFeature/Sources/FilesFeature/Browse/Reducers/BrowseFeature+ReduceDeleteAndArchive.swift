@@ -17,12 +17,12 @@ extension BrowseFeature {
         case let .delete(.delegate(.deleted(result))):
             return applyDeleteResult(&state, result)
 
-        case let .extractTapped(item, entryPaths):
+        case let .extractButtonTapped(item, entryPaths):
             let extraction = entryPaths.map { BrowseArchiveFeature.Extraction.entries(item, $0) }
                 ?? .zip(ArchivePasswordPrompt(item: item, destination: .newFolder))
             return extract(state, item, extraction)
 
-        case let .extractHereTapped(item):
+        case let .extractHereButtonTapped(item):
             return extract(state, item, .zip(ArchivePasswordPrompt(item: item, destination: .currentFolder)))
 
         case let .archivePasswordSubmitted(password):
@@ -63,10 +63,10 @@ extension BrowseFeature {
             state.fileActionErrorMessage = error.userMessage
             return refetchAfterAmbiguousFailure(&state, error)
 
-        case let .compressTapped(item):
+        case let .compressButtonTapped(item):
             return compress(state, items: [item])
 
-        case .compressSelectionTapped:
+        case .compressSelectionButtonTapped:
             return compress(state, items: state.selectedItems)
 
         case let .archive(.delegate(.compressed(compressed))):
@@ -77,7 +77,7 @@ extension BrowseFeature {
             syncListingCache(state)
             return load(&state)
 
-        case let .keptShareTapped(items):
+        case let .keptShareButtonTapped(items):
             state.fileActionErrorMessage = nil
             let files = items.filter { !$0.isDirectory }
             let store = offlineFileStore.pinned(to: state.cacheScope)
@@ -106,7 +106,7 @@ extension BrowseFeature {
             state.keptShare = nil
             return .none
 
-        case let .downloadTapped(item):
+        case let .downloadButtonTapped(item):
             guard state.actions(for: item).canDownload else { return .none }
             #if os(macOS)
                 return startDownload(&state, item: item)

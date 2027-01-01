@@ -48,7 +48,7 @@ extension CreateShareLinkFeatureTests {
         state.step = .created(makeCreated())
         let store = TestStore(initialState: state) { CreateShareLinkFeature() }
         #expect(!store.state.isCreateEnabled)
-        await store.send(.createTapped)
+        await store.send(.createButtonTapped)
     }
 
     @Test
@@ -69,7 +69,7 @@ extension CreateShareLinkFeatureTests {
             $0.continuousClock = clock
         }
 
-        await store.send(.copyTapped(field)) { $0.copied = field }
+        await store.send(.copyButtonTapped(field)) { $0.copied = field }
         await clock.advance(by: .seconds(CreateShareLinkFeature.copyFeedbackSeconds))
         await store.receive(.copyFeedbackExpired) { $0.copied = nil }
     }
@@ -83,9 +83,9 @@ extension CreateShareLinkFeatureTests {
             $0.continuousClock = clock
         }
 
-        await store.send(.copyTapped(.shareLink)) { $0.copied = .shareLink }
+        await store.send(.copyButtonTapped(.shareLink)) { $0.copied = .shareLink }
         await clock.advance(by: .seconds(1))
-        await store.send(.copyTapped(.directLink)) { $0.copied = .directLink }
+        await store.send(.copyButtonTapped(.directLink)) { $0.copied = .directLink }
         await clock.advance(by: .seconds(CreateShareLinkFeature.copyFeedbackSeconds))
         await store.receive(.copyFeedbackExpired) { $0.copied = nil }
     }
@@ -139,7 +139,7 @@ extension CreateShareLinkFeatureTests {
             $0.pasteboard = PasteboardClient(copy: { text in copied.withValue { $0.append(text) } })
         }
 
-        await store.send(.copyTapped(field)) { $0.copied = field }
+        await store.send(.copyButtonTapped(field)) { $0.copied = field }
         await clock.advance(by: .seconds(CreateShareLinkFeature.copyFeedbackSeconds))
         await store.receive(.copyFeedbackExpired) { $0.copied = nil }
         #expect(copied.value == [expected])

@@ -30,7 +30,7 @@ struct GalleryFetchedPage<Value: Equatable & Sendable, Content: View>: View {
             case let .loaded(value):
                 content(value)
             case let .failed(message):
-                PreviewErrorView(message: message) { store.send(.retryTapped) }
+                PreviewErrorView(message: message) { store.send(.retryButtonTapped) }
             }
         }
         .task(id: "\(isNear)\u{0}\(store.attempt)") {

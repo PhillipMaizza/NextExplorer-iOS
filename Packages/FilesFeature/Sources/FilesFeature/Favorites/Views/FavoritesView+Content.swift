@@ -27,9 +27,9 @@ extension FavoritesView {
                         isSelected: store.selectedFavoriteIDs.contains(favorite.id),
                         isKept: store.offlineFavoriteIDs.contains(favorite.id),
                         onToggleSelection: { store.send(.itemSelectionToggled(favorite.id)) },
-                        onOpen: { store.send(.rowTapped(favorite)) },
-                        onEdit: { store.send(.editTapped(favorite)) },
-                        onRemove: { store.send(.removeTapped(favorite)) },
+                        onOpen: { store.send(.rowButtonTapped(favorite)) },
+                        onEdit: { store.send(.editButtonTapped(favorite)) },
+                        onRemove: { store.send(.removeButtonTapped(favorite)) },
                         contextMenu: { store.contextMenu(for: favorite) }
                     )
                 }
@@ -79,7 +79,7 @@ extension FavoritesView {
                 isSelected: store.selectedFavoriteIDs.contains(favorite.id),
                 isKept: store.offlineFavoriteIDs.contains(favorite.id),
                 onToggleSelection: { store.send(.itemSelectionToggled(favorite.id)) },
-                onOpen: { store.send(.rowTapped(favorite)) },
+                onOpen: { store.send(.rowButtonTapped(favorite)) },
                 contextMenu: { store.contextMenu(for: favorite) }
             )
         }

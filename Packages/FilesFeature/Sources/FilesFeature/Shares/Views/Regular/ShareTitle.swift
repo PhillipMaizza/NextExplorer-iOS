@@ -27,7 +27,7 @@ struct ShareTitle: View {
         if let editStore {
             TextField(
                 L10n.CreateShare.sectionLabel,
-                text: Binding(get: { editStore.label }, set: { editStore.send(.labelChanged($0)) }),
+                text: .forwarding(editStore.label, to: { editStore.send(.labelChanged($0)) }),
                 prompt: Text(name)
             )
             .textFieldStyle(.plain)
@@ -64,7 +64,7 @@ struct ShareTitle: View {
                 .padding(.horizontal, -Metrics.hoverInset)
                 .contentShape(Rectangle())
                 .onHover { isHovering = $0 }
-                .onTapGesture { store.send(.editPopoverTapped(share, .label)) }
+                .onTapGesture { store.send(.editPopoverButtonTapped(share, .label)) }
                 .accessibilityAddTraits(.isButton)
                 .accessibilityHint(L10n.Browse.renameTitle)
         } else {

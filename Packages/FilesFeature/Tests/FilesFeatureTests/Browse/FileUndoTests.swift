@@ -113,7 +113,7 @@ struct FileUndoTests {
 
         let store = store(initial) { installDuplicateFakes(&$0, gate: gate, deleted: deleted) }
 
-        await store.send(.duplicateSelectionTapped)
+        await store.send(.duplicateSelectionButtonTapped)
         await store.receive(\.transfer.perform) {
             $0.isPerformingFileAction = true
             $0.transfer.phase = .running(BrowseFeature.TransferRetry(
@@ -256,6 +256,6 @@ struct FileUndoTests {
     @Test
     func nothingToUndoDoesNothing() async {
         let store = store(state(TestFolder.docs, items: [])) { _ in }
-        await store.send(.undoTapped)
+        await store.send(.undoButtonTapped)
     }
 }

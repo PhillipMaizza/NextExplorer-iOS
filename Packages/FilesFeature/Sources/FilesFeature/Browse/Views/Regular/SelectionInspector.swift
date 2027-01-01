@@ -88,7 +88,7 @@ struct SelectionInspector: View {
             actions.append(InspectorQuickAction(
                 icon: MenuIcon.download.image,
                 title: SaveActionStyle.title
-            ) { store.send(.bulkDownloadTapped) })
+            ) { store.send(.bulkDownloadButtonTapped) })
         }
         if availability.canFavorite {
             actions.append(InspectorQuickAction(
@@ -96,7 +96,7 @@ struct SelectionInspector: View {
                 title: L10n.FileInfo.quickFavorite,
                 isOn: availability.isAllFavorite,
                 isEnabled: availability.hasLoadedFavorites
-            ) { store.send(.bulkFavoriteTapped) })
+            ) { store.send(.bulkFavoriteButtonTapped) })
         }
         return actions
     }
@@ -168,7 +168,7 @@ private struct SelectionMoreMenu: View {
         let offlineAction = Self.hasOfflineAction(availability) ? availability.offlineAction : nil
         if offlineAction == .add {
             ActionMenuButton(L10n.Browse.actionKeepOffline, icon: MenuIcon.keepOffline.image) {
-                store.send(.bulkOfflineTapped)
+                store.send(.bulkOfflineButtonTapped)
             }
             if hasOrganize || availability.canDelete {
                 ActionMenuDivider()
@@ -180,22 +180,22 @@ private struct SelectionMoreMenu: View {
                 icon: MenuIcon.duplicate.image,
                 accessory: .shortcut(MacMenuShortcut.duplicate)
             ) {
-                store.send(.duplicateSelectionTapped, animation: DSMotion.listDiff)
+                store.send(.duplicateSelectionButtonTapped, animation: DSMotion.listDiff)
             }
         }
         if availability.canMove {
             ActionMenuButton(L10n.Browse.actionMoveTo, icon: MenuIcon.move.image) {
-                store.send(.bulkMoveTapped)
+                store.send(.bulkMoveButtonTapped)
             }
         }
         if availability.canTransfer {
             ActionMenuButton(L10n.Browse.actionCopyTo, icon: MenuIcon.copyTo.image) {
-                store.send(.copySelectionToTapped)
+                store.send(.copySelectionToButtonTapped)
             }
         }
         if availability.canCompress {
             ActionMenuButton(L10n.Browse.actionCompress, icon: MenuIcon.compress.image) {
-                store.send(.compressSelectionTapped)
+                store.send(.compressSelectionButtonTapped)
             }
         }
         if offlineAction == .remove {
@@ -207,7 +207,7 @@ private struct SelectionMoreMenu: View {
                 icon: MenuIcon.keepOffline.image,
                 isDestructive: true
             ) {
-                store.send(.bulkOfflineTapped)
+                store.send(.bulkOfflineButtonTapped)
             }
         }
         if availability.canDelete {
@@ -215,7 +215,7 @@ private struct SelectionMoreMenu: View {
                 ActionMenuDivider()
             }
             DeleteMenuButton(isTrashAvailable: store.isTrashAvailable) {
-                store.send(.deleteSelectionTapped)
+                store.send(.deleteSelectionButtonTapped)
             }
         }
     }

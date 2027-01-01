@@ -49,7 +49,7 @@ struct TipJarFeatureTests {
         } withDependencies: {
             $0.storeKitTipClient.products = { [sample] in sample }
         }
-        await store.send(.retryTapped) { $0.productsPhase = .loading }
+        await store.send(.retryButtonTapped) { $0.productsPhase = .loading }
         await store.receive(\.productsResponse) {
             $0.products = sample
             $0.productsPhase = .loaded
@@ -73,7 +73,7 @@ struct TipJarFeatureTests {
         } withDependencies: {
             $0.storeKitTipClient.purchase = { _ in .success }
         }
-        await store.send(.tipTapped(TipProductID.coffee)) { $0.purchase = .purchasing(TipProductID.coffee) }
+        await store.send(.tipButtonTapped(TipProductID.coffee)) { $0.purchase = .purchasing(TipProductID.coffee) }
         await store.receive(\.purchaseResponse) { $0.purchase = .idle }
         await store.receive(\.delegate)
     }
@@ -87,7 +87,7 @@ struct TipJarFeatureTests {
         } withDependencies: {
             $0.storeKitTipClient.purchase = { _ in .userCancelled }
         }
-        await store.send(.tipTapped(TipProductID.cake)) { $0.purchase = .purchasing(TipProductID.cake) }
+        await store.send(.tipButtonTapped(TipProductID.cake)) { $0.purchase = .purchasing(TipProductID.cake) }
         await store.receive(\.purchaseResponse) { $0.purchase = .idle }
     }
 
@@ -100,7 +100,7 @@ struct TipJarFeatureTests {
         } withDependencies: {
             $0.storeKitTipClient.purchase = { _ in throw TipError.unverified }
         }
-        await store.send(.tipTapped(TipProductID.generous)) { $0.purchase = .purchasing(TipProductID.generous) }
+        await store.send(.tipButtonTapped(TipProductID.generous)) { $0.purchase = .purchasing(TipProductID.generous) }
         await store.receive(\.purchaseFailed) {
             $0.purchase = .failed(L10n.TipJar.errorPurchase)
         }
@@ -115,7 +115,7 @@ struct TipJarFeatureTests {
         } withDependencies: {
             $0.storeKitTipClient.purchase = { _ in .pending }
         }
-        await store.send(.tipTapped(TipProductID.coffee)) { $0.purchase = .purchasing(TipProductID.coffee) }
+        await store.send(.tipButtonTapped(TipProductID.coffee)) { $0.purchase = .purchasing(TipProductID.coffee) }
         await store.receive(\.purchaseResponse) {
             $0.purchase = .pending
         }
@@ -130,6 +130,6 @@ struct TipJarFeatureTests {
         ) {
             TipJarFeature()
         }
-        await store.send(.tipTapped(TipProductID.cake))
+        await store.send(.tipButtonTapped(TipProductID.cake))
     }
 }

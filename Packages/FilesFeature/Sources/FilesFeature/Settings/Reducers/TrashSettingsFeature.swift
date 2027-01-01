@@ -97,12 +97,12 @@ public struct TrashSettingsFeature {
         case maxSizeChanged(String)
         case versionsEnabledChanged(Bool)
         case versionFieldChanged(VersionField, String)
-        case discardTapped
-        case saveTapped
+        case discardButtonTapped
+        case saveButtonTapped
         case saveResponse(Result<SavedSettings, FilesClientError>)
-        case verifyTapped
+        case verifyButtonTapped
         case verifyResponse(Result<[TrashVerification], FilesClientError>)
-        case maintenanceTapped
+        case maintenanceButtonTapped
         case maintenanceResponse(Result<Bool, FilesClientError>)
     }
 
@@ -223,7 +223,7 @@ public struct TrashSettingsFeature {
                 state.errorMessage = nil
                 return .none
 
-            case .discardTapped:
+            case .discardButtonTapped:
                 if let trash = state.loadedTrash {
                     state.trashDraft = TrashDraft(trash)
                 }
@@ -233,7 +233,7 @@ public struct TrashSettingsFeature {
                 state.errorMessage = nil
                 return .none
 
-            case .saveTapped:
+            case .saveButtonTapped:
                 guard state.isSaveEnabled else { return .none }
                 var patch = SystemSettingsPatch()
                 if state.isTrashDirty {
@@ -284,7 +284,7 @@ public struct TrashSettingsFeature {
                 state.errorMessage = error.userMessage
                 return .none
 
-            case .verifyTapped:
+            case .verifyButtonTapped:
                 guard !state.isVerifying else { return .none }
                 state.running.insert(.verifying)
                 state.zonesError = nil
@@ -306,7 +306,7 @@ public struct TrashSettingsFeature {
                 state.zonesError = error.userMessage
                 return .none
 
-            case .maintenanceTapped:
+            case .maintenanceButtonTapped:
                 guard !state.isMaintaining else { return .none }
                 state.running.insert(.maintaining)
                 state.zonesError = nil

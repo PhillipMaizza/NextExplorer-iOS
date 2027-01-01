@@ -148,7 +148,7 @@ struct OfflineDownloadsRunTests: OfflineDownloadsTestSupport {
             }
         )
 
-        await run.store.send(.resyncTapped).finish()
+        await run.store.send(.resyncButtonTapped).finish()
 
         #expect(run.phase == .completed)
         #expect(downloaded.value == [TestPath.upperAAText])
@@ -272,7 +272,7 @@ struct OfflineDownloadsRunTests: OfflineDownloadsTestSupport {
             }
         )
 
-        await run.store.send(.resyncTapped).finish()
+        await run.store.send(.resyncButtonTapped).finish()
 
         #expect(run.phase == .completed)
         #expect(run.progress.wrappedValue.filesDone == 1)

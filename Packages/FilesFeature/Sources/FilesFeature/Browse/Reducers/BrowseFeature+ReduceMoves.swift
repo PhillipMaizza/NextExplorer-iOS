@@ -12,7 +12,7 @@ extension BrowseFeature {
     /// Drops, copy, move, paste, undo and the transfer conflict flow.
     func reduceMoves(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .searchResultEnclosingFolderTapped(result):
+        case let .searchResultEnclosingFolderButtonTapped(result):
             let reveal = Effect<Action>.send(.delegate(.revealInFolder(
                 path: result.path,
                 title: result.enclosingFolderTitle,
@@ -63,21 +63,21 @@ extension BrowseFeature {
 
     func reduceCopyAndMoveTaps(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .copyTapped(item):
+        case let .copyButtonTapped(item):
             guard state.actions(for: item).canCopy else { return .none }
             state.$clipboard.withLock { $0 = FileClipboard(items: [item], operation: .copy) }
             state.clipboardStagedMessage = L10n.Browse.clipboardCopiedOne(item.name)
             return .none
 
-        case let .moveTapped(item):
+        case let .moveButtonTapped(item):
             guard state.actions(for: item).canMove else { return .none }
             return .send(.transfer(.pickDestination([item], isCopy: false)))
 
-        case let .copyToTapped(item):
+        case let .copyToButtonTapped(item):
             guard state.actions(for: item).canCopy else { return .none }
             return .send(.transfer(.pickDestination([item], isCopy: true)))
 
-        case .copySelectionToTapped:
+        case .copySelectionToButtonTapped:
             let items = state.selectedItems
             guard state.actions(for: items).canCopy else { return .none }
             return .send(.transfer(.pickDestination(items, isCopy: true)))
@@ -89,7 +89,7 @@ extension BrowseFeature {
 
     func reduceClipboard(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .bulkCopyTapped:
+        case .bulkCopyButtonTapped:
             let items = state.selectedItems
             guard state.actions(for: items).canCopy else { return .none }
             state.$clipboard.withLock { $0 = FileClipboard(items: items, operation: .copy) }
@@ -100,7 +100,7 @@ extension BrowseFeature {
             state.selectedItemIDs = []
             return .none
 
-        case .bulkMoveTapped:
+        case .bulkMoveButtonTapped:
             let items = state.selectedItems
             guard state.actions(for: items).canMove else { return .none }
             leaveSelectMode(&state)
@@ -110,10 +110,10 @@ extension BrowseFeature {
             state.$clipboard.withLock { $0 = nil }
             return .none
 
-        case let .pasteTapped(keepItemsAfterCopy):
+        case let .pasteButtonTapped(keepItemsAfterCopy):
             return paste(&state, into: state.directoryPath, keepItemsAfterCopy: keepItemsAfterCopy)
 
-        case let .pasteIntoTapped(folder, keepItemsAfterCopy):
+        case let .pasteIntoButtonTapped(folder, keepItemsAfterCopy):
             guard folder.isDirectory, state.items[id: folder.id] != nil else { return .none }
             return paste(&state, into: folder.id, keepItemsAfterCopy: keepItemsAfterCopy)
 
@@ -128,7 +128,7 @@ extension BrowseFeature {
             state.scrollTargetID = id
             guard case .open = reveal else { return .send(.tableSelectionChanged([id])) }
             // Its folder first, then the file itself, as a double click on its row would.
-            return .concatenate(.send(.tableSelectionChanged([id])), .send(.rowTapped(item)))
+            return .concatenate(.send(.tableSelectionChanged([id])), .send(.rowButtonTapped(item)))
 
         default:
             return reduceUndoRedo(&state, action)
@@ -141,7 +141,7 @@ extension BrowseFeature {
             state.scrollTargetID = nil
             return .none
 
-        case .copySelectionTapped:
+        case .copySelectionButtonTapped:
             let items = state.selectedItems
             guard state.actions(for: items).canCopy else { return .none }
             state.$clipboard.withLock { $0 = FileClipboard(items: items, operation: .copy) }
@@ -150,7 +150,7 @@ extension BrowseFeature {
                 : L10n.Browse.clipboardCopiedMany(items.count)
             return .none
 
-        case .cutSelectionTapped:
+        case .cutSelectionButtonTapped:
             let items = state.selectedItems
             guard state.actions(for: items).canMove else { return .none }
             state.$clipboard.withLock { $0 = FileClipboard(items: items, operation: .move) }
@@ -159,7 +159,7 @@ extension BrowseFeature {
                 : L10n.Browse.clipboardCutMany(items.count)
             return .none
 
-        case .undoTapped:
+        case .undoButtonTapped:
             return undo(&state)
 
         case let .undoResponse(.success(entry)):
@@ -170,7 +170,7 @@ extension BrowseFeature {
             state.selectChanged(entry, isUndone: true)
             return contentsChanged(by: entry)
 
-        case .redoTapped:
+        case .redoButtonTapped:
             return redo(&state)
 
         default:

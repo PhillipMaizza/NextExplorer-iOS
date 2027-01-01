@@ -89,17 +89,17 @@ public struct PermissionsFeature {
 
     public enum Action: Equatable, Sendable {
         case onAppear
-        case retryTapped
+        case retryButtonTapped
         case permissionsResponse(Result<FilePermissions, FilesClientError>)
         case toggle(PermissionScope, PermissionRight)
         case numericChanged(String)
         case recursiveChanged(Bool)
         case ownerDraftChanged(String)
         case groupDraftChanged(String)
-        case saveTapped
-        case applyModeTapped
+        case saveButtonTapped
+        case applyModeButtonTapped
         case modeResponse(Result<Bool, FilesClientError>)
-        case applyOwnershipTapped
+        case applyOwnershipButtonTapped
         case ownershipResponse(Result<Bool, FilesClientError>)
     }
 
@@ -112,7 +112,7 @@ public struct PermissionsFeature {
     public var body: some ReducerOf<Self> {
         Reduce { state, action in
             switch action {
-            case .onAppear, .retryTapped:
+            case .onAppear, .retryButtonTapped:
                 state.phase = .loading
                 let serverURL = state.serverURL
                 let path = state.item.id
@@ -139,13 +139,7 @@ public struct PermissionsFeature {
                 return .none
 
             case let .toggle(scope, right):
-                var rights = state.grid[scope] ?? []
-                if rights.contains(right) {
-                    rights.remove(right)
-                } else {
-                    rights.insert(right)
-                }
-                state.grid[scope] = rights
+                state.grid[scope, default: []].formSymmetricDifference([right])
                 state.numericDraft = state.octalString
                 state.actionError = nil
                 return .none
@@ -172,25 +166,25 @@ public struct PermissionsFeature {
                 state.actionError = nil
                 return .none
 
-            case .saveTapped:
-                guard state.isModeDirty else { return .send(.applyOwnershipTapped) }
+            case .saveButtonTapped:
+                guard state.isModeDirty else { return .send(.applyOwnershipButtonTapped) }
                 return applyMode(&state, thenOwnership: state.isOwnershipDirty)
 
-            case .applyModeTapped:
+            case .applyModeButtonTapped:
                 return applyMode(&state, thenOwnership: false)
 
             case .modeResponse(.success):
                 let thenOwnership = state.saveStep == .savingModeThenOwnership
                 state.saveStep = .idle
                 guard thenOwnership else { return .send(.onAppear) }
-                return .send(.applyOwnershipTapped)
+                return .send(.applyOwnershipButtonTapped)
 
             case let .modeResponse(.failure(error)):
                 state.saveStep = .idle
                 state.actionError = error.userMessage
                 return .none
 
-            case .applyOwnershipTapped:
+            case .applyOwnershipButtonTapped:
                 guard state.isOwnershipDirty, !state.saveStep.isBusy,
                       let permissions = state.permissions else { return .none }
                 state.saveStep = .savingOwnership

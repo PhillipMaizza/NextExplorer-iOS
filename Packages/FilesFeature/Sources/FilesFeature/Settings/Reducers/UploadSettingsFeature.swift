@@ -56,7 +56,7 @@ public struct UploadSettingsFeature {
         case chunkedChanged(Bool)
         case autoFallbackChanged(Bool)
         case chunkSizeChanged(Int)
-        case saveTapped
+        case saveButtonTapped
         case saveResponse(Result<UploadSettings, FilesClientError>)
         case delegate(Delegate)
 
@@ -129,7 +129,7 @@ public struct UploadSettingsFeature {
                 state.errorMessage = nil
                 return .none
 
-            case .saveTapped:
+            case .saveButtonTapped:
                 guard state.isSaveEnabled else { return .none }
                 state.phase = .saving
                 state.errorMessage = nil

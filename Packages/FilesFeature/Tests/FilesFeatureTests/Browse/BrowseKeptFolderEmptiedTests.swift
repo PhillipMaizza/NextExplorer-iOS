@@ -38,7 +38,7 @@ struct BrowseKeptFolderEmptiedTests {
         let offline = pinnedDocs()
         let store = BrowseFixtures.store(keptScreen([photo])) { $0.offlineFileStore = offline }
 
-        await store.send(.offlineToggleTapped(photo))
+        await store.send(.offlineToggleButtonTapped(photo))
         await store.receive(\.offline.removalRequested) {
             $0.offline.offlineRemoval = OfflineRemovalRequest(
                 paths: [TestPath.docsLowercase],
@@ -59,7 +59,7 @@ struct BrowseKeptFolderEmptiedTests {
     func hiddenFilesDoNotCount() async {
         let store = BrowseFixtures.store(keptScreen([photo, hidden])) { $0.offlineFileStore = pinnedDocs() }
 
-        await store.send(.offlineToggleTapped(photo))
+        await store.send(.offlineToggleButtonTapped(photo))
         await store.receive(\.offline.removalRequested) {
             $0.offline.offlineRemoval = OfflineRemovalRequest(
                 paths: [TestPath.docsLowercase],
@@ -73,7 +73,7 @@ struct BrowseKeptFolderEmptiedTests {
     func otherItemsKeepTheFolder() async {
         let store = BrowseFixtures.store(keptScreen([photo, notes])) { $0.offlineFileStore = pinnedDocs() }
 
-        await store.send(.offlineToggleTapped(photo))
+        await store.send(.offlineToggleButtonTapped(photo))
         await store.receive(\.offline.removalRequested) {
             $0.offline.offlineRemoval = OfflineRemovalRequest(paths: [photo.id], names: [TestFile.aPhoto])
         }
@@ -93,7 +93,7 @@ struct BrowseKeptFolderEmptiedTests {
             $0.offlineFileStore = pinnedDocs()
         }
 
-        await store.send(.offlineToggleTapped(photo))
+        await store.send(.offlineToggleButtonTapped(photo))
         await store.receive(\.offline.removalRequested) {
             $0.offline.offlineRemoval = OfflineRemovalRequest(paths: [photo.id], names: [TestFile.aPhoto])
         }

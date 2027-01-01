@@ -74,9 +74,9 @@ struct SettingsAccountsSection: View {
         guard case let .picked(pick) = card else { return }
         card = .hidden
         switch pick {
-        case let .account(id): store.send(.account(.switchAccountTapped(id)))
-        case let .server(serverURL): store.send(.account(.addAccountTapped(on: serverURL)))
-        case let .remove(account): store.send(.account(.removeAccountTapped(account)))
+        case let .account(id): store.send(.account(.switchAccountButtonTapped(id)))
+        case let .server(serverURL): store.send(.account(.addAccountButtonTapped(on: serverURL)))
+        case let .remove(account): store.send(.account(.removeAccountButtonTapped(account)))
         case .signOut: store.send(.account(.signOutButtonTapped))
         }
     }

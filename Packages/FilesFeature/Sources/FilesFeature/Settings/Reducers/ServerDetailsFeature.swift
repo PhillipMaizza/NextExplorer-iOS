@@ -66,9 +66,9 @@ public struct ServerDetailsFeature {
     }
 
     public enum Action: Equatable, Sendable {
-        case cameraTapped
+        case cameraButtonTapped
         case cameraAccessResolved(isGranted: Bool)
-        case galleryTapped
+        case galleryButtonTapped
         case pickerClosed
         case pickerDismissed(Picker)
         case onAppear
@@ -79,7 +79,7 @@ public struct ServerDetailsFeature {
         case logoImageChosen(PickedLogoImage)
         case logoPicked(Data)
         case logoPickFailed
-        case updateTapped
+        case updateButtonTapped
         case saveResponse(Result<Branding, FilesClientError>)
         case delegate(Delegate)
 
@@ -103,7 +103,7 @@ public struct ServerDetailsFeature {
     public var body: some ReducerOf<Self> {
         Reduce { state, action in
             switch action {
-            case .cameraTapped:
+            case .cameraButtonTapped:
                 return .run { [cameraAccess] send in
                     await send(.cameraAccessResolved(isGranted: cameraAccess.resolve()))
                 }
@@ -112,7 +112,7 @@ public struct ServerDetailsFeature {
                 state.picker = isGranted ? .camera : .cameraDenied
                 return .none
 
-            case .galleryTapped:
+            case .galleryButtonTapped:
                 state.picker = .gallery
                 return .none
 
@@ -177,7 +177,7 @@ public struct ServerDetailsFeature {
                 state.errorMessage = L10n.ServerDetails.logoErrorTooLarge
                 return .none
 
-            case .updateTapped:
+            case .updateButtonTapped:
                 guard state.isSaveEnabled else { return .none }
                 state.isSaving = true
                 state.errorMessage = nil

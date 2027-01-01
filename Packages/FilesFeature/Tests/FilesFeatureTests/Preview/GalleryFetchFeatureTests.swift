@@ -74,7 +74,7 @@ struct GalleryFetchFeatureTests {
     @Test
     func retryGoesBackToLoadingAndBumpsTheAttempt() async {
         let store = makeStore(.init(phase: .failed(Constants.failureMessage)))
-        await store.send(.retryTapped) {
+        await store.send(.retryButtonTapped) {
             $0.phase = .loading
             $0.attempt = 1
         }

@@ -65,7 +65,7 @@ struct OfflineDownloadsAccountTests: OfflineDownloadsTestSupport {
         let run = scopedRun(box: box, seen: seen, base: pinnedStore(["A"]))
         box.setValue(accountB)
 
-        await run.store.send(.resyncTapped).finish()
+        await run.store.send(.resyncButtonTapped).finish()
 
         #expect(run.phase == .completed)
         #expect(seen.value == [accountA])
@@ -121,7 +121,7 @@ struct OfflineDownloadsAccountTests: OfflineDownloadsTestSupport {
         let (accountA, _) = accounts()
         let hanging = hangingSync(scope: accountA)
 
-        let task = hanging.run.store.send(.resyncTapped)
+        let task = hanging.run.store.send(.resyncButtonTapped)
         var started = hanging.started.makeAsyncIterator()
         _ = await started.next()
         #expect(hanging.run.phase == .preparing)
@@ -138,7 +138,7 @@ struct OfflineDownloadsAccountTests: OfflineDownloadsTestSupport {
         let (accountA, accountB) = accounts()
         let hanging = hangingSync(scope: accountB)
 
-        let task = hanging.run.store.send(.resyncTapped)
+        let task = hanging.run.store.send(.resyncButtonTapped)
         var started = hanging.started.makeAsyncIterator()
         _ = await started.next()
         // The shared progress row is cleared whichever account is left, but this sync is not cancelled.
@@ -170,7 +170,7 @@ struct OfflineDownloadsAccountTests: OfflineDownloadsTestSupport {
             configure: { $0.connectivity = ConnectivityClient(isOnline: { false }, events: { AsyncStream { _ in } }) }
         )
 
-        await store.send(.resyncTapped) { $0.$progress.withLock { $0.phase = .waitingForNetwork } }
+        await store.send(.resyncButtonTapped) { $0.$progress.withLock { $0.phase = .waitingForNetwork } }
 
         #expect(!store.state.progress.isActive)
         #expect(store.state.progress.fractionComplete == 0)

@@ -21,7 +21,7 @@ struct UserManagementDetailTests: UserManagementTestSupport {
         let state = loadedState([user])
         let store = makeStore(state)
 
-        await store.send(.userTapped("2")) {
+        await store.send(.userButtonTapped("2")) {
             $0.detail = detailState(of: user, in: state)
         }
         #expect(volumeLoads.value.isEmpty)
@@ -40,7 +40,7 @@ struct UserManagementDetailTests: UserManagementTestSupport {
         state.detail?.editDisplayName = TestValue.renamed
         let store = makeStore(state)
 
-        await store.send(.userTapped("2"))
+        await store.send(.userButtonTapped("2"))
         await store.receive(\.detail.presented.reopened) {
             $0.detail?.tab = .profile
             $0.detail?.errorMessage = nil
@@ -52,7 +52,7 @@ struct UserManagementDetailTests: UserManagementTestSupport {
     func tappingAnUnknownUserDoesNothing() async {
         let store = makeStore(loadedState([makeUser(id: "2")]))
 
-        await store.send(.userTapped("404"))
+        await store.send(.userButtonTapped("404"))
     }
 
     @Test
@@ -63,7 +63,7 @@ struct UserManagementDetailTests: UserManagementTestSupport {
         let opened = state
         let store = makeStore(state, features: { ServerFeatures(isUserVolumesEnabled: true) })
 
-        await store.send(.userTapped("2")) {
+        await store.send(.userButtonTapped("2")) {
             $0.detail = detailState(of: user, in: opened)
         }
         await store.receive(\.featuresResponse) {
@@ -78,7 +78,7 @@ struct UserManagementDetailTests: UserManagementTestSupport {
         let state = loadedState([user], isVolumesEnabled: true)
         let store = makeStore(state, volumes: { [projects] _ in [projects] })
 
-        await store.send(.userTapped("2")) {
+        await store.send(.userButtonTapped("2")) {
             $0.detail = detailState(of: user, in: state)
         }
         await store.receive(\.detail.presented.volumes.load) {
@@ -148,7 +148,7 @@ struct UserManagementDetailTests: UserManagementTestSupport {
             return [projects]
         })
 
-        await store.send(.userTapped("2")) {
+        await store.send(.userButtonTapped("2")) {
             $0.detail = detailState(of: user, in: state)
         }
         await store.receive(\.detail.presented.volumes.load) {
@@ -170,7 +170,7 @@ struct UserManagementDetailTests: UserManagementTestSupport {
         await store.send(.detail(.presented(.binding(.set(\.editDisplayName, TestValue.renamed))))) {
             $0.detail?.editDisplayName = TestValue.renamed
         }
-        await store.send(.detail(.presented(.saveProfileTapped))) { $0.detail?.running.insert(.savingProfile) }
+        await store.send(.detail(.presented(.saveProfileButtonTapped))) { $0.detail?.running.insert(.savingProfile) }
         await store.send(.detailDismissed) { $0.detail = nil }
         await store.finish()
         #expect(store.state.toast == nil)
@@ -190,8 +190,8 @@ struct UserManagementDetailTests: UserManagementTestSupport {
         await store.send(.detail(.presented(.binding(.set(\.editDisplayName, TestValue.renamed))))) {
             $0.detail?.editDisplayName = TestValue.renamed
         }
-        await store.send(.detail(.presented(.saveProfileTapped))) { $0.detail?.running.insert(.savingProfile) }
-        await store.send(.userTapped("3"))
+        await store.send(.detail(.presented(.saveProfileButtonTapped))) { $0.detail?.running.insert(.savingProfile) }
+        await store.send(.userButtonTapped("3"))
         await store.receive(\.detail.presented.switchedTo) {
             $0.detail = detailState(of: second, in: state)
         }
@@ -204,7 +204,7 @@ struct UserManagementDetailTests: UserManagementTestSupport {
         let user = makeUser(id: "2")
         let store = makeStore(loadedState([user], detail: "2"))
 
-        await store.send(.detail(.presented(.grantAdminTapped))) { $0.detail?.userToGrantAdmin = user }
+        await store.send(.detail(.presented(.grantAdminButtonTapped))) { $0.detail?.userToGrantAdmin = user }
         await store.send(.detailDismissed) { $0.detail = nil }
     }
 

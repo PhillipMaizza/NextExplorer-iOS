@@ -28,7 +28,7 @@ struct DestinationPickerPersonalSpaceTests: DestinationPickerTestHelpers {
     func theRootListsMyFilesFirst() async {
         let store = rootStore(isPersonalEnabled: true)
 
-        await store.send(.breadcrumbTapped(path: "")) {
+        await store.send(.breadcrumbButtonTapped(path: "")) {
             $0.directoryPath = ""
             $0.phase = .loading
         }
@@ -43,7 +43,7 @@ struct DestinationPickerPersonalSpaceTests: DestinationPickerTestHelpers {
     func theRootWithoutPersonalFolders() async {
         let store = rootStore(isPersonalEnabled: false)
 
-        await store.send(.breadcrumbTapped(path: "")) {
+        await store.send(.breadcrumbButtonTapped(path: "")) {
             $0.directoryPath = ""
             $0.phase = .loading
         }

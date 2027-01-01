@@ -82,7 +82,7 @@ struct EditShareInlineTests {
         }
 
         await store.send(.labelEditEnded)
-        await store.receive(\.saveTapped) { $0.stage = .saving }
+        await store.receive(\.saveButtonTapped) { $0.stage = .saving }
         gate.open()
         await store.receive(\.saveResponse.success) {
             $0.stage = .editing
@@ -121,7 +121,7 @@ struct EditShareInlineTests {
             $0.filesClient.updateShareLink = { _, _, _ in throw failure }
         }
 
-        await store.send(.saveTapped) { $0.stage = .saving }
+        await store.send(.saveButtonTapped) { $0.stage = .saving }
         await store.receive(\.saveResponse.failure) {
             $0.stage = .editing
             $0.errorMessage = failure.userMessage

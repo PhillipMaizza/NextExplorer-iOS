@@ -59,7 +59,7 @@ extension UserManagementFeature {
             state.sortDirection = direction
             return .none
 
-        case .sortSheetTapped:
+        case .sortSheetButtonTapped:
             state.sortSheet = .shown
             return .none
 
@@ -74,7 +74,7 @@ extension UserManagementFeature {
 
     func reduceDetail(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .userTapped(id):
+        case let .userButtonTapped(id):
             return openDetail(&state, id: id)
 
         case .detailDismissed:

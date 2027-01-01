@@ -74,7 +74,7 @@ struct ChangePasswordView: View {
                             text: $store.confirmPassword.sending(\.confirmPasswordChanged)
                         )
                         .textContentType(.newPassword)
-                        .onSubmit { store.send(.submitTapped) }
+                        .onSubmit { store.send(.submitButtonTapped) }
                     }
                 }
 
@@ -83,7 +83,7 @@ struct ChangePasswordView: View {
                     style: .primary,
                     isLoading: store.isSubmitting
                 ) {
-                    store.send(.submitTapped)
+                    store.send(.submitButtonTapped)
                 }
                 .disabled(!store.isSubmitEnabled)
                 .padding(.top, .space4)

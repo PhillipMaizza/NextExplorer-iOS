@@ -88,7 +88,7 @@ struct SharedInspector: View {
         .defaultScrollAnchor(.top)
         .safeAreaInset(edge: .bottom, spacing: .zero) {
             if isByMe, let share {
-                Button(L10n.Shared.deleteLink) { store.send(.deleteTapped(share)) }
+                Button(L10n.Shared.deleteLink) { store.send(.deleteButtonTapped(share)) }
                     .buttonStyle(.plain)
                     .type(.body3(.semibold))
                     .foregroundStyle(Color.negativeText)

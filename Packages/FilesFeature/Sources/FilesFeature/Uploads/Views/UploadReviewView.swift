@@ -46,14 +46,6 @@ struct UploadReviewView: View {
         .opacity(store.isPreparing ? Constants.disabledOpacity : Constants.enabledOpacity)
     }
 
-    private var isConfirmingCancel: Binding<Bool> {
-        // Alerts have no tap outside dismissal, so this alert only ever closes through one of
-        // its own buttons, and each button resets the flag through the reducer. A no op setter
-        // keeps SwiftUI from firing a second dismiss action into an already torn down
-        // presentation once "Discard" nils the whole feature.
-        Binding(get: { store.isConfirmingCancel }, set: { _ in })
-    }
-
     /// The whole sheet as one measured stack (header, the destination + size rows, the file
     /// list, then the two buttons) so `DSDynamicHeightSheet` sizes to exactly this: no
     /// per piece height guesses.
@@ -66,7 +58,7 @@ struct UploadReviewView: View {
                 leading: isRegularLayout && !store.files.isEmpty
                     ? AnyView(PickerItemStack(items: store.files.map(\.pickerItem)))
                     : nil,
-                onClose: { store.send(.cancelTapped) }
+                onClose: { store.send(.cancelButtonTapped) }
             )
             if store.isServerConnectionInsecure {
                 DSNote(L10n.Uploads.reviewInsecureNetworkNotice, kind: .warning)
@@ -97,7 +89,7 @@ struct UploadReviewView: View {
                     style: .primary,
                     isLoading: store.isPreparing
                 ) {
-                    store.send(.uploadTapped)
+                    store.send(.uploadButtonTapped)
                 }
                 .disabled(!store.canUpload)
             }
@@ -111,7 +103,7 @@ struct UploadReviewView: View {
 
     private var pathAndSizeSection: some View {
         VStack(spacing: Constants.sectionRowSpacing) {
-            Button { store.send(.pathTapped) } label: {
+            Button { store.send(.pathButtonTapped) } label: {
                 infoRow {
                     rowIcon(IconKit.folder)
                     Text(L10n.Uploads.reviewSectionPath)
@@ -157,7 +149,7 @@ struct UploadReviewView: View {
                 UploadFileRow(
                     file: file,
                     onPreview: { store.send(.previewChanged(file.id)) },
-                    onRemove: { store.send(.removeFileTapped(id: file.id), animation: DSMotion.listDiff) }
+                    onRemove: { store.send(.removeFileButtonTapped(id: file.id), animation: DSMotion.listDiff) }
                 )
                 if index < store.files.count - 1 {
                     Divider()
@@ -225,11 +217,11 @@ struct UploadReviewView: View {
                     let asksForFolderFirst = isRegularLayout
                 #endif
                 if asksForFolderFirst, !store.hasDestination, store.folderPicker == nil {
-                    store.send(.pathTapped)
+                    store.send(.pathButtonTapped)
                 }
             }
             .interactiveDismissDisabled(!store.files.isEmpty || store.isPreparing)
-            .dsAlert(isPresented: isConfirmingCancel) {
+            .dsAlert(isShown: store.isConfirmingCancel) {
                 DSAlertSheet(
                     icon: .delete,
                     title: L10n.Uploads.discardTitle,
@@ -237,7 +229,7 @@ struct UploadReviewView: View {
                     confirmTitle: L10n.Uploads.discardConfirm,
                     dismissTitle: L10n.Dialog.keepFiles,
                     role: .destructive,
-                    onConfirm: { store.send(.confirmCancelTapped) },
+                    onConfirm: { store.send(.confirmCancelButtonTapped) },
                     onDismiss: { store.send(.cancelConfirmationDismissed) }
                 )
             }

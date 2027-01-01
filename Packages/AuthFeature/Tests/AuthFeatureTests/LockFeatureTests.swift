@@ -207,14 +207,14 @@ struct LockFeatureTests {
     func changeServer() async {
         let store = makeStore(lockState(.local))
 
-        await store.send(.changeServerTapped)
+        await store.send(.changeServerButtonTapped)
         await store.receive(\.delegate.addAccountRequested, nil)
-        await store.send(.addAccountTapped(on: TestHost.serverURL))
+        await store.send(.addAccountButtonTapped(on: TestHost.serverURL))
         await store.receive(\.delegate.addAccountRequested, TestHost.serverURL)
         await store.send(.signOutButtonTapped) { $0.signOut = .confirming }
         await store.send(.signOutConfirmed) { $0.signOut = .running }
         await store.receive(\.delegate.signOutRequested)
-        await store.send(.changeServerTapped)
+        await store.send(.changeServerButtonTapped)
     }
 
     @Test("Sign out asks first, then hands the request up, and a failure shows the problem")
@@ -251,8 +251,8 @@ struct LockFeatureTests {
 
         #expect(store.state.switchableAccounts.map(\.id) == [state.account.id, TestValue.other])
         #expect(store.state.otherSwitchableAccounts.map(\.id) == [TestValue.other])
-        await store.send(.accountTapped(state.account.id))
-        await store.send(.accountTapped(TestValue.other))
+        await store.send(.accountButtonTapped(state.account.id))
+        await store.send(.accountButtonTapped(TestValue.other))
         await store.receive(\.delegate, .switchAccount(TestValue.other))
     }
 
@@ -270,27 +270,27 @@ struct LockFeatureTests {
     func accountList() async {
         let store = makeStore(lockState(.local))
 
-        await store.send(.accountListTapped) { $0.accountList = .open }
-        await store.send(.accountListAddTapped) { $0.accountList = .closingToAdd }
+        await store.send(.accountListButtonTapped) { $0.accountList = .open }
+        await store.send(.accountListAddButtonTapped) { $0.accountList = .closingToAdd }
         await store.send(.accountListDismissed) {
             $0.accountList = .leftForAdd
             $0.addAccountCard = .shown
         }
-        await store.send(.addAccountRowTapped) { $0.accountList = .closed }
-        await store.send(.accountListTapped) { $0.accountList = .open }
-        await store.send(.accountTapped(store.state.account.id)) { $0.accountList = .closed }
+        await store.send(.addAccountRowButtonTapped) { $0.accountList = .closed }
+        await store.send(.accountListButtonTapped) { $0.accountList = .open }
+        await store.send(.accountButtonTapped(store.state.account.id)) { $0.accountList = .closed }
     }
 
     @Test("A system dismissal closes an open account list, but leaves one that is handing over to Add Account")
     func accountListSheetDismissal() async {
         let store = makeStore(lockState(.local))
 
-        await store.send(.accountListTapped) { $0.accountList = .open }
+        await store.send(.accountListButtonTapped) { $0.accountList = .open }
         await store.send(.binding(.set(\.isAccountListOpen, false))) { $0.accountList = .closed }
         await store.send(.accountListDismissed)
 
-        await store.send(.accountListTapped) { $0.accountList = .open }
-        await store.send(.accountListAddTapped) { $0.accountList = .closingToAdd }
+        await store.send(.accountListButtonTapped) { $0.accountList = .open }
+        await store.send(.accountListAddButtonTapped) { $0.accountList = .closingToAdd }
         await store.send(.binding(.set(\.isAccountListOpen, false)))
     }
 
@@ -298,7 +298,7 @@ struct LockFeatureTests {
     func addAccountRowShowsTheCard() async {
         let store = makeStore(lockState(.local))
 
-        await store.send(.addAccountRowTapped) { $0.addAccountCard = .shown }
+        await store.send(.addAccountRowButtonTapped) { $0.addAccountCard = .shown }
     }
 
     @Test("The inline sign in does not start for a single sign on account, or when one is already open")
@@ -322,5 +322,28 @@ struct LockFeatureTests {
         await store.send(.signOutConfirmed) { $0.signOut = .running }
         await store.receive(\.delegate.signOutRequested)
         await store.send(.signOutCancelled)
+    }
+}
+
+@MainActor
+@Suite("Lock screen hover", .isolatedDependencies)
+struct LockHoverTests {
+    @Test("Hovering an account row or the add row is remembered, and leaving clears it")
+    func hoverFollowsThePointer() async {
+        let account = AccountSummary(
+            id: TestAccount.username,
+            username: TestAccount.username,
+            serverURL: URL(fileURLWithPath: "/"),
+            isActive: true,
+            email: nil,
+            authMode: .local,
+            requireSignIn: RequireSignIn(),
+            isLocked: true
+        )
+        let store = TestStore(initialState: LockFeature.State(account: account)) { LockFeature() }
+
+        await store.send(.hoverChanged(.account(account.id))) { $0.hovered = .account(account.id) }
+        await store.send(.hoverChanged(.addAccount)) { $0.hovered = .addAccount }
+        await store.send(.hoverChanged(nil)) { $0.hovered = nil }
     }
 }

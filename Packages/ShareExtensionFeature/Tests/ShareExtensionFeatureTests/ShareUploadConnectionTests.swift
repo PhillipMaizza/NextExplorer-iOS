@@ -82,7 +82,7 @@ extension ShareUploadFeatureTests {
             }
             await store.receive(\.connectionChecked) { $0.phase = .certificateRequired }
             error.setValue(nil)
-            await store.send(.retryTapped) { $0.phase = .checking }
+            await store.send(.retryButtonTapped) { $0.phase = .checking }
             await store.receive(\.connectionChecked) { $0.phase = .ready }
         }
 
@@ -131,7 +131,7 @@ extension ShareUploadFeatureTests {
             }
             await startAutomatic(store, count: 1)
             await store.receive(\.defaultFolderChecked) { $0.phase = .ready }
-            await store.receive(\.uploadTapped) {
+            await store.receive(\.uploadButtonTapped) {
                 $0.phase = .preparing
                 $0.preparingTotal = 1
             }
@@ -173,7 +173,7 @@ extension ShareUploadFeatureTests {
                 $0.destination = SampleName.photos
                 $0.phase = .checking
             }
-            await store.send(.uploadTapped)
+            await store.send(.uploadButtonTapped)
             #expect(store.state.phase == .checking)
             gate.open()
             await store.receive(\.connectionChecked) { $0.phase = .certificateRequired }

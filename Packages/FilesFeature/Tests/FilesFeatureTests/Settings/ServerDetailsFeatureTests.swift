@@ -104,7 +104,7 @@ struct ServerDetailsFeatureTests {
             }
         }
 
-        await store.send(.updateTapped) { $0.isSaving = true }
+        await store.send(.updateButtonTapped) { $0.isSaving = true }
         gate.open()
         await store.receive(\.saveResponse.success) {
             $0.isSaving = false
@@ -135,7 +135,7 @@ struct ServerDetailsFeatureTests {
             }
         }
 
-        await store.send(.updateTapped) { $0.isSaving = true }
+        await store.send(.updateButtonTapped) { $0.isSaving = true }
         gate.open()
         await store.receive(\.saveResponse.success) {
             $0.isSaving = false
@@ -156,7 +156,7 @@ struct ServerDetailsFeatureTests {
             $0.filesClient.updateBranding = { _, _, _ in throw FilesClientError.server(statusCode: 403) }
         }
 
-        await store.send(.updateTapped) { $0.isSaving = true }
+        await store.send(.updateButtonTapped) { $0.isSaving = true }
         await store.receive(\.saveResponse.failure) {
             $0.isSaving = false
             $0.errorMessage = FilesClientError.server(statusCode: 403).userMessage
@@ -176,7 +176,7 @@ struct ServerDetailsFeatureTests {
         #expect(store.state.nameError == L10n.ServerDetails.nameErrorEmpty)
         #expect(store.state.isSaveEnabled == false)
 
-        await store.send(.updateTapped) // guarded: no state change, no effect
+        await store.send(.updateButtonTapped) // guarded: no state change, no effect
     }
 
     @Test
@@ -262,7 +262,7 @@ struct ServerDetailsFeatureTests {
             $0.cameraAccess = CameraAccessClient(resolve: { isGranted })
         }
 
-        await store.send(.cameraTapped)
+        await store.send(.cameraButtonTapped)
         await store.receive(\.cameraAccessResolved) {
             $0.picker = isGranted ? .camera : .cameraDenied
         }
@@ -272,7 +272,7 @@ struct ServerDetailsFeatureTests {
     func galleryTapShowsTheGalleryAndClosingClearsAnyPicker() async {
         let store = TestStore(initialState: makeState()) { ServerDetailsFeature() }
 
-        await store.send(.galleryTapped) { $0.picker = .gallery }
+        await store.send(.galleryButtonTapped) { $0.picker = .gallery }
         await store.send(.pickerClosed) { $0.picker = nil }
         await store.send(.pickerClosed)
     }

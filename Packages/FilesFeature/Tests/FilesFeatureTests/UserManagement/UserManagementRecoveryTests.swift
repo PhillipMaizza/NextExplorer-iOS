@@ -22,7 +22,8 @@ struct UserManagementRecoveryTests: UserManagementTestSupport {
     func releasingALockRunsAtOnceAndClearsItFromTheUser() async {
         let store = makeStore(loadedState([locked], detail: "2"), resetSecurity: {})
 
-        await store.send(.detail(.presented(.securityResetTapped(.lock)))) { $0.detail?.securityResetToConfirm = .lock }
+        await store
+            .send(.detail(.presented(.securityResetButtonTapped(.lock)))) { $0.detail?.securityResetToConfirm = .lock }
         #expect(store.state.detail?.isConfirmingSecurityReset == false)
         await store.receive(\.detail.presented.securityResetConfirmed) {
             $0.detail?.securityResetToConfirm = nil
@@ -43,7 +44,7 @@ struct UserManagementRecoveryTests: UserManagementTestSupport {
         let store = makeStore(loadedState([locked], detail: "2"), resetSecurity: {})
 
         await store
-            .send(.detail(.presented(.securityResetTapped(.twoFactor)))) {
+            .send(.detail(.presented(.securityResetButtonTapped(.twoFactor)))) {
                 $0.detail?.securityResetToConfirm = .twoFactor
             }
         #expect(store.state.detail?.isConfirmingSecurityReset == true)
@@ -67,7 +68,8 @@ struct UserManagementRecoveryTests: UserManagementTestSupport {
         let store = makeStore(loadedState([locked], detail: "2"), resetSecurity: {})
 
         await store
-            .send(.detail(.presented(.securityResetTapped(.passkeys)))) { $0.detail?.securityResetToConfirm = .passkeys
+            .send(.detail(.presented(.securityResetButtonTapped(.passkeys)))) {
+                $0.detail?.securityResetToConfirm = .passkeys
             }
         await store.send(.detail(.presented(.securityResetConfirmed))) {
             $0.detail?.securityResetToConfirm = nil
@@ -86,7 +88,7 @@ struct UserManagementRecoveryTests: UserManagementTestSupport {
         let store = makeStore(loadedState([locked], detail: "2"), resetSecurity: {})
 
         await store
-            .send(.detail(.presented(.securityResetTapped(.twoFactor)))) {
+            .send(.detail(.presented(.securityResetButtonTapped(.twoFactor)))) {
                 $0.detail?.securityResetToConfirm = .twoFactor
             }
         await store.send(.detail(.presented(.securityResetCancelled))) { $0.detail?.securityResetToConfirm = nil }
@@ -101,7 +103,7 @@ struct UserManagementRecoveryTests: UserManagementTestSupport {
         })
 
         await store
-            .send(.detail(.presented(.securityResetTapped(.twoFactor)))) {
+            .send(.detail(.presented(.securityResetButtonTapped(.twoFactor)))) {
                 $0.detail?.securityResetToConfirm = .twoFactor
             }
         await store.send(.detail(.presented(.securityResetConfirmed))) {

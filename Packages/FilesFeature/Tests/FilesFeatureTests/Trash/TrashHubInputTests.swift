@@ -60,7 +60,7 @@ struct TrashHubInputTests {
         let store = makeStore(state)
 
         await store.send(.folderUpRequested)
-        await store.receive(\.folder.presented.upTapped) {
+        await store.receive(\.folder.presented.upButtonTapped) {
             $0.folder?.path = ""
             $0.folder?.phase = .loading
         }

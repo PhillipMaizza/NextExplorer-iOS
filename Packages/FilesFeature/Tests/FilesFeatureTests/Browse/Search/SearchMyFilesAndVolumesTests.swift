@@ -201,7 +201,7 @@ struct SearchMyFilesAndVolumesTests {
             }
         }
 
-        await store.send(.search(.searchVolumesShowMoreTapped)) {
+        await store.send(.search(.searchVolumesShowMoreButtonTapped)) {
             $0.search.volumeSearch.limit = FilesClient.searchLimitSteps[1]
             $0.search.volumeSearch.phase = .loading
         }

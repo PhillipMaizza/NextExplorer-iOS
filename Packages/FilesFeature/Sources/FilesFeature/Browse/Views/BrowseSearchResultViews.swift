@@ -4,7 +4,7 @@ import DesignSystem
 import Localization
 import SwiftUI
 
-/// Search hits and browse rows share an `id` scheme (`path/name`), so `searchResultTapped`
+/// Search hits and browse rows share an `id` scheme (`path/name`), so `searchResultButtonTapped`
 /// builds a `FileItem` whose id matches the hit: the `.zoom` source and the opening
 /// spinner can key off the same value.
 private struct BrowseSearchResultCell: View {
@@ -53,8 +53,8 @@ struct BrowseSearchResultActions: View {
     var body: some View {
         SearchResultMenu(
             result: result,
-            onOpen: { store.send(.searchResultTapped(result)) },
-            onShowInFolder: { store.send(.searchResultEnclosingFolderTapped(result)) }
+            onOpen: { store.send(.searchResultButtonTapped(result)) },
+            onShowInFolder: { store.send(.searchResultEnclosingFolderButtonTapped(result)) }
         )
     }
 }
@@ -67,7 +67,7 @@ struct BrowseSearchResultCells: View {
     var body: some View {
         ForEach(results) { result in
             Button {
-                store.send(.searchResultTapped(result))
+                store.send(.searchResultButtonTapped(result))
             } label: {
                 BrowseSearchResultCell(store: store, row: result, isGrid: true, source: source)
                     .dsGridTile()
@@ -88,7 +88,7 @@ struct BrowseSearchResultRows: View {
         ForEach(results) { result in
             DSFlashingListRow {
                 Button {
-                    store.send(.searchResultTapped(result))
+                    store.send(.searchResultButtonTapped(result))
                 } label: {
                     BrowseSearchResultCell(store: store, row: result, isGrid: false, source: source)
                 }
@@ -111,13 +111,13 @@ struct BrowseSearchFooter: View {
             message: Self.message(store, isRegular: isRegular),
             canShowMore: store.canShowMoreSearchResults && store.searchPhase != .loading
                 && !store.isSearchingMyFilesAndVolumes,
-            onShowMore: { store.send(.search(.searchShowMoreTapped)) },
+            onShowMore: { store.send(.search(.searchShowMoreButtonTapped)) },
             onSearchEverywhere: Self.canOfferWiderSearch(store, isRegular: isRegular)
                 ? { store.send(.search(.searchScopeChanged(.everywhere))) }
                 : nil,
             onRetry: Self.failure(store, isRegular: isRegular) == nil
                 ? nil
-                : { store.send(.search(.searchRetryTapped)) }
+                : { store.send(.search(.searchRetryButtonTapped)) }
         )
     }
 

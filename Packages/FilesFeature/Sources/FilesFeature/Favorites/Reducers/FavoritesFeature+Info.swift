@@ -13,13 +13,13 @@ extension FavoritesFeature {
             else { return .none }
             return loadInfo(&state, favorite: favorite)
 
-        case .infoSelectionTapped:
+        case .infoSelectionButtonTapped:
             guard state.tableSelection.count == 1, let favorite = state.favorite(id: state.tableSelection.first)
             else { return .none }
             guard favorite.path != state.infoItem?.id else { return closeInfo(&state) }
             return loadInfo(&state, favorite: favorite)
 
-        case let .infoTapped(favorite):
+        case let .infoButtonTapped(favorite):
             return loadInfo(&state, favorite: favorite)
 
         case .infoDismissed:
@@ -82,7 +82,7 @@ extension FavoritesFeature {
             state.sharedLinks = links
             return .none
 
-        case .infoShareTapped:
+        case .infoShareButtonTapped:
             guard let item = state.infoItem else { return .none }
             state.shareLink = CreateShareLinkFeature.State(
                 serverURL: state.serverURL,

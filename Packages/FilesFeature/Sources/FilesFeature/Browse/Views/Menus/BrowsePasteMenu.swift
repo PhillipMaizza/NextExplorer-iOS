@@ -60,7 +60,10 @@ struct BrowsePasteTarget: View {
                 BrowsePasteMenu(
                     canPaste: store.canPasteHere,
                     onPaste: {
-                        store.send(.pasteTapped(keepItemsAfterCopy: shouldKeepClipboard), animation: DSMotion.listDiff)
+                        store.send(
+                            .pasteButtonTapped(keepItemsAfterCopy: shouldKeepClipboard),
+                            animation: DSMotion.listDiff
+                        )
                     },
                     onClear: { store.send(.clipboardCleared, animation: DSMotion.listDiff) }
                 )

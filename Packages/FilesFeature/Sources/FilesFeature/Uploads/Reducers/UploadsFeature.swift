@@ -32,12 +32,12 @@ public struct UploadsFeature {
         case startNextIfIdle
         case progress(id: UUID, Double)
         case uploadResponse(id: UUID, Result<Bool, FilesClientError>)
-        case cancelJobTapped(id: UUID)
-        case cancelAllTapped
-        case retryTapped(id: UUID)
-        case retryAllFailedTapped
-        case clearFinishedTapped
-        case clearCompletedTapped
+        case cancelJobButtonTapped(id: UUID)
+        case cancelAllButtonTapped
+        case retryButtonTapped(id: UUID)
+        case retryAllFailedButtonTapped
+        case clearFinishedButtonTapped
+        case clearCompletedButtonTapped
         case delegate(Delegate)
 
         @CasePathable
@@ -167,7 +167,7 @@ public struct UploadsFeature {
                 }
                 return .merge(discardEffect, .send(.delegate(.queueFinished(state.finishSummary))))
 
-            case let .cancelJobTapped(id):
+            case let .cancelJobButtonTapped(id):
                 let stagedURL = state.jobs[id: id]?.fileURL
                 let wasPending = state.jobs[id: id].map { !$0.status.isTerminal } ?? false
                 state.jobs.remove(id: id)
@@ -184,7 +184,7 @@ public struct UploadsFeature {
                     emptied(state)
                 )
 
-            case .cancelAllTapped:
+            case .cancelAllButtonTapped:
                 let stagedURLs = state.jobs.map(\.fileURL)
                 let cancels = state.jobs.map { Effect<Action>.cancel(id: CancelID.job($0.id)) }
                 let finished: Effect<Action> = state.isActive && state.completedCount > 0
@@ -193,14 +193,14 @@ public struct UploadsFeature {
                 state.jobs.removeAll()
                 return .merge(cancels + [discard(stagedURLs), finished, emptied(state)])
 
-            case let .retryTapped(id):
+            case let .retryButtonTapped(id):
                 guard state.jobs[id: id]?.status.isFailed == true else { return .none }
                 state.jobs[id: id]?.status = .queued
                 state.jobs[id: id]?.progress = 0
                 state.jobs[id: id]?.autoRetryCount = 0
                 return .send(.startNextIfIdle)
 
-            case .retryAllFailedTapped:
+            case .retryAllFailedButtonTapped:
                 let failed = state.jobs.filter(\.status.isFailed)
                 guard !failed.isEmpty else { return .none }
                 for job in failed {
@@ -210,10 +210,10 @@ public struct UploadsFeature {
                 }
                 return .send(.startNextIfIdle)
 
-            case .clearFinishedTapped:
+            case .clearFinishedButtonTapped:
                 return clear(&state) { $0.isTerminal }
 
-            case .clearCompletedTapped:
+            case .clearCompletedButtonTapped:
                 return clear(&state) { $0 == .completed }
 
             case .delegate:

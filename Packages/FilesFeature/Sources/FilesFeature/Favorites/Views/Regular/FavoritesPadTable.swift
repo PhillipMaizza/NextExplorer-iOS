@@ -45,7 +45,7 @@
             } menu: { favorite in
                 store.contextMenu(for: favorite)
             } swipeActions: { favorite in
-                Button { store.send(.removeTapped(favorite)) } label: {
+                Button { store.send(.removeButtonTapped(favorite)) } label: {
                     Label { Text(L10n.Favorites.actionRemoveFromFavorites) } icon: { IconKit.unfavorite }
                 }
                 .tint(Color.accent)
@@ -66,7 +66,7 @@
             } else if store.infoItem != nil, store.infoItem?.id != favorite.path {
                 store.send(.tableSelectionChanged([favorite.id]))
             } else {
-                store.send(.rowTapped(favorite))
+                store.send(.rowButtonTapped(favorite))
             }
         }
 

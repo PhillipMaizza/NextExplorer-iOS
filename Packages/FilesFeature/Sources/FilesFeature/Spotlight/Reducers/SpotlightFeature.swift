@@ -83,11 +83,11 @@ public struct SpotlightFeature {
         case searchResponse(Result<SearchPage, FilesClientError>, term: String)
         case savedMatchesLoaded([SearchResultItem])
         case onDeviceComputed(Set<String>)
-        case showMoreTapped
+        case showMoreButtonTapped
         case selectionMoved(Direction)
         case highlighted(Int?)
         case submitted
-        case resultTapped(SearchResultItem)
+        case resultButtonTapped(SearchResultItem)
         case closeRequested
         case delegate(Delegate)
 
@@ -168,7 +168,7 @@ public struct SpotlightFeature {
                 state.phase = .failed(searchFailureMessage(error))
                 return .none
 
-            case .showMoreTapped:
+            case .showMoreButtonTapped:
                 guard state.canShowMore else { return .none }
                 state.limit = FilesClient.searchLimitSteps.first { $0 > state.limit } ?? state.limit
                 state.phase = .loading
@@ -191,7 +191,7 @@ public struct SpotlightFeature {
                 guard let target = state.returnTarget else { return .none }
                 return .send(.delegate(.openResult(target)))
 
-            case let .resultTapped(result):
+            case let .resultButtonTapped(result):
                 return .send(.delegate(.openResult(result)))
 
             case .closeRequested:

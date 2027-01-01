@@ -20,7 +20,7 @@ extension OfflineSelectionFeatureTests {
             }
         }
 
-        await store.send(.folderTapped(docs)) {
+        await store.send(.folderButtonTapped(docs)) {
             $0.navigationHistory = [""]
             $0.directoryPath = TestFolder.docs
             $0.phase = .loading
@@ -29,7 +29,7 @@ extension OfflineSelectionFeatureTests {
             $0.phase = .loaded
             $0.items = [note]
         }
-        await store.send(.backTapped) {
+        await store.send(.backButtonTapped) {
             $0.navigationHistory = []
             $0.directoryPath = ""
             $0.phase = .loading
@@ -53,7 +53,7 @@ extension OfflineSelectionFeatureTests {
         let store = makeStore(state) { $0.filesClient.browse = { _, path in listing([note], path: path) } }
 
         #expect(store.state.activeLocation == docs.id)
-        await store.send(.locationTapped(other.id)) {
+        await store.send(.locationButtonTapped(other.id)) {
             $0.navigationHistory = [TestFolder.docs]
             $0.directoryPath = other.id
             $0.phase = .loading
@@ -63,7 +63,7 @@ extension OfflineSelectionFeatureTests {
             $0.items = [note]
         }
         #expect(store.state.activeLocation == other.id)
-        await store.send(.locationTapped(other.id))
+        await store.send(.locationButtonTapped(other.id))
     }
 
     @Test
@@ -73,7 +73,7 @@ extension OfflineSelectionFeatureTests {
         state.selection = [docs.id: docs]
         let store = makeStore(state)
 
-        await store.send(.confirmTapped)
+        await store.send(.confirmButtonTapped)
         await store.receive(.delegate(.confirmed([docs])))
     }
 
@@ -81,7 +81,7 @@ extension OfflineSelectionFeatureTests {
     func confirmWithNothingSelectedDoesNothing() async {
         let store = makeStore()
 
-        await store.send(.confirmTapped)
+        await store.send(.confirmButtonTapped)
     }
 
     @Test
@@ -102,5 +102,35 @@ extension OfflineSelectionFeatureTests {
         await store.receive(\.itemsResponse.failure) {
             $0.phase = .failed(FilesClientError.sessionExpired.userMessage)
         }
+    }
+}
+
+extension OfflineSelectionFeatureTests {
+    @Test("A breadcrumb jumps up to that folder and forgets the folders it skipped over")
+    func aBreadcrumbJumpsUpAndDropsTheSkippedHistory() async {
+        let note = file(TestFile.nText, path: "A")
+        var state = OfflineSelectionFeature.State(serverURL: serverURL)
+        state.directoryPath = "A/B/C"
+        state.navigationHistory = ["", "A", "A/B"]
+        let store = makeStore(state) { $0.filesClient.browse = { _, path in listing([note], path: path) } }
+
+        await store.send(.breadcrumbButtonTapped(path: "A")) {
+            $0.navigationHistory = [""]
+            $0.directoryPath = "A"
+            $0.phase = .loading
+        }
+        await store.receive(\.itemsResponse.success) {
+            $0.phase = .loaded
+            $0.items = [note]
+        }
+    }
+
+    @Test("Tapping the breadcrumb of the folder already open does nothing")
+    func theCurrentBreadcrumbDoesNothing() async {
+        var state = OfflineSelectionFeature.State(serverURL: serverURL)
+        state.directoryPath = "A"
+        let store = makeStore(state)
+
+        await store.send(.breadcrumbButtonTapped(path: "A"))
     }
 }

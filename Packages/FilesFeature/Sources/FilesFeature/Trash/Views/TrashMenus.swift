@@ -10,25 +10,25 @@ struct TrashItemMenu: View {
 
     var body: some View {
         if item.isAvailable {
-            Button { store.send(.restoreTapped([item])) } label: {
+            Button { store.send(.restoreButtonTapped([item])) } label: {
                 Label { Text(L10n.Trash.restore) } icon: { MenuIcon.restore.image }
             }
-            Button { store.send(.restoreToTapped([item])) } label: {
+            Button { store.send(.restoreToButtonTapped([item])) } label: {
                 Label { Text(L10n.Trash.restoreTo) } icon: { MenuIcon.restoreTo.image }
             }
             if item.openPath != nil {
-                Button { store.send(.openLocationTapped(item)) } label: {
+                Button { store.send(.openLocationButtonTapped(item)) } label: {
                     Label { Text(L10n.Trash.openLocation) } icon: { MenuIcon.openLocation.image }
                 }
             }
             Divider()
             RemovableMenuButton(title: L10n.Trash.deletePermanently, icon: MenuIcon.delete.image, isRemoval: true) {
-                store.send(.deletePermanentlyTapped([item]))
+                store.send(.deletePermanentlyButtonTapped([item]))
             }
         } else {
             // Its volume is gone: an administrator may drop the record; the server refuses anyone else.
             RemovableMenuButton(title: L10n.Trash.forget, icon: MenuIcon.delete.image, isRemoval: true) {
-                store.send(.forgetTapped(item))
+                store.send(.forgetButtonTapped(item))
             }
         }
     }
@@ -46,14 +46,14 @@ extension BrowseQuickAction {
                 icon: MenuIcon.delete.image,
                 tint: .negative,
                 isEnabled: !store.isBusy,
-                perform: { store.send(.deletePermanentlyTapped([item])) }
+                perform: { store.send(.deletePermanentlyButtonTapped([item])) }
             ),
             BrowseQuickAction(
                 title: L10n.Trash.restore,
                 icon: MenuIcon.restore.image,
                 tint: .accent,
                 isEnabled: !store.isBusy,
-                perform: { store.send(.restoreTapped([item])) }
+                perform: { store.send(.restoreButtonTapped([item])) }
             ),
         ]
     }

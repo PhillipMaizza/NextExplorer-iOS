@@ -38,9 +38,9 @@
 
         enum Action: BindableAction {
             case binding(BindingAction<State>)
-            case openTapped(MacOpenWithApp?)
-            case viewAsTextTapped
-            case printTapped
+            case openButtonTapped(MacOpenWithApp?)
+            case viewAsTextButtonTapped
+            case printButtonTapped
             case finished
             case textRead(RawTextDocument)
             case failed
@@ -59,20 +59,20 @@
                 case .binding:
                     return .none
 
-                case let .openTapped(app):
+                case let .openButtonTapped(app):
                     let name = state.source.fileName
                     return run(&state) { [workspace] url in
                         try await workspace.open(url, name ?? url.lastPathComponent, app?.url)
                         return .finished
                     }
 
-                case .viewAsTextTapped:
+                case .viewAsTextButtonTapped:
                     return run(&state) { [workspace, uuid] url in
                         let text = try await workspace.readText(url)
                         return .textRead(RawTextDocument(id: uuid(), name: url.lastPathComponent, text: text))
                     }
 
-                case .printTapped:
+                case .printButtonTapped:
                     guard let kind = state.printKind else { return .none }
                     return run(&state) { [workspace] url in
                         try await workspace.print(url, kind)

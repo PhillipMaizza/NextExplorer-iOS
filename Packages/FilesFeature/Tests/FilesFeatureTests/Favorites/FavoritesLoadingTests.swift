@@ -42,7 +42,7 @@ struct FavoritesLoadingTests: FavoritesTestSupport {
             FavoritesFeature()
         }
 
-        await store.send(.rowTapped(favorite))
+        await store.send(.rowButtonTapped(favorite))
         await store.receive(\.stack.folderPushed) {
             $0.stack.path[id: 0] = BrowseFeature.State(
                 serverURL: serverURL,
@@ -59,7 +59,7 @@ struct FavoritesLoadingTests: FavoritesTestSupport {
             FavoritesFeature()
         }
 
-        await store.send(.rowTapped(favorite))
+        await store.send(.rowButtonTapped(favorite))
         await store.receive(\.stack.folderPushed) {
             $0.stack.path[id: 0] = BrowseFeature.State(
                 serverURL: serverURL,

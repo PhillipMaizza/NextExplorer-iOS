@@ -66,7 +66,7 @@ extension BrowseClipboardTests {
     func startAgain(_ store: TestStoreOf<BrowseFeature>, _ restart: SlotRestart) async {
         switch restart {
         case .duplicate:
-            await store.send(.duplicateSelectionTapped)
+            await store.send(.duplicateSelectionButtonTapped)
             await store.receive(\.transfer.perform) {
                 $0.isPerformingFileAction = true
                 $0.transfer.phase = .running(self.duplicateRetry, progress: 0)
@@ -168,7 +168,7 @@ extension BrowseClipboardTests {
             }
         }
 
-        await store.send(.duplicateSelectionTapped)
+        await store.send(.duplicateSelectionButtonTapped)
         await store.receive(\.transfer.perform) {
             $0.transfer.phase = .running(self.duplicateRetry, progress: 0)
         }

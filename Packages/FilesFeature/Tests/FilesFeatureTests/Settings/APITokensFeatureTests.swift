@@ -89,7 +89,7 @@ struct APITokensFeatureTests {
     }
 
     func openedForm(_ store: Store, name: String = "ci", password: String? = nil) async {
-        await store.send(.newTokenTapped) { $0.createForm = APITokensFeature.CreateForm() }
+        await store.send(.newTokenButtonTapped) { $0.createForm = APITokensFeature.CreateForm() }
         await store.send(.binding(.set(\.createName, name))) { $0.createForm?.name = name }
         if let password {
             await store.send(.binding(.set(\.createPassword, password))) { $0.createForm?.password = password }
@@ -132,7 +132,7 @@ struct APITokensFeatureTests {
         await store.receive(\.listResponse.failure) {
             $0.phase = .failed("This installation runs without accounts, so it issues no tokens.")
         }
-        await store.send(.retryTapped) { $0.phase = .loading }
+        await store.send(.retryButtonTapped) { $0.phase = .loading }
         await store.receive(\.listResponse.success) {
             $0.tokens = [backup]
             $0.phase = .loaded
@@ -161,7 +161,7 @@ struct APITokensFeatureTests {
     func theFormOpensWithReadAccessAndAnExpiry() async {
         let store = makeStore()
 
-        await store.send(.newTokenTapped) {
+        await store.send(.newTokenButtonTapped) {
             $0.createForm = APITokensFeature.CreateForm(name: "", scope: .read, expiry: .days90, password: "")
         }
     }
@@ -170,7 +170,7 @@ struct APITokensFeatureTests {
     func openingTheFormClearsAShownError() async {
         let store = makeStore(initial: { $0.errorMessage = TestValue.outdated })
 
-        await store.send(.newTokenTapped) {
+        await store.send(.newTokenButtonTapped) {
             $0.createForm = APITokensFeature.CreateForm()
             $0.errorMessage = nil
         }
@@ -195,7 +195,7 @@ struct APITokensFeatureTests {
             initial: { $0.isWorking = testCase.isWorking }
         )
 
-        await store.send(.newTokenTapped)
+        await store.send(.newTokenButtonTapped)
     }
 
     @Test(arguments: [(0, false), (49, false), (50, true), (51, true)])
@@ -207,7 +207,7 @@ struct APITokensFeatureTests {
     func createNeedsThePasswordButNoName() async {
         let store = makeStore()
 
-        await store.send(.newTokenTapped) { $0.createForm = APITokensFeature.CreateForm() }
+        await store.send(.newTokenButtonTapped) { $0.createForm = APITokensFeature.CreateForm() }
         #expect(!store.state.isCreateEnabled)
 
         await store
@@ -266,7 +266,7 @@ struct APITokensFeatureTests {
         let issued = IssuedAPIToken(token: nightly, secret: "nxt_abc.def")
         let store = makeStore(create: { issued })
 
-        await store.send(.newTokenTapped) { $0.createForm = APITokensFeature.CreateForm() }
+        await store.send(.newTokenButtonTapped) { $0.createForm = APITokensFeature.CreateForm() }
         await store.send(.binding(.set(\.createName, "  nightly  "))) { $0.createForm?.name = "  nightly  " }
         await store.send(.binding(.set(\.createScope, .write))) { $0.createForm?.scope = .write }
         await store.send(.binding(.set(\.createExpiry, .never))) { $0.createForm?.expiry = .never }

@@ -140,7 +140,7 @@ struct RegularSearchIndexSettingsPane: View {
                 newPath: $store.newPath.sending(\.newPathChanged),
                 isAddEnabled: store.isAddEnabled,
                 isEnabled: store.choice,
-                onAdd: { store.send(.addPathTapped, animation: DSMotion.listDiff) },
+                onAdd: { store.send(.addPathButtonTapped, animation: DSMotion.listDiff) },
                 onToggle: { store.send(.pathToggled($0), animation: DSMotion.stateFade) }
             )
             if let error = store.newPathError ?? store.errorMessage {
@@ -210,7 +210,7 @@ struct RegularFolderSizeSettingsPane: View {
                 newPath: $store.newPath.sending(\.newPathChanged),
                 isAddEnabled: store.isAddEnabled,
                 isEnabled: store.choice != .off,
-                onAdd: { store.send(.addPathTapped, animation: DSMotion.listDiff) },
+                onAdd: { store.send(.addPathButtonTapped, animation: DSMotion.listDiff) },
                 onToggle: { store.send(.pathToggled($0), animation: DSMotion.stateFade) }
             )
             if let error = store.newPathError ?? store.errorMessage {

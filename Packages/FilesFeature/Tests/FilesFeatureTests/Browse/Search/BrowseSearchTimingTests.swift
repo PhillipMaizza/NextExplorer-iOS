@@ -132,7 +132,7 @@ struct BrowseSearchTimingTests {
             $0.search.searchResults = [hit]
             $0.search.searchShortfall = .firstOnly(count: 100)
         }
-        await store.send(.search(.searchShowMoreTapped)) {
+        await store.send(.search(.searchShowMoreButtonTapped)) {
             $0.search.searchLimit = 300
             $0.search.searchPhase = .loading
         }

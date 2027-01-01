@@ -22,10 +22,12 @@ struct PermissionsDialog: View {
             isConfirmEnabled: store.isDirty,
             phase: FormSheetPhase(isWorking: store.saveStep.isBusy),
             errorMessage: store.actionError ?? store.phase.errorMessage,
-            onRetry: store.permissions == nil && store.phase.errorMessage != nil ? { store.send(.retryTapped) } : nil,
+            onRetry: store.permissions == nil && store.phase.errorMessage != nil
+                ? { store.send(.retryButtonTapped) }
+                : nil,
             layout: .stacked,
             onCancel: { dismiss() },
-            onConfirm: { store.send(.saveTapped) }
+            onConfirm: { store.send(.saveButtonTapped) }
         ) {
             if store.phase == .loading, store.permissions == nil {
                 DSSpinner(size: .small).frame(maxWidth: .infinity)

@@ -25,7 +25,7 @@ import TestUtils
         func aMixedSelectionAsksFirst() async {
             let store = store(selecting: [folder, file])
 
-            await store.send(.bulkDownloadTapped) {
+            await store.send(.bulkDownloadButtonTapped) {
                 $0.isSelecting = false
                 $0.selectedItemIDs = []
                 $0.bulkDownloadChoice = [folder, file]
@@ -46,7 +46,7 @@ import TestUtils
                 kind: TestKind.archive
             )
 
-            await store.send(.bulkDownloadTapped) {
+            await store.send(.bulkDownloadButtonTapped) {
                 $0.isSelecting = false
                 $0.selectedItemIDs = []
                 $0.bulkDownloadChoice = [folder, file]
@@ -65,7 +65,7 @@ import TestUtils
         func separateFilesGoToTheShareSheet() async {
             let store = store(selecting: [folder, file])
 
-            await store.send(.bulkDownloadTapped) {
+            await store.send(.bulkDownloadButtonTapped) {
                 $0.isSelecting = false
                 $0.selectedItemIDs = []
                 $0.bulkDownloadChoice = [folder, file]
@@ -83,7 +83,7 @@ import TestUtils
         func onlyFoldersSaveSeparately() async {
             let store = store(selecting: [folder])
 
-            await store.send(.bulkDownloadTapped) {
+            await store.send(.bulkDownloadButtonTapped) {
                 $0.isSelecting = false
                 $0.selectedItemIDs = []
             }

@@ -133,19 +133,19 @@ public struct ClientCertificateFeature {
     public enum Action: Equatable, Sendable {
         case onAppear
         case statusLoaded(ClientCertificateSummary?)
-        case chooseFileTapped
+        case chooseFileButtonTapped
         case fileImporterPresentationChanged(Bool)
         case filePicked(URL)
         case fileLoaded(PendingFile?)
         case passphraseChanged(String)
-        case discardFileTapped
-        case installTapped
+        case discardFileButtonTapped
+        case installButtonTapped
         case installResponse(Result<ClientCertificateSummary, ClientCertificateImportError>)
-        case removeTapped
+        case removeButtonTapped
         case removeCancelled
         case removeConfirmed
         case removeFinished(stillInstalled: ClientCertificateSummary?)
-        case closeTapped
+        case closeButtonTapped
         case delegate(Delegate)
 
         public enum Delegate: Equatable, Sendable {
@@ -178,7 +178,7 @@ public struct ClientCertificateFeature {
                 state.status = summary.map(Status.installed) ?? .empty
                 return .none
 
-            case .chooseFileTapped:
+            case .chooseFileButtonTapped:
                 guard !state.isImporting else { return .none }
                 state.presentation = .fileImporter
                 return .none
@@ -216,14 +216,14 @@ public struct ClientCertificateFeature {
                 }
                 return .none
 
-            case .discardFileTapped:
+            case .discardFileButtonTapped:
                 // An import in flight finishes in the keychain whatever happens here, so the sheet
                 // waits for it rather than pretending it was abandoned.
                 guard !state.isImporting else { return .none }
                 state.clearPending()
                 return .cancel(id: CancelID.install)
 
-            case .installTapped:
+            case .installButtonTapped:
                 guard let file = state.pendingFile, !state.isImporting else { return .none }
                 state.importPhase = .importing
                 let passphrase = state.passphrase
@@ -249,7 +249,7 @@ public struct ClientCertificateFeature {
                 state.importPhase = .failed(Failure(error))
                 return .none
 
-            case .removeTapped:
+            case .removeButtonTapped:
                 state.presentation = .removalConfirmation
                 return .none
 
@@ -274,7 +274,7 @@ public struct ClientCertificateFeature {
                 state.status = .empty
                 return .send(.delegate(.removed))
 
-            case .closeTapped:
+            case .closeButtonTapped:
                 guard !state.isImporting else { return .none }
                 return .run { [dismiss] _ in await dismiss() }
 

@@ -120,14 +120,14 @@ public struct SettingsFeature {
     public enum Action: Sendable {
         case onAppear
         case pagesChanged([SettingsPage])
-        case accountSettingsTapped
+        case accountSettingsButtonTapped
         case categoryPathChanged([SettingsCategory])
         case macCategorySelected(SettingsCategory)
         case categoryLeft(SettingsCategory)
         case selectionDiscardConfirmed
         case selectionDiscardCancelled
         case discardPromptRequested
-        case licensesTapped
+        case licensesButtonTapped
         case promptDismissed(State.Prompt)
         case macWindowAppeared
         case macWindowDisappeared

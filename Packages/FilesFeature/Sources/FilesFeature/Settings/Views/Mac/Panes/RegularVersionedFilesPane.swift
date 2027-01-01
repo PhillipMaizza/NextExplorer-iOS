@@ -98,10 +98,10 @@ struct RegularVersionedFilesPane: View {
                 Text(L10n.VersionedFiles.pageRange(page.firstShown, page.lastShown, page.total))
                     .type(.body2(.regular), style: .secondary)
                 Spacer(minLength: .zero)
-                Button(L10n.VersionedFiles.previous) { store.send(.previousPageTapped) }
+                Button(L10n.VersionedFiles.previous) { store.send(.previousPageButtonTapped) }
                     .buttonStyle(.regularDS(.secondary, size: .small))
                     .disabled(!page.hasPrevious || store.isReloading)
-                Button(L10n.VersionedFiles.next) { store.send(.nextPageTapped) }
+                Button(L10n.VersionedFiles.next) { store.send(.nextPageButtonTapped) }
                     .buttonStyle(.regularDS(.secondary, size: .small))
                     .disabled(!page.hasNext || store.isReloading)
             }
@@ -128,12 +128,12 @@ struct RegularVersionedFileDetail: View {
                             ? L10n.VersionedFiles.deleteSelectedNone
                             : L10n.VersionedFiles.deleteSelected(selectedCount)
                     ) {
-                        store.send(.deleteSelectedTapped(fileID: file.id))
+                        store.send(.deleteSelectedButtonTapped(fileID: file.id))
                     }
                     .buttonStyle(.regularDS(.secondary, size: .small))
                     .disabled(selectedCount == 0 || store.isWorking)
                     Button(L10n.VersionedFiles.deleteAll, role: .destructive) {
-                        store.send(.deleteAllTapped(fileID: file.id))
+                        store.send(.deleteAllButtonTapped(fileID: file.id))
                     }
                     .buttonStyle(.regularDS(.secondary, size: .small))
                     .disabled(store.isWorking)

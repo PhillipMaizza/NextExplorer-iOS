@@ -86,9 +86,9 @@
                 guard !isPersonalSpace(item) else { return }
                 store.send(.itemSelectionToggled(item.id))
             } else if isPersonalSpace(item) {
-                store.send(.personalSpaceTapped)
+                store.send(.personalSpaceButtonTapped)
             } else if store.isInspectorOpen, store.infoItem?.id != item.id {
-                store.send(.inspector(.infoTapped(item)))
+                store.send(.inspector(.infoButtonTapped(item)))
             } else {
                 onOpen(item)
             }

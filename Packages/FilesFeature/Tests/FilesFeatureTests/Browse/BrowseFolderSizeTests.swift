@@ -133,7 +133,7 @@ struct BrowseFolderSizeTests {
             $0.filesClient.refreshFolderSize = { _, _ in throw FilesClientError.rateLimited }
         }
 
-        await store.send(.folderSizeRefreshTapped(other.id))
+        await store.send(.folderSizeRefreshButtonTapped(other.id))
         await store.receive(\.folderSizes.refreshRequested) {
             $0.folderSizing.refreshingFolderSizeIDs = [docs.id, other.id]
         }
@@ -208,7 +208,7 @@ struct BrowseFolderSizeTests {
             }
         }
 
-        await store.send(.folderSizeRefreshTapped(docs.id))
+        await store.send(.folderSizeRefreshButtonTapped(docs.id))
         await store.receive(\.folderSizes.refreshRequested) {
             $0.folderSizing.refreshingFolderSizeIDs = [docs.id]
         }
@@ -244,7 +244,7 @@ struct BrowseFolderSizeTests {
             }
         }
 
-        await store.send(.folderSizeRefreshTapped(docs.id))
+        await store.send(.folderSizeRefreshButtonTapped(docs.id))
         await store.receive(\.folderSizes.refreshRequested) {
             $0.folderSizing.refreshingFolderSizeIDs = [docs.id]
         }
@@ -291,7 +291,7 @@ struct BrowseFolderSizeTests {
                 return FolderSize()
             }
         }
-        await store.send(.folderSizeRefreshTapped(notesFile.id))
+        await store.send(.folderSizeRefreshButtonTapped(notesFile.id))
         await store.receive(\.folderSizes.refreshRequested)
 
         store.exhaustivity = .on
@@ -301,7 +301,7 @@ struct BrowseFolderSizeTests {
                 return FolderSize()
             }
         }
-        await off.send(.folderSizeRefreshTapped(docs.id))
+        await off.send(.folderSizeRefreshButtonTapped(docs.id))
         await off.receive(\.folderSizes.refreshRequested)
     }
 

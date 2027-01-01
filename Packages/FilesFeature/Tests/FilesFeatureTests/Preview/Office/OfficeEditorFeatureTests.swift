@@ -105,7 +105,7 @@ struct OfficeEditorFeatureTests {
         await clock.advance(by: OfficeEditorFeature.Timing.heartbeat)
         #expect(calls.value == [.heartbeat(Constants.session), .heartbeat(Constants.session)])
 
-        await store.send(.closeTapped) {
+        await store.send(.closeButtonTapped) {
             $0.isClosing = true
         }
         await clock.advance(by: OfficeEditorFeature.Timing.closeFlush)
@@ -132,7 +132,7 @@ struct OfficeEditorFeatureTests {
         let store = makeStore(loaded(sessionID: Constants.session)) { Self.launch(sessionID: Constants.session) }
 
         await store.send(.editor(.documentStateChanged(isModified: false)))
-        await store.send(.closeTapped) {
+        await store.send(.closeButtonTapped) {
             $0.isClosing = true
         }
         await clock.advance(by: OfficeEditorFeature.Timing.autoSave)
@@ -146,7 +146,7 @@ struct OfficeEditorFeatureTests {
 
         await store.send(.editor(.ready))
         await store.send(.editor(.documentStateChanged(isModified: false)))
-        await store.send(.closeTapped) {
+        await store.send(.closeButtonTapped) {
             $0.isClosing = true
         }
         await store.receive(.delegate(.closed))
@@ -194,4 +194,37 @@ private enum Constants {
     static let nextSession = "session-2"
     static let documentServer = "https://office.example.com/"
     static let config = "signed-config"
+}
+
+extension OfficeEditorFeatureTests {
+    @Test("Going to the background saves the open document so nothing is lost if the app is suspended")
+    func backgroundingForceSavesTheSession() async {
+        let store = makeStore(loaded(sessionID: Constants.session)) { Self.launch(sessionID: Constants.session) }
+
+        await store.send(.backgrounded).finish()
+
+        #expect(calls.value == [.forceSave(Constants.session, .auto)])
+    }
+
+    @Test("Going to the background with no session open saves nothing")
+    func backgroundingWithoutASessionDoesNothing() async {
+        let store = makeStore(loaded(sessionID: nil)) { Self.launch(sessionID: nil) }
+
+        await store.send(.backgrounded)
+
+        #expect(calls.value.isEmpty)
+    }
+}
+
+extension OfficeEditorFeatureTests {
+    @Test("A launch that fails shows the server's message instead of an editor")
+    func aFailedLaunchShowsTheMessage() async {
+        let error = FilesClientError.server(statusCode: 500)
+        var state = State(item: item, serverURL: serverURL)
+        state.phase = .loading
+        let store = makeStore(state) { throw error }
+
+        await store.send(.launchResponse(.failure(error))) { $0.phase = .failed(error.userMessage) }
+        #expect(calls.value.isEmpty)
+    }
 }

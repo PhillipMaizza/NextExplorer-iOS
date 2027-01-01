@@ -26,7 +26,7 @@ public struct BrowseTransferFeature {
         case transferConflictCheckResponse(Result<[FileItem], FilesClientError>)
         case transferConflictResolved(BrowseFeature.TransferConflictChoice?)
         case transferProgressed(Double)
-        case transferCancelTapped
+        case transferCancelButtonTapped
         case transferResponse(Result<BrowseFeature.TransferOutcome, FilesClientError>)
         case delegate(Delegate)
 
@@ -142,7 +142,7 @@ public struct BrowseTransferFeature {
             }
             return .none
 
-        case .transferCancelTapped:
+        case .transferCancelButtonTapped:
             guard state.phase.isRunning else { return .none }
             state.phase = .idle
             return .merge(.cancel(id: state.cancelID(.transfer)), .send(.delegate(.cancelled)))
@@ -255,7 +255,7 @@ extension BrowseTransferFeature.State {
         case .transferConflictCheckResponse:
             .fileAction
         case .pickDestination, .destinationPicker, .transferConflictResolved, .transferProgressed,
-             .transferCancelTapped, .transferResponse, .delegate:
+             .transferCancelButtonTapped, .transferResponse, .delegate:
             []
         }
     }

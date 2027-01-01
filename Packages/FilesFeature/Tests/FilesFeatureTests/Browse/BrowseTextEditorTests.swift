@@ -64,7 +64,7 @@ struct BrowseTextEditorTests {
         _ text: String,
         expecting update: ((inout BrowseFeature.State) -> Void)? = nil
     ) async {
-        await store.send(.preview(.textSaveTapped(text)))
+        await store.send(.preview(.textSaveButtonTapped(text)))
         await store.receive(\.preview.delegate.saveRequested)
         await store.receive(\.preview.textSaveConfirmed, assert: update)
     }
@@ -131,7 +131,7 @@ struct BrowseTextEditorTests {
         await tapSave(store, "two")
         await store.send(.previewDismissed)
         await receiveDismissal(store)
-        await store.send(.rowTapped(notes))
+        await store.send(.rowButtonTapped(notes))
         await store.receive(\.preview.opened) {
             $0.preview.previewItem = notes
             $0.preview.textPhase = .loading
@@ -176,7 +176,7 @@ struct BrowseTextEditorTests {
         await tapSave(store, "one") { $0.preview.savingTexts[notes.id] = "one" }
         await store.send(.previewDismissed)
         await receiveDismissal(store)
-        await store.send(.rowTapped(other))
+        await store.send(.rowButtonTapped(other))
         await store.receive(\.preview.opened) {
             $0.preview.previewItem = other
             $0.preview.textPhase = .loading
@@ -216,7 +216,7 @@ struct BrowseTextEditorTests {
             $0.filesClient.fetchTextContent = { _, _ in TestValue.other }
         }
         await tapSave(store, "one") { $0.preview.savingTexts[notes.id] = "one" }
-        await store.send(.rowTapped(other))
+        await store.send(.rowButtonTapped(other))
         await store.receive(\.preview.opened) {
             $0.preview.previewItem = other
             $0.preview.textContent = nil
@@ -265,7 +265,7 @@ struct BrowseTextEditorTests {
         }
 
         await saveIntoAConflict(store)
-        await store.send(.preview(.textSaveOverwriteTapped)) {
+        await store.send(.preview(.textSaveOverwriteButtonTapped)) {
             $0.preview.textSaveConflict = nil
             $0.preview.textSaveError = nil
             $0.preview.savingTexts[notes.id] = TestValue.mine
@@ -311,7 +311,7 @@ struct BrowseTextEditorTests {
         }
 
         await saveIntoAConflict(store)
-        await store.send(.preview(.textSaveReloadTapped)) {
+        await store.send(.preview(.textSaveReloadButtonTapped)) {
             $0.preview.textContent = nil
             $0.preview.textSaveError = nil
             $0.preview.textSaveConflict = nil

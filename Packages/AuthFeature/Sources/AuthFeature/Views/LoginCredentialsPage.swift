@@ -59,7 +59,7 @@ struct LoginCredentialsPage: View {
                 if let summary = store.certificate.inUse, horizontalSizeClass == .compact {
                     LoginCertificateStatus(summary: summary) {
                         focusedField = nil
-                        store.send(.changeClientCertificateTapped)
+                        store.send(.changeClientCertificateButtonTapped)
                     }
                 }
             #endif

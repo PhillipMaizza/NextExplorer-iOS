@@ -37,7 +37,7 @@ struct FavoriteEditDialog: View {
             width: Metrics.width,
             layout: .stacked,
             onCancel: onClose,
-            onConfirm: { store.send(.saveTapped) },
+            onConfirm: { store.send(.saveButtonTapped) },
             content: {
                 nameRow
                 palette

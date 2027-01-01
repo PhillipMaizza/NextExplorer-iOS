@@ -24,7 +24,7 @@
                     favoritePaths: store.favoritePaths,
                     serverURL: store.preferences.shouldShowThumbnails ? store.serverURL : nil,
                     shareNames: store.receivedShareNames,
-                    onOpen: { store.send(.searchResultTapped($0)) },
+                    onOpen: { store.send(.searchResultButtonTapped($0)) },
                     onShowEverywhere: { store.send(.search(.searchScopeChanged(.everywhere))) },
                     fileActions: hitActions
                 )
@@ -49,7 +49,7 @@
                 )
                 if store.isSearchFailedBannerShown {
                     FailureBanner(title: L10n.EmptyGuide.searchFailedBanner, inset: PaneInset.sectionHeader) {
-                        store.send(.search(.searchRetryTapped))
+                        store.send(.search(.searchRetryButtonTapped))
                     }
                     .transition(.opacity)
                 }
@@ -61,7 +61,7 @@
                     shareNames: store.receivedShareNames,
                     isInspecting: store.isInfoFromSearch,
                     onInspect: inspect,
-                    onOpen: { store.send(.searchResultTapped($0)) },
+                    onOpen: { store.send(.searchResultButtonTapped($0)) },
                     fileActions: hitActions
                 )
                 if BrowseSearchFooter.isShown(store, isRegular: true) {
@@ -81,9 +81,9 @@
             MacSearchHitMenu(
                 result: result,
                 isInOpenFolder: store.state.access(for: result.actionItem) != nil,
-                onOpen: { store.send(.searchResultTapped(result)) },
+                onOpen: { store.send(.searchResultButtonTapped(result)) },
                 onInfo: { store.send(.searchResultInspected(result)) },
-                onShowInFolder: { store.send(.searchResultEnclosingFolderTapped(result)) },
+                onShowInFolder: { store.send(.searchResultEnclosingFolderButtonTapped(result)) },
                 fileActions: { fileActions(result.actionItem) }
             )
         }
@@ -135,7 +135,7 @@
                 onRenameCommit: { store.send(.renameConfirmed($0)) },
                 onRenameCancel: { store.send(.renameCancelled) },
                 personalSpace: store.shouldShowPersonalSpace ? .personalSpaceRow : nil,
-                onOpenPersonalSpace: { store.send(.personalSpaceTapped) },
+                onOpenPersonalSpace: { store.send(.personalSpaceButtonTapped) },
                 isPeeking: isPeeking,
                 onPeek: { isPeeking = true },
                 scrollTargetID: store.scrollTargetID,

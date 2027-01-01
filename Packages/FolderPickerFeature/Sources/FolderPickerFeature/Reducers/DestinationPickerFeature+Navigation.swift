@@ -37,7 +37,7 @@ extension DestinationPickerFeature {
         let filesClient = filesClient
         return .run { send in
             let volumes = await (try? filesClient.browse(serverURL, ""))?.items.filter(\.isDirectory) ?? []
-            let hasPersonal = await (try? filesClient.serverFeatures(serverURL))?.isPersonalEnabled == true
+            let hasPersonal = await filesClient.isPersonalSpaceOffered(serverURL)
             let personal = hasPersonal ? [Self.personalSpaceFolder] : []
             await send(.locationsResponse(personal + volumes.sorted(by: Self.byName)))
         }
@@ -87,8 +87,7 @@ extension DestinationPickerFeature {
             .cancel(id: CancelID.search),
             .run { send in
                 try await send(.foldersResponse(apiResult { try await filesClient.browse(serverURL, directoryPath) }))
-                guard directoryPath.isEmpty,
-                      await (try? filesClient.serverFeatures(serverURL))?.isPersonalEnabled == true else { return }
+                guard directoryPath.isEmpty, await filesClient.isPersonalSpaceOffered(serverURL) else { return }
                 await send(.personalSpaceAvailable)
             }
             .cancellable(id: CancelID.load, cancelInFlight: true)

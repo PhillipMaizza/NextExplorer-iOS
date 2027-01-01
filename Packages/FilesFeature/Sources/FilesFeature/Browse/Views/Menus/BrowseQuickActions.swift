@@ -30,7 +30,7 @@ extension BrowseQuickAction {
                 title: L10n.Browse.actionRemoveFromOffline,
                 icon: IconKit.delete,
                 tint: .negative,
-                perform: { store.send(.offlineToggleTapped(item)) }
+                perform: { store.send(.offlineToggleButtonTapped(item)) }
             ))
         }
         if store.access?.canDelete ?? false {
@@ -38,7 +38,7 @@ extension BrowseQuickAction {
                 title: L10n.Common.delete,
                 icon: IconKit.delete,
                 tint: .negative,
-                perform: { store.send(.deleteTapped(item)) }
+                perform: { store.send(.deleteButtonTapped(item)) }
             ))
         }
         // Only folders can be favorited: the server 400s on anything else.
@@ -57,7 +57,7 @@ extension BrowseQuickAction {
                 title: L10n.Browse.actionRename,
                 icon: IconKit.rename,
                 tint: .positive,
-                perform: { store.send(.renameTapped(item)) }
+                perform: { store.send(.renameButtonTapped(item)) }
             ))
         }
         return actions

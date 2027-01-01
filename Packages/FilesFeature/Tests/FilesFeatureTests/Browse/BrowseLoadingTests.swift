@@ -255,7 +255,7 @@ struct BrowseLoadingTests {
     func personalSpaceTappedOpensThePersonalPathAsMyFiles() async {
         let store = BrowseFixtures.store()
 
-        await store.send(.personalSpaceTapped)
+        await store.send(.personalSpaceButtonTapped)
         await store.receive(.delegate(.openPath(path: TestPath.personalSpace, title: L10n.Browse.myFiles)))
     }
 

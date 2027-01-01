@@ -23,7 +23,7 @@ struct ProfileTabView: View {
                         text: $store.editDisplayName
                     )
                     .autocorrectionDisabled()
-                    .onSubmit { store.send(.saveProfileTapped) }
+                    .onSubmit { store.send(.saveProfileButtonTapped) }
                 }
                 LabeledField(
                     L10n.UserDetail.profileUsernameField,
@@ -36,7 +36,7 @@ struct ProfileTabView: View {
                     )
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
-                    .onSubmit { store.send(.saveProfileTapped) }
+                    .onSubmit { store.send(.saveProfileButtonTapped) }
                 }
                 LabeledField(
                     L10n.UserDetail.profileEmailField,
@@ -50,10 +50,10 @@ struct ProfileTabView: View {
                     .keyboardType(.emailAddress)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
-                    .onSubmit { store.send(.saveProfileTapped) }
+                    .onSubmit { store.send(.saveProfileButtonTapped) }
                 }
                 DSButton(L10n.UserDetail.profileSave, style: .primary, isLoading: store.isSavingProfile) {
-                    store.send(.saveProfileTapped)
+                    store.send(.saveProfileButtonTapped)
                 }
                 .disabled(!store.isProfileSaveEnabled)
                 .padding(.top, .space4)
@@ -90,7 +90,7 @@ struct ProfileTabView: View {
                         Spacer(minLength: 0)
                     }
                 } else {
-                    DSButton(L10n.UserDetail.roleGrantAdmin, style: .secondary) { store.send(.grantAdminTapped) }
+                    DSButton(L10n.UserDetail.roleGrantAdmin, style: .secondary) { store.send(.grantAdminButtonTapped) }
                 }
             }
 
@@ -106,7 +106,7 @@ struct ProfileTabView: View {
             Text(L10n.UserDetail.dangerZoneSubtitle)
                 .type(.body3(.regular), style: .secondary)
             DSButton(L10n.UserDetail.dangerZoneRemoveUser, icon: IconKit.delete, style: .failure) {
-                store.send(.deleteUserTapped(user))
+                store.send(.deleteUserButtonTapped(user))
             }
         }
         .padding(Metrics.cardPadding)
@@ -148,7 +148,7 @@ struct SecurityTabView: View {
                     user.hasLocalPassword ? L10n.UserDetail.passwordReset : L10n.UserDetail.passwordSet,
                     style: .secondary
                 ) {
-                    store.send(.setPasswordTapped)
+                    store.send(.setPasswordButtonTapped)
                 }
             }
 
@@ -170,7 +170,7 @@ struct SecurityTabView: View {
                                     Spacer(minLength: .space8)
                                 }
                                 DSButton(row.reset.actionTitle, style: .secondary) {
-                                    store.send(.securityResetTapped(row.reset))
+                                    store.send(.securityResetButtonTapped(row.reset))
                                 }
                                 .disabled(store.isResettingSecurity)
                             }
@@ -234,7 +234,7 @@ struct VolumesTabView: View {
                     }
                 }
                 DSButton(L10n.UserDetail.volumesAssign, icon: IconKit.plus, style: .secondary) {
-                    store.send(.addVolumeTapped)
+                    store.send(.addVolumeButtonTapped)
                 }
                 .padding(.top, .space4)
             }
@@ -259,14 +259,14 @@ struct VolumesTabView: View {
             }
             Spacer(minLength: .space8)
             AccessModeBadge(mode: volume.accessMode)
-            Button { store.send(.editVolumeTapped(volume)) } label: {
+            Button { store.send(.editVolumeButtonTapped(volume)) } label: {
                 IconKit.rename.resizable().scaledToFit()
                     .foregroundStyle(Color.secondaryDS)
                     .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)
             }
             .buttonStyle(DSPressableButtonStyle())
             .accessibilityLabel(L10n.UserDetail.volumeEditAccessibility(volume.label))
-            Button { store.send(.removeVolumeTapped(volume)) } label: {
+            Button { store.send(.removeVolumeButtonTapped(volume)) } label: {
                 IconKit.delete.resizable().scaledToFit()
                     .foregroundStyle(Color.negative)
                     .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)

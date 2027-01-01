@@ -63,7 +63,7 @@ public struct FFmpegSettingsFeature {
         case loadResponse(Result<SystemSettings, FilesClientError>)
         case ffmpegPathChanged(String)
         case ffprobePathChanged(String)
-        case saveTapped
+        case saveButtonTapped
         case saveResponse(Result<FFmpegSettings, FilesClientError>)
         case delegate(Delegate)
 
@@ -126,7 +126,7 @@ public struct FFmpegSettingsFeature {
                 state.errorMessage = nil
                 return .none
 
-            case .saveTapped:
+            case .saveButtonTapped:
                 guard state.isSaveEnabled else { return .none }
                 state.phase = .saving
                 state.errorMessage = nil

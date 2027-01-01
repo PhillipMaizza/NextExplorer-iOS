@@ -89,7 +89,7 @@ public struct ChangePasswordFeature {
         case currentPasswordChanged(String)
         case newPasswordChanged(String)
         case confirmPasswordChanged(String)
-        case submitTapped
+        case submitButtonTapped
         case response(Result<Bool, FilesClientError>)
         case delegate(Delegate)
 
@@ -123,7 +123,7 @@ public struct ChangePasswordFeature {
                 state.dismissSuccess()
                 return .none
 
-            case .submitTapped:
+            case .submitButtonTapped:
                 guard state.isSubmitEnabled else { return .none }
                 state.phase = .submitting
                 let serverURL = state.serverURL

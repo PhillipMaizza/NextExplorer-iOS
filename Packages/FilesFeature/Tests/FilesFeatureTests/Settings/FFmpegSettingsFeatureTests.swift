@@ -150,7 +150,7 @@ struct FFmpegSettingsFeatureTests {
         let store = store(state: loadedState())
 
         await store.send(.ffmpegPathChanged(path)) { $0.draft.ffmpegPath = path }
-        await store.send(.saveTapped)
+        await store.send(.saveButtonTapped)
 
         #expect(!store.state.isValid)
         #expect(!store.state.isSaveEnabled)
@@ -175,7 +175,7 @@ struct FFmpegSettingsFeatureTests {
         let store = store(state: loadedState(), update: { _ in SystemSettings(ffmpeg: echoed) })
 
         await store.send(.ffmpegPathChanged("/opt/ffmpeg")) { $0.draft.ffmpegPath = "/opt/ffmpeg" }
-        await store.send(.saveTapped) { $0.phase = .saving }
+        await store.send(.saveButtonTapped) { $0.phase = .saving }
         await store.receive(\.saveResponse.success) {
             $0.phase = .loaded
             $0.loaded = echoed
@@ -192,7 +192,7 @@ struct FFmpegSettingsFeatureTests {
     func savingIsOffUntilSomethingChanges() async {
         let store = store(state: loadedState(FFmpegSettings(ffmpegPath: "/a")))
 
-        await store.send(.saveTapped)
+        await store.send(.saveButtonTapped)
 
         #expect(!store.state.isSaveEnabled)
         #expect(patches.value.isEmpty)
@@ -205,7 +205,7 @@ struct FFmpegSettingsFeatureTests {
         })
 
         await store.send(.ffmpegPathChanged("/a")) { $0.draft.ffmpegPath = "/a" }
-        await store.send(.saveTapped) { $0.phase = .saving }
+        await store.send(.saveButtonTapped) { $0.phase = .saving }
         await store.receive(\.saveResponse.failure) {
             $0.phase = .loaded
             $0.errorMessage = "Both paths must be absolute."
@@ -219,7 +219,7 @@ struct FFmpegSettingsFeatureTests {
         let store = store(state: loadedState(), update: { _ in SystemSettings() })
 
         await store.send(.ffmpegPathChanged("/a")) { $0.draft.ffmpegPath = "/a" }
-        await store.send(.saveTapped) { $0.phase = .saving }
+        await store.send(.saveButtonTapped) { $0.phase = .saving }
         await store.receive(\.saveResponse.failure) {
             $0.phase = .loaded
             $0.errorMessage = L10n.Error.decoding

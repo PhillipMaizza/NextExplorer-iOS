@@ -68,7 +68,7 @@ struct RegularAccessRulesPane: View {
                 icon: IconKit.eyeSlash,
                 text: L10n.EmptyGuide.accessRulesHidden(L10n.AccessRules.permissionHidden)
             )
-            Button(L10n.AccessRules.addRule) { store.send(.addRuleTapped, animation: DSMotion.listDiff) }
+            Button(L10n.AccessRules.addRule) { store.send(.addRuleButtonTapped, animation: DSMotion.listDiff) }
                 .buttonStyle(.regularDS(.primary))
                 .padding(.top, .space4)
         }

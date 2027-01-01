@@ -107,12 +107,12 @@ struct TrashSettingsView: View {
     private var saveRow: some View {
         VStack(spacing: ServerSettingsMetrics.rowSpacing) {
             DSButton(L10n.TrashSettings.saveButton, style: .primary, isLoading: store.isSaving) {
-                store.send(.saveTapped)
+                store.send(.saveButtonTapped)
             }
             .disabled(!store.isSaveEnabled)
             if store.isDirty {
                 DSButton(L10n.TrashSettings.discardButton, style: .secondary) {
-                    store.send(.discardTapped)
+                    store.send(.discardButtonTapped)
                 }
             }
         }
@@ -140,11 +140,11 @@ struct TrashSettingsView: View {
             verificationSummary
             VStack(spacing: ServerSettingsMetrics.rowSpacing) {
                 DSButton(L10n.TrashSettings.verify, style: .secondary, isLoading: store.isVerifying) {
-                    store.send(.verifyTapped)
+                    store.send(.verifyButtonTapped)
                 }
                 .disabled(store.zones.isEmpty)
                 DSButton(L10n.TrashSettings.runMaintenance, style: .secondary, isLoading: store.isMaintaining) {
-                    store.send(.maintenanceTapped)
+                    store.send(.maintenanceButtonTapped)
                 }
             }
             .formActionAlignment()

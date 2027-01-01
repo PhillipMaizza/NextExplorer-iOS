@@ -36,7 +36,7 @@ public struct SecondFactorFeature {
         case binding(BindingAction<State>)
         case opened(URL)
         case closed
-        case toggleCodeModeTapped
+        case toggleCodeModeButtonTapped
         case codeSubmitButtonTapped
         case focusRequested
         case focusDelayElapsed
@@ -78,7 +78,7 @@ public struct SecondFactorFeature {
             case .closed:
                 return .merge(CancelID.allCases.map { .cancel(id: $0) })
 
-            case .toggleCodeModeTapped:
+            case .toggleCodeModeButtonTapped:
                 state.codeMode = state.codeMode == .authenticator ? .recovery : .authenticator
                 state.code = ""
                 return .none

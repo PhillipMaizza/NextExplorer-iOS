@@ -16,7 +16,7 @@ struct MainTabMenuCommandsTests: MainTabTestSupport {
             $0.localDownloadStore.list = { _ in [] }
         }
 
-        await store.send(.refreshMenuTapped)
+        await store.send(.refreshMenuButtonTapped)
         await store.receive(\.downloads.refreshButtonTapped) {
             $0.downloads.phase = .loading
         }
@@ -29,7 +29,7 @@ struct MainTabMenuCommandsTests: MainTabTestSupport {
     func refreshMenuTappedRoutesToTheVisibleBrowseFolder() async {
         let store = makeStore { $0.serveEmptyFolders() }
 
-        await store.send(.refreshMenuTapped)
+        await store.send(.refreshMenuButtonTapped)
         await store.receive(\.browse.refreshVisibleFolder)
         await store.receive(\.browse.root.refreshButtonTapped) {
             $0.browse.root.phase = .loading
@@ -49,7 +49,7 @@ struct MainTabMenuCommandsTests: MainTabTestSupport {
     func refreshMenuTappedDoesNothingOnSettings() async {
         let store = makeStore(makeState { $0.selectedTab = .settings })
 
-        await store.send(.refreshMenuTapped)
+        await store.send(.refreshMenuButtonTapped)
     }
 
     @Test("New Folder is ignored outside Browse")
@@ -65,6 +65,21 @@ struct MainTabMenuCommandsTests: MainTabTestSupport {
 
         await store.send(.newFolderRequested)
         await store.receive(\.browse.newFolderInVisibleFolder)
+    }
+
+    @Test("New File is ignored outside Browse")
+    func newFileRequestedIsIgnoredOutsideBrowse() async {
+        let store = makeStore(makeState { $0.selectedTab = .favorites })
+
+        await store.send(.newFileRequested)
+    }
+
+    @Test("New File at the Browse root is forwarded and then refused, the root is not writable")
+    func newFileRequestedForwardsToBrowse() async {
+        let store = makeStore()
+
+        await store.send(.newFileRequested)
+        await store.receive(\.browse.newFileInVisibleFolder)
     }
 
     #if os(macOS)

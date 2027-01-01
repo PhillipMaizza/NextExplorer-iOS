@@ -8,7 +8,7 @@ import SwiftUI
 
 /// The Offline tab: the pinned items, plus the files `LegacyDownloadStore` holds from earlier versions.
 /// Deleting a saved file here only changes this device: it never touches
-/// the server, unlike every other delete action in the app (`BrowseFeature`'s `deleteTapped`).
+/// the server, unlike every other delete action in the app (`BrowseFeature`'s `deleteButtonTapped`).
 @Reducer
 public struct OfflineTabFeature {
     public enum SortOption: String, Hashable, Sendable, CaseIterable {
@@ -86,7 +86,7 @@ public struct OfflineTabFeature {
     public enum Action: BindableAction, Equatable, Sendable {
         case binding(BindingAction<State>)
         case onAppear
-        case sortSheetTapped
+        case sortSheetButtonTapped
         case refreshButtonTapped
         case allDownloadsRemoved
         case downloadsResponse(Result<[LocalDownload], FilesClientError>)
@@ -94,7 +94,7 @@ public struct OfflineTabFeature {
         case searchQueryChanged(String)
         case sortOptionChanged(SortOption)
         case sortDirectionChanged(BrowseFeature.SortDirection)
-        case sortHeaderTapped(SortOption)
+        case sortHeaderButtonTapped(SortOption)
         case selectModeToggled
         case preferenceToggled(UserPreferenceKey, Bool)
         case tableSelectionChanged(Set<String>)
@@ -106,27 +106,27 @@ public struct OfflineTabFeature {
         case pinnedSelectionToggled(path: String)
         case selectionSwept(pinnedPaths: Set<String>, downloadIDs: Set<LocalDownload.ID>)
         /// `pinnedPaths` is what the tab shows of the pinned items, searched and sorted like the rest.
-        case selectAllTapped(pinnedPaths: [String])
+        case selectAllButtonTapped(pinnedPaths: [String])
         /// The selected pinned items were removed from offline: select mode ends like after a delete.
         case pinnedSelectionRemoved
         /// The pinned items on screen changed (a run finished, an unpin elsewhere, the search): a picked
         /// item no longer shown leaves the selection, so the count and Select All match what is listed.
         case shownPinnedPathsChanged([String])
-        case deselectAllTapped
-        case bulkDeleteTapped
+        case deselectAllButtonTapped
+        case bulkDeleteButtonTapped
         case bulkDeleteCancelled
         case bulkDeleteConfirmed
         case bulkDeleteResponse([LocalDownload.ID])
-        case pinnedItemTapped(OfflinePinnedRoot)
-        case openFolderTapped(path: String)
+        case pinnedItemButtonTapped(OfflinePinnedRoot)
+        case openFolderButtonTapped(path: String)
         /// A pinned file row was tapped: it opens from its kept copy, with or without a connection.
-        case pinnedFileTapped(path: String)
+        case pinnedFileButtonTapped(path: String)
         case previewCover(PreviewCoverFeature.Action)
         case stack(BrowseStackFeature.Action)
         case delegate(Delegate)
 
         public enum Delegate: Equatable, Sendable {
-            case openTrashTapped
+            case openTrashButtonTapped
             case offlinePinRequested([FileItem])
             case offlineUnpinRequested(path: String)
             case uploadRequested([PendingUpload])

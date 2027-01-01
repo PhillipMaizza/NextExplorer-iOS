@@ -24,7 +24,7 @@ struct BrowseScreenLifecycle: ViewModifier {
             }
         #if os(iOS)
             .fileUndoRegistration(store.undoStack) { [store] in
-                store.send(.undoTapped, animation: DSMotion.listDiff)
+                store.send(.undoButtonTapped, animation: DSMotion.listDiff)
             }
         #endif
             .onAppear { sourceVisibility.isScreenVisible = true }

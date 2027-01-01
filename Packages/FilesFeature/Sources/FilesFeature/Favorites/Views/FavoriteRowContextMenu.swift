@@ -62,10 +62,10 @@ extension StoreOf<FavoritesFeature> {
         FavoriteRowContextMenu(
             isOffline: state.dataSource != .live,
             isKept: state.offlineFavoriteIDs.contains(favorite.id),
-            onInfo: { self.send(.infoTapped(favorite)) },
-            onEdit: { self.send(.editTapped(favorite)) },
-            onOfflineToggle: { self.send(.offlineToggleTapped(favorite)) },
-            onRemove: { self.send(.removeTapped(favorite)) }
+            onInfo: { self.send(.infoButtonTapped(favorite)) },
+            onEdit: { self.send(.editButtonTapped(favorite)) },
+            onOfflineToggle: { self.send(.offlineToggleButtonTapped(favorite)) },
+            onRemove: { self.send(.removeButtonTapped(favorite)) }
         )
     }
 }

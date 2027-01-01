@@ -181,8 +181,8 @@ struct MainTabFanOutTests: MainTabTestSupport {
     @Test(
         "Open Downloads from either screen switches to the Downloads tab and refreshes it",
         arguments: [
-            Source(name: TestValue.fromBrowse, action: .browse(.delegate(.openDownloadsTapped))),
-            Source(name: TestValue.fromFavorites, action: .favorites(.delegate(.openDownloadsTapped))),
+            Source(name: TestValue.fromBrowse, action: .browse(.delegate(.openDownloadsButtonTapped))),
+            Source(name: TestValue.fromFavorites, action: .favorites(.delegate(.openDownloadsButtonTapped))),
         ]
     )
     func openDownloadsTappedSwitchesToTheDownloadsTabAndRefreshesIt(_ source: Source) async {

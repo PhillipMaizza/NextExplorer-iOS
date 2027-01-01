@@ -48,7 +48,7 @@ extension ShareUploadFeatureTests {
 
             await startAutomatic(store)
             await store.receive(\.defaultFolderChecked) { $0.phase = .ready }
-            await store.receive(\.uploadTapped) {
+            await store.receive(\.uploadButtonTapped) {
                 $0.phase = .preparing
                 $0.preparingTotal = 3
             }
@@ -70,10 +70,10 @@ extension ShareUploadFeatureTests {
 
             await becomeReady(store)
             #expect(!store.state.canUpload)
-            await store.send(.uploadTapped)
+            await store.send(.uploadButtonTapped)
             #expect(calls.all.isEmpty)
 
-            await store.send(.chooseFolderTapped) {
+            await store.send(.chooseFolderButtonTapped) {
                 $0.folderPicker = .init(serverURL: credentials.serverBaseURL, uploadStartingAt: "")
             }
             await store.send(.folderPicker(.presented(.delegate(.confirmed(destination: TestFolder.docs))))) {
@@ -149,7 +149,7 @@ extension ShareUploadFeatureTests {
             await store.receive(\.sessionUnreadable) { $0.phase = .sessionUnreadable }
             isReadable.setValue(true)
 
-            await store.send(.retryTapped) { $0.phase = .loading }
+            await store.send(.retryButtonTapped) { $0.phase = .loading }
             await store.receive(\.accountsLoaded) { $0.accounts = [.preview] }
             await store.receive(\.sessionLoaded) {
                 $0.credentials = .preview

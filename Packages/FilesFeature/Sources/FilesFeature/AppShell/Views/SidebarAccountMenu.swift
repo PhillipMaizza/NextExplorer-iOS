@@ -31,7 +31,7 @@ import SwiftUI
                     },
                     openAccountSettings: {
                         revealSettings()
-                        store.send(.accountSettingsTapped)
+                        store.send(.accountSettingsButtonTapped)
                     },
                     revealConfirmation: revealSettings
                 )

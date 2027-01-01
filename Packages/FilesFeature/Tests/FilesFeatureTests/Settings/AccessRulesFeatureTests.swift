@@ -114,7 +114,7 @@ struct AccessRulesFeatureTests {
         let store = makeStore(loadedState())
         let id = "00000000-0000-0000-0000-000000000000"
 
-        await store.send(.addRuleTapped) {
+        await store.send(.addRuleButtonTapped) {
             $0.drafts = [AccessRule(id: id, path: "", isRecursive: true, permission: .readOnly)]
         }
         #expect(store.state.isDirty)
@@ -165,7 +165,7 @@ struct AccessRulesFeatureTests {
             }
         )
 
-        await store.send(.saveTapped) { $0.phase = .saving }
+        await store.send(.saveButtonTapped) { $0.phase = .saving }
         await store.receive(\.saveResponse.success) {
             $0.phase = .loaded
             $0.loaded = echoed
@@ -187,7 +187,7 @@ struct AccessRulesFeatureTests {
         let failure = adminOnly
         let store = makeStore(loadedState(drafts: [rule("a", TestFolder.reports)]), update: { _ in throw failure })
 
-        await store.send(.saveTapped) { $0.phase = .saving }
+        await store.send(.saveButtonTapped) { $0.phase = .saving }
         await store.receive(\.saveResponse.failure) {
             $0.phase = .loaded
             $0.errorMessage = TestFailure.adminRequiredForSystemSettings
@@ -203,7 +203,7 @@ struct AccessRulesFeatureTests {
             return rules
         })
 
-        await store.send(.saveTapped)
+        await store.send(.saveButtonTapped)
         #expect(calls.value == 0)
     }
 

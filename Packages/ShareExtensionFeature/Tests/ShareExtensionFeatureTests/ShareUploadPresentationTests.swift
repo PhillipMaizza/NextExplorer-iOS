@@ -26,7 +26,7 @@ extension ShareUploadFeatureTests {
             } withDependencies: {
                 $0.openApp = OpenAppClient(isAvailable: true) { opened.withValue { $0 += 1 } }
             }
-            await store.send(.openAppTapped)
+            await store.send(.openAppButtonTapped)
             await store.finish()
             #expect(opened.value == 1)
         }
@@ -200,7 +200,7 @@ extension ShareUploadFeatureTests {
                 var state = ShareUploadFeature.State()
                 state.phase = phase
                 let store = TestStore(initialState: state) { ShareUploadFeature() }
-                await store.send(.retryTapped)
+                await store.send(.retryButtonTapped)
             }
         }
 

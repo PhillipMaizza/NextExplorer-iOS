@@ -49,7 +49,7 @@ extension BrowseDeleteAndArchiveTests {
         }
         let prompt = BrowseFeature.ArchivePasswordPrompt(item: archive, destination: .newFolder)
 
-        await store.send(.extractTapped(archive))
+        await store.send(.extractButtonTapped(archive))
         await store.receive(\.archive.extractRequested) {
             $0.isPerformingFileAction = true
             $0.archive.inFlight = .fileAction
@@ -87,7 +87,7 @@ extension BrowseDeleteAndArchiveTests {
             $0.filesClient.extractZipHere = { _, _, _ in throw FilesClientError.archivePasswordRequired }
         }
 
-        await store.send(.extractHereTapped(archive))
+        await store.send(.extractHereButtonTapped(archive))
         await store.receive(\.archive.extractRequested) {
             $0.isPerformingFileAction = true
             $0.archive.inFlight = .fileAction
@@ -121,7 +121,7 @@ extension BrowseDeleteAndArchiveTests {
             $0.holdFavorites(favorites)
         }
 
-        await store.send(.compressTapped(folder))
+        await store.send(.compressButtonTapped(folder))
         await store.receive(\.archive.compressRequested) {
             $0.isPerformingFileAction = true
             $0.archive.inFlight = .fileAction
@@ -168,7 +168,7 @@ extension BrowseDeleteAndArchiveTests {
             }
         }
 
-        await store.send(.compressSelectionTapped)
+        await store.send(.compressSelectionButtonTapped)
         await store.receive(\.archive.compressRequested) {
             $0.isPerformingFileAction = true
             $0.archive.inFlight = .fileAction
@@ -201,8 +201,8 @@ extension BrowseDeleteAndArchiveTests {
         #expect(!readOnly.canCompress)
 
         await BrowseFixtures.store(BrowseFixtures.state(items: [archive], access: filesOnly))
-            .send(.extractTapped(archive))
+            .send(.extractButtonTapped(archive))
         await BrowseFixtures.store(BrowseFixtures.state(items: [archive], access: readOnly))
-            .send(.compressTapped(archive))
+            .send(.compressButtonTapped(archive))
     }
 }

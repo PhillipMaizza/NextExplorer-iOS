@@ -136,8 +136,8 @@ struct OfflineTabListTests {
     func selectAllOnlySelectsWhatTheSearchStillShows() async {
         let store = TestStore(initialState: state(searchQuery: "pdf")) { OfflineTabFeature() }
 
-        await store.send(.selectAllTapped(pinnedPaths: [])) { $0.selectedDownloadIDs = [zebra.id, apple.id] }
-        await store.send(.deselectAllTapped) { $0.selectedDownloadIDs = [] }
+        await store.send(.selectAllButtonTapped(pinnedPaths: [])) { $0.selectedDownloadIDs = [zebra.id, apple.id] }
+        await store.send(.deselectAllButtonTapped) { $0.selectedDownloadIDs = [] }
     }
 
     // MARK: pinned items in the selection
@@ -159,11 +159,11 @@ struct OfflineTabListTests {
     func selectAllPicksPinnedItemsToo() async {
         let store = TestStore(initialState: state(searchQuery: "pdf")) { OfflineTabFeature() }
 
-        await store.send(.selectAllTapped(pinnedPaths: [TestPath.photosPhoto])) {
+        await store.send(.selectAllButtonTapped(pinnedPaths: [TestPath.photosPhoto])) {
             $0.selectedDownloadIDs = [zebra.id, apple.id]
             $0.selectedPinnedPaths = [TestPath.photosPhoto]
         }
-        await store.send(.deselectAllTapped) {
+        await store.send(.deselectAllButtonTapped) {
             $0.selectedDownloadIDs = []
             $0.selectedPinnedPaths = []
         }

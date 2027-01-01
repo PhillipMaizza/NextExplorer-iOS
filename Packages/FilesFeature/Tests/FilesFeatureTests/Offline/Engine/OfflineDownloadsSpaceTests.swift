@@ -39,7 +39,7 @@ struct OfflineDownloadsSpaceTests: OfflineDownloadsTestSupport {
         let downloaded = LockIsolated<[String]>([])
         let run = run(freeBytes: Constants.fileSize - 1, downloaded: downloaded)
 
-        await run.store.send(.resyncTapped).finish()
+        await run.store.send(.resyncButtonTapped).finish()
 
         #expect(run.phase == .failed(L10n.Offline.selectionInsufficientSpace))
         #expect(downloaded.value.isEmpty)
@@ -50,7 +50,7 @@ struct OfflineDownloadsSpaceTests: OfflineDownloadsTestSupport {
         let downloaded = LockIsolated<[String]>([])
         let run = run(freeBytes: Constants.fileSize, downloaded: downloaded)
 
-        await run.store.send(.resyncTapped).finish()
+        await run.store.send(.resyncButtonTapped).finish()
 
         #expect(run.phase == .completed)
         #expect(downloaded.value == [TestFile.aText])

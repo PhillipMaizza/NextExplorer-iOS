@@ -42,7 +42,7 @@ struct OfflineDownloadsPruningAndListingTests: OfflineDownloadsTestSupport {
             browse: { [self] path in listing([file(TestFile.aText, path: "A")], path: path) }
         )
 
-        await run.store.send(.resyncTapped).finish()
+        await run.store.send(.resyncButtonTapped).finish()
 
         #expect(run.phase == .completed)
     }
@@ -58,7 +58,7 @@ struct OfflineDownloadsPruningAndListingTests: OfflineDownloadsTestSupport {
             browse: { [self] path in listing([file(TestFile.aText, path: "A")], path: path) }
         )
 
-        await run.store.send(.resyncTapped).finish()
+        await run.store.send(.resyncButtonTapped).finish()
 
         // Before the downloads (orphans of unpinned roots) and after them (anything taken off
         // meanwhile). It takes no list of what the server has, so it can never drop a lost file.
@@ -86,7 +86,7 @@ struct OfflineDownloadsPruningAndListingTests: OfflineDownloadsTestSupport {
         let offline = storeWithSaved([TestPath.upperAAText, "A/Sub/b.txt"])
         let run = goneRun(offline: offline, rootError: rootError) { [self] in listing([folder("B")]) }
 
-        await run.store.send(.resyncTapped).finish()
+        await run.store.send(.resyncButtonTapped).finish()
 
         #expect(offline.pinnedRoots() == [OfflinePinnedRoot(path: "A", isDirectory: true)])
         #expect(run.phase == .completed, "A folder the server lost is not an error to report")
@@ -98,7 +98,7 @@ struct OfflineDownloadsPruningAndListingTests: OfflineDownloadsTestSupport {
         let run = goneRun(offline: offline, rootError: .server(statusCode: 404)) { [self] in listing([]) }
 
         for _ in 0 ..< 4 {
-            await run.store.send(.resyncTapped).finish()
+            await run.store.send(.resyncButtonTapped).finish()
         }
 
         #expect(offline.pinnedRoots() == [OfflinePinnedRoot(path: "A", isDirectory: true)])
@@ -123,10 +123,10 @@ struct OfflineDownloadsPruningAndListingTests: OfflineDownloadsTestSupport {
             }
         )
 
-        await run.store.send(.resyncTapped).finish()
+        await run.store.send(.resyncButtonTapped).finish()
         #expect(downloaded.value.isEmpty)
         isGone.setValue(false)
-        await run.store.send(.resyncTapped).finish()
+        await run.store.send(.resyncButtonTapped).finish()
 
         #expect(downloaded.value == [TestPath.upperAAText])
         #expect(offline.pinnedRoots() == [OfflinePinnedRoot(path: "A", isDirectory: true)])
@@ -140,7 +140,7 @@ struct OfflineDownloadsPruningAndListingTests: OfflineDownloadsTestSupport {
             return listing([file(TestFile.aText, path: "A"), folder(Constants.missingFolder, path: "A")], path: path)
         }
 
-        await run.store.send(.resyncTapped).finish()
+        await run.store.send(.resyncButtonTapped).finish()
 
         #expect(run.phase == .completed)
         #expect(offline.pinnedRoots() == [OfflinePinnedRoot(path: "A", isDirectory: true)])
@@ -282,7 +282,7 @@ struct OfflineDownloadsPruningAndListingTests: OfflineDownloadsTestSupport {
             browse: { [self] path in listing([], path: path) }
         )
 
-        await store.send(.removeAllOfflineTapped) { $0.$progress.withLock { $0 = OfflineDownloadProgress() } }
+        await store.send(.removeAllOfflineButtonTapped) { $0.$progress.withLock { $0 = OfflineDownloadProgress() } }
         await store.finish()
 
         #expect(removals.value == 1)

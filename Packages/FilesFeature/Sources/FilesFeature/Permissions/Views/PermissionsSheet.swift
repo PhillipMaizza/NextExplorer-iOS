@@ -58,7 +58,7 @@ struct PermissionsSheet: View {
             if let loadError = store.phase.errorMessage {
                 DSNote(loadError, kind: .error)
                 DSButton(L10n.Common.retry, style: .secondary) {
-                    store.send(.retryTapped)
+                    store.send(.retryButtonTapped)
                 }
             }
 
@@ -89,12 +89,12 @@ struct PermissionsSheet: View {
                     style: .secondary,
                     isLoading: store.saveStep.isSavingOwnership
                 ) {
-                    store.send(.applyOwnershipTapped)
+                    store.send(.applyOwnershipButtonTapped)
                 }
                 .disabled(!store.isOwnershipDirty || store.saveStep.isSavingMode)
 
                 DSButton(L10n.Permissions.applyPermissions, style: .primary, isLoading: store.saveStep.isSavingMode) {
-                    store.send(.applyModeTapped)
+                    store.send(.applyModeButtonTapped)
                 }
                 .disabled(!store.isModeDirty || store.saveStep.isSavingOwnership)
             }
@@ -192,7 +192,7 @@ struct PermissionsSheet: View {
                 )
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
-                .onSubmit { store.send(.applyOwnershipTapped) }
+                .onSubmit { store.send(.applyOwnershipButtonTapped) }
             }
 
             if let error = store.ownershipError {

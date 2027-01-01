@@ -30,7 +30,7 @@ struct InspectorMoreMenu: View {
             downloadAction(rows)
             if rows.actions.canCopy {
                 ActionMenuButton(L10n.Browse.actionCopyTo, icon: MenuIcon.copyTo.image) {
-                    store.send(.copyToTapped(item))
+                    store.send(.copyToButtonTapped(item))
                 }
             }
         }
@@ -40,7 +40,7 @@ struct InspectorMoreMenu: View {
     private func downloadAction(_ rows: InspectorMoreRows) -> some View {
         if rows.showsDownload {
             ActionMenuButton(SaveActionStyle.title, icon: MenuIcon.download.image) {
-                store.send(.downloadTapped(item))
+                store.send(.downloadButtonTapped(item))
             }
         }
     }
@@ -51,7 +51,7 @@ struct InspectorMoreMenu: View {
         downloadAction(rows)
         if rows.showsKeepOffline {
             ActionMenuButton(L10n.Browse.actionKeepOffline, icon: MenuIcon.keepOffline.image) {
-                store.send(.offlineToggleTapped(item))
+                store.send(.offlineToggleButtonTapped(item))
             }
         }
         if rows.actions.hasOrganizeActions {
@@ -67,12 +67,12 @@ struct InspectorMoreMenu: View {
                 icon: MenuIcon.keepOffline.image,
                 isDestructive: true
             ) {
-                store.send(.offlineToggleTapped(item))
+                store.send(.offlineToggleButtonTapped(item))
             }
         }
         if rows.actions.canDelete {
             DeleteMenuButton(isTrashAvailable: store.isTrashAvailable) {
-                store.send(.deleteTapped(item))
+                store.send(.deleteButtonTapped(item))
             }
         }
     }
@@ -103,7 +103,7 @@ struct InspectorMoreMenu: View {
                 icon: MenuIcon.rename.image,
                 accessory: .shortcut(MacMenuShortcut.rename)
             ) {
-                store.send(.renameTapped(item))
+                store.send(.renameButtonTapped(item))
             }
         }
         if actions.canDuplicate {
@@ -113,17 +113,17 @@ struct InspectorMoreMenu: View {
                 accessory: .shortcut(MacMenuShortcut.duplicate)
             ) {
                 store.send(.tableSelectionChanged([item.id]))
-                store.send(.duplicateSelectionTapped, animation: DSMotion.listDiff)
+                store.send(.duplicateSelectionButtonTapped, animation: DSMotion.listDiff)
             }
         }
         if actions.canMove {
             ActionMenuButton(L10n.Browse.actionMoveTo, icon: MenuIcon.move.image) {
-                store.send(.moveTapped(item))
+                store.send(.moveButtonTapped(item))
             }
         }
         if actions.canCopy {
             ActionMenuButton(L10n.Browse.actionCopyTo, icon: MenuIcon.copyTo.image) {
-                store.send(.copyToTapped(item))
+                store.send(.copyToButtonTapped(item))
             }
         }
         archiveActions(actions)
@@ -133,15 +133,15 @@ struct InspectorMoreMenu: View {
     private func archiveActions(_ actions: FileItemActions) -> some View {
         if actions.canExtract {
             ActionMenuButton(L10n.Browse.actionExtract, icon: MenuIcon.extract.image) {
-                store.send(.extractTapped(item))
+                store.send(.extractButtonTapped(item))
             }
             ActionMenuButton(L10n.Browse.actionExtractHere, icon: MenuIcon.extract.image) {
-                store.send(.extractHereTapped(item))
+                store.send(.extractHereButtonTapped(item))
             }
         }
         if actions.canCompress {
             ActionMenuButton(L10n.Browse.actionCompress, icon: MenuIcon.compress.image) {
-                store.send(.compressTapped(item))
+                store.send(.compressButtonTapped(item))
             }
         }
     }
@@ -253,7 +253,7 @@ extension BrowseFeature.State {
 
         private func open(with app: MacOpenWithApp) {
             dismiss()
-            store.send(.openTapped(app))
+            store.send(.openButtonTapped(app))
         }
     }
 #endif

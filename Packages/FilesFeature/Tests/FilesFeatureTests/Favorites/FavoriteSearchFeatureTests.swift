@@ -156,14 +156,14 @@ struct FavoriteSearchFeatureTests: FavoritesTestSupport {
     func everyFavoriteFailingFails() async {
         let clock = TestClock()
         let store = store(state(phase: .loading), clock: clock) { _ in throw FilesClientError.rateLimited }
-        await store.send(.searchRetryTapped)
+        await store.send(.searchRetryButtonTapped)
         await store.receive(\.fileSearchResponse) { $0.searchPhase = .failure(.rateLimited) }
     }
 
     @Test("Offline with nothing saved below the favorites fails as offline")
     func offlineWithNothingSavedFails() async {
         let store = store(state(phase: .loading)) { _ in throw FilesClientError.offline }
-        await store.send(.searchRetryTapped)
+        await store.send(.searchRetryButtonTapped)
         await store.receive(\.fileSearchResponse) { $0.searchPhase = .failure(.offline) }
     }
 
@@ -171,7 +171,7 @@ struct FavoriteSearchFeatureTests: FavoritesTestSupport {
     func retryAsksAtOnce() async {
         let hit = hit
         let store = store(state(phase: .failure(.offline))) { _ in [hit] }
-        await store.send(.searchRetryTapped) { $0.searchPhase = .loading }
+        await store.send(.searchRetryButtonTapped) { $0.searchPhase = .loading }
         await store.receive(\.fileSearchResponse) {
             $0.fileSearchResults = [hit]
             $0.searchPhase = .loaded

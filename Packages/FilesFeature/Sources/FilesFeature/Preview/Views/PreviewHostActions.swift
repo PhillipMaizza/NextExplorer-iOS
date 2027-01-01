@@ -126,7 +126,7 @@ struct PreviewHostCover: ViewModifier {
 
 extension BrowseFeature.State {
     /// A host for previewing `item` alone, scoped to the folder holding it, with the cover's content
-    /// set for the first frame; `rowTapped` then fetches it (or opens the kept copy offline).
+    /// set for the first frame; `rowButtonTapped` then fetches it (or opens the kept copy offline).
     static func previewHost(for item: FileItem, serverURL: URL, folderTitle: String) -> Self {
         var host = Self(serverURL: serverURL, directoryPath: item.path, title: folderTitle)
         host.preview.previewItem = item

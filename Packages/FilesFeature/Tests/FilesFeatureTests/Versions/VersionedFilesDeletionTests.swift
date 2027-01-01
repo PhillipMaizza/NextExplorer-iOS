@@ -47,7 +47,7 @@ struct VersionedFilesDeletionTests: VersionedFilesTestSupport {
         state.selection["f1"] = ["v3", TestETag.first]
         let store = makeStore(state)
 
-        await store.send(.deleteSelectedTapped(fileID: "f1")) {
+        await store.send(.deleteSelectedButtonTapped(fileID: "f1")) {
             $0.confirmation = .selected(fileID: "f1", versionIDs: [TestETag.first, "v3"])
         }
         #expect(deleteCalls.value.isEmpty)
@@ -59,7 +59,7 @@ struct VersionedFilesDeletionTests: VersionedFilesTestSupport {
         state.details["f1"] = VersionedFileDetail(versions: [Self.version(TestETag.first)])
         let store = makeStore(state)
 
-        await store.send(.deleteSelectedTapped(fileID: "f1"))
+        await store.send(.deleteSelectedButtonTapped(fileID: "f1"))
     }
 
     @Test
@@ -69,14 +69,14 @@ struct VersionedFilesDeletionTests: VersionedFilesTestSupport {
         state.selection["f1"] = ["ghost"]
         let store = makeStore(state)
 
-        await store.send(.deleteSelectedTapped(fileID: "f1"))
+        await store.send(.deleteSelectedButtonTapped(fileID: "f1"))
     }
 
     @Test
     func deleteAllAsksFirst() async {
         let store = makeStore(loadedState(files: [file("f1")]))
 
-        await store.send(.deleteAllTapped(fileID: "f1")) { $0.confirmation = .all(fileID: "f1") }
+        await store.send(.deleteAllButtonTapped(fileID: "f1")) { $0.confirmation = .all(fileID: "f1") }
         #expect(deleteCalls.value.isEmpty)
     }
 
@@ -271,7 +271,7 @@ struct VersionedFilesDeletionTests: VersionedFilesTestSupport {
         let fresh = VersionedFileDetail(versions: [Self.version("new")])
         let store = makeStore(state, page: gatedPage(page), detail: { _ in fresh })
 
-        await store.send(.refreshTapped) {
+        await store.send(.refreshButtonTapped) {
             $0.details = [:]
             $0.running.insert(.reloading)
         }

@@ -255,7 +255,7 @@ struct BrowseFileOperationsTests {
             $0.filesClient.serverFeatures = { _ in ServerFeatures(editorExtensions: ["sql"]) }
         }
 
-        await store.send(.newFileTapped)
+        await store.send(.newFileButtonTapped)
         await store.receive(\.newItem.newFileSheetRequested) {
             $0.newItem.nameSheet = .newFile
         }
@@ -276,8 +276,8 @@ struct BrowseFileOperationsTests {
         )
         let store = BrowseFixtures.store(BrowseFixtures.state("Shared/Drop", title: "Drop", access: access))
 
-        await store.send(.newFileTapped)
-        await store.send(.newFolderTapped)
+        await store.send(.newFileButtonTapped)
+        await store.send(.newFolderButtonTapped)
     }
 
     @Test(

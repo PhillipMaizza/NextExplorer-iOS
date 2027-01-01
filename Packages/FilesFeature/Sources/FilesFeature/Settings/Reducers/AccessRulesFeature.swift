@@ -60,10 +60,10 @@ public struct AccessRulesFeature {
         case binding(BindingAction<State>)
         case onAppear
         case settingsResponse(Result<SystemSettings, FilesClientError>)
-        case addRuleTapped
+        case addRuleButtonTapped
         case removeRule(id: AccessRule.ID)
         case pathChanged(id: AccessRule.ID, String)
-        case saveTapped
+        case saveButtonTapped
         case saveResponse(Result<[AccessRule], FilesClientError>)
         case delegate(Delegate)
 
@@ -125,7 +125,7 @@ public struct AccessRulesFeature {
                 }
                 return .none
 
-            case .addRuleTapped:
+            case .addRuleButtonTapped:
                 state.drafts.append(AccessRule(
                     id: uuid().uuidString,
                     path: "",
@@ -145,7 +145,7 @@ public struct AccessRulesFeature {
                 state.errorMessage = nil
                 return .none
 
-            case .saveTapped:
+            case .saveButtonTapped:
                 guard state.isSaveEnabled else { return .none }
                 state.phase = .saving
                 state.errorMessage = nil

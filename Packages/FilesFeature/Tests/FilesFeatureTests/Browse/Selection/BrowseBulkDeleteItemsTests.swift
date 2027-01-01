@@ -27,7 +27,7 @@ struct BrowseBulkDeleteItemsTests {
             }
         }
 
-        await store.send(.bulkDeleteTapped)
+        await store.send(.bulkDeleteButtonTapped)
         await store.receive(\.delete.deleteRequested) {
             $0.delete.phase = .confirming(.selection(inFolder), .checking)
         }

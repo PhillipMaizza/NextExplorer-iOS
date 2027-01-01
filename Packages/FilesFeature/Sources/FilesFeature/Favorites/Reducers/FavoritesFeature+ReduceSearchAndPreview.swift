@@ -11,7 +11,7 @@ extension FavoritesFeature {
         _ action: Action
     ) -> Effect<Action> {
         switch action {
-        case let .searchResultTapped(result):
+        case let .searchResultButtonTapped(result):
             guard !result.isDirectory else {
                 return .send(.stack(.folderPushed(path: result.id, title: result.name)))
             }
@@ -25,7 +25,7 @@ extension FavoritesFeature {
             )
             return .send(.previewCover(.opened(host, item: item)))
 
-        case let .searchResultEnclosingFolderTapped(result):
+        case let .searchResultEnclosingFolderButtonTapped(result):
             return .send(.stack(.folderPushedAndRevealed(
                 path: result.path,
                 title: result.enclosingFolderTitle,
@@ -59,7 +59,7 @@ extension FavoritesFeature {
             return .send(.delegate(.goToSharedTab))
 
         case .previewCover(.delegate(.renamed)), .previewCover(.delegate(.removed)):
-            return .send(.search(.searchRetryTapped))
+            return .send(.search(.searchRetryButtonTapped))
 
         case .previewCover:
             return .none
@@ -81,7 +81,7 @@ extension FavoritesFeature {
             state.selectedFavoriteIDs = ids.intersection(state.favorites.map(\.id))
             return .none
 
-        case .selectAllTapped:
+        case .selectAllButtonTapped:
             state.selectedFavoriteIDs = Set(state.displayedFavorites.map(\.id))
             return .none
 
@@ -92,11 +92,11 @@ extension FavoritesFeature {
 
     func reduceDeselectAllTappedAndBulkRemoveTapped(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .deselectAllTapped:
+        case .deselectAllButtonTapped:
             state.selectedFavoriteIDs = []
             return .none
 
-        case .bulkRemoveTapped:
+        case .bulkRemoveButtonTapped:
             guard !state.selectedFavoriteIDs.isEmpty else { return .none }
             state.bulkRemovePhase = .confirming
             return .none

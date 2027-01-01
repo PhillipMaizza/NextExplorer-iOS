@@ -39,7 +39,7 @@ struct BrowseInfoAndPermissionsTests {
             }
         }
 
-        await store.send(.inspector(.infoTapped(photos))) {
+        await store.send(.inspector(.infoButtonTapped(photos))) {
             $0.inspector.infoItem = photos
             $0.inspector.infoPhase = .loading
         }
@@ -68,7 +68,7 @@ struct BrowseInfoAndPermissionsTests {
         }
         #expect(!store.state.isInfoFromPreview)
 
-        await store.send(.inspector(.infoTapped(notes))) {
+        await store.send(.inspector(.infoButtonTapped(notes))) {
             $0.inspector.infoItem = notes
             $0.inspector.infoPhase = .loading
         }
@@ -100,7 +100,7 @@ struct BrowseInfoAndPermissionsTests {
             }
         }
 
-        await store.send(.inspector(.infoTapped(notes))) {
+        await store.send(.inspector(.infoButtonTapped(notes))) {
             $0.inspector.infoItem = notes
             $0.inspector.infoPhase = .loading
         }
@@ -134,7 +134,7 @@ struct BrowseInfoAndPermissionsTests {
             $0.filesClient.fetchMetadata = { _, _ in throw FilesClientError.server(statusCode: 403) }
         }
 
-        await store.send(.inspector(.infoTapped(notes))) {
+        await store.send(.inspector(.infoButtonTapped(notes))) {
             $0.inspector.infoItem = notes
             $0.inspector.infoPhase = .loading
         }
@@ -162,7 +162,7 @@ struct BrowseInfoAndPermissionsTests {
             }
         }
 
-        await store.send(.inspector(.infoTapped(documents))) {
+        await store.send(.inspector(.infoButtonTapped(documents))) {
             $0.inspector.infoItem = documents
             $0.inspector.infoMetadata = nil
             $0.inspector.infoUsage = nil
@@ -211,7 +211,7 @@ struct BrowseInfoAndPermissionsTests {
         let report = Self.report
         let store = BrowseFixtures.store(permissionsState(isAdmin: true))
 
-        await store.send(.permissionsTapped(report)) {
+        await store.send(.permissionsButtonTapped(report)) {
             $0.permissions = PermissionsFeature.State(serverURL: BrowseTestSupport.serverURL, item: report)
         }
         await store.send(.permissions(.dismiss)) {
@@ -227,7 +227,7 @@ struct BrowseInfoAndPermissionsTests {
         #expect(!shared.actions(for: shared.items[0]).canEditPermissions)
 
         let store = BrowseFixtures.store(permissionsState(isAdmin: false))
-        await store.send(.permissionsTapped(Self.report))
+        await store.send(.permissionsButtonTapped(Self.report))
     }
 
     // MARK: Permissions

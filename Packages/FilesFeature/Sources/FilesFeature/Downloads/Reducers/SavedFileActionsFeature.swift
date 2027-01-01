@@ -17,12 +17,12 @@ public struct SavedFileActionsFeature {
 
     public enum Action: BindableAction, Equatable, Sendable {
         case binding(BindingAction<State>)
-        case downloadPreviewTapped(LocalDownload)
+        case downloadPreviewButtonTapped(LocalDownload)
         case previewDismissed
-        case deleteTapped(LocalDownload)
+        case deleteButtonTapped(LocalDownload)
         case deleteCancelled
         case deleteConfirmed
-        case renameTapped(LocalDownload)
+        case renameButtonTapped(LocalDownload)
         case renameCancelled
         case renameConfirmed(String)
         case renameResponse(Result<[LocalDownload], FilesClientError>)
@@ -47,7 +47,7 @@ public struct SavedFileActionsFeature {
 
     func reduceSavedFile(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .downloadPreviewTapped(download):
+        case let .downloadPreviewButtonTapped(download):
             state.previewedDownload = download
             return .none
 
@@ -58,7 +58,7 @@ public struct SavedFileActionsFeature {
         case .binding:
             return .none
 
-        case let .deleteTapped(download):
+        case let .deleteButtonTapped(download):
             state.previewedDownload = nil
             state.deleteConfirmationItem = download
             return .none
@@ -70,7 +70,7 @@ public struct SavedFileActionsFeature {
         case .deleteConfirmed:
             return confirmDelete(&state)
 
-        case let .renameTapped(download):
+        case let .renameButtonTapped(download):
             state.previewedDownload = nil
             state.renameItem = download
             return .none

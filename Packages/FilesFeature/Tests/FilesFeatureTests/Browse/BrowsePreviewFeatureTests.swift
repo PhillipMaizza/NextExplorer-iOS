@@ -28,7 +28,7 @@ struct BrowsePreviewFeatureTests {
             $0.filesClient.saveTextContent = { _, _, _ in }
         }
 
-        await store.send(.textSaveTapped(edited))
+        await store.send(.textSaveButtonTapped(edited))
         await store.receive(.delegate(.saveRequested(edited)))
         await store.send(.textSaveConfirmed(edited)) {
             $0.savingTexts = [notes.id: edited]
@@ -76,7 +76,7 @@ struct BrowsePreviewFeatureTests {
             BrowsePreviewFeature()
         }
 
-        await store.send(.textSaveTapped(TestValue.helloWorld))
+        await store.send(.textSaveButtonTapped(TestValue.helloWorld))
     }
 
     @Test("Closing clears the file, its text and the chrome, and stops its reads")
@@ -91,5 +91,46 @@ struct BrowsePreviewFeatureTests {
             $0 = BrowsePreviewFeature.State(serverURL: BrowseTestSupport.serverURL, directoryPath: TestFolder.docs)
         }
         await store.receive(\.delegate.closed)
+    }
+}
+
+extension BrowsePreviewFeatureTests {
+    @Test("Retry after a failed text load asks the server again and shows the fresh text")
+    func retryReloadsTheText() async {
+        var initial = previewing()
+        initial.textContent = nil
+        initial.textPhase = .failed(FilesClientError.server(statusCode: 500).userMessage)
+        let store = TestStore(initialState: initial) {
+            BrowsePreviewFeature()
+        } withDependencies: {
+            $0.filesClient.fetchTextContent = { _, _ in TestValue.helloWorld }
+        }
+
+        await store.send(.textContentRetryButtonTapped) { $0.textPhase = .loading }
+        await store.receive(\.textContentResponse.success) {
+            $0.textPhase = .loaded
+            $0.textContent = TestValue.helloWorld
+        }
+    }
+
+    @Test("Retry with no file open does nothing")
+    func retryWithoutAFileDoesNothing() async {
+        var initial = previewing()
+        initial.previewItem = nil
+        let store = TestStore(initialState: initial) { BrowsePreviewFeature() }
+
+        await store.send(.textContentRetryButtonTapped)
+    }
+}
+
+extension BrowsePreviewFeatureTests {
+    @Test("Dismissing the saved notice hides it and leaves the text alone")
+    func dismissingTheNoticeHidesIt() async {
+        var state = previewing()
+        state.textPreview.notice = .saved
+        let store = TestStore(initialState: state) { BrowsePreviewFeature() }
+
+        await store.send(.textPreview(.noticeDismissed)) { $0.textPreview.notice = .hidden }
+        #expect(store.state.textContent == TestValue.helloWorld)
     }
 }

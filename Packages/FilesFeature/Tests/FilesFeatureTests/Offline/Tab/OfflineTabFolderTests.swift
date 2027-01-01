@@ -32,7 +32,7 @@ struct OfflineTabFolderTests {
     func tappingAPinnedFolderOpensItAsABrowseScreen() async {
         let store = makeStore()
 
-        await store.send(.openFolderTapped(path: TestPath.docsTrips))
+        await store.send(.openFolderButtonTapped(path: TestPath.docsTrips))
         await store.receive(\.stack.folderJumped) {
             $0.stack.path[id: 0] = browseScreen(TestPath.docsTrips, TestFolder.trips)
         }
@@ -42,11 +42,11 @@ struct OfflineTabFolderTests {
     func tappingAnotherPinnedFolderReplacesTheOpenOne() async {
         let store = makeStore()
 
-        await store.send(.openFolderTapped(path: TestPath.docsTrips))
+        await store.send(.openFolderButtonTapped(path: TestPath.docsTrips))
         await store.receive(\.stack.folderJumped) {
             $0.stack.path[id: 0] = browseScreen(TestPath.docsTrips, TestFolder.trips)
         }
-        await store.send(.openFolderTapped(path: Constants.childPath))
+        await store.send(.openFolderButtonTapped(path: Constants.childPath))
         await store.receive(\.stack.folderJumped) {
             $0.stack.path.removeAll()
             $0.stack.path[id: 1] = browseScreen(Constants.childPath, Constants.childName)
@@ -57,7 +57,7 @@ struct OfflineTabFolderTests {
     func withoutAServerNothingOpens() async {
         let store = makeStore(serverURL: nil)
 
-        await store.send(.openFolderTapped(path: TestPath.docsTrips))
+        await store.send(.openFolderButtonTapped(path: TestPath.docsTrips))
         await store.receive(\.stack.folderJumped)
     }
 

@@ -58,26 +58,26 @@ public struct TrashFeature {
         case refreshPulled
         case refreshIfLoaded
         case folderUpRequested
-        case retryTapped
+        case retryButtonTapped
         case loadResponse(Result<TrashListing, FilesClientError>)
-        case itemTapped(TrashItem)
+        case itemButtonTapped(TrashItem)
         case selectModeToggled
         case selectionToggled(TrashItem.ID)
-        case selectAllTapped
+        case selectAllButtonTapped
         case selectionSwept(Set<TrashItem.ID>)
         case sortOptionChanged(TrashSortOption)
         case sortDirectionChanged(BrowseFeature.SortDirection)
         case searchQueryChanged(String)
-        case restoreTapped([TrashItem])
-        case restoreToTapped([TrashItem])
-        case deletePermanentlyTapped([TrashItem])
-        case forgetTapped(TrashItem)
-        case emptyTrashTapped
+        case restoreButtonTapped([TrashItem])
+        case restoreToButtonTapped([TrashItem])
+        case deletePermanentlyButtonTapped([TrashItem])
+        case forgetButtonTapped(TrashItem)
+        case emptyTrashButtonTapped
         case confirmationConfirmed
         case confirmationDismissed
         case purgeResponse(Result<TrashActionResult, FilesClientError>)
         case emptyResponse(Result<TrashEmptySummary, FilesClientError>)
-        case openLocationTapped(TrashItem)
+        case openLocationButtonTapped(TrashItem)
         case textDismissed
         case textResponse(Result<TrashText, FilesClientError>)
         case restore(TrashRestoreFeature.Action)
@@ -109,7 +109,7 @@ public struct TrashFeature {
                 guard state.phase.shouldLoadOnAppear else { return .none }
                 return load(&state)
 
-            case .refreshPulled, .retryTapped:
+            case .refreshPulled, .retryButtonTapped:
                 return load(&state)
 
             case .refreshIfLoaded:
@@ -117,7 +117,7 @@ public struct TrashFeature {
 
             case .folderUpRequested:
                 guard let folder = state.folder else { return .none }
-                return .send(.folder(folder.canGoUp ? .presented(.upTapped) : .dismiss))
+                return .send(.folder(folder.canGoUp ? .presented(.upButtonTapped) : .dismiss))
 
             case .restore(.delegate(.finished)):
                 state.isSelecting = false
@@ -157,7 +157,7 @@ public struct TrashFeature {
                 state.selectedIDs.formIntersection(state.displayedItems.map(\.id))
                 return .none
 
-            case let .itemTapped(item):
+            case let .itemButtonTapped(item):
                 if state.isSelecting {
                     return .send(.selectionToggled(item.id))
                 }
@@ -195,7 +195,7 @@ public struct TrashFeature {
                 state.selectedIDs.formSymmetricDifference([id])
                 return .none
 
-            case .selectAllTapped:
+            case .selectAllButtonTapped:
                 state.selectedIDs = state.isAllSelected ? [] : Set(state.displayedItems.map(\.id))
                 return .none
 
@@ -212,29 +212,29 @@ public struct TrashFeature {
                 state.sortDirection = direction
                 return .none
 
-            case let .restoreTapped(items):
+            case let .restoreButtonTapped(items):
                 let available = items.filter(\.isAvailable)
                 guard !available.isEmpty else { return .none }
                 return .send(.restore(.restore(.items(available.map(\.id)), shareCount: available.shareCount)))
 
-            case let .restoreToTapped(items):
+            case let .restoreToButtonTapped(items):
                 let available = items.filter(\.isAvailable)
                 guard !available.isEmpty else { return .none }
                 return .send(.restore(.restoreTo(.items(available.map(\.id)), shareCount: available.shareCount)))
 
-            case let .deletePermanentlyTapped(items):
+            case let .deletePermanentlyButtonTapped(items):
                 guard !items.isEmpty, state.confirmPhase == .idle else { return .none }
                 state.confirmation = .purge(ids: items.map(\.id), forget: false)
                 state.confirmPhase.ask()
                 return .none
 
-            case let .forgetTapped(item):
+            case let .forgetButtonTapped(item):
                 guard state.confirmPhase == .idle else { return .none }
                 state.confirmation = .purge(ids: [item.id], forget: true)
                 state.confirmPhase.ask()
                 return .none
 
-            case .emptyTrashTapped:
+            case .emptyTrashButtonTapped:
                 guard !state.items.isEmpty, state.confirmPhase == .idle else { return .none }
                 state.confirmation = .empty
                 state.confirmPhase.ask()
@@ -285,7 +285,7 @@ public struct TrashFeature {
                 state.notice = Self.notice(after: result, previous: state.notice)
                 return load(&state)
 
-            case let .openLocationTapped(item):
+            case let .openLocationButtonTapped(item):
                 guard let path = item.openPath, let last = path.split(separator: "/").last else { return .none }
                 let title = PersonalSpace.displayName(forSegment: String(last), isFirstSegment: !path.contains("/"))
                 return .send(.delegate(.openPath(path: path, title: title)))

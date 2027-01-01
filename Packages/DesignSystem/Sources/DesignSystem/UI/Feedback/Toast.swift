@@ -184,6 +184,10 @@ public extension View {
     func dsToast(_ message: Binding<DSToastMessage?>, extraBottomInset: CGFloat = 0) -> some View {
         modifier(DSToastModifier(message: message, extraBottomInset: extraBottomInset))
     }
+
+    func dsToast(shown message: DSToastMessage?, extraBottomInset: CGFloat = 0) -> some View {
+        dsToast(Binding(get: { message }, set: { _ in }), extraBottomInset: extraBottomInset)
+    }
 }
 
 #Preview("Warning") {

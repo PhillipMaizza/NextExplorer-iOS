@@ -64,7 +64,7 @@ struct TrashRestoreUndoTests {
         }
         await store.receive(.delegate(.finished))
 
-        await store.send(.undoTapped) { $0.undoable = [] }
+        await store.send(.undoButtonTapped) { $0.undoable = [] }
         await store.receive(\.undoResponse.success) {
             $0.notice = TrashNotice(text: L10n.Trash.movedToTrash(1), kind: .success, sequence: 2)
         }
@@ -87,7 +87,7 @@ struct TrashRestoreUndoTests {
             $0.notice = TrashNotice(text: L10n.Trash.restored(1), kind: .success, sequence: 1)
         }
         await store.receive(.delegate(.finished))
-        await store.send(.undoTapped)
+        await store.send(.undoButtonTapped)
     }
 
     @Test("An Undo the server refuses says why and reloads")
@@ -104,7 +104,7 @@ struct TrashRestoreUndoTests {
             $0.notice = TrashNotice(text: summary, kind: .undoable, sequence: 1)
         }
         await store.receive(.delegate(.finished))
-        await store.send(.undoTapped) { $0.undoable = [] }
+        await store.send(.undoButtonTapped) { $0.undoable = [] }
         await store.receive(\.undoResponse.failure) {
             $0.notice = TrashNotice(text: FilesClientError.offline.userMessage, kind: .failure, sequence: 2)
         }

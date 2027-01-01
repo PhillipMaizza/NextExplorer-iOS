@@ -13,7 +13,7 @@ struct FavoritesInspector: ViewModifier {
             content
                 .inspectorPane(
                     isOpen: store.isInspectorShown,
-                    onOpen: store.tableSelection.count == 1 ? { store.send(.infoSelectionTapped) } : nil,
+                    onOpen: store.tableSelection.count == 1 ? { store.send(.infoSelectionButtonTapped) } : nil,
                     onClose: { store.send(.infoDismissed) }
                 ) {
                     if let item = store.infoItem {
@@ -26,7 +26,7 @@ struct FavoritesInspector: ViewModifier {
                 .dsSheet(item: $store.scope(state: \.shareLink, action: \.shareLink)) { linkStore in
                     CreateShareLinkSheet(
                         store: linkStore,
-                        onViewShares: { store.send(.previewCover(.viewSharesTapped)) }
+                        onViewShares: { store.send(.previewCover(.viewSharesButtonTapped)) }
                     )
                 }
         } else {
@@ -46,17 +46,17 @@ struct FavoritesInspector: ViewModifier {
             isFavorite: store.infoFavorite != nil,
             onToggleFavorite: {
                 guard let favorite = store.infoFavorite else { return }
-                store.send(.removeTapped(favorite))
+                store.send(.removeButtonTapped(favorite))
             },
             shares: store.infoSharedLinks,
-            onShare: store.infoMetadata == nil ? nil : { store.send(.infoShareTapped) },
+            onShare: store.infoMetadata == nil ? nil : { store.send(.infoShareButtonTapped) },
             onOpen: {
                 guard let favorite = store.infoFavorite else { return }
-                store.send(.rowTapped(favorite))
+                store.send(.rowButtonTapped(favorite))
             },
             onRetry: {
                 guard let favorite = store.infoFavorite else { return }
-                store.send(.infoTapped(favorite))
+                store.send(.infoButtonTapped(favorite))
             },
             shouldShowThumbnails: store.preferences.shouldShowThumbnails,
             more: { EmptyView() }

@@ -34,7 +34,7 @@ extension MainTabFeature {
              let .sharedBrowse(.delegate(.offlineUnpinRequested(path))),
              let .favorites(.delegate(.offlineUnpinRequested(path))),
              let .downloads(.delegate(.offlineUnpinRequested(path))):
-            return .send(.offline(.unpinTapped(path: path)))
+            return .send(.offline(.unpinButtonTapped(path: path)))
         default:
             return .none
         }

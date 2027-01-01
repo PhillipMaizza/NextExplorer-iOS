@@ -44,8 +44,8 @@ struct DownloadQueueView: View {
                     }
                 },
                 onUploadMore: nil,
-                onRetryFailed: { store.send(.retryAllFailedTapped, animation: DSMotion.listDiff) },
-                onClear: { store.send(.clearCompletedTapped, animation: DSMotion.listDiff) },
+                onRetryFailed: { store.send(.retryAllFailedButtonTapped, animation: DSMotion.listDiff) },
+                onClear: { store.send(.clearCompletedButtonTapped, animation: DSMotion.listDiff) },
                 isMinimizable: store.isActive || activity?.isActive == true,
                 onClose: close
             )
@@ -81,15 +81,15 @@ struct DownloadQueueView: View {
     #endif
 
     private func cancel(_ id: UUID) {
-        store.send(.cancelJobTapped(id: id), animation: DSMotion.listDiff)
+        store.send(.cancelJobButtonTapped(id: id), animation: DSMotion.listDiff)
     }
 
     private func retry(_ id: UUID) {
-        store.send(.retryTapped(id: id), animation: DSMotion.listDiff)
+        store.send(.retryButtonTapped(id: id), animation: DSMotion.listDiff)
     }
 
     private func clear() {
-        store.send(.clearFinishedTapped, animation: DSMotion.listDiff)
+        store.send(.clearFinishedButtonTapped, animation: DSMotion.listDiff)
     }
 }
 

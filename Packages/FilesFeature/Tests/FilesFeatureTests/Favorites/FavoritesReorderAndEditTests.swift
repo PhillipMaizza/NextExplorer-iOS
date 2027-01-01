@@ -115,7 +115,7 @@ struct FavoritesReorderAndEditTests: FavoritesTestSupport {
 
         let store = TestStore(initialState: state) { FavoritesFeature() }
 
-        await store.send(.editTapped(favorite)) {
+        await store.send(.editButtonTapped(favorite)) {
             $0.editSheet = FavoriteEditFeature.State(serverURL: serverURL, favorite: favorite)
         }
 

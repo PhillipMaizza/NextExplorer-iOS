@@ -72,17 +72,17 @@ public struct VersionedFilesFeature {
         case pageResponse(Result<VersionedFilesPage, FilesClientError>)
         case queryChanged(String)
         case searchSubmitted
-        case refreshTapped
+        case refreshButtonTapped
         case zoneFilterChanged(String?)
         case stateFilterChanged(VersionedFileState?)
         case sortChanged(VersionedFileSort)
-        case previousPageTapped
-        case nextPageTapped
+        case previousPageButtonTapped
+        case nextPageButtonTapped
         case fileToggled(String)
         case detailResponse(fileID: String, Result<VersionedFileDetail, FilesClientError>)
         case versionToggled(fileID: String, versionID: String)
-        case deleteSelectedTapped(fileID: String)
-        case deleteAllTapped(fileID: String)
+        case deleteSelectedButtonTapped(fileID: String)
+        case deleteAllButtonTapped(fileID: String)
         case confirmationCancelled
         case confirmationConfirmed
         case deleteResponse(fileID: String, Result<VersionsDeletion, FilesClientError>)
@@ -184,7 +184,7 @@ public struct VersionedFilesFeature {
             case .searchSubmitted:
                 return refilter(&state)
 
-            case .refreshTapped:
+            case .refreshButtonTapped:
                 state.details = [:]
                 let openRows = state.expanded.sorted()
                 return .merge([loadPage(&state)] + openRows.map { loadDetail(state, fileID: $0) })
@@ -201,13 +201,13 @@ public struct VersionedFilesFeature {
                 state.filter.sort = sort
                 return refilter(&state)
 
-            case .previousPageTapped:
+            case .previousPageButtonTapped:
                 guard let page = state.page, page.hasPrevious else { return .none }
                 state.offset = max(0, state.offset - VersionedFilesPage.defaultPageSize)
                 state.expanded = []
                 return loadPage(&state)
 
-            case .nextPageTapped:
+            case .nextPageButtonTapped:
                 guard let page = state.page, page.hasNext else { return .none }
                 state.offset += VersionedFilesPage.defaultPageSize
                 state.expanded = []
@@ -242,13 +242,13 @@ public struct VersionedFilesFeature {
                 state.selection[fileID] = chosen.isEmpty ? nil : chosen
                 return .none
 
-            case let .deleteSelectedTapped(fileID):
+            case let .deleteSelectedButtonTapped(fileID):
                 let ids = (state.details[fileID]?.versions ?? []).map(\.id).filter { state.chosen(fileID).contains($0) }
                 guard !ids.isEmpty else { return .none }
                 state.confirmation = .selected(fileID: fileID, versionIDs: ids)
                 return .none
 
-            case let .deleteAllTapped(fileID):
+            case let .deleteAllButtonTapped(fileID):
                 state.confirmation = .all(fileID: fileID)
                 return .none
 

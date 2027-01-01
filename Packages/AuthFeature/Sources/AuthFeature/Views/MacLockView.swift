@@ -89,7 +89,7 @@ struct MacLockView<Actions: View>: View {
     }
 
     private var locked: LockedSignIn {
-        LockedSignIn(account: store.account) { store.send(.changeServerTapped) }
+        LockedSignIn(account: store.account) { store.send(.changeServerButtonTapped) }
     }
 
     private var lockedSummary: some View {
@@ -128,8 +128,8 @@ struct MacLockView<Actions: View>: View {
                     accounts: store.listedAccounts,
                     currentAccountID: store.account.id,
                     isBusy: store.isBusy,
-                    onAccountTapped: { store.send(.accountTapped($0)) },
-                    onAddAccountTapped: { store.send(.addAccountTapped(on: $0)) }
+                    onAccountTapped: { store.send(.accountButtonTapped($0)) },
+                    onAddAccountTapped: { store.send(.addAccountButtonTapped(on: $0)) }
                 )
             }
         #else
@@ -169,11 +169,11 @@ struct MacLockView<Actions: View>: View {
                     isHovered: store.hovered == .account(account.id),
                     onHover: { store.send(.hoverChanged($0 ? .account(account.id) : nil)) }
                 ) {
-                    store.send(.accountTapped(account.id))
+                    store.send(.accountButtonTapped(account.id))
                 }
             }
             AddAccountChooser(servers: accounts.servers, arrowEdge: .leading) {
-                store.send(.addAccountTapped(on: $0))
+                store.send(.addAccountButtonTapped(on: $0))
             } label: {
                 MacLockAddAccountLabel(isHovered: store.hovered == .addAccount) {
                     store.send(.hoverChanged($0 ? .addAccount : nil))

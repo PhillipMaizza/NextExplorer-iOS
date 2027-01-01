@@ -209,6 +209,6 @@ struct FileRedoTests {
     @Test
     func nothingToRedoDoesNothing() async {
         let store = store()
-        await store.send(.redoTapped)
+        await store.send(.redoButtonTapped)
     }
 }

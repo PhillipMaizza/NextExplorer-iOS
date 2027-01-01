@@ -29,7 +29,7 @@ struct TrashSettingsMaintenanceTests: TrashSettingsTestSupport {
         ]
         let store = store(state: loadedState(), verify: { results })
 
-        await store.send(.verifyTapped) { $0.running.insert(.verifying) }
+        await store.send(.verifyButtonTapped) { $0.running.insert(.verifying) }
         await store.receive(\.verifyResponse.success) {
             $0.running.remove(.verifying)
             $0.verification = results
@@ -42,7 +42,7 @@ struct TrashSettingsMaintenanceTests: TrashSettingsTestSupport {
     func aCleanVerifyHasNoProblems() async {
         let store = store(state: loadedState(), verify: { [TrashVerification(zoneID: "z1")] })
 
-        await store.send(.verifyTapped) { $0.running.insert(.verifying) }
+        await store.send(.verifyButtonTapped) { $0.running.insert(.verifying) }
         await store.receive(\.verifyResponse.success) {
             $0.running.remove(.verifying)
             $0.verification = [TrashVerification(zoneID: "z1")]
@@ -55,7 +55,7 @@ struct TrashSettingsMaintenanceTests: TrashSettingsTestSupport {
     func aFailedVerifyShowsTheError() async {
         let store = store(state: loadedState(), verify: { throw FilesClientError.server(statusCode: 500) })
 
-        await store.send(.verifyTapped) { $0.running.insert(.verifying) }
+        await store.send(.verifyButtonTapped) { $0.running.insert(.verifying) }
         await store.receive(\.verifyResponse.failure) {
             $0.running.remove(.verifying)
             $0.zonesError = L10n.Error.server(500)
@@ -74,7 +74,7 @@ struct TrashSettingsMaintenanceTests: TrashSettingsTestSupport {
         let fresh = TrashZone(id: "z9", name: TestValue.fresh)
         let store = store(state: state, zones: { [fresh] })
 
-        await store.send(.maintenanceTapped) { $0.running.insert(.maintaining) }
+        await store.send(.maintenanceButtonTapped) { $0.running.insert(.maintaining) }
         await store.receive(\.maintenanceResponse.success) {
             $0.running.remove(.maintaining)
             $0.verification = nil
@@ -94,7 +94,7 @@ struct TrashSettingsMaintenanceTests: TrashSettingsTestSupport {
         state.zones = [TrashZone(id: "z1", name: "files")]
         let store = store(state: state, maintain: { throw FilesClientError.server(statusCode: 500) })
 
-        await store.send(.maintenanceTapped) { $0.running.insert(.maintaining) }
+        await store.send(.maintenanceButtonTapped) { $0.running.insert(.maintaining) }
         await store.receive(\.maintenanceResponse.failure) {
             $0.running.remove(.maintaining)
             $0.zonesError = L10n.Error.server(500)
@@ -111,8 +111,8 @@ struct TrashSettingsMaintenanceTests: TrashSettingsTestSupport {
         state.running.insert(.maintaining)
         let store = store(state: state)
 
-        await store.send(.verifyTapped)
-        await store.send(.maintenanceTapped)
+        await store.send(.verifyButtonTapped)
+        await store.send(.maintenanceButtonTapped)
 
         #expect(verifyCalls.value == 0)
         #expect(maintenanceCalls.value == 0)

@@ -15,7 +15,7 @@ extension SharedDetailTests {
             $0.date = .constant(MockDate.date)
         }
 
-        await store.send(.editPopoverTapped(share, .label)) {
+        await store.send(.editPopoverButtonTapped(share, .label)) {
             $0.edit = EditShareFeature.State(
                 serverURL: serverURL, share: share, now: MockDate.date, presentation: .popover(.label)
             )
@@ -95,7 +95,7 @@ extension SharedDetailTests {
         await store.send(.accessChoiceChosen(share, .canEdit)) {
             $0.edit = edit
         }
-        await store.receive(\.edit.saveTapped) { $0.edit?.stage = .saving }
+        await store.receive(\.edit.saveButtonTapped) { $0.edit?.stage = .saving }
         await store.send(.accessChoiceChosen(share, .canEdit))
         gate.open()
         await store.receive(\.edit.saveResponse.failure) {
@@ -133,7 +133,7 @@ extension SharedDetailTests {
         await store.send(.permissionsChosen(share, permissions)) {
             $0.edit = edit
         }
-        await store.receive(\.edit.saveTapped) { $0.edit?.stage = .saving }
+        await store.receive(\.edit.saveButtonTapped) { $0.edit?.stage = .saving }
         await store.receive(\.edit.saveResponse.failure) {
             $0.edit?.stage = .editing
             $0.edit?.errorMessage = FilesClientError.offline.userMessage

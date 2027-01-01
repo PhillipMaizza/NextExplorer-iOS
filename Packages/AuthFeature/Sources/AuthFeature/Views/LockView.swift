@@ -37,7 +37,7 @@ public struct LockView: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(AccessibilityIdentifiers.Lock.screen)
-        .dsAlert(isPresented: Binding(get: { isSignOutAlertShown }, set: { _ in })) {
+        .dsAlert(isShown: isSignOutAlertShown) {
             DSAlertSheet(
                 icon: .signOut,
                 title: L10n.Settings.signOutAlertTitle,

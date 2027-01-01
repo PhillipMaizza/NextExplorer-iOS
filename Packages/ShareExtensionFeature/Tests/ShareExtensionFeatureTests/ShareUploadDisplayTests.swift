@@ -86,3 +86,35 @@ struct ShareUploadDisplayTests {
         }
     #endif
 }
+
+extension ShareUploadDisplayTests {
+    @Test("Only the phases that are busy preparing or handing off are working", arguments: [
+        (ShareUploadFeature.Phase.loading, false),
+        (.checking, true),
+        (.signedOut, false),
+        (.locked, false),
+        (.sessionUnreadable, false),
+        (.nothingToUpload, false),
+        (.ready, false),
+        (.preparing, true),
+        (.handingOff, true),
+        (.partiallyPrepared, false),
+        (.started, false),
+        (.failed, false),
+        (.certificateRequired, false),
+        (.certificateRejected, false),
+    ])
+    func workingPhases(phase: ShareUploadFeature.Phase, isWorking: Bool) {
+        #expect(phase.isWorking == isWorking)
+    }
+
+    @Test("The cancel button says Close once the uploads started, and Cancel before that", arguments: [
+        (ShareUploadFeature.Phase.started, L10n.Common.close),
+        (.ready, L10n.Common.cancel),
+        (.preparing, L10n.Common.cancel),
+        (.failed, L10n.Common.cancel),
+    ])
+    func cancelTitleFollowsThePhase(phase: ShareUploadFeature.Phase, title: String) {
+        #expect(phase.cancelTitle == title)
+    }
+}

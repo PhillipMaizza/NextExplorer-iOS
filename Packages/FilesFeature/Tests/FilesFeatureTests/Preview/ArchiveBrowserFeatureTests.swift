@@ -116,7 +116,7 @@ struct ArchiveBrowserFeatureTests {
             $0.levels[SampleName.photos] = [inPhotos]
             $0.phase = .loaded
         }
-        await store.send(.crumbTapped(0)) { $0.path = [] }
+        await store.send(.crumbButtonTapped(0)) { $0.path = [] }
         await store.send(.folderOpened(SampleName.photos)) { $0.path = [SampleName.photos] }
     }
 
@@ -136,7 +136,7 @@ struct ArchiveBrowserFeatureTests {
             $0.path = [SampleName.photos]
             $0.phase = .loading
         }
-        await store.send(.backTapped) {
+        await store.send(.backButtonTapped) {
             $0.path = []
             $0.phase = .loaded
         }
@@ -178,8 +178,8 @@ struct ArchiveBrowserFeatureTests {
         await store.receive(\.entryResponse) {
             $0.entry?.phase = .loaded(scratch.appendingPathComponent(TestFile.photo))
         }
-        await store.send(.backTapped) { $0.entry = nil }
-        await store.send(.backTapped)
+        await store.send(.backButtonTapped) { $0.entry = nil }
+        await store.send(.backButtonTapped)
     }
 
     @Test("An asset beside the open file is written to scratch and handed back by its relative path")

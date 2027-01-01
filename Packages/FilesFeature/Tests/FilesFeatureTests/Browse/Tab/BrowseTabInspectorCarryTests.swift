@@ -63,7 +63,7 @@ import CoreModels
                 $0.path.append(BrowseNavigation.screen(for: photos, serverURL: serverURL, openedFrom: $0.root))
                 $0.inspectorLeftOpenPaths = [""]
             }
-            await store.receive(\.path[id: 0].inspector.infoTapped) {
+            await store.receive(\.path[id: 0].inspector.infoButtonTapped) {
                 $0.path[id: 0]?.inspector.infoItem = photos
                 $0.path[id: 0]?.inspector.infoPhase = .loading
             }
@@ -102,7 +102,7 @@ import CoreModels
             await store.receive(\.root.tableSelectionChanged) {
                 $0.root.selectedItemIDs = [photos.id]
             }
-            await store.receive(\.root.inspector.infoTapped) {
+            await store.receive(\.root.inspector.infoButtonTapped) {
                 $0.root.inspector.infoItem = photos
                 $0.root.inspector.infoPhase = .loading
             }

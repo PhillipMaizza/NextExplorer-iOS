@@ -17,7 +17,7 @@ extension UserManagementVolumeTests {
         )
 
         await store
-            .send(.detail(.presented(.volumes(.removeVolumeTapped(projects))))) {
+            .send(.detail(.presented(.volumes(.removeVolumeButtonTapped(projects))))) {
                 $0.detail?.volumes.volumeToRemove = projects
             }
         await store.send(.detail(.presented(.volumes(.removeVolumeConfirmed)))) {
@@ -25,7 +25,7 @@ extension UserManagementVolumeTests {
             $0.detail?.volumes.removingVolumeIDs = [TestETag.first]
         }
         await store
-            .send(.detail(.presented(.volumes(.removeVolumeTapped(projects))))) {
+            .send(.detail(.presented(.volumes(.removeVolumeButtonTapped(projects))))) {
                 $0.detail?.volumes.volumeToRemove = projects
             }
         await store
@@ -81,14 +81,14 @@ extension UserManagementVolumeTests {
         })
 
         await store
-            .send(.detail(.presented(.volumes(.removeVolumeTapped(projects))))) {
+            .send(.detail(.presented(.volumes(.removeVolumeButtonTapped(projects))))) {
                 $0.detail?.volumes.volumeToRemove = projects
             }
         await store.send(.detail(.presented(.volumes(.removeVolumeConfirmed)))) {
             $0.detail?.volumes.volumeToRemove = nil
             $0.detail?.volumes.removingVolumeIDs = [TestETag.first]
         }
-        await store.send(.userTapped("3"))
+        await store.send(.userButtonTapped("3"))
         await store.receive(\.detail.presented.switchedTo) {
             var switched = detailState(of: second, in: state)
             switched.volumes.removingVolumeIDs = [TestETag.first]
@@ -146,7 +146,7 @@ extension UserManagementVolumeTests {
             accessMode: .readwrite
         )
         await store
-            .send(.detail(.presented(.volumes(.editVolumeTapped(projects))))) { $0.detail?.volumes.sheet = sheet }
+            .send(.detail(.presented(.volumes(.editVolumeButtonTapped(projects))))) { $0.detail?.volumes.sheet = sheet }
         await store
             .send(.detail(.presented(.volumes(.binding(.set(\.volumeLabel, TestValue.renamed)))))) {
                 $0.detail?.volumes.sheet?.label = TestValue.renamed
@@ -156,7 +156,9 @@ extension UserManagementVolumeTests {
                 $0.detail?.volumes.sheet?.accessMode = .readonly
             }
         await store
-            .send(.detail(.presented(.volumes(.volumeSubmitTapped)))) { $0.detail?.volumes.sheet?.isSubmitting = true }
+            .send(.detail(.presented(.volumes(.volumeSubmitButtonTapped)))) {
+                $0.detail?.volumes.sheet?.isSubmitting = true
+            }
         await store.receive(\.detail.presented.volumes.volumeResponse.success) {
             $0.detail?.volumes.sheet = nil
             $0.detail?.volumes.volumes[id: TestETag.first] = saved

@@ -51,7 +51,7 @@ struct TrashView: View {
             phase: store.phase,
             isEmpty: store.items.isEmpty,
             searchMiss: store.searchMiss,
-            onRetry: { store.send(.retryTapped) }
+            onRetry: { store.send(.retryButtonTapped) }
         ) {
             VStack(spacing: .space24) {
                 #if os(iOS)
@@ -110,7 +110,7 @@ struct TrashView: View {
             isSelected: store.selectedIDs.contains(item.id),
             isFirst: isFirst,
             isLast: isLast,
-            onTap: { store.send(.itemTapped(item)) }
+            onTap: { store.send(.itemButtonTapped(item)) }
         ) {
             FileRowView(
                 name: item.name,

@@ -103,7 +103,10 @@ extension APITokensFeatureTests {
         )
         let store = makeStore(tokens: [backup, nightly], rename: { renamed })
 
-        await store.send(.renameTapped(backup)) { $0.rename = .init(id: APITokensFeatureConstants.id, name: "backup") }
+        await store.send(.renameButtonTapped(backup)) { $0.rename = .init(
+            id: APITokensFeatureConstants.id,
+            name: "backup"
+        ) }
         await store.send(.binding(.set(\.renameName, "  weekly "))) { $0.rename?.name = "  weekly " }
         await store.send(.renameSubmitted) { $0.isWorking = true }
         await store.receive(\.renameResponse.success) {
@@ -127,7 +130,10 @@ extension APITokensFeatureTests {
     func renameIsRefusedForABlankName() async {
         let store = makeStore()
 
-        await store.send(.renameTapped(backup)) { $0.rename = .init(id: APITokensFeatureConstants.id, name: "backup") }
+        await store.send(.renameButtonTapped(backup)) { $0.rename = .init(
+            id: APITokensFeatureConstants.id,
+            name: "backup"
+        ) }
         await store.send(.binding(.set(\.renameName, "  "))) { $0.rename?.name = "  " }
         await store.send(.renameSubmitted)
 
@@ -141,7 +147,10 @@ extension APITokensFeatureTests {
             message: "There is no such token on this account."
         ) })
 
-        await store.send(.renameTapped(backup)) { $0.rename = .init(id: APITokensFeatureConstants.id, name: "backup") }
+        await store.send(.renameButtonTapped(backup)) { $0.rename = .init(
+            id: APITokensFeatureConstants.id,
+            name: "backup"
+        ) }
         await store.send(.binding(.set(\.renameName, "x"))) { $0.rename?.name = "x" }
         await store.send(.renameSubmitted) { $0.isWorking = true }
         await store.receive(\.renameResponse.failure) {
@@ -170,15 +179,15 @@ extension APITokensFeatureTests {
     func renameAndRevokeDoNotStartWhileAnotherActionRuns() async {
         let store = makeStore(initial: { $0.isWorking = true })
 
-        await store.send(.renameTapped(backup))
-        await store.send(.revokeTapped(backup))
+        await store.send(.renameButtonTapped(backup))
+        await store.send(.revokeButtonTapped(backup))
     }
 
     @Test
     func revokeAsksFirstAndCancellingChangesNothing() async {
         let store = makeStore()
 
-        await store.send(.revokeTapped(backup)) { $0.tokenPendingRevoke = backup }
+        await store.send(.revokeButtonTapped(backup)) { $0.tokenPendingRevoke = backup }
         await store.send(.revokeCancelled) { $0.tokenPendingRevoke = nil }
 
         #expect(store.state.tokens == [backup])
@@ -189,7 +198,7 @@ extension APITokensFeatureTests {
     func confirmingRevokeSendsTheIdAndRemovesOnlyThatToken() async {
         let store = makeStore(tokens: [backup, nightly], revoke: {})
 
-        await store.send(.revokeTapped(backup)) { $0.tokenPendingRevoke = backup }
+        await store.send(.revokeButtonTapped(backup)) { $0.tokenPendingRevoke = backup }
         await store.send(.revokeConfirmed) {
             $0.tokenPendingRevoke = nil
             $0.isWorking = true
@@ -206,7 +215,7 @@ extension APITokensFeatureTests {
     func aFailedRevokeKeepsTheTokenAndShowsTheMessage() async {
         let store = makeStore(revoke: { throw FilesClientError.rateLimited })
 
-        await store.send(.revokeTapped(backup)) { $0.tokenPendingRevoke = backup }
+        await store.send(.revokeButtonTapped(backup)) { $0.tokenPendingRevoke = backup }
         await store.send(.revokeConfirmed) {
             $0.tokenPendingRevoke = nil
             $0.isWorking = true

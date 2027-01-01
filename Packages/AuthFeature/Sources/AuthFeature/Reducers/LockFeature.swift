@@ -94,7 +94,7 @@ public struct LockFeature {
         case ssoResponse(Result<User, AuthClientError>)
         case signInButtonTapped
         case inlineSignInStarted
-        case changeServerTapped
+        case changeServerButtonTapped
         case signIn(PresentationAction<LoginFormFeature.Action>)
         case signInSheetDismissed
         case signOutButtonTapped
@@ -103,13 +103,13 @@ public struct LockFeature {
         case otherAccountRefused
         case signOutFailed
         case switchFailed
-        case accountTapped(String)
-        case accountListTapped
-        case accountListAddTapped
-        case addAccountRowTapped
+        case accountButtonTapped(String)
+        case accountListButtonTapped
+        case accountListAddButtonTapped
+        case addAccountRowButtonTapped
         case accountListDismissed
         case hoverChanged(Hovered?)
-        case addAccountTapped(on: URL?)
+        case addAccountButtonTapped(on: URL?)
         case delegate(Delegate)
     }
 
@@ -168,11 +168,11 @@ public struct LockFeature {
                 guard !state.shouldUnlockWithSSO, state.signIn == nil else { return .none }
                 return startSignIn(&state, host: .inline)
 
-            case .changeServerTapped:
+            case .changeServerButtonTapped:
                 guard !state.isBusy else { return .none }
                 return .send(.delegate(.addAccountRequested(on: nil)))
 
-            case let .addAccountTapped(serverURL):
+            case let .addAccountButtonTapped(serverURL):
                 guard !state.isBusy else { return .none }
                 return .send(.delegate(.addAccountRequested(on: serverURL)))
 
@@ -227,12 +227,12 @@ public struct LockFeature {
                 state.hovered = hovered
                 return .none
 
-            case .accountListTapped:
+            case .accountListButtonTapped:
                 guard !state.isBusy else { return .none }
                 state.accountList = .open
                 return .none
 
-            case .accountListAddTapped:
+            case .accountListAddButtonTapped:
                 state.accountList = .closingToAdd
                 return .none
 
@@ -245,12 +245,12 @@ public struct LockFeature {
                 state.addAccountCard = .shown
                 return .none
 
-            case .addAccountRowTapped:
+            case .addAccountRowButtonTapped:
                 state.accountList = .closed
                 state.addAccountCard = .shown
                 return .none
 
-            case let .accountTapped(accountID):
+            case let .accountButtonTapped(accountID):
                 state.accountList = .closed
                 guard accountID != state.account.id, !state.isBusy else { return .none }
                 return .send(.delegate(.switchAccount(accountID)))

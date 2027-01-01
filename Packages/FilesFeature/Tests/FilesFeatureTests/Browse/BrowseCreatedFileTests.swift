@@ -53,7 +53,7 @@ struct BrowseCreatedFileTests {
     }
 
     private func receiveOpenedThenClosed(_ store: TestStoreOf<BrowseFeature>, _ created: FileItem) async {
-        await store.receive(.rowTapped(created))
+        await store.receive(.rowButtonTapped(created))
         await store.receive(\.preview.opened) {
             $0.preview.previewItem = created
             $0.preview.textPhase = .loading

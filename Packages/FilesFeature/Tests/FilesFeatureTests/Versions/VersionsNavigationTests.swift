@@ -33,7 +33,7 @@ import TestUtils
         func versionsOpenAndClose() async {
             let store = store(isVersionsEnabled: true)
 
-            await store.send(.versionsTapped(file)) {
+            await store.send(.versionsButtonTapped(file)) {
                 $0.versionsItem = file
             }
             await store.receive(\.inspector.infoDismissed) { $0.inspector.infoItem = nil }
@@ -42,7 +42,7 @@ import TestUtils
 
         @Test("Nothing opens when the server keeps no versions, or for a folder")
         func versionsNeedsAFileAndTheServer() async {
-            await store(isVersionsEnabled: false).send(.versionsTapped(file))
+            await store(isVersionsEnabled: false).send(.versionsButtonTapped(file))
             let folder = FileItem(
                 name: SampleName.photos,
                 path: TestFolder.docs,
@@ -50,7 +50,7 @@ import TestUtils
                 size: 0,
                 kind: FileItem.directoryKind
             )
-            await store(isVersionsEnabled: true).send(.versionsTapped(folder))
+            await store(isVersionsEnabled: true).send(.versionsButtonTapped(folder))
         }
     }
 #endif

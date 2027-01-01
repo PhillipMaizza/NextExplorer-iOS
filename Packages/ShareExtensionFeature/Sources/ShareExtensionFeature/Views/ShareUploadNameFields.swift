@@ -24,7 +24,7 @@ struct ShareUploadNameFields: View {
                 )
             }
         }
-        .onSubmit { store.send(.uploadTapped) }
+        .onSubmit { store.send(.uploadButtonTapped) }
     }
 }
 
@@ -34,7 +34,7 @@ private struct ShareUploadNameField: View {
     let onChange: @MainActor @Sendable (String) -> Void
 
     private var text: Binding<String> {
-        Binding(get: { name.text }, set: onChange)
+        .forwarding(name.text, to: onChange)
     }
 
     var body: some View {

@@ -113,7 +113,7 @@ struct FileGalleryView: View {
 
     /// The zip, rar or office document whose Open button presented it on its own.
     private var openedItem: Binding<FileItem?> {
-        Binding(get: { store.gallery.openedItem }, set: { store.send(.preview(.gallery(.itemOpened($0)))) })
+        .forwarding(store.gallery.openedItem, to: { store.send(.preview(.gallery(.itemOpened($0)))) })
     }
 
     private var currentItem: FileItem? {
@@ -148,7 +148,7 @@ struct FileGalleryView: View {
                             preload: preload,
                             isPlaying: playingItemID == item.id,
                             barInsets: barInsets,
-                            onPlay: { store.send(.preview(.gallery(.playTapped(item.id)))) },
+                            onPlay: { store.send(.preview(.gallery(.playButtonTapped(item.id)))) },
                             onOpen: { store.send(.preview(.gallery(.itemOpened(item)))) },
                             onToggleBars: toggleControls
                         )
@@ -165,7 +165,7 @@ struct FileGalleryView: View {
 
         /// The page on screen as the scroll position wants it.
         private var scrolledID: Binding<String?> {
-            Binding(get: { selection }, set: { id in
+            .forwarding(selection, to: { id in
                 if let id {
                     selection = id
                 }

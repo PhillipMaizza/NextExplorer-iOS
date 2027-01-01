@@ -151,7 +151,7 @@ struct RegularTrashSettingsPane: View {
             }
             if !store.zones.isEmpty {
                 HStack(spacing: .space8) {
-                    Button(L10n.TrashSettings.verify) { store.send(.verifyTapped) }
+                    Button(L10n.TrashSettings.verify) { store.send(.verifyButtonTapped) }
                         .buttonStyle(.regularDS(.secondary, size: .small))
                         .disabled(store.isVerifying)
                     if store.isVerifying {

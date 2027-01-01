@@ -35,11 +35,11 @@ struct SettingsUnsavedChangesTests: SettingsFeatureTestSupport {
         state.admin.thumbnailSettings = thumbnails
         let store = makeStore(state: state)
 
-        await store.send(.account(.switchAccountTapped(TestValue.other)))
+        await store.send(.account(.switchAccountButtonTapped(TestValue.other)))
         await store.receive(\.account.delegate)
         await store.receive(\.account.switchDiscardPrompted) { $0.account.accountPendingSwitch = TestValue.other }
         await store.send(.account(.switchDiscardingChangesCancelled)) { $0.account.accountPendingSwitch = nil }
-        await store.send(.account(.switchAccountTapped(TestValue.other)))
+        await store.send(.account(.switchAccountButtonTapped(TestValue.other)))
         await store.receive(\.account.delegate)
         await store.receive(\.account.switchDiscardPrompted) { $0.account.accountPendingSwitch = TestValue.other }
         await store.send(.account(.switchDiscardingChangesConfirmed)) { $0.account.accountPendingSwitch = nil }
@@ -65,7 +65,7 @@ struct SettingsUnsavedChangesTests: SettingsFeatureTestSupport {
         state.admin.userManagement?.detail?.editDisplayName = "Jane Dirty"
         #expect(state.hasUnsavedChanges(in: .users))
         let store = makeStore(state: state)
-        await store.send(.account(.switchAccountTapped(TestValue.other)))
+        await store.send(.account(.switchAccountButtonTapped(TestValue.other)))
         await store.receive(\.account.delegate)
         await store.receive(\.account.switchDiscardPrompted) { $0.account.accountPendingSwitch = TestValue.other }
     }

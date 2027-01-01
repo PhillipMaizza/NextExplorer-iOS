@@ -45,21 +45,21 @@ public struct OfflineDownloadsFeature {
         case waitingForNetwork
         case failed(String)
         case insufficientSpace
-        case cancelTapped
+        case cancelButtonTapped
         /// Closes a failed run's pill without rolling anything back.
-        case dismissStatusTapped
+        case dismissStatusButtonTapped
         /// Unpin one file or folder: drops it from the manifest and frees its copies unless another
         /// pinned folder still covers them.
-        case unpinTapped(path: String)
+        case unpinButtonTapped(path: String)
         /// The root is gone from the store: lists that show what is pinned read it again.
         case unpinFinished
         /// Roots were removed elsewhere (the manage lists): a run in flight still holds their files.
         case pinnedRootsRemoved
-        case removeAllOfflineTapped
+        case removeAllOfflineButtonTapped
         /// Manual "Update Offline Files": re-walk the pinned roots and download only the new/changed
         /// files. Shows progress and a completion even when nothing needed downloading.
-        case resyncTapped
-        /// Automatic sync on app open / foreground / reconnect: same as `resyncTapped` but silent:
+        case resyncButtonTapped
+        /// Automatic sync on app open / foreground / reconnect: same as `resyncButtonTapped` but silent:
         /// it only surfaces progress if there is actually something new to download, so a launch with
         /// nothing changed shows nothing. `force` bypasses the foreground throttle (used on reconnect).
         case autoSync(force: Bool)

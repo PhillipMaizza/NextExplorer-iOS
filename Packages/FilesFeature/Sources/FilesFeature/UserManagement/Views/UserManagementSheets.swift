@@ -55,7 +55,7 @@ struct CreateUserSheet: View {
                             L10n.UserManagement.createPasswordPlaceholder(CredentialRules.minimumPasswordLength),
                             text: $store.createPassword
                         )
-                        .onSubmit { store.send(.createSubmitTapped) }
+                        .onSubmit { store.send(.createSubmitButtonTapped) }
                     }
                     DSToggleRow(
                         title: L10n.UserManagement.createGrantAdminToggle,
@@ -74,7 +74,7 @@ struct CreateUserSheet: View {
                     style: .primary,
                     isLoading: store.createSheet?.isSubmitting ?? false
                 ) {
-                    store.send(.createSubmitTapped)
+                    store.send(.createSubmitButtonTapped)
                 }
                 .disabled(!(store.createSheet?.isSubmitEnabled ?? false))
             }
@@ -118,7 +118,7 @@ struct SetPasswordSheet: View {
                             L10n.UserManagement.setPasswordPlaceholder(CredentialRules.minimumPasswordLength),
                             text: $store.newPassword
                         )
-                        .onSubmit { store.send(.passwordSubmitTapped) }
+                        .onSubmit { store.send(.passwordSubmitButtonTapped) }
                     }
                 }
             }
@@ -133,7 +133,7 @@ struct SetPasswordSheet: View {
                     style: .primary,
                     isLoading: store.passwordSheet?.isSubmitting ?? false
                 ) {
-                    store.send(.passwordSubmitTapped)
+                    store.send(.passwordSubmitButtonTapped)
                 }
                 .disabled(!(store.passwordSheet?.isSubmitEnabled ?? false))
             }

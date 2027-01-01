@@ -19,7 +19,7 @@ struct TrashRestorePrompts: ViewModifier {
             .sheet(item: $store.scope(state: \.destinationPicker, action: \.destinationPicker)) { pickerStore in
                 DestinationPickerView(store: pickerStore)
             }
-            .dsToast(progressBinding)
+            .dsToast(shown: store.phase.progressToast { store.send(.cancelButtonTapped) })
             .dsToast($toast)
             .onChange(of: store.notice) { _, notice in show(notice) }
             .onChange(of: screenNotice) { _, notice in show(notice) }
@@ -29,7 +29,7 @@ struct TrashRestorePrompts: ViewModifier {
         guard let notice else { return }
         switch notice.kind {
         case .failure: toast = .failure(notice.text)
-        case .undoable: toast = .success(notice.text, actionTitle: L10n.Menu.undo) { store.send(.undoTapped) }
+        case .undoable: toast = .success(notice.text, actionTitle: L10n.Menu.undo) { store.send(.undoButtonTapped) }
         case .success: toast = .success(notice.text)
         }
     }
@@ -54,10 +54,6 @@ struct TrashRestorePrompts: ViewModifier {
             onNeutral: { store.send(.shareChoiceMade(.drop)) },
             onDismiss: { store.send(.shareChoiceDismissed) }
         )
-    }
-
-    private var progressBinding: Binding<DSToastMessage?> {
-        Binding(get: { store.phase.progressToast { store.send(.cancelTapped) } }, set: { _ in })
     }
 }
 

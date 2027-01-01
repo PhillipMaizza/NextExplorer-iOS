@@ -87,6 +87,7 @@ extension ShareUploadHarness {
         clock: any Clock<Duration> = TestClock(),
         isAssistive: Bool = false,
         deferredCount: Int = 0,
+        startFails: Bool = false,
         announcements: LockIsolated<[String]> = LockIsolated([])
     ) -> ShareUploadFeatureTests.Store {
         // Read before the closures: a closure that reaches `Self` captures a non Sendable metatype.
@@ -102,6 +103,9 @@ extension ShareUploadHarness {
             }
             $0.sharedItems.start = {
                 calls.record("start")
+                if startFails {
+                    throw CocoaError(.fileWriteUnknown)
+                }
                 return report?.stagedCount ?? count
             }
             $0.sharedItems.deferredCount = { deferredCount }
@@ -151,7 +155,7 @@ extension ShareUploadHarness {
 
     /// Taps Upload on a ready sheet and lets a clean pass hand off, ending started.
     func uploadCleanly(_ store: ShareUploadFeatureTests.Store, count: Int = 3, deferred: Int = 0) async {
-        await store.send(.uploadTapped) {
+        await store.send(.uploadButtonTapped) {
             $0.phase = .preparing
             $0.preparingTotal = count
         }

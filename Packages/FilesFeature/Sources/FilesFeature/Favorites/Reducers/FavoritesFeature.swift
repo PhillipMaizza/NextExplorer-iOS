@@ -185,31 +185,31 @@ public struct FavoritesFeature {
         case offlineAvailabilityRequested
         case offlineRunPhaseChanged(OfflineDownloadProgress.Phase)
         case offlineAvailabilityComputed(all: Set<Favorite.ID>, pinned: Set<Favorite.ID>)
-        case offlineToggleTapped(Favorite)
+        case offlineToggleButtonTapped(Favorite)
         /// Pins the selected favorites' folders, or, when they all are offline, asks to unpin them.
-        case bulkOfflineTapped
+        case bulkOfflineButtonTapped
         case offlineRemovalConfirmed
         case offlineRemovalCancelled
-        case rowTapped(Favorite)
-        case removeTapped(Favorite)
+        case rowButtonTapped(Favorite)
+        case removeButtonTapped(Favorite)
         case removeResponse(Favorite.ID, Result<Bool, FilesClientError>)
-        case editTapped(Favorite)
+        case editButtonTapped(Favorite)
         case editSheet(PresentationAction<FavoriteEditFeature.Action>)
         case favoritesMoved(IndexSet, Int)
         case reorderResponse(Result<[Favorite], FilesClientError>)
         case search(FavoriteSearchFeature.Action)
-        case searchResultTapped(SearchResultItem)
+        case searchResultButtonTapped(SearchResultItem)
         /// A search result's Show in Enclosing Folder: pushes the folder it lives in, keeping the
         /// search under it to come back to.
-        case searchResultEnclosingFolderTapped(SearchResultItem)
+        case searchResultEnclosingFolderButtonTapped(SearchResultItem)
         case previewCover(PreviewCoverFeature.Action)
         case selectModeToggled
         case preferenceToggled(UserPreferenceKey, Bool)
         case itemSelectionToggled(Favorite.ID)
         case selectionSwept(Set<Favorite.ID>)
-        case selectAllTapped
-        case deselectAllTapped
-        case bulkRemoveTapped
+        case selectAllButtonTapped
+        case deselectAllButtonTapped
+        case bulkRemoveButtonTapped
         case bulkRemoveCancelled
         case bulkRemoveConfirmed
         case bulkRemoveResponse(removedPaths: [String], attempted: Int)
@@ -217,24 +217,24 @@ public struct FavoritesFeature {
         /// A download landed: find the on device search results again.
         case offlineAvailabilityChanged
         case tableSelectionChanged(Set<Favorite.ID>)
-        case infoSelectionTapped
-        case infoTapped(Favorite)
+        case infoSelectionButtonTapped
+        case infoButtonTapped(Favorite)
         case infoDismissed
         case closeInspectorRequested
         case infoPermissionsRequested
         case infoPermissionsLoaded(FilePermissions?)
         case sharedLinksRequested
         case sharedLinksLoaded([Share]?)
-        case infoShareTapped
+        case infoShareButtonTapped
         case shareLink(PresentationAction<CreateShareLinkFeature.Action>)
         case infoMetadataResponse(Result<FileMetadata, FilesClientError>)
         case infoUsageResponse(Result<StorageUsage, FilesClientError>)
         case delegate(Delegate)
 
         public enum Delegate: Equatable, Sendable {
-            case openTrashTapped
+            case openTrashButtonTapped
             case favoritesChanged
-            case openDownloadsTapped
+            case openDownloadsButtonTapped
             case goToSharedTab
             case uploadRequested([PendingUpload])
             case downloadRequested([FileItem])

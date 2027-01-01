@@ -117,26 +117,26 @@ public struct VersionsFeature {
         case revealRequested(FileItem.ID)
         case revealHandled
 
-        case restoreTapped(FileVersion, of: FileItem? = nil)
+        case restoreButtonTapped(FileVersion, of: FileItem? = nil)
         case restoreConfirmed(FileVersion)
-        case renameTapped(FileVersion)
+        case renameButtonTapped(FileVersion)
         case renameDraftChanged(String)
         case renameConfirmed(FileVersion, label: String)
-        case deleteTapped(FileVersion)
+        case deleteButtonTapped(FileVersion)
         case deleteConfirmed(FileVersion)
-        case deleteAllTapped
+        case deleteAllButtonTapped
         case deleteAllConfirmed
         case pinToggled(FileVersion)
-        case saveCopyTapped(FileVersion, of: FileItem? = nil)
-        case viewTextTapped(FileVersion)
+        case saveCopyButtonTapped(FileVersion, of: FileItem? = nil)
+        case viewTextButtonTapped(FileVersion)
         case textLoaded(VersionTextPreview, fileID: FileItem.ID)
         case textFailed(String, fileID: FileItem.ID)
-        case replaceTapped(FileVersion)
+        case replaceButtonTapped(FileVersion)
         case replacePicker(PresentationAction<DestinationPickerFeature.Action>)
         case replaceConfirmed(VersionReplacement)
         case downloadDestinationChosen(FileVersion, of: FileItem?, URL)
         #if os(iOS)
-            case downloadTapped(FileVersion, of: FileItem? = nil)
+            case downloadButtonTapped(FileVersion, of: FileItem? = nil)
             case downloadReady(URL)
             case shareFinished
         #endif

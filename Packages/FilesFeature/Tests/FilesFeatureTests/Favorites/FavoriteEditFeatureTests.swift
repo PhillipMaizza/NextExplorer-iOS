@@ -86,7 +86,7 @@ struct FavoriteEditFeatureTests {
             }
         }
 
-        await store.send(.saveTapped) { $0.isSaving = true }
+        await store.send(.saveButtonTapped) { $0.isSaving = true }
         await store.receive(\.saveResponse.success) { $0.isSaving = false }
         await store.receive(\.delegate)
     }
@@ -105,7 +105,7 @@ struct FavoriteEditFeatureTests {
             }
         }
 
-        await store.send(.saveTapped) { $0.isSaving = true }
+        await store.send(.saveButtonTapped) { $0.isSaving = true }
         await store.receive(\.saveResponse.success) { $0.isSaving = false }
         await store.receive(\.delegate)
     }
@@ -120,7 +120,7 @@ struct FavoriteEditFeatureTests {
         #expect(store.state.nameError == .empty)
         #expect(store.state.isSaveEnabled == false)
 
-        await store.send(.saveTapped) // guarded: no effect
+        await store.send(.saveButtonTapped) // guarded: no effect
     }
 
     @Test
@@ -133,7 +133,7 @@ struct FavoriteEditFeatureTests {
             $0.filesClient.updateFavorite = { _, _, _, _, _ in throw FilesClientError.server(statusCode: 404) }
         }
 
-        await store.send(.saveTapped) { $0.isSaving = true }
+        await store.send(.saveButtonTapped) { $0.isSaving = true }
         await store.receive(\.saveResponse.failure) {
             $0.isSaving = false
             $0.errorMessage = FilesClientError.server(statusCode: 404).userMessage

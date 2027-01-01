@@ -27,7 +27,7 @@ struct OfficeEditorView: View {
                     hasFrostedBars: true,
                     hasBottomBar: false,
                     file: store.item,
-                    onClose: { store.send(.closeTapped) }
+                    onClose: { store.send(.closeButtonTapped) }
                 )
         }
         .task { store.send(.task(colorScheme == .dark ? .dark : .light)) }
@@ -44,7 +44,7 @@ struct OfficeEditorView: View {
                 OfficeWebView(launch: launch) { store.send(.editor($0)) }
                     .ignoresSafeArea(edges: .bottom)
             } else if let message = store.phase.errorMessage {
-                PreviewErrorView(message: message) { store.send(.retryTapped) }
+                PreviewErrorView(message: message) { store.send(.retryButtonTapped) }
             } else {
                 DSSpinner()
             }

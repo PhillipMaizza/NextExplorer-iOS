@@ -63,7 +63,7 @@ extension BrowseTabFeatureTests {
 
     func sendPaste(_ store: TestStoreOf<BrowseTabFeature>, id: StackElementID, scenario: PasteScenario) async {
         let misc = scenario.misc
-        await store.send(.path(.element(id: id, action: .pasteTapped(keepItemsAfterCopy: false))))
+        await store.send(.path(.element(id: id, action: .pasteButtonTapped(keepItemsAfterCopy: false))))
         await store.receive(\.path[id: id].transfer.run) {
             $0.path[id: id]?.isPerformingFileAction = true
             $0.path[id: id]?.transfer.phase = .running(BrowseFeature.TransferRetry(

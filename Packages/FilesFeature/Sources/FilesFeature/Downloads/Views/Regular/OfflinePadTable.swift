@@ -61,7 +61,7 @@
                 case let .pinned(usage):
                     removeButton(usage)
                 case let .saved(download):
-                    Button { store.send(.savedFile(.deleteTapped(download))) } label: {
+                    Button { store.send(.savedFile(.deleteButtonTapped(download))) } label: {
                         Label { Text(L10n.Common.delete) } icon: { IconKit.delete }
                     }
                     .tint(.negative)
@@ -85,7 +85,7 @@
 
         private func removeButton(_ usage: OfflinePinnedRootUsage) -> some View {
             Button {
-                offlineStore.send(.removeTapped(path: usage.root.path), animation: DSMotion.listDiff)
+                offlineStore.send(.removeButtonTapped(path: usage.root.path), animation: DSMotion.listDiff)
             } label: {
                 Label { Text(L10n.Common.remove) } icon: { IconKit.delete }
             }
@@ -102,7 +102,7 @@
 
         private func sort(by column: OfflineColumn) {
             guard let option = column.sortOption else { return }
-            store.send(.sortHeaderTapped(option))
+            store.send(.sortHeaderButtonTapped(option))
         }
 
         private func open(_ row: OfflineTableRow) {
@@ -113,7 +113,7 @@
             switch (row, store.isSelecting) {
             case let (.pinned(usage), true): store.send(.pinnedSelectionToggled(path: usage.root.path))
             case let (.saved(download), true): store.send(.itemSelectionToggled(download.id))
-            case let (.pinned(usage), false): store.send(.pinnedItemTapped(usage.root))
+            case let (.pinned(usage), false): store.send(.pinnedItemButtonTapped(usage.root))
             case let (.saved(download), false): onPreview(download)
             }
         }

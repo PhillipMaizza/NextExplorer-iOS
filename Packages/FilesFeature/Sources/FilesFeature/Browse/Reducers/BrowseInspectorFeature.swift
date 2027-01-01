@@ -23,7 +23,7 @@ public struct BrowseInspectorFeature {
     }
 
     public enum Action: Equatable, Sendable {
-        case infoTapped(FileItem)
+        case infoButtonTapped(FileItem)
         case infoLoadRequested(FileItem, settle: Duration?)
         case selectionInfoShown
         case searchPanelOpened
@@ -119,7 +119,7 @@ public struct BrowseInspectorFeature {
 
     func reduceInspector(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .infoTapped(item):
+        case let .infoButtonTapped(item):
             return .merge(loadInfo(&state, item: item), .send(.delegate(.tapped(item))))
 
         case let .infoLoadRequested(item, settle):

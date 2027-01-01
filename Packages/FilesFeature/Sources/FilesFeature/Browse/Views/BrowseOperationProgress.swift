@@ -17,7 +17,7 @@ struct BrowseRunningOperation {
                 title: L10n.Browse.progressDeleting,
                 icon: IconKit.delete,
                 progress: progress,
-                cancelAction: .bulkDeleteCancelTapped
+                cancelAction: .bulkDeleteCancelButtonTapped
             )
         } else if let progress = state.transferProgress {
             let operation = state.pendingTransferRetry?.operation ?? .copy
@@ -25,7 +25,7 @@ struct BrowseRunningOperation {
                 title: operation.progressTitle,
                 icon: operation.progressIcon,
                 progress: progress,
-                cancelAction: .transfer(.transferCancelTapped)
+                cancelAction: .transfer(.transferCancelButtonTapped)
             )
         } else {
             return nil
@@ -174,7 +174,7 @@ extension BrowseRunningOperation {
             title: L10n.Browse.progressDeleting,
             icon: IconKit.delete,
             progress: progress,
-            cancelAction: .bulkDeleteCancelTapped
+            cancelAction: .bulkDeleteCancelButtonTapped
         )
     }
 
@@ -183,7 +183,7 @@ extension BrowseRunningOperation {
             title: L10n.Browse.progressCopying,
             icon: IconKit.copy,
             progress: progress,
-            cancelAction: .transfer(.transferCancelTapped)
+            cancelAction: .transfer(.transferCancelButtonTapped)
         )
     }
 
@@ -192,7 +192,7 @@ extension BrowseRunningOperation {
             title: L10n.Browse.progressMoving,
             icon: IconKit.move,
             progress: progress,
-            cancelAction: .transfer(.transferCancelTapped)
+            cancelAction: .transfer(.transferCancelButtonTapped)
         )
     }
 }

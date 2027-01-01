@@ -128,12 +128,12 @@ public struct BrowseStackFeature {
             state.path.pop(from: id)
             return state.broadcast(.keptItemsRemoved(paths: removedPaths))
 
-        case .openDownloadsTapped:
+        case .openDownloadsButtonTapped:
             guard !state.origin.isKeptOffline else { return .none }
             return .send(.delegate(.browse(delegate)))
 
         case .favoritesChanged, .uploadRequested, .downloadRequested, .offlinePinRequested,
-             .offlineUnpinRequested, .saveRequested, .openTrashTapped, .goToSharedTab:
+             .offlineUnpinRequested, .saveRequested, .openTrashButtonTapped, .goToSharedTab:
             return .send(.delegate(.browse(delegate)))
 
         case .previewClosed, .renamed, .removed, .contentsChanged, .listingAnswered:

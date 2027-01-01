@@ -32,7 +32,7 @@ struct AccessRulesView: View {
                     }
 
                     DSButton(L10n.AccessRules.addRule, icon: IconKit.plus, style: .secondary) {
-                        store.send(.addRuleTapped, animation: DSMotion.listDiff)
+                        store.send(.addRuleButtonTapped, animation: DSMotion.listDiff)
                     }
 
                     if let error = store.errorMessage ?? store.pathError ?? store.phase.errorMessage {
@@ -40,7 +40,7 @@ struct AccessRulesView: View {
                     }
 
                     DSButton(L10n.AccessRules.saveButton, style: .primary, isLoading: store.isSaving) {
-                        store.send(.saveTapped)
+                        store.send(.saveButtonTapped)
                     }
                     .disabled(!store.isSaveEnabled)
                     .padding(.top, .space4)
@@ -84,7 +84,7 @@ struct AccessRulesView: View {
             )
             .textInputAutocapitalization(.never)
             .autocorrectionDisabled()
-            .onSubmit { store.send(.saveTapped) }
+            .onSubmit { store.send(.saveButtonTapped) }
         }
     }
 

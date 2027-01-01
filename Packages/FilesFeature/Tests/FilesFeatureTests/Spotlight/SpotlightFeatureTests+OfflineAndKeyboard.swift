@@ -40,7 +40,7 @@ extension SpotlightFeatureTests {
             page: SearchPage(items: [fileHit, otherHit])
         )
 
-        await store.send(.showMoreTapped) {
+        await store.send(.showMoreButtonTapped) {
             $0.limit = Constants.secondStep
             $0.phase = .loading
         }
@@ -58,7 +58,7 @@ extension SpotlightFeatureTests {
         let clock = TestClock<Duration>()
         let page = SearchPage(items: [])
         let complete = store(loaded([fileHit]), clock: clock, page: page)
-        await complete.send(.showMoreTapped)
+        await complete.send(.showMoreButtonTapped)
 
         let first = SearchShortfall.firstOnly(count: Constants.lastStep)
         let atLast = store(
@@ -66,10 +66,10 @@ extension SpotlightFeatureTests {
             clock: clock,
             page: page
         )
-        await atLast.send(.showMoreTapped)
+        await atLast.send(.showMoreButtonTapped)
 
         let stopped = store(loaded([fileHit], shortfall: .stoppedEarly), clock: clock, page: page)
-        await stopped.send(.showMoreTapped)
+        await stopped.send(.showMoreButtonTapped)
     }
 
     @Test("Arrow keys wrap through the hits, starting from the first, which Return already opens")
@@ -142,5 +142,15 @@ extension SpotlightFeatureTests {
         await store.receive(.delegate(.closed))
         await clock.advance(by: .seconds(1))
         #expect(asked.value.isEmpty)
+    }
+}
+
+extension SpotlightFeatureTests {
+    @Test("Clicking a result opens exactly that hit, not the highlighted one")
+    func clickingAResultOpensThatHit() async {
+        let store = TestStore(initialState: state()) { SpotlightFeature() }
+
+        await store.send(.resultButtonTapped(otherHit))
+        await store.receive(.delegate(.openResult(otherHit)))
     }
 }

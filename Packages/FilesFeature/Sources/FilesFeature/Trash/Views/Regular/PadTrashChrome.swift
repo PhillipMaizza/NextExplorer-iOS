@@ -14,17 +14,17 @@
                 canSelect: !store.items.isEmpty && !store.isBusy,
                 isBarShown: store.isSelecting && !store.selectedIDs.isEmpty,
                 onToggle: { store.send(.selectModeToggled, animation: DSMotion.selectModeStep) },
-                onSelectAll: { store.send(.selectAllTapped) }
+                onSelectAll: { store.send(.selectAllButtonTapped) }
             ) {
                 Group {
                     PadSelectionBarItem(L10n.Trash.restore, IconKit.restore) {
-                        store.send(.restoreTapped(store.selectedItems))
+                        store.send(.restoreButtonTapped(store.selectedItems))
                     }
                     PadSelectionBarItem(L10n.Trash.restoreTo, IconKit.restoreTo) {
-                        store.send(.restoreToTapped(store.selectedItems))
+                        store.send(.restoreToButtonTapped(store.selectedItems))
                     }
                     PadSelectionBarItem(L10n.Trash.deletePermanently, IconKit.delete, role: .destructive) {
-                        store.send(.deletePermanentlyTapped(store.selectedItems))
+                        store.send(.deletePermanentlyButtonTapped(store.selectedItems))
                     }
                 }
                 .disabled(store.isBusy)

@@ -20,10 +20,10 @@ public struct OfflineSettingsFeature {
         case offlineSelection(PresentationAction<OfflineSelectionFeature.Action>)
         case offlineManageButtonTapped
         case offlineManage(PresentationAction<OfflineManageFeature.Action>)
-        case cancelOfflineDownloadTapped
-        case openDownloadQueueTapped
-        case resyncOfflineTapped
-        case removeOfflineTapped
+        case cancelOfflineDownloadButtonTapped
+        case openDownloadQueueButtonTapped
+        case resyncOfflineButtonTapped
+        case removeOfflineButtonTapped
         case removeOfflineCancelled
         case removeOfflineConfirmed
         case refreshOfflineSize
@@ -73,7 +73,8 @@ public struct OfflineSettingsFeature {
             return .none
 
         case .appeared, .offlineDownloadButtonTapped, .offlineSelection, .offlineManageButtonTapped, .offlineManage,
-             .cancelOfflineDownloadTapped, .openDownloadQueueTapped, .resyncOfflineTapped, .removeOfflineTapped,
+             .cancelOfflineDownloadButtonTapped, .openDownloadQueueButtonTapped, .resyncOfflineButtonTapped,
+             .removeOfflineButtonTapped,
              .removeOfflineCancelled, .removeOfflineConfirmed, .delegate:
             return .none
         }
@@ -103,16 +104,16 @@ public struct OfflineSettingsFeature {
         case .offlineManage(.presented(.delegate(.changed))):
             return .merge(.send(.refreshOfflineSize), .send(.delegate(.offlineRootsRemoved)))
 
-        case .cancelOfflineDownloadTapped:
+        case .cancelOfflineDownloadButtonTapped:
             return .send(.delegate(.cancelOfflineDownload))
 
-        case .openDownloadQueueTapped:
+        case .openDownloadQueueButtonTapped:
             return .send(.delegate(.openDownloadQueue))
 
-        case .resyncOfflineTapped:
+        case .resyncOfflineButtonTapped:
             return .send(.delegate(.resyncOffline))
 
-        case .removeOfflineTapped:
+        case .removeOfflineButtonTapped:
             state.removeOfflinePhase = .confirming
             return .none
 

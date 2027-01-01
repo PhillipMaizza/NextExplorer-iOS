@@ -69,7 +69,7 @@
             .focusedWhenOnTop($isFocused)
             .onKeyPress(.return) {
                 guard selection.count == 1, let favorite = favorite(for: selection.first) else { return .ignored }
-                store.send(.rowTapped(favorite))
+                store.send(.rowButtonTapped(favorite))
                 return .handled
             }
             .onDeleteCommand(perform: removeSelection)
@@ -85,7 +85,7 @@
                 },
                 onOpen: { item in
                     guard let favorite = favorites.first(where: { $0.path == item.id }) else { return }
-                    store.send(.rowTapped(favorite))
+                    store.send(.rowButtonTapped(favorite))
                 },
                 showsMore: false,
                 isListFocused: $isFocused,
@@ -105,7 +105,7 @@
 
         private func open(_ ids: Set<Favorite.ID>) {
             if ids.count == 1, let favorite = favorite(for: ids.first) {
-                store.send(.rowTapped(favorite))
+                store.send(.rowButtonTapped(favorite))
             }
         }
 
@@ -117,13 +117,13 @@
         /// remove confirmation.
         private func removeSelection() {
             if selection.count == 1, let favorite = favorite(for: selection.first) {
-                store.send(.removeTapped(favorite))
+                store.send(.removeButtonTapped(favorite))
             } else if selection.count > 1 {
-                store.send(.deselectAllTapped)
+                store.send(.deselectAllButtonTapped)
                 for id in selection {
                     store.send(.itemSelectionToggled(id))
                 }
-                store.send(.bulkRemoveTapped)
+                store.send(.bulkRemoveButtonTapped)
             }
         }
 

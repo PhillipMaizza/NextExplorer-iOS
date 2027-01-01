@@ -56,10 +56,10 @@ struct TrashFolderTable: View {
     @ViewBuilder
     private func menu(_ picked: [TrashEntry]) -> some View {
         if !picked.isEmpty {
-            Button { store.send(.restoreTapped(picked)) } label: {
+            Button { store.send(.restoreButtonTapped(picked)) } label: {
                 Label { Text(L10n.Trash.restore) } icon: { IconKit.restore }
             }
-            Button { store.send(.restoreToTapped(picked)) } label: {
+            Button { store.send(.restoreToButtonTapped(picked)) } label: {
                 Label { Text(L10n.Trash.restoreTo) } icon: { IconKit.restoreTo }
             }
         }
@@ -73,13 +73,13 @@ struct TrashFolderTable: View {
                     RegularTableColumn(id: $0, title: $0.title, width: $0.regularWidth)
                 },
                 selectedIDs: store.isSelecting ? store.selectedNames : nil,
-                onOpen: { store.send(.entryTapped($0)) }
+                onOpen: { store.send(.entryButtonTapped($0)) }
             ) { column, entry in
                 cell(column, entry)
             } menu: { entry in
                 menu([entry])
             } swipeActions: { entry in
-                Button { store.send(.restoreTapped([entry])) } label: {
+                Button { store.send(.restoreButtonTapped([entry])) } label: {
                     Label { Text(L10n.Trash.restore) } icon: { IconKit.restore }
                 }
                 .tint(Color.accent)
@@ -132,7 +132,7 @@ struct TrashFolderTable: View {
 
         private func open(_ ids: Set<TrashEntry.ID>) {
             if ids.count == 1, let entry = entries(ids).first {
-                store.send(.entryTapped(entry))
+                store.send(.entryButtonTapped(entry))
             }
         }
 

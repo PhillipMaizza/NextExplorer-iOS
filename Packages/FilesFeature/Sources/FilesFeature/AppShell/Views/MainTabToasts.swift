@@ -83,7 +83,7 @@ struct MainTabToasts: ViewModifier {
             .onChange(of: store.signedOutNotice, initial: true) { _, notice in
                 signedOutMessage = notice.map { text in
                     .failure(text, actionTitle: L10n.MacSettings.addAccount) {
-                        store.send(.signedOutAddAccountTapped)
+                        store.send(.signedOutAddAccountButtonTapped)
                     }
                 }
             }
@@ -128,9 +128,9 @@ struct MainTabToasts: ViewModifier {
                             hasFailures: store.uploads.failedCount > 0
                         ),
                         cancelTitle: queue.cancelTitle,
-                        cancel: { store.send(.uploads(.cancelAllTapped)) }
+                        cancel: { store.send(.uploads(.cancelAllButtonTapped)) }
                     ),
-                    action: (L10n.Menu.showAll, { store.send(.transfers(.transferToastShowAllTapped(.uploads))) })
+                    action: (L10n.Menu.showAll, { store.send(.transfers(.transferToastShowAllButtonTapped(.uploads))) })
                 )
             case .downloads:
                 guard store.showsDownloadActivity else { return nil }
@@ -145,8 +145,8 @@ struct MainTabToasts: ViewModifier {
                 guard count > 0 else { return nil }
                 return TransferQueue.uploads.finishedToast(
                     TransferFailureText.uploads(count),
-                    clear: { store.send(.uploads(.clearFinishedTapped), animation: DSMotion.stateFade) },
-                    retry: { store.send(.uploads(.retryAllFailedTapped), animation: DSMotion.stateFade) }
+                    clear: { store.send(.uploads(.clearFinishedButtonTapped), animation: DSMotion.stateFade) },
+                    retry: { store.send(.uploads(.retryAllFailedButtonTapped), animation: DSMotion.stateFade) }
                 )
             #else
                 return nil
@@ -169,7 +169,7 @@ struct MainTabToasts: ViewModifier {
             detail: destination.split(separator: "/").last.map(String.init),
             actionTitle: L10n.Browse.open
         ) {
-            store.send(.transfers(.uploadToastOpenTapped(destination)))
+            store.send(.transfers(.uploadToastOpenButtonTapped(destination)))
         }
     }
 
@@ -177,7 +177,7 @@ struct MainTabToasts: ViewModifier {
         #if os(macOS)
             if store.transfers.lastSavedDownloadURL != nil {
                 return .success(message, actionTitle: L10n.Browse.showInFinder) {
-                    store.send(.transfers(.savedDownloadRevealTapped))
+                    store.send(.transfers(.savedDownloadRevealButtonTapped))
                 }
             }
         #endif

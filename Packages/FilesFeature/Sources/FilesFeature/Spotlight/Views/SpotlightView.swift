@@ -168,7 +168,7 @@
                         guard isInside, NSEvent.mouseLocation != keyboardMouseLocation else { return }
                         store.send(.highlighted(index))
                     },
-                    onOpen: { store.send(.resultTapped(result)) }
+                    onOpen: { store.send(.resultButtonTapped(result)) }
                 )
                 .id(index)
             }
@@ -211,7 +211,7 @@
                         .padding(.vertical, .space12)
                 }
                 if store.canShowMore {
-                    Button { store.send(.showMoreTapped) } label: {
+                    Button { store.send(.showMoreButtonTapped) } label: {
                         Text(L10n.Browse.searchShowMore)
                             .type(.body3(.semibold), style: .secondary)
                             .frame(maxWidth: .infinity, alignment: .leading)

@@ -94,7 +94,7 @@ struct VersionsFeatureReducerTests {
             $0.filesClient.fetchVersions = { _, _ in history }
         }
 
-        await store.send(.saveCopyTapped(VersionsFeatureTests.sampleVersion, of: target))
+        await store.send(.saveCopyButtonTapped(VersionsFeatureTests.sampleVersion, of: target))
         await store.receive(\.delegate.filesChanged)
         await store.receive(\.changeRefreshed) {
             $0.histories[target.id] = history
@@ -106,7 +106,7 @@ struct VersionsFeatureReducerTests {
         let version = VersionsFeatureTests.sampleVersion
         let store = TestStore(initialState: loadedState()) { VersionsFeature() }
 
-        await store.send(.replaceTapped(version)) {
+        await store.send(.replaceButtonTapped(version)) {
             $0.dialog = .picking(version)
             $0.replacePicker = .init(serverURL: serverURL, replacing: item)
         }

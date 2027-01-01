@@ -9,12 +9,12 @@ extension BrowseFeature {
     /// Rename, delete, favorite, create, extract, compress, share and download one item.
     func reduceItemActions(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .renameTapped(item):
+        case let .renameButtonTapped(item):
             guard state.actions(for: item).canRename else { return .none }
             state.renameSheetItem = item
             return .none
 
-        case let .deleteTapped(item):
+        case let .deleteButtonTapped(item):
             guard state.actions(for: item).canDelete else { return .none }
             return .send(.delete(.deleteRequested(.item(item))))
 
@@ -59,8 +59,8 @@ extension BrowseFeature {
 
     func reducePreviewShortcuts(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .previewDownloadsToastTapped:
-            return .merge(.send(.previewDismissed), sendAfterSettle(state, .delegate(.openDownloadsTapped)))
+        case .previewDownloadsToastButtonTapped:
+            return .merge(.send(.previewDismissed), sendAfterSettle(state, .delegate(.openDownloadsButtonTapped)))
 
         case let .shareTargetChanged(item):
             state.shareTarget = item
@@ -149,10 +149,10 @@ extension BrowseFeature {
 
     func reduceNewItem(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .newFolderTapped:
+        case .newFolderButtonTapped:
             state.canCreateFolderHere ? .send(.newItem(.newFolderSheetRequested)) : .none
 
-        case .newFileTapped:
+        case .newFileButtonTapped:
             state.canCreateFileHere ? .send(.newItem(.newFileSheetRequested)) : .none
 
         case let .newFolderConfirmed(name):
@@ -187,7 +187,7 @@ extension BrowseFeature {
             state.createdFolderIDs.insert(item.id)
             return .none
         }
-        return .merge(.send(.preview(.fileCreated(item.id))), sendAfterSettle(state, .rowTapped(item)))
+        return .merge(.send(.preview(.fileCreated(item.id))), sendAfterSettle(state, .rowButtonTapped(item)))
     }
 
     func extract(_ state: State, _ item: FileItem, _ extraction: BrowseArchiveFeature.Extraction) -> Effect<Action> {

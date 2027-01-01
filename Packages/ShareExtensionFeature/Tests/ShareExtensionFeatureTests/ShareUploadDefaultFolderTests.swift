@@ -83,7 +83,7 @@ extension ShareUploadFeatureTests {
             )
             await startAutomatic(store)
             await store.receive(.defaultFolderChecked(accountID: credentials.accountID, .usable)) { $0.phase = .ready }
-            await store.receive(\.uploadTapped) {
+            await store.receive(\.uploadButtonTapped) {
                 $0.phase = .preparing
                 $0.preparingTotal = 3
             }
@@ -137,7 +137,7 @@ extension ShareUploadFeatureTests {
             )
             await startAutomatic(store, folder: TestPath.photos2026)
             await store.receive(\.defaultFolderChecked) { $0.phase = .ready }
-            await store.receive(\.uploadTapped) {
+            await store.receive(\.uploadButtonTapped) {
                 $0.phase = .preparing
                 $0.preparingTotal = 3
             }

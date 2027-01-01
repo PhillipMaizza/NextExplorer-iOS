@@ -75,7 +75,7 @@ struct RegularUsersList: View {
                 EmptyGuide(title: L10n.UserManagement.emptyList) {
                     EmptyGuideTile(icon: IconKit.plus)
                 } detail: {
-                    Button(L10n.UserManagement.createUser) { store.send(.createUserTapped) }
+                    Button(L10n.UserManagement.createUser) { store.send(.createUserButtonTapped) }
                         .buttonStyle(.regularDS(.primary))
                         .padding(.top, .space16)
                 }
@@ -114,7 +114,7 @@ struct RegularUsersList: View {
                 let isSelected = user.id == store.detailUserID
                 RegularUserListRow(user: user, isSelected: isSelected) {
                     if !isSelected {
-                        store.send(.userTapped(user.id))
+                        store.send(.userButtonTapped(user.id))
                     }
                 }
                 if index < users.count - 1 {

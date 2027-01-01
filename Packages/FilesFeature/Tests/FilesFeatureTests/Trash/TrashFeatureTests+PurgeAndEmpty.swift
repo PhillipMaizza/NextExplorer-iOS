@@ -22,7 +22,7 @@ extension TrashFeatureTests {
             $0.filesClient.fetchTrash = { _ in Self.listing([notes]) }
         }
 
-        await store.send(.deletePermanentlyTapped([report, notes])) {
+        await store.send(.deletePermanentlyButtonTapped([report, notes])) {
             $0.confirmation = .purge(ids: ["t1", "t3"], forget: false)
             $0.confirmPhase = .confirming
         }
@@ -49,7 +49,7 @@ extension TrashFeatureTests {
             $0.filesClient.fetchTrash = { _ in Self.listing([]) }
         }
 
-        await store.send(.forgetTapped(gone)) {
+        await store.send(.forgetButtonTapped(gone)) {
             $0.confirmation = .purge(ids: ["t4"], forget: true)
             $0.confirmPhase = .confirming
         }
@@ -69,11 +69,11 @@ extension TrashFeatureTests {
             $0.filesClient.fetchTrash = { _ in Self.listing([]) }
         }
 
-        await store.send(.emptyTrashTapped) {
+        await store.send(.emptyTrashButtonTapped) {
             $0.confirmation = .empty
             $0.confirmPhase = .confirming
         }
-        await store.send(.emptyTrashTapped)
+        await store.send(.emptyTrashButtonTapped)
         await store.send(.confirmationConfirmed) { $0.confirmPhase = .running }
         await store.receive(\.emptyResponse.success) {
             $0.confirmPhase = .idle
@@ -91,7 +91,7 @@ extension TrashFeatureTests {
     func confirmationDismissed() async {
         let store = store(loadedState([report]))
 
-        await store.send(.deletePermanentlyTapped([report])) {
+        await store.send(.deletePermanentlyButtonTapped([report])) {
             $0.confirmation = .purge(ids: ["t1"], forget: false)
             $0.confirmPhase = .confirming
         }
@@ -106,10 +106,10 @@ extension TrashFeatureTests {
         let store = store(loadedState([report, photos]))
 
         await store.send(.selectModeToggled) { $0.isSelecting = true }
-        await store.send(.itemTapped(photos))
+        await store.send(.itemButtonTapped(photos))
         await store.receive(\.selectionToggled) { $0.selectedIDs = ["t2"] }
-        await store.send(.selectAllTapped) { $0.selectedIDs = ["t1", "t2"] }
-        await store.send(.selectAllTapped) { $0.selectedIDs = [] }
+        await store.send(.selectAllButtonTapped) { $0.selectedIDs = ["t1", "t2"] }
+        await store.send(.selectAllButtonTapped) { $0.selectedIDs = [] }
         await store.send(.selectModeToggled) { $0.isSelecting = false }
     }
 

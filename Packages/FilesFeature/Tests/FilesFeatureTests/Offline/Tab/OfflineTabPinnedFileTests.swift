@@ -41,8 +41,8 @@ struct OfflineTabPinnedFileTests {
     }
 
     private func openPhoto(_ store: TestStoreOf<OfflineTabFeature>) async {
-        await store.send(.pinnedItemTapped(OfflinePinnedRoot(path: TestPath.photosPhoto, isDirectory: false)))
-        await store.receive(\.pinnedFileTapped)
+        await store.send(.pinnedItemButtonTapped(OfflinePinnedRoot(path: TestPath.photosPhoto, isDirectory: false)))
+        await store.receive(\.pinnedFileButtonTapped)
         await store.receive(\.previewCover.opened) {
             var host = BrowseFeature.State.previewHost(
                 for: keptPhoto,
@@ -53,7 +53,7 @@ struct OfflineTabPinnedFileTests {
             host.offline.offlinePinnedItemIDs = [TestPath.photosPhoto]
             $0.previewCover.host = host
         }
-        await store.receive(\.previewCover.host.rowTapped)
+        await store.receive(\.previewCover.host.rowButtonTapped)
         await store.receive(\.previewCover.host.preview.opened)
     }
 
@@ -71,8 +71,8 @@ struct OfflineTabPinnedFileTests {
     func aPinnedFolderOpensInPlace() async {
         let store = makeStore()
 
-        await store.send(.pinnedItemTapped(OfflinePinnedRoot(path: SampleName.photos, isDirectory: true)))
-        await store.receive(\.openFolderTapped)
+        await store.send(.pinnedItemButtonTapped(OfflinePinnedRoot(path: SampleName.photos, isDirectory: true)))
+        await store.receive(\.openFolderButtonTapped)
         await store.receive(\.stack.folderJumped) {
             var screen = BrowseFeature.State(
                 serverURL: BrowseTestSupport.serverURL,
@@ -104,7 +104,7 @@ struct OfflineTabPinnedFileTests {
         let store = makeStore()
         await openPhoto(store)
 
-        await store.send(.previewCover(.viewSharesTapped)) {
+        await store.send(.previewCover(.viewSharesButtonTapped)) {
             $0.previewCover.host = nil
         }
         await store.receive(.previewCover(.delegate(.goToSharedTab)))
@@ -126,7 +126,7 @@ struct OfflineTabPinnedFileTests {
         let store = makeStore()
         await openPhoto(store)
 
-        await store.send(.previewCover(.host(.presented(.offlineToggleTapped(keptPhoto)))))
+        await store.send(.previewCover(.host(.presented(.offlineToggleButtonTapped(keptPhoto)))))
         await store.receive(\.previewCover.host.presented.offline.removalRequested) {
             $0.previewCover.host?.offline.offlineRemoval = OfflineRemovalRequest(
                 paths: [keptPhoto.id],
@@ -159,7 +159,7 @@ struct OfflineTabPinnedFileTests {
     func withoutAServerNothingOpens() async {
         let store = makeStore(OfflineTabFeature.State(serverURL: nil))
 
-        await store.send(.pinnedItemTapped(OfflinePinnedRoot(path: TestPath.photosPhoto, isDirectory: false)))
-        await store.receive(\.pinnedFileTapped)
+        await store.send(.pinnedItemButtonTapped(OfflinePinnedRoot(path: TestPath.photosPhoto, isDirectory: false)))
+        await store.receive(\.pinnedFileButtonTapped)
     }
 }

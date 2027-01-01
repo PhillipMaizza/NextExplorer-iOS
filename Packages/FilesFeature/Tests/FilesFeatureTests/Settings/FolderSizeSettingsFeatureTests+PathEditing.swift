@@ -36,7 +36,7 @@ extension FolderSizeSettingsFeatureTests {
         let store = store(state: loadedState(settings(paths: [TestFolder.zeta])))
 
         await store.send(.newPathChanged("/Stacks/docker")) { $0.newPath = "/Stacks/docker" }
-        await store.send(.addPathTapped) {
+        await store.send(.addPathButtonTapped) {
             $0.draftPaths = ["Stacks/docker", TestFolder.zeta]
             $0.newPath = ""
         }
@@ -51,7 +51,7 @@ extension FolderSizeSettingsFeatureTests {
         let store = store(state: state)
 
         await store.send(.newPathChanged(raw)) { $0.newPath = raw }
-        await store.send(.addPathTapped) { $0.newPath = "" }
+        await store.send(.addPathButtonTapped) { $0.newPath = "" }
 
         #expect(store.state.draftPaths == ["a"])
         #expect(!store.state.isDirty)
@@ -64,7 +64,7 @@ extension FolderSizeSettingsFeatureTests {
         await store.send(.newPathChanged(raw)) { $0.newPath = raw }
         #expect(store.state.newPathError == L10n.AccessRules.errorPath(raw))
         #expect(!store.state.isAddEnabled)
-        await store.send(.addPathTapped)
+        await store.send(.addPathButtonTapped)
 
         #expect(store.state.draftPaths == ["a"])
     }
@@ -77,7 +77,7 @@ extension FolderSizeSettingsFeatureTests {
         #expect(store.state.isDirty)
 
         await store.send(.newPathChanged("half typed")) { $0.newPath = "half typed" }
-        await store.send(.discardTapped) {
+        await store.send(.discardButtonTapped) {
             $0.draftPaths = ["a", "b"]
             $0.newPath = ""
         }
@@ -104,11 +104,11 @@ extension FolderSizeSettingsFeatureTests {
         )
 
         await store.send(.newPathChanged("raw")) { $0.newPath = "raw" }
-        await store.send(.addPathTapped) {
+        await store.send(.addPathButtonTapped) {
             $0.draftPaths = ["raw"]
             $0.newPath = ""
         }
-        await store.send(.saveTapped) { $0.phase = .saving }
+        await store.send(.saveButtonTapped) { $0.phase = .saving }
         await store.receive(.saveResponse(.success(echoed), replacesPaths: true)) {
             $0.phase = .loaded
             $0.loaded = echoed
@@ -124,7 +124,7 @@ extension FolderSizeSettingsFeatureTests {
     func savingIsOffUntilThePathsChange() async {
         let store = store(state: loadedState(settings(paths: ["a"])))
 
-        await store.send(.saveTapped)
+        await store.send(.saveButtonTapped)
 
         #expect(!store.state.isSaveEnabled)
         #expect(patches.value.isEmpty)
@@ -138,11 +138,11 @@ extension FolderSizeSettingsFeatureTests {
         )
 
         await store.send(.newPathChanged("a")) { $0.newPath = "a" }
-        await store.send(.addPathTapped) {
+        await store.send(.addPathButtonTapped) {
             $0.draftPaths = ["a"]
             $0.newPath = ""
         }
-        await store.send(.saveTapped) { $0.phase = .saving }
+        await store.send(.saveButtonTapped) { $0.phase = .saving }
         await store.receive(.saveResponse(.failure(.server(statusCode: 500)), replacesPaths: true)) {
             $0.phase = .loaded
             $0.errorMessage = L10n.Error.server(500)

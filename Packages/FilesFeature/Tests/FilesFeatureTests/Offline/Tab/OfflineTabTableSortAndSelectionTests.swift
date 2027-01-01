@@ -54,13 +54,13 @@ struct OfflineTabTableSortAndSelectionTests {
     func aHeaderTapSortsANewColumnAscendingAndFlipsTheSortedOne() async {
         let store = TestStore(initialState: OfflineTabFeature.State()) { OfflineTabFeature() }
 
-        await store.send(.sortHeaderTapped(.name)) { $0.sortDirection = .descending }
-        await store.send(.sortHeaderTapped(.size)) {
+        await store.send(.sortHeaderButtonTapped(.name)) { $0.sortDirection = .descending }
+        await store.send(.sortHeaderButtonTapped(.size)) {
             $0.sortOption = .size
             $0.sortDirection = .ascending
         }
-        await store.send(.sortHeaderTapped(.size)) { $0.sortDirection = .descending }
-        await store.send(.sortHeaderTapped(.name)) {
+        await store.send(.sortHeaderButtonTapped(.size)) { $0.sortDirection = .descending }
+        await store.send(.sortHeaderButtonTapped(.name)) {
             $0.sortOption = .name
             $0.sortDirection = .ascending
         }

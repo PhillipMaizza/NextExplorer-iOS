@@ -63,13 +63,13 @@ struct AccountSwitcherFeatureTests {
         (.failed, .failed),
         (.signOutFailed, .failed),
     ])
-    func cancelTapped(from: Change, expected: Change) async {
+    func cancelButtonTapped(from: Change, expected: Change) async {
         let store = makeStore(change: from)
 
         if from == expected {
-            await store.send(.cancelSignOutTapped)
+            await store.send(.cancelSignOutButtonTapped)
         } else {
-            await store.send(.cancelSignOutTapped) { $0.accountChange = expected }
+            await store.send(.cancelSignOutButtonTapped) { $0.accountChange = expected }
         }
     }
 
@@ -81,10 +81,10 @@ struct AccountSwitcherFeatureTests {
         (.failed, false),
         (.signOutFailed, true),
     ])
-    func confirmTapped(from: Change, signsOut: Bool) async {
+    func confirmButtonTapped(from: Change, signsOut: Bool) async {
         let store = makeStore(change: from)
 
-        await store.send(.confirmSignOutTapped)
+        await store.send(.confirmSignOutButtonTapped)
         if signsOut {
             await store.receive(\.delegate, .signOut)
         }
@@ -94,14 +94,14 @@ struct AccountSwitcherFeatureTests {
     func tappingTheActiveAccountSwitchesNothing() async {
         let store = makeStore()
 
-        await store.send(.switchAccountTapped("active"))
+        await store.send(.switchAccountButtonTapped("active"))
     }
 
     @Test
     func tappingAnotherAccountAsksTheRootToSwitch() async {
         let store = makeStore()
 
-        await store.send(.switchAccountTapped("other"))
+        await store.send(.switchAccountButtonTapped("other"))
         await store.receive(\.delegate, .switchRequested("other"))
     }
 
@@ -126,9 +126,9 @@ struct AccountSwitcherFeatureTests {
         let store = makeStore()
 
         await store.send(.removeAccountConfirmed)
-        await store.send(.removeAccountTapped(other)) { $0.accountPendingRemoval = other }
+        await store.send(.removeAccountButtonTapped(other)) { $0.accountPendingRemoval = other }
         await store.send(.removeAccountCancelled) { $0.accountPendingRemoval = nil }
-        await store.send(.removeAccountTapped(other)) { $0.accountPendingRemoval = other }
+        await store.send(.removeAccountButtonTapped(other)) { $0.accountPendingRemoval = other }
         await store.send(.removeAccountConfirmed) { $0.accountPendingRemoval = nil }
         await store.receive(\.delegate, .removeAccount("other"))
     }
@@ -139,9 +139,9 @@ struct AccountSwitcherFeatureTests {
         let server = SettingsTestSupport.serverURL
 
         await store.send(.accountPanelChanged(.addAccount)) { $0.accountPanel = .addAccount }
-        await store.send(.addAccountTapped(on: nil))
+        await store.send(.addAccountButtonTapped(on: nil))
         await store.receive(\.delegate, .addAccountRequested(on: nil))
-        await store.send(.addAccountTapped(on: server))
+        await store.send(.addAccountButtonTapped(on: server))
         await store.receive(\.delegate, .addAccountRequested(on: server))
     }
 

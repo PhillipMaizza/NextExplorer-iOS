@@ -76,7 +76,7 @@ public struct LoginFormFeature {
         case ssoButtonTapped
         case oidcResponse(Result<User, AuthClientError>, URL)
         case accountAlreadyAdded(String)
-        case changeClientCertificateTapped
+        case changeClientCertificateButtonTapped
         case secondFactor(SecondFactorFeature.Action)
         case certificate(LoginCertificateFeature.Action)
         case delegate(Delegate)
@@ -335,9 +335,9 @@ public struct LoginFormFeature {
                 state.errorMessage = L10n.Login.errorAccountAlreadyAdded(name)
                 return closesCodePage
 
-            case .changeClientCertificateTapped:
+            case .changeClientCertificateButtonTapped:
                 guard let origin = Self.origin(scheme: state.scheme, host: state.host) else { return .none }
-                return .send(.certificate(.changeTapped(origin)))
+                return .send(.certificate(.changeButtonTapped(origin)))
 
             case .certificate(.delegate(.installed)):
                 return .send(.testConnectionButtonTapped)

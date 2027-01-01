@@ -56,7 +56,7 @@
         func downloadsThenOpens() async {
             let store = store(source: .remote(report, serverURL: BrowseTestSupport.serverURL))
 
-            await store.send(.openTapped(Constants.editor)) { $0.phase = .working }
+            await store.send(.openButtonTapped(Constants.editor)) { $0.phase = .working }
             await store.receive(\.finished) { $0.phase = .idle }
 
             #expect(opened.value == [Opened(
@@ -73,7 +73,7 @@
                 download: { _, _ in throw FilesClientError.offline }
             )
 
-            await store.send(.openTapped(nil)) { $0.phase = .working }
+            await store.send(.openButtonTapped(nil)) { $0.phase = .working }
             await store.receive(\.finished) { $0.phase = .idle }
 
             #expect(opened.value == [Opened(source: Constants.local, name: "notes.txt", app: nil)])
@@ -86,13 +86,13 @@
                 download: { _, _ in throw FilesClientError.offline }
             )
 
-            await store.send(.openTapped(nil)) { $0.phase = .working }
+            await store.send(.openButtonTapped(nil)) { $0.phase = .working }
             await store.receive(\.failed) { $0.phase = .failed }
             #expect(store.state.errorMessage == L10n.OpenWith.failed)
             #expect(failures.value == [L10n.OpenWith.failed])
             #expect(opened.value.isEmpty)
 
-            await store.send(.openTapped(nil)) { $0.phase = .working }
+            await store.send(.openButtonTapped(nil)) { $0.phase = .working }
             await store.receive(\.failed) { $0.phase = .failed }
         }
 
@@ -100,7 +100,7 @@
         func unavailableFails() async {
             let store = store(source: .unavailable)
 
-            await store.send(.openTapped(nil)) { $0.phase = .working }
+            await store.send(.openButtonTapped(nil)) { $0.phase = .working }
             await store.receive(\.failed) { $0.phase = .failed }
         }
 
@@ -108,11 +108,82 @@
         func viewsAsText() async {
             let store = store(source: .local(Constants.local))
 
-            await store.send(.viewAsTextTapped) { $0.phase = .working }
+            await store.send(.viewAsTextButtonTapped) { $0.phase = .working }
             await store.receive(\.textRead) {
                 $0.phase = .idle
                 $0.rawText = RawTextDocument(id: UUID(0), name: "notes.txt", text: "hello")
             }
+        }
+    }
+#endif
+
+#if os(macOS)
+    extension OpenWithFeatureTests {
+        @Test("Print downloads a printable server file, sends it to the printer and goes idle")
+        func printsAPrintableFile() async {
+            let printed = LockIsolated<[URL]>([])
+            let store = TestStore(initialState: OpenWithFeature.State(
+                source: .remote(report, serverURL: BrowseTestSupport.serverURL),
+                apps: nil
+            )) {
+                OpenWithFeature(onFailure: { _ in })
+            } withDependencies: {
+                $0.filesClient.downloadRawFile = { _, _ in Constants.downloaded }
+                $0.workspaceClient.print = { url, _ in printed.withValue { $0.append(url) } }
+            }
+
+            await store.send(.printButtonTapped) { $0.phase = .working }
+            await store.receive(\.finished) { $0.phase = .idle }
+
+            #expect(printed.value == [Constants.downloaded])
+        }
+
+        @Test("Print does nothing for a file that cannot be printed")
+        func ignoresAnUnprintableFile() async {
+            let store = TestStore(initialState: OpenWithFeature.State(
+                source: .local(URL(fileURLWithPath: "/device/archive.zip")),
+                apps: nil
+            )) {
+                OpenWithFeature(onFailure: { _ in })
+            }
+
+            await store.send(.printButtonTapped)
+        }
+
+        @Test(
+            "View as Text is offered for text and source files and for names with no extension, not for others",
+            arguments: [
+                ("notes.txt", true),
+                ("main.swift", true),
+                ("Makefile", true),
+                ("photo.png", false),
+                ("report.pdf", false),
+                ("data.zzunknown", false),
+            ]
+        )
+        func viewAsTextFollowsTheFileType(name: String, canView: Bool) {
+            let state = OpenWithFeature.State(source: .local(URL(fileURLWithPath: "/device/\(name)")), apps: nil)
+
+            #expect(state.canViewAsText == canView)
+        }
+
+        @Test("A file with no name cannot be viewed as text")
+        func anUnavailableSourceCannotBeViewedAsText() {
+            #expect(!OpenWithFeature.State(source: .unavailable, apps: nil).canViewAsText)
+        }
+
+        @Test("Working and failed phases are reported for the spinner and the message")
+        func phasesDriveTheSpinnerAndTheMessage() {
+            var state = OpenWithFeature.State(source: .unavailable, apps: nil)
+            #expect(!state.isWorking)
+            #expect(state.errorMessage == nil)
+
+            state.phase = .working
+            #expect(state.isWorking)
+
+            state.phase = .failed
+            #expect(!state.isWorking)
+            #expect(state.errorMessage == L10n.OpenWith.failed)
         }
     }
 #endif

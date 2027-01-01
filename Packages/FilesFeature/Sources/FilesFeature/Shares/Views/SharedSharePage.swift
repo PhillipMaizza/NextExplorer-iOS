@@ -71,7 +71,7 @@ struct SharedSharePage: View {
                         directLinkMode: directLinkMode,
                         isExpired: isExpired,
                         onCopied: onCopied,
-                        onSetNewDate: { store.send(.editTapped(share)) }
+                        onSetNewDate: { store.send(.editButtonTapped(share)) }
                     )
                     .clearRow()
                     .padding(.top, .space12)
@@ -122,8 +122,8 @@ struct SharedSharePage: View {
             if isByMe {
                 Section {
                     HStack(spacing: .space8) {
-                        action(L10n.Common.edit, style: .primaryOnSurface) { store.send(.editTapped(share)) }
-                        action(L10n.Common.delete, style: .error) { store.send(.deleteTapped(share)) }
+                        action(L10n.Common.edit, style: .primaryOnSurface) { store.send(.editButtonTapped(share)) }
+                        action(L10n.Common.delete, style: .error) { store.send(.deleteButtonTapped(share)) }
                             .accessibilityIdentifier(AccessibilityIdentifiers.Shared.deleteShare)
                     }
                     .clearRow()

@@ -161,17 +161,17 @@ struct VersionedFilesFeatureTests: VersionedFilesTestSupport {
             VersionedFilesPage(files: files, total: 60, offset: offset)
         })
 
-        await store.send(.nextPageTapped) {
+        await store.send(.nextPageButtonTapped) {
             $0.offset = 25
             $0.running.insert(.reloading)
         }
         await receivePage(store, VersionedFilesPage(files: files, total: 60, offset: 25))
-        await store.send(.nextPageTapped) {
+        await store.send(.nextPageButtonTapped) {
             $0.offset = 50
             $0.running.insert(.reloading)
         }
         await receivePage(store, VersionedFilesPage(files: files, total: 60, offset: 50))
-        await store.send(.previousPageTapped) {
+        await store.send(.previousPageButtonTapped) {
             $0.offset = 25
             $0.running.insert(.reloading)
         }
@@ -184,8 +184,8 @@ struct VersionedFilesFeatureTests: VersionedFilesTestSupport {
     func nextDoesNothingOnTheLastPageAndPreviousDoesNothingOnTheFirst() async {
         let store = makeStore(loadedState(files: [file("f1")], total: 1))
 
-        await store.send(.nextPageTapped)
-        await store.send(.previousPageTapped)
+        await store.send(.nextPageButtonTapped)
+        await store.send(.previousPageButtonTapped)
         #expect(pageCalls.value.isEmpty)
     }
 
@@ -197,7 +197,7 @@ struct VersionedFilesFeatureTests: VersionedFilesTestSupport {
         let page = VersionedFilesPage(files: files, total: 60, offset: 25)
         let store = makeStore(state, page: { _, _ in page })
 
-        await store.send(.nextPageTapped) {
+        await store.send(.nextPageButtonTapped) {
             $0.offset = 25
             $0.expanded = []
             $0.running.insert(.reloading)

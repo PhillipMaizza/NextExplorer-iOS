@@ -27,7 +27,11 @@
                 actions: SelectSortActions(
                     toggleSelectMode: { store.send(.selectModeToggled) },
                     toggleSelectAll: {
-                        store.send(isAllSelected ? .deselectAllTapped : .selectAllTapped(pinnedPaths: pinnedPaths))
+                        store.send(
+                            isAllSelected
+                                ? .deselectAllButtonTapped
+                                : .selectAllButtonTapped(pinnedPaths: pinnedPaths)
+                        )
                     },
                     toggleViewMode: onToggleViewMode
                 )

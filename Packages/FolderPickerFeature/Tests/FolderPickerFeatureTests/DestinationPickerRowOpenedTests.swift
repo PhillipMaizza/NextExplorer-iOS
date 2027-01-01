@@ -137,7 +137,7 @@ struct DestinationPickerRowOpenedTests: DestinationPickerTestHelpers {
             }
         }
 
-        await store.send(.newFolderTapped) { $0.newFolder = .init() }
+        await store.send(.newFolderButtonTapped) { $0.newFolder = .init() }
         await store.send(.newFolder(.presented(.binding(.set(\.name, TestFolder.archive))))) {
             $0.newFolder?.name = TestFolder.archive
         }
@@ -196,7 +196,7 @@ struct DestinationPickerRowOpenedTests: DestinationPickerTestHelpers {
             $0.filesClient.browse = { _, path in BrowseResult(items: [documents], access: access(), path: path) }
         }
 
-        await store.send(.retryTapped) {
+        await store.send(.retryButtonTapped) {
             $0.phase = .loading
             $0.currentAccess = nil
         }

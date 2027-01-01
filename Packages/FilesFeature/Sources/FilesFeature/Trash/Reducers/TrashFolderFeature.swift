@@ -82,17 +82,17 @@ public struct TrashFolderFeature {
 
     public enum Action: Equatable, Sendable {
         case task
-        case retryTapped
+        case retryButtonTapped
         case loadResponse(path: String, Result<TrashFolderListing, FilesClientError>)
-        case entryTapped(TrashEntry)
-        case upTapped
-        case crumbTapped(path: String)
+        case entryButtonTapped(TrashEntry)
+        case upButtonTapped
+        case crumbButtonTapped(path: String)
         case selectModeToggled
         case selectionToggled(TrashEntry.ID)
-        case selectAllTapped
-        case restoreTapped([TrashEntry])
-        case restoreToTapped([TrashEntry])
-        case restoreFolderTapped
+        case selectAllButtonTapped
+        case restoreButtonTapped([TrashEntry])
+        case restoreToButtonTapped([TrashEntry])
+        case restoreFolderButtonTapped
         case textDismissed
         case textResponse(Result<TrashText, FilesClientError>)
         case restore(TrashRestoreFeature.Action)
@@ -122,7 +122,7 @@ public struct TrashFolderFeature {
                 guard state.phase.shouldLoadOnAppear else { return .none }
                 return load(&state)
 
-            case .retryTapped:
+            case .retryButtonTapped:
                 return load(&state)
 
             case let .loadResponse(path, .success(listing)):
@@ -141,7 +141,7 @@ public struct TrashFolderFeature {
                 state.phase = .failure(error, message: error == .offline ? nil : L10n.Trash.folderLoadFailed)
                 return .none
 
-            case let .entryTapped(entry):
+            case let .entryButtonTapped(entry):
                 if state.isSelecting {
                     return .send(.selectionToggled(entry.id))
                 }
@@ -159,12 +159,12 @@ public struct TrashFolderFeature {
                 .map(Action.textResponse)
                 .cancellable(id: CancelID.text, cancelInFlight: true)
 
-            case .upTapped:
+            case .upButtonTapped:
                 guard state.canGoUp else { return .none }
                 state.path = state.path.split(separator: "/").dropLast().joined(separator: "/")
                 return load(&state)
 
-            case let .crumbTapped(path):
+            case let .crumbButtonTapped(path):
                 guard path != state.path else { return .none }
                 state.path = path
                 return load(&state)
@@ -189,19 +189,19 @@ public struct TrashFolderFeature {
                 state.selectedNames.formSymmetricDifference([name])
                 return .none
 
-            case .selectAllTapped:
+            case .selectAllButtonTapped:
                 state.selectedNames = state.isAllSelected ? [] : Set(state.entries.map(\.id))
                 return .none
 
-            case let .restoreTapped(entries):
+            case let .restoreButtonTapped(entries):
                 guard let target = target(state, entries) else { return .none }
                 return .send(.restore(.restore(target, shareCount: entries.reduce(0) { $0 + $1.shareCount })))
 
-            case let .restoreToTapped(entries):
+            case let .restoreToButtonTapped(entries):
                 guard let target = target(state, entries) else { return .none }
                 return .send(.restore(.restoreTo(target, shareCount: entries.reduce(0) { $0 + $1.shareCount })))
 
-            case .restoreFolderTapped:
+            case .restoreFolderButtonTapped:
                 guard !state.restore.isRestoring else { return .none }
                 state.mode = .restoringWholeFolder
                 return .send(.restore(.restore(.items([state.item.id]), shareCount: state.item.shareCount)))

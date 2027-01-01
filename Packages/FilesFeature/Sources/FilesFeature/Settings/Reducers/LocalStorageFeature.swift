@@ -13,19 +13,21 @@ public struct LocalStorageFeature {
         var cacheSize: Int64 = 0
         var removeAllDownloadsPhase = ConfirmPhase.idle
         var clearCachePhase = ConfirmPhase.idle
+        var downloadsEpoch = 0
+        var cacheEpoch = 0
         @Shared(.inMemory(DownloadAccountScope.sharedKey)) var downloadScope = ""
     }
 
     public enum Action: Equatable, Sendable {
         case appeared
-        case removeAllDownloadsTapped
+        case removeAllDownloadsButtonTapped
         case removeAllDownloadsCancelled
         case removeAllDownloadsConfirmed
         case removeAllDownloadsResponse
-        case hasDownloadsResponse(Bool)
-        case downloadsSizeResponse(Int64)
-        case cacheSizeResponse(Int64)
-        case clearCacheTapped
+        case hasDownloadsResponse(Bool, epoch: Int)
+        case downloadsSizeResponse(Int64, epoch: Int)
+        case cacheSizeResponse(Int64, epoch: Int)
+        case clearCacheButtonTapped
         case clearCacheCancelled
         case clearCacheConfirmed
         case clearCacheResponse
@@ -57,14 +59,16 @@ public struct LocalStorageFeature {
         let jsonCacheStore = jsonCacheStore
         let localThumbnailStore = localThumbnailStore
         let sizeScope = cacheScope.current()
+        let downloadsEpoch = state.downloadsEpoch
+        let cacheEpoch = state.cacheEpoch
         return .run { send in
             let downloads = (try? localDownloadStore.list(downloadScope)) ?? []
-            await send(.hasDownloadsResponse(!downloads.isEmpty))
-            await send(.downloadsSizeResponse(downloads.reduce(0) { $0 + $1.size }))
+            await send(.hasDownloadsResponse(!downloads.isEmpty, epoch: downloadsEpoch))
+            await send(.downloadsSizeResponse(downloads.reduce(0) { $0 + $1.size }, epoch: downloadsEpoch))
             await send(.cacheSizeResponse(Self.cacheSizeBytes(
                 scope: sizeScope, preview: previewCacheStore, directories: directoryCacheStore,
                 lists: jsonCacheStore, uploadThumbnails: localThumbnailStore
-            )))
+            ), epoch: cacheEpoch))
         }
     }
 
@@ -106,16 +110,19 @@ public struct LocalStorageFeature {
         case .appeared:
             return load(state)
 
-        case let .hasDownloadsResponse(hasDownloads):
+        case let .hasDownloadsResponse(hasDownloads, epoch) where epoch == state.downloadsEpoch:
             state.hasDownloads = hasDownloads
             return .none
 
-        case let .downloadsSizeResponse(size):
+        case let .downloadsSizeResponse(size, epoch) where epoch == state.downloadsEpoch:
             state.downloadsSize = size
             return .none
 
-        case let .cacheSizeResponse(size):
+        case let .cacheSizeResponse(size, epoch) where epoch == state.cacheEpoch:
             state.cacheSize = size
+            return .none
+
+        case .hasDownloadsResponse, .downloadsSizeResponse, .cacheSizeResponse:
             return .none
 
         default:
@@ -125,7 +132,7 @@ public struct LocalStorageFeature {
 
     func reduceRemovals(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .removeAllDownloadsTapped:
+        case .removeAllDownloadsButtonTapped:
             state.removeAllDownloadsPhase.ask()
             return .none
 
@@ -136,6 +143,7 @@ public struct LocalStorageFeature {
         case .removeAllDownloadsConfirmed:
             guard state.removeAllDownloadsPhase == .confirming else { return .none }
             state.removeAllDownloadsPhase = .running
+            state.downloadsEpoch += 1
             return removeAllDownloads(scope: state.downloadScope)
 
         case .removeAllDownloadsResponse:
@@ -144,7 +152,7 @@ public struct LocalStorageFeature {
             state.downloadsSize = 0
             return .send(.delegate(.allDownloadsRemoved))
 
-        case .clearCacheTapped:
+        case .clearCacheButtonTapped:
             state.clearCachePhase.ask()
             return .none
 
@@ -155,6 +163,7 @@ public struct LocalStorageFeature {
         case .clearCacheConfirmed:
             guard state.clearCachePhase == .confirming else { return .none }
             state.clearCachePhase = .running
+            state.cacheEpoch += 1
             return clearCache()
 
         case .clearCacheResponse:

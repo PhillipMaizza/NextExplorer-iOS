@@ -130,25 +130,25 @@ public struct UserDetailFeature {
         case listAnswered(User, otherUsers: [User])
         case volumes(UserVolumesFeature.Action)
 
-        case saveProfileTapped
+        case saveProfileButtonTapped
         case profileResponse(Result<User, FilesClientError>)
 
-        case grantAdminTapped
+        case grantAdminButtonTapped
         case grantAdminCancelled
         case grantAdminConfirmed
         case rolesResponse(Result<User, FilesClientError>)
 
-        case securityResetTapped(UserSecurityReset)
+        case securityResetButtonTapped(UserSecurityReset)
         case securityResetConfirmed
         case securityResetCancelled
         case securityResetResponse(User.ID, UserSecurityReset, Result<Bool, FilesClientError>)
 
-        case deleteUserTapped(User)
+        case deleteUserButtonTapped(User)
         case deleteUserConfirmed
         case deleteUserCancelled
         case deleteUserResponse(User.ID, Result<Bool, FilesClientError>)
 
-        case setPasswordTapped
+        case setPasswordButtonTapped
 
         @CasePathable
         public enum Delegate: Equatable, Sendable {

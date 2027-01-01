@@ -28,13 +28,13 @@ public struct AccountSwitcherFeature {
     public enum Action: Equatable, Sendable {
         case accountPanelChanged(SettingsFeature.State.AccountPanel)
         case signOutButtonTapped
-        case cancelSignOutTapped
-        case confirmSignOutTapped
-        case switchAccountTapped(String)
+        case cancelSignOutButtonTapped
+        case confirmSignOutButtonTapped
+        case switchAccountButtonTapped(String)
         case switchDiscardingChangesConfirmed
         case switchDiscardingChangesCancelled
-        case addAccountTapped(on: URL?)
-        case removeAccountTapped(AccountSummary)
+        case addAccountButtonTapped(on: URL?)
+        case removeAccountButtonTapped(AccountSummary)
         case removeAccountCancelled
         case removeAccountConfirmed
         case signOutStarted
@@ -71,7 +71,7 @@ public struct AccountSwitcherFeature {
             state.accountChange = .confirmingSignOut
             return .none
 
-        case .cancelSignOutTapped:
+        case .cancelSignOutButtonTapped:
             switch state.accountChange {
             case .confirmingSignOut: state.accountChange = .idle
             case .signOutFailed: state.accountChange = .failed
@@ -79,7 +79,7 @@ public struct AccountSwitcherFeature {
             }
             return .none
 
-        case .confirmSignOutTapped:
+        case .confirmSignOutButtonTapped:
             guard state.accountChange == .confirmingSignOut || state.accountChange == .signOutFailed else {
                 return .none
             }
@@ -92,7 +92,7 @@ public struct AccountSwitcherFeature {
 
     func reduceSwitchAndRemove(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .switchAccountTapped(id):
+        case let .switchAccountButtonTapped(id):
             guard state.accounts.first(where: { $0.id == id })?.isActive != true else { return .none }
             return .send(.delegate(.switchRequested(id)))
 
@@ -105,10 +105,10 @@ public struct AccountSwitcherFeature {
             state.accountPendingSwitch = nil
             return .none
 
-        case let .addAccountTapped(serverURL):
+        case let .addAccountButtonTapped(serverURL):
             return .send(.delegate(.addAccountRequested(on: serverURL)))
 
-        case let .removeAccountTapped(account):
+        case let .removeAccountButtonTapped(account):
             state.accountPendingRemoval = account
             return .none
 
@@ -157,9 +157,10 @@ public struct AccountSwitcherFeature {
             state.accountPendingSwitch = id
             return .none
 
-        case .accountPanelChanged, .signOutButtonTapped, .cancelSignOutTapped, .confirmSignOutTapped,
-             .switchAccountTapped, .switchDiscardingChangesConfirmed, .switchDiscardingChangesCancelled,
-             .addAccountTapped, .removeAccountTapped, .removeAccountCancelled, .removeAccountConfirmed, .delegate:
+        case .accountPanelChanged, .signOutButtonTapped, .cancelSignOutButtonTapped, .confirmSignOutButtonTapped,
+             .switchAccountButtonTapped, .switchDiscardingChangesConfirmed, .switchDiscardingChangesCancelled,
+             .addAccountButtonTapped, .removeAccountButtonTapped, .removeAccountCancelled, .removeAccountConfirmed,
+             .delegate:
             return .none
         }
     }

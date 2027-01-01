@@ -29,8 +29,8 @@ struct FavoritesSelectionAndRemovalTests: FavoritesTestSupport {
         }
 
         // The second tap is ignored while the first request runs, so only one is ever sent.
-        await store.send(.removeTapped(favorite)) { $0.removingIDs = [favorite.id] }
-        await store.send(.removeTapped(favorite))
+        await store.send(.removeButtonTapped(favorite)) { $0.removingIDs = [favorite.id] }
+        await store.send(.removeButtonTapped(favorite))
         gate.open()
         await store.receive(\.removeResponse) {
             $0.removingIDs = []
@@ -107,10 +107,10 @@ struct FavoritesSelectionAndRemovalTests: FavoritesTestSupport {
             FavoritesFeature()
         }
 
-        await store.send(.selectAllTapped) {
+        await store.send(.selectAllButtonTapped) {
             $0.selectedFavoriteIDs = ["1", "2"]
         }
-        await store.send(.deselectAllTapped) {
+        await store.send(.deselectAllButtonTapped) {
             $0.selectedFavoriteIDs = []
         }
     }
@@ -131,7 +131,7 @@ struct FavoritesSelectionAndRemovalTests: FavoritesTestSupport {
             $0.filesClient.removeFavorite = { _, _ in }
         }
 
-        await store.send(.bulkRemoveTapped) {
+        await store.send(.bulkRemoveButtonTapped) {
             $0.bulkRemovePhase = .confirming
         }
         await store.send(.bulkRemoveConfirmed) {
@@ -151,6 +151,6 @@ struct FavoritesSelectionAndRemovalTests: FavoritesTestSupport {
             FavoritesFeature()
         }
 
-        await store.send(.bulkRemoveTapped)
+        await store.send(.bulkRemoveButtonTapped)
     }
 }

@@ -8,7 +8,7 @@ import Localization
 extension UserDetailFeature {
     func reduceRoles(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .grantAdminTapped:
+        case .grantAdminButtonTapped:
             guard !state.user.isAdmin, !state.isUpdatingRoles else { return .none }
             state.userToGrantAdmin = state.user
             return .none
@@ -54,7 +54,7 @@ extension UserDetailFeature {
 
     func reduceSecurity(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .securityResetTapped(reset):
+        case let .securityResetButtonTapped(reset):
             state.securityResetToConfirm = reset
             return reset == .lock ? .send(.securityResetConfirmed) : .none
 
@@ -99,7 +99,7 @@ extension UserDetailFeature {
 
     func reduceDelete(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .deleteUserTapped(user):
+        case let .deleteUserButtonTapped(user):
             state.userToDelete = user
             return .none
 
@@ -130,7 +130,7 @@ extension UserDetailFeature {
             state.errorMessage = error.userMessage
             return .none
 
-        case .setPasswordTapped:
+        case .setPasswordButtonTapped:
             return .send(.delegate(.setPasswordRequested(state.user)))
 
         default:

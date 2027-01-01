@@ -42,7 +42,7 @@ extension AppSuites {
         func activeAccountOpensTheFolder() async {
             let store = makeStore(signedIn(accounts: [AppFixtures.summaryA]))
 
-            await store.send(.uploadNotificationTapped(tap(AppFixtures.accountA)))
+            await store.send(.uploadNotificationButtonTapped(tap(AppFixtures.accountA)))
             await store.receive(\.destination.authenticated.mainTab.goToFolderRequested, TestPath.filesDocuments)
         }
 
@@ -50,7 +50,7 @@ extension AppSuites {
         func coldLaunchKeepsTheFolder() async {
             let store = makeStore(AppFeature.State())
 
-            await store.send(.uploadNotificationTapped(tap(AppFixtures.accountA))) {
+            await store.send(.uploadNotificationButtonTapped(tap(AppFixtures.accountA))) {
                 $0.pendingUploadFolder = AppFeature.PendingUploadFolder(tap: tap(AppFixtures.accountA))
             }
         }
@@ -70,7 +70,7 @@ extension AppSuites {
         func otherAccountIsSwitchedToThenOpens() async {
             let store = makeStore(signedIn(accounts: [AppFixtures.summaryA, AppFixtures.summaryB]))
 
-            await store.send(.uploadNotificationTapped(tap(AppFixtures.accountB, SampleName.photos))) {
+            await store.send(.uploadNotificationButtonTapped(tap(AppFixtures.accountB, SampleName.photos))) {
                 $0.pendingUploadFolder = AppFeature.PendingUploadFolder(
                     tap: tap(AppFixtures.accountB, SampleName.photos),
                     hasRequestedSwitch: true
@@ -104,7 +104,7 @@ extension AppSuites {
         func appFeatureRoutesTheTap() async {
             let store = TestStore(initialState: AppFeature.State()) { AppFeature() }
 
-            await store.send(.uploadNotificationTapped(tap(AppFixtures.accountA))) {
+            await store.send(.uploadNotificationButtonTapped(tap(AppFixtures.accountA))) {
                 $0.pendingUploadFolder = AppFeature.PendingUploadFolder(tap: tap(AppFixtures.accountA))
             }
         }
@@ -113,7 +113,7 @@ extension AppSuites {
         func signedOutAccountIsDropped() async {
             let store = makeStore(signedIn(accounts: [AppFixtures.summaryA]))
 
-            await store.send(.uploadNotificationTapped(tap(AppFixtures.accountB, SampleName.photos)))
+            await store.send(.uploadNotificationButtonTapped(tap(AppFixtures.accountB, SampleName.photos)))
         }
     }
 }

@@ -178,7 +178,7 @@ struct DownloadQueueFeatureTests {
         await store.receive(\.downloadResponse) { $0.jobs[id: UUID(0)]?.status = .failed(failure) }
         await store.receive(.delegate(.queueFinished(finished(saved: 0, failed: 1))))
 
-        await store.send(.retryAllFailedTapped) {
+        await store.send(.retryAllFailedButtonTapped) {
             $0.jobs[id: UUID(0)]?.status = .queued
             $0.jobs[id: UUID(0)]?.startedAt = nil
         }
@@ -202,12 +202,12 @@ struct DownloadQueueFeatureTests {
             }
         }
 
-        await store.send(.retryTapped(id: UUID(0))) {
+        await store.send(.retryButtonTapped(id: UUID(0))) {
             $0.jobs[id: UUID(0)]?.status = .queued
             $0.jobs[id: UUID(0)]?.startedAt = nil
         }
         await receiveStart(store, id: 0)
-        await store.send(.cancelJobTapped(id: UUID(0))) { $0.jobs.remove(id: UUID(0)) }
+        await store.send(.cancelJobButtonTapped(id: UUID(0))) { $0.jobs.remove(id: UUID(0)) }
         await store.receive(\.startNextIfIdle)
         await store.finish()
         #expect(store.state.jobs[id: UUID(1)]?.status == .failed(TestFailure.boom))
@@ -219,8 +219,8 @@ struct DownloadQueueFeatureTests {
         state.jobs = [Job(id: UUID(0), item: file(TestFile.aMKV), status: .completed)]
         let store = makeStore(state)
 
-        await store.send(.retryTapped(id: UUID(0)))
-        await store.send(.retryAllFailedTapped)
+        await store.send(.retryButtonTapped(id: UUID(0)))
+        await store.send(.retryAllFailedButtonTapped)
     }
 
     @Test

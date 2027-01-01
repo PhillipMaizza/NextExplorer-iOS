@@ -31,7 +31,7 @@ struct ThumbnailSettingsView: View {
                     }
 
                     DSButton(L10n.ThumbnailSettings.saveButton, style: .primary, isLoading: store.isSaving) {
-                        store.send(.saveTapped)
+                        store.send(.saveButtonTapped)
                     }
                     .disabled(!store.isSaveEnabled)
                     .padding(.top, .space4)
@@ -118,11 +118,15 @@ struct ThumbnailSettingsView: View {
         let step: Int
     }
 
-    private func numericSection(_ option: NumericOption, value: Int, onChange: @escaping (Int) -> Void) -> some View {
+    private func numericSection(
+        _ option: NumericOption,
+        value: Int,
+        onChange: @escaping @MainActor (Int) -> Void
+    ) -> some View {
         Card {
             VStack(alignment: .leading, spacing: Metrics.rowSpacing) {
                 Stepper(
-                    value: Binding(get: { value }, set: { onChange($0) }),
+                    value: .forwarding(value, to: onChange),
                     in: option.range,
                     step: option.step
                 ) {

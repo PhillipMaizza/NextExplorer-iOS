@@ -26,11 +26,11 @@ extension BrowseFeature {
             state.selectedItemIDs = ids.intersection(state.items.ids)
             return .none
 
-        case .selectAllTapped:
+        case .selectAllButtonTapped:
             state.selectedItemIDs = Set(state.displayedItems.map(\.id))
             return .none
 
-        case .deselectAllTapped:
+        case .deselectAllButtonTapped:
             state.selectedItemIDs = []
             return .none
 
@@ -41,12 +41,12 @@ extension BrowseFeature {
 
     func reduceBulkDelete(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .bulkDeleteTapped:
+        case .bulkDeleteButtonTapped:
             let selected = state.selectedItems
             guard state.actions(for: selected).canDelete else { return .none }
             return .send(.delete(.deleteRequested(.selection(selected))))
 
-        case .bulkDeleteCancelTapped:
+        case .bulkDeleteCancelButtonTapped:
             guard state.bulkDeleteProgress != nil else { return .none }
             // The server stops where it was: what it already removed is gone, so read the folder again.
             return .merge(.send(.delete(.bulkDeleteStopped)), load(&state))
@@ -76,7 +76,7 @@ extension BrowseFeature {
 
     func reduceBulkDownload(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .bulkDownloadTapped:
+        case .bulkDownloadButtonTapped:
             let targets = state.selectedItems
             guard state.actions(for: targets).canDownload else { return .none }
             leaveSelectMode(&state)
@@ -113,7 +113,7 @@ extension BrowseFeature {
 
     func reduceBulkFavoriteOffline(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .bulkFavoriteTapped:
+        case .bulkFavoriteButtonTapped:
             guard state.hasLoadedFavorites else { return .none }
             return startBulkFavorite(&state)
 
@@ -128,7 +128,7 @@ extension BrowseFeature {
             let didChangeAnything = !result.added.isEmpty || !result.removed.isEmpty
             return didChangeAnything ? .send(.delegate(.favoritesChanged)) : .none
 
-        case .bulkOfflineTapped:
+        case .bulkOfflineButtonTapped:
             let targets = state.selectedItems
             guard !targets.isEmpty else { return .none }
             leaveSelectMode(&state)

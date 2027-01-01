@@ -16,7 +16,7 @@
                 isAllSelected: store.isAllSelected,
                 canSelect: store.canSelectItems && !store.isSearching,
                 onToggle: toggleSelectMode,
-                onSelectAll: { store.send(store.isAllSelected ? .deselectAllTapped : .selectAllTapped) }
+                onSelectAll: { store.send(store.isAllSelected ? .deselectAllButtonTapped : .selectAllButtonTapped) }
             )
             if !store.isSelecting {
                 PadToolbarSpacer()
@@ -60,12 +60,12 @@
         private var newMenu: some View {
             Menu {
                 if store.createAvailability.canCreateFolder {
-                    Button { store.send(.newFolderTapped) } label: {
+                    Button { store.send(.newFolderButtonTapped) } label: {
                         Label { Text(L10n.Browse.actionNewFolder) } icon: { IconKit.folder }
                     }
                 }
                 if store.createAvailability.canCreateFile {
-                    Button { store.send(.newFileTapped) } label: {
+                    Button { store.send(.newFileButtonTapped) } label: {
                         Label { Text(L10n.Browse.actionNewFile) } icon: { IconKit.newFile }
                     }
                 }

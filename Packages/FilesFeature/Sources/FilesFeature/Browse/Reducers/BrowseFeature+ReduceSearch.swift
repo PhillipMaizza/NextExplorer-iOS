@@ -8,15 +8,15 @@ import SwiftUI
 extension BrowseFeature {
     func reduceSearch(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .rowTapped(item):
+        case let .rowButtonTapped(item):
             if !state.isPreviewOutsideListing, state.items[id: item.id] == nil, let hit = state.searchHit(id: item.id) {
-                return .send(.searchResultTapped(hit))
+                return .send(.searchResultButtonTapped(hit))
             }
             guard item.isDirectory else {
                 // Google Drive stub files (`.gsheet`, `.gdoc`, …) link out to a real
                 // Google document: open that, don't show the JSON stub.
                 if item.isGoogleDocsPointer {
-                    return .send(.preview(.googleDocsPointerTapped(item)))
+                    return .send(.preview(.googleDocsPointerButtonTapped(item)))
                 }
                 // Sets `previewItem` unconditionally so the viewer presents immediately.
                 // • Files the app has no viewer for (archives it can't browse, known
@@ -65,7 +65,7 @@ extension BrowseFeature {
 
     func reduceSearchHits(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .searchResultTapped(result):
+        case let .searchResultButtonTapped(result):
             guard !result.isDirectory else {
                 // Opening a folder ends the search, as in Finder, so the search never carries
                 // into the folder it opens.
@@ -84,16 +84,16 @@ extension BrowseFeature {
                 return .concatenate(
                     .send(.preview(.outsideListingMarked)),
                     .send(.offline(.kept([item.id], isPinned: true))),
-                    .send(.rowTapped(item))
+                    .send(.rowButtonTapped(item))
                 )
             } else if pinned.coveringRoot(of: item.id) != nil {
                 return .concatenate(
                     .send(.preview(.outsideListingMarked)),
                     .send(.offline(.kept([item.id], isPinned: false))),
-                    .send(.rowTapped(item))
+                    .send(.rowButtonTapped(item))
                 )
             }
-            return .concatenate(.send(.preview(.outsideListingMarked)), .send(.rowTapped(item)))
+            return .concatenate(.send(.preview(.outsideListingMarked)), .send(.rowButtonTapped(item)))
 
         default:
             return reduceSort(&state, action)

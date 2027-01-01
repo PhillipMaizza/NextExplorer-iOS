@@ -54,7 +54,7 @@ import TestUtils
                 }
             }
 
-            await store.send(.downloadTapped(item))
+            await store.send(.downloadButtonTapped(item))
             await store.finish()
 
             #expect(suggested.value == [SampleName.reportPDF])
@@ -76,7 +76,7 @@ import TestUtils
                 $0.saveLocationPicker.chooseFile = { _ in target }
             }
 
-            await store.send(.downloadTapped(item))
+            await store.send(.downloadButtonTapped(item))
             await store.receive(.delegate(.saveRequested([DownloadSaveRequest(
                 item: item,
                 target: .replacing(target)
@@ -110,7 +110,7 @@ import TestUtils
                 $0.saveLocationPicker.chooseFolder = { folder }
             }
 
-            await store.send(.bulkDownloadTapped) {
+            await store.send(.bulkDownloadButtonTapped) {
                 $0.isSelecting = false
                 $0.selectedItemIDs = []
             }

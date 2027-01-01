@@ -100,16 +100,16 @@ public struct ActivityLogFeature {
         case pageResponse(Result<ActivityPage, FilesClientError>, isMore: Bool)
         case enabledChanged(Bool)
         case retentionChanged(String)
-        case saveSettingsTapped
+        case saveSettingsButtonTapped
         case saveSettingsResponse(Result<ActivitySettings, FilesClientError>)
         case actionFilterChanged(String?)
         case outcomeFilterChanged(ActivityOutcome?)
         case queryChanged(String)
         case searchSubmitted
-        case refreshTapped
+        case refreshButtonTapped
         case refreshSettled
-        case loadMoreTapped
-        case clearTapped
+        case loadMoreButtonTapped
+        case clearButtonTapped
         case clearCancelled
         case clearConfirmed
         case clearResponse(Result<Bool, FilesClientError>)
@@ -221,7 +221,7 @@ public struct ActivityLogFeature {
                 state.settingsError = nil
                 return .none
 
-            case .saveSettingsTapped:
+            case .saveSettingsButtonTapped:
                 guard state.isSaveSettingsEnabled, let days = state.retentionDays else { return .none }
                 state.settingsStatus = .saving
                 state.settingsError = nil
@@ -273,7 +273,7 @@ public struct ActivityLogFeature {
             case .searchSubmitted:
                 return .merge(.cancel(id: CancelID.query), loadPage(&state, more: false))
 
-            case .refreshTapped:
+            case .refreshButtonTapped:
                 guard state.refreshPhase == .idle else { return .none }
                 state.refreshPhase = .running
                 return .merge(.cancel(id: CancelID.query), loadPage(&state, more: false))
@@ -282,10 +282,10 @@ public struct ActivityLogFeature {
                 state.refreshPhase = .idle
                 return .none
 
-            case .loadMoreTapped:
+            case .loadMoreButtonTapped:
                 return loadPage(&state, more: true)
 
-            case .clearTapped:
+            case .clearButtonTapped:
                 state.clearPhase.ask()
                 return .none
 
