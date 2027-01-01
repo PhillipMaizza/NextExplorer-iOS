@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import Localization
+import StoreKit
 import Testing
 import TestUtils
 @testable import TipJarFeature
@@ -130,5 +131,29 @@ struct TipJarFeatureTests {
             TipJarFeature()
         }
         await store.send(.giveButtonTapped)
+    }
+
+    @Test("a store that offers no amounts is a failure with Retry, not an empty page")
+    func noProductsIsAFailure() async {
+        let store = TestStore(initialState: TipJarFeature.State()) {
+            TipJarFeature()
+        } withDependencies: {
+            $0.storeKitTipClient.products = { [] }
+        }
+        await store.send(.task) { $0.productsPhase = .loading }
+        await store.receive(\.productsFailed) { $0.productsPhase = .failed(L10n.TipJar.errorLoad) }
+    }
+
+    @Test("a cancel the store reports as an error is still a cancel")
+    func aThrownCancelIsACancel() async {
+        let store = TestStore(
+            initialState: TipJarFeature.State(productsPhase: .loaded, products: sample)
+        ) {
+            TipJarFeature()
+        } withDependencies: {
+            $0.storeKitTipClient.purchase = { _ in throw StoreKitError.userCancelled }
+        }
+        await store.send(.giveButtonTapped) { $0.purchase = .purchasing(TipProductID.medium) }
+        await store.receive(\.purchaseResponse) { $0.purchase = .idle }
     }
 }

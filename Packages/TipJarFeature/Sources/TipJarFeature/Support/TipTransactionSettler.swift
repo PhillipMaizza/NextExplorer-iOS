@@ -9,6 +9,7 @@ import StoreKit
 /// (a real `Transaction` cannot be constructed outside StoreKit).
 protocol TipSettleable: Sendable {
     var productID: String { get }
+    var revocationDate: Date? { get }
     func finish() async
 }
 
@@ -48,7 +49,7 @@ enum TipTransactionSettler {
         guard TipProductID.isTip(transaction.productID),
               await settle(transaction, verificationError: verificationError)
         else { return }
-        markSupporter(productID: transaction.productID, isRevoked: false)
+        markSupporter(productID: transaction.productID, isRevoked: transaction.revocationDate != nil)
     }
 
     static func markSupporter(productID: String, isRevoked: Bool) {

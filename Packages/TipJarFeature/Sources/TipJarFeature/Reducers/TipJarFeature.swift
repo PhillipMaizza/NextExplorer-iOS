@@ -3,6 +3,7 @@ import ComposableArchitecture
 import CoreModels
 import Foundation
 import Localization
+import StoreKit
 
 /// "Support the project": loads three consumable tiers from StoreKit, buys the picked one, then
 /// says thank you and marks this device as a supporter. Purely a gift: nothing is unlocked, so a consumable is
@@ -70,9 +71,9 @@ public struct TipJarFeature {
                 state.productsPhase = .loading
                 let client = client
                 return .run { send in
-                    do {
-                        try await send(.productsResponse(client.products()))
-                    } catch {
+                    if let products = try? await client.products(), !products.isEmpty {
+                        await send(.productsResponse(products))
+                    } else {
                         await send(.productsFailed(L10n.TipJar.errorLoad))
                     }
                 }
@@ -98,6 +99,8 @@ public struct TipJarFeature {
                 return .run { send in
                     do {
                         try await send(.purchaseResponse(client.purchase(id)))
+                    } catch StoreKitError.userCancelled {
+                        await send(.purchaseResponse(.userCancelled))
                     } catch {
                         await send(.purchaseFailed(L10n.TipJar.errorPurchase))
                     }
