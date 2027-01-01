@@ -13,29 +13,48 @@
 
     struct MacTableFlatHeader: NSViewRepresentable {
         func makeNSView(context _: Context) -> NSView {
-            NSView()
+            TableFinder()
         }
 
-        func makeCoordinator() -> Coordinator {
-            Coordinator()
-        }
+        func updateNSView(_: NSView, context _: Context) {}
 
-        func updateNSView(_ view: NSView, context: Context) {
-            guard context.coordinator.observation == nil else { return }
-            DispatchQueue.main.async {
-                guard context.coordinator.observation == nil,
-                      let table = MacTableRowScroller.table(near: view) else { return }
-                context.coordinator.observation = table.observe(\.headerView, options: [.initial, .new]) { table, _ in
-                    MainActor.assumeIsolated {
-                        guard let current = table.headerView, !(current is FlatHeaderView) else { return }
-                        table.headerView = FlatHeaderView(frame: current.frame)
+        private final class TableFinder: NSView {
+            private weak var table: NSTableView?
+            private var observation: NSKeyValueObservation?
+
+            override func viewDidMoveToWindow() {
+                super.viewDidMoveToWindow()
+                findTable()
+            }
+
+            override func viewDidUnhide() {
+                super.viewDidUnhide()
+                findTable()
+            }
+
+            override func setFrameSize(_ newSize: NSSize) {
+                super.setFrameSize(newSize)
+                findTable()
+            }
+
+            private static func hasSystemHeader(_ table: NSTableView) -> Bool {
+                table.headerView.map { !($0 is FlatHeaderView) } ?? false
+            }
+
+            private func findTable() {
+                DispatchQueue.main.async { [weak self] in
+                    guard let self, window != nil, table?.window == nil,
+                          let found = MacTableRowScroller.table(near: self, where: Self.hasSystemHeader)
+                    else { return }
+                    table = found
+                    observation = found.observe(\.headerView, options: [.initial, .new]) { table, _ in
+                        MainActor.assumeIsolated {
+                            guard let current = table.headerView, !(current is FlatHeaderView) else { return }
+                            table.headerView = FlatHeaderView(frame: current.frame)
+                        }
                     }
                 }
             }
-        }
-
-        final class Coordinator {
-            var observation: NSKeyValueObservation?
         }
 
         private final class FlatHeaderView: NSTableHeaderView {

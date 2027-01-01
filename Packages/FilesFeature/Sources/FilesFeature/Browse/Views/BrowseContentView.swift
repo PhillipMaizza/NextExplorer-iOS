@@ -148,7 +148,7 @@ struct BrowseContentView: View {
             .modifier(BrowseToasts(
                 store: store,
                 isInPreview: false,
-                extraBottomInset: bottomChromeClearance
+                extraBottomInset: Platform.isMac ? bottomChromeClearance : uploadBarClearance
             ))
             .modifier(BrowseScreenLifecycle(
                 store: store,
@@ -254,7 +254,11 @@ struct BrowseContentView: View {
         let showsPathBar = !store.directoryPath.isEmpty && BrowseBreadcrumbBarMetrics
             .isShown(browseViewModeRaw: viewModeRaw)
         return (showsPathBar ? BrowseBreadcrumbBarMetrics.contentClearance + bottomSafeInset : 0)
-            + (isUploadBarVisible ? uploadBarHeight + UploadBarChrome.gap : 0)
+            + uploadBarClearance
+    }
+
+    private var uploadBarClearance: CGFloat {
+        isUploadBarVisible ? uploadBarHeight + UploadBarChrome.gap : 0
     }
 
     var emptyFolderActions: some View {

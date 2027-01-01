@@ -4,7 +4,7 @@ import SwiftUI
 
 /// A menu item that turns something on (Available Offline, Add to Favorites) and, once it is on,
 /// takes it off. Taking it off reads as a removal, red like Delete: menu glyphs follow the tint, not
-/// the role, so the red is set on both, one system red so glyph and title match.
+/// the role, so the red is set on both, one colour so glyph and title match.
 public struct RemovableMenuButton: View {
     public init(title: String, icon: Image, isRemoval: Bool, action: @escaping () -> Void) {
         self.title = title
@@ -19,17 +19,19 @@ public struct RemovableMenuButton: View {
     let action: () -> Void
     @Environment(\.isEnabled) private var isEnabled
 
+    private static let removalColor = Platform.isMac ? Color.negativeText : Color.red
+
     public var body: some View {
         Button(role: isRemoval ? .destructive : nil, action: action) {
             Label { titleText } icon: { iconView }
         }
-        .tint(isRemoval ? Color.red : isEnabled ? Color.primaryDS : Color.regularChromeDisabled)
+        .tint(isRemoval ? Self.removalColor : isEnabled ? Color.primaryDS : Color.regularChromeDisabled)
     }
 
     @ViewBuilder
     private var iconView: some View {
         if isRemoval {
-            icon.foregroundStyle(Color.red)
+            icon.foregroundStyle(Self.removalColor)
         } else {
             icon
         }
@@ -38,7 +40,7 @@ public struct RemovableMenuButton: View {
     @ViewBuilder
     private var titleText: some View {
         if isRemoval {
-            Text(title).foregroundStyle(Color.red)
+            Text(title).foregroundStyle(Self.removalColor)
         } else {
             #if os(macOS)
                 Text(title)

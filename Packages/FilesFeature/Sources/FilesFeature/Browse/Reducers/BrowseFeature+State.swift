@@ -218,6 +218,10 @@ extension BrowseFeature.State {
         return FileCategory.allCases.filter(present.contains)
     }
 
+    var folderCategoryCounts: [FileCategory: Int] {
+        FileCategory.counts(visibleItems.map(Self.category(of:)))
+    }
+
     static func category(of item: FileItem) -> FileCategory {
         FileCategory.of(kind: item.kind, isDirectory: item.isDirectory)
     }
@@ -282,7 +286,8 @@ extension BrowseFeature.State {
     }
 
     var searchCategoryCounts: [FileCategory: Int] {
-        FileCategory.counts(in: visibleSearchResults + visibleVolumeResults)
+        guard !isAnySearchLanePending else { return [:] }
+        return FileCategory.counts((visibleSearchResults + visibleVolumeResults).map(Self.category(of:)))
     }
 
     var visibleSearchResults: [SearchResultItem] {

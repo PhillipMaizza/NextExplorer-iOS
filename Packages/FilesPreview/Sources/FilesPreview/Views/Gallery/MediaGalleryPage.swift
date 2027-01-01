@@ -65,7 +65,7 @@ public struct MediaGalleryPage: View {
 
     private var poster: some View {
         ZStack {
-            Color.black
+            Color.black.ignoresSafeArea()
             if item.supportsThumbnail {
                 ThumbnailImage(
                     serverURL: serverURL,

@@ -25,6 +25,7 @@ public enum IconKit {
     public static let person = Image("person", bundle: .module).renderingMode(.template)
     public static let logo = Image("logo", bundle: .module)
 
+    public static let regularClose = Image("regularClose", bundle: .module).renderingMode(.template)
     public static let regularSidebarFavorites = Image("regularSidebarFavorites", bundle: .module)
         .renderingMode(.template)
     public static let regularToolbarSidebar = Image("regularToolbarSidebar", bundle: .module)

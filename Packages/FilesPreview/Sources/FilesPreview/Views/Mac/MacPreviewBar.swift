@@ -34,7 +34,7 @@
                 .frame(maxWidth: .infinity, alignment: .leading)
                 HStack(spacing: .space8) {
                     trailing()
-                    DSIconButton(IconKit.close, label: L10n.PreviewToolbar.close, action: onClose)
+                    DSIconButton(IconKit.regularClose, label: L10n.PreviewToolbar.close, action: onClose)
                         .keyboardShortcut(.cancelAction)
                 }
             }

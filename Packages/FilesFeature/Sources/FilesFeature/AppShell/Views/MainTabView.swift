@@ -130,7 +130,8 @@ public struct MainTabView: View {
         .featureToast(
             error: store.launchFolderChoice.errorMessage,
             success: store.launchFolderChoice.successMessage,
-            extraBottomInset: Constants.toastTabBarClearance
+            extraBottomInset: horizontalSizeClass == .regular ? Constants.toastTabBarClearance : .zero,
+            placement: .host
         )
         .modifier(LaunchFolderAlerts(store: store.scope(
             state: \.launchFolderChoice,

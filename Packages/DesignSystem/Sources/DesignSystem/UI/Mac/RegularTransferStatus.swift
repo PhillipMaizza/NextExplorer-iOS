@@ -1,9 +1,5 @@
 import SwiftUI
 
-private enum Metrics {
-    static let messageLines = 2
-}
-
 struct RegularTransferStatus: View {
     let progress: DSToastMessage.Transfer.Progress
 
@@ -14,11 +10,10 @@ struct RegularTransferStatus: View {
                     Text(fileName)
                         .type(.body3(.regular))
                         .foregroundStyle(Color.secondaryDS)
-                        .lineLimit(Metrics.messageLines)
-                        .truncationMode(.middle)
+                        .fixedSize(horizontal: false, vertical: true)
                     Spacer(minLength: .zero)
                     if let fraction = progress.fraction {
-                        RegularTransferPercent(fraction: fraction)
+                        RegularTransferPercent(fraction: fraction, type: .body3(.regular))
                     }
                 }
             } else if let fraction = progress.fraction {
@@ -38,7 +33,7 @@ struct RegularTransferStatus: View {
 
 struct RegularTransferPercent: View {
     let fraction: Double
-    var type: Typography.TextType = .body3(.semibold)
+    let type: Typography.TextType
 
     var body: some View {
         let percent = fraction.formatted(.percent.precision(.fractionLength(0)))

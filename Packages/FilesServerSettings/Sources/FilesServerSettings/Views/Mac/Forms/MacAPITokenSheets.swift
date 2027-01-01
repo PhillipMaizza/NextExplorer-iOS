@@ -7,12 +7,6 @@ import NXTSwiftUI
 import SampleData
 import SwiftUI
 
-#if os(iOS)
-    private let fillsAccessRow = true
-#else
-    private let fillsAccessRow = false
-#endif
-
 struct RegularAPITokenCreateSheet: View {
     @Bindable var store: StoreOf<APITokensFeature>
     @FocusState private var isNameFocused: Bool
@@ -44,7 +38,7 @@ struct RegularAPITokenCreateSheet: View {
                     L10n.ApiTokens.fieldAccess,
                     options: APIToken.Scope.allCases,
                     selection: $store.createScope,
-                    isFullWidth: fillsAccessRow
+                    isFullWidth: true
                 ) { $0.title }
             }
             FormSheetRow(L10n.ApiTokens.fieldExpiry) {

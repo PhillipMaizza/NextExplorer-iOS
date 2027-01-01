@@ -17,6 +17,7 @@ struct BrowseFilterChipRow: View {
             if !store.availableSearchCategories.isEmpty {
                 SearchFilterChips(
                     availableCategories: store.availableSearchCategories,
+                    counts: store.searchCategoryCounts,
                     selectedCategories: store.selectedSearchCategories,
                     onToggle: { store.send(.search(.searchCategoryToggled($0)), animation: DSMotion.listDiff) },
                     onSelectAll: { store.send(.search(.searchFilterCleared), animation: DSMotion.listDiff) }
@@ -25,6 +26,7 @@ struct BrowseFilterChipRow: View {
         } else if !store.availableFolderCategories.isEmpty {
             SearchFilterChips(
                 availableCategories: store.availableFolderCategories,
+                counts: store.folderCategoryCounts,
                 selectedCategories: store.selectedFolderCategories,
                 onToggle: { store.send(.folderCategoryToggled($0), animation: DSMotion.listDiff) },
                 onSelectAll: { store.send(.folderFilterCleared, animation: DSMotion.listDiff) }

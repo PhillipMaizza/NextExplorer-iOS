@@ -7,6 +7,9 @@ private enum Constants {
     static let rowSpacing: CGFloat = .space8
     static let chipHorizontalPadding: CGFloat = .space16
     static let chipVerticalPadding: CGFloat = .space8
+    static let countSpacing: CGFloat = .space8
+    static let countTrailingPadding: CGFloat = .space12
+    static let highestCount = 999
     /// The header's side margin, which the row reaches past.
     static let edgeInset: CGFloat = .space16
 }
@@ -15,6 +18,7 @@ struct SearchFilterChips: View {
     @Environment(\.isRegularLayout) private var isRegularLayout
     @Environment(\.colorScheme) private var colorScheme
     let availableCategories: [FileCategory]
+    var counts: [FileCategory: Int] = [:]
     let selectedCategories: Set<FileCategory>
     let onToggle: (FileCategory) -> Void
     let onSelectAll: () -> Void
@@ -31,6 +35,7 @@ struct SearchFilterChips: View {
                     ForEach(Array(availableCategories.enumerated()), id: \.element) { index, category in
                         chip(
                             title: category.title,
+                            count: counts[category],
                             isSelected: selectedCategories.contains(category)
                         ) {
                             onToggle(category)
@@ -56,40 +61,62 @@ struct SearchFilterChips: View {
         }
     }
 
-    private func chip(title: String, isSelected: Bool, action: @escaping () -> Void) -> some View {
+    private func shown(_ count: Int) -> String {
+        count > Constants.highestCount ? "\(Constants.highestCount)+" : count.formatted()
+    }
+
+    private func chip(
+        title: String,
+        count: Int? = nil,
+        isSelected: Bool,
+        action: @escaping () -> Void
+    ) -> some View {
         Button(action: action) {
-            Text(title)
-                .type(.body3(isSelected ? .semibold : .regular))
-                .foregroundStyle(isSelected ? Color.primaryInverted : Color.secondaryDS)
-                .padding(.horizontal, Constants.chipHorizontalPadding)
-                .padding(.vertical, Constants.chipVerticalPadding)
-                // A filled pill: the picked chip in the text colour, the rest on the surface.
-                .background(
-                    Capsule()
-                        .fill(
-                            isSelected
-                                ? Color.primaryDS
-                                : colorScheme.surfaceFill(isRegular: isRegularLayout)
+            HStack(alignment: .firstTextBaseline, spacing: Constants.countSpacing) {
+                Text(title)
+                    .type(.body3(isSelected ? .semibold : .regular))
+                    .foregroundStyle(isSelected ? Color.primaryInverted : Color.secondaryDS)
+                if let count {
+                    Text(shown(count))
+                        .type(.caption(.semibold))
+                        .monospacedDigit()
+                        .foregroundStyle(
+                            isSelected ? Color.primaryInverted.opacity(.opacityMuted) : Color.tertiaryText
                         )
-                )
-                .contentShape(Capsule())
+                }
+            }
+            .padding(.leading, Constants.chipHorizontalPadding)
+            .padding(.trailing, count == nil ? Constants.chipHorizontalPadding : Constants.countTrailingPadding)
+            .padding(.vertical, Constants.chipVerticalPadding)
+            // A filled pill: the picked chip in the text colour, the rest on the surface.
+            .background(
+                Capsule()
+                    .fill(
+                        isSelected
+                            ? Color.primaryDS
+                            : colorScheme.surfaceFill(isRegular: isRegularLayout)
+                    )
+            )
+            .contentShape(Capsule())
         }
         .buttonStyle(.plain)
         .dsMinimumHitTarget()
         .hapticFeedback(.selection, trigger: isSelected)
+        .accessibilityRepresentation { Button(title, action: action) }
+        .accessibilityValue(count.map(L10n.Shared.itemCount) ?? "")
         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
         .accessibilityIdentifier(AccessibilityIdentifiers.Browse.filterChip)
     }
 }
 
 extension FileCategory {
-    static func counts(in results: [SearchResultItem]) -> [FileCategory: Int] {
-        Dictionary(results.map { (BrowseFeature.State.category(of: $0), 1) }, uniquingKeysWith: +)
+    static func present(in results: [SearchResultItem]) -> [FileCategory] {
+        let present = Set(results.map { BrowseFeature.State.category(of: $0) })
+        return allCases.filter(present.contains)
     }
 
-    static func present(in results: [SearchResultItem]) -> [FileCategory] {
-        let counts = counts(in: results)
-        return allCases.filter { counts[$0] != nil }
+    static func counts(_ categories: [FileCategory]) -> [FileCategory: Int] {
+        Dictionary(categories.map { ($0, 1) }, uniquingKeysWith: +)
     }
 
     var title: String {
@@ -101,18 +128,6 @@ extension FileCategory {
         case .document: L10n.Filter.documents
         case .archive: L10n.Filter.archives
         case .other: L10n.Filter.other
-        }
-    }
-
-    var icon: Image {
-        switch self {
-        case .folder: IconKit.folder
-        case .image: IconKit.photo
-        case .video: IconKit.film
-        case .audio: IconKit.music
-        case .document: IconKit.document
-        case .archive: IconKit.archiveDocument
-        case .other: IconKit.moreOptions
         }
     }
 }
@@ -142,6 +157,7 @@ extension FileCategory {
 #Preview("Filtered") {
     SearchFilterChips(
         availableCategories: [.folder, .image, .video, .audio, .document, .archive, .other],
+        counts: [.folder: 2, .image: 148, .video: 9, .audio: 31, .document: 1250, .archive: 1, .other: 4],
         selectedCategories: [.image, .video],
         onToggle: { _ in },
         onSelectAll: {}

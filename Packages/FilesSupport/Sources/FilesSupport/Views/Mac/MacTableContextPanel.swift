@@ -12,12 +12,13 @@
         var ignoredIDs: Set<ID> = []
         @ViewBuilder let menu: (Set<ID>) -> Menu
         @Environment(\.accessibilityEnabled) private var isAccessibilityEnabled
+        @Environment(\.isEnabled) private var isEnabled
 
         func body(content: Content) -> some View {
             content
                 .background {
                     MacTableRightClickCatcher(isAccessibilityEnabled: isAccessibilityEnabled) { click in
-                        guard click.environment.isEnabled else { return }
+                        guard isEnabled else { return }
                         let ids: Set<ID>
                         if let row = click.row {
                             guard let id = row as? ID, !ignoredIDs.contains(id) else { return }

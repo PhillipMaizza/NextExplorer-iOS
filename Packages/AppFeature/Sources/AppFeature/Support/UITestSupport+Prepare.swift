@@ -6,6 +6,7 @@ import FilesSupport
     import CoreModels
     import DesignSystem
     import FilesClient
+    import FilesTransfers
     import Foundation
     import Keychain
     import NetworkClient
@@ -63,6 +64,9 @@ import FilesSupport
             dependencies.previewCacheStore = .testValue
             dependencies.thumbnailCache = .testValue
             dependencies.offlineFileStore = .inMemory()
+            #if os(macOS)
+                chooseSaveFolder(in: &dependencies.saveLocationPicker)
+            #endif
             if environment[UITestLaunchKey.legacyDownloads.rawValue] == UITestLaunchKey.on {
                 dependencies.localDownloadStore = legacyDownloadStore()
             }
@@ -83,6 +87,16 @@ import FilesSupport
                 }
             }
         }
+
+        #if os(macOS)
+            private static func chooseSaveFolder(in picker: inout SaveLocationPicker) {
+                let folder = FileManager.default.temporaryDirectory
+                    .appendingPathComponent(UITestFixture.saveFolderName, isDirectory: true)
+                try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+                picker.chooseFile = { folder.appendingPathComponent($0) }
+                picker.chooseFolder = { folder }
+            }
+        #endif
     }
 
     public extension View {

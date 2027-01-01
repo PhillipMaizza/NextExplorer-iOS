@@ -163,6 +163,7 @@ struct FavoritesView: FileListModeView {
                     if store.isSearching, !store.availableSearchCategories.isEmpty {
                         SearchFilterChips(
                             availableCategories: store.availableSearchCategories,
+                            counts: store.searchCategoryCounts,
                             selectedCategories: store.search.selectedSearchCategories,
                             onToggle: { store.send(.search(.searchCategoryToggled($0)), animation: DSMotion.listDiff) },
                             onSelectAll: { store.send(.search(.searchFilterCleared), animation: DSMotion.listDiff) }

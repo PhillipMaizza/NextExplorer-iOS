@@ -62,11 +62,14 @@
             var lastTarget: String?
         }
 
-        static func table(near view: NSView) -> NSTableView? {
+        static func table(
+            near view: NSView,
+            where isWanted: (NSTableView) -> Bool = { _ in true }
+        ) -> NSTableView? {
             let probe = view.convert(NSPoint(x: view.bounds.midX, y: view.bounds.midY), to: nil)
             var ancestor = view.superview
             while let current = ancestor {
-                if let table = tables(in: current).first(where: { covers(probe, $0) }) {
+                if let table = tables(in: current).first(where: { covers(probe, $0) && isWanted($0) }) {
                     return table
                 }
                 ancestor = current.superview

@@ -91,6 +91,7 @@
                     RegularTransferStatus(progress: transfer.progress)
                         .padding(.top, .space16)
                     actions
+                        .padding(.top, .space8)
                 }
             }
             .padding(.horizontal, .space16)

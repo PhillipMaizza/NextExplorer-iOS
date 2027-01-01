@@ -388,5 +388,6 @@
 
         /// A folder name the mocked server refuses to create.
         public static let failingFolderName = "__uitest_fail__"
+        public static let saveFolderName = "Saved Files"
     }
 #endif
