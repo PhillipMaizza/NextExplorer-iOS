@@ -360,11 +360,6 @@ public struct AppFeature {
                 let observers = backgroundObservers
                 return .run { _ in await observers.sceneBecameActive() }
 
-            case .tipJar(.presented(.delegate(.tipped))):
-                state.tipJar = nil
-                guard case .authenticated = state.destination else { return .none }
-                return .send(.destination(.authenticated(.mainTab(.settings(.tipThanked)))))
-
             case .addAccountSheetDismissed:
                 return activateAddedAccount(state)
 

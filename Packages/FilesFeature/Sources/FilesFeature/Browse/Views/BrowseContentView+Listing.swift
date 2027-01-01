@@ -123,6 +123,8 @@ extension BrowseContentView {
                 .animation(DSMotion.stateFade, value: overlayState)
         }
         .animation(DSMotion.stateFade, value: store.dataSource)
+        .animation(DSMotion.stateFade, value: store.refreshFailure)
+        .refreshFailureToast(store.refreshFailure)
         .safeAreaInset(edge: .top, spacing: 0) {
             PinnedTitleSearchHeader(
                 title: displayTitle,
@@ -163,8 +165,7 @@ extension BrowseContentView {
                         withAnimation(DSMotion.contentReveal) {
                             viewModeRaw = (viewMode == .grid ? FileListViewMode.list : .grid).rawValue
                         }
-                    },
-                    onSort: { store.send(.presentedChanged(.sort)) }
+                    }
                 )
             }
         #endif
@@ -205,7 +206,6 @@ extension BrowseContentView {
             .prefersToolbarItemsInVerticalBar()
             .modifier(BrowseListSheets(
                 store: store,
-                isSortSheetPresented: presentation.isPresenting(.sort),
                 isReadOnlyInfoPresented: presentation.isPresenting(.readOnlyInfo)
             ))
         #if os(macOS)

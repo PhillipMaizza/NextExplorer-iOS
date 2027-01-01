@@ -12,9 +12,10 @@ extension SharedFeature {
         let segmentEmpty = (segment == .byMe ? state.byMe : state.withMe).isEmpty
         if segmentEmpty {
             state.phases[segment] = .failure(error)
+            state.refreshFailures[segment] = nil
         } else {
             state.phases[segment] = .loaded
-            state.actionErrorMessage = error.message(titled: L10n.Error.refreshFailed)
+            state.refreshFailures[segment] = state.refreshFailures[segment].next(error)
         }
         return .none
     }

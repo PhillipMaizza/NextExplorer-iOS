@@ -205793,191 +205793,6 @@
         }
       }
     },
-    "settings.creditsBuyCoffee": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Buy me a coffee ☕️"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ادعُني إلى قهوة ☕️"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pozvěte mě na kávu ☕️"
-          }
-        },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Giv mig en kop kaffe ☕️"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Spendier mir einen Kaffee ☕️"
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Κεράστε μου έναν καφέ ☕️"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Invítame a un café ☕️"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tarjoa minulle kahvit ☕️"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Offrez-moi un café ☕️"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "קנו לי קפה ☕️"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "मुझे एक कॉफ़ी पिलाएँ ☕️"
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hívjon meg egy kávéra ☕️"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Traktir saya kopi ☕️"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Offrimi un caffè ☕️"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "コーヒーをおごる ☕️"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "커피 한 잔 사주기 ☕️"
-          }
-        },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Spander en kaffe på meg ☕️"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trakteer me op een koffie ☕️"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Postaw mi kawę ☕️"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pague-me um café ☕️"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Me pague um café ☕️"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fă-mi cinste cu o cafea ☕️"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Купите мне кофе ☕️"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bjud mig på en kaffe ☕️"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "เลี้ยงกาแฟฉันสักแก้ว ☕️"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bana bir kahve ısmarlayın ☕️"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Пригостіть мене кавою ☕️"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mời tôi một ly cà phê ☕️"
-          }
-        },
-        "zh-CN": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "请我喝杯咖啡 ☕️"
-          }
-        },
-        "zh-TW": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "請我喝杯咖啡 ☕️"
-          }
-        }
-      }
-    },
     "settings.creditsLikeApp": {
       "extractionState": "manual",
       "localizations": {
@@ -265626,6 +265441,561 @@
         }
       }
     },
+    "tipJar.amountLarge": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Large"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كبير"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velký"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stor"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Groß"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Μεγάλο"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grande"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suuri"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grand"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גדול"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बड़ा"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nagy"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Besar"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grande"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "大"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "대"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stor"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Groot"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duża"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grande"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grande"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mare"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Большая"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stor"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ใหญ่"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Büyük"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Велика"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lớn"
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "大"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "大"
+          }
+        }
+      }
+    },
+    "tipJar.amountMedium": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medium"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متوسط"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Střední"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mellem"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mittel"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Μεσαίο"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mediano"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keskikokoinen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moyen"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בינוני"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मध्यम"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Közepes"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sedang"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medio"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "중"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Middels"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Middel"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Średnia"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Médio"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Médio"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mediu"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Средняя"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mellan"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กลาง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orta"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Середня"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vừa"
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中"
+          }
+        }
+      }
+    },
+    "tipJar.amountSmall": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Small"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صغير"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Malý"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lille"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klein"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Μικρό"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pequeño"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pieni"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Petit"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קטן"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "छोटा"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kicsi"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kecil"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Piccolo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "소"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liten"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klein"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mała"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pequeno"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pequeno"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mic"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Маленькая"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liten"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เล็ก"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Küçük"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Мала"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhỏ"
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小"
+          }
+        }
+      }
+    },
     "tipJar.errorLoad": {
       "extractionState": "manual",
       "localizations": {
@@ -266181,742 +266551,372 @@
         }
       }
     },
-    "tipJar.mostPopular": {
+    "tipJar.freeWays": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Most popular"
+            "value": "Free ways to help"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "الأكثر شيوعًا"
+            "value": "طرق مجانية للمساعدة"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nejoblíbenější"
+            "value": "Jak pomoci zdarma"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mest populære"
+            "value": "Gratis måder at hjælpe på"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Am beliebtesten"
+            "value": "Kostenlos helfen"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Πιο δημοφιλές"
+            "value": "Δωρεάν τρόποι να βοηθήσεις"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Más popular"
+            "value": "Formas gratuitas de ayudar"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Suosituin"
+            "value": "Ilmaisia tapoja auttaa"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le plus populaire"
+            "value": "Aider gratuitement"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "הכי פופולרי"
+            "value": "דרכים לעזור בחינם"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "सबसे लोकप्रिय"
+            "value": "मदद के मुफ़्त तरीके"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Legnépszerűbb"
+            "value": "Ingyenes segítség"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Paling populer"
+            "value": "Cara gratis untuk membantu"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Il più scelto"
+            "value": "Modi gratuiti per aiutare"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "一番人気"
+            "value": "無料でできる応援"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "가장 인기"
+            "value": "무료로 돕는 방법"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mest populær"
+            "value": "Gratis måter å hjelpe på"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Meest gekozen"
+            "value": "Gratis manieren om te helpen"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Najpopularniejsze"
+            "value": "Darmowe sposoby pomocy"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mais popular"
+            "value": "Formas gratuitas de ajudar"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mais popular"
+            "value": "Formas gratuitas de ajudar"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cel mai popular"
+            "value": "Moduri gratuite de a ajuta"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Самый популярный"
+            "value": "Как помочь бесплатно"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mest populär"
+            "value": "Hjälp till gratis"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ยอดนิยม"
+            "value": "วิธีช่วยแบบไม่เสียเงิน"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "En popüler"
+            "value": "Ücretsiz yardım yolları"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Найпопулярніше"
+            "value": "Як допомогти безкоштовно"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Phổ biến nhất"
+            "value": "Cách giúp miễn phí"
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "最受欢迎"
+            "value": "免费支持方式"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "最受歡迎"
+            "value": "免費支持方式"
           }
         }
       }
     },
-    "tipJar.noteCake": {
+    "tipJar.give": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Helps ship the next feature"
+            "value": "Give %@"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يساعد على إطلاق الميزة التالية"
+            "value": "قدّم %@"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pomůže vydat další funkci"
+            "value": "Dát %@"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hjælper med at udgive den næste funktion"
+            "value": "Giv %@"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hilft, die nächste Funktion zu veröffentlichen"
+            "value": "%@ geben"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Βοηθά να κυκλοφορήσει η επόμενη λειτουργία"
+            "value": "Δώσε %@"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ayuda a lanzar la próxima función"
+            "value": "Dar %@"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Auttaa julkaisemaan seuraavan ominaisuuden"
+            "value": "Anna %@"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aide à sortir la prochaine fonctionnalité"
+            "value": "Donner %@"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "עוזר להוציא את הפיצ׳ר הבא"
+            "value": "לתת %@"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "अगली सुविधा लाने में मदद करता है"
+            "value": "%@ दें"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Segít kiadni a következő funkciót"
+            "value": "%@ adása"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Membantu merilis fitur berikutnya"
+            "value": "Beri %@"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aiuta a rilasciare la prossima funzione"
+            "value": "Dona %@"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "次の機能のリリースを後押し"
+            "value": "%@を贈る"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "다음 기능 출시에 도움"
+            "value": "%@ 후원"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hjelper med å lansere neste funksjon"
+            "value": "Gi %@"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Helpt de volgende functie uit te brengen"
+            "value": "Geef %@"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pomaga wydać kolejną funkcję"
+            "value": "Przekaż %@"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ajuda a lançar a próxima funcionalidade"
+            "value": "Dar %@"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ajuda a lançar o próximo recurso"
+            "value": "Dar %@"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ajută la lansarea următoarei funcții"
+            "value": "Oferă %@"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Помогает выпустить следующую функцию"
+            "value": "Отправить %@"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hjälper till att släppa nästa funktion"
+            "value": "Ge %@"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ช่วยปล่อยฟีเจอร์ถัดไป"
+            "value": "ให้ %@"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bir sonraki özelliğin çıkmasına yardım eder"
+            "value": "%@ ver"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Допомагає випустити наступну функцію"
+            "value": "Надіслати %@"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Giúp ra mắt tính năng tiếp theo"
+            "value": "Tặng %@"
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "助力下一个功能上线"
+            "value": "赞助 %@"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "助力下一個功能上線"
-          }
-        }
-      }
-    },
-    "tipJar.noteCoffee": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fuels an afternoon of fixes"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يكفي لعصرية من الإصلاحات"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pohon na odpoledne oprav"
-          }
-        },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Brændstof til en eftermiddag med rettelser"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Treibstoff für einen Nachmittag voller Fixes"
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Καύσιμο για ένα απόγευμα διορθώσεων"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Energía para una tarde de arreglos"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Polttoainetta iltapäivän korjauksiin"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "De quoi tenir un après-midi de corrections"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "דלק לאחר צהריים של תיקונים"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "सुधारों की एक दोपहर का ईंधन"
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Üzemanyag egy délutánnyi javításhoz"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bahan bakar untuk satu sore perbaikan"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Carburante per un pomeriggio di correzioni"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "午後の修正作業の燃料に"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "오후 내내 버그를 고칠 연료"
-          }
-        },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Drivstoff til en ettermiddag med rettelser"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Brandstof voor een middag vol fixes"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Paliwo na popołudnie poprawek"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Energia para uma tarde de correções"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Energia para uma tarde de correções"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Combustibil pentru o după-amiază de reparații"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Заряд на день исправлений"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bränsle för en eftermiddag med fixar"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "พลังงานสำหรับบ่ายแห่งการแก้บั๊ก"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bir öğleden sonralık düzeltmeye yakıt"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Пальне на день виправлень"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tiếp sức cho một buổi chiều sửa lỗi"
-          }
-        },
-        "zh-CN": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "为一下午的修复加油"
-          }
-        },
-        "zh-TW": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "為一下午的修正加油"
-          }
-        }
-      }
-    },
-    "tipJar.noteGenerous": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Keeps NextExplorer free for everyone"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يُبقي NextExplorer مجانيًا للجميع"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Udrží NextExplorer zdarma pro všechny"
-          }
-        },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Holder NextExplorer gratis for alle"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hält NextExplorer für alle kostenlos"
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Κρατά το NextExplorer δωρεάν για όλους"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mantiene NextExplorer gratis para todos"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pitää NextExplorerin ilmaisena kaikille"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Garde NextExplorer gratuit pour tous"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "שומר על NextExplorer חינמי לכולם"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "NextExplorer को सबके लिए मुफ़्त रखता है"
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mindenkinek ingyenesen tartja a NextExplorert"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Menjaga NextExplorer tetap gratis untuk semua"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mantiene NextExplorer gratuito per tutti"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "NextExplorerをみんなに無料で"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "모두를 위해 NextExplorer를 무료로 유지"
-          }
-        },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Holder NextExplorer gratis for alle"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Houdt NextExplorer gratis voor iedereen"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Utrzymuje NextExplorer za darmo dla wszystkich"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mantém o NextExplorer gratuito para todos"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mantém o NextExplorer gratuito para todos"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Păstrează NextExplorer gratuit pentru toți"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Сохраняет NextExplorer бесплатным для всех"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Håller NextExplorer gratis för alla"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ช่วยให้ NextExplorer ฟรีสำหรับทุกคน"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "NextExplorer'ı herkes için ücretsiz tutar"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Зберігає NextExplorer безкоштовним для всіх"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Giữ NextExplorer miễn phí cho mọi người"
-          }
-        },
-        "zh-CN": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "让 NextExplorer 对所有人免费"
-          }
-        },
-        "zh-TW": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "讓 NextExplorer 對所有人免費"
+            "value": "贊助 %@"
           }
         }
       }
@@ -267106,372 +267106,1297 @@
         }
       }
     },
+    "tipJar.reportProblem": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Report a problem or idea"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أبلغ عن مشكلة أو فكرة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nahlásit problém nebo nápad"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meld et problem eller en idé"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Problem oder Idee melden"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ανάφερε πρόβλημα ή ιδέα"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informar de un problema o idea"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ilmoita ongelmasta tai ideasta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signaler un problème ou une idée"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "דיווח על בעיה או רעיון"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "समस्या या सुझाव बताएँ"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Probléma vagy ötlet jelentése"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laporkan masalah atau ide"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segnala un problema o un’idea"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "問題やアイデアを送る"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "문제나 아이디어 알리기"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meld et problem eller en idé"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meld een probleem of idee"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zgłoś problem lub pomysł"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comunicar um problema ou ideia"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relatar um problema ou ideia"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raportează o problemă sau o idee"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сообщить о проблеме или идее"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rapportera ett problem eller en idé"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แจ้งปัญหาหรือไอเดีย"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sorun veya fikir bildir"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Повідомити про проблему або ідею"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Báo sự cố hoặc ý tưởng"
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "反馈问题或想法"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "回報問題或想法"
+          }
+        }
+      }
+    },
+    "tipJar.starOnGitHub": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Star it on GitHub"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضف نجمة على GitHub"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dát hvězdičku na GitHubu"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giv en stjerne på GitHub"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf GitHub mit Stern markieren"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Βάλε αστέρι στο GitHub"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danos una estrella en GitHub"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anna tähti GitHubissa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter une étoile sur GitHub"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סימון בכוכב ב-GitHub"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub पर स्टार दें"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Csillagozd a GitHubon"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beri bintang di GitHub"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metti una stella su GitHub"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHubでスターを付ける"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub에서 별표 주기"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gi en stjerne på GitHub"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geef een ster op GitHub"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dodaj gwiazdkę na GitHubie"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dar uma estrela no GitHub"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dar uma estrela no GitHub"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dă o stea pe GitHub"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поставить звезду на GitHub"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ge en stjärna på GitHub"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ให้ดาวบน GitHub"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub’da yıldız ver"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поставити зірку на GitHub"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gắn sao trên GitHub"
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 GitHub 上加星标"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 GitHub 上加星號"
+          }
+        }
+      }
+    },
+    "tipJar.supporter": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supporter"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "داعم"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podporovatel"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Støtte"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unterstützer"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Υποστηρικτής"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Colaborador"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tukija"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soutien"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תומך"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सपोर्टर"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Támogató"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pendukung"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sostenitore"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サポーター"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "후원자"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Støttespiller"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supporter"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wspierający"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apoiante"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apoiador"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Susținător"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поддержка"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supporter"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ผู้สนับสนุน"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Destekçi"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Підтримка"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Người ủng hộ"
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支持者"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支持者"
+          }
+        }
+      }
+    },
+    "tipJar.supporterHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This mark now shows next to the version in Settings."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تظهر هذه العلامة الآن بجانب الإصدار في الإعدادات."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tato značka je teď v Nastavení vedle verze."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mærket vises nu ved siden af versionen i Indstillinger."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Zeichen steht jetzt in den Einstellungen neben der Version."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αυτό το σήμα εμφανίζεται πλέον δίπλα στην έκδοση στις Ρυθμίσεις."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta marca aparece ahora junto a la versión en Ajustes."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merkki näkyy nyt version vieressä asetuksissa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce badge apparaît maintenant à côté de la version dans les réglages."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסימן מופיע עכשיו ליד הגרסה בהגדרות."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह निशान अब सेटिंग्स में वर्शन के पास दिखता है।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ez a jel mostantól a verzió mellett látható a Beállításokban."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tanda ini kini tampil di samping versi di Pengaturan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo simbolo ora appare accanto alla versione nelle Impostazioni."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このマークは設定のバージョンの横に表示されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 표시는 이제 설정의 버전 옆에 나타납니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merket vises nå ved siden av versjonen i Innstillinger."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit label staat nu naast de versie in Instellingen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ten znak jest teraz widoczny obok wersji w Ustawieniach."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta marca aparece agora junto à versão nas Definições."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta marca agora aparece ao lado da versão nos Ajustes."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acest semn apare acum lângă versiune, în Configurări."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Этот знак теперь виден рядом с версией в настройках."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Märket visas nu bredvid versionen i Inställningar."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เครื่องหมายนี้จะแสดงข้างเวอร์ชันในการตั้งค่า"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu işaret artık Ayarlar’da sürümün yanında görünür."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ця позначка тепер видна поруч із версією в налаштуваннях."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dấu này giờ hiển thị cạnh phiên bản trong Cài đặt."
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此标记现在显示在设置中的版本旁。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此標記現在顯示在設定中的版本旁。"
+          }
+        }
+      }
+    },
+    "tipJar.thanksMessage": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You helped keep NextExplorer free for everyone."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لقد ساعدت في إبقاء NextExplorer مجانيًا للجميع."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomáháte udržet NextExplorer zdarma pro všechny."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hjælper med at holde NextExplorer gratis for alle."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hilfst, NextExplorer für alle kostenlos zu halten."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Βοήθησες το NextExplorer να μείνει δωρεάν για όλους."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Has ayudado a que NextExplorer siga siendo gratis para todos."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autoit pitämään NextExplorerin ilmaisena kaikille."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous aidez NextExplorer à rester gratuit pour tous."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עזרת לשמור על NextExplorer בחינם לכולם."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपने NextExplorer को सबके लिए मुफ़्त रखने में मदद की।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segítettél, hogy a NextExplorer mindenkinek ingyenes maradjon."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anda membantu NextExplorer tetap gratis untuk semua orang."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hai aiutato a mantenere NextExplorer gratuito per tutti."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NextExplorerをみんなに無料で届ける力になります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NextExplorer가 모두에게 무료로 남도록 도와주셨습니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hjelper til med å holde NextExplorer gratis for alle."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je helpt NextExplorer gratis te houden voor iedereen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomagasz utrzymać NextExplorer za darmo dla wszystkich."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajudou a manter o NextExplorer gratuito para todos."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você ajudou a manter o NextExplorer gratuito para todos."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ai ajutat ca NextExplorer să rămână gratuit pentru toți."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вы помогаете NextExplorer оставаться бесплатным для всех."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hjälper till att hålla NextExplorer gratis för alla."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คุณช่วยให้ NextExplorer ใช้ฟรีสำหรับทุกคนต่อไป"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NextExplorer’ın herkes için ücretsiz kalmasına yardım ettin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ви допомагаєте NextExplorer залишатися безкоштовним для всіх."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bạn đã giúp NextExplorer luôn miễn phí cho mọi người."
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你帮助 NextExplorer 继续对所有人免费。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你幫助 NextExplorer 繼續對所有人免費。"
+          }
+        }
+      }
+    },
+    "tipJar.thanksTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thank you!"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شكرًا لك!"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Děkujeme!"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tak!"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danke!"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ευχαριστούμε!"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Gracias!"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiitos!"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merci !"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תודה!"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "धन्यवाद!"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Köszönjük!"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terima kasih!"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grazie!"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ありがとうございます！"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "감사합니다!"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takk!"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bedankt!"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dziękujemy!"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obrigado!"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obrigado!"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mulțumim!"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Спасибо!"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tack!"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ขอบคุณ!"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teşekkürler!"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дякуємо!"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cảm ơn bạn!"
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "谢谢！"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "謝謝！"
+          }
+        }
+      }
+    },
     "tipJar.title": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Buy me a coffee"
+            "value": "Support the project"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "ادعُني إلى قهوة"
+            "value": "ادعم المشروع"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pozvěte mě na kávu"
+            "value": "Podpořit projekt"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Giv mig en kop kaffe"
+            "value": "Støt projektet"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spendier mir einen Kaffee"
+            "value": "Projekt unterstützen"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Κεράστε μου έναν καφέ"
+            "value": "Στήριξε το έργο"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Invítame a un café"
+            "value": "Apoyar el proyecto"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tarjoa minulle kahvit"
+            "value": "Tue projektia"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Offrez-moi un café"
+            "value": "Soutenir le projet"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "קנו לי קפה"
+            "value": "תמיכה בפרויקט"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "मुझे एक कॉफ़ी पिलाएँ"
+            "value": "प्रोजेक्ट को सपोर्ट करें"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hívjon meg egy kávéra"
+            "value": "A projekt támogatása"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Traktir saya kopi"
+            "value": "Dukung proyek ini"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Offrimi un caffè"
+            "value": "Sostieni il progetto"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "コーヒーをおごる"
+            "value": "プロジェクトを支援"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "커피 한 잔 사주기"
+            "value": "프로젝트 후원하기"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spander en kaffe på meg"
+            "value": "Støtt prosjektet"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Trakteer me op een koffie"
+            "value": "Steun het project"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Postaw mi kawę"
+            "value": "Wesprzyj projekt"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pague-me um café"
+            "value": "Apoiar o projeto"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Me pague um café"
+            "value": "Apoiar o projeto"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fă-mi cinste cu o cafea"
+            "value": "Susține proiectul"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Купите мне кофе"
+            "value": "Поддержать проект"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bjud mig på en kaffe"
+            "value": "Stöd projektet"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เลี้ยงกาแฟฉันสักแก้ว"
+            "value": "สนับสนุนโปรเจกต์"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bana bir kahve ısmarlayın"
+            "value": "Projeyi destekle"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Пригостіть мене кавою"
+            "value": "Підтримати проєкт"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mời tôi một ly cà phê"
+            "value": "Ủng hộ dự án"
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "请我喝杯咖啡"
+            "value": "支持此项目"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "請我喝杯咖啡"
-          }
-        }
-      }
-    },
-    "tipJar.toastThanks": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Thank you for supporting the project! 🙏"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "شكرًا لدعمك المشروع! 🙏"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Děkujeme za podporu projektu! 🙏"
-          }
-        },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tak fordi du støtter projektet! 🙏"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Danke, dass du das Projekt unterstützt! 🙏"
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ευχαριστούμε που στηρίζετε το έργο! 🙏"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "¡Gracias por apoyar el proyecto! 🙏"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kiitos projektin tukemisesta! 🙏"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Merci de soutenir le projet ! 🙏"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "תודה על התמיכה בפרויקט! 🙏"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "प्रोजेक्ट का समर्थन करने के लिए धन्यवाद! 🙏"
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Köszönjük, hogy támogatja a projektet! 🙏"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Terima kasih telah mendukung proyek ini! 🙏"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Grazie per aver sostenuto il progetto! 🙏"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "プロジェクトへのご支援ありがとうございます！🙏"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "프로젝트를 후원해 주셔서 감사합니다! 🙏"
-          }
-        },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Takk for at du støtter prosjektet! 🙏"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bedankt voor je steun aan het project! 🙏"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dziękuję za wsparcie projektu! 🙏"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Obrigado por apoiar o projeto! 🙏"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Obrigado por apoiar o projeto! 🙏"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mulțumesc că susții proiectul! 🙏"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Спасибо за поддержку проекта! 🙏"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tack för att du stöttar projektet! 🙏"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ขอบคุณที่สนับสนุนโครงการ 🙏"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Projeyi desteklediğiniz için teşekkürler! 🙏"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Дякуємо за підтримку проєкту! 🙏"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cảm ơn bạn đã ủng hộ dự án! 🙏"
-          }
-        },
-        "zh-CN": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "感谢你支持这个项目！🙏"
-          }
-        },
-        "zh-TW": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "感謝你支持這個專案！🙏"
+            "value": "支持這個專案"
           }
         }
       }

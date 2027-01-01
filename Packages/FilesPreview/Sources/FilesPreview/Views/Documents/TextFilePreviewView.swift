@@ -180,6 +180,7 @@ public struct TextFilePreviewView: View {
                                 } label: {
                                     IconKit.moreOptions.foregroundStyle(Color.primaryDS)
                                 }
+                                .tint(Color.primaryDS)
                                 .accessibilityLabel(L10n.Common.more)
                             }
                         }

@@ -100,6 +100,7 @@ extension SharedFeature {
         case let .sharesResponse(segment, .success(shares)):
             state.phases[segment] = .loaded
             state.dataSources[segment] = .live
+            state.refreshFailures[segment] = nil
             let identified = IdentifiedArrayOf.firstWins(shares)
             if segment == .byMe {
                 state.byMe = identified
@@ -141,6 +142,7 @@ extension SharedFeature {
             }
             state.phases[segment] = .loaded
             state.dataSources[segment] = .cached(fetchedAt: fetchedAt)
+            state.refreshFailures[segment] = nil
             state.sharesChanged()
             return .none
 

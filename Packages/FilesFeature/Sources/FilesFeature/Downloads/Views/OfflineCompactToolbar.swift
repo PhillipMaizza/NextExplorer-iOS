@@ -10,7 +10,6 @@
         let hasItems: Bool
         let pinnedPaths: [String]
         let isGridView: Bool
-        let onSort: () -> Void
         let onToggleViewMode: () -> Void
 
         private var isAllSelected: Bool {
@@ -37,28 +36,14 @@
                     toggleViewMode: onToggleViewMode
                 )
             ) {
-                Button(action: onSort) {
-                    Label { Text(L10n.Common.sort) } icon: { IconKit.sort }
-                }
-            }
-        }
-    }
-
-    struct OfflineSortSheet: ViewModifier {
-        let store: StoreOf<OfflineTabFeature>
-        @Binding var isPresented: Bool
-
-        func body(content: Content) -> some View {
-            content.dsSheet(isPresented: $isPresented) {
-                SortSheet(
+                SortMenu(
                     options: OfflineTabFeature.SortOption.allCases,
                     sortOption: store.sortOption,
                     sortDirection: store.sortDirection,
                     onSelectOption: { store.send(.sortChanged($0, store.sortDirection), animation: DSMotion.listChange)
                     },
                     onSelectDirection: { store.send(.sortChanged(store.sortOption, $0), animation: DSMotion.listChange)
-                    },
-                    onDismiss: { isPresented = false }
+                    }
                 )
             }
         }
@@ -76,7 +61,6 @@
                             hasItems: true,
                             pinnedPaths: [],
                             isGridView: isGridView,
-                            onSort: {},
                             onToggleViewMode: {}
                         )
                     }

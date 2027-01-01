@@ -69,7 +69,7 @@ struct VersionsFeatureTests {
         await restore.finish()
 
         #expect(store.state.history?.versions.first?.id == second.id)
-        #expect(store.state.errorMessage == nil)
+        #expect(store.state.notice == nil)
     }
 
     @Test
@@ -86,7 +86,7 @@ struct VersionsFeatureTests {
 
         #expect(store.state.versionToRestore == nil)
         #expect(store.state.history?.versions.first?.id == item.id)
-        #expect(store.state.statusMessage == L10n.FileInfo.versionRestored(item.name))
+        #expect(store.state.notice?.message == L10n.FileInfo.versionRestored(item.name))
         #expect(actions.value.contains(.delegate(.filesChanged)))
     }
 
@@ -105,7 +105,7 @@ struct VersionsFeatureTests {
 
         #expect(store.state.textPreview?.content == "body")
         #expect(store.state.textPreview?.id == version.id)
-        #expect(store.state.errorMessage == nil)
+        #expect(store.state.notice == nil)
     }
 
     @Test
@@ -121,7 +121,7 @@ struct VersionsFeatureTests {
         await store.send(.viewTextButtonTapped(version)).finish()
 
         #expect(store.state.textPreview == nil)
-        #expect(store.state.errorMessage == "Too large to read as text.")
+        #expect(store.state.notice?.message == "Too large to read as text.")
     }
 
     @Test
@@ -155,7 +155,7 @@ struct VersionsFeatureTests {
 
         let change = store.send(.replaceConfirmed(replacement))
         await change.finish()
-        #expect(store.state.statusMessage == L10n.FileInfo.versionReplaced(SampleName.notesText))
+        #expect(store.state.notice?.message == L10n.FileInfo.versionReplaced(SampleName.notesText))
         #expect(replaced.value == ["\(item.id)|\(version.id)|\(TestPath.docsNotes)"])
         #expect(store.state.replacement == nil)
         #expect(actions.value.contains(.delegate(.filesChanged)))
@@ -193,7 +193,7 @@ struct VersionsFeatureTests {
             targetPath: TestPath.docsNotes
         ))).finish()
 
-        #expect(store.state.errorMessage == "The file to replace must be an existing file.")
+        #expect(store.state.notice?.message == "The file to replace must be an existing file.")
     }
 
     @Test
@@ -228,16 +228,16 @@ struct VersionsFeatureTests {
         let version = try #require(store.state.history?.versions.first)
         let replacement = VersionReplacement(version: version, targetPath: TestPath.docsNotes)
         await store.send(.replaceConfirmed(replacement)).finish()
-        #expect(store.state.statusMessage != nil)
+        #expect(store.state.notice != nil)
 
         let pinning = store.send(.pinToggled(version))
-        #expect(store.state.statusMessage == nil)
+        #expect(store.state.notice == nil)
         await pinning.finish()
 
         await store.send(.replaceConfirmed(replacement)).finish()
-        #expect(store.state.statusMessage != nil)
+        #expect(store.state.notice != nil)
         store.send(.viewTextButtonTapped(version))
-        #expect(store.state.statusMessage == nil)
+        #expect(store.state.notice == nil)
     }
 
     enum Constants {

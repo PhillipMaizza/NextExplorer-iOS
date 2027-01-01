@@ -53,7 +53,7 @@ public struct TwoFactorView: View {
             VStack(alignment: .leading, spacing: Metrics.sectionSpacing) {
                 switch store.phase {
                 case .loading:
-                    offSection.skeletonRow()
+                    offSection.skeletonPage()
                 case let .failed(message):
                     EmptyGuide(title: L10n.Common.loadFailedTitle, isEmbedded: true) {
                         EmptyGuideTile(icon: IconKit.error, tone: .negative)

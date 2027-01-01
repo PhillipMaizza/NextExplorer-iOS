@@ -7,7 +7,7 @@ import TestUtils
 struct UploadResumeLinksTests {
     @Test
     func forgettingDropsEverySavedLinkAndNothingElse() throws {
-        let suite = TestID.name()
+        let suite = TestID.defaultsSuite()
         let defaults = try #require(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let link = TusResumeMemory(

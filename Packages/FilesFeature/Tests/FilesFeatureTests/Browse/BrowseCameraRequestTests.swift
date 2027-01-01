@@ -22,7 +22,7 @@ struct BrowseCameraRequestTests {
     func theRequestKeepsWhateverWasPresentedUntilPermissionIsKnown() async {
         let store = BrowseFixtures.store { $0.cameraAccess = CameraAccessClient(resolve: { true }) }
 
-        await store.send(.presentedChanged(.sort)) { $0.presented = .sort }
+        await store.send(.presentedChanged(.readOnlyInfo)) { $0.presented = .readOnlyInfo }
         await store.send(.presentedChanged(.upload(.cameraRequested)))
         await store.receive(\.presentedChanged) { $0.presented = .upload(.camera) }
     }

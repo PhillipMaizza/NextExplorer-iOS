@@ -18,6 +18,9 @@ struct BrowseSearchHeaderExtras: View {
             }
             .transition(.opacity)
             .padding(.bottom, isRegularLayout ? .space12 : .zero)
+        } else if !store.isSearching, store.refreshFailure != nil {
+            RefreshFailureNote(store.refreshFailure) { store.send(.refreshButtonTapped) }
+                .padding(.bottom, isRegularLayout ? .space12 : .zero)
         }
         #if os(iOS)
             BrowseFilterChipRow(store: store)

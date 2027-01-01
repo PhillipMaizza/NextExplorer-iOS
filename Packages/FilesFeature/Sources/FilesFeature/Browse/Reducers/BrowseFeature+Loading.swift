@@ -81,12 +81,13 @@ extension BrowseFeature {
     /// A browse failure that is not an offline fallback. Items still on screen from the cache first
     /// paint, or from an earlier offline fallback, were never confirmed by the server, and a real error
     /// (404, 403, 500) says they may be wrong: show the error instead. A refresh that fails on a folder
-    /// already showing live items keeps them and reports the error as a toast, like the Favorites and
+    /// already showing live items keeps them and says so in `refreshFailure`, like the Favorites and
     /// Shares tabs, rather than blanking the list.
     func failItemsLoad(_ state: inout State, _ error: FilesClientError) -> Effect<Action> {
         if state.isShowingCachePaint || state.dataSource != .live || state.listingFailure == .folderMissing {
             state.isShowingCachePaint = false
             state.dataSource = .live
+            state.refreshFailure = nil
             state.items = []
             state.access = nil
             state.phase = .failure(error)
@@ -94,7 +95,7 @@ extension BrowseFeature {
         }
         if !state.items.isEmpty {
             state.phase = .loaded
-            state.fileActionErrorMessage = error.message(titled: L10n.Error.refreshFailed)
+            state.refreshFailure = state.refreshFailure.next(error)
             return offlineAvailabilityEffect(&state)
         }
         state.phase = .failure(error)

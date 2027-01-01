@@ -123,9 +123,9 @@ extension VersionsFeatureTests {
 
             #expect(store.state.openingVersionID == nil)
             #expect(store.state.viewedVersion == nil)
-            #expect(store.state.errorMessage?.hasPrefix(L10n.Archive.openFailed) == true)
+            #expect(store.state.notice?.message.hasPrefix(L10n.Archive.openFailed) == true)
             await store.send(.noticeDismissed).finish()
-            #expect(store.state.errorMessage == nil)
+            #expect(store.state.notice == nil)
         }
 
         @Test

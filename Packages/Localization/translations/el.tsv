@@ -1038,17 +1038,22 @@ filter.archives	Αρχεία συμπίεσης
 filter.other	Άλλο
 settings.creditsMadeBy	Φτιαγμένο με ❤️ από τον Phillip Maizza
 settings.creditsLikeApp	Σας αρέσει η εφαρμογή;
-settings.creditsBuyCoffee	Κεράστε μου έναν καφέ ☕️
-tipJar.title	Κεράστε μου έναν καφέ
+tipJar.title	Στήριξε το έργο
+tipJar.give	Δώσε %@
+tipJar.amountSmall	Μικρό
+tipJar.amountMedium	Μεσαίο
+tipJar.amountLarge	Μεγάλο
+tipJar.freeWays	Δωρεάν τρόποι να βοηθήσεις
+tipJar.starOnGitHub	Βάλε αστέρι στο GitHub
+tipJar.reportProblem	Ανάφερε πρόβλημα ή ιδέα
+tipJar.thanksTitle	Ευχαριστούμε!
+tipJar.thanksMessage	Βοήθησες το NextExplorer να μείνει δωρεάν για όλους.
+tipJar.supporter	Υποστηρικτής
+tipJar.supporterHint	Αυτό το σήμα εμφανίζεται πλέον δίπλα στην έκδοση στις Ρυθμίσεις.
 tipJar.explanation	Το NextExplorer είναι δωρεάν και ανοικτού κώδικα. Αν σας φανεί χρήσιμο, ένα μικρό φιλοδώρημα βοηθά να συνεχίσει. Ευχαριστούμε!
-tipJar.toastThanks	Ευχαριστούμε που στηρίζετε το έργο! 🙏
 tipJar.errorLoad	Δεν ήταν δυνατή η φόρτωση των επιλογών φιλοδωρήματος. Δοκιμάστε ξανά.
 tipJar.errorPurchase	Η αγορά δεν ολοκληρώθηκε. Δοκιμάστε ξανά.
 tipJar.pending	Αναμονή έγκρισης. Θα χρεωθείτε μόλις εγκριθεί.
-tipJar.mostPopular	Πιο δημοφιλές
-tipJar.noteCoffee	Καύσιμο για ένα απόγευμα διορθώσεων
-tipJar.noteCake	Βοηθά να κυκλοφορήσει η επόμενη λειτουργία
-tipJar.noteGenerous	Κρατά το NextExplorer δωρεάν για όλους
 offline.sectionTitle	Εκτός σύνδεσης
 offline.settingsRow	Λήψη αρχείων για χρήση εκτός σύνδεσης
 offline.footnote	Τα αρχεία που έχουν ληφθεί ανοίγουν ακόμη και χωρίς σύνδεση.

@@ -1239,17 +1239,22 @@ filter.other	Other
 # Credits + tip jar
 settings.creditsMadeBy	Made with ❤️ by Phillip Maizza
 settings.creditsLikeApp	Like the app?
-settings.creditsBuyCoffee	Buy me a coffee ☕️
-tipJar.title	Buy me a coffee
+tipJar.title	Support the project
+tipJar.give	Give %@
+tipJar.amountSmall	Small
+tipJar.amountMedium	Medium
+tipJar.amountLarge	Large
+tipJar.freeWays	Free ways to help
+tipJar.starOnGitHub	Star it on GitHub
+tipJar.reportProblem	Report a problem or idea
+tipJar.thanksTitle	Thank you!
+tipJar.thanksMessage	You helped keep NextExplorer free for everyone.
+tipJar.supporter	Supporter
+tipJar.supporterHint	This mark now shows next to the version in Settings.
 tipJar.explanation	NextExplorer is free and open source. If it’s useful to you, a small tip helps keep it going. Thank you!
-tipJar.toastThanks	Thank you for supporting the project! 🙏
 tipJar.errorLoad	Couldn’t load the tip options. Try again.
 tipJar.errorPurchase	The purchase didn’t go through. Try again.
 tipJar.pending	Waiting for approval. You’ll be charged once it’s approved.
-tipJar.mostPopular	Most popular
-tipJar.noteCoffee	Fuels an afternoon of fixes
-tipJar.noteCake	Helps ship the next feature
-tipJar.noteGenerous	Keeps NextExplorer free for everyone
 
 # ---- offline ----
 offline.sectionTitle	Offline

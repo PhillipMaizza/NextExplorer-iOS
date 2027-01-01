@@ -37,11 +37,8 @@
                     onToggle: { store.send(.preferenceToggled($0, $1)) },
                     sort: SortMenu(
                         options: OfflineTabFeature.SortOption.allCases,
-                        directions: SortDirection.allCases,
                         sortOption: store.sortOption,
                         sortDirection: store.sortDirection,
-                        optionTitle: { $0.title },
-                        directionTitle: { $0.title },
                         onSelectOption: { store.send(
                             .sortChanged($0, store.sortDirection),
                             animation: DSMotion.listChange
@@ -49,8 +46,7 @@
                         onSelectDirection: { store.send(
                             .sortChanged(store.sortOption, $0),
                             animation: DSMotion.listChange
-                        ) },
-                        icon: IconKit.sort
+                        ) }
                     )
                 )
             ) { selectionBar })

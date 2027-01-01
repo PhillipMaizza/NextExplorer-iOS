@@ -10,7 +10,7 @@ import SwiftUI
 public enum TrashSortOption: String, Hashable, Sendable, CaseIterable {
     case name, size, deletedOn, location, deletedBy, removed
 
-    static let sheetOptions: [Self] = [.name, .size, .deletedOn]
+    static let menuOptions: [Self] = [.name, .size, .deletedOn]
 
     public var title: String {
         switch self {

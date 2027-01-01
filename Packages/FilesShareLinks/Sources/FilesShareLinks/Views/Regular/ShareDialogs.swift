@@ -4,38 +4,20 @@ import DesignSystem
 import Localization
 import SwiftUI
 
-private enum ShareFormPage {
-    case form
-    case people
-}
-
 struct CreateShareLinkDialog: View {
     @Bindable var store: StoreOf<CreateShareLinkFeature>
     var onViewShares: (() -> Void)?
     @Environment(\.dismiss) private var dismiss
-    @State private var page = ShareFormPage.form
 
     var body: some View {
         Group {
             if let created = store.createdShare {
                 createdSheet(created)
-            } else if page == .people {
-                peoplePage
             } else {
                 formSheet
             }
         }
         .task { store.send(.onAppear) }
-    }
-
-    private var peoplePage: some View {
-        SharePeoplePage(
-            users: Array(store.shareableUsers),
-            selectedUserIDs: store.selectedUserIDs,
-            usersPhase: store.usersPhase,
-            onToggleUser: { store.send(.userToggled($0)) },
-            onClose: { page = .form }
-        )
     }
 
     private var formSheet: some View {
@@ -61,7 +43,6 @@ struct CreateShareLinkDialog: View {
                 selectedUserIDs: store.selectedUserIDs,
                 usersPhase: store.usersPhase,
                 onToggleUser: { store.send(.userToggled($0)) },
-                onOpenPeople: { page = .people },
                 isPasswordOn: $store.isPasswordEnabled.sending(\.passwordEnabledChanged),
                 password: $store.password.sending(\.passwordChanged),
                 hasSavedPassword: false,
@@ -121,30 +102,14 @@ struct CreateShareLinkDialog: View {
 public struct EditShareDialog: View {
     @Bindable var store: StoreOf<EditShareFeature>
     @Environment(\.dismiss) private var dismiss
-    @State private var page = ShareFormPage.form
 
     public init(store: StoreOf<EditShareFeature>) {
         self.store = store
     }
 
     public var body: some View {
-        Group {
-            switch page {
-            case .form: formSheet
-            case .people: peoplePage
-            }
-        }
-        .task { store.send(.task) }
-    }
-
-    private var peoplePage: some View {
-        SharePeoplePage(
-            users: Array(store.shareableUsers),
-            selectedUserIDs: store.selectedUserIDs,
-            usersPhase: store.usersPhase,
-            onToggleUser: { store.send(.userToggled($0)) },
-            onClose: { page = .form }
-        )
+        formSheet
+            .task { store.send(.task) }
     }
 
     private var formSheet: some View {
@@ -171,7 +136,6 @@ public struct EditShareDialog: View {
                 selectedUserIDs: store.selectedUserIDs,
                 usersPhase: store.usersPhase,
                 onToggleUser: { store.send(.userToggled($0)) },
-                onOpenPeople: { page = .people },
                 isPasswordOn: $store.isPasswordEnabled.sending(\.wantsPasswordChanged),
                 password: $store.newPassword.sending(\.newPasswordChanged),
                 hasSavedPassword: store.share.hasPassword,

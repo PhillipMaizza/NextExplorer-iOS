@@ -11,8 +11,18 @@ import StoreKit
 /// resolves while the app is backgrounded is settled the moment it returns.
 public enum TipTransactionObserver {
     public static func run() async {
+        async let restored: Void = restoreSupporter()
         for await update in Transaction.updates {
             await TipTransactionSettler.settleIfTip(update)
+        }
+        await restored
+    }
+
+    private static func restoreSupporter() async {
+        for await case let .verified(transaction) in Transaction.all {
+            TipTransactionSettler.markSupporter(
+                productID: transaction.productID, isRevoked: transaction.revocationDate != nil
+            )
         }
     }
 }

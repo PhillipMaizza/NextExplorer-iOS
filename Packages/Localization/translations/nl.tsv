@@ -737,17 +737,22 @@ login.errorNoAuthMethods	Op deze server zijn geen aanmeldmethoden ingeschakeld. 
 # Credits + tip jar
 settings.creditsMadeBy	Gemaakt met ❤️ door Phillip Maizza
 settings.creditsLikeApp	Vind je de app leuk?
-settings.creditsBuyCoffee	Trakteer me op een koffie ☕️
-tipJar.title	Trakteer me op een koffie
+tipJar.title	Steun het project
+tipJar.give	Geef %@
+tipJar.amountSmall	Klein
+tipJar.amountMedium	Middel
+tipJar.amountLarge	Groot
+tipJar.freeWays	Gratis manieren om te helpen
+tipJar.starOnGitHub	Geef een ster op GitHub
+tipJar.reportProblem	Meld een probleem of idee
+tipJar.thanksTitle	Bedankt!
+tipJar.thanksMessage	Je helpt NextExplorer gratis te houden voor iedereen.
+tipJar.supporter	Supporter
+tipJar.supporterHint	Dit label staat nu naast de versie in Instellingen.
 tipJar.explanation	NextExplorer is gratis en open source. Als je er iets aan hebt, helpt een kleine fooi om het draaiende te houden. Bedankt!
-tipJar.toastThanks	Bedankt voor je steun aan het project! 🙏
 tipJar.errorLoad	Kan de fooiopties niet laden. Probeer het opnieuw.
 tipJar.errorPurchase	De aankoop is niet gelukt. Probeer het opnieuw.
 tipJar.pending	Wachten op goedkeuring. Er wordt afgeschreven zodra dit is goedgekeurd.
-tipJar.mostPopular	Meest gekozen
-tipJar.noteCoffee	Brandstof voor een middag vol fixes
-tipJar.noteCake	Helpt de volgende functie uit te brengen
-tipJar.noteGenerous	Houdt NextExplorer gratis voor iedereen
 settings.sectionAccounts	Accounts
 settings.addAccount	Account toevoegen
 settings.accountSignOut	Afmelden

@@ -18,7 +18,6 @@ struct AccountCacheWipeTests {
     private enum Fixture {
         static let server = URL(fileURLWithPath: "/")
         static let fetchedAt = MockDate.date
-        static let defaultsSuitePrefix = "account-cache-wipe-"
     }
 
     private final class Counters: Sendable {
@@ -136,7 +135,7 @@ struct AccountCacheWipeTests {
 
     @Test("an account left pending by a killed run is wiped by the next launch's pass")
     func pendingAccountSurvivesARestart() throws {
-        let suite = "\(Fixture.defaultsSuitePrefix)\(TestID.name())"
+        let suite = TestID.defaultsSuite()
         let defaults = try #require(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let directory = DirectoryCacheStore.inMemory()
@@ -159,7 +158,7 @@ struct AccountCacheWipeTests {
 
     @Test("listing the same account twice keeps one entry")
     func pendingListHasNoDuplicates() throws {
-        let suite = "\(Fixture.defaultsSuitePrefix)\(TestID.name())"
+        let suite = TestID.defaultsSuite()
         let defaults = try #require(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let pending = PendingAccountWipes.persisted(in: defaults)

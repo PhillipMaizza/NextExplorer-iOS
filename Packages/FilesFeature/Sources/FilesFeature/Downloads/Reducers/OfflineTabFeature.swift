@@ -41,9 +41,8 @@ public struct OfflineTabFeature {
         /// synchronous, so `.loading` only ever shows during an explicit refresh).
         var phase: DataPhase = .idle
         var failureDetails = FailureDetails.hidden
-        /// A failed delete, or a refresh failure over an already populated list, surfaced as a
-        /// toast rather than the full screen `phase.errorMessage`.
         var actionErrorMessage: String?
+        var refreshFailure: RefreshFailure?
 
         /// The first load's failure text, if it's still the current state.
         var errorMessage: String? {
@@ -54,7 +53,6 @@ public struct OfflineTabFeature {
         var pinnedRename: PinnedRenameFeature.State
         var info: OfflineInfoFeature.State
         var keptShare: KeptFilesShare?
-        var isSortSheetPresented = false
         var searchQuery = ""
         var sortOption: SortOption = .name
         var sortDirection: SortDirection = .ascending
@@ -96,7 +94,6 @@ public struct OfflineTabFeature {
     public enum Action: BindableAction, Equatable, Sendable {
         case binding(BindingAction<State>)
         case onAppear
-        case sortSheetButtonTapped
         case refreshButtonTapped
         case failureDetailsButtonTapped
         case allDownloadsRemoved

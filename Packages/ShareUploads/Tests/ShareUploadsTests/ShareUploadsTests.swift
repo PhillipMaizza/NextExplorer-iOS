@@ -29,7 +29,7 @@ struct ShareUploadsTests {
 
     @Test("Upload defaults are kept per account and forgotten on removal")
     func defaultsPerAccount() throws {
-        let suite = "ShareUploadsTests-\(TestID.uuid().uuidString)"
+        let suite = TestID.defaultsSuite()
         let defaults = try #require(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let client = UploadDefaultsClient.live(defaults: defaults)

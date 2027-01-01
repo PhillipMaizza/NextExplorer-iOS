@@ -95,18 +95,16 @@ extension VersionsFeature {
 
         case let .textLoaded(preview, fileID):
             guard state.item?.id == fileID else { return .none }
-            state.errorMessage = nil
             present(.text(preview), &state)
             return .none
 
         case let .textFailed(message, fileID):
             guard state.item?.id == fileID else { return .none }
-            state.errorMessage = message
+            state.notice = state.notice.next(.failure, message)
             return .none
 
         case .noticeDismissed:
-            state.errorMessage = nil
-            state.statusMessage = nil
+            state.notice = nil
             return .none
 
         case let .dialogDismissed(kind):
@@ -245,7 +243,7 @@ extension VersionsFeature {
 
     func viewText(_ state: inout State, _ version: FileVersion) -> Effect<Action> {
         guard let serverURL = state.serverURL, let item = state.item else { return .none }
-        state.statusMessage = nil
+        state.notice = nil
         let filesClient = filesClient
         return .run { send in
             do {

@@ -8,13 +8,13 @@
       "internalID" : "36F86D77-D8D6-4B80-87F6-1567FBC0941E",
       "localizations" : [
         {
-          "description" : "A small coffee to say thanks.",
-          "displayName" : "Coffee",
+          "description" : "A small tip to support development. Thanks!",
+          "displayName" : "Small tip",
           "locale" : "en_US"
         }
       ],
-      "productID" : "com.phillipmaizza.nextexplorer.tip.coffee",
-      "referenceName" : "Coffee",
+      "productID" : "com.phillipmaizza.nextexplorer.tip.small",
+      "referenceName" : "Small tip",
       "type" : "Consumable"
     },
     {
@@ -23,13 +23,13 @@
       "internalID" : "1552EFFB-09C3-47EB-8564-D35FE49C313F",
       "localizations" : [
         {
-          "description" : "A slice of cake to support development.",
-          "displayName" : "Cake",
+          "description" : "A bigger tip to help the app grow. Thanks!",
+          "displayName" : "Medium tip",
           "locale" : "en_US"
         }
       ],
-      "productID" : "com.phillipmaizza.nextexplorer.tip.cake",
-      "referenceName" : "Cake",
+      "productID" : "com.phillipmaizza.nextexplorer.tip.medium",
+      "referenceName" : "Medium tip",
       "type" : "Consumable"
     },
     {
@@ -38,13 +38,13 @@
       "internalID" : "F60DF15C-208E-4411-BB76-BEF2FB02FFD2",
       "localizations" : [
         {
-          "description" : "A generous tip. Thank you!",
-          "displayName" : "Generous",
+          "description" : "A generous tip. Thank you for the support!",
+          "displayName" : "Large tip",
           "locale" : "en_US"
         }
       ],
-      "productID" : "com.phillipmaizza.nextexplorer.tip.generous",
-      "referenceName" : "Generous",
+      "productID" : "com.phillipmaizza.nextexplorer.tip.large",
+      "referenceName" : "Large tip",
       "type" : "Consumable"
     }
   ],

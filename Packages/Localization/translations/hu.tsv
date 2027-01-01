@@ -1038,17 +1038,22 @@ filter.archives	Archívumok
 filter.other	Egyéb
 settings.creditsMadeBy	Készítette ❤️-rel: Phillip Maizza
 settings.creditsLikeApp	Tetszik az alkalmazás?
-settings.creditsBuyCoffee	Hívjon meg egy kávéra ☕️
-tipJar.title	Hívjon meg egy kávéra
+tipJar.title	A projekt támogatása
+tipJar.give	%@ adása
+tipJar.amountSmall	Kicsi
+tipJar.amountMedium	Közepes
+tipJar.amountLarge	Nagy
+tipJar.freeWays	Ingyenes segítség
+tipJar.starOnGitHub	Csillagozd a GitHubon
+tipJar.reportProblem	Probléma vagy ötlet jelentése
+tipJar.thanksTitle	Köszönjük!
+tipJar.thanksMessage	Segítettél, hogy a NextExplorer mindenkinek ingyenes maradjon.
+tipJar.supporter	Támogató
+tipJar.supporterHint	Ez a jel mostantól a verzió mellett látható a Beállításokban.
 tipJar.explanation	A NextExplorer ingyenes és nyílt forráskódú. Ha hasznosnak találja, egy kis borravaló segít a működésben tartásában. Köszönjük!
-tipJar.toastThanks	Köszönjük, hogy támogatja a projektet! 🙏
 tipJar.errorLoad	A borravaló-lehetőségeket nem sikerült betölteni. Próbálja újra.
 tipJar.errorPurchase	A vásárlás nem sikerült. Próbálja újra.
 tipJar.pending	Jóváhagyásra vár. A jóváhagyás után kerül levonásra az összeg.
-tipJar.mostPopular	Legnépszerűbb
-tipJar.noteCoffee	Üzemanyag egy délutánnyi javításhoz
-tipJar.noteCake	Segít kiadni a következő funkciót
-tipJar.noteGenerous	Mindenkinek ingyenesen tartja a NextExplorert
 offline.sectionTitle	Offline
 offline.settingsRow	Fájlok letöltése offline használatra
 offline.footnote	A letöltött fájlok kapcsolat nélkül is megnyílnak.

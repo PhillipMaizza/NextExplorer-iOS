@@ -49,29 +49,26 @@ extension VersionsFeature {
 
     func reduceChanges(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .changeRefreshed(refreshed, fileID, serverURL, account, success):
+        case let .changeRefreshed(refreshed, fileID, serverURL, account):
             guard state.serverURL == serverURL, state.account == account else { return .none }
             if let refreshed {
                 state.histories[fileID] = refreshed
             }
-            guard state.item?.id == fileID else { return .none }
-            state.errorMessage = nil
-            state.statusMessage = success
             return .none
 
         case let .changeFailed(message, fileID, isFromMenu):
             #if os(iOS)
                 state.openingVersionID = nil
             #endif
-            if isFromMenu {
-                state.menuNotice = state.menuNotice.next(.failure, message)
-            } else if state.item?.id == fileID {
-                state.errorMessage = message
+            if isFromMenu || state.item?.id == fileID {
+                state.notice = state.notice.next(.failure, message)
             }
             return .none
 
-        case let .menuSucceeded(message):
-            state.menuNotice = state.menuNotice.next(.success, message)
+        case let .changeSucceeded(message, fileID, isFromMenu):
+            if isFromMenu || state.item?.id == fileID {
+                state.notice = state.notice.next(.success, message)
+            }
             return .none
 
         case let .downloadDestinationChosen(version, target, destination):
@@ -117,8 +114,7 @@ extension VersionsFeature {
         state.item = item
         state.serverURL = serverURL
         state.account = account
-        state.errorMessage = nil
-        state.statusMessage = nil
+        state.notice = nil
         state.failedLoads.remove(item.id)
         guard !item.isDirectory else { return .cancel(id: CancelID.load) }
         return fetchHistory(
@@ -173,23 +169,22 @@ extension VersionsFeature {
         }
         let isFromMenu = target != nil
         let filesClient = filesClient
-        state.statusMessage = nil
+        state.notice = nil
         return .run { send in
             do {
                 try await operation(filesClient, serverURL, file.id, send)
                 if changesFiles {
                     await send(.delegate(.filesChanged))
                 }
-                if isFromMenu, let success {
-                    await send(.menuSucceeded(success))
+                if let success {
+                    await send(.changeSucceeded(success, fileID: file.id, isFromMenu: isFromMenu))
                 }
                 let refreshed = try? await filesClient.fetchVersions(serverURL, file.id)
                 await send(.changeRefreshed(
                     refreshed,
                     fileID: file.id,
                     serverURL: serverURL,
-                    account: account,
-                    success: success
+                    account: account
                 ))
             } catch {
                 noteSessionExpiry(error)
@@ -204,8 +199,8 @@ extension VersionsFeature {
     }
 }
 
-private extension VersionsMenuNotice? {
-    func next(_ kind: VersionsMenuNotice.Kind, _ message: String) -> VersionsMenuNotice {
-        VersionsMenuNotice(kind: kind, message: message, serial: (self?.serial ?? 0) + 1)
+extension VersionsNotice? {
+    func next(_ kind: VersionsNotice.Kind, _ message: String) -> VersionsNotice {
+        VersionsNotice(kind: kind, message: message, serial: (self?.serial ?? 0) + 1)
     }
 }

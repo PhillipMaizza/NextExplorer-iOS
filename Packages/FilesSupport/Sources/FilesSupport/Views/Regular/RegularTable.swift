@@ -250,7 +250,6 @@ public enum RegularTableMetrics {
                     .foregroundStyle(Color.regularChromeText)
                     .lineLimit(1)
                     .redacted(reason: headerStyle == .placeholder ? .placeholder : [])
-                    .glowsWhenRedacted()
                 Spacer(minLength: .zero)
                 if headerStyle == .titles, let icon = indicator.icon {
                     icon

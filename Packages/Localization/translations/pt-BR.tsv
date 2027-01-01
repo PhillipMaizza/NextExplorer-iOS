@@ -944,17 +944,22 @@ filter.archives	Arquivos
 filter.other	Outro
 settings.creditsMadeBy	Feito com ❤️ por Phillip Maizza
 settings.creditsLikeApp	Gosta do app?
-settings.creditsBuyCoffee	Me pague um café ☕️
-tipJar.title	Me pague um café
+tipJar.title	Apoiar o projeto
+tipJar.give	Dar %@
+tipJar.amountSmall	Pequeno
+tipJar.amountMedium	Médio
+tipJar.amountLarge	Grande
+tipJar.freeWays	Formas gratuitas de ajudar
+tipJar.starOnGitHub	Dar uma estrela no GitHub
+tipJar.reportProblem	Relatar um problema ou ideia
+tipJar.thanksTitle	Obrigado!
+tipJar.thanksMessage	Você ajudou a manter o NextExplorer gratuito para todos.
+tipJar.supporter	Apoiador
+tipJar.supporterHint	Esta marca agora aparece ao lado da versão nos Ajustes.
 tipJar.explanation	O NextExplorer é gratuito e de código aberto. Se for útil para você, uma pequena gorjeta ajuda a mantê-lo. Obrigado!
-tipJar.toastThanks	Obrigado por apoiar o projeto! 🙏
 tipJar.errorLoad	Não foi possível carregar as opções de gorjeta. Tente novamente.
 tipJar.errorPurchase	A compra não foi concluída. Tente novamente.
 tipJar.pending	Aguardando aprovação. A cobrança será feita após a aprovação.
-tipJar.mostPopular	Mais popular
-tipJar.noteCoffee	Energia para uma tarde de correções
-tipJar.noteCake	Ajuda a lançar o próximo recurso
-tipJar.noteGenerous	Mantém o NextExplorer gratuito para todos
 offline.sectionTitle	Offline
 offline.settingsRow	Baixar arquivos para uso offline
 offline.footnote	Os arquivos baixados abrem mesmo sem conexão.

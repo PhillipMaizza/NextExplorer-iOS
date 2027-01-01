@@ -196,4 +196,19 @@ struct AdminSettingsFeatureTests {
         await store.send(.saveFailureDismissed) { $0.dismissedSaveError = TestFailure.serverDown }
         #expect(store.state.saveFailure == nil)
     }
+
+    @Test("The Activity log's settings error is a card only while the page itself could load", arguments: [
+        (DataPhase.loaded, TestFailure.serverDown as String?),
+        (.loading, nil),
+        (.failed(TestFailure.serverDown), nil),
+    ])
+    func aPageThatCannotLoadRaisesNoCard(phase: DataPhase, message: String?) {
+        var state = AdminSettingsFeature.State(serverURL: serverURL, isAdmin: true, userID: "1")
+        var log = ActivityLogFeature.State(serverURL: serverURL)
+        log.phase = phase
+        log.settingsError = TestFailure.serverDown
+        state.activityLog = log
+
+        #expect(state.saveFailure?.message == message)
+    }
 }

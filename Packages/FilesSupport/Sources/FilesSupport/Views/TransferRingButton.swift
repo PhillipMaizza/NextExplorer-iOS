@@ -92,7 +92,6 @@ public extension EnvironmentValues {
                     }
                 }
                 .frame(width: Metrics.size, height: Metrics.size)
-                .dsPopoverAnchor(AccessibilityIdentifiers.Transfers.ring)
             }
             .accessibilityIdentifier(AccessibilityIdentifiers.Transfers.ring)
             .accessibilityLabel(L10n.Transfers.title)

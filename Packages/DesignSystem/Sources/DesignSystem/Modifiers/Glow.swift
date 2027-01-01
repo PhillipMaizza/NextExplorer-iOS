@@ -1,14 +1,17 @@
 import SwiftUI
 
 private enum Constants {
-    static let cycleDuration: Double = 2.4
+    static let cycleDuration: Double = 1.4
     static let framesPerSecond: Double = 30
-    static let dimOpacity: Double = 0.45
-    static let restingOpacity: Double = 0.75
+    static let faintOpacity: Double = 0.3
+}
+
+private extension EnvironmentValues {
+    @Entry var isInsideGlow = false
 }
 
 public extension View {
-    /// Fades the view between dim and full opacity, forever: a loading skeleton. Pair with
+    /// Fades the view to a faint tone and back, forever: a loading skeleton. Pair with
     /// `.redacted(reason: .placeholder)` so real content collapses to plain bars first. The phase
     /// comes from the clock, so every row on screen glows together.
     func glowing() -> some View {
@@ -43,7 +46,7 @@ private struct RedactedCapsuleModifier: ViewModifier {
         if redactionReasons.contains(.placeholder) {
             content
                 .hidden()
-                .overlay { Capsule().fill(Color.primaryDS.opacity(.opacityWash)) }
+                .overlay { Capsule().fill(Color.primaryDS.opacity(.opacityWash)).glowing() }
         } else {
             content
         }
@@ -52,21 +55,23 @@ private struct RedactedCapsuleModifier: ViewModifier {
 
 private struct GlowModifier: ViewModifier {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.isInsideGlow) private var isInsideGlow
 
     func body(content: Content) -> some View {
-        if reduceMotion {
-            content.opacity(Constants.restingOpacity)
+        if reduceMotion || isInsideGlow {
+            content
         } else {
             TimelineView(.animation(minimumInterval: 1 / Constants.framesPerSecond)) { context in
                 content.opacity(Self.opacity(at: context.date))
             }
+            .environment(\.isInsideGlow, true)
         }
     }
 
     private static func opacity(at date: Date) -> Double {
         let cycles = date.timeIntervalSinceReferenceDate / Constants.cycleDuration
-        let brightness = (1 - cos(cycles * 2 * .pi)) / 2
-        return Constants.dimOpacity + (1 - Constants.dimOpacity) * brightness
+        let strength = (1 + cos(cycles * 2 * .pi)) / 2
+        return Constants.faintOpacity + (1 - Constants.faintOpacity) * strength
     }
 }
 

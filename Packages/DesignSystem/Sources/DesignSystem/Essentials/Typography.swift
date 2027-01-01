@@ -207,6 +207,17 @@ public extension View {
     }
 }
 
+@MainActor
+public extension Text {
+    func type(_ type: Typography.TextType) -> some View {
+        modifier(DSTextTypeModifier(type: type)).glowsWhenRedacted()
+    }
+
+    func type(_ type: Typography.TextType, style: Typography.TextStyle) -> some View {
+        modifier(DSTextTypeModifier(type: type)).modifier(DSTextStyleModifier(style: style)).glowsWhenRedacted()
+    }
+}
+
 extension EnvironmentValues {
     #if os(macOS)
         @Entry var usesMacPalette = true

@@ -10,7 +10,6 @@ struct LegacyCacheCleanupTests {
         static let scopedName = CacheAccountScope.scopedFileName("payload.json", scope: TestAccountID.alice)
         static let legacyName = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef.json"
         static let rootPrefix = "legacy-cleanup-"
-        static let suitePrefix = "legacy-cleanup-defaults-"
         static let bytes = Data("x".utf8)
     }
 
@@ -57,7 +56,7 @@ struct LegacyCacheCleanupTests {
     private func makeSandbox() throws -> Sandbox {
         let root = FileManager.default.temporaryDirectory
             .appendingPathComponent("\(Fixture.rootPrefix)\(TestID.name())")
-        let suite = "\(Fixture.suitePrefix)\(TestID.name())"
+        let suite = TestID.defaultsSuite()
         return try Sandbox(
             root: root,
             applicationSupport: root.appendingPathComponent("support"),

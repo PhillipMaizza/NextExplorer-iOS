@@ -1024,17 +1024,22 @@ filter.archives	Lưu trữ
 filter.other	Khác
 settings.creditsMadeBy	Được làm với ❤️ bởi Phillip Maizza
 settings.creditsLikeApp	Thích ứng dụng này?
-settings.creditsBuyCoffee	Mời tôi một ly cà phê ☕️
-tipJar.title	Mời tôi một ly cà phê
+tipJar.title	Ủng hộ dự án
+tipJar.give	Tặng %@
+tipJar.amountSmall	Nhỏ
+tipJar.amountMedium	Vừa
+tipJar.amountLarge	Lớn
+tipJar.freeWays	Cách giúp miễn phí
+tipJar.starOnGitHub	Gắn sao trên GitHub
+tipJar.reportProblem	Báo sự cố hoặc ý tưởng
+tipJar.thanksTitle	Cảm ơn bạn!
+tipJar.thanksMessage	Bạn đã giúp NextExplorer luôn miễn phí cho mọi người.
+tipJar.supporter	Người ủng hộ
+tipJar.supporterHint	Dấu này giờ hiển thị cạnh phiên bản trong Cài đặt.
 tipJar.explanation	NextExplorer miễn phí và mã nguồn mở. Nếu thấy hữu ích, một khoản ủng hộ nhỏ giúp dự án tiếp tục. Cảm ơn bạn!
-tipJar.toastThanks	Cảm ơn bạn đã ủng hộ dự án! 🙏
 tipJar.errorLoad	Không thể tải các tùy chọn ủng hộ. Vui lòng thử lại.
 tipJar.errorPurchase	Giao dịch không thành công. Vui lòng thử lại.
 tipJar.pending	Đang chờ phê duyệt. Bạn sẽ bị tính phí sau khi được phê duyệt.
-tipJar.mostPopular	Phổ biến nhất
-tipJar.noteCoffee	Tiếp sức cho một buổi chiều sửa lỗi
-tipJar.noteCake	Giúp ra mắt tính năng tiếp theo
-tipJar.noteGenerous	Giữ NextExplorer miễn phí cho mọi người
 offline.sectionTitle	Ngoại tuyến
 offline.settingsRow	Tải tệp để dùng ngoại tuyến
 offline.footnote	Các tệp đã tải xuống vẫn mở được khi không có kết nối.

@@ -724,17 +724,22 @@ login.errorNoAuthMethods	此服务器未启用任何登录方式。请让管理�
 # Credits + tip jar
 settings.creditsMadeBy	由 Phillip Maizza 用 ❤️ 打造
 settings.creditsLikeApp	喜欢这个应用吗？
-settings.creditsBuyCoffee	请我喝杯咖啡 ☕️
-tipJar.title	请我喝杯咖啡
+tipJar.title	支持此项目
+tipJar.give	赞助 %@
+tipJar.amountSmall	小
+tipJar.amountMedium	中
+tipJar.amountLarge	大
+tipJar.freeWays	免费支持方式
+tipJar.starOnGitHub	在 GitHub 上加星标
+tipJar.reportProblem	反馈问题或想法
+tipJar.thanksTitle	谢谢！
+tipJar.thanksMessage	你帮助 NextExplorer 继续对所有人免费。
+tipJar.supporter	支持者
+tipJar.supporterHint	此标记现在显示在设置中的版本旁。
 tipJar.explanation	NextExplorer 免费且开源。如果它对你有用，一点小小的打赏能帮助它继续下去。谢谢！
-tipJar.toastThanks	感谢你支持这个项目！🙏
 tipJar.errorLoad	无法加载打赏选项。请重试。
 tipJar.errorPurchase	购买未完成。请重试。
 tipJar.pending	等待批准。批准后将进行扣款。
-tipJar.mostPopular	最受欢迎
-tipJar.noteCoffee	为一下午的修复加油
-tipJar.noteCake	助力下一个功能上线
-tipJar.noteGenerous	让 NextExplorer 对所有人免费
 settings.sectionAccounts	账户
 settings.addAccount	添加账户
 settings.accountSignOut	退出登录

@@ -10,13 +10,12 @@ struct DividedCardList<Item: Identifiable, Row: View>: View {
     var body: some View {
         VStack(spacing: .zero) {
             ForEach(items) { item in
-                row(item)
+                row(item).glowsWhenRedacted()
                 if item.id != items.last?.id {
                     Divider().padding(.leading, dividerInset)
                 }
             }
         }
-        .glowsWhenRedacted()
         .padding(.horizontal, .space16)
         .dsCard(padding: .zero)
     }

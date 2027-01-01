@@ -1,7 +1,9 @@
+import AppStorageKeys
 import ComposableArchitecture
 import DesignSystem
 import Localization
 import SwiftUI
+import TipJarFeature
 
 private enum Constants {
     static let footerTopPadding: CGFloat = .space8
@@ -13,12 +15,13 @@ private enum Constants {
 /// prompt.
 struct SettingsVersionFooter: View {
     let store: StoreOf<SettingsFeature>
+    @AppStorage(AppStorageKeys.isSupporter) private var isSupporter = false
 
-    /// "Like the app? Buy me a coffee ☕️" as one wrapping line. Only the coffee half is bold and
+    /// "Like the app? Support the project" as one wrapping line. Only the second half is bold and
     /// accented so it reads as the tappable part; the lead in stays regular weight.
     private var tipPrompt: Text {
         Text(L10n.Settings.creditsLikeApp + " ").fontWeight(.regular)
-            + Text(L10n.Settings.creditsBuyCoffee).fontWeight(.bold).foregroundColor(.accentText)
+            + Text(L10n.TipJar.title).fontWeight(.bold).foregroundColor(.accentText)
     }
 
     var body: some View {
@@ -31,6 +34,9 @@ struct SettingsVersionFooter: View {
                     .accessibilityHidden(true)
                 Text(AppDiagnostics.versionText)
                     .type(.body3(.semibold), style: .tertiary)
+                if isSupporter {
+                    SupporterMark().padding(.top, .space8)
+                }
             }
             VStack(spacing: .space4) {
                 // `.body3(.regular)` is the same 14pt/subheadline metrics as label4 but

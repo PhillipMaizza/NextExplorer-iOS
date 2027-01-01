@@ -724,17 +724,22 @@ login.errorNoAuthMethods	이 서버에는 활성화된 로그인 방법이 없�
 # Credits + tip jar
 settings.creditsMadeBy	Phillip Maizza가 ❤️을 담아 제작
 settings.creditsLikeApp	앱이 마음에 드시나요?
-settings.creditsBuyCoffee	커피 한 잔 사주기 ☕️
-tipJar.title	커피 한 잔 사주기
+tipJar.title	프로젝트 후원하기
+tipJar.give	%@ 후원
+tipJar.amountSmall	소
+tipJar.amountMedium	중
+tipJar.amountLarge	대
+tipJar.freeWays	무료로 돕는 방법
+tipJar.starOnGitHub	GitHub에서 별표 주기
+tipJar.reportProblem	문제나 아이디어 알리기
+tipJar.thanksTitle	감사합니다!
+tipJar.thanksMessage	NextExplorer가 모두에게 무료로 남도록 도와주셨습니다.
+tipJar.supporter	후원자
+tipJar.supporterHint	이 표시는 이제 설정의 버전 옆에 나타납니다.
 tipJar.explanation	NextExplorer는 무료이며 오픈 소스입니다. 유용하셨다면 작은 후원이 개발을 이어가는 데 도움이 됩니다. 감사합니다!
-tipJar.toastThanks	프로젝트를 후원해 주셔서 감사합니다! 🙏
 tipJar.errorLoad	후원 옵션을 불러오지 못했습니다. 다시 시도해 주세요.
 tipJar.errorPurchase	구매가 완료되지 않았습니다. 다시 시도해 주세요.
 tipJar.pending	승인 대기 중입니다. 승인되면 결제됩니다.
-tipJar.mostPopular	가장 인기
-tipJar.noteCoffee	오후 내내 버그를 고칠 연료
-tipJar.noteCake	다음 기능 출시에 도움
-tipJar.noteGenerous	모두를 위해 NextExplorer를 무료로 유지
 settings.sectionAccounts	계정
 settings.addAccount	계정 추가
 settings.accountSignOut	로그아웃

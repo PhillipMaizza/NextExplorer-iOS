@@ -22,6 +22,7 @@ extension TrashFeature {
         state.items = IdentifiedArrayOf.firstWins(listing.items)
         state.isEnabled = listing.isEnabled
         state.retentionDays = listing.retentionDays
+        state.refreshFailure = nil
         state.selectedIDs.formIntersection(state.items.ids)
         if let opened = state.text.opened, state.items[id: opened.itemID] == nil {
             state.text = .closed

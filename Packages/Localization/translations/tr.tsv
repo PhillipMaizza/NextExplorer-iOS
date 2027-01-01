@@ -1038,17 +1038,22 @@ filter.archives	Arşivler
 filter.other	Diğer
 settings.creditsMadeBy	Phillip Maizza tarafından ❤️ ile yapıldı
 settings.creditsLikeApp	Uygulamayı beğendiniz mi?
-settings.creditsBuyCoffee	Bana bir kahve ısmarlayın ☕️
-tipJar.title	Bana bir kahve ısmarlayın
+tipJar.title	Projeyi destekle
+tipJar.give	%@ ver
+tipJar.amountSmall	Küçük
+tipJar.amountMedium	Orta
+tipJar.amountLarge	Büyük
+tipJar.freeWays	Ücretsiz yardım yolları
+tipJar.starOnGitHub	GitHub’da yıldız ver
+tipJar.reportProblem	Sorun veya fikir bildir
+tipJar.thanksTitle	Teşekkürler!
+tipJar.thanksMessage	NextExplorer’ın herkes için ücretsiz kalmasına yardım ettin.
+tipJar.supporter	Destekçi
+tipJar.supporterHint	Bu işaret artık Ayarlar’da sürümün yanında görünür.
 tipJar.explanation	NextExplorer ücretsiz ve açık kaynaklıdır. Size yararlıysa küçük bir bahşiş devam etmesine yardımcı olur. Teşekkürler!
-tipJar.toastThanks	Projeyi desteklediğiniz için teşekkürler! 🙏
 tipJar.errorLoad	Bahşiş seçenekleri yüklenemedi. Lütfen tekrar deneyin.
 tipJar.errorPurchase	Satın alma tamamlanmadı. Lütfen tekrar deneyin.
 tipJar.pending	Onay bekleniyor. Onaylandığında ücretlendirileceksiniz.
-tipJar.mostPopular	En popüler
-tipJar.noteCoffee	Bir öğleden sonralık düzeltmeye yakıt
-tipJar.noteCake	Bir sonraki özelliğin çıkmasına yardım eder
-tipJar.noteGenerous	NextExplorer'ı herkes için ücretsiz tutar
 offline.sectionTitle	Çevrimdışı
 offline.settingsRow	Dosyaları Çevrimdışı Kullanım İçin İndir
 offline.footnote	İndirilen dosyalar bağlantı olmasa bile açılır.

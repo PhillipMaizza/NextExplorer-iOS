@@ -1,11 +1,11 @@
 {
   "images": [
     {
-      "filename": "coffee.svg",
+      "filename": "heart.svg",
       "idiom": "universal"
     },
     {
-      "filename": "coffee-mac.svg",
+      "filename": "heart-mac.svg",
       "idiom": "mac"
     }
   ],

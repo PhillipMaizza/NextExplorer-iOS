@@ -143,11 +143,6 @@ struct InspectorVersionsSection: View {
             if history.versions.isEmpty {
                 Text(L10n.FileInfo.versionsNone).type(.body3(.regular), style: .secondary)
             }
-            if let errorMessage = store.errorMessage {
-                DSNote(errorMessage, kind: .error)
-            } else if let statusMessage = store.statusMessage {
-                Text(statusMessage).type(.body3(.regular), style: .secondary)
-            }
         }
     }
 

@@ -1,11 +1,13 @@
 #if os(macOS)
     import AppKit
 #endif
+import AppStorageKeys
 import CoreModels
 import DesignSystem
 import Localization
 import StoreKit
 import SwiftUI
+import TipJarFeature
 
 private enum Metrics {
     static let iconSize: CGFloat = 88
@@ -57,6 +59,7 @@ struct RegularAboutContent: View {
 
     @Environment(\.requestReview) private var requestReview
     @Environment(\.openURL) private var openURL
+    @AppStorage(AppStorageKeys.isSupporter) private var isSupporter = false
 
     var body: some View {
         VStack(spacing: .space24) {
@@ -65,9 +68,9 @@ struct RegularAboutContent: View {
                 FormGroup {
                     if let onTip {
                         FormRow {
-                            RegularFormIconLabel(L10n.Settings.creditsLikeApp, icon: IconKit.coffee)
+                            RegularFormIconLabel(L10n.Settings.creditsLikeApp, icon: IconKit.heart)
                         } control: {
-                            Button(L10n.Settings.creditsBuyCoffee, action: onTip)
+                            Button(L10n.TipJar.title, action: onTip)
                                 .buttonStyle(.ds(.primary, size: .small))
                         }
                     }
@@ -109,6 +112,9 @@ struct RegularAboutContent: View {
                 Text(AppDiagnostics.versionText)
                     .type(.body2(.regular), style: .secondary)
                     .textSelection(.enabled)
+                if isSupporter {
+                    SupporterMark().padding(.top, .space4)
+                }
             }
         }
     }

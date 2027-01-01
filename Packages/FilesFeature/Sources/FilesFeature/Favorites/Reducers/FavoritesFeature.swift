@@ -22,9 +22,8 @@ public struct FavoritesFeature {
         /// skeleton (`.loading` with no data) and the full screen error (`.failed`).
         var phase: DataPhase = .idle
         var failureDetails = FailureDetails.hidden
-        /// A failed remove/reorder, or a refresh failure over an already populated list,
-        /// surfaced as a toast rather than the full screen `phase.errorMessage`.
         var actionErrorMessage: String?
+        var refreshFailure: RefreshFailure?
 
         var errorMessage: String? {
             phase.errorMessage

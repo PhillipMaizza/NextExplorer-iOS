@@ -168,7 +168,7 @@ struct Harness {
         root = FileManager.default.temporaryDirectory
             .appendingPathComponent("ShareUploadsHarness-\(TestID.uuid().uuidString)")
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
-        suite = "ShareUploadsHarness-\(TestID.uuid().uuidString)"
+        suite = TestID.defaultsSuite()
         guard let suiteDefaults = UserDefaults(suiteName: suite) else { throw CocoaError(.fileReadUnknown) }
         defaults = suiteDefaults
         let clock = clock

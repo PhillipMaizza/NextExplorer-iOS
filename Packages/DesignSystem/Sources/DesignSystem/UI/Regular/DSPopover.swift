@@ -1,18 +1,22 @@
 import SwiftUI
 
+public enum DSPopoverPosition: Equatable, Sendable {
+    case beside, centered
+}
+
 public extension View {
     func dsPopover(
         isPresented: Binding<Bool>,
         attachmentAnchor: PopoverAttachmentAnchor = .rect(.bounds),
         arrowEdge: Edge = .bottom,
-        toolbarItemID: String? = nil,
+        position: DSPopoverPosition = .beside,
         @ViewBuilder content: @escaping () -> some View
     ) -> some View {
         modifier(DSPopoverModifier(
             isPresented: isPresented,
             attachmentAnchor: attachmentAnchor,
             arrowEdge: arrowEdge,
-            toolbarItemID: toolbarItemID,
+            position: position,
             popover: content
         ))
     }
@@ -22,7 +26,7 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
     @Binding var isPresented: Bool
     let attachmentAnchor: PopoverAttachmentAnchor
     let arrowEdge: Edge
-    let toolbarItemID: String?
+    let position: DSPopoverPosition
     let popover: () -> Popover
 
     #if os(iOS)
@@ -53,9 +57,7 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
                 content
                     .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { anchor = $0 }
                     .background {
-                        OverFullScreenCover(isPresented: isCoverShown, toolbarItemID: toolbarItemID) {
-                            coverLayer($0)
-                        }
+                        OverFullScreenCover(isPresented: isCoverShown) { coverLayer }
                     }
                     .onChange(of: isPresented, initial: true) { _, presented in
                         if presented {
@@ -82,12 +84,10 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
             return point.x <= UnitPoint.leading.x ? .leading : .center
         }
 
-        private func coverLayer(_ toolbarFrame: CGRect?) -> some View {
+        private var coverLayer: some View {
             DSPopoverLayer(
-                anchor: toolbarFrame?.asToolbarButton ?? anchor,
+                anchor: position == .centered ? nil : anchor,
                 alignment: alignment,
-                gap: toolbarItemID == nil ? Metrics.gap : Metrics.toolbarGap,
-                isPinnedToRightEdge: toolbarFrame != nil && layoutDirection == .leftToRight,
                 isPresented: isPresented,
                 onDismiss: { isPresented = false },
                 onHidden: { setCover(false) },
@@ -110,16 +110,8 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
     private enum Metrics {
         static let enterScale: CGFloat = 0.96
         static let gap: CGFloat = .space8
-        static let toolbarGap: CGFloat = .space16
-        static let toolbarButtonHeight: CGFloat = .size48
         static let shape = RoundedRectangle(cornerRadius: .radiusLarge, style: .continuous)
         static let innerShape = RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous)
-    }
-
-    private extension CGRect {
-        var asToolbarButton: CGRect {
-            insetBy(dx: .zero, dy: (height - Metrics.toolbarButtonHeight) / 2)
-        }
     }
 
     extension EnvironmentValues {
@@ -137,24 +129,19 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
     }
 
     private struct DSPopoverLayer<Content: View>: View {
-        let anchor: CGRect
+        let anchor: CGRect?
         let alignment: HorizontalAlignment
-        let gap: CGFloat
-        let isPinnedToRightEdge: Bool
         let isPresented: Bool
         let onDismiss: () -> Void
         let onHidden: () -> Void
         @ViewBuilder let content: () -> Content
 
         @State private var isPanelShown = false
-        @State private var openedWidth: CGFloat?
         @Environment(\.closeDSPopover) private var closeHost
 
         var body: some View {
             GeometryReader { proxy in
                 let origin = proxy.frame(in: .global).origin
-                let width = proxy.size.width
-                let widthChange = isPinnedToRightEdge ? width - (openedWidth ?? width) : .zero
                 ZStack(alignment: .topLeading) {
                     PageDim()
                         .opacity(isPanelShown ? 1 : 0)
@@ -165,18 +152,16 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
                         .accessibilityHidden(true)
                     if isPanelShown {
                         DSPopoverPlacement(
-                            anchor: anchor.offsetBy(dx: widthChange - origin.x, dy: -origin.y),
-                            alignment: alignment,
-                            gap: gap
+                            anchor: anchor?.offsetBy(dx: -origin.x, dy: -origin.y),
+                            alignment: alignment
                         ) {
                             panel
                         }
                         .transition(.scale(scale: Metrics.enterScale).combined(with: .opacity))
                     }
                 }
-                .onAppear { openedWidth = width }
             }
-            .ignoresSafeArea()
+            .ignoresSafeArea(.container)
             .onEscape(perform: onDismiss)
             .accessibilityAction(.escape, onDismiss)
             .onDisappear {
@@ -215,9 +200,8 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
     }
 
     private struct DSPopoverPlacement: Layout {
-        let anchor: CGRect
+        let anchor: CGRect?
         let alignment: HorizontalAlignment
-        let gap: CGFloat
 
         func sizeThatFits(proposal: ProposedViewSize, subviews _: Subviews, cache _: inout ()) -> CGSize {
             proposal.replacingUnspecifiedDimensions()
@@ -225,11 +209,22 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
 
         func placeSubviews(in bounds: CGRect, proposal _: ProposedViewSize, subviews: Subviews, cache _: inout ()) {
             guard let panel = subviews.first else { return }
-            let size = panel.sizeThatFits(.unspecified)
-            let below = anchor.maxY + gap
-            let above = anchor.minY - gap - size.height
+            var size = panel.sizeThatFits(.unspecified)
+            guard let anchor else {
+                size.height = min(size.height, bounds.height - 2 * .space16)
+                panel.place(
+                    at: CGPoint(x: bounds.midX, y: bounds.midY),
+                    anchor: .center,
+                    proposal: ProposedViewSize(size)
+                )
+                return
+            }
+            let below = anchor.maxY + Metrics.gap
+            let above = anchor.minY - Metrics.gap - size.height
             let fitsBelow = below + size.height <= bounds.height - .space16
-            let y = fitsBelow || above < .space16 ? below : above
+            let lowest = bounds.height - .space16 - size.height
+            let y = fitsBelow || above < .space16 ? below : min(above, max(lowest, .space16))
+            size.height = min(size.height, max(bounds.height - .space16 - y, .zero))
             let x: CGFloat = switch alignment {
             case .leading: anchor.minX
             case .trailing: anchor.maxX - size.width

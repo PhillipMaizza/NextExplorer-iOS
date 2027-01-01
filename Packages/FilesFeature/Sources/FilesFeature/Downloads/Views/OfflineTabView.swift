@@ -120,7 +120,9 @@ struct OfflineTabView: FileListModeView {
                     ),
                     shouldFadeIntoContent: !isTable,
                     inspector: store.inspectorToggle
-                )
+                ) {
+                    RefreshFailureNote(store.refreshFailure) { store.send(.refreshButtonTapped) }
+                }
                 .animation(nil, value: listPhase)
             }
             #if os(macOS)
@@ -139,6 +141,7 @@ struct OfflineTabView: FileListModeView {
             .animation(DSMotion.contentReveal, value: listPhase)
             .trackingLoading($loadingStage, isLoading: listPhase == .loading, showsSearch: listPhase.showsSearch)
             .featureToast(error: store.actionErrorMessage)
+            .refreshFailureToast(store.refreshFailure)
             #if os(iOS)
                 .modifier(PadOfflineChrome(
                     store: store,
@@ -154,7 +157,6 @@ struct OfflineTabView: FileListModeView {
                             hasItems: !store.downloads.isEmpty || !offlineStore.isEmpty,
                             pinnedPaths: displayedPinned.map(\.root.path),
                             isGridView: viewMode == .grid,
-                            onSort: { store.send(.sortSheetButtonTapped) },
                             onToggleViewMode: {
                                 withAnimation(DSMotion.contentReveal) {
                                     viewModeRaw = viewMode.toggled.rawValue
@@ -163,7 +165,6 @@ struct OfflineTabView: FileListModeView {
                         )
                     }
                 }
-                .modifier(OfflineSortSheet(store: store, isPresented: $store.isSortSheetPresented))
                 .selectionPanel(selectionPanelActions)
             #endif
                 .selectModeChrome(isSelecting: store.isSelecting)

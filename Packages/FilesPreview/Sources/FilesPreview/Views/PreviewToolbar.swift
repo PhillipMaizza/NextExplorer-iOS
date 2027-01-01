@@ -197,7 +197,7 @@ private struct PreviewChrome: ViewModifier {
             if let playbackSpeed {
                 ToolbarItem(placement: .topBarTrailing) {
                     PlaybackSpeedMenu(speed: playbackSpeed)
-                        .foregroundStyle(Color.primaryDS)
+                        .tint(Color.primaryDS)
                 }
             }
             if shareModel.isPreparing {

@@ -63,8 +63,8 @@ public struct SkeletonGridCells: View {
                 kind: entry.isDirectory ? nil : "",
                 subtitle: entry.subtitle
             )
-            .dsGridTile()
             .skeletonRow(isFirst: index == 0)
+            .dsGridTile()
         }
     }
 }
@@ -82,7 +82,6 @@ public struct SkeletonGridSection<Cells: View>: View {
         VStack(alignment: .leading, spacing: FileGridMetrics.headerSpacing) {
             DSFieldLabel(title)
                 .redacted(reason: .placeholder)
-                .glowing()
                 .accessibilityHidden(true)
             cells()
         }

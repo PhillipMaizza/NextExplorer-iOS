@@ -2,24 +2,30 @@ import ComposableArchitecture
 import CoreModels
 import DependenciesMacros
 import Foundation
+import Localization
 import StoreKit
 
 /// The three consumable tip products. IDs must match the App Store Connect products and the
 /// bundled `TipJar.storekit` config used on the simulator.
 enum TipProductID {
-    static let coffee = "\(AppIdentity.bundleIdentifier).tip.coffee"
-    static let cake = "\(AppIdentity.bundleIdentifier).tip.cake"
-    static let generous = "\(AppIdentity.bundleIdentifier).tip.generous"
-    static let all = [coffee, cake, generous]
-    static let featured = cake
+    static let small = "\(prefix).small"
+    static let medium = "\(prefix).medium"
+    static let large = "\(prefix).large"
+    static let all = [small, medium, large]
+    /// Sold before 2.0; one still waiting for approval must be finished too.
+    static let retired = ["\(prefix).coffee", "\(prefix).cake", "\(prefix).generous"]
+    private static let prefix = "\(AppIdentity.bundleIdentifier).tip"
+    static let featured = medium
 
-    /// A face for each tier, kept on the client side so a copy edit in App Store Connect can
-    /// never drop the emoji from the row.
-    static func emoji(for id: String) -> String {
+    static func isTip(_ id: String) -> Bool {
+        (all + retired).contains(id)
+    }
+
+    static func sizeName(for id: String) -> String {
         switch id {
-        case coffee: "☕️"
-        case cake: "🍰"
-        default: "❤️"
+        case small: L10n.TipJar.amountSmall
+        case medium: L10n.TipJar.amountMedium
+        default: L10n.TipJar.amountLarge
         }
     }
 }
@@ -27,15 +33,13 @@ enum TipProductID {
 /// A tip tier resolved from StoreKit, price already localized by the store.
 public struct TipProduct: Equatable, Identifiable, Sendable {
     public let id: String
-    public let displayName: String
     public let displayPrice: String
-    public var emoji: String {
-        TipProductID.emoji(for: id)
+    var sizeName: String {
+        TipProductID.sizeName(for: id)
     }
 
-    public init(id: String, displayName: String, displayPrice: String) {
+    public init(id: String, displayPrice: String) {
         self.id = id
-        self.displayName = displayName
         self.displayPrice = displayPrice
     }
 }
@@ -63,7 +67,7 @@ extension StoreKitTipClient: DependencyKey {
             let storeProducts = try await Product.products(for: TipProductID.all)
             return storeProducts
                 .sorted { $0.price < $1.price }
-                .map { TipProduct(id: $0.id, displayName: $0.displayName, displayPrice: $0.displayPrice) }
+                .map { TipProduct(id: $0.id, displayPrice: $0.displayPrice) }
         },
         purchase: { id in
             guard let product = try await Product.products(for: [id]).first else {
@@ -90,9 +94,9 @@ extension StoreKitTipClient: DependencyKey {
     static let previewValue = StoreKitTipClient(
         products: {
             [
-                TipProduct(id: TipProductID.coffee, displayName: "Coffee", displayPrice: "$0.99"),
-                TipProduct(id: TipProductID.cake, displayName: "Cake", displayPrice: "$2.99"),
-                TipProduct(id: TipProductID.generous, displayName: "Generous", displayPrice: "$4.99"),
+                TipProduct(id: TipProductID.small, displayPrice: "$0.99"),
+                TipProduct(id: TipProductID.medium, displayPrice: "$2.99"),
+                TipProduct(id: TipProductID.large, displayPrice: "$4.99"),
             ]
         },
         purchase: { _ in .success }

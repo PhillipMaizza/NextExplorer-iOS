@@ -30,12 +30,4 @@ struct UserManagementSheetDismissTests: UserManagementTestSupport {
 
         await store.send(.passwordSheetDismissed) { $0.passwordSheet = nil }
     }
-
-    @Test("The sort sheet opens and dismisses back to hidden")
-    func theSortSheetOpensAndDismisses() async {
-        let store = makeStore(loadedState([makeUser(id: "2")]))
-
-        await store.send(.sortSheetButtonTapped) { $0.sortSheet = .shown }
-        await store.send(.sortSheetDismissed) { $0.sortSheet = .hidden }
-    }
 }

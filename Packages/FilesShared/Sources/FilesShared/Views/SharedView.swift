@@ -28,7 +28,6 @@ public struct SharedView<FolderStack: ViewModifier, Peek: ViewModifier>: View {
     private let filePreview: SharedFilePreview
     private let peek: @MainActor (SharedPeekRequest) -> Peek
     @State private var toastMessage: DSToastMessage?
-    @State private var isSortSheetPresented = false
     @State private var loadingStage = LoadingStage.initial
     @Environment(\.isRegularLayout) private var isRegularLayout
     @Environment(\.transferRing) private var transferRing
@@ -102,15 +101,17 @@ public struct SharedView<FolderStack: ViewModifier, Peek: ViewModifier>: View {
                     label: { $0.title }
                 )
             }
-            savedCopyBanner
+            listNote
         }
     }
 
     @ViewBuilder
-    private var savedCopyBanner: some View {
+    private var listNote: some View {
         if case let .cached(fetchedAt) = store.dataSources[store.segment] ?? .live {
             SavedCopyBanner(fetchedAt: fetchedAt) { store.send(.refreshRequested) }
                 .transition(.opacity)
+        } else {
+            RefreshFailureNote(store.refreshFailures[store.segment]) { store.send(.refreshRequested) }
         }
     }
 
@@ -164,7 +165,7 @@ public struct SharedView<FolderStack: ViewModifier, Peek: ViewModifier>: View {
                         extraTopPadding: hasToolbarButton ? .zero : PinnedTitleMetrics.missingToolbar,
                         shouldShowSearchField: loadingStage.showsSearch(showsSearch, isLoading: isLoading)
                     ) {
-                        savedCopyBanner
+                        listNote
                     }
                 }
             }
@@ -177,13 +178,20 @@ public struct SharedView<FolderStack: ViewModifier, Peek: ViewModifier>: View {
                 }
             )
             .animation(DSMotion.stateFade, value: store.dataSources[store.segment])
+            .animation(DSMotion.stateFade, value: store.refreshFailures[store.segment])
             .prefersToolbarItemsInVerticalBar()
             .transferRingToolbar()
         #if os(iOS)
             .toolbar {
                 if !isRegularLayout, !store.isCurrentSegmentEmpty {
-                    ToolbarItem(placement: .sortControl) {
-                        SortToolbarButton(isDisabled: false) { isSortSheetPresented = true }
+                    ToolbarItem(placement: .primaryAction) {
+                        SortMenu(
+                            options: SharedFeature.SortOption.allCases,
+                            sortOption: store.sortOption,
+                            sortDirection: store.sortDirection,
+                            onSelectOption: { store.send(.sortOptionChanged($0)) },
+                            onSelectDirection: { store.send(.sortDirectionChanged($0)) }
+                        )
                     }
                 }
             }
@@ -191,23 +199,15 @@ public struct SharedView<FolderStack: ViewModifier, Peek: ViewModifier>: View {
         #elseif os(macOS)
             .focusedSceneValue(\.sharedSegment, segment)
         #endif
-            .dsSheet(isPresented: $isSortSheetPresented) {
-                SortSheet(
-                    options: SharedFeature.SortOption.allCases,
-                    sortOption: store.sortOption,
-                    sortDirection: store.sortDirection,
-                    onSelectOption: { store.send(.sortOptionChanged($0)) },
-                    onSelectDirection: { store.send(.sortDirectionChanged($0)) },
-                    onDismiss: { isSortSheetPresented = false }
-                )
-            }
         #if os(macOS)
-            .modifier(SharedActionPresentations(store: store, toast: $toastMessage))
+        .modifier(SharedActionPresentations(store: store, toast: $toastMessage))
         #endif
-            .dsToast($toastMessage)
-            .task { store.send(.onAppear) }
-            .task { await store.send(.expiryClockStarted).finish() }
-            .onChange(of: store.externalRevision) { _, _ in store.send(.externalRevisionChanged) }
+        .dsToast($toastMessage)
+        .refreshFailureToast(store.refreshFailures[.byMe])
+        .refreshFailureToast(store.refreshFailures[.withMe])
+        .task { store.send(.onAppear) }
+        .task { await store.send(.expiryClockStarted).finish() }
+        .onChange(of: store.externalRevision) { _, _ in store.send(.externalRevisionChanged) }
     }
 }
 

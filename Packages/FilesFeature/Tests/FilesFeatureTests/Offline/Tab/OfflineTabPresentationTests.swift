@@ -21,14 +21,6 @@ struct OfflineTabPresentationTests {
     }
 
     @Test
-    func theSortSheetOpensAndClosesThroughItsBinding() async {
-        let store = TestStore(initialState: OfflineTabFeature.State()) { OfflineTabFeature() }
-
-        await store.send(.sortSheetButtonTapped) { $0.isSortSheetPresented = true }
-        await store.send(.binding(.set(\.isSortSheetPresented, false))) { $0.isSortSheetPresented = false }
-    }
-
-    @Test
     func theDeleteTitlesNameTheFileOrCountTheSelection() {
         let first = download(TestFile.aPDF)
         let second = download(TestFile.bPDF)

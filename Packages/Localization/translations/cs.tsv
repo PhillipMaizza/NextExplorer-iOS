@@ -1062,17 +1062,22 @@ filter.archives	Archivy
 filter.other	Ostatní
 settings.creditsMadeBy	Vytvořil s ❤️ Phillip Maizza
 settings.creditsLikeApp	Líbí se vám aplikace?
-settings.creditsBuyCoffee	Pozvěte mě na kávu ☕️
-tipJar.title	Pozvěte mě na kávu
+tipJar.title	Podpořit projekt
+tipJar.give	Dát %@
+tipJar.amountSmall	Malý
+tipJar.amountMedium	Střední
+tipJar.amountLarge	Velký
+tipJar.freeWays	Jak pomoci zdarma
+tipJar.starOnGitHub	Dát hvězdičku na GitHubu
+tipJar.reportProblem	Nahlásit problém nebo nápad
+tipJar.thanksTitle	Děkujeme!
+tipJar.thanksMessage	Pomáháte udržet NextExplorer zdarma pro všechny.
+tipJar.supporter	Podporovatel
+tipJar.supporterHint	Tato značka je teď v Nastavení vedle verze.
 tipJar.explanation	NextExplorer je zdarma a open source. Pokud vám je užitečný, malé spropitné pomáhá udržet ho při životě. Děkujeme!
-tipJar.toastThanks	Děkujeme za podporu projektu! 🙏
 tipJar.errorLoad	Možnosti spropitného se nepodařilo načíst. Zkuste to prosím znovu.
 tipJar.errorPurchase	Nákup se nezdařil. Zkuste to prosím znovu.
 tipJar.pending	Čeká se na schválení. Platba proběhne po schválení.
-tipJar.mostPopular	Nejoblíbenější
-tipJar.noteCoffee	Pohon na odpoledne oprav
-tipJar.noteCake	Pomůže vydat další funkci
-tipJar.noteGenerous	Udrží NextExplorer zdarma pro všechny
 offline.sectionTitle	Offline
 offline.settingsRow	Stáhnout soubory pro offline použití
 offline.footnote	Stažené soubory se otevřou i bez připojení.

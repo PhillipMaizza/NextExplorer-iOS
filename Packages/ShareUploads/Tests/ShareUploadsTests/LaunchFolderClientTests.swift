@@ -8,7 +8,7 @@ import TestUtils
 struct LaunchFolderClientTests {
     @Test("Each account keeps its own folder, cleared by saving none")
     func perAccount() throws {
-        let suite = "LaunchFolderClientTests-\(TestID.uuid().uuidString)"
+        let suite = TestID.defaultsSuite()
         let defaults = try #require(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let client = LaunchFolderClient.live(defaults: defaults)
@@ -25,7 +25,7 @@ struct LaunchFolderClientTests {
 
     @Test("Signed out accounts lose their folder")
     func retainsSignedIn() throws {
-        let suite = "LaunchFolderClientTests-\(TestID.uuid().uuidString)"
+        let suite = TestID.defaultsSuite()
         let defaults = try #require(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let client = LaunchFolderClient.live(defaults: defaults)

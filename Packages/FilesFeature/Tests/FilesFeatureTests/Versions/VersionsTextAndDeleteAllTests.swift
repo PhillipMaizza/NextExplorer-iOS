@@ -26,14 +26,11 @@ struct VersionsTextAndDeleteAllTests {
         VersionTextPreview(id: "v1", title: "First", content: "hello", isTruncated: false)
     }
 
-    @Test("A loaded text version opens in the text dialog and clears an earlier error")
+    @Test("A loaded text version opens in the text dialog")
     func loadedTextOpensTheTextDialog() async {
-        var initial = state()
-        initial.errorMessage = "old"
-        let store = TestStore(initialState: initial) { VersionsFeature() }
+        let store = TestStore(initialState: state()) { VersionsFeature() }
 
         await store.send(.textLoaded(preview, fileID: item.id)) {
-            $0.errorMessage = nil
             $0.dialog = .text(preview)
         }
     }

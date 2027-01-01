@@ -1038,17 +1038,22 @@ filter.archives	Arkiver
 filter.other	Andet
 settings.creditsMadeBy	Lavet med ❤️ af Phillip Maizza
 settings.creditsLikeApp	Kan du lide appen?
-settings.creditsBuyCoffee	Giv mig en kop kaffe ☕️
-tipJar.title	Giv mig en kop kaffe
+tipJar.title	Støt projektet
+tipJar.give	Giv %@
+tipJar.amountSmall	Lille
+tipJar.amountMedium	Mellem
+tipJar.amountLarge	Stor
+tipJar.freeWays	Gratis måder at hjælpe på
+tipJar.starOnGitHub	Giv en stjerne på GitHub
+tipJar.reportProblem	Meld et problem eller en idé
+tipJar.thanksTitle	Tak!
+tipJar.thanksMessage	Du hjælper med at holde NextExplorer gratis for alle.
+tipJar.supporter	Støtte
+tipJar.supporterHint	Mærket vises nu ved siden af versionen i Indstillinger.
 tipJar.explanation	NextExplorer er gratis og open source. Hvis det er nyttigt for dig, hjælper en lille drikkepenge med at holde det kørende. Tak!
-tipJar.toastThanks	Tak fordi du støtter projektet! 🙏
 tipJar.errorLoad	Muligheder for drikkepenge kunne ikke indlæses. Prøv igen.
 tipJar.errorPurchase	Købet gik ikke igennem. Prøv igen.
 tipJar.pending	Venter på godkendelse. Du bliver først trukket, når det er godkendt.
-tipJar.mostPopular	Mest populære
-tipJar.noteCoffee	Brændstof til en eftermiddag med rettelser
-tipJar.noteCake	Hjælper med at udgive den næste funktion
-tipJar.noteGenerous	Holder NextExplorer gratis for alle
 offline.sectionTitle	Offline
 offline.settingsRow	Hent filer til offline brug
 offline.footnote	Hentede filer kan åbnes, selv uden forbindelse.

@@ -17,4 +17,14 @@ extension APITokensFeatureTests {
         #expect(after.usable == [backup])
         #expect(after.expired == [nightly])
     }
+
+    @Test
+    func anErrorOfTheOpenFormStaysInTheForm() {
+        let store = makeStore(initial: {
+            $0.createForm = .init()
+            $0.errorMessage = TestFailure.offline
+        })
+
+        #expect(store.state.changeFailure == nil)
+    }
 }

@@ -32,7 +32,6 @@ public struct BrowseToastSlot: Equatable, Sendable {
 }
 
 public enum BrowsePresentation: Hashable, Sendable {
-    case sort
     case peek
     case readOnlyInfo
     case upload(UploadReviewFeature.Picker)

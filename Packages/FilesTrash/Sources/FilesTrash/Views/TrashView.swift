@@ -10,7 +10,6 @@ import SwiftUI
 /// selection and sort, with how long items stay behind the toolbar's info button.
 public struct TrashView: View {
     @Bindable var store: StoreOf<TrashFeature>
-    @State private var isSortSheetPresented = false
 
     public init(store: StoreOf<TrashFeature>) {
         self.store = store
@@ -33,20 +32,20 @@ public struct TrashView: View {
             .navigationBarTitleDisplayMode(.inline)
         #endif
             .toolbar {
-                TrashToolbar(store: store, onSort: { isSortSheetPresented = true })
+                TrashToolbar(store: store)
             }
             // Below the toolbar, so its Cancel can hide the circles before select mode ends.
             .selectModeChrome(isSelecting: store.isSelecting)
             .task { store.send(.task) }
             .modifier(TrashRestorePrompts(
                 store: store.scope(state: \.restore, action: \.restore),
-                screenNotice: store.notice
+                screenNotice: store.notice,
+                refreshFailure: store.refreshFailure
             ))
         #if os(iOS)
             .selectionPanel(selectionPanelActions)
         #endif
             .dsAlert(isPresented: confirmationBinding) { confirmationAlert }
-            .dsSheet(isPresented: $isSortSheetPresented) { sortSheet }
             .sheet(isPresented: textBinding) {
                 TrashTextSheet(
                     state: store.text,
@@ -200,17 +199,6 @@ public struct TrashView: View {
                 style: .accessibility
             )
         }
-    }
-
-    private var sortSheet: some View {
-        SortSheet(
-            options: TrashSortOption.sheetOptions,
-            sortOption: store.sortOption,
-            sortDirection: store.sortDirection,
-            onSelectOption: { store.send(.sortChanged($0, store.sortDirection), animation: DSMotion.listChange) },
-            onSelectDirection: { store.send(.sortChanged(store.sortOption, $0), animation: DSMotion.listChange) },
-            onDismiss: { isSortSheetPresented = false }
-        )
     }
 
     private var textBinding: Binding<Bool> {

@@ -14,7 +14,6 @@
         let shouldKeepClipboard: Bool
         let uploads: Binding<UploadPicker?>
         let onToggleViewMode: () -> Void
-        let onSort: () -> Void
 
         @Environment(\.isRegularLayout) private var isRegularLayout
 
@@ -81,9 +80,13 @@
                         }
                     }
                 ) {
-                    Button(action: onSort) {
-                        Label { Text(L10n.Common.sort) } icon: { IconKit.sort }
-                    }
+                    SortMenu(
+                        options: SortOption.allCases,
+                        sortOption: store.sortOption,
+                        sortDirection: store.sortDirection,
+                        onSelectOption: { store.send(.sortOptionChanged($0), animation: DSMotion.listChange) },
+                        onSelectDirection: { store.send(.sortDirectionChanged($0), animation: DSMotion.listChange) }
+                    )
                 }
             }
             if !isRegularLayout, !store.isSelecting, store.canAddHere {

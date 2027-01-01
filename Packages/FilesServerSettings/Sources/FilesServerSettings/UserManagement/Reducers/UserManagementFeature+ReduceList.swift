@@ -60,14 +60,6 @@ extension UserManagementFeature {
             state.sortDirection = direction
             return .none
 
-        case .sortSheetButtonTapped:
-            state.sortSheet = .shown
-            return .none
-
-        case .sortSheetDismissed:
-            state.sortSheet = .hidden
-            return .none
-
         default:
             return reduceDetail(&state, action)
         }

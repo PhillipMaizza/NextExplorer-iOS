@@ -84,11 +84,7 @@
             }
             .menuOrder(.fixed)
             .accessibilityIdentifier(AccessibilityIdentifiers.Browse.moreMenu)
-            .dsPopover(
-                isPresented: $isGridSettingsShown,
-                attachmentAnchor: .point(.bottomTrailing),
-                toolbarItemID: AccessibilityIdentifiers.Browse.moreMenu
-            ) {
+            .dsPopover(isPresented: $isGridSettingsShown, position: .centered) {
                 GridSettingsCard(onToggle: controls.onToggle)
             }
         }

@@ -110,7 +110,7 @@ public struct FormRows<Content: View>: View {
                             .fill(Color.regularRaisedLine)
                             .frame(height: .borderWidthHairline)
                     }
-                    subview
+                    subview.glowsWhenRedacted()
                 }
             }
         }

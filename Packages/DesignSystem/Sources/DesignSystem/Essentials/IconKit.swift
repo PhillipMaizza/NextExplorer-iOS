@@ -48,9 +48,10 @@ public enum IconKit {
     public static let newFolder = Image("newFolder", bundle: .module).renderingMode(.template)
     public static let search = Image("search", bundle: .module).renderingMode(.template)
     public static let star = Image("star", bundle: .module).renderingMode(.template)
+    public static let heart = Image("heart", bundle: .module).renderingMode(.template)
+    public static let heartFill = Image("heartFill", bundle: .module).renderingMode(.template)
     public static let starFill = Image("starFill", bundle: .module).renderingMode(.template)
     public static let help = Image("help", bundle: .module).renderingMode(.template)
-    public static let coffee = Image("coffee", bundle: .module).renderingMode(.template)
     public static let gearshape = Image("gearshape", bundle: .module).renderingMode(.template)
     public static let paintbrush = Image("paintbrush", bundle: .module).renderingMode(.template)
     // `.forward`, not `.right`: the semantic variant auto mirrors under a right to left layout

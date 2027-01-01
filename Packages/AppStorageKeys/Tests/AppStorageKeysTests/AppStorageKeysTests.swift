@@ -1,6 +1,7 @@
 @testable import AppStorageKeys
 import Foundation
 import Testing
+import TestUtils
 
 /// The key strings are a storage contract: changing one silently orphans every existing
 /// user's saved preference. This pins them so a rename can't happen by accident.
@@ -35,7 +36,7 @@ struct AppStorageKeysTests {
 
     @Test("Signing out puts every account level preference back to its default for the next account")
     func signOutResetsAccountPreferences() throws {
-        let suite = "AppStorageKeysTests.signOutResetsAccountPreferences"
+        let suite = TestID.defaultsSuite()
         let defaults = try #require(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         for key in Self.accountLevelKeys {
@@ -49,7 +50,7 @@ struct AppStorageKeysTests {
 
     @Test("Signing out leaves the device level choices alone")
     func signOutKeepsDeviceChoices() throws {
-        let suite = "AppStorageKeysTests.signOutKeepsDeviceChoices"
+        let suite = TestID.defaultsSuite()
         let defaults = try #require(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         for key in Self.deviceLevelKeys {

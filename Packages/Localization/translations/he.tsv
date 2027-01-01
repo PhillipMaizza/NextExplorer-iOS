@@ -1047,17 +1047,22 @@ filter.archives	ארכיונים
 filter.other	אחר
 settings.creditsMadeBy	נוצר באהבה ❤️ על ידי Phillip Maizza
 settings.creditsLikeApp	אוהבים את האפליקציה?
-settings.creditsBuyCoffee	קנו לי קפה ☕️
-tipJar.title	קנו לי קפה
+tipJar.title	תמיכה בפרויקט
+tipJar.give	לתת %@
+tipJar.amountSmall	קטן
+tipJar.amountMedium	בינוני
+tipJar.amountLarge	גדול
+tipJar.freeWays	דרכים לעזור בחינם
+tipJar.starOnGitHub	סימון בכוכב ב-GitHub
+tipJar.reportProblem	דיווח על בעיה או רעיון
+tipJar.thanksTitle	תודה!
+tipJar.thanksMessage	עזרת לשמור על NextExplorer בחינם לכולם.
+tipJar.supporter	תומך
+tipJar.supporterHint	הסימן מופיע עכשיו ליד הגרסה בהגדרות.
 tipJar.explanation	NextExplorer הוא חינמי ובקוד פתוח. אם הוא שימושי עבורכם, טיפ קטן עוזר להמשיך לפתח אותו. תודה!
-tipJar.toastThanks	תודה על התמיכה בפרויקט! 🙏
 tipJar.errorLoad	לא ניתן היה לטעון את אפשרויות הטיפ. נסו שוב.
 tipJar.errorPurchase	הרכישה לא הושלמה. נסו שוב.
 tipJar.pending	ממתין לאישור. תחויבו לאחר האישור.
-tipJar.mostPopular	הכי פופולרי
-tipJar.noteCoffee	דלק לאחר צהריים של תיקונים
-tipJar.noteCake	עוזר להוציא את הפיצ׳ר הבא
-tipJar.noteGenerous	שומר על NextExplorer חינמי לכולם
 offline.sectionTitle	לא מקוון
 offline.settingsRow	הורדת קבצים לשימוש לא מקוון
 offline.footnote	קבצים שהורדו נפתחים גם ללא חיבור.

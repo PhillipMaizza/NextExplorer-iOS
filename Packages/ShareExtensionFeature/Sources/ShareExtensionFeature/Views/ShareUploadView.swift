@@ -105,7 +105,6 @@ struct ShareUploadPlaceholder: View {
             }
         }
         .redacted(reason: .placeholder)
-        .glowing()
         .allowsHitTesting(false)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(L10n.Common.loading)

@@ -1186,7 +1186,6 @@ public enum L10n {
         public static var clientCertificateExpired: String { tr("settings.clientCertificateExpired") }  // "Expired"
         public static var clientCertificateExpiresSoon: String { tr("settings.clientCertificateExpiresSoon") }  // "Expires soon"
         public static var clientCertificateNone: String { tr("settings.clientCertificateNone") }  // "None"
-        public static var creditsBuyCoffee: String { tr("settings.creditsBuyCoffee") }  // "Buy me a coffee ☕️"
         public static var creditsLikeApp: String { tr("settings.creditsLikeApp") }  // "Like the app?"
         public static var creditsMadeBy: String { tr("settings.creditsMadeBy") }  // "Made with ❤️ by Phillip Maizza"
         public static var dateFormatNavigationTitle: String { tr("settings.dateFormatNavigationTitle") }  // "Date format"
@@ -1499,16 +1498,22 @@ public enum L10n {
         public static var small: String { tr("thumbnailSize.small") }  // "Small"
     }
     public enum TipJar {
+        public static var amountLarge: String { tr("tipJar.amountLarge") }  // "Large"
+        public static var amountMedium: String { tr("tipJar.amountMedium") }  // "Medium"
+        public static var amountSmall: String { tr("tipJar.amountSmall") }  // "Small"
         public static var errorLoad: String { tr("tipJar.errorLoad") }  // "Couldn’t load the tip options. Try again."
         public static var errorPurchase: String { tr("tipJar.errorPurchase") }  // "The purchase didn’t go through. Try again."
         public static var explanation: String { tr("tipJar.explanation") }
-        public static var mostPopular: String { tr("tipJar.mostPopular") }  // "Most popular"
-        public static var noteCake: String { tr("tipJar.noteCake") }  // "Helps ship the next feature"
-        public static var noteCoffee: String { tr("tipJar.noteCoffee") }  // "Fuels an afternoon of fixes"
-        public static var noteGenerous: String { tr("tipJar.noteGenerous") }  // "Keeps NextExplorer free for everyone"
+        public static var freeWays: String { tr("tipJar.freeWays") }  // "Free ways to help"
+        public static func give(_ a0: CVarArg) -> String { tr("tipJar.give", a0) }
         public static var pending: String { tr("tipJar.pending") }  // "Waiting for approval. You’ll be charged once it’s approved."
-        public static var title: String { tr("tipJar.title") }  // "Buy me a coffee"
-        public static var toastThanks: String { tr("tipJar.toastThanks") }  // "Thank you for supporting the project! 🙏"
+        public static var reportProblem: String { tr("tipJar.reportProblem") }  // "Report a problem or idea"
+        public static var starOnGitHub: String { tr("tipJar.starOnGitHub") }  // "Star it on GitHub"
+        public static var supporter: String { tr("tipJar.supporter") }  // "Supporter"
+        public static var supporterHint: String { tr("tipJar.supporterHint") }  // "This mark now shows next to the version in Settings."
+        public static var thanksMessage: String { tr("tipJar.thanksMessage") }  // "You helped keep NextExplorer free for everyone."
+        public static var thanksTitle: String { tr("tipJar.thanksTitle") }  // "Thank you!"
+        public static var title: String { tr("tipJar.title") }  // "Support the project"
     }
     public enum Transfers {
         public static var cancelAllMessage: String { tr("transfers.cancelAllMessage") }  // "Finished files stay."

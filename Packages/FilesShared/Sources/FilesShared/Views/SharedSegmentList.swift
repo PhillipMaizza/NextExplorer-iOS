@@ -140,7 +140,6 @@ struct SharedSegmentList: View {
                     onTap: {}
                 )
                 .redacted(reason: .placeholder)
-                .glowing()
                 .allowsHitTesting(false)
                 .listRowInsets(EdgeInsets())
                 .listRowBackground(Color.backgroundSecondary)

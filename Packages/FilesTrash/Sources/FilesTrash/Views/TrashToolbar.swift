@@ -8,7 +8,6 @@ import SwiftUI
 /// switch and a red Empty Trash; while selecting, Select All, Cancel and the selection bar.
 struct TrashToolbar: ToolbarContent {
     let store: StoreOf<TrashFeature>
-    let onSort: () -> Void
 
     var body: some ToolbarContent {
         #if os(iOS)
@@ -38,9 +37,15 @@ struct TrashToolbar: ToolbarContent {
                     .disabled(store.items.isEmpty || store.isBusy)
                 }
             ) {
-                Button(action: onSort) {
-                    Label { Text(L10n.Common.sort) } icon: { IconKit.sort }
-                }
+                SortMenu(
+                    options: TrashSortOption.menuOptions,
+                    sortOption: store.sortOption,
+                    sortDirection: store.sortDirection,
+                    onSelectOption: { store.send(.sortChanged($0, store.sortDirection), animation: DSMotion.listChange)
+                    },
+                    onSelectDirection: { store.send(.sortChanged(store.sortOption, $0), animation: DSMotion.listChange)
+                    }
+                )
             }
         #endif
     }
@@ -51,8 +56,7 @@ struct TrashToolbar: ToolbarContent {
         NavigationStack {
             Color.backgroundPrimary
                 .toolbar { TrashToolbar(
-                    store: TrashPreviewData.trash(),
-                    onSort: {}
+                    store: TrashPreviewData.trash()
                 ) }
         }
     }
@@ -65,8 +69,7 @@ struct TrashToolbar: ToolbarContent {
                         store: TrashPreviewData.trash {
                             $0.isSelecting = true
                             $0.selectedIDs = ["t1"]
-                        },
-                        onSort: {}
+                        }
                     )
                 }
         }

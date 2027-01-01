@@ -45,11 +45,7 @@ public struct RegularAPITokensPane: View {
         }
     }
 
-    @ViewBuilder
     private var loadedContent: some View {
-        if let message = store.errorMessage, store.createForm == nil, store.rename == nil {
-            DSNote(message, kind: .error, actionTitle: L10n.Common.retry) { store.send(.retryChangeButtonTapped) }
-        }
         VStack(alignment: .leading, spacing: .space8) {
             FormGroup {
                 if store.tokens.isEmpty {

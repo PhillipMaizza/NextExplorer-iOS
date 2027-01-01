@@ -55,7 +55,7 @@ struct MainTabSidebar: View {
 
     private var sidebarFooter: some View {
         VStack(alignment: .leading, spacing: 0) {
-            SidebarRow(title: L10n.TipJar.title, icon: IconKit.coffee, size: .regular, action: openTipJar)
+            SidebarRow(title: L10n.TipJar.title, icon: IconKit.heart, size: .regular, action: openTipJar)
             SidebarRow(title: L10n.Settings.rowSupport, icon: IconKit.help, size: .regular) {
                 openURL(AppLinks.supportMail)
             }

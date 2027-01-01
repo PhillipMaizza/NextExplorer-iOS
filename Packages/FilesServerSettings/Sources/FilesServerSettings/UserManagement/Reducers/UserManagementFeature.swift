@@ -127,7 +127,6 @@ public struct UserManagementFeature {
         var searchQuery = ""
         var sortOption: SortOption = .type
         var sortDirection: SortDirection = .ascending
-        var sortSheet: SortSheetPhase = .hidden
         /// `GET /api/features`, loaded once it has answered. The flag load is best effort and
         /// shouldn't block the user list, so a failed one is retried once when a detail screen opens.
         var isUserVolumesEnabled: Bool?
@@ -207,8 +206,6 @@ public struct UserManagementFeature {
         case searchQueryChanged(String)
         case sortOptionChanged(SortOption)
         case sortDirectionChanged(SortDirection)
-        case sortSheetButtonTapped
-        case sortSheetDismissed
 
         case userButtonTapped(User.ID)
         case detailDismissed

@@ -1038,17 +1038,22 @@ filter.archives	Arkistot
 filter.other	Muut
 settings.creditsMadeBy	Tehty rakkaudella ❤️ Phillip Maizza
 settings.creditsLikeApp	Pidätkö sovelluksesta?
-settings.creditsBuyCoffee	Tarjoa minulle kahvit ☕️
-tipJar.title	Tarjoa minulle kahvit
+tipJar.title	Tue projektia
+tipJar.give	Anna %@
+tipJar.amountSmall	Pieni
+tipJar.amountMedium	Keskikokoinen
+tipJar.amountLarge	Suuri
+tipJar.freeWays	Ilmaisia tapoja auttaa
+tipJar.starOnGitHub	Anna tähti GitHubissa
+tipJar.reportProblem	Ilmoita ongelmasta tai ideasta
+tipJar.thanksTitle	Kiitos!
+tipJar.thanksMessage	Autoit pitämään NextExplorerin ilmaisena kaikille.
+tipJar.supporter	Tukija
+tipJar.supporterHint	Merkki näkyy nyt version vieressä asetuksissa.
 tipJar.explanation	NextExplorer on ilmainen ja avoimen lähdekoodin. Jos siitä on sinulle hyötyä, pieni juomaraha auttaa pitämään sen käynnissä. Kiitos!
-tipJar.toastThanks	Kiitos projektin tukemisesta! 🙏
 tipJar.errorLoad	Juomarahavaihtoehtoja ei voitu ladata. Yritä uudelleen.
 tipJar.errorPurchase	Osto ei onnistunut. Yritä uudelleen.
 tipJar.pending	Odotetaan hyväksyntää. Veloitus tehdään hyväksynnän jälkeen.
-tipJar.mostPopular	Suosituin
-tipJar.noteCoffee	Polttoainetta iltapäivän korjauksiin
-tipJar.noteCake	Auttaa julkaisemaan seuraavan ominaisuuden
-tipJar.noteGenerous	Pitää NextExplorerin ilmaisena kaikille
 offline.sectionTitle	Offline
 offline.settingsRow	Lataa tiedostot offline-käyttöön
 offline.footnote	Ladatut tiedostot aukeavat myös ilman yhteyttä.

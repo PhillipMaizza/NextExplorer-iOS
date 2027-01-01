@@ -72,10 +72,6 @@ public struct UserDetailFeature {
             seedProfileForm()
         }
 
-        var errorMessage: String? {
-            failure?.message
-        }
-
         func failure(of operation: Operation) -> Failure? {
             failure?.operation == operation ? failure : nil
         }
@@ -160,6 +156,7 @@ public struct UserDetailFeature {
 
         case saveProfileButtonTapped
         case discardProfileButtonTapped
+        case failureDismissed
         case profileResponse(Result<User, FilesClientError>)
 
         case grantAdminButtonTapped
@@ -203,5 +200,6 @@ public struct UserDetailFeature {
         Reduce(reduceSecurity)
         Reduce(reduceDelete)
         Reduce(reduceVolumesDelegate)
+        Reduce(reduceFailure)
     }
 }

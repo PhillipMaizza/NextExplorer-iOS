@@ -98,6 +98,7 @@ extension BrowseFeature {
         case let .itemsResponse(.success(result)):
             state.phase = .loaded
             state.dataSource = .live
+            state.refreshFailure = nil
             state.isShowingCachePaint = false
             state.items = IdentifiedArrayOf.firstWins(FileItem.sortedAlphabetically(result.items))
             state.access = Self.shownAccess(result.access, isNarrowed: state.isKeptOffline)
@@ -164,6 +165,7 @@ extension BrowseFeature {
             // session) already put in `state.items`. Only a real server error, or offline with
             // nothing cached, falls through to the error path.
             state.isShowingCachePaint = false
+            state.refreshFailure = nil
             if let cached {
                 state.phase = .loaded
                 state.items = IdentifiedArrayOf.firstWins(FileItem.sortedAlphabetically(cached.items))
@@ -182,6 +184,7 @@ extension BrowseFeature {
             // No kept listing for this folder (not downloaded yet): ask the server like any screen.
             guard let kept else { return load(&state, fromDevice: false) }
             state.phase = .loaded
+            state.refreshFailure = nil
             state.isShowingCachePaint = false
             state.items = IdentifiedArrayOf.firstWins(FileItem.sortedAlphabetically(kept.items))
             state.access = Self.shownAccess(kept.access, isNarrowed: true)

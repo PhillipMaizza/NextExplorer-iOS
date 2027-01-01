@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import Foundation
+import Synchronization
 
 /// Files the app tried to draw a thumbnail of itself (cover art, first lines, a decoded picture) and
 /// found nothing in, so a folder of such files is not read again on every scroll. Kept for the session
@@ -22,13 +23,21 @@ enum ThumbnailMisses {
 
 /// The first lines of text files already read this session, by file and version.
 enum TextSnippetCache {
-    nonisolated(unsafe) static let shared: NSCache<NSString, NSString> = {
+    private static let shared: Mutex<NSCache<NSString, NSString>> = {
         let cache = NSCache<NSString, NSString>()
         cache.countLimit = 600
-        return cache
+        return Mutex(cache)
     }()
 
+    static func snippet(for key: String) -> String? {
+        shared.withLock { $0.object(forKey: key as NSString) as String? }
+    }
+
+    static func remember(_ snippet: String, for key: String) {
+        shared.withLock { $0.setObject(snippet as NSString, forKey: key as NSString) }
+    }
+
     static func removeAll() {
-        shared.removeAllObjects()
+        shared.withLock { $0.removeAllObjects() }
     }
 }

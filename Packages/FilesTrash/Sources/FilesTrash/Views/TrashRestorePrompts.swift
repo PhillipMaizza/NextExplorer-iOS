@@ -13,6 +13,7 @@ struct TrashRestorePrompts: ViewModifier {
     @Bindable var store: StoreOf<TrashRestoreFeature>
     /// The screen's own result, beside the restore's: one toast shows whichever changed last.
     let screenNotice: TrashNotice?
+    var refreshFailure: TrashNotice?
     @State private var toast: DSToastMessage?
 
     func body(content: Content) -> some View {
@@ -25,6 +26,7 @@ struct TrashRestorePrompts: ViewModifier {
             .dsToast($toast)
             .onChange(of: store.notice) { _, notice in show(notice) }
             .onChange(of: screenNotice) { _, notice in show(notice) }
+            .onChange(of: refreshFailure) { _, notice in show(notice) }
     }
 
     private func show(_ notice: TrashNotice?) {

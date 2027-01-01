@@ -125,12 +125,11 @@ struct VersionsMenuTests {
         #expect(model.state.restoreTarget == nil)
         #expect(model.state.history?.versions.first?.id == selected.id)
         #expect(model.state.history(for: other)?.versions.first?.id == other.id)
-        #expect(model.state.menuNotice?.message == L10n.FileInfo.versionRestored(other.name))
-        #expect(model.state.menuNotice?.kind == .success)
-        #expect(model.state.statusMessage == nil)
+        #expect(model.state.notice?.message == L10n.FileInfo.versionRestored(other.name))
+        #expect(model.state.notice?.kind == .success)
     }
 
-    @Test("A failed change from the menu is reported to the window, not under the inspector")
+    @Test("A failed change from the menu is reported to the window")
     func aMenuFailureGoesToTheWindow() async throws {
         let model = store {
             $0.filesClient.serverFeatures = { _ in ServerFeatures(isVersionsEnabled: true) }
@@ -145,9 +144,8 @@ struct VersionsMenuTests {
 
         await model.send(.saveCopyButtonTapped(version, of: item)).finish()
 
-        #expect(model.state.menuNotice?.message == Constants.refusal)
-        #expect(model.state.menuNotice?.kind == .failure)
-        #expect(model.state.errorMessage == nil)
+        #expect(model.state.notice?.message == Constants.refusal)
+        #expect(model.state.notice?.kind == .failure)
     }
 
     @Test("Another account or another server starts with no remembered histories", arguments: [

@@ -8,9 +8,9 @@ import TestUtils
 @MainActor
 struct TipJarFeatureTests {
     private let sample = [
-        TipProduct(id: TipProductID.coffee, displayName: "Coffee", displayPrice: "$0.99"),
-        TipProduct(id: TipProductID.cake, displayName: "Cake", displayPrice: "$2.99"),
-        TipProduct(id: TipProductID.generous, displayName: "Generous", displayPrice: "$4.99"),
+        TipProduct(id: TipProductID.small, displayPrice: "$0.99"),
+        TipProduct(id: TipProductID.medium, displayPrice: "$2.99"),
+        TipProduct(id: TipProductID.large, displayPrice: "$4.99"),
     ]
 
     @Test("products load: task moves to loading then loaded with the sorted tiers")
@@ -64,23 +64,34 @@ struct TipJarFeatureTests {
         await store.send(.task)
     }
 
-    @Test("tip success: the tapped tier shows a spinner, then delegates .tipped")
-    func tipSuccess() async {
+    @Test("giving buys the picked amount, then says thank you and marks the supporter")
+    func givingThanksTheSupporter() async {
+        let bought = LockIsolated<String?>(nil)
         let store = TestStore(
             initialState: TipJarFeature.State(productsPhase: .loaded, products: sample)
         ) {
             TipJarFeature()
         } withDependencies: {
-            $0.storeKitTipClient.purchase = { _ in .success }
+            $0.storeKitTipClient.purchase = { id in
+                bought.setValue(id)
+                return .success
+            }
         }
-        await store.send(.tipButtonTapped(TipProductID.coffee)) { $0.purchase = .purchasing(TipProductID.coffee) }
-        await store.receive(\.purchaseResponse) { $0.purchase = .idle }
-        await store.receive(\.delegate)
+        await store.send(.amountSelected(TipProductID.small)) { $0.selectedID = TipProductID.small }
+        await store.send(.giveButtonTapped) { $0.purchase = .purchasing(TipProductID.small) }
+        await store.receive(\.purchaseResponse) {
+            $0.purchase = .thanked
+            $0.$isSupporter.withLock { $0 = true }
+        }
+        #expect(bought.value == TipProductID.small)
     }
 
-    @Test("a tip cancelled clears the spinner, a pending one shows the waiting note, neither delegates", arguments: [
-        (TipPurchaseOutcome.userCancelled, TipJarFeature.Purchase.idle), (.pending, .pending),
-    ])
+    @Test(
+        "a tip cancelled clears the spinner, a pending one shows the waiting note, neither says thank you",
+        arguments: [
+            (TipPurchaseOutcome.userCancelled, TipJarFeature.Purchase.idle), (.pending, .pending),
+        ]
+    )
     func tipNotCompleted(outcome: TipPurchaseOutcome, expected: TipJarFeature.Purchase) async {
         let store = TestStore(
             initialState: TipJarFeature.State(productsPhase: .loaded, products: sample)
@@ -90,7 +101,7 @@ struct TipJarFeatureTests {
             $0.storeKitTipClient.purchase = { _ in outcome }
         }
 
-        await store.send(.tipButtonTapped(TipProductID.cake)) { $0.purchase = .purchasing(TipProductID.cake) }
+        await store.send(.giveButtonTapped) { $0.purchase = .purchasing(TipProductID.medium) }
         await store.receive(\.purchaseResponse) { $0.purchase = expected }
     }
 
@@ -103,7 +114,7 @@ struct TipJarFeatureTests {
         } withDependencies: {
             $0.storeKitTipClient.purchase = { _ in throw TipError.unverified }
         }
-        await store.send(.tipButtonTapped(TipProductID.generous)) { $0.purchase = .purchasing(TipProductID.generous) }
+        await store.send(.giveButtonTapped) { $0.purchase = .purchasing(TipProductID.medium) }
         await store.receive(\.purchaseFailed) {
             $0.purchase = .failed(L10n.TipJar.errorPurchase)
         }
@@ -113,11 +124,11 @@ struct TipJarFeatureTests {
     func singleInFlight() async {
         let store = TestStore(
             initialState: TipJarFeature.State(
-                productsPhase: .loaded, products: sample, purchase: .purchasing(TipProductID.coffee)
+                productsPhase: .loaded, products: sample, purchase: .purchasing(TipProductID.small)
             )
         ) {
             TipJarFeature()
         }
-        await store.send(.tipButtonTapped(TipProductID.cake))
+        await store.send(.giveButtonTapped)
     }
 }

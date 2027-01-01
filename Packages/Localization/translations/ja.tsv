@@ -724,17 +724,22 @@ login.errorNoAuthMethods	このサーバでは有効なサインイン方法が�
 # Credits + tip jar
 settings.creditsMadeBy	Phillip Maizza が ❤️ を込めて作成
 settings.creditsLikeApp	アプリは気に入りましたか？
-settings.creditsBuyCoffee	コーヒーをおごる ☕️
-tipJar.title	コーヒーをおごる
+tipJar.title	プロジェクトを支援
+tipJar.give	%@を贈る
+tipJar.amountSmall	小
+tipJar.amountMedium	中
+tipJar.amountLarge	大
+tipJar.freeWays	無料でできる応援
+tipJar.starOnGitHub	GitHubでスターを付ける
+tipJar.reportProblem	問題やアイデアを送る
+tipJar.thanksTitle	ありがとうございます！
+tipJar.thanksMessage	NextExplorerをみんなに無料で届ける力になります。
+tipJar.supporter	サポーター
+tipJar.supporterHint	このマークは設定のバージョンの横に表示されます。
 tipJar.explanation	NextExplorer は無料でオープンソースです。お役に立てているなら、ささやかなチップが開発の支えになります。ありがとうございます！
-tipJar.toastThanks	プロジェクトへのご支援ありがとうございます！🙏
 tipJar.errorLoad	チップの項目を読み込めませんでした。もう一度お試しください。
 tipJar.errorPurchase	購入が完了しませんでした。もう一度お試しください。
 tipJar.pending	承認待ちです。承認されると課金されます。
-tipJar.mostPopular	一番人気
-tipJar.noteCoffee	午後の修正作業の燃料に
-tipJar.noteCake	次の機能のリリースを後押し
-tipJar.noteGenerous	NextExplorerをみんなに無料で
 settings.sectionAccounts	アカウント
 settings.addAccount	アカウントを追加
 settings.accountSignOut	サインアウト

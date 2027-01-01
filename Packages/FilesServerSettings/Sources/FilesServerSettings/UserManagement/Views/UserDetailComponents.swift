@@ -54,7 +54,6 @@ struct Card<Accessory: View, Content: View>: View {
             VStack(alignment: .leading, spacing: Metrics.cardSpacing) {
                 content
             }
-            .glowsWhenRedacted()
             .padding(Metrics.cardPadding)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(RoundedRectangle(cornerRadius: Metrics.cardCornerRadius).fill(Color.backgroundSecondary))

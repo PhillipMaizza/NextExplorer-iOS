@@ -155,15 +155,16 @@ struct OfflineTabRenameAndDeleteTests {
     }
 
     @Test
-    func aFailedRefreshOverAPopulatedListKeepsTheListAndToasts() async {
+    func aFailedRefreshOverAPopulatedListIsMarkedUntilOneWorks() async {
         let item = download(TestFile.oldPDF)
         let store = TestStore(initialState: state(downloads: [item])) { OfflineTabFeature() }
 
         await store.send(.downloadsResponse(.failure(.offline))) {
             $0.phase = .loaded
-            $0.actionErrorMessage = FilesClientError.offline.message(titled: L10n.Error.refreshFailed)
+            $0.refreshFailure = $0.refreshFailure.next(.offline)
         }
-
         #expect(store.state.downloads == [item])
+
+        await store.send(.downloadsResponse(.success([item]))) { $0.refreshFailure = nil }
     }
 }

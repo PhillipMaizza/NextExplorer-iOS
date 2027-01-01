@@ -9,7 +9,9 @@ import SwiftUI
 
 extension OfflineTabFeature {
     func load(_ state: inout State) -> Effect<Action> {
-        state.phase = .loading
+        if state.downloads.isEmpty {
+            state.phase = .loading
+        }
         let localDownloadStore = localDownloadStore
         let downloadScope = state.downloadScope
         return .run { send in

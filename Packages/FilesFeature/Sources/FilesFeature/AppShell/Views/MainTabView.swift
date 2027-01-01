@@ -98,16 +98,7 @@ public struct MainTabView: View {
                 )
             }
         #else
-            .overlay(alignment: .topTrailing) {
-                Color.clear
-                    .frame(width: .size44, height: .size44)
-                    .allowsHitTesting(false)
-                    .dsPopover(
-                        isPresented: transfersShown(in: .regular),
-                        attachmentAnchor: .point(.trailing),
-                        toolbarItemID: AccessibilityIdentifiers.Transfers.ring
-                    ) { transfersSheet }
-            }
+            .dsPopover(isPresented: transfersShown(in: .regular), position: .centered) { transfersSheet }
             .sheet(isPresented: transfersShown(in: .compact)) { transfersSheet }
         #endif
         #if os(iOS)

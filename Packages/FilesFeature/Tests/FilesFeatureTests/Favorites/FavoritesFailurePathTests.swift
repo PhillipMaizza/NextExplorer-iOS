@@ -22,9 +22,26 @@ struct FavoritesFailurePathTests: FavoritesTestSupport {
 
         await store.send(.favoritesResponse(.failure(error))) {
             $0.phase = .loaded
-            $0.actionErrorMessage = error.message(titled: L10n.Error.refreshFailed)
+            $0.refreshFailure = $0.refreshFailure.next(error)
         }
         #expect(store.state.favorites == [existing])
+    }
+
+    @Test("A saved copy takes the place of the failed refresh")
+    func aSavedCopyReplacesTheFailure() async {
+        let existing = makeFavorite(id: "1", path: TestFolder.old)
+        var state = FavoritesFeature.State(serverURL: serverURL)
+        state.phase = .loaded
+        state.favorites = [existing]
+        state.refreshFailure = state.refreshFailure.next(error)
+        let store = TestStore(initialState: state) { FavoritesFeature() }
+
+        await store.send(.offlineFavoritesResolved(cached: [existing], fetchedAt: MockDate.date, error: .offline)) {
+            $0.dataSource = .cached(fetchedAt: MockDate.date)
+            $0.refreshFailure = nil
+        }
+        await store.receive(\.search.favoritesChanged) { $0.search.favoritePaths = [existing.path] }
+        await store.receive(\.offlineAvailabilityComputed)
     }
 
     @Test("A failed removal puts the row back to normal and reports the error")

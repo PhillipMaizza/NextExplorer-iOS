@@ -195,6 +195,7 @@ struct TrashFolderView: View {
                     Button { store.send(.upButtonTapped) } label: {
                         Label { Text(L10n.Common.back) } icon: { IconKit.levelUp }
                     }
+                    .tint(Color.primaryDS)
                 }
             }
             selectSortToolbar(

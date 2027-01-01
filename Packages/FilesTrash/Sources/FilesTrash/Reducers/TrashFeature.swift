@@ -32,6 +32,7 @@ public struct TrashFeature {
         var text: TrashTextPreview.State = .closed
         var details: TrashItem?
         var notice: TrashNotice?
+        var refreshFailure: TrashNotice?
         var searchQuery = ""
 
         var now: Date {
@@ -168,12 +169,11 @@ public struct TrashFeature {
                 return received(listing, into: &state)
 
             case let .loadResponse(.failure(error)):
-                // A reload over a list on screen keeps it and says why in a toast.
                 if state.items.isEmpty {
                     state.phase = .failure(error, message: error == .offline ? nil : L10n.Trash.loadFailed)
                 } else {
                     state.phase = .loaded
-                    state.notice = Self.refreshFailed(error, after: state.notice)
+                    state.refreshFailure = Self.refreshFailed(error, after: state.refreshFailure)
                 }
                 return .none
 

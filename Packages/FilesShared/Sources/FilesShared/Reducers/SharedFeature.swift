@@ -63,9 +63,9 @@ public struct SharedFeature {
         /// Per segment: `.cached` while that segment shows an offline copy, `.live` once a fetch
         /// lands. Absent means `.live`.
         var dataSources: [Segment: CachedListSource] = [:]
-        /// A failed delete, or a refresh failure over an already populated segment, shown as a
-        /// toast rather than the full screen `errorMessage`. Cleared once shown, so the same
-        /// failure twice toasts twice.
+        var refreshFailures: [Segment: RefreshFailure] = [:]
+        /// A failed delete, shown as a toast. Cleared once shown, so the same failure twice toasts
+        /// twice.
         var actionErrorMessage: String?
         /// A saved edit, confirmed with a toast once and then cleared like `actionErrorMessage`.
         var actionSuccessMessage: String?

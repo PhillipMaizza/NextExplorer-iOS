@@ -32,6 +32,13 @@ public struct TrashTableView: View {
                     prompt: L10n.Trash.searchPrompt
                 )
                 .safeAreaInset(edge: .top, spacing: .zero) {
+                    if let failure = store.refreshFailure {
+                        FailureBanner(title: failure.title, detail: failure.reason, inset: PaneInset.sectionHeader) {
+                            store.send(.refreshPulled)
+                        }
+                    }
+                }
+                .safeAreaInset(edge: .top, spacing: .zero) {
                     PaneHeader(
                         title: store.isSelecting
                             ? SelectionTitle.text(count: store.selectedIDs.count)

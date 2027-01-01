@@ -52,7 +52,6 @@ private struct FilterChipsPlaceholder: View {
                     onSelectAll: {}
                 )
                 .redacted(reason: .placeholder)
-                .glowing()
                 .allowsHitTesting(false)
             }
         }

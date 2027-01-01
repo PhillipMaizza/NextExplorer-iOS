@@ -1,10 +1,11 @@
+import AppStorageKeys
 import ComposableArchitecture
 import CoreModels
 import Foundation
 import Localization
 
-/// The "buy me a coffee" tip jar. Loads three consumable tiers from StoreKit, buys the tapped
-/// one, and shows a short thank you. Purely a gift: nothing is unlocked, so a consumable is
+/// "Support the project": loads three consumable tiers from StoreKit, buys the picked one, then
+/// says thank you and marks this device as a supporter. Purely a gift: nothing is unlocked, so a consumable is
 /// finished the moment it completes (see `StoreKitTipClient`).
 @Reducer
 public struct TipJarFeature {
@@ -16,6 +17,7 @@ public struct TipJarFeature {
         /// A neutral note (not an error): shown when a purchase is deferred for approval
         /// (Ask to Buy), so the user isn't left with a spinner that silently vanishes.
         case pending
+        case thanked
     }
 
     @ObservableState
@@ -23,6 +25,12 @@ public struct TipJarFeature {
         var productsPhase: DataPhase
         var products: [TipProduct]
         var purchase: Purchase
+        var selectedID = TipProductID.featured
+        @Shared(.appStorage(AppStorageKeys.isSupporter)) var isSupporter = false
+
+        var selectedProduct: TipProduct? {
+            products.first { $0.id == selectedID } ?? products.first
+        }
 
         var purchasingID: String? {
             if case let .purchasing(id) = purchase {
@@ -44,15 +52,10 @@ public struct TipJarFeature {
         case retryButtonTapped
         case productsResponse([TipProduct])
         case productsFailed(String)
-        case tipButtonTapped(String)
+        case amountSelected(String)
+        case giveButtonTapped
         case purchaseResponse(TipPurchaseOutcome)
         case purchaseFailed(String)
-        case delegate(Delegate)
-
-        public enum Delegate: Sendable {
-            /// A tip completed. The parent dismisses the sheet and shows the thank you toast.
-            case tipped
-        }
     }
 
     @Dependency(\.storeKitTipClient) var client
@@ -83,8 +86,13 @@ public struct TipJarFeature {
                 state.productsPhase = .failed(message)
                 return .none
 
-            case let .tipButtonTapped(id):
+            case let .amountSelected(id):
                 guard state.purchasingID == nil else { return .none }
+                state.selectedID = id
+                return .none
+
+            case .giveButtonTapped:
+                guard state.purchasingID == nil, let id = state.selectedProduct?.id else { return .none }
                 state.purchase = .purchasing(id)
                 let client = client
                 return .run { send in
@@ -96,14 +104,17 @@ public struct TipJarFeature {
                 }
 
             case let .purchaseResponse(outcome):
-                state.purchase = outcome == .pending ? .pending : .idle
-                return outcome == .success ? .send(.delegate(.tipped)) : .none
+                switch outcome {
+                case .success:
+                    state.purchase = .thanked
+                    state.$isSupporter.withLock { $0 = true }
+                case .pending: state.purchase = .pending
+                case .userCancelled: state.purchase = .idle
+                }
+                return .none
 
             case let .purchaseFailed(message):
                 state.purchase = .failed(message)
-                return .none
-
-            case .delegate:
                 return .none
             }
         }

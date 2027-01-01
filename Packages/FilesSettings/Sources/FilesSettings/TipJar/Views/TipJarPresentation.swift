@@ -5,10 +5,10 @@ import SampleData
 import SwiftUI
 import TipJarFeature
 
-/// The tip jar sheet and its thank you toast. iPhone hosts them in Settings, iPad in the main
-/// shell so the sidebar link opens the jar in place. On the Mac both the main window (the
-/// sidebar's coffee link) and the Settings window (its Info pane) host them, and the one that
-/// was active when the jar was opened shows it and its toast.
+/// The Support the project sheet. iPhone hosts it in Settings, iPad in the main
+/// shell so the sidebar link opens it in place. On the Mac both the main window (its sidebar
+/// link) and the Settings window (its Info pane) host it, and the one that was active when it
+/// was opened shows it.
 public struct TipJarPresentation: ViewModifier {
     enum Host {
         case shell, settings
@@ -44,14 +44,6 @@ public struct TipJarPresentation: ViewModifier {
         #endif
     }
 
-    private var shouldShowToast: Bool {
-        #if os(macOS)
-            ownership.showsToast
-        #else
-            isHost
-        #endif
-    }
-
     private var tipJarStore: Binding<StoreOf<TipJarFeature>?> {
         Binding(
             get: { shouldShowSheet ? store.scope(state: \.tipJar, action: \.tipJar.presented) : nil },
@@ -65,8 +57,7 @@ public struct TipJarPresentation: ViewModifier {
 
     public func body(content: Content) -> some View {
         content
-            .tipJarSheet(tipJarStore) { store.send(.tipJar(.dismiss)) }
-            .dsToast(shouldShowToast ? store.tipToast : nil) { store.send(.tipToastDismissed) }
+            .tipJarSheet(tipJarStore, reportURL: AppLinks.supportMail) { store.send(.tipJar(.dismiss)) }
         #if os(macOS)
             .onWindowPromptChange(for: TipJarPresentation.self, of: store.tipJar != nil) { isPending, isOwner in
                 ownership.promptChanged(isPending: isPending, isOwner: isOwner)

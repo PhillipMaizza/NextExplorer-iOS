@@ -11,9 +11,10 @@ extension FavoritesFeature {
     func failLoad(_ state: inout State, _ error: FilesClientError) -> Effect<Action> {
         if state.favorites.isEmpty {
             state.phase = .failure(error)
+            state.refreshFailure = nil
         } else {
             state.phase = .loaded
-            state.actionErrorMessage = error.message(titled: L10n.Error.refreshFailed)
+            state.refreshFailure = state.refreshFailure.next(error)
         }
         return .none
     }

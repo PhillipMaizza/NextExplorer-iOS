@@ -45,7 +45,12 @@
         }
 
         private var notice: DSToastMessage? {
-            store.errorMessage.map { .failure(message: $0) } ?? store.statusMessage.map { .success($0) }
+            store.notice.map { notice in
+                switch notice.kind {
+                case .success: .success(notice.message, id: String(notice.serial))
+                case .failure: .failure(message: notice.message, id: String(notice.serial))
+                }
+            }
         }
 
         private func viewedPage(_ viewed: ViewedVersion) -> some View {

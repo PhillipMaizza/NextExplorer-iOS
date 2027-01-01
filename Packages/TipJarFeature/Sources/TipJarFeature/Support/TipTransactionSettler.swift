@@ -1,3 +1,5 @@
+import AppStorageKeys
+import ComposableArchitecture
 import CoreModels
 import Foundation
 import os
@@ -43,8 +45,16 @@ enum TipTransactionSettler {
 
     /// Settles only transactions for the tip products; anything else is left for its owner.
     static func settleIfTip(_ transaction: some TipSettleable, verificationError: (any Error)?) async {
-        guard TipProductID.all.contains(transaction.productID) else { return }
-        await settle(transaction, verificationError: verificationError)
+        guard TipProductID.isTip(transaction.productID),
+              await settle(transaction, verificationError: verificationError)
+        else { return }
+        markSupporter(productID: transaction.productID, isRevoked: false)
+    }
+
+    static func markSupporter(productID: String, isRevoked: Bool) {
+        guard TipProductID.isTip(productID), !isRevoked else { return }
+        @Shared(.appStorage(AppStorageKeys.isSupporter)) var isSupporter = false
+        $isSupporter.withLock { $0 = true }
     }
 
     static func settleIfTip(_ result: VerificationResult<Transaction>) async {
