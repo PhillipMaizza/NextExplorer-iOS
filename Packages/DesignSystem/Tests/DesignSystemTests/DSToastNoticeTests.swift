@@ -11,4 +11,12 @@ struct DSToastNoticeTests {
     func serialFollowsPrevious(previous: DSToastNotice?, serial: Int) {
         #expect(DSToastNotice(TestToast.saved, after: previous) == DSToastNotice(TestToast.saved, serial: serial))
     }
+
+    @Test("VoiceOver hears why something failed, not only that it did", arguments: [
+        (nil as String?, TestToast.saved),
+        (TestFailure.serverDown, "\(TestToast.saved)\n\(TestFailure.serverDown)"),
+    ])
+    func theReasonIsAnnounced(reason: String?, spoken: String) {
+        #expect(DSToastMessage.notice(TestToast.saved, reason: reason, style: .failure).announcement == spoken)
+    }
 }

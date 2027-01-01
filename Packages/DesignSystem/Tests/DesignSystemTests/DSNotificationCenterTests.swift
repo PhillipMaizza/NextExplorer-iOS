@@ -7,7 +7,47 @@
     @MainActor
     @Suite("DSNotificationCenter")
     struct DSNotificationCenterTests {
-        private let center = DSNotificationCenter(dismissDelay: .seconds(3600))
+        @MainActor
+        private final class Waits {
+            private(set) var asked: [Duration] = []
+
+            func add(_ duration: Duration) {
+                asked.append(duration)
+            }
+        }
+
+        private let center = DSNotificationCenter { _ in try await suspendUntilCancelled() }
+
+        @Test(
+            "a failure stays until closed, a message with an action gets time to use it, a plain one goes soon",
+            arguments: [
+                (DSToastMessage.NoticeStyle.failure, false, Duration?.none),
+                (.failure, true, nil),
+                (.success, true, .seconds(10)),
+                (.success, false, .seconds(4)),
+                (.warning, false, .seconds(4)),
+            ]
+        )
+        func lifetimes(style: DSToastMessage.NoticeStyle, hasAction: Bool, expected: Duration?) async throws {
+            let waits = Waits()
+            let center = DSNotificationCenter { await waits.add($0) }
+            let message = DSToastMessage.notice(
+                TestToast.moved, reason: nil, style: style,
+                actionTitle: hasAction ? "Undo" : nil, action: hasAction ? {} : nil
+            )
+            let messageGone = AsyncGate()
+            center.update(from: nil, to: message, owner: TestID.uuid(), surface: .pane) { _ in messageGone.open() }
+            if expected != nil {
+                try await messageGone.wait()
+            }
+            let laterGone = AsyncGate()
+            let later = DSToastMessage.success(TestToast.copied)
+            center.update(from: nil, to: later, owner: TestID.uuid(), surface: .pane) { _ in laterGone.open() }
+            try await laterGone.wait()
+
+            #expect(waits.asked == [expected, DSToastMessage.confirmationDelay].compactMap(\.self))
+            #expect(center.entries.isEmpty == (expected != nil))
+        }
 
         @Test("a new message stacks on top and its host draws the stack")
         func newMessageStacks() {

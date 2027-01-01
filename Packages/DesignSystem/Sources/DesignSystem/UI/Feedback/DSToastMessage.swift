@@ -23,6 +23,10 @@ public struct DSToastMessage: Equatable, Identifiable {
         case warning, success, failure, briefFailure, progress, transfer
     }
 
+    var announcement: String {
+        [text, detail].compactMap(\.self).joined(separator: "\n")
+    }
+
     var isPersistent: Bool {
         kind == .progress || kind == .transfer
     }
@@ -42,7 +46,7 @@ public struct DSToastMessage: Equatable, Identifiable {
         case standard, notice
     }
 
-    public enum NoticeStyle {
+    public enum NoticeStyle: Sendable {
         case success, warning, failure
 
         var kind: Kind {
@@ -292,7 +296,6 @@ public struct DSToastMessage: Equatable, Identifiable {
     }
 
     private static let progressIDPrefix = "progress:"
-    static let autoDismissDelay: Duration = .seconds(4.5)
     static let confirmationDelay: Duration = .seconds(4)
     static let actionDelay: Duration = .seconds(10)
 
