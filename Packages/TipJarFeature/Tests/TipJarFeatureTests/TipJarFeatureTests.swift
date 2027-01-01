@@ -78,17 +78,20 @@ struct TipJarFeatureTests {
         await store.receive(\.delegate)
     }
 
-    @Test("tip cancelled: clears the spinner and does not delegate")
-    func tipCancelled() async {
+    @Test("a tip cancelled clears the spinner, a pending one shows the waiting note, neither delegates", arguments: [
+        (TipPurchaseOutcome.userCancelled, TipJarFeature.Purchase.idle), (.pending, .pending),
+    ])
+    func tipNotCompleted(outcome: TipPurchaseOutcome, expected: TipJarFeature.Purchase) async {
         let store = TestStore(
             initialState: TipJarFeature.State(productsPhase: .loaded, products: sample)
         ) {
             TipJarFeature()
         } withDependencies: {
-            $0.storeKitTipClient.purchase = { _ in .userCancelled }
+            $0.storeKitTipClient.purchase = { _ in outcome }
         }
+
         await store.send(.tipButtonTapped(TipProductID.cake)) { $0.purchase = .purchasing(TipProductID.cake) }
-        await store.receive(\.purchaseResponse) { $0.purchase = .idle }
+        await store.receive(\.purchaseResponse) { $0.purchase = expected }
     }
 
     @Test("tip failure: surfaces the localized error and clears the spinner")
@@ -103,21 +106,6 @@ struct TipJarFeatureTests {
         await store.send(.tipButtonTapped(TipProductID.generous)) { $0.purchase = .purchasing(TipProductID.generous) }
         await store.receive(\.purchaseFailed) {
             $0.purchase = .failed(L10n.TipJar.errorPurchase)
-        }
-    }
-
-    @Test("tip pending: shows the neutral waiting note, clears the spinner, does not delegate")
-    func tipPending() async {
-        let store = TestStore(
-            initialState: TipJarFeature.State(productsPhase: .loaded, products: sample)
-        ) {
-            TipJarFeature()
-        } withDependencies: {
-            $0.storeKitTipClient.purchase = { _ in .pending }
-        }
-        await store.send(.tipButtonTapped(TipProductID.coffee)) { $0.purchase = .purchasing(TipProductID.coffee) }
-        await store.receive(\.purchaseResponse) {
-            $0.purchase = .pending
         }
     }
 

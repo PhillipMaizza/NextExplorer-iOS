@@ -55,18 +55,19 @@ extension FilesClientLiveTests {
             #expect(url == URL(string: "\(TestHost.exampleURLString)/static/thumbnails/abc123.webp"))
         }
 
-        @Test
-        func thumbnailURLResolvesThePreviewFallbackPath() async throws {
-            try stub(statusCode: 200, body: FilesClientFixture.previewThumbnailPreviewQuery.data())
-            let url = try await makeClient().thumbnailURL(serverURL, Constants.vacationPhoto)
-            #expect(url?.absoluteString == "\(TestHost.exampleURLString)/api/preview?path=Photos%2Fvacation.jpg")
-        }
+        @Test("The preview fallback path resolves, an empty thumbnail is none rather than an error", arguments: [
+            (
+                FilesClientFixture.previewThumbnailPreviewQuery,
+                "\(TestHost.exampleURLString)/api/preview?path=Photos%2Fvacation.jpg" as String?
+            ),
+            (.previewThumbnailEmpty, nil),
+        ])
+        func thumbnailURLFollowsTheAnswer(fixture: FilesClientFixture, expected: String?) async throws {
+            try stub(statusCode: 200, body: fixture.data())
 
-        @Test
-        func thumbnailURLReturnsNilForAnEmptyThumbnailStringRatherThanAnError() async throws {
-            try stub(statusCode: 200, body: FilesClientFixture.previewThumbnailEmpty.data())
-            let url = try await makeClient().thumbnailURL(serverURL, SampleName.notesText)
-            #expect(url == nil)
+            let url = try await makeClient().thumbnailURL(serverURL, Constants.vacationPhoto)
+
+            #expect(url?.absoluteString == expected)
         }
 
         @Test

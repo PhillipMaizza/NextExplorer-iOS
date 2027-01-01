@@ -25,7 +25,7 @@ import SwiftUI
 struct BrowseGridCells<Menu: View>: View {
     let store: StoreOf<BrowseFeature>
     let items: IdentifiedArrayOf<FileItem>
-    let source: BrowsePreviewSource
+    let source: PreviewZoomContext
     let onTap: (FileItem) -> Void
     @ViewBuilder let menu: (FileItem) -> Menu
 
@@ -84,8 +84,8 @@ struct BrowseGridCells<Menu: View>: View {
             serverURL: store.serverURL,
             shouldShowThumbnails: store.preferences.shouldShowThumbnails,
             folderSize: store.folderSizes[item.id],
-            matchedSource: source.matched(item.id),
-            isOpening: source.isOpening(item.id, in: store),
+            matchedSource: source.source(for: item.id),
+            isOpening: store.state.isOpening(item.id),
             isAvailableOffline: !store.shouldShowDeviceContent && store.offlineItemIDs.contains(item.id),
             isLaunchFolder: store.launchFolder == item.id
         )
@@ -94,7 +94,7 @@ struct BrowseGridCells<Menu: View>: View {
 
 struct BrowseFolderRows<Menu: View>: View {
     let store: StoreOf<BrowseFeature>
-    let source: BrowsePreviewSource
+    let source: PreviewZoomContext
     let onTap: (FileItem) -> Void
     @ViewBuilder let menu: (FileItem) -> Menu
 
@@ -158,8 +158,8 @@ struct BrowseFolderRows<Menu: View>: View {
             isFavorite: store.favoritePaths.contains(item.id),
             serverURL: store.serverURL,
             shouldShowThumbnails: store.preferences.shouldShowThumbnails,
-            matchedSource: source.matched(item.id),
-            isOpening: source.isOpening(item.id, in: store),
+            matchedSource: source.source(for: item.id),
+            isOpening: store.state.isOpening(item.id),
             isAvailableOffline: !store.shouldShowDeviceContent && store.offlineItemIDs.contains(item.id),
             isLaunchFolder: store.launchFolder == item.id,
             isCut: store.clipboard?.cutItemPaths.contains(item.id) == true,

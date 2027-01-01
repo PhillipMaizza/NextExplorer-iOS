@@ -3,7 +3,6 @@ import Foundation
 
 /// Whether the list currently on screen came from the server this session (`.live`) or from a
 /// saved offline copy (`.cached`, carrying when it was last fetched so the UI can say "5m ago").
-/// The Favorites and Shared tabs use this the way `BrowseFeature` uses its own `DataSource`.
 public enum CachedListSource: Equatable, Sendable {
     case live
     case cached(fetchedAt: Date)

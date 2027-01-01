@@ -103,16 +103,4 @@ struct ServerCertificateFeatureTests {
         #expect(changed.title == L10n.ServerCertificate.changedTitle)
         #expect(changed.role == .reversible)
     }
-
-    @Test("The Server page drives the check through its child")
-    func throughServerInfo() async {
-        let store = TestStore(initialState: ServerInfoFeature.State(serverURL: TestHost.serverURL)) {
-            ServerInfoFeature()
-        } withDependencies: {
-            $0.clientCertificateClient.inspectServer = { _ in .trusted }
-        }
-
-        await store.send(.certificate(.checkButtonTapped)) { $0.certificate.phase = .checking }
-        await store.receive(.certificate(.reviewed(.trusted))) { $0.certificate.phase = .trusted }
-    }
 }

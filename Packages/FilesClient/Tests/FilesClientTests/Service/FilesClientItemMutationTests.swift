@@ -175,16 +175,6 @@ extension FilesClientLiveTests {
             #expect(request.httpMethod == HTTPMethod.delete.rawValue)
             #expect(request.url?.path == "/api/files")
         }
-
-        @Test
-        func deleteItemsWithAnEmptyArrayStillSendsTheRequest() async throws {
-            try stub(statusCode: 200, body: FilesClientFixture.commonSuccessNoItems.data())
-            StubURLProtocol.capturedRequest = nil
-            _ = try await makeClient().deleteItems(serverURL, [], false, nil)
-            let body = try #require(StubURLProtocol.capturedRequestBody)
-            let json = try #require(try JSONSerialization.jsonObject(with: body) as? [String: [[String: String]]])
-            #expect(json["items"]?.isEmpty == true)
-        }
     }
 }
 

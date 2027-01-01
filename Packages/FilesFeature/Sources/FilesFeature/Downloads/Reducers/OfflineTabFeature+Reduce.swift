@@ -81,8 +81,8 @@ extension OfflineTabFeature {
 
         case let .pinnedRename(.delegate(.renamed(from, renamed))):
             return .merge(
-                .send(.delegate(.offlineUnpinRequested(path: from))),
-                .send(.delegate(.offlinePinRequested([renamed])))
+                .send(.delegate(.tab(.offlineUnpinRequested(path: from)))),
+                .send(.delegate(.tab(.offlinePinRequested([renamed]))))
             )
 
         case let .savedFile(.delegate(.failed(message))), let .pinnedRename(.delegate(.failed(message))):
@@ -217,7 +217,7 @@ extension OfflineTabFeature {
     func reduceOpenFolderTappedAndPinnedFileTapped(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .pinnedLaunchFolderToggleButtonTapped(root):
-            return .send(.delegate(.launchFolderToggleRequested(path: root.path)))
+            return .send(.delegate(.tab(.launchFolderToggleRequested(path: root.path))))
 
         case let .enclosingFolderButtonTapped(root):
             return .send(.delegate(.showInEnclosingFolder(path: root.path)))
@@ -258,22 +258,22 @@ extension OfflineTabFeature {
     func reducePreviewHost(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .previewCover(.delegate(.offlinePinRequested(items))):
-            .send(.delegate(.offlinePinRequested(items)))
+            .send(.delegate(.tab(.offlinePinRequested(items))))
 
         case let .previewCover(.delegate(.offlineUnpinRequested(path))):
             .merge(
                 .send(.previewCover(.closeRequested)),
-                .send(.delegate(.offlineUnpinRequested(path: path)))
+                .send(.delegate(.tab(.offlineUnpinRequested(path: path))))
             )
 
         case let .previewCover(.delegate(.downloadRequested(items))):
-            .send(.delegate(.downloadRequested(items)))
+            .send(.delegate(.tab(.downloadRequested(items))))
 
         case let .previewCover(.delegate(.saveRequested(requests))):
-            .send(.delegate(.saveRequested(requests)))
+            .send(.delegate(.tab(.saveRequested(requests))))
 
         case .previewCover(.delegate(.goToSharedTab)):
-            .send(.delegate(.goToSharedTab))
+            .send(.delegate(.tab(.goToSharedTab)))
 
         case .previewCover(.delegate(.hostSharesRequested)):
             .send(.previewCover(.viewSharesButtonTapped))
@@ -288,32 +288,8 @@ extension OfflineTabFeature {
 
     func reducePathDelegateRelays(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .stack(.delegate(.browse(.offlinePinRequested(items)))):
-            .send(.delegate(.offlinePinRequested(items)))
-
-        case let .stack(.delegate(.browse(.offlineUnpinRequested(path)))):
-            .send(.delegate(.offlineUnpinRequested(path: path)))
-
-        case let .stack(.delegate(.browse(.uploadRequested(files)))):
-            .send(.delegate(.uploadRequested(files)))
-
-        case let .stack(.delegate(.browse(.downloadRequested(items)))):
-            .send(.delegate(.downloadRequested(items)))
-
-        case let .stack(.delegate(.browse(.saveRequested(requests)))):
-            .send(.delegate(.saveRequested(requests)))
-
-        case .stack(.delegate(.browse(.favoritesChanged))):
-            .send(.delegate(.favoritesChanged))
-
-        case let .stack(.delegate(.browse(.launchFolderToggleRequested(path)))):
-            .send(.delegate(.launchFolderToggleRequested(path: path)))
-
-        case .stack(.delegate(.browse(.launchFolderInfoRequested))):
-            .send(.delegate(.launchFolderInfoRequested))
-
-        case .stack(.delegate(.browse(.goToSharedTab))):
-            .send(.delegate(.goToSharedTab))
+        case let .stack(.delegate(.browse(.tab(request)))):
+            .send(.delegate(.tab(request)))
 
         case .stack(.delegate(.browse(.openTrashButtonTapped))):
             .send(.delegate(.openTrashButtonTapped))

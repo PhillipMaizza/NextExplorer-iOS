@@ -120,11 +120,35 @@ struct OfficeEditorFeatureTests {
         await store.send(.editor(.documentStateChanged(isModified: true))) {
             $0.saveState = .saving
         }
-        await store.send(.editor(.documentStateChanged(isModified: false))) {
-            $0.saveState = .saved
-        }
+        await store.send(.editor(.documentStateChanged(isModified: false)))
         await clock.advance(by: OfficeEditorFeature.Timing.autoSave)
+        await store.receive(\.autoSaveResponse) { $0.saveState = .saved }
         #expect(calls.value == [.forceSave(Constants.session, .auto)])
+    }
+
+    @Test("A save the server did not take is never shown as saved")
+    func aRefusedSaveShows() async {
+        let store = makeStore(loaded(sessionID: Constants.session)) { Self.launch(sessionID: Constants.session) }
+        store.dependencies.filesClient.forceSaveOfficeDocument = { _, _, _, _ in throw FilesClientError.offline }
+
+        await store.send(.editor(.documentStateChanged(isModified: true))) { $0.saveState = .saving }
+        await store.send(.editor(.documentStateChanged(isModified: false)))
+        await clock.advance(by: OfficeEditorFeature.Timing.autoSave)
+        await store.receive(\.autoSaveResponse) { $0.saveState = .failed }
+    }
+
+    @Test("Editing a new document takes its creation off the undo list")
+    func editingForgetsTheCreationOfTheDocument() async {
+        @Shared(.inMemory(FileUndoEntry.sharedKey)) var undoStack: [FileUndoEntry] = []
+        $undoStack.withLock { $0 = [FileUndoEntry(.madeNew(item))] }
+        var initial = State(item: item, serverURL: serverURL)
+        initial.launch = Self.launch(sessionID: Constants.session)
+        initial.phase = .loaded
+        let store = makeStore(initial) { Self.launch(sessionID: Constants.session) }
+
+        await store.send(.editor(.documentStateChanged(isModified: true))) { $0.saveState = .saving }
+
+        #expect(undoStack.isEmpty)
     }
 
     @Test("Closing before the pending save drops it for the closing save")
@@ -175,6 +199,7 @@ struct OfficeEditorFeatureTests {
         (true, nil, .saving, L10n.OfficeEditor.viewOnly),
         (true, Constants.session, .saved, L10n.OfficeEditor.saved),
         (true, Constants.session, .saving, L10n.OfficeEditor.saving),
+        (true, Constants.session, .failed, L10n.Common.saveFailedTitle),
     ])
     func statusSubtitle(
         isLaunched: Bool,

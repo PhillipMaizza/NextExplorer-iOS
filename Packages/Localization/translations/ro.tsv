@@ -1898,3 +1898,6 @@ settings.uploadDefaultsNeedsFolder	Alege mai întâi un dosar implicit.
 settings.groupApp	Aplicație
 settings.groupAdministration	Administrare
 settings.signOutNamedTitle	Deconectezi contul %@?
+settings.maxUploadSize	Dimensiunea maximă de încărcare
+settings.maxUploadSizeHelp	Per fișier, în MB. 0 înseamnă fără limită.
+uploads.overLimit	Depășește dimensiunea maximă de încărcare setată.

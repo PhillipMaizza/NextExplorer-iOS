@@ -25,44 +25,18 @@ struct TextLoadStateTests {
         return state
     }
 
-    @Test
-    func aLoadedFileWithNothingRunningIsIdle() {
-        #expect(state(phase: .loaded).textLoad == .idle)
-    }
-
-    @Test
-    func aFileBeingFetchedIsLoading() {
-        #expect(state(phase: .loading).textLoad == .loading)
-    }
-
-    @Test
-    func aSaveInFlightIsSaving() {
-        #expect(state(phase: .loaded, isSaving: true).textLoad == .saving)
-    }
-
-    @Test
-    func aFailedFetchCarriesItsMessage() {
-        #expect(state(phase: .failed("Offline")).textLoad == .failed("Offline"))
-    }
-
-    @Test
-    func aFailedSaveCarriesItsMessageOverTheLoadedContent() {
-        #expect(state(phase: .loaded, saveError: "Conflict").textLoad == .saveFailed("Conflict"))
-    }
-
-    @Test
-    func aLoadFailureWinsOverASaveFailure() {
-        #expect(state(phase: .failed("Offline"), saveError: "Conflict").textLoad == .failed("Offline"))
-    }
-
-    @Test
-    func anErrorWinsOverALoadAndOverASaveInFlight() {
-        #expect(state(phase: .loading, saveError: "Conflict").textLoad == .saveFailed("Conflict"))
-        #expect(state(phase: .loaded, saveError: "Conflict", isSaving: true).textLoad == .saveFailed("Conflict"))
-    }
-
-    @Test
-    func aLoadWinsOverASaveInFlight() {
-        #expect(state(phase: .loading, isSaving: true).textLoad == .loading)
+    @Test("A failed load wins over a failed save, any failure over a load, and a load over a save", arguments: [
+        (phase: DataPhase.loaded, saveError: nil as String?, isSaving: false, expected: TextLoadState.idle),
+        (.loading, nil, false, .loading),
+        (.loading, nil, true, .loading),
+        (.loaded, nil, true, .saving),
+        (.failed("Offline"), nil, false, .failed("Offline")),
+        (.failed("Offline"), "Conflict", false, .failed("Offline")),
+        (.loading, "Conflict", false, .saveFailed("Conflict")),
+        (.loaded, "Conflict", false, .saveFailed("Conflict")),
+        (.loaded, "Conflict", true, .saveFailed("Conflict")),
+    ])
+    func textLoad(phase: DataPhase, saveError: String?, isSaving: Bool, expected: TextLoadState) {
+        #expect(state(phase: phase, saveError: saveError, isSaving: isSaving).textLoad == expected)
     }
 }

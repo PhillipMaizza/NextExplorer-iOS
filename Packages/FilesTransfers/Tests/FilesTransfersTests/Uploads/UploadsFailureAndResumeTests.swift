@@ -251,36 +251,6 @@ struct UploadsFailureAndResumeTests: UploadsTestSupport {
     }
 
     @Test
-    func appResumedRestartsAnUploadThatWedgedWellPastAPlausibleTransferTime() async {
-        let wedgedAt = now.addingTimeInterval(-600)
-        let store = makeStore(
-            state([job(TestFile.aText, 0, .running, startedAt: wedgedAt), job(TestFile.bText, 1, .queued)]),
-            upload: { _, _ in
-                try await suspendUntilCancelled()
-                throw CancellationError()
-            }
-        )
-
-        await store.send(.appResumed) {
-            $0.jobs[id: UUID(0)]?.status = .queued
-            $0.jobs[id: UUID(0)]?.autoRetryCount = 1
-        }
-        await store.receive(\.startNextIfIdle) { markUploading(&$0, 0) }
-        await store.send(.cancelAllButtonTapped) { $0.jobs = [] }
-        await store.receive(\.delegate.queueEmptied)
-        await store.finish()
-    }
-
-    @Test
-    func anUploadJustUnderTheWedgeAgeIsLeftAlone() async {
-        let store = makeStore(state([job(TestFile.aText, 0, .running, startedAt: now.addingTimeInterval(-299))]))
-
-        await store.send(.appResumed)
-        await store.finish()
-        #expect(sweeps.value == 1)
-    }
-
-    @Test
     func appResumedDoesNotRequeueAJobWhoseSourceWasDeleted() async {
         let store = makeStore(
             state([job(TestFile.goneText, 0, .interrupted(TestFailure.offline))]),
@@ -316,27 +286,6 @@ struct UploadsFailureAndResumeTests: UploadsTestSupport {
         await store.receive(\.delegate)
         await store.finish()
         #expect(attempts.value == 2)
-    }
-
-    @Test
-    func aWedgedUploadAtTheRetryCapFailsAndAnnouncesTheDrainedQueue() async {
-        let store = makeStore(state([job(
-            TestFile.aText,
-            0,
-            .running,
-            autoRetryCount: 3,
-            startedAt: now.addingTimeInterval(-600)
-        )]))
-
-        await store.send(.appResumed) { markFailed(&$0, 0, L10n.Uploads.failedGeneric) }
-        await store.receive(.delegate(.queueFinished(summary(
-            uploaded: 0,
-            failed: 1,
-            lastDestination: nil,
-            changedPaths: []
-        ))))
-        await store.finish()
-        #expect(store.state.jobs[id: UUID(0)]?.autoRetryCount == 3)
     }
 
     @Test

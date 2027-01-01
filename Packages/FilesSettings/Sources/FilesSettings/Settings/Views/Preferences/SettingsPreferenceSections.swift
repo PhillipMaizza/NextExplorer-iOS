@@ -325,7 +325,7 @@ struct LegalSettingsSection<Extra: View>: View {
             } header: {
                 SettingsSectionHeader(L10n.Settings.sectionLegal)
             }
-            .listRowBackground(Color.backgroundSecondary)
+            .settingsRowBackground()
         }
     }
 

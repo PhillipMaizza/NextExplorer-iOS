@@ -6,7 +6,7 @@ import FilesSupport
 import Localization
 import SwiftUI
 
-private struct SharesLoad: Hashable {
+struct SharesLoad: Hashable {
     let isOpen: Bool
     let revision: Int
 }

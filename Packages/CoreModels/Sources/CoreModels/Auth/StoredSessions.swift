@@ -14,6 +14,32 @@ public struct StoredSessions: Codable, Equatable, Sendable {
         self.activeID = activeID
     }
 
+    private struct Row: Decodable {
+        let session: SessionCredentials?
+
+        init(from decoder: Decoder) throws {
+            session = try? SessionCredentials(from: decoder)
+        }
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case sessions, activeID
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        let rows = try container.decode([Row].self, forKey: .sessions)
+        sessions = rows.compactMap(\.session)
+        activeID = try container.decodeIfPresent(String.self, forKey: .activeID)
+        if sessions.isEmpty, !rows.isEmpty {
+            throw DecodingError.dataCorruptedError(
+                forKey: .sessions,
+                in: container,
+                debugDescription: "no readable session"
+            )
+        }
+    }
+
     public var active: SessionCredentials? {
         guard let activeID else { return sessions.first }
         return sessions.first { $0.accountID == activeID } ?? sessions.first

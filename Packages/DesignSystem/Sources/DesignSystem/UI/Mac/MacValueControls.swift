@@ -56,6 +56,7 @@ public struct RegularSlider: View {
         }
         .frame(width: Constants.sliderWidth, height: .size18)
         .environment(\.layoutDirection, .leftToRight)
+        .capsuleWhenRedacted()
         .regularDisabledDim()
         .accessibilityRepresentation {
             Slider(

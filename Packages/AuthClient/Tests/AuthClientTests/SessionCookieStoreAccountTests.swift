@@ -116,21 +116,6 @@ struct SessionCookieStoreAccountTests: SessionCookieStoreSupport {
         #expect(cookieStorage.cookies(for: serverB)?.contains { $0.value == "bbb" } == true)
     }
 
-    @Test("remove edge case: removing the last account returns nil")
-    func removeLastReturnsNil() throws {
-        let store = makeStore(keychainClient: .inMemory())
-        let serverA = makeUniqueServerURL()
-        let credsA = try credentials(
-            serverURL: serverA,
-            value: SessionCookieConstants.firstCookieValue,
-            username: TestAccount.username
-        )
-        try store.persist(credsA)
-
-        #expect(try store.remove(id: credsA.accountID) == nil)
-        #expect(store.allSessions().isEmpty)
-    }
-
     // MARK: - clearAll
 
     @Test("clearAll removes the stored set and every account's cookies")

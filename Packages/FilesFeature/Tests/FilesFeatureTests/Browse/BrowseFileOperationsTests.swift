@@ -79,8 +79,8 @@ struct BrowseFileOperationsTests {
         await store.receive(\.renameResponse.failure) {
             $0.isPerformingFileAction = false
             $0.fileActionErrorMessage = FilesClientError.server(statusCode: 409).userMessage
-            $0.toast.raise(.warning(FilesClientError.server(statusCode: 409).userMessage))
             #if os(macOS)
+                $0.toast.raise(.warning(FilesClientError.server(statusCode: 409).userMessage))
                 $0.renameSheetItem = nil
             #endif
         }
@@ -114,18 +114,6 @@ struct BrowseFileOperationsTests {
     }
 
     // MARK: New folder
-
-    @Test("Confirming a blank folder name closes the sheet without calling the server")
-    func newFolderConfirmedWithABlankNameClosesTheSheetWithoutCallingTheServer() async {
-        var state = BrowseFixtures.state(TestFolder.docs, title: TestFolder.docs)
-        state.newItem.nameSheet = .newFolder
-        let store = BrowseFixtures.store(state)
-
-        await store.send(.newFolderConfirmed(TestValue.blank))
-        await store.receive(\.newItem.createFolder) {
-            $0.newItem.nameSheet = nil
-        }
-    }
 
     @Test("A new try forgets why the last name was refused, so the same reason can show again")
     func aNewTryForgetsTheLastRefusal() async {
@@ -199,7 +187,16 @@ struct BrowseFileOperationsTests {
         }
         await store.receive(\.newItem.delegate.failed) {
             $0.fileActionErrorMessage = FilesClientError.server(statusCode: 403).userMessage
-            $0.toast.raise(.warning(FilesClientError.server(statusCode: 403).userMessage))
+        }
+    }
+
+    @Test("A creation that fails after its dialog was closed still says so")
+    func aFailureAfterTheDialogClosedIsAToast() async {
+        let store = BrowseFixtures.store(BrowseFixtures.state(TestFolder.docs, title: TestFolder.docs))
+
+        await store.send(.newItem(.delegate(.failed(.offline)))) {
+            $0.fileActionErrorMessage = FilesClientError.offline.userMessage
+            $0.toast.raise(.warning(FilesClientError.offline.userMessage))
         }
     }
 
@@ -329,7 +326,6 @@ struct BrowseFileOperationsTests {
         }
         await store.receive(\.newItem.delegate.failed) {
             $0.fileActionErrorMessage = FilesClientError.forbidden(message: nil).userMessage
-            $0.toast.raise(.warning(FilesClientError.forbidden(message: nil).userMessage))
         }
     }
 

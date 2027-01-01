@@ -99,8 +99,8 @@ extension AppFeature {
             do {
                 next = try await authClient.removeAccount(accountID)
             } catch {
-                accountCacheWipe.wipe(accountID)
                 accountCacheWipe.pendingWipes.remove(accountID)
+                await send(.destination(.authenticated(.mainTab(.saveFailed))))
                 return
             }
             accountCacheWipe.wipe(accountID)

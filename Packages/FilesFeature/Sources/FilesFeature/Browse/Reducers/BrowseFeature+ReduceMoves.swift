@@ -39,7 +39,7 @@ extension BrowseFeature {
     func reduceUploadDelegates(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .uploads(.delegate(.uploadRequested(files))):
-            return .send(.delegate(.uploadRequested(files)))
+            return .send(.delegate(.tab(.uploadRequested(files))))
 
         case .uploads(.delegate(.stagingFailed)):
             state.fileActionErrorMessage = L10n.Uploads.stagingFailed
@@ -194,7 +194,7 @@ extension BrowseFeature {
     func contentsChanged(by entry: FileUndoEntry) -> Effect<Action> {
         .merge(
             .send(.delegate(.directoryContentsChanged)),
-            entry.isFolderRelocation ? .send(.delegate(.favoritesChanged)) : .none
+            entry.isFolderRelocation ? .send(.delegate(.tab(.favoritesChanged))) : .none
         )
     }
 }

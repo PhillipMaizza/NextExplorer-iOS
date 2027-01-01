@@ -12,11 +12,13 @@ public enum ShareUploadError: Error, Equatable, LocalizedError {
     case insufficientSpace
     /// A folder was shared: the upload takes files only.
     case isFolder
+    case overLimit
 
     public var errorDescription: String? {
         switch self {
         case .insufficientSpace: L10n.ShareUpload.insufficientSpace
         case .isFolder: L10n.ShareUpload.causeFolder
+        case .overLimit: L10n.Uploads.overLimit
         }
     }
 
@@ -132,6 +134,7 @@ public struct UploadBatch: Sendable {
     /// Where files over `deferralBytes` go instead of an envelope. `nil` sends everything as one request.
     var deferredUploads: DeferredUploads?
     var deferralBytes = DeferredUploads.thresholdBytes
+    var uploadDefaults = UploadDefaults()
 
     let ledger = SpaceLedger()
     private(set) var staged: [StagedFile] = []
@@ -159,6 +162,7 @@ public struct UploadBatch: Sendable {
     func envelope(for fileURL: URL, fileName: String) throws -> StagedFile {
         guard isOnDisk else { throw CancellationError() }
         let size = DiskSpace.size(of: fileURL)
+        guard uploadDefaults.allows(bytes: size) else { throw ShareUploadError.overLimit }
         guard ledger.reserve(size, available: availableCapacity(directory)) else {
             throw ShareUploadError.insufficientSpace
         }

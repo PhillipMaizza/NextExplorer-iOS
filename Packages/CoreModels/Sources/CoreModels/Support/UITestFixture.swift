@@ -125,10 +125,6 @@
                 "IMG_\(1000 + number).HEIC"
             }
 
-            public static var lastCameraRollPhoto: String {
-                cameraRollPhoto(cameraRollCount)
-            }
-
             public static func invoice(_ year: Folder, month: Int) -> String {
                 "Invoice \(year.name)-\(String(format: "%02d", month)).pdf"
             }

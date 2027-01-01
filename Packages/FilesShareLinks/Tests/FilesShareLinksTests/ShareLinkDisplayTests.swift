@@ -30,6 +30,7 @@ struct ShareLinkDisplayTests {
         OriginCase(server: TestHost.serverURLString, expectedOrigin: TestHost.serverURLString),
         OriginCase(server: TestHost.serverWithPortURLString, expectedOrigin: TestHost.serverWithPortURLString),
         OriginCase(server: "http://\(TestHost.server)/nextcloud/sub?x=1", expectedOrigin: "http://\(TestHost.server)"),
+        OriginCase(server: TestHost.server, expectedOrigin: TestHost.server),
     ]
 
     @Test(arguments: origins)
@@ -37,13 +38,6 @@ struct ShareLinkDisplayTests {
         let serverURL = try #require(URL(string: testCase.server))
 
         #expect(share().shareLink(serverURL: serverURL) == "\(testCase.expectedOrigin)/share/\(TestValue.linkToken)")
-    }
-
-    @Test
-    func aServerAddressWithoutAHostIsUsedAsWritten() throws {
-        let serverURL = try #require(URL(string: TestHost.server))
-
-        #expect(share().shareLink(serverURL: serverURL) == "\(TestHost.server)/share/\(TestValue.linkToken)")
     }
 
     struct ModeCase: Sendable {

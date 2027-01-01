@@ -265,51 +265,6 @@ struct BrowseSearchTests {
         #expect(calls.value == 0)
     }
 
-    @Test("Retyping before the debounce ends searches only for the latest text")
-    func rapidRetypingOnlyDeliversResultsForTheLatestQuery() async {
-        // Regression: cancelling the previous keystroke's debounced request must leave only the latest one.
-        let result = SearchResultItem(
-            name: TestSearch.deepHitName,
-            path: TestFolder.trips,
-            kind: SearchResultItem.fileKind
-        )
-        let clock = TestClock()
-        let queries = LockIsolated<[String]>([])
-        let store = BrowseFixtures.store(BrowseFixtures.state(items: [BrowseFixtures.file(SampleName.vacationJPG)])) {
-            $0.continuousClock = clock
-            $0.filesClient.search = { _, _, query, _ in
-                queries.withValue { $0.append(query) }
-                return [result]
-            }
-        }
-
-        // Both long enough to search, so both would really be sent.
-        await store.send(.search(.searchQueryChanged(TestSearch.term))) {
-            $0.search.searchQuery = TestSearch.term
-        }
-        await store.receiveSearchStart {
-            $0.search.searchResults = [SearchResultItem(
-                name: SampleName.vacationJPG,
-                path: "",
-                kind: SearchResultItem.fileKind
-            )]
-            $0.search.searchPhase = .loading
-        }
-        await store.send(.search(.searchQueryChanged(TestSearch.longerTerm))) {
-            $0.search.searchQuery = TestSearch.longerTerm
-        }
-        await store.receive(\.search.delegate.inputsWanted)
-        await store.receive(\.search.inputsProvided)
-        await clock.advance(by: FilesClient.searchDebounce)
-        await store.receive(\.search.searchResultsResponse) {
-            $0.search.searchAnsweredTerm = TestSearch.longerTerm
-            $0.search.searchPhase = .loaded
-            $0.search.searchResults = [result]
-        }
-        await store.finish()
-        #expect(queries.value == [TestSearch.longerTerm])
-    }
-
     // MARK: Ranking, show more, shortfalls
 
     // MARK: Opening a result

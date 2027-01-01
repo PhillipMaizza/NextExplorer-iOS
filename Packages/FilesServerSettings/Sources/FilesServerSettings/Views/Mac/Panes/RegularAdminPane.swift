@@ -1,4 +1,5 @@
 import DesignSystem
+import FilesSupport
 import Localization
 import SwiftUI
 
@@ -36,8 +37,10 @@ struct RegularAdminPane<Content: View>: View {
                 case .failed:
                     DSNote(failureMessage ?? "", kind: .error, actionTitle: L10n.Common.retry, action: onAppear)
                 case .loading:
-                    DSSpinner(size: .small)
-                        .frame(maxWidth: .infinity)
+                    VStack(alignment: .leading, spacing: .space24) {
+                        content()
+                    }
+                    .skeletonPage()
                 case .loaded:
                     content()
                 }

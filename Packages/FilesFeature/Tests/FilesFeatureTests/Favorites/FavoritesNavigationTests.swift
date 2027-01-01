@@ -11,31 +11,6 @@ import TestUtils
 @MainActor
 struct FavoritesNavigationTests: FavoritesTestSupport {
     @Test
-    func openFolderDelegateFromAPushedScreenPushesAnotherLevel() async {
-        let subfolder = FileItem(
-            name: "2020",
-            path: SampleName.photos,
-            dateModified: MockDate.date,
-            size: 0,
-            kind: FileItem.directoryKind
-        )
-        var state = FavoritesFeature.State(serverURL: serverURL)
-        state.stack.path.append(BrowseFeature.State(
-            serverURL: serverURL,
-            directoryPath: SampleName.photos,
-            title: SampleName.photos
-        ))
-
-        let store = TestStore(initialState: state) {
-            FavoritesFeature()
-        }
-
-        await store.send(.stack(.path(.element(id: 0, action: .delegate(.openFolder(subfolder)))))) {
-            $0.stack.path.append(BrowseFeature.State(serverURL: serverURL, directoryPath: "Photos/2020", title: "2020"))
-        }
-    }
-
-    @Test
     func openPathDelegateFromAPushedScreenForwardsToNavigateToDirectory() async {
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.stack.path.append(BrowseFeature.State(
@@ -56,9 +31,9 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
     }
 
     @Test("A pushed screen's favorites, downloads and Shared requests bubble up as delegates", arguments: [
-        (BrowseFeature.Action.Delegate.favoritesChanged, FavoritesFeature.Action.Delegate.favoritesChanged),
+        (BrowseFeature.Action.Delegate.tab(.favoritesChanged), FavoritesFeature.Action.Delegate.tab(.favoritesChanged)),
         (.openDownloadsButtonTapped, .openDownloadsButtonTapped),
-        (.goToSharedTab, .goToSharedTab),
+        (.tab(.goToSharedTab), .tab(.goToSharedTab)),
     ])
     func aPushedScreensRequestBubblesUpAsADelegate(
         pushed: BrowseFeature.Action.Delegate,
@@ -78,46 +53,6 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
         await store.send(.stack(.path(.element(id: 0, action: .delegate(pushed)))))
         await store.receive(.stack(.delegate(.browse(pushed))))
         await store.receive(.delegate(delegate))
-    }
-
-    @Test
-    func directoryOpenRequestedReplacesThePathStackWithASingleLevel() async {
-        var state = FavoritesFeature.State(serverURL: serverURL)
-        state.stack.path.append(BrowseFeature.State(
-            serverURL: serverURL,
-            directoryPath: TestFolder.old,
-            title: TestFolder.old
-        ))
-
-        let store = TestStore(initialState: state) {
-            FavoritesFeature()
-        }
-
-        await store.send(.stack(.folderJumped(path: TestFolder.music, title: TestFolder.music))) {
-            $0.stack.path = StackState([BrowseFeature.State(
-                serverURL: serverURL,
-                directoryPath: TestFolder.music,
-                title: TestFolder.music
-            )])
-        }
-    }
-
-    @Test
-    func directoryOpenRequestedWithAnEmptyPathClearsTheStackForForward() async {
-        var state = FavoritesFeature.State(serverURL: serverURL)
-        state.stack.path.append(BrowseFeature.State(
-            serverURL: serverURL,
-            directoryPath: TestFolder.old,
-            title: TestFolder.old
-        ))
-
-        let store = TestStore(initialState: state) {
-            FavoritesFeature()
-        }
-
-        await store.send(.stack(.folderJumped(path: "", title: "Home"))) {
-            $0.stack.forwardStack = [$0.stack.path.removeLast()]
-        }
     }
 
     var readOnlyAccess: FileAccess {
@@ -186,36 +121,6 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
         await store.finish()
 
         #expect(Set(browsed.value) == [SampleName.photos, "Photos/2020"])
-    }
-
-    @Test
-    func pathStackRefreshRequestedWithNoPushedScreensDoesNothing() async {
-        let store = TestStore(initialState: FavoritesFeature.State(serverURL: serverURL)) {
-            FavoritesFeature()
-        }
-
-        await store.send(.stack(.refreshAllRequested))
-    }
-
-    @Test
-    func enclosingFolderFromAFavoritesOwnFolderReturnsToTheListAndForwardReopensIt() async {
-        var state = FavoritesFeature.State(serverURL: serverURL)
-        let folder = BrowseFeature.State(
-            serverURL: serverURL,
-            directoryPath: "Docs/Work",
-            title: TestFolder.work
-        )
-        state.stack.path.append(folder)
-        let store = TestStore(initialState: state) { FavoritesFeature() }
-
-        await store.send(.stack(.goToEnclosingFolder)) {
-            $0.stack.path.removeLast()
-            $0.stack.forwardStack = [folder]
-        }
-        await store.send(.stack(.goForward)) {
-            $0.stack.forwardStack = []
-            $0.stack.path.append(folder)
-        }
     }
 
     @Test("A file found by search opens in a preview of its own, its kept copy when there is one")

@@ -46,7 +46,7 @@
                 didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]
             ) {
                 if let movieURL = info[.mediaURL] as? URL {
-                    onCapture(stagedCopy(of: movieURL))
+                    onCapture(UploadStagingLocation.stageRecording(movieURL, at: Date()))
                     return
                 }
                 let image = info[.editedImage] as? UIImage ?? info[.originalImage] as? UIImage
@@ -56,31 +56,18 @@
                 }
                 guard !isSavingPhoto else { return }
                 isSavingPhoto = true
-                let url = UploadStagingLocation.directory
-                    .appendingPathComponent("Photo_\(Int(Date().timeIntervalSince1970)).jpg")
                 let onCapture = onCapture
                 Task {
-                    let isSaved = await Task.detached(priority: .userInitiated) {
-                        guard let data = image.jpegData(compressionQuality: 0.9) else { return false }
-                        return (try? data.write(to: url)) != nil
+                    let staged = await Task.detached(priority: .userInitiated) {
+                        image.jpegData(compressionQuality: 0.9)
+                            .flatMap { UploadStagingLocation.stagePhoto($0, at: Date()) }
                     }.value
-                    onCapture(isSaved ? url : nil)
+                    onCapture(staged)
                 }
             }
 
             func imagePickerControllerDidCancel(_: UIImagePickerController) {
                 onCapture(nil)
-            }
-
-            /// The recorded movie lands in a system temp path that doesn't outlive this callback,
-            /// so it's moved into the staging folder the rest of the upload flow reads from.
-            private func stagedCopy(of movieURL: URL) -> URL? {
-                let ext = movieURL.pathExtension.isEmpty ? "mov" : movieURL.pathExtension
-                let destination = UploadStagingLocation.directory
-                    .appendingPathComponent("Video_\(Int(Date().timeIntervalSince1970)).\(ext)")
-                try? FileManager.default.removeItem(at: destination)
-                guard (try? FileManager.default.moveItem(at: movieURL, to: destination)) != nil else { return nil }
-                return destination
             }
         }
     }

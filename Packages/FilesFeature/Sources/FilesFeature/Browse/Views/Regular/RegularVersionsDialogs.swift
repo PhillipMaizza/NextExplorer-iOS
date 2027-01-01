@@ -117,7 +117,7 @@ struct RegularVersionsDialogs: ViewModifier {
 
 #Preview("Delete all confirmation") {
     var state = VersionsFeature.State()
-    state.dialog = .deleteAll
+    state.dialog = .deleteAll([])
     return Text(verbatim: SampleName.reportPDF)
         .previewCanvas(.inspector)
         .modifier(RegularVersionsDialogs(store: Store(initialState: state) { VersionsFeature() }))

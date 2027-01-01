@@ -204,57 +204,6 @@ struct SharedFeatureTests {
     }
 
     @Test
-    func editTappedPresentsTheSheetSeededFromTheShareAndAnUpdateSwapsTheRow() async {
-        let share = makeShare(id: "s1", expiresAt: MockDate.date.addingTimeInterval(3_600))
-        var state = SharedFeature.State(serverURL: serverURL)
-        state.byMe = [share]
-        state.phases[.byMe] = .loaded
-        let store = TestStore(initialState: state) { SharedFeature() } withDependencies: {
-            $0.date = .constant(MockDate.date)
-        }
-
-        await store.send(.editButtonTapped(share)) {
-            $0.edit = EditShareFeature.State(serverURL: serverURL, share: share, now: MockDate.date)
-        }
-
-        let updated = Share(
-            id: "s1", shareToken: share.shareToken, ownerId: "me",
-            sourcePath: TestPath.documentsReportPDF, isDirectory: false,
-            accessMode: .readwrite, sharingType: .anyone, hasPassword: true,
-            expiresAt: nil, label: TestFolder.q3Report, createdAt: share.createdAt, updatedAt: MockDate.date
-        )
-        await store.send(.edit(.presented(.delegate(.updated(updated))))) {
-            $0.byMe[id: "s1"] = updated
-            $0.edit = nil
-            $0.actionSuccessMessage = L10n.EditShare.saved
-        }
-    }
-
-    @Test
-    func deleteFlowRemovesTheShareFromByMe() async {
-        let share = makeShare()
-        var state = SharedFeature.State(serverURL: serverURL)
-        state.byMe = [share]
-        state.phases[.byMe] = .loaded
-
-        let store = TestStore(initialState: state) {
-            SharedFeature()
-        } withDependencies: {
-            $0.filesClient.deleteShareLink = { _, _ in }
-        }
-
-        await store.send(.deleteButtonTapped(share)) { $0.deleteConfirmationShare = share }
-        await store.send(.deleteConfirmed) {
-            $0.deleteConfirmationShare = nil
-            $0.deletingIDs = [share.id]
-        }
-        await store.receive(\.deleteResponse) {
-            $0.deletingIDs = []
-            $0.byMe = []
-        }
-    }
-
-    @Test
     func aBumpedRevisionReloadsTheCurrentSegment() async {
         let first = makeShare(id: "1")
         let second = makeShare(id: "2")

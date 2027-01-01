@@ -32,6 +32,16 @@ struct SharedGroupKeychainStore: KeychainStore {
         try? previousGroup?.delete(key: key)
     }
 
+    func add(key: String, data: Data) throws -> Bool {
+        do {
+            guard try shared.add(key: key, data: data) else { return false }
+        } catch let error where MacKeychainStore.isMissingEntitlement(error) {
+            return try anyGroup.add(key: key, data: data)
+        }
+        try? previousGroup?.delete(key: key)
+        return true
+    }
+
     func load(key: String) throws -> Data? {
         do {
             if let data = try shared.load(key: key) {
@@ -42,10 +52,9 @@ struct SharedGroupKeychainStore: KeychainStore {
         }
         // Not in the shared group, so whatever this finds is the old copy.
         guard let data = try anyGroup.load(key: key) else { return nil }
-        if (try? shared.save(key: key, data: data)) != nil {
-            try? previousGroup?.delete(key: key)
-        }
-        return data
+        guard let didAdd = try? shared.add(key: key, data: data) else { return data }
+        try? previousGroup?.delete(key: key)
+        return didAdd ? data : try shared.load(key: key)
     }
 
     func delete(key: String) throws {
@@ -67,8 +76,7 @@ struct SharedGroupKeychainStore: KeychainStore {
         for key in keys {
             guard let data = try? previousGroup.load(key: key) else { continue }
             do {
-                if try shared.load(key: key) == nil {
-                    try shared.save(key: key, data: data)
+                if try shared.load(key: key) == nil, try shared.add(key: key, data: data) {
                     moved += 1
                 }
             } catch let error where MacKeychainStore.isMissingEntitlement(error) {

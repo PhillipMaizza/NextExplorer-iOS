@@ -17,13 +17,13 @@ struct FavoritesInspector: ViewModifier {
                 .inspectorPane(
                     isOpen: store.isInspectorShown,
                     onOpen: store.tableSelection.count == 1 ? { store.send(.infoSelectionButtonTapped) } : nil,
-                    onClose: { store.send(.infoDismissed) }
+                    onClose: { store.send(.inspector(.infoDismissed)) }
                 ) {
-                    if let item = store.infoItem {
+                    if let item = store.inspector.infoItem {
                         inspector(item)
                     }
                 }
-                .task(id: SharedLinksTrigger(isOpen: store.isInspectorShown, revision: store.shareLinksRevision)) {
+                .task(id: SharesLoad(isOpen: store.isInspectorShown, revision: store.shareLinksRevision)) {
                     store.send(.sharedLinksRequested)
                 }
                 .dsSheet(item: $store.scope(state: \.shareLink, action: \.shareLink)) { linkStore in
@@ -40,19 +40,19 @@ struct FavoritesInspector: ViewModifier {
     private func inspector(_ item: FileItem) -> some View {
         FileInspector(
             item: item,
-            metadata: store.infoMetadata,
-            usage: store.infoUsage,
+            metadata: store.inspector.infoMetadata,
+            usage: store.inspector.infoUsage,
             errorMessage: store.infoErrorMessage,
             serverURL: store.serverURL,
-            permissions: store.infoPermissions,
-            onLoadPermissions: { store.send(.infoPermissionsRequested) },
+            permissions: store.inspector.infoPermissions,
+            onLoadPermissions: { store.send(.inspector(.infoPermissionsRequested)) },
             isFavorite: store.infoFavorite != nil,
             onToggleFavorite: {
                 guard let favorite = store.infoFavorite else { return }
                 store.send(.removeButtonTapped(favorite))
             },
             shares: store.infoSharedLinks,
-            onShare: store.infoMetadata == nil ? nil : { store.send(.infoShareButtonTapped) },
+            onShare: store.inspector.infoMetadata == nil ? nil : { store.send(.infoShareButtonTapped) },
             onOpen: {
                 guard let favorite = store.infoFavorite else { return }
                 store.send(.rowButtonTapped(favorite))
@@ -67,11 +67,6 @@ struct FavoritesInspector: ViewModifier {
     }
 }
 
-private struct SharedLinksTrigger: Hashable {
-    let isOpen: Bool
-    let revision: Int
-}
-
 extension StoreOf<FavoritesFeature> {
     var isInspectorShown: Bool {
         state.isInspectorShown
@@ -79,7 +74,7 @@ extension StoreOf<FavoritesFeature> {
 
     var inspectorToggle: InspectorToggle {
         let isOpen = isInspectorShown
-        return InspectorToggle(isShown: isOpen, isOpen: isOpen) { [self] in send(.infoDismissed) }
+        return InspectorToggle(isShown: isOpen, isOpen: isOpen) { [self] in send(.inspector(.infoDismissed)) }
     }
 }
 
@@ -98,16 +93,16 @@ private enum PreviewData {
         state.favorites = IdentifiedArray(uniqueElements: FavoritePreviewData.favorites)
         state.phase = .loaded
         if isOpen, let favorite = FavoritePreviewData.favorites.first {
-            state.infoItem = FileItem(
+            state.inspector.infoItem = FileItem(
                 name: favorite.folderName,
                 path: (favorite.path as NSString).deletingLastPathComponent,
                 dateModified: .distantPast,
                 size: 0,
                 kind: FileItem.directoryKind
             )
-            state.infoPhase = phase
+            state.inspector.infoPhase = phase
             if phase == .loaded {
-                state.infoMetadata = FileMetadata(
+                state.inspector.infoMetadata = FileMetadata(
                     path: favorite.path,
                     name: favorite.folderName,
                     kind: FileItem.directoryKind,

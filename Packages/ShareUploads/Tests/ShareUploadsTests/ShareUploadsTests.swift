@@ -83,6 +83,8 @@ struct ShareUploadsTests {
         #expect(SharedItemLoader
             .fileName(fileURL: bare, suggestedName: TestFile.capitalReportPDF, type: .pdf) ==
             TestFile.capitalReportPDF)
+        #expect(SharedItemLoader.fileName(fileURL: bare, suggestedName: TestPath.climbingEnv, type: .data)
+            == TestFile.appEnv)
     }
 
     @Test("Staging writes the upload envelope with the destination, name and bytes, no cookie yet")

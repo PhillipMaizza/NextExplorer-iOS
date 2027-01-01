@@ -17,6 +17,7 @@ let package = Package(
         .package(path: "../FilesSettings"),
         .package(path: "../FilesSupport"),
         .package(path: "../FolderPickerFeature"),
+        .package(path: "../ShareUploads"),
         .package(path: "../Localization"),
         .package(path: "../TestUtils"),
         .package(url: "https://github.com/pointfreeco/swift-composable-architecture", from: "1.17.0"),
@@ -26,6 +27,7 @@ let package = Package(
             name: "FilesTransfers",
             dependencies: [
                 "SampleData",
+                .product(name: "NXTFoundation", package: "NXTUtils"),
                 .product(name: "NXTSwiftUI", package: "NXTUtils"),
                 "CoreModels",
                 "DesignSystem",
@@ -35,6 +37,7 @@ let package = Package(
                 "FilesSupport",
                 "FolderPickerFeature",
                 "Localization",
+                "ShareUploads",
                 .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
             ],
             swiftSettings: [.swiftLanguageMode(.v6)]
@@ -51,6 +54,7 @@ let package = Package(
                 "FilesSupport",
                 .product(name: "FilesSupportTestSupport", package: "FilesSupport"),
                 "Localization",
+                "ShareUploads",
                 "TestUtils",
                 .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
             ],

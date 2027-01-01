@@ -44,6 +44,28 @@ struct HTMLPageFeatureTests {
         await store.receive(\.stagingFailed) { $0.phase = .failed }
     }
 
+    @Test("Two accounts opening the same path each get their own page, without the other's pictures")
+    func stagedPagesAreKeptPerAccount() async throws {
+        let cacheKey = TestID.name()
+        let asset = FileManager.default.temporaryDirectory.appendingPathComponent(TestID.name())
+        try Data(TestUser.alice.utf8).write(to: asset)
+        defer { try? FileManager.default.removeItem(at: asset) }
+        let stage = HTMLStagingClient.liveValue.stage
+
+        let alice = try #require(await CacheAccountScope.withPinned(TestAccountID.alice) {
+            await stage(cacheKey, Constants.pageWithAsset) { _ in asset }
+        })
+        let bob = try #require(await CacheAccountScope.withPinned(TestAccountID.bob) {
+            await stage(cacheKey, Constants.pageWithAsset) { _ in nil }
+        })
+        let folders = [alice, bob].map { $0.deletingLastPathComponent() }
+        defer { folders.forEach { try? FileManager.default.removeItem(at: $0) } }
+
+        let pictures = folders.map { $0.appendingPathComponent(TestFile.logo) }
+        #expect(try Data(contentsOf: pictures[0]) == Data(TestUser.alice.utf8))
+        #expect(!FileManager.default.fileExists(atPath: pictures[1].path))
+    }
+
     @Test
     func aCancelledStagingLeavesNothingStaged() async {
         let store = TestStore(initialState: HTMLPageFeature.State()) {

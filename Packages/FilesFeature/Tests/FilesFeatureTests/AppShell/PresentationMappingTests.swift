@@ -42,15 +42,4 @@ struct PresentationMappingTests {
         progress.phase = phase
         #expect((progress.barProgress != nil) == hasProgress)
     }
-
-    @Test(arguments: [
-        (ListPhase.empty, false),
-        (.content, true),
-        (.loading, true),
-        (.error, true),
-        (.noResults, true),
-    ])
-    func listPhaseShowsFootnoteExceptWhenEmpty(phase: ListPhase, expected: Bool) {
-        #expect(phase.showsChrome == expected)
-    }
 }

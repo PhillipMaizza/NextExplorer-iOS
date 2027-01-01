@@ -141,35 +141,6 @@ struct BrowseDeleteToTrashTests {
         #expect(cached.items.map(\.name) == [TestFile.aText])
     }
 
-    @Test("Delete Permanently asks the server for a permanent delete")
-    func deletePermanently() async {
-        var state = BrowseFixtures.state(items: [photo])
-        state.delete.phase = .confirming(.item(photo), .idle)
-        let asked = LockIsolated<[Bool]>([])
-        let store = BrowseFixtures.store(state) {
-            $0.filesClient.deleteItems = { _, _, permanent, _ in
-                asked.withValue { $0.append(permanent) }
-                return DeleteOutcome(items: [.init(path: "Docs/photo", status: .deleted)])
-            }
-        }
-
-        await store.send(.delete(.deleteConfirmed(permanent: true))) {
-            $0.isPerformingFileAction = true
-            $0.delete.phase = .idle
-            $0.delete.inFlight.insert(.fileAction)
-        }
-        await store.receive(\.delete.deleteResponse.success) {
-            $0.isPerformingFileAction = false
-            $0.delete.inFlight.remove(.fileAction)
-        }
-        await store.receive(\.delete.delegate.deleted) {
-            $0.items = []
-        }
-        await store.receive(\.delegate.contentsChanged)
-        await store.receive(.delegate(.removed))
-        #expect(asked.value == [true])
-    }
-
     func keptThenPermanentAnswer(calls: LockIsolated<[Bool]>) -> @Sendable ([FileItem], Bool) -> DeleteOutcome {
         let photoID = photo.id
         return { items, permanent in

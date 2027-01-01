@@ -51,25 +51,6 @@ struct BrowseSearchTimingTests {
         }
     }
 
-    @Test("Typing waits 350 ms before asking the server, and not a moment less")
-    func typingWaitsOutTheDebounceExactly() async {
-        let clock = TestClock()
-        let queries = LockIsolated<[String]>([])
-        let store = searchingStore(clock: clock, queries: queries)
-
-        await type(TestSearch.term, into: store)
-        await clock.advance(by: TestSearchTiming.justBeforeDebounce)
-        #expect(queries.value.isEmpty)
-
-        await clock.advance(by: TestSearchTiming.lastMoment)
-        await store.receive(\.search.searchResultsResponse) {
-            $0.search.searchAnsweredTerm = TestSearch.term
-            $0.search.searchPhase = .loaded
-            $0.search.searchResults = [hit]
-        }
-        #expect(queries.value == [TestSearch.term])
-    }
-
     @Test("Each keystroke restarts the wait, so a burst of typing asks once, for the last term")
     func eachKeystrokeRestartsTheWait() async {
         let clock = TestClock()

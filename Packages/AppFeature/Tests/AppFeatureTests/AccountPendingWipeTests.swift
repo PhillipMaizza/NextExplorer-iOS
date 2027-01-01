@@ -91,8 +91,8 @@ extension AppSuites {
                 .thumbnailMemoryCleared,
                 .jsonAccountCleared(AppFixtures.accountA),
                 .previewAccountCleared(AppFixtures.accountA),
-                .offlineAccountCleared(AppFixtures.accountA),
                 .uploadThumbnailsAccountCleared(AppFixtures.accountA),
+                .offlineAccountCleared(AppFixtures.accountA),
             ]
             #expect(
                 recorder.events
@@ -259,10 +259,12 @@ extension AppSuites {
                     return [credentialsB]
                 }
                 $0.authClient.listSessionsOrThrow = { [] }
+                $0.authClient.switchAccount = { [credentialsB] _ in credentialsB }
                 $0.authClient.activeAccountID = { AppFixtures.accountB }
             }
 
-            await store.send(.addAccountSheetDismissed) {
+            await store.send(.addAccountSheetDismissed)
+            await store.receive(\.addedAccountOpened) {
                 $0.pendingAddedAccount = nil
                 $0.$downloadScope.withLock { $0 = AppFixtures.downloadScopeB }
                 $0.destination = AppFixtures.confirmed(AppFixtures.serverB, AppFixtures.userB)

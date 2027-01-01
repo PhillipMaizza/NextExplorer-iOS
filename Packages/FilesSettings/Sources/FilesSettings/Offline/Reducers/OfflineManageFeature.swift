@@ -76,7 +76,7 @@ public struct OfflineManageFeature {
                 return load()
 
             case let .offlineRunPhaseChanged(phase):
-                return phase == .completed ? load() : .none
+                return phase.hasEnded ? load() : .none
 
             case let .usagesLoaded(usages):
                 state.usages = IdentifiedArray(uniqueElements: usages)

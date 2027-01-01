@@ -125,12 +125,5 @@
                 })
             }
         }
-
-        func emptyTrash() -> TrashEmptySummary {
-            locked {
-                defer { trash = [] }
-                return TrashEmptySummary(purged: trash.count)
-            }
-        }
     }
 #endif

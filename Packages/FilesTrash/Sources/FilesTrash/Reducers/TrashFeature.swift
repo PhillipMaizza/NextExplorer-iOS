@@ -94,7 +94,7 @@ public struct TrashFeature {
         case confirmationConfirmed
         case confirmationDismissed
         case purgeResponse(Result<TrashActionResult, FilesClientError>)
-        case emptyResponse(Result<TrashEmptySummary, FilesClientError>)
+        case emptyResponse(Result<TrashActionResult, FilesClientError>)
         case openLocationButtonTapped(TrashItem)
         case textDismissed
         case detailsButtonTapped(TrashItem)
@@ -323,9 +323,12 @@ public struct TrashFeature {
                     return purge(items.map(\.id), forget: false, serverURL: serverURL)
                 case let .forget(item):
                     return purge([item.id], forget: true, serverURL: serverURL)
-                case .empty:
+                case let .empty(items):
+                    let ids = items.map(\.id)
                     return .run { send in
-                        try await send(.emptyResponse(apiResult { try await filesClient.emptyTrash(serverURL) }))
+                        try await send(.emptyResponse(apiResult {
+                            try await filesClient.purgeTrash(serverURL, ids, false)
+                        }))
                     }
                     .cancellable(id: CancelID.mutation, cancelInFlight: true)
                 }
@@ -343,7 +346,7 @@ public struct TrashFeature {
                 state.confirmation = nil
                 state.isSelecting = false
                 state.selectedIDs = []
-                state.notice = Self.notice(after: result, previous: state.notice)
+                state.notice = Self.emptiedNotice(after: result, previous: state.notice)
                 return load(&state)
 
             case let .openLocationButtonTapped(item):

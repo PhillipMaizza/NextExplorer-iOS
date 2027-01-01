@@ -1850,3 +1850,6 @@ settings.uploadDefaultsNeedsFolder	Kies eerst een standaardmap.
 settings.groupApp	App
 settings.groupAdministration	Beheer
 settings.signOutNamedTitle	%@ afmelden?
+settings.maxUploadSize	Maximale uploadgrootte
+settings.maxUploadSizeHelp	Per bestand, in MB. 0 betekent geen limiet.
+uploads.overLimit	Het is groter dan je maximale uploadgrootte.

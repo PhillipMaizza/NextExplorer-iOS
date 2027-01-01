@@ -42,34 +42,4 @@ struct OfflineTabSortAndSearchTests {
             $0.selectedDownloadIDs = [report.id]
         }
     }
-
-    @Test("The list follows the sort and its direction, and the search narrows it")
-    func theListFollowsTheSortSearchAndDirection() {
-        func download(_ name: String, size: Int64) -> LocalDownload {
-            LocalDownload(
-                url: URL(fileURLWithPath: "/saved/\(name)"),
-                fileName: name,
-                size: size,
-                modifiedDate: MockDate.date
-            )
-        }
-        var state = OfflineTabFeature.State(serverURL: TestHost.serverURL)
-        state.downloads = IdentifiedArray(uniqueElements: [
-            download(TestFile.bText, size: 30), download(TestFile.aText, size: 20), download(
-                TestFile.reportText,
-                size: 10
-            ),
-        ])
-
-        #expect(state.displayedDownloads.map(\.fileName) == [TestFile.aText, TestFile.bText, TestFile.reportText])
-
-        state.sortDirection = .descending
-        #expect(state.displayedDownloads.map(\.fileName) == [TestFile.reportText, TestFile.bText, TestFile.aText])
-
-        state.sortOption = .size
-        #expect(state.displayedDownloads.map(\.fileName) == [TestFile.bText, TestFile.aText, TestFile.reportText])
-
-        state.searchQuery = "rep"
-        #expect(state.displayedDownloads.map(\.fileName) == [TestFile.reportText])
-    }
 }

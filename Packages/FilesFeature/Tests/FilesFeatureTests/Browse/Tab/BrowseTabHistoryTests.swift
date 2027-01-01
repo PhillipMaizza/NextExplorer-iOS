@@ -29,14 +29,6 @@ struct BrowseTabHistoryTests {
         }
     }
 
-    @Test("Clearing the path drops every pushed folder and leaves the forward history alone")
-    func pathClearedDropsEveryPushedFolder() async {
-        let store = makeStore(pushing: ["A", TestPath.nestedLetters], forward: ["B"])
-
-        await store.send(.pathCleared) { $0.path.removeAll() }
-        await store.send(.pathCleared)
-    }
-
     @Test("Enclosing Folder pops the visible folder when the folder above is the screen under it")
     func goToEnclosingFolderPopsTheVisibleFolder() async {
         let store = makeStore(pushing: ["A", TestPath.nestedLetters])

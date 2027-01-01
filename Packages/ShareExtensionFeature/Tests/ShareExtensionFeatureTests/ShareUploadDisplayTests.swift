@@ -86,6 +86,13 @@ struct ShareUploadDisplayTests {
             state.entry = .defaultFolderUnavailable
             #expect(state.macNotice == .problem(L10n.ShareUpload.defaultFolderUnavailable))
         }
+
+        @Test("A ready sheet says when the server did not answer")
+        func unreachableNotice() {
+            var state = makeState(phase: .ready)
+            state.connection = .unreachable
+            #expect(state.macNotice == .problem(L10n.ShareUpload.unreachable(state.serverName)))
+        }
     #endif
 }
 

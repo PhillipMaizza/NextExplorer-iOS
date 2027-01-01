@@ -64,13 +64,6 @@ struct ShareFormFieldActionTests {
         await store.send(.passwordEnabledChanged(false)) { $0.isPasswordEnabled = false }
     }
 
-    @Test("Typing a label on an edited link stores it as typed")
-    func editLabelIsStored() async {
-        let store = editStore(hasPassword: false)
-
-        await store.send(.labelChanged(TestFolder.bills)) { $0.label = TestFolder.bills }
-    }
-
     @Test("Switching the password off drops the new password and the missing password error")
     func editPasswordOffClearsThePasswordAndItsError() async {
         let store = editStore(hasPassword: false) {

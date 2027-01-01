@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import FilesSupport
+import FolderPickerFeature
 import Localization
 import SwiftUI
 
@@ -17,7 +18,9 @@ public struct RegularAccessRulesPane: View {
         self.store = store
     }
 
-    @FocusState private var focusedRuleID: AccessRule.ID?
+    #if os(macOS)
+        @FocusState private var focusedRuleID: AccessRule.ID?
+    #endif
 
     private var errorMessage: String? {
         store.errorMessage ?? store.pathError
@@ -37,15 +40,10 @@ public struct RegularAccessRulesPane: View {
                     if store.isUnavailable {
                         DSNote(L10n.AccessRules.unavailable, kind: .info)
                     } else if store.isLoadingFirstTime {
-                        DSSpinner(size: .small)
-                            .frame(maxWidth: .infinity)
+                        ruleRows(ServerSettingsPlaceholder.rules).skeletonPage()
                     } else {
                         if !store.drafts.isEmpty {
-                            FormGroup {
-                                ForEach(store.drafts) { rule in
-                                    ruleRow(rule)
-                                }
-                            }
+                            ruleRows(store.drafts.elements)
                         }
                         if let errorMessage {
                             DSNote(errorMessage, kind: .error)
@@ -58,11 +56,17 @@ public struct RegularAccessRulesPane: View {
         }
         .disabled(store.isSaving)
         .onAppear { store.send(.onAppear) }
-        .onChange(of: store.drafts.last?.id) { _, id in
-            if let id, store.drafts[id: id]?.path.isEmpty == true {
-                focusedRuleID = id
+        #if os(iOS)
+            .sheet(item: $store.scope(state: \.folderPicker, action: \.folderPicker)) {
+                DestinationPickerView(store: $0)
             }
-        }
+        #else
+            .onChange(of: store.drafts.last?.id) { _, id in
+                if let id, store.drafts[id: id]?.path.isEmpty == true {
+                    focusedRuleID = id
+                }
+            }
+        #endif
     }
 
     private var emptyGuide: some View {
@@ -83,6 +87,12 @@ public struct RegularAccessRulesPane: View {
         }
     }
 
+    private func ruleRows(_ rules: [AccessRule]) -> some View {
+        FormGroup {
+            ForEach(rules) { ruleRow($0) }
+        }
+    }
+
     private func ruleRow(_ rule: AccessRule) -> some View {
         #if os(macOS)
             FormRow {
@@ -93,7 +103,7 @@ public struct RegularAccessRulesPane: View {
             .frame(minHeight: Metrics.rowHeight)
         #else
             VStack(alignment: .leading, spacing: .space12) {
-                pathField(rule)
+                folderRow(rule)
                 ruleControls(rule)
             }
             .padding(.horizontal, .space16)
@@ -101,15 +111,29 @@ public struct RegularAccessRulesPane: View {
         #endif
     }
 
-    private func pathField(_ rule: AccessRule) -> some View {
-        DSTextField(
-            L10n.AccessRules.pathLabel,
-            text: $store[pathOf: rule.id],
-            prompt: L10n.AccessRules.pathPlaceholder
-        )
-        .autocorrectionDisabled()
-        .focused($focusedRuleID, equals: rule.id)
-    }
+    #if os(macOS)
+        private func pathField(_ rule: AccessRule) -> some View {
+            DSTextField(
+                L10n.AccessRules.pathLabel,
+                text: $store[pathOf: rule.id],
+                prompt: L10n.AccessRules.pathPlaceholder
+            )
+            .autocorrectionDisabled()
+            .focused($focusedRuleID, equals: rule.id)
+        }
+    #else
+        private func folderRow(_ rule: AccessRule) -> some View {
+            DSNavigationRow(
+                title: L10n.ShareUpload.folderLabel,
+                icon: IconKit.folder,
+                accessory: .navigation(
+                    value: rule.isBlank ? L10n.Uploads.reviewChooseFolder : PersonalSpace.trail(rule.path)
+                )
+            ) {
+                store.send(.folderButtonTapped(rule.id))
+            }
+        }
+    #endif
 
     private func ruleControls(_ rule: AccessRule) -> some View {
         let permission = store.drafts[id: rule.id]?.permission ?? .readWrite

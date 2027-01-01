@@ -1,6 +1,7 @@
 import CoreModels
 import Foundation
 import NXTFoundation
+import Synchronization
 
 /// A shared file too big to send as one request through a typical proxy, kept whole in the App
 /// Group until the app uploads it in pieces.
@@ -40,6 +41,7 @@ struct DeferredUploads: Sendable {
         static let folderName = "DeferredUploads"
         static let payload = "payload"
         static let metaFile = "meta.json"
+        static let offeredMarker = "offered"
         static let partialPrefix = "."
         static let partialAge: TimeInterval = .hour
         /// A kept file that never uploaded (a destination that is gone, a refused account) is dropped after this.
@@ -65,9 +67,13 @@ struct DeferredUploads: Sendable {
         // floor for it would send every big file through the app for good.
         guard bytes > Int64(UploadMode.largeFileBytes) else { return }
         let learned = max(Int64(UploadMode.largeFileBytes), bytes / 2)
-        let known = directLimitBytes(for: serverURL, defaults: defaults)
-        defaults.set(Int(min(known, learned)), forKey: limitKey(serverURL))
+        limitLock.withLock { _ in
+            let known = directLimitBytes(for: serverURL, defaults: defaults)
+            defaults.set(Int(min(known, learned)), forKey: limitKey(serverURL))
+        }
     }
+
+    private static let limitLock = Mutex(())
 
     private static func limitKey(_ serverURL: URL) -> String {
         let origin = [serverURL.host, serverURL.port.map(String.init)].compactMap(\.self).joined(separator: ":")
@@ -100,9 +106,12 @@ struct DeferredUploads: Sendable {
     /// `accountID`'s waiting files, where they are: the app uploads them in place, so one that was
     /// cut off by a force quit is simply found again at the next launch. Another account's files
     /// stay untouched: they only ever upload as the account that shared them. A folder whose file
-    /// is gone (uploaded or cancelled), or a week old, is removed.
-    func pending(accountID: String, now: Date = Date()) -> [DeferredUpload] {
+    /// is gone (uploaded or cancelled) is removed, and one offered for a week without success is reported.
+    func pending(
+        accountID: String, now: Date = Date(), reportExpired: ([String]) -> Void = { _ in }
+    ) -> [DeferredUpload] {
         var found: [DeferredUpload] = []
+        var expired: [String] = []
         for folder in folders() {
             guard
                 let data = try? Data(contentsOf: folder.appendingPathComponent(Constants.metaFile)),
@@ -110,11 +119,20 @@ struct DeferredUploads: Sendable {
                 meta.accountID == accountID
             else { continue }
             let payload = folder.appendingPathComponent(Constants.payload)
-            let stagedAt = folder.appendingPathComponent(Constants.metaFile).modifiedAt
-            let isExpired = stagedAt.map { now.timeIntervalSince($0) > Constants.retention } ?? false
-            guard !isExpired, FileManager.default.fileExists(atPath: payload.path) else {
+            guard FileManager.default.fileExists(atPath: payload.path) else {
                 folder.removeQuietly()
                 continue
+            }
+            let offered = folder.appendingPathComponent(Constants.offeredMarker)
+            if let offeredAt = offered.modifiedAt {
+                if now.timeIntervalSince(offeredAt) > Constants.retention {
+                    folder.removeQuietly()
+                    expired.append(meta.fileName)
+                    continue
+                }
+            } else {
+                try? Data().write(to: offered)
+                try? FileManager.default.setAttributes([.modificationDate: now], ofItemAtPath: offered.path)
             }
             // App Group contents are untrusted: a name can never reach outside the destination folder.
             found.append(DeferredUpload(
@@ -122,6 +140,7 @@ struct DeferredUploads: Sendable {
                 fileName: (meta.fileName as NSString).lastPathComponent, destination: meta.destination
             ))
         }
+        reportExpired(expired)
         return found
     }
 

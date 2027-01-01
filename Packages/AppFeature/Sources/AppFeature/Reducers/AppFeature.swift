@@ -132,6 +132,7 @@ public struct AppFeature {
         case accountsRefreshed([AccountSummary])
         case addAccount(PresentationAction<LoginFormFeature.Action>)
         case addAccountSheetDismissed
+        case addedAccountOpened(didSucceed: Bool)
         case tipJarRequested
         case scenePhaseChanged(ScenePhase)
         case tipJar(PresentationAction<TipJarFeature.Action>)
@@ -365,7 +366,10 @@ public struct AppFeature {
                 return .send(.destination(.authenticated(.mainTab(.settings(.tipThanked)))))
 
             case .addAccountSheetDismissed:
-                return adoptAddedAccount(&state)
+                return activateAddedAccount(state)
+
+            case let .addedAccountOpened(didSucceed):
+                return didSucceed ? adoptAddedAccount(&state) : keepCurrentAccount(&state)
 
             // UploadFolderRouting opens the folder of a tapped notification.
             case .uploadNotificationButtonTapped, .destination, .tipJar, .addAccount:
@@ -374,6 +378,7 @@ public struct AppFeature {
         }
         .ifLet(\.$addAccount, action: \.addAccount) {
             LoginFormFeature()
+                .transformDependency(\.authClient) { $0 = $0.addingAccount }
         }
         .ifLet(\.$tipJar, action: \.tipJar) {
             TipJarFeature()

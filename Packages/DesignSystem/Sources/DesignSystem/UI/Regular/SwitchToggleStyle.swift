@@ -13,6 +13,7 @@ private struct DSSwitch: View {
         Toggle(configuration)
             .toggleStyle(.switch)
             .tint(Color.accent)
+            .capsuleWhenRedacted()
             .regularDisabledDim()
     }
 }
@@ -21,6 +22,14 @@ public extension ToggleStyle where Self == DSSwitchToggleStyle {
     static var regularSwitch: Self {
         DSSwitchToggleStyle()
     }
+}
+
+#Preview("Switches, loading") {
+    Toggle("On", isOn: .constant(true))
+        .labelsHidden()
+        .toggleStyle(.regularSwitch)
+        .redacted(reason: .placeholder)
+        .padding()
 }
 
 #Preview("Switches") {

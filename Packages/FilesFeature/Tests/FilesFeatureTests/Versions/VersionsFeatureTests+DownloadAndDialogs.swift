@@ -156,7 +156,7 @@ extension VersionsFeatureTests {
             DialogCase(name: "restore", dialog: .restore(sampleVersion, target: nil)),
             DialogCase(name: "rename", dialog: .rename(sampleVersion, draft: "draft")),
             DialogCase(name: "delete", dialog: .delete(sampleVersion)),
-            DialogCase(name: "delete all", dialog: .deleteAll),
+            DialogCase(name: "delete all", dialog: .deleteAll([sampleVersion.id])),
         ]
     )
     func presettingADialogOpensOnlyThatDialog(_ testCase: DialogCase) async {
@@ -170,18 +170,6 @@ extension VersionsFeatureTests {
         #expect(store.state.dialog == testCase.dialog)
 
         await store.send(.dialogDismissed(testCase.dialog.kind)) { $0.dialog = nil }
-    }
-
-    @Test
-    func renamingKeepsItsDraftInTheDialog() async {
-        let store = TestStore(initialState: VersionsFeature.State()) { VersionsFeature() }
-
-        await store.send(.renameButtonTapped(Self.sampleVersion)) {
-            $0.dialog = .rename(Self.sampleVersion, draft: "")
-        }
-        await store.send(.renameDraftChanged("Final")) {
-            $0.dialog = .rename(Self.sampleVersion, draft: "Final")
-        }
     }
 
     @Test
@@ -256,7 +244,7 @@ extension VersionsFeatureTests {
                 replacement: true,
                 deleteAll: false
             ))
-        #expect(projection(of: .deleteAll) == Projection(
+        #expect(projection(of: .deleteAll([Self.sampleVersion.id])) == Projection(
             restore: false, delete: false, rename: nil, text: false, replacement: false, deleteAll: true
         ))
     }

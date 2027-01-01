@@ -42,18 +42,18 @@
     }
 
     struct PadViewModePicker: View {
-        @AppStorage(AppStorageKeys.browseViewMode) private var viewModeRaw = FileListViewMode.list.rawValue
+        @AppStorage(AppStorageKeys.browseViewMode) private var viewMode = FileListViewMode.list
 
         var body: some View {
-            Picker(selection: $viewModeRaw.animation(DSMotion.contentReveal)) {
+            Picker(selection: $viewMode.animation(DSMotion.contentReveal)) {
                 IconKit.listBullet.sized(.size20)
                     .accessibilityLabel(L10n.Select.listView)
-                    .tag(FileListViewMode.list.rawValue)
+                    .tag(FileListViewMode.list)
                 IconKit.squareGrid.sized(.size20)
                     .accessibilityLabel(L10n.Select.gridView)
-                    .tag(FileListViewMode.grid.rawValue)
+                    .tag(FileListViewMode.grid)
             } label: {
-                Text(viewModeRaw == FileListViewMode.grid.rawValue ? L10n.Select.gridView : L10n.Select.listView)
+                Text(viewMode == .grid ? L10n.Select.gridView : L10n.Select.listView)
             }
             .pickerStyle(.segmented)
             .fixedSize()

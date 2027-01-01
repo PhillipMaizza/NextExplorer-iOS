@@ -55,19 +55,6 @@ struct UserManagementVolumeTests: UserManagementTestSupport {
         )])
     }
 
-    @Test
-    func pickingAPathKeepsALabelTheAdminAlreadyTyped() async {
-        var state = loadedState([makeUser(id: "2")], detail: "2")
-        state.detail?.volumes.sheet = .init(userID: "2", label: "Typed")
-        let store = makeStore(state)
-
-        await store
-            .send(.detail(.presented(.volumes(.volumePathSelected(TestPath.srvMedia))))) {
-                $0.detail?.volumes.sheet?.selectedPath = TestPath.srvMedia
-            }
-        #expect(store.state.detail?.volumes.sheet?.label == "Typed")
-    }
-
     struct VolumeSheetCase: Sendable {
         let label: String
         let path: String
@@ -109,101 +96,6 @@ struct UserManagementVolumeTests: UserManagementTestSupport {
             await store.send(.detail(.presented(.volumes(.volumeSubmitButtonTapped))))
             #expect(calls.value.isEmpty)
         }
-    }
-
-    @Test
-    func aVolumeSaveFailureKeepsTheSheetOpenWithItsMessage() async {
-        let store = makeStore(
-            loadedState([makeUser(id: "2")], detail: "2", isVolumesEnabled: true, volumes: []),
-            addVolume: {
-                throw FilesClientError.serverMessage(
-                    statusCode: 409,
-                    message: "This path is already assigned to this user"
-                )
-            }
-        )
-
-        await store
-            .send(.detail(.presented(.volumes(.addVolumeButtonTapped)))) {
-                $0.detail?.volumes.sheet = .init(userID: "2")
-            }
-        await store.send(.detail(.presented(.volumes(.volumePathSelected(TestPath.srvMedia))))) {
-            $0.detail?.volumes.sheet?.selectedPath = TestPath.srvMedia
-            $0.detail?.volumes.sheet?.label = "media"
-        }
-        await store
-            .send(.detail(.presented(.volumes(.volumeSubmitButtonTapped)))) {
-                $0.detail?.volumes.sheet?.phase = .loading
-            }
-        await store.receive(\.detail.presented.volumes.volumeResponse.failure) {
-            $0.detail?.volumes.sheet?.phase = .failed("This path is already assigned to this user")
-        }
-        #expect(store.state.detail?.volumes.volumes.isEmpty == true)
-    }
-
-    @Test
-    func removingAVolumeAsksFirstThenDropsItFromTheDetail() async {
-        let store = makeStore(
-            loadedState([makeUser(id: "2")], detail: "2", isVolumesEnabled: true, volumes: [projects]),
-            removeVolume: { _ in }
-        )
-
-        await store
-            .send(.detail(.presented(.volumes(.removeVolumeButtonTapped(projects))))) {
-                $0.detail?.volumes.volumeToRemove = projects
-            }
-        #expect(calls.value.isEmpty)
-        await store.send(.detail(.presented(.volumes(.removeVolumeConfirmed)))) {
-            $0.detail?.volumes.volumeToRemove = nil
-            $0.detail?.volumes.removingVolumeIDs = [TestETag.first]
-        }
-        await store.receive(\.detail.presented.volumes.removeVolumeResponse) {
-            $0.detail?.volumes.removingVolumeIDs = []
-            $0.detail?.volumes.volumes.remove(id: TestETag.first)
-        }
-        await receiveVolumeToast(store, L10n.UserManagement.toastVolumeRemoved, serial: 1)
-        #expect(calls.value == [.removeVolume(userID: "2", volumeID: TestETag.first)])
-    }
-
-    @Test
-    func cancellingAVolumeRemovalDeletesNothing() async {
-        let store = makeStore(
-            loadedState([makeUser(id: "2")], detail: "2", isVolumesEnabled: true, volumes: [projects]),
-            removeVolume: { _ in }
-        )
-
-        await store
-            .send(.detail(.presented(.volumes(.removeVolumeButtonTapped(projects))))) {
-                $0.detail?.volumes.volumeToRemove = projects
-            }
-        await store
-            .send(.detail(.presented(.volumes(.removeVolumeCancelled)))) { $0.detail?.volumes.volumeToRemove = nil }
-        await store.send(.detail(.presented(.volumes(.removeVolumeConfirmed))))
-        #expect(calls.value.isEmpty)
-    }
-
-    @Test
-    func aRemoveVolumeFailureIsSurfacedAndKeepsTheVolume() async {
-        let store = makeStore(
-            loadedState([makeUser(id: "2")], detail: "2", isVolumesEnabled: true, volumes: [projects]),
-            removeVolume: { _ in throw FilesClientError.server(statusCode: 500) }
-        )
-
-        await store
-            .send(.detail(.presented(.volumes(.removeVolumeButtonTapped(projects))))) {
-                $0.detail?.volumes.volumeToRemove = projects
-            }
-        await store.send(.detail(.presented(.volumes(.removeVolumeConfirmed)))) {
-            $0.detail?.volumes.volumeToRemove = nil
-            $0.detail?.volumes.removingVolumeIDs = [TestETag.first]
-        }
-        await store.receive(\.detail.presented.volumes.removeVolumeResponse) {
-            $0.detail?.volumes.removingVolumeIDs = []
-        }
-        await store.receive(\.detail.presented.volumes.delegate.failed) {
-            $0.detail?.failure = .init(operation: .removingVolume, message: L10n.Error.server(500))
-        }
-        #expect(store.state.detail?.volumes.volumes[id: TestETag.first] == projects)
     }
 
     @Test

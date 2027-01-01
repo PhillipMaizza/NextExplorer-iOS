@@ -79,7 +79,7 @@ extension BrowseFeature {
         if !result.removedIDs.isEmpty {
             syncListingCache(state)
         }
-        return .merge(dropFromSearch, hasFavorited ? .send(.delegate(.favoritesChanged)) : .none)
+        return .merge(dropFromSearch, hasFavorited ? .send(.delegate(.tab(.favoritesChanged))) : .none)
     }
 
     func repointFavorites(_ state: inout State, from path: String, to newPath: String?) -> Bool {

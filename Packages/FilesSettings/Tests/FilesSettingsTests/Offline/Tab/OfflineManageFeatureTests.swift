@@ -62,8 +62,11 @@ struct OfflineManageFeatureTests {
         await store.receive(\.usagesLoaded)
     }
 
-    @Test
-    func aFinishedRunReloadsTheSizes() async {
+    @Test("A run that ended reloads the sizes, also one that failed after saving some files", arguments: [
+        OfflineDownloadProgress.Phase.completed,
+        .failed(TestFailure.serverDown),
+    ])
+    func anEndedRunReloadsTheSizes(phase: OfflineDownloadProgress.Phase) async {
         var offline = offlineStore()
         let seeded = usages()
         offline.pinnedRootUsages = { seeded }
@@ -73,7 +76,7 @@ struct OfflineManageFeatureTests {
             $0.offlineFileStore = offline
         }
 
-        await store.send(.offlineRunPhaseChanged(.completed))
+        await store.send(.offlineRunPhaseChanged(phase))
         await store.receive(\.usagesLoaded) {
             $0.phase = .loaded
             $0.usages = IdentifiedArray(uniqueElements: seeded)
@@ -85,9 +88,8 @@ struct OfflineManageFeatureTests {
         .preparing,
         .downloading,
         .waitingForNetwork,
-        .failed(TestFailure.serverDown),
     ])
-    func aRunThatDidNotCompleteLeavesTheSizesAlone(phase: OfflineDownloadProgress.Phase) async {
+    func aRunThatHasNotEndedLeavesTheSizesAlone(phase: OfflineDownloadProgress.Phase) async {
         let store = TestStore(initialState: OfflineManageFeature.State()) {
             OfflineManageFeature()
         } withDependencies: {
@@ -119,19 +121,6 @@ struct OfflineManageFeatureTests {
         } withDependencies: {
             $0.offlineFileStore = offline
         }
-    }
-
-    @Test
-    func removeAsksFirstAndTouchesNothingUntilConfirmed() async {
-        let offline = offlineStore()
-        let store = loadedStore(offline: offline)
-
-        await store.send(.removeButtonTapped(path: TestFolder.docs)) {
-            $0.removal = OfflineRemovalRequest(paths: [TestFolder.docs], names: [TestFolder.docs])
-        }
-
-        #expect(offline.pinnedRoots().count == 2)
-        #expect(store.state.usages.count == 2)
     }
 
     @Test

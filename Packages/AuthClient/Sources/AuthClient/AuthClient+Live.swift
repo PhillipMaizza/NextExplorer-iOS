@@ -13,7 +13,8 @@ public extension AuthClient {
         let localAuthService = LocalAuthService(networkClient: networkClient)
         let auth = LiveAuth(
             localAuthService: localAuthService,
-            cookieStore: SessionCookieStore(keychainClient: keychainClient, cookieStorage: cookieStorage)
+            cookieStore: SessionCookieStore(keychainClient: keychainClient, cookieStorage: cookieStorage),
+            pendingLogouts: PendingLogouts(keychainClient: keychainClient)
         )
         return AuthClient(
             fetchStatus: { serverURL in
@@ -41,9 +42,8 @@ public extension AuthClient {
             clearActiveSession: auth.clearActiveSession,
             clearAllSessions: auth.clearAllSessions,
             lockSessions: auth.lockSessions,
-            endSession: { credentials in
-                try? await localAuthService.logout(serverURL: credentials.serverBaseURL, credentials: credentials)
-            },
+            endSession: auth.endSession,
+            finishLogouts: auth.finishLogouts,
             setRequireSignIn: auth.setRequireSignIn,
             setProfile: auth.setProfile,
             fetchLogo: localAuthService.logo,

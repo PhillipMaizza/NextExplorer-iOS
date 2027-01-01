@@ -89,5 +89,5 @@ private func installGatedCreateFile(
         try await gate.wait()
         return created
     }
-    deps.filesClient.fetchTextContent = { _, _ in "" }
+    deps.filesClient.fetchTextContent = { _, _ in EditorText("") }
 }

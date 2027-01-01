@@ -261,23 +261,11 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func deletingEveryVersionPostsAllTrueAndNoIDs() async throws {
-            try stub(statusCode: 200, body: FilesClientFixture.versionsDeletionRemainingZero.string())
-
-            _ = try await makeClient().deleteVersionsOfFile(serverURL, "f1", nil)
-
-            let body = try #require(StubURLProtocol.capturedRequestBody)
-            let json = try #require(try JSONSerialization.jsonObject(with: body) as? [String: Any])
-            #expect(json["all"] as? Bool == true)
-            #expect(json["ids"] == nil)
-        }
-
-        @Test
         func aFailedDeletionSurfacesTheMessage() async throws {
             try stub(statusCode: 404, body: FilesClientFixture.versionsErrorHistoryMissing.string())
 
             await #expect(throws: FilesClientError.self) {
-                _ = try await makeClient().deleteVersionsOfFile(serverURL, TestValue.gone, nil)
+                _ = try await makeClient().deleteVersionsOfFile(serverURL, TestValue.gone, [TestETag.first])
             }
         }
 

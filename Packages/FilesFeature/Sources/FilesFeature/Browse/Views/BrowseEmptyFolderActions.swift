@@ -41,7 +41,7 @@ struct BrowseEmptyFolderActions: View {
             if isCompact, let guide = store.rootEmptyGuide {
                 NoVolumesCard(
                     guide: guide,
-                    onOpenShared: { store.send(.delegate(.goToSharedTab)) },
+                    onOpenShared: { store.send(.delegate(.tab(.goToSharedTab))) },
                     onRefresh: { store.send(.refreshButtonTapped) }
                 )
             } else if let guide = store.rootEmptyGuide ?? store.readOnlyEmptyGuide {

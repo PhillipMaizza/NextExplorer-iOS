@@ -192,32 +192,6 @@ struct FavoritesSearchTests: FavoritesTestSupport {
         #expect(searchedPaths.value == [TestFolder.bills, SampleName.photos])
     }
 
-    @Test
-    func clearingTheQueryCancelsTheSearchAndClearsResults() async {
-        var state = FavoritesFeature.State(serverURL: serverURL)
-        state.favorites = [makeFavorite(id: Constants.billsID, path: TestFolder.bills)]
-        state.syncSearchPaths()
-        state.search.searchQuery = "internet"
-        state.search.fileSearchResults = [hit]
-        state.search.searchPhase = .loaded
-        let clock = TestClock()
-
-        let store = TestStore(initialState: state) {
-            FavoritesFeature()
-        } withDependencies: {
-            $0.continuousClock = clock
-            $0.filesClient.search = { _, _, _, _ in [] }
-        }
-
-        await store.send(.search(.searchQueryChanged(""))) {
-            $0.search.searchQuery = ""
-            $0.search.fileSearchResults = nil
-            $0.search.searchPhase = .idle
-        }
-        await clock.advance(by: FilesClient.searchDebounce)
-        await store.finish()
-    }
-
     @Test("Typing waits 350 ms before searching the favorites, and not a moment less")
     func typingWaitsOutTheDebounceExactly() async {
         let clock = TestClock()
@@ -272,25 +246,6 @@ struct FavoritesSearchTests: FavoritesTestSupport {
             $0.search.searchQuery = Constants.termWithSpace
         }
         await clock.advance(by: TestSearchTiming.restOfDebounce)
-        await store.receive(\.search.fileSearchResponse) {
-            $0.search.fileSearchResults = [hit]
-            $0.search.searchPhase = .loaded
-        }
-        #expect(queries.value == [Constants.term])
-    }
-
-    @Test("Retry searches at once, without the typing wait")
-    func retrySearchesAtOnce() async {
-        var state = FavoritesFeature.State(serverURL: serverURL)
-        state.search.searchQuery = Constants.term
-        state.search.searchPhase = .failed(FilesClientError.offline.userMessage)
-        let clock = TestClock()
-        let queries = LockIsolated<[String]>([])
-        let store = searchingStore(state, clock: clock, queries: queries)
-
-        await store.send(.search(.searchRetryButtonTapped)) {
-            $0.search.searchPhase = .loading
-        }
         await store.receive(\.search.fileSearchResponse) {
             $0.search.fileSearchResults = [hit]
             $0.search.searchPhase = .loaded

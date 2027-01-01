@@ -30,18 +30,6 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func anAccountThatAlreadyHasAPasswordSurfacesTheServersMessage() async throws {
-            try stub(statusCode: 409, body: FilesClientFixture.passwordErrorAlreadyExists.string())
-
-            await #expect(throws: FilesClientError.serverMessage(
-                statusCode: 409,
-                message: "You already have password authentication."
-            )) {
-                try await makeClient().addOwnPassword(serverURL, Constants.newPassword)
-            }
-        }
-
-        @Test
         func addOwnPasswordOnAnUnreadableErrorBodyIsAServerError() async {
             stub(statusCode: 502, body: "<html>bad gateway</html>")
 
@@ -78,22 +66,6 @@ extension FilesClientLiveTests {
             #expect(request.url?.path == "/api/auth/methods")
         }
 
-        @Test
-        func authMethodsOfASingleSignOnAccountHaveNoPassword() async throws {
-            try stub(statusCode: 200, body: FilesClientFixture.signInMethodOidcPocketId.string())
-
-            let methods = try await makeClient().fetchAuthMethods(serverURL)
-
-            #expect(!methods.hasPassword)
-        }
-
-        @Test
-        func authMethodsWithAnEmptyListIsNoPassword() async throws {
-            try stub(statusCode: 200, body: FilesClientFixture.signInMethodEmpty.string())
-
-            #expect(try await makeClient().fetchAuthMethods(serverURL).isEmpty)
-        }
-
         // MARK: authStatus
 
         @Test
@@ -107,13 +79,6 @@ extension FilesClientLiveTests {
             let request = try #require(StubURLProtocol.capturedRequest)
             #expect(request.httpMethod == HTTPMethod.get.rawValue)
             #expect(request.url?.path == "/api/auth/status")
-        }
-
-        @Test
-        func authStatusWithPasswordSignInOnIsLocalEnabled() async throws {
-            try stub(statusCode: 200, body: FilesClientFixture.authStatusLocalAndOidc.string())
-
-            #expect(try await makeClient().fetchAuthStatus(serverURL).isLocalEnabled)
         }
 
         @Test

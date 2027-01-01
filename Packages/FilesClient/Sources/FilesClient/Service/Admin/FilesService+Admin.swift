@@ -89,12 +89,7 @@ extension FilesService {
     /// are sent, matching the server's "update just what's present" behaviour.
     func updateUser(serverURL: URL, userID: String, request: UpdateUserRequest) async throws -> User {
         let url = serverURL.appendingPathComponent(APIPath.users).appendingPathComponent(userID)
-        let httpRequest = try Self.jsonRequest(url: url, method: .patch, body: UpdateUserBody(
-            email: request.email,
-            username: request.username,
-            displayName: request.displayName,
-            roles: request.roles
-        ))
+        let httpRequest = try Self.jsonRequest(url: url, method: .patch, body: request)
         return try await sendReportingMessage(httpRequest, decoding: UserEnvelope.self).user
     }
 
@@ -134,11 +129,7 @@ extension FilesService {
 
     func addUserVolume(serverURL: URL, userID: String, request: AddUserVolumeRequest) async throws -> UserVolume {
         let url = Self.userVolumesURL(serverURL: serverURL, userID: userID)
-        let httpRequest = try Self.jsonRequest(url: url, method: .post, body: AddUserVolumeBody(
-            label: request.label,
-            path: request.path,
-            accessMode: request.accessMode.rawValue
-        ))
+        let httpRequest = try Self.jsonRequest(url: url, method: .post, body: request)
         return try await sendReportingMessage(httpRequest, decoding: UserVolumeEnvelope.self).volume
     }
 

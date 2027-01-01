@@ -189,6 +189,26 @@ struct OfflineDownloadsUnpinTests: OfflineDownloadsTestSupport {
         #expect(offline.pinnedRoots().map(\.path) == [Constants.rootA, Constants.rootB])
     }
 
+    @Test("A folder taken off just before a pin or its undo is saved stays off", arguments: [false, true])
+    func aFolderTakenOffMeanwhileStaysOff(isUndone: Bool) async {
+        let base = OfflineFileStore.inMemory()
+        base.setPinnedRoots([Constants.rootA, Constants.rootC].map { OfflinePinnedRoot(path: $0, isDirectory: true) })
+        var offline = base
+        offline.updatePinnedRoots = { change in
+            base.removeRoot(Constants.rootA)
+            return base.updatePinnedRoots(change)
+        }
+        let run = makeRun(offline: offline, browse: { [self] in listing([], path: $0) })
+
+        if isUndone {
+            await run.store.send(.insufficientSpace(newPins: [Constants.rootC])).finish()
+        } else {
+            await run.store.send(.startDownload([folder(Constants.rootB)])).finish()
+        }
+
+        #expect(!base.pinnedRoots().map(\.path).contains(Constants.rootA))
+    }
+
     @Test
     func mergingKeepsTheOrderTheRootsWerePinnedIn() {
         let existing = [Constants.rootB, Constants.rootA].map { OfflinePinnedRoot(path: $0, isDirectory: true) }

@@ -64,7 +64,7 @@
         /// Real content for the gallery's pages: rendered photos and a two page PDF, written once to
         /// a temporary folder, so a run shows what the gallery does with actual files.
         static func installGalleryFiles(into client: inout FilesClient) {
-            client.fetchTextContent = { _, _ in galleryNotesText }
+            client.fetchTextContent = { _, _ in EditorText(galleryNotesText) }
             installPreviewFiles(into: &client)
         }
 

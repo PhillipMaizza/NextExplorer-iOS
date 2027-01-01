@@ -68,7 +68,7 @@ extension VersionsFeature {
                 &state,
                 failure: L10n.FileInfo.versionDeleteFailed(version.label ?? VersionFormat.date(version.modifiedAt))
             ) { client, serverURL, path, _ in
-                try await client.deleteVersions(serverURL, path, [version.id], false)
+                try await client.deleteVersions(serverURL, path, [version.id])
             }
 
         default:
@@ -79,13 +79,15 @@ extension VersionsFeature {
     func reduceTextAndDeletion(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case .deleteAllButtonTapped:
-            present(.deleteAll, &state)
+            guard let versions = state.history?.versions, !versions.isEmpty else { return .none }
+            present(.deleteAll(versions.map(\.id)), &state)
             return .none
 
         case .deleteAllConfirmed:
+            guard case let .deleteAll(ids) = state.dialog else { return .none }
             dismiss(.deleteAll, &state)
             return perform(&state) { client, serverURL, path, _ in
-                try await client.deleteVersions(serverURL, path, [], true)
+                try await client.deleteVersions(serverURL, path, ids)
             }
 
         case let .viewTextButtonTapped(version):

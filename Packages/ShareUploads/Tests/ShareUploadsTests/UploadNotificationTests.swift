@@ -35,8 +35,17 @@ struct UploadNotificationTests {
         #expect(one.title == "Upload finished")
         #expect(one.body == "1 file uploaded to “2026”.")
         #expect(many.body == "3 files uploaded to “2026”.")
-        #expect(!many.hasFailures)
+        #expect(!many.canRetry)
         #expect(many.subtitle == TestHost.server)
+    }
+
+    @Test("Retry is offered only when sending the same file again can work", arguments: [
+        ([UploadFailureCause.tooLarge], false),
+        ([.tooLarge, .network], true),
+    ])
+    func retryIsOfferedWhenItCanWork(causes: [UploadFailureCause], canRetry: Bool) {
+        let failures = causes.map { FailedUpload(name: TestFile.aPhoto, cause: $0) }
+        #expect(UploadNotification(outcome: outcome(uploaded: 0, failures: failures)).canRetry == canRetry)
     }
 
     @Test("The title says some files failed only when others succeeded, and all failed when none did")

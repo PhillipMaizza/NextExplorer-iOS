@@ -1946,3 +1946,6 @@ settings.uploadDefaultsNeedsFolder	Сначала выберите папку п
 settings.groupApp	Приложение
 settings.groupAdministration	Администрирование
 settings.signOutNamedTitle	Выйти из аккаунта %@?
+settings.maxUploadSize	Максимальный размер загрузки
+settings.maxUploadSizeHelp	На файл, в МБ. 0 означает без ограничений.
+uploads.overLimit	Он превышает заданный максимальный размер загрузки.

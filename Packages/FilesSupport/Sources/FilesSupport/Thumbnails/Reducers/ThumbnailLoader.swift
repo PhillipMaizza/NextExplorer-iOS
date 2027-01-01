@@ -14,9 +14,14 @@ struct ThumbnailRequest: Equatable {
     let maxPixel: CGFloat
     let fileSize: Int64?
     let modified: Date?
+    var scope = CacheAccountScope.current
 
     var cacheKey: String {
-        DocumentThumbnailCache.cacheKey(id: path, signature: signature)
+        DocumentThumbnailCache.cacheKey(id: path, signature: signature, scope: scope)
+    }
+
+    var isForActiveAccount: Bool {
+        scope == CacheAccountScope.current
     }
 }
 
@@ -122,10 +127,7 @@ extension ThumbnailLoader: DependencyKey {
         @Dependency(\.offlineFileStore) var offlineFileStore
         @Dependency(\.localThumbnailStore) var localThumbnailStore
         let loader = ThumbnailContentLoader(
-            serverURL: request.serverURL,
-            path: request.path,
-            signature: request.signature,
-            maxPixel: request.maxPixel,
+            request: request,
             thumbnailCache: thumbnailCache,
             offlineFileStore: offlineFileStore
         )
@@ -180,7 +182,7 @@ extension ThumbnailLoader: DependencyKey {
         guard let thumbnailURL else {
             return await ThumbState(image: loader.deviceDecodedImage(), isFinal: !Task.isCancelled)
         }
-        if let cached = ThumbnailMemoryCache.shared.object(forKey: thumbnailURL as NSURL) {
+        if let cached = ThumbnailMemoryCache.image(for: thumbnailURL, scope: request.scope) {
             dropSeedIfSeeded()
             return .image(cached)
         }
@@ -195,7 +197,7 @@ extension ThumbnailLoader: DependencyKey {
             return nil
         }
         if let decoded {
-            remember(decoded, for: thumbnailURL)
+            ThumbnailMemoryCache.remember(decoded, for: thumbnailURL, scope: request.scope)
             dropSeedIfSeeded()
         }
         return ThumbState(image: decoded ?? seeded, isFinal: true)
@@ -235,11 +237,11 @@ extension ThumbnailLoader: DependencyKey {
     }
 
     private static func offlineImage(_ loader: ThumbnailContentLoader) async -> PlatformImage? {
-        let target = loader.maxPixel
+        let target = loader.request.maxPixel
         let item = loader.item
         guard let local = await loader.keptCopy() else { return nil }
-        let key = local.appendingPathComponent(String(Int(target))) as NSURL
-        if let cached = ThumbnailMemoryCache.shared.object(forKey: key) {
+        let key = local.appendingPathComponent(String(Int(target)))
+        if let cached = ThumbnailMemoryCache.image(for: key, scope: loader.request.scope) {
             return cached
         }
         let image: PlatformImage? = if item.isVideo {
@@ -248,17 +250,9 @@ extension ThumbnailLoader: DependencyKey {
             await downsampled(local, maxPixel: target)
         }
         if let image {
-            ThumbnailMemoryCache.shared.setObject(
-                image, forKey: key, cost: ThumbnailMemoryCache.decodedByteCost(of: image)
-            )
+            ThumbnailMemoryCache.remember(image, for: key, scope: loader.request.scope)
         }
         return image
-    }
-
-    private static func remember(_ image: PlatformImage, for url: URL) {
-        ThumbnailMemoryCache.shared.setObject(
-            image, forKey: url as NSURL, cost: ThumbnailMemoryCache.decodedByteCost(of: image)
-        )
     }
 
     private static func dropSeed(_ path: String, store: LocalThumbnailStore) {

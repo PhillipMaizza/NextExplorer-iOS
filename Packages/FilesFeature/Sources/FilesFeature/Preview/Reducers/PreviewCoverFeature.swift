@@ -64,19 +64,19 @@ public struct PreviewCoverFeature {
 
     func reduceHostDelegate(_ state: inout State, _ delegate: BrowseFeature.Action.Delegate) -> Effect<Action> {
         switch delegate {
-        case let .downloadRequested(items):
+        case let .tab(.downloadRequested(items)):
             return .send(.delegate(.downloadRequested(items)))
 
-        case let .offlinePinRequested(items):
+        case let .tab(.offlinePinRequested(items)):
             return .send(.delegate(.offlinePinRequested(items)))
 
-        case let .offlineUnpinRequested(path):
+        case let .tab(.offlineUnpinRequested(path)):
             return .send(.delegate(.offlineUnpinRequested(path: path)))
 
-        case let .saveRequested(requests):
+        case let .tab(.saveRequested(requests)):
             return .send(.delegate(.saveRequested(requests)))
 
-        case .goToSharedTab:
+        case .tab(.goToSharedTab):
             return .send(.delegate(.hostSharesRequested))
 
         case .previewClosed:
@@ -90,8 +90,8 @@ public struct PreviewCoverFeature {
             state.host = nil
             return .send(.delegate(.removed))
 
-        case .openFolder, .openPath, .revealInFolder, .favoritesChanged, .launchFolderToggleRequested,
-             .launchFolderInfoRequested, .uploadRequested,
+        case .openFolder, .openPath, .revealInFolder, .tab(.favoritesChanged), .tab(.launchFolderToggleRequested),
+             .tab(.launchFolderInfoRequested), .tab(.uploadRequested),
              .directoryContentsChanged, .openDownloadsButtonTapped, .openTrashButtonTapped, .keptFolderEmptied,
              .contentsChanged, .listingAnswered:
             return .none

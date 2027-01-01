@@ -21,24 +21,27 @@ enum TusUpload {
 
     /// `base64` values, comma separated, as the protocol asks. `relativePath` is the full path
     /// including the name, like the multipart field.
-    static func metadata(fileName: String, destination: String) -> String {
-        [
+    static func metadata(fileName: String, destination: String) throws -> String {
+        let relativePath = try UploadRequest.relativePath(fileName)
+        return [
             (Constants.filenameKey, fileName),
             (MultipartField.uploadDestination, destination),
-            (MultipartField.relativePath, fileName),
+            (MultipartField.relativePath, relativePath),
         ]
         .map { "\($0.0) \(Data($0.1.utf8).base64EncodedString())" }
         .joined(separator: ",")
     }
 
-    static func createRequest(serverURL: URL, length: Int, fileName: String, destination: String) -> URLRequest {
+    static func createRequest(
+        serverURL: URL, length: Int, fileName: String, destination: String
+    ) throws -> URLRequest {
         var request = FilesService.makeRequest(
             url: serverURL.appendingPathComponent(APIPath.tusUpload),
             method: .post
         )
         request.setValue(Constants.version, forHTTPHeaderField: Header.resumable)
         request.setValue(String(length), forHTTPHeaderField: Header.uploadLength)
-        request.setValue(
+        try request.setValue(
             metadata(fileName: fileName, destination: destination),
             forHTTPHeaderField: Header.uploadMetadata
         )

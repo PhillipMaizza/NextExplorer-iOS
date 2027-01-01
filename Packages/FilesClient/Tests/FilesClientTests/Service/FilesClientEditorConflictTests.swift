@@ -23,9 +23,17 @@ extension FilesClientLiveTests {
             )
             let client = makeClient()
 
-            _ = try await client.fetchTextContent(serverURL, TestPath.docsNote)
-            try await client.saveTextContent(serverURL, TestPath.docsNote, "new")
-            try await client.saveTextContent(serverURL, TestPath.docsNote, TestValue.newer)
+            let opened = try await client.fetchTextContent(serverURL, TestPath.docsNote)
+            let saved = try await client.saveTextContent(
+                serverURL,
+                TestPath.docsNote,
+                EditorText("new", etag: opened.etag)
+            )
+            _ = try await client.saveTextContent(
+                serverURL,
+                TestPath.docsNote,
+                EditorText(TestValue.newer, etag: saved.etag)
+            )
 
             let checks = StubURLProtocol.requests.filter { $0.httpMethod == HTTPMethod.head.rawValue }
             #expect(checks.map { $0.value(forHTTPHeaderField: HTTPHeaderField.ifNoneMatch) } == [
@@ -51,15 +59,48 @@ extension FilesClientLiveTests {
                 fixture: .commonSuccessTrue
             )
             let client = makeClient()
-            _ = try await client.fetchTextContent(serverURL, TestPath.docsNote)
+            let opened = try await client.fetchTextContent(serverURL, TestPath.docsNote)
 
             await #expect(throws: FilesClientError.changedOnServer) {
-                try await client.saveTextContent(serverURL, TestPath.docsNote, TestValue.mine)
+                _ = try await client.saveTextContent(
+                    serverURL,
+                    TestPath.docsNote,
+                    EditorText(TestValue.mine, etag: opened.etag)
+                )
             }
             #expect(!StubURLProtocol.requests.contains { $0.httpMethod == HTTPMethod.put.rawValue })
 
-            try await client.saveTextContent(serverURL, TestPath.docsNote, TestValue.mine)
+            _ = try await client.saveTextContent(serverURL, TestPath.docsNote, EditorText(TestValue.mine))
             #expect(StubURLProtocol.requests.count { $0.httpMethod == HTTPMethod.put.rawValue } == 1)
+            resetStubs()
+        }
+
+        @Test("Opening the file again elsewhere does not make the first editor's older text pass as current")
+        func aSaveIsCheckedAgainstTheTextItsOwnEditorOpened() async throws {
+            resetStubs()
+            try stubEditorOpen()
+            StubURLProtocol.methodStubs[FilesClientTestValue.headEditor] = try editorStub(statusCode: 304)
+            StubURLProtocol.methodStubs[FilesClientTestValue.putEditor] = try editorStub(
+                statusCode: 200,
+                fixture: .commonSuccessTrue
+            )
+            let client = makeClient()
+            let opened = try await client.fetchTextContent(serverURL, TestPath.docsNote)
+            StubURLProtocol.methodStubs["POST /api/editor"] = try editorStub(
+                statusCode: 200,
+                etag: #"W/"other""#,
+                fixture: .editorContentTheirs
+            )
+            _ = try await client.fetchTextContent(serverURL, TestPath.docsNote)
+
+            _ = try await client.saveTextContent(
+                serverURL,
+                TestPath.docsNote,
+                EditorText(TestValue.mine, etag: opened.etag)
+            )
+
+            let head = StubURLProtocol.requests.first { $0.httpMethod == HTTPMethod.head.rawValue }
+            #expect(head?.value(forHTTPHeaderField: HTTPHeaderField.ifNoneMatch) == #"W/"v1""#)
             resetStubs()
         }
 
@@ -73,14 +114,18 @@ extension FilesClientLiveTests {
                 fixture: .commonSuccessTrue
             )
             let client = makeClient()
-            _ = try await client.fetchTextContent(serverURL, TestPath.docsNote)
+            let opened = try await client.fetchTextContent(serverURL, TestPath.docsNote)
 
             await #expect(throws: FilesClientError.changedOnServer) {
-                try await client.saveTextContent(serverURL, TestPath.docsNote, TestValue.mine)
+                _ = try await client.saveTextContent(
+                    serverURL,
+                    TestPath.docsNote,
+                    EditorText(TestValue.mine, etag: opened.etag)
+                )
             }
             #expect(!StubURLProtocol.requests.contains { $0.httpMethod == HTTPMethod.put.rawValue })
 
-            try await client.saveTextContent(serverURL, TestPath.docsNote, TestValue.mine)
+            _ = try await client.saveTextContent(serverURL, TestPath.docsNote, EditorText(TestValue.mine))
             #expect(StubURLProtocol.requests.count { $0.httpMethod == HTTPMethod.put.rawValue } == 1)
             resetStubs()
         }
@@ -95,10 +140,14 @@ extension FilesClientLiveTests {
                 fixture: .commonSuccessTrue
             )
             let client = makeClient()
-            _ = try await client.fetchTextContent(serverURL, TestPath.docsNote)
+            let opened = try await client.fetchTextContent(serverURL, TestPath.docsNote)
 
             await #expect(throws: FilesClientError.changedOnServer) {
-                try await client.saveTextContent(serverURL, TestPath.docsNote, TestValue.mine)
+                _ = try await client.saveTextContent(
+                    serverURL,
+                    TestPath.docsNote,
+                    EditorText(TestValue.mine, etag: opened.etag)
+                )
             }
             #expect(!StubURLProtocol.requests.contains { $0.httpMethod == HTTPMethod.put.rawValue })
             resetStubs()
@@ -110,10 +159,14 @@ extension FilesClientLiveTests {
             try stubEditorOpen()
             StubURLProtocol.methodStubs[FilesClientTestValue.headEditor] = try editorStub(statusCode: 401)
             let client = makeClient()
-            _ = try await client.fetchTextContent(serverURL, TestPath.docsNote)
+            let opened = try await client.fetchTextContent(serverURL, TestPath.docsNote)
 
             await #expect(throws: FilesClientError.sessionExpired) {
-                try await client.saveTextContent(serverURL, TestPath.docsNote, TestValue.mine)
+                _ = try await client.saveTextContent(
+                    serverURL,
+                    TestPath.docsNote,
+                    EditorText(TestValue.mine, etag: opened.etag)
+                )
             }
             #expect(!StubURLProtocol.requests.contains { $0.httpMethod == HTTPMethod.put.rawValue })
             resetStubs()
@@ -127,7 +180,7 @@ extension FilesClientLiveTests {
                 fixture: .commonSuccessTrue
             )
 
-            try await makeClient().saveTextContent(serverURL, TestPath.docsNew, TestValue.mine)
+            _ = try await makeClient().saveTextContent(serverURL, TestPath.docsNew, EditorText(TestValue.mine))
 
             #expect(!StubURLProtocol.requests.contains { $0.httpMethod == HTTPMethod.head.rawValue })
             #expect(StubURLProtocol.requests.count { $0.httpMethod == HTTPMethod.put.rawValue } == 1)
@@ -145,9 +198,9 @@ extension FilesClientLiveTests {
                 fixture: .commonSuccessTrue
             )
             let client = makeClient()
-            _ = try await client.fetchTextContent(serverURL, path)
+            let opened = try await client.fetchTextContent(serverURL, path)
 
-            try await client.saveTextContent(serverURL, path, "new")
+            _ = try await client.saveTextContent(serverURL, path, EditorText("new", etag: opened.etag))
 
             let head = StubURLProtocol.requests.first { $0.httpMethod == HTTPMethod.head.rawValue }
             #expect(head?.url?.query == "path=Docs/a%2Bb%20%26%20c%23d%25e.txt")
@@ -155,7 +208,7 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func aSaveWithoutAnETagInTheAnswerLeavesTheNextSaveUnchecked() async throws {
+        func aSaveWithoutAnETagInTheAnswerStillChecksTheNextSave() async throws {
             resetStubs()
             try stubEditorOpen()
             StubURLProtocol.methodStubs[FilesClientTestValue.headEditor] = try editorStub(statusCode: 304)
@@ -164,33 +217,16 @@ extension FilesClientLiveTests {
                 fixture: .commonSuccessTrue
             )
             let client = makeClient()
-            _ = try await client.fetchTextContent(serverURL, TestPath.docsNote)
+            let opened = try await client.fetchTextContent(serverURL, TestPath.docsNote)
 
-            try await client.saveTextContent(serverURL, TestPath.docsNote, "one")
-            try await client.saveTextContent(serverURL, TestPath.docsNote, "two")
-
-            #expect(StubURLProtocol.requests.count { $0.httpMethod == HTTPMethod.head.rawValue } == 1)
-            resetStubs()
-        }
-
-        @Test(arguments: ETagForgettingChange.allCases)
-        func renamingMovingOrDeletingForgetsTheStoredETag(change: ETagForgettingChange) async throws {
-            let item = FileItem(
-                name: TestFile.nText,
-                path: TestFolder.docs,
-                dateModified: MockDate.date,
-                size: 1,
-                kind: TestKind.text
+            let saved = try await client.saveTextContent(
+                serverURL,
+                TestPath.docsNote,
+                EditorText("one", etag: opened.etag)
             )
-            resetStubs()
-            try stubRenameMoveDeleteRoutes()
-            let client = makeClient()
-            _ = try await client.fetchTextContent(serverURL, item.id)
+            _ = try await client.saveTextContent(serverURL, TestPath.docsNote, EditorText("two", etag: saved.etag))
 
-            try await change.apply(to: item, with: client, serverURL: serverURL)
-            try await client.saveTextContent(serverURL, item.id, "x")
-
-            #expect(!StubURLProtocol.requests.contains { $0.httpMethod == HTTPMethod.head.rawValue })
+            #expect(StubURLProtocol.requests.count { $0.httpMethod == HTTPMethod.head.rawValue } == 2)
             resetStubs()
         }
 
@@ -200,64 +236,6 @@ extension FilesClientLiveTests {
                 etag: #"W/"v1""#,
                 fixture: .editorContentHi
             )
-        }
-
-        private func stubRenameMoveDeleteRoutes() throws {
-            try stubEditorOpen()
-            StubURLProtocol.methodStubs["POST /api/files/rename"] = try editorStub(
-                statusCode: 200,
-                fixture: .itemMutationRenameMTxt
-            )
-            StubURLProtocol.methodStubs["POST /api/files/move"] = try editorStub(
-                statusCode: 200,
-                fixture: .itemMutationTransferToOther
-            )
-            StubURLProtocol.methodStubs["DELETE /api/files"] = try editorStub(
-                statusCode: 200,
-                fixture: .commonEmptyObject
-            )
-            StubURLProtocol.methodStubs[FilesClientTestValue.headEditor] = try editorStub(statusCode: 304)
-            StubURLProtocol.methodStubs[FilesClientTestValue.putEditor] = try editorStub(
-                statusCode: 200,
-                fixture: .commonSuccessTrue
-            )
-        }
-
-        @Test
-        func editorETagsAreFiledUnderTheScopeTheOperationStartedIn() async throws {
-            resetStubs()
-            let store = TextEditorETagStore()
-            let scopeBox = LockIsolated("scope-a")
-            let client = FilesClient.live(
-                networkClient: .live(protocolClasses: [StubURLProtocol.self]),
-                directoryCacheStore: .testValue,
-                textEditorETags: store,
-                activeScope: { scopeBox.value }
-            )
-            try stubEditorOpen()
-            _ = try await client.fetchTextContent(serverURL, TestPath.docsNote)
-
-            let keyA = TextEditorETagStore.key(scope: "scope-a", serverURL: serverURL, path: TestPath.docsNote)
-            let keyB = TextEditorETagStore.key(scope: "scope-b", serverURL: serverURL, path: TestPath.docsNote)
-            #expect(store.etag(for: keyA) == #"W/"v1""#)
-            #expect(store.etag(for: keyB) == nil)
-            store.clear(scope: "scope-a")
-            #expect(store.etag(for: keyA) == nil)
-            resetStubs()
-        }
-    }
-}
-
-enum ETagForgettingChange: CaseIterable {
-    case rename
-    case move
-    case delete
-
-    func apply(to item: FileItem, with client: FilesClient, serverURL: URL) async throws {
-        switch self {
-        case .rename: _ = try await client.renameItem(serverURL, item, "m.txt")
-        case .move: _ = try await client.transferItems(serverURL, [item], TestFolder.capitalOther, .move, nil)
-        case .delete: _ = try await client.deleteItems(serverURL, [item], false, nil)
         }
     }
 }

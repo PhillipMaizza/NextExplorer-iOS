@@ -46,6 +46,26 @@ extension FilesClientLiveTests {
             resetStubs()
         }
 
+        @Test("A share link or an API token that times out may exist, so it is never read as offline")
+        func aTimedOutLinkOrTokenSurfacesAsTimedOutNotOffline() async {
+            resetStubs()
+            StubURLProtocol.failure = URLError(.timedOut)
+            let client = makeClient()
+
+            await #expect(throws: FilesClientError.timedOut) {
+                _ = try await client.createShareLink(serverURL, CreateShareLinkRequest(
+                    sourcePath: TestPath.docsNotes,
+                    accessMode: .readonly
+                ))
+            }
+            await #expect(throws: FilesClientError.timedOut) {
+                _ = try await client.createAPIToken(serverURL, SampleName.photos, .read, nil, nil)
+            }
+            #expect(StubURLProtocol.requests.count == 2)
+            #expect(StubURLProtocol.requests.allSatisfy { NetworkClient.isMutation($0) })
+            resetStubs()
+        }
+
         @Test
         func aTimedOutReadStillSurfacesAsOffline() async {
             resetStubs()
@@ -70,23 +90,22 @@ extension FilesClientLiveTests {
             )
             let client = makeClient()
 
-            try await client.saveTextContent(serverURL, TestPath.docsNew, TestValue.mine)
-            try await client.deleteVersions(serverURL, TestPath.docsNew, [TestETag.first], false)
-            try await client.deleteVersions(serverURL, TestPath.docsNew, [], true)
+            _ = try await client.saveTextContent(serverURL, TestPath.docsNew, EditorText(TestValue.mine))
+            try await client.deleteVersions(serverURL, TestPath.docsNew, [TestETag.first])
 
             let editorSave = StubURLProtocol.requests
                 .first { $0.httpMethod == HTTPMethod.put.rawValue && $0.url?.path == "/api/editor" }
             let deletes = StubURLProtocol.requests.filter { $0.url?.path == "/api/versions/delete" }
             #expect(editorSave?.timeoutInterval == NetworkClient.mutationRequestTimeout)
-            #expect(deletes.count == 2)
+            #expect(deletes.count == 1)
             #expect(deletes.allSatisfy { $0.timeoutInterval == NetworkClient.mutationRequestTimeout })
 
             StubURLProtocol.failure = URLError(.timedOut)
             await #expect(throws: FilesClientError.timedOut) {
-                try await client.saveTextContent(serverURL, TestPath.docsNew, TestValue.mine)
+                _ = try await client.saveTextContent(serverURL, TestPath.docsNew, EditorText(TestValue.mine))
             }
             await #expect(throws: FilesClientError.timedOut) {
-                try await client.deleteVersions(serverURL, TestPath.docsNew, [], true)
+                try await client.deleteVersions(serverURL, TestPath.docsNew, [TestETag.first])
             }
             resetStubs()
         }

@@ -150,29 +150,16 @@ struct VersionsMenuTests {
         #expect(model.state.errorMessage == nil)
     }
 
-    @Test("Another account on the same server starts with no remembered histories")
-    func switchingAccountForgetsHistories() async {
+    @Test("Another account or another server starts with no remembered histories", arguments: [
+        (nil as URL?, Constants.otherAccount),
+        (Constants.otherServer, TestUser.demo),
+    ])
+    func switchingForgetsHistories(serverURL: URL?, account: String) async {
         let model = model()
         let item = Self.file(TestFile.aText)
         await load(model, item: item, account: TestUser.demo)
 
-        await load(model, item: Self.file(TestFile.bText), account: Constants.otherAccount)
-
-        #expect(model.state.history(for: item) == nil)
-    }
-
-    @Test("Another server starts with no remembered histories")
-    func switchingServerForgetsHistories() async {
-        let model = model()
-        let item = Self.file(TestFile.aText)
-        await load(model, item: item, account: TestUser.demo)
-
-        await load(
-            model,
-            item: Self.file(TestFile.bText),
-            serverURL: Constants.otherServer,
-            account: TestUser.demo
-        )
+        await load(model, item: Self.file(TestFile.bText), serverURL: serverURL, account: account)
 
         #expect(model.state.history(for: item) == nil)
     }

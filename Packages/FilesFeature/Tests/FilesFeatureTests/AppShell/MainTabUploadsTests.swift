@@ -34,16 +34,14 @@ struct MainTabUploadsTests: MainTabTestSupport {
             }
         }
 
-        await store.send(.browse(.delegate(.uploadRequested([file]))))
+        await store.send(.browse(.delegate(.tab(.uploadRequested([file])))))
         await store.receive(\.uploads.enqueue) {
-            $0.uploads.jobs = [UploadsFeature.UploadJob(
-                id: UUID(0), fileURL: URL(fileURLWithPath: TestPath.tmpAText), fileName: TestFile.aText,
-                destination: TestFolder.inbox, progress: 0, status: .queued
-            )]
+            $0.uploads.jobs = [UploadsFeature.UploadJob.inInbox(UUID(0), progress: 0, status: .queued)]
         }
         await store.receive(\.uploads.startNextIfIdle) {
             $0.uploads.jobs[id: UUID(0)]?.status = .running
             $0.uploads.jobs[id: UUID(0)]?.startedAt = MockDate.date
+            $0.uploads.jobs[id: UUID(0)]?.lastProgressAt = MockDate.date
         }
         await store.receive(\.transfers.queueActivityChanged)
         try await started.wait()
@@ -222,14 +220,17 @@ struct MainTabUploadsTests: MainTabTestSupport {
         await store.receive(\.offline.autoSync)
         await store.receive(\.browse.root.refreshButtonTapped) { $0.browse.root.phase = .loading }
         await store.receive(\.uploads.enqueue) {
-            $0.uploads.jobs = [UploadsFeature.UploadJob(
-                id: UUID(0), fileURL: kept.fileURL, fileName: TestFile.aText,
-                destination: TestFolder.inbox, progress: 0, status: .queued
+            $0.uploads.jobs = [UploadsFeature.UploadJob.inInbox(
+                UUID(0),
+                fileURL: kept.fileURL,
+                progress: 0,
+                status: .queued
             )]
         }
         await store.receive(\.uploads.startNextIfIdle) {
             $0.uploads.jobs[id: UUID(0)]?.status = .running
             $0.uploads.jobs[id: UUID(0)]?.startedAt = MockDate.date
+            $0.uploads.jobs[id: UUID(0)]?.lastProgressAt = MockDate.date
         }
         await store.receive(\.transfers.queueActivityChanged)
         await receiveResumeRefreshTail(store)

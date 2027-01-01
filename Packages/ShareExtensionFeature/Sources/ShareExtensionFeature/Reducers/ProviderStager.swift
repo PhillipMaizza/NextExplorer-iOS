@@ -22,8 +22,10 @@ enum ProviderStager {
     /// `NSItemProvider` wraps what went wrong in its own error and keeps the real one underneath,
     /// so the cause is read from the innermost error that says something.
     static func cause(of error: any Error) -> ItemFailureCause {
-        if let shareError = error as? ShareUploadError, shareError == .isFolder {
-            return .folder
+        switch error as? ShareUploadError {
+        case .isFolder: return .folder
+        case .overLimit: return .overLimit
+        case .insufficientSpace, nil: break
         }
         if ShareUploadError.isOutOfSpace(error) {
             return .notEnoughSpace

@@ -42,19 +42,4 @@ extension UploadsQueueTests {
         #expect(state([job(TestFile.aText, 0, .completed), job(TestFile.bText, 1, .running)]).barTitle
             == L10n.Uploads.barTitleOne(TestFile.bText))
     }
-
-    @Test("Overall progress is the finished files plus the file in flight, over every file")
-    func overallProgressCountsFinishedFilesAndTheFileInFlight() {
-        #expect(state([]).overallProgress == nil)
-
-        var flying = job(TestFile.bText, 1, .running)
-        flying.progress = 0.5
-        let half = state([
-            job(TestFile.aText, 0, .completed),
-            flying,
-            job(TestFile.cText, 2, .queued),
-            job(TestFile.dText, 3, .queued),
-        ])
-        #expect(half.overallProgress == 0.375)
-    }
 }

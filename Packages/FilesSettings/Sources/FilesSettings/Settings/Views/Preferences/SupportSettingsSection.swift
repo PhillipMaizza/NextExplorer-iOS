@@ -47,7 +47,7 @@ struct SupportSettingsSection: View {
             } header: {
                 SettingsSectionHeader(L10n.Settings.sectionSupport)
             }
-            .listRowBackground(Color.backgroundSecondary)
+            .settingsRowBackground()
         }
     }
 

@@ -106,7 +106,7 @@ extension MainTabFeature.State {
     var isInspectorOpen: Bool {
         switch selectedTab {
         case .browse: browse.trash == nil && browse.visibleFolder.isInspectorOpen
-        case .favorites: favorites.stack.path.last.map(\.isInspectorOpen) ?? (favorites.infoItem != nil)
+        case .favorites: favorites.stack.path.last.map(\.isInspectorOpen) ?? (favorites.inspector.infoItem != nil)
         case .downloads: downloads.stack.path.last.map(\.isInspectorOpen) ?? (downloads.inspectedRowID != nil)
         case .shared: sharedBrowse.path.last.map(\.isInspectorOpen) ?? shared.isInspectorOpen
         case .settings, .trash: false

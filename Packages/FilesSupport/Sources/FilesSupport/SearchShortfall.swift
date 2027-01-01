@@ -1,4 +1,5 @@
 import CoreModels
+import FilesClient
 import Localization
 
 /// The two ways a search answer can be short of the whole truth, as the web client says them.
@@ -25,5 +26,12 @@ public extension SearchShortfall {
         case .stoppedEarly: L10n.Browse.searchStoppedEarly
         case let .firstOnly(count): L10n.Browse.searchFirstOnly(count)
         }
+    }
+}
+
+public extension SearchShortfall? {
+    func widerLimit(than limit: Int) -> Int? {
+        guard case .firstOnly = self else { return nil }
+        return FilesClient.searchLimitSteps.first { $0 > limit }
     }
 }

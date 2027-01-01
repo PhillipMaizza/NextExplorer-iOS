@@ -57,7 +57,11 @@ extension Effect where Action: Sendable {
             .api(
                 cancelID: save.cancelSave,
                 operation: {
-                    let echoed = try await filesClient.updateSystemSettings(serverURL, save.patch)
+                    var patch = save.patch
+                    if let patchOverCurrent = save.patchOverCurrent {
+                        patch = try await patchOverCurrent(filesClient.fetchSystemSettings(serverURL))
+                    }
+                    let echoed = try await filesClient.updateSystemSettings(serverURL, patch)
                     guard let saved = save.section(echoed) else {
                         throw FilesClientError.decoding(save.missingMessage)
                     }
@@ -71,6 +75,7 @@ extension Effect where Action: Sendable {
 
 struct SettingsSave<Saved: Sendable> {
     let patch: SystemSettingsPatch
+    var patchOverCurrent: (@Sendable (SystemSettings) -> SystemSettingsPatch)?
     let section: @Sendable (SystemSettings) -> Saved?
     let missingMessage: String
     let cancelLoad: any Hashable & Sendable

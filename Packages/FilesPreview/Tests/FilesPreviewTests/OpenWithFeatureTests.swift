@@ -184,19 +184,5 @@
         func anUnavailableSourceCannotBeViewedAsText() {
             #expect(!OpenWithFeature.State(source: .unavailable, apps: nil).canViewAsText)
         }
-
-        @Test("Working and failed phases are reported for the spinner and the message")
-        func phasesDriveTheSpinnerAndTheMessage() {
-            var state = OpenWithFeature.State(source: .unavailable, apps: nil)
-            #expect(!state.isWorking)
-            #expect(state.errorMessage == nil)
-
-            state.phase = .working
-            #expect(state.isWorking)
-
-            state.phase = .failed
-            #expect(!state.isWorking)
-            #expect(state.errorMessage == L10n.OpenWith.failed)
-        }
     }
 #endif

@@ -1802,3 +1802,6 @@ settings.uploadDefaultsNeedsFolder	먼저 기본 폴더를 선택하세요.
 settings.groupApp	앱
 settings.groupAdministration	관리
 settings.signOutNamedTitle	%@ 계정에서 로그아웃하시겠습니까?
+settings.maxUploadSize	최대 업로드 크기
+settings.maxUploadSizeHelp	파일당, MB 단위입니다. 0은 제한 없음을 뜻합니다.
+uploads.overLimit	설정한 최대 업로드 크기보다 큽니다.

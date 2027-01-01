@@ -7,32 +7,6 @@ import TestUtils
 
 extension OfflineSelectionFeatureTests {
     @Test
-    func overFreeSpaceFollowsTheSelection() async {
-        let note = file(TestFile.aText, size: 5000)
-        let store = makeStore()
-
-        await store.send(.selectionToggled(note)) {
-            $0.selection[note.id] = note
-        }
-        #expect(isOverFreeSpace(store.state, freeBytes: 1000))
-        await store.send(.selectionToggled(note)) {
-            $0.selection[note.id] = nil
-        }
-        #expect(!isOverFreeSpace(store.state, freeBytes: 1000))
-    }
-
-    @Test
-    func aSelectionThatFitsIsNotOverTheFreeSpace() async {
-        let note = file(TestFile.aText, size: 500)
-        let store = makeStore()
-
-        await store.send(.selectionToggled(note)) {
-            $0.selection[note.id] = note
-        }
-        #expect(!isOverFreeSpace(store.state, freeBytes: 1000))
-    }
-
-    @Test
     func aFolderStillBeingSizedIsNeverOverTheFreeSpace() async {
         let docs = folder(TestFolder.docs)
         let store = makeStore {

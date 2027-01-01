@@ -10,14 +10,12 @@ import Localization
 extension FavoritesFeature {
     func reduceFavorites(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .tableSelectionChanged, .infoSelectionButtonTapped, .infoButtonTapped, .infoDismissed,
-             .closeInspectorRequested,
-             .infoMetadataResponse,
-             .infoUsageResponse, .infoPermissionsRequested, .infoPermissionsLoaded:
+        case .tableSelectionChanged, .infoSelectionButtonTapped, .infoButtonTapped, .closeInspectorRequested,
+             .sharedLinksRequested, .infoShareButtonTapped:
             return reduceInfo(&state, action)
 
-        case .sharedLinksRequested, .sharedLinksLoaded, .infoShareButtonTapped:
-            return reduceSharing(&state, action)
+        case .inspector:
+            return .none
 
         case .onAppear:
             let availability = offlineAvailabilityEffect(&state)
@@ -32,7 +30,7 @@ extension FavoritesFeature {
             return .merge(load(&state), refreshSearch(state))
 
         case let .offlineRunPhaseChanged(phase):
-            return phase == .completed ? .send(.offlineAvailabilityRequested) : .none
+            return phase.hasEnded ? .send(.offlineAvailabilityRequested) : .none
 
         case .offlineAvailabilityRequested:
             return offlineAvailabilityEffect(&state)
@@ -64,7 +62,7 @@ extension FavoritesFeature {
                     && request.paths.contains { favorite.path.hasPrefix($0 + "/") }
             }
             state.offlineFavoriteIDs.subtract(below.map(\.id))
-            return .merge(request.paths.map { .send(.delegate(.offlineUnpinRequested(path: $0))) })
+            return .merge(request.paths.map { .send(.delegate(.tab(.offlineUnpinRequested(path: $0)))) })
 
         case .bulkOfflineButtonTapped:
             let selected = state.favorites.filter { state.selectedFavoriteIDs.contains($0.id) }
@@ -75,7 +73,7 @@ extension FavoritesFeature {
             if !toPin.isEmpty {
                 state.offlineFavoriteIDs.formUnion(toPin.map(\.id))
                 state.offlinePinnedFavoriteIDs.formUnion(toPin.map(\.id))
-                return .send(.delegate(.offlinePinRequested(toPin.map(\.folderItem))))
+                return .send(.delegate(.tab(.offlinePinRequested(toPin.map(\.folderItem)))))
             }
             state.offlineRemoval = offlineRemoval(of: Array(selected), state: state)
             return .none
@@ -87,10 +85,10 @@ extension FavoritesFeature {
             }
             state.offlinePinnedFavoriteIDs.insert(favorite.id)
             state.offlineFavoriteIDs.insert(favorite.id)
-            return .send(.delegate(.offlinePinRequested([favorite.folderItem])))
+            return .send(.delegate(.tab(.offlinePinRequested([favorite.folderItem]))))
 
         case let .launchFolderToggleButtonTapped(path):
-            return .send(.delegate(.launchFolderToggleRequested(path: path)))
+            return .send(.delegate(.tab(.launchFolderToggleRequested(path: path))))
 
         default:
             return reduceFavoritesResponse(&state, action)
@@ -157,8 +155,8 @@ extension FavoritesFeature {
             let removedPath = state.favorites[id: id]?.path
             state.favorites.remove(id: id)
             syncCache(state)
-            guard let removedPath, removedPath == state.infoItem?.id else { return favoritesChanged(state) }
-            return .merge(favoritesChanged(state), closeInfo(&state))
+            guard let removedPath, removedPath == state.inspector.infoItem?.id else { return favoritesChanged(state) }
+            return .merge(favoritesChanged(state), .send(.inspector(.infoDismissed)))
 
         case let .removeResponse(id, .failure(error)):
             state.removingIDs.remove(id)
@@ -172,7 +170,7 @@ extension FavoritesFeature {
         case let .editSheet(.presented(.delegate(.updated(favorite)))):
             state.favorites[id: favorite.id] = favorite
             state.editSheet = nil
-            return .merge(favoritesChanged(state), .send(.delegate(.favoritesChanged)))
+            return .merge(favoritesChanged(state), .send(.delegate(.tab(.favoritesChanged))))
 
         case .editSheet, .shareLink:
             return .none
@@ -206,7 +204,7 @@ extension FavoritesFeature {
         case let .reorderResponse(.success(favorites)):
             let search = replaceFavorites(favorites, in: &state)
             syncCache(state)
-            return .merge(search, .send(.delegate(.favoritesChanged)))
+            return .merge(search, .send(.delegate(.tab(.favoritesChanged))))
 
         case .reorderResponse(.failure):
             state.actionErrorMessage = L10n.Favorites.reorderFailed

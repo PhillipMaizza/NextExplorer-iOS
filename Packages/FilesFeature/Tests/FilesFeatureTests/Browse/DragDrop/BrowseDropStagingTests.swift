@@ -95,32 +95,22 @@ struct BrowseDropStagingTests {
         #expect(FileManager.default.fileExists(atPath: outside.path))
     }
 
-    @Test("The stale sweep removes old drop copies and keeps fresh ones")
-    func theStaleSweepRemovesOldDropCopiesAndKeepsFreshOnes() throws {
+    @Test("The sweep removes drop copies an earlier run left and keeps those of this run", arguments: [
+        (Date.distantFuture, false),
+        (Date.distantPast, true),
+    ])
+    func theSweepRemovesDropCopiesOfAnEarlierRun(startedAt: Date, isKept: Bool) throws {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(
             "sweep-\(TestID.name())",
             isDirectory: true
         )
         defer { try? FileManager.default.removeItem(at: root) }
-        let old = root.appendingPathComponent(TestValue.outdated, isDirectory: true)
-        let fresh = root.appendingPathComponent(TestValue.fresh, isDirectory: true)
-        for url in [old, fresh] {
-            try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
-        }
-        let staleness: TimeInterval = 3_600
-        try FileManager.default.setAttributes(
-            [.modificationDate: MockDate.date.addingTimeInterval(-staleness)],
-            ofItemAtPath: old.path
-        )
-        try FileManager.default.setAttributes(
-            [.modificationDate: MockDate.date.addingTimeInterval(staleness)],
-            ofItemAtPath: fresh.path
-        )
+        let copy = root.appendingPathComponent(TestValue.outdated, isDirectory: true)
+        try FileManager.default.createDirectory(at: copy, withIntermediateDirectories: true)
 
-        UploadStagingLocation.sweepStale(in: [root], olderThan: MockDate.date)
+        UploadStagingLocation.sweepStale(in: [root], olderThan: startedAt)
 
-        #expect(!FileManager.default.fileExists(atPath: old.path))
-        #expect(FileManager.default.fileExists(atPath: fresh.path))
+        #expect(FileManager.default.fileExists(atPath: copy.path) == isKept)
     }
 }
 

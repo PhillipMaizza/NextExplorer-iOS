@@ -245,7 +245,7 @@ struct BrowseActionSheets: ViewModifier {
 
     private func shareSheet(_ item: FileItem) -> some View {
         BrowseShareLinkSheet(store: store, item: item) {
-            store.send(isInPreview ? .goToSharedTabFromPreview : .delegate(.goToSharedTab))
+            store.send(isInPreview ? .goToSharedTabFromPreview : .delegate(.tab(.goToSharedTab)))
         }
     }
 

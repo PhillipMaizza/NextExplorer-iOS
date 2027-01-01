@@ -26,7 +26,7 @@ public struct CreateUserRequest: Equatable, Sendable {
 
 /// Body for `PATCH /api/users/:id` (admin). Only the non nil fields are sent. `roles` and the
 /// profile fields can be updated in the same call.
-public struct UpdateUserRequest: Equatable, Sendable {
+public struct UpdateUserRequest: Equatable, Sendable, Encodable {
     public var email: String?
     public var username: String?
     public var displayName: String?
@@ -41,7 +41,7 @@ public struct UpdateUserRequest: Equatable, Sendable {
 }
 
 /// Body for `POST /api/users/:id/volumes` (admin, `USER_VOLUMES` feature only).
-public struct AddUserVolumeRequest: Equatable, Sendable {
+public struct AddUserVolumeRequest: Equatable, Sendable, Encodable {
     public var label: String
     public var path: String
     public var accessMode: ShareAccessMode

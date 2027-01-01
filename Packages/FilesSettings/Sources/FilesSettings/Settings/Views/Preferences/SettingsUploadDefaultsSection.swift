@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import DesignSystem
+import FilesServerSettings
 import FilesSupport
 import Localization
 import SwiftUI
@@ -41,6 +42,22 @@ struct SettingsUploadDefaultsSection: View {
                 Text(L10n.Settings.uploadDefaultsFooter)
                     .type(.body3(.regular), style: .secondary)
                     .listFooterEdge()
+            }
+            .listRowBackground(Color.backgroundSecondary)
+        }
+        if filter.anyMatch([L10n.Uploads.navigationTitle, L10n.Settings.maxUploadSize]) {
+            Section {
+                SettingsNumberRow(
+                    title: L10n.Settings.maxUploadSize,
+                    footer: L10n.Settings.maxUploadSizeHelp,
+                    icon: IconKit.resize,
+                    unit: .megabytes,
+                    range: UploadDefaultsFeature.State.maxUploadMegabytesRange,
+                    step: UploadDefaultsFeature.State.maxUploadMegabytesStep,
+                    value: store.maxUploadMegabytes
+                ) { store.send(.maxUploadMegabytesChanged($0)) }
+            } header: {
+                SettingsSectionHeader(L10n.Uploads.navigationTitle)
             }
             .listRowBackground(Color.backgroundSecondary)
         }

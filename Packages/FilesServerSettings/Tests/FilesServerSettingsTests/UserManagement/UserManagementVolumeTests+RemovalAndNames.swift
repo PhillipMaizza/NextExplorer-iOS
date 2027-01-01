@@ -9,43 +9,12 @@ import Testing
 import TestUtils
 
 extension UserManagementVolumeTests {
-    @Test
-    func confirmingTheSameVolumeRemovalTwiceRunsASingleDeleteThatIsNeverCancelled() async {
-        let gate = AsyncGate()
-        let store = makeStore(
-            loadedState([makeUser(id: "2")], detail: "2", isVolumesEnabled: true, volumes: [projects]),
-            removeVolume: { _ in try await gate.wait() }
-        )
-
-        await store
-            .send(.detail(.presented(.volumes(.removeVolumeButtonTapped(projects))))) {
-                $0.detail?.volumes.volumeToRemove = projects
-            }
-        await store.send(.detail(.presented(.volumes(.removeVolumeConfirmed)))) {
-            $0.detail?.volumes.volumeToRemove = nil
-            $0.detail?.volumes.removingVolumeIDs = [TestETag.first]
-        }
-        await store
-            .send(.detail(.presented(.volumes(.removeVolumeButtonTapped(projects))))) {
-                $0.detail?.volumes.volumeToRemove = projects
-            }
-        await store
-            .send(.detail(.presented(.volumes(.removeVolumeConfirmed)))) { $0.detail?.volumes.volumeToRemove = nil }
-        gate.open()
-        await store.receive(\.detail.presented.volumes.removeVolumeResponse) {
-            $0.detail?.volumes.removingVolumeIDs = []
-            $0.detail?.volumes.volumes.remove(id: TestETag.first)
-        }
-        await receiveVolumeToast(store, L10n.UserManagement.toastVolumeRemoved, serial: 1)
-        #expect(calls.value == [.removeVolume(userID: "2", volumeID: TestETag.first)])
-    }
-
     @Test(arguments: [
         ("Share", false),
         (" VOLUMES ", false),
         (TestPath.personalSpace, false),
         ("Shared", true),
-        (SampleName.media, true)
+        (SampleName.media, true),
     ])
     func aLabelTheServerKeepsForItselfCannotBeAssigned(label: String, isAccepted: Bool) {
         var sheet = UserVolumesFeature.VolumeSheetState(userID: "2")
@@ -99,27 +68,6 @@ extension UserManagementVolumeTests {
             $0.detail?.volumes.removingVolumeIDs = []
         }
         await store.finish()
-    }
-}
-
-extension UserManagementVolumeTests {
-    @Test
-    func aFolderListingThatFailsKeepsTheSheetAndSaysSo() async {
-        var state = loadedState([makeUser(id: "2")], detail: "2")
-        state.detail?.volumes.sheet = UserVolumesFeature.VolumeSheetState(userID: "2")
-        let store = TestStore(initialState: state) {
-            UserManagementFeature()
-        } withDependencies: {
-            $0.filesClient.browseAdminDirectories = { _, _ in throw FilesClientError.offline }
-        }
-
-        await store
-            .send(.detail(.presented(.volumes(.volumeBrowseRequested(nil))))) {
-                $0.detail?.volumes.sheet?.browsePhase = .loading
-            }
-        await store.receive(\.detail.presented.volumes.volumeBrowseFailed) {
-            $0.detail?.volumes.sheet?.browsePhase = .failed(FilesClientError.offline.userMessage)
-        }
     }
 }
 

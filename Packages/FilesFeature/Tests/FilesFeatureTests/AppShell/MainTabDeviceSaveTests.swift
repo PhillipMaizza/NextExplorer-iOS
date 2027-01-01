@@ -26,11 +26,11 @@ struct MainTabDeviceSaveTests: MainTabTestSupport {
         arguments: [
             Source(
                 name: TestValue.fromBrowse,
-                action: .browse(.delegate(.offlinePinRequested([BrowseFixtures.folder(TestFolder.docs)])))
+                action: .browse(.delegate(.tab(.offlinePinRequested([BrowseFixtures.folder(TestFolder.docs)]))))
             ),
             Source(
                 name: TestValue.fromFavorites,
-                action: .favorites(.delegate(.offlinePinRequested([BrowseFixtures.folder(TestFolder.docs)])))
+                action: .favorites(.delegate(.tab(.offlinePinRequested([BrowseFixtures.folder(TestFolder.docs)]))))
             ),
         ]
     )
@@ -58,11 +58,11 @@ struct MainTabDeviceSaveTests: MainTabTestSupport {
         arguments: [
             Source(
                 name: TestValue.fromBrowse,
-                action: .browse(.delegate(.offlineUnpinRequested(path: TestFolder.docs)))
+                action: .browse(.delegate(.tab(.offlineUnpinRequested(path: TestFolder.docs))))
             ),
             Source(
                 name: TestValue.fromFavorites,
-                action: .favorites(.delegate(.offlineUnpinRequested(path: TestFolder.docs)))
+                action: .favorites(.delegate(.tab(.offlineUnpinRequested(path: TestFolder.docs))))
             ),
         ]
     )

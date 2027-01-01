@@ -1802,3 +1802,6 @@ settings.uploadDefaultsNeedsFolder	先にデフォルトのフォルダを選ん
 settings.groupApp	アプリ
 settings.groupAdministration	管理
 settings.signOutNamedTitle	%@をサインアウトしますか？
+settings.maxUploadSize	アップロードの最大サイズ
+settings.maxUploadSizeHelp	ファイルごと、MB 単位。0 は無制限です。
+uploads.overLimit	設定したアップロードの最大サイズを超えています。

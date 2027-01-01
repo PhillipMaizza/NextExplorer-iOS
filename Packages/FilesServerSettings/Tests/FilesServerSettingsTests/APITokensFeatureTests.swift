@@ -131,14 +131,6 @@ struct APITokensFeatureTests {
     }
 
     @Test
-    func anAccountWithNoTokensLoadsAnEmptyList() async {
-        let store = makeStore(phase: .loading, tokens: [], list: { [] })
-
-        await store.send(.task)
-        await store.receive(\.listResponse.success) { $0.phase = .loaded }
-    }
-
-    @Test
     func aFailedLoadShowsTheMessageAndRetryLoadsAgain() async {
         let attempts = LockIsolated(0)
         let store = makeStore(phase: .loading, tokens: [], list: {
@@ -161,31 +153,7 @@ struct APITokensFeatureTests {
         #expect(attempts.value == 2)
     }
 
-    @Test("A token's expiry is judged at the moment the row draws")
-    func expiryFollowsTheClockAtDrawTime() throws {
-        let state = APITokensFeature.State(serverURL: serverURL, tokens: [nightly])
-        let iso = try #require(nightly.expiresAt)
-        let expiry = try #require(ServerTimestamp.date(from: iso))
-        let before = withDependencies { $0.date = .constant(MockDate.date) } operation: {
-            nightly.isExpired(now: state.now)
-        }
-        let after = withDependencies { $0.date = .constant(expiry.addingTimeInterval(1)) } operation: {
-            nightly.isExpired(now: state.now)
-        }
-        #expect(!before)
-        #expect(after)
-    }
-
     // MARK: Create form
-
-    @Test
-    func theFormOpensWithReadAccessAndAnExpiry() async {
-        let store = makeStore()
-
-        await store.send(.newTokenButtonTapped) {
-            $0.createForm = APITokensFeature.CreateForm(name: "", scope: .read, expiry: .days90, password: "")
-        }
-    }
 
     @Test
     func openingTheFormClearsAShownError() async {

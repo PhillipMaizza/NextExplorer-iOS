@@ -142,10 +142,9 @@ public struct RegularTrashSettingsPane: View {
                         EmptyView()
                     }
                 } else if store.zones.isEmpty, store.zonesPhase == .loading {
-                    FormRow {
-                        DSSpinner(size: .small)
-                    } control: {
-                        EmptyView()
+                    ForEach(ServerSettingsPlaceholder.zones) { zone in
+                        RegularTrashZoneRow(zone: zone, problems: 0)
+                            .skeletonRow(isFirst: zone.id == ServerSettingsPlaceholder.zones.first?.id)
                     }
                 }
                 ForEach(store.zones) { zone in

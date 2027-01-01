@@ -28,6 +28,13 @@ public struct UploadDefaultsFeature {
             self.accountID = accountID
         }
 
+        static let maxUploadMegabytesRange = 0 ... 99_999
+        static let maxUploadMegabytesStep = 100
+
+        var maxUploadMegabytes: Int {
+            defaults.maxUploadMegabytes ?? Self.maxUploadMegabytesRange.lowerBound
+        }
+
         var hasFolder: Bool {
             !(defaults.folderPath ?? "").isEmpty
         }
@@ -38,6 +45,7 @@ public struct UploadDefaultsFeature {
         case chooseFolderButtonTapped
         case askEachTimeButtonTapped
         case shouldUploadWithoutAskingChanged(Bool)
+        case maxUploadMegabytesChanged(Int)
         case folderPicker(PresentationAction<DestinationPickerFeature.Action>)
     }
 
@@ -70,12 +78,16 @@ public struct UploadDefaultsFeature {
                 return .none
 
             case .askEachTimeButtonTapped:
-                state.defaults = UploadDefaults()
+                state.defaults = UploadDefaults(maxUploadMegabytes: state.defaults.maxUploadMegabytes)
                 return save(state)
 
             case let .shouldUploadWithoutAskingChanged(isOn):
                 guard state.hasFolder || !isOn else { return .none }
                 state.defaults.shouldUploadWithoutAsking = isOn
+                return save(state)
+
+            case let .maxUploadMegabytesChanged(megabytes):
+                state.defaults.maxUploadMegabytes = megabytes > 0 ? megabytes : nil
                 return save(state)
             }
         }

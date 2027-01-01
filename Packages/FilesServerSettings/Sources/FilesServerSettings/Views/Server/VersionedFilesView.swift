@@ -318,7 +318,7 @@ extension View {
 
     private static func versionedFilesConfirmationTitle(_ store: StoreOf<VersionedFilesFeature>) -> String {
         switch store.confirmation {
-        case let .all(fileID):
+        case let .all(fileID, _):
             L10n.VersionedFiles.confirmAllTitle(store.files.first { $0.id == fileID }?.name ?? "")
         case let .selected(_, versionIDs):
             L10n.VersionedFiles.confirmDeleteCount(versionIDs.count)

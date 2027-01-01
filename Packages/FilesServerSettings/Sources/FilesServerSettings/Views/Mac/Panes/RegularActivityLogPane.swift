@@ -30,15 +30,15 @@ public struct RegularActivityLogPane: View {
             isUnavailable: store.isUnavailable,
             unavailableMessage: L10n.ActivityLog.unavailable,
             failureMessage: store.phase.errorMessage,
-            isLoadingFirstTime: store.phase == .loading && store.events.isEmpty,
+            isLoadingFirstTime: isLoadingFirstTime,
             onAppear: { store.send(.onAppear) }
         ) {
             settingsGroup
-            if !store.isLogEnabled {
+            if !store.isLogEnabled, store.phase == .loaded {
                 DSNote(L10n.ActivityLog.off, kind: .info)
             }
             filtersRow
-            if store.isLogEnabled || !store.events.isEmpty {
+            if store.isLogEnabled || !store.events.isEmpty || store.phase == .loading {
                 eventsTable
             }
             if let error = store.bannerError {
@@ -65,6 +65,10 @@ public struct RegularActivityLogPane: View {
             }
         }
         .disabled(store.isSavingSettings)
+    }
+
+    private var isLoadingFirstTime: Bool {
+        store.phase == .loading && store.events.isEmpty
     }
 
     private var actionLabel: String {
@@ -114,7 +118,7 @@ public struct RegularActivityLogPane: View {
                     store.submittedFilter == ActivityFilter() ? L10n.ActivityLog.none : L10n.ActivityLog.noMatches
                 )
             } else {
-                ForEach(store.eventDays) { day in
+                ForEach(isLoadingFirstTime ? [ServerSettingsPlaceholder.activity] : store.eventDays) { day in
                     FormGroup(day.title) {
                         ForEach(day.events) { RegularActivityEventRow(event: $0) }
                     }

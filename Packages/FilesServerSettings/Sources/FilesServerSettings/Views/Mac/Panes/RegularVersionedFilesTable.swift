@@ -13,6 +13,10 @@ private enum Metrics {
 struct RegularVersionedFilesTable: View {
     let store: StoreOf<VersionedFilesFeature>
 
+    private var rows: [VersionedFile] {
+        store.page == nil ? ServerSettingsPlaceholder.files : Array(store.files)
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: .zero) {
             DSTableHeader {
@@ -29,7 +33,7 @@ struct RegularVersionedFilesTable: View {
                     .padding(.horizontal, .space12)
                     .regularMinHeight(.large)
             }
-            ForEach(Array(store.files.enumerated()), id: \.element.id) { index, file in
+            ForEach(Array(rows.enumerated()), id: \.element.id) { index, file in
                 let isExpanded = store.expanded.contains(file.id)
                 RegularVersionedFileRow(
                     file: file,
@@ -77,7 +81,11 @@ private struct RegularVersionedFileRow: View {
         DSTableRowButton(isShaded: isShaded, isSelected: isSelected, action: onSelect) {
             HStack(spacing: DSTableMetrics.columnSpacing) {
                 HStack(spacing: .space8) {
-                    ItemIcon(name: file.name, isDirectory: false)
+                    #if os(macOS)
+                        ItemIcon(name: file.name, isDirectory: false)
+                    #else
+                        ItemTile(name: file.name, isDirectory: false)
+                    #endif
                     pathText
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)

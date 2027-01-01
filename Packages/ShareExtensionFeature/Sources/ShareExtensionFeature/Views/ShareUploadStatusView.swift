@@ -15,6 +15,7 @@ extension ItemFailureCause {
         case .cannotRead: L10n.ShareUpload.causeCannotRead
         case .notEnoughSpace: L10n.ShareUpload.causeNotEnoughSpace
         case .folder: L10n.ShareUpload.causeFolder
+        case .overLimit: L10n.Uploads.overLimit
         case .other: L10n.ShareUpload.causeUnknown
         }
     }
@@ -36,7 +37,7 @@ struct ShareUploadStatus: View {
         VStack(alignment: .leading, spacing: Constants.sectionSpacing) {
             switch store.phase {
             case .loading:
-                DSSpinner().frame(maxWidth: .infinity)
+                ShareUploadPlaceholder(store: store)
             case .signedOut, .locked, .sessionUnreadable, .nothingToUpload:
                 problemNote
             case .failed:

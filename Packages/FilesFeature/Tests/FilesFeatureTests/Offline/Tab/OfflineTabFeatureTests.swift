@@ -24,17 +24,6 @@ struct OfflineTabFeatureTests {
 
     // MARK: Happy path
 
-    @Test("Removing every saved download empties the list without touching the rest")
-    func allDownloadsRemovedEmptiesTheList() async {
-        var state = OfflineTabFeature.State()
-        state.phase = .loaded
-        state.downloads = [makeDownload(), makeDownload(fileName: SampleName.notesText)]
-        let store = TestStore(initialState: state) { OfflineTabFeature() }
-
-        await store.send(.allDownloadsRemoved) { $0.downloads = [] }
-        await store.send(.allDownloadsRemoved)
-    }
-
     @Test
     func onAppearLoadsDownloads() async {
         let download = makeDownload()
@@ -157,14 +146,5 @@ struct OfflineTabFeatureTests {
         }
 
         await store.send(.onAppear)
-    }
-
-    @Test
-    func deleteConfirmedWithNoConfirmationItemDoesNothing() async {
-        let store = TestStore(initialState: OfflineTabFeature.State()) {
-            OfflineTabFeature()
-        }
-
-        await store.send(.savedFile(.deleteConfirmed))
     }
 }

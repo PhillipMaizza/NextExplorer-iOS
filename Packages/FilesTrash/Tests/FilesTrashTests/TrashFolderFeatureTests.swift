@@ -206,24 +206,6 @@ struct TrashFolderFeatureTests {
         await store.receive(.delegate(.restored(isWholeFolder: true)))
     }
 
-    @Test("Dismissing the share choice of Restore Whole Folder leaves the folder browsing, not restoring")
-    func dismissedWholeFolderRestore() async {
-        var state = TrashFolderFeature.State(serverURL: TestHost.serverURL, item: folder)
-        state.phase = .loaded
-        let store = TestStore(initialState: state) {
-            TrashFolderFeature()
-        }
-
-        await store.send(.restoreFolderButtonTapped) { $0.mode = .restoringWholeFolder }
-        await store.receive(\.restore.restore) {
-            $0.restore.awaitingShareChoice = .init(target: .items(["t2"]), destination: nil, shareCount: 1)
-        }
-        await store.send(.restore(.shareChoiceDismissed)) {
-            $0.restore.awaitingShareChoice = nil
-            $0.mode = .browsing
-        }
-    }
-
     @Test("A text entry opens by its path inside the folder")
     func textEntry() async {
         var state = TrashFolderFeature.State(serverURL: TestHost.serverURL, item: folder)

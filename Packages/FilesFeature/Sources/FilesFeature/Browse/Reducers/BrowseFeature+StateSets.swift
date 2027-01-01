@@ -115,6 +115,10 @@ public extension BrowseFeature.State {
         transfer.phase.conflict
     }
 
+    var isNameDialogOpen: Bool {
+        newItem.nameSheet != nil || renameSheetItem != nil
+    }
+
     var isPerformingFileAction: Bool {
         get { inFlight.contains(.fileAction) }
         set { inFlight.set(.fileAction, to: newValue) }

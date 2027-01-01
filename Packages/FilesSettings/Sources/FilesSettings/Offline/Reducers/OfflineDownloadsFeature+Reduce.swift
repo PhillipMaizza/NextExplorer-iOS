@@ -8,12 +8,10 @@ import NetworkClient
 
 extension OfflineDownloadsFeature {
     func pinRoots(_ roots: [FileItem], in state: inout State, store: OfflineFileStore) -> Set<String> {
-        let existingRoots = store.pinnedRoots()
-        let existingPaths = Set(existingRoots.map(\.path))
         let newRoots = roots.map { OfflinePinnedRoot(path: $0.id, isDirectory: $0.isDirectory) }
-        let newPins = Set(newRoots.map(\.path)).subtracting(existingPaths)
+        let existingRoots = store.updatePinnedRoots { Self.mergedRoots(existing: $0, adding: newRoots) }
+        let newPins = Set(newRoots.map(\.path)).subtracting(existingRoots.map(\.path))
         state.pendingPinPaths.formUnion(newPins)
-        store.setPinnedRoots(Self.mergedRoots(existing: existingRoots, adding: newRoots))
         return newPins
     }
 
@@ -62,14 +60,14 @@ extension OfflineDownloadsFeature {
                 }
                 await send(.prepared(fileCount: files.count))
                 offlineFileStore.setInterrupted(true)
-                await BackgroundActivity.run(name: Constants.downloadTaskName) {
+                let areAllSaved = await BackgroundActivity.run(name: Constants.downloadTaskName) {
                     await Self.runDownloads(files, serverURL: serverURL, filesClient: filesClient, send: send)
                 }
                 offlineFileStore.reconcile()
                 if Task.isCancelled {
                     return
                 }
-                await send(.completed)
+                await send(areAllSaved ? .completed : .failed(L10n.Offline.downloadFailed))
             }
         } catch: { error, send in
             guard !(error is CancellationError) else { return }
@@ -221,7 +219,7 @@ extension OfflineDownloadsFeature {
         state.pendingPinPaths = []
         guard !rolledBack.isEmpty else { return .none }
         return .run { _ in
-            offlineFileStore.setPinnedRoots(offlineFileStore.pinnedRoots().filter { !rolledBack.contains($0.path) })
+            _ = offlineFileStore.updatePinnedRoots { $0.filter { !rolledBack.contains($0.path) } }
             offlineFileStore.reconcile()
         }
     }

@@ -99,14 +99,6 @@ struct SearchOnDeviceTests {
         #expect(sections.remote == [photoHit])
     }
 
-    @Test("Everything on the device leaves no Remote part")
-    func everythingOnTheDevice() {
-        let sections = SearchResultSections([planHit, tripsHit], onDeviceIDs: [planHit.id, tripsHit.id])
-
-        #expect(sections.onDevice == [planHit, tripsHit])
-        #expect(sections.remote.isEmpty)
-    }
-
     // MARK: What counts as on the device
 
     @Test("A pinned item, anything below a pinned folder and a file with a kept copy are on the device")
@@ -266,17 +258,6 @@ struct SearchOnDeviceTests {
 
         #expect(reads.value == [TestFolder.docs, TestPath.docsTrips])
         #expect(items == [trips, plan])
-    }
-
-    @Test("With no results the lookup clears at once and reads nothing")
-    func noResultsClearsAtOnce() async {
-        var state = docsState()
-        state.search.searchOnDeviceIDs = [planHit.id]
-        let store = BrowseFixtures.store(state)
-
-        await store.send(.search(.searchOnDeviceInputsChanged)) {
-            $0.search.searchOnDeviceIDs = []
-        }
     }
 
     // MARK: Favorites

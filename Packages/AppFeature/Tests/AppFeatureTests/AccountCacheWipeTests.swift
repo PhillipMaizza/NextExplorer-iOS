@@ -6,7 +6,7 @@ import Dependencies
 @testable import FilesClient
 import FilesFeature
 import FilesSettings
-import FilesSupport
+@testable import FilesSupport
 import FilesTransfers
 import Foundation
 import ShareUploads
@@ -31,20 +31,38 @@ struct AccountCacheWipeTests {
         let markedWiped = LockIsolated<[String]>([])
     }
 
-    private func makeWipe(
-        directory: DirectoryCacheStore = .inMemory(),
-        lists: JSONCacheStore = .inMemory(),
-        etags: TextEditorETagStore = TextEditorETagStore(),
-        pending: PendingAccountWipes = .inMemory(),
-        counters: Counters = Counters()
-    ) -> AccountCacheWipe {
-        AccountCacheWipe(
+    private func caches(
+        directory: DirectoryCacheStore,
+        lists: JSONCacheStore,
+        counters: Counters
+    ) -> RebuildableCaches {
+        RebuildableCaches(
             directoryCacheStore: directory,
             jsonCacheStore: lists,
             previewCacheStore: PreviewCacheStore(
                 size: { _ in 0 }, clear: {},
                 clearAccount: { scope in counters.previewClears.withValue { $0.append(scope) } }
             ),
+            thumbnailCache: ThumbnailCache(
+                data: { _ in Data() }, resolvedURL: { _, _, _ in nil },
+                clearMemory: { counters.thumbnailClears.withValue { $0 += 1 } }
+            ),
+            localThumbnailStore: {
+                var store = LocalThumbnailStore.testValue
+                store.clearScope = { scope in counters.uploadThumbnailClears.withValue { $0.append(scope) } }
+                return store
+            }()
+        )
+    }
+
+    private func makeWipe(
+        directory: DirectoryCacheStore = .inMemory(),
+        lists: JSONCacheStore = .inMemory(),
+        pending: PendingAccountWipes = .inMemory(),
+        counters: Counters = Counters()
+    ) -> AccountCacheWipe {
+        AccountCacheWipe(
+            rebuildableCaches: caches(directory: directory, lists: lists, counters: counters),
             offlineFileStore: {
                 var store = OfflineFileStore.inMemory()
                 store.removeAccount = { scope in counters.offlineRemovals.withValue { $0.append(scope) } }
@@ -53,16 +71,6 @@ struct AccountCacheWipeTests {
             localDownloadStore: {
                 var store = LegacyDownloadStore.testValue
                 store.removeAccount = { account in counters.savedEarlierRemovals.withValue { $0.append(account) } }
-                return store
-            }(),
-            thumbnailCache: ThumbnailCache(
-                data: { _ in Data() }, resolvedURL: { _, _, _ in nil },
-                clearMemory: { counters.thumbnailClears.withValue { $0 += 1 } }
-            ),
-            textEditorETagStore: etags,
-            localThumbnailStore: {
-                var store = LocalThumbnailStore.testValue
-                store.clearScope = { scope in counters.uploadThumbnailClears.withValue { $0.append(scope) } }
                 return store
             }(),
             deviceSaver: {
@@ -113,24 +121,17 @@ struct AccountCacheWipeTests {
         #expect(pending.accounts() == [TestAccountID.alice])
     }
 
-    @Test("wiping an account clears its saved lists and text editor tags, and leaves another account's")
-    func wipeClearsListsAndEditorTagsOfOneAccount() {
+    @Test("wiping an account clears its saved lists and leaves another account's")
+    func wipeClearsListsOfOneAccount() {
         let lists = JSONCacheStore.inMemory()
-        let etags = TextEditorETagStore()
-        let etagKey = { (scope: String) in
-            TextEditorETagStore.key(scope: scope, serverURL: Fixture.server, path: TestFolder.docs)
-        }
         for scope in [TestAccountID.alice, TestAccountID.bob] {
             lists.bound(to: scope).write(key: TestFolder.docs, data: Data())
-            etags.set(TestETag.first, for: etagKey(scope))
         }
 
-        makeWipe(lists: lists, etags: etags)(TestAccountID.alice)
+        makeWipe(lists: lists)(TestAccountID.alice)
 
         #expect(lists.bound(to: TestAccountID.alice).read(key: TestFolder.docs) == nil)
         #expect(lists.bound(to: TestAccountID.bob).read(key: TestFolder.docs)?.data == Data())
-        #expect(etags.etag(for: etagKey(TestAccountID.alice)) == nil)
-        #expect(etags.etag(for: etagKey(TestAccountID.bob)) == TestETag.first)
     }
 
     @Test("an account left pending by a killed run is wiped by the next launch's pass")
@@ -250,6 +251,36 @@ struct AccountCacheWipeTests {
         #expect(directory.bound(to: TestAccountID.alice).read(serverURL: Fixture.server, path: TestFolder.docs) != nil)
         #expect(directory.bound(to: TestAccountID.bob).read(serverURL: Fixture.server, path: TestFolder.docs) == nil)
         #expect(pending.accounts().isEmpty)
+    }
+
+    @Test(
+        "The launch cleanup of the shared Downloads folder stops once it has finished, so a user's own files stay",
+        arguments: [
+            (true, 1),
+            (false, 2),
+        ]
+    )
+    func sharedFilesMoveUntilFinished(isFinished: Bool, runs: Int) async {
+        let moves = LockIsolated(0)
+        await withDependencies {
+            $0.defaultAppStorage = .inMemory
+            $0.localDownloadStore = LegacyDownloadStore(
+                save: { url, _, _ in url },
+                list: { _ in [] },
+                delete: { _ in },
+                rename: { url, _ in url },
+                moveSharedFilesToPrivateStorage: {
+                    moves.withValue { $0 += 1 }
+                    return isFinished
+                }
+            )
+            $0.authClient.listSessionsOrThrow = { [] }
+        } operation: {
+            await PendingAccountWipeRecovery.runAtLaunch()
+            await PendingAccountWipeRecovery.runAtLaunch()
+        }
+
+        #expect(moves.value == runs)
     }
 
     private static func session(_ accountID: String) -> SessionCredentials {

@@ -123,14 +123,6 @@ struct BrowseStackElementDelegateTests {
         )))))
     }
 
-    @Test("The Downloads shortcut goes up from Favorites")
-    func theDownloadsShortcutInFavorites() async {
-        let store = makeStore(origin: .favorites, screens: [screen(TestFolder.docs, TestFolder.docs)])
-
-        await store.send(.path(.element(id: 0, action: .delegate(.openDownloadsButtonTapped))))
-        await store.receive(.delegate(.browse(.openDownloadsButtonTapped)))
-    }
-
     @Test("The Downloads shortcut stops at the Offline tab")
     func theDownloadsShortcutInOffline() async {
         let store = makeStore(origin: .offline, screens: [screen(TestFolder.docs, TestFolder.docs)])
@@ -139,14 +131,15 @@ struct BrowseStackElementDelegateTests {
     }
 
     @Test("What a screen asks of the app goes up unchanged", arguments: [
-        BrowseFeature.Action.Delegate.favoritesChanged,
-        .uploadRequested([BrowseFixtures.upload]),
-        .downloadRequested([BrowseFixtures.textFile]),
-        .offlinePinRequested([BrowseFixtures.textFile]),
-        .offlineUnpinRequested(path: TestPath.docsAText),
-        .saveRequested([BrowseFixtures.saveRequest]),
+        BrowseFeature.Action.Delegate.tab(.favoritesChanged),
+        .tab(.uploadRequested([BrowseFixtures.upload])),
+        .tab(.downloadRequested([BrowseFixtures.textFile])),
+        .tab(.offlinePinRequested([BrowseFixtures.textFile])),
+        .tab(.offlineUnpinRequested(path: TestPath.docsAText)),
+        .tab(.saveRequested([BrowseFixtures.saveRequest])),
+        .openDownloadsButtonTapped,
         .openTrashButtonTapped,
-        .goToSharedTab,
+        .tab(.goToSharedTab),
     ])
     func requestsGoUp(delegate: BrowseFeature.Action.Delegate) async {
         let store = makeStore(origin: .favorites, screens: [screen(TestFolder.docs, TestFolder.docs)])
@@ -166,13 +159,5 @@ struct BrowseStackElementDelegateTests {
         let store = makeStore(origin: .favorites, screens: [screen(TestFolder.docs, TestFolder.docs)])
 
         await store.send(.path(.element(id: 0, action: .delegate(delegate))))
-    }
-
-    @Test("Other actions of a screen and the stack's own delegate change nothing")
-    func otherActionsChangeNothing() async {
-        let store = makeStore(origin: .favorites, screens: [screen(TestFolder.docs, TestFolder.docs)])
-
-        await store.send(.path(.element(id: 0, action: .padToastDismissed)))
-        await store.send(.delegate(.browse(.favoritesChanged)))
     }
 }

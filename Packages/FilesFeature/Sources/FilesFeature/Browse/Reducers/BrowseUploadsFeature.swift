@@ -140,7 +140,11 @@ public struct BrowseUploadsFeature {
     }
 
     func requestUploads(_ files: [PickedFile], destination: String, serverURL: URL) -> Effect<Action> {
-        let folders = Set(files.compactMap { UploadedFolder.root(of: $0.fileName) })
+        let defaults = uploadDefaults.loadActive()
+        let folders = Set(
+            files.filter { defaults.allows(bytes: $0.size) }
+                .compactMap { UploadedFolder.root(of: $0.fileName) }
+        )
         guard !folders.isEmpty else {
             return .send(.delegate(.uploadRequested(UploadedFolder.pending(files, destination: destination))))
         }

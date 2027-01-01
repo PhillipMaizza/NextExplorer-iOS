@@ -1,3 +1,5 @@
+import DesignSystem
+import FilesClient
 @testable import FilesSupport
 import Foundation
 import Testing
@@ -39,6 +41,26 @@ struct AudioArtworkTests {
         let image = await AudioArtwork.image(url: url, fileExtension: TestKind.wav, maxPixel: Constants.maxPixel)
 
         #expect(image == nil)
+    }
+
+    @Test("Cover art kept for one account is never shown to another at the same address")
+    func artworkIsKeptPerAccount() async throws {
+        let url = FileManager.default.temporaryDirectory
+            .appendingPathComponent("AudioArtworkTests-\(TestID.name()).wav")
+        try silentWAV().write(to: url)
+        defer { try? FileManager.default.removeItem(at: url) }
+        func artwork(for account: String) async -> PlatformImage? {
+            await CacheAccountScope.withPinned(account) {
+                await AudioArtwork.image(url: url, fileExtension: TestKind.wav, maxPixel: Constants.maxPixel)
+            }
+        }
+
+        CacheAccountScope.withPinned(TestAccountID.alice) {
+            ThumbnailMemoryCache.remember(PlatformImage(), for: url, scope: TestAccountID.alice)
+        }
+
+        #expect(await artwork(for: TestAccountID.alice) != nil)
+        #expect(await artwork(for: TestAccountID.bob) == nil)
     }
 
     @Test("A file that is not audio at all has no cover art and does not fail")

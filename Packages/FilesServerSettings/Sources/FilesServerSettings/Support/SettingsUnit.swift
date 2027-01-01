@@ -2,7 +2,7 @@ import CoreModels
 import Foundation
 import Localization
 
-enum SettingsUnit {
+public enum SettingsUnit: Sendable {
     case days
     case hours
     case minutes

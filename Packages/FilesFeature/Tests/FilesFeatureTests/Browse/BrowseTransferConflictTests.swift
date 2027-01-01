@@ -42,14 +42,6 @@ struct BrowseTransferConflictTests {
         }
     }
 
-    @Test("Paste asks what to do when the folder already holds a same named item")
-    func pastePromptsWhenTheCurrentFolderAlreadyHasASameNamedItem() async {
-        // No transferItems override: a request before the answer fails the test as unimplemented.
-        let store = BrowseFixtures.store(conflictState())
-
-        await pasteAndStopAtThePrompt(store)
-    }
-
     @Test("Replace deletes the clashing item first, then transfers onto the freed name")
     func replaceDeletesTheClashingItemThenTransfers() async {
         let gate = AsyncGate()

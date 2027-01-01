@@ -49,8 +49,8 @@ struct DeferredUploadsTests {
         #expect(store.isEmpty, "the upload deleted its file, so its folder goes")
     }
 
-    @Test("A kept file that never uploaded is dropped after a week, so a failing one cannot fill the disk")
-    func pendingDropsWeekOldFiles() throws {
+    @Test("A kept file is dropped and named a week after the app first tried it, however long it waited before")
+    func pendingDropsAFileTriedForAWeek() throws {
         let (store, files) = try makeStore()
         defer { try? FileManager.default.removeItem(at: files.root) }
         let folder = try store.stage(
@@ -60,9 +60,18 @@ struct DeferredUploadsTests {
             [.modificationDate: TestClock.reference], ofItemAtPath: folder.appendingPathComponent("meta.json").path
         )
         let day: TimeInterval = 24 * 60 * 60
+        var expired: [String] = []
+        func pending(afterDays days: Double) -> Int {
+            store.pending(accountID: Harness.credentials.accountID, now: TestClock.reference + days * day) {
+                expired += $0
+            }.count
+        }
 
-        #expect(store.pending(accountID: Harness.credentials.accountID, now: TestClock.reference + 6 * day).count == 1)
-        #expect(store.pending(accountID: Harness.credentials.accountID, now: TestClock.reference + 8 * day).isEmpty)
+        #expect(pending(afterDays: 30) == 1)
+        #expect(pending(afterDays: 36) == 1)
+        #expect(expired.isEmpty)
+        #expect(pending(afterDays: 38) == 0)
+        #expect(expired == [Value.bigName])
         #expect(store.isEmpty)
     }
 
@@ -193,6 +202,28 @@ struct DeferredUploadsTests {
         harness.uploader.cancel(keepingAccounts: [])
 
         #expect(store.isEmpty)
+    }
+
+    private static let overlappingRounds = 2000
+
+    @Test("Two refusals learned together keep the lower limit")
+    func refusalsLearnedTogetherKeepTheLowerLimit() throws {
+        let suite = "DeferredLimit-\(TestID.uuid().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let server = Harness.credentials.serverBaseURL
+        let sizes = [60, 40].map { Int64($0 * UploadSettings.bytesPerMiB) }
+        let wrongRounds = (0 ..< Self.overlappingRounds).filter { _ in
+            defaults.removePersistentDomain(forName: suite)
+            DispatchQueue.concurrentPerform(iterations: sizes.count) { index in
+                UserDefaults(suiteName: suite).map {
+                    DeferredUploads.learnRefusal(ofBytes: sizes[index], serverURL: server, defaults: $0)
+                }
+            }
+            return DeferredUploads.directLimitBytes(for: server, defaults: defaults) != sizes[1] / 2
+        }
+
+        #expect(wrongRounds.isEmpty)
     }
 
     @Test("A refused size lowers the limit for that server only, never below the proxy floor")

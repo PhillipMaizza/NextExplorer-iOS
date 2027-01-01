@@ -106,19 +106,13 @@ extension FilesService {
         return try await sendReportingMessage(request, decoding: FileVersion.self)
     }
 
-    func deleteVersions(serverURL: URL, path: String, ids: [String]?, all: Bool) async throws {
+    func deleteVersions(serverURL: URL, path: String, ids: [String]) async throws {
         let url = serverURL.appendingPathComponent(APIPath.versions).appendingPathComponent(VersionRoute.delete)
         let request = try Self.jsonRequest(
             url: url,
             method: .post,
             isMutation: true,
-            body: VersionDeleteBody(
-                path: path,
-                ids: all
-                    ? nil
-                    : ids,
-                isAll: all
-            )
+            body: VersionDeleteBody(path: path, ids: ids)
         )
         let (data, response) = try await performSend(request)
         try Self.validateReportingMessage(data, response)

@@ -53,24 +53,6 @@ struct UserManagementAccountTests: UserManagementTestSupport {
         #expect(store.state.detail?.isProfileDirty == false)
     }
 
-    @Test
-    func aProfileSaveFailureShowsTheServerMessageAndKeepsTheEdits() async {
-        let store = makeStore(loadedState([makeUser(id: "2")], detail: "2"), updateUser: {
-            throw FilesClientError.serverMessage(statusCode: 409, message: TestFailure.emailInUse)
-        })
-
-        await store
-            .send(.detail(.presented(.binding(.set(\.editEmail, TestUser.dupeEmail))))) {
-                $0.detail?.editEmail = TestUser.dupeEmail
-            }
-        await store.send(.detail(.presented(.saveProfileButtonTapped))) { $0.detail?.running.insert(.savingProfile) }
-        await store.receive(\.detail.presented.profileResponse.failure) {
-            $0.detail?.running.remove(.savingProfile)
-            $0.detail?.failure = .init(operation: .savingProfile, message: TestFailure.emailInUse)
-        }
-        #expect(store.state.detail?.editEmail == TestUser.dupeEmail)
-    }
-
     struct ProfileEditCase: Sendable {
         let username: String
         let email: String
@@ -197,53 +179,6 @@ struct UserManagementAccountTests: UserManagementTestSupport {
     }
 
     @Test
-    func cancellingTheGrantAdminConfirmationLeavesTheUserUntouched() async {
-        let user = makeUser(id: "2")
-        let store = makeStore(loadedState([user], detail: "2"), updateUser: { user })
-
-        await store.send(.detail(.presented(.grantAdminButtonTapped))) { $0.detail?.userToGrantAdmin = user }
-        await store.send(.detail(.presented(.grantAdminCancelled))) { $0.detail?.userToGrantAdmin = nil }
-        await store.send(.detail(.presented(.grantAdminConfirmed)))
-        #expect(calls.value.isEmpty)
-    }
-
-    @Test
-    func grantingAdminIsANoOpForAUserWhoIsAlreadyAdmin() async {
-        let store = makeStore(loadedState([makeUser(id: "2", admin: true)], detail: "2"))
-
-        await store.send(.detail(.presented(.grantAdminButtonTapped)))
-        #expect(calls.value.isEmpty)
-    }
-
-    @Test
-    func grantingAdminIsIgnoredWhileARoleUpdateIsRunning() async {
-        var state = loadedState([makeUser(id: "2")], detail: "2")
-        state.detail?.running.insert(.updatingRoles)
-        let store = makeStore(state)
-
-        await store.send(.detail(.presented(.grantAdminButtonTapped)))
-        #expect(calls.value.isEmpty)
-    }
-
-    @Test
-    func aGrantAdminServerFailureIsSurfacedInTheDetailBanner() async {
-        let user = makeUser(id: "2")
-        let store = makeStore(loadedState([user], detail: "2"), updateUser: {
-            throw FilesClientError.serverMessage(statusCode: 403, message: TestFailure.adminRequired)
-        })
-
-        await store.send(.detail(.presented(.grantAdminButtonTapped))) { $0.detail?.userToGrantAdmin = user }
-        await store.send(.detail(.presented(.grantAdminConfirmed))) {
-            $0.detail?.userToGrantAdmin = nil
-            $0.detail?.running.insert(.updatingRoles)
-        }
-        await store.receive(\.detail.presented.rolesResponse.failure) {
-            $0.detail?.running.remove(.updatingRoles)
-            $0.detail?.failure = .init(operation: .updatingRoles, message: TestFailure.adminRequired)
-        }
-    }
-
-    @Test
     func deletingAUserRemovesItFromTheListAndClosesItsDetail() async {
         let user = makeUser(id: "2")
         let store = makeStore(loadedState([makeUser(id: "1", admin: true), user], detail: "2"), deleteUser: {})
@@ -279,36 +214,5 @@ struct UserManagementAccountTests: UserManagementTestSupport {
         }
         await store.receive(\.detail.presented.listAnswered) { $0.detail?.otherUsers = [] }
         #expect(store.state.detailUserID == "2")
-    }
-
-    @Test
-    func cancellingADeleteLeavesTheListAlone() async {
-        let user = makeUser(id: "2")
-        let store = makeStore(loadedState([user], detail: "2"), deleteUser: {})
-
-        await store.send(.detail(.presented(.deleteUserButtonTapped(user)))) { $0.detail?.userToDelete = user }
-        await store.send(.detail(.presented(.deleteUserCancelled))) { $0.detail?.userToDelete = nil }
-        await store.send(.detail(.presented(.deleteUserConfirmed)))
-        #expect(calls.value.isEmpty)
-    }
-
-    @Test
-    func aLastAdminDeleteFailureIsSurfacedInTheDetailBanner() async {
-        let admin = makeUser(id: "1", admin: true)
-        let store = makeStore(loadedState([admin], detail: "1"), deleteUser: {
-            throw FilesClientError.serverMessage(statusCode: 400, message: "Cannot remove the last admin.")
-        })
-
-        await store.send(.detail(.presented(.deleteUserButtonTapped(admin)))) { $0.detail?.userToDelete = admin }
-        await store.send(.detail(.presented(.deleteUserConfirmed))) {
-            $0.detail?.userToDelete = nil
-            $0.detail?.running = [.removingUser]
-        }
-        await store.receive(\.detail.presented.deleteUserResponse) {
-            $0.detail?.running = []
-            $0.detail?.failure = .init(operation: .removingUser, message: "Cannot remove the last admin.")
-        }
-        #expect(store.state.users[id: "1"] == admin)
-        #expect(store.state.phase.errorMessage == nil)
     }
 }

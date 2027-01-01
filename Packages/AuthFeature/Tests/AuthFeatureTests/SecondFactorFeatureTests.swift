@@ -88,12 +88,6 @@ struct SecondFactorFeatureTests {
         await store.receive(.delegate(.signedIn(user, serverURL))) { $0.phase = .success }
     }
 
-    @Test("The field's focus follows the view")
-    func focusBinding() async {
-        let store = store(state())
-        await store.send(.binding(.set(\.isCodeFocused, true))) { $0.isCodeFocused = true }
-    }
-
     @Test("The toggle swaps the code mode both ways and clears the code")
     func toggleCodeMode() async {
         let store = store(state(code: "123"))

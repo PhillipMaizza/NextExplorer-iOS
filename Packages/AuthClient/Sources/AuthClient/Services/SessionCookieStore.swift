@@ -17,6 +17,13 @@ struct SessionCookieStore: Sendable {
     /// The single-session key used before multi-server. Migrated into `storageKey` on first read.
     private static let legacyStorageKey = "currentSession"
 
+    var apart: SessionCookieStore {
+        SessionCookieStore(
+            keychainClient: keychainClient,
+            cookieStorage: URLSessionConfiguration.ephemeral.httpCookieStorage ?? cookieStorage
+        )
+    }
+
     func capture(
         serverURL: URL,
         authMode: AuthMode,
@@ -105,10 +112,11 @@ struct SessionCookieStore: Sendable {
 
     // MARK: Mutations
 
-    /// Adds or replaces one account, marks it active, persists, and installs its cookie.
+    /// An addition leaves the account on screen active, with its cookie, until `setActive`.
     @discardableResult
-    func persist(_ credentials: SessionCredentials) throws -> SessionCredentials {
+    func persist(_ credentials: SessionCredentials, isAddition: Bool = false) throws -> SessionCredentials {
         var stored = try loadForChange()
+        let activeID = stored.active?.accountID
         var credentials = credentials
         if let known = stored.session(of: credentials.userID, on: credentials.serverBaseURL) {
             credentials.username = known.username
@@ -116,8 +124,14 @@ struct SessionCookieStore: Sendable {
             throw AuthClientError.accountNameInUse
         }
         stored.upsert(credentials)
+        let staysInactive = isAddition && activeID != nil && activeID != credentials.accountID
+        if staysInactive {
+            stored.activeID = activeID
+        }
         try saveStored(stored)
-        install(credentials)
+        if !staysInactive {
+            install(credentials)
+        }
         return credentials
     }
 

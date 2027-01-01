@@ -1,4 +1,5 @@
 import CoreModels
+import FilesClient
 @testable import FilesFeature
 import FilesSupport
 import FilesSupportTestSupport
@@ -33,21 +34,18 @@ struct LaunchFolderPathTests {
 
     @Test("A rename or move of the folder or one above it carries the launch folder along")
     func followsRenames() {
-        #expect(LaunchFolder
-            .following(TestPath.mediaPhotos2024, from: TestPath.mediaPhotos2024, to: "Media/Photos/Y2024") ==
+        #expect(TestPath.mediaPhotos2024.followingMove(from: TestPath.mediaPhotos2024, to: "Media/Photos/Y2024") ==
             "Media/Photos/Y2024")
-        #expect(LaunchFolder
-            .following(TestPath.mediaPhotos2024, from: TestPath.mediaPhotos, to: "Media/Pictures") ==
+        #expect(TestPath.mediaPhotos2024.followingMove(from: TestPath.mediaPhotos, to: "Media/Pictures") ==
             "Media/Pictures/2024")
-        #expect(LaunchFolder
-            .following(TestPath.mediaPhotos2024, from: SampleName.media, to: TestPath.archiveMedia) ==
+        #expect(TestPath.mediaPhotos2024.followingMove(from: SampleName.media, to: TestPath.archiveMedia) ==
             "Archive/Media/Photos/2024")
     }
 
     @Test("Folders beside the launch folder never move it")
     func ignoresSiblings() {
-        #expect(LaunchFolder.following(TestPath.mediaPhotos2024, from: "Media/Pho", to: "Media/X") == nil)
-        #expect(LaunchFolder.following(TestPath.mediaPhotos2024, from: "Media/Photos/2024 old", to: "Media/X") == nil)
-        #expect(LaunchFolder.following(TestPath.mediaPhotos2024, from: TestFolder.docs, to: TestFolder.archive) == nil)
+        #expect(TestPath.mediaPhotos2024.followingMove(from: "Media/Pho", to: "Media/X") == nil)
+        #expect(TestPath.mediaPhotos2024.followingMove(from: "Media/Photos/2024 old", to: "Media/X") == nil)
+        #expect(TestPath.mediaPhotos2024.followingMove(from: TestFolder.docs, to: TestFolder.archive) == nil)
     }
 }

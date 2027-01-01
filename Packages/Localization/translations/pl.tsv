@@ -1946,3 +1946,6 @@ settings.uploadDefaultsNeedsFolder	Najpierw wybierz folder domyślny.
 settings.groupApp	Aplikacja
 settings.groupAdministration	Administracja
 settings.signOutNamedTitle	Wylogować konto %@?
+settings.maxUploadSize	Maksymalny rozmiar przesyłania
+settings.maxUploadSizeHelp	Na plik, w MB. 0 oznacza brak limitu.
+uploads.overLimit	Przekracza ustawiony maksymalny rozmiar przesyłania.

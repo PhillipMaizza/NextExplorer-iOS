@@ -4,7 +4,7 @@ import NXTFoundation
 /// Server side thumbnail generation config from `GET /api/settings` (admin only). Controls
 /// how `GET /api/thumbnails/*` builds images for every client. Verified against
 /// `backend/src/services/settingsService.js` `sanitizeThumbnails`.
-public struct ThumbnailSettings: Equatable, Sendable, Decodable {
+public struct ThumbnailSettings: Equatable, Sendable, Codable {
     public var isEnabled: Bool
     /// Longest edge of a generated thumbnail, in pixels.
     public var size: Int
@@ -28,13 +28,14 @@ public struct ThumbnailSettings: Equatable, Sendable, Decodable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case enabled, size, quality, concurrency
+        case size, quality, concurrency
+        case isEnabled = "enabled"
     }
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         let defaults = ThumbnailSettings()
-        isEnabled = try container.value(.enabled, defaults.isEnabled)
+        isEnabled = try container.value(.isEnabled, defaults.isEnabled)
         size = try container.value(.size, defaults.size)
         quality = try container.value(.quality, defaults.quality)
         concurrency = try container.value(.concurrency, defaults.concurrency)

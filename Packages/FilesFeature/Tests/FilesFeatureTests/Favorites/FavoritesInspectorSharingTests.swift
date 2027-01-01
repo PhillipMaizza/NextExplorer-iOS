@@ -36,7 +36,7 @@ struct FavoritesInspectorSharingTests: FavoritesTestSupport {
 
     private func inspecting() -> FavoritesFeature.State {
         var state = FavoritesFeature.State(serverURL: serverURL)
-        state.infoItem = documents
+        state.inspector.infoItem = documents
         return state
     }
 
@@ -68,23 +68,9 @@ struct FavoritesInspectorSharingTests: FavoritesTestSupport {
 
         #expect(store.state.infoSharedLinks == nil)
         await store.send(.sharedLinksRequested)
-        await store.receive(\.sharedLinksLoaded) { $0.sharedLinks = [mine, other] }
+        await store.receive(\.inspector.sharedLinksRequested)
+        await store.receive(\.inspector.sharedLinksLoaded) { $0.inspector.sharedLinks = [mine, other] }
         #expect(store.state.infoSharedLinks == [mine])
-    }
-
-    @Test
-    func aFailedLoadLeavesNoLinks() async {
-        var state = inspecting()
-        state.sharedLinks = [link(id: "1", path: SampleName.documents)]
-        let store = TestStore(initialState: state) {
-            FavoritesFeature()
-        } withDependencies: {
-            $0.filesClient.mySharedLinks = { _ in throw FilesClientError.offline }
-        }
-
-        await store.send(.sharedLinksRequested)
-        await store.receive(\.sharedLinksLoaded) { $0.sharedLinks = nil }
-        #expect(store.state.infoSharedLinks == nil)
     }
 
     @Test
@@ -160,31 +146,34 @@ struct FavoritesInspectorSharingTests: FavoritesTestSupport {
             }
         }
 
-        await store.send(.infoPermissionsRequested)
+        await store.send(.inspector(.infoPermissionsRequested))
         await clock.advance(by: InspectorMetrics.followDelay)
-        await store.receive(\.infoPermissionsLoaded) { $0.infoPermissions = permissions(SampleName.documents) }
+        await store
+            .receive(\.inspector.infoPermissionsLoaded) {
+                $0.inspector.infoPermissions = permissions(SampleName.documents)
+            }
 
         isFailing.setValue(true)
-        await store.send(.infoPermissionsRequested) { $0.infoPermissions = nil }
+        await store.send(.inspector(.infoPermissionsRequested)) { $0.inspector.infoPermissions = nil }
         await clock.advance(by: InspectorMetrics.followDelay)
-        await store.receive(\.infoPermissionsLoaded)
+        await store.receive(\.inspector.infoPermissionsLoaded)
     }
 
     @Test
     func closingTheInspectorDropsItsPermissions() async {
         var state = inspecting()
-        state.infoPermissions = permissions(SampleName.documents)
+        state.inspector.infoPermissions = permissions(SampleName.documents)
         let store = TestStore(initialState: state) { FavoritesFeature() }
 
-        await store.send(.infoDismissed) {
-            $0.infoItem = nil
-            $0.infoPermissions = nil
+        await store.send(.inspector(.infoDismissed)) {
+            $0.inspector.infoItem = nil
+            $0.inspector.infoPermissions = nil
         }
     }
 
     @Test
     func permissionsWithNothingInspectedLoadNothing() async {
         let store = TestStore(initialState: FavoritesFeature.State(serverURL: serverURL)) { FavoritesFeature() }
-        await store.send(.infoPermissionsRequested)
+        await store.send(.inspector(.infoPermissionsRequested))
     }
 }

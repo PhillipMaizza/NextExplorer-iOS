@@ -148,8 +148,11 @@ struct RegularUserDetailForm: View {
         VStack(alignment: .leading, spacing: .space16) {
             FormGroup(L10n.UserDetail.sectionLocalPassword) {
                 FormRow {
-                    Text(user.hasLocalPassword ? L10n.UserDetail.passwordHasLocal : L10n.UserDetail.passwordSSOOnly)
-                        .fixedSize(horizontal: false, vertical: true)
+                    RegularFormIconLabel(
+                        user.hasLocalPassword ? L10n.UserDetail.passwordHasLocal : L10n.UserDetail.passwordSSOOnly,
+                        icon: IconKit.lock
+                    )
+                    .fixedSize(horizontal: false, vertical: true)
                 } control: {
                     Button(
                         user.hasLocalPassword
@@ -166,7 +169,7 @@ struct RegularUserDetailForm: View {
                 FormGroup(L10n.UserDetail.sectionAccountRecovery) {
                     ForEach(recoveryRows) { row in
                         FormRow {
-                            FormRowTitle(title: row.title, subtitle: row.subtitle)
+                            FormRowTitle(title: row.title, subtitle: row.subtitle, icon: row.icon)
                         } control: {
                             Button(
                                 row.reset.actionTitle,
@@ -184,18 +187,19 @@ struct RegularUserDetailForm: View {
                 }
             }
             FormGroup(L10n.UserDetail.sectionSSO) {
-                FormRow {
-                    if user.oidcMethods.isEmpty {
-                        Text(L10n.UserDetail.ssoNone)
-                    } else {
-                        HStack(spacing: .space8) {
-                            ForEach(Array(user.oidcMethods.enumerated()), id: \.offset) { _, method in
-                                DSChip(text: method.provider ?? L10n.UserDetail.ssoBadge, tone: .green)
-                            }
-                        }
+                if user.oidcMethods.isEmpty {
+                    FormRow {
+                        RegularFormIconLabel(L10n.UserDetail.ssoNone, icon: IconKit.web)
+                    } control: {
+                        EmptyView()
                     }
-                } control: {
-                    EmptyView()
+                }
+                ForEach(Array(user.oidcMethods.enumerated()), id: \.offset) { _, method in
+                    FormRow {
+                        RegularFormIconLabel(method.provider ?? L10n.UserDetail.ssoBadge, icon: IconKit.web)
+                    } control: {
+                        DSChip(text: L10n.UserDetail.ssoLinked, tone: .green)
+                    }
                 }
             }
         }
@@ -205,10 +209,9 @@ struct RegularUserDetailForm: View {
         VStack(alignment: .leading, spacing: .space8) {
             FormGroup(L10n.UserDetail.sectionAssignedVolumes) {
                 if store.volumes.phase == .loading {
-                    FormRow {
-                        DSSpinner(size: .small)
-                    } control: {
-                        EmptyView()
+                    ForEach(ServerSettingsPlaceholder.volumes) { volume in
+                        volumeRow(volume)
+                            .skeletonRow(isFirst: volume.id == ServerSettingsPlaceholder.volumes.first?.id)
                     }
                 } else if store.volumes.volumes.isEmpty {
                     FormRow {
@@ -216,9 +219,10 @@ struct RegularUserDetailForm: View {
                     } control: {
                         EmptyView()
                     }
-                }
-                ForEach(store.volumes.volumes) { volume in
-                    volumeRow(volume)
+                } else {
+                    ForEach(store.volumes.volumes) { volume in
+                        volumeRow(volume)
+                    }
                 }
             }
             FormFootnote(L10n.UserDetail.volumesFootnote)

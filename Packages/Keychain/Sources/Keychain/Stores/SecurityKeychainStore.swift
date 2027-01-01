@@ -4,6 +4,7 @@ import Security
 /// One place items are kept, so the Mac can move them between two keychains.
 protocol KeychainStore: Sendable {
     func save(key: String, data: Data) throws
+    func add(key: String, data: Data) throws -> Bool
     func load(key: String) throws -> Data?
     func delete(key: String) throws
     /// Every key held in this store's service and access group.
@@ -25,22 +26,22 @@ struct SecurityKeychainStore: KeychainStore {
     var shouldUseDataProtectionKeychain = false
 
     func save(key: String, data: Data) throws {
-        var query = baseQuery(for: key)
-
-        if SecItemCopyMatching(query as CFDictionary, nil) == errSecSuccess {
-            let attributesToUpdate: [CFString: Any] = [kSecValueData: data]
-            let status = SecItemUpdate(query as CFDictionary, attributesToUpdate as CFDictionary)
-            guard status == errSecSuccess else {
-                throw KeychainError.unexpectedStatus(status)
-            }
-            return
-        }
-
-        query[kSecValueData] = data
-        query[kSecAttrAccessible] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
-        let status = SecItemAdd(query as CFDictionary, nil)
+        guard try !add(key: key, data: data) else { return }
+        let attributesToUpdate: [CFString: Any] = [kSecValueData: data]
+        let status = SecItemUpdate(baseQuery(for: key) as CFDictionary, attributesToUpdate as CFDictionary)
         guard status == errSecSuccess else {
             throw KeychainError.unexpectedStatus(status)
+        }
+    }
+
+    func add(key: String, data: Data) throws -> Bool {
+        var query = baseQuery(for: key)
+        query[kSecValueData] = data
+        query[kSecAttrAccessible] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
+        switch SecItemAdd(query as CFDictionary, nil) {
+        case errSecSuccess: return true
+        case errSecDuplicateItem: return false
+        case let status: throw KeychainError.unexpectedStatus(status)
         }
     }
 

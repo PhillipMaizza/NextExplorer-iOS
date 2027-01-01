@@ -15,9 +15,4 @@ struct SHA256HexTests {
         let full = "abc".sha256Hex()
         #expect("abc".sha256Hex(byteCount: byteCount) == String(full.prefix(byteCount * 2)))
     }
-
-    @Test
-    func padsEachByteToTwoDigits() {
-        #expect([0x00, 0x0A, 0xFF].hexString == "000aff")
-    }
 }

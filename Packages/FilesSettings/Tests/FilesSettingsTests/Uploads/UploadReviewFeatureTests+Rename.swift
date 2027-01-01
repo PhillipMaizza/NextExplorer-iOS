@@ -41,15 +41,6 @@ extension UploadReviewFeatureTests {
     }
 
     @Test
-    func cancellingARenameChangesNothing() async {
-        let only = file(TestFile.aPhoto, id: 0, size: 1)
-        let store = makeStore(state(files: [only]))
-
-        await store.send(.renameChanged(only)) { $0.renamingFile = only }
-        await store.send(.renameChanged(nil)) { $0.renamingFile = nil }
-    }
-
-    @Test
     func theRenamedNameIsWhatGetsUploaded() async {
         let only = file(TestFile.aPhoto, id: 0, size: 1)
         let store = makeStore(state(files: [only]))

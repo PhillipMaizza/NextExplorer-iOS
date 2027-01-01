@@ -106,6 +106,23 @@ struct UploadDefaultsFeatureTests {
         #expect(saves.value == [Saved(accountID: TestAccountID.alice, defaults: UploadDefaults())])
     }
 
+    @Test("The maximum upload size is saved, 0 takes it away, and Ask each time keeps it")
+    func theMaximumUploadSizeIsKept() async {
+        let store = store(defaults: UploadDefaults(folderPath: Constants.uploadFolder))
+
+        await store.send(.maxUploadMegabytesChanged(100)) { $0.defaults.maxUploadMegabytes = 100 }
+        #expect(store.state.maxUploadMegabytes == 100)
+        await store.send(.askEachTimeButtonTapped) { $0.defaults.folderPath = nil }
+        await store.send(.maxUploadMegabytesChanged(0)) { $0.defaults.maxUploadMegabytes = nil }
+        #expect(store.state.maxUploadMegabytes == 0)
+
+        #expect(saves.value.map(\.defaults) == [
+            UploadDefaults(folderPath: Constants.uploadFolder, maxUploadMegabytes: 100),
+            UploadDefaults(maxUploadMegabytes: 100),
+            UploadDefaults(),
+        ])
+    }
+
     @Test
     func uploadWithoutAskingCanBeTurnedOnOnceAFolderIsChosen() async {
         let store = store(defaults: UploadDefaults(folderPath: Constants.uploadFolder))

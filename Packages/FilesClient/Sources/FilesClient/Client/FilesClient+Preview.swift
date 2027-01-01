@@ -152,7 +152,7 @@ public extension FilesClient {
                 isPinned: pinned ?? false
             )
         },
-        deleteVersions: { _, _, _, _ in },
+        deleteVersions: { _, _, _ in },
         thumbnailURL: { _, _ in nil },
         previewFile: { _, item in
             emptyStandIn(named: item.name, in: "Previews-Preview")
@@ -160,8 +160,8 @@ public extension FilesClient {
         previewFileLowPriority: { _, item in
             emptyStandIn(named: item.name, in: "Previews-Preview")
         },
-        fetchTextContent: { _, _ in "" },
-        saveTextContent: { _, _, _ in },
+        fetchTextContent: { _, _ in EditorText("") },
+        saveTextContent: { _, _, text in text },
         openOfficeDocument: { _, _, _, _ in throw FilesClientError.offline },
         heartbeatOfficeSession: { _, _, _ in },
         forceSaveOfficeDocument: { _, _, _, _ in },
@@ -304,7 +304,6 @@ public extension FilesClient {
         fetchTrashText: { _, itemID, _ in TrashText(name: itemID, content: "") },
         restoreTrash: { _, _, _, _, _ in TrashActionResult(items: []) },
         purgeTrash: { _, _, _ in TrashActionResult(items: []) },
-        emptyTrash: { _ in TrashEmptySummary(purged: 0) },
         updateSystemSettings: { _, _ in SystemSettings() },
         updateAccessRules: { _, rules in rules },
         listUsers: { _ in User.previewManagedUsers },

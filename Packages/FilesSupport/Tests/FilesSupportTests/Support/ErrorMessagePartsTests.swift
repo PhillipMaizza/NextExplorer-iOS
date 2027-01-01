@@ -18,6 +18,19 @@ struct ErrorMessagePartsTests {
     }
 
     @Test
+    func adviceIsFoundAgainAfterALanguageSwitch() {
+        func advice(in language: String) -> String? {
+            LocalizationOverride.withLanguage(language) { ErrorMessageParts(L10n.Error.offline).advice }
+        }
+        let english = advice(in: "en")
+        let french = advice(in: "fr")
+
+        #expect(english != nil)
+        #expect(french != nil)
+        #expect(english != french)
+    }
+
+    @Test
     func otherMessagesStayWhole() {
         let message = L10n.Error.rateLimited
 

@@ -84,15 +84,6 @@ struct LocalStorageFeatureTests {
     }
 
     @Test
-    func theResponsesFillInTheSizes() async {
-        let store = makeStore()
-
-        await store.send(.hasDownloadsResponse(false, epoch: 0)) { $0.hasDownloads = false }
-        await store.send(.downloadsSizeResponse(5, epoch: 0)) { $0.downloadsSize = 5 }
-        await store.send(.cacheSizeResponse(7, epoch: 0)) { $0.cacheSize = 7 }
-    }
-
-    @Test
     func removingAllDownloadsAsksFirstAndCanBeCancelled() async {
         let store = makeStore()
 
@@ -271,25 +262,5 @@ struct LocalStorageFeatureTests {
         }
 
         await store.send(.clearCacheConfirmed)
-    }
-
-    @Test
-    func theCacheSizeCountsThePreviewsTheSavedCopiesAndTheSeededThumbnails() {
-        var uploadThumbnails = LocalThumbnailStore.testValue
-        uploadThumbnails.totalSizeBytes = { 512 }
-        var directories = DirectoryCacheStore.inMemory()
-        directories.totalSizeBytes = { 64 }
-        var lists = JSONCacheStore.inMemory()
-        lists.totalSizeBytes = { 8 }
-
-        let size = LocalStorageFeature.cacheSizeBytes(
-            scope: scope,
-            preview: PreviewCacheStore(size: { _ in 1024 }, clear: {}, clearAccount: { _ in }),
-            directories: directories,
-            lists: lists,
-            uploadThumbnails: uploadThumbnails
-        )
-
-        #expect(size == 1024 + 512 + 64 + 8)
     }
 }

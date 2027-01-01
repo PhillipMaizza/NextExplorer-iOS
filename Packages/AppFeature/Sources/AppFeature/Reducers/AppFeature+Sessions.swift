@@ -150,6 +150,21 @@ extension AppFeature {
         )
     }
 
+    func activateAddedAccount(_ state: State) -> Effect<Action> {
+        guard let added = state.pendingAddedAccount else { return refreshAccounts }
+        let accountID = SessionCredentials.accountID(serverURL: added.serverURL, username: added.user.username)
+        let authClient = authClient
+        return .run { send in
+            let activated = try? await authClient.switchAccount(accountID)
+            await send(.addedAccountOpened(didSucceed: activated != nil))
+        }
+    }
+
+    func keepCurrentAccount(_ state: inout State) -> Effect<Action> {
+        state.pendingAddedAccount = nil
+        return .merge(refreshAccounts, .send(.destination(.authenticated(.mainTab(.saveFailed)))))
+    }
+
     func adoptAddedAccount(_ state: inout State) -> Effect<Action> {
         guard let added = state.pendingAddedAccount else { return .none }
         state.pendingAddedAccount = nil

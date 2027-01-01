@@ -1,6 +1,7 @@
 import CoreModels
 import Foundation
 @testable import ShareUploads
+import Synchronization
 import Testing
 import TestUtils
 
@@ -192,6 +193,40 @@ struct BackgroundUploaderTests {
         #expect(harness.uploader.retryFailed(batchID: batch.id, credentials: Harness.credentials) == 0)
     }
 
+    @Test("Retries that arrive together send each failed file once, and each says files are on their way")
+    func retriesThatArriveTogetherSendOnce() throws {
+        let harness = try Harness()
+        defer { harness.tearDown() }
+        let batches = try (0 ..< Constants.batches).map { _ in try harness.makeBatch(names: [TestFile.aPhoto]) }
+        for batch in batches {
+            harness.uploader.complete(batchID: batch.id, index: 0, result: .failure(.network))
+        }
+        let counts = Mutex<[Int]>([])
+        let uploader = harness.uploader
+
+        for batch in batches {
+            DispatchQueue.concurrentPerform(iterations: 2) { _ in
+                let count = uploader.retryFailed(batchID: batch.id, credentials: Harness.credentials)
+                counts.withLock { $0.append(count) }
+            }
+        }
+
+        #expect(harness.starter.started.count == Constants.batches)
+        #expect(counts.withLock { $0 } == Array(repeating: 1, count: 2 * Constants.batches))
+    }
+
+    @Test("A failure reported after a file went through does not undo it")
+    func aLateFailureKeepsTheSuccess() throws {
+        let harness = try Harness()
+        defer { harness.tearDown() }
+        let batch = try harness.makeBatch(names: [TestFile.aPhoto, TestFile.bPhoto])
+
+        harness.uploader.complete(batchID: batch.id, index: 0, result: .success)
+        harness.uploader.complete(batchID: batch.id, index: 0, result: .failure(.network))
+
+        #expect(Manifest.results(in: batch.directory) == [0: .success])
+    }
+
     // MARK: Sign in flags
 
     @Test("Only a 401 flags the account as needing to sign in")
@@ -238,6 +273,7 @@ struct BackgroundUploaderTests {
 }
 
 private enum Constants {
+    static let batches = 25
     static let bigFile = "big.bin"
     static let secondPhoto = "two.jpg"
 }

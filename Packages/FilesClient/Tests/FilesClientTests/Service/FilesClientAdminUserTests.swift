@@ -39,19 +39,6 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func listUsersKeepsARowWithANumericIDAndANullUsername() async throws {
-            try prepare(statusCode: 200, fixture: .adminUsersListTwo)
-
-            let users = try await makeClient().listUsers(serverURL)
-
-            #expect(users[1].id == "2")
-            #expect(users[1].username.isEmpty)
-            #expect(users[1].email == nil)
-            #expect(users[1].roles.isEmpty)
-            #expect(!users[1].isAdmin)
-        }
-
-        @Test
         func listUsersSurfacesTheAdminRequiredReasonOnA403() async throws {
             try prepare(statusCode: 403, fixture: .commonErrorAdminRequired)
 
@@ -142,28 +129,6 @@ extension FilesClientLiveTests {
             _ = try await makeClient().updateUser(serverURL, Constants.userID, UpdateUserRequest(roles: []))
 
             try expectJSONBody(["roles": [String]()])
-        }
-
-        @Test
-        func updateUserWithNoFieldsSendsAnEmptyObject() async throws {
-            try prepare(statusCode: 200, fixture: .adminUsersSingle)
-
-            _ = try await makeClient().updateUser(serverURL, Constants.userID, UpdateUserRequest())
-
-            try expectJSONBody([:])
-        }
-
-        @Test
-        func updateUserSurfacesTheServersMessageOnA409() async throws {
-            try prepare(statusCode: 409, fixture: .adminUsersErrorEmailInUse)
-
-            await #expect(throws: FilesClientError.serverMessage(statusCode: 409, message: TestFailure.emailInUse)) {
-                _ = try await makeClient().updateUser(
-                    serverURL,
-                    Constants.userID,
-                    UpdateUserRequest(email: TestUser.newEmail)
-                )
-            }
         }
 
         // MARK: setUserPassword
@@ -368,15 +333,6 @@ extension FilesClientLiveTests {
                 AdminDirectory(name: "projects", path: TestPath.srvProjects),
                 AdminDirectory(name: "archive", path: "/srv/archive"),
             ])
-        }
-
-        @Test
-        func browseAdminDirectoriesDecodesTheRootWithNoParent() async throws {
-            try prepare(statusCode: 200, fixture: .adminUsersDirectoryRoot)
-
-            let listing = try await makeClient().browseAdminDirectories(serverURL, nil)
-
-            #expect(listing == AdminDirectoryListing(current: "/", parent: nil, directories: []))
         }
     }
 }

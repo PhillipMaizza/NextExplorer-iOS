@@ -48,8 +48,9 @@
                 onCancel: onCancel,
                 onConfirm: { onSave(choice, target.destination) }
             ) {
-                VStack(spacing: Metrics.sectionSpacing) {
+                VStack(spacing: .space16) {
                     options
+                        .padding(.horizontal, .space16)
                         .regularGroupedRows()
                     FormSheetRow(L10n.Browse.downloadSaveTo) {
                         DSSegmentedControl(
@@ -60,6 +61,7 @@
                         ) { $0.title }
                     }
                 }
+                .padding(.bottom, .space8)
             }
         }
 

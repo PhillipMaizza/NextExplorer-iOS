@@ -55,6 +55,39 @@ struct BackgroundUploaderRecoveryTests {
         #expect(harness.center.removedIdentifiers == [[batch.id]])
     }
 
+    @Test("A finished batch whose report was cut off is reported at the next look, once")
+    func aBatchThatWasNeverReportedIsReported() throws {
+        let harness = try Harness()
+        defer { harness.tearDown() }
+        let batch = try harness.makeBatch(names: [TestFile.aPhoto])
+        Manifest.record(index: 0, result: .failure(.network), in: batch.directory)
+        #expect(Manifest.claim(batch.directory))
+        try FileManager.default.setAttributes(
+            [.modificationDate: TestClock.reference],
+            ofItemAtPath: batch.directory.appendingPathComponent("finished").path
+        )
+        harness.uploader.reconnectPending()
+        #expect(harness.recorder.outcomes.isEmpty, "the process that claimed it may still be reporting")
+
+        harness.clock.advance(by: BackgroundUploader.abandonGrace + 1)
+        harness.uploader.reconnectPending()
+        harness.uploader.reconnectPending()
+
+        #expect(harness.recorder.outcomes.map(\.failedNames) == [[TestFile.aPhoto]])
+    }
+
+    @Test("A file refused for its size is not sent the same way again")
+    func aFileTooLargeIsNotRetried() throws {
+        let harness = try Harness()
+        defer { harness.tearDown() }
+        let batch = try harness.makeBatch(names: [TestFile.aPhoto])
+        harness.uploader.complete(batchID: batch.id, index: 0, result: .failure(.tooLarge))
+        let started = harness.starter.started.count
+
+        #expect(harness.uploader.retryFailed(batchID: batch.id, credentials: Harness.credentials) == 0)
+        #expect(harness.starter.started.count == started)
+    }
+
     @Test("The retention deleting a failed batch takes its notification with it")
     func retentionRemovesTheNotification() throws {
         let harness = try Harness()

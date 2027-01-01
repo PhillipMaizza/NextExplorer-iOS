@@ -209,7 +209,7 @@ struct LegacyDownloadStoreTests {
         try sandbox.sharedFile(TestFile.photo, in: sandbox.caches, folder: Constants.scopeA)
         try sandbox.sharedFile(SampleName.notesText, in: sandbox.documents, folder: Constants.scopeB)
 
-        sandbox.store.moveSharedFilesToPrivateStorage()
+        #expect(sandbox.store.moveSharedFilesToPrivateStorage())
 
         #expect(try sandbox.store.list(Constants.scopeA).map(\.fileName).sorted() == [
             TestFile.photo,
@@ -228,7 +228,7 @@ struct LegacyDownloadStoreTests {
         let loose = try sandbox.sharedFile(SampleName.reportPDF, in: sandbox.documents)
         let strayFolder = try sandbox.sharedFile(SampleName.notesText, in: sandbox.documents, folder: "Not an account")
 
-        sandbox.store.moveSharedFilesToPrivateStorage()
+        #expect(sandbox.store.moveSharedFilesToPrivateStorage())
 
         #expect(!sandbox.exists(loose))
         #expect(!sandbox.exists(strayFolder))
@@ -242,7 +242,7 @@ struct LegacyDownloadStoreTests {
         _ = try sandbox.store.save(sandbox.source(), SampleName.reportPDF, Constants.scopeA)
         try sandbox.sharedFile(SampleName.reportPDF, in: sandbox.documents, folder: Constants.scopeA)
 
-        sandbox.store.moveSharedFilesToPrivateStorage()
+        #expect(sandbox.store.moveSharedFilesToPrivateStorage())
 
         #expect(try sandbox.store.list(Constants.scopeA).map(\.fileName).sorted() == [
             TestFile.numberedReportPDF,
@@ -256,10 +256,28 @@ struct LegacyDownloadStoreTests {
         defer { sandbox.cleanUp() }
         try sandbox.sharedFile(SampleName.reportPDF, in: sandbox.documents, folder: Constants.scopeA)
 
-        sandbox.store.moveSharedFilesToPrivateStorage()
-        sandbox.store.moveSharedFilesToPrivateStorage()
+        #expect(sandbox.store.moveSharedFilesToPrivateStorage())
+        #expect(sandbox.store.moveSharedFilesToPrivateStorage())
 
         #expect(try sandbox.store.list(Constants.scopeA).map(\.fileName) == [SampleName.reportPDF])
+    }
+
+    @Test("A file that cannot be moved stays where it was, and moves on the next run")
+    func aFileThatCannotBeMovedStays() throws {
+        let sandbox = Sandbox()
+        defer { sandbox.cleanUp() }
+        let file = try sandbox.sharedFile(SampleName.reportPDF, in: sandbox.documents, folder: Constants.scopeA)
+        try Data().write(to: sandbox.privateRoot)
+
+        #expect(!sandbox.store.moveSharedFilesToPrivateStorage())
+
+        #expect(try String(contentsOf: file, encoding: .utf8) == TestValue.hello)
+
+        try FileManager.default.removeItem(at: sandbox.privateRoot)
+        #expect(sandbox.store.moveSharedFilesToPrivateStorage())
+
+        #expect(try sandbox.store.list(Constants.scopeA).map(\.fileName) == [SampleName.reportPDF])
+        #expect(!sandbox.exists(sandbox.documents))
     }
 
     // MARK: Removal with the account
@@ -290,6 +308,20 @@ struct LegacyDownloadStoreTests {
         #expect(sandbox.store.ownerScope(TestAccountID.bob) == nil)
         sandbox.store.removeAccount(TestAccountID.alice)
         #expect(sandbox.store.ownerScope(TestAccountID.alice) == nil)
+    }
+
+    @Test("An owners list that cannot be read is left as it is, so no account loses its files' owner")
+    func anUnreadableOwnersListIsNotReplaced() throws {
+        let sandbox = Sandbox()
+        defer { sandbox.cleanUp() }
+        sandbox.store.recordOwner(TestAccountID.alice, Constants.scopeA)
+        let owners = sandbox.privateRoot.appendingPathComponent("owners.json")
+        try FileManager.default.setAttributes([.posixPermissions: 0o000], ofItemAtPath: owners.path)
+
+        sandbox.store.recordOwner(TestAccountID.bob, Constants.scopeB)
+
+        try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: owners.path)
+        #expect(sandbox.store.ownerScope(TestAccountID.alice) == Constants.scopeA)
     }
 
     @Test("Removing an account a second time, or one never recorded, removes nothing else")

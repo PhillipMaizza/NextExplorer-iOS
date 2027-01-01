@@ -84,23 +84,16 @@ extension OfflineSelectionFeatureTests {
         await store.send(.confirmButtonTapped)
     }
 
-    @Test
-    func loadFailureSurfacesAReadableError() async {
-        let store = makeStore { $0.filesClient.browse = { _, _ in throw FilesClientError.server(statusCode: 500) } }
+    @Test("A failed load reads as one, an expired session keeps its own message", arguments: [
+        (FilesClientError.server(statusCode: 500), L10n.Offline.selectionLoadFailed),
+        (.sessionExpired, FilesClientError.sessionExpired.userMessage),
+    ])
+    func loadFailureSurfacesAReadableError(error: FilesClientError, message: String) async {
+        let store = makeStore { $0.filesClient.browse = { _, _ in throw error } }
 
         await store.send(.onAppear) { $0.phase = .loading }
         await store.receive(\.itemsResponse.failure) {
-            $0.phase = .failed(L10n.Offline.selectionLoadFailed)
-        }
-    }
-
-    @Test
-    func anExpiredSessionKeepsItsOwnMessage() async {
-        let store = makeStore { $0.filesClient.browse = { _, _ in throw FilesClientError.sessionExpired } }
-
-        await store.send(.onAppear) { $0.phase = .loading }
-        await store.receive(\.itemsResponse.failure) {
-            $0.phase = .failed(FilesClientError.sessionExpired.userMessage)
+            $0.phase = .failed(message)
         }
     }
 }

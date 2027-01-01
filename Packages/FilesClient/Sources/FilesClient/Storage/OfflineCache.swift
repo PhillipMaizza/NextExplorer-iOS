@@ -2,6 +2,7 @@ import CoreModels
 import Dependencies
 import Foundation
 import NXTFoundation
+import Synchronization
 
 /// Filesystem layout for the durable offline store, shared by `OfflineFileStore` (the feature
 /// facing dependency) and `FilesService` (the offline first read path + the download writer). Unlike
@@ -108,29 +109,33 @@ enum OfflineCache {
         guard let slot = slot(for: item, create: true, scope: scope) else {
             throw FilesClientError.decoding(openFailureMessage)
         }
-        try FileManager.default.createDirectory(at: slot.directory, withIntermediateDirectories: true)
-        let pathURL = slot.directory.appendingPathComponent(pathSidecarName)
-        let hadCopy = FileManager.default.fileExists(atPath: slot.fileURL.path)
-        do {
-            try item.id.write(to: pathURL, atomically: true, encoding: .utf8)
-            if hadCopy {
-                _ = try FileManager.default.replaceItemAt(slot.fileURL, withItemAt: downloadedURL)
-            } else {
-                try FileManager.default.moveItem(at: downloadedURL, to: slot.fileURL)
+        return try storeLock.withLock { _ in
+            try FileManager.default.createDirectory(at: slot.directory, withIntermediateDirectories: true)
+            let pathURL = slot.directory.appendingPathComponent(pathSidecarName)
+            let hadCopy = FileManager.default.fileExists(atPath: slot.fileURL.path)
+            do {
+                try item.id.write(to: pathURL, atomically: true, encoding: .utf8)
+                if hadCopy {
+                    _ = try FileManager.default.replaceItemAt(slot.fileURL, withItemAt: downloadedURL)
+                } else {
+                    try FileManager.default.moveItem(at: downloadedURL, to: slot.fileURL)
+                }
+                try metaValue(dateModified: item.dateModified, size: item.size)
+                    .write(to: slot.metaURL, atomically: true, encoding: .utf8)
+            } catch {
+                // A new slot without its files could never be listed, sized or removed; an earlier copy
+                // stays, so a failed refresh never costs the file already kept.
+                if !hadCopy {
+                    slot.directory.removeQuietly()
+                }
+                throw error
             }
-            try metaValue(dateModified: item.dateModified, size: item.size)
-                .write(to: slot.metaURL, atomically: true, encoding: .utf8)
-        } catch {
-            // A new slot without its files could never be listed, sized or removed; an earlier copy
-            // stays, so a failed refresh never costs the file already kept.
-            if !hadCopy {
-                slot.directory.removeQuietly()
-            }
-            throw error
+            FileProtection.apply(to: [slot.directory, slot.fileURL, slot.metaURL, pathURL])
+            return slot.fileURL
         }
-        FileProtection.apply(to: [slot.directory, slot.fileURL, slot.metaURL, pathURL])
-        return slot.fileURL
     }
+
+    private static let storeLock = Mutex(())
 
     /// Total bytes of the actual downloaded files, from the slot data files only. Deliberately not a
     /// walk of the whole scope directory, which would also count the manifest, the per-slot `.meta` /
@@ -154,14 +159,19 @@ enum OfflineCache {
     }
 
     static func pinnedRoots() -> [OfflinePinnedRoot] {
-        let scope = CacheAccountScope.current
-        return OfflineManifestState.shared.value(\.roots, scope: scope) { readPinnedRoots(scope: scope) }
+        (try? storedRoots()) ?? []
     }
 
-    private static func readPinnedRoots(scope: String) -> [OfflinePinnedRoot] {
+    private static func storedRoots() throws -> [OfflinePinnedRoot] {
+        let scope = CacheAccountScope.current
+        return try OfflineManifestState.shared.value(\.roots, scope: scope) { try readPinnedRoots(scope: scope) }
+    }
+
+    private static func readPinnedRoots(scope: String) throws -> [OfflinePinnedRoot] {
         guard let directory = scopeDirectory(create: false, scope: scope) else { return [] }
         let manifestURL = directory.appendingPathComponent(manifestFileName)
-        guard let data = try? Data(contentsOf: manifestURL) else { return [] }
+        guard FileManager.default.fileExists(atPath: manifestURL.path) else { return rootsOfStoredFiles(scope: scope) }
+        let data = try Data(contentsOf: manifestURL)
         if let roots = try? JSONDecoder().decode([OfflinePinnedRoot].self, from: data) {
             return roots
         }
@@ -170,20 +180,37 @@ enum OfflineCache {
         if let paths = try? JSONDecoder().decode([String].self, from: data) {
             return paths.map { OfflinePinnedRoot(path: $0, isDirectory: !slotExists(forPath: $0)) }
         }
-        return []
+        return rootsOfStoredFiles(scope: scope)
     }
 
-    static func setPinnedRoots(_ roots: [OfflinePinnedRoot]) {
+    private static func rootsOfStoredFiles(scope: String) -> [OfflinePinnedRoot] {
+        CacheAccountScope.withPinned(scope) {
+            slotEntries().map { OfflinePinnedRoot(path: $0.path, isDirectory: false) }
+        }
+    }
+
+    @discardableResult
+    static func updatePinnedRoots(_ change: ([OfflinePinnedRoot]) -> [OfflinePinnedRoot]) -> [OfflinePinnedRoot] {
         let scope = CacheAccountScope.current
-        OfflineManifestState.shared.set(\.roots, roots, scope: scope) { writePinnedRoots(roots, scope: scope) }
+        return (try? OfflineManifestState.shared.update(
+            \.roots,
+            scope: scope,
+            load: { try readPinnedRoots(scope: scope) },
+            change: change,
+            persist: { writePinnedRoots($0, scope: scope) }
+        )) ?? []
     }
 
     private static func writePinnedRoots(_ roots: [OfflinePinnedRoot], scope: String) {
-        guard let directory = scopeDirectory(create: true, scope: scope) else { return }
+        guard let directory = scopeDirectory(create: true, scope: scope),
+              let data = try? JSONEncoder().encode(roots) else { return }
         let manifestURL = directory.appendingPathComponent(manifestFileName)
-        guard let data = try? JSONEncoder().encode(roots) else { return }
-        try? data.write(to: manifestURL, options: .atomic)
-        FileProtection.apply(to: manifestURL)
+        do {
+            try data.write(to: manifestURL, options: .atomic)
+            FileProtection.apply(to: manifestURL)
+        } catch {
+            manifestURL.removeQuietly()
+        }
     }
 
     /// Wipes every account's offline files. Called only at genuine session boundaries (logout, full
@@ -294,16 +321,43 @@ enum OfflineCache {
     /// Takes one path off the device: unpins it, or leaves it out of the pinned folder keeping it,
     /// then deletes any slots no pin keeps any more (freeing its disk unless another pin still keeps
     /// those files).
-    /// Removals run at once when several items come off together, and each rewrites the same
-    /// manifest; one at a time, none loses another's change.
     static func removeRoot(path: String) {
-        removalLock.withLock {
-            setPinnedRoots(pinnedRoots().takingOff(path))
-            reconcile()
-        }
+        updatePinnedRoots { $0.takingOff(path) }
+        reconcile()
     }
 
-    private static let removalLock = NSLock()
+    static func followMove(from oldPath: String, to newPath: String) {
+        guard let roots = try? storedRoots(), !roots.isEmpty else { return }
+        for entry in slotEntries() {
+            guard let path = entry.path.followingMove(from: oldPath, to: newPath) else { continue }
+            moveSlot(from: entry.path, to: path)
+        }
+        let moved = roots.followingMove(from: oldPath, to: newPath)
+        guard moved != roots else { return }
+        updatePinnedRoots { $0.followingMove(from: oldPath, to: newPath) }
+    }
+
+    private static func moveSlot(from oldPath: String, to newPath: String) {
+        guard let source = slotDirectory(forPath: oldPath, create: false),
+              let destination = slotDirectory(forPath: newPath, create: false) else { return }
+        storeLock.withLock { _ in
+            let fileManager = FileManager.default
+            destination.removeQuietly()
+            do {
+                try fileManager.moveItem(at: source, to: destination)
+                let file = destination.appendingPathComponent(fileName(forPath: oldPath))
+                let renamed = destination.appendingPathComponent(fileName(forPath: newPath))
+                if file != renamed {
+                    try fileManager.moveItem(at: file, to: renamed)
+                }
+                try newPath.write(
+                    to: destination.appendingPathComponent(pathSidecarName), atomically: true, encoding: .utf8
+                )
+            } catch {
+                destination.removeQuietly()
+            }
+        }
+    }
 
     /// The server size and modified date the pinned copy of `path` was saved with, read from its
     /// staleness key; nil when none is stored or the key is unreadable.
@@ -327,7 +381,7 @@ enum OfflineCache {
     /// Prunes the slots no pinned root covers any more (orphans of an unpinned root). A pinned file
     /// the server no longer lists stays until the user removes it.
     static func reconcile() {
-        let roots = pinnedRoots()
+        guard let roots = try? storedRoots() else { return }
         pruneListings(roots: roots)
         for entry in slotEntries() where !roots.keeps(entry.path) {
             removeSlot(forPath: entry.path)

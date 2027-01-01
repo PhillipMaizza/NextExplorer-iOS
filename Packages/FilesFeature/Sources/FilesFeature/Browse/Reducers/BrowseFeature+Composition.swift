@@ -50,7 +50,7 @@ extension BrowseFeature {
         base
             .onChange(of: \.archivePeekID) { _, id in showingArchivePeek(id) }
             .onChange(of: \.fileActionErrorMessage) { _, message in
-                raising { _ in message.map(BrowseToastSlot.Kind.warning) }
+                raising { state in state.isNameDialogOpen ? nil : message.map(BrowseToastSlot.Kind.warning) }
             }
             .onChange(of: \.downloadSuccessMessage) { _, message in
                 raising { state in message.map { .downloaded($0, isInPreview: state.previewItem != nil) } }
@@ -116,7 +116,7 @@ extension BrowseFeature {
 
     @ReducerBuilder<State, Action>
     var browsing: some ReducerOf<Self> {
-        Scope(state: \.inspector, action: \.inspector) { BrowseInspectorFeature() }
+        Scope(state: \.inspector, action: \.inspector) { ItemInspectorFeature() }
         Scope(state: \.preview, action: \.preview) { BrowsePreviewFeature() }
         Scope(state: \.inspectorVersions, action: \.inspectorVersions) { VersionsFeature() }
         #if os(iOS)

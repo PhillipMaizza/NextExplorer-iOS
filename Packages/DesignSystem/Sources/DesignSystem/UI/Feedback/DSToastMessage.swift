@@ -96,13 +96,11 @@ public struct DSToastMessage: Equatable, Identifiable {
         }
 
         let phase: Phase
-        let fraction: Double?
-        let fileName: String?
-        let timeLeft: String?
+        let progress: Progress
         let cancelTitle: String
         let cancel: () -> Void
 
-        public struct Progress {
+        public struct Progress: Equatable {
             let fraction: Double?
             let fileName: String?
             let timeLeft: String?
@@ -121,9 +119,7 @@ public struct DSToastMessage: Equatable, Identifiable {
             cancel: @escaping () -> Void
         ) {
             self.phase = phase
-            fraction = progress.fraction
-            fileName = progress.fileName
-            timeLeft = progress.timeLeft
+            self.progress = progress
             self.cancelTitle = cancelTitle
             self.cancel = cancel
         }
@@ -301,9 +297,7 @@ public struct DSToastMessage: Equatable, Identifiable {
     public static func == (lhs: DSToastMessage, rhs: DSToastMessage) -> Bool {
         lhs.id == rhs.id && lhs.text == rhs.text && lhs.detail == rhs.detail
             && lhs.presentation == rhs.presentation
-            && lhs.transfer?.fraction == rhs.transfer?.fraction
-            && lhs.transfer?.fileName == rhs.transfer?.fileName
-            && lhs.transfer?.timeLeft == rhs.transfer?.timeLeft
+            && lhs.transfer?.progress == rhs.transfer?.progress
             && lhs.transfer?.phase == rhs.transfer?.phase
     }
 }

@@ -93,24 +93,24 @@
                 rows: uploads.state.jobs.map { job in
                     TransferQueueRow(
                         id: job.id,
-                        name: job.fileName,
+                        name: job.upload.fileName,
                         status: job.status.queueStatus(
                             progress: job.progress,
-                            detail: job.size.map {
+                            detail: job.upload.size.map {
                                 DownloadProgressText.progress(
                                     received: Int64(Double($0) * job.progress),
                                     total: $0,
                                     locale: locale
                                 )
                             },
-                            destination: job.destination
+                            destination: job.upload.destination
                         ),
-                        subtitle: job.size.map { DownloadProgressText.bytes($0, locale: locale) },
+                        subtitle: job.upload.size.map { DownloadProgressText.bytes($0, locale: locale) },
                         file: PickedFile(
                             id: job.id,
-                            fileURL: job.fileURL,
-                            fileName: job.fileName,
-                            size: job.size ?? .zero
+                            fileURL: job.upload.fileURL,
+                            fileName: job.upload.fileName,
+                            size: job.upload.size ?? .zero
                         )
                     )
                 },

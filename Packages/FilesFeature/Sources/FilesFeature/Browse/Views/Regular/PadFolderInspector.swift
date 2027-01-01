@@ -22,7 +22,7 @@
                     ))
                     .dsSheet(item: $shareTarget) { item in
                         BrowseShareLinkSheet(store: screen, item: item) {
-                            screen.send(.delegate(.goToSharedTab))
+                            screen.send(.delegate(.tab(.goToSharedTab)))
                         }
                     }
                     .dsToast(toastBinding(screen))

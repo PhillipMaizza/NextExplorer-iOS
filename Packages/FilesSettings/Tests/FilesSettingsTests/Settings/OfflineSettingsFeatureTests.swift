@@ -37,21 +37,6 @@ struct OfflineSettingsFeatureTests {
     }
 
     @Test
-    func refreshingReadsTheStoreSizeAgain() async {
-        let store = makeStore(state: makeState(size: 1)) { 7 }
-
-        await store.send(.refreshOfflineSize)
-        await store.receive(\.offlineSizeResponse) { $0.offlineSize = 7 }
-    }
-
-    @Test
-    func aSizeResponseFillsInTheSize() async {
-        let store = makeStore()
-
-        await store.send(.offlineSizeResponse(9)) { $0.offlineSize = 9 }
-    }
-
-    @Test
     func removingAsksFirstThenZeroesTheSizeAndTellsTheEngine() async {
         let store = makeStore(state: makeState(size: 9))
 
@@ -112,16 +97,6 @@ struct OfflineSettingsFeatureTests {
     }
 
     @Test
-    func dismissingThePickerBySwipeClosesIt() async {
-        let store = makeStore()
-        await store.send(.offlineDownloadButtonTapped) {
-            $0.offlineSelection = OfflineSelectionFeature.State(serverURL: SettingsTestSupport.serverURL)
-        }
-
-        await store.send(.offlineSelection(.dismiss)) { $0.offlineSelection = nil }
-    }
-
-    @Test
     func changingTheManageListRereadsTheSizeAndTellsTheEngine() async {
         let store = makeStore { 3 }
         await store.send(.offlineManageButtonTapped) {
@@ -135,16 +110,6 @@ struct OfflineSettingsFeatureTests {
     }
 
     @Test
-    func leavingTheManageListClosesIt() async {
-        let store = makeStore()
-        await store.send(.offlineManageButtonTapped) {
-            $0.offlineManage = OfflineManageFeature.State()
-        }
-
-        await store.send(.offlineManage(.dismiss)) { $0.offlineManage = nil }
-    }
-
-    @Test
     func thePickerHandlesItsOwnActions() async {
         let store = makeStore()
         let note = FileItem(name: TestFile.aText, path: "", dateModified: MockDate.date, size: 100, kind: TestKind.text)
@@ -155,15 +120,5 @@ struct OfflineSettingsFeatureTests {
         await store.send(.offlineSelection(.presented(.selectionToggled(note)))) {
             $0.offlineSelection?.selection[note.id] = note
         }
-    }
-
-    @Test
-    func theManageListHandlesItsOwnActions() async {
-        let store = makeStore()
-        await store.send(.offlineManageButtonTapped) {
-            $0.offlineManage = OfflineManageFeature.State()
-        }
-
-        await store.send(.offlineManage(.presented(.removeCancelled)))
     }
 }

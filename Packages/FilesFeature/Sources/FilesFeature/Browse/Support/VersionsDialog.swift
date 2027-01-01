@@ -16,7 +16,7 @@ public enum VersionsDialog: Equatable, Sendable {
     case text(VersionTextPreview)
     case picking(FileVersion)
     case replace(VersionReplacement)
-    case deleteAll
+    case deleteAll([FileVersion.ID])
 
     public enum Kind: Equatable, Sendable {
         case restore, rename, delete, text, picking, replace, deleteAll

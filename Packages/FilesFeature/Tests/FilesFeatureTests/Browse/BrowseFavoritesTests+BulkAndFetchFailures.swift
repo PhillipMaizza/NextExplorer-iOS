@@ -37,7 +37,7 @@ extension BrowseFavoritesTests {
             $0.fileActionErrorMessage = L10n.Browse.bulkFavoriteFailed(1, 2)
             $0.toast.raise(.warning(L10n.Browse.bulkFavoriteFailed(1, 2)))
         }
-        await store.receive(.delegate(.favoritesChanged))
+        await store.receive(.delegate(.tab(.favoritesChanged)))
     }
 
     @Test("Bulk favorite before the favorites have loaded does nothing")
@@ -86,7 +86,7 @@ extension BrowseFavoritesTests {
         await store.receive(\.favoriteToggleResponse.success) {
             $0.favoritePaths = []
         }
-        await store.receive(.delegate(.favoritesChanged))
+        await store.receive(.delegate(.tab(.favoritesChanged)))
         #expect(removed.value == [TestFolder.vacation])
     }
 

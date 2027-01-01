@@ -11,7 +11,6 @@ enum FilesClientFixture: String, FixtureFile {
     case adminUsersVolumesTwo = "admin-users/volumes-two"
     case adminUsersVolumeSingle = "admin-users/volume-single"
     case adminUsersDirectoryListing = "admin-users/directory-listing"
-    case adminUsersDirectoryRoot = "admin-users/directory-root"
     case adminUsersErrorEmailInUse = "admin-users/error-email-in-use"
     case adminUsersErrorLastAdmin = "admin-users/error-last-admin"
 
@@ -24,20 +23,17 @@ enum FilesClientFixture: String, FixtureFile {
     // MARK: api-token
 
     case apiTokenErrorLimitReached = "api-token/error-limit-reached"
-    case apiTokenErrorNoAccounts = "api-token/error-no-accounts"
     case apiTokenErrorNotFound = "api-token/error-not-found"
     case apiTokenErrorWrongPassword = "api-token/error-wrong-password"
     case apiTokenIssued = "api-token/issued"
     case onlyOfficeConfigEdit = "onlyoffice/config-edit"
     case onlyOfficeConfigView = "onlyoffice/config-view"
     case onlyOfficeConfigScriptScheme = "onlyoffice/config-script-scheme"
-    case apiTokenListEmpty = "api-token/list-empty"
     case apiTokenListOne = "api-token/list-one"
     case apiTokenSingle = "api-token/single"
 
     // MARK: auth-status
 
-    case authStatusLocalAndOidc = "auth-status/local-and-oidc"
     case authStatusOidcOnly = "auth-status/oidc-only"
 
     // MARK: branding
@@ -63,7 +59,6 @@ enum FilesClientFixture: String, FixtureFile {
     case commonSuccessNoItems = "common/success-no-items"
     case commonSuccessTrue = "common/success-true"
     case commonUnexpectedKeyNope = "common/unexpected-key-nope"
-    case commonUnexpectedKeyUnexpected = "common/unexpected-key-unexpected"
 
     // MARK: editor
 
@@ -119,9 +114,7 @@ enum FilesClientFixture: String, FixtureFile {
 
     // MARK: metadata
 
-    case metadataDirectorySummary = "metadata/directory-summary"
     case metadataHashTagDirectory = "metadata/hash-tag-directory"
-    case metadataPlainFile = "metadata/plain-file"
 
     // MARK: offline
 
@@ -131,14 +124,12 @@ enum FilesClientFixture: String, FixtureFile {
     // MARK: password
 
     case passwordAddedMessage = "password/added-message"
-    case passwordErrorAlreadyExists = "password/error-already-exists"
     case passwordErrorCurrentIncorrect = "password/error-current-incorrect"
     case passwordErrorTooShort = "password/error-too-short"
 
     // MARK: permissions
 
     case permissionsFile644 = "permissions/file-644"
-    case permissionsErrorDenied = "permissions/error-denied"
     case permissionsErrorInvalidMode = "permissions/error-invalid-mode"
 
     // MARK: preferences
@@ -172,13 +163,10 @@ enum FilesClientFixture: String, FixtureFile {
 
     // MARK: sign-in-method
 
-    case signInMethodEmpty = "sign-in-method/empty"
     case signInMethodLocalPassword = "sign-in-method/local-password"
-    case signInMethodOidcPocketId = "sign-in-method/oidc-pocket-id"
 
     // MARK: system-settings
 
-    case systemSettingsErrorAdminRequired = "system-settings/error-admin-required"
     case systemSettingsHiddenAccessRuleEcho = "system-settings/hidden-access-rule-echo"
     case systemSettingsSearchIndex = "system-settings/search-index"
     case systemSettingsThumbnailsAndAccessRules = "system-settings/thumbnails-and-access-rules"
@@ -192,7 +180,6 @@ enum FilesClientFixture: String, FixtureFile {
 
     // MARK: trash
 
-    case trashEmptySummary = "trash/empty-summary"
     case trashFolderEntries = "trash/folder-entries"
     case trashListing = "trash/listing"
     case trashRestoreRenamed = "trash/restore-renamed"
@@ -231,7 +218,6 @@ enum FilesClientFixture: String, FixtureFile {
     // MARK: versions
 
     case versionsDeletionRemainingOne = "versions/deletion-remaining-one"
-    case versionsDeletionRemainingZero = "versions/deletion-remaining-zero"
     case versionsDeletionResult = "versions/deletion-result"
     case versionsEmptyWithTotals = "versions/empty-with-totals"
     case versionsErrorHistoryMissing = "versions/error-history-missing"

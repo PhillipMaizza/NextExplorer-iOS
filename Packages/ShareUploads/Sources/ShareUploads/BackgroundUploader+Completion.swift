@@ -41,6 +41,7 @@ extension BackgroundUploader {
     func finishBatch(id: String, manifest: Manifest) {
         guard Manifest.claim(directory(of: id)) else { return }
         report(id: id, manifest: manifest)
+        Manifest.confirmReported(directory(of: id))
     }
 
     func report(id: String, manifest: Manifest) {

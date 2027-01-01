@@ -13,6 +13,7 @@ public struct BrowsePreviewFeature {
         public internal(set) var previewFileURL: URL?
         public internal(set) var previewPhase: DataPhase = .idle
         public var textContent: String?
+        var textETag: String?
         public var textPhase: DataPhase = .idle
         public internal(set) var savingTexts: [String: String] = [:]
         public var textSaveConflict: TextSaveConflict?
@@ -49,12 +50,12 @@ public struct BrowsePreviewFeature {
         case previewEditButtonTapped(FileItem)
         case previewEditorClosed
         case previewFileResponse(Result<URL, FilesClientError>)
-        case textContentResponse(Result<String, FilesClientError>)
+        case textContentResponse(Result<EditorText, FilesClientError>)
         case openInBrowserButtonTapped(FileItem)
         case googleDocsPointerResponse(item: FileItem, Result<URL, FilesClientError>)
         case textSaveButtonTapped(String)
         case textContentRetryButtonTapped
-        case textSaveResponse(path: String, result: Result<String, FilesClientError>)
+        case textSaveResponse(path: String, result: Result<EditorText, FilesClientError>)
         case textSaveOverwriteButtonTapped
         case textSaveReloadButtonTapped
         case textSaveConflictDismissed
@@ -89,6 +90,7 @@ public struct BrowsePreviewFeature {
         state.previewFileURL = nil
         state.previewPhase = .idle
         state.textContent = nil
+        state.textETag = nil
         state.textPhase = .idle
         state.textSaveError = nil
         state.textSaveConflict = nil
@@ -115,12 +117,12 @@ public struct BrowsePreviewFeature {
         let serverURL = state.serverURL
         let filesClient = filesClient
         let path = item.id
+        let text = EditorText(newContent, etag: state.textETag)
         // Never cancelled: once the PUT is sent the server may apply it, so dropping the answer would
         // leave the save state unresolved. Closing or switching the preview only stops showing it.
         return .run { send in
             try await send(.textSaveResponse(path: path, result: apiResult {
-                try await filesClient.saveTextContent(serverURL, path, newContent)
-                return newContent
+                try await filesClient.saveTextContent(serverURL, path, text)
             }))
         }
     }
@@ -169,9 +171,10 @@ public struct BrowsePreviewFeature {
 
     func reduceText(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .textContentResponse(.success(content)):
+        case let .textContentResponse(.success(text)):
             state.textPhase = .loaded
-            state.textContent = content
+            state.textContent = text.content
+            state.textETag = text.etag
             state.textPreview.draft = nil
             return .none
 
@@ -218,18 +221,19 @@ public struct BrowsePreviewFeature {
 
     func reduceTextSave(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .textSaveResponse(path, .success(savedContent)):
-            let isStillOpen = path == state.previewItem?.id
+        case let .textSaveResponse(path, .success(saved)):
             state.savingTexts[path] = nil
+            FileUndoEntry.forgetCreation(of: path)
             let now = date.now
-            let size = Int64(savedContent.utf8.count)
-            if isStillOpen {
-                state.textContent = savedContent
+            let size = Int64(saved.content.utf8.count)
+            if path == state.previewItem?.id {
+                state.textContent = saved.content
+                state.textETag = saved.etag
                 state.textPreview.draft = nil
                 state.previewItem = state.previewItem?.changing(dateModified: now, size: size)
             }
-            let saved = Effect<Action>.send(.delegate(.saved(path: path, dateModified: now, size: size)))
-            return .concatenate(saved, followSave(&state, path: path, didSave: true))
+            let announce = Effect<Action>.send(.delegate(.saved(path: path, dateModified: now, size: size)))
+            return .concatenate(announce, followSave(&state, path: path, didSave: true))
 
         case let .textSaveResponse(path, .failure(error)):
             let isStillOpen = path == state.previewItem?.id
@@ -248,6 +252,7 @@ public struct BrowsePreviewFeature {
             guard let content = state.textSaveConflict?.pendingText else { return .none }
             state.textSaveConflict = nil
             state.textSaveError = nil
+            state.textETag = nil
             return confirmTextSave(&state, newContent: content)
 
         case let .textPreview(chrome):

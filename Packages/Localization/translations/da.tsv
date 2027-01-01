@@ -1847,3 +1847,6 @@ serverCertificate.changedTitle	Serverens certifikat er ændret
 serverCertificate.changedMessage	“%1$@” viser et andet certifikat end det, du godkendte. Nogen kan lytte med. Godkend det kun, hvis du ved, at det er udskiftet, og dette fingeraftryk passer til din server:\n\n%2$@
 serverCertificate.trustNew	Godkend det nye
 serverSettings.detailSeparator	 · 
+settings.maxUploadSize	Maksimal uploadstørrelse
+settings.maxUploadSizeHelp	Pr. fil, i MB. 0 betyder ingen grænse.
+uploads.overLimit	Den er større end din maksimale uploadstørrelse.

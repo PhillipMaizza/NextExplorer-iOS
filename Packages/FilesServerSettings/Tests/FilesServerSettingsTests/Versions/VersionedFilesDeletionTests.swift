@@ -67,16 +67,54 @@ struct VersionedFilesDeletionTests: VersionedFilesTestSupport {
 
     @Test
     func deleteAllAsksFirst() async {
-        let store = makeStore(loadedState(files: [file("f1")]))
+        var state = loadedState(files: [file("f1")])
+        state.details["f1"] = VersionedFileDetail(versions: [Self.version(TestETag.first)])
+        let store = makeStore(state)
 
-        await store.send(.deleteAllButtonTapped(fileID: "f1")) { $0.confirmation = .all(fileID: "f1") }
+        await store.send(.deleteAllButtonTapped(fileID: "f1")) {
+            $0.confirmation = .all(fileID: "f1", versionIDs: [TestETag.first])
+        }
         #expect(deleteCalls.value.isEmpty)
+    }
+
+    @Test("A version saved while Delete All asks is not deleted")
+    func deleteAllLeavesAVersionThatWasNotShown() async {
+        var state = loadedState(files: [file("f1")])
+        state.details["f1"] = VersionedFileDetail(versions: [Self.version(TestETag.first)])
+        let server = LockIsolated([TestETag.first])
+        let store = makeStore(
+            state,
+            page: { _, _ in VersionedFilesPage() },
+            delete: { _, ids in
+                server.withValue { kept in
+                    kept.removeAll { ids.contains($0) }
+                    return VersionsDeletion(deleted: 1, remaining: kept.count)
+                }
+            }
+        )
+
+        await store.send(.deleteAllButtonTapped(fileID: "f1")) {
+            $0.confirmation = .all(fileID: "f1", versionIDs: [TestETag.first])
+        }
+        server.withValue { $0.append(TestETag.second) }
+        await store.send(.confirmationConfirmed) {
+            $0.confirmation = nil
+            $0.running.insert(.writing)
+        }
+        await store.receive(\.deleteResponse) {
+            $0.running.remove(.writing)
+            $0.details = [:]
+            $0.running.insert(.reloading)
+        }
+        await receivePage(store, VersionedFilesPage())
+
+        #expect(server.value == [TestETag.second])
     }
 
     @Test
     func cancellingTheConfirmationDeletesNothing() async {
         var state = loadedState(files: [file("f1")])
-        state.confirmation = .all(fileID: "f1")
+        state.confirmation = .all(fileID: "f1", versionIDs: [TestETag.first])
         let store = makeStore(state)
 
         await store.send(.confirmationCancelled) { $0.confirmation = nil }
@@ -84,12 +122,12 @@ struct VersionedFilesDeletionTests: VersionedFilesTestSupport {
     }
 
     @Test
-    func confirmingDeleteAllSendsNoIDsThenReloadsTheListAndTheOpenHistory() async {
+    func confirmingDeleteAllSendsTheIDsShownThenReloadsTheListAndTheOpenHistory() async {
         var state = loadedState(files: [file("f1")])
         state.expanded = ["f1"]
         state.details["f1"] = VersionedFileDetail(versions: [Self.version(TestETag.first)])
         state.selection["f1"] = [TestETag.first]
-        state.confirmation = .all(fileID: "f1")
+        state.confirmation = .all(fileID: "f1", versionIDs: [TestETag.first])
         let newPage = VersionedFilesPage(
             files: [VersionedFile(id: "f1", name: TestFile.firstText, versions: 1)],
             total: 1
@@ -115,7 +153,7 @@ struct VersionedFilesDeletionTests: VersionedFilesTestSupport {
         pageGate.open()
         await receivePage(store, newPage)
 
-        #expect(deleteCalls.value == [VersionedFilesDeleteCall(fileID: "f1", versionIDs: nil)])
+        #expect(deleteCalls.value == [VersionedFilesDeleteCall(fileID: "f1", versionIDs: [TestETag.first])])
         #expect(detailCalls.value == ["f1"])
     }
 
@@ -160,7 +198,7 @@ struct VersionedFilesDeletionTests: VersionedFilesTestSupport {
         var state = loadedState(files: [file("f1", state: .orphaned)])
         state.expanded = ["f1"]
         state.details["f1"] = VersionedFileDetail(versions: [Self.version(TestETag.first)])
-        state.confirmation = .all(fileID: "f1")
+        state.confirmation = .all(fileID: "f1", versionIDs: [TestETag.first])
         let empty = VersionedFilesPage()
         let store = makeStore(
             state,
@@ -240,7 +278,7 @@ struct VersionedFilesDeletionTests: VersionedFilesTestSupport {
     @Test
     func versionsTheServerCouldNotDeleteShowAnErrorAfterTheReload() async {
         var state = loadedState(files: [file("f1")])
-        state.confirmation = .all(fileID: "f1")
+        state.confirmation = .all(fileID: "f1", versionIDs: [TestETag.first])
         let page = VersionedFilesPage(files: [VersionedFile(id: "f1", name: "a")], total: 1)
         let store = makeStore(
             state,

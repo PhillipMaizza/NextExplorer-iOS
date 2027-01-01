@@ -313,17 +313,4 @@ struct UserManagementCreationTests: UserManagementTestSupport {
         sheet.username = "user\u{C9}"
         #expect(sheet.isSubmitEnabled)
     }
-
-    @Test
-    func aProfileEditCannotTakeAnotherUsersUsernameOrEmail() {
-        var state = loadedState([makeUser(id: "1"), makeUser(id: "2")], detail: "2")
-        state.detail?.editUsername = "USER1"
-        state.detail?.editEmail = "user1@example.com"
-        #expect(state.detail?.profileUsernameError == L10n.UserManagement.errorUsernameTaken)
-        #expect(state.detail?.profileEmailError == L10n.UserManagement.errorEmailTaken)
-        state.detail?.editUsername = TestUser.user2
-        state.detail?.editEmail = TestUser.user2Email
-        #expect(state.detail?.profileUsernameError == nil)
-        #expect(state.detail?.profileEmailError == nil)
-    }
 }

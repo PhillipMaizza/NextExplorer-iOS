@@ -1,3 +1,5 @@
+import NXTFoundation
+
 /// Mirrors one entry of `GET /api/search`'s `items` array (`backend/src/routes/search.js`).
 /// `path` is the *parent directory* of the match, not the full path, same convention as
 /// `FileItem`. `matchLine`/`matchLineNumber` are only present for content matches inside a file.
@@ -71,7 +73,7 @@ public enum SearchMatchKind: Equatable, Sendable {
 /// One answer from `GET /api/search`: the ranked results plus the two ways it can fall short
 /// of the whole truth (`res.json({ items, truncated, limit, complete })`). The server orders
 /// `items` (names first, closest first, then contents by relevance), so callers keep that order.
-public struct SearchPage: Equatable, Sendable, ExpressibleByArrayLiteral {
+public struct SearchPage: Equatable, Sendable, Decodable, ExpressibleByArrayLiteral {
     public var items: [SearchResultItem]
     /// The search hit its time budget before looking everywhere.
     public let isTruncated: Bool
@@ -84,6 +86,20 @@ public struct SearchPage: Equatable, Sendable, ExpressibleByArrayLiteral {
         self.isTruncated = isTruncated
         self.isComplete = isComplete
         self.limit = limit
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case items, limit
+        case isTruncated = "truncated"
+        case isComplete = "complete"
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        items = try container.decode([SearchResultItem].self, forKey: .items)
+        isTruncated = try container.value(.isTruncated, false)
+        isComplete = try container.value(.isComplete, true)
+        limit = try container.decodeIfPresent(Int.self, forKey: .limit)
     }
 
     public init(arrayLiteral elements: SearchResultItem...) {

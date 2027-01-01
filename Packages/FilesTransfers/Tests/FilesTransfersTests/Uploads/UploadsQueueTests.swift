@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import FilesClient
 import FilesSupport
+import FilesSupportTestSupport
 @testable import FilesTransfers
 import Foundation
 import Localization
@@ -47,8 +48,16 @@ struct UploadsQueueTests: UploadsTestSupport {
     func aNewRunDiscardsStagedCopiesOfDroppedFailuresAndLeavesKeptShares() async {
         let staged = FileManager.default.temporaryDirectory.appendingPathComponent(TestFile.aText)
         let failed = Job(
-            id: UUID(0), fileURL: staged, fileName: TestFile.aText, destination: TestFolder.inbox,
-            progress: 0, status: .failed(TestFile.aText), startedAt: nil, autoRetryCount: 0
+            upload: PendingUpload(
+                id: UUID(0),
+                fileURL: staged,
+                fileName: TestFile.aText,
+                destination: TestFolder.inbox
+            ),
+            progress: 0,
+            status: .failed(TestFile.aText),
+            startedAt: nil,
+            autoRetryCount: 0
         )
         let store = makeStore(state([failed, job(TestFile.bText, 1, .failed(TestFile.bText))]))
 
@@ -61,31 +70,6 @@ struct UploadsQueueTests: UploadsTestSupport {
         await store.finish()
 
         #expect(Set(discarded.value) == [staged, fileURL(TestFile.cText)])
-    }
-
-    @Test
-    func aQueuedFileKeepsItsSizeForTheList() async {
-        let store = makeStore(state())
-        let picked = pending(TestFile.aText, 0)
-        var queued = job(TestFile.aText, 0, .queued)
-        queued.size = TestFile.byteCount
-
-        await store.send(.enqueue([PendingUpload(
-            id: picked.id,
-            fileURL: picked.fileURL,
-            fileName: picked.fileName,
-            destination: picked.destination,
-            size: TestFile.byteCount
-        )])) {
-            $0.jobs = [queued]
-        }
-        await store.receive(\.startNextIfIdle) { markUploading(&$0, 0) }
-        await store.receive(\.uploadResponse) { markCompleted(&$0, 0) }
-        await store.receive(.delegate(.queueFinished(
-            summary(uploaded: 1, failed: 0, lastDestination: TestFolder.inbox, changedPaths: [TestFolder.inbox])
-        )))
-        await store.finish()
-        #expect(store.state.jobs[id: picked.id]?.size == TestFile.byteCount)
     }
 
     @Test
@@ -140,6 +124,54 @@ struct UploadsQueueTests: UploadsTestSupport {
         await store.finish()
     }
 
+    @Test("The staged copy is gone before the queue hears the file landed, so a crash cannot send it twice")
+    func aLandedFileIsDiscardedBeforeItsAnswer() async {
+        let store = makeStore(state([job(TestFile.aText, 0, .queued)]))
+
+        await store.send(.startNextIfIdle) { markUploading(&$0, 0) }
+        await store.receive(\.uploadResponse) {
+            #expect(discarded.value == [fileURL(TestFile.aText)])
+            markCompleted(&$0, 0)
+        }
+        await store.receive(\.delegate.queueFinished)
+    }
+
+    @Test("Files still waiting are counted for the next launch until they are done or cancelled")
+    func waitingUploadsAreRemembered() async {
+        @Shared(.unfinishedUploads) var unfinished
+        let waiting = [0, 1].map { id in
+            PendingUpload(
+                id: UUID(id),
+                fileURL: FileManager.default.temporaryDirectory.appendingPathComponent("\(id)"),
+                fileName: TestFile.aText,
+                destination: TestFolder.inbox
+            )
+        }
+        let store = makeStore(state(), upload: { _, _ in try await suspendUntilCancelled() })
+
+        await store.send(.enqueue(waiting)) {
+            $0.jobs = IdentifiedArray(uniqueElements: waiting.map { Job(upload: $0, progress: 0, status: .queued) })
+        }
+        #expect(unfinished == 2)
+        await store.receive(\.startNextIfIdle) { markUploading(&$0, 0) }
+        await store.send(.cancelAllButtonTapped) { $0.jobs = [] }
+        await store.receive(\.delegate.queueEmptied)
+        #expect(unfinished == 0)
+    }
+
+    @Test("A file landing in a new folder takes the folder's creation off the undo list")
+    func aLandedUploadForgetsTheCreationOfItsFolder() async {
+        @Shared(.inMemory(FileUndoEntry.sharedKey)) var undoStack: [FileUndoEntry] = []
+        let folder = BrowseFixtures.folder(TestFolder.inbox)
+        $undoStack.withLock { $0 = [FileUndoEntry(.madeNew(folder))] }
+        let store = makeStore(state([job(TestFile.aText, 0, .running)]))
+
+        await store.send(.uploadResponse(id: UUID(0), .success(true))) { markCompleted(&$0, 0) }
+        await store.receive(\.delegate.queueFinished)
+
+        #expect(undoStack.isEmpty)
+    }
+
     @Test
     func progressEstimatesTheTimeLeftFromTheRateSoFar() async {
         let startedAt = now.addingTimeInterval(-4)
@@ -151,6 +183,7 @@ struct UploadsQueueTests: UploadsTestSupport {
         await store.send(.progress(id: UUID(0), 0.5)) {
             $0.jobs[id: UUID(0)]?.progress = 0.5
             $0.jobs[id: UUID(0)]?.fractionPerSecond = 0.125
+            $0.jobs[id: UUID(0)]?.lastProgressAt = now
         }
         #expect(store.state.estimatedSecondsRemaining == 12)
     }
@@ -229,7 +262,7 @@ struct UploadsQueueTests: UploadsTestSupport {
         #expect(queue.overallProgress == 0.375)
         #expect(queue.remainingCount == 3)
         #expect(queue.completedCount == 1)
-        #expect(queue.currentJob?.fileName == TestFile.bText)
+        #expect(queue.currentJob?.upload.fileName == TestFile.bText)
         #expect(queue.hasClearableJobs)
     }
 
@@ -259,10 +292,8 @@ struct UploadsQueueTests: UploadsTestSupport {
     @Test
     func queueTotalCountsFinishedFilesAndTheOneInFlight() {
         let locale = Locale(identifier: "en_US")
-        var done = job(TestFile.aText, 0, .completed)
-        done.size = 1_000_000
-        var inFlight = job(TestFile.bText, 1, .running)
-        inFlight.size = 1_000_000
+        let done = job(TestFile.aText, 0, .completed, size: 1_000_000)
+        var inFlight = job(TestFile.bText, 1, .running, size: 1_000_000)
         inFlight.progress = 0.5
 
         #expect(state([done]).queueTotal(locale: locale) == TransferQueueTotal(

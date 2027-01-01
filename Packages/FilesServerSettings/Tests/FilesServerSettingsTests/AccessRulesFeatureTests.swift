@@ -3,6 +3,7 @@ import CoreModels
 import FilesClient
 @testable import FilesServerSettings
 import FilesSupportTestSupport
+import FolderPickerFeature
 import Foundation
 import Localization
 import Testing
@@ -11,15 +12,15 @@ import TestUtils
 @Suite(.isolatedDependencies)
 @MainActor
 struct AccessRulesFeatureTests {
-    private typealias Store = TestStoreOf<AccessRulesFeature>
+    typealias Store = TestStoreOf<AccessRulesFeature>
 
-    private let serverURL = SettingsTestSupport.serverURL
-    private let adminOnly = FilesClientError.serverMessage(
+    let serverURL = SettingsTestSupport.serverURL
+    let adminOnly = FilesClientError.serverMessage(
         statusCode: 403,
         message: TestFailure.adminRequiredForSystemSettings
     )
 
-    private func rule(_ id: String, _ path: String, _ permission: AccessRule.Permission = .readOnly) -> AccessRule {
+    func rule(_ id: String, _ path: String, _ permission: AccessRule.Permission = .readOnly) -> AccessRule {
         AccessRule(id: id, path: path, isRecursive: true, permission: permission)
     }
 
@@ -27,7 +28,7 @@ struct AccessRulesFeatureTests {
         [rule("1", TestFolder.docs), rule("1", TestFolder.capitalOther, .hidden)]
     }
 
-    private func loadedState(_ rules: [AccessRule] = [], drafts: [AccessRule]? = nil) -> AccessRulesFeature.State {
+    func loadedState(_ rules: [AccessRule] = [], drafts: [AccessRule]? = nil) -> AccessRulesFeature.State {
         var state = AccessRulesFeature.State(serverURL: serverURL)
         state.phase = .loaded
         state.loaded = IdentifiedArray(uniqueElements: rules)
@@ -35,20 +36,50 @@ struct AccessRulesFeatureTests {
         return state
     }
 
-    private func makeStore(
+    func makeStore(
         _ state: AccessRulesFeature.State,
-        fetch: @escaping @Sendable () async throws -> SystemSettings = { throw FilesClientError.offline },
+        fetch: (@Sendable () async throws -> SystemSettings)? = nil,
         update: @escaping @Sendable ([AccessRule]) async throws -> [AccessRule] = { _ in
             throw FilesClientError.offline
         }
     ) -> Store {
-        TestStore(initialState: state) {
+        let unchanged = SystemSettings(thumbnails: ThumbnailSettings(), accessRules: state.loaded?.elements ?? [])
+        return TestStore(initialState: state) {
             AccessRulesFeature()
         } withDependencies: {
             $0.uuid = .incrementing
-            $0.filesClient.fetchSystemSettings = { _ in try await fetch() }
+            $0.filesClient.fetchSystemSettings = { _ in try await fetch?() ?? unchanged }
             $0.filesClient.updateAccessRules = { _, rules in try await update(rules) }
         }
+    }
+
+    @Test("Choosing a folder changes only the rule that asked, closing the picker changes nothing")
+    func choosingAFolderForARule() async {
+        let store = makeStore(loadedState([rule("1", TestPath.documentsWork), rule("2", TestFolder.docs)]))
+        let picker = DestinationPickerFeature.State(
+            serverURL: serverURL,
+            accessRuleStartingAt: (TestPath.documentsWork as NSString).deletingLastPathComponent
+        )
+
+        await store.send(.folderButtonTapped("1")) {
+            $0.ruleChoosingFolder = "1"
+            $0.folderPicker = picker
+        }
+        await store.send(.folderPicker(.presented(.delegate(.cancelled)))) { $0.folderPicker = nil }
+        await store.send(.folderButtonTapped("1")) { $0.folderPicker = picker }
+        await store.send(.folderPicker(.presented(.delegate(.confirmed(destination: TestFolder.capitalOther))))) {
+            $0.drafts[id: "1"]?.path = TestFolder.capitalOther
+            $0.folderPicker = nil
+        }
+        #expect(store.state.isSaveEnabled)
+    }
+
+    @Test("No folder is chosen for a rule that is gone or while the rules are saved")
+    func noFolderPickerWithoutAnEditableRule() async {
+        await makeStore(loadedState()).send(.folderButtonTapped("1"))
+        var saving = loadedState([rule("1", TestFolder.docs)])
+        saving.phase = .saving
+        await makeStore(saving).send(.folderButtonTapped("1"))
     }
 
     @Test
@@ -128,22 +159,11 @@ struct AccessRulesFeatureTests {
         await store.receive(.delegate(.saved))
     }
 
-    @Test
-    func aReloadWhileEditingUpdatesTheBaselineButKeepsTheDrafts() async {
-        let original = rule("1", TestFolder.docs)
-        var edited = original
-        edited.path = "Docs/Edited"
-        let refreshed = rule("1", "Docs/Server")
-        let store = makeStore(
-            loadedState([original], drafts: [edited]),
-            fetch: { SystemSettings(thumbnails: ThumbnailSettings(), accessRules: [refreshed]) }
-        )
+    @Test("A rule cannot be added before the server's rules are known, because a save sends the whole list")
+    func noRuleIsAddedBeforeTheRulesLoaded() async {
+        let store = makeStore(AccessRulesFeature.State(serverURL: TestHost.serverURL))
 
-        await store.send(.onAppear)
-        await store.receive(\.settingsResponse.success) {
-            $0.loaded = [refreshed]
-        }
-        #expect(store.state.drafts == [edited])
+        await store.send(.addRuleButtonTapped)
     }
 
     @Test

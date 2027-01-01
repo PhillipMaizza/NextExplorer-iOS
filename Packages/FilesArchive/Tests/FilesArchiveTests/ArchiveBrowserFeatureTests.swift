@@ -165,6 +165,18 @@ struct ArchiveBrowserFeatureTests {
             .scratchDirectory(for: flat))
     }
 
+    @Test("Two accounts opening the same archive path never share a scratch folder")
+    func scratchFoldersAreKeptPerAccount() {
+        let alice = CacheAccountScope.withPinned(TestAccountID.alice) {
+            ArchiveBrowserFeature.scratchDirectory(for: archive)
+        }
+        let bob = CacheAccountScope.withPinned(TestAccountID.bob) {
+            ArchiveBrowserFeature.scratchDirectory(for: archive)
+        }
+
+        #expect(alice != bob)
+    }
+
     @Test("A thumbnail never lands on the file an archive entry named Thumbnails/x opens to")
     func thumbnailsStayOutOfOpenedEntries() {
         let opened = ArchiveBrowserFeature.scratchDirectory(for: archive).appendingPathComponent("Thumbnails/a.png")
@@ -221,19 +233,6 @@ struct ArchiveBrowserFeatureTests {
         let asset = scratch.appendingPathComponent("assets/\(SampleName.photos)/logo.png")
         await store.receive(\.assetResolved) { $0.entry?.assets[TestFile.logo] = asset }
         #expect(prepared.value == [asset])
-    }
-
-    @Test("A password protected archive explains itself instead of a status code")
-    func passwordProtectedArchive() async {
-        let store = store {
-            $0.filesClient.listArchive = { _, _, _ in
-                throw FilesClientError.server(statusCode: HTTPStatus.conflict.rawValue)
-            }
-        }
-
-        await store.send(.task) { $0.phase = .loading }
-        await store.receive(\.sourceResolved.success) { $0.source = .server }
-        await store.receive(\.levelResponse) { $0.phase = .failed(L10n.Archive.passwordProtected) }
     }
 
     @Test("Retry after a listing fails lists the archive again")

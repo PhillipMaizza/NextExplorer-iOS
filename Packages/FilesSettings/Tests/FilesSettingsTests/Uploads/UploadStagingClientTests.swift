@@ -18,27 +18,43 @@ struct UploadStagingClientTests {
         #expect(FileManager.default.fileExists(atPath: present.path) == false)
     }
 
-    @Test
-    func sweepStaleDeletesOldStagedFilesButKeepsRecentOnes() throws {
+    @Test("An old document staged for upload survives the sweep until it was staged before the cutoff", arguments: [
+        (Date.distantPast, true),
+        (Date.distantFuture, false),
+    ])
+    func sweepGoesByWhenAFileWasStaged(cutoff: Date, isKept: Bool) throws {
+        let directory = try temporaryFolder()
+        let staging = try temporaryFolder()
+        defer {
+            try? FileManager.default.removeItem(at: directory)
+            try? FileManager.default.removeItem(at: staging)
+        }
+        let document = directory.appendingPathComponent(SampleName.reportPDF)
+        try Data("x".utf8).write(to: document)
+        try FileManager.default.setAttributes([.modificationDate: MockDate.date], ofItemAtPath: document.path)
+        let staged = try #require(UploadStagingLocation.stage(document, into: staging).first)
+
+        UploadStagingLocation.sweepStale(in: [staging], olderThan: cutoff)
+
+        #expect(FileManager.default.fileExists(atPath: staged.fileURL.path) == isKept)
+    }
+
+    @Test("A document from last month queued in this run is still there after the app comes back")
+    func liveSweepKeepsWhatThisRunStaged() async throws {
         let directory = try temporaryFolder()
         defer { try? FileManager.default.removeItem(at: directory) }
-        let old = directory.appendingPathComponent(SampleName.notesText)
-        let fresh = directory.appendingPathComponent(SampleName.reportPDF)
-        try Data("x".utf8).write(to: old)
-        try Data("x".utf8).write(to: fresh)
-        try FileManager.default.setAttributes(
-            [.modificationDate: MockDate.date.addingTimeInterval(-1)],
-            ofItemAtPath: old.path
-        )
-        try FileManager.default.setAttributes(
-            [.modificationDate: MockDate.date.addingTimeInterval(1)],
-            ofItemAtPath: fresh.path
-        )
+        let document = directory.appendingPathComponent(SampleName.reportPDF)
+        try Data("x".utf8).write(to: document)
+        try FileManager.default.setAttributes([.modificationDate: MockDate.date], ofItemAtPath: document.path)
+        var staged: [PickedFile] = []
+        for await file in UploadStagingClient.liveValue.stageDocuments([document]) {
+            staged.append(file)
+        }
 
-        UploadStagingLocation.sweepStale(in: [directory], olderThan: MockDate.date)
+        await UploadStagingClient.liveValue.sweepStale()
 
-        #expect(FileManager.default.fileExists(atPath: old.path) == false)
-        #expect(FileManager.default.fileExists(atPath: fresh.path) == true)
+        #expect(staged.map { FileManager.default.fileExists(atPath: $0.fileURL.path) } == [true])
+        await UploadStagingClient.liveValue.discard(staged.map(\.fileURL))
     }
 
     @Test
@@ -52,6 +68,39 @@ struct UploadStagingClientTests {
 
         #expect(picked?.fileName == url.lastPathComponent)
         #expect(picked?.size == 128)
+    }
+
+    private func recording(_ contents: String) throws -> URL {
+        let url = FileManager.default.temporaryDirectory
+            .appendingPathComponent("\(TestID.name())-\(TestFile.cameraClip)")
+        try Data(contents.utf8).write(to: url)
+        return url
+    }
+
+    @Test("A recording handed over twice stays staged")
+    func aRecordingHandedOverTwiceStaysStaged() throws {
+        let movie = try recording(TestValue.mine)
+
+        let staged = try #require(UploadStagingLocation.stageRecording(movie, at: MockDate.date))
+        defer { try? FileManager.default.removeItem(at: staged) }
+        let again = UploadStagingLocation.stageRecording(movie, at: MockDate.date)
+
+        #expect(again == nil)
+        #expect(try Data(contentsOf: staged) == Data(TestValue.mine.utf8))
+    }
+
+    @Test("Two recordings that end in the same second are both staged")
+    func recordingsOfTheSameSecondAreBothStaged() throws {
+        let date = MockDate.date.addingTimeInterval(1)
+        let first = try #require(try UploadStagingLocation.stageRecording(recording(TestValue.mine), at: date))
+        let second = try #require(try UploadStagingLocation.stageRecording(recording(TestValue.hello), at: date))
+        defer {
+            try? FileManager.default.removeItem(at: first)
+            try? FileManager.default.removeItem(at: second)
+        }
+
+        #expect(try Data(contentsOf: first) == Data(TestValue.mine.utf8))
+        #expect(try Data(contentsOf: second) == Data(TestValue.hello.utf8))
     }
 
     @Test

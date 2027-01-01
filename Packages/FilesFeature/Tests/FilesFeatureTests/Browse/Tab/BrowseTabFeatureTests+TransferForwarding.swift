@@ -15,12 +15,12 @@ extension BrowseTabFeatureTests {
     func theRootForwardsTransferRequests() async {
         let store = makeStore()
 
-        await store.send(.root(.delegate(.downloadRequested([report]))))
-        await store.receive(.delegate(.downloadRequested([report])))
-        await store.send(.root(.delegate(.offlinePinRequested([report]))))
-        await store.receive(.delegate(.offlinePinRequested([report])))
-        await store.send(.root(.delegate(.offlineUnpinRequested(path: report.id))))
-        await store.receive(.delegate(.offlineUnpinRequested(path: report.id)))
+        await store.send(.root(.delegate(.tab(.downloadRequested([report])))))
+        await store.receive(.delegate(.tab(.downloadRequested([report]))))
+        await store.send(.root(.delegate(.tab(.offlinePinRequested([report])))))
+        await store.receive(.delegate(.tab(.offlinePinRequested([report]))))
+        await store.send(.root(.delegate(.tab(.offlineUnpinRequested(path: report.id)))))
+        await store.receive(.delegate(.tab(.offlineUnpinRequested(path: report.id))))
     }
 
     @Test("A pushed folder passes its download, pin and unpin requests up to the tab")
@@ -29,11 +29,11 @@ extension BrowseTabFeatureTests {
         let id = state.path.ids[0]
         let store = makeStore(state)
 
-        await store.send(.path(.element(id: id, action: .delegate(.downloadRequested([report])))))
-        await store.receive(.delegate(.downloadRequested([report])))
-        await store.send(.path(.element(id: id, action: .delegate(.offlinePinRequested([report])))))
-        await store.receive(.delegate(.offlinePinRequested([report])))
-        await store.send(.path(.element(id: id, action: .delegate(.offlineUnpinRequested(path: report.id)))))
-        await store.receive(.delegate(.offlineUnpinRequested(path: report.id)))
+        await store.send(.path(.element(id: id, action: .delegate(.tab(.downloadRequested([report]))))))
+        await store.receive(.delegate(.tab(.downloadRequested([report]))))
+        await store.send(.path(.element(id: id, action: .delegate(.tab(.offlinePinRequested([report]))))))
+        await store.receive(.delegate(.tab(.offlinePinRequested([report]))))
+        await store.send(.path(.element(id: id, action: .delegate(.tab(.offlineUnpinRequested(path: report.id))))))
+        await store.receive(.delegate(.tab(.offlineUnpinRequested(path: report.id))))
     }
 }

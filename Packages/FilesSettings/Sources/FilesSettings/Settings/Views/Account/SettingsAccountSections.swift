@@ -67,26 +67,23 @@ struct SettingsAccountsSection: View {
 
 struct SettingsSignOutSection: View {
     let store: StoreOf<SettingsFeature>
-    @Environment(\.isSplitViewDetail) private var isSplitViewDetail
 
     var body: some View {
-        if !isSplitViewDetail {
-            Section {
-                DSNavigationRow(
-                    title: store.account.isSigningOut ? L10n.Settings.signingOut : L10n.Settings.signOutButton,
-                    icon: IconKit.signOut,
-                    accessory: .none,
-                    role: .destructive,
-                    isLoading: store.account.isSigningOut
-                ) {
-                    store.send(.account(.signOutButtonTapped))
-                }
-                .animation(DSMotion.quickFade, value: store.account.isSigningOut)
-            } footer: {
-                SettingsVersionFooter(store: store)
+        Section {
+            DSNavigationRow(
+                title: store.account.isSigningOut ? L10n.Settings.signingOut : L10n.Settings.signOutButton,
+                icon: IconKit.signOut,
+                accessory: .none,
+                role: .destructive,
+                isLoading: store.account.isSigningOut
+            ) {
+                store.send(.account(.signOutButtonTapped))
             }
-            .listRowBackground(Color.backgroundSecondary)
+            .animation(DSMotion.quickFade, value: store.account.isSigningOut)
+        } footer: {
+            SettingsVersionFooter(store: store)
         }
+        .settingsRowBackground()
     }
 }
 

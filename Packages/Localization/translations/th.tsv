@@ -1799,3 +1799,6 @@ serverCertificate.changedTitle	ใบรับรองของเซิร์�
 serverCertificate.changedMessage	“%1$@” แสดงใบรับรองที่ต่างจากใบที่คุณเชื่อถือ อาจมีผู้ดักฟังอยู่ เชื่อถือเฉพาะเมื่อคุณทราบว่ามีการเปลี่ยนใบรับรองและลายนิ้วมือนี้ตรงกับเซิร์ฟเวอร์ของคุณ:\n\n%2$@
 serverCertificate.trustNew	เชื่อถือใบใหม่
 serverSettings.detailSeparator	 · 
+settings.maxUploadSize	ขนาดอัปโหลดสูงสุด
+settings.maxUploadSizeHelp	ต่อไฟล์ หน่วยเป็น MB โดย 0 หมายถึงไม่จำกัด
+uploads.overLimit	ไฟล์มีขนาดใหญ่กว่าขนาดอัปโหลดสูงสุดที่คุณตั้งไว้

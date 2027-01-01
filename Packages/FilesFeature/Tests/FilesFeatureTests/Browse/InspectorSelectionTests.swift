@@ -169,7 +169,7 @@ import FilesSupportTestSupport
                 $0.isBulkActionInFlight = false
                 $0.favoritePaths = [invoices.id, photos.id]
             }
-            await store.receive(.delegate(.favoritesChanged))
+            await store.receive(.delegate(.tab(.favoritesChanged)))
         }
 
         @Test("Copy To on the selection opens the copy picker for every selected item")

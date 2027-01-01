@@ -58,7 +58,7 @@ struct FavoritesReorderAndEditTests: FavoritesTestSupport {
         await store.send(.favoritesMoved(IndexSet(integer: 2), 0)) { $0.favorites = [c, a, b] }
         await receiveSearchPaths(store, [c, a, b])
         await store.receive(\.reorderResponse.success) { $0.favorites = IdentifiedArray(uniqueElements: reordered) }
-        await store.receive(.delegate(.favoritesChanged))
+        await store.receive(.delegate(.tab(.favoritesChanged)))
 
         #expect(recorded.value == ["c", "a", "b"])
     }
@@ -128,6 +128,6 @@ struct FavoritesReorderAndEditTests: FavoritesTestSupport {
             $0.favorites[id: "f1"] = updated
             $0.editSheet = nil
         }
-        await store.receive(.delegate(.favoritesChanged))
+        await store.receive(.delegate(.tab(.favoritesChanged)))
     }
 }

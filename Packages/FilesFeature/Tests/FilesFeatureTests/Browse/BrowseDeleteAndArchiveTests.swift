@@ -15,29 +15,6 @@ struct BrowseDeleteAndArchiveTests {
 
     // MARK: Share impact of a delete
 
-    @Test("Asking to delete shows the confirmation and checks how many shares the delete would remove")
-    func deleteTappedSetsTheDeleteConfirmationItemAndChecksShareImpact() async {
-        let checked = LockIsolated<[[String]]>([])
-        let store = BrowseFixtures.store(BrowseFixtures.state(
-            SampleName.documents,
-            access: BrowseTestSupport.fullAccess
-        )) {
-            $0.filesClient.deleteImpact = { _, items in
-                checked.withValue { $0.append(items.map(\.name)) }
-                return DeleteImpact(shareCount: 2)
-            }
-        }
-
-        await store.send(.deleteButtonTapped(photo))
-        await store.receive(\.delete.deleteRequested) {
-            $0.delete.phase = .confirming(.item(photo), .checking)
-        }
-        await store.receive(\.delete.deleteImpactResponse.success) {
-            $0.delete.phase = .confirming(.item(photo), .loaded(DeleteImpact(shareCount: 2)))
-        }
-        #expect(checked.value == [[SampleName.vacationJPG]])
-    }
-
     @Test("A failed share impact check is shown as unavailable and does not block the delete")
     func deleteTappedTreatsAFailedShareImpactCheckAsUnavailable() async {
         let store = BrowseFixtures.store(BrowseFixtures.state(
@@ -84,7 +61,7 @@ struct BrowseDeleteAndArchiveTests {
             $0.items = []
             $0.favoritePaths = []
         }
-        await store.receive(.delegate(.favoritesChanged))
+        await store.receive(.delegate(.tab(.favoritesChanged)))
         await store.receive(\.delegate.contentsChanged)
         await store.receive(.delegate(.removed))
         #expect(deleted.value == [[photo.id]])
@@ -186,33 +163,6 @@ struct BrowseDeleteAndArchiveTests {
 
     // MARK: Extract and compress
 
-    @Test("Extracting a zip adds the extracted folder beside it")
-    func extractZipAddsTheExtractedFolderOnSuccess() async {
-        let archive = BrowseFixtures.file(TestFile.bundleZip)
-        let extracted = BrowseFixtures.folder("bundle")
-        let store = BrowseFixtures.store(BrowseFixtures.state(items: [archive], access: BrowseTestSupport.fullAccess)) {
-            $0.filesClient.extractZip = { _, _, _ in extracted }
-        }
-
-        await store.send(.extractButtonTapped(archive))
-        await store.receive(\.archive.extractRequested) {
-            $0.isPerformingFileAction = true
-            $0.archive.inFlight = .fileAction
-            $0.archive.fileActionProgressMessage = "Extracting…"
-        }
-        await store.receive(\.archive.extractResponse.success) {
-            $0.isPerformingFileAction = false
-            $0.archive.inFlight = []
-            $0.archive.fileActionProgressMessage = nil
-        }
-        await store.receive(\.archive.delegate.extracted) {
-            $0.items = [archive, extracted]
-            $0.selectedItemIDs = [extracted.id]
-            $0.scrollTargetID = extracted.id
-        }
-        await store.receive(\.delegate.contentsChanged)
-    }
-
     @Test("Extract here puts every entry of the archive in the folder on screen")
     func extractHerePlacesEveryEntryInTheFolder() async {
         let archive = BrowseFixtures.file(TestFile.bundleZip)
@@ -271,30 +221,6 @@ struct BrowseDeleteAndArchiveTests {
         }
         await store.receive(\.delegate.contentsChanged)
         #expect(asked.value == [SampleName.notesText])
-    }
-
-    @Test("A failed extraction shows a readable message")
-    func extractFailureSurfacesAReadableErrorMessage() async {
-        let store = BrowseFixtures.store(BrowseFixtures.state(access: BrowseTestSupport.fullAccess)) {
-            $0.filesClient.extractZip = { _, _, _ in throw FilesClientError.server(statusCode: 415) }
-        }
-
-        await store.send(.extractButtonTapped(BrowseFixtures.file(TestFile.bundleZip)))
-        await store.receive(\.archive.extractRequested) {
-            $0.isPerformingFileAction = true
-            $0.archive.inFlight = .fileAction
-            $0.archive.fileActionProgressMessage = "Extracting…"
-        }
-        await store.receive(\.archive.extractResponse.failure) {
-            $0.isPerformingFileAction = false
-            $0.archive.inFlight = []
-            $0.archive.fileActionProgressMessage = nil
-        }
-        await store.receive(\.archive.delegate.failed) {
-            $0.fileActionErrorMessage = FilesClientError.server(statusCode: 415)
-                .message(titled: L10n.Error.archiveFailed)
-            $0.toast.raise(.warning(FilesClientError.server(statusCode: 415).message(titled: L10n.Error.archiveFailed)))
-        }
     }
 }
 

@@ -3,7 +3,7 @@ import SwiftUI
 
 public extension View {
     func liftsToasts() -> some View {
-        modifier(ToastLift())
+        modifier(ToastLift(report: DSToastPresenter.shared.setAccessory))
     }
 
     func raisesToast(_ message: Binding<DSToastMessage?>) -> some View {
@@ -11,7 +11,8 @@ public extension View {
     }
 }
 
-private struct ToastLift: ViewModifier {
+struct ToastLift: ViewModifier {
+    let report: @MainActor (UUID, CGFloat?) -> Void
     @State private var id = UUID()
     @State private var height = CGFloat.zero
     @State private var isShown = false
@@ -20,15 +21,15 @@ private struct ToastLift: ViewModifier {
         content
             .onGeometryChange(for: CGFloat.self, of: \.size.height) {
                 height = $0
-                if isShown { DSToastPresenter.shared.setAccessory(id, height: $0) }
+                if isShown { report(id, $0) }
             }
             .onAppear {
                 isShown = true
-                DSToastPresenter.shared.setAccessory(id, height: height)
+                report(id, height)
             }
             .onDisappear {
                 isShown = false
-                DSToastPresenter.shared.setAccessory(id, height: nil)
+                report(id, nil)
             }
     }
 }

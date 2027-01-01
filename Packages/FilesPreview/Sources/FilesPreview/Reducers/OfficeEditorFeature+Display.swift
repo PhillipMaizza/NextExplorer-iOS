@@ -5,6 +5,7 @@ extension OfficeEditorFeature.SaveState {
         switch self {
         case .saved: L10n.OfficeEditor.saved
         case .saving: L10n.OfficeEditor.saving
+        case .failed: L10n.Common.saveFailedTitle
         }
     }
 }

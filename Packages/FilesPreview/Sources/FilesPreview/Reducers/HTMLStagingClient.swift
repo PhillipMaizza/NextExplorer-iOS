@@ -2,6 +2,7 @@ import Dependencies
 import DependenciesMacros
 import FilesClient
 import Foundation
+import NXTFoundation
 
 @DependencyClient
 struct HTMLStagingClient: Sendable {
@@ -16,7 +17,7 @@ extension HTMLStagingClient: DependencyKey {
     static let liveValue = HTMLStagingClient(stage: { cacheKey, html, resolveAsset in
         let directory = FileManager.default.temporaryDirectory
             .appendingPathComponent(SessionScratchLocation.htmlPreview, isDirectory: true)
-            .appendingPathComponent(cacheKey.replacingOccurrences(of: "/", with: "_"), isDirectory: true)
+            .appendingPathComponent(CacheAccountScope.scopedFileName(cacheKey.sha256Hex()), isDirectory: true)
         return await HTMLPageStaging.writePage(html, into: directory, resolveAsset: resolveAsset)
     })
     static let testValue = HTMLStagingClient()

@@ -27,7 +27,7 @@ struct BrowsePreviewFeatureTests {
         let size = Int64(edited.utf8.count)
         let store = TestStore(initialState: previewing()) { BrowsePreviewFeature() } withDependencies: {
             $0.date = .constant(MockDate.date)
-            $0.filesClient.saveTextContent = { _, _, _ in }
+            $0.filesClient.saveTextContent = { _, _, text in text }
         }
 
         await store.send(.textSaveButtonTapped(edited))
@@ -42,6 +42,23 @@ struct BrowsePreviewFeatureTests {
             $0.textPreview.notice = .saved
         }
         await store.receive(.delegate(.saved(path: notes.id, dateModified: MockDate.date, size: size)))
+    }
+
+    @Test("Saving text into a new or copied file takes its creation off the undo list, so Undo cannot delete the text")
+    func aSaveForgetsTheCreationOfItsFile() async {
+        @Shared(.inMemory(FileUndoEntry.sharedKey)) var undoStack: [FileUndoEntry] = []
+        let other = FileUndoEntry(.renamed(notes, previousName: SampleName.reportPDF))
+        $undoStack.withLock { $0 = [FileUndoEntry(.madeNew(notes)), FileUndoEntry(.created([notes])), other] }
+        var initial = previewing()
+        initial.previewItem = nil
+        let store = TestStore(initialState: initial) { BrowsePreviewFeature() } withDependencies: {
+            $0.date = .constant(MockDate.date)
+        }
+
+        await store.send(.textSaveResponse(path: notes.id, result: .success(EditorText(TestValue.hello))))
+        await store.receive(\.delegate.saved)
+
+        #expect(undoStack == [other])
     }
 
     @Test("A save that fails after its file closed is handed to the screen to show")
@@ -105,7 +122,7 @@ extension BrowsePreviewFeatureTests {
         let store = TestStore(initialState: initial) {
             BrowsePreviewFeature()
         } withDependencies: {
-            $0.filesClient.fetchTextContent = { _, _ in TestValue.helloWorld }
+            $0.filesClient.fetchTextContent = { _, _ in EditorText(TestValue.helloWorld) }
         }
 
         await store.send(.textContentRetryButtonTapped) { $0.textPhase = .loading }
@@ -169,7 +186,7 @@ extension BrowsePreviewFeatureTests {
         state.textPreview.draft = "typed"
         let store = TestStore(initialState: state) { BrowsePreviewFeature() }
 
-        await store.send(.textContentResponse(.success(TestValue.fresh))) {
+        await store.send(.textContentResponse(.success(EditorText(TestValue.fresh)))) {
             $0.textContent = TestValue.fresh
             $0.textPreview.draft = nil
         }

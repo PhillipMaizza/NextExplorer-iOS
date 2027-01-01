@@ -15,23 +15,8 @@ extension SettingsFeature {
         case .storage(.delegate(.allDownloadsRemoved)):
             .send(.delegate(.allDownloadsRemoved))
 
-        case let .offline(.delegate(.startOfflineDownload(items))):
-            .send(.delegate(.startOfflineDownload(items)))
-
-        case .offline(.delegate(.cancelOfflineDownload)):
-            .send(.delegate(.cancelOfflineDownload))
-
-        case .offline(.delegate(.openDownloadQueue)):
-            .send(.delegate(.openDownloadQueue))
-
-        case .offline(.delegate(.resyncOffline)):
-            .send(.delegate(.resyncOffline))
-
-        case .offline(.delegate(.removeOfflineFiles)):
-            .send(.delegate(.removeOfflineFiles))
-
-        case .offline(.delegate(.offlineRootsRemoved)):
-            .send(.delegate(.offlineRootsRemoved))
+        case let .offline(.delegate(request)):
+            .send(.delegate(.offline(request)))
 
         case .macCategorySelected, .categoryLeft, .selectionDiscardConfirmed, .selectionDiscardCancelled,
              .macWindowAppeared, .macWindowDisappeared, .discardPromptRequested, .licensesButtonTapped,

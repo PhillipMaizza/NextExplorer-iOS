@@ -16,7 +16,7 @@ struct VersionedFilesPageCall: Equatable, Sendable {
 /// A version deletion request a test recorded; `nil` versions means every version.
 struct VersionedFilesDeleteCall: Equatable, Sendable {
     let fileID: String
-    let versionIDs: [String]?
+    let versionIDs: [String]
 }
 
 /// The builders the versions list suites share. Each suite owns its gate and recorders.
@@ -50,7 +50,7 @@ extension VersionedFilesTestSupport {
             VersionedFilesPage()
         },
         detail: @escaping @Sendable (String) async throws -> VersionedFileDetail = { _ in VersionedFileDetail() },
-        delete: @escaping @Sendable (String, [String]?) async throws -> VersionsDeletion = { _, _ in
+        delete: @escaping @Sendable (String, [String]) async throws -> VersionsDeletion = { _, _ in
             VersionsDeletion()
         }
     ) -> Store {

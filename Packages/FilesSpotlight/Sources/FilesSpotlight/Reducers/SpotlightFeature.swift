@@ -47,8 +47,7 @@ public struct SpotlightFeature {
         }
 
         var canShowMore: Bool {
-            guard case .firstOnly = shortfall, let last = FilesClient.searchLimitSteps.last else { return false }
-            return limit < last
+            shortfall.widerLimit(than: limit) != nil
         }
 
         var hasBody: Bool {
@@ -172,8 +171,8 @@ public struct SpotlightFeature {
                 return .none
 
             case .showMoreButtonTapped:
-                guard state.canShowMore else { return .none }
-                state.limit = FilesClient.searchLimitSteps.first { $0 > state.limit } ?? state.limit
+                guard let limit = state.shortfall.widerLimit(than: state.limit) else { return .none }
+                state.limit = limit
                 state.phase = .loading
                 return search(state, isDebounced: false)
 

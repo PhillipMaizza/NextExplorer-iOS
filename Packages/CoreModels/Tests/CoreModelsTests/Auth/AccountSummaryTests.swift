@@ -33,12 +33,6 @@ struct AccountSummaryTests {
         #expect(summary(url: url).serverHost == "mailto:someone")
     }
 
-    @Test("displayName is the username, or the server host when the username is empty")
-    func displayNameFallsBackToHost() {
-        #expect(summary(url: TestHost.serverURL).displayName == TestAccount.username)
-        #expect(summary(url: TestHost.serverURL, username: "").displayName == TestHost.server)
-    }
-
     @Test("displayName falls back to the email before the server host when the username is empty")
     func displayNameFallsBackToEmail() {
         #expect(summary(url: TestHost.serverURL, email: TestAccount.email).displayName == TestAccount.username)

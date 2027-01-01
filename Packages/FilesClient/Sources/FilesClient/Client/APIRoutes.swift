@@ -21,7 +21,6 @@ enum APIPath {
     static let trashRestore = "api/trash/restore"
     static let trashRestoreTo = "api/trash/restore-to"
     static let trashDelete = "api/trash/delete"
-    static let trashEmpty = "api/trash/empty"
     static let branding = ServerPath.branding
     static let uploadLogo = "api/settings/upload-logo"
     static let features = "api/features"

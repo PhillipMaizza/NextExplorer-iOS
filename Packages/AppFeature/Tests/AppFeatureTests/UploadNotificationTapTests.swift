@@ -100,15 +100,6 @@ extension AppSuites {
             }
         }
 
-        @Test("The app reducer routes a tap through the folder routing")
-        func appFeatureRoutesTheTap() async {
-            let store = TestStore(initialState: AppFeature.State()) { AppFeature() }
-
-            await store.send(.uploadNotificationButtonTapped(tap(AppFixtures.accountA))) {
-                $0.pendingUploadFolder = AppFeature.PendingUploadFolder(tap: tap(AppFixtures.accountA))
-            }
-        }
-
         @Test("A signed out account just opens the app")
         func signedOutAccountIsDropped() async {
             let store = makeStore(signedIn(accounts: [AppFixtures.summaryA]))

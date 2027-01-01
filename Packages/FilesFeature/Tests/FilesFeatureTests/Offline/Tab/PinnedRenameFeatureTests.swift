@@ -129,8 +129,8 @@ struct OfflineTabPinnedRenameTests {
         }
 
         await store.send(.pinnedRename(.delegate(.renamed(from: root.path, to: renamed))))
-        await store.receive(.delegate(.offlineUnpinRequested(path: root.path)))
-        await store.receive(.delegate(.offlinePinRequested([renamed])))
+        await store.receive(.delegate(.tab(.offlineUnpinRequested(path: root.path))))
+        await store.receive(.delegate(.tab(.offlinePinRequested([renamed]))))
     }
 
     @Test("A failed pinned rename shows its reason")

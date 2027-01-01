@@ -15,6 +15,10 @@ import TestUtils
         let serverURL = SettingsTestSupport.serverURL
         let access = BrowseTestSupport.fullAccess
 
+        private enum Constants {
+            static let savesAtOnce = 24
+        }
+
         nonisolated static func downloadedFile(_ contents: String) throws -> URL {
             let url = FileManager.default.temporaryDirectory.appendingPathComponent(TestID.name())
             try Data(contents.utf8).write(to: url)
@@ -85,6 +89,84 @@ import TestUtils
                 .mine)
             #expect(contained.deletingLastPathComponent().standardizedFileURL == folder.standardizedFileURL)
             #expect(contained.lastPathComponent == TestFile.escapeText)
+        }
+
+        @Test("A file that takes the name while the download runs is kept", arguments: [false, true])
+        func aFileThatTakesTheNameMeanwhileIsKept(isDirectory: Bool) async throws {
+            let folder = try temporaryFolder()
+            let photo = BrowseFixtures.file(TestFile.aPhoto, in: TestFolder.trip, kind: TestKind.photo, size: 5)
+            let item = isDirectory ? BrowseFixtures.folder(TestFolder.trip) : photo
+            let taken = folder.appendingPathComponent(item.name)
+            let access = access
+            let client = FilesClient().with {
+                $0.browse = { _, path in BrowseResult(items: [photo], access: access, path: path) }
+                $0.downloadItem = { _, _, _ in
+                    try Data(TestValue.mine.utf8).write(to: taken)
+                    return try Self.downloadedFile(TestValue.hello)
+                }
+            }
+
+            let saved = try await MacDownloadSaving.save(
+                DownloadSaveRequest(item: item, target: .into(folder)), serverURL: serverURL, filesClient: client
+            ) { _ in }
+
+            #expect(try Data(contentsOf: taken) == Data(TestValue.mine.utf8))
+            #expect(saved != taken)
+            let file = isDirectory ? saved.appendingPathComponent(photo.name) : saved
+            #expect(try Data(contentsOf: file) == Data(TestValue.hello.utf8))
+        }
+
+        @Test("Saves of the same name that finish together all keep their file")
+        func savesThatFinishTogetherAllKeepTheirFile() async throws {
+            let folder = try temporaryFolder()
+            let item = BrowseFixtures.file(TestFile.aPhoto, in: TestFolder.trip, kind: TestKind.photo, size: 5)
+            let client = FilesClient()
+                .with { $0.downloadItem = { _, _, _ in try Self.downloadedFile(TestValue.hello) } }
+            let request = DownloadSaveRequest(item: item, target: .into(folder))
+            let serverURL = serverURL
+
+            let saved = try await withThrowingTaskGroup(of: URL.self) { group in
+                for _ in 0 ..< Constants.savesAtOnce {
+                    group.addTask {
+                        try await MacDownloadSaving.save(request, serverURL: serverURL, filesClient: client) { _ in }
+                    }
+                }
+                var saved: Set<URL> = []
+                for try await url in group {
+                    saved.insert(url)
+                }
+                return saved
+            }
+
+            #expect(saved.count == Constants.savesAtOnce)
+            #expect(try FileManager.default.contentsOfDirectory(atPath: folder.path).count == Constants.savesAtOnce)
+        }
+
+        @Test("A server folder whose files differ only in case keeps every file on a volume that ignores case")
+        func namesThatDifferOnlyInCaseAreAllSaved() async throws {
+            let lower = BrowseFixtures.file(TestFile.aText, in: TestFolder.trip, kind: TestKind.text, size: 1)
+            let upper = BrowseFixtures.file(
+                TestFile.aText.uppercased(),
+                in: TestFolder.trip,
+                kind: TestKind.text,
+                size: 1
+            )
+            let target = try temporaryFolder().appendingPathComponent(TestFolder.trip)
+            let access = access
+            let client = FilesClient().with {
+                $0.browse = { _, path in BrowseResult(items: [lower, upper], access: access, path: path) }
+                $0.downloadItem = { _, item, _ in try Self.downloadedFile(item.name) }
+            }
+
+            let saved = try await MacDownloadSaving.save(
+                DownloadSaveRequest(item: BrowseFixtures.folder(TestFolder.trip), target: .replacing(target)),
+                serverURL: serverURL,
+                filesClient: client
+            ) { _ in }
+
+            let contents = try FileManager.default.contentsOfDirectory(at: saved, includingPropertiesForKeys: nil)
+                .map { try String(contentsOf: $0, encoding: .utf8) }
+            #expect(Set(contents) == [lower.name, upper.name])
         }
 
         @Test("A folder is recreated as a real folder tree with byte progress")

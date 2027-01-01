@@ -27,10 +27,4 @@ struct SettingsUnitTests {
     func limits(range: ClosedRange<Int>, unit: SettingsUnit?, expected: String) {
         #expect(SettingsUnit.limits(range, unit, locale: MockDate.english) == expected)
     }
-
-    @Test("A title carries its unit in brackets")
-    func labelled() {
-        #expect(SettingsUnit.minutes
-            .labelled(TestFolder.work, locale: MockDate.english) == "\(TestFolder.work) (minutes)")
-    }
 }

@@ -366,7 +366,7 @@ public struct TextFilePreviewView: View {
     )
 }
 
-public enum TextLoadState: Equatable {
+public enum TextLoadState: Equatable, Sendable {
     case idle
     case loading
     case saving

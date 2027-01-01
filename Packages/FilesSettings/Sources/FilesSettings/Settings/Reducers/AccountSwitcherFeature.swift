@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import CoreModels
+import DesignSystem
 import Foundation
 import Localization
 
@@ -13,7 +14,7 @@ public struct AccountSwitcherFeature {
         var accountPendingSwitch: String?
         var accountPendingSwitchConfirmation: AccountSummary?
         var card = AccountCardPhase.hidden
-        var disclosure = AccountsDisclosure.collapsed
+        var disclosure = DisclosureState.collapsed
         @Shared(.inMemory(AccountSummary.sharedKey)) var accounts: [AccountSummary] = []
 
         var isSigningOut: Bool {
@@ -201,7 +202,7 @@ public struct AccountSwitcherFeature {
     func reduceAccountCard(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case .accountsDisclosureToggled:
-            state.disclosure = state.disclosure.toggled
+            state.disclosure.toggle()
             return .none
 
         case let .switchAccountRequested(account):

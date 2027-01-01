@@ -66,4 +66,20 @@ public extension [FileUndoEntry] {
             removeFirst(count - FileUndoEntry.limit)
         }
     }
+
+    mutating func forgetCreation(of path: String) {
+        removeAll { entry in
+            switch entry.kind {
+            case let .created(items): items.contains { $0.holds(path) }
+            case let .madeNew(item): item.holds(path)
+            case .moved, .renamed, .trashed: false
+            }
+        }
+    }
+}
+
+private extension FileItem {
+    func holds(_ path: String) -> Bool {
+        path == id || path.hasPrefix(id + "/")
+    }
 }

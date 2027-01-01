@@ -46,10 +46,10 @@ struct MainTabOfflineParityTests: MainTabTestSupport {
     @Test(
         "A folder pinned from any screen keeps the same files and listing",
         arguments: [
-            Source(name: "Browse context menu", action: .browse(.delegate(.offlinePinRequested([Fixture.docs])))),
-            Source(name: "Favorites", action: .favorites(.delegate(.offlinePinRequested([Fixture.docs])))),
-            Source(name: "Settings", action: .settings(.delegate(.startOfflineDownload([Fixture.docs])))),
-            Source(name: "Offline tab", action: .downloads(.delegate(.offlinePinRequested([Fixture.docs])))),
+            Source(name: "Browse context menu", action: .browse(.delegate(.tab(.offlinePinRequested([Fixture.docs]))))),
+            Source(name: "Favorites", action: .favorites(.delegate(.tab(.offlinePinRequested([Fixture.docs]))))),
+            Source(name: "Settings", action: .settings(.delegate(.offline(.startOfflineDownload([Fixture.docs]))))),
+            Source(name: "Offline tab", action: .downloads(.delegate(.tab(.offlinePinRequested([Fixture.docs]))))),
         ]
     )
     func everyScreenKeepsTheSameFolder(_ source: Source) async {
@@ -71,8 +71,11 @@ struct MainTabOfflineParityTests: MainTabTestSupport {
     @Test(
         "A file pinned from the context menu or Settings is downloaded the same way",
         arguments: [
-            Source(name: "Browse context menu", action: .browse(.delegate(.offlinePinRequested([Fixture.photo])))),
-            Source(name: "Settings", action: .settings(.delegate(.startOfflineDownload([Fixture.photo])))),
+            Source(
+                name: "Browse context menu",
+                action: .browse(.delegate(.tab(.offlinePinRequested([Fixture.photo]))))
+            ),
+            Source(name: "Settings", action: .settings(.delegate(.offline(.startOfflineDownload([Fixture.photo]))))),
         ]
     )
     func aFileIsKeptTheSameWay(_ source: Source) async {

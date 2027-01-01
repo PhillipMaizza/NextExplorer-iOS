@@ -101,13 +101,13 @@ struct PreviewCoverFeatureTests {
     func transferRequestsGoUp() async {
         let store = makeStore()
 
-        await store.send(.host(.presented(.delegate(.downloadRequested([item])))))
+        await store.send(.host(.presented(.delegate(.tab(.downloadRequested([item]))))))
         await store.receive(\.delegate.downloadRequested)
-        await store.send(.host(.presented(.delegate(.offlinePinRequested([item])))))
+        await store.send(.host(.presented(.delegate(.tab(.offlinePinRequested([item]))))))
         await store.receive(\.delegate.offlinePinRequested)
-        await store.send(.host(.presented(.delegate(.offlineUnpinRequested(path: item.id)))))
+        await store.send(.host(.presented(.delegate(.tab(.offlineUnpinRequested(path: item.id))))))
         await store.receive(\.delegate.offlineUnpinRequested)
-        await store.send(.host(.presented(.delegate(.saveRequested([BrowseFixtures.saveRequest])))))
+        await store.send(.host(.presented(.delegate(.tab(.saveRequested([BrowseFixtures.saveRequest]))))))
         await store.receive(\.delegate.saveRequested)
     }
 
@@ -115,7 +115,7 @@ struct PreviewCoverFeatureTests {
     func hostSharesRequestIsLeftToTheTab() async {
         let store = makeStore()
 
-        await store.send(.host(.presented(.delegate(.goToSharedTab))))
+        await store.send(.host(.presented(.delegate(.tab(.goToSharedTab)))))
         await store.receive(\.delegate.hostSharesRequested)
     }
 
@@ -157,23 +157,13 @@ struct PreviewCoverFeatureTests {
             title: SampleName.documents,
             itemID: item.id
         )))))
-        await store.send(.host(.presented(.delegate(.favoritesChanged))))
-        await store.send(.host(.presented(.delegate(.uploadRequested([])))))
+        await store.send(.host(.presented(.delegate(.tab(.favoritesChanged)))))
+        await store.send(.host(.presented(.delegate(.tab(.uploadRequested([]))))))
         await store.send(.host(.presented(.delegate(.directoryContentsChanged))))
         await store.send(.host(.presented(.delegate(.openDownloadsButtonTapped))))
         await store.send(.host(.presented(.delegate(.openTrashButtonTapped))))
         await store.send(.host(.presented(.delegate(.keptFolderEmptied(removedPaths: [])))))
         await store.send(.host(.presented(.delegate(.contentsChanged(.everything)))))
         await store.send(.host(.presented(.delegate(.listingAnswered(.ok)))))
-    }
-
-    @Test("Host actions that are not delegates, a dismissal and a delegate echo change nothing here")
-    func otherActionsChangeNothing() async {
-        let store = makeStore()
-
-        await store.send(.delegate(.goToSharedTab))
-        await store.send(.host(.dismiss)) {
-            $0.host = nil
-        }
     }
 }

@@ -164,9 +164,8 @@ struct FolderSizeSettingsFeatureTests {
         await store.receive(\.loadResponse.success) {
             $0.effectiveChoice = FolderSizeMode.off
             $0.loaded = FolderSizeSettings(mode: .off, excluded: ExcludedPaths(paths: ["a", "server"]))
+            $0.draftPaths = ["a", "typed", "server"]
         }
-
-        #expect(store.state.draftPaths == ["a", "typed"])
     }
 
     @Test

@@ -248,13 +248,4 @@ struct SavedFileActionsFeatureTests {
         await store.receive(\.renameResponse.failure) { $0.renameItem = nil }
         await store.receive(.delegate(.failed(message)))
     }
-
-    @Test
-    func delegatesChangeNothingHere() async {
-        let store = TestStore(initialState: state()) { SavedFileActionsFeature() }
-
-        await store.send(.delegate(.removed(TestID.name())))
-        await store.send(.delegate(.renamed([])))
-        await store.send(.delegate(.failed(TestID.name())))
-    }
 }

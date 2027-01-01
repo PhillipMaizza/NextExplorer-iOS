@@ -49,10 +49,27 @@ public struct AuthClient: Sendable {
         _ shouldLock: @escaping @Sendable (SessionCredentials) -> Bool
     ) async throws -> [SessionCredentials]
     public var endSession: @Sendable (_ credentials: SessionCredentials) async -> Void
+    public var finishLogouts: @Sendable () async -> Void
     public var setRequireSignIn: @Sendable (_ accountID: String, _ requireSignIn: RequireSignIn?) async throws -> Void
     public var setProfile: @Sendable (_ accountID: String, _ user: User) async throws -> Void
     public var fetchLogo: @Sendable (_ logoURL: URL) async throws -> Data
     public var useSession: @Sendable (_ credentials: SessionCredentials) -> Void
+}
+
+public extension AuthClient {
+    var addingAccount: AuthClient {
+        var client = self
+        client.login = { [login] serverURL, identifier, password in
+            try await LiveAuth.$isAddingAccount.withValue(true) { try await login(serverURL, identifier, password) }
+        }
+        client.loginTOTP = { [loginTOTP] serverURL, code in
+            try await LiveAuth.$isAddingAccount.withValue(true) { try await loginTOTP(serverURL, code) }
+        }
+        client.loginOIDC = { [loginOIDC] serverURL, browserSession in
+            try await LiveAuth.$isAddingAccount.withValue(true) { try await loginOIDC(serverURL, browserSession) }
+        }
+        return client
+    }
 }
 
 public enum OIDCBrowserSession: Sendable {

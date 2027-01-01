@@ -21,6 +21,14 @@ extension BrowseFeature {
             state.selectChanged(entry, isUndone: false)
             return contentsChanged(by: entry)
 
+        case let .undoLeftToRepeat(entry):
+            state.$undoStack.withLock { $0.record(entry) }
+            return .none
+
+        case let .redoLeftToRepeat(entry):
+            state.$redoStack.withLock { $0.record(entry) }
+            return .none
+
         case let .undoResponse(.failure(error)):
             return reversalFailed(&state, message: error.message(titled: L10n.Error.undoFailed))
 
@@ -105,7 +113,7 @@ extension BrowseFeature {
             awaitArrivals(&state, from: outcome.result)
             return .merge(
                 .send(.delegate(.directoryContentsChanged)),
-                movedFavorites ? .send(.delegate(.favoritesChanged)) : .none
+                movedFavorites ? .send(.delegate(.tab(.favoritesChanged))) : .none
             )
 
         case let .transfer(.delegate(.failed(error))):

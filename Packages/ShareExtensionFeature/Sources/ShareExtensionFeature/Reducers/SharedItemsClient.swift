@@ -10,6 +10,7 @@ public enum ItemFailureCause: Hashable, Sendable {
     case cannotRead
     case notEnoughSpace
     case folder
+    case overLimit
     case other
 }
 

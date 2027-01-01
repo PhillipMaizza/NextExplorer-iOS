@@ -1,4 +1,5 @@
 @testable import FilesSettings
+import Localization
 import SwiftUI
 import Testing
 import TestUtils
@@ -28,6 +29,16 @@ struct FavoriteAppearanceTests {
         #expect(FavoriteColor.resolve("#009CFF") != nil) // palette, case insensitive
         #expect(FavoriteColor.resolve("#123456") != nil) // off palette but valid
         #expect(FavoriteColor.resolve("bogus") == nil)
+    }
+
+    @Test
+    func colourNamesFollowALanguageSwitch() {
+        func names(in language: String) -> [String] {
+            LocalizationOverride.withLanguage(language) { FavoriteColor.palette.map(\.name) }
+        }
+
+        #expect(names(in: "en").first == "Red")
+        #expect(names(in: "fr").first == "Rouge")
     }
 
     @Test

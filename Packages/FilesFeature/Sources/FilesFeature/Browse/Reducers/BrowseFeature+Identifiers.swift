@@ -10,7 +10,6 @@ extension BrowseFeature {
 
     enum CancelID: Hashable {
         case search, searchVolumes, searchSavedItems, bulkDelete, transfer, deleteImpact, load,
-             info, infoPermissions, sharedLinks,
              previewDeferredAction, folderSizes
         case prefetchChildren, prefetchFavorites, offlineAvailability, searchOnDevice, arrivalRecheck,
              newFileExtensions,

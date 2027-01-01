@@ -162,8 +162,8 @@ struct MainTabFanOutTests: MainTabTestSupport {
     @Test(
         "A favorite changed on either screen refreshes the Favorites tab",
         arguments: [
-            Source(name: TestValue.fromBrowse, action: .browse(.delegate(.favoritesChanged))),
-            Source(name: TestValue.fromFavorites, action: .favorites(.delegate(.favoritesChanged))),
+            Source(name: TestValue.fromBrowse, action: .browse(.delegate(.tab(.favoritesChanged)))),
+            Source(name: TestValue.fromFavorites, action: .favorites(.delegate(.tab(.favoritesChanged)))),
         ]
     )
     func favoritesChangedRefreshesTheFavoritesTab(_ source: Source) async {
@@ -210,8 +210,8 @@ struct MainTabFanOutTests: MainTabTestSupport {
     @Test(
         "View in Shared from either screen opens Shared on the links I made and refreshes it",
         arguments: [
-            Source(name: TestValue.fromBrowse, action: .browse(.delegate(.goToSharedTab))),
-            Source(name: TestValue.fromFavorites, action: .favorites(.delegate(.goToSharedTab))),
+            Source(name: TestValue.fromBrowse, action: .browse(.delegate(.tab(.goToSharedTab)))),
+            Source(name: TestValue.fromFavorites, action: .favorites(.delegate(.tab(.goToSharedTab)))),
         ]
     )
     func goToSharedTabSwitchesTabs(_ source: Source) async {

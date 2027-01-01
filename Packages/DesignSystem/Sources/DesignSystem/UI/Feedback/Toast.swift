@@ -15,18 +15,14 @@ final class DSToastPresenter {
     private(set) var visibleOwner: UUID?
     private(set) var visiblePlacement = DSToastPlacement.screen
     private(set) var visibleInset: CGFloat = 0
-    private(set) var host = Host.absent
-    var panelHeight: CGFloat = 0
+    private var hosts: Set<UUID> = []
+    private var panels: [UUID: CGFloat] = [:]
     private var accessories: [UUID: CGFloat] = [:]
     private(set) var touch = Touch.free
     @ObservationIgnored private var requests: [Request] = []
     @ObservationIgnored private var appeared: [UUID] = []
     @ObservationIgnored private(set) var swapTask: Task<Void, Never>?
     @ObservationIgnored private var dismissTask: Task<Void, Never>?
-
-    enum Host {
-        case absent, mounted
-    }
 
     enum Touch {
         case free, held
@@ -83,16 +79,16 @@ final class DSToastPresenter {
         set(nil, owner: request.owner)
     }
 
-    func hostAppeared() {
-        host = .mounted
+    func hostAppeared(_ id: UUID) {
+        hosts.insert(id)
     }
 
-    func hostDisappeared() {
-        host = .absent
+    func hostDisappeared(_ id: UUID) {
+        hosts.remove(id)
     }
 
     var isDrawnByHost: Bool {
-        host == .mounted && visiblePlacement == .host
+        !hosts.isEmpty && visiblePlacement == .host
     }
 
     var accessoryHeight: CGFloat {
@@ -102,6 +98,15 @@ final class DSToastPresenter {
     func setAccessory(_ id: UUID, height: CGFloat?) {
         guard accessories[id] != height else { return }
         accessories[id] = height
+    }
+
+    var panelHeight: CGFloat {
+        panels.values.max() ?? .zero
+    }
+
+    func setPanel(_ id: UUID, height: CGFloat?) {
+        guard panels[id] != height else { return }
+        panels[id] = height
     }
 
     var isHeld: Bool {
@@ -272,6 +277,7 @@ private struct DSToastOverlay: View {
 /// stays where it is while folders slide in and out, and only the card itself takes touches.
 private struct DSToastHostOverlay: View {
     let clearance: CGFloat
+    @State private var owner = DSToastOwner()
     private let presenter = DSToastPresenter.shared
 
     var body: some View {
@@ -286,8 +292,8 @@ private struct DSToastHostOverlay: View {
             }
         }
         .animation(DSMotion.toast, value: presenter.visibleID)
-        .onAppear { presenter.hostAppeared() }
-        .onDisappear { presenter.hostDisappeared() }
+        .onAppear { presenter.hostAppeared(owner.id) }
+        .onDisappear { presenter.hostDisappeared(owner.id) }
         .task(id: presenter.visibleID) {
             guard presenter.isDrawnByHost, let message = presenter.visibleMessage else { return }
             AccessibilityNotification.Announcement(message.text).post()

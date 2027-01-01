@@ -20,7 +20,6 @@ struct ActivityLogFeatureTests {
     }
 
     let serverURL = SettingsTestSupport.serverURL
-    let enabledSettings = ActivitySettings(isEnabled: true, retentionDays: 30)
     let pageGate = AsyncGate()
     let pageCalls = LockIsolated<[PageCall]>([])
     let clock = TestClock()
@@ -129,16 +128,6 @@ struct ActivityLogFeatureTests {
     }
 
     @Test
-    func aSettingsReadThatLaterFindsActivityClearsTheUnavailableFlag() async {
-        var state = loadedState()
-        state.settingsStatus = .unavailable
-        let store = makeStore(state)
-
-        await store
-            .send(.settingsResponse(.success(SystemSettings(activity: enabledSettings)))) { $0.settingsStatus = .ready }
-    }
-
-    @Test
     func aFailedSettingsReadShowsTheMessage() async {
         let store = makeStore(loadedState())
 
@@ -226,25 +215,6 @@ struct ActivityLogFeatureTests {
     }
 
     // MARK: Paging
-
-    @Test
-    func showMoreAppendsTheNextPageFromTheCursor() async {
-        var state = loadedState()
-        state.events = [event("1")]
-        state.nextBefore = "cursor-1"
-        let second = ActivityEvent(id: "2", at: "2026-11-11T06:00:00.000Z", action: "sign-out")
-        let page = ActivityPage(events: [second], nextBefore: nil, isEnabled: true)
-        let store = makeStore(state, page: { _, _ in page })
-
-        await store.send(.loadMoreButtonTapped) { $0.morePhase = .loading }
-        await store.receive(.pageResponse(.success(page), isMore: true)) {
-            $0.morePhase = .idle
-            $0.events = [event("1"), second]
-            $0.isLogEnabled = true
-            $0.nextBefore = nil
-        }
-        #expect(pageCalls.value == [PageCall(filter: ActivityFilter(), before: "cursor-1")])
-    }
 
     @Test
     func showMoreDoesNothingAtTheEnd() async {

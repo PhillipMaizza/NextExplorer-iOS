@@ -3,6 +3,7 @@ import FilesClient
 import Foundation
 import NetworkClient
 import NXTFoundation
+import Synchronization
 
 /// Uploads files shared from other apps in a background URLSession, so they keep going after the
 /// share sheet closes and while the device sleeps. Each batch is staged in the App Group container
@@ -60,6 +61,7 @@ public final class BackgroundUploader: NSObject, @unchecked Sendable {
     let trustEvaluator: any ServerTrustEvaluating
     let events: EventsEnvironment
     let lock = NSLock()
+    let retryLock = Mutex(())
     var sessions: [String: URLSession] = [:]
     var resubmitted: [String: Set<Int>] = [:]
     var eventsRegistrations: [String: EventsRegistration] = [:]
@@ -122,6 +124,7 @@ public final class BackgroundUploader: NSObject, @unchecked Sendable {
         )
         batch.deferredUploads = deferredUploads
         batch.deferralBytes = DeferredUploads.directLimitBytes(for: credentials.serverBaseURL, defaults: defaults)
+        batch.uploadDefaults = UploadDefaultsClient.live(defaults: defaults).load(credentials.accountID)
         return batch
     }
 

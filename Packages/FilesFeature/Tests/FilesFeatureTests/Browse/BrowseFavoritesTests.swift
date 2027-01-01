@@ -97,7 +97,7 @@ struct BrowseFavoritesTests {
         await store.receive(\.favoriteToggleResponse.success) {
             $0.favoritePaths = [TestFolder.vacation]
         }
-        await store.receive(.delegate(.favoritesChanged))
+        await store.receive(.delegate(.tab(.favoritesChanged)))
         await store.finish()
         #expect(completions.value == 1)
     }
@@ -132,7 +132,7 @@ struct BrowseFavoritesTests {
         await store.receive(\.favoriteToggleResponse.success) {
             $0.favoritePaths = [TestFolder.vacation]
         }
-        await store.receive(.delegate(.favoritesChanged))
+        await store.receive(.delegate(.tab(.favoritesChanged)))
         #expect(added.value == [TestFolder.vacation])
     }
 
@@ -147,7 +147,7 @@ struct BrowseFavoritesTests {
         await store.receive(\.favoriteToggleResponse.success) {
             $0.favoritePaths = []
         }
-        await store.receive(.delegate(.favoritesChanged))
+        await store.receive(.delegate(.tab(.favoritesChanged)))
         #expect(removed.value == [TestFolder.vacation])
     }
 
@@ -196,7 +196,7 @@ struct BrowseFavoritesTests {
             $0.isSelecting = false
             $0.selectedItemIDs = []
         }
-        await store.receive(.delegate(.favoritesChanged))
+        await store.receive(.delegate(.tab(.favoritesChanged)))
         #expect(addedPaths.value == [SampleName.photos])
         #expect(removedPaths.value == [SampleName.documents])
     }
@@ -225,7 +225,7 @@ struct BrowseFavoritesTests {
             $0.isSelecting = false
             $0.selectedItemIDs = []
         }
-        await store.receive(.delegate(.favoritesChanged))
+        await store.receive(.delegate(.tab(.favoritesChanged)))
         #expect(addedPaths.value == folders.map(\.id))
     }
 

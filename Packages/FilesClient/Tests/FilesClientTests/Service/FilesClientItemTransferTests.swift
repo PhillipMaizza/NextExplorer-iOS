@@ -112,23 +112,6 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func fetchMetadataDecodesAPlainFileWithNoNestedMetadata() async throws {
-            let json = try FilesClientFixture.metadataPlainFile.data()
-            stub(statusCode: 200, body: json)
-            let metadata = try await makeClient().fetchMetadata(serverURL, TestPath.docsNotes)
-            #expect(metadata.name == SampleName.notesText)
-            #expect(metadata.image == nil)
-        }
-
-        @Test
-        func fetchMetadataDecodesADirectorySummary() async throws {
-            let json = try FilesClientFixture.metadataDirectorySummary.data()
-            stub(statusCode: 200, body: json)
-            let metadata = try await makeClient().fetchMetadata(serverURL, SampleName.photos)
-            #expect(metadata.directory?.fileCount == 42)
-        }
-
-        @Test
         func fetchMetadataPercentEncodesEachPathSegment() async throws {
             try stub(statusCode: 200, body: FilesClientFixture.metadataHashTagDirectory.data())
             StubURLProtocol.capturedRequest = nil

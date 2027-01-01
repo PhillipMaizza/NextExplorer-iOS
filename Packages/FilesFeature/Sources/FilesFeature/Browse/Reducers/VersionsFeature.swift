@@ -112,7 +112,7 @@ public struct VersionsFeature {
         }
 
         var isConfirmingDeleteAll: Bool {
-            dialog == .deleteAll
+            dialog?.kind == .deleteAll
         }
     }
 

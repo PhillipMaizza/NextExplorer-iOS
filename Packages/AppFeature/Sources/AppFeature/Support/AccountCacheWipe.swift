@@ -9,7 +9,7 @@ import FilesTransfers
 import ShareUploads
 
 /// Removes one account's data from every cache while other accounts stay signed in (rule #11): the
-/// disk stores, the preview and offline files, and the in memory thumbnails and text editor ETags.
+/// disk stores, the preview and offline files, and the in memory thumbnails.
 /// A full teardown still uses each store's `clearAll`.
 ///
 /// Effects of the account's screens may still be writing when the wipe starts, so it runs twice:
@@ -18,40 +18,24 @@ import ShareUploads
 /// unlists it. Anything left listed by a kill is wiped by `finishPending` at the next launch. An
 /// account that has a stored session again (signed back in) is unlisted without being wiped.
 struct AccountCacheWipe: Sendable {
-    let directoryCacheStore: DirectoryCacheStore
-    let jsonCacheStore: JSONCacheStore
-    let previewCacheStore: PreviewCacheStore
+    let rebuildableCaches: RebuildableCaches
     let offlineFileStore: OfflineFileStore
     let localDownloadStore: LegacyDownloadStore
-    let thumbnailCache: ThumbnailCache
-    let textEditorETagStore: TextEditorETagStore
-    let localThumbnailStore: LocalThumbnailStore
     let deviceSaver: DeviceSaver
     let pendingWipes: PendingAccountWipes
     let cacheScope: CacheScopeClient
 
     /// Built from the current dependencies, for every place that wipes an account.
     static var fromDependencies: AccountCacheWipe {
-        @Dependency(\.directoryCacheStore) var directoryCacheStore
-        @Dependency(\.jsonCacheStore) var jsonCacheStore
-        @Dependency(\.previewCacheStore) var previewCacheStore
         @Dependency(\.offlineFileStore) var offlineFileStore
         @Dependency(\.localDownloadStore) var localDownloadStore
-        @Dependency(\.thumbnailCache) var thumbnailCache
-        @Dependency(\.textEditorETagStore) var textEditorETagStore
-        @Dependency(\.localThumbnailStore) var localThumbnailStore
         @Dependency(\.deviceSaver) var deviceSaver
         @Dependency(\.pendingAccountWipes) var pendingAccountWipes
         @Dependency(\.cacheScope) var cacheScope
         return AccountCacheWipe(
-            directoryCacheStore: directoryCacheStore,
-            jsonCacheStore: jsonCacheStore,
-            previewCacheStore: previewCacheStore,
+            rebuildableCaches: .fromDependencies,
             offlineFileStore: offlineFileStore,
             localDownloadStore: localDownloadStore,
-            thumbnailCache: thumbnailCache,
-            textEditorETagStore: textEditorETagStore,
-            localThumbnailStore: localThumbnailStore,
             deviceSaver: deviceSaver,
             pendingWipes: pendingAccountWipes,
             cacheScope: cacheScope
@@ -104,15 +88,9 @@ struct AccountCacheWipe: Sendable {
     func wipe(_ accountID: String) {
         // A download still landing for this account is dropped by its `CacheAccountScope.wipeStamp`.
         cacheScope.markWiped(accountID)
-        // One cache for every account, so it is dropped whole: the active account refills it.
-        thumbnailCache.clearMemory()
-        directoryCacheStore.clear(scope: accountID)
-        jsonCacheStore.clear(scope: accountID)
-        previewCacheStore.clearAccount(accountID)
+        rebuildableCaches.clearAccount(accountID)
         offlineFileStore.removeAccount(accountID)
         localDownloadStore.removeAccount(accountID)
-        textEditorETagStore.clear(scope: accountID)
-        localThumbnailStore.clearScope(accountID)
         // Files staged for the Save to Files panel belong to the account that fetched them.
         deviceSaver.discardAll()
     }
@@ -121,13 +99,22 @@ struct AccountCacheWipe: Sendable {
 /// Finishes the account wipes an earlier run started and did not complete (the app was killed
 /// before its second pass). Call once at launch.
 enum PendingAccountWipeRecovery {
+    private enum Constants {
+        static let didMoveSharedFilesKey = "sharedDownloadsMoveDidRun"
+    }
+
     static func runAtLaunch() async {
         @Dependency(\.authClient) var authClient
         let wipe = AccountCacheWipe.fromDependencies
         // A kill can leave staged copies behind: nothing is waiting for them at launch.
         wipe.deviceSaver.discardAll()
         // Older versions saved into folders the Files app shows: move them private, by owner.
-        wipe.localDownloadStore.moveSharedFilesToPrivateStorage()
+        @Dependency(\.defaultAppStorage) var defaults
+        if !defaults.bool(forKey: Constants.didMoveSharedFilesKey),
+           wipe.localDownloadStore.moveSharedFilesToPrivateStorage()
+        {
+            defaults.set(true, forKey: Constants.didMoveSharedFilesKey)
+        }
         await wipe.finishPending(authClient: authClient)
     }
 }

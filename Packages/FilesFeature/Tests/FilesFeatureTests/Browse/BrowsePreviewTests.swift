@@ -62,7 +62,7 @@ struct BrowsePreviewTests {
     func rowTappedOnATextFileFetchesItsContentAndEmitsNoDelegate() async {
         let file = BrowseFixtures.file(SampleName.notesText, size: 10)
         let store = BrowseFixtures.store {
-            $0.filesClient.fetchTextContent = { _, _ in TestValue.helloWorld }
+            $0.filesClient.fetchTextContent = { _, _ in EditorText(TestValue.helloWorld) }
         }
 
         await store.send(.rowButtonTapped(file))
@@ -187,9 +187,7 @@ struct BrowsePreviewTests {
         let stub = BrowseFixtures.file("Budget.gsheet", size: 120)
         let opened = LockIsolated<[URL]>([])
         let store = BrowseFixtures.store {
-            $0.filesClient.fetchTextContent = { _, _ in
-                try FilesFeatureFixture.googleDriveStub.string()
-            }
+            $0.filesClient.fetchTextContent = { _, _ in try EditorText(FilesFeatureFixture.googleDriveStub.string()) }
             $0.openURL = .init { url in
                 opened.withValue { $0.append(url) }
                 return true
@@ -208,7 +206,7 @@ struct BrowsePreviewTests {
     func rowTappedOnAnUnreadableGoogleDriveStubFallsBackToTheTextViewer() async {
         let stub = BrowseFixtures.file("broken.gdoc", size: 5)
         let store = BrowseFixtures.store {
-            $0.filesClient.fetchTextContent = { _, _ in TestFailure.notJSON }
+            $0.filesClient.fetchTextContent = { _, _ in EditorText(TestFailure.notJSON) }
             $0.openURL = .init { url in
                 Issue.record("Opened \(url) for a stub without a link")
                 return false
@@ -265,8 +263,10 @@ struct BrowsePreviewTests {
         state.preview.textContent = TestValue.hello
         let saved = LockIsolated<[String]>([])
         let store = BrowseFixtures.store(state) {
-            $0.filesClient
-                .saveTextContent = { _, path, content in saved.withValue { $0.append("\(path): \(content)") } }
+            $0.filesClient.saveTextContent = { _, path, text in
+                saved.withValue { $0.append("\(path): \(text.content)") }
+                return text
+            }
         }
 
         await store.send(.preview(.textSaveButtonTapped(TestValue.helloWorld)))
@@ -339,7 +339,7 @@ struct BrowsePreviewTests {
         "An action taken from the preview closes the cover first, then reaches the tab after the settle delay",
         arguments: [
             Handoff(action: .previewDownloadsToastButtonTapped, delegate: .openDownloadsButtonTapped),
-            Handoff(action: .goToSharedTabFromPreview, delegate: .goToSharedTab),
+            Handoff(action: .goToSharedTabFromPreview, delegate: .tab(.goToSharedTab)),
         ]
     )
     func anActionFromThePreviewDismissesTheCoverThenSwitchesTabsAfterASettle(_ handoff: Handoff) async {

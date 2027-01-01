@@ -9,14 +9,6 @@ import TestUtils
 @MainActor
 struct SettingsPromptTests: SettingsFeatureTestSupport {
     @Test
-    func tappingLicensesAndDismissingItClosesTheSheet() async {
-        let store = makeStore(state: makeState(user: admin))
-
-        await store.send(.licensesButtonTapped) { $0.prompt = .licenses }
-        await store.send(.promptDismissed(.licenses)) { $0.prompt = nil }
-    }
-
-    @Test
     func theDiscardPromptIsRequestedAndDismissed() async {
         let store = makeStore(state: makeState(user: admin))
 

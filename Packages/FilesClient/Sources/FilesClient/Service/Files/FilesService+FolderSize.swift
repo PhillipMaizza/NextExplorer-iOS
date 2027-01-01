@@ -28,6 +28,6 @@ extension FilesService {
             .appendingPathComponent(APIPath.Component.refresh)
         let url = Self.appendingPathSegments(of: path, to: base)
         let request = Self.makeRequest(url: url, method: .post, isMutation: true)
-        return try await send(request, decoding: FolderSize.self)
+        return try await sendReportingMessage(request, decoding: FolderSize.self)
     }
 }

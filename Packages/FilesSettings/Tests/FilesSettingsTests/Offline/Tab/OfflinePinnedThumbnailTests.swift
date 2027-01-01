@@ -56,18 +56,14 @@ struct OfflinePinnedThumbnailTests {
         #expect(file.supportsThumbnail)
     }
 
-    @Test("A PDF renders its first page instead of a thumbnail")
-    func aPDFSkipsTheThumbnailPath() throws {
-        let file = try #require(usage("\(TestFolder.docs)/\(TestFile.aPDF)", copy: kept).thumbnailFile)
-        #expect(!file.supportsThumbnail)
-        #expect(file.isPDF)
-    }
+    @Test("A PDF renders its first page and any other file keeps its type icon, neither as a thumbnail", arguments: [
+        (TestFile.aPDF, true), (TestFile.archive, false),
+    ])
+    func filesThatSkipTheThumbnailPath(name: String, isPDF: Bool) throws {
+        let file = try #require(usage("\(TestFolder.docs)/\(name)", copy: kept).thumbnailFile)
 
-    @Test("Any other file keeps its type icon")
-    func otherFilesSkipTheThumbnailPath() throws {
-        let file = try #require(usage("\(TestFolder.docs)/\(TestFile.archive)", copy: kept).thumbnailFile)
         #expect(!file.supportsThumbnail)
-        #expect(!file.isPDF)
+        #expect(file.isPDF == isPDF)
     }
 
     @Test("A file at the top level has an empty parent")

@@ -31,7 +31,9 @@ extension ShareUploadsClient: DependencyKey {
         accountsNeedingSignIn: { BackgroundUploader.shared.accountsNeedingSignIn() },
         clearNeedsSignIn: { BackgroundUploader.shared.clearNeedsSignIn(accountID: $0) },
         retryRefused: { BackgroundUploader.shared.retryRefused(credentials: $0) },
-        pendingDeferred: { DeferredUploads.live?.pending(accountID: $0) ?? [] },
+        pendingDeferred: { accountID in
+            DeferredUploads.live?.pending(accountID: accountID) { UploadNotifier.postExpired(names: $0) } ?? []
+        },
         handleEvents: { identifier, completion in
             guard BackgroundUploader.ownsSession(identifier) else { return false }
             BackgroundUploader.shared.handleEvents(forSession: identifier, completion: completion)

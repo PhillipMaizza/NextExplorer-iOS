@@ -71,10 +71,7 @@
                     if isShown {
                         DSSelectionPanel(actions: actions)
                             .padding(.bottom, .space24 - homeIndicatorInset)
-                            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: {
-                                DSToastPresenter.shared.panelHeight = $0
-                            }
-                            .onDisappear { DSToastPresenter.shared.panelHeight = .zero }
+                            .modifier(ToastLift(report: DSToastPresenter.shared.setPanel))
                             .transition(.dsSlide(from: .bottom))
                     }
                 }

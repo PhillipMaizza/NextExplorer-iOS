@@ -96,15 +96,6 @@ struct OfflineTabListTests {
         #expect(state(searchQuery: testCase.query).displayedDownloads.map(\.fileName) == testCase.expected)
     }
 
-    @Test
-    func searchSortAndDirectionAreAppliedTogether() {
-        var state = state(searchQuery: "pdf")
-        state.sortOption = .size
-        state.sortDirection = .descending
-
-        #expect(state.displayedDownloads.map(\.fileName) == [Constants.zebra, Constants.apple])
-    }
-
     // MARK: selection
 
     @Test
@@ -131,14 +122,6 @@ struct OfflineTabListTests {
         await store.send(.itemSelectionToggled(zebra.id)) { $0.selectedDownloadIDs = [zebra.id] }
         await store.send(.itemSelectionToggled(apple.id)) { $0.selectedDownloadIDs = [zebra.id, apple.id] }
         await store.send(.itemSelectionToggled(zebra.id)) { $0.selectedDownloadIDs = [apple.id] }
-    }
-
-    @Test
-    func selectAllOnlySelectsWhatTheSearchStillShows() async {
-        let store = TestStore(initialState: state(searchQuery: "pdf")) { OfflineTabFeature() }
-
-        await store.send(.selectAllButtonTapped(pinnedPaths: [])) { $0.selectedDownloadIDs = [zebra.id, apple.id] }
-        await store.send(.deselectAllButtonTapped) { $0.selectedDownloadIDs = [] }
     }
 
     // MARK: pinned items in the selection

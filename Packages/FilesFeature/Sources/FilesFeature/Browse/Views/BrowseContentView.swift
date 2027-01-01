@@ -14,7 +14,7 @@ import NXTSwiftUI
 import PhotosUI
 import SwiftUI
 
-enum BrowseViewMode: String {
+enum BrowseViewMode {
     /// `table` is the Mac only sortable column view.
     case list, grid, table
 }
@@ -25,7 +25,7 @@ enum BrowseViewMode: String {
 struct BrowseContentView: View {
     @Bindable var store: StoreOf<BrowseFeature>
     /// Observed only to refresh the offline badges when a download completes.
-    @AppStorage(AppStorageKeys.browseViewMode) var viewModeRaw = BrowseViewMode.list.rawValue
+    @AppStorage(AppStorageKeys.browseViewMode) var viewModeRaw = FileListViewMode.list.rawValue
     @AppStorage(AppStorageKeys.keepClipboardAfterCopy) var shouldKeepClipboardPreference = false
     @AppStorage(AppStorageKeys.showExtensionWhenRenaming) var shouldShowExtensionWhenRenaming = false
     /// Counts finished pulls to refresh, only as a `.hapticFeedback` trigger.
@@ -63,11 +63,12 @@ struct BrowseContentView: View {
 
     var viewMode: BrowseViewMode {
         #if os(macOS)
-            return .table
+            .table
         #else
-            let mode = BrowseViewMode(rawValue: viewModeRaw) ?? .list
-            guard !isRegularLayout else { return mode == .grid ? .grid : .table }
-            return mode == .table ? .list : mode
+            switch FileListViewMode(rawValue: viewModeRaw) ?? .list {
+            case .grid: .grid
+            case .list: isRegularLayout ? .table : .list
+            }
         #endif
     }
 
@@ -78,14 +79,14 @@ struct BrowseContentView: View {
         store.directoryPath.isEmpty ? L10n.Browse.navigationTitle : store.title
     }
 
-    var previewSource: BrowsePreviewSource {
-        BrowsePreviewSource(namespace: previewTransition, visibility: sourceVisibility)
+    var previewSource: PreviewZoomContext {
+        PreviewZoomContext(namespace: previewTransition, visibility: sourceVisibility)
     }
 
     func handleTap(_ item: FileItem) {
         // A second tap while the row spinner is up cancels the in flight open (a slow fetch
         // has no other way out: the cover isn't presented yet).
-        if previewSource.isOpening(item.id, in: store) {
+        if store.state.isOpening(item.id) {
             store.send(.previewDismissed)
             return
         }

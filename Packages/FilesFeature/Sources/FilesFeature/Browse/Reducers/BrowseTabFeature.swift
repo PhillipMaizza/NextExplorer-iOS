@@ -78,21 +78,13 @@ public struct BrowseTabFeature {
         case delegate(Delegate)
 
         public enum Delegate: Equatable, Sendable {
-            case favoritesChanged
+            case tab(TabRequest)
             case openDownloadsButtonTapped
-            case goToSharedTab
             case openSharedWithMe
             case openOutsideShare(path: String, title: String)
-            case uploadRequested([PendingUpload])
-            case downloadRequested([FileItem])
-            case offlinePinRequested([FileItem])
-            case offlineUnpinRequested(path: String)
-            case saveRequested([DownloadSaveRequest])
             /// Mac: the trash lives in the sidebar, outside this tab.
             case openTrashButtonTapped
             case launchFolderMissing
-            case launchFolderToggleRequested(path: String)
-            case launchFolderInfoRequested
         }
     }
 
@@ -191,16 +183,9 @@ public struct BrowseTabFeature {
                 state.reveal(.select(itemID))
                 return .none
 
-            case let .root(.delegate(.launchFolderToggleRequested(path))),
-                 let .path(.element(id: _, action: .delegate(.launchFolderToggleRequested(path)))):
-                return .send(.delegate(.launchFolderToggleRequested(path: path)))
-
-            case .root(.delegate(.launchFolderInfoRequested)),
-                 .path(.element(id: _, action: .delegate(.launchFolderInfoRequested))):
-                return .send(.delegate(.launchFolderInfoRequested))
-
-            case .root(.delegate(.favoritesChanged)):
-                return .send(.delegate(.favoritesChanged))
+            case let .root(.delegate(.tab(request))),
+                 let .path(.element(id: _, action: .delegate(.tab(request)))):
+                return .send(.delegate(.tab(request)))
 
             case .root(.delegate(.directoryContentsChanged)),
                  .path(.element(id: _, action: .delegate(.directoryContentsChanged))):
@@ -211,30 +196,6 @@ public struct BrowseTabFeature {
 
             case .root(.delegate(.openDownloadsButtonTapped)):
                 return .send(.delegate(.openDownloadsButtonTapped))
-
-            case .root(.delegate(.goToSharedTab)),
-                 .path(.element(id: _, action: .delegate(.goToSharedTab))):
-                return .send(.delegate(.goToSharedTab))
-
-            case let .root(.delegate(.uploadRequested(files))),
-                 let .path(.element(id: _, action: .delegate(.uploadRequested(files)))):
-                return .send(.delegate(.uploadRequested(files)))
-
-            case let .root(.delegate(.downloadRequested(items))),
-                 let .path(.element(id: _, action: .delegate(.downloadRequested(items)))):
-                return .send(.delegate(.downloadRequested(items)))
-
-            case let .root(.delegate(.offlinePinRequested(items))),
-                 let .path(.element(id: _, action: .delegate(.offlinePinRequested(items)))):
-                return .send(.delegate(.offlinePinRequested(items)))
-
-            case let .root(.delegate(.offlineUnpinRequested(path))),
-                 let .path(.element(id: _, action: .delegate(.offlineUnpinRequested(path)))):
-                return .send(.delegate(.offlineUnpinRequested(path: path)))
-
-            case let .root(.delegate(.saveRequested(requests))),
-                 let .path(.element(id: _, action: .delegate(.saveRequested(requests)))):
-                return .send(.delegate(.saveRequested(requests)))
 
             case .root(.delegate(.openTrashButtonTapped)), .path(.element(
                 id: _,
@@ -290,9 +251,6 @@ public struct BrowseTabFeature {
 
             case let .path(.element(id: _, action: .delegate(.openPath(path, title)))):
                 return .send(.directoryOpenRequested(path: path, title: title))
-
-            case .path(.element(id: _, action: .delegate(.favoritesChanged))):
-                return .send(.delegate(.favoritesChanged))
 
             case .path(.element(id: _, action: .delegate(.openDownloadsButtonTapped))):
                 return .send(.delegate(.openDownloadsButtonTapped))

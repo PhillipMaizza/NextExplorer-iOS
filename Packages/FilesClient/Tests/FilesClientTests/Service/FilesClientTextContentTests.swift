@@ -37,7 +37,7 @@ extension FilesClientLiveTests {
 
             let content = try await makeClient().fetchTextContent(serverURL, Constants.docsMarkdown)
 
-            #expect(content == "hello\nworld")
+            #expect(content == EditorText("hello\nworld"))
             let request = try #require(StubURLProtocol.capturedRequest)
             #expect(request.httpMethod == HTTPMethod.post.rawValue)
             let body = try #require(StubURLProtocol.capturedRequestBody)
@@ -55,10 +55,19 @@ extension FilesClientLiveTests {
 
         @Test
         func saveTextContentSendsThePathAndContentAsAPUTBody() async throws {
-            try stub(statusCode: 200, body: FilesClientFixture.commonSuccessTrue.data())
+            StubURLProtocol.stub = try .init(
+                statusCode: 200,
+                headers: [HTTPHeaderField.contentType: MIMEType.json, HTTPHeaderField.etag: Constants.etag],
+                body: FilesClientFixture.commonSuccessTrue.data()
+            )
+            StubURLProtocol.failure = nil
             StubURLProtocol.capturedRequest = nil
 
-            try await makeClient().saveTextContent(serverURL, Constants.docsMarkdown, Constants.updatedContent)
+            _ = try await makeClient().saveTextContent(
+                serverURL,
+                Constants.docsMarkdown,
+                EditorText(Constants.updatedContent)
+            )
 
             let request = try #require(StubURLProtocol.capturedRequest)
             #expect(request.httpMethod == HTTPMethod.put.rawValue)
@@ -72,16 +81,21 @@ extension FilesClientLiveTests {
         func saveTextContentMapsReadOnlyPathToAServerError() async {
             stub(statusCode: 403, body: Data())
             await #expect(throws: FilesClientError.forbidden(message: nil)) {
-                try await makeClient().saveTextContent(serverURL, "readonly/notes.md", "content")
+                _ = try await makeClient().saveTextContent(serverURL, "readonly/notes.md", EditorText("content"))
             }
         }
 
         @Test
         func saveTextContentWithEmptyContentStillSendsTheRequest() async throws {
-            try stub(statusCode: 200, body: FilesClientFixture.commonSuccessTrue.data())
+            StubURLProtocol.stub = try .init(
+                statusCode: 200,
+                headers: [HTTPHeaderField.contentType: MIMEType.json, HTTPHeaderField.etag: Constants.etag],
+                body: FilesClientFixture.commonSuccessTrue.data()
+            )
+            StubURLProtocol.failure = nil
             StubURLProtocol.capturedRequest = nil
 
-            try await makeClient().saveTextContent(serverURL, "Docs/empty.txt", "")
+            _ = try await makeClient().saveTextContent(serverURL, "Docs/empty.txt", EditorText(""))
 
             let body = try #require(StubURLProtocol.capturedRequestBody)
             let json = try #require(try JSONSerialization.jsonObject(with: body) as? [String: String])
@@ -95,7 +109,7 @@ extension FilesClientLiveTests {
             defer { OfflineCache.removeScope(scope) }
             let client = try pinnedTextClient(scope: scope, bytes: Data(Constants.pinnedText.utf8))
 
-            #expect(try await client.fetchTextContent(serverURL, TestPath.docsNote) == Constants.pinnedText)
+            #expect(try await client.fetchTextContent(serverURL, TestPath.docsNote).content == Constants.pinnedText)
             resetStubs()
         }
 
@@ -105,7 +119,7 @@ extension FilesClientLiveTests {
             let scope = "offline-text-\(TestID.name())"
             defer { OfflineCache.removeScope(scope) }
             let client = try pinnedTextClient(scope: scope, bytes: Data(Constants.pinnedText.utf8))
-            _ = try await client.fetchTextContent(serverURL, TestPath.docsNote)
+            let opened = try await client.fetchTextContent(serverURL, TestPath.docsNote)
             StubURLProtocol.failure = nil
             StubURLProtocol.methodStubs[FilesClientTestValue.headEditor] = try editorStub(
                 statusCode: 200,
@@ -118,11 +132,15 @@ extension FilesClientLiveTests {
             let puts = { StubURLProtocol.requests.count { $0.httpMethod == HTTPMethod.put.rawValue } }
 
             await #expect(throws: FilesClientError.changedOnServer) {
-                try await client.saveTextContent(serverURL, TestPath.docsNote, TestValue.mine)
+                _ = try await client.saveTextContent(
+                    serverURL,
+                    TestPath.docsNote,
+                    EditorText(TestValue.mine, etag: opened.etag)
+                )
             }
             #expect(puts() == 0, "a copy that may be older than the server's never overwrites it unasked")
 
-            try await client.saveTextContent(serverURL, TestPath.docsNote, TestValue.mine)
+            _ = try await client.saveTextContent(serverURL, TestPath.docsNote, EditorText(TestValue.mine))
             #expect(puts() == 1, "Overwrite after the prompt goes through")
             resetStubs()
         }
@@ -149,7 +167,7 @@ extension FilesClientLiveTests {
             let cap = FilesService.EditorLimits.maxFileSizeBytes
             let client = try pinnedTextClient(scope: scope, bytes: Data(repeating: UInt8(ascii: "a"), count: cap))
 
-            #expect(try await client.fetchTextContent(serverURL, TestPath.docsNote).utf8.count == cap)
+            #expect(try await client.fetchTextContent(serverURL, TestPath.docsNote).content.utf8.count == cap)
             resetStubs()
         }
 
@@ -215,6 +233,7 @@ extension FilesClientLiveTests {
 }
 
 private enum Constants {
+    static let etag = #"W/"v1""#
     static let serverETag = #"W/"theirs""#
     static let cachedName = "cached.txt"
     static let pinnedText = "pinned text"

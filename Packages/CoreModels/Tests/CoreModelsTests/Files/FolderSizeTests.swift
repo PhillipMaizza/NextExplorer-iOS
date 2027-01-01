@@ -5,32 +5,21 @@ import TestUtils
 
 @Suite("Folder size decoding")
 struct FolderSizeTests {
-    @Test("an indexed folder shows its size")
-    func indexedFolder() throws {
-        let entries = try CoreModelsFixture.folderSizeBatchEntries.decode([FolderSize].self)
-        #expect(entries[0].shownBytes == 4096)
-        #expect(!entries[0].isDirty)
-    }
-
-    @Test("a folder the user cannot enter still shows its size, and a dirty one is flagged")
-    func lockedAndDirtyFolder() throws {
-        let entries = try CoreModelsFixture.folderSizeBatchEntries.decode([FolderSize].self)
-        #expect(entries[1].shownBytes == 9_000_000)
-        #expect(entries[1].isDirty)
-    }
-
-    @Test("edge case: a folder the indexer has not reached shows no figure")
-    func notIndexed() throws {
-        let entries = try CoreModelsFixture.folderSizeBatchEntries.decode([FolderSize].self)
-        #expect(entries[2].sizeBytes == nil)
-        #expect(entries[2].shownBytes == nil)
-    }
-
-    @Test("edge case: an excluded folder shows no figure")
-    func excluded() throws {
-        let entries = try CoreModelsFixture.folderSizeBatchEntries.decode([FolderSize].self)
-        #expect(entries[3].isExcluded)
-        #expect(entries[3].shownBytes == nil)
+    @Test(
+        "a folder shows its size once indexed, even locked or dirty, and none while not indexed or excluded",
+        arguments: [
+            (index: 0, shownBytes: 4096 as Int64?, isDirty: false, isExcluded: false),
+            (1, 9_000_000, true, false),
+            (2, nil, false, false),
+            (3, nil, false, true),
+        ]
+    )
+    func batchEntry(index: Int, shownBytes: Int64?, isDirty: Bool, isExcluded: Bool) throws {
+        let entry = try CoreModelsFixture.folderSizeBatchEntries.decode([FolderSize].self)[index]
+        #expect(entry.sizeBytes == shownBytes)
+        #expect(entry.shownBytes == shownBytes)
+        #expect(entry.isDirty == isDirty)
+        #expect(entry.isExcluded == isExcluded)
     }
 
     @Test("edge case: a negative size reads as unknown")

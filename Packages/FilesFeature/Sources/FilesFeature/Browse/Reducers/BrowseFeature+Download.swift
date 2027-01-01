@@ -38,15 +38,15 @@ extension BrowseFeature {
             switch choice {
             case .oneArchive:
                 guard let archive = archiveItem(state, of: targets) else { return .none }
-                return .send(.delegate(.saveRequested([DownloadSaveRequest(
+                return .send(.delegate(.tab(.saveRequested([DownloadSaveRequest(
                     item: archive,
                     target: .device(destination),
                     archiveOf: targets
-                )])))
+                )]))))
             case .separateFiles:
-                return .send(.delegate(.saveRequested(
+                return .send(.delegate(.tab(.saveRequested(
                     targets.map { DownloadSaveRequest(item: $0, target: .device(destination)) }
-                )))
+                ))))
             }
         }
     }
@@ -63,10 +63,10 @@ extension BrowseFeature {
             let saveLocationPicker = saveLocationPicker
             return .run { send in
                 guard let destination = await saveLocationPicker.chooseFile(item.name) else { return }
-                await send(.delegate(.saveRequested([DownloadSaveRequest(
+                await send(.delegate(.tab(.saveRequested([DownloadSaveRequest(
                     item: item,
                     target: .replacing(destination)
-                )])))
+                )]))))
             }
         }
 
@@ -75,11 +75,11 @@ extension BrowseFeature {
             let saveLocationPicker = saveLocationPicker
             return .run { send in
                 guard let destination = await saveLocationPicker.chooseFile(archive.name) else { return }
-                await send(.delegate(.saveRequested([DownloadSaveRequest(
+                await send(.delegate(.tab(.saveRequested([DownloadSaveRequest(
                     item: archive,
                     target: .replacing(destination),
                     archiveOf: targets
-                )])))
+                )]))))
             }
         }
 
@@ -88,10 +88,10 @@ extension BrowseFeature {
             let saveLocationPicker = saveLocationPicker
             return .run { send in
                 guard let folder = await saveLocationPicker.chooseFolder() else { return }
-                await send(.delegate(.saveRequested(
+                await send(.delegate(.tab(.saveRequested(
                     targets
                         .map { DownloadSaveRequest(item: $0, target: .into(folder)) }
-                )))
+                ))))
             }
         }
     }

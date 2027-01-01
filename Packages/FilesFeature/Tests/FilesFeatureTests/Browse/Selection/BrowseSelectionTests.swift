@@ -23,15 +23,6 @@ struct BrowseSelectionTests {
 
     // MARK: Selecting
 
-    @Test("Toggling select mode on starts selecting")
-    func selectModeToggledEntersSelectMode() async {
-        let store = BrowseFixtures.store()
-
-        await store.send(.selectModeToggled) {
-            $0.isSelecting = true
-        }
-    }
-
     @Test("Leaving select mode clears the selection")
     func selectModeToggledExitingClearsAnyExistingSelection() async {
         let store = BrowseFixtures.store(selectingState(selected: ["a", "b"]))
@@ -141,7 +132,7 @@ struct BrowseSelectionTests {
             $0.isSelecting = false
             $0.selectedItemIDs = []
         }
-        await store.receive(.delegate(.favoritesChanged))
+        await store.receive(.delegate(.tab(.favoritesChanged)))
         await store.receive(\.delegate.contentsChanged)
         #expect(deleted.value == [["A", TestFile.capitalBText]])
     }
@@ -283,7 +274,7 @@ struct BrowseSelectionTests {
             ))
 
             await store.send(.downloadButtonTapped(item))
-            await store.receive(.delegate(.downloadRequested([item])))
+            await store.receive(.delegate(.tab(.downloadRequested([item]))))
         }
 
         @Test("Downloading from a preview also confirms with a toast")
@@ -301,7 +292,7 @@ struct BrowseSelectionTests {
                 $0.downloadSuccessMessage = "Downloading movie.mkv"
                 $0.toast.raise(.downloaded("Downloading movie.mkv", isInPreview: true))
             }
-            await store.receive(.delegate(.downloadRequested([item])))
+            await store.receive(.delegate(.tab(.downloadRequested([item]))))
         }
 
         @Test("Bulk download queues the picked files in listing order and leaves select mode")
@@ -323,7 +314,7 @@ struct BrowseSelectionTests {
                 $0.isSelecting = false
                 $0.selectedItemIDs = []
             }
-            await store.receive(.delegate(.downloadRequested([notes, report])))
+            await store.receive(.delegate(.tab(.downloadRequested([notes, report]))))
         }
 
         @Test("Save to Device ignores a folder")

@@ -12,6 +12,7 @@ struct OfflineStoreFailureTests {
         static let scopePrefix = "offline-protect-"
         static let sourcePrefix = "offline-protect-src-"
         static let bytes = 4
+        static let pairs = 200
     }
 
     private func item() -> FileItem {
@@ -45,5 +46,23 @@ struct OfflineStoreFailureTests {
 
         #expect(store.pinned(to: scope).totalSizeBytes() == 0)
         #expect(store.pinned(to: scope).localURL(item()) == nil)
+    }
+
+    @Test("Two first copies that land together leave the file on the device")
+    func firstCopiesThatLandTogetherKeepTheFile() throws {
+        let scope = "\(Constants.scopePrefix)\(TestID.name())"
+        let store = OfflineFileStore.liveValue.pinned(to: scope)
+        defer { store.removeAccount(scope) }
+        let item = item()
+        let lost = try (0 ..< Constants.pairs).filter { _ in
+            store.removeCurrentAccount()
+            let sources = try [source(), source()]
+            DispatchQueue.concurrentPerform(iterations: sources.count) { index in
+                _ = try? OfflineCache.store(downloadedURL: sources[index], item: item, scope: scope)
+            }
+            return store.localURL(item) == nil
+        }
+
+        #expect(lost.isEmpty)
     }
 }

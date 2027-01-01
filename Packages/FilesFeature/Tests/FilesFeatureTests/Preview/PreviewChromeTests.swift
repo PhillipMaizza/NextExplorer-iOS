@@ -55,7 +55,7 @@ struct PreviewChromeTests {
     @Test("Save then close writes the text, shows the saved notice and closes once the save lands")
     func saveAndCloseClosesAfterTheSave() async {
         let store = BrowseFixtures.store(editingState()) {
-            $0.filesClient.saveTextContent = { _, _, _ in }
+            $0.filesClient.saveTextContent = { _, _, text in text }
         }
 
         await store

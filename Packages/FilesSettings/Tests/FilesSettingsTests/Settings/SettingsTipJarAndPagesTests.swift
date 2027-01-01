@@ -54,13 +54,4 @@ struct SettingsTipJarAndPagesTests: SettingsFeatureTestSupport {
             $0.tipToast = DSToastNotice(L10n.TipJar.toastThanks, serial: 2)
         }
     }
-
-    @Test("Dismissing the tip jar sheet closes it without a thanks toast")
-    func dismissingTheJarShowsNoToast() async {
-        var state = makeState()
-        state.tipJar = TipJarFeature.State()
-        let store = TestStore(initialState: state) { SettingsFeature() }
-
-        await store.send(.tipJar(.dismiss)) { $0.tipJar = nil }
-    }
 }

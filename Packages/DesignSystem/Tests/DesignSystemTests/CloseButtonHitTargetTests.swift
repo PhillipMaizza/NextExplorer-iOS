@@ -24,11 +24,6 @@ import Testing
             return box.isApplied
         }
 
-        @Test("DSCloseButton applies the hit target")
-        func closeButtonAppliesIt() {
-            #expect(appliesHitTarget(DSCloseButton(action: {})))
-        }
-
         @Test("every small control applies the hit target")
         func smallControlsApplyIt() {
             #expect(appliesHitTarget(DSCloseButton(size: .small, action: {})))

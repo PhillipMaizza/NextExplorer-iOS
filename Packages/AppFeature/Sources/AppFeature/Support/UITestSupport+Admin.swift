@@ -313,7 +313,7 @@
             client.deleteVersionsOfFile = { _, id, ids in
                 histories.withValue { all in
                     let before = all[id]?.count ?? 0
-                    all[id] = ids.map { chosen in all[id]?.filter { !chosen.contains($0.id) } ?? [] } ?? []
+                    all[id]?.removeAll { ids.contains($0.id) }
                     let remaining = all[id]?.count ?? 0
                     return VersionsDeletion(deleted: before - remaining, remaining: remaining)
                 }

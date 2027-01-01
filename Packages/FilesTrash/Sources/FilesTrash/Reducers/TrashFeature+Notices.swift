@@ -37,20 +37,22 @@ extension TrashFeature {
         }
     }
 
-    static func notice(
-        after result: Result<TrashEmptySummary, FilesClientError>,
+    static func emptiedNotice(
+        after result: Result<TrashActionResult, FilesClientError>,
         previous: TrashNotice?
     ) -> TrashNotice {
         switch result {
-        case let .success(summary):
-            var lines = [L10n.Trash.emptied(summary.purged)]
-            if summary.leftBehind > 0 {
-                lines.append(L10n.Trash.leftBehind(summary.leftBehind))
+        case let .success(result):
+            let purged = result.succeeded.count
+            let leftBehind = result.failed.count { $0.status != .notFound && $0.status != .lost }
+            var lines = [L10n.Trash.emptied(purged)]
+            if leftBehind > 0 {
+                lines.append(L10n.Trash.leftBehind(leftBehind))
             }
             return .after(
                 previous,
                 lines: lines,
-                kind: summary.leftBehind == 0 ? .success : (summary.purged == 0 ? .failure : .partial)
+                kind: leftBehind == 0 ? .success : (purged == 0 ? .failure : .partial)
             )
         case let .failure(error):
             return .after(previous, title: L10n.Error.emptyTrashFailed, reason: error.userMessage, kind: .failure)

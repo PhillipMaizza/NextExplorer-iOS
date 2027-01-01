@@ -69,6 +69,34 @@ extension DocumentThumbnailStoreTests {
         }
     }
 
+    @Test("Two accounts with the same document path each see their own first page")
+    func pagesAreKeptPerAccount() async {
+        let store = DocumentThumbnailStore()
+        let file = item(size: 5, kind: TestKind.word)
+        var client = FilesClient.previewValue
+        client.downloadRawFileLowPriority = { _, _ in URL(fileURLWithPath: "/\(CacheAccountScope.current)") }
+        let drawn = LockIsolated<[String?]>([])
+        let cache = DocumentThumbnailCache { _, _, url in
+            drawn.withValue { $0.append(url?.path) }
+            return PlatformImage()
+        }
+
+        func page(for account: String) async -> PlatformImage? {
+            let (entry, task) = CacheAccountScope.withPinned(account) {
+                load(
+                    store, key: DocumentThumbnailCache.cacheKey(id: file.id, signature: file.cacheSignature),
+                    item: file, client: client, cache: cache
+                )
+            }
+            await task?.value
+            return readyImage(entry)
+        }
+
+        #expect(await page(for: TestAccountID.alice) != nil)
+        #expect(await page(for: TestAccountID.bob) != nil)
+        #expect(drawn.value == [TestAccountID.alice, TestAccountID.bob].map { URL(fileURLWithPath: "/\($0)").path })
+    }
+
     @Test
     func removeAllForgetsEveryEntry() {
         let store = DocumentThumbnailStore()

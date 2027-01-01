@@ -121,38 +121,21 @@ struct AuthClientSecondFactorTests: AuthClientLiveHarness {
         }
     }
 
-    @Test("loginTOTP edge case: a 401 with an unreadable body is secondFactorExpired, never invalidCode")
-    func loginTOTPUnreadableErrorBody() async {
+    @Test(
+        "loginTOTP error path: an unreadable 401 has expired, a 429 is rate limited, a 500 keeps its status",
+        arguments: [
+            (401, Data("<html>proxy</html>".utf8), AuthClientError.secondFactorExpired),
+            (429, Data(), .rateLimited),
+            (500, Data(), .server(statusCode: 500)),
+        ]
+    )
+    func loginTOTPFailure(statusCode: Int, body: Data, expected: AuthClientError) async {
         let client = makeClient(cookieStorage: makeCookieStorage()) { request in
             let url = try #require(request.url)
-            return try (Data("<html>proxy</html>".utf8), response(statusCode: 401, url: url))
+            return try (body, response(statusCode: statusCode, url: url))
         }
 
-        await #expect(throws: AuthClientError.secondFactorExpired) {
-            _ = try await client.loginTOTP(serverURL, TestAccount.totpCode)
-        }
-    }
-
-    @Test("loginTOTP error path: 429 surfaces as rateLimited, which covers the account lockout")
-    func loginTOTPRateLimited() async {
-        let client = makeClient(cookieStorage: makeCookieStorage()) { request in
-            let url = try #require(request.url)
-            return try (Data(), response(statusCode: 429, url: url))
-        }
-
-        await #expect(throws: AuthClientError.rateLimited) {
-            _ = try await client.loginTOTP(serverURL, TestAccount.totpCode)
-        }
-    }
-
-    @Test("loginTOTP error path: a 500 surfaces as server with its status code")
-    func loginTOTPServerError() async {
-        let client = makeClient(cookieStorage: makeCookieStorage()) { request in
-            let url = try #require(request.url)
-            return try (Data(), response(statusCode: 500, url: url))
-        }
-
-        await #expect(throws: AuthClientError.server(statusCode: 500)) {
+        await #expect(throws: expected) {
             _ = try await client.loginTOTP(serverURL, TestAccount.totpCode)
         }
     }

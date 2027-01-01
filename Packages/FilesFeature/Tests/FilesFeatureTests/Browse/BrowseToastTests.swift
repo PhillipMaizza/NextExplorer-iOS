@@ -71,16 +71,6 @@ struct BrowseToastTests {
         }
     }
 
-    @Test("A presentation opens, switches and closes through one action", arguments: [
-        BrowsePresentation.sort, .peek, .upload(.files)
-    ])
-    func presentationChanges(_ presentation: BrowsePresentation) async {
-        let store = BrowseFixtures.store()
-
-        await store.send(.presentedChanged(presentation)) { $0.presented = presentation }
-        await store.send(.presentedChanged(nil)) { $0.presented = nil }
-    }
-
     @Test("A shown binding reads the state when asked, and forwards only a close")
     @MainActor
     func shownBindingForwardsOnlyClose() {

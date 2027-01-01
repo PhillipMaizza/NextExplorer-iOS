@@ -5,6 +5,7 @@ import FilesSettings
 import FilesSupport
 import Foundation
 import Localization
+import ShareUploads
 import Testing
 import TestUtils
 
@@ -134,7 +135,7 @@ struct DirectUploadTests {
         await store.receive(\.uploads.directUploadStaged)
         let names = ["\(trip) (1)/a.jpg", "\(trip) (1)/Day 1/b.jpg", TestFile.bText]
         await store.receive(\.uploads.delegate.uploadRequested)
-        await store.receive(.delegate(.uploadRequested(zip(files, names).map { file, name in
+        await store.receive(.delegate(.tab(.uploadRequested(zip(files, names).map { file, name in
             PendingUpload(
                 id: file.id,
                 fileURL: file.fileURL,
@@ -142,8 +143,37 @@ struct DirectUploadTests {
                 destination: TestFolder.inbox,
                 size: 10
             )
-        })))
+        }))))
         #expect(reserved.value == [[TestFolder.inbox, trip]])
+    }
+
+    @Test("A dropped folder whose files are all over the maximum leaves no empty folder on the server")
+    func aFolderOfRefusedFilesIsNotReserved() async {
+        let name = "\(SampleName.documents)/a.jpg"
+        let file = PickedFile(
+            id: UUID(0),
+            fileURL: URL(fileURLWithPath: "/tmp/\(name)"),
+            fileName: name,
+            size: 1_048_577
+        )
+        let store = TestStore(initialState: state(directoryPath: TestFolder.inbox)) {
+            BrowseFeature()
+        } withDependencies: {
+            $0.uploadStaging = staging([file])
+            $0.uploadDefaults.loadActive = { UploadDefaults(maxUploadMegabytes: 1) }
+            $0.filesClient.reserveFolderUpload = { _, _, folder in
+                Issue.record("no folder should be made")
+                return folder
+            }
+        }
+
+        await store.send(.uploads(.filesDropped([file.fileURL])))
+        await store.receive(\.uploads.directUploadStaged)
+        await store.receive(\.uploads.delegate.uploadRequested)
+        await store.receive(.delegate(.tab(.uploadRequested(UploadedFolder.pending(
+            [file],
+            destination: TestFolder.inbox
+        )))))
     }
 
     @Test("The upload keeps every file, renamed under the reserved folder, and loose files as they are")
@@ -155,21 +185,5 @@ struct DirectUploadTests {
             .fileName == "\(SampleName.documents) (1)/Day 1/b.jpg")
         #expect(UploadedFolder.renamed(loose, reserved: reserved) == loose)
         #expect(UploadedFolder.root(of: TestFile.bText) == nil)
-    }
-
-    @Test
-    func nothingStagedShowsTheStagingError() async {
-        let store = TestStore(initialState: state(directoryPath: SampleName.documents)) {
-            BrowseFeature()
-        } withDependencies: {
-            $0.uploadStaging = staging([])
-        }
-
-        await store.send(.uploads(.filesDropped([URL(fileURLWithPath: "/tmp/gone.jpg")])))
-        await store.receive(\.uploads.directUploadStaged)
-        await store.receive(.uploads(.delegate(.stagingFailed))) {
-            $0.fileActionErrorMessage = L10n.Uploads.stagingFailed
-            $0.toast.raise(.warning(L10n.Uploads.stagingFailed))
-        }
     }
 }

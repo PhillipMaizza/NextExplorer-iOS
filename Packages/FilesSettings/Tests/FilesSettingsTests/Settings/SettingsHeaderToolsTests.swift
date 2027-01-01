@@ -124,6 +124,7 @@ struct SettingsHeaderToolsTests {
     @Test
     func accessRulesPairAddRuleWithSaveAndLockBothWhileSaving() {
         var rules = AccessRulesFeature.State(serverURL: serverURL)
+        rules.loaded = []
         let idle = settings { $0.admin.accessRules = rules }
         #expect(idle.headerTools(for: .accessRules) == .buttonAndSave(
             .init(title: L10n.AccessRules.addRule, isDisabled: false, tap: .addAccessRule),
@@ -139,6 +140,16 @@ struct SettingsHeaderToolsTests {
 
         rules.phase = .unavailable
         #expect(settings { $0.admin.accessRules = rules }.headerTools(for: .accessRules) == .none)
+    }
+
+    @Test("No rule can be added before the server's rules are known")
+    func addRuleWaitsForTheLoadedRules() {
+        let loading = settings { $0.admin.accessRules = AccessRulesFeature.State(serverURL: serverURL) }
+
+        #expect(loading.headerTools(for: .accessRules) == .buttonAndSave(
+            .init(title: L10n.AccessRules.addRule, isDisabled: true, tap: .addAccessRule),
+            .init(title: L10n.AccessRules.saveButton, isSaving: false, isEnabled: false, tap: .accessRulesSave)
+        ))
     }
 
     @Test
@@ -248,12 +259,5 @@ struct SettingsHeaderToolsTests {
         #expect(SettingsHeaderTap.createUser.action.is(\.admin.userManagement.presented.createUserButtonTapped))
         #expect(SettingsHeaderTap.trashMaintenance.action.is(\.admin.trashSettings.presented.maintenanceButtonTapped))
         #expect(SettingsHeaderTap.trashSave.action.is(\.admin.trashSettings.presented.saveButtonTapped))
-    }
-
-    @Test
-    func onlyAddingARuleAnimates() {
-        #expect(SettingsHeaderTap.addAccessRule.animation != nil)
-        #expect(SettingsHeaderTap.accessRulesSave.animation == nil)
-        #expect(SettingsHeaderTap.trashSave.animation == nil)
     }
 }

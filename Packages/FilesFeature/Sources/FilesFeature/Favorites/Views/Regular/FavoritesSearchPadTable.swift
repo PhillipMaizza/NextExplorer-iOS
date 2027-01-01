@@ -9,11 +9,6 @@
     struct FavoritesSearchPadTable: View {
         let store: StoreOf<FavoritesFeature>
 
-        private enum Column: Hashable {
-            case name
-            case location
-        }
-
         private var sections: [RegularTableSection<SearchResultItem>] {
             let results = store.searchResultSections
             guard results.isSplit else {
@@ -41,18 +36,7 @@
         var body: some View {
             RegularTable(
                 items: [SearchResultItem](),
-                columns: [
-                    RegularTableColumn(
-                        id: Column.name,
-                        title: L10n.Sort.name,
-                        width: .flexible(min: BrowseTableMetrics.searchNameColumnMinWidth)
-                    ),
-                    RegularTableColumn(
-                        id: Column.location,
-                        title: L10n.FileInfo.rowLocation,
-                        width: .flexible(min: BrowseTableMetrics.searchLocationColumnMinWidth)
-                    ),
-                ],
+                columns: SearchPadColumn.tableColumns,
                 sections: sections,
                 onOpen: { store.send(.searchResultButtonTapped($0)) }
             ) { column, result in

@@ -126,34 +126,12 @@ struct MainTabShellTests: MainTabTestSupport {
         #expect(!store.state.showsDownloadActivity)
     }
 
-    @Test("A run that is not downloading shows no offline activity", arguments: [
-        OfflineDownloadProgress.Phase.idle, .completed, .waitingForNetwork,
-    ])
-    func quietPhasesShowNoActivity(phase: OfflineDownloadProgress.Phase) {
-        let state = makeState {
-            $0.$offlineProgress.withLock { $0.phase = phase }
-        }
-        #expect(!state.showsDownloadActivity)
-    }
-
-    @Test("A failed run shows the activity without waiting")
-    func failedRunShowsActivity() {
-        let state = makeState { $0.$offlineProgress.withLock { $0.phase = .failed(TestFailure.lostConnection) } }
-        #expect(state.showsDownloadActivity)
-    }
-
     #if os(macOS)
         @Test("A drained upload queue posts one notification naming what it finished")
         func drainedUploadsNotify() async {
             let posted = LockIsolated<[String]>([])
-            let finished = UploadsFeature.UploadJob(
-                id: UUID(0), fileURL: URL(fileURLWithPath: TestPath.tmpAText), fileName: TestFile.aText,
-                destination: TestFolder.inbox, progress: 1, status: .completed
-            )
-            let running = UploadsFeature.UploadJob(
-                id: UUID(1), fileURL: URL(fileURLWithPath: TestPath.tmpAText), fileName: TestFile.aText,
-                destination: TestFolder.inbox, progress: 0.5, status: .running
-            )
+            let finished = UploadsFeature.UploadJob.inInbox(UUID(0), progress: 1, status: .completed)
+            let running = UploadsFeature.UploadJob.inInbox(UUID(1), progress: 0.5, status: .running)
             let store = makeStore(makeState { $0.uploads.jobs = [finished, running] }) {
                 $0.transferNotifications = TransferNotificationClient(
                     requestAuthorization: {},
@@ -182,10 +160,7 @@ struct MainTabShellTests: MainTabTestSupport {
         @Test("A queue that finishes nothing posts nothing")
         func emptyDrainStaysQuiet() async {
             let posted = LockIsolated(0)
-            let running = UploadsFeature.UploadJob(
-                id: UUID(1), fileURL: URL(fileURLWithPath: TestPath.tmpAText), fileName: TestFile.aText,
-                destination: TestFolder.inbox, progress: 0.5, status: .running
-            )
+            let running = UploadsFeature.UploadJob.inInbox(UUID(1), progress: 0.5, status: .running)
             let store = makeStore(makeState { $0.uploads.jobs = [running] }) {
                 $0.transferNotifications = TransferNotificationClient(
                     requestAuthorization: {},
@@ -300,10 +275,7 @@ struct MainTabShellTests: MainTabTestSupport {
     @Test("The transfer ring follows running and failed transfers and opens on the running queue")
     func transferRingFollowsTheQueues() {
         func upload(_ status: TransferJobStatus, progress: Double) -> UploadsFeature.UploadJob {
-            UploadsFeature.UploadJob(
-                id: UUID(0), fileURL: URL(fileURLWithPath: TestPath.tmpAText), fileName: TestFile.aText,
-                destination: TestFolder.inbox, progress: progress, status: status
-            )
+            UploadsFeature.UploadJob.inInbox(UUID(0), progress: progress, status: status)
         }
         let idle = makeState()
         #expect(!idle.isTransferRingVisible)

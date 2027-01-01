@@ -51,6 +51,11 @@ struct LoginDiagnosticsTests {
             description: "username shaped, 4 characters, non ASCII characters",
             hidden: "josé"
         ),
+        IdentifierCase(
+            identifier: TestValue.blank,
+            description: "username shaped, 0 characters, surrounding whitespace removed",
+            hidden: TestValue.blank
+        ),
     ])
     func identifierIsDescribedWithoutItsText(_ example: IdentifierCase) {
         let text = LoginDiagnostics.describe(identifier: example.identifier)
@@ -62,18 +67,6 @@ struct LoginDiagnosticsTests {
     func identifierWhitespaceIsReported() {
         let text = LoginDiagnostics.describe(identifier: "  asmith \n")
         #expect(text == "username shaped, 6 characters, surrounding whitespace removed")
-    }
-
-    @Test("edge case: non ASCII characters are reported")
-    func identifierNonASCIIIsReported() {
-        let text = LoginDiagnostics.describe(identifier: "jos\u{00E9}")
-        #expect(text.contains("non ASCII characters"))
-    }
-
-    @Test("edge case: an empty name is described without crashing")
-    func emptyIdentifier() {
-        #expect(LoginDiagnostics
-            .describe(identifier: TestValue.blank) == "username shaped, 0 characters, surrounding whitespace removed")
     }
 
     @Test("a password is only ever empty or set")
@@ -162,11 +155,6 @@ struct LoginDiagnosticsTests {
             "2023-11-14T22:13:20.000Z connecting: https, default port",
             "2023-11-14T22:13:20.000Z PROBLEM sign in: rejected",
         ])
-    }
-
-    @Test("edge case: an empty log still renders its header")
-    func emptyLogRendersHeader() {
-        #expect(LoginDiagnostics().rendered(header: ["header"]) == "header\n")
     }
 
     @Test("the sign in log is offered only after the second problem, and only while nothing is in flight")

@@ -148,7 +148,7 @@ struct BrowseGalleryTests {
     @Test("Edit makes the swiped to file the preview and reads it fresh for the editor")
     func editReadsTheSwipedToFileFresh() async {
         let store = BrowseFixtures.store(galleryState(previewing: report)) {
-            $0.filesClient.fetchTextContent = { _, _ in Constants.notesText }
+            $0.filesClient.fetchTextContent = { _, _ in EditorText(Constants.notesText) }
         }
 
         await store.send(.preview(.previewEditButtonTapped(notes))) {

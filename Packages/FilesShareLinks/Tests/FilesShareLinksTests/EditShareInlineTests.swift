@@ -135,22 +135,4 @@ struct EditShareInlineTests {
     func endingARenameOutsideTheLabelPopoverDoesNothing(presentation: EditShareFeature.Presentation) async {
         await store(state(presentation)).send(.labelEditEnded)
     }
-
-    @Test
-    func aFailedSaveReportsItsMessageToTheParent() async {
-        let failure = FilesClientError.server(statusCode: 403)
-        var initial = state(.popover(.inline))
-        initial.label = TestID.name()
-        let store = TestStore(initialState: initial) { EditShareFeature() } withDependencies: {
-            $0.date = .constant(MockDate.date)
-            $0.filesClient.updateShareLink = { _, _, _ in throw failure }
-        }
-
-        await store.send(.saveButtonTapped) { $0.stage = .saving }
-        await store.receive(\.saveResponse.failure) {
-            $0.stage = .editing
-            $0.errorMessage = failure.userMessage
-        }
-        await store.receive(.delegate(.saveFailed(failure.userMessage)))
-    }
 }

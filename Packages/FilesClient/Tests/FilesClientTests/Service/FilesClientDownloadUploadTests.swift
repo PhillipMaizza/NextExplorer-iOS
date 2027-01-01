@@ -220,6 +220,30 @@ extension FilesClientLiveTests {
             #expect(bodyString.contains("name=\"relativePath\"\r\n\r\nwe\"ir d.txt\r\n"))
         }
 
+        @Test(
+            "A connection lost after the whole file went out may have stored it, so it is not reported as offline",
+            arguments: [
+                (1.0, FilesClientError.timedOut),
+                (0.5, .offline),
+            ]
+        )
+        func aLostAnswerIsNotOffline(sent: Double, expected: FilesClientError) async throws {
+            var networkClient = NetworkClient.live(protocolClasses: [StubURLProtocol.self])
+            networkClient.upload = { _, _, onProgress in
+                onProgress(sent)
+                throw NetworkError.offline
+            }
+            let fileURL = try makeTempFile(SampleName.notesText, contents: Constants.uploadBody)
+            defer { try? FileManager.default.removeItem(at: fileURL) }
+
+            await #expect(throws: expected) {
+                try await FilesService(networkClient: networkClient).uploadDirect(
+                    serverURL: serverURL, fileURL: fileURL, fileName: SampleName.notesText,
+                    destination: TestFolder.inbox
+                ) { _ in }
+            }
+        }
+
         @Test
         func uploadFileSurfacesTheServerMessageOnRejection() async throws {
             let errorJSON = try FilesClientFixture.uploadErrorForbidden.string()

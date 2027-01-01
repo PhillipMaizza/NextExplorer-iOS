@@ -195,7 +195,7 @@ import TestUtils
                 $0.previewCover.host = nil
             }
             await store.receive(.previewCover(.delegate(.goToSharedTab)))
-            await store.receive(.delegate(.goToSharedTab))
+            await store.receive(.delegate(.tab(.goToSharedTab)))
         }
     }
 

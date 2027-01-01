@@ -1850,3 +1850,6 @@ settings.uploadDefaultsNeedsFolder	Wähle zuerst einen Standardordner.
 settings.groupApp	App
 settings.groupAdministration	Verwaltung
 settings.signOutNamedTitle	%@ abmelden?
+settings.maxUploadSize	Maximale Uploadgröße
+settings.maxUploadSizeHelp	Pro Datei, in MB. 0 bedeutet keine Begrenzung.
+uploads.overLimit	Sie ist größer als deine maximale Uploadgröße.

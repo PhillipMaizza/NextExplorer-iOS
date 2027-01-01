@@ -74,13 +74,13 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func deleteAllVersionsSendsAllWithoutIDs() async throws {
+        func deletingVersionsSendsTheirIDs() async throws {
             try stub(statusCode: 200, body: FilesClientFixture.versionsDeletionResult.data())
-            try await makeClient().deleteVersions(serverURL, TestPath.docsNotes, [], true)
+            try await makeClient().deleteVersions(serverURL, TestPath.docsNotes, [TestETag.first])
             #expect(StubURLProtocol.capturedRequest?.url?.path == "/api/versions/delete")
             let json = try capturedJSON()
-            #expect(json["all"] as? Bool == true)
-            #expect(json["ids"] == nil)
+            #expect(json["ids"] as? [String] == [TestETag.first])
+            #expect(json["all"] == nil)
         }
 
         @Test

@@ -1799,3 +1799,6 @@ serverCertificate.changedTitle	Sertifikat server ini berubah
 serverCertificate.changedMessage	“%1$@” menunjukkan sertifikat yang berbeda dari yang Anda percayai. Mungkin ada yang menyadap koneksi. Percayai hanya jika Anda tahu sertifikat itu diganti dan sidik jari ini cocok dengan server Anda:\n\n%2$@
 serverCertificate.trustNew	Percayai yang baru
 serverSettings.detailSeparator	 · 
+settings.maxUploadSize	Ukuran unggahan maksimum
+settings.maxUploadSizeHelp	Per file, dalam MB. 0 berarti tanpa batas.
+uploads.overLimit	Ukurannya melebihi ukuran unggahan maksimum Anda.

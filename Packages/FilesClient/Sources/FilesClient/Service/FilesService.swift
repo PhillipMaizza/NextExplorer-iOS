@@ -18,20 +18,15 @@ struct FilesService: Sendable {
     /// download the bytes and then race on the `moveItem` into the shared slot.
     let downloadCoordinator = PreviewDownloadCoordinator()
     let uploadSettings = UploadSettingsMemo()
-    /// The ETag each text file had when the editor last read or saved it, so a save can tell that
-    /// someone else changed the file in between.
-    let textEditorETags: TextEditorETagStore
-    /// The account scope text editor ETags are filed under, read when an operation starts.
+    /// The account scope pinned copies are read from, taken when an operation starts.
     let activeScope: @Sendable () -> String
     @Dependency(\.continuousClock) var clock
 
     init(
         networkClient: NetworkClient,
-        textEditorETags: TextEditorETagStore = TextEditorETagStore(),
         activeScope: @escaping @Sendable () -> String = { CacheAccountScope.current }
     ) {
         self.networkClient = networkClient
-        self.textEditorETags = textEditorETags
         self.activeScope = activeScope
     }
 

@@ -28,12 +28,12 @@ struct FavoritesForwardingTests: FavoritesTestSupport {
     func transferRequestsGoUp() async {
         let store = store()
 
-        await store.send(.stack(.delegate(.browse(.downloadRequested([report])))))
-        await store.receive(.delegate(.downloadRequested([report])))
-        await store.send(.stack(.delegate(.browse(.offlinePinRequested([report])))))
-        await store.receive(.delegate(.offlinePinRequested([report])))
-        await store.send(.stack(.delegate(.browse(.offlineUnpinRequested(path: report.id)))))
-        await store.receive(.delegate(.offlineUnpinRequested(path: report.id)))
+        await store.send(.stack(.delegate(.browse(.tab(.downloadRequested([report]))))))
+        await store.receive(.delegate(.tab(.downloadRequested([report]))))
+        await store.send(.stack(.delegate(.browse(.tab(.offlinePinRequested([report]))))))
+        await store.receive(.delegate(.tab(.offlinePinRequested([report]))))
+        await store.send(.stack(.delegate(.browse(.tab(.offlineUnpinRequested(path: report.id))))))
+        await store.receive(.delegate(.tab(.offlineUnpinRequested(path: report.id))))
     }
 
     @Test("Tapping a folder in the search results opens it on the Favorites stack")

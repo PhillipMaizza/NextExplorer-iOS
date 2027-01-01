@@ -2,6 +2,10 @@ import CoreModels
 import Localization
 import SwiftUI
 
+private enum SearchPillMetrics {
+    static let textLift: CGFloat = 1
+}
+
 public struct SearchPill<Trailing: View>: View {
     @Binding var text: String
     let prompt: String
@@ -40,6 +44,7 @@ public struct SearchPill<Trailing: View>: View {
             ) { EmptyView() }
                 .focused(isFocused)
                 .type(.body1(.regular))
+                .offset(y: -SearchPillMetrics.textLift)
                 .tint(Color.accent)
                 .autocorrectionDisabled()
                 .textInputAutocapitalization(.never)

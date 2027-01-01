@@ -1943,3 +1943,6 @@ serverCertificate.changedTitle	Сертифікат цього сервера з
 serverCertificate.changedMessage	«%1$@» надає не той сертифікат, якому ви довірилися. Можливо, з’єднання прослуховують. Довіряйте йому, лише якщо знаєте, що сертифікат замінено, і цей відбиток збігається з відбитком вашого сервера:\n\n%2$@
 serverCertificate.trustNew	Довіряти новому
 serverSettings.detailSeparator	 · 
+settings.maxUploadSize	Максимальний розмір завантаження
+settings.maxUploadSizeHelp	На файл, у МБ. 0 означає без обмежень.
+uploads.overLimit	Він перевищує заданий максимальний розмір завантаження.

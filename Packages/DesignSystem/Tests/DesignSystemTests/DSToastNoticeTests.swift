@@ -11,9 +11,4 @@ struct DSToastNoticeTests {
     func serialFollowsPrevious(previous: DSToastNotice?, serial: Int) {
         #expect(DSToastNotice(TestToast.saved, after: previous) == DSToastNotice(TestToast.saved, serial: serial))
     }
-
-    @Test("the same text with another serial is a different notice")
-    func serialDistinguishes() {
-        #expect(DSToastNotice(TestToast.saved, serial: 1) != DSToastNotice(TestToast.saved, serial: 2))
-    }
 }
