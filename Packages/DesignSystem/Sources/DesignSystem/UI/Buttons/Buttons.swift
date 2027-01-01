@@ -184,8 +184,8 @@ public struct DSButton: View {
         .animation(DSMotion.quickFade, value: isLoading)
     }
 
-    private var chromeShape: AnyShape {
-        AnyShape(Capsule())
+    private var chromeShape: some Shape {
+        Capsule()
     }
 }
 

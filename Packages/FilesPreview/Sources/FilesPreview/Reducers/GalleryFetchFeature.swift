@@ -28,7 +28,11 @@ struct GalleryFetchFeature<Value: Equatable & Sendable>: Reducer {
         case fetched(Result<Value, FilesClientError>, failureMessage: String)
     }
 
-    func reduce(into state: inout State, action: Action) -> Effect<Action> {
+    var body: some Reducer<State, Action> {
+        Reduce(update)
+    }
+
+    private func update(into state: inout State, action: Action) -> Effect<Action> {
         switch action {
         case let .loadRequested(load):
             guard load.isNear else {

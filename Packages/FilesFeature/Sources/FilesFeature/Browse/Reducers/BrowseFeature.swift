@@ -62,6 +62,7 @@ public struct BrowseFeature {
         case launchFolderToggled(FileItem)
         case favoriteToggleResponse(Result<FavoriteToggleResult, FilesClientError>)
         case renameCancelled
+        case renameSheetChanged(FileItem?)
         case renameConfirmed(String)
         /// "Open" tapped on the download toast while a preview cover is up: dismiss the cover,
         /// then jump to the Downloads tab once it's gone.

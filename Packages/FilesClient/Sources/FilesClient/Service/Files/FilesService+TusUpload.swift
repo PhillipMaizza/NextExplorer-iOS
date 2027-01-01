@@ -252,7 +252,7 @@ extension FilesService {
         return text
     }
 
-    private static func isTransient(_ error: Error) -> Bool {
+    private static func isTransient(_ error: any Error) -> Bool {
         guard !Task.isCancelled, let error = error as? FilesClientError else { return false }
         switch error {
         case .network, .timedOut: return true

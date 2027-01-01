@@ -26,7 +26,6 @@ public struct TipJarPresentation: ViewModifier {
         self.host = host
     }
 
-    @State private var tipToast: DSToastMessage?
     @Environment(\.isRegularLayout) private var isRegularLayout
 
     private var isHost: Bool {
@@ -67,12 +66,7 @@ public struct TipJarPresentation: ViewModifier {
     public func body(content: Content) -> some View {
         content
             .tipJarSheet(tipJarStore) { store.send(.tipJar(.dismiss)) }
-            .dsToast($tipToast)
-            .onChange(of: store.tipToast) { _, message in
-                guard let message, shouldShowToast else { return }
-                tipToast = .success(message)
-                store.send(.tipToastShown)
-            }
+            .dsToast(shouldShowToast ? store.tipToast : nil) { store.send(.tipToastDismissed) }
         #if os(macOS)
             .onWindowPromptChange(for: TipJarPresentation.self, of: store.tipJar != nil) { isPending, isOwner in
                 ownership.promptChanged(isPending: isPending, isOwner: isOwner)

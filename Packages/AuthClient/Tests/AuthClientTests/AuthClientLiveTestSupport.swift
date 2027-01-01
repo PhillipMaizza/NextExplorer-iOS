@@ -3,6 +3,7 @@ import CoreModels
 import Foundation
 import Keychain
 import NetworkClient
+import Synchronization
 import Testing
 import TestUtils
 
@@ -75,15 +76,14 @@ extension AuthClientLiveHarness {
 }
 
 /// What a fake network or keychain was handed, safe to write from its closures.
-final class Recorded<Value>: @unchecked Sendable {
-    private let lock = NSLock()
-    private var stored: [Value] = []
+final class Recorded<Value: Sendable>: Sendable {
+    private let stored = Mutex<[Value]>([])
 
     var values: [Value] {
-        lock.withLock { stored }
+        stored.withLock { $0 }
     }
 
     func add(_ value: Value) {
-        lock.withLock { stored.append(value) }
+        stored.withLock { $0.append(value) }
     }
 }

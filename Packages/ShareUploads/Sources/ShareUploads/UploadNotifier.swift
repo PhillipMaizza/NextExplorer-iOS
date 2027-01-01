@@ -67,7 +67,7 @@ extension UploadNotification {
 
     private static func failureBody(_ failures: [FailedUpload]) -> String {
         var lines: [String] = UploadFailureCause.allCases.compactMap { cause in
-            let count = failures.filter { $0.cause == cause }.count
+            let count = failures.count { $0.cause == cause }
             return count == 0 ? nil : cause.text(count: count)
         }
         lines.append(namesLine(failures.map(\.name)))

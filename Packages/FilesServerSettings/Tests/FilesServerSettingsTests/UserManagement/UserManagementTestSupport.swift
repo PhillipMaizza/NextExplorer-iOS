@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import CoreModels
+import DesignSystem
 import FilesClient
 @testable import FilesServerSettings
 import FilesSupportTestSupport
@@ -205,5 +206,12 @@ extension UserManagementTestSupport {
             try await remove(volumeID)
             calls.withValue { $0.append(.removeVolume(userID: userID, volumeID: volumeID)) }
         }
+    }
+}
+
+extension UserManagementTestSupport {
+    func receiveVolumeToast(_ store: TestStoreOf<UserManagementFeature>, _ message: String, serial: Int) async {
+        await store.receive(\.detail.presented.volumes.delegate.toast)
+        await store.receive(\.detail.presented.delegate.toast) { $0.toast = DSToastNotice(message, serial: serial) }
     }
 }

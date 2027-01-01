@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import CoreModels
+import DesignSystem
 import FilesClient
 @testable import FilesServerSettings
 import Foundation
@@ -51,7 +52,7 @@ struct UserManagementCreationTests: UserManagementTestSupport {
         await store.receive(\.createResponse.success) {
             $0.createSheet = nil
             $0.users.append(created)
-            $0.toast = L10n.UserManagement.toastUserCreated
+            $0.toast = DSToastNotice(L10n.UserManagement.toastUserCreated, serial: 1)
         }
         await receiveCreatedUserReload(store, created: created, listed: listed)
         #expect(calls.value == [.createUser(CreateUserRequest(
@@ -81,7 +82,7 @@ struct UserManagementCreationTests: UserManagementTestSupport {
         await store.receive(\.createResponse.success) {
             $0.createSheet = nil
             $0.users.append(created)
-            $0.toast = L10n.UserManagement.toastUserCreated
+            $0.toast = DSToastNotice(L10n.UserManagement.toastUserCreated, serial: 1)
         }
         await receiveCreatedUserReload(store, created: created, listed: listed)
         #expect(calls.value == [.createUser(CreateUserRequest(
@@ -213,7 +214,7 @@ struct UserManagementCreationTests: UserManagementTestSupport {
         await store.send(.passwordSubmitButtonTapped) { $0.passwordSheet?.isSubmitting = true }
         await store.receive(\.passwordResponse.success) {
             $0.passwordSheet = nil
-            $0.toast = L10n.UserManagement.toastPasswordUpdated
+            $0.toast = DSToastNotice(L10n.UserManagement.toastPasswordUpdated, serial: 1)
         }
         await store.receive(\.usersResponse.success) {
             $0.users = IdentifiedArray(uniqueElements: refreshed)

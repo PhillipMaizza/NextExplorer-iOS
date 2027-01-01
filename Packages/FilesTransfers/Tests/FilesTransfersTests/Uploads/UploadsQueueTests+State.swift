@@ -25,6 +25,14 @@ extension UploadsQueueTests {
         #expect(state.hasCompletedJobs == completed)
     }
 
+    @Test("A late progress report from a stopped run changes neither a queued nor a finished job")
+    func lateProgressIsIgnoredOutsideARunningJob() async {
+        let store = makeStore(state([job("a.txt", 0, .queued), job("b.txt", 1, .completed)]))
+
+        await store.send(.progress(id: UUID(0), 0.4))
+        await store.send(.progress(id: UUID(1), 0.2))
+    }
+
     @Test("The bar names the one file in flight, and counts the rest once several are left")
     func theBarTitleNamesOneFileOrCountsMany() {
         #expect(state([job("a.txt", 0, .running)]).barTitle == L10n.Uploads.barTitleOne("a.txt"))

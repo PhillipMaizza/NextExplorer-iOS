@@ -68,7 +68,7 @@ extension SettingsFeature {
         switch action {
         case .tipJar(.presented(.delegate(.tipped))), .tipThanked:
             state.tipJar = nil
-            state.tipToast = L10n.TipJar.toastThanks
+            state.tipToast = DSToastNotice(L10n.TipJar.toastThanks, after: state.tipToast)
             return .none
 
         case .tipJar:
@@ -80,7 +80,7 @@ extension SettingsFeature {
             guard state.windowOwnerAccountID == state.accountID else { return changed }
             return .merge(changed, open(state.visibleMacCategory, in: state))
 
-        case .tipToastShown:
+        case .tipToastDismissed:
             state.tipToast = nil
             return .none
 

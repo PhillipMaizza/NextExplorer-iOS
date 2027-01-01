@@ -1,0 +1,8 @@
+[
+  "Packages/AppFeature/Sources/AppFeature/Support/MockFileTree.swift",
+  "Packages/DesignSystem/Sources/DesignSystem/Essentials/RegularLayout.swift",
+  "Packages/FilesClient/Sources/FilesClient/Service/Files/FilesService+PreviewCacheEviction.swift",
+  "Packages/FilesClient/Sources/FilesClient/Storage/OfflineCache.swift",
+  "Packages/ShareUploads/Sources/ShareUploads/BackgroundUploader+Events.swift",
+  "Packages/ShareUploads/Sources/ShareUploads/BackgroundUploader.swift"
+]

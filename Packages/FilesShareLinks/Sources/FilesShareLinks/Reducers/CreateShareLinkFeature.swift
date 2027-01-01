@@ -144,19 +144,12 @@ public struct CreateShareLinkFeature {
             return names.isEmpty ? L10n.CreateShare.summarySpecificPeople : names.joined(separator: ", ")
         }
 
-        private static let summaryDateFormatter: DateFormatter = {
-            let formatter = DateFormatter()
-            formatter.dateStyle = .medium
-            formatter.timeStyle = .short
-            return formatter
-        }()
-
         var expiryChipText: String? {
             createdShare?.share.expiryChipText()
         }
 
         var expiryText: String? {
-            createdShare?.share.expiresAt.map(Self.summaryDateFormatter.string(from:))
+            createdShare?.share.expiresAt.map { $0.formatted(date: .abbreviated, time: .shortened) }
         }
     }
 
@@ -315,7 +308,7 @@ public struct CreateShareLinkFeature {
                 guard state.isCreateEnabled else { return .none }
                 // Turning protection on but leaving the field blank would otherwise send no
                 // password and quietly create an unprotected share, the opposite of intent.
-                if state.isPasswordEnabled, state.password.isEmpty {
+                if state.target == .anyone, state.isPasswordEnabled, state.password.isEmpty {
                     state.errorMessage = L10n.CreateShare.errorPasswordRequired
                     return .none
                 }
@@ -358,5 +351,11 @@ public struct CreateShareLinkFeature {
                 return .none
             }
         }
+    }
+}
+
+extension CreateShareLinkFeature.State: Identifiable {
+    public var id: String {
+        "\(itemPath)/\(itemName)"
     }
 }

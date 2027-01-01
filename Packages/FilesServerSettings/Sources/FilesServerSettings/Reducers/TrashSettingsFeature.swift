@@ -81,7 +81,8 @@ public struct TrashSettingsFeature {
         }
     }
 
-    public enum Action: Equatable, Sendable {
+    public enum Action: BindableAction, Equatable, Sendable {
+        case binding(BindingAction<State>)
         case onAppear
         case settingsResponse(Result<SystemSettings, FilesClientError>)
         case zonesResponse(Result<[TrashZone], FilesClientError>)
@@ -129,8 +130,14 @@ public struct TrashSettingsFeature {
     }
 
     public var body: some ReducerOf<Self> {
+        BindingReducer()
         Reduce { state, action in
             switch action {
+            case .binding:
+                state.versionsDraft.keepDigitsOnly()
+                state.errorMessage = nil
+                return .none
+
             case .onAppear:
                 guard !state.isSaving else { return .none }
                 state.phase.beginReload()

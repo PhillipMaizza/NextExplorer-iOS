@@ -84,10 +84,7 @@ struct RegularOfflineSelectionSheet: View {
         let isOffline = store.state.isAlreadyOffline(item)
         let isSelected = store.state.isSelected(item) || isOffline
         return HStack(spacing: .space12) {
-            Toggle(isOn: Binding(
-                get: { isSelected },
-                set: { _ in store.send(.selectionToggled(item)) }
-            )) {
+            Toggle(isOn: isSelected, onToggle: { store.send(.selectionToggled(item)) }) {
                 EmptyView()
             }
             .toggleStyle(.regularCheckbox)

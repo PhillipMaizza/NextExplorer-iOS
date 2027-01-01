@@ -136,3 +136,42 @@ extension BrowsePreviewFeatureTests {
         #expect(store.state.textContent == TestValue.helloWorld)
     }
 }
+
+extension BrowsePreviewFeatureTests {
+    @Test("Typing keeps an edit buffer until the content is replaced")
+    func theDraftFollowsTypingAndResets() async {
+        let store = TestStore(initialState: previewing()) { BrowsePreviewFeature() }
+
+        await store.send(.textPreview(.draftEdited("a"))) { $0.textPreview.draft = "a" }
+        await store.send(.textPreview(.draftEdited("ab"))) { $0.textPreview.draft = "ab" }
+        await store.send(.textPreview(.discardAndClose)) { $0.textPreview.draft = nil }
+        await store.receive(.delegate(.dismissRequested))
+    }
+
+    @Test("Dismissing the close alert cancels only while it is asking")
+    func theCloseAlertCancelsOnlyWhileAsking() async {
+        var asking = previewing()
+        asking.textPreview.closeFlow = .confirming
+        let store = TestStore(initialState: asking) { BrowsePreviewFeature() }
+        await store.send(.textPreview(.closeAlertDismissed)) { $0.textPreview.closeFlow = .idle }
+
+        var saving = previewing()
+        saving.textPreview.closeFlow = .savingThenClosing
+        let savingStore = TestStore(initialState: saving) { BrowsePreviewFeature() }
+        await savingStore.send(.textPreview(.closeAlertDismissed))
+    }
+}
+
+extension BrowsePreviewFeatureTests {
+    @Test("Loaded content replaces the edit buffer")
+    func loadedContentClearsTheDraft() async {
+        var state = previewing()
+        state.textPreview.draft = "typed"
+        let store = TestStore(initialState: state) { BrowsePreviewFeature() }
+
+        await store.send(.textContentResponse(.success("fresh"))) {
+            $0.textContent = "fresh"
+            $0.textPreview.draft = nil
+        }
+    }
+}

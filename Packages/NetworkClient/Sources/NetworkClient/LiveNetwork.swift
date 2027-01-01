@@ -229,7 +229,7 @@ struct LiveNetwork: Sendable {
         return try await withTaskCancellationHandler {
             try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<
                 (URL, HTTPURLResponse),
-                Error
+                any Error
             >) in
                 startProgressDownload(request, holder: holder, observationBox: observationBox, throttle: throttle) {
                     continuation.resume(with: $0)
@@ -245,7 +245,7 @@ struct LiveNetwork: Sendable {
         holder: DownloadTaskHolder,
         observationBox: ProgressObservationBox,
         throttle: ProgressThrottle,
-        completion: @escaping @Sendable (Result<(URL, HTTPURLResponse), Error>) -> Void
+        completion: @escaping @Sendable (Result<(URL, HTTPURLResponse), any Error>) -> Void
     ) {
         let task = downloadSession.current
             .downloadTask(with: request) { temporaryURL, response, error in

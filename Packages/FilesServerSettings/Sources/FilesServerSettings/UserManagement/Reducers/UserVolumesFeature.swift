@@ -10,13 +10,14 @@ public struct UserVolumesFeature {
     enum CancelID: Hashable {
         case load
         case save
+        case browse
         case removal(String)
     }
 
     @ObservableState
     public struct State: Equatable {
         let serverURL: URL
-        internal(set) var userID: User.ID
+        var userID: User.ID
         var volumes: IdentifiedArrayOf<UserVolume> = []
         var phase: DataPhase = .idle
         var volumeToRemove: UserVolume?
@@ -38,6 +39,7 @@ public struct UserVolumesFeature {
         case editVolumeButtonTapped(UserVolume)
         case volumeSheetDismissed
         case volumeBrowseRequested(String?)
+        case volumeBrowseRetryButtonTapped
         case volumeBrowseLoaded(AdminDirectoryListing)
         case volumeBrowseFailed(String)
         case volumePathSelected(String)
@@ -79,6 +81,7 @@ extension UserVolumesFeature {
         var isSubmitting = false
         var errorMessage: String?
         var browsePhase: DataPhase = .idle
+        var browsePath: String?
         var listing: AdminDirectoryListing?
         var otherVolumes: [UserVolume] = []
 

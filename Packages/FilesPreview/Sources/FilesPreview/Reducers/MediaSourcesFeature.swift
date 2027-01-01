@@ -3,7 +3,8 @@ import CoreModels
 import FilesClient
 import Foundation
 
-struct MediaSourcesFeature: Reducer {
+@Reducer
+struct MediaSourcesFeature {
     @ObservableState
     struct State: Equatable {
         var sources: MediaSources?
@@ -23,7 +24,11 @@ struct MediaSourcesFeature: Reducer {
 
     @Dependency(\.offlineFileStore) private var offlineFileStore
 
-    func reduce(into state: inout State, action: Action) -> Effect<Action> {
+    var body: some Reducer<State, Action> {
+        Reduce(update)
+    }
+
+    private func update(into state: inout State, action: Action) -> Effect<Action> {
         switch action {
         case let .lookupRequested(lookup):
             let store = offlineFileStore

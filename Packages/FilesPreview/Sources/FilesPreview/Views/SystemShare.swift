@@ -2,6 +2,7 @@ import CoreModels
 import DesignSystem
 import FilesSupport
 import Localization
+import NXTSwiftUI
 import SwiftUI
 #if os(iOS)
     import UIKit
@@ -118,15 +119,19 @@ struct IdentifiedURL: Identifiable {
     extension View {
         /// Presents the system share sheet once `model` has the file on disk.
         func systemShareSheet(_ model: SystemShareModel) -> some View {
-            sheet(item: Binding(get: { model.shareURL }, set: { model.shareURL = $0 })) { wrapped in
+            @Bindable var model = model
+            return sheet(item: $model.shareURL) { wrapped in
                 ActivityShareSheet(items: [wrapped.url])
                     .systemSharePresentation()
                     .accessibilityIdentifier(AccessibilityIdentifiers.Share.sheet)
             }
         }
 
-        public func keptFilesShareSheet(_ share: KeptFilesShare?, onDismiss: @escaping () -> Void) -> some View {
-            sheet(item: Binding(get: { share }, set: {
+        public func keptFilesShareSheet(
+            _ share: KeptFilesShare?,
+            onDismiss: @escaping @MainActor () -> Void
+        ) -> some View {
+            sheet(item: .forwarding(share, to: {
                 if $0 == nil {
                     onDismiss()
                 }

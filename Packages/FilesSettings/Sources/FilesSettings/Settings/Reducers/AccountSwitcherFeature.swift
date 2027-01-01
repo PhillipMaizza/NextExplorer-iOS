@@ -10,6 +10,7 @@ public struct AccountSwitcherFeature {
         public var accountPanel = SettingsFeature.State.AccountPanel.closed
         var accountPendingRemoval: AccountSummary?
         var accountPendingSwitch: String?
+        var card = AccountCardPhase.hidden
         @Shared(.inMemory(AccountSummary.sharedKey)) var accounts: [AccountSummary] = []
 
         var isSigningOut: Bool {
@@ -43,6 +44,13 @@ public struct AccountSwitcherFeature {
         case changeResolved
         case lastAccountLeft
         case switchDiscardPrompted(String)
+        case accountCardOpened
+        case accountCardClosed
+        case accountCardAddAccountTapped
+        case accountCardBackTapped
+        case accountCardPicked(AccountCardPhase.Pick)
+        case accountCardSheetDismissed
+        case accountCardSheetDidDismiss
         case delegate(Delegate)
 
         public enum Delegate: Equatable, Sendable {
@@ -155,10 +163,53 @@ public struct AccountSwitcherFeature {
             state.accountPendingSwitch = id
             return .none
 
+        case .accountCardOpened, .accountCardClosed, .accountCardAddAccountTapped, .accountCardBackTapped,
+             .accountCardPicked, .accountCardSheetDismissed, .accountCardSheetDidDismiss:
+            return reduceAccountCard(&state, action)
+
         case .accountPanelChanged, .signOutButtonTapped, .cancelSignOutButtonTapped, .confirmSignOutButtonTapped,
              .switchAccountButtonTapped, .switchDiscardingChangesConfirmed, .switchDiscardingChangesCancelled,
              .addAccountButtonTapped, .removeAccountButtonTapped, .removeAccountCancelled, .removeAccountConfirmed,
              .delegate:
+            return .none
+        }
+    }
+
+    func reduceAccountCard(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
+        case .accountCardOpened, .accountCardBackTapped:
+            state.card = .switcher
+            return .none
+
+        case .accountCardClosed:
+            state.card = .hidden
+            return .none
+
+        case .accountCardAddAccountTapped:
+            state.card = .addAccount
+            return .none
+
+        case let .accountCardPicked(pick):
+            state.card = .picked(pick)
+            return .none
+
+        case .accountCardSheetDismissed:
+            if state.card.isShown {
+                state.card = .hidden
+            }
+            return .none
+
+        case .accountCardSheetDidDismiss:
+            guard case let .picked(pick) = state.card else { return .none }
+            state.card = .hidden
+            switch pick {
+            case let .account(id): return .send(.switchAccountButtonTapped(id))
+            case let .server(serverURL): return .send(.addAccountButtonTapped(on: serverURL))
+            case let .remove(account): return .send(.removeAccountButtonTapped(account))
+            case .signOut: return .send(.signOutButtonTapped)
+            }
+
+        default:
             return .none
         }
     }

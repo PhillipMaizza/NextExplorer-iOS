@@ -71,6 +71,18 @@ struct TrashSettingsValidationTests: TrashSettingsTestSupport {
     }
 
     @Test
+    func editingAVersionFieldThroughItsBindingKeepsOnlyDigitsAndClearsTheError() async {
+        var state = loadedState()
+        state.errorMessage = "Failed"
+        let store = store(state: state)
+
+        await store.send(.binding(.set(\.versionsDraft.dailyDaysText, "1x2"))) {
+            $0.versionsDraft.dailyDaysText = "12"
+            $0.errorMessage = nil
+        }
+    }
+
+    @Test
     func numberFieldsDropDigitsOfOtherScripts() async {
         let store = store(state: loadedState())
 

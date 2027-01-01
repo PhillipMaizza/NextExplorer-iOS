@@ -32,10 +32,7 @@ struct UserDetailView: View {
 
                 DSSegmentedControl(
                     options: tabs,
-                    selection: Binding(
-                        get: { store.tab },
-                        set: { store.send(.tabChanged($0)) }
-                    ),
+                    selection: $store.tab.sending(\.tabChanged),
                     label: { $0.title }
                 )
 

@@ -3,7 +3,8 @@ import FilesTextViewer
 import Foundation
 import WebKit
 
-struct HTMLPageFeature: Reducer {
+@Reducer
+struct HTMLPageFeature {
     struct Staged: Equatable {
         let fileURL: URL
         let contentRules: WKContentRuleList
@@ -39,7 +40,11 @@ struct HTMLPageFeature: Reducer {
 
     @Dependency(\.htmlStaging) var htmlStaging
 
-    func reduce(into state: inout State, action: Action) -> Effect<Action> {
+    var body: some Reducer<State, Action> {
+        Reduce(update)
+    }
+
+    private func update(into state: inout State, action: Action) -> Effect<Action> {
         switch action {
         case let .stageRequested(request):
             state.phase = .staging

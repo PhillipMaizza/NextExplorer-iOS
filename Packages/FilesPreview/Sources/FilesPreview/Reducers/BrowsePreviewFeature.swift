@@ -147,6 +147,7 @@ public struct BrowsePreviewFeature {
             // Back to the gallery on the same file. The text stays: the gallery page shows it
             // without asking again, including what a save just wrote.
             state.previewTraits.set(.editing, to: false)
+            state.textPreview.draft = nil
             state.textSaveError = nil
             state.textSaveConflict = nil
             resetChrome(&state)
@@ -171,6 +172,7 @@ public struct BrowsePreviewFeature {
         case let .textContentResponse(.success(content)):
             state.textPhase = .loaded
             state.textContent = content
+            state.textPreview.draft = nil
             return .none
 
         case let .textContentResponse(.failure(error)):
@@ -223,6 +225,7 @@ public struct BrowsePreviewFeature {
             let size = Int64(savedContent.utf8.count)
             if isStillOpen {
                 state.textContent = savedContent
+                state.textPreview.draft = nil
                 state.previewItem = state.previewItem?.changing(dateModified: now, size: size)
             }
             let saved = Effect<Action>.send(.delegate(.saved(path: path, dateModified: now, size: size)))
@@ -280,10 +283,21 @@ public struct BrowsePreviewFeature {
 
         case .discardAndClose:
             state.textPreview.closeFlow = .idle
+            state.textPreview.draft = nil
             return closeTextEditor(state)
 
         case .closeCancelled:
             state.textPreview.closeFlow = .idle
+            return .none
+
+        case .closeAlertDismissed:
+            if state.textPreview.closeFlow == .confirming {
+                state.textPreview.closeFlow = .idle
+            }
+            return .none
+
+        case let .draftEdited(text):
+            state.textPreview.draft = text
             return .none
 
         case .noticeDismissed:

@@ -10,7 +10,7 @@
     struct RegularBrowseToolbar: ToolbarContent {
         let store: StoreOf<BrowseFeature>
         let uploads: Binding<UploadPicker?>
-        @Binding var isGrid: Bool
+        let isGrid: Bool
 
         var body: some ToolbarContent {
             PadSelectToolbar(
@@ -23,7 +23,7 @@
             if !store.isSelecting {
                 PadToolbarSpacer()
                 PadViewModeToolbar(controls: PadGridControls(
-                    isGrid: $isGrid,
+                    isGrid: isGrid,
                     onToggle: { store.send(.preferenceToggled($0, $1)) },
                     sort: SortMenu(
                         options: SortOption.allCases,

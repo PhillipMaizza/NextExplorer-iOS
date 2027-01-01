@@ -50,7 +50,7 @@ extension UserManagementFeature {
         case let .createResponse(.success(user)):
             state.createSheet = nil
             state.users.append(user)
-            state.toast = L10n.UserManagement.toastUserCreated
+            state.toast = DSToastNotice(L10n.UserManagement.toastUserCreated, after: state.toast)
             var effects = [reloadUsers(&state)]
             if let open = state.detail?.user {
                 effects.append(.send(.detail(.presented(.listAnswered(
@@ -97,7 +97,7 @@ extension UserManagementFeature {
 
         case .passwordResponse(.success):
             state.passwordSheet = nil
-            state.toast = L10n.UserManagement.toastPasswordUpdated
+            state.toast = DSToastNotice(L10n.UserManagement.toastPasswordUpdated, after: state.toast)
             return reloadUsers(&state)
 
         case let .passwordResponse(.failure(error)):

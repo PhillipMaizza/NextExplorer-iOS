@@ -15,3 +15,20 @@ public extension Binding where Value == Bool {
         )
     }
 }
+
+@MainActor
+public extension Binding {
+    static func presented<Item>(
+        _ item: Item?,
+        onDismiss: @escaping @MainActor () -> Void
+    ) -> Binding<Item?> where Value == Item? {
+        Binding(
+            get: { item },
+            set: { newItem in
+                if newItem == nil {
+                    MainActor.assumeIsolated { onDismiss() }
+                }
+            }
+        )
+    }
+}

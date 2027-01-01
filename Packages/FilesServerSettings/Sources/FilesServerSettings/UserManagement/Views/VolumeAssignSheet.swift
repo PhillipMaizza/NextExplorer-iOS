@@ -14,11 +14,6 @@ struct VolumeAssignSheet: View {
     @Bindable var store: StoreOf<UserVolumesFeature>
     @Environment(\.dismiss) private var dismiss
 
-    /// The directory currently being listed; `nil` is the server's volume root. Bound to a
-    /// `.task(id:)` so drilling in or out cancels any in flight listing before the next one,
-    /// since rapid taps otherwise race and the slower one wins.
-    @State private var browsePath: String?
-
     private var sheet: UserVolumesFeature.VolumeSheetState? {
         store.sheet
     }
@@ -87,9 +82,7 @@ struct VolumeAssignSheet: View {
                 .disabled(!(sheet?.isSubmitEnabled ?? false))
             }
         }
-        .task(id: browsePath) {
-            await store.send(.volumeBrowseRequested(browsePath)).finish()
-        }
+        .task { store.send(.volumeBrowseRequested(nil)) }
     }
 
     private func listingHeader(_ listing: AdminDirectoryListing) -> some View {
@@ -98,7 +91,7 @@ struct VolumeAssignSheet: View {
             Spacer()
             if let parent = listing.parent {
                 Button {
-                    browsePath = parent
+                    store.send(.volumeBrowseRequested(parent))
                 } label: {
                     IconKit.levelUp.resizable().scaledToFit()
                         .foregroundStyle(Color.accent)
@@ -121,7 +114,7 @@ struct VolumeAssignSheet: View {
                 .buttonStyle(DSPressableButtonStyle())
                 Spacer()
                 Button {
-                    browsePath = directory.path
+                    store.send(.volumeBrowseRequested(directory.path))
                 } label: {
                     IconKit.chevronRight.resizable().scaledToFit()
                         .foregroundStyle(Color.tertiaryDS)

@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import CoreModels
+import DesignSystem
 import FilesClient
 @testable import FilesServerSettings
 import Foundation
@@ -47,8 +48,7 @@ struct UserManagementVolumeTests: UserManagementTestSupport {
             $0.detail?.volumes.sheet = nil
             $0.detail?.volumes.volumes[id: "v9"] = created
         }
-        await store.receive(\.detail.presented.volumes.delegate.toast)
-        await store.receive(\.detail.presented.delegate.toast) { $0.toast = L10n.UserManagement.toastVolumeSaved }
+        await receiveVolumeToast(store, L10n.UserManagement.toastVolumeSaved, serial: 1)
         #expect(calls.value == [.addVolume(
             userID: "2",
             request: AddUserVolumeRequest(label: SampleName.media, path: TestPath.srvMedia, accessMode: .readonly)
@@ -162,8 +162,7 @@ struct UserManagementVolumeTests: UserManagementTestSupport {
             $0.detail?.volumes.removingVolumeIDs = []
             $0.detail?.volumes.volumes.remove(id: TestETag.first)
         }
-        await store.receive(\.detail.presented.volumes.delegate.toast)
-        await store.receive(\.detail.presented.delegate.toast) { $0.toast = L10n.UserManagement.toastVolumeRemoved }
+        await receiveVolumeToast(store, L10n.UserManagement.toastVolumeRemoved, serial: 1)
         #expect(calls.value == [.removeVolume(userID: "2", volumeID: TestETag.first)])
     }
 
@@ -243,15 +242,13 @@ struct UserManagementVolumeTests: UserManagementTestSupport {
             $0.detail?.volumes.removingVolumeIDs = []
             $0.detail?.volumes.volumes.remove(id: TestETag.first)
         }
-        await store.receive(\.detail.presented.volumes.delegate.toast)
-        await store.receive(\.detail.presented.delegate.toast) { $0.toast = L10n.UserManagement.toastVolumeRemoved }
+        await receiveVolumeToast(store, L10n.UserManagement.toastVolumeRemoved, serial: 1)
         saveGate.open()
         await store.receive(\.detail.presented.volumes.volumeResponse.success) {
             $0.detail?.volumes.sheet = nil
             $0.detail?.volumes.volumes[id: "v9"] = media
         }
-        await store.receive(\.detail.presented.volumes.delegate.toast)
-        await store.receive(\.detail.presented.delegate.toast) { $0.toast = L10n.UserManagement.toastVolumeSaved }
+        await receiveVolumeToast(store, L10n.UserManagement.toastVolumeSaved, serial: 2)
     }
 
     @Test
@@ -284,15 +281,13 @@ struct UserManagementVolumeTests: UserManagementTestSupport {
             $0.detail?.volumes.removingVolumeIDs = [TestETag.second]
             $0.detail?.volumes.volumes.remove(id: TestETag.first)
         }
-        await store.receive(\.detail.presented.volumes.delegate.toast)
-        await store.receive(\.detail.presented.delegate.toast) { $0.toast = L10n.UserManagement.toastVolumeRemoved }
+        await receiveVolumeToast(store, L10n.UserManagement.toastVolumeRemoved, serial: 1)
         gates[TestETag.second]?.open()
         await store.receive(\.detail.presented.volumes.removeVolumeResponse) {
             $0.detail?.volumes.removingVolumeIDs = []
             $0.detail?.volumes.volumes.remove(id: TestETag.second)
         }
-        await store.receive(\.detail.presented.volumes.delegate.toast)
-        await store.receive(\.detail.presented.delegate.toast)
+        await receiveVolumeToast(store, L10n.UserManagement.toastVolumeRemoved, serial: 2)
         #expect(calls.value == [
             .removeVolume(userID: "2", volumeID: TestETag.first),
             .removeVolume(userID: "2", volumeID: TestETag.second),

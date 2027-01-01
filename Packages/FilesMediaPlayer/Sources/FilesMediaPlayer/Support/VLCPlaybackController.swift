@@ -1,5 +1,5 @@
-import Combine
 import Foundation
+import Observation
 import VLCKitSPM
 
 private enum Constants {
@@ -18,8 +18,9 @@ struct VLCTrackChoice: Equatable, Identifiable {
 /// player for the view's lifetime. `@MainActor`, so it's `Sendable`: libvlc fires its delegate
 /// callbacks on a background thread, and each hops back to the main actor before touching the
 /// player or published state.
+@Observable
 @MainActor
-final class VLCPlaybackController: NSObject, ObservableObject, VLCMediaPlayerDelegate {
+final class VLCPlaybackController: NSObject, VLCMediaPlayerDelegate {
     let player = VLCMediaPlayer()
 
     enum Status {
@@ -28,24 +29,24 @@ final class VLCPlaybackController: NSObject, ObservableObject, VLCMediaPlayerDel
         case failed
     }
 
-    @Published var isPlaying = false
-    @Published var status = Status.buffering
-    @Published var position: Float = 0
-    @Published var elapsedText = "0:00"
-    @Published var durationText = "0:00"
-    @Published var remainingText = "0:00"
-    @Published var speed = PlaybackSpeed.normal {
+    var isPlaying = false
+    var status = Status.buffering
+    var position: Float = 0
+    var elapsedText = "0:00"
+    var durationText = "0:00"
+    var remainingText = "0:00"
+    var speed = PlaybackSpeed.normal {
         didSet { player.rate = speed.rawValue }
     }
 
-    @Published var audioTracks: [VLCTrackChoice] = []
-    @Published var subtitleTracks: [VLCTrackChoice] = []
-    @Published var selectedAudioID: Int32 = -1
-    @Published var selectedSubtitleID: Int32 = -1
+    var audioTracks: [VLCTrackChoice] = []
+    var subtitleTracks: [VLCTrackChoice] = []
+    var selectedAudioID: Int32 = -1
+    var selectedSubtitleID: Int32 = -1
 
     /// While the user drags the scrubber, ignore incoming time updates so the thumb doesn't
     /// fight the drag.
-    private var isScrubbing = false
+    @ObservationIgnored private var isScrubbing = false
 
     override init() {
         super.init()

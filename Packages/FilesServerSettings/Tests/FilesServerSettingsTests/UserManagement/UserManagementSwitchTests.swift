@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import CoreModels
+import DesignSystem
 import FilesClient
 @testable import FilesServerSettings
 import Foundation
@@ -31,7 +32,7 @@ struct UserManagementSwitchTests: UserManagementTestSupport {
         await store.receive(\.detail.presented.deleteUserResponse)
         await store.receive(\.detail.presented.delegate.deleted) {
             $0.users.remove(id: "2")
-            $0.toast = L10n.UserManagement.toastUserRemoved
+            $0.toast = DSToastNotice(L10n.UserManagement.toastUserRemoved, serial: 1)
         }
         await store.receive(\.detail.presented.listAnswered) { $0.detail?.otherUsers = [] }
         #expect(calls.value == [.deleteUser(id: "2")])
@@ -70,8 +71,7 @@ struct UserManagementSwitchTests: UserManagementTestSupport {
         await store.receive(\.detail.presented.volumes.volumeResponse.success) {
             $0.detail?.volumes.sheet = nil
         }
-        await store.receive(\.detail.presented.volumes.delegate.toast)
-        await store.receive(\.detail.presented.delegate.toast) { $0.toast = L10n.UserManagement.toastVolumeSaved }
+        await receiveVolumeToast(store, L10n.UserManagement.toastVolumeSaved, serial: 1)
     }
 
     @Test(arguments: [true, false])
@@ -110,8 +110,7 @@ struct UserManagementSwitchTests: UserManagementTestSupport {
         gate.open()
         if succeeds {
             await store.receive(\.detail.presented.volumes.volumeResponse.success)
-            await store.receive(\.detail.presented.volumes.delegate.toast)
-            await store.receive(\.detail.presented.delegate.toast) { $0.toast = L10n.UserManagement.toastVolumeSaved }
+            await receiveVolumeToast(store, L10n.UserManagement.toastVolumeSaved, serial: 1)
         } else {
             await store.receive(\.detail.presented.volumes.volumeResponse.failure)
         }
@@ -141,8 +140,7 @@ struct UserManagementSwitchTests: UserManagementTestSupport {
         await store.receive(\.detail.presented.volumes.removeVolumeResponse) {
             $0.detail?.volumes.removingVolumeIDs = []
         }
-        await store.receive(\.detail.presented.volumes.delegate.toast)
-        await store.receive(\.detail.presented.delegate.toast) { $0.toast = L10n.UserManagement.toastVolumeRemoved }
+        await receiveVolumeToast(store, L10n.UserManagement.toastVolumeRemoved, serial: 1)
         #expect(calls.value == [.removeVolume(userID: "2", volumeID: TestETag.first)])
     }
 
@@ -156,7 +154,7 @@ struct UserManagementSwitchTests: UserManagementTestSupport {
 
         await store.send(.detail(.presented(.delegate(.deleted("3"))))) {
             $0.users.remove(id: "3")
-            $0.toast = L10n.UserManagement.toastUserRemoved
+            $0.toast = DSToastNotice(L10n.UserManagement.toastUserRemoved, serial: 1)
         }
         await store.receive(\.detail.presented.listAnswered) { $0.detail?.otherUsers = [] }
         #expect(store.state.detail?.editDisplayName == TestValue.renamed)
@@ -188,7 +186,7 @@ struct UserManagementSwitchTests: UserManagementTestSupport {
         await store.receive(\.detail.presented.deleteUserResponse)
         await store.receive(\.detail.presented.delegate.deleted) {
             $0.detail = nil
-            $0.toast = L10n.UserManagement.toastUserRemoved
+            $0.toast = DSToastNotice(L10n.UserManagement.toastUserRemoved, serial: 1)
         }
     }
 
@@ -223,7 +221,10 @@ struct UserManagementSwitchTests: UserManagementTestSupport {
             $0.detail?.editDisplayName = TestUser.user2Name
         }
         await store.receive(\.detail.presented.delegate.updated) { $0.users[id: "2"] = first }
-        await store.receive(\.detail.presented.delegate.toast) { $0.toast = L10n.UserManagement.toastProfileUpdated }
+        await store.receive(\.detail.presented.delegate.toast) { $0.toast = DSToastNotice(
+            L10n.UserManagement.toastProfileUpdated,
+            serial: 1
+        ) }
     }
 
     @Test
@@ -263,8 +264,7 @@ struct UserManagementSwitchTests: UserManagementTestSupport {
             $0.detail?.volumes.sheet = nil
             $0.detail?.volumes.volumes[id: "v9"] = created
         }
-        await store.receive(\.detail.presented.volumes.delegate.toast)
-        await store.receive(\.detail.presented.delegate.toast) { $0.toast = L10n.UserManagement.toastVolumeSaved }
+        await receiveVolumeToast(store, L10n.UserManagement.toastVolumeSaved, serial: 1)
     }
 
     @Test

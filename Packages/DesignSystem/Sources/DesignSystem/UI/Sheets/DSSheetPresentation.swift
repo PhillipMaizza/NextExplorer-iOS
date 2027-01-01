@@ -53,23 +53,28 @@ private struct DSSheetModifier<SheetContent: View>: ViewModifier {
     @State private var card = DSCardSheetState()
 
     func body(content: Content) -> some View {
-        content
-            .sheet(
-                isPresented: Binding(get: { isPresented && !shouldUseCardSheet }, set: { isPresented = $0 }),
-                onDismiss: onDismiss
-            ) {
-                sheetContent()
-                    .environment(\.routesToastsToPane, false)
-            }
-            .fullScreenCover(isPresented: $card.coverBinding(mirroringTo: $isPresented), onDismiss: onDismiss) {
-                DSCardSheetHost(isCardShown: $card.isCardShown, onBackgroundTap: { isPresented = false }) {
-                    sheetContent()
+        if shouldUseCardSheet {
+            content
+                .fullScreenCover(isPresented: $card.coverBinding, onDismiss: onDismiss) {
+                    DSCardSheetHost(isCardShown: $card.isCardShown, onBackgroundTap: { isPresented = false }) {
+                        sheetContent()
+                    }
                 }
-            }
-            .onChange(of: isPresented, initial: true) { _, presented in
-                guard shouldUseCardSheet else { return }
-                DSCardSheetState.update($card, presented: presented)
-            }
+                .onChange(of: isPresented, initial: true) { _, presented in
+                    DSCardSheetState.update($card, presented: presented)
+                }
+                .onChange(of: card.phase) { _, phase in
+                    if phase == .hidden {
+                        isPresented = false
+                    }
+                }
+        } else {
+            content
+                .sheet(isPresented: $isPresented, onDismiss: onDismiss) {
+                    sheetContent()
+                        .environment(\.routesToastsToPane, false)
+                }
+        }
     }
 }
 
@@ -83,36 +88,33 @@ private struct DSItemSheetModifier<Item: Identifiable, SheetContent: View>: View
     @State private var shownItem: Item?
 
     func body(content: Content) -> some View {
-        content
-            .sheet(
-                item: Binding(get: { shouldUseCardSheet ? nil : item }, set: { item = $0 }),
-                onDismiss: onDismiss
-            ) { item in
-                sheetContent(item)
-                    .environment(\.routesToastsToPane, false)
-            }
-            .fullScreenCover(isPresented: $card.coverBinding(mirroringTo: isItemPresented), onDismiss: onDismiss) {
-                DSCardSheetHost(isCardShown: $card.isCardShown, onBackgroundTap: { item = nil }) {
-                    if let shownItem {
-                        sheetContent(shownItem)
+        if shouldUseCardSheet {
+            content
+                .fullScreenCover(isPresented: $card.coverBinding, onDismiss: onDismiss) {
+                    DSCardSheetHost(isCardShown: $card.isCardShown, onBackgroundTap: { item = nil }) {
+                        if let shownItem {
+                            sheetContent(shownItem)
+                        }
                     }
                 }
-            }
-            .onChange(of: item?.id, initial: true) { _, _ in
-                guard shouldUseCardSheet else { return }
-                if let item {
-                    shownItem = item
+                .onChange(of: item?.id, initial: true) { _, _ in
+                    if let item {
+                        shownItem = item
+                    }
+                    DSCardSheetState.update($card, presented: item != nil)
                 }
-                DSCardSheetState.update($card, presented: item != nil)
-            }
-    }
-
-    private var isItemPresented: Binding<Bool> {
-        Binding(get: { item != nil }, set: { presented in
-            if !presented {
-                item = nil
-            }
-        })
+                .onChange(of: card.phase) { _, phase in
+                    if phase == .hidden {
+                        item = nil
+                    }
+                }
+        } else {
+            content
+                .sheet(item: $item, onDismiss: onDismiss) { item in
+                    sheetContent(item)
+                        .environment(\.routesToastsToPane, false)
+                }
+        }
     }
 }
 
@@ -160,9 +162,8 @@ private struct DSCardSheetState {
 
 private extension Binding where Value == DSCardSheetState {
     /// The cover's own binding. A view inside calling `dismiss()` removes the cover directly;
-    /// mirror that back to the caller's binding so the two never disagree. A binding rather than
-    /// a closure, since the setter is `@Sendable` and a binding is safe to capture there.
-    func coverBinding(mirroringTo caller: Binding<Bool>) -> Binding<Bool> {
+    /// the phase change tells the modifier to clear the caller's state.
+    var coverBinding: Binding<Bool> {
         Binding<Bool>(
             get: { wrappedValue.phase != .hidden },
             set: { isPresented in
@@ -172,7 +173,6 @@ private extension Binding where Value == DSCardSheetState {
                     }
                 } else {
                     wrappedValue.phase = .hidden
-                    caller.wrappedValue = false
                 }
             }
         )

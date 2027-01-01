@@ -82,10 +82,7 @@ public struct AccessRulesView: View {
             DSFieldLabel(L10n.AccessRules.pathLabel, uppercased: false)
             DSTextField(
                 L10n.AccessRules.pathPlaceholder,
-                text: Binding(
-                    get: { store.drafts[id: rule.id]?.path ?? "" },
-                    set: { store.send(.pathChanged(id: rule.id, $0)) }
-                )
+                text: $store[pathOf: rule.id]
             )
             .textInputAutocapitalization(.never)
             .autocorrectionDisabled()

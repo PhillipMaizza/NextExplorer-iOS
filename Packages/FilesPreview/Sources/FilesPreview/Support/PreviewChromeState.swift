@@ -15,6 +15,7 @@ public struct TextPreviewState: Equatable, Sendable {
 
     var closeFlow = CloseFlow.idle
     var notice = Notice.hidden
+    var draft: String?
 }
 
 public enum TextPreviewAction: Equatable, Sendable {
@@ -22,6 +23,8 @@ public enum TextPreviewAction: Equatable, Sendable {
     case saveAndClose(String)
     case discardAndClose
     case closeCancelled
+    case closeAlertDismissed
+    case draftEdited(String)
     case noticeDismissed
 }
 

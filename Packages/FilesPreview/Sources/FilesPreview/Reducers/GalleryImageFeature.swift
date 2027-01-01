@@ -33,7 +33,7 @@ enum GalleryImagePhase: Equatable {
         }
     }
 
-    static func loadFailure(_ error: Error) -> Self {
+    static func loadFailure(_ error: any Error) -> Self {
         .failed((error as? FilesClientError)?.userMessage ?? FailureCopy.unreachable)
     }
 
@@ -62,7 +62,8 @@ private enum FailureCopy {
     }
 }
 
-struct GalleryImageFeature: Reducer {
+@Reducer
+struct GalleryImageFeature {
     @ObservableState
     struct State: Equatable {
         var phase = GalleryImagePhase.loading
@@ -90,7 +91,11 @@ struct GalleryImageFeature: Reducer {
     @Dependency(\.connectivity) private var connectivity
     @Dependency(\.imageStream) private var imageStream
 
-    func reduce(into state: inout State, action: Action) -> Effect<Action> {
+    var body: some Reducer<State, Action> {
+        Reduce(update)
+    }
+
+    private func update(into state: inout State, action: Action) -> Effect<Action> {
         switch action {
         case let .loadRequested(load):
             if let phaseOverride = load.phaseOverride {

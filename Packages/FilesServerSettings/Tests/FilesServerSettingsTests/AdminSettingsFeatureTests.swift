@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import CoreModels
+import DesignSystem
 @testable import FilesServerSettings
 import FilesSupportTestSupport
 import Foundation
@@ -95,11 +96,11 @@ struct AdminSettingsFeatureTests {
         await store.send(.paneOpened(.accessRules)) { $0.open(.accessRules) }
 
         await store.send(.thumbnailSettings(.presented(.delegate(.saved)))) {
-            $0.savedToast = L10n.Settings.changesSaved
+            $0.savedToast = DSToastNotice(L10n.Settings.changesSaved, serial: 1)
         }
-        await store.send(.savedToastShown) { $0.savedToast = nil }
+        await store.send(.savedToastDismissed) { $0.savedToast = nil }
         await store.send(.accessRules(.presented(.delegate(.saved)))) {
-            $0.savedToast = L10n.Settings.changesSaved
+            $0.savedToast = DSToastNotice(L10n.Settings.changesSaved, serial: 1)
         }
     }
 
@@ -146,7 +147,7 @@ struct AdminSettingsFeatureTests {
         case .searchIndex: .searchIndexSettings(.presented(.delegate(.saved)))
         default: .folderSizeSettings(.presented(.delegate(.saved)))
         }
-        await store.send(saved) { $0.savedToast = L10n.Settings.changesSaved }
+        await store.send(saved) { $0.savedToast = DSToastNotice(L10n.Settings.changesSaved, serial: 1) }
     }
 
     @Test
@@ -157,7 +158,7 @@ struct AdminSettingsFeatureTests {
         let saved = ActivitySettings(isEnabled: true, retentionDays: 30)
 
         await store.send(.activityLog(.presented(.saveSettingsResponse(.success(saved))))) {
-            $0.savedToast = L10n.Settings.changesSaved
+            $0.savedToast = DSToastNotice(L10n.Settings.changesSaved, serial: 1)
             $0.activityLog?.loadedSettings = saved
             $0.activityLog?.draft.isEnabled = true
             $0.activityLog?.draft.retentionText = "30"
@@ -176,7 +177,7 @@ struct AdminSettingsFeatureTests {
         await store.send(.trashSettings(.presented(.saveResponse(.success(
             TrashSettingsFeature.SavedSettings(trash: nil, versions: nil)
         ))))) {
-            $0.savedToast = L10n.Settings.changesSaved
+            $0.savedToast = DSToastNotice(L10n.Settings.changesSaved, serial: 1)
             $0.trashSettings?.phase = .loaded
             $0.trashSettings?.zonesPhase = .loading
         }

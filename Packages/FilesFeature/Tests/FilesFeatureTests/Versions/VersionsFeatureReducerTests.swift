@@ -57,6 +57,16 @@ struct VersionsFeatureReducerTests {
     }
 
     @Test
+    func aFailedHistoryIsRememberedOnlyForTheCurrentAccount() async {
+        let store = TestStore(initialState: loadedState()) { VersionsFeature() }
+
+        await store.send(.historyFailed(fileID: item.id, serverURL: serverURL, account: "someone"))
+        await store.send(.historyFailed(fileID: item.id, serverURL: serverURL, account: account)) {
+            $0.failedLoads = [item.id]
+        }
+    }
+
+    @Test
     func loadingWaitsForTheSettleDelayBeforeAskingTheServer() async {
         let clock = TestClock()
         let history = VersionsFeatureTests.history(for: item.id)

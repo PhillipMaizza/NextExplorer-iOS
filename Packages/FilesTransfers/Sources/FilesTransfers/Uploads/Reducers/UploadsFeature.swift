@@ -133,7 +133,7 @@ public struct UploadsFeature {
                 return upload(next, serverURL: state.serverURL)
 
             case let .progress(id, value):
-                guard var job = state.jobs[id: id] else { return .none }
+                guard var job = state.jobs[id: id], job.status == .running else { return .none }
                 job.progress = value
                 if let startedAt = job.startedAt {
                     let elapsed = date.now.timeIntervalSince(startedAt)

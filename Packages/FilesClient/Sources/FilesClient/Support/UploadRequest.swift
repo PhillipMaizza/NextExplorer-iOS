@@ -135,7 +135,7 @@ public enum UploadRequest {
 
     /// CR and LF would end a header line or a field early and let a name forge extra parts, so
     /// they become spaces; NUL has no safe replacement and is refused.
-    static func singleLine(_ value: String) throws -> String {
+    static func singleLine(_ value: String) throws(EnvelopeError) -> String {
         guard !value.unicodeScalars.contains(Constants.nulScalar) else { throw EnvelopeError.invalidField(value) }
         return value
             .replacingOccurrences(of: Constants.lineBreak, with: Constants.space)

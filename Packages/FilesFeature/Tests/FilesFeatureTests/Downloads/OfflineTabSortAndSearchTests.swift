@@ -24,6 +24,25 @@ struct OfflineTabSortAndSearchTests {
         await store.send(.searchQueryChanged("")) { $0.searchQuery = "" }
     }
 
+    @Test("A search drops the selected downloads it hides, so a bulk delete only reaches what is shown")
+    func aSearchDropsTheHiddenSelection() async {
+        func download(_ name: String) -> LocalDownload {
+            LocalDownload(
+                url: URL(fileURLWithPath: "/saved/\(name)"), fileName: name, size: 1, modifiedDate: MockDate.date
+            )
+        }
+        let report = download("report.txt")
+        var state = OfflineTabFeature.State(serverURL: TestHost.serverURL)
+        state.downloads = IdentifiedArray(uniqueElements: [download("a.txt"), report, download("b.txt")])
+        state.selectedDownloadIDs = Set(state.downloads.map(\.id))
+        let store = TestStore(initialState: state) { OfflineTabFeature() }
+
+        await store.send(.searchQueryChanged("rep")) {
+            $0.searchQuery = "rep"
+            $0.selectedDownloadIDs = [report.id]
+        }
+    }
+
     @Test("The list follows the sort and its direction, and the search narrows it")
     func theListFollowsTheSortSearchAndDirection() {
         func download(_ name: String, size: Int64) -> LocalDownload {

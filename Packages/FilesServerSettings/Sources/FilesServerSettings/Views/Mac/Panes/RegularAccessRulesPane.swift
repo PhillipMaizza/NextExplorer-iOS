@@ -101,10 +101,7 @@ public struct RegularAccessRulesPane: View {
     private func pathField(_ rule: AccessRule) -> some View {
         DSTextField(
             L10n.AccessRules.pathLabel,
-            text: Binding(
-                get: { store.drafts[id: rule.id]?.path ?? "" },
-                set: { store.send(.pathChanged(id: rule.id, $0)) }
-            ),
+            text: $store[pathOf: rule.id],
             prompt: L10n.AccessRules.pathPlaceholder
         )
         .autocorrectionDisabled()

@@ -37,7 +37,8 @@ extension OfflineTabFeature {
 
     func confirmBulkDelete(_ state: inout State) -> Effect<Action> {
         state.bulkDeletePhase = .idle
-        let targets = state.downloads.filter { state.selectedDownloadIDs.contains($0.id) }
+        let shown = Set(state.displayedDownloads.map(\.id))
+        let targets = state.downloads.filter { state.selectedDownloadIDs.contains($0.id) && shown.contains($0.id) }
         guard !targets.isEmpty else { return .none }
         let localDownloadStore = localDownloadStore
         return .run { send in

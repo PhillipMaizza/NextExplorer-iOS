@@ -122,7 +122,8 @@ extension FavoritesFeature {
             state.isSelecting = false
             state.selectedFavoriteIDs = []
             syncCache(state)
-            return search
+            guard let infoID = state.infoItem?.id, removedPaths.contains(infoID) else { return search }
+            return .merge(search, closeInfo(&state))
 
         default:
             return reduceStackDelegates(&state, action)

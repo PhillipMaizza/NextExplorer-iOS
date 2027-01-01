@@ -123,8 +123,9 @@ struct ShareDirectLinkRow: View {
                     DSSegmentedControl(
                         L10n.CreateShare.directLinkMode,
                         options: share.directLinkChoices,
-                        selection: Binding(get: { choice }, set: { mode = $0.mode }),
+                        selection: choice,
                         isFullWidth: true,
+                        onSelect: { mode = $0.mode },
                         label: \.title
                     )
                 }

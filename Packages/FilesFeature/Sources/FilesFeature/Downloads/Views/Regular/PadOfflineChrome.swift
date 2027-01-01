@@ -11,7 +11,7 @@
         let store: StoreOf<OfflineTabFeature>
         let offlineStore: StoreOf<OfflineManageFeature>
         let pinnedPaths: [String]
-        @Binding var isGrid: Bool
+        let isGrid: Bool
 
         private var isAllSelected: Bool {
             store.state.isAllSelected(pinnedCount: pinnedPaths.count)
@@ -32,7 +32,7 @@
                     )
                 },
                 grid: PadGridControls(
-                    isGrid: $isGrid,
+                    isGrid: isGrid,
                     onToggle: { store.send(.preferenceToggled($0, $1)) },
                     sort: SortMenu(
                         options: OfflineTabFeature.SortOption.allCases,

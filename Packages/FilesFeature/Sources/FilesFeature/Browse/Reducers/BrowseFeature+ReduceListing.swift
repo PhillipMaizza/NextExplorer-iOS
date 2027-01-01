@@ -192,7 +192,7 @@ extension BrowseFeature {
         switch action {
         case let .cachedListingPainted(cached):
             guard state.phase == .loading, state.items.isEmpty else { return .none }
-            state.items = IdentifiedArray(uniqueElements: FileItem.sortedAlphabetically(cached.items))
+            state.items = IdentifiedArrayOf.firstWins(FileItem.sortedAlphabetically(cached.items))
             state.access = Self.shownAccess(cached.access, isNarrowed: state.isKeptOffline)
             state.isShowingCachePaint = true
             return listingChanged(state)

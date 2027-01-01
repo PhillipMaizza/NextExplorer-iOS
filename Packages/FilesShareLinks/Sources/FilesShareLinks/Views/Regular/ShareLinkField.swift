@@ -85,7 +85,8 @@ public struct ShareLinkField: View {
                 DSSegmentedControl(
                     L10n.CreateShare.directLinkMode,
                     options: directChoices,
-                    selection: Binding(get: { choice }, set: { pickedChoice = $0 })
+                    selection: choice,
+                    onSelect: { pickedChoice = $0 }
                 ) { $0.title }
             }
             CopyField(

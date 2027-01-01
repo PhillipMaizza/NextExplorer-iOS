@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import CoreModels
+import DesignSystem
 import FilesClient
 @testable import FilesServerSettings
 import Foundation
@@ -26,7 +27,10 @@ extension UserManagementLoadingTests {
             $0.phase = .loaded
             $0.users = IdentifiedArray(uniqueElements: users)
         }
-        await store.send(.passwordResponse(.success(true))) { $0.toast = L10n.UserManagement.toastPasswordUpdated }
+        await store.send(.passwordResponse(.success(true))) { $0.toast = DSToastNotice(
+            L10n.UserManagement.toastPasswordUpdated,
+            serial: 1
+        ) }
         await store.receive(\.usersResponse.success)
         gate.open()
         await store.receive(\.featuresResponse) {

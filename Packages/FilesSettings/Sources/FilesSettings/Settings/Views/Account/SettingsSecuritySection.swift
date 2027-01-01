@@ -46,27 +46,21 @@ struct SettingsSecuritySection: View {
     }
 }
 
-extension StoreOf<SettingsFeature> {
+extension SettingsFeature.State {
     var requireSignIn: RequireSignIn? {
-        state.activeAccount.requireSignIn
+        activeAccount.requireSignIn
     }
 
-    var isRequiringSignIn: Binding<Bool> {
-        Binding(
-            get: { self.requireSignIn != nil },
-            set: { self.send(.security(.requireSignInChanged($0 ? RequireSignIn() : nil))) }
-        )
+    var isRequiringSignIn: Bool {
+        requireSignIn != nil
     }
 
-    func requireSignIn<Value>(_ keyPath: WritableKeyPath<RequireSignIn, Value>) -> Binding<Value> {
-        Binding(
-            get: { (self.requireSignIn ?? RequireSignIn())[keyPath: keyPath] },
-            set: { value in
-                guard var updated = self.requireSignIn else { return }
-                updated[keyPath: keyPath] = value
-                self.send(.security(.requireSignInChanged(updated)))
-            }
-        )
+    var lockAfter: RequireSignIn.LockAfter {
+        (requireSignIn ?? RequireSignIn()).lockAfter
+    }
+
+    var shouldKeepOfflineFiles: Bool {
+        (requireSignIn ?? RequireSignIn()).shouldKeepOfflineFiles
     }
 }
 

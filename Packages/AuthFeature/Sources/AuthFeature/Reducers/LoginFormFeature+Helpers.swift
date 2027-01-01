@@ -179,7 +179,7 @@ extension LoginFormFeature {
         guard !host.isEmpty else { return false }
         if host.contains(":") {
             return host.range(of: #"^[0-9A-Fa-f:.]+$"#, options: .regularExpression) != nil
-                && host.filter { $0 == ":" }.count >= 2
+                && host.count { $0 == ":" } >= 2
         }
         return host.range(
             of: #"^(?=.{1,253}$)([A-Za-z0-9_](?:[A-Za-z0-9_-]{0,61}[A-Za-z0-9_])?)(\.[A-Za-z0-9_](?:[A-Za-z0-9_-]{0,61}[A-Za-z0-9_])?)*$"#,
@@ -212,7 +212,7 @@ extension LoginFormFeature {
         }
     }
 
-    static func mapError(_ error: Error) -> AuthClientError {
+    static func mapError(_ error: any Error) -> AuthClientError {
         (error as? AuthClientError) ?? .network(String(describing: error))
     }
 

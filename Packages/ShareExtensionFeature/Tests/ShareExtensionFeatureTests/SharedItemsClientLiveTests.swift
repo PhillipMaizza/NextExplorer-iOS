@@ -4,6 +4,7 @@ import Foundation
 import Localization
 @testable import ShareExtensionFeature
 import ShareUploads
+import Synchronization
 import Testing
 import TestUtils
 import UniformTypeIdentifiers
@@ -175,8 +176,7 @@ struct SharedItemsClientLiveTests {
             static let reportedAtLeast = 0.5
         }
 
-        private let lock = NSLock()
-        private var isStopped = false
+        private let isStopped = Mutex(false)
         private let progress: Progress
 
         init(_ progress: Progress) {
@@ -186,7 +186,7 @@ struct SharedItemsClientLiveTests {
         func start() {
             DispatchQueue.global().async { [self] in
                 var completed = Constants.nearlyDone
-                while !lock.withLock({ isStopped }) {
+                while !isStopped.withLock({ $0 }) {
                     progress.completedUnitCount = completed
                     completed = completed == Constants.nearlyDone ? Constants.done : Constants.nearlyDone
                 }
@@ -194,7 +194,7 @@ struct SharedItemsClientLiveTests {
         }
 
         func stop() {
-            lock.withLock { isStopped = true }
+            isStopped.withLock { $0 = true }
         }
     }
 

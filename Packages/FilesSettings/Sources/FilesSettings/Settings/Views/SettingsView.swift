@@ -24,11 +24,6 @@ public struct SettingsView: View {
         self.store = store
     }
 
-    /// One toast host for the whole Settings navigation stack. User Management raises success
-    /// messages from two levels down (the list and the pushed user detail); hosting the toast
-    /// here, above every `.navigationDestination`, is the only spot a bottom overlay isn't
-    /// occluded by a pushed screen, so those two views don't each need their own.
-    @State private var userManagementToast: DSToastMessage?
     /// View local filter for the settings list: no reducer state needed, it only hides rows.
     @State private var settingsSearch = ""
 
@@ -95,10 +90,10 @@ public struct SettingsView: View {
         #if os(iOS)
             .tint(Color.accent)
         #endif
-            .dsToast(userManagementToastBinding)
-            .onChange(of: store.admin.userManagement?.toast) { _, toast in
-                guard let toast else { return }
-                userManagementToast = .success(toast)
+            // One toast host for the whole Settings navigation stack: User Management raises toasts from
+            // two levels down, and only above every `.navigationDestination` is a bottom overlay not occluded.
+            .dsToast(store.admin.userManagement?.toast) {
+                store.send(.admin(.userManagement(.presented(.toastDismissed))))
             }
         #if os(macOS)
             // The Settings window is its own window on the Mac, away from the main window's toast.
@@ -310,7 +305,7 @@ public struct SettingsView: View {
                 clearCacheSheet
             }
             .modifier(TipJarPresentation(store: store, host: .settings))
-            .modifier(SettingsSavedToast(store: store))
+            .dsToast(store.admin.savedToast) { store.send(.admin(.savedToastDismissed)) }
             .modifier(FolderPickerSheets(store: store))
             .sheet(item: $store.scope(
                 state: \.offline.offlineSelection,
@@ -333,18 +328,6 @@ public struct SettingsView: View {
                     store.send(.offline(.refreshOfflineSize))
                 }
             }
-    }
-
-    private var userManagementToastBinding: Binding<DSToastMessage?> {
-        Binding(
-            get: { userManagementToast },
-            set: { newValue in
-                userManagementToast = newValue
-                if newValue == nil {
-                    store.send(.admin(.userManagement(.presented(.toastDismissed))))
-                }
-            }
-        )
     }
 }
 

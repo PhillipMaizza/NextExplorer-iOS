@@ -42,6 +42,12 @@ extension BrowseFeature {
             state.renameSheetItem = nil
             return .none
 
+        case let .renameSheetChanged(item):
+            if item == nil {
+                state.renameSheetItem = nil
+            }
+            return .none
+
         case let .renameConfirmed(newName):
             return confirmRename(&state, newName: newName)
 

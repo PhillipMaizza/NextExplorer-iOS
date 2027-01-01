@@ -158,16 +158,72 @@ struct UserVolumesFeatureTests {
         }
 
         await store.send(.addVolumeButtonTapped) { $0.sheet = .init(userID: "2") }
-        await store.send(.volumeBrowseRequested("/srv")) { $0.sheet?.browsePhase = .loading }
+        await store.send(.volumeBrowseRequested("/srv")) {
+            $0.sheet?.browsePath = "/srv"
+            $0.sheet?.browsePhase = .loading
+        }
         await store.receive(\.volumeBrowseLoaded) {
             $0.sheet?.listing = listing
             $0.sheet?.browsePhase = .loaded
         }
-        await store.send(.volumeBrowseRequested("/bad")) { $0.sheet?.browsePhase = .loading }
+        await store.send(.volumeBrowseRequested("/bad")) {
+            $0.sheet?.browsePath = "/bad"
+            $0.sheet?.browsePhase = .loading
+        }
         await store.receive(\.volumeBrowseFailed) {
             $0.sheet?.browsePhase = .failed(FilesClientError.offline.userMessage)
         }
         #expect(browses.value == ["/srv", "/bad"])
+    }
+
+    @Test
+    func retryingAFailedListingAsksForTheSameFolderAgain() async {
+        let browses = LockIsolated<[String?]>([])
+        let store = makeStore { client in
+            client.browseAdminDirectories = { _, path in
+                browses.withValue { $0.append(path) }
+                throw FilesClientError.offline
+            }
+        }
+
+        await store.send(.addVolumeButtonTapped) { $0.sheet = .init(userID: "2") }
+        await store.send(.volumeBrowseRequested("/bad")) {
+            $0.sheet?.browsePath = "/bad"
+            $0.sheet?.browsePhase = .loading
+        }
+        await store.receive(\.volumeBrowseFailed) {
+            $0.sheet?.browsePhase = .failed(FilesClientError.offline.userMessage)
+        }
+        await store.send(.volumeBrowseRetryButtonTapped)
+        await store.receive(\.volumeBrowseRequested) { $0.sheet?.browsePhase = .loading }
+        await store.receive(\.volumeBrowseFailed) {
+            $0.sheet?.browsePhase = .failed(FilesClientError.offline.userMessage)
+        }
+        #expect(browses.value == ["/bad", "/bad"])
+    }
+
+    @Test
+    func aNewerListingCancelsTheOneInFlight() async {
+        let listing = AdminDirectoryListing(current: "/b", parent: nil, directories: [])
+        let store = makeStore { client in
+            client.browseAdminDirectories = { _, path in
+                if path == "/a" {
+                    try await Task.never()
+                }
+                return listing
+            }
+        }
+
+        await store.send(.addVolumeButtonTapped) { $0.sheet = .init(userID: "2") }
+        await store.send(.volumeBrowseRequested("/a")) {
+            $0.sheet?.browsePath = "/a"
+            $0.sheet?.browsePhase = .loading
+        }
+        await store.send(.volumeBrowseRequested("/b")) { $0.sheet?.browsePath = "/b" }
+        await store.receive(\.volumeBrowseLoaded) {
+            $0.sheet?.listing = listing
+            $0.sheet?.browsePhase = .loaded
+        }
     }
 
     @Test

@@ -11,6 +11,14 @@ or an oversized file grows, so older code is never blocked; it is fixed when tou
   loading flags         a stored isLoading or hasLoaded; model a DataPhase
   negated platform      #if !os(...); name the platform
   byte streaming        URLSession bytes; download the file instead
+  old TCA API           @PresentationState, @BindingState, ViewStore, WithViewStore, IfLetStore, ForEachStore,
+                        SwitchStore, NavigationStackStore or EffectTask; use @Presents and @ObservableState
+  lock                  an NSLock with no reason on the line; own the state in a Mutex, and say why when a
+                        lock has to guard a non-Sendable system object instead
+  bare Error            Error written as a type without `any` (`(any Error)?`, `Result<T, any Error>`)
+  gcd                   DispatchQueue.main.sync (deadlocks when the caller waits on main), DispatchGroup,
+                        DispatchSemaphore or DispatchQueue.global; use async/await (lock and gcd skip the
+                        files in Scripts/modern-swift-baseline.json, deliberate uses; the list only shrinks)
   repeated literal      seconds per hour or day, the middle dot separator or a numeric status check
                         written again beside the constant that already names it
   raw right click       .rightClick() in a Mac UI test outside MacUITestCase; go through
@@ -117,9 +125,17 @@ SHARED_LITERALS = (
     (re.compile(r"\bstatusCode\s*[=!]=\s*\d{3}\b"), "an HTTPStatus case", "HTTPStatus.swift"),
 )
 BYTE_STREAM = re.compile(r"URLSession\.bytes|\.bytes\((for|from):")
+OLD_TCA = re.compile(
+    r"@PresentationState\b|@BindingState\b|\b(WithViewStore|IfLetStore|ForEachStore|SwitchStore|NavigationStackStore|EffectTask)\b|\bViewStore\("
+)
+BARE_ERROR = re.compile(r"(?<![\w.])(?<!any )Error\b(?![\w.(])")
+DECLARES_TYPE = re.compile(r"\b(enum|struct|class|actor|extension|protocol)\b")
+NS_LOCK = re.compile(r"\bNSLock\(\)")
+GCD = re.compile(r"\bDispatchQueue\.(main\.sync|global)\b|\bDispatch(Group|Semaphore)\b")
 RIGHT_CLICK = re.compile(r"\.rightClick\(\)")
 MAC_UI_HELPERS = "NextExplorerUITests/MacUITestCase.swift"
 VIEW_BASELINE = set(json.loads((ROOT / "Scripts/view-rules-baseline.json").read_text())) if (ROOT / "Scripts/view-rules-baseline.json").exists() else set()
+MODERN_BASELINE = set(json.loads((ROOT / "Scripts/modern-swift-baseline.json").read_text())) if (ROOT / "Scripts/modern-swift-baseline.json").exists() else set()
 CHILD_BASELINE = set(json.loads((ROOT / "Scripts/child-calls-baseline.json").read_text())) if (ROOT / "Scripts/child-calls-baseline.json").exists() else set()
 CHILD_CALL = re.compile(r"\b[A-Z]\w*Feature\(\)\.[a-z]\w*\(")
 VIEW_RULE_MESSAGES = ("reads a dependency", "leaf view takes a store", "ad hoc Binding", "outside a Views folder")
@@ -242,6 +258,14 @@ def check_lines(path, lines, content, denylist):
                     findings.append(f"{where}: Bool '{name}' should read as a question (is, has, should...)")
             if BYTE_STREAM.search(code):
                 findings.append(f"{where}: byte by byte streaming, download instead")
+            if OLD_TCA.search(code):
+                findings.append(f"{where}: old TCA API, use @Presents and @ObservableState: {text.strip()}")
+            if NS_LOCK.search(code) and "//" not in text and path not in MODERN_BASELINE:
+                findings.append(f"{where}: NSLock without a reason, own the state in a Mutex: {text.strip()}")
+            if BARE_ERROR.search(re.sub(r'"[^"]*"', '""', code)) and not DECLARES_TYPE.search(code):
+                findings.append(f"{where}: bare Error, write any Error: {text.strip()}")
+            if GCD.search(code) and path not in MODERN_BASELINE:
+                findings.append(f"{where}: GCD, use async/await: {text.strip()}")
         if is_source(path) and FEATURE_SOURCES.match(path) and path not in VIEW_BASELINE and content is not None and VIEW_DECL.search(content):
             code = text.split("//", 1)[0]
             if DEPENDENCY_WRAPPER.search(code):

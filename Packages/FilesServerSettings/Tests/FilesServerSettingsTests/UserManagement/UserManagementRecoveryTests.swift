@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import CoreModels
+import DesignSystem
 import FilesClient
 @testable import FilesServerSettings
 import Foundation
@@ -34,7 +35,10 @@ struct UserManagementRecoveryTests: UserManagementTestSupport {
             $0.detail?.user = locked.afterReset(.lock)
         }
         await store.receive(\.detail.presented.delegate.updated) { $0.users[id: "2"] = locked.afterReset(.lock) }
-        await store.receive(\.detail.presented.delegate.toast) { $0.toast = L10n.UserManagement.toastUnlocked }
+        await store.receive(\.detail.presented.delegate.toast) { $0.toast = DSToastNotice(
+            L10n.UserManagement.toastUnlocked,
+            serial: 1
+        ) }
         #expect(calls.value == [.resetSecurity(userID: "2", reset: .lock)])
         #expect(store.state.users[id: "2"]?.isTwoFactorEnabled == true)
     }
@@ -58,7 +62,10 @@ struct UserManagementRecoveryTests: UserManagementTestSupport {
             $0.detail?.user = locked.afterReset(.twoFactor)
         }
         await store.receive(\.detail.presented.delegate.updated) { $0.users[id: "2"] = locked.afterReset(.twoFactor) }
-        await store.receive(\.detail.presented.delegate.toast) { $0.toast = L10n.UserManagement.toastTwoFactorReset }
+        await store.receive(\.detail.presented.delegate.toast) { $0.toast = DSToastNotice(
+            L10n.UserManagement.toastTwoFactorReset,
+            serial: 1
+        ) }
         #expect(calls.value == [.resetSecurity(userID: "2", reset: .twoFactor)])
         #expect(store.state.users[id: "2"]?.isLocked == true)
     }
@@ -79,7 +86,10 @@ struct UserManagementRecoveryTests: UserManagementTestSupport {
             $0.detail?.running.remove(.resettingSecurity)
         }
         await store.receive(\.detail.presented.delegate.updated)
-        await store.receive(\.detail.presented.delegate.toast) { $0.toast = L10n.UserManagement.toastPasskeysRemoved }
+        await store.receive(\.detail.presented.delegate.toast) { $0.toast = DSToastNotice(
+            L10n.UserManagement.toastPasskeysRemoved,
+            serial: 1
+        ) }
         #expect(store.state.users[id: "2"] == locked)
     }
 

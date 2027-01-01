@@ -97,7 +97,11 @@ extension BackgroundUploader {
                 envelopeExists: { FileManager.default.fileExists(atPath: directory.appendingPathComponent($0).path) }
             )
             if !unsent.isEmpty, let credentials {
-                submit(unsent, of: manifest, in: directory, credentials: credentials, batchID: batchID)
+                let claimed = lock
+                    .withLock { unsent.filter { resubmitted[identifier, default: []].insert($0).inserted } }
+                if !claimed.isEmpty {
+                    submit(claimed, of: manifest, in: directory, credentials: credentials, batchID: batchID)
+                }
                 return
             }
             guard Self.isAbandoned(liveTaskCount: live.count, startedAt: manifest.startedAt, now: now()) else { return }

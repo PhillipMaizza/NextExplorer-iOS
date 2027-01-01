@@ -16,7 +16,7 @@
 
     public struct PadGridControls<SortControl: View> {
         public init(
-            isGrid: Binding<Bool>,
+            isGrid: Bool,
             onToggle: @escaping (UserPreferenceKey, Bool) -> Void,
             sort: SortControl? = nil
         ) {
@@ -27,23 +27,37 @@
             self.sort = sort
         }
 
-        let isGrid: Binding<Bool>
+        let isGrid: Bool
         let onToggle: (UserPreferenceKey, Bool) -> Void
         var sort: SortControl?
     }
 
     public extension PadGridControls where SortControl == EmptyView {
         init(
-            isGrid: Binding<Bool>,
+            isGrid: Bool,
             onToggle: @escaping (UserPreferenceKey, Bool) -> Void
         ) {
             self.init(isGrid: isGrid, onToggle: onToggle, sort: nil)
         }
     }
 
-    public extension Binding where Value == Bool {
-        static func isGrid(_ raw: Binding<String>, grid: String, list: String) -> Binding<Bool> {
-            Binding(get: { raw.wrappedValue == grid }, set: { raw.wrappedValue = $0 ? grid : list })
+    struct PadViewModePicker: View {
+        @AppStorage(AppStorageKeys.browseViewMode) private var viewModeRaw = FileListViewMode.list.rawValue
+
+        var body: some View {
+            Picker(selection: $viewModeRaw.animation(DSMotion.contentReveal)) {
+                IconKit.listBullet
+                    .accessibilityLabel(L10n.Select.listView)
+                    .tag(FileListViewMode.list.rawValue)
+                IconKit.squareGrid
+                    .accessibilityLabel(L10n.Select.gridView)
+                    .tag(FileListViewMode.grid.rawValue)
+            } label: {
+                Text(viewModeRaw == FileListViewMode.grid.rawValue ? L10n.Select.gridView : L10n.Select.listView)
+            }
+            .pickerStyle(.segmented)
+            .fixedSize()
+            .accessibilityIdentifier(AccessibilityIdentifiers.Browse.viewModeSwitch)
         }
     }
 
@@ -95,7 +109,7 @@
         }
 
         private func preferenceToggle(_ title: String, _ key: UserPreferenceKey) -> some View {
-            Toggle(title, isOn: Binding(get: { preferences[key] }, set: { onToggle(key, $0) }))
+            DSValueToggle(title, isOn: preferences[key]) { onToggle(key, $0) }
         }
     }
 

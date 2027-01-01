@@ -167,10 +167,10 @@ struct RegularVersionedFileDetail: View {
 
     private func versionRow(_ version: FileVersion) -> some View {
         FormRow {
-            Toggle(isOn: Binding(
-                get: { store.selection[file.id]?.contains(version.id) ?? false },
-                set: { _ in store.send(.versionToggled(fileID: file.id, versionID: version.id)) }
-            )) {
+            Toggle(
+                isOn: store.selection[file.id]?.contains(version.id) ?? false,
+                onToggle: { store.send(.versionToggled(fileID: file.id, versionID: version.id)) }
+            ) {
                 VStack(alignment: .leading, spacing: .space2) {
                     Text(ServerSettingsFormat.dateAndTime(version.capturedAt))
                     if let subtitle = VersionedFileWords.subtitle(version) {

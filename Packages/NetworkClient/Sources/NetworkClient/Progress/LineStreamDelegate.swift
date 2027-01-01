@@ -14,12 +14,12 @@ final class LineStreamDelegate: NSObject, URLSessionDataDelegate, Sendable {
     private let received = Mutex(Received())
     private let onLine: @Sendable (Data) -> Void
     private let maxBytes: Int
-    private let finish: @Sendable (Result<(Data, URLResponse?), Error>) -> Void
+    private let finish: @Sendable (Result<(Data, URLResponse?), any Error>) -> Void
 
     init(
         maxBytes: Int,
         onLine: @escaping @Sendable (Data) -> Void,
-        finish: @escaping @Sendable (Result<(Data, URLResponse?), Error>) -> Void
+        finish: @escaping @Sendable (Result<(Data, URLResponse?), any Error>) -> Void
     ) {
         self.maxBytes = maxBytes
         self.onLine = onLine
@@ -42,7 +42,7 @@ final class LineStreamDelegate: NSObject, URLSessionDataDelegate, Sendable {
         }
     }
 
-    func urlSession(_: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
+    func urlSession(_: URLSession, task: URLSessionTask, didCompleteWithError error: (any Error)?) {
         let (body, isTooLarge) = received.withLock { ($0.body, $0.isTooLarge) }
         if isTooLarge {
             finish(.failure(NetworkError.responseTooLarge))

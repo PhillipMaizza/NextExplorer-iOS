@@ -15,24 +15,7 @@ public struct PreviewOfflineAction: Sendable {
     }
 }
 
-private struct PreviewOfflineKey: EnvironmentKey {
-    static let defaultValue: PreviewOfflineAction? = nil
-}
-
 public extension EnvironmentValues {
-    var previewOffline: PreviewOfflineAction? {
-        get { self[PreviewOfflineKey.self] }
-        set { self[PreviewOfflineKey.self] = newValue }
-    }
-}
-
-private struct PreviewCanExportKey: EnvironmentKey {
-    static let defaultValue = true
-}
-
-public extension EnvironmentValues {
-    var canExportPreview: Bool {
-        get { self[PreviewCanExportKey.self] }
-        set { self[PreviewCanExportKey.self] = newValue }
-    }
+    @Entry var previewOffline: PreviewOfflineAction?
+    @Entry var canExportPreview = true
 }

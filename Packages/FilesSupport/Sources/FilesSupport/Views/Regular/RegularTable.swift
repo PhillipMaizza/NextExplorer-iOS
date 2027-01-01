@@ -23,7 +23,7 @@ public enum RegularTableMetrics {
         static let rowShape = RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
     }
 
-    public enum RegularTableWidth: Equatable {
+    public enum RegularTableWidth: Equatable, Sendable {
         case fixed(CGFloat)
         case flexible(min: CGFloat)
 

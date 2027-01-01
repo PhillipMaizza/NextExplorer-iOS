@@ -1,6 +1,7 @@
 import CoreModels
 import Foundation
 @testable import ShareUploads
+import Synchronization
 import TestUtils
 import UniformTypeIdentifiers
 import UserNotifications
@@ -10,16 +11,15 @@ enum TestClock {
     static let reference = MockDate.date.addingTimeInterval(100_000_000)
 }
 
-final class RecordingNotifier: @unchecked Sendable {
-    private let lock = NSLock()
-    private var recorded: [BatchOutcome] = []
+final class RecordingNotifier: Sendable {
+    private let recorded = Mutex<[BatchOutcome]>([])
 
     var outcomes: [BatchOutcome] {
-        lock.withLock { recorded }
+        recorded.withLock { $0 }
     }
 
     var notifier: UploadNotifier {
-        UploadNotifier { [self] outcome in lock.withLock { recorded.append(outcome) } }
+        UploadNotifier { [self] outcome in recorded.withLock { $0.append(outcome) } }
     }
 }
 
@@ -52,44 +52,41 @@ final class RecordingCenter: @unchecked Sendable {
 }
 
 /// What each batch's background session is "still running", answered at once.
-final class FakeTasks: @unchecked Sendable {
-    private let lock = NSLock()
-    private var live: [String: LiveTasks] = [:]
+final class FakeTasks: Sendable {
+    private let live = Mutex<[String: LiveTasks]>([:])
 
     func set(_ tasks: LiveTasks, forBatch batchID: String) {
-        lock.withLock { live[BackgroundUploader.identifierPrefix + batchID] = tasks }
+        live.withLock { $0[BackgroundUploader.identifierPrefix + batchID] = tasks }
     }
 
     var query: @Sendable (String, @escaping @Sendable (LiveTasks) -> Void) -> Void {
         { [self] identifier, completion in
-            completion(lock.withLock { live[identifier] } ?? LiveTasks(count: 0, indexes: []))
+            completion(live.withLock { $0[identifier] } ?? LiveTasks(count: 0, indexes: []))
         }
     }
 }
 
-final class RecordingStarter: @unchecked Sendable {
-    private let lock = NSLock()
-    private var recorded: [(identifier: String, specs: [UploadTaskSpec])] = []
+final class RecordingStarter: Sendable {
+    private let recorded = Mutex<[(identifier: String, specs: [UploadTaskSpec])]>([])
 
     var started: [(identifier: String, specs: [UploadTaskSpec])] {
-        lock.withLock { recorded }
+        recorded.withLock { $0 }
     }
 
     var start: @Sendable (String, [UploadTaskSpec]) -> Void {
-        { [self] identifier, specs in lock.withLock { recorded.append((identifier, specs)) } }
+        { [self] identifier, specs in recorded.withLock { $0.append((identifier, specs)) } }
     }
 }
 
-final class Clock: @unchecked Sendable {
-    private let lock = NSLock()
-    private var current = TestClock.reference
+final class Clock: Sendable {
+    private let current = Mutex(TestClock.reference)
 
     var now: Date {
-        lock.withLock { current }
+        current.withLock { $0 }
     }
 
     func advance(by interval: TimeInterval) {
-        lock.withLock { current = current.addingTimeInterval(interval) }
+        current.withLock { $0 = $0.addingTimeInterval(interval) }
     }
 }
 
@@ -138,16 +135,15 @@ final class FakeEvents: @unchecked Sendable {
     }
 }
 
-final class Counter: @unchecked Sendable {
-    private let lock = NSLock()
-    private var value = 0
+final class Counter: Sendable {
+    private let value = Mutex(0)
 
     var count: Int {
-        lock.withLock { value }
+        value.withLock { $0 }
     }
 
     var call: @Sendable () -> Void {
-        { [self] in lock.withLock { value += 1 } }
+        { [self] in value.withLock { $0 += 1 } }
     }
 }
 

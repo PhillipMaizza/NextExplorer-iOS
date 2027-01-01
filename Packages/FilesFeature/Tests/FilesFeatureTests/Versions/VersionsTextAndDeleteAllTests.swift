@@ -90,6 +90,7 @@ extension VersionsTextAndDeleteAllTests {
             $0.dialog = nil
             $0.replacePicker = nil
         }
+        await store.receive(\.historyFailed) { $0.failedLoads = [next.id] }
     }
 
     @Test("Asking to delete one version or all of them opens that confirmation, and nothing is deleted yet")

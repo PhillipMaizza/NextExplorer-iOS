@@ -35,23 +35,13 @@ public enum SharePermissionSwitch: CaseIterable, Hashable {
     }
 
     var icon: Image {
-        #if os(macOS)
-            switch self {
-            case .download: IconKit.download
-            case .delete: IconKit.delete
-            case .createFolders: IconKit.newFolder
-            case .createFiles: IconKit.newFile
-            case .upload: IconKit.upload
-            }
-        #else
-            switch self {
-            case .download: IconKit.download
-            case .delete: IconKit.delete
-            case .createFolders: IconKit.newFolder
-            case .createFiles: IconKit.newFile
-            case .upload: IconKit.upload
-            }
-        #endif
+        switch self {
+        case .download: IconKit.download
+        case .delete: IconKit.delete
+        case .createFolders: IconKit.newFolder
+        case .createFiles: IconKit.newFile
+        case .upload: IconKit.upload
+        }
     }
 }
 
@@ -81,20 +71,11 @@ extension ShareAccessChoice {
     }
 
     var icon: Image {
-        #if os(macOS)
-            switch self {
-            case .viewOnly: IconKit.eye
-            case .canDownload: IconKit.download
-            case .canEdit: IconKit.rename
-            case .custom: IconKit.sliders
-            }
-        #else
-            switch self {
-            case .viewOnly: IconKit.eye
-            case .canDownload: IconKit.download
-            case .canEdit: IconKit.rename
-            case .custom: IconKit.sliders
-            }
-        #endif
+        switch self {
+        case .viewOnly: IconKit.eye
+        case .canDownload: IconKit.download
+        case .canEdit: IconKit.rename
+        case .custom: IconKit.sliders
+        }
     }
 }

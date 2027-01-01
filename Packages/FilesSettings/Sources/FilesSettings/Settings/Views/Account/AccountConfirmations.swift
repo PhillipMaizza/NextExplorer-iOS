@@ -57,32 +57,14 @@ public struct AccountConfirmations: ViewModifier {
     }
 
     /// The Mac window and the iPad Settings present Change Password as a sheet; the iPhone pushes it inside Settings.
-    private var changePasswordSheet: Binding<StoreOf<ChangePasswordFeature>?> {
-        Binding(
-            get: {
-                guard shouldShowPrompts, shouldHostSheets else { return nil }
-                return store.scope(state: \.security.changePassword, action: \.security.changePassword.presented)
-            },
-            set: { newValue in
-                if newValue == nil, store.security.changePassword != nil {
-                    store.send(.security(.changePassword(.dismiss)))
-                }
-            }
-        )
+    private var changePasswordStore: StoreOf<ChangePasswordFeature>? {
+        guard shouldShowPrompts, shouldHostSheets else { return nil }
+        return store.scope(state: \.security.changePassword, action: \.security.changePassword.presented)
     }
 
-    private var twoFactorSheet: Binding<StoreOf<TwoFactorFeature>?> {
-        Binding(
-            get: {
-                guard shouldShowPrompts, shouldHostSheets else { return nil }
-                return store.scope(state: \.security.twoFactor, action: \.security.twoFactor.presented)
-            },
-            set: { newValue in
-                if newValue == nil, store.security.twoFactor != nil {
-                    store.send(.security(.twoFactor(.dismiss)))
-                }
-            }
-        )
+    private var twoFactorStore: StoreOf<TwoFactorFeature>? {
+        guard shouldShowPrompts, shouldHostSheets else { return nil }
+        return store.scope(state: \.security.twoFactor, action: \.security.twoFactor.presented)
     }
 
     private var signOutSheet: DSAlertSheet {
@@ -127,10 +109,18 @@ public struct AccountConfirmations: ViewModifier {
 
     public func body(content: Content) -> some View {
         content
-            .sheet(item: twoFactorSheet) { twoFactorStore in
+            .sheet(item: .presented(twoFactorStore) {
+                if store.security.twoFactor != nil {
+                    store.send(.security(.twoFactor(.dismiss)))
+                }
+            }) { twoFactorStore in
                 RegularTwoFactorSheet(store: twoFactorStore) { store.send(.security(.twoFactor(.dismiss))) }
             }
-            .sheet(item: changePasswordSheet) { passwordStore in
+            .sheet(item: .presented(changePasswordStore) {
+                if store.security.changePassword != nil {
+                    store.send(.security(.changePassword(.dismiss)))
+                }
+            }) { passwordStore in
                 RegularChangePasswordSheet(store: passwordStore) { store.send(.security(.changePassword(.dismiss))) }
             }
             .dsAlert(isPresented: .shown(shouldShowPrompts && store.account.isConfirmingSignOut)) {

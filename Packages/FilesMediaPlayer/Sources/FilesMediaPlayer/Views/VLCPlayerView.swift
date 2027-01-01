@@ -31,7 +31,7 @@ public struct VLCPlayerView<Artwork: View, Chrome: View>: View {
     private let artwork: Artwork
     private let chrome: (AnyView) -> Chrome
 
-    @StateObject private var controller = VLCPlaybackController()
+    @State private var controller = VLCPlaybackController()
     #if os(macOS)
         /// The preview router focuses itself first; the player takes focus after it so Space
         /// reaches it, while the arrow keys still bubble up to the router.
@@ -59,6 +59,26 @@ public struct VLCPlayerView<Artwork: View, Chrome: View>: View {
         self.isEmbedded = isEmbedded
         self.artwork = artwork()
         self.chrome = chrome
+    }
+
+    init(
+        stage: PlayerChromeStage,
+        url: URL,
+        isVideo: Bool,
+        isAudio: Bool,
+        @ViewBuilder artwork: () -> Artwork,
+        @ViewBuilder chrome: @escaping (AnyView) -> Chrome
+    ) {
+        self.init(
+            url: url,
+            isVideo: isVideo,
+            isAudio: isAudio,
+            cookies: { _ in [] },
+            isStreamBlocked: { _ in false },
+            artwork: artwork,
+            chrome: chrome
+        )
+        _stage = State(initialValue: stage)
     }
 
     private var playerStack: some View {

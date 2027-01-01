@@ -267,11 +267,7 @@ struct FavoritesView: FileListModeView {
             .navigationHistoryTitle(L10n.Favorites.navigationTitle)
             .navigationBarTitleDisplayMode(.inline)
         #if os(iOS)
-            .modifier(store.padChrome(isGrid: .isGrid(
-                $viewModeRaw,
-                grid: FileListViewMode.grid.rawValue,
-                list: FileListViewMode.list.rawValue
-            )))
+            .modifier(store.padChrome(isGrid: viewModeRaw == FileListViewMode.grid.rawValue))
         #endif
             .task {
                 store.send(.onAppear)

@@ -184,3 +184,18 @@ private enum Constants {
     static let account = "demo"
     static let otherAccount = "demo_user"
 }
+
+extension VersionsMenuTests {
+    @Test("A failed history fetch leaves the loading phase instead of spinning forever")
+    func failedFetchLeavesLoading() async {
+        let model = store {
+            $0.filesClient.serverFeatures = { _ in ServerFeatures(isVersionsEnabled: true) }
+            $0.filesClient.fetchVersions = { _, _ in throw URLError(.notConnectedToInternet) }
+        }
+        let item = Self.file(TestFile.aText)
+
+        await load(model, item: item, account: Constants.account)
+
+        #expect(model.state.menuPhase(for: item) == .unloaded)
+    }
+}

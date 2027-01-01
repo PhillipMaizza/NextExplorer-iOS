@@ -345,7 +345,7 @@ extension OfflineDownloadsFeature {
         case forbidden
         case failed
 
-        init(failure error: Error) {
+        init(failure error: any Error) {
             switch error as? FilesClientError {
             case .server(statusCode: HTTPStatus.notFound.rawValue),
                  .serverMessage(statusCode: HTTPStatus.notFound.rawValue, _):

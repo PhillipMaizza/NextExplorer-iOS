@@ -42,6 +42,7 @@ public struct BrowseFolderSizesFeature {
         case folderSizesDue(attempt: Int)
         case folderSizeRefreshResponse(FileItem.ID, Result<FolderSize, FilesClientError>)
         case folderSizesUnavailable
+        case folderSizesFailed
         case delegate(Delegate)
 
         @CasePathable
@@ -104,7 +105,9 @@ public struct BrowseFolderSizesFeature {
                 await send(.folderSizesResponse(attempt: attempt, sizes))
             } catch let error as FilesClientError where error.isNotFound {
                 await send(.folderSizesUnavailable)
-            } catch {}
+            } catch {
+                await send(.folderSizesFailed)
+            }
         }
         .cancellable(id: state.cancelID, cancelInFlight: true)
     }
@@ -152,6 +155,10 @@ public struct BrowseFolderSizesFeature {
 
         case .folderSizesUnavailable:
             return remember(.off, state: &state)
+
+        case .folderSizesFailed:
+            state.refreshingFolderSizeIDs = []
+            return .none
 
         case let .refreshRequested(id, listing):
             guard state.folderSizeMode != .off, listing.folderIDs.contains(id),

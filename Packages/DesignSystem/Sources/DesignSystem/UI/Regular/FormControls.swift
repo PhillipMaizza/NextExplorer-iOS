@@ -249,3 +249,19 @@ private struct PopupLabel: View {
     .padding()
     .background(Color.regularCard)
 }
+
+public struct DSValueToggle: View {
+    private let title: String
+    private let isOn: Bool
+    private let onChange: @MainActor (Bool) -> Void
+
+    public init(_ title: String, isOn: Bool, onChange: @escaping @MainActor (Bool) -> Void) {
+        self.title = title
+        self.isOn = isOn
+        self.onChange = onChange
+    }
+
+    public var body: some View {
+        Toggle(title, isOn: Binding(get: { isOn }, set: onChange))
+    }
+}

@@ -11,7 +11,8 @@ public struct DSSegmentedControl<Value: Hashable>: View {
     private let options: [Value]
     private let label: (Value) -> String
     private let isFullWidth: Bool
-    @Binding private var selection: Value
+    private let selection: Value
+    private let onSelect: (Value) -> Void
     @Namespace private var pill
     @Environment(\.colorScheme) private var colorScheme
 
@@ -22,9 +23,28 @@ public struct DSSegmentedControl<Value: Hashable>: View {
         isFullWidth: Bool = false,
         label: @escaping (Value) -> String
     ) {
+        self.init(
+            title,
+            options: options,
+            selection: selection.wrappedValue,
+            isFullWidth: isFullWidth,
+            onSelect: { selection.wrappedValue = $0 },
+            label: label
+        )
+    }
+
+    public init(
+        _ title: String,
+        options: [Value],
+        selection: Value,
+        isFullWidth: Bool = false,
+        onSelect: @escaping (Value) -> Void,
+        label: @escaping (Value) -> String
+    ) {
         self.title = title
         self.options = options
-        _selection = selection
+        self.selection = selection
+        self.onSelect = onSelect
         self.isFullWidth = isFullWidth
         self.label = label
     }
@@ -58,7 +78,7 @@ public struct DSSegmentedControl<Value: Hashable>: View {
     private func segment(_ option: Value) -> some View {
         let isSelected = option == selection
         return Button {
-            withAnimation(DSMotion.listDiff) { selection = option }
+            withAnimation(DSMotion.listDiff) { onSelect(option) }
         } label: {
             Text(label(option))
                 .type(.body3(isSelected ? .semibold : .regular))

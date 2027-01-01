@@ -26,7 +26,7 @@
         let controls: PadGridControls<SortControl>
 
         public var body: some ToolbarContent {
-            if controls.isGrid.wrappedValue {
+            if controls.isGrid {
                 if let sort = controls.sort {
                     ToolbarItem(placement: .topBarTrailing) {
                         sort
@@ -40,19 +40,7 @@
                 PadToolbarSpacer()
             }
             ToolbarItem(placement: .topBarTrailing) {
-                Picker(selection: controls.isGrid.animation(DSMotion.contentReveal)) {
-                    IconKit.listBullet
-                        .accessibilityLabel(L10n.Select.listView)
-                        .tag(false)
-                    IconKit.squareGrid
-                        .accessibilityLabel(L10n.Select.gridView)
-                        .tag(true)
-                } label: {
-                    Text(controls.isGrid.wrappedValue ? L10n.Select.gridView : L10n.Select.listView)
-                }
-                .pickerStyle(.segmented)
-                .fixedSize()
-                .accessibilityIdentifier(AccessibilityIdentifiers.Browse.viewModeSwitch)
+                PadViewModePicker()
             }
         }
     }

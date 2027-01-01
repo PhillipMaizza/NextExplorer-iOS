@@ -2,7 +2,8 @@ import ComposableArchitecture
 import FilesTextViewer
 import Foundation
 
-struct TextDocumentFeature: Reducer {
+@Reducer
+struct TextDocumentFeature {
     struct PrettyVersion: Equatable {
         let source: String
         let text: String
@@ -22,7 +23,11 @@ struct TextDocumentFeature: Reducer {
         case prettyPrinted(PrettyVersion)
     }
 
-    func reduce(into state: inout State, action: Action) -> Effect<Action> {
+    var body: some Reducer<State, Action> {
+        Reduce(update)
+    }
+
+    private func update(into state: inout State, action: Action) -> Effect<Action> {
         switch action {
         case let .markdownRequested(content, isMarkdown):
             guard isMarkdown else {

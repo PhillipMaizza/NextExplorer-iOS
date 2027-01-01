@@ -4,7 +4,8 @@ import FilesClient
 import Foundation
 import Localization
 
-struct LocalCopyFeature: Reducer {
+@Reducer
+struct LocalCopyFeature {
     enum Phase: Equatable {
         case downloading
         case failed(String)
@@ -43,7 +44,11 @@ struct LocalCopyFeature: Reducer {
 
     @Dependency(\.filesClient) private var filesClient
 
-    func reduce(into state: inout State, action: Action) -> Effect<Action> {
+    var body: some Reducer<State, Action> {
+        Reduce(update)
+    }
+
+    private func update(into state: inout State, action: Action) -> Effect<Action> {
         switch action {
         case let .downloadRequested(item, serverURL):
             guard state.failureMessage == nil else { return .none }

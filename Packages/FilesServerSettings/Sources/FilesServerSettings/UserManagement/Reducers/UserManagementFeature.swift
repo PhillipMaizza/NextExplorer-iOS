@@ -123,8 +123,8 @@ public struct UserManagementFeature {
         var createSheet: CreateUserState?
         var passwordSheet: PasswordSheetState?
 
-        /// Set by a successful mutation; the view turns it into a toast, then clears it.
-        public var toast: String?
+        /// Set by a successful mutation; the view shows it and reports `toastDismissed`.
+        public var toast: DSToastNotice?
 
         init(serverURL: URL, currentUserID: String) {
             self.serverURL = serverURL
