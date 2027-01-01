@@ -56,7 +56,7 @@ public struct SharedShareFacts {
     }
 
     public var lastOpenedShort: String {
-        share.lastAccessedAt.map(OfflineRelativeTime.shortString(from:)) ?? L10n.Common.never
+        share.lastAccessedAt.map { ElapsedTime.text(since: $0) } ?? L10n.Common.never
     }
 
     public var downloads: String {

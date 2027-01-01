@@ -136,12 +136,8 @@ browse.readyToPaste	พร้อมวาง
 browse.readyToMove	พร้อมย้าย
 browse.actionPasteIntoFolder	วางลงในโฟลเดอร์
 browse.actionClearClipboard	ล้างคลิปบอร์ด
-browse.clipboardCopiedOne	คัดลอก %@ แล้ว
-browse.clipboardCopiedMany	คัดลอก %lld รายการแล้ว
 browse.progressMoving	กำลังย้าย…
 browse.progressCopying	กำลังคัดลอก…
-browse.transferMoved#other	ย้าย %lld รายการแล้ว
-browse.transferCopied#other	คัดลอก %lld รายการแล้ว
 browse.transferMovedWithSkipped#other	ย้าย %1$lld รายการแล้ว ข้าม %2$lld รายการ
 browse.transferCopiedWithSkipped#other	คัดลอก %1$lld รายการแล้ว ข้าม %2$lld รายการ
 browse.transferConflictTitle	แทนที่รายการหรือไม่
@@ -351,7 +347,6 @@ createShare.permissionUpload	อัปโหลดไฟล์และโฟล
 createShare.versionsVisible	แสดงเวอร์ชันของไฟล์
 createShare.versionsVisibleHint	ผู้ที่ใช้การแชร์นี้จะเห็นเวอร์ชันก่อนหน้าของไฟล์ และกู้คืนได้หากมีสิทธิ์แก้ไข
 createShare.versionsDownload	ดาวน์โหลดเวอร์ชัน
-createShare.passwordAnyoneOnly	สำหรับ “ทุกคนที่มีลิงก์” เท่านั้น ผู้ที่คุณเลือกจะลงชื่อเข้าใช้แทน
 editShare.title	แก้ไขลิงก์แชร์
 editShare.save	บันทึกการเปลี่ยนแปลง
 editShare.passwordKeepHint	เว้นว่างไว้เพื่อใช้รหัสผ่านปัจจุบันต่อ
@@ -512,8 +507,6 @@ trashSettings.unavailableReplaced	มีดิสก์อื่นอยู่�
 trashSettings.unavailableUnreadable	อ่านไม่ได้
 trashSettings.usage	%1$@ จาก %2$@
 trashSettings.noBudget	ไม่จำกัด
-trashSettings.zoneItems	รายการ: %1$lld · %2$@
-trashSettings.zoneVersions	เวอร์ชัน: %1$lld · %2$@
 trashSettings.lastPass	การบำรุงรักษาล่าสุด: %@
 trashSettings.lastPassPurged	%1$@ · นำออก: %2$lld
 trashSettings.never	ยังไม่เคย
@@ -552,9 +545,6 @@ versionedFiles.sortPath	พาธ
 versionedFiles.none	ไม่มีไฟล์ใดที่มีเวอร์ชันก่อนหน้า
 versionedFiles.unavailable	เวอร์ชันไฟล์ใช้ได้สำหรับผู้ดูแลระบบเท่านั้น
 versionedFiles.zoneUnknown	วอลุ่มที่ไม่รู้จัก
-versionedFiles.zoneKindPersonal	โฟลเดอร์ส่วนตัวของ %@
-versionedFiles.zoneKindUserVolume	วอลุ่มที่กำหนดให้ %@
-versionedFiles.rowSummary	เวอร์ชัน: %1$lld · %2$@
 versionedFiles.versionUnavailable	ไม่พร้อมใช้งาน
 versionedFiles.versionBy	โดย %@
 versionedFiles.deleteSelectedNone	ลบที่เลือก
@@ -896,7 +886,6 @@ changePassword.fieldConfirmPasswordLabel	ยืนยันรหัสผ่า
 changePassword.fieldConfirmPassword	ป้อนรหัสผ่านใหม่อีกครั้ง
 changePassword.fieldNewPasswordPrompt	อย่างน้อย %lld อักขระ
 changePassword.submitButton	อัปเดตรหัสผ่าน
-changePassword.success	อัปเดตรหัสผ่านของคุณแล้ว
 changePassword.addNavigationTitle	เพิ่มรหัสผ่าน
 changePassword.addIntro	บัญชีนี้เข้าสู่ระบบด้วยการลงชื่อเข้าใช้ครั้งเดียวและยังไม่มีรหัสผ่าน เพิ่มรหัสผ่านเพื่อให้เข้าสู่ระบบด้วยที่อยู่อีเมลหรือชื่อผู้ใช้ได้ด้วย
 changePassword.addSubmitButton	เพิ่มรหัสผ่าน
@@ -904,10 +893,8 @@ changePassword.errorMinLength	ใช้อย่างน้อย %lld อั�
 changePassword.errorMismatch	รหัสผ่านไม่ตรงกัน
 changePassword.wrongCurrent	รหัสผ่านปัจจุบันไม่ถูกต้อง
 twoFactor.navigationTitle	การยืนยันตัวตนสองขั้นตอน
-twoFactor.offTitle	การยืนยันตัวตนสองขั้นตอนปิดอยู่
 twoFactor.offIntro	เพิ่มขั้นตอนที่สองในการเข้าสู่ระบบ หลังจากรหัสผ่าน คุณจะป้อนรหัสจากแอปยืนยันตัวตน
 twoFactor.turnOnButton	เปิด
-twoFactor.enrollIntro	สแกนคิวอาร์โค้ดนี้ด้วยแอปยืนยันตัวตนของคุณ หรือพิมพ์คีย์ด้วยตนเอง จากนั้นป้อนรหัส 6 หลักที่แอปแสดง
 twoFactor.stepAddKey	เพิ่มคีย์ลงในแอปของคุณ
 twoFactor.openAppButton	เปิดในแอปยืนยันตัวตน
 twoFactor.showQRCode	แสดงคิวอาร์โค้ด
@@ -1016,14 +1003,11 @@ login.diagnosticsTitle	บันทึกการเข้าสู่ระบ
 login.diagnosticsIntro	บันทึกนี้แสดงสิ่งที่เซิร์ฟเวอร์ตอบในแต่ละขั้นตอน เพื่อช่วยหาสาเหตุที่เข้าสู่ระบบไม่สำเร็จ บันทึกไม่มีรหัสผ่าน ที่อยู่ที่คุณพิมพ์ หรือชื่อผู้ใช้ของคุณ ส่งให้ผู้ดูแลระบบของเซิร์ฟเวอร์หรือผู้พัฒนา
 browse.nameErrorReserved	เซิร์ฟเวอร์ใช้ชื่อนั้นอยู่ เลือกชื่ออื่น
 browse.nameErrorSeparators	ชื่อต้องไม่มี / หรือ \
-browse.searchMatchLineLabel	บรรทัด %lld
 browse.searchTooShort	พิมพ์อย่างน้อย %lld อักขระเพื่อค้นหาในโฟลเดอร์ย่อย
 browse.searchStoppedEarly	การค้นหาหยุดที่ขีดจำกัดเวลา นี่คือผลลัพธ์ที่พบจนถึงตอนนี้
 browse.searchFirstOnly	กำลังแสดง %lld ผลลัพธ์แรก
 browse.searchShowMore	แสดงเพิ่มเติม
 browse.searchMatchedByName	ชื่อ
-browse.searchMatchedByContent	เนื้อหา
-browse.searchMatchedByBoth	ชื่อและเนื้อหา
 browse.searchInFolder	ใน %@
 browse.searchLineSnippet	บรรทัด %1$lld: “%2$@”
 createShare.errorPasswordRequired	ป้อนรหัสผ่านหรือปิดการป้องกันด้วยรหัสผ่าน
@@ -1137,14 +1121,12 @@ macSettings.username	ชื่อผู้ใช้
 macSettings.email	อีเมล
 macSettings.role	บทบาท
 macSettings.roleAdmin	ผู้ดูแลระบบ
-macSettings.roleUser	ผู้ใช้
 macSettings.status	สถานะ
 macSettings.statusSignedIn	เข้าสู่ระบบแล้ว
 macSettings.cache	แคช
 macSettings.cachedFiles	ไฟล์ในแคช
 macSettings.support	ความช่วยเหลือและการสนับสนุน
 macSettings.permission	สิทธิ์
-macSettings.icon	ไอคอน
 menu.go	ไป
 menu.showAll	แสดงทั้งหมด
 uploads.notifyDone	อัปโหลดเสร็จสิ้น
@@ -1392,7 +1374,6 @@ trash.unavailable	ใช้วอลุ่มไม่ได้
 trash.removedToday	ลบวันนี้
 trash.timeLeft	เหลือ %@
 trash.lastDay	วันสุดท้าย
-trash.removedIn#other	ลบในอีก %lld วัน
 trash.locationPersonal	โฟลเดอร์ส่วนตัว
 trash.locationUnknown	ไม่ทราบตำแหน่ง
 trash.deletedByYou	คุณ
@@ -1802,3 +1783,40 @@ serverSettings.detailSeparator	 ·
 settings.maxUploadSize	ขนาดอัปโหลดสูงสุด
 settings.maxUploadSizeHelp	ต่อไฟล์ หน่วยเป็น MB โดย 0 หมายถึงไม่จำกัด
 uploads.overLimit	ไฟล์มีขนาดใหญ่กว่าขนาดอัปโหลดสูงสุดที่คุณตั้งไว้
+browse.clipboardReadyOne	%@ พร้อมวางแล้ว
+browse.clipboardReadyMany#other	พร้อมวาง %lld รายการแล้ว
+browse.transferMovedTo#other	ย้าย %1$lld รายการไปยัง %2$@ แล้ว
+browse.transferCopiedTo#other	คัดลอก %1$lld รายการไปยัง %2$@ แล้ว
+shared.statOpened	เปิดแล้ว
+createShare.passwordNeedsLink	เฉพาะลิงก์ที่ทุกคนเปิดได้
+uploadSettings.chunkedEnablePlain	ไฟล์ขนาดใหญ่จะถูกส่งเป็นส่วนๆ มีประโยชน์เมื่ออยู่หลังพร็อกซีที่จำกัดขนาดไฟล์
+ffmpegSettings.serverPathHelp	ป้อนเส้นทางตามที่เซิร์ฟเวอร์เห็น เริ่มจาก / ตัวแรก หากเซิร์ฟเวอร์ทำงานใน Docker โปรแกรมต้องอยู่ในคอนเทนเนอร์ด้วย
+searchIndexSettings.purpose	ค้นหาภายในเอกสาร และเลือกโฟลเดอร์ที่จะข้าม
+folderSizeSettings.purpose	แสดงขนาดของโฟลเดอร์ และเลือกโฟลเดอร์ที่จะข้าม
+activityLog.clearButton	ล้าง
+trashSettings.keepDeletedFor	เก็บรายการที่ลบไว้เป็นเวลา
+trashSettings.tiersPlain	หลังจากนั้นจะเหลือสัปดาห์ละหนึ่งเวอร์ชัน การแก้ไขไฟล์ Office จะบันทึกหนึ่งเวอร์ชันเมื่อแก้ไขเสร็จ และบันทึกเพิ่มระหว่างนั้นตามช่วงเวลาที่ตั้งไว้ด้านบน เวอร์ชันที่คุณเลือกเก็บไว้จะไม่ถูกลบ
+settings.sectionSorting	การเรียงลำดับ
+login.helpShort	วิธีใช้
+login.logShort	บันทึก
+lock.reason	ถูกล็อกโดย “กำหนดให้ลงชื่อเข้าใช้” เข้าสู่ระบบอีกครั้งเพื่อเปิดไฟล์ของคุณ
+browse.searchHitInText	ในข้อความ
+browse.searchHitInBoth	ในชื่อและข้อความ
+browse.searchHitLine	บรรทัด %lld
+offline.thisIPadOnly	เฉพาะ iPad เครื่องนี้
+offline.thisMacOnly	เฉพาะ Mac เครื่องนี้
+trash.columnDaysLeft	เหลืออีก (วัน)
+trash.deletedForGoodToday	จะถูกลบถาวรวันนี้
+trash.deletedForGoodIn#other	จะถูกลบถาวรใน %lld วัน
+trash.restoreItems#other	กู้คืน %lld รายการ
+serverTools.cannotOpenFormats	เปิดไฟล์ %@ ไม่ได้
+serverTools.purposeFfmpeg	สร้างภาพย่อและตัวอย่างของวิดีโอ
+serverTools.purposeFfprobe	อ่านความยาว ขนาด และรูปแบบของวิดีโอและเพลง
+serverTools.purposeRipgrep	ค้นหาคำภายในไฟล์
+serverTools.purposeRsync	คัดลอกและย้ายโฟลเดอร์ขนาดใหญ่
+serverTools.purposeSevenZip	เปิดและสร้างไฟล์เก็บถาวร
+fileInfo.dateUnknown	ไม่ทราบวันที่
+dialog.keepFile	เก็บไฟล์นี้ไว้
+emptyGuide.sessionExpiredTitle	เซสชันของคุณหมดอายุ
+trash.deleteForbidden	คุณเข้าถึงโฟลเดอร์เดิมไม่ได้แล้ว
+versionedFiles.deleteVersions#other	ลบ %lld เวอร์ชัน

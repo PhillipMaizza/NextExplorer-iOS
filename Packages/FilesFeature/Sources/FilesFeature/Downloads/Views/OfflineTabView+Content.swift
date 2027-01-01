@@ -90,7 +90,7 @@ extension OfflineTabView {
                     }
                 }
             }
-            .padding(FileGridMetrics.margin)
+            .gridMargin()
             .animation(listPhase == .content ? DSMotion.listDiff : nil, value: store.displayedDownloads)
         }
         .modifier(dragToSelect)

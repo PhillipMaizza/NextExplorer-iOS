@@ -50,6 +50,20 @@ public struct PreviewDownload: Equatable {
         static let noticeIconSize: CGFloat = .size16
     }
 
+    struct PagePreviewFallback: ViewModifier {
+        let item: FileItem
+        let serverURL: URL
+        @Environment(\.screen) private var screen
+        @Environment(\.previewFallback) private var previewFallback
+
+        func body(content: Content) -> some View {
+            content.environment(
+                \.previewFallback,
+                screen.usesPadDesign ? PreviewFallback(item: item, serverURL: serverURL) : previewFallback
+            )
+        }
+    }
+
     struct PreviewFailureView: View {
         let item: FileItem
         let serverURL: URL
@@ -57,6 +71,7 @@ public struct PreviewDownload: Equatable {
         var onRetry: (() -> Void)?
 
         @Environment(\.previewDownload) private var onDownload
+        @Environment(\.screen) private var screen
 
         private var facts: String {
             [item.previewTypeText, item.size > .zero ? FileSizeFormat.string(item.size) : nil]
@@ -106,7 +121,12 @@ public struct PreviewDownload: Equatable {
                     .multilineTextAlignment(.center)
                     HStack(spacing: .space8) {
                         if let onRetry {
-                            RetryLinkButton(action: onRetry)
+                            if screen.usesPadDesign {
+                                Button(L10n.Common.retry, action: onRetry)
+                                    .buttonStyle(.ds(.secondary))
+                            } else {
+                                RetryLinkButton(action: onRetry)
+                            }
                         }
                         if let onDownload {
                             Button(L10n.Browse.actionDownload, action: onDownload.perform)

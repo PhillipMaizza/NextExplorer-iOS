@@ -4,14 +4,15 @@ import Localization
 import SwiftUI
 
 enum ListingFailedVariant {
-    case offline, unreachable, serverProblem, noAccess, clientCertificate, folderMissing, other
+    case offline, unreachable, serverProblem, noAccess, clientCertificate, sessionExpired, folderMissing, other
 
-    init(_ reason: LoadFailure, network: DeviceNetwork) {
+    init(_ reason: LoadFailure, network: DeviceNetwork, canSignInAgain: Bool = false) {
         switch reason {
         case .unreachable: self = network == .disconnected ? .offline : .unreachable
         case .serverProblem: self = .serverProblem
         case .noAccess: self = .noAccess
         case .clientCertificate: self = .clientCertificate
+        case .sessionExpired: self = canSignInAgain ? .sessionExpired : .other
         case .other: self = .other
         }
     }
@@ -19,7 +20,7 @@ enum ListingFailedVariant {
     var icon: Image {
         switch self {
         case .offline: IconKit.availableOffline
-        case .noAccess: IconKit.lock
+        case .noAccess, .sessionExpired: IconKit.lock
         case .clientCertificate: IconKit.singleSignOn
         case .folderMissing: IconKit.folder
         case .unreachable, .serverProblem, .other: IconKit.error
@@ -37,6 +38,7 @@ enum ListingFailedVariant {
         case .serverProblem: L10n.EmptyGuide.serverProblemTitle
         case .noAccess: L10n.EmptyGuide.listFailedNoAccessTitle
         case .clientCertificate: L10n.EmptyGuide.listFailedCertificateTitle
+        case .sessionExpired: L10n.EmptyGuide.sessionExpiredTitle
         case .folderMissing: L10n.EmptyGuide.folderMissingTitle
         case .other: L10n.EmptyGuide.listFailedOtherTitle
         }
@@ -49,6 +51,7 @@ enum ListingFailedVariant {
         case .serverProblem: L10n.EmptyGuide.listFailedServerBody
         case .noAccess: L10n.EmptyGuide.listFailedNoAccessBody
         case .clientCertificate: message
+        case .sessionExpired: L10n.Lock.subtitle
         case .folderMissing: L10n.EmptyGuide.folderMissingBody
         case .other: L10n.EmptyGuide.listFailedOtherBody
         }

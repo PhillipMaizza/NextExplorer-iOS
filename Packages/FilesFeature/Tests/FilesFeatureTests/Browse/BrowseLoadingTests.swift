@@ -70,7 +70,7 @@ struct BrowseLoadingTests {
             $0.phase = .loading
         }
         await store.receive(\.itemsResponse.failure) {
-            $0.phase = .failed(FilesClientError.sessionExpired.userMessage)
+            $0.phase = .failed(FilesClientError.sessionExpired.userMessage, reason: .sessionExpired)
         }
         await store.receive(.delegate(.listingAnswered(.ok)))
         await store.receive(\.favoritesResponse) {

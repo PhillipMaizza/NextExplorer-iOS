@@ -141,13 +141,13 @@ struct SharedInspector: View {
     }
 
     private var titles: some View {
-        VStack(alignment: .leading, spacing: .space4) {
-            ShareTitle(store: store, name: item.title, share: share, isEditable: isByMe && !isExpiredShare)
-            Text(subtitle)
-                .type(.body3(.regular), style: .secondary)
-                .lineLimit(2)
-                .truncationMode(.middle)
-        }
+        ShareTitle(
+            store: store,
+            name: item.title,
+            subtitle: subtitle,
+            share: share,
+            isEditable: isByMe && !isExpiredShare
+        )
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 

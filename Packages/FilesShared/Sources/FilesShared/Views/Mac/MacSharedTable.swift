@@ -140,7 +140,7 @@ import FilesShareLinks
 
         @TableColumnBuilder<SharedTableRow, KeyPathComparator<SharedTableRow>>
         private var columns: some TableColumnContent<SharedTableRow, KeyPathComparator<SharedTableRow>> {
-            let shown = SharedTableColumns(width: width, isByMe: isByMe)
+            let shown = SharedTableColumns(width: width, isByMe: isByMe, sortedBy: .sorted(by: sortOrder))
             TableColumn(L10n.Sort.name, value: \.name) { row in
                 cell(.name, row)
                     .boardTableCell()

@@ -59,3 +59,17 @@ public struct AdminDirectoryListing: Codable, Equatable, Sendable {
         self.directories = directories
     }
 }
+
+public extension FileItem {
+    init(serverDirectory directory: AdminDirectory) {
+        let parent = (directory.path as NSString).deletingLastPathComponent
+        let isAtFileSystemRoot = parent == "/"
+        self.init(
+            name: isAtFileSystemRoot ? directory.path : directory.name,
+            path: isAtFileSystemRoot ? "" : parent,
+            dateModified: .distantPast,
+            size: 0,
+            kind: FileItem.directoryKind
+        )
+    }
+}

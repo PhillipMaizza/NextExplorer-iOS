@@ -17,5 +17,6 @@ public extension EnvironmentValues {
     @Entry var showBrowse: SectionOpener?
     @Entry var showOffline: SectionOpener?
     @Entry var addCertificate: SectionOpener?
+    @Entry var signInAgain: SectionOpener?
     @Entry var serverHost: String?
 }

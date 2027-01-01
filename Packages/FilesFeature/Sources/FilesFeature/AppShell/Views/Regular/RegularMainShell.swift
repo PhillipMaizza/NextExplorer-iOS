@@ -12,11 +12,12 @@
     }
 
     struct RegularMainShell: View {
-        let store: StoreOf<MainTabFeature>
+        @Bindable var store: StoreOf<MainTabFeature>
         @State private var isRailChosen: Bool?
         @State private var browseOpener: SectionOpener
         @State private var offlineOpener: SectionOpener
         @State private var certificateOpener: SectionOpener
+        @State private var signInOpener: SectionOpener
         @Environment(\.layoutSize) private var layoutSize
 
         init(store: StoreOf<MainTabFeature>) {
@@ -24,6 +25,7 @@
             _browseOpener = State(initialValue: SectionOpener { store.send(.tabSelected(.browse)) })
             _offlineOpener = State(initialValue: SectionOpener { store.send(.tabSelected(.downloads)) })
             _certificateOpener = State(initialValue: SectionOpener { store.send(.addCertificateRequested) })
+            _signInOpener = State(initialValue: SectionOpener { store.send(.transferSignInButtonTapped) })
         }
 
         private var canFitSidebar: Bool {
@@ -76,6 +78,7 @@
                         .environment(\.showBrowse, browseOpener)
                         .environment(\.showOffline, offlineOpener)
                         .environment(\.addCertificate, certificateOpener)
+                        .environment(\.signInAgain, signInOpener)
                         .environment(\.serverHost, store.browse.root.serverURL.host())
                         .environment(\.deviceNetwork, store.session.network)
                 }
@@ -86,6 +89,17 @@
             .regularPalette()
             .ignoresSafeArea(.keyboard, edges: .bottom)
             .modifier(TipJarPresentation(store: store.scope(state: \.settings, action: \.settings)))
+            .sheet(item: $store.scope(
+                state: \.macPrompt?.goToFolder,
+                action: \.macPrompt.goToFolder
+            )) { folderStore in
+                RegularGoToFolderSheet(
+                    store: folderStore,
+                    onGo: { store.send(.goToFolderRequested($0)) },
+                    onCancel: { store.send(.goToFolderDismissed) }
+                )
+            }
+            .focusedSceneValue(\.toggleSidebar, FocusedMenuAction(perform: toggleSidebar))
             .animation(DSMotion.paneResize, value: isRail)
             .animation(DSMotion.paneResize, value: store.isInspectorOpen)
             .onChange(of: canFitSidebar) { isRailChosen = nil }

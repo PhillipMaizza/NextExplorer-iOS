@@ -63,7 +63,7 @@ struct BrowseTransferFeatureTests {
             await store.receive(\.delegate.transferred)
         #elseif os(iOS)
             await store.receive(\.delegate.transferred) {
-                $0.transferSuccessMessage = L10n.Browse.transferCopied(1)
+                $0.transferSuccessMessage = L10n.Browse.transferCopiedTo(1, TestFolder.docs)
             }
         #endif
     }
@@ -98,7 +98,7 @@ struct BrowseTransferFeatureTests {
             $0.phase = .idle
         }
         await store.receive(.delegate(.transferred(Constants.outcome(), sources: [Constants.incoming]))) {
-            $0.transferSuccessMessage = L10n.Browse.transferCopied(1)
+            $0.transferSuccessMessage = L10n.Browse.transferCopiedTo(1, TestFolder.archive)
         }
     }
 
@@ -138,7 +138,7 @@ struct BrowseTransferFeatureTests {
             $0.phase = .idle
         }
         await store.receive(\.delegate.transferred) {
-            $0.transferSuccessMessage = L10n.Browse.transferCopied(1)
+            $0.transferSuccessMessage = L10n.Browse.transferCopiedTo(1, TestFolder.archive)
         }
     }
 

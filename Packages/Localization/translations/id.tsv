@@ -136,12 +136,8 @@ browse.readyToPaste	Siap ditempel
 browse.readyToMove	Siap dipindahkan
 browse.actionPasteIntoFolder	Tempel ke folder
 browse.actionClearClipboard	Kosongkan papan klip
-browse.clipboardCopiedOne	%@ disalin
-browse.clipboardCopiedMany	%lld item disalin
 browse.progressMoving	Memindahkan…
 browse.progressCopying	Menyalin…
-browse.transferMoved#other	%lld item dipindahkan
-browse.transferCopied#other	%lld item disalin
 browse.transferMovedWithSkipped#other	%1$lld item dipindahkan, %2$lld dilewati
 browse.transferCopiedWithSkipped#other	%1$lld item disalin, %2$lld dilewati
 browse.transferConflictTitle	Ganti item?
@@ -351,7 +347,6 @@ createShare.permissionUpload	Mengunggah file dan folder
 createShare.versionsVisible	Tampilkan versi file
 createShare.versionsVisibleHint	Orang yang memakai berbagi ini melihat versi lama filenya, dan dapat memulihkannya jika boleh mengedit.
 createShare.versionsDownload	Mengunduh versi
-createShare.passwordAnyoneOnly	Hanya untuk Siapa saja dengan tautan. Orang yang Anda pilih masuk sebagai gantinya.
 editShare.title	Ubah Tautan Berbagi
 editShare.save	Simpan Perubahan
 editShare.passwordKeepHint	Biarkan kosong untuk mempertahankan kata sandi saat ini
@@ -512,8 +507,6 @@ trashSettings.unavailableReplaced	Disk lain di tempatnya
 trashSettings.unavailableUnreadable	Tidak terbaca
 trashSettings.usage	%1$@ dari %2$@
 trashSettings.noBudget	tanpa batas
-trashSettings.zoneItems	Item: %1$lld · %2$@
-trashSettings.zoneVersions	Versi: %1$lld · %2$@
 trashSettings.lastPass	Pemeliharaan terakhir: %@
 trashSettings.lastPassPurged	%1$@ · dihapus: %2$lld
 trashSettings.never	belum
@@ -552,9 +545,6 @@ versionedFiles.sortPath	Jalur
 versionedFiles.none	Tidak ada file yang memiliki versi sebelumnya.
 versionedFiles.unavailable	Versi file hanya tersedia untuk administrator.
 versionedFiles.zoneUnknown	Volume tidak dikenal
-versionedFiles.zoneKindPersonal	Folder pribadi %@
-versionedFiles.zoneKindUserVolume	Volume yang ditetapkan %@
-versionedFiles.rowSummary	Versi: %1$lld · %2$@
 versionedFiles.versionUnavailable	Tidak tersedia
 versionedFiles.versionBy	Oleh %@
 versionedFiles.deleteSelectedNone	Hapus yang Dipilih
@@ -896,7 +886,6 @@ changePassword.fieldConfirmPasswordLabel	Konfirmasi Kata Sandi Baru
 changePassword.fieldConfirmPassword	Masukkan ulang kata sandi baru
 changePassword.fieldNewPasswordPrompt	Minimal %lld karakter
 changePassword.submitButton	Perbarui Kata Sandi
-changePassword.success	Kata sandi Anda telah diperbarui.
 changePassword.addNavigationTitle	Tambah Kata Sandi
 changePassword.addIntro	Akun ini masuk dengan single sign-on dan belum punya kata sandi. Tambahkan satu agar juga bisa masuk dengan alamat email atau nama pengguna.
 changePassword.addSubmitButton	Tambah Kata Sandi
@@ -904,10 +893,8 @@ changePassword.errorMinLength	Gunakan setidaknya %lld karakter.
 changePassword.errorMismatch	Kata sandi tidak cocok.
 changePassword.wrongCurrent	Kata sandi saat ini salah.
 twoFactor.navigationTitle	Autentikasi Dua Faktor
-twoFactor.offTitle	Autentikasi dua faktor mati
 twoFactor.offIntro	Tambahkan langkah kedua saat masuk. Setelah kata sandi, Anda akan memasukkan kode dari aplikasi autentikator.
 twoFactor.turnOnButton	Aktifkan
-twoFactor.enrollIntro	Pindai kode QR ini dengan aplikasi autentikator Anda, atau ketik kuncinya secara manual. Lalu masukkan kode 6 digit yang ditampilkan aplikasi.
 twoFactor.stepAddKey	Tambahkan kunci ke app Anda
 twoFactor.openAppButton	Buka di app autentikator
 twoFactor.showQRCode	Tampilkan kode QR
@@ -1016,14 +1003,11 @@ login.diagnosticsTitle	Log masuk
 login.diagnosticsIntro	Log ini menunjukkan jawaban server pada setiap langkah, untuk membantu mencari tahu mengapa proses masuk gagal. Log tidak pernah berisi kata sandi, alamat yang Anda ketik, atau nama pengguna Anda. Kirimkan ke administrator server atau pengembang.
 browse.nameErrorReserved	Server menggunakan nama itu. Pilih yang lain.
 browse.nameErrorSeparators	Nama tidak boleh berisi / atau \.
-browse.searchMatchLineLabel	Baris %lld
 browse.searchTooShort	Ketik minimal %lld karakter untuk mencari di subfolder.
 browse.searchStoppedEarly	Pencarian berhenti pada batas waktunya. Ini hasil yang ditemukan sejauh ini.
 browse.searchFirstOnly	Menampilkan %lld hasil pertama.
 browse.searchShowMore	Tampilkan Lebih Banyak
 browse.searchMatchedByName	Nama
-browse.searchMatchedByContent	Isi
-browse.searchMatchedByBoth	Nama dan Isi
 browse.searchInFolder	Di %@
 browse.searchLineSnippet	baris %1$lld: “%2$@”
 createShare.errorPasswordRequired	Masukkan kata sandi atau matikan perlindungan kata sandi.
@@ -1137,14 +1121,12 @@ macSettings.username	Nama pengguna
 macSettings.email	Email
 macSettings.role	Peran
 macSettings.roleAdmin	Administrator
-macSettings.roleUser	Pengguna
 macSettings.status	Status
 macSettings.statusSignedIn	Sudah Masuk
 macSettings.cache	Cache
 macSettings.cachedFiles	File dalam cache
 macSettings.support	Bantuan & Dukungan
 macSettings.permission	Izin
-macSettings.icon	Ikon
 menu.go	Pergi
 menu.showAll	Tampilkan Semua
 uploads.notifyDone	Unggahan selesai
@@ -1392,7 +1374,6 @@ trash.unavailable	Volume tidak tersedia
 trash.removedToday	Dihapus hari ini
 trash.timeLeft	Sisa %@
 trash.lastDay	Hari terakhir
-trash.removedIn#other	Dihapus dalam %lld hari
 trash.locationPersonal	Folder pribadi
 trash.locationUnknown	Lokasi tidak diketahui
 trash.deletedByYou	Anda
@@ -1802,3 +1783,40 @@ serverSettings.detailSeparator	 ·
 settings.maxUploadSize	Ukuran unggahan maksimum
 settings.maxUploadSizeHelp	Per file, dalam MB. 0 berarti tanpa batas.
 uploads.overLimit	Ukurannya melebihi ukuran unggahan maksimum Anda.
+browse.clipboardReadyOne	%@ siap ditempel
+browse.clipboardReadyMany#other	%lld item siap ditempel
+browse.transferMovedTo#other	%1$lld item dipindahkan ke %2$@
+browse.transferCopiedTo#other	%1$lld item disalin ke %2$@
+shared.statOpened	Dibuka
+createShare.passwordNeedsLink	Hanya untuk tautan yang terbuka bagi siapa saja
+uploadSettings.chunkedEnablePlain	Berkas besar dikirim per bagian. Berguna di balik proxy yang membatasi ukuran berkas.
+ffmpegSettings.serverPathHelp	Masukkan jalur seperti yang dilihat server, mulai dari / pertama. Jika server berjalan di Docker, program juga harus ada di dalam kontainer.
+searchIndexSettings.purpose	Cari di dalam dokumen dan pilih folder yang dilewati.
+folderSizeSettings.purpose	Tampilkan ukuran folder dan pilih folder yang dilewati.
+activityLog.clearButton	Kosongkan
+trashSettings.keepDeletedFor	Simpan item terhapus selama
+trashSettings.tiersPlain	Setelah itu, satu versi per minggu tetap ada. Mengedit berkas Office menyimpan satu versi saat selesai, dan versi lain di antaranya sesuai jeda yang diatur di atas. Versi yang Anda pilih untuk disimpan tidak pernah dihapus.
+settings.sectionSorting	Pengurutan
+login.helpShort	Bantuan
+login.logShort	Log
+lock.reason	Dikunci oleh “Wajibkan Masuk”. Masuk lagi untuk membuka berkas Anda.
+browse.searchHitInText	Di teks
+browse.searchHitInBoth	Di nama dan teks
+browse.searchHitLine	baris %lld
+offline.thisIPadOnly	Hanya iPad ini
+offline.thisMacOnly	Hanya Mac ini
+trash.columnDaysLeft	Sisa hari
+trash.deletedForGoodToday	Dihapus permanen hari ini
+trash.deletedForGoodIn#other	Dihapus permanen dalam %lld hari
+trash.restoreItems#other	Pulihkan %lld item
+serverTools.cannotOpenFormats	Tidak dapat membuka berkas %@
+serverTools.purposeFfmpeg	Membuat gambar mini dan pratinjau video.
+serverTools.purposeFfprobe	Membaca durasi, ukuran, dan format video serta musik.
+serverTools.purposeRipgrep	Mencari kata di dalam berkas.
+serverTools.purposeRsync	Menyalin dan memindahkan folder besar.
+serverTools.purposeSevenZip	Membuka dan membuat arsip.
+fileInfo.dateUnknown	Tanggal tidak diketahui
+dialog.keepFile	Simpan berkas ini
+emptyGuide.sessionExpiredTitle	Sesi Anda berakhir
+trash.deleteForbidden	Anda tidak lagi punya akses ke foldernya.
+versionedFiles.deleteVersions#other	Hapus %lld versi

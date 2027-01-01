@@ -52,6 +52,10 @@ public struct AccessRulesFeature {
             return drafts != loaded
         }
 
+        public var showsEmptyGuide: Bool {
+            loaded != nil && drafts.isEmpty && !isUnavailable && phase.errorMessage == nil
+        }
+
         public var canAddRule: Bool {
             loaded != nil && !isSaving
         }

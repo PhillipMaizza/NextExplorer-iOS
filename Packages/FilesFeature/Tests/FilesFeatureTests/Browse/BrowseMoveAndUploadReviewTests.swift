@@ -67,8 +67,8 @@ struct BrowseMoveAndUploadReviewTests {
             }
         }
         await store.receive(\.transfer.delegate.transferred) {
-            $0.transfer.transferSuccessMessage = L10n.Browse.transferCopied(1)
-            $0.toast.raise(.transferred(L10n.Browse.transferCopied(1), canUndo: true))
+            $0.transfer.transferSuccessMessage = L10n.Browse.transferCopiedTo(1, TestFolder.archive)
+            $0.toast.raise(.transferred(L10n.Browse.transferCopiedTo(1, TestFolder.archive), canUndo: true))
         }
         await store.receive(.delegate(.directoryContentsChanged))
         await store.receive(.delegate(.contentsChanged(.everything)))
@@ -211,14 +211,19 @@ struct BrowseMoveAndUploadReviewTests {
                 items: [incoming], destination: TestFolder.archive, operation: .move, shouldClearClipboard: false
             ), progress: 0)
         }
-        await receiveMoveToArchive(store, moved: [TestFile.aText], message: L10n.Browse.transferMoved(1), gate: gate)
+        await receiveMoveToArchive(
+            store,
+            moved: [TestFile.aText],
+            message: L10n.Browse.transferMovedTo(1, TestFolder.archive),
+            gate: gate
+        )
         #expect(events.value == ["list Archive", "move [\"Inbox/a.txt\"] to Archive"])
     }
 
     @Test("A second move with the same message raises its toast again")
     func aRepeatedMoveMessageIsRaisedAgain() async {
         var state = makeState()
-        state.transfer.transferSuccessMessage = L10n.Browse.transferMoved(1)
+        state.transfer.transferSuccessMessage = L10n.Browse.transferMovedTo(1, TestFolder.archive)
         state.transfer.destinationPicker = DestinationPickerFeature.State(
             serverURL: BrowseTestSupport.serverURL,
             items: [incoming]
@@ -246,7 +251,12 @@ struct BrowseMoveAndUploadReviewTests {
                 items: [incoming], destination: TestFolder.archive, operation: .move, shouldClearClipboard: false
             ), progress: 0)
         }
-        await receiveMoveToArchive(store, moved: [TestFile.aText], message: L10n.Browse.transferMoved(1), gate: gate)
+        await receiveMoveToArchive(
+            store,
+            moved: [TestFile.aText],
+            message: L10n.Browse.transferMovedTo(1, TestFolder.archive),
+            gate: gate
+        )
     }
 
     @Test("The move message reports how many items the server skipped")

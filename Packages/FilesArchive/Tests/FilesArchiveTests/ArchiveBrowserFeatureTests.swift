@@ -286,4 +286,16 @@ struct ArchiveBrowserFeatureTests {
         state.phase = phase
         #expect(state.openingFailure == expected)
     }
+
+    @Test("A column sorts by its values, a second tap turns the order around")
+    func sortingAColumn() async {
+        let store = store()
+        await openRoot(store)
+        let bySize = [photos, notes, locked, photo].map(\.path)
+
+        await store.send(.sortColumnTapped(.size)) { $0.sortOption = .size }
+        #expect(store.state.tableItems.map(\.id) == bySize)
+        await store.send(.sortColumnTapped(.size)) { $0.sortDirection = .descending }
+        #expect(store.state.tableItems.map(\.id) != bySize)
+    }
 }

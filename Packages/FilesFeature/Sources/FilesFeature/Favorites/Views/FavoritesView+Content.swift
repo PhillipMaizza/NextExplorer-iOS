@@ -60,7 +60,7 @@ extension FavoritesView {
                     favoriteCells
                 }
             }
-            .padding(FileGridMetrics.margin)
+            .gridMargin()
             .animation(listPhase == .content ? DSMotion.listDiff : nil, value: store.displayedFavorites)
         }
         .modifier(dragToSelect)

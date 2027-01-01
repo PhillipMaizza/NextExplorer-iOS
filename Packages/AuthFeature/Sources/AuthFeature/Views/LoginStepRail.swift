@@ -34,7 +34,6 @@ struct LoginStepList: View {
             TouchRail {
                 steps
                     .padding(.top, .space32)
-                    .padding(.horizontal, .space8)
                 Spacer(minLength: .space24)
                 MacLoginFooterLinks(
                     isDiagnosticsOffered: isDiagnosticsOffered,
@@ -80,7 +79,6 @@ struct LoginStepList: View {
                 if state.isSelected {
                     RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous)
                         .fill(Color.regularSelection)
-                        .elevation(.level1)
                 }
             }
             .accessibilityElement(children: .combine)

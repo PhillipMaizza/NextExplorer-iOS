@@ -10,11 +10,13 @@ import SwiftUI
 private enum Metrics {
     static let hoverInset: CGFloat = .space4
     static let nameLines = 3
+    static let subtitleLines = 2
 }
 
 struct ShareTitle: View {
     let store: StoreOf<SharedFeature>
     let name: String
+    let subtitle: String
     let share: Share?
     let isEditable: Bool
 
@@ -27,26 +29,43 @@ struct ShareTitle: View {
     }
 
     var body: some View {
-        if let editStore {
-            TextField(
-                L10n.CreateShare.sectionLabel,
-                text: .forwarding(editStore.label, to: { editStore.send(.labelChanged($0)) }),
-                prompt: Text(name).foregroundStyle(Color.tertiaryText)
-            )
-            .textFieldStyle(.plain)
-            .type(.headline4)
-            .settledFocus(
-                $isFieldFocused,
-                isEditing: { store.edit?.presentation == .popover(.label) },
-                onLoss: { editStore.send(.labelEditEnded) }
-            )
-            .padding(.horizontal, Metrics.hoverInset)
-            .regularFieldChrome(isFocused: isFieldFocused, size: .flexible)
-            .padding(.horizontal, -Metrics.hoverInset)
-            .disabled(editStore.isSaving)
-            .onSubmit { editStore.send(.labelEditEnded) }
-            .onEscape { store.send(.editPopoverDismissed) }
-        } else if isEditable, let share {
+        VStack(alignment: .leading, spacing: .space4) {
+            title
+            if let editStore {
+                labelField(editStore)
+            } else {
+                Text(subtitle)
+                    .type(.body3(.regular), style: .secondary)
+                    .lineLimit(Metrics.subtitleLines)
+                    .truncationMode(.middle)
+            }
+        }
+    }
+
+    private func labelField(_ editStore: StoreOf<EditShareFeature>) -> some View {
+        TextField(
+            L10n.CreateShare.sectionLabel,
+            text: .forwarding(editStore.label, to: { editStore.send(.labelChanged($0)) }),
+            prompt: Text(L10n.CreateShare.sectionLabel).foregroundStyle(Color.tertiaryText)
+        )
+        .textFieldStyle(.plain)
+        .type(.body2(.regular))
+        .settledFocus(
+            $isFieldFocused,
+            isEditing: { store.edit?.presentation == .popover(.label) },
+            onLoss: { editStore.send(.labelEditEnded) }
+        )
+        .padding(.horizontal, Metrics.hoverInset)
+        .regularFieldChrome(isFocused: isFieldFocused, size: .flexible)
+        .padding(.horizontal, -Metrics.hoverInset)
+        .disabled(editStore.isSaving)
+        .onSubmit { editStore.send(.labelEditEnded) }
+        .onEscape { store.send(.editPopoverDismissed) }
+    }
+
+    @ViewBuilder
+    private var title: some View {
+        if isEditable, let share {
             Text(name)
                 .type(.headline4)
                 .lineLimit(Metrics.nameLines)
@@ -74,6 +93,7 @@ struct ShareTitle: View {
     ShareTitle(
         store: Store(initialState: sharedPreviewState()) { SharedFeature() },
         name: "Team Roadmap",
+        subtitle: "Shared with everyone",
         share: Share.previewSharedByMe[0],
         isEditable: true
     )

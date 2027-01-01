@@ -139,19 +139,9 @@ browse.readyToPaste	Готово к вставке
 browse.readyToMove	Готово к перемещению
 browse.actionPasteIntoFolder	Вставить в папку
 browse.actionClearClipboard	Очистить буфер обмена
-browse.clipboardCopiedOne	%@ скопировано
-browse.clipboardCopiedMany	Скопировано объектов: %lld
 browse.progressMoving	Перемещение…
 browse.progressCopying	Копирование…
 browse.progressDeleting	Удаление…
-browse.transferMoved#one	Перемещено объектов: %lld
-browse.transferMoved#few	Перемещено объектов: %lld
-browse.transferMoved#many	Перемещено объектов: %lld
-browse.transferMoved#other	Перемещено объектов: %lld
-browse.transferCopied#one	Скопировано объектов: %lld
-browse.transferCopied#few	Скопировано объектов: %lld
-browse.transferCopied#many	Скопировано объектов: %lld
-browse.transferCopied#other	Скопировано объектов: %lld
 browse.transferMovedWithSkipped#one	Перемещено объектов: %1$lld, пропущено: %2$lld
 browse.transferMovedWithSkipped#few	Перемещено объектов: %1$lld, пропущено: %2$lld
 browse.transferMovedWithSkipped#many	Перемещено объектов: %1$lld, пропущено: %2$lld
@@ -381,7 +371,6 @@ createShare.permissionUpload	Загружать файлы и папки
 createShare.versionsVisible	Показывать версии файлов
 createShare.versionsVisibleHint	Пользователи этого общего доступа видят предыдущие версии его файлов и могут восстанавливать их, если им разрешено редактирование.
 createShare.versionsDownload	Скачивать версии
-createShare.passwordAnyoneOnly	Только для варианта «Любой, у кого есть ссылка». Выбранные люди вместо этого входят в аккаунт.
 editShare.title	Изменить ссылку доступа
 editShare.save	Сохранить изменения
 editShare.passwordKeepHint	Оставьте пустым, чтобы сохранить текущий пароль
@@ -697,7 +686,6 @@ changePassword.fieldConfirmPasswordLabel	Подтвердите новый па�
 changePassword.fieldConfirmPassword	Введите новый пароль ещё раз
 changePassword.fieldNewPasswordPrompt	Не менее %lld символов
 changePassword.submitButton	Обновить пароль
-changePassword.success	Ваш пароль обновлён.
 changePassword.errorMinLength	Используйте не менее %lld символов.
 changePassword.errorMismatch	Пароли не совпадают.
 login.portHint	Добавьте порт, например :3000. Многие домашние серверы не используют стандартный порт.
@@ -713,14 +701,11 @@ login.errorRateLimited	Слишком много попыток. Подожди�
 login.errorServer	На сервере возникла проблема (ошибка %lld). Повторите попытку позже.
 browse.nameErrorReserved	Это имя использует сервер. Выберите другое.
 browse.nameErrorSeparators	Имя не может содержать / или \.
-browse.searchMatchLineLabel	Строка %lld
 browse.searchTooShort	Введите не менее %lld символов, чтобы искать во вложенных папках.
 browse.searchStoppedEarly	Поиск остановлен по истечении лимита времени. Вот результаты, найденные на данный момент.
 browse.searchFirstOnly	Показаны первые результаты: %lld.
 browse.searchShowMore	Показать ещё
 browse.searchMatchedByName	Имя
-browse.searchMatchedByContent	Содержимое
-browse.searchMatchedByBoth	Имя и содержимое
 browse.searchInFolder	В папке %@
 browse.searchLineSnippet	строка %1$lld: «%2$@»
 createShare.errorPasswordRequired	Введите пароль или отключите защиту паролем.
@@ -882,14 +867,12 @@ macSettings.username	Имя пользователя
 macSettings.email	Эл. почта
 macSettings.role	Роль
 macSettings.roleAdmin	Администратор
-macSettings.roleUser	Пользователь
 macSettings.status	Статус
 macSettings.statusSignedIn	Вход выполнен
 macSettings.cache	Кэш
 macSettings.cachedFiles	Кэшированные файлы
 macSettings.support	Помощь и поддержка
 macSettings.permission	Доступ
-macSettings.icon	Значок
 menu.go	Переход
 menu.showAll	Показать все
 uploads.notifyDone	Загрузка на сервер завершена
@@ -1224,8 +1207,6 @@ trashSettings.unavailableReplaced	На его месте другой диск
 trashSettings.unavailableUnreadable	Не читается
 trashSettings.usage	%1$@ из %2$@
 trashSettings.noBudget	без предела
-trashSettings.zoneItems	Элементов: %1$lld · %2$@
-trashSettings.zoneVersions	Версий: %1$lld · %2$@
 trashSettings.lastPass	Последнее обслуживание: %@
 trashSettings.lastPassPurged	%1$@ · удалено: %2$lld
 trashSettings.never	ещё не было
@@ -1264,9 +1245,6 @@ versionedFiles.sortPath	Путь
 versionedFiles.none	Ни у одного файла нет предыдущих версий.
 versionedFiles.unavailable	Версии файлов доступны только администраторам.
 versionedFiles.zoneUnknown	Неизвестный том
-versionedFiles.zoneKindPersonal	Личная папка %@
-versionedFiles.zoneKindUserVolume	Назначенный том %@
-versionedFiles.rowSummary	Версий: %1$lld · %2$@
 versionedFiles.versionUnavailable	Недоступна
 versionedFiles.versionBy	Автор: %@
 versionedFiles.deleteSelectedNone	Удалить выбранные
@@ -1363,7 +1341,6 @@ twoFactor.codeAccessibilityLabel	Код аутентификатора
 twoFactor.confirmButton	Подтвердить и включить
 twoFactor.copyCodesButton	Скопировать коды
 twoFactor.copyKeyAccessibilityLabel	Скопировать ключ настройки
-twoFactor.enrollIntro	Отсканируйте этот QR-код в приложении-аутентификаторе или введите ключ вручную. Затем введите 6-значный код, который покажет приложение.
 twoFactor.stepAddKey	Добавьте ключ в приложение
 twoFactor.openAppButton	Открыть в приложении для кодов
 twoFactor.showQRCode	Показать QR-код
@@ -1375,7 +1352,6 @@ twoFactor.manageButton	Управление
 twoFactor.navigationTitle	Двухфакторная аутентификация
 twoFactor.newCodesButton	Получить новые резервные коды
 twoFactor.offIntro	Добавьте второй шаг при входе. После пароля вы будете вводить код из приложения-аутентификатора.
-twoFactor.offTitle	Двухфакторная аутентификация выключена
 twoFactor.onTitle	Двухфакторная аутентификация включена
 twoFactor.passwordConfirmButton	Получить новые коды
 twoFactor.passwordField	Пароль
@@ -1478,10 +1454,6 @@ trash.unavailable	Том недоступен
 trash.removedToday	Удаляется сегодня
 trash.timeLeft	Осталось: %@
 trash.lastDay	Последний день
-trash.removedIn#one	Удаляется через (дней): %lld
-trash.removedIn#few	Удаляется через (дней): %lld
-trash.removedIn#many	Удаляется через (дней): %lld
-trash.removedIn#other	Удаляется через (дней): %lld
 trash.locationPersonal	Личная папка
 trash.locationUnknown	Неизвестно
 trash.deletedByYou	Вы
@@ -1949,3 +1921,58 @@ settings.signOutNamedTitle	Выйти из аккаунта %@?
 settings.maxUploadSize	Максимальный размер загрузки
 settings.maxUploadSizeHelp	На файл, в МБ. 0 означает без ограничений.
 uploads.overLimit	Он превышает заданный максимальный размер загрузки.
+browse.clipboardReadyOne	Можно вставить: %@
+browse.clipboardReadyMany#one	Объектов готово к вставке: %lld
+browse.clipboardReadyMany#few	Объектов готово к вставке: %lld
+browse.clipboardReadyMany#many	Объектов готово к вставке: %lld
+browse.clipboardReadyMany#other	Объектов готово к вставке: %lld
+browse.transferMovedTo#one	Объектов перемещено в папку %2$@: %1$lld
+browse.transferMovedTo#few	Объектов перемещено в папку %2$@: %1$lld
+browse.transferMovedTo#many	Объектов перемещено в папку %2$@: %1$lld
+browse.transferMovedTo#other	Объектов перемещено в папку %2$@: %1$lld
+browse.transferCopiedTo#one	Объектов скопировано в папку %2$@: %1$lld
+browse.transferCopiedTo#few	Объектов скопировано в папку %2$@: %1$lld
+browse.transferCopiedTo#many	Объектов скопировано в папку %2$@: %1$lld
+browse.transferCopiedTo#other	Объектов скопировано в папку %2$@: %1$lld
+shared.statOpened	Открыто
+createShare.passwordNeedsLink	Только для ссылок, открытых для всех
+uploadSettings.chunkedEnablePlain	Большие файлы отправляются частями. Полезно за прокси, который ограничивает размер файлов.
+ffmpegSettings.serverPathHelp	Укажите пути так, как их видит сервер, начиная с первого /. Если сервер работает в Docker, программа должна быть и внутри контейнера.
+searchIndexSettings.purpose	Поиск внутри документов и выбор папок, которые нужно пропускать.
+folderSizeSettings.purpose	Показ размера папок и выбор папок, которые нужно пропускать.
+activityLog.clearButton	Очистить
+trashSettings.keepDeletedFor	Хранить удалённое
+trashSettings.tiersPlain	После этого остаётся одна версия в неделю. При правке файла Office одна версия сохраняется в конце и ещё несколько в процессе с заданной выше частотой. Версии, которые вы решили сохранить, никогда не удаляются.
+settings.sectionSorting	Сортировка
+login.helpShort	Справка
+login.logShort	Журнал
+lock.reason	Заблокировано параметром «Требовать вход». Войдите снова, чтобы открыть свои файлы.
+browse.searchHitInText	В тексте
+browse.searchHitInBoth	В имени и тексте
+browse.searchHitLine	строка %lld
+offline.thisIPadOnly	Только этот iPad
+offline.thisMacOnly	Только этот Mac
+trash.columnDaysLeft	Осталось дней
+trash.deletedForGoodToday	Удалится навсегда сегодня
+trash.deletedForGoodIn#one	Удалится навсегда через %lld день
+trash.deletedForGoodIn#few	Удалится навсегда через %lld дня
+trash.deletedForGoodIn#many	Удалится навсегда через %lld дней
+trash.deletedForGoodIn#other	Удалится навсегда через %lld дня
+trash.restoreItems#one	Восстановить %lld элемент
+trash.restoreItems#few	Восстановить %lld элемента
+trash.restoreItems#many	Восстановить %lld элементов
+trash.restoreItems#other	Восстановить %lld элемента
+serverTools.cannotOpenFormats	Не удаётся открыть файлы %@
+serverTools.purposeFfmpeg	Создаёт миниатюры и предпросмотр видео.
+serverTools.purposeFfprobe	Определяет длительность, размер и формат видео и музыки.
+serverTools.purposeRipgrep	Ищет слова внутри файлов.
+serverTools.purposeRsync	Копирует и перемещает большие папки.
+serverTools.purposeSevenZip	Открывает и создаёт архивы.
+fileInfo.dateUnknown	Дата неизвестна
+dialog.keepFile	Оставить файл
+emptyGuide.sessionExpiredTitle	Ваша сессия истекла
+trash.deleteForbidden	У вас больше нет доступа к этой папке.
+versionedFiles.deleteVersions#one	Удалить %lld версию
+versionedFiles.deleteVersions#few	Удалить %lld версии
+versionedFiles.deleteVersions#many	Удалить %lld версий
+versionedFiles.deleteVersions#other	Удалить %lld версии

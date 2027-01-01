@@ -4,7 +4,7 @@ import SwiftUI
 
 private enum Constants {
     #if os(iOS)
-        static let width: CGFloat = 340
+        static let width: CGFloat = .dialogWidthSmall
         static let buttonSize = DSButtonSize.small
     #else
         static let width: CGFloat = 280
@@ -118,9 +118,8 @@ public struct AlertDialog<Accessory: View>: View {
             .padding(.top, .space16)
         }
         .multilineTextAlignment(.center)
-        .padding(.top, .space24)
+        .padding(.vertical, .space24)
         .padding(.horizontal, .space16)
-        .padding(.bottom, .space16)
         .frame(width: Constants.width)
         .interactiveDismissDisabled()
         #if os(iOS)

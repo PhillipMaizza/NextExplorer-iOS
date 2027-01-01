@@ -135,15 +135,9 @@ browse.readyToPaste	Pronto da incollare
 browse.readyToMove	Pronto da spostare
 browse.actionPasteIntoFolder	Incolla nella cartella
 browse.actionClearClipboard	Svuota appunti
-browse.clipboardCopiedOne	%@ copiato
-browse.clipboardCopiedMany	%lld elementi copiati
 browse.progressMoving	Spostamento…
 browse.progressCopying	Copia…
 browse.progressDeleting	Eliminazione…
-browse.transferMoved#one	Spostato %lld elemento
-browse.transferMoved#other	Spostati %lld elementi
-browse.transferCopied#one	Copiato %lld elemento
-browse.transferCopied#other	Copiati %lld elementi
 browse.transferMovedWithSkipped#one	Spostato %1$lld elemento, saltati %2$lld
 browse.transferMovedWithSkipped#other	Spostati %1$lld elementi, saltati %2$lld
 browse.transferCopiedWithSkipped#one	Copiato %1$lld elemento, saltati %2$lld
@@ -357,7 +351,6 @@ createShare.permissionUpload	Caricare file e cartelle
 createShare.versionsVisible	Mostra le versioni dei file
 createShare.versionsVisibleHint	Chi usa questa condivisione vede le versioni precedenti dei suoi file e può ripristinarle se ha il permesso di modifica.
 createShare.versionsDownload	Scaricare le versioni
-createShare.passwordAnyoneOnly	Solo per Chiunque abbia il link. Le persone scelte accedono con il proprio account.
 editShare.title	Modifica link di condivisione
 editShare.save	Salva modifiche
 editShare.passwordKeepHint	Lascia vuoto per mantenere la password attuale
@@ -672,7 +665,6 @@ changePassword.fieldConfirmPasswordLabel	Conferma nuova password
 changePassword.fieldConfirmPassword	Reinserisci la nuova password
 changePassword.fieldNewPasswordPrompt	Almeno %lld caratteri
 changePassword.submitButton	Aggiorna password
-changePassword.success	La tua password è stata aggiornata.
 changePassword.errorMinLength	Usa almeno %lld caratteri.
 changePassword.errorMismatch	Le password non coincidono.
 login.portHint	Aggiungi una porta, ad esempio :3000. Molti server domestici non usano la porta standard.
@@ -688,14 +680,11 @@ login.errorRateLimited	Troppi tentativi. Attendi qualche minuto e riprova.
 login.errorServer	Il server ha riscontrato un problema (errore %lld). Riprova più tardi.
 browse.nameErrorReserved	Il server usa questo nome. Scegline un altro.
 browse.nameErrorSeparators	Un nome non può contenere / o \.
-browse.searchMatchLineLabel	Riga %lld
 browse.searchTooShort	Digita almeno %lld caratteri per cercare nelle sottocartelle.
 browse.searchStoppedEarly	La ricerca si è fermata al limite di tempo. Questi sono i risultati trovati finora.
 browse.searchFirstOnly	Sono mostrati i primi %lld risultati.
 browse.searchShowMore	Mostra altri
 browse.searchMatchedByName	Nome
-browse.searchMatchedByContent	Contenuto
-browse.searchMatchedByBoth	Nome e contenuto
 browse.searchInFolder	In %@
 browse.searchLineSnippet	riga %1$lld: “%2$@”
 createShare.errorPasswordRequired	Inserisci una password o disattiva la protezione con password.
@@ -856,14 +845,12 @@ macSettings.username	Nome utente
 macSettings.email	Email
 macSettings.role	Ruolo
 macSettings.roleAdmin	Amministratore
-macSettings.roleUser	Utente
 macSettings.status	Stato
 macSettings.statusSignedIn	Accesso eseguito
 macSettings.cache	Cache
 macSettings.cachedFiles	File nella cache
 macSettings.support	Aiuto e supporto
 macSettings.permission	Permesso
-macSettings.icon	Icona
 menu.go	Vai
 menu.showAll	Mostra tutto
 uploads.notifyDone	Caricamenti completati
@@ -1180,8 +1167,6 @@ trashSettings.unavailableReplaced	Un altro disco al suo posto
 trashSettings.unavailableUnreadable	Illeggibile
 trashSettings.usage	%1$@ su %2$@
 trashSettings.noBudget	nessun limite
-trashSettings.zoneItems	Elementi: %1$lld · %2$@
-trashSettings.zoneVersions	Versioni: %1$lld · %2$@
 trashSettings.lastPass	Ultima manutenzione: %@
 trashSettings.lastPassPurged	%1$@ · rimossi: %2$lld
 trashSettings.never	non ancora
@@ -1220,9 +1205,6 @@ versionedFiles.sortPath	Percorso
 versionedFiles.none	Nessun file ha versioni precedenti.
 versionedFiles.unavailable	Le versioni dei file sono disponibili solo per gli amministratori.
 versionedFiles.zoneUnknown	Volume sconosciuto
-versionedFiles.zoneKindPersonal	Cartella personale di %@
-versionedFiles.zoneKindUserVolume	Volume assegnato %@
-versionedFiles.rowSummary	Versioni: %1$lld · %2$@
 versionedFiles.versionUnavailable	Non disponibile
 versionedFiles.versionBy	Di %@
 versionedFiles.deleteSelectedNone	Elimina selezionate
@@ -1319,7 +1301,6 @@ twoFactor.codeAccessibilityLabel	Codice di autenticazione
 twoFactor.confirmButton	Verifica e attiva
 twoFactor.copyCodesButton	Copia codici
 twoFactor.copyKeyAccessibilityLabel	Copia chiave di configurazione
-twoFactor.enrollIntro	Scansiona questo codice QR con la tua app di autenticazione, oppure digita la chiave a mano. Poi inserisci il codice a 6 cifre mostrato dall'app.
 twoFactor.stepAddKey	Aggiungi la chiave alla tua app
 twoFactor.openAppButton	Apri nell’app di autenticazione
 twoFactor.showQRCode	Mostra codice QR
@@ -1331,7 +1312,6 @@ twoFactor.manageButton	Gestisci
 twoFactor.navigationTitle	Autenticazione a due fattori
 twoFactor.newCodesButton	Ottieni nuovi codici di recupero
 twoFactor.offIntro	Aggiungi un secondo passaggio all'accesso. Dopo la password inserirai un codice da un'app di autenticazione.
-twoFactor.offTitle	L'autenticazione a due fattori è disattivata
 twoFactor.onTitle	L'autenticazione a due fattori è attiva
 twoFactor.passwordConfirmButton	Ottieni nuovi codici
 twoFactor.passwordField	Password
@@ -1424,8 +1404,6 @@ trash.unavailable	Volume non disponibile
 trash.removedToday	Rimosso oggi
 trash.timeLeft	Restano %@
 trash.lastDay	Ultimo giorno
-trash.removedIn#one	Rimosso tra %lld giorno
-trash.removedIn#other	Rimosso tra %lld giorni
 trash.locationPersonal	Cartella personale
 trash.locationUnknown	Sconosciuta
 trash.deletedByYou	Tu
@@ -1853,3 +1831,46 @@ settings.signOutNamedTitle	Disconnettere %@?
 settings.maxUploadSize	Dimensione massima di caricamento
 settings.maxUploadSizeHelp	Per file, in MB. 0 significa nessun limite.
 uploads.overLimit	Supera la tua dimensione massima di caricamento.
+browse.clipboardReadyOne	%@ pronto da incollare
+browse.clipboardReadyMany#one	%lld elemento pronto da incollare
+browse.clipboardReadyMany#other	%lld elementi pronti da incollare
+browse.transferMovedTo#one	Spostato %1$lld elemento in %2$@
+browse.transferMovedTo#other	Spostati %1$lld elementi in %2$@
+browse.transferCopiedTo#one	Copiato %1$lld elemento in %2$@
+browse.transferCopiedTo#other	Copiati %1$lld elementi in %2$@
+shared.statOpened	Aperto
+createShare.passwordNeedsLink	Solo per link aperti a tutti
+uploadSettings.chunkedEnablePlain	I file grandi vengono inviati a parti. Utile dietro un proxy che limita la dimensione dei file.
+ffmpegSettings.serverPathHelp	Inserisci i percorsi come li vede il server, a partire dal primo /. Se il server gira in Docker, il programma deve trovarsi anche nel container.
+searchIndexSettings.purpose	Cerca dentro i documenti e scegli le cartelle da escludere.
+folderSizeSettings.purpose	Mostra quanto sono grandi le cartelle e scegli quelle da escludere.
+activityLog.clearButton	Svuota
+trashSettings.keepDeletedFor	Conserva gli elementi eliminati per
+trashSettings.tiersPlain	Dopo resta una versione a settimana. Quando modifichi un file Office viene salvata una versione alla fine, e altre nel frattempo al ritmo impostato sopra. Le versioni che hai scelto di conservare non vengono mai rimosse.
+settings.sectionSorting	Ordinamento
+login.helpShort	Aiuto
+login.logShort	Registro
+lock.reason	Bloccato da “Richiedi accesso”. Accedi di nuovo per aprire i tuoi file.
+browse.searchHitInText	Nel testo
+browse.searchHitInBoth	Nel nome e nel testo
+browse.searchHitLine	riga %lld
+offline.thisIPadOnly	Solo questo iPad
+offline.thisMacOnly	Solo questo Mac
+trash.columnDaysLeft	Giorni rimasti
+trash.deletedForGoodToday	Eliminato definitivamente oggi
+trash.deletedForGoodIn#one	Eliminato definitivamente tra %lld giorno
+trash.deletedForGoodIn#other	Eliminato definitivamente tra %lld giorni
+trash.restoreItems#one	Ripristina %lld elemento
+trash.restoreItems#other	Ripristina %lld elementi
+serverTools.cannotOpenFormats	Impossibile aprire i file %@
+serverTools.purposeFfmpeg	Crea miniature e anteprime dei video.
+serverTools.purposeFfprobe	Legge durata, dimensione e formato di video e musica.
+serverTools.purposeRipgrep	Cerca parole all’interno dei file.
+serverTools.purposeRsync	Copia e sposta cartelle grandi.
+serverTools.purposeSevenZip	Apre e crea archivi.
+fileInfo.dateUnknown	Data sconosciuta
+dialog.keepFile	Mantieni il file
+emptyGuide.sessionExpiredTitle	La tua sessione è scaduta
+trash.deleteForbidden	Non hai più accesso alla sua cartella.
+versionedFiles.deleteVersions#one	Eliminare %lld versione
+versionedFiles.deleteVersions#other	Eliminare %lld versioni

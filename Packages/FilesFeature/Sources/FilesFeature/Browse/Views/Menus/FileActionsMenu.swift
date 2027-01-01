@@ -124,7 +124,12 @@ struct FileActionsMenu: View {
         var versionsAction: some View {
             if isGetInfoAvailable, !store.shouldShowDeviceContent, store.isVersionsEnabled, !item.isDirectory {
                 MenuAction(L10n.Browse.actionVersions, MenuIcon.versions.image) {
-                    store.send(.versionsButtonTapped(item))
+                    if isRegularLayout {
+                        store.send(.inspector(.infoButtonTapped(item)))
+                        store.send(.inspectorVersions(.revealRequested(item.id)))
+                    } else {
+                        store.send(.versionsButtonTapped(item))
+                    }
                 }
             }
         }

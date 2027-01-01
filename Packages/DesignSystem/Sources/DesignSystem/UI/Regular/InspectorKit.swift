@@ -52,7 +52,7 @@ public struct InspectorGroup<Content: View>: View {
                     rows[index]
                     if index < rows.count - 1 {
                         Rectangle()
-                            .fill(Color.regularLine)
+                            .fill(Color.regularRaisedLine)
                             .frame(height: .borderWidthHairline)
                     }
                 }
@@ -162,6 +162,7 @@ public struct InspectorSectionHeader: View {
                 .buttonStyle(.plain)
                 .type(.body3(.semibold))
                 .foregroundStyle(isDestructive ? Color.negativeText : Color.accentText)
+                .dsMinimumHitTarget()
         }
     }
 }
@@ -247,7 +248,7 @@ public struct InspectorQuickActions<More: View>: View {
                 .resizable()
                 .scaledToFit()
                 .regularSquare(.size16)
-                .foregroundStyle(isOn ? Color.accent : Color.primaryDS)
+                .foregroundStyle(isOn ? Color.accentText : Color.primaryDS)
             Text(title)
                 .type(tileTitleFont)
                 .multilineTextAlignment(.center)

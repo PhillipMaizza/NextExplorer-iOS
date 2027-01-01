@@ -177,4 +177,23 @@ struct AdminSettingsFeatureTests {
             $0.trashSettings?.zonesPhase = .loaded
         }
     }
+
+    @Test("A failed save shows until it is dismissed, and offers to save again")
+    func aFailedSaveCanBeDismissed() async {
+        let loaded = ThumbnailSettings(isEnabled: true, size: 200, quality: 70, concurrency: 10)
+        var state = AdminSettingsFeature.State(serverURL: serverURL, isAdmin: true, userID: "1")
+        var thumbnails = ThumbnailSettingsFeature.State(serverURL: serverURL)
+        thumbnails.form.saved(loaded)
+        thumbnails.form.edit { $0.size = 256 }
+        thumbnails.form.saveFailed(TestFailure.serverDown)
+        state.thumbnailSettings = thumbnails
+        let store = TestStore(initialState: state) { AdminSettingsFeature() }
+
+        #expect(store.state.saveFailure == AdminSaveFailure(
+            message: TestFailure.serverDown,
+            retry: .thumbnailSettings(.presented(.saveButtonTapped))
+        ))
+        await store.send(.saveFailureDismissed) { $0.dismissedSaveError = TestFailure.serverDown }
+        #expect(store.state.saveFailure == nil)
+    }
 }

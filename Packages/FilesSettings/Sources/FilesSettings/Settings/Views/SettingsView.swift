@@ -27,6 +27,17 @@ public struct SettingsView: View {
     /// View local filter for the settings list: no reducer state needed, it only hides rows.
     @State private var settingsSearch = ""
 
+    private var saveFailureMessage: DSToastMessage? {
+        store.admin.saveFailure.map { failure in
+            .failure(
+                failure.message,
+                actionTitle: failure.retry == nil ? nil : L10n.Common.retry,
+                id: failure.message,
+                action: failure.retry.map { retry in { store.send(.admin(retry)) } }
+            )
+        }
+    }
+
     private var filter: SettingsSearchFilter {
         SettingsSearchFilter(query: settingsSearch)
     }
@@ -308,18 +319,12 @@ public struct SettingsView: View {
                 clearCacheSheet
             }
             .modifier(TipJarPresentation(store: store, host: .settings))
-            .dsToast(Device.isPhone ? nil : store.admin.savedToast) { store.send(.admin(.savedToastDismissed)) }
+            .dsToast(isRegularLayout ? store.admin.savedToast : nil) { store.send(.admin(.savedToastDismissed)) }
+            .dsToast(.presented(isRegularLayout ? saveFailureMessage : nil) {
+                store.send(.admin(.saveFailureDismissed))
+            })
             .modifier(FolderPickerSheets(store: store))
-            .sheet(item: $store.scope(
-                state: \.offline.offlineSelection,
-                action: \.offline.offlineSelection
-            )) { selectionStore in
-                if isRegularLayout {
-                    RegularOfflineSelectionSheet(store: selectionStore)
-                } else {
-                    OfflineSelectionView(store: selectionStore)
-                }
-            }
+            .modifier(OfflineSelectionSheet(store: store))
             .dsAlert(isPresented: isConfirmingRemoveOffline) {
                 removeOfflineSheet
             }
@@ -337,6 +342,24 @@ public struct SettingsView: View {
 #Preview("Settings") {
     NavigationStack {
         SettingsView(store: Store(initialState: .preview) { SettingsFeature() })
+    }
+}
+
+private struct OfflineSelectionSheet: ViewModifier {
+    @Bindable var store: StoreOf<SettingsFeature>
+    @Environment(\.isRegularLayout) private var isRegularLayout
+
+    func body(content: Content) -> some View {
+        content.sheet(item: $store.scope(
+            state: \.offline.offlineSelection,
+            action: \.offline.offlineSelection
+        )) { selectionStore in
+            if isRegularLayout {
+                RegularOfflineSelectionSheet(store: selectionStore)
+            } else {
+                OfflineSelectionView(store: selectionStore)
+            }
+        }
     }
 }
 

@@ -120,7 +120,7 @@ struct TrashTextPage: View {
                 TrashText(name: SampleName.notesMarkdown, content: "# Notes\nKept for later.")
             ),
             crumbs: [PathCrumb(title: "Trash", path: "/")],
-            removal: "Removed in 20 days",
+            removal: "Deleted for good in 20 days",
             isBusy: false,
             onRestore: {},
             onDelete: {},
@@ -139,7 +139,7 @@ struct TrashTextPage: View {
                 TrashText(name: "Dropped Upload from the shared link.txt", content: "Uploaded through the link.")
             ),
             crumbs: [PathCrumb(title: "Trash", path: "/")],
-            removal: "Removed in 20 days",
+            removal: "Deleted for good in 20 days",
             isBusy: false,
             onRestore: {},
             onDelete: {},

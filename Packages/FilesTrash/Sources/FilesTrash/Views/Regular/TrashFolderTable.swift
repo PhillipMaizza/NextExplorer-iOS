@@ -71,7 +71,9 @@ struct TrashFolderTable: View {
         private var padTable: some View {
             RegularTable(
                 items: Array(store.entries),
-                columns: BrowseTableColumns(width: width).visible.map {
+                columns: BrowseTableColumns(
+                    width: RegularTableMetrics.columnsWidth(in: width, isSelecting: store.isSelecting)
+                ).visible.map {
                     RegularTableColumn(id: $0, title: $0.title, width: $0.regularWidth)
                 },
                 selectedIDs: store.isSelecting ? store.selectedNames : nil,
@@ -111,7 +113,7 @@ struct TrashFolderTable: View {
                 }
                 if columns.showsKind {
                     TableColumn(L10n.Sort.kind) { cell(.kind, $0) }
-                        .width(BrowseTableMetrics.kindColumnWidth)
+                        .width(min: BrowseTableMetrics.kindColumnWidth, max: BrowseTableMetrics.kindColumnMaxWidth)
                 }
             }
             .tableContextMenu(selection: selection) { ids in
@@ -149,7 +151,7 @@ struct TrashFolderTable: View {
 
     private func secondaryText(_ text: String) -> some View {
         Text(text)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(.tableDetail)
             .lineLimit(1)
     }
 }

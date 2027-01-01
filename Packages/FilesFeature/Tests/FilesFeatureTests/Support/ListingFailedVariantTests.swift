@@ -18,11 +18,18 @@ struct ListingFailedVariantTests {
             (.serverProblem, .disconnected, .serverProblem),
             (.noAccess, .disconnected, .noAccess),
             (.clientCertificate, .connected, .clientCertificate),
+            (.sessionExpired, .connected, .other),
             (.other, .disconnected, .other),
         ]
     )
     func variant(reason: LoadFailure, network: DeviceNetwork, expected: ListingFailedVariant) {
         #expect(ListingFailedVariant(reason, network: network) == expected)
+    }
+
+    @Test("An expired session is named where the screen can sign in again")
+    func expiredSession() {
+        let variant = ListingFailedVariant(.sessionExpired, network: .connected, canSignInAgain: true)
+        #expect(variant == .sessionExpired)
     }
 
     @Test(

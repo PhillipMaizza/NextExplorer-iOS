@@ -12,6 +12,7 @@
         static let padding: CGFloat = .space16
         static let spacing: CGFloat = .space16
         static let toggleSpacing: CGFloat = .space12
+        static let viewModeWidth: CGFloat = 30
     }
 
     public struct PadGridControls<SortControl: View> {
@@ -46,10 +47,10 @@
 
         var body: some View {
             Picker(selection: $viewMode.animation(DSMotion.contentReveal)) {
-                IconKit.listBullet.sized(.size20)
+                IconKit.listBullet.sized(.size20, width: Constants.viewModeWidth)
                     .accessibilityLabel(L10n.Select.listView)
                     .tag(FileListViewMode.list)
-                IconKit.squareGrid.sized(.size20)
+                IconKit.squareGrid.sized(.size20, width: Constants.viewModeWidth)
                     .accessibilityLabel(L10n.Select.gridView)
                     .tag(FileListViewMode.grid)
             } label: {

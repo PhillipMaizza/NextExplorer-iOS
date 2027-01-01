@@ -34,6 +34,7 @@ public struct FormColumns<Leading: View, Trailing: View>: View {
     private let minColumnWidth: CGFloat
     private let leading: () -> Leading
     private let trailing: () -> Trailing
+    @State private var width: CGFloat = .zero
 
     public init(
         spacing: CGFloat = .space24,
@@ -47,17 +48,20 @@ public struct FormColumns<Leading: View, Trailing: View>: View {
         self.trailing = trailing
     }
 
+    private var isWide: Bool {
+        width >= 2 * minColumnWidth + spacing
+    }
+
     public var body: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(alignment: .top, spacing: spacing) {
-                leading().frame(minWidth: minColumnWidth, maxWidth: .infinity, alignment: .topLeading)
-                trailing().frame(minWidth: minColumnWidth, maxWidth: .infinity, alignment: .topLeading)
-            }
-            VStack(alignment: .leading, spacing: spacing) {
-                leading().frame(maxWidth: .infinity, alignment: .topLeading)
-                trailing().frame(maxWidth: .infinity, alignment: .topLeading)
-            }
+        let layout = isWide
+            ? AnyLayout(HStackLayout(alignment: .top, spacing: spacing))
+            : AnyLayout(VStackLayout(alignment: .leading, spacing: spacing))
+        layout {
+            leading().frame(maxWidth: .infinity, alignment: .topLeading)
+            trailing().frame(maxWidth: .infinity, alignment: .topLeading)
         }
+        .frame(maxWidth: .infinity)
+        .onGeometryChange(for: CGFloat.self, of: \.size.width) { width = $0 }
     }
 }
 
@@ -103,7 +107,7 @@ public struct FormRows<Content: View>: View {
                 ForEach(Array(subviews.enumerated()), id: \.element.id) { index, subview in
                     if index > 0 {
                         Rectangle()
-                            .fill(Color.regularLine)
+                            .fill(Color.regularRaisedLine)
                             .frame(height: .borderWidthHairline)
                     }
                     subview

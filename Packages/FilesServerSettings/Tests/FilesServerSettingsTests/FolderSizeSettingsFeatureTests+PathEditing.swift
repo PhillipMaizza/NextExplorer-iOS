@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import FilesClient
 @testable import FilesServerSettings
+import FolderPickerFeature
 import Foundation
 import Localization
 import Testing
@@ -42,6 +43,30 @@ extension FolderSizeSettingsFeatureTests {
         }
 
         #expect(store.state.isDirty)
+    }
+
+    @Test("A chosen folder joins the list and what was typed stays, closing the picker changes nothing")
+    func choosingAFolderToLeaveOut() async {
+        var state = loadedState(settings(paths: [TestFolder.zeta]))
+        state.newPath = "Stacks"
+        let store = store(state: state)
+        let picker = DestinationPickerFeature.State(serverURL: serverURL, accessRuleStartingAt: "")
+
+        await store.send(.chooseFolderButtonTapped) { $0.folderPicker = picker }
+        await store.send(.folderPicker(.presented(.delegate(.cancelled)))) { $0.folderPicker = nil }
+        await store.send(.chooseFolderButtonTapped) { $0.folderPicker = picker }
+        await store.send(.folderPicker(.presented(.delegate(.confirmed(destination: TestFolder.docs))))) {
+            $0.draftPaths = [TestFolder.docs, TestFolder.zeta]
+            $0.folderPicker = nil
+        }
+        #expect(store.state.isSaveEnabled)
+    }
+
+    @Test
+    func noFolderIsChosenWhileThePathsAreSaved() async {
+        var state = loadedState(settings())
+        state.phase = .saving
+        await store(state: state).send(.chooseFolderButtonTapped)
     }
 
     @Test(arguments: ["  ", "/", "a", "/a", "tmp"])

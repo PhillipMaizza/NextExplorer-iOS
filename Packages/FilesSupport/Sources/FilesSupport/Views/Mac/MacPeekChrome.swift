@@ -32,11 +32,7 @@
                 .background(Color.regularCard, in: shape)
                 .clipShape(shape)
                 .overlay(shape.strokeBorder(Color.regularLine))
-                .shadow(
-                    color: .black.opacity(MacPeekMetrics.shadowOpacity),
-                    radius: MacPeekMetrics.shadowRadius,
-                    y: MacPeekMetrics.shadowOffset
-                )
+                .elevation(.window)
         }
     }
 

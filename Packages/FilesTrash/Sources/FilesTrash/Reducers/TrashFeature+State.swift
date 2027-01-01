@@ -36,4 +36,8 @@ extension TrashFeature.State {
         let shown = displayedItems
         return !shown.isEmpty && selectedIDs.count == shown.count
     }
+
+    func opensDetails(_ item: TrashItem) -> Bool {
+        !isSelecting && !(item.isAvailable && (item.isDirectory || TrashTextPreview.canOpen(name: item.name)))
+    }
 }

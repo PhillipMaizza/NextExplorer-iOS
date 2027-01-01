@@ -46,7 +46,7 @@ struct CreateShareLinkDialog: View {
                 onToggleUser: { store.send(.userToggled($0)) },
                 isPasswordOn: $store.isPasswordEnabled.sending(\.passwordEnabledChanged),
                 password: $store.password.sending(\.passwordChanged),
-                passwordPrompt: L10n.Common.password,
+                hasSavedPassword: false,
                 isExpiryOn: $store.isExpiryEnabled.sending(\.expiryEnabledChanged),
                 expiresAt: $store.expiresAt.sending(\.expiresAtChanged),
                 isWritable: store.isWritable
@@ -134,7 +134,7 @@ public struct EditShareDialog: View {
                 onToggleUser: { store.send(.userToggled($0)) },
                 isPasswordOn: $store.isPasswordEnabled.sending(\.wantsPasswordChanged),
                 password: $store.newPassword.sending(\.newPasswordChanged),
-                passwordPrompt: store.share.passwordPrompt,
+                hasSavedPassword: store.share.hasPassword,
                 isExpiryOn: $store.isExpiryEnabled.sending(\.expiryEnabledChanged),
                 expiresAt: $store.expiresAt.sending(\.expiresAtChanged)
             ) {

@@ -21,7 +21,10 @@
         @State private var width = CGFloat.infinity
 
         private var columns: [RegularTableColumn<OfflineColumn>] {
-            let fit = OfflineColumn.fit(width: width)
+            let fit = OfflineColumn.fit(
+                width: RegularTableMetrics.columnsWidth(in: width, isSelecting: store.isSelecting),
+                sortedBy: OfflineColumn(store.sortOption)
+            )
             return OfflineColumn.displayOrder
                 .filter { $0 == .name || fit.shows($0) }
                 .map { RegularTableColumn(

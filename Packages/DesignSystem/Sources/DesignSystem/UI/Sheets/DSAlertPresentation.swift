@@ -37,7 +37,12 @@ private struct DSAlertModifier: ViewModifier {
             confirmState: sheet.confirmState,
             onConfirm: { closing(after: sheet.onConfirm) },
             onNeutral: sheet.onNeutral.map { action in { closing(after: action) } },
-            onCancel: { closing(after: sheet.onDismiss) }
+            onCancel: { closing(after: sheet.onDismiss) },
+            accessory: {
+                if let code = sheet.code {
+                    CopyField(code) { PlatformPasteboard.copy(code) }
+                }
+            }
         )
     }
 

@@ -3,7 +3,6 @@ import SwiftUI
 private enum Constants {
     static let inset: CGFloat = 3
     static let pillID = "pill"
-    static let pillShadowAlpha: Double = 0.18
 }
 
 public struct DSSegmentedControl<Value: Hashable>: View {
@@ -109,11 +108,12 @@ public struct DSSegmentedControl<Value: Hashable>: View {
                     if isSelected {
                         Capsule()
                             .fill(pillFill)
-                            .elevation(colorScheme == .dark ? .level0 : .level1, alpha: Constants.pillShadowAlpha)
+                            .elevation(.lightOnly)
                             .matchedGeometryEffect(id: Constants.pillID, in: pill)
                     }
                 }
                 .contentShape(Capsule())
+                .dsMinimumHitTarget()
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? .isSelected : [])

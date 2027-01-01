@@ -123,7 +123,7 @@ struct MainTabToasts: ViewModifier {
                     transfer: .init(
                         .init(
                             fraction: store.uploads.overallProgress,
-                            fileName: store.uploads.currentJob?.upload.fileName,
+                            fileName: store.uploads.barDetail(locale: locale),
                             timeLeft: DownloadProgressText.timeLeft(
                                 store.uploads.estimatedSecondsRemaining,
                                 locale: locale

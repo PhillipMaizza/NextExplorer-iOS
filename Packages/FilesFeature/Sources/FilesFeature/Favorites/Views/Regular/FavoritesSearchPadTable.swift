@@ -37,6 +37,7 @@
             RegularTable(
                 items: [SearchResultItem](),
                 columns: SearchPadColumn.tableColumns,
+                startsFocused: false,
                 sections: sections,
                 onOpen: { store.send(.searchResultButtonTapped($0)) }
             ) { column, result in

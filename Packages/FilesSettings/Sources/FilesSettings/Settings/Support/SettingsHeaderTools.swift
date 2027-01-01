@@ -16,7 +16,6 @@ enum SettingsHeaderTap: Equatable {
     case searchIndexSave
     case folderSizeDiscard
     case folderSizeSave
-    case activityClear
     case activitySave
     case createUser
     case trashMaintenance
@@ -35,7 +34,6 @@ enum SettingsHeaderTap: Equatable {
         case .searchIndexSave: .admin(.searchIndexSettings(.presented(.saveButtonTapped)))
         case .folderSizeDiscard: .admin(.folderSizeSettings(.presented(.discardButtonTapped)))
         case .folderSizeSave: .admin(.folderSizeSettings(.presented(.saveButtonTapped)))
-        case .activityClear: .admin(.activityLog(.presented(.clearButtonTapped)))
         case .activitySave: .admin(.activityLog(.presented(.saveSettingsButtonTapped)))
         case .createUser: .admin(.userManagement(.presented(.createUserButtonTapped)))
         case .trashMaintenance: .admin(.trashSettings(.presented(.maintenanceButtonTapped)))
@@ -65,7 +63,6 @@ enum SettingsHeaderTools: Equatable {
 
     struct ToolButton: Equatable {
         let title: String
-        var role: ButtonRole?
         let isDisabled: Bool
         var isRunning = false
         let tap: SettingsHeaderTap
@@ -73,6 +70,13 @@ enum SettingsHeaderTools: Equatable {
 }
 
 extension SettingsFeature.State {
+    func saveButton(for category: SettingsCategory) -> SettingsHeaderTools.SaveButton? {
+        switch headerTools(for: category) {
+        case let .save(button), let .buttonAndSave(_, button): button
+        case .none, .addAccount, .newToken, .createUser: nil
+        }
+    }
+
     func headerTools(for category: SettingsCategory) -> SettingsHeaderTools {
         switch category {
         case .accounts: .addAccount(servers: accountRows.servers, isDisabled: account.isSigningOut)
@@ -107,7 +111,7 @@ extension SettingsFeature.State {
     }
 
     private var thumbnailTools: SettingsHeaderTools {
-        guard let thumbnails = admin.thumbnailSettings, !thumbnails.form.isUnavailable else { return .none }
+        guard let thumbnails = admin.thumbnailSettings, thumbnails.form.showsForm else { return .none }
         return .save(.init(
             title: L10n.ThumbnailSettings.saveButton,
             isSaving: thumbnails.form.isSaving,
@@ -117,20 +121,22 @@ extension SettingsFeature.State {
     }
 
     private var accessRuleTools: SettingsHeaderTools {
-        guard let rules = admin.accessRules, !rules.isUnavailable else { return .none }
+        guard let rules = admin.accessRules, rules.showsForm else { return .none }
+        let save = SettingsHeaderTools.SaveButton(
+            title: L10n.AccessRules.saveButton,
+            isSaving: rules.isSaving,
+            isEnabled: rules.isSaveEnabled,
+            tap: .accessRulesSave
+        )
+        guard !rules.showsEmptyGuide else { return rules.isDirty ? .save(save) : .none }
         return .buttonAndSave(
             .init(title: L10n.AccessRules.addRule, isDisabled: !rules.canAddRule, tap: .addAccessRule),
-            .init(
-                title: L10n.AccessRules.saveButton,
-                isSaving: rules.isSaving,
-                isEnabled: rules.isSaveEnabled,
-                tap: .accessRulesSave
-            )
+            save
         )
     }
 
     private var uploadTools: SettingsHeaderTools {
-        guard let uploads = admin.uploadSettings, !uploads.form.isUnavailable else { return .none }
+        guard let uploads = admin.uploadSettings, uploads.form.showsForm else { return .none }
         return .save(.init(
             title: L10n.UploadSettings.saveButton,
             isSaving: uploads.form.isSaving,
@@ -140,7 +146,7 @@ extension SettingsFeature.State {
     }
 
     private var ffmpegTools: SettingsHeaderTools {
-        guard let ffmpeg = admin.ffmpegSettings, !ffmpeg.form.isUnavailable else { return .none }
+        guard let ffmpeg = admin.ffmpegSettings, ffmpeg.form.showsForm else { return .none }
         return .save(.init(
             title: L10n.FfmpegSettings.saveButton,
             isSaving: ffmpeg.form.isSaving,
@@ -150,7 +156,7 @@ extension SettingsFeature.State {
     }
 
     private var searchIndexTools: SettingsHeaderTools {
-        guard let search = admin.searchIndexSettings, !search.isUnavailable else { return .none }
+        guard let search = admin.searchIndexSettings, search.showsForm else { return .none }
         return .buttonAndSave(
             .init(
                 title: L10n.SearchIndexSettings.discardButton,
@@ -167,7 +173,7 @@ extension SettingsFeature.State {
     }
 
     private var folderSizeTools: SettingsHeaderTools {
-        guard let sizes = admin.folderSizeSettings, !sizes.isUnavailable else { return .none }
+        guard let sizes = admin.folderSizeSettings, sizes.showsForm else { return .none }
         return .buttonAndSave(
             .init(
                 title: L10n.FolderSizeSettings.discardButton,
@@ -187,25 +193,16 @@ extension SettingsFeature.State {
         guard let activity = admin.activityLog, !activity.isUnavailable, activity.phase.errorMessage == nil else {
             return .none
         }
-        return .buttonAndSave(
-            .init(
-                title: L10n.ActivityLog.clear,
-                role: .destructive,
-                isDisabled: activity.clearPhase.isRunning
-                    || activity.events.isEmpty && activity.submittedFilter == ActivityFilter(),
-                tap: .activityClear
-            ),
-            .init(
-                title: L10n.ActivityLog.saveButton,
-                isSaving: activity.isSavingSettings,
-                isEnabled: activity.isSaveSettingsEnabled,
-                tap: .activitySave
-            )
-        )
+        return .save(.init(
+            title: L10n.ActivityLog.saveButton,
+            isSaving: activity.isSavingSettings,
+            isEnabled: activity.isSaveSettingsEnabled,
+            tap: .activitySave
+        ))
     }
 
     private var trashTools: SettingsHeaderTools {
-        guard let trash = admin.trashSettings, !trash.isUnavailable else { return .none }
+        guard let trash = admin.trashSettings, trash.showsForm else { return .none }
         return .buttonAndSave(
             .init(
                 title: L10n.TrashSettings.runMaintenance,

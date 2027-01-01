@@ -134,11 +134,11 @@ struct OfflineSettingsSection: View {
                 }
                 .onAppear { isStatusPulsing = true }
             if progress.phase == .preparing {
-                // No count yet while we walk the folders: an indeterminate shimmer reads as "working".
+                // No count yet while we walk the folders: an indeterminate glow reads as "working".
                 Capsule()
                     .fill(Color.accent.opacity(Constants.preparingBarOpacity))
                     .frame(height: Constants.preparingBarHeight)
-                    .shimmering()
+                    .glowing()
             } else {
                 DSProgressBar(value: progress.fractionComplete)
             }

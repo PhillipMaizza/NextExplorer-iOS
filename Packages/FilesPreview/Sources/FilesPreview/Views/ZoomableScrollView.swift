@@ -1,10 +1,22 @@
 #if os(iOS)
+    import FilesSupport
     import SwiftUI
     import UIKit
 
     private enum Constants {
         static let maximumZoomScale: CGFloat = 4
         static let doubleTapZoomScale: CGFloat = 2.5
+        static let zoomStepFactor: CGFloat = 1.25
+    }
+
+    private extension PreviewZoomStep {
+        func scale(from current: CGFloat) -> CGFloat {
+            switch self {
+            case .zoomIn: min(current * Constants.zoomStepFactor, Constants.maximumZoomScale)
+            case .zoomOut: max(current / Constants.zoomStepFactor, 1)
+            case .fit: 1
+            }
+        }
     }
 
     /// Pinch and double tap zoom for a single piece of content, backed by `UIScrollView` so pan
@@ -57,7 +69,11 @@
             return scrollView
         }
 
-        func updateUIView(_: UIScrollView, context: Context) {
+        func updateUIView(_ scrollView: UIScrollView, context: Context) {
+            context.environment.previewZoomController?.attach { [weak scrollView] step in
+                guard let scrollView else { return }
+                scrollView.setZoomScale(step.scale(from: scrollView.zoomScale), animated: true)
+            }
             context.coordinator.onZoomChange = onZoomChange
             context.coordinator.hostingController.rootView = content
         }

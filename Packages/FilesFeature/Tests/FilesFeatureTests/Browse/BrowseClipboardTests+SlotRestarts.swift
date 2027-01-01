@@ -110,7 +110,7 @@ extension BrowseClipboardTests {
             await BrowseFixtures.receiveCopyIntoOpenFolder(
                 store,
                 listed: [BrowseFixtures.file(TestFile.spacedText, in: SampleName.documents)],
-                message: L10n.Browse.transferCopied(1),
+                message: L10n.Browse.transferCopiedTo(1, SampleName.documents),
                 clearsClipboard: false
             )
         case .delete, .keptDelete:
@@ -182,7 +182,7 @@ extension BrowseClipboardTests {
         await BrowseFixtures.receiveCopyIntoOpenFolder(
             store,
             listed: [BrowseFixtures.file(TestFile.spacedText, in: SampleName.documents)],
-            message: L10n.Browse.transferCopied(1),
+            message: L10n.Browse.transferCopiedTo(1, SampleName.documents),
             clearsClipboard: false
         )
     }

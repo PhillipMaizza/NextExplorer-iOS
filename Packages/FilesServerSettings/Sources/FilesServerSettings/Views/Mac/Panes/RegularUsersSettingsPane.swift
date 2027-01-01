@@ -54,9 +54,13 @@ public struct RegularUsersSettingsPane: View {
                     onDismiss: { store.send(.detailDismissed) }
                 )) {
                     PadPushedPage(
-                        title: store.detail?.user.displayLabel ?? "",
+                        title: nil,
                         onBack: { store.send(.detailDismissed) }
                     ) {
+                        if let detailStore = store.scope(state: \.detail, action: \.detail.presented) {
+                            RegularUserDetailTools(store: detailStore)
+                        }
+                    } content: {
                         detailForm
                     }
                     .modifier(UserManagementDialogs(store: store, isActive: true))

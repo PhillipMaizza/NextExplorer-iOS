@@ -38,6 +38,7 @@ private struct ToolbarButtonBody<Label: View>: View {
             .background(Circle().fill(isAccent ? Color.accent : Color.regularChromeButton))
             .modifier(ButtonInteraction(shape: Circle(), isPressed: isPressed))
             .dynamicTypeSize(.large)
+            .dsMinimumHitTarget()
     }
 }
 

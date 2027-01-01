@@ -30,7 +30,7 @@ struct RegularAppearanceTiles: View {
                     .clipShape(Metrics.shape)
                     .overlay(
                         Metrics.shape.strokeBorder(
-                            isSelected ? Color.accent : .regularLine,
+                            isSelected ? Color.accent : .borderPrimary,
                             lineWidth: isSelected ? Metrics.selectedBorder : .borderWidthHairline
                         )
                     )

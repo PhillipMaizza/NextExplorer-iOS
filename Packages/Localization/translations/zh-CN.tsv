@@ -133,13 +133,9 @@ browse.readyToPaste	可以粘贴
 browse.readyToMove	可以移动
 browse.actionPasteIntoFolder	粘贴到文件夹
 browse.actionClearClipboard	清空剪贴板
-browse.clipboardCopiedOne	已拷贝 %@
-browse.clipboardCopiedMany	已拷贝 %lld 项
 browse.progressMoving	正在移动…
 browse.progressCopying	正在拷贝…
 browse.progressDeleting	正在删除…
-browse.transferMoved#other	已移动 %lld 项
-browse.transferCopied#other	已拷贝 %lld 项
 browse.transferMovedWithSkipped#other	已移动 %1$lld 项，跳过 %2$lld 项
 browse.transferCopiedWithSkipped#other	已拷贝 %1$lld 项，跳过 %2$lld 项
 browse.transferConflictTitle	替换项目？
@@ -343,7 +339,6 @@ createShare.permissionUpload	上传文件和文件夹
 createShare.versionsVisible	显示文件版本
 createShare.versionsVisibleHint	使用此共享的人可以看到其文件的历史版本，若有编辑权限还可以恢复。
 createShare.versionsDownload	下载版本
-createShare.passwordAnyoneOnly	仅适用于“任何拥有链接的人”。你选择的人改为登录访问。
 editShare.title	编辑共享链接
 editShare.save	保存更改
 editShare.passwordKeepHint	留空以保留当前密码
@@ -659,7 +654,6 @@ changePassword.fieldConfirmPasswordLabel	确认新密码
 changePassword.fieldConfirmPassword	重新输入新密码
 changePassword.fieldNewPasswordPrompt	至少 %lld 个字符
 changePassword.submitButton	更新密码
-changePassword.success	您的密码已更新。
 changePassword.errorMinLength	请至少使用 %lld 个字符。
 changePassword.errorMismatch	密码不匹配。
 login.portHint	请添加端口，例如 :3000。许多家用服务器不使用标准端口。
@@ -675,14 +669,11 @@ login.errorRateLimited	尝试次数过多。请等待几分钟后重试。
 login.errorServer	服务器遇到问题（错误 %lld）。请稍后重试。
 browse.nameErrorReserved	服务器正在使用该名称。请选择其他名称。
 browse.nameErrorSeparators	名称不能包含 / 或 \。
-browse.searchMatchLineLabel	第 %lld 行
 browse.searchTooShort	至少输入 %lld 个字符以搜索子文件夹。
 browse.searchStoppedEarly	搜索已达到时间限制而停止。以下是目前找到的结果。
 browse.searchFirstOnly	正在显示前 %lld 个结果。
 browse.searchShowMore	显示更多
 browse.searchMatchedByName	名称
-browse.searchMatchedByContent	内容
-browse.searchMatchedByBoth	名称和内容
 browse.searchInFolder	位于 %@
 browse.searchLineSnippet	第 %1$lld 行：“%2$@”
 createShare.errorPasswordRequired	请输入密码或关闭密码保护。
@@ -841,14 +832,12 @@ macSettings.username	用户名
 macSettings.email	电子邮件
 macSettings.role	角色
 macSettings.roleAdmin	管理员
-macSettings.roleUser	用户
 macSettings.status	状态
 macSettings.statusSignedIn	已登录
 macSettings.cache	缓存
 macSettings.cachedFiles	缓存的文件
 macSettings.support	帮助与支持
 macSettings.permission	权限
-macSettings.icon	图标
 menu.go	前往
 menu.showAll	显示全部
 uploads.notifyDone	上传完成
@@ -1158,8 +1147,6 @@ trashSettings.unavailableReplaced	已被另一块磁盘替代
 trashSettings.unavailableUnreadable	无法读取
 trashSettings.usage	%1$@ / %2$@
 trashSettings.noBudget	无上限
-trashSettings.zoneItems	项目：%1$lld · %2$@
-trashSettings.zoneVersions	版本：%1$lld · %2$@
 trashSettings.lastPass	上次维护： %@
 trashSettings.lastPassPurged	%1$@ · 已清除：%2$lld
 trashSettings.never	尚未进行
@@ -1198,9 +1185,6 @@ versionedFiles.sortPath	路径
 versionedFiles.none	没有文件存在历史版本。
 versionedFiles.unavailable	文件版本仅管理员可用。
 versionedFiles.zoneUnknown	未知的卷
-versionedFiles.zoneKindPersonal	%@ 的个人文件夹
-versionedFiles.zoneKindUserVolume	分配的卷 %@
-versionedFiles.rowSummary	版本：%1$lld · %2$@
 versionedFiles.versionUnavailable	不可用
 versionedFiles.versionBy	作者：%@
 versionedFiles.deleteSelectedNone	删除所选
@@ -1297,7 +1281,6 @@ twoFactor.codeAccessibilityLabel	验证器验证码
 twoFactor.confirmButton	验证并开启
 twoFactor.copyCodesButton	拷贝恢复码
 twoFactor.copyKeyAccessibilityLabel	拷贝设置密钥
-twoFactor.enrollIntro	使用验证器 App 扫描此二维码，或手动输入密钥。然后输入 App 显示的 6 位验证码。
 twoFactor.stepAddKey	将密钥添加到你的 App
 twoFactor.openAppButton	在验证器 App 中打开
 twoFactor.showQRCode	显示二维码
@@ -1309,7 +1292,6 @@ twoFactor.manageButton	管理
 twoFactor.navigationTitle	双重认证
 twoFactor.newCodesButton	获取新的恢复码
 twoFactor.offIntro	为登录添加第二步验证。输入密码后，您还需要输入验证器 App 中的验证码。
-twoFactor.offTitle	双重认证已关闭
 twoFactor.onTitle	双重认证已开启
 twoFactor.passwordConfirmButton	获取新代码
 twoFactor.passwordField	密码
@@ -1397,7 +1379,6 @@ trash.unavailable	卷不可用
 trash.removedToday	今天删除
 trash.timeLeft	剩余 %@
 trash.lastDay	最后一天
-trash.removedIn#other	%lld 天后删除
 trash.locationPersonal	个人文件夹
 trash.locationUnknown	未知
 trash.deletedByYou	你
@@ -1805,3 +1786,40 @@ settings.signOutNamedTitle	要退出登录 %@ 吗？
 settings.maxUploadSize	最大上传大小
 settings.maxUploadSizeHelp	按单个文件计算，单位为 MB。0 表示不限制。
 uploads.overLimit	文件超过了你设置的最大上传大小。
+browse.clipboardReadyOne	%@ 可以粘贴了
+browse.clipboardReadyMany#other	%lld 项可以粘贴了
+browse.transferMovedTo#other	已将 %1$lld 项移动到 %2$@
+browse.transferCopiedTo#other	已将 %1$lld 项拷贝到 %2$@
+shared.statOpened	打开时间
+createShare.passwordNeedsLink	仅适用于任何人都能打开的链接
+uploadSettings.chunkedEnablePlain	大文件会分段发送。如果代理限制了文件大小，此选项很有用。
+ffmpegSettings.serverPathHelp	请按服务器看到的样子输入路径，从第一个 / 开始。如果服务器在 Docker 中运行，该程序也必须位于容器内。
+searchIndexSettings.purpose	在文稿内容中搜索，并选取要略过的文件夹。
+folderSizeSettings.purpose	显示文件夹的大小，并选取要略过的文件夹。
+activityLog.clearButton	清空
+trashSettings.keepDeletedFor	已删除项目的保留时间
+trashSettings.tiersPlain	之后每周保留一个版本。编辑 Office 文件时，完成后会存储一个版本，期间也会按上面设定的间隔存储更多版本。你选择保留的版本永远不会被移除。
+settings.sectionSorting	排序
+login.helpShort	帮助
+login.logShort	日志
+lock.reason	已被“要求登录”锁定。请重新登录以打开你的文件。
+browse.searchHitInText	在文本中
+browse.searchHitInBoth	在名称和文本中
+browse.searchHitLine	第 %lld 行
+offline.thisIPadOnly	仅限这台 iPad
+offline.thisMacOnly	仅限这台 Mac
+trash.columnDaysLeft	剩余天数
+trash.deletedForGoodToday	今天永久删除
+trash.deletedForGoodIn#other	%lld 天后永久删除
+trash.restoreItems#other	还原 %lld 项
+serverTools.cannotOpenFormats	无法打开 %@ 文件
+serverTools.purposeFfmpeg	生成视频的缩略图和预览。
+serverTools.purposeFfprobe	读取视频和音乐的时长、大小和格式。
+serverTools.purposeRipgrep	在文件内搜索字词。
+serverTools.purposeRsync	拷贝和移动大型文件夹。
+serverTools.purposeSevenZip	打开和创建归档。
+fileInfo.dateUnknown	日期未知
+dialog.keepFile	保留此文件
+versionedFiles.deleteVersions#other	删除 %lld 个版本
+emptyGuide.sessionExpiredTitle	您的会话已过期
+trash.deleteForbidden	你已无权访问其文件夹。

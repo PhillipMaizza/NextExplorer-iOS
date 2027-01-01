@@ -135,15 +135,9 @@ browse.readyToPaste	पेस्ट के लिए तैयार
 browse.readyToMove	ले जाने के लिए तैयार
 browse.actionPasteIntoFolder	फ़ोल्डर में चिपकाएँ
 browse.actionClearClipboard	क्लिपबोर्ड साफ़ करें
-browse.clipboardCopiedOne	%@ कॉपी किया गया
-browse.clipboardCopiedMany	%lld आइटम कॉपी किए गए
 browse.progressMoving	ले जाया जा रहा है…
 browse.progressCopying	कॉपी किया जा रहा है…
 browse.progressDeleting	हटाया जा रहा है…
-browse.transferMoved#one	%lld आइटम ले जाया गया
-browse.transferMoved#other	%lld आइटम ले जाए गए
-browse.transferCopied#one	%lld आइटम कॉपी किया गया
-browse.transferCopied#other	%lld आइटम कॉपी किए गए
 browse.transferMovedWithSkipped#one	%1$lld आइटम ले जाया गया, %2$lld छोड़े गए
 browse.transferMovedWithSkipped#other	%1$lld आइटम ले जाए गए, %2$lld छोड़े गए
 browse.transferCopiedWithSkipped#one	%1$lld आइटम कॉपी किया गया, %2$lld छोड़े गए
@@ -357,7 +351,6 @@ createShare.permissionUpload	फ़ाइलें और फ़ोल्डर 
 createShare.versionsVisible	फ़ाइल संस्करण दिखाएँ
 createShare.versionsVisibleHint	इस साझाकरण का उपयोग करने वाले इसकी फ़ाइलों के पिछले संस्करण देखते हैं, और संपादन की अनुमति होने पर उन्हें पुनर्स्थापित कर सकते हैं।
 createShare.versionsDownload	संस्करण डाउनलोड करें
-createShare.passwordAnyoneOnly	केवल “लिंक वाला कोई भी व्यक्ति” के लिए। आपके चुने हुए लोग इसके बजाय साइन इन करते हैं।
 editShare.title	साझा लिंक संपादित करें
 editShare.save	परिवर्तन सहेजें
 editShare.passwordKeepHint	वर्तमान पासवर्ड रखने के लिए खाली छोड़ें
@@ -673,7 +666,6 @@ changePassword.fieldConfirmPasswordLabel	नए पासवर्ड की प
 changePassword.fieldConfirmPassword	नया पासवर्ड फिर से दर्ज करें
 changePassword.fieldNewPasswordPrompt	कम से कम %lld अक्षर
 changePassword.submitButton	पासवर्ड अपडेट करें
-changePassword.success	आपका पासवर्ड अपडेट कर दिया गया है।
 changePassword.errorMinLength	कम से कम %lld अक्षर उपयोग करें।
 changePassword.errorMismatch	पासवर्ड मेल नहीं खाते।
 login.portHint	एक पोर्ट जोड़ें, जैसे :3000। कई घरेलू सर्वर मानक पोर्ट का उपयोग नहीं करते।
@@ -689,14 +681,11 @@ login.errorRateLimited	बहुत अधिक प्रयास। कृप
 login.errorServer	सर्वर में समस्या आई (त्रुटि %lld)। कृपया बाद में पुनः प्रयास करें।
 browse.nameErrorReserved	सर्वर इस नाम का उपयोग करता है। कोई दूसरा चुनें।
 browse.nameErrorSeparators	नाम में / या \ नहीं हो सकता।
-browse.searchMatchLineLabel	पंक्ति %lld
 browse.searchTooShort	सबफ़ोल्डर में खोजने के लिए कम से कम %lld अक्षर लिखें।
 browse.searchStoppedEarly	खोज अपनी समय सीमा पर रुक गई। अब तक मिले परिणाम ये हैं।
 browse.searchFirstOnly	पहले %lld परिणाम दिखाए जा रहे हैं।
 browse.searchShowMore	और दिखाएँ
 browse.searchMatchedByName	नाम
-browse.searchMatchedByContent	सामग्री
-browse.searchMatchedByBoth	नाम और सामग्री
 browse.searchInFolder	%@ में
 browse.searchLineSnippet	लाइन %1$lld: “%2$@”
 createShare.errorPasswordRequired	एक पासवर्ड दर्ज करें या पासवर्ड सुरक्षा बंद करें।
@@ -856,14 +845,12 @@ macSettings.username	उपयोगकर्ता नाम
 macSettings.email	ईमेल
 macSettings.role	भूमिका
 macSettings.roleAdmin	व्यवस्थापक
-macSettings.roleUser	उपयोगकर्ता
 macSettings.status	स्थिति
 macSettings.statusSignedIn	साइन इन है
 macSettings.cache	कैश
 macSettings.cachedFiles	कैश की गई फ़ाइलें
 macSettings.support	सहायता और समर्थन
 macSettings.permission	अनुमति
-macSettings.icon	आइकन
 menu.go	जाएँ
 menu.showAll	सभी दिखाएँ
 uploads.notifyDone	अपलोड पूरे हुए
@@ -1180,8 +1167,6 @@ trashSettings.unavailableReplaced	उसकी जगह कोई दूसर�
 trashSettings.unavailableUnreadable	पढ़ा नहीं जा सकता
 trashSettings.usage	%2$@ में से %1$@
 trashSettings.noBudget	कोई सीमा नहीं
-trashSettings.zoneItems	आइटम: %1$lld · %2$@
-trashSettings.zoneVersions	संस्करण: %1$lld · %2$@
 trashSettings.lastPass	पिछला रखरखाव: %@
 trashSettings.lastPassPurged	%1$@ · हटाए गए: %2$lld
 trashSettings.never	अभी नहीं
@@ -1220,9 +1205,6 @@ versionedFiles.sortPath	पथ
 versionedFiles.none	किसी फ़ाइल का पुराना संस्करण नहीं है।.
 versionedFiles.unavailable	फ़ाइल संस्करण केवल एडमिनिस्ट्रेटर के लिए उपलब्ध हैं।
 versionedFiles.zoneUnknown	अज्ञात वॉल्यूम
-versionedFiles.zoneKindPersonal	%@ का निजी फ़ोल्डर
-versionedFiles.zoneKindUserVolume	सौंपा गया वॉल्यूम %@
-versionedFiles.rowSummary	संस्करण: %1$lld · %2$@
 versionedFiles.versionUnavailable	उपलब्ध नहीं
 versionedFiles.versionBy	%@ द्वारा
 versionedFiles.deleteSelectedNone	चुने हुए हटाएँ
@@ -1319,7 +1301,6 @@ twoFactor.codeAccessibilityLabel	ऑथेंटिकेटर कोड
 twoFactor.confirmButton	सत्यापित करें और चालू करें
 twoFactor.copyCodesButton	कोड कॉपी करें
 twoFactor.copyKeyAccessibilityLabel	सेटअप कुंजी कॉपी करें
-twoFactor.enrollIntro	इस QR कोड को अपने ऑथेंटिकेटर ऐप से स्कैन करें, या कुंजी हाथ से टाइप करें। फिर ऐप में दिखने वाला 6 अंकों का कोड दर्ज करें।
 twoFactor.stepAddKey	कुंजी को अपने ऐप में जोड़ें
 twoFactor.openAppButton	ऑथेंटिकेटर ऐप में खोलें
 twoFactor.showQRCode	QR कोड दिखाएँ
@@ -1331,7 +1312,6 @@ twoFactor.manageButton	प्रबंधित करें
 twoFactor.navigationTitle	दो-चरणीय प्रमाणीकरण
 twoFactor.newCodesButton	नए रिकवरी कोड पाएं
 twoFactor.offIntro	साइन इन में दूसरा चरण जोड़ें। पासवर्ड के बाद आप ऑथेंटिकेटर ऐप से एक कोड दर्ज करेंगे।
-twoFactor.offTitle	दो-चरणीय प्रमाणीकरण बंद है
 twoFactor.onTitle	दो-चरणीय प्रमाणीकरण चालू है
 twoFactor.passwordConfirmButton	नए कोड पाएं
 twoFactor.passwordField	पासवर्ड
@@ -1424,8 +1404,6 @@ trash.unavailable	वॉल्यूम उपलब्ध नहीं
 trash.removedToday	आज हटाया जाएगा
 trash.timeLeft	%@ बाकी
 trash.lastDay	आख़िरी दिन
-trash.removedIn#one	%lld दिन में हटाया जाएगा
-trash.removedIn#other	%lld दिनों में हटाया जाएगा
 trash.locationPersonal	निजी फ़ोल्डर
 trash.locationUnknown	अज्ञात
 trash.deletedByYou	आप
@@ -1853,3 +1831,46 @@ settings.signOutNamedTitle	%@ को साइन आउट करें?
 settings.maxUploadSize	अधिकतम अपलोड आकार
 settings.maxUploadSizeHelp	प्रति फ़ाइल, MB में। 0 का मतलब कोई सीमा नहीं।
 uploads.overLimit	यह आपके अधिकतम अपलोड आकार से बड़ी है।
+browse.clipboardReadyOne	%@ पेस्ट के लिए तैयार है
+browse.clipboardReadyMany#one	%lld आइटम पेस्ट के लिए तैयार है
+browse.clipboardReadyMany#other	%lld आइटम पेस्ट के लिए तैयार हैं
+browse.transferMovedTo#one	%1$lld आइटम %2$@ में ले जाया गया
+browse.transferMovedTo#other	%1$lld आइटम %2$@ में ले जाए गए
+browse.transferCopiedTo#one	%1$lld आइटम %2$@ में कॉपी किया गया
+browse.transferCopiedTo#other	%1$lld आइटम %2$@ में कॉपी किए गए
+shared.statOpened	खोला गया
+createShare.passwordNeedsLink	सिर्फ़ सबके लिए खुले लिंक के लिए
+uploadSettings.chunkedEnablePlain	बड़ी फ़ाइलें हिस्सों में भेजी जाती हैं। फ़ाइल का आकार सीमित करने वाले प्रॉक्सी के पीछे उपयोगी।
+ffmpegSettings.serverPathHelp	पाथ वैसे ही डालें जैसे सर्वर उन्हें देखता है, पहले / से शुरू करके। अगर सर्वर Docker में चलता है, तो प्रोग्राम कंटेनर के अंदर भी होना चाहिए।
+searchIndexSettings.purpose	दस्तावेज़ों के अंदर खोजें और छोड़े जाने वाले फ़ोल्डर चुनें।
+folderSizeSettings.purpose	फ़ोल्डर का आकार दिखाएं और छोड़े जाने वाले फ़ोल्डर चुनें।
+activityLog.clearButton	खाली करें
+trashSettings.keepDeletedFor	हटाए गए आइटम रखने की अवधि
+trashSettings.tiersPlain	उसके बाद हर हफ़्ते का एक संस्करण रहता है। Office फ़ाइल संपादित करने पर अंत में एक संस्करण सहेजा जाता है, और बीच में ऊपर तय की गई गति से और भी। जिन संस्करणों को आपने रखना चुना है, वे कभी नहीं हटाए जाते।
+settings.sectionSorting	क्रम
+login.helpShort	सहायता
+login.logShort	लॉग
+lock.reason	“साइन इन ज़रूरी करें” ने लॉक किया है। अपनी फ़ाइलें खोलने के लिए फिर से साइन इन करें।
+browse.searchHitInText	टेक्स्ट में
+browse.searchHitInBoth	नाम और टेक्स्ट में
+browse.searchHitLine	पंक्ति %lld
+offline.thisIPadOnly	सिर्फ़ यह iPad
+offline.thisMacOnly	सिर्फ़ यह Mac
+trash.columnDaysLeft	बचे दिन
+trash.deletedForGoodToday	आज हमेशा के लिए हटेगा
+trash.deletedForGoodIn#one	%lld दिन में हमेशा के लिए हटेगा
+trash.deletedForGoodIn#other	%lld दिनों में हमेशा के लिए हटेगा
+trash.restoreItems#one	%lld आइटम पुनर्स्थापित करें
+trash.restoreItems#other	%lld आइटम पुनर्स्थापित करें
+serverTools.cannotOpenFormats	%@ फ़ाइलें नहीं खोली जा सकतीं
+serverTools.purposeFfmpeg	वीडियो के थंबनेल और प्रीव्यू बनाता है।
+serverTools.purposeFfprobe	वीडियो और संगीत की अवधि, आकार और फ़ॉर्मैट पढ़ता है।
+serverTools.purposeRipgrep	फ़ाइलों के अंदर शब्द खोजता है।
+serverTools.purposeRsync	बड़े फ़ोल्डर कॉपी करता और ले जाता है।
+serverTools.purposeSevenZip	आर्काइव खोलता और बनाता है।
+fileInfo.dateUnknown	तारीख अज्ञात
+dialog.keepFile	फ़ाइल रखें
+emptyGuide.sessionExpiredTitle	आपका सत्र समाप्त हो गया
+trash.deleteForbidden	आपके पास इसके फ़ोल्डर का एक्सेस अब नहीं है।
+versionedFiles.deleteVersions#one	%lld संस्करण हटाएं
+versionedFiles.deleteVersions#other	%lld संस्करण हटाएं

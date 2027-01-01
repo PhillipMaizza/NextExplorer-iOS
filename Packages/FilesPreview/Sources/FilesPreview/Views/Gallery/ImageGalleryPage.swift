@@ -171,7 +171,7 @@ public struct ImageGalleryPage: View {
             ))).finish()
         }
         #if os(macOS)
-        .modifier(MacPreviewZoom())
+        .modifier(PreviewZoomKeys())
         #endif
     }
 }

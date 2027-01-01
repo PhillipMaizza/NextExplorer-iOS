@@ -33,15 +33,15 @@ struct RegularVersionedFilesTable: View {
                     .padding(.horizontal, .space12)
                     .regularMinHeight(.large)
             }
-            ForEach(Array(rows.enumerated()), id: \.element.id) { index, file in
+            ForEach(rows) { file in
                 let isExpanded = store.expanded.contains(file.id)
                 RegularVersionedFileRow(
                     file: file,
-                    isShaded: index.isMultiple(of: 2),
                     isSelected: isExpanded
                 ) {
                     store.send(.fileToggled(file.id), animation: DSMotion.listDiff)
                 }
+                Hairline()
                 if isExpanded {
                     RegularVersionedFileDetail(store: store, file: file)
                         .padding(.vertical, .space8)
@@ -54,31 +54,28 @@ struct RegularVersionedFilesTable: View {
 
 private struct RegularVersionedFileRow: View {
     let file: VersionedFile
-    let isShaded: Bool
     let isSelected: Bool
     let onSelect: () -> Void
 
     private var pathText: some View {
         #if os(macOS)
-            Text(file.relativePath)
+            Text(PathTrail.text(file.relativePath))
                 .type(.body2(.semibold))
                 .truncationMode(.middle)
         #else
             VStack(alignment: .leading, spacing: .space2) {
                 Text(file.name)
                     .type(.body2(.semibold))
-                Text(ServerSettingsMetrics.joined(
-                    [VersionedFileWords.zone(file.zone), file.folder].filter { !$0.isEmpty }
-                ))
-                .type(.body3(.regular), style: .secondary)
-                .truncationMode(.middle)
+                Text(VersionedFileWords.location(file))
+                    .type(.body3(.regular), style: .secondary)
+                    .truncationMode(.middle)
             }
             .padding(.vertical, .space8)
         #endif
     }
 
     var body: some View {
-        DSTableRowButton(isShaded: isShaded, isSelected: isSelected, action: onSelect) {
+        DSTableRowButton(isSelected: isSelected, action: onSelect) {
             HStack(spacing: DSTableMetrics.columnSpacing) {
                 HStack(spacing: .space8) {
                     #if os(macOS)
@@ -89,10 +86,13 @@ private struct RegularVersionedFileRow: View {
                     pathText
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                Text(L10n.VersionedFiles.rowSummary(file.versions, ServerSettingsFormat.bytes(file.bytes)))
-                    .type(.body2(.regular))
-                    .foregroundStyle(Color.secondaryDS)
-                    .frame(width: Metrics.versionsWidth, alignment: .leading)
+                Text(L10n.Common.pair(
+                    L10n.VersionedFiles.versionCount(file.versions),
+                    ServerSettingsFormat.bytes(file.bytes)
+                ))
+                .type(.body2(.regular))
+                .foregroundStyle(Color.secondaryDS)
+                .frame(width: Metrics.versionsWidth, alignment: .leading)
                 DSChip(text: VersionedFileWords.state(file.state), tone: file.state.tone)
                     .frame(width: Metrics.stateWidth, alignment: .trailing)
             }

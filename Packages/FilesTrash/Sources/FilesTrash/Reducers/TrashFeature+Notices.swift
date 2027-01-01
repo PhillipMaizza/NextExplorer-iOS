@@ -25,7 +25,7 @@ extension TrashFeature {
                         ? L10n.Trash.notDeletedNamed(failure.name ?? "")
                         : L10n.Trash.notDeleted(result.failed.count)
                 )
-                lines.append(failure.status.reason)
+                lines.append(failure.status.deleteReason)
             }
             return .after(
                 previous,

@@ -138,14 +138,8 @@ browse.readyToPaste	Klar til at indsætte
 browse.readyToMove	Klar til at flytte
 browse.actionPasteIntoFolder	Indsæt i mappe
 browse.actionClearClipboard	Ryd udklipsholder
-browse.clipboardCopiedOne	%@ kopieret
-browse.clipboardCopiedMany	%lld emner kopieret
 browse.progressMoving	Flytter…
 browse.progressCopying	Kopierer…
-browse.transferMoved#one	%lld emne flyttet
-browse.transferMoved#other	%lld emner flyttet
-browse.transferCopied#one	%lld emne kopieret
-browse.transferCopied#other	%lld emner kopieret
 browse.transferMovedWithSkipped#one	%1$lld emne flyttet, %2$lld sprunget over
 browse.transferMovedWithSkipped#other	%1$lld emner flyttet, %2$lld sprunget over
 browse.transferCopiedWithSkipped#one	%1$lld emne kopieret, %2$lld sprunget over
@@ -366,7 +360,6 @@ createShare.permissionUpload	Uploade filer og mapper
 createShare.versionsVisible	Vis filversioner
 createShare.versionsVisibleHint	De, der bruger denne deling, ser tidligere versioner af dens filer og kan gendanne dem, hvis de må redigere.
 createShare.versionsDownload	Download versioner
-createShare.passwordAnyoneOnly	Kun for Alle med linket. De personer, du vælger, logger ind i stedet.
 editShare.title	Rediger delingslink
 editShare.save	Gem ændringer
 editShare.passwordKeepHint	Lad feltet stå tomt for at beholde den nuværende adgangskode
@@ -527,8 +520,6 @@ trashSettings.unavailableReplaced	Et andet drev på dens plads
 trashSettings.unavailableUnreadable	Ulæselig
 trashSettings.usage	%1$@ af %2$@
 trashSettings.noBudget	ingen grænse
-trashSettings.zoneItems	Emner: %1$lld · %2$@
-trashSettings.zoneVersions	Versioner: %1$lld · %2$@
 trashSettings.lastPass	Seneste vedligeholdelse: %@
 trashSettings.lastPassPurged	%1$@ · fjernet: %2$lld
 trashSettings.never	ikke endnu
@@ -567,9 +558,6 @@ versionedFiles.sortPath	Sti
 versionedFiles.none	Ingen filer har tidligere versioner.
 versionedFiles.unavailable	Filversioner er kun tilgængelige for administratorer.
 versionedFiles.zoneUnknown	Ukendt drev
-versionedFiles.zoneKindPersonal	Personlig mappe tilhørende %@
-versionedFiles.zoneKindUserVolume	Tildelt drev %@
-versionedFiles.rowSummary	Versioner: %1$lld · %2$@
 versionedFiles.versionUnavailable	Utilgængelig
 versionedFiles.versionBy	Af %@
 versionedFiles.deleteSelectedNone	Slet valgte
@@ -911,7 +899,6 @@ changePassword.fieldConfirmPasswordLabel	Bekræft ny adgangskode
 changePassword.fieldConfirmPassword	Indtast den nye adgangskode igen
 changePassword.fieldNewPasswordPrompt	Mindst %lld tegn
 changePassword.submitButton	Opdater adgangskode
-changePassword.success	Din adgangskode er blevet opdateret.
 changePassword.addNavigationTitle	Tilføj adgangskode
 changePassword.addIntro	Denne konto logger ind med single sign-on og har endnu ingen adgangskode. Tilføj en for også at kunne logge ind med din e-mailadresse eller dit brugernavn.
 changePassword.addSubmitButton	Tilføj adgangskode
@@ -919,10 +906,8 @@ changePassword.errorMinLength	Brug mindst %lld tegn.
 changePassword.errorMismatch	Adgangskoderne er ikke ens.
 changePassword.wrongCurrent	Den nuværende adgangskode er forkert.
 twoFactor.navigationTitle	Tofaktorgodkendelse
-twoFactor.offTitle	Tofaktorgodkendelse er slået fra
 twoFactor.offIntro	Tilføj et ekstra trin til login. Efter din adgangskode indtaster du en kode fra en godkendelsesapp.
 twoFactor.turnOnButton	Slå til
-twoFactor.enrollIntro	Scan denne QR-kode med din godkendelsesapp, eller skriv nøglen ind manuelt. Indtast derefter den 6-cifrede kode, appen viser.
 twoFactor.stepAddKey	Føj nøglen til din app
 twoFactor.openAppButton	Åbn i godkendelsesapp
 twoFactor.showQRCode	Vis QR-kode
@@ -1032,14 +1017,11 @@ login.diagnosticsTitle	Login-log
 login.diagnosticsIntro	Loggen viser, hvad serveren svarede i hvert trin, så det er lettere at finde ud af, hvorfor login mislykkes. Den indeholder aldrig din adgangskode, den adresse du skrev, eller dit brugernavn. Send den til serverens administrator eller til udvikleren.
 browse.nameErrorReserved	Serveren bruger det navn. Vælg et andet.
 browse.nameErrorSeparators	Et navn må ikke indeholde / eller \.
-browse.searchMatchLineLabel	Linje %lld
 browse.searchTooShort	Skriv mindst %lld tegn for at søge i undermapper.
 browse.searchStoppedEarly	Søgningen stoppede ved tidsgrænsen. Det er de resultater, der er fundet indtil nu.
 browse.searchFirstOnly	Viser de første %lld resultater.
 browse.searchShowMore	Vis mere
 browse.searchMatchedByName	Navn
-browse.searchMatchedByContent	Indhold
-browse.searchMatchedByBoth	Navn og indhold
 browse.searchInFolder	I %@
 browse.searchLineSnippet	linje %1$lld: “%2$@”
 createShare.errorPasswordRequired	Indtast en adgangskode, eller slå adgangskodebeskyttelse fra.
@@ -1153,14 +1135,12 @@ macSettings.username	Brugernavn
 macSettings.email	E-mail
 macSettings.role	Rolle
 macSettings.roleAdmin	Administrator
-macSettings.roleUser	Bruger
 macSettings.status	Status
 macSettings.statusSignedIn	Logget ind
 macSettings.cache	Cache
 macSettings.cachedFiles	Cachelagrede filer
 macSettings.support	Hjælp og support
 macSettings.permission	Tilladelse
-macSettings.icon	Symbol
 menu.go	Gå
 menu.showAll	Vis alle
 uploads.notifyDone	Uploads færdige
@@ -1419,8 +1399,6 @@ trash.unavailable	Enheden er ikke tilgængelig
 trash.removedToday	Fjernes i dag
 trash.timeLeft	%@ tilbage
 trash.lastDay	Sidste dag
-trash.removedIn#one	Fjernes om %lld dag
-trash.removedIn#other	Fjernes om %lld dage
 trash.locationPersonal	Personlig mappe
 trash.locationUnknown	Ukendt placering
 trash.deletedByYou	Dig
@@ -1850,3 +1828,46 @@ serverSettings.detailSeparator	 ·
 settings.maxUploadSize	Maksimal uploadstørrelse
 settings.maxUploadSizeHelp	Pr. fil, i MB. 0 betyder ingen grænse.
 uploads.overLimit	Den er større end din maksimale uploadstørrelse.
+browse.clipboardReadyOne	%@ er klar til at blive sat ind
+browse.clipboardReadyMany#one	%lld emne er klar til at blive sat ind
+browse.clipboardReadyMany#other	%lld emner er klar til at blive sat ind
+browse.transferMovedTo#one	%1$lld emne flyttet til %2$@
+browse.transferMovedTo#other	%1$lld emner flyttet til %2$@
+browse.transferCopiedTo#one	%1$lld emne kopieret til %2$@
+browse.transferCopiedTo#other	%1$lld emner kopieret til %2$@
+shared.statOpened	Åbnet
+createShare.passwordNeedsLink	Kun for links, som alle kan åbne
+uploadSettings.chunkedEnablePlain	Store filer sendes i dele. Nyttigt bag en proxy, der begrænser filstørrelsen.
+ffmpegSettings.serverPathHelp	Angiv stierne, som serveren ser dem, fra den første /. Kører serveren i Docker, skal programmet også ligge i containeren.
+searchIndexSettings.purpose	Søg i dokumenter, og vælg mapper, der skal springes over.
+folderSizeSettings.purpose	Vis, hvor store mapper er, og vælg mapper, der skal springes over.
+activityLog.clearButton	Tøm
+trashSettings.keepDeletedFor	Behold slettede emner i
+trashSettings.tiersPlain	Derefter bliver én version pr. uge. Når du redigerer en Office-fil, gemmes en version til sidst og flere undervejs i det tempo, der er valgt ovenfor. Versioner, du har valgt at beholde, fjernes aldrig.
+settings.sectionSorting	Sortering
+login.helpShort	Hjælp
+login.logShort	Log
+lock.reason	Låst af “Kræv login”. Log ind igen for at åbne dine filer.
+browse.searchHitInText	I tekst
+browse.searchHitInBoth	I navn og tekst
+browse.searchHitLine	linje %lld
+offline.thisIPadOnly	Kun denne iPad
+offline.thisMacOnly	Kun denne Mac
+trash.columnDaysLeft	Dage tilbage
+trash.deletedForGoodToday	Slettes endeligt i dag
+trash.deletedForGoodIn#one	Slettes endeligt om %lld dag
+trash.deletedForGoodIn#other	Slettes endeligt om %lld dage
+trash.restoreItems#one	Gendan %lld emne
+trash.restoreItems#other	Gendan %lld emner
+serverTools.cannotOpenFormats	Kan ikke åbne %@-filer
+serverTools.purposeFfmpeg	Laver miniaturer og forhåndsvisninger af videoer.
+serverTools.purposeFfprobe	Læser længde, størrelse og format på videoer og musik.
+serverTools.purposeRipgrep	Søger efter ord i filer.
+serverTools.purposeRsync	Kopierer og flytter store mapper.
+serverTools.purposeSevenZip	Åbner og opretter arkiver.
+fileInfo.dateUnknown	Ukendt dato
+dialog.keepFile	Behold filen
+emptyGuide.sessionExpiredTitle	Din session er udløbet
+trash.deleteForbidden	Du har ikke længere adgang til mappen.
+versionedFiles.deleteVersions#one	Slet %lld version
+versionedFiles.deleteVersions#other	Slet %lld versioner

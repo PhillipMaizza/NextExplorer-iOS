@@ -53,7 +53,8 @@ public enum TransferQueue: String, CaseIterable, Equatable, Sendable, Identifiab
         .transfer(
             title,
             id: rawValue,
-            icon: icon,
+            icon: IconKit.errorFill,
+            tint: .negative,
             transfer: .init(
                 .init(fraction: nil, fileName: nil, timeLeft: nil),
                 phase: .finished,

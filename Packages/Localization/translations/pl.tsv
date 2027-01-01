@@ -139,19 +139,9 @@ browse.readyToPaste	Gotowe do wklejenia
 browse.readyToMove	Gotowe do przeniesienia
 browse.actionPasteIntoFolder	Wklej do folderu
 browse.actionClearClipboard	Wyczyść schowek
-browse.clipboardCopiedOne	Skopiowano %@
-browse.clipboardCopiedMany	Skopiowano %lld elementów
 browse.progressMoving	Przenoszenie…
 browse.progressCopying	Kopiowanie…
 browse.progressDeleting	Usuwanie…
-browse.transferMoved#one	Przeniesiono %lld element
-browse.transferMoved#few	Przeniesiono %lld elementy
-browse.transferMoved#many	Przeniesiono %lld elementów
-browse.transferMoved#other	Przeniesiono %lld elementu
-browse.transferCopied#one	Skopiowano %lld element
-browse.transferCopied#few	Skopiowano %lld elementy
-browse.transferCopied#many	Skopiowano %lld elementów
-browse.transferCopied#other	Skopiowano %lld elementu
 browse.transferMovedWithSkipped#one	Przeniesiono %1$lld element, pominięto %2$lld
 browse.transferMovedWithSkipped#few	Przeniesiono %1$lld elementy, pominięto %2$lld
 browse.transferMovedWithSkipped#many	Przeniesiono %1$lld elementów, pominięto %2$lld
@@ -381,7 +371,6 @@ createShare.permissionUpload	Przesyłać pliki i foldery
 createShare.versionsVisible	Pokaż wersje plików
 createShare.versionsVisibleHint	Osoby korzystające z tego udostępnienia widzą wcześniejsze wersje jego plików i mogą je przywrócić, jeśli mają prawo edycji.
 createShare.versionsDownload	Pobierać wersje
-createShare.passwordAnyoneOnly	Tylko dla opcji Każdy z linkiem. Wybrane osoby logują się zamiast tego.
 editShare.title	Edytuj link do udostępniania
 editShare.save	Zapisz zmiany
 editShare.passwordKeepHint	Pozostaw puste, aby zachować obecne hasło
@@ -697,7 +686,6 @@ changePassword.fieldConfirmPasswordLabel	Potwierdź nowe hasło
 changePassword.fieldConfirmPassword	Wprowadź ponownie nowe hasło
 changePassword.fieldNewPasswordPrompt	Co najmniej %lld znaków
 changePassword.submitButton	Zaktualizuj hasło
-changePassword.success	Twoje hasło zostało zaktualizowane.
 changePassword.errorMinLength	Użyj co najmniej %lld znaków.
 changePassword.errorMismatch	Hasła nie są zgodne.
 login.portHint	Dodaj port, na przykład :3000. Wiele serwerów domowych nie używa standardowego portu.
@@ -713,14 +701,11 @@ login.errorRateLimited	Zbyt wiele prób. Odczekaj kilka minut i spróbuj ponowni
 login.errorServer	Serwer napotkał problem (błąd %lld). Spróbuj ponownie później.
 browse.nameErrorReserved	Serwer używa tej nazwy. Wybierz inną.
 browse.nameErrorSeparators	Nazwa nie może zawierać / ani \.
-browse.searchMatchLineLabel	Wiersz %lld
 browse.searchTooShort	Wpisz co najmniej %lld znaki, aby przeszukać podfoldery.
 browse.searchStoppedEarly	Wyszukiwanie zatrzymało się na limicie czasu. Oto wyniki znalezione do tej pory.
 browse.searchFirstOnly	Pokazano pierwsze wyniki: %lld.
 browse.searchShowMore	Pokaż więcej
 browse.searchMatchedByName	Nazwa
-browse.searchMatchedByContent	Zawartość
-browse.searchMatchedByBoth	Nazwa i zawartość
 browse.searchInFolder	W folderze %@
 browse.searchLineSnippet	wiersz %1$lld: „%2$@”
 createShare.errorPasswordRequired	Wprowadź hasło lub wyłącz ochronę hasłem.
@@ -882,14 +867,12 @@ macSettings.username	Nazwa użytkownika
 macSettings.email	E-mail
 macSettings.role	Rola
 macSettings.roleAdmin	Administrator
-macSettings.roleUser	Użytkownik
 macSettings.status	Stan
 macSettings.statusSignedIn	Zalogowano
 macSettings.cache	Pamięć podręczna
 macSettings.cachedFiles	Pliki w pamięci podręcznej
 macSettings.support	Pomoc i wsparcie
 macSettings.permission	Uprawnienie
-macSettings.icon	Ikona
 menu.go	Idź
 menu.showAll	Pokaż wszystko
 uploads.notifyDone	Wysyłanie zakończone
@@ -1224,8 +1207,6 @@ trashSettings.unavailableReplaced	Inny dysk w jego miejscu
 trashSettings.unavailableUnreadable	Nieczytelny
 trashSettings.usage	%1$@ z %2$@
 trashSettings.noBudget	bez limitu
-trashSettings.zoneItems	Elementy: %1$lld · %2$@
-trashSettings.zoneVersions	Wersje: %1$lld · %2$@
 trashSettings.lastPass	Ostatnia konserwacja: %@
 trashSettings.lastPassPurged	%1$@ · usunięto: %2$lld
 trashSettings.never	jeszcze nie
@@ -1264,9 +1245,6 @@ versionedFiles.sortPath	Ścieżka
 versionedFiles.none	Żaden plik nie ma wcześniejszych wersji.
 versionedFiles.unavailable	Wersje plików są dostępne tylko dla administratorów.
 versionedFiles.zoneUnknown	Nieznany wolumin
-versionedFiles.zoneKindPersonal	Folder osobisty użytkownika %@
-versionedFiles.zoneKindUserVolume	Przypisany wolumin %@
-versionedFiles.rowSummary	Wersje: %1$lld · %2$@
 versionedFiles.versionUnavailable	Niedostępna
 versionedFiles.versionBy	Przez %@
 versionedFiles.deleteSelectedNone	Usuń zaznaczone
@@ -1363,7 +1341,6 @@ twoFactor.codeAccessibilityLabel	Kod z aplikacji uwierzytelniającej
 twoFactor.confirmButton	Zweryfikuj i włącz
 twoFactor.copyCodesButton	Kopiuj kody
 twoFactor.copyKeyAccessibilityLabel	Kopiuj klucz konfiguracji
-twoFactor.enrollIntro	Zeskanuj ten kod QR aplikacją uwierzytelniającą lub wpisz klucz ręcznie. Następnie wpisz 6-cyfrowy kod pokazany w aplikacji.
 twoFactor.stepAddKey	Dodaj klucz do aplikacji
 twoFactor.openAppButton	Otwórz w aplikacji uwierzytelniającej
 twoFactor.showQRCode	Pokaż kod QR
@@ -1375,7 +1352,6 @@ twoFactor.manageButton	Zarządzaj
 twoFactor.navigationTitle	Uwierzytelnianie dwuskładnikowe
 twoFactor.newCodesButton	Pobierz nowe kody odzyskiwania
 twoFactor.offIntro	Dodaj drugi krok do logowania. Po wpisaniu hasła podasz kod z aplikacji uwierzytelniającej.
-twoFactor.offTitle	Uwierzytelnianie dwuskładnikowe jest wyłączone
 twoFactor.onTitle	Uwierzytelnianie dwuskładnikowe jest włączone
 twoFactor.passwordConfirmButton	Pobierz nowe kody
 twoFactor.passwordField	Hasło
@@ -1478,10 +1454,6 @@ trash.unavailable	Wolumin niedostępny
 trash.removedToday	Usunięcie dzisiaj
 trash.timeLeft	Pozostało: %@
 trash.lastDay	Ostatni dzień
-trash.removedIn#one	Usunięcie za (dni): %lld
-trash.removedIn#few	Usunięcie za (dni): %lld
-trash.removedIn#many	Usunięcie za (dni): %lld
-trash.removedIn#other	Usunięcie za (dni): %lld
 trash.locationPersonal	Folder osobisty
 trash.locationUnknown	Nieznana
 trash.deletedByYou	Ty
@@ -1949,3 +1921,58 @@ settings.signOutNamedTitle	Wylogować konto %@?
 settings.maxUploadSize	Maksymalny rozmiar przesyłania
 settings.maxUploadSizeHelp	Na plik, w MB. 0 oznacza brak limitu.
 uploads.overLimit	Przekracza ustawiony maksymalny rozmiar przesyłania.
+browse.clipboardReadyOne	Gotowe do wklejenia: %@
+browse.clipboardReadyMany#one	Elementy gotowe do wklejenia: %lld
+browse.clipboardReadyMany#few	Elementy gotowe do wklejenia: %lld
+browse.clipboardReadyMany#many	Elementy gotowe do wklejenia: %lld
+browse.clipboardReadyMany#other	Elementy gotowe do wklejenia: %lld
+browse.transferMovedTo#one	Przeniesiono %1$lld element do %2$@
+browse.transferMovedTo#few	Przeniesiono %1$lld elementy do %2$@
+browse.transferMovedTo#many	Przeniesiono %1$lld elementów do %2$@
+browse.transferMovedTo#other	Przeniesiono %1$lld elementu do %2$@
+browse.transferCopiedTo#one	Skopiowano %1$lld element do %2$@
+browse.transferCopiedTo#few	Skopiowano %1$lld elementy do %2$@
+browse.transferCopiedTo#many	Skopiowano %1$lld elementów do %2$@
+browse.transferCopiedTo#other	Skopiowano %1$lld elementu do %2$@
+shared.statOpened	Otwarto
+createShare.passwordNeedsLink	Tylko dla linków otwartych dla każdego
+uploadSettings.chunkedEnablePlain	Duże pliki są wysyłane w częściach. Przydatne za serwerem proxy, który ogranicza rozmiar plików.
+ffmpegSettings.serverPathHelp	Wpisz ścieżki tak, jak widzi je serwer, od pierwszego /. Jeśli serwer działa w Dockerze, program musi być też w kontenerze.
+searchIndexSettings.purpose	Szukaj w treści dokumentów i wybierz foldery do pominięcia.
+folderSizeSettings.purpose	Pokazuj rozmiar folderów i wybierz foldery do pominięcia.
+activityLog.clearButton	Opróżnij
+trashSettings.keepDeletedFor	Przechowuj usunięte elementy przez
+trashSettings.tiersPlain	Potem zostaje jedna wersja na tydzień. Edycja pliku Office zapisuje jedną wersję na końcu i kolejne w trakcie, w tempie ustawionym powyżej. Wersje, które chcesz zachować, nigdy nie są usuwane.
+settings.sectionSorting	Sortowanie
+login.helpShort	Pomoc
+login.logShort	Dziennik
+lock.reason	Zablokowano przez opcję „Wymagaj logowania”. Zaloguj się ponownie, aby otworzyć swoje pliki.
+browse.searchHitInText	W tekście
+browse.searchHitInBoth	W nazwie i tekście
+browse.searchHitLine	wiersz %lld
+offline.thisIPadOnly	Tylko ten iPad
+offline.thisMacOnly	Tylko ten Mac
+trash.columnDaysLeft	Pozostało dni
+trash.deletedForGoodToday	Trwałe usunięcie dzisiaj
+trash.deletedForGoodIn#one	Trwałe usunięcie za %lld dzień
+trash.deletedForGoodIn#few	Trwałe usunięcie za %lld dni
+trash.deletedForGoodIn#many	Trwałe usunięcie za %lld dni
+trash.deletedForGoodIn#other	Trwałe usunięcie za %lld dnia
+trash.restoreItems#one	Przywróć %lld element
+trash.restoreItems#few	Przywróć %lld elementy
+trash.restoreItems#many	Przywróć %lld elementów
+trash.restoreItems#other	Przywróć %lld elementu
+serverTools.cannotOpenFormats	Nie można otwierać plików %@
+serverTools.purposeFfmpeg	Tworzy miniatury i podglądy filmów.
+serverTools.purposeFfprobe	Odczytuje długość, rozmiar i format filmów oraz muzyki.
+serverTools.purposeRipgrep	Szuka słów w plikach.
+serverTools.purposeRsync	Kopiuje i przenosi duże foldery.
+serverTools.purposeSevenZip	Otwiera i tworzy archiwa.
+fileInfo.dateUnknown	Data nieznana
+dialog.keepFile	Zachowaj plik
+versionedFiles.deleteVersions#one	Usuń %lld wersję
+versionedFiles.deleteVersions#few	Usuń %lld wersje
+versionedFiles.deleteVersions#many	Usuń %lld wersji
+versionedFiles.deleteVersions#other	Usuń %lld wersji
+emptyGuide.sessionExpiredTitle	Twoja sesja wygasła
+trash.deleteForbidden	Nie masz już dostępu do tego folderu.

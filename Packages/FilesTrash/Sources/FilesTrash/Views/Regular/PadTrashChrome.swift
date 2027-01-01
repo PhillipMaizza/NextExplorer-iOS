@@ -30,6 +30,7 @@
                 }
                 .disabled(store.isBusy)
             })
+            .transferRingToolbar()
         }
     }
 #endif

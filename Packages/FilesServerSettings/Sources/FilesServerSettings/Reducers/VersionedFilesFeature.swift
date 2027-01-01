@@ -40,7 +40,7 @@ public struct VersionedFilesFeature {
         var filter = VersionedFilesFilter()
         var page: VersionedFilesPage?
         var offset = 0
-        var phase: DataPhase = .idle
+        public var phase: DataPhase = .idle
         var running: Set<Operation> = []
         var isNoAccess: Bool {
             if case .failed(_, .noAccess) = phase { true } else { false }

@@ -42,19 +42,18 @@ struct RegularUploadReviewSheet: View {
             destinationCard
             filesBox
         } below: {
-            if !store.duplicateFileIDs.isEmpty {
-                DSNote(L10n.Uploads.reviewSameNameNote, kind: .warning, surface: .plain)
-                    .regularDialogReveal()
-            }
-            if store.isServerConnectionInsecure {
-                DSNote(L10n.Uploads.reviewInsecureNetworkNotice, kind: .warning, surface: .plain)
-                    .regularDialogReveal()
-            }
-            if store.skippedCount > 0 {
-                DSNote(L10n.Uploads.stagingSkipped(store.skippedCount), kind: .warning, surface: .plain)
+            if let warning {
+                DSNote(warning, kind: .warning)
                     .regularDialogReveal()
             }
         }
+    }
+
+    private var warning: String? {
+        if store.isShowingStagingFailure { return nil }
+        if store.skippedCount > 0 { return L10n.Uploads.stagingSkipped(store.skippedCount) }
+        if !store.duplicateFileIDs.isEmpty { return L10n.Uploads.reviewSameNameNote }
+        return store.isServerConnectionInsecure ? L10n.Uploads.reviewInsecureNetworkNotice : nil
     }
 
     private var destinationCard: some View {

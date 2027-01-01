@@ -2,10 +2,16 @@
     import ComposableArchitecture
     import CoreModels
     import DesignSystem
+    import FilesServerSettings
     import FilesSupport
     import Localization
     import NXTSwiftUI
     import SwiftUI
+
+    private enum SearchMetrics {
+        static let minWidth: CGFloat = 160
+        static let maxWidth: CGFloat = 360
+    }
 
     enum RegularSettingsGroup: CaseIterable {
         case accounts
@@ -57,21 +63,30 @@
                     .navigationDestination(for: SettingsCategory.self) { category in
                         detail(category)
                     }
-                    .navigationDestination(isPresented: promptShown(.licenses)) { LicensesView() }
-                    .toolbar(.hidden, for: .navigationBar)
+                    .navigationDestination(isPresented: promptShown(.licenses)) {
+                        RegularLicensesPage { store.send(.promptDismissed(.licenses)) }
+                    }
+                    .navigationTitle("")
+                    .navigationBarTitleDisplayMode(.inline)
+                    .reservingToolbarHeight()
+                    .transferRingToolbar()
             }
             .onChange(of: store.categoryPath) { previous, current in
                 guard current.count < previous.count, let left = previous.last else { return }
                 store.send(.categoryLeft(left))
             }
-            .alert(
-                L10n.EditShare.discardTitle,
-                isPresented: promptShown(.discardChanges)
-            ) {
-                Button(L10n.EditShare.discard, role: .destructive) { store.send(.categoryPathChanged([])) }
-                Button(L10n.EditShare.keepEditing, role: .cancel) {}
-            } message: {
-                Text(L10n.TextPreview.unsavedMessage)
+            .dsAlert(isPresented: promptShown(.discardChanges)) {
+                let category = store.categoryPath.last
+                return .unsavedChanges(
+                    canSave: category.flatMap(store.state.saveButton(for:))?.isEnabled == true,
+                    onSave: {
+                        if let category {
+                            store.send(.leaveSaveConfirmed(category))
+                        }
+                    },
+                    onDiscard: { store.send(.categoryPathChanged([])) },
+                    onCancel: { store.send(.promptDismissed(.discardChanges)) }
+                )
             }
         }
 
@@ -94,6 +109,7 @@
                 SettingsSignOutSection(store: store)
             }
             .scrollContentBackground(.hidden)
+            .contentMargins(.horizontal, PaneInset.sectionHeader, for: .scrollContent)
             .accessibilityIdentifier(AccessibilityIdentifiers.Settings.categoryList)
         }
 
@@ -132,6 +148,24 @@
             }
         }
 
+        @ViewBuilder
+        private func headerSearch(_ category: SettingsCategory) -> some View {
+            if category == .activity,
+               let activity = store.scope(state: \.admin.activityLog, action: \.admin.activityLog.presented),
+               !activity.isUnavailable, activity.phase.errorMessage == nil
+            {
+                RegularActivityLogSearch(store: activity)
+            } else if category == .versions,
+                      let versions = store.scope(
+                          state: \.admin.versionedFiles,
+                          action: \.admin.versionedFiles.presented
+                      ),
+                      versions.phase.errorMessage == nil
+            {
+                RegularVersionedFilesSearch(store: versions)
+            }
+        }
+
         private func detail(_ category: SettingsCategory) -> some View {
             PadPushedPage(
                 title: category.title,
@@ -140,11 +174,14 @@
                 onBack: { goBack(from: category) },
                 onBlocked: { store.send(.discardPromptRequested) }
             ) {
+                headerSearch(category)
+                    .frame(minWidth: SearchMetrics.minWidth, maxWidth: SearchMetrics.maxWidth)
                 RegularSettingsHeaderTools(
                     tools: store.state.headerTools(for: category),
                     onAddAccount: { store.send(.account(.addAccountButtonTapped(on: $0))) },
                     onTap: { store.send($0) }
                 )
+                .fixedSize(horizontal: true, vertical: false)
             } content: {
                 SettingsPaneBody(store: store, category: category) { store.send(.licensesButtonTapped) }
             }

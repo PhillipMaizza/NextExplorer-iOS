@@ -29,7 +29,7 @@ struct RegularAccountsSettingsTab: View {
                     RegularAccountRow(
                         store: store,
                         account: account,
-                        isSelected: account.id == selectedAccount.id
+                        isSelected: store.accountRows.count > 1 && account.id == selectedAccount.id
                     ) {
                         selectedID = account.id
                     }
@@ -74,7 +74,7 @@ struct RegularAccountsSettingsTab: View {
                 }
                 RegularValueRow(
                     L10n.MacSettings.role,
-                    store.user.isAdmin ? L10n.MacSettings.roleAdmin : L10n.MacSettings.roleUser
+                    store.user.isAdmin ? L10n.MacSettings.roleAdmin : L10n.UserDetail.roleMember
                 )
             }
             RegularValueRow(L10n.MacSettings.status, L10n.MacSettings.statusSignedIn)
@@ -137,19 +137,12 @@ private struct RegularAccountRow: View {
                 Button(L10n.Settings.switchAccountButton) {
                     store.send(.account(.switchAccountButtonTapped(account.id)))
                 }
-                .buttonStyle(.ds(.tertiary, size: .small))
+                .buttonStyle(.ds(.secondary, size: .small))
                 .fixedSize()
             }
         }
         .frame(minHeight: Metrics.accountRowHeight)
-        .background {
-            if isSelected {
-                RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                    .fill(Color.regularSelection)
-                    .elevation(.level1)
-                    .padding(.space4)
-            }
-        }
+        .background(isSelected ? Color.regularSegment : .clear)
         .regularSelectable(isSelected: isSelected, onSelect: onSelect)
         .accessibilityLabel(
             account.isActive

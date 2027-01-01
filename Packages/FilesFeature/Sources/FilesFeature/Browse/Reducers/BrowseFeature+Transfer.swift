@@ -66,15 +66,16 @@ extension BrowseFeature {
     static func transferSuccessMessage(for outcome: TransferOutcome) -> String {
         let moved = outcome.result.movedCount
         let skipped = outcome.result.skippedCount
+        let folder = PersonalSpace.folderTitle(outcome.result.destination)
         switch outcome.operation {
         case .move:
             return skipped > 0
                 ? L10n.Browse.transferMovedWithSkipped(moved, skipped)
-                : L10n.Browse.transferMoved(moved)
+                : L10n.Browse.transferMovedTo(moved, folder)
         case .copy:
             return skipped > 0
                 ? L10n.Browse.transferCopiedWithSkipped(moved, skipped)
-                : L10n.Browse.transferCopied(moved)
+                : L10n.Browse.transferCopiedTo(moved, folder)
         }
     }
 }

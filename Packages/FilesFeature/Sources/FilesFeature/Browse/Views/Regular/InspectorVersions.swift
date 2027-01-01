@@ -92,7 +92,13 @@ struct InspectorVersionsSection: View {
             VStack(alignment: .leading, spacing: .zero) {
                 entry(index: 0, isCurrent: true, isLast: history.versions.isEmpty) {
                     HStack(spacing: .space8) {
-                        Text(VersionFormat.date(current.dateModified)).type(.body3(.regular))
+                        Text(
+                            current.hasKnownDate
+                                ? VersionFormat.date(current.dateModified)
+                                : L10n.FileInfo
+                                    .dateUnknown
+                        )
+                        .type(.body3(.regular))
                         DSChip(text: L10n.FileInfo.versionCurrent, tone: .amber, size: .small)
                     }
                     Text(FileSizeFormat.string(current.size)).type(.caption(.regular), style: .secondary)
@@ -158,7 +164,8 @@ struct InspectorVersionsSection: View {
         VersionTimelineEntry(
             isCurrent: isCurrent,
             isLast: isLast,
-            line: .regularLine,
+            line: .regularRaisedLine,
+            dot: .borderPrimary,
             surface: .regularCard,
             content: content
         )
@@ -199,7 +206,9 @@ struct InspectorVersionsSection: View {
                 Button(L10n.Common.delete, role: .destructive) { store.send(.deleteButtonTapped(version)) }
             }
         } label: {
-            IconKit.moreOptions.foregroundStyle(Color.secondaryDS)
+            IconKit.moreOptions
+                .foregroundStyle(Color.secondaryDS)
+                .dsMinimumHitTarget()
         }
         .menuStyle(.borderlessButton)
         .menuIndicator(.hidden)

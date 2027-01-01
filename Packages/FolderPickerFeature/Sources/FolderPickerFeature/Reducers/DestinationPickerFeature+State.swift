@@ -85,10 +85,11 @@ public extension DestinationPickerFeature {
         var locations: [FileItem] = []
         var files: [FileItem] = []
         var shareName: String?
+        var serverRoot: String?
         @Presents var newFolder: NewFolderFeature.State?
 
         var crumbs: [PathCrumb] {
-            PathCrumb.trail(for: directoryPath, shareName: shareName)
+            trail(to: directoryPath)
         }
 
         var destinationTrail: String {
@@ -100,7 +101,13 @@ public extension DestinationPickerFeature {
         }
 
         private var destinationCrumbs: [PathCrumb] {
-            PathCrumb.trail(for: transferDestination, shareName: shareName)
+            trail(to: transferDestination)
+        }
+
+        private func trail(to path: String) -> [PathCrumb] {
+            purpose == .serverFolder
+                ? PathCrumb.serverTrail(for: path, below: serverRoot ?? path)
+                : PathCrumb.trail(for: path, shareName: shareName)
         }
 
         var highlightedRow: String?
@@ -123,7 +130,7 @@ public extension DestinationPickerFeature {
             guard phase == .loaded else { return nil }
             switch purpose {
             case .move, .copy: return transferRefusal
-            case .upload, .restore, .replaceFile, .launchFolder, .accessRule: return nil
+            case .upload, .restore, .replaceFile, .launchFolder, .accessRule, .serverFolder: return nil
             }
         }
 
@@ -145,7 +152,7 @@ public extension DestinationPickerFeature {
         }
 
         var showsSearchResults: Bool {
-            SearchTerm(searchQuery).isSearchable
+            purpose != .serverFolder && SearchTerm(searchQuery).isSearchable
         }
 
         var isRefiningSearch: Bool {
@@ -153,12 +160,12 @@ public extension DestinationPickerFeature {
         }
 
         var isSearchTermTooShort: Bool {
-            SearchTerm(searchQuery).isTooShort
+            purpose != .serverFolder && SearchTerm(searchQuery).isTooShort
         }
 
         var displayedFolders: IdentifiedArrayOf<FileItem> {
             let term = SearchTerm(searchQuery)
-            guard term.isTooShort else { return folders }
+            guard term.isTooShort || (purpose == .serverFolder && term.isSearchable) else { return folders }
             return folders.filter { folder in
                 term.matches(PersonalSpace.displayName(forSegment: folder.name, isFirstSegment: folder.path.isEmpty))
             }
@@ -199,10 +206,17 @@ public extension DestinationPickerFeature {
             directoryPath = startPath
         }
 
-        public init(serverURL: URL, restoringFrom startPath: String) {
+        public init(serverURL: URL, serverFolderStartingAt startPath: String) {
+            self.serverURL = serverURL
+            purpose = .serverFolder
+            items = []
+            directoryPath = startPath
+        }
+
+        public init(serverURL: URL, restoringFrom startPath: String, items: [FileItem] = []) {
             self.serverURL = serverURL
             purpose = .restore
-            items = []
+            self.items = items
             directoryPath = startPath
         }
 
@@ -224,6 +238,8 @@ public extension DestinationPickerFeature {
                 !directoryPath.isEmpty && currentAccess != nil
             case .launchFolder, .accessRule:
                 selectedFolderPath != nil || (!directoryPath.isEmpty && currentAccess != nil)
+            case .serverFolder:
+                phase == .loaded && !transferDestination.isEmpty
             case .replaceFile:
                 selectedFilePath != nil && (currentAccess?.canWrite ?? false)
             }

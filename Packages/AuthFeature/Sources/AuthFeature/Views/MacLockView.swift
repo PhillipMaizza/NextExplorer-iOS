@@ -13,9 +13,9 @@ private enum Constants {
     static let lockBadgeFillOpacity: Double = 0.18
 }
 
-struct MacLockView<Actions: View>: View {
+struct MacLockView<UnlockButton: View>: View {
     let store: StoreOf<LockFeature>
-    @ViewBuilder let actions: () -> Actions
+    @ViewBuilder let unlockButton: () -> UnlockButton
 
     #if os(iOS)
         @State private var width = LoginWidth.roomForSidebar
@@ -25,11 +25,7 @@ struct MacLockView<Actions: View>: View {
         MacLoginShell(cardKeyboard: .staysPut) {
             sidebar
         } content: {
-            if !store.shouldUnlockWithSSO {
-                inlineSignIn
-            } else {
-                lockedSummary
-            }
+            signIn
         }
         .task(id: store.account.id) { store.send(.inlineSignInStarted) }
         .onChange(of: store.isSignInHandoffReady) { _, isReady in
@@ -48,10 +44,10 @@ struct MacLockView<Actions: View>: View {
         #endif
     }
 
-    private var inlineSignIn: some View {
+    private var signIn: some View {
         GeometryReader { proxy in
             ScrollView {
-                inlineSignInColumn
+                signInColumn
                     .frame(minHeight: proxy.size.height)
             }
             .scrollIndicators(.hidden)
@@ -61,10 +57,16 @@ struct MacLockView<Actions: View>: View {
         .macLoginColumn()
     }
 
-    private var inlineSignInColumn: some View {
+    private var signInColumn: some View {
         VStack(spacing: .space16) {
             Spacer(minLength: .zero)
-            if let signIn = store.scope(state: \.signIn, action: \.signIn.presented) {
+            if store.shouldUnlockWithSSO {
+                VStack(spacing: .space32) {
+                    LockSignInHeader(locked: LockedSignIn(account: store.account, onChangeServer: nil))
+                    unlockButton()
+                }
+                .padding(.horizontal, .space24)
+            } else if let signIn = store.scope(state: \.signIn, action: \.signIn.presented) {
                 LoginFormView(
                     store: signIn,
                     shouldAutoFocus: true,
@@ -91,32 +93,6 @@ struct MacLockView<Actions: View>: View {
 
     private var locked: LockedSignIn {
         LockedSignIn(account: store.account) { store.send(.changeServerButtonTapped) }
-    }
-
-    private var lockedSummary: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: .space24) {
-                hostChip
-                VStack(alignment: .leading, spacing: .space8) {
-                    Text(L10n.Lock.title)
-                        .type(.headline1)
-                        .accessibilityAddTraits(.isHeader)
-                    Text(L10n.Lock.subtitle)
-                        .type(.body1(.regular), style: .secondary)
-                }
-                LockAccountCard(account: store.account)
-                if let problem = store.problem {
-                    DSNote(problem.message(account: store.account), kind: .error)
-                        .accessibilityIdentifier(AccessibilityIdentifiers.Lock.problem)
-                }
-                actions()
-            }
-            .padding(.vertical, .space40)
-            .containerRelativeFrame(.vertical, alignment: .center)
-        }
-        .scrollBounceBehavior(.basedOnSize)
-        .scrollIndicators(.hidden)
-        .macLoginColumn()
     }
 
     @ViewBuilder
@@ -184,23 +160,6 @@ struct MacLockView<Actions: View>: View {
         }
         .disabled(store.isBusy)
     }
-
-    private var hostChip: some View {
-        HStack(spacing: .space8) {
-            IconKit.lock
-                .resizable()
-                .scaledToFit()
-                .frame(width: Constants.chipIconSize, height: Constants.chipIconSize)
-                .accessibilityHidden(true)
-            Text(store.account.serverHost)
-                .type(.body3(.semibold))
-                .lineLimit(1)
-                .truncationMode(.middle)
-        }
-        .padding(.horizontal, .space12)
-        .lockMinHeight(.size32)
-        .background(Capsule().fill(Color.regularRow))
-    }
 }
 
 private struct MacLockAccountRow: View {
@@ -245,7 +204,6 @@ private struct MacLockAccountRow: View {
                 if isCurrent {
                     RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
                         .fill(Color.regularSelection)
-                        .elevation(.level1)
                 } else if isHovered {
                     RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
                         .fill(Color.regularChromeHover)

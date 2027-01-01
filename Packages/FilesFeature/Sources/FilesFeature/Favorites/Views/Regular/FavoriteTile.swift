@@ -12,7 +12,7 @@ struct FavoriteTile: View {
     var body: some View {
         FolderTile(
             size: BrowseTableMetrics.tileSize,
-            glyph: FavoriteIcon.symbol(for: favorite.icon),
+            glyph: FavoriteIcon.rowSymbol(for: favorite.icon),
             tint: FavoriteColor.resolve(favorite.color) ?? Color.accent
         )
         .symbolVariant(FavoriteIcon.isFilled(favorite.icon) ? .fill : .none)

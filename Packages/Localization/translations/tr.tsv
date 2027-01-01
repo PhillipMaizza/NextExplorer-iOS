@@ -138,14 +138,8 @@ browse.readyToPaste	Yapıştırmaya hazır
 browse.readyToMove	Taşımaya hazır
 browse.actionPasteIntoFolder	Klasöre yapıştır
 browse.actionClearClipboard	Panoyu temizle
-browse.clipboardCopiedOne	%@ kopyalandı
-browse.clipboardCopiedMany	%lld öğe kopyalandı
 browse.progressMoving	Taşınıyor…
 browse.progressCopying	Kopyalanıyor…
-browse.transferMoved#one	%lld öğe taşındı
-browse.transferMoved#other	%lld öğe taşındı
-browse.transferCopied#one	%lld öğe kopyalandı
-browse.transferCopied#other	%lld öğe kopyalandı
 browse.transferMovedWithSkipped#one	%1$lld öğe taşındı, %2$lld atlandı
 browse.transferMovedWithSkipped#other	%1$lld öğe taşındı, %2$lld atlandı
 browse.transferCopiedWithSkipped#one	%1$lld öğe kopyalandı, %2$lld atlandı
@@ -366,7 +360,6 @@ createShare.permissionUpload	Dosya ve klasör yükleme
 createShare.versionsVisible	Dosya sürümlerini göster
 createShare.versionsVisibleHint	Bu paylaşımı kullananlar dosyalarının önceki sürümlerini görür ve düzenleme izinleri varsa geri yükleyebilir.
 createShare.versionsDownload	Sürümleri indirme
-createShare.passwordAnyoneOnly	Yalnızca Bağlantıya sahip herkes için. Seçtiğiniz kişiler bunun yerine oturum açar.
 editShare.title	Paylaşım Bağlantısını Düzenle
 editShare.save	Değişiklikleri Kaydet
 editShare.passwordKeepHint	Mevcut parolayı korumak için boş bırakın
@@ -527,8 +520,6 @@ trashSettings.unavailableReplaced	Yerinde başka bir disk var
 trashSettings.unavailableUnreadable	Okunamıyor
 trashSettings.usage	%1$@ / %2$@
 trashSettings.noBudget	sınırsız
-trashSettings.zoneItems	Öğe: %1$lld · %2$@
-trashSettings.zoneVersions	Sürüm: %1$lld · %2$@
 trashSettings.lastPass	Son bakım: %@
 trashSettings.lastPassPurged	%1$@ · kaldırılan: %2$lld
 trashSettings.never	henüz değil
@@ -567,9 +558,6 @@ versionedFiles.sortPath	Yol
 versionedFiles.none	Önceki sürümü olan dosya yok.
 versionedFiles.unavailable	Dosya sürümleri yalnızca yöneticiler tarafından kullanılabilir.
 versionedFiles.zoneUnknown	Bilinmeyen birim
-versionedFiles.zoneKindPersonal	%@ kullanıcısının kişisel klasörü
-versionedFiles.zoneKindUserVolume	Atanmış birim %@
-versionedFiles.rowSummary	Sürüm: %1$lld · %2$@
 versionedFiles.versionUnavailable	Kullanılamıyor
 versionedFiles.versionBy	Ekleyen: %@
 versionedFiles.deleteSelectedNone	Seçilenleri Sil
@@ -911,7 +899,6 @@ changePassword.fieldConfirmPasswordLabel	Yeni Parolayı Onayla
 changePassword.fieldConfirmPassword	Yeni parolayı yeniden girin
 changePassword.fieldNewPasswordPrompt	En az %lld karakter
 changePassword.submitButton	Parolayı Güncelle
-changePassword.success	Parolanız güncellendi.
 changePassword.addNavigationTitle	Parola Ekle
 changePassword.addIntro	Bu hesap tek oturum açma ile oturum açar ve henüz parolası yok. E-posta adresiniz veya kullanıcı adınızla da oturum açmak için bir parola ekleyin.
 changePassword.addSubmitButton	Parola Ekle
@@ -919,10 +906,8 @@ changePassword.errorMinLength	En az %lld karakter kullanın.
 changePassword.errorMismatch	Parolalar eşleşmiyor.
 changePassword.wrongCurrent	Mevcut parola yanlış.
 twoFactor.navigationTitle	İki Faktörlü Kimlik Doğrulama
-twoFactor.offTitle	İki faktörlü kimlik doğrulama kapalı
 twoFactor.offIntro	Oturum açmaya ikinci bir adım ekleyin. Parolanızdan sonra bir kimlik doğrulayıcı uygulamadan kod gireceksiniz.
 twoFactor.turnOnButton	Aç
-twoFactor.enrollIntro	Bu QR kodunu kimlik doğrulayıcı uygulamanızla tarayın veya anahtarı elle yazın. Ardından uygulamanın gösterdiği 6 haneli kodu girin.
 twoFactor.stepAddKey	Anahtarı uygulamanıza ekleyin
 twoFactor.openAppButton	Kimlik doğrulayıcı uygulamada aç
 twoFactor.showQRCode	QR kodunu göster
@@ -1032,14 +1017,11 @@ login.diagnosticsTitle	Oturum açma günlüğü
 login.diagnosticsIntro	Bu günlük, oturum açmanın neden başarısız olduğunu bulmaya yardımcı olmak için sunucunun her adımda ne yanıt verdiğini gösterir. Parolanızı, yazdığınız adresi veya kullanıcı adınızı hiçbir zaman içermez. Sunucunuzun yöneticisine veya geliştiriciye gönderin.
 browse.nameErrorReserved	Bu adı sunucu kullanıyor. Başka bir ad seçin.
 browse.nameErrorSeparators	Bir ad / veya \ içeremez.
-browse.searchMatchLineLabel	Satır %lld
 browse.searchTooShort	Alt klasörlerde aramak için en az %lld karakter yazın.
 browse.searchStoppedEarly	Arama zaman sınırında durdu. Şimdiye kadar bulunan sonuçlar bunlar.
 browse.searchFirstOnly	İlk %lld sonuç gösteriliyor.
 browse.searchShowMore	Daha Fazla Göster
 browse.searchMatchedByName	Ad
-browse.searchMatchedByContent	İçerik
-browse.searchMatchedByBoth	Ad ve İçerik
 browse.searchInFolder	Konum: %@
 browse.searchLineSnippet	%1$lld. satır: “%2$@”
 createShare.errorPasswordRequired	Bir parola girin veya parola korumasını kapatın.
@@ -1153,14 +1135,12 @@ macSettings.username	Kullanıcı adı
 macSettings.email	E-posta
 macSettings.role	Rol
 macSettings.roleAdmin	Yönetici
-macSettings.roleUser	Kullanıcı
 macSettings.status	Durum
 macSettings.statusSignedIn	Oturum Açık
 macSettings.cache	Önbellek
 macSettings.cachedFiles	Önbellekteki dosyalar
 macSettings.support	Yardım ve Destek
 macSettings.permission	İzin
-macSettings.icon	Simge
 menu.go	Git
 menu.showAll	Tümünü Göster
 uploads.notifyDone	Yüklemeler tamamlandı
@@ -1419,8 +1399,6 @@ trash.unavailable	Birim kullanılamıyor
 trash.removedToday	Bugün kaldırılacak
 trash.timeLeft	%@ kaldı
 trash.lastDay	Son gün
-trash.removedIn#one	%lld gün içinde kaldırılacak
-trash.removedIn#other	%lld gün içinde kaldırılacak
 trash.locationPersonal	Kişisel klasör
 trash.locationUnknown	Bilinmeyen konum
 trash.deletedByYou	Siz
@@ -1850,3 +1828,46 @@ serverSettings.detailSeparator	 ·
 settings.maxUploadSize	En büyük yükleme boyutu
 settings.maxUploadSizeHelp	Dosya başına, MB cinsinden. 0 sınırsız demektir.
 uploads.overLimit	Belirlediğiniz en büyük yükleme boyutunu aşıyor.
+browse.clipboardReadyOne	%@ yapıştırılmaya hazır
+browse.clipboardReadyMany#one	%lld öğe yapıştırılmaya hazır
+browse.clipboardReadyMany#other	%lld öğe yapıştırılmaya hazır
+browse.transferMovedTo#one	%1$lld öğe taşındı: %2$@
+browse.transferMovedTo#other	%1$lld öğe taşındı: %2$@
+browse.transferCopiedTo#one	%1$lld öğe kopyalandı: %2$@
+browse.transferCopiedTo#other	%1$lld öğe kopyalandı: %2$@
+shared.statOpened	Açılma
+createShare.passwordNeedsLink	Yalnızca herkese açık bağlantılar için
+uploadSettings.chunkedEnablePlain	Büyük dosyalar parçalar hâlinde gönderilir. Dosya boyutunu sınırlayan bir proxy arkasında işe yarar.
+ffmpegSettings.serverPathHelp	Yolları sunucunun gördüğü gibi, ilk / işaretinden başlayarak girin. Sunucu Docker’da çalışıyorsa program konteynerin içinde de bulunmalıdır.
+searchIndexSettings.purpose	Belgelerin içinde arayın ve atlanacak klasörleri seçin.
+folderSizeSettings.purpose	Klasörlerin boyutunu gösterin ve atlanacak klasörleri seçin.
+activityLog.clearButton	Boşalt
+trashSettings.keepDeletedFor	Silinen öğeleri sakla
+trashSettings.tiersPlain	Sonrasında haftada bir sürüm kalır. Bir Office dosyası düzenlendiğinde bitişte bir sürüm, arada da yukarıda ayarlanan sıklıkta başka sürümler kaydedilir. Saklamayı seçtiğiniz sürümler hiçbir zaman silinmez.
+settings.sectionSorting	Sıralama
+login.helpShort	Yardım
+login.logShort	Günlük
+lock.reason	“Oturum Açmayı İste” ayarı kilitledi. Dosyalarınızı açmak için yeniden oturum açın.
+browse.searchHitInText	Metinde
+browse.searchHitInBoth	Adda ve metinde
+browse.searchHitLine	satır %lld
+offline.thisIPadOnly	Yalnızca bu iPad
+offline.thisMacOnly	Yalnızca bu Mac
+trash.columnDaysLeft	Kalan gün
+trash.deletedForGoodToday	Bugün kalıcı olarak silinecek
+trash.deletedForGoodIn#one	%lld gün içinde kalıcı olarak silinecek
+trash.deletedForGoodIn#other	%lld gün içinde kalıcı olarak silinecek
+trash.restoreItems#one	%lld öğeyi geri yükle
+trash.restoreItems#other	%lld öğeyi geri yükle
+serverTools.cannotOpenFormats	%@ dosyaları açılamıyor
+serverTools.purposeFfmpeg	Videoların küçük resimlerini ve önizlemelerini oluşturur.
+serverTools.purposeFfprobe	Video ve müziklerin süresini, boyutunu ve biçimini okur.
+serverTools.purposeRipgrep	Dosyaların içinde sözcük arar.
+serverTools.purposeRsync	Büyük klasörleri kopyalar ve taşır.
+serverTools.purposeSevenZip	Arşivleri açar ve oluşturur.
+fileInfo.dateUnknown	Tarih bilinmiyor
+dialog.keepFile	Dosyayı koru
+versionedFiles.deleteVersions#one	%lld sürümü sil
+versionedFiles.deleteVersions#other	%lld sürümü sil
+emptyGuide.sessionExpiredTitle	Oturumunuzun süresi doldu
+trash.deleteForbidden	Klasörüne artık erişiminiz yok.

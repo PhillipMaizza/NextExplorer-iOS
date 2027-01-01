@@ -28,6 +28,7 @@ public extension CGFloat {
     static let borderWidthFocused: CGFloat = 2.0
     static let borderWidthStrong: CGFloat = 3.0
 
-    /// 480pt, the widest a `dsSheet` card grows on iPhone Duo.
-    static let sheetCardMaxWidth: CGFloat = 480.0
+    static let dialogWidthSmall: CGFloat = 340.0
+    static let dialogWidthMedium: CGFloat = 480.0
+    static let dialogWidthLarge: CGFloat = 560.0
 }

@@ -158,10 +158,10 @@
                     ShareUploadMacRow(icon: IconKit.folderFill, label: L10n.ShareUpload.folderLabel) {
                         HStack(spacing: .space8) {
                             if !store.destination.isEmpty {
-                                Text(store.destination)
+                                Text(store.destinationLabel)
                                     .lineLimit(Metrics.singleLine)
                                     .truncationMode(.middle)
-                                    .help(store.destination)
+                                    .help(store.destinationLabel)
                             }
                             Button(store.folderButtonTitle) {
                                 store.send(.chooseFolderButtonTapped)

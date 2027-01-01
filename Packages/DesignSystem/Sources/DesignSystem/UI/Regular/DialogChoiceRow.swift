@@ -12,6 +12,7 @@ public struct DialogChoiceRow: View {
     private let icon: Image
     private let isSelected: Bool
     private let action: () -> Void
+    @Environment(\.colorScheme) private var colorScheme
 
     public static let nestedIndent: CGFloat = .space16
 
@@ -38,9 +39,13 @@ public struct DialogChoiceRow: View {
                     .regularSquare(Metrics.glyph)
                     .foregroundStyle(Color.primaryDS)
                     .regularSquare(.size32)
-                    .background(Metrics.tileShape.fill(Color.regularSegment))
+                    .background(Metrics.tileShape.fill(
+                        colorScheme == .dark
+                            ? Color.regularButtonRaised
+                            : .regularSegment
+                    ))
                 VStack(alignment: .leading, spacing: .zero) {
-                    Text(title).type(.body2(.semibold))
+                    Text(title).type(.body2(isSelected ? .semibold : .regular))
                     if let subtitle {
                         Text(subtitle).type(.caption(.regular), style: .secondary)
                     }

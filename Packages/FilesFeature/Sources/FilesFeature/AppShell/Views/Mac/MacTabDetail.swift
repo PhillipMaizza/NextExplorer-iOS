@@ -17,6 +17,7 @@
         @State private var browseOpener: SectionOpener
         @State private var offlineOpener: SectionOpener
         @State private var certificateOpener: SectionOpener
+        @State private var signInOpener: SectionOpener
         @State private var sharedWithMeOpener: SectionOpener
         @State private var enclosingFolderOpener: SectionOpener
         @State private var previousFolderOpener: SectionOpener
@@ -28,6 +29,7 @@
             _browseOpener = State(initialValue: SectionOpener { store.send(.tabSelected(.browse)) })
             _offlineOpener = State(initialValue: SectionOpener { store.send(.tabSelected(.downloads)) })
             _certificateOpener = State(initialValue: SectionOpener { store.send(.addCertificateRequested) })
+            _signInOpener = State(initialValue: SectionOpener { store.send(.transferSignInButtonTapped) })
             _sharedWithMeOpener = State(initialValue: SectionOpener { store.send(.sharedWithMeRequested) })
             _enclosingFolderOpener = State(initialValue: SectionOpener { store.send(.enclosingFolderRequested) })
             _previousFolderOpener = State(initialValue: SectionOpener { store.send(.backRequested) })
@@ -51,6 +53,7 @@
                 .environment(\.showBrowse, browseOpener)
                 .environment(\.showOffline, offlineOpener)
                 .environment(\.addCertificate, certificateOpener)
+                .environment(\.signInAgain, signInOpener)
                 .environment(\.serverHost, store.browse.root.serverURL.host())
                 .environment(\.deviceNetwork, store.session.network)
                 .environment(\.showMacSharedWithMe, sharedWithMeOpener)

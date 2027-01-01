@@ -37,6 +37,7 @@
         let onDismiss: () -> Void
         @ViewBuilder let entryPreview: (ArchiveEntryContent) -> EntryPreview
 
+        @Environment(\.isRegularLayout) private var isRegularLayout
         @State private var store: StoreOf<ArchiveBrowserFeature>
         @State private var toastMessage: DSToastMessage?
         @AppStorage(AppStorageKeys.browseViewMode) private var viewModeRaw = FileListViewMode.list.rawValue
@@ -96,9 +97,7 @@
 
         public var body: some View {
             NavigationStack {
-                content
-                    .backgroundGradient()
-                    .navigationTitle(store.path.last ?? item.name)
+                page
                     .navigationBarTitleDisplayMode(.inline)
                     .toolbar { toolbar }
             }
@@ -127,6 +126,37 @@
             }
             .task { store.send(.task) }
             .onDisappear { store.send(.closed) }
+        }
+
+        private var folderTitle: String {
+            store.path.last ?? item.name
+        }
+
+        @ViewBuilder
+        private var page: some View {
+            if isRegularLayout {
+                content
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .safeAreaInset(edge: .top, spacing: .zero) {
+                        PaneHeader(
+                            title: folderTitle,
+                            crumbs: store.pathCrumbs,
+                            onCrumbTapped: { crumb in
+                                store.send(.crumbButtonTapped(crumb.path.split(separator: "/").count))
+                            },
+                            inset: PaneInset.sectionHeader,
+                            bottom: PaneInset.listGap
+                        )
+                        .background(Color.regularCard)
+                    }
+                    .paneContentInset()
+                    .regularPalette()
+                    .navigationTitle("")
+            } else {
+                content
+                    .backgroundGradient()
+                    .navigationTitle(folderTitle)
+            }
         }
 
         private var entryFailure: String? {
@@ -174,7 +204,19 @@
                 }
             } else {
                 switch FileListViewMode(rawValue: viewModeRaw) ?? .list {
-                case .list: list
+                case .list:
+                    if isRegularLayout {
+                        ArchivePadTable(
+                            items: store.tableItems,
+                            sortOption: store.sortOption,
+                            sortDirection: store.sortDirection,
+                            openingID: store.entry?.phase == .loading ? store.entry?.path : nil,
+                            onSort: { store.send(.sortColumnTapped($0)) },
+                            onOpen: open
+                        )
+                    } else {
+                        list
+                    }
                 case .grid: grid
                 }
             }
@@ -205,8 +247,13 @@
                         }
                     }
                 }
-                .padding(FileGridMetrics.margin)
+                .gridMargin()
             }
+        }
+
+        private func open(_ item: FileItem) {
+            guard store.entry?.phase != .loading, let entry = store.state.entry(for: item) else { return }
+            store.send(.fileOpened(entry))
         }
 
         private func isOpening(_ entry: ArchiveListingEntry) -> Bool {

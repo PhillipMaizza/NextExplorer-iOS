@@ -12,6 +12,7 @@ public struct AdminSettingsFeature {
         var isAdmin: Bool
         var userID: String
         public var savedToast: DSToastNotice?
+        var dismissedSaveError: String?
         @Presents public var userManagement: UserManagementFeature.State?
         @Presents public var serverDetails: ServerDetailsFeature.State?
         @Presents public var thumbnailSettings: ThumbnailSettingsFeature.State?
@@ -37,6 +38,7 @@ public struct AdminSettingsFeature {
         case paneOpened(AdminSettingsFeature.AdminPane)
         case paneLeft(AdminSettingsFeature.AdminPane)
         case savedToastDismissed
+        case saveFailureDismissed
         case userChanged(User)
         case userManagement(PresentationAction<UserManagementFeature.Action>)
         case serverDetails(PresentationAction<ServerDetailsFeature.Action>)
@@ -59,6 +61,12 @@ public struct AdminSettingsFeature {
         accountPanes
         contentPanes
         serverPanes
+        Reduce { state, _ in
+            if state.failedSave == nil {
+                state.dismissedSaveError = nil
+            }
+            return .none
+        }
     }
 
     private var accountPanes: some ReducerOf<Self> {
@@ -109,6 +117,10 @@ public struct AdminSettingsFeature {
 
         case .savedToastDismissed:
             state.savedToast = nil
+            return .none
+
+        case .saveFailureDismissed:
+            state.dismissedSaveError = state.failedSave?.message
             return .none
 
         case let .userChanged(user):

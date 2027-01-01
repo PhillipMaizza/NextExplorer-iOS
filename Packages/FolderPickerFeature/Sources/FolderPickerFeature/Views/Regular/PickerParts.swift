@@ -131,7 +131,7 @@ public struct PickerPathBar: View {
             ForEach(Array(crumbs.enumerated()), id: \.element.path) { index, crumb in
                 IconKit.chevronRight
                     .imageScale(.small)
-                    .fontWeight(.black)
+                    .fontWeight(.regular)
                     .foregroundStyle(Color.secondaryDS)
                     .accessibilityHidden(true)
                 if index == crumbs.count - 1 {

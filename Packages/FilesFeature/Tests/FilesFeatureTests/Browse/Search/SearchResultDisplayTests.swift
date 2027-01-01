@@ -62,9 +62,9 @@ struct SearchResultDisplayTests {
         #expect(searchResultRowLabel(nameOnly) == nil)
         #expect(searchResultMatchDescription(nameOnly) == L10n.Browse.searchMatchedByName)
         #expect(searchResultRowLabel(contents) ==
-            "\(L10n.Browse.searchMatchedByContent), \(L10n.Browse.searchMatchLineLabel(12))")
+            "\(L10n.Browse.searchHitInText), \(L10n.Browse.searchHitLine(12))")
         #expect(searchResultRowLabel(both) ==
-            "\(L10n.Browse.searchMatchedByBoth), \(L10n.Browse.searchMatchLineLabel(3))")
+            "\(L10n.Browse.searchHitInBoth), \(L10n.Browse.searchHitLine(3))")
         #expect(searchResultRowLabel(instant) == nil)
         #expect(searchResultMatchDescription(instant) == nil)
     }

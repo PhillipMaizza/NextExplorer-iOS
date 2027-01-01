@@ -111,7 +111,11 @@ extension BrowseFeature {
                 : false
             applyTransfer(&state, outcome: outcome, sources: sources)
             awaitArrivals(&state, from: outcome.result)
+            let moved = Set(outcome.result.items.filter { !$0.isSkipped }.map { Self.trimmedPath($0.from) })
             return .merge(
+                outcome.operation == .move && state.hasSearchState
+                    ? .send(.search(.resultsDropped(moved)))
+                    : .none,
                 .send(.delegate(.directoryContentsChanged)),
                 movedFavorites ? .send(.delegate(.tab(.favoritesChanged))) : .none
             )

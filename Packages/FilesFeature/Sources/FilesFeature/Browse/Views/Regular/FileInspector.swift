@@ -32,6 +32,7 @@ struct FileInspector<More: View>: View {
     var shares: [Share]?
     /// Opens Create Share Link; `nil` without the right to share.
     var onShare: (() -> Void)?
+    var onCopy: (() -> Void)?
     var onOpen: (() -> Void)?
     var searchHit: SearchResultItem?
     var onShowInFolder: (() -> Void)?
@@ -191,6 +192,10 @@ struct FileInspector<More: View>: View {
                 isEnabled: isFavoriteToggleEnabled,
                 action: onToggleFavorite
             ))
+        }
+        let isRowUneven = !(actions.count + (showsMore ? 1 : 0)).isMultiple(of: 2)
+        if isRowUneven, let onCopy {
+            actions.append(InspectorQuickAction(icon: IconKit.copy, title: L10n.Common.copy, action: onCopy))
         }
         return actions
     }

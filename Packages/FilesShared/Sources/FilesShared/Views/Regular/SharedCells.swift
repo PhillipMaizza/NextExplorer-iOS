@@ -33,13 +33,13 @@ struct SharedNameCell: View {
                     .lineLimit(1)
                 if let label = share.trimmedLabel {
                     Text(label)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.tableDetail)
                         .lineLimit(1)
                 }
             } else {
                 icon
                 Text(row.item.title)
-                    .lineLimit(1)
+                    .lineLimit(BrowseTableMetrics.nameLineLimit)
                     .truncationMode(.middle)
             }
         }
@@ -104,7 +104,7 @@ struct SharedPlaceholderCell: ViewModifier {
         if isActive {
             content
                 .redacted(reason: .placeholder)
-                .shimmering()
+                .glowing()
         } else {
             content
         }

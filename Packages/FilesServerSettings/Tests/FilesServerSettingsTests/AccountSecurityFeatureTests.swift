@@ -190,15 +190,11 @@ struct AccountSecurityFeatureTests {
     }
 
     @Test
-    func aChangedPasswordGoesBackWithAMessageOnThePhoneOnly() async {
+    func aChangedPasswordGoesBackWithAMessage() async {
         var state = makeState(password: .present)
         state.changePassword = ChangePasswordFeature.State(serverURL: serverURL, mode: .change)
         let store = makeStore(state: state)
 
-        guard Device.isPhone else {
-            await store.send(.changePassword(.presented(.delegate(.passwordChanged))))
-            return
-        }
         await store.send(.changePassword(.presented(.delegate(.passwordChanged)))) {
             $0.changePassword = nil
             $0.passwordToast = DSToastNotice(L10n.UserManagement.toastPasswordUpdated, after: nil)

@@ -42,7 +42,11 @@ enum TrashRowText {
 
     static func removal(_ item: TrashItem, now: Date, calendar: Calendar) -> String? {
         guard let days = item.daysUntilRemoval(now: now, calendar: calendar) else { return nil }
-        return days == 0 ? L10n.Trash.removedToday : L10n.Trash.removedIn(days)
+        return days == 0 ? L10n.Trash.deletedForGoodToday : L10n.Trash.deletedForGoodIn(days)
+    }
+
+    static func daysLeft(_ item: TrashItem, now: Date, calendar: Calendar) -> String? {
+        item.daysUntilRemoval(now: now, calendar: calendar).map { $0 == 0 ? L10n.Browse.today : $0.formatted() }
     }
 
     /// How long until it goes, as a plain count ("30 days") in the app's language.
@@ -115,5 +119,17 @@ enum TrashRowText {
     @MainActor
     static func sizeText(isDirectory: Bool, size: Int64?) -> String {
         isDirectory ? L10n.Browse.noValue : size.map(FileSizeFormat.string) ?? ""
+    }
+}
+
+extension FileItem {
+    init(trashed name: String, isDirectory: Bool) {
+        self.init(
+            name: name,
+            path: "",
+            dateModified: Self.unknownDate,
+            size: 0,
+            kind: TrashRowText.kind(name, isDirectory: isDirectory)
+        )
     }
 }

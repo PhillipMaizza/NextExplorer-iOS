@@ -277,7 +277,7 @@ struct SharedFeatureTests {
 
         await store.send(.onAppear) { $0.phases[.byMe] = .loading }
         await store.receive(\.sharesResponse) {
-            $0.phases[.byMe] = .failed(FilesClientError.sessionExpired.userMessage)
+            $0.phases[.byMe] = .failed(FilesClientError.sessionExpired.userMessage, reason: .sessionExpired)
         }
         await store.receive(\.usersResponse)
     }

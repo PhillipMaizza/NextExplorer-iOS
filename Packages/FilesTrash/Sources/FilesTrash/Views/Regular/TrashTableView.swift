@@ -33,8 +33,12 @@ public struct TrashTableView: View {
                 )
                 .safeAreaInset(edge: .top, spacing: .zero) {
                     PaneHeader(
-                        title: L10n.Trash.title,
-                        subtitle: footnote.isEmpty || isGuideShown ? nil : footnote,
+                        title: store.isSelecting
+                            ? SelectionTitle.text(count: store.selectedIDs.count)
+                            : L10n.Trash.title,
+                        subtitle: store.isSelecting
+                            ? SelectionTitle.subtitle(count: store.selectedIDs.count, of: store.items.count)
+                            : footnote.isEmpty || isGuideShown ? nil : footnote,
                         inset: PaneInset.sectionHeader,
                         bottom: PaneInset.listGap
                     ) {
@@ -42,7 +46,7 @@ public struct TrashTableView: View {
                             Label { Text(L10n.Trash.emptyTrash) } icon: { MenuIcon.delete.image }
                         }
                         .buttonStyle(.ds(.secondary))
-                        .disabled(store.items.isEmpty || store.isBusy)
+                        .disabled(store.items.isEmpty || store.isBusy || store.isSelecting)
                     }
                 }
                 .paneContentInset()
@@ -140,7 +144,7 @@ public struct TrashTableView: View {
 
     #if os(macOS)
         private var macTable: some View {
-            let columns = TrashSortOption.fit(width: width)
+            let columns = TrashSortOption.fit(width: width, sortedBy: store.sortOption)
             return Table(store.displayedItems, selection: $selection, sortOrder: sortOrder) {
                 TableColumn(L10n.Sort.name, value: \.name) { item in
                     cell(.name, item)
@@ -154,15 +158,15 @@ public struct TrashTableView: View {
                 }
                 if columns.shows(.deletedBy) {
                     TableColumn(L10n.Trash.columnDeletedBy, value: \.sortDeletedBy) { cell(.deletedBy, $0) }
-                        .width(Metrics.deletedByColumnWidth)
+                        .width(min: Metrics.deletedByColumnWidth)
                 }
                 if columns.shows(.deletedOn) {
                     TableColumn(L10n.Trash.columnDeletedOn, value: \.sortDeletedAt) { cell(.deletedOn, $0) }
                         .width(Metrics.dateColumnWidth)
                 }
                 if columns.shows(.removed) {
-                    TableColumn(L10n.Trash.columnRemoved, value: \.sortExpiresAt) { cell(.removed, $0) }
-                        .width(min: Metrics.removedColumnWidth)
+                    TableColumn(L10n.Trash.columnDaysLeft, value: \.sortExpiresAt) { cell(.removed, $0) }
+                        .width(Metrics.removedColumnWidth)
                 }
                 if columns.shows(.size) {
                     TableColumn(L10n.Sort.size, value: \.sortSize) { cell(.size, $0) }

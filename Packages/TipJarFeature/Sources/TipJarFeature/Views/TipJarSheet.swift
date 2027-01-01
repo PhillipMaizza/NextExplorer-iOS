@@ -63,7 +63,7 @@ struct TipJarSheet: View {
                 TipProduct(id: $0, displayName: L10n.TipJar.title, displayPrice: Metrics.placeholderPrice)
             })
             .redacted(reason: .placeholder)
-            .shimmering()
+            .glowing()
             .allowsHitTesting(false)
             .accessibilityHidden(true)
         case let .failed(message, _):

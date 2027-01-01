@@ -9,6 +9,7 @@ import SwiftUI
 private enum Metrics {
     static let rowHeight: CGFloat = .size64
     static let permissionWidth: CGFloat = 150
+    static let folderMinWidth: CGFloat = 240
 }
 
 public struct RegularAccessRulesPane: View {
@@ -23,17 +24,14 @@ public struct RegularAccessRulesPane: View {
     #endif
 
     private var errorMessage: String? {
-        store.errorMessage ?? store.pathError
-    }
-
-    private var showsEmptyGuide: Bool {
-        !store.isUnavailable && store.loaded != nil && store.drafts.isEmpty && errorMessage == nil
-            && store.phase.errorMessage == nil
+        store.pathError
     }
 
     public var body: some View {
         Group {
-            if showsEmptyGuide {
+            if let failure = store.phase.errorMessage {
+                RegularSettingsFailedCard(message: failure) { store.send(.onAppear) }
+            } else if store.showsEmptyGuide {
                 emptyGuide
             } else {
                 FormPage {
@@ -47,8 +45,6 @@ public struct RegularAccessRulesPane: View {
                         }
                         if let errorMessage {
                             DSNote(errorMessage, kind: .error)
-                        } else if let failure = store.phase.errorMessage {
-                            DSNote(failure, kind: .error, actionTitle: L10n.Common.retry) { store.send(.onAppear) }
                         }
                     }
                 }
@@ -102,9 +98,17 @@ public struct RegularAccessRulesPane: View {
             }
             .frame(minHeight: Metrics.rowHeight)
         #else
-            VStack(alignment: .leading, spacing: .space12) {
-                folderRow(rule)
-                ruleControls(rule)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: .space16) {
+                    folder(rule)
+                        .frame(minWidth: Metrics.folderMinWidth, maxWidth: .infinity, alignment: .leading)
+                    ruleControls(rule)
+                        .fixedSize()
+                }
+                VStack(alignment: .leading, spacing: .space12) {
+                    folder(rule)
+                    ruleControls(rule)
+                }
             }
             .padding(.horizontal, .space16)
             .padding(.vertical, .space12)
@@ -122,15 +126,19 @@ public struct RegularAccessRulesPane: View {
             .focused($focusedRuleID, equals: rule.id)
         }
     #else
-        private func folderRow(_ rule: AccessRule) -> some View {
-            DSNavigationRow(
-                title: L10n.ShareUpload.folderLabel,
-                icon: IconKit.folder,
-                accessory: .navigation(
-                    value: rule.isBlank ? L10n.Uploads.reviewChooseFolder : PersonalSpace.trail(rule.path)
-                )
-            ) {
-                store.send(.folderButtonTapped(rule.id))
+        private func folder(_ rule: AccessRule) -> some View {
+            HStack(spacing: .space12) {
+                ItemTile(name: "", isDirectory: true)
+                Text(rule.isBlank ? L10n.Uploads.reviewChooseFolder : PersonalSpace.trail(rule.path))
+                    .type(.body2(.semibold), style: .primaryOnSurface)
+                    .lineLimit(1)
+                    .truncationMode(.head)
+                Button(rule.isBlank ? L10n.MacSettings.choose : L10n.Common.change) {
+                    store.send(.folderButtonTapped(rule.id))
+                }
+                .buttonStyle(.ds(.secondary, size: .small))
+                .fixedSize()
+                .accessibilityHint(L10n.ShareUpload.folderLabel)
             }
         }
     #endif

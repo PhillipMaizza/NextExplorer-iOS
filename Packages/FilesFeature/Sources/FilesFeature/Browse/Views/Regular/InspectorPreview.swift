@@ -14,8 +14,6 @@ private enum Metrics {
     static let paperTopInset: CGFloat = .space24
     static let paperSideInset: CGFloat = .space24
     static let paperRadius: CGFloat = .radiusSmall
-    static let paperShadowRadius: CGFloat = 1.5
-    static let paperShadowOffset: CGFloat = 1
 }
 
 struct InspectorPreview: View {
@@ -123,7 +121,7 @@ struct InspectorPreview: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(Color.regularCard)
             .clipShape(shape)
-            .shadow(color: .regularCardShadow, radius: Metrics.paperShadowRadius, y: Metrics.paperShadowOffset)
+            .elevation(.card)
             .padding(.top, Metrics.paperTopInset)
             .padding(.horizontal, Metrics.paperSideInset)
     }

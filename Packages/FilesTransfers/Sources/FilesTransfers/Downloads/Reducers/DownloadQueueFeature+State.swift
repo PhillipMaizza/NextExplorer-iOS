@@ -15,6 +15,14 @@ public extension DownloadQueueFeature.State {
         return L10n.DownloadQueue.barTitleMany(remainingCount)
     }
 
+    func barDetail(locale: Locale) -> String? {
+        guard let job = currentJob else { return nil }
+        guard remainingCount <= 1 else { return job.fileName }
+        return job.expectedBytes.map {
+            DownloadProgressText.progress(received: job.receivedBytes, total: $0, locale: locale)
+        } ?? DownloadProgressText.bytes(job.receivedBytes, locale: locale)
+    }
+
     var overallProgress: Double? {
         guard !jobs.isEmpty else { return nil }
         return (Double(completedCount) + (currentJob?.progress ?? .zero)) / Double(jobs.count)

@@ -1,8 +1,11 @@
 import ComposableArchitecture
 import CoreModels
+import DesignSystem
+import FilesClient
 @testable import FilesServerSettings
 @testable import FilesSettings
 import FilesSettingsTestSupport
+import Localization
 import Testing
 import TestUtils
 
@@ -187,5 +190,54 @@ struct SettingsMacWindowTests: SettingsFeatureTestSupport {
         let store = makeStore(state: state(user: user, category: .thumbnails))
 
         await store.send(.macWindowAppeared) { $0.windowOwnerAccountID = $0.accountID }
+    }
+
+    @Test("Save before leaving saves first and then goes back or opens the asked page")
+    func savingBeforeLeaving() async {
+        var state = state(user: admin, category: .thumbnails, isThumbnailsDirty: true)
+        state.categoryPath = [.thumbnails]
+        state.prompt = .discardChanges
+        let store = makeStore(state: state)
+        store.dependencies.filesClient.updateThumbnailSettings = { _, draft in draft }
+        await store.send(.leaveSaveConfirmed(.thumbnails)) {
+            $0.prompt = nil
+            $0.savingBeforeLeaving = .back(from: .thumbnails)
+        }
+        await store.receive(\.admin.thumbnailSettings.saveButtonTapped) {
+            $0.admin.thumbnailSettings?.form.saving()
+        }
+        await store.receive(\.admin.thumbnailSettings.saveResponse.success) {
+            $0.savingBeforeLeaving = nil
+            if let draft = $0.admin.thumbnailSettings?.form.draft {
+                $0.admin.thumbnailSettings?.form.saved(draft)
+            }
+        }
+        await store.receive(\.admin.thumbnailSettings.delegate) {
+            $0.admin.savedToast = DSToastNotice(L10n.Settings.changesSaved, after: nil)
+        }
+        await store.receive(\.categoryPathChanged) {
+            $0.categoryPath = []
+        }
+    }
+
+    @Test("A save that fails keeps the page open with the edits")
+    func aFailedSaveStays() async {
+        var state = state(user: admin, category: .thumbnails, isThumbnailsDirty: true)
+        state.pendingSelection = .files
+        let store = makeStore(state: state)
+        store.dependencies.filesClient.updateThumbnailSettings = { _, _ in throw FilesClientError.timedOut }
+        await store.send(.selectionSaveConfirmed) {
+            $0.pendingSelection = nil
+            $0.savingBeforeLeaving = .open(.files, from: .thumbnails)
+        }
+        await store.receive(\.admin.thumbnailSettings.saveButtonTapped) {
+            $0.admin.thumbnailSettings?.form.saving()
+        }
+        await store.receive(\.admin.thumbnailSettings.saveResponse.failure) {
+            $0.savingBeforeLeaving = nil
+            $0.admin.thumbnailSettings?.form.saveFailed(FilesClientError.timedOut.userMessage)
+        }
+        #expect(store.state.macCategory == .thumbnails)
+        #expect(store.state.hasUnsavedChanges(inCategory: .thumbnails))
     }
 }

@@ -23,7 +23,12 @@ struct LoginDiagnosticsButton: View {
                 action: onTap
             )
         } else {
-            MacLoginFooterLink(title: L10n.Login.diagnosticsButton, icon: IconKit.document, action: onTap)
+            MacLoginFooterLink(
+                title: L10n.Login.diagnosticsButton,
+                shortTitle: L10n.Login.logShort,
+                icon: IconKit.document,
+                action: onTap
+            )
         }
     }
 }
@@ -126,7 +131,8 @@ struct LoginDiagnosticsSheet: View {
                     }
                 }
             }
-            .font(.system(.footnote, design: .monospaced))
+            .type(.body3(.regular))
+            .monospaced()
             .textSelection(.enabled)
         }
         .padding(.space16)

@@ -93,6 +93,26 @@
         }
     }
 
+    private struct ArchiveEntryChrome: ViewModifier {
+        let title: String
+        let fileURL: URL
+        let onDismiss: () -> Void
+        @Environment(\.screen) private var screen
+
+        func body(content: Content) -> some View {
+            if screen.usesPadDesign {
+                content.previewChrome(title: title, systemShare: .local(fileURL), onClose: onDismiss)
+            } else {
+                content
+                    .navigationTitle(title)
+                    .navigationBarTitleDisplayMode(.inline)
+                    .navigationBarBackgroundHidden()
+                    .toolbar { ArchiveEntryShare(fileURL: fileURL) }
+                    .toolbar { DismissToolbarItem(L10n.Common.close, action: onDismiss) }
+            }
+        }
+    }
+
     private struct ArchiveImagePreviewView: View {
         let fileName: String
         let fileURL: URL
@@ -116,13 +136,7 @@
                         }
                     }
                     .background(Color.black)
-                    .navigationTitle(fileName)
-                    .navigationBarTitleDisplayMode(.inline)
-                    .navigationBarBackgroundHidden()
-                    .toolbar { ArchiveEntryShare(fileURL: fileURL) }
-                    .toolbar {
-                        DismissToolbarItem(L10n.Common.close, action: onDismiss)
-                    }
+                    .modifier(ArchiveEntryChrome(title: fileName, fileURL: fileURL, onDismiss: onDismiss))
                     .hidesNavigationBar(controls.isHidden)
                     .hidesBottomBar(controls.isHidden)
                     .statusBarHidden(controls.isHidden)
@@ -172,13 +186,7 @@
             NavigationStack {
                 body_
                     .backgroundGradient()
-                    .navigationTitle(item.name)
-                    .navigationBarTitleDisplayMode(.inline)
-                    .navigationBarBackgroundHidden()
-                    .toolbar { ArchiveEntryShare(fileURL: fileURL) }
-                    .toolbar {
-                        DismissToolbarItem(L10n.Common.close, action: onDismiss)
-                    }
+                    .modifier(ArchiveEntryChrome(title: item.name, fileURL: fileURL, onDismiss: onDismiss))
             }
         }
 

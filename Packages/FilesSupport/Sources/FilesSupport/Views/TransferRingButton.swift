@@ -31,6 +31,7 @@ public extension EnvironmentValues {
 }
 
 #if os(iOS)
+    import CoreModels
     import DesignSystem
 
     private enum Metrics {
@@ -92,6 +93,7 @@ public extension EnvironmentValues {
                 }
                 .frame(width: Metrics.size, height: Metrics.size)
             }
+            .accessibilityIdentifier(AccessibilityIdentifiers.Transfers.ring)
             .accessibilityLabel(L10n.Transfers.title)
             .accessibilityValue(accessibilityValue)
         }
@@ -116,22 +118,37 @@ public extension EnvironmentValues {
         .environment(\.transferRing, TransferRing(activity: .running(0.4), hasFailures: true, open: {}))
     }
 
-    private struct TransferRingToolbar: ViewModifier {
+    struct TransferRingItem: View {
         @Environment(\.transferRing) private var ring
+
+        var body: some View {
+            if let ring {
+                TransferRingButton(ring: ring)
+            }
+        }
+    }
+
+    private struct TransferRingToolbar: ViewModifier {
+        let isShown: Bool
+        @Environment(\.transferRing) private var ring
+        @Environment(\.isRegularLayout) private var isRegularLayout
 
         func body(content: Content) -> some View {
             content.toolbar {
-                if let ring {
+                if isShown, let ring {
                     PadToolbarSpacer()
                     ToolbarItem(placement: .topBarTrailing) { TransferRingButton(ring: ring) }
+                    if isRegularLayout {
+                        PadToolbarSpacer()
+                    }
                 }
             }
         }
     }
 
     public extension View {
-        func transferRingToolbar() -> some View {
-            modifier(TransferRingToolbar())
+        func transferRingToolbar(isShown: Bool = true) -> some View {
+            modifier(TransferRingToolbar(isShown: isShown))
         }
     }
 #else

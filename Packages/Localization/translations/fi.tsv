@@ -138,14 +138,8 @@ browse.readyToPaste	Valmis liitettäväksi
 browse.readyToMove	Valmis siirrettäväksi
 browse.actionPasteIntoFolder	Liitä kansioon
 browse.actionClearClipboard	Tyhjennä leikepöytä
-browse.clipboardCopiedOne	%@ kopioitu
-browse.clipboardCopiedMany	%lld kohdetta kopioitu
 browse.progressMoving	Siirretään…
 browse.progressCopying	Kopioidaan…
-browse.transferMoved#one	%lld kohde siirretty
-browse.transferMoved#other	%lld kohdetta siirretty
-browse.transferCopied#one	%lld kohde kopioitu
-browse.transferCopied#other	%lld kohdetta kopioitu
 browse.transferMovedWithSkipped#one	%1$lld kohde siirretty, %2$lld ohitettu
 browse.transferMovedWithSkipped#other	%1$lld kohdetta siirretty, %2$lld ohitettu
 browse.transferCopiedWithSkipped#one	%1$lld kohde kopioitu, %2$lld ohitettu
@@ -366,7 +360,6 @@ createShare.permissionUpload	Lähettää tiedostoja ja kansioita
 createShare.versionsVisible	Näytä tiedostoversiot
 createShare.versionsVisibleHint	Tämän jaon käyttäjät näkevät sen tiedostojen aiemmat versiot ja voivat palauttaa ne, jos heillä on muokkausoikeus.
 createShare.versionsDownload	Lataa versiot
-createShare.passwordAnyoneOnly	Vain kohteelle Kuka tahansa, jolla on linkki. Valitsemasi henkilöt kirjautuvat sisään.
 editShare.title	Muokkaa jakolinkkiä
 editShare.save	Tallenna muutokset
 editShare.passwordKeepHint	Jätä tyhjäksi säilyttääksesi nykyisen salasanan
@@ -527,8 +520,6 @@ trashSettings.unavailableReplaced	Toinen levy sen paikalla
 trashSettings.unavailableUnreadable	Ei luettavissa
 trashSettings.usage	%1$@ / %2$@
 trashSettings.noBudget	ei rajaa
-trashSettings.zoneItems	Kohteet: %1$lld · %2$@
-trashSettings.zoneVersions	Versiot: %1$lld · %2$@
 trashSettings.lastPass	Viimeisin huolto: %@
 trashSettings.lastPassPurged	%1$@ · poistettu: %2$lld
 trashSettings.never	ei vielä
@@ -567,9 +558,6 @@ versionedFiles.sortPath	Polku
 versionedFiles.none	Millään tiedostolla ei ole aiempia versioita.
 versionedFiles.unavailable	Tiedostoversiot ovat vain ylläpitäjien käytettävissä.
 versionedFiles.zoneUnknown	Tuntematon taltio
-versionedFiles.zoneKindPersonal	Käyttäjän %@ henkilökohtainen kansio
-versionedFiles.zoneKindUserVolume	Määritetty taltio %@
-versionedFiles.rowSummary	Versiot: %1$lld · %2$@
 versionedFiles.versionUnavailable	Ei saatavilla
 versionedFiles.versionBy	Tekijä: %@
 versionedFiles.deleteSelectedNone	Poista valitut
@@ -911,7 +899,6 @@ changePassword.fieldConfirmPasswordLabel	Vahvista uusi salasana
 changePassword.fieldConfirmPassword	Kirjoita uusi salasana uudelleen
 changePassword.fieldNewPasswordPrompt	Vähintään %lld merkkiä
 changePassword.submitButton	Päivitä salasana
-changePassword.success	Salasanasi on päivitetty.
 changePassword.addNavigationTitle	Lisää salasana
 changePassword.addIntro	Tämä tili kirjautuu kertakirjautumisella eikä sillä ole vielä salasanaa. Lisää sellainen, jotta voit kirjautua myös sähköpostiosoitteellasi tai käyttäjänimelläsi.
 changePassword.addSubmitButton	Lisää salasana
@@ -919,10 +906,8 @@ changePassword.errorMinLength	Käytä vähintään %lld merkkiä.
 changePassword.errorMismatch	Salasanat eivät täsmää.
 changePassword.wrongCurrent	Nykyinen salasana on väärä.
 twoFactor.navigationTitle	Kaksivaiheinen tunnistautuminen
-twoFactor.offTitle	Kaksivaiheinen tunnistautuminen on pois päältä
 twoFactor.offIntro	Lisää kirjautumiseen toinen vaihe. Salasanan jälkeen syötät koodin todennussovelluksesta.
 twoFactor.turnOnButton	Ota käyttöön
-twoFactor.enrollIntro	Skannaa tämä QR-koodi todennussovelluksellasi tai kirjoita avain käsin. Syötä sitten sovelluksen näyttämä 6-numeroinen koodi.
 twoFactor.stepAddKey	Lisää avain sovellukseesi
 twoFactor.openAppButton	Avaa todennussovelluksessa
 twoFactor.showQRCode	Näytä QR-koodi
@@ -1032,14 +1017,11 @@ login.diagnosticsTitle	Kirjautumisloki
 login.diagnosticsIntro	Tämä loki näyttää, mitä palvelin vastasi kussakin vaiheessa, jotta kirjautumisen epäonnistumisen syy löytyy. Se ei koskaan sisällä salasanaasi, kirjoittamaasi osoitetta tai käyttäjätunnustasi. Lähetä se palvelimen ylläpitäjälle tai kehittäjälle.
 browse.nameErrorReserved	Palvelin käyttää tätä nimeä. Valitse toinen.
 browse.nameErrorSeparators	Nimi ei voi sisältää merkkiä / tai \.
-browse.searchMatchLineLabel	Rivi %lld
 browse.searchTooShort	Kirjoita vähintään %lld merkkiä hakeaksesi alikansioista.
 browse.searchStoppedEarly	Haku pysähtyi aikarajaansa. Nämä ovat toistaiseksi löydetyt tulokset.
 browse.searchFirstOnly	Näytetään ensimmäiset %lld tulosta.
 browse.searchShowMore	Näytä lisää
 browse.searchMatchedByName	Nimi
-browse.searchMatchedByContent	Sisältö
-browse.searchMatchedByBoth	Nimi ja sisältö
 browse.searchInFolder	Kansiossa %@
 browse.searchLineSnippet	rivi %1$lld: ”%2$@”
 createShare.errorPasswordRequired	Anna salasana tai poista salasanasuojaus käytöstä.
@@ -1153,14 +1135,12 @@ macSettings.username	Käyttäjänimi
 macSettings.email	Sähköposti
 macSettings.role	Rooli
 macSettings.roleAdmin	Ylläpitäjä
-macSettings.roleUser	Käyttäjä
 macSettings.status	Tila
 macSettings.statusSignedIn	Kirjauduttu sisään
 macSettings.cache	Välimuisti
 macSettings.cachedFiles	Välimuistin tiedostot
 macSettings.support	Ohje ja tuki
 macSettings.permission	Käyttöoikeus
-macSettings.icon	Kuvake
 menu.go	Siirry
 menu.showAll	Näytä kaikki
 uploads.notifyDone	Lähetykset valmiit
@@ -1419,8 +1399,6 @@ trash.unavailable	Taltio ei käytettävissä
 trash.removedToday	Poistetaan tänään
 trash.timeLeft	Jäljellä %@
 trash.lastDay	Viimeinen päivä
-trash.removedIn#one	Poistetaan %lld päivän päästä
-trash.removedIn#other	Poistetaan %lld päivän päästä
 trash.locationPersonal	Henkilökohtainen kansio
 trash.locationUnknown	Tuntematon sijainti
 trash.deletedByYou	Sinä
@@ -1850,3 +1828,46 @@ serverSettings.detailSeparator	 ·
 settings.maxUploadSize	Latauksen enimmäiskoko
 settings.maxUploadSizeHelp	Tiedostoa kohti, megatavuina. 0 tarkoittaa, ettei rajaa ole.
 uploads.overLimit	Se on suurempi kuin asettamasi latauksen enimmäiskoko.
+browse.clipboardReadyOne	%@ on valmis liitettäväksi
+browse.clipboardReadyMany#one	%lld kohde on valmis liitettäväksi
+browse.clipboardReadyMany#other	%lld kohdetta on valmiina liitettäväksi
+browse.transferMovedTo#one	%1$lld kohde siirretty kansioon %2$@
+browse.transferMovedTo#other	%1$lld kohdetta siirretty kansioon %2$@
+browse.transferCopiedTo#one	%1$lld kohde kopioitu kansioon %2$@
+browse.transferCopiedTo#other	%1$lld kohdetta kopioitu kansioon %2$@
+shared.statOpened	Avattu
+createShare.passwordNeedsLink	Vain linkeille, jotka kuka tahansa voi avata
+uploadSettings.chunkedEnablePlain	Suuret tiedostot lähetetään osissa. Hyödyllinen, jos välityspalvelin rajoittaa tiedostokokoa.
+ffmpegSettings.serverPathHelp	Kirjoita polut sellaisina kuin palvelin ne näkee, ensimmäisestä /-merkistä alkaen. Jos palvelin toimii Dockerissa, ohjelman on oltava myös kontin sisällä.
+searchIndexSettings.purpose	Hae asiakirjojen sisältä ja valitse ohitettavat kansiot.
+folderSizeSettings.purpose	Näytä kansioiden koko ja valitse ohitettavat kansiot.
+activityLog.clearButton	Tyhjennä
+trashSettings.keepDeletedFor	Säilytä poistetut kohteet
+trashSettings.tiersPlain	Sen jälkeen säilyy yksi versio viikossa. Office-tiedoston muokkaus tallentaa version lopuksi ja lisää välissä yllä valittuun tahtiin. Säilytettäväksi valitsemiasi versioita ei koskaan poisteta.
+settings.sectionSorting	Järjestys
+login.helpShort	Ohje
+login.logShort	Loki
+lock.reason	Lukittu asetuksella ”Vaadi kirjautuminen”. Avaa tiedostosi kirjautumalla uudelleen.
+browse.searchHitInText	Tekstissä
+browse.searchHitInBoth	Nimessä ja tekstissä
+browse.searchHitLine	rivi %lld
+offline.thisIPadOnly	Vain tämä iPad
+offline.thisMacOnly	Vain tämä Mac
+trash.columnDaysLeft	Päiviä jäljellä
+trash.deletedForGoodToday	Poistetaan lopullisesti tänään
+trash.deletedForGoodIn#one	Poistetaan lopullisesti %lld päivän kuluttua
+trash.deletedForGoodIn#other	Poistetaan lopullisesti %lld päivän kuluttua
+trash.restoreItems#one	Palauta %lld kohde
+trash.restoreItems#other	Palauta %lld kohdetta
+serverTools.cannotOpenFormats	%@-tiedostoja ei voi avata
+serverTools.purposeFfmpeg	Luo videoiden pikkukuvat ja esikatselut.
+serverTools.purposeFfprobe	Lukee videoiden ja musiikin keston, koon ja muodon.
+serverTools.purposeRipgrep	Etsii sanoja tiedostojen sisältä.
+serverTools.purposeRsync	Kopioi ja siirtää suuria kansioita.
+serverTools.purposeSevenZip	Avaa ja luo arkistoja.
+fileInfo.dateUnknown	Päivämäärä tuntematon
+dialog.keepFile	Säilytä tiedosto
+versionedFiles.deleteVersions#one	Poista %lld versio
+versionedFiles.deleteVersions#other	Poista %lld versiota
+emptyGuide.sessionExpiredTitle	Istuntosi on vanhentunut
+trash.deleteForbidden	Sinulla ei ole enää pääsyä kansioon.

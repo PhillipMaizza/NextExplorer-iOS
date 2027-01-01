@@ -54,6 +54,7 @@ public extension TestPath {
     static let personalDocs = "personal/Docs"
     static let photosVacation = "Photos/Vacation"
     static let shareToken = "share/tok"
+    static let srv = "/srv"
     static let srvMedia = "/srv/media"
     static let srvProjects = "/srv/projects"
     static let tmp = "/tmp"

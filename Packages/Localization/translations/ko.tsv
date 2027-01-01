@@ -133,13 +133,9 @@ browse.readyToPaste	붙여넣기 준비됨
 browse.readyToMove	이동 준비됨
 browse.actionPasteIntoFolder	폴더에 붙여넣기
 browse.actionClearClipboard	클립보드 비우기
-browse.clipboardCopiedOne	%@ 복사됨
-browse.clipboardCopiedMany	항목 %lld개 복사됨
 browse.progressMoving	이동하는 중…
 browse.progressCopying	복사하는 중…
 browse.progressDeleting	삭제하는 중…
-browse.transferMoved#other	항목 %lld개 이동함
-browse.transferCopied#other	항목 %lld개 복사함
 browse.transferMovedWithSkipped#other	항목 %1$lld개 이동, %2$lld개 건너뜀
 browse.transferCopiedWithSkipped#other	항목 %1$lld개 복사, %2$lld개 건너뜀
 browse.transferConflictTitle	항목을 교체할까요?
@@ -343,7 +339,6 @@ createShare.permissionUpload	파일 및 폴더 업로드
 createShare.versionsVisible	파일 버전 표시
 createShare.versionsVisibleHint	이 공유를 사용하는 사람은 파일의 이전 버전을 볼 수 있고, 편집 권한이 있으면 복원할 수 있습니다.
 createShare.versionsDownload	버전 다운로드
-createShare.passwordAnyoneOnly	링크가 있는 모든 사용자에만 해당합니다. 선택한 사용자는 대신 로그인합니다.
 editShare.title	공유 링크 편집
 editShare.save	변경 사항 저장
 editShare.passwordKeepHint	현재 비밀번호를 유지하려면 비워 두세요
@@ -659,7 +654,6 @@ changePassword.fieldConfirmPasswordLabel	새 비밀번호 확인
 changePassword.fieldConfirmPassword	새 비밀번호 다시 입력
 changePassword.fieldNewPasswordPrompt	최소 %lld자
 changePassword.submitButton	비밀번호 업데이트
-changePassword.success	비밀번호가 업데이트되었습니다.
 changePassword.errorMinLength	최소 %lld자를 사용하세요.
 changePassword.errorMismatch	비밀번호가 일치하지 않습니다.
 login.portHint	포트를 추가하세요(예: :3000). 많은 가정용 서버는 표준 포트를 사용하지 않습니다.
@@ -675,14 +669,11 @@ login.errorRateLimited	시도가 너무 많습니다. 몇 분 기다린 후 다�
 login.errorServer	서버에 문제가 발생했습니다 (오류 %lld). 나중에 다시 시도하세요.
 browse.nameErrorReserved	서버에서 사용하는 이름입니다. 다른 이름을 선택하세요.
 browse.nameErrorSeparators	이름에는 / 또는 \를 포함할 수 없습니다.
-browse.searchMatchLineLabel	%lld번째 줄
 browse.searchTooShort	하위 폴더를 검색하려면 %lld자 이상 입력하세요.
 browse.searchStoppedEarly	검색이 시간 제한에 도달해 중단되었습니다. 지금까지 찾은 결과입니다.
 browse.searchFirstOnly	처음 %lld개 결과를 표시합니다.
 browse.searchShowMore	더 보기
 browse.searchMatchedByName	이름
-browse.searchMatchedByContent	내용
-browse.searchMatchedByBoth	이름 및 내용
 browse.searchInFolder	%@ 폴더
 browse.searchLineSnippet	%1$lld행: “%2$@”
 createShare.errorPasswordRequired	비밀번호를 입력하거나 비밀번호 보호를 끄세요.
@@ -841,14 +832,12 @@ macSettings.username	사용자 이름
 macSettings.email	이메일
 macSettings.role	역할
 macSettings.roleAdmin	관리자
-macSettings.roleUser	사용자
 macSettings.status	상태
 macSettings.statusSignedIn	로그인됨
 macSettings.cache	캐시
 macSettings.cachedFiles	캐시된 파일
 macSettings.support	도움말 및 지원
 macSettings.permission	권한
-macSettings.icon	아이콘
 menu.go	이동
 menu.showAll	모두 보기
 uploads.notifyDone	업로드 완료
@@ -1158,8 +1147,6 @@ trashSettings.unavailableReplaced	다른 디스크로 교체됨
 trashSettings.unavailableUnreadable	읽을 수 없음
 trashSettings.usage	%2$@ 중 %1$@
 trashSettings.noBudget	제한 없음
-trashSettings.zoneItems	항목: %1$lld · %2$@
-trashSettings.zoneVersions	버전: %1$lld · %2$@
 trashSettings.lastPass	마지막 유지 관리: %@
 trashSettings.lastPassPurged	%1$@ · 제거됨: %2$lld
 trashSettings.never	아직 없음
@@ -1198,9 +1185,6 @@ versionedFiles.sortPath	경로
 versionedFiles.none	이전 버전이 있는 파일이 없습니다.
 versionedFiles.unavailable	파일 버전은 관리자만 사용할 수 있습니다.
 versionedFiles.zoneUnknown	알 수 없는 볼륨
-versionedFiles.zoneKindPersonal	%@의 개인 폴더
-versionedFiles.zoneKindUserVolume	할당된 볼륨 %@
-versionedFiles.rowSummary	버전: %1$lld · %2$@
 versionedFiles.versionUnavailable	사용 불가
 versionedFiles.versionBy	작성자: %@
 versionedFiles.deleteSelectedNone	선택 항목 삭제
@@ -1297,7 +1281,6 @@ twoFactor.codeAccessibilityLabel	인증 앱 코드
 twoFactor.confirmButton	확인하고 켜기
 twoFactor.copyCodesButton	코드 복사
 twoFactor.copyKeyAccessibilityLabel	설정 키 복사
-twoFactor.enrollIntro	인증 앱으로 이 QR 코드를 스캔하거나 키를 직접 입력하세요. 그런 다음 앱에 표시되는 6자리 코드를 입력하세요.
 twoFactor.stepAddKey	앱에 키 추가
 twoFactor.openAppButton	인증 앱에서 열기
 twoFactor.showQRCode	QR 코드 보기
@@ -1309,7 +1292,6 @@ twoFactor.manageButton	관리
 twoFactor.navigationTitle	2단계 인증
 twoFactor.newCodesButton	새 복구 코드 받기
 twoFactor.offIntro	로그인에 두 번째 단계를 추가합니다. 비밀번호 다음에 인증 앱의 코드를 입력하게 됩니다.
-twoFactor.offTitle	2단계 인증이 꺼져 있습니다
 twoFactor.onTitle	2단계 인증이 켜져 있습니다
 twoFactor.passwordConfirmButton	새 코드 받기
 twoFactor.passwordField	비밀번호
@@ -1397,7 +1379,6 @@ trash.unavailable	볼륨을 사용할 수 없음
 trash.removedToday	오늘 삭제됨
 trash.timeLeft	%@ 남음
 trash.lastDay	마지막 날
-trash.removedIn#other	%lld일 후 삭제됨
 trash.locationPersonal	개인 폴더
 trash.locationUnknown	알 수 없음
 trash.deletedByYou	나
@@ -1805,3 +1786,40 @@ settings.signOutNamedTitle	%@ 계정에서 로그아웃하시겠습니까?
 settings.maxUploadSize	최대 업로드 크기
 settings.maxUploadSizeHelp	파일당, MB 단위입니다. 0은 제한 없음을 뜻합니다.
 uploads.overLimit	설정한 최대 업로드 크기보다 큽니다.
+browse.clipboardReadyOne	%@ 붙여넣기 준비됨
+browse.clipboardReadyMany#other	항목 %lld개 붙여넣기 준비됨
+browse.transferMovedTo#other	항목 %1$lld개를 %2$@(으)로 이동함
+browse.transferCopiedTo#other	항목 %1$lld개를 %2$@(으)로 복사함
+shared.statOpened	열어 봄
+createShare.passwordNeedsLink	누구나 열 수 있는 링크에만 사용
+uploadSettings.chunkedEnablePlain	큰 파일을 여러 부분으로 나누어 보냅니다. 파일 크기를 제한하는 프록시를 사용할 때 유용합니다.
+ffmpegSettings.serverPathHelp	서버에서 보이는 경로를 첫 번째 /부터 입력하세요. 서버가 Docker에서 실행되는 경우 프로그램이 컨테이너 안에도 있어야 합니다.
+searchIndexSettings.purpose	문서 내용을 검색하고 제외할 폴더를 선택합니다.
+folderSizeSettings.purpose	폴더 크기를 표시하고 제외할 폴더를 선택합니다.
+activityLog.clearButton	비우기
+trashSettings.keepDeletedFor	삭제한 항목 보관 기간
+trashSettings.tiersPlain	그 후에는 매주 버전 하나가 남습니다. Office 파일을 편집하면 끝낼 때 버전 하나가 저장되고, 편집 중에도 위에서 설정한 간격으로 더 저장됩니다. 보관하기로 선택한 버전은 삭제되지 않습니다.
+settings.sectionSorting	정렬
+login.helpShort	도움말
+login.logShort	로그
+lock.reason	‘로그인 요구’로 잠겼습니다. 파일을 열려면 다시 로그인하세요.
+browse.searchHitInText	본문에서
+browse.searchHitInBoth	이름과 본문에서
+browse.searchHitLine	%lld번째 줄
+offline.thisIPadOnly	이 iPad만
+offline.thisMacOnly	이 Mac만
+trash.columnDaysLeft	남은 일수
+trash.deletedForGoodToday	오늘 영구 삭제됨
+trash.deletedForGoodIn#other	%lld일 후 영구 삭제됨
+trash.restoreItems#other	항목 %lld개 복원
+serverTools.cannotOpenFormats	%@ 파일을 열 수 없음
+serverTools.purposeFfmpeg	비디오의 썸네일과 미리보기를 만듭니다.
+serverTools.purposeFfprobe	비디오와 음악의 길이, 크기, 형식을 읽습니다.
+serverTools.purposeRipgrep	파일 안의 단어를 검색합니다.
+serverTools.purposeRsync	큰 폴더를 복사하고 이동합니다.
+serverTools.purposeSevenZip	압축 파일을 열고 만듭니다.
+fileInfo.dateUnknown	날짜 알 수 없음
+dialog.keepFile	이 파일 유지
+versionedFiles.deleteVersions#other	버전 %lld개 삭제
+emptyGuide.sessionExpiredTitle	세션이 만료되었습니다
+trash.deleteForbidden	원래 폴더에 더 이상 접근할 수 없습니다.

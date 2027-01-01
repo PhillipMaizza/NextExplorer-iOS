@@ -63,7 +63,7 @@
         @State private var width = CGFloat.infinity
 
         var body: some View {
-            let columns = BrowseTableColumns(width: width)
+            let columns = BrowseTableColumns(width: width, sortedBy: BrowseColumn(sortOption))
             Table(of: FileItem.self, selection: $selection, sortOrder: sortOrder) {
                 TableColumn(L10n.Sort.name, value: \.name) { item in
                     BrowseNameCell(
@@ -94,7 +94,7 @@
                 }
                 if columns.showsKind {
                     TableColumn(L10n.Sort.kind, value: \.kind) { detail(.kind, $0) }
-                        .width(BrowseTableMetrics.kindColumnWidth)
+                        .width(min: BrowseTableMetrics.kindColumnWidth, max: BrowseTableMetrics.kindColumnMaxWidth)
                 }
             } rows: {
                 if let personalSpace {

@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import FilesClient
+import FolderPickerFeature
 import Foundation
 
 public protocol ExcludedPathsSection: SendableMetatype {
@@ -30,6 +31,7 @@ public struct ExcludedPathsSettingsFeature<Section: ExcludedPathsSection> {
         public var phase: SettingsFormPhase = .idle
         public var errorMessage: String?
         var effectiveChoice: Section.Choice?
+        @Presents var folderPicker: DestinationPickerFeature.State?
 
         init(serverURL: URL) {
             self.serverURL = serverURL
@@ -54,6 +56,8 @@ public struct ExcludedPathsSettingsFeature<Section: ExcludedPathsSection> {
         case choiceChanged(Section.Choice)
         case newPathChanged(String)
         case addPathButtonTapped
+        case chooseFolderButtonTapped
+        case folderPicker(PresentationAction<DestinationPickerFeature.Action>)
         case pathToggled(String)
         case discardButtonTapped
         case saveButtonTapped
@@ -152,6 +156,26 @@ public struct ExcludedPathsSettingsFeature<Section: ExcludedPathsSection> {
                 state.addNewPath()
                 return .none
 
+            case .chooseFolderButtonTapped:
+                guard !state.isSaving else { return .none }
+                state.folderPicker = DestinationPickerFeature.State(
+                    serverURL: state.serverURL,
+                    accessRuleStartingAt: ""
+                )
+                return .none
+
+            case let .folderPicker(.presented(.delegate(.confirmed(path)))):
+                state.exclude(path)
+                state.folderPicker = nil
+                return .none
+
+            case .folderPicker(.presented(.delegate(.cancelled))):
+                state.folderPicker = nil
+                return .none
+
+            case .folderPicker:
+                return .none
+
             case let .pathToggled(path):
                 state.togglePath(path)
                 return .none
@@ -187,6 +211,9 @@ public struct ExcludedPathsSettingsFeature<Section: ExcludedPathsSection> {
             case .delegate:
                 return .none
             }
+        }
+        .ifLet(\.$folderPicker, action: \.folderPicker) {
+            DestinationPickerFeature()
         }
     }
 }

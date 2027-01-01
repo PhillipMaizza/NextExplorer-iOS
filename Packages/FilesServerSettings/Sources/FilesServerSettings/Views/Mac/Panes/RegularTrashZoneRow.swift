@@ -11,8 +11,11 @@ struct RegularTrashZoneRow: View {
 
     private var counts: String {
         ServerSettingsMetrics.joined([
-            L10n.TrashSettings.zoneItems(zone.itemCount, ServerSettingsFormat.bytes(zone.usedBytes)),
-            L10n.TrashSettings.zoneVersions(zone.versionCount, ServerSettingsFormat.bytes(zone.versionBytes)),
+            L10n.Common.pair(L10n.Shared.itemCount(zone.itemCount), ServerSettingsFormat.bytes(zone.usedBytes)),
+            L10n.Common.pair(
+                L10n.VersionedFiles.versionCount(zone.versionCount),
+                ServerSettingsFormat.bytes(zone.versionBytes)
+            ),
         ])
     }
 
@@ -40,8 +43,9 @@ struct RegularTrashZoneRow: View {
                     .rotationEffect(.degrees(disclosure.isExpanded ? 180 : 0))
             }
             .type(.body3(.semibold))
-            .foregroundStyle(Color.accent)
+            .foregroundStyle(Color.accentText)
             .contentShape(Rectangle())
+            .dsMinimumHitTarget()
         }
         .buttonStyle(.plain)
         .padding(.top, .space4)

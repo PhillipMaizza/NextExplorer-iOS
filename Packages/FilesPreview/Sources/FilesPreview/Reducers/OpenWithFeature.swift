@@ -31,8 +31,8 @@
                 source.fileName.map(MacRawTextSupport.applies(toFileNamed:)) ?? false
             }
 
-            var printKind: MacPrintKind? {
-                source.fileName.flatMap(MacPrintKind.init(fileName:))
+            var printKind: PreviewPrintKind? {
+                source.fileName.flatMap(PreviewPrintKind.init(fileName:))
             }
         }
 

@@ -9,7 +9,7 @@ import SwiftUI
 
 private enum Metrics {
     static let iconSize: CGFloat = 88
-    static let contentWidth: CGFloat = 520
+    static let contentWidth: CGFloat = .dialogWidthLarge
     static let windowWidth: CGFloat = 600
     static let settingsTopInset: CGFloat = .space48
 }

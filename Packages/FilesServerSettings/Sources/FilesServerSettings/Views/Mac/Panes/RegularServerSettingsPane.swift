@@ -10,7 +10,6 @@ import UniformTypeIdentifiers
 private enum Metrics {
     static let logoSize: CGFloat = .size56
     static let iconRowHeight: CGFloat = 92
-    static let nameFieldWidth: CGFloat = 280
 }
 
 /// The Branding pane: the server's name and icon, edited in place and saved from the header.
@@ -35,40 +34,34 @@ public struct RegularServerSettingsPane: View {
                             size: Metrics.logoSize,
                             overrideImageData: store.pendingLogoData
                         )
-                        Text(L10n.MacSettings.icon)
+                        VStack(alignment: .leading, spacing: .space4) {
+                            Text(store.nameDraft.isEmpty ? L10n.ServerDetails.namePlaceholder : store.nameDraft)
+                                .type(.headline4)
+                            Text(store.serverURL.absoluteString)
+                                .type(.body3(.regular), style: .secondary)
+                                .textSelection(.enabled)
+                        }
+                        .lineLimit(1)
+                        .truncationMode(.middle)
                     }
                 } control: {
                     Button(L10n.ServerDetails.changeLogo) { isChoosingIcon = true }
                         .buttonStyle(.ds(.secondary, size: .small))
                 }
                 .frame(minHeight: Metrics.iconRowHeight)
-                FormRow(L10n.ServerDetails.nameLabel) {
+            }
+            VStack(alignment: .leading, spacing: .space8) {
+                DialogField(L10n.ServerDetails.nameLabel) {
                     DSTextField(
                         L10n.ServerDetails.nameLabel,
                         text: $store.nameDraft.sending(\.nameChanged),
-                        prompt: L10n.ServerDetails.namePlaceholder
+                        prompt: Text(L10n.ServerDetails.namePlaceholder),
+                        error: store.nameError
                     )
-                    .frame(width: Metrics.nameFieldWidth)
                     .onSubmit { store.send(.updateButtonTapped) }
                 }
-                if let nameError = store.nameError {
-                    DSNote(nameError, kind: .error)
-                }
-            }
-            VStack(alignment: .leading, spacing: .space8) {
-                FormGroup {
-                    FormRow(L10n.ServerDetails.urlLabel) {
-                        Text(store.serverURL.absoluteString)
-                            .type(.body2(.regular), style: .secondary)
-                            .lineLimit(1)
-                            .truncationMode(.middle)
-                            .textSelection(.enabled)
-                    }
-                }
+                .frame(maxWidth: .dialogWidthMedium, alignment: .leading)
                 FormFootnote(L10n.ServerDetails.urlFootnote)
-            }
-            if let error = store.errorMessage {
-                DSNote(error, kind: .error)
             }
         }
         .disabled(store.isSaving)

@@ -17,10 +17,10 @@ public struct LockView: View {
     public var body: some View {
         Group {
             #if os(macOS)
-                MacLockView(store: store) { actions }
+                MacLockView(store: store) { unlockButton }
             #elseif os(iOS)
                 if horizontalSizeClass == .regular {
-                    MacLockView(store: store) { actions }
+                    MacLockView(store: store) { unlockButton }
                 } else {
                     LockPhoneView(store: store) {
                         unlockButton
@@ -53,13 +53,6 @@ public struct LockView: View {
         #if os(iOS)
         .resolvingScreen()
         #endif
-    }
-
-    private var actions: some View {
-        VStack(spacing: .space8) {
-            unlockButton
-            signOutButton
-        }
     }
 
     private var unlockButton: some View {

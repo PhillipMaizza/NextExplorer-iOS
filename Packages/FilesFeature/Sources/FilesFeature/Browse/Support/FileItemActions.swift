@@ -29,6 +29,9 @@ extension BrowseFeature.State {
     }
 
     func actions(for picked: [FileItem]) -> FileItemActions {
+        if isSelecting, isSearching, picked.contains(where: { items[id: $0.id] == nil }) {
+            return searchHitActions(for: picked)
+        }
         guard let first = picked.first, let access, picked.allSatisfy({ self.access(for: $0) != nil }) else {
             return FileItemActions()
         }
@@ -54,6 +57,30 @@ extension BrowseFeature.State {
                 : nil,
             canShare: access.canShare && isOnServer && !isRoot,
             canDelete: access.canDelete && !isRoot
+        )
+    }
+
+    private func searchHitActions(for picked: [FileItem]) -> FileItemActions {
+        guard !shouldShowDeviceContent else { return FileItemActions() }
+        let isInOpenFolder = !directoryPath.isEmpty && picked.allSatisfy { $0.id.hasPrefix(directoryPath + "/") }
+        guard isInOpenFolder else {
+            return FileItemActions(
+                canDownload: true,
+                canKeepOffline: true,
+                canExport: true,
+                canCopy: true,
+                canMove: true,
+                canDelete: true
+            )
+        }
+        guard let access else { return FileItemActions() }
+        return FileItemActions(
+            canDownload: access.canDownload,
+            canKeepOffline: access.canDownload,
+            canExport: access.canDownload,
+            canCopy: true,
+            canMove: access.canMove,
+            canDelete: access.canDelete
         )
     }
 }

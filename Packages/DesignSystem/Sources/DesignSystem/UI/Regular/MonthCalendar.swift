@@ -84,12 +84,14 @@ public struct MonthCalendar: View {
                         ? Color.onAccent
                         : isInMonth && isAllowed ? Color.primaryDS : Color.regularChromeDisabled
                 )
-                .frame(maxWidth: .infinity, minHeight: .size32)
+                .frame(maxWidth: .infinity)
+                .regularMinHeight(.regular)
                 .background(
                     RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
                         .fill(isSelected ? Color.accent : Color.clear)
                 )
                 .contentShape(Rectangle())
+                .dsMinimumHitTarget()
         }
         .buttonStyle(.plain)
         .disabled(!isAllowed)

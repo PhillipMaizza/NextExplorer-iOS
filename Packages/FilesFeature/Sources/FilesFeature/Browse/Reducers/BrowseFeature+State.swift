@@ -180,7 +180,7 @@ extension BrowseFeature.State {
     }
 
     var displayedItems: IdentifiedArrayOf<FileItem> {
-        IdentifiedArrayOf.firstWins(BrowseFeature.sorted(
+        IdentifiedArrayOf.firstWins(FileItem.sorted(
             filteredItems,
             by: sortOption,
             direction: sortDirection,
@@ -219,7 +219,11 @@ extension BrowseFeature.State {
     }
 
     var isAllSelected: Bool {
-        hasDisplayedItems && selectedItems.count == displayedItemCount
+        guard !isSearching else {
+            let hits = selectableHits.ids
+            return !hits.isEmpty && selectedItemIDs.isSuperset(of: hits)
+        }
+        return hasDisplayedItems && selectedItems.count == displayedItemCount
     }
 
     var hasDisplayedItems: Bool {

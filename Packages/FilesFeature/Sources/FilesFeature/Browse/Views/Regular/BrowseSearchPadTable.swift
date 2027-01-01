@@ -11,10 +11,12 @@
         let results: SearchResultSections
         let isFailureBannerShown: Bool
         let isInspectorOpen: Bool
+        var selectedIDs: Set<String>?
         let inspectedID: String?
         let favoritePaths: Set<String>
         let serverURL: URL?
         let shareNames: [String: String]
+        var onSelect: (SearchResultItem) -> Void = { _ in }
         let onOpen: (SearchResultItem) -> Void
         let onInspect: (SearchResultItem) -> Void
         let onShowInFolder: (SearchResultItem) -> Void
@@ -32,6 +34,8 @@
             RegularTable(
                 items: [SearchResultItem](),
                 columns: SearchPadColumn.tableColumns,
+                startsFocused: false,
+                selectedIDs: selectedIDs,
                 inspectedID: inspectedID,
                 sections: sections,
                 onOpen: open
@@ -49,15 +53,17 @@
                         .foregroundStyle(Color.secondaryDS)
                 }
             } menu: { result in
-                MacSearchHitMenu(
-                    result: result,
-                    isInOpenFolder: false,
-                    onOpen: { onOpen(result) },
-                    onInfo: { onInspect(result) },
-                    onShowInFolder: { onShowInFolder(result) },
-                    launchFolder: launchFolder(result),
-                    fileActions: { EmptyView() }
-                )
+                if selectedIDs == nil {
+                    MacSearchHitMenu(
+                        result: result,
+                        isInOpenFolder: false,
+                        onOpen: { onOpen(result) },
+                        onInfo: { onInspect(result) },
+                        onShowInFolder: { onShowInFolder(result) },
+                        launchFolder: launchFolder(result),
+                        fileActions: { EmptyView() }
+                    )
+                }
             } swipeActions: { _ in
                 EmptyView()
             }
@@ -96,7 +102,9 @@
         }
 
         private func open(_ result: SearchResultItem) {
-            if isInspectorOpen {
+            if selectedIDs != nil {
+                onSelect(result)
+            } else if isInspectorOpen {
                 guard inspectedID != result.id else { return }
                 onInspect(result)
             } else {

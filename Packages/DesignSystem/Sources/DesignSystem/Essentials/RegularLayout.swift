@@ -97,8 +97,10 @@ private struct ResolvedScreen: ViewModifier {
         #if os(macOS)
             content.environment(\.screen, .mac)
         #else
+            let screen = ScreenClass(sizeClass: sizeClass, size: size)
             content
-                .environment(\.screen, ScreenClass(sizeClass: sizeClass, size: size))
+                .environment(\.screen, screen)
+                .environment(\.fieldSize, screen.isRegular ? .regular : .touch)
                 .onGeometryChange(for: CGSize.self, of: \.size) { size = $0 }
         #endif
     }

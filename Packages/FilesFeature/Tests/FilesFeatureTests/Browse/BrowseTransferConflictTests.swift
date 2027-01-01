@@ -69,7 +69,11 @@ struct BrowseTransferConflictTests {
         gate.open()
         // The clashing row is still listed until the refresh, so the copy takes its place without a new row.
         await BrowseFixtures.receiveCopyIntoOpenFolder(
-            store, listed: [], alreadyListed: [existing], message: L10n.Browse.transferCopied(1), clearsClipboard: true
+            store, listed: [], alreadyListed: [existing], message: L10n.Browse.transferCopiedTo(
+                1,
+                SampleName.documents
+            ),
+            clearsClipboard: true
         )
         #expect(calls.value == ["delete [\"Documents/a.txt\"]", "transfer [\"Inbox/a.txt\"]"])
     }
@@ -137,7 +141,7 @@ struct BrowseTransferConflictTests {
         await BrowseFixtures.receiveCopyIntoOpenFolder(
             store,
             listed: [BrowseFixtures.file(TestFile.spacedText, in: SampleName.documents)],
-            message: L10n.Browse.transferCopied(1),
+            message: L10n.Browse.transferCopiedTo(1, SampleName.documents),
             clearsClipboard: true
         )
     }
@@ -178,7 +182,7 @@ struct BrowseTransferConflictTests {
         await BrowseFixtures.receiveCopyIntoOpenFolder(
             store,
             listed: [BrowseFixtures.file(TestFile.spacedText, in: SampleName.documents)],
-            message: L10n.Browse.transferCopied(1),
+            message: L10n.Browse.transferCopiedTo(1, SampleName.documents),
             clearsClipboard: false
         )
     }

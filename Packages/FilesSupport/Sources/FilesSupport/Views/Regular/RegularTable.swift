@@ -1,6 +1,9 @@
 import CoreModels
 import DesignSystem
 import SwiftUI
+#if os(iOS)
+    import GameController
+#endif
 
 public enum RegularTableMetrics {
     #if os(macOS)
@@ -9,6 +12,14 @@ public enum RegularTableMetrics {
         public static let columnSpacing: CGFloat = .space24
     #endif
     static let rowInset: CGFloat = .space8
+
+    public static func columnsWidth(in width: CGFloat, isSelecting: Bool = false) -> CGFloat {
+        #if os(macOS)
+            width
+        #else
+            width - 2 * rowInset - (isSelecting ? Metrics.selectionIndicator + columnSpacing / 2 : .zero)
+        #endif
+    }
 }
 
 #if os(iOS)
@@ -20,94 +31,8 @@ public enum RegularTableMetrics {
         static let dividerHeight: CGFloat = .space16
         static let sortGlyph: CGFloat = .size12
         static let selectionIndicator: CGFloat = .size20
+        static let reorderHandle: CGFloat = .size40
         static let rowShape = RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
-    }
-
-    public enum RegularTableWidth: Equatable, Sendable {
-        case fixed(CGFloat)
-        case flexible(min: CGFloat)
-
-        var minimum: CGFloat {
-            switch self {
-            case let .fixed(width), let .flexible(min: width): width
-            }
-        }
-    }
-
-    public struct RegularTableSection<Item: Identifiable>: Identifiable {
-        public init(id: String, items: [Item], header: AnyView) {
-            self.id = id
-
-            self.items = items
-
-            self.header = header
-        }
-
-        public let id: String
-        let items: [Item]
-        let header: AnyView
-    }
-
-    public struct RegularTableColumn<ID: Hashable>: Identifiable {
-        public init(id: ID, title: String, width: RegularTableWidth, isSortable: Bool = false) {
-            self.id = id
-
-            self.title = title
-
-            self.width = width
-
-            self.isSortable = isSortable
-        }
-
-        public let id: ID
-        let title: String
-        let width: RegularTableWidth
-        var isSortable = false
-    }
-
-    struct TableColumnsLayout: Layout {
-        let widths: [RegularTableWidth]
-        let spacing: CGFloat
-
-        func resolvedWidths(in total: CGFloat) -> [CGFloat] {
-            let gaps = spacing * CGFloat(max(widths.count - 1, 0))
-            let minimums = widths.reduce(CGFloat.zero) { $0 + $1.minimum }
-            let flexibleMinimums = widths.reduce(CGFloat.zero) { sum, width in
-                if case let .flexible(min) = width {
-                    sum + min
-                } else {
-                    sum
-                }
-            }
-            let extra = max(.zero, total - gaps - minimums)
-            return widths.map { width in
-                switch width {
-                case let .fixed(value): value
-                case let .flexible(min): min + (flexibleMinimums > .zero ? extra * min / flexibleMinimums : .zero)
-                }
-            }
-        }
-
-        func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache _: inout ()) -> CGSize {
-            let total = proposal.width ?? widths.reduce(CGFloat.zero) { $0 + $1.minimum }
-            let resolved = resolvedWidths(in: total)
-            let height = zip(subviews, resolved).reduce(CGFloat.zero) { tallest, pair in
-                max(tallest, pair.0.sizeThatFits(ProposedViewSize(width: pair.1, height: proposal.height)).height)
-            }
-            return CGSize(width: total, height: height)
-        }
-
-        func placeSubviews(in bounds: CGRect, proposal _: ProposedViewSize, subviews: Subviews, cache _: inout ()) {
-            var x = bounds.minX
-            for (subview, width) in zip(subviews, resolvedWidths(in: bounds.width)) {
-                subview.place(
-                    at: CGPoint(x: x, y: bounds.midY),
-                    anchor: .leading,
-                    proposal: ProposedViewSize(width: width, height: bounds.height)
-                )
-                x += width + spacing
-            }
-        }
     }
 
     public struct RegularTable<Item: Identifiable, Column: Hashable, Cell: View, Menu: View, Swipes: View>: View {
@@ -117,14 +42,19 @@ public enum RegularTableMetrics {
         var sortIndicator = SortIndicator.ascending
         var onSort: (Column) -> Void = { _ in }
         var onMove: ((IndexSet, Int) -> Void)?
+        var onCursorMoved: (Item.ID?) -> Void = { _ in }
+        var startsFocused = true
         var selectedIDs: Set<Item.ID>?
         var inspectedID: Item.ID?
         var highlightedID: Item.ID?
         var sections: [RegularTableSection<Item>]?
+        var headerStyle = RegularTableHeader.titles
         let onOpen: (Item) -> Void
         @ViewBuilder let cell: (Column, Item) -> Cell
         @ViewBuilder let menu: (Item) -> Menu
         @ViewBuilder let swipeActions: (Item) -> Swipes
+        @FocusState private var isFocused: Bool
+        @State private var cursorID: Item.ID?
 
         public init(
             items: [Item],
@@ -133,10 +63,13 @@ public enum RegularTableMetrics {
             sortIndicator: SortIndicator = SortIndicator.ascending,
             onSort: @escaping (Column) -> Void = { _ in },
             onMove: ((IndexSet, Int) -> Void)? = nil,
+            onCursorMoved: @escaping (Item.ID?) -> Void = { _ in },
+            startsFocused: Bool = true,
             selectedIDs: Set<Item.ID>? = nil,
             inspectedID: Item.ID? = nil,
             highlightedID: Item.ID? = nil,
             sections: [RegularTableSection<Item>]? = nil,
+            header: RegularTableHeader = .titles,
             onOpen: @escaping (Item) -> Void,
             @ViewBuilder cell: @escaping (Column, Item) -> Cell,
             @ViewBuilder menu: @escaping (Item) -> Menu,
@@ -148,10 +81,13 @@ public enum RegularTableMetrics {
             self.sortIndicator = sortIndicator
             self.onSort = onSort
             self.onMove = onMove
+            self.onCursorMoved = onCursorMoved
+            self.startsFocused = startsFocused
             self.selectedIDs = selectedIDs
             self.inspectedID = inspectedID
             self.highlightedID = highlightedID
             self.sections = sections
+            headerStyle = header
             self.onOpen = onOpen
             self.cell = cell
             self.menu = menu
@@ -183,11 +119,21 @@ public enum RegularTableMetrics {
                     }
                 }
                 .scrollHighlightIntoView(proxy, id: highlightedID)
+                .onChange(of: cursorID) { _, id in
+                    if let id { proxy.scrollTo(id) }
+                    onCursorMoved(id)
+                }
             }
+            .focusable()
+            .focused($isFocused)
+            .focusEffectDisabled()
+            .onKeyPress(keys: [.upArrow, .downArrow, .return, .space], action: press)
+            .onAppear { isFocused = startsFocused && GCKeyboard.coalesced != nil }
             .listStyle(.plain)
             .scrollContentBackground(.hidden)
             .tint(Color.regularChromeText)
             .environment(\.defaultMinListRowHeight, .zero)
+            .environment(\.editMode, .constant(onMove == nil ? .inactive : .active))
             .safeAreaInset(edge: .top, spacing: .zero) {
                 if hasRows {
                     header
@@ -195,9 +141,29 @@ public enum RegularTableMetrics {
             }
         }
 
+        private var shownItems: [Item] {
+            sections.map { $0.flatMap(\.items) } ?? items
+        }
+
+        private func press(_ press: KeyPress) -> KeyPress.Result {
+            let items = shownItems
+            switch press.key {
+            case .upArrow, .downArrow:
+                let step = press.key == .downArrow ? 1 : -1
+                cursorID = TableCursor.moved(from: cursorID, by: step, in: items.map(\.id))
+            default:
+                guard let item = items.first(where: { $0.id == cursorID }) else { return .ignored }
+                onOpen(item)
+            }
+            return .handled
+        }
+
         private func rows(_ items: [Item]) -> some View {
             ForEach(items) { item in
-                Button { onOpen(item) } label: {
+                Button {
+                    cursorID = item.id
+                    onOpen(item)
+                } label: {
                     HStack(spacing: Metrics.columnSpacing / 2) {
                         if let selectedIDs {
                             DSSelectionIndicator(
@@ -215,21 +181,22 @@ public enum RegularTableMetrics {
                         }
                     }
                     .type(.body2(.regular))
+                    .padding(.vertical, .space8)
                     .frame(minHeight: Metrics.rowHeight)
                     .padding(.horizontal, Metrics.rowInset)
+                    .overlay(alignment: .bottom) { rowLine }
                     .contentShape(Metrics.rowShape)
                 }
                 .buttonStyle(RegularTableRowStyle(
                     isInspected: item.id == inspectedID,
+                    isAtCursor: isFocused && item.id == cursorID,
                     isHighlighted: item.id == highlightedID
                 ))
                 .contextMenu { menu(item).labelStyle(.titleAndIcon) }
                 .swipeActions(edge: .trailing) { swipeActions(item) }
                 .listRowInsets(EdgeInsets())
                 .listRowBackground(Color.clear)
-                .listRowSeparatorTint(Color.regularLine)
-                .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] + Metrics.rowInset }
-                .alignmentGuide(.listRowSeparatorTrailing) { $0[.trailing] - Metrics.rowInset }
+                .listRowSeparator(.hidden)
             }
             .onMove(perform: onMove)
         }
@@ -243,14 +210,17 @@ public enum RegularTableMetrics {
                 headerColumns
             }
             .padding(.horizontal, Metrics.rowInset)
+            .padding(.trailing, onMove == nil ? .zero : Metrics.reorderHandle)
             .frame(height: Metrics.headerHeight)
-            .overlay(alignment: .bottom) {
-                Rectangle()
-                    .fill(Color.regularLine)
-                    .frame(height: .borderWidthHairline)
-                    .padding(.horizontal, Metrics.rowInset)
-            }
+            .overlay(alignment: .bottom) { rowLine }
             .background(Color.regularCard)
+        }
+
+        private var rowLine: some View {
+            Rectangle()
+                .fill(Color.regularLine)
+                .frame(height: .borderWidthHairline)
+                .padding(.horizontal, Metrics.rowInset)
         }
 
         private var headerColumns: some View {
@@ -279,8 +249,10 @@ public enum RegularTableMetrics {
                     .type(.body2(isSorted ? .semibold : .regular))
                     .foregroundStyle(Color.regularChromeText)
                     .lineLimit(1)
+                    .redacted(reason: headerStyle == .placeholder ? .placeholder : [])
+                    .glowsWhenRedacted()
                 Spacer(minLength: .zero)
-                if let icon = indicator.icon {
+                if headerStyle == .titles, let icon = indicator.icon {
                     icon
                         .iconFrame(Metrics.sortGlyph)
                         .foregroundStyle(Color.secondaryDS)
@@ -302,12 +274,16 @@ public enum RegularTableMetrics {
 
     private struct RegularTableRowStyle: ButtonStyle {
         let isInspected: Bool
+        let isAtCursor: Bool
         let isHighlighted: Bool
 
         func makeBody(configuration: Configuration) -> some View {
-            configuration.label
-                .foregroundStyle(Color.regularChromeText)
-                .background(Metrics.rowShape.fill(fill(isPressed: configuration.isPressed)))
+            RegularTableRowSurface(
+                fill: fill(isPressed: configuration.isPressed),
+                isAtCursor: isAtCursor
+            ) {
+                configuration.label
+            }
         }
 
         private func fill(isPressed: Bool) -> Color {
@@ -315,9 +291,29 @@ public enum RegularTableMetrics {
                 return .accent.opacity(.opacityWash)
             }
             if isInspected {
-                return .regularSelection
+                return .regularSegment
             }
             return isPressed ? .regularRow : .clear
+        }
+    }
+
+    private struct RegularTableRowSurface<Label: View>: View {
+        let fill: Color
+        let isAtCursor: Bool
+        @ViewBuilder let label: () -> Label
+        @State private var isHovered = false
+
+        var body: some View {
+            label()
+                .foregroundStyle(Color.regularChromeText)
+                .background(Metrics.rowShape.fill(isHovered ? Color.regularChromeHover : .clear))
+                .background(Metrics.rowShape.fill(fill))
+                .overlay {
+                    if isAtCursor {
+                        Metrics.rowShape.strokeBorder(Color.regularFocusRing, lineWidth: .borderWidthFocused)
+                    }
+                }
+                .onHover { isHovered = $0 }
         }
     }
 

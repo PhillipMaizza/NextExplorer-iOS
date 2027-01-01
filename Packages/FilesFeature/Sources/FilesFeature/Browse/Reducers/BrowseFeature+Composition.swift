@@ -162,7 +162,9 @@ extension BrowseFeature {
         }
         .onChange(of: \.items) { old, items in
             Reduce { state, _ in
-                state.selectedItemIDs.formIntersection(items.ids)
+                state.selectedItemIDs.formIntersection(
+                    state.isSearching ? items.ids.union(state.selectableHits.ids) : items.ids
+                )
                 if state.isInfoShowingSelection {
                     return settleSelectionInfo(&state)
                 }

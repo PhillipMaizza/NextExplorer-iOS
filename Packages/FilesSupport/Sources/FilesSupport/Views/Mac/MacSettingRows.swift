@@ -2,6 +2,10 @@ import CoreModels
 import DesignSystem
 import SwiftUI
 
+private enum Metrics {
+    static let unitWidth: CGFloat = .size56
+}
+
 public struct RegularSwitchRow<Label: View>: View {
     let title: String
     let isOn: Binding<Bool>
@@ -37,6 +41,8 @@ public struct RegularStepperRow<Label: View>: View {
     let value: Int
     let range: ClosedRange<Int>
     var step = 1
+    var unit: String?
+    var error: String?
     let onChange: (Int) -> Void
     @ViewBuilder let label: () -> Label
 
@@ -45,6 +51,8 @@ public struct RegularStepperRow<Label: View>: View {
         value: Int,
         range: ClosedRange<Int>,
         step: Int = 1,
+        unit: String? = nil,
+        error: String? = nil,
         onChange: @escaping (Int) -> Void,
         @ViewBuilder label: @escaping () -> Label
     ) {
@@ -52,13 +60,28 @@ public struct RegularStepperRow<Label: View>: View {
         self.value = value
         self.range = range
         self.step = step
+        self.unit = unit
+        self.error = error
         self.onChange = onChange
         self.label = label
     }
 
     public var body: some View {
-        FormRow(label: label) {
-            RegularStepper(label: title, value: value, range: range, step: step, onChange: onChange)
+        VStack(alignment: .leading, spacing: .zero) {
+            FormRow(label: label) {
+                HStack(spacing: .space8) {
+                    RegularStepper(label: title, value: value, range: range, step: step, onChange: onChange)
+                    if let unit {
+                        Text(unit)
+                            .type(.body2(.regular), style: .secondary)
+                            .frame(minWidth: Metrics.unitWidth, alignment: .leading)
+                    }
+                }
+            }
+            if let error {
+                DSNote(error, kind: .error)
+                    .padding([.horizontal, .bottom], .space16)
+            }
         }
     }
 }

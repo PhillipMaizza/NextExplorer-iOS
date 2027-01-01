@@ -98,21 +98,17 @@ public struct MainTabView: View {
                 )
             }
         #else
-            .sheet(isPresented: Binding(
-                get: { store.transfers.transferSheet != nil },
-                set: { if !$0 { store.send(.transfers(.transferSheetPresented(nil))) } }
-            )) {
-                TransfersSheet(
-                    uploads: store.scope(state: \.uploads, action: \.uploads),
-                    downloads: store.scope(state: \.downloadQueue, action: \.downloadQueue),
-                    selected: store.transfers.transferSheet ?? store.transferSheetEntry,
-                    onSelect: { store.send(.transfers(.transferSheetPresented($0))) },
-                    onSignIn: { store.send(.transferSignInButtonTapped) },
-                    onAddCertificate: { store.send(.addCertificateRequested) },
-                    onReviewCertificate: { store.send(.certificateReviewRequested) },
-                    close: { store.send(.transfers(.transferSheetPresented(nil))) }
-                )
+            .overlay(alignment: .topTrailing) {
+                Color.clear
+                    .frame(width: .size44, height: .size44)
+                    .allowsHitTesting(false)
+                    .dsPopover(
+                        isPresented: transfersShown(in: .regular),
+                        attachmentAnchor: .point(.trailing),
+                        toolbarItemID: AccessibilityIdentifiers.Transfers.ring
+                    ) { transfersSheet }
             }
+            .sheet(isPresented: transfersShown(in: .compact)) { transfersSheet }
         #endif
         #if os(iOS)
             .fileMover(
@@ -187,7 +183,8 @@ public struct MainTabView: View {
     }
 
     private var transferRing: TransferRing? {
-        guard horizontalSizeClass != .regular, store.isTransferRingVisible else { return nil }
+        guard store.isTransferRingVisible || (horizontalSizeClass == .regular && store.transfers.transferSheet != nil)
+        else { return nil }
         return TransferRing(
             activity: store.transferRingActivity,
             hasFailures: store.hasTransferFailures,
@@ -197,6 +194,28 @@ public struct MainTabView: View {
             open: { store.send(.transfers(.transferSheetPresented(store.transferSheetEntry))) }
         )
     }
+
+    #if os(iOS)
+        private func transfersShown(in sizeClass: UserInterfaceSizeClass) -> Binding<Bool> {
+            Binding(
+                get: { horizontalSizeClass == sizeClass && store.transfers.transferSheet != nil },
+                set: { if !$0 { store.send(.transfers(.transferSheetPresented(nil))) } }
+            )
+        }
+
+        private var transfersSheet: some View {
+            TransfersSheet(
+                uploads: store.scope(state: \.uploads, action: \.uploads),
+                downloads: store.scope(state: \.downloadQueue, action: \.downloadQueue),
+                selected: store.transfers.transferSheet ?? store.transferSheetEntry,
+                onSelect: { store.send(.transfers(.transferSheetPresented($0))) },
+                onSignIn: { store.send(.transferSignInButtonTapped) },
+                onAddCertificate: { store.send(.addCertificateRequested) },
+                onReviewCertificate: { store.send(.certificateReviewRequested) },
+                close: { store.send(.transfers(.transferSheetPresented(nil))) }
+            )
+        }
+    #endif
 
     @ViewBuilder
     private var shell: some View {

@@ -28,7 +28,7 @@ import FilesSupport
         @FocusedValue(\.printPreview) private var printPreview
         /// The visible section's toolbar refresh, so ⌘R spins and toasts like clicking it.
         @FocusedValue(\.refreshVisibleScreen) private var refreshVisibleScreen
-        @FocusedValue(\.toggleMacSidebar) private var toggleMacSidebar
+        @FocusedValue(\.toggleSidebar) private var toggleSidebar
         @FocusedValue(\.closeInspector) private var closeInspector
         @FocusedValue(\.browseViewOptions) private var viewOptions
         /// Present while an image preview is on screen.
@@ -56,9 +56,9 @@ import FilesSupport
         var body: some Commands {
             let menu = menu
             CommandGroup(replacing: .sidebar) {
-                Button(L10n.Menu.toggleSidebar) { toggleMacSidebar?() }
+                Button(L10n.Menu.toggleSidebar) { toggleSidebar?() }
                     .keyboardShortcut("s", modifiers: [.command, .control])
-                    .disabled(toggleMacSidebar == nil)
+                    .disabled(toggleSidebar == nil)
             }
             CommandGroup(replacing: .appInfo) {
                 Button(L10n.Menu.about) { openWindow(id: RegularAboutView.windowID) }

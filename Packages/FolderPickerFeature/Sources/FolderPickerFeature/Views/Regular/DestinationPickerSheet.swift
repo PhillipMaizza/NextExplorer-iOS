@@ -99,10 +99,9 @@ struct DestinationPickerSheet: View {
                 }
             }
             Spacer(minLength: .space8)
-            DSTextField(
+            RegularSearchField(
                 L10n.Common.search,
-                text: $store.searchQuery.sending(\.searchQueryChanged),
-                prompt: L10n.Common.search
+                text: $store.searchQuery.sending(\.searchQueryChanged)
             )
             .frame(width: PickerMetrics.searchWidth)
         }
@@ -176,8 +175,8 @@ struct DestinationPickerSheet: View {
         pickerList(store.folderRows) {
             ForEach(store.fileRowsBelowFolders) { file in
                 PickerRow(name: file.name, detail: nil, isDirectory: false, showsChevron: false)
-                    .modifier(PadRowSeparator())
                     .padding(.horizontal, Metrics.rowInset)
+                    .modifier(PadRowSeparator())
                     .opacity(.opacityHalf)
                     .accessibilityAddTraits(.isStaticText)
             }

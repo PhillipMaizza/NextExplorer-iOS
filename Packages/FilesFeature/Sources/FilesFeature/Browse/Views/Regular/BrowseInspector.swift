@@ -59,6 +59,7 @@ struct BrowseInspector<More: View>: ViewModifier {
             isFavoriteToggleEnabled: screen.hasLoadedFavorites,
             shares: screen.infoSharedLinks,
             onShare: screen.state.actions(for: item).canShare ? { onShare(item) } : nil,
+            onCopy: screen.state.actions(for: item).canCopy ? { screen.send(.copyButtonTapped(item)) } : nil,
             onOpen: open(item, hit: hit),
             searchHit: hit,
             onShowInFolder: hit.map { hit in { screen.send(.searchResultEnclosingFolderButtonTapped(hit)) } },

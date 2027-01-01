@@ -155,3 +155,19 @@ public extension BrowseBreadcrumbBarMetrics {
         #endif
     }
 }
+
+public extension View {
+    func gridMargin() -> some View {
+        modifier(GridMargin())
+    }
+}
+
+private struct GridMargin: ViewModifier {
+    @Environment(\.isRegularLayout) private var isRegularLayout
+
+    func body(content: Content) -> some View {
+        content
+            .padding(.horizontal, isRegularLayout ? PaneInset.sectionHeader : FileGridMetrics.margin)
+            .padding(.vertical, FileGridMetrics.margin)
+    }
+}

@@ -135,15 +135,9 @@ browse.readyToPaste	Klaar om te plakken
 browse.readyToMove	Klaar om te verplaatsen
 browse.actionPasteIntoFolder	Plak in map
 browse.actionClearClipboard	Klembord wissen
-browse.clipboardCopiedOne	%@ gekopieerd
-browse.clipboardCopiedMany	%lld items gekopieerd
 browse.progressMoving	Verplaatsen…
 browse.progressCopying	Kopiëren…
 browse.progressDeleting	Verwijderen…
-browse.transferMoved#one	%lld item verplaatst
-browse.transferMoved#other	%lld items verplaatst
-browse.transferCopied#one	%lld item gekopieerd
-browse.transferCopied#other	%lld items gekopieerd
 browse.transferMovedWithSkipped#one	%1$lld item verplaatst, %2$lld overgeslagen
 browse.transferMovedWithSkipped#other	%1$lld items verplaatst, %2$lld overgeslagen
 browse.transferCopiedWithSkipped#one	%1$lld item gekopieerd, %2$lld overgeslagen
@@ -357,7 +351,6 @@ createShare.permissionUpload	Bestanden en mappen uploaden
 createShare.versionsVisible	Bestandsversies tonen
 createShare.versionsVisibleHint	Wie deze deellink gebruikt, ziet de eerdere versies van de bestanden en kan ze terugzetten als bewerken is toegestaan.
 createShare.versionsDownload	Versies downloaden
-createShare.passwordAnyoneOnly	Alleen voor Iedereen met de link. Mensen die je kiest, melden zich in plaats daarvan aan.
 editShare.title	Deellink bewerken
 editShare.save	Wijzigingen bewaren
 editShare.passwordKeepHint	Laat leeg om het huidige wachtwoord te behouden
@@ -673,7 +666,6 @@ changePassword.fieldConfirmPasswordLabel	Nieuw wachtwoord bevestigen
 changePassword.fieldConfirmPassword	Voer het nieuwe wachtwoord opnieuw in
 changePassword.fieldNewPasswordPrompt	Minstens %lld tekens
 changePassword.submitButton	Wachtwoord bijwerken
-changePassword.success	Je wachtwoord is bijgewerkt.
 changePassword.errorMinLength	Gebruik minstens %lld tekens.
 changePassword.errorMismatch	De wachtwoorden komen niet overeen.
 login.portHint	Voeg een poort toe, bijvoorbeeld :3000. Veel thuisservers gebruiken niet de standaardpoort.
@@ -689,14 +681,11 @@ login.errorRateLimited	Te veel pogingen. Wacht enkele minuten en probeer het opn
 login.errorServer	De server heeft een probleem ondervonden (fout %lld). Probeer het later opnieuw.
 browse.nameErrorReserved	De server gebruikt die naam. Kies een andere.
 browse.nameErrorSeparators	Een naam mag geen / of \ bevatten.
-browse.searchMatchLineLabel	Regel %lld
 browse.searchTooShort	Typ minstens %lld tekens om in submappen te zoeken.
 browse.searchStoppedEarly	De zoekopdracht is gestopt bij de tijdslimiet. Dit zijn de resultaten die tot nu toe zijn gevonden.
 browse.searchFirstOnly	De eerste %lld resultaten worden getoond.
 browse.searchShowMore	Meer tonen
 browse.searchMatchedByName	Naam
-browse.searchMatchedByContent	Inhoud
-browse.searchMatchedByBoth	Naam en inhoud
 browse.searchInFolder	In %@
 browse.searchLineSnippet	regel %1$lld: ‘%2$@’
 createShare.errorPasswordRequired	Voer een wachtwoord in of schakel wachtwoordbeveiliging uit.
@@ -856,14 +845,12 @@ macSettings.username	Gebruikersnaam
 macSettings.email	E-mail
 macSettings.role	Rol
 macSettings.roleAdmin	Beheerder
-macSettings.roleUser	Gebruiker
 macSettings.status	Status
 macSettings.statusSignedIn	Aangemeld
 macSettings.cache	Cache
 macSettings.cachedFiles	Bestanden in cache
 macSettings.support	Hulp en ondersteuning
 macSettings.permission	Toegang
-macSettings.icon	Symbool
 menu.go	Ga
 menu.showAll	Toon alles
 uploads.notifyDone	Uploads voltooid
@@ -1180,8 +1167,6 @@ trashSettings.unavailableReplaced	Een andere schijf op die plek
 trashSettings.unavailableUnreadable	Onleesbaar
 trashSettings.usage	%1$@ van %2$@
 trashSettings.noBudget	geen limiet
-trashSettings.zoneItems	Items: %1$lld · %2$@
-trashSettings.zoneVersions	Versies: %1$lld · %2$@
 trashSettings.lastPass	Laatste onderhoud: %@
 trashSettings.lastPassPurged	%1$@ · verwijderd: %2$lld
 trashSettings.never	nog niet
@@ -1220,9 +1205,6 @@ versionedFiles.sortPath	Pad
 versionedFiles.none	Geen enkel bestand heeft eerdere versies.
 versionedFiles.unavailable	Bestandsversies zijn alleen beschikbaar voor beheerders.
 versionedFiles.zoneUnknown	Onbekend volume
-versionedFiles.zoneKindPersonal	Persoonlijke map van %@
-versionedFiles.zoneKindUserVolume	Toegewezen volume %@
-versionedFiles.rowSummary	Versies: %1$lld · %2$@
 versionedFiles.versionUnavailable	Niet beschikbaar
 versionedFiles.versionBy	Door %@
 versionedFiles.deleteSelectedNone	Selectie verwijderen
@@ -1319,7 +1301,6 @@ twoFactor.codeAccessibilityLabel	Code van authenticatie-app
 twoFactor.confirmButton	Verifiëren en inschakelen
 twoFactor.copyCodesButton	Codes kopiëren
 twoFactor.copyKeyAccessibilityLabel	Installatiesleutel kopiëren
-twoFactor.enrollIntro	Scan deze QR-code met je authenticatie-app of typ de sleutel handmatig in. Voer daarna de 6-cijferige code in die de app toont.
 twoFactor.stepAddKey	Voeg de sleutel toe aan je app
 twoFactor.openAppButton	Open in authenticator-app
 twoFactor.showQRCode	Toon QR-code
@@ -1331,7 +1312,6 @@ twoFactor.manageButton	Beheren
 twoFactor.navigationTitle	Tweestapsverificatie
 twoFactor.newCodesButton	Nieuwe herstelcodes ophalen
 twoFactor.offIntro	Voeg een tweede stap toe aan het inloggen. Na je wachtwoord voer je een code uit een authenticatie-app in.
-twoFactor.offTitle	Tweestapsverificatie is uitgeschakeld
 twoFactor.onTitle	Tweestapsverificatie is ingeschakeld
 twoFactor.passwordConfirmButton	Nieuwe codes ophalen
 twoFactor.passwordField	Wachtwoord
@@ -1424,8 +1404,6 @@ trash.unavailable	Volume niet beschikbaar
 trash.removedToday	Wordt vandaag verwijderd
 trash.timeLeft	Nog %@
 trash.lastDay	Laatste dag
-trash.removedIn#one	Wordt over %lld dag verwijderd
-trash.removedIn#other	Wordt over %lld dagen verwijderd
 trash.locationPersonal	Persoonlijke map
 trash.locationUnknown	Onbekend
 trash.deletedByYou	U
@@ -1853,3 +1831,46 @@ settings.signOutNamedTitle	%@ afmelden?
 settings.maxUploadSize	Maximale uploadgrootte
 settings.maxUploadSizeHelp	Per bestand, in MB. 0 betekent geen limiet.
 uploads.overLimit	Het is groter dan je maximale uploadgrootte.
+browse.clipboardReadyOne	%@ kan worden geplakt
+browse.clipboardReadyMany#one	%lld item kan worden geplakt
+browse.clipboardReadyMany#other	%lld items kunnen worden geplakt
+browse.transferMovedTo#one	%1$lld item verplaatst naar %2$@
+browse.transferMovedTo#other	%1$lld items verplaatst naar %2$@
+browse.transferCopiedTo#one	%1$lld item gekopieerd naar %2$@
+browse.transferCopiedTo#other	%1$lld items gekopieerd naar %2$@
+shared.statOpened	Geopend
+createShare.passwordNeedsLink	Alleen voor links die iedereen kan openen
+uploadSettings.chunkedEnablePlain	Grote bestanden worden in delen verstuurd. Handig achter een proxy die de bestandsgrootte beperkt.
+ffmpegSettings.serverPathHelp	Voer de paden in zoals de server ze ziet, vanaf de eerste /. Draait de server in Docker, dan moet het programma ook in de container staan.
+searchIndexSettings.purpose	Zoek in documenten en kies mappen om over te slaan.
+folderSizeSettings.purpose	Toon hoe groot mappen zijn en kies mappen om over te slaan.
+activityLog.clearButton	Legen
+trashSettings.keepDeletedFor	Verwijderde items bewaren
+trashSettings.tiersPlain	Daarna blijft er één versie per week over. Bij het bewerken van een Office-bestand wordt aan het eind een versie bewaard, en tussendoor meer in het tempo dat hierboven staat. Versies die je wilt houden, worden nooit verwijderd.
+settings.sectionSorting	Sortering
+login.helpShort	Hulp
+login.logShort	Logboek
+lock.reason	Vergrendeld door ‘Inloggen vereisen’. Meld je opnieuw aan om je bestanden te openen.
+browse.searchHitInText	In tekst
+browse.searchHitInBoth	In naam en tekst
+browse.searchHitLine	regel %lld
+offline.thisIPadOnly	Alleen deze iPad
+offline.thisMacOnly	Alleen deze Mac
+trash.columnDaysLeft	Dagen over
+trash.deletedForGoodToday	Wordt vandaag definitief verwijderd
+trash.deletedForGoodIn#one	Wordt over %lld dag definitief verwijderd
+trash.deletedForGoodIn#other	Wordt over %lld dagen definitief verwijderd
+trash.restoreItems#one	%lld item terugzetten
+trash.restoreItems#other	%lld items terugzetten
+serverTools.cannotOpenFormats	Kan %@-bestanden niet openen
+serverTools.purposeFfmpeg	Maakt miniaturen en voorvertoningen van video’s.
+serverTools.purposeFfprobe	Leest lengte, grootte en formaat van video’s en muziek.
+serverTools.purposeRipgrep	Zoekt naar woorden in bestanden.
+serverTools.purposeRsync	Kopieert en verplaatst grote mappen.
+serverTools.purposeSevenZip	Opent en maakt archieven.
+fileInfo.dateUnknown	Datum onbekend
+dialog.keepFile	Bestand bewaren
+emptyGuide.sessionExpiredTitle	Je sessie is verlopen
+trash.deleteForbidden	Je hebt geen toegang meer tot de map.
+versionedFiles.deleteVersions#one	%lld versie verwijderen
+versionedFiles.deleteVersions#other	%lld versies verwijderen

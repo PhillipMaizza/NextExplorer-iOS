@@ -7,7 +7,6 @@ import Localization
 import SwiftUI
 
 private enum Metrics {
-    static let searchWidth: CGFloat = 240
     static let timeWidth: CGFloat = 100
     static let actorWidth: CGFloat = 120
     static let addressWidth: CGFloat = 140
@@ -37,11 +36,13 @@ public struct RegularActivityLogPane: View {
             if !store.isLogEnabled, store.phase == .loaded {
                 DSNote(L10n.ActivityLog.off, kind: .info)
             }
-            filtersRow
+            #if os(macOS)
+                RegularActivityLogSearch(store: store)
+            #endif
             if store.isLogEnabled || !store.events.isEmpty || store.phase == .loading {
                 eventsTable
             }
-            if let error = store.bannerError {
+            if let error = store.listError ?? store.morePhase.errorMessage {
                 DSNote(error, kind: .error)
             }
         }
@@ -63,52 +64,19 @@ public struct RegularActivityLogPane: View {
             if !store.isRetentionValid {
                 DSNote(L10n.ActivityLog.retentionInvalid, kind: .error)
             }
+            FormRow {
+                FormRowTitle(title: L10n.ActivityLog.clear, subtitle: L10n.ActivityLog.clearMessage)
+            } control: {
+                Button(L10n.ActivityLog.clearButton, role: .destructive) { store.send(.clearButtonTapped) }
+                    .buttonStyle(.ds(.secondary, isLoading: store.clearPhase.isRunning))
+                    .disabled(!store.canClear)
+            }
         }
         .disabled(store.isSavingSettings)
     }
 
     private var isLoadingFirstTime: Bool {
         store.phase == .loading && store.events.isEmpty
-    }
-
-    private var actionLabel: String {
-        store.filter.action.map(ActivityActionLabel.title(for:)) ?? L10n.ActivityLog.anyAction
-    }
-
-    private var filtersRow: some View {
-        HStack(spacing: .space8) {
-            DSTextField(
-                L10n.ActivityLog.searchPlaceholder,
-                text: $store.filter.query.sending(\.queryChanged),
-                prompt: L10n.ActivityLog.searchPlaceholder
-            )
-            .autocorrectionDisabled()
-            .onSubmit { store.send(.searchSubmitted) }
-            .frame(width: Metrics.searchWidth)
-            DSPopup(
-                L10n.ActivityLog.filterAction,
-                valueLabel: actionLabel,
-                selection: $store.filter.action.sending(\.actionFilterChanged)
-            ) {
-                Text(L10n.ActivityLog.anyAction).tag(String?.none)
-                ForEach(store.actions, id: \.self) { action in
-                    Text(ActivityActionLabel.title(for: action)).tag(String?.some(action))
-                }
-            }
-            DSPopup(
-                L10n.ActivityLog.filterOutcome,
-                valueLabel: store.filter.outcome.filterTitle,
-                selection: $store.filter.outcome.sending(\.outcomeFilterChanged)
-            ) {
-                Text(L10n.ActivityLog.anyOutcome).tag(ActivityOutcome?.none)
-                Text(L10n.ActivityLog.outcomeOk).tag(ActivityOutcome?.some(.ok))
-                Text(L10n.ActivityLog.outcomeRefused).tag(ActivityOutcome?.some(.refused))
-            }
-            Spacer(minLength: .zero)
-            RegularRefreshButton(phase: store.refreshPhase) { store.send(.refreshButtonTapped) }
-        }
-        .popupsMatchFields()
-        .disabled(!store.isLogEnabled && store.events.isEmpty)
     }
 
     private var eventsTable: some View {
@@ -135,48 +103,6 @@ public struct RegularActivityLogPane: View {
                 }
             }
         }
-    }
-}
-
-private struct RegularRefreshButton: View {
-    let phase: ActivityLogFeature.RefreshPhase
-    let action: () -> Void
-    @Environment(\.regularTextScale) private var scale
-
-    var body: some View {
-        let side = ControlHeight.small.points(scale: scale)
-        Button(action: action) {
-            ZStack {
-                Text(L10n.ActivityLog.refresh)
-                    .type(.body3(.semibold))
-                    .lineLimit(1)
-                    .opacity(phase.labelOpacity)
-                switch phase {
-                case .idle:
-                    EmptyView()
-                case .running:
-                    DSSpinner(size: .small)
-                case .done:
-                    IconKit.checkmark
-                        .iconFrame(.size12)
-                        .bold()
-                }
-            }
-            .foregroundStyle(phase.foreground)
-            .padding(.horizontal, phase.horizontalPadding)
-            .frame(width: phase.isCompact ? side : nil, height: side)
-            .background(
-                Capsule(style: .continuous)
-                    .fill(phase.fill)
-                    .elevation(.level1)
-            )
-            .contentShape(Capsule(style: .continuous))
-        }
-        .buttonStyle(DSPressableButtonStyle())
-        .allowsHitTesting(!phase.isCompact)
-        .fixedSize()
-        .animation(DSMotion.listDiff, value: phase)
-        .accessibilityLabel(L10n.ActivityLog.refresh)
     }
 }
 

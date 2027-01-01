@@ -187,7 +187,7 @@ struct InspectorPermissionsSection: View {
                     .accentCheckmark()
             } else {
                 IconKit.minus
-                    .foregroundStyle(Color.regularLine)
+                    .foregroundStyle(Color.secondaryDS)
             }
         }
         .frame(width: Metrics.markSize, height: Metrics.markSize)

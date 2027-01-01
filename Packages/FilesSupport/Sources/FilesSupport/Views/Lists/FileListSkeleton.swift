@@ -72,7 +72,7 @@ public struct SkeletonGridCells: View {
 public extension View {
     func skeletonRow(isFirst: Bool = true) -> some View {
         redacted(reason: .placeholder)
-            .shimmering()
+            .glowing()
             .allowsHitTesting(false)
             .spokenAsLoading(isFirst: isFirst)
     }

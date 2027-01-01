@@ -24,6 +24,7 @@ public struct SheetSubject: View {
             ItemTile(name: name, isDirectory: isDirectory, size: .size40)
             VStack(alignment: .leading, spacing: .space4) {
                 DSTextField(L10n.CreateShare.sectionLabel, text: label, prompt: name)
+                    .environment(\.hasOuterFieldLabel, true)
                 if !location.isEmpty {
                     Text(PersonalSpace.trail(location))
                         .type(.caption(.regular), style: .secondary)

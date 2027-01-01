@@ -118,7 +118,7 @@ struct SharedSegmentList: View {
     }
 
     /// Redacted stand ins that sit in the same grouped `List` as the real rows (and the Mac
-    /// table's skeleton rows). Shine suppressed under Reduce Motion.
+    /// table's skeleton rows). The glow holds still under Reduce Motion.
     static let placeholderShares: [Share] = Constants.skeletonNameLengths.enumerated().map { index, length in
         Share(
             id: "skeleton/\(index)", shareToken: "MMMMMMMMMM", ownerId: "skeleton",
@@ -141,7 +141,7 @@ struct SharedSegmentList: View {
                     onTap: {}
                 )
                 .redacted(reason: .placeholder)
-                .shimmering()
+                .glowing()
                 .allowsHitTesting(false)
                 .listRowInsets(EdgeInsets())
                 .listRowBackground(Color.backgroundSecondary)
@@ -199,7 +199,7 @@ struct SharedSegmentList: View {
         if listPhase == .loading {
             SharedPeopleRail(options: Self.placeholderPeople, selection: .all, onSelect: { _ in })
                 .redacted(reason: .placeholder)
-                .shimmering()
+                .glowing()
                 .allowsHitTesting(false)
                 .accessibilityHidden(true)
                 .railCard()

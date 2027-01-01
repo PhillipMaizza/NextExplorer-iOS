@@ -85,8 +85,8 @@ struct BrowseDropReducerTests {
             }
         }
         await store.receive(\.transfer.delegate.transferred) {
-            $0.transfer.transferSuccessMessage = L10n.Browse.transferMoved(moved.count)
-            $0.toast.raise(.transferred(L10n.Browse.transferMoved(moved.count), canUndo: true))
+            $0.transfer.transferSuccessMessage = L10n.Browse.transferMovedTo(moved.count, TestFolder.archive)
+            $0.toast.raise(.transferred(L10n.Browse.transferMovedTo(moved.count, TestFolder.archive), canUndo: true))
             $0.items = IdentifiedArray(uniqueElements: remaining)
         }
         await store.receive(.delegate(.directoryContentsChanged))

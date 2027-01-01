@@ -143,23 +143,9 @@ browse.readyToPaste	جاهز للصق
 browse.readyToMove	جاهز للنقل
 browse.actionPasteIntoFolder	لصق في المجلد
 browse.actionClearClipboard	مسح الحافظة
-browse.clipboardCopiedOne	تم نسخ %@
-browse.clipboardCopiedMany	تم نسخ %lld عنصر
 browse.progressMoving	جارٍ النقل…
 browse.progressCopying	جارٍ النسخ…
 browse.progressDeleting	جارٍ الحذف…
-browse.transferMoved#zero	تم نقل %lld عنصر
-browse.transferMoved#one	تم نقل %lld عنصر
-browse.transferMoved#two	تم نقل %lld عنصرين
-browse.transferMoved#few	تم نقل %lld عناصر
-browse.transferMoved#many	تم نقل %lld عنصرًا
-browse.transferMoved#other	تم نقل %lld عنصر
-browse.transferCopied#zero	تم نسخ %lld عنصر
-browse.transferCopied#one	تم نسخ %lld عنصر
-browse.transferCopied#two	تم نسخ %lld عنصرين
-browse.transferCopied#few	تم نسخ %lld عناصر
-browse.transferCopied#many	تم نسخ %lld عنصرًا
-browse.transferCopied#other	تم نسخ %lld عنصر
 browse.transferMovedWithSkipped#zero	تم نقل %1$lld عنصر، وتم تخطي %2$lld
 browse.transferMovedWithSkipped#one	تم نقل %1$lld عنصر، وتم تخطي %2$lld
 browse.transferMovedWithSkipped#two	تم نقل %1$lld عنصرين، وتم تخطي %2$lld
@@ -409,7 +395,6 @@ createShare.permissionUpload	رفع الملفات والمجلدات
 createShare.versionsVisible	إظهار إصدارات الملفات
 createShare.versionsVisibleHint	يرى مستخدمو هذه المشاركة الإصدارات السابقة لملفاتها، ويمكنهم استعادتها إذا كان مسموحًا لهم بالتعديل.
 createShare.versionsDownload	تنزيل الإصدارات
-createShare.passwordAnyoneOnly	فقط لـ «أي شخص لديه الرابط». الأشخاص الذين تختارهم يسجلون الدخول بدلاً من ذلك.
 editShare.title	تحرير رابط المشاركة
 editShare.save	حفظ التغييرات
 editShare.passwordKeepHint	اتركه فارغًا للاحتفاظ بكلمة السر الحالية
@@ -725,7 +710,6 @@ changePassword.fieldConfirmPasswordLabel	تأكيد كلمة السر الجدي
 changePassword.fieldConfirmPassword	أعد إدخال كلمة السر الجديدة
 changePassword.fieldNewPasswordPrompt	‏%lld حرفًا على الأقل
 changePassword.submitButton	تحديث كلمة السر
-changePassword.success	تم تحديث كلمة سرك.
 changePassword.errorMinLength	استخدم %lld حرفًا على الأقل.
 changePassword.errorMismatch	كلمتا السر غير متطابقتين.
 login.portHint	أضف منفذًا، مثل ‎:3000. كثير من الخوادم المنزلية لا تستخدم المنفذ القياسي.
@@ -741,14 +725,11 @@ login.errorRateLimited	محاولات كثيرة جدًا. يُرجى الانت
 login.errorServer	واجه الخادم مشكلة (خطأ %lld). يُرجى إعادة المحاولة لاحقًا.
 browse.nameErrorReserved	يستخدم الخادم هذا الاسم. اختر اسمًا آخر.
 browse.nameErrorSeparators	لا يمكن أن يحتوي الاسم على / أو \.
-browse.searchMatchLineLabel	السطر %lld
 browse.searchTooShort	اكتب %lld أحرف على الأقل للبحث في المجلدات الفرعية.
 browse.searchStoppedEarly	توقف البحث عند حده الزمني. هذه هي النتائج التي عُثر عليها حتى الآن.
 browse.searchFirstOnly	يتم عرض أول %lld من النتائج.
 browse.searchShowMore	عرض المزيد
 browse.searchMatchedByName	الاسم
-browse.searchMatchedByContent	المحتوى
-browse.searchMatchedByBoth	الاسم والمحتوى
 browse.searchInFolder	في %@
 browse.searchLineSnippet	السطر %1$lld: «%2$@»
 createShare.errorPasswordRequired	أدخل كلمة سر أو أوقف الحماية بكلمة سر.
@@ -912,14 +893,12 @@ macSettings.username	اسم المستخدم
 macSettings.email	البريد الإلكتروني
 macSettings.role	الدور
 macSettings.roleAdmin	مسؤول
-macSettings.roleUser	مستخدم
 macSettings.status	الحالة
 macSettings.statusSignedIn	مسجّل الدخول
 macSettings.cache	ذاكرة التخزين المؤقت
 macSettings.cachedFiles	الملفات المخزنة مؤقتًا
 macSettings.support	المساعدة والدعم
 macSettings.permission	الإذن
-macSettings.icon	الأيقونة
 menu.go	انتقال
 menu.showAll	عرض الكل
 uploads.notifyDone	اكتمل الرفع
@@ -1268,8 +1247,6 @@ trashSettings.unavailableReplaced	قرص آخر في مكانها
 trashSettings.unavailableUnreadable	غير قابلة للقراءة
 trashSettings.usage	%1$@ من %2$@
 trashSettings.noBudget	بلا حد
-trashSettings.zoneItems	العناصر: %1$lld · %2$@
-trashSettings.zoneVersions	الإصدارات: %1$lld · %2$@
 trashSettings.lastPass	آخر صيانة: %@
 trashSettings.lastPassPurged	%1$@ · أُزيل: %2$lld
 trashSettings.never	لم تحدث بعد
@@ -1308,9 +1285,6 @@ versionedFiles.sortPath	المسار
 versionedFiles.none	لا يوجد ملف له إصدارات سابقة.
 versionedFiles.unavailable	إصدارات الملفات متاحة للمشرفين فقط.
 versionedFiles.zoneUnknown	وحدة تخزين غير معروفة
-versionedFiles.zoneKindPersonal	المجلد الشخصي لـ %@
-versionedFiles.zoneKindUserVolume	وحدة التخزين المخصصة %@
-versionedFiles.rowSummary	الإصدارات: %1$lld · %2$@
 versionedFiles.versionUnavailable	غير متاح
 versionedFiles.versionBy	بواسطة %@
 versionedFiles.deleteSelectedNone	حذف المحدد
@@ -1407,7 +1381,6 @@ twoFactor.codeAccessibilityLabel	رمز تطبيق المصادقة
 twoFactor.confirmButton	تحقق وتشغيل
 twoFactor.copyCodesButton	نسخ الرموز
 twoFactor.copyKeyAccessibilityLabel	نسخ مفتاح الإعداد
-twoFactor.enrollIntro	امسح رمز QR هذا بتطبيق المصادقة، أو اكتب المفتاح يدويًا. ثم أدخل الرمز المكوّن من 6 أرقام الذي يعرضه التطبيق.
 twoFactor.stepAddKey	أضف المفتاح إلى تطبيقك
 twoFactor.openAppButton	فتح في تطبيق المصادقة
 twoFactor.showQRCode	إظهار رمز QR
@@ -1419,7 +1392,6 @@ twoFactor.manageButton	إدارة
 twoFactor.navigationTitle	المصادقة الثنائية
 twoFactor.newCodesButton	الحصول على رموز استرداد جديدة
 twoFactor.offIntro	أضف خطوة ثانية لتسجيل الدخول. بعد كلمة السر ستدخل رمزًا من تطبيق المصادقة.
-twoFactor.offTitle	المصادقة الثنائية متوقفة
 twoFactor.onTitle	المصادقة الثنائية قيد التشغيل
 twoFactor.passwordConfirmButton	الحصول على رموز جديدة
 twoFactor.passwordField	كلمة السر
@@ -1532,12 +1504,6 @@ trash.unavailable	وحدة التخزين غير متاحة
 trash.removedToday	يُزال اليوم
 trash.timeLeft	متبقٍ: %@
 trash.lastDay	اليوم الأخير
-trash.removedIn#zero	يُزال بعد (أيام): %lld
-trash.removedIn#one	يُزال بعد (أيام): %lld
-trash.removedIn#two	يُزال بعد (أيام): %lld
-trash.removedIn#few	يُزال بعد (أيام): %lld
-trash.removedIn#many	يُزال بعد (أيام): %lld
-trash.removedIn#other	يُزال بعد (أيام): %lld
 trash.locationPersonal	المجلد الشخصي
 trash.locationUnknown	موقع غير معروف
 trash.deletedByYou	أنت
@@ -2045,3 +2011,70 @@ settings.signOutNamedTitle	هل تريد تسجيل خروج %@؟
 settings.maxUploadSize	الحد الأقصى لحجم الرفع
 settings.maxUploadSizeHelp	لكل ملف، بالميغابايت. 0 يعني بلا حد.
 uploads.overLimit	حجمه أكبر من الحد الأقصى الذي حددته للرفع.
+browse.clipboardReadyOne	%@ جاهز للصق
+browse.clipboardReadyMany#zero	العناصر الجاهزة للصق: %lld
+browse.clipboardReadyMany#one	العناصر الجاهزة للصق: %lld
+browse.clipboardReadyMany#two	العناصر الجاهزة للصق: %lld
+browse.clipboardReadyMany#few	العناصر الجاهزة للصق: %lld
+browse.clipboardReadyMany#many	العناصر الجاهزة للصق: %lld
+browse.clipboardReadyMany#other	العناصر الجاهزة للصق: %lld
+browse.transferMovedTo#zero	العناصر المنقولة إلى %2$@: %1$lld
+browse.transferMovedTo#one	العناصر المنقولة إلى %2$@: %1$lld
+browse.transferMovedTo#two	العناصر المنقولة إلى %2$@: %1$lld
+browse.transferMovedTo#few	العناصر المنقولة إلى %2$@: %1$lld
+browse.transferMovedTo#many	العناصر المنقولة إلى %2$@: %1$lld
+browse.transferMovedTo#other	العناصر المنقولة إلى %2$@: %1$lld
+browse.transferCopiedTo#zero	العناصر المنسوخة إلى %2$@: %1$lld
+browse.transferCopiedTo#one	العناصر المنسوخة إلى %2$@: %1$lld
+browse.transferCopiedTo#two	العناصر المنسوخة إلى %2$@: %1$lld
+browse.transferCopiedTo#few	العناصر المنسوخة إلى %2$@: %1$lld
+browse.transferCopiedTo#many	العناصر المنسوخة إلى %2$@: %1$lld
+browse.transferCopiedTo#other	العناصر المنسوخة إلى %2$@: %1$lld
+shared.statOpened	آخر فتح
+createShare.passwordNeedsLink	للروابط المفتوحة للجميع فقط
+uploadSettings.chunkedEnablePlain	تُرسل الملفات الكبيرة على أجزاء. مفيد خلف وكيل يحد من حجم الملفات.
+ffmpegSettings.serverPathHelp	أدخل المسارات كما يراها الخادم، بدءًا من أول /. إذا كان الخادم يعمل في Docker، فيجب أن يكون البرنامج داخل الحاوية أيضًا.
+searchIndexSettings.purpose	ابحث داخل المستندات واختر المجلدات المراد تخطيها.
+folderSizeSettings.purpose	اعرض حجم المجلدات واختر المجلدات المراد تخطيها.
+activityLog.clearButton	إفراغ
+trashSettings.keepDeletedFor	الاحتفاظ بالعناصر المحذوفة لمدة
+trashSettings.tiersPlain	بعد ذلك يبقى إصدار واحد لكل أسبوع. عند تعديل ملف Office يُحفظ إصدار عند الانتهاء، وإصدارات أخرى أثناء ذلك بالوتيرة المحددة أعلاه. الإصدارات التي اخترت الاحتفاظ بها لا تُزال أبدًا.
+settings.sectionSorting	الفرز
+login.helpShort	مساعدة
+login.logShort	السجل
+lock.reason	مقفل بسبب «طلب تسجيل الدخول». سجّل الدخول مرة أخرى لفتح ملفاتك.
+browse.searchHitInText	في النص
+browse.searchHitInBoth	في الاسم والنص
+browse.searchHitLine	السطر %lld
+offline.thisIPadOnly	هذا الـ iPad فقط
+offline.thisMacOnly	هذا الـ Mac فقط
+trash.columnDaysLeft	الأيام المتبقية
+trash.deletedForGoodToday	يُحذف نهائيًا اليوم
+trash.deletedForGoodIn#zero	يُحذف نهائيًا خلال %lld يوم
+trash.deletedForGoodIn#one	يُحذف نهائيًا خلال %lld يوم
+trash.deletedForGoodIn#two	يُحذف نهائيًا خلال %lld يومين
+trash.deletedForGoodIn#few	يُحذف نهائيًا خلال %lld أيام
+trash.deletedForGoodIn#many	يُحذف نهائيًا خلال %lld يومًا
+trash.deletedForGoodIn#other	يُحذف نهائيًا خلال %lld يوم
+trash.restoreItems#zero	استعادة %lld عنصر
+trash.restoreItems#one	استعادة %lld عنصر
+trash.restoreItems#two	استعادة %lld عنصرين
+trash.restoreItems#few	استعادة %lld عناصر
+trash.restoreItems#many	استعادة %lld عنصرًا
+trash.restoreItems#other	استعادة %lld عنصر
+serverTools.cannotOpenFormats	يتعذر فتح ملفات %@
+serverTools.purposeFfmpeg	ينشئ صورًا مصغرة ومعاينات لمقاطع الفيديو.
+serverTools.purposeFfprobe	يقرأ مدة مقاطع الفيديو والموسيقى وحجمها وتنسيقها.
+serverTools.purposeRipgrep	يبحث عن الكلمات داخل الملفات.
+serverTools.purposeRsync	ينسخ المجلدات الكبيرة وينقلها.
+serverTools.purposeSevenZip	يفتح الأرشيفات وينشئها.
+fileInfo.dateUnknown	التاريخ غير معروف
+dialog.keepFile	احتفظ بالملف
+versionedFiles.deleteVersions#zero	حذف %lld إصدار
+versionedFiles.deleteVersions#one	حذف %lld إصدار
+versionedFiles.deleteVersions#two	حذف %lld إصدارين
+versionedFiles.deleteVersions#few	حذف %lld إصدارات
+versionedFiles.deleteVersions#many	حذف %lld إصدارًا
+versionedFiles.deleteVersions#other	حذف %lld إصدار
+emptyGuide.sessionExpiredTitle	انتهت صلاحية جلستك
+trash.deleteForbidden	لم يعد لديك حق الوصول إلى مجلده.

@@ -14,13 +14,14 @@ struct VersionTimelineEntry<Content: View>: View {
     let isCurrent: Bool
     let isLast: Bool
     let line: Color
+    var dot: Color?
     let surface: Color
     @ViewBuilder let content: () -> Content
 
     var body: some View {
         HStack(alignment: .top, spacing: Metrics.dotGap) {
             Circle()
-                .strokeBorder(isCurrent ? Color.accent : line, lineWidth: Metrics.dotStroke)
+                .strokeBorder(isCurrent ? Color.accent : dot ?? line, lineWidth: Metrics.dotStroke)
                 .background(Circle().fill(isCurrent ? Color.accent : surface))
                 .frame(width: Metrics.dotSize, height: Metrics.dotSize)
                 .padding(.top, .space2)

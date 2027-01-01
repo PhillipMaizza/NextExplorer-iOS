@@ -62,7 +62,7 @@ struct ClientCertificateMacForm: View {
                                     .truncationMode(.middle)
                                 Spacer(minLength: .zero)
                                 Button(L10n.ClientCertificate.chooseAnother) { store.send(.chooseFileButtonTapped) }
-                                    .buttonStyle(.ds(.primary, size: .small))
+                                    .buttonStyle(.ds(.secondary, size: .small))
                             }
                         }
                     }

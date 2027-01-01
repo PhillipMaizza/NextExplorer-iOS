@@ -90,8 +90,8 @@ extension BrowseTabFeatureTests {
         }
         await store.receive(\.path[id: id].transfer.delegate.transferred) {
             $0.path[id: id]?.transfer.transferSuccessMessage = BrowseFixtures
-                .onScreenTransferMessage(L10n.Browse.transferCopied(1))
-            if let toast = BrowseFixtures.onScreenTransferToast(L10n.Browse.transferCopied(1)) {
+                .onScreenTransferMessage(L10n.Browse.transferCopiedTo(1, TestFolder.docs))
+            if let toast = BrowseFixtures.onScreenTransferToast(L10n.Browse.transferCopiedTo(1, TestFolder.docs)) {
                 $0.path[id: id]?.toast.raise(toast)
             }
             $0.path[id: id]?.items = [misc, copy]

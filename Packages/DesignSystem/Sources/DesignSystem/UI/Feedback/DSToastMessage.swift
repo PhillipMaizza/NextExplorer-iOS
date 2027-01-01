@@ -245,6 +245,7 @@ public struct DSToastMessage: Equatable, Identifiable {
         _ text: String,
         id: String,
         icon: Image,
+        tint: Color = .accentText,
         transfer: Transfer,
         action: (title: String, run: () -> Void)? = nil
     ) -> DSToastMessage {
@@ -253,7 +254,7 @@ public struct DSToastMessage: Equatable, Identifiable {
             id: id,
             icon: icon,
             text: text,
-            tint: .accentText,
+            tint: tint,
             actionTitle: action?.title,
             action: action?.run,
             transfer: transfer
@@ -280,8 +281,9 @@ public struct DSToastMessage: Equatable, Identifiable {
         self.kind = kind
         self.id = id
         self.icon = icon
-        self.text = text
-        self.detail = detail
+        let sentences = ToastSentences(text)
+        self.text = detail == nil ? sentences.title : text
+        self.detail = detail ?? sentences.detail
         self.tint = tint
         self.actionTitle = actionTitle
         self.action = action

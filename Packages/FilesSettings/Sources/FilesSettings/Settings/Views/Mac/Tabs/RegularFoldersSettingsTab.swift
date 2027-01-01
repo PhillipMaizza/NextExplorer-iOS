@@ -14,10 +14,10 @@ struct RegularFoldersSettingsTab: View {
     var body: some View {
         FormPage {
             VStack(alignment: .leading, spacing: .space8) {
-                FormGroup(L10n.Settings.rowDefaultSort) {
-                    FormRow(L10n.Settings.rowDefaultSort) {
+                FormGroup(L10n.Settings.sectionSorting) {
+                    FormRow(L10n.Sort.sheetTitle) {
                         DSPopup(
-                            L10n.Settings.rowDefaultSort,
+                            L10n.Sort.sheetTitle,
                             valueLabel: defaultSortOption.title,
                             selection: $defaultSortOption
                         ) {

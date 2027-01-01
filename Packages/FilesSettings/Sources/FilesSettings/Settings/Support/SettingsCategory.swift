@@ -94,8 +94,8 @@ public enum SettingsCategory: String, CaseIterable, Identifiable, Sendable {
         case .thumbnails: L10n.ThumbnailSettings.subtitle
         case .accessRules: L10n.AccessRules.subtitle
         case .uploads: L10n.UploadSettings.subtitle
-        case .searchIndex: L10n.SearchIndexSettings.subtitle
-        case .folderSize: L10n.FolderSizeSettings.subtitle
+        case .searchIndex: L10n.SearchIndexSettings.purpose
+        case .folderSize: L10n.FolderSizeSettings.purpose
         case .ffmpeg: L10n.FfmpegSettings.subtitle
         case .activity: L10n.ActivityLog.subtitle
         case .serverTools: L10n.ServerTools.subtitle

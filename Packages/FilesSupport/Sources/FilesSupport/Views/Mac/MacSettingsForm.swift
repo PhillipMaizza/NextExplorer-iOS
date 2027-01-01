@@ -16,15 +16,10 @@ public struct RegularPaneSaveButton: View {
     }
 
     public var body: some View {
-        HStack(spacing: .space8) {
-            if isSaving {
-                DSSpinner(size: .small)
-            }
-            Button(title, action: action)
-                .buttonStyle(.ds(.primary))
-                .keyboardShortcut(.defaultAction)
-                .disabled(!isEnabled)
-        }
+        Button(title, action: action)
+            .buttonStyle(.ds(.primary, isLoading: isSaving))
+            .keyboardShortcut(.defaultAction)
+            .disabled(!isEnabled)
     }
 }
 

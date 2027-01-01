@@ -26,4 +26,12 @@ public struct PathCrumb: Equatable, Sendable {
             )
         }
     }
+
+    public static func serverTrail(for path: String, below root: String) -> [PathCrumb] {
+        let base = root == "/" ? "" : root
+        let segments = path.dropFirst(path.hasPrefix(base) ? base.count : 0).split(separator: "/").map(String.init)
+        return [PathCrumb(title: root, path: root)] + segments.indices.map { index in
+            PathCrumb(title: segments[index], path: ([base] + segments[...index]).joined(separator: "/"))
+        }
+    }
 }

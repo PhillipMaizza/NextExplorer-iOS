@@ -133,18 +133,15 @@ private struct SelectableRow: ViewModifier {
 }
 
 public struct DSTableRowButton<Label: View>: View {
-    let isShaded: Bool
     let isSelected: Bool
     let action: () -> Void
     @ViewBuilder let label: () -> Label
 
     public init(
-        isShaded: Bool,
         isSelected: Bool,
         action: @escaping () -> Void,
         @ViewBuilder label: @escaping () -> Label
     ) {
-        self.isShaded = isShaded
         self.isSelected = isSelected
         self.action = action
         self.label = label
@@ -155,7 +152,7 @@ public struct DSTableRowButton<Label: View>: View {
             label()
                 .lineLimit(1)
                 .foregroundStyle(Color.regularChromeText)
-                .regularTableRow(isShaded: isShaded, isSelected: isSelected)
+                .regularTableRow(isShaded: false, isSelected: isSelected)
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
@@ -165,9 +162,9 @@ public struct DSTableRowButton<Label: View>: View {
 
 #Preview("Row buttons") {
     VStack(spacing: .zero) {
-        DSTableRowButton(isShaded: false, isSelected: false, action: {}) { Text(verbatim: "Plain") }
-        DSTableRowButton(isShaded: true, isSelected: false, action: {}) { Text(verbatim: "Shaded") }
-        DSTableRowButton(isShaded: false, isSelected: true, action: {}) { Text(verbatim: "Selected") }
+        DSTableRowButton(isSelected: false, action: {}) { Text(verbatim: "Plain") }
+        DSTableRowButton(isSelected: false, action: {}) { Text(verbatim: "Shaded") }
+        DSTableRowButton(isSelected: true, action: {}) { Text(verbatim: "Selected") }
     }
     .padding(.space16)
     .frame(width: 420)

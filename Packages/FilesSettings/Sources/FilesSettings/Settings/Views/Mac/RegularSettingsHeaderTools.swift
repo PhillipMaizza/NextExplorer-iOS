@@ -47,7 +47,7 @@ struct RegularSettingsHeaderTools: View {
                 if button.isRunning {
                     DSSpinner(size: .small)
                 }
-                Button(button.title, role: button.role) { onTap(button.tap) }
+                Button(button.title) { onTap(button.tap) }
                     .buttonStyle(.ds(.secondary))
                     .disabled(button.isDisabled)
                 saveButton(save)

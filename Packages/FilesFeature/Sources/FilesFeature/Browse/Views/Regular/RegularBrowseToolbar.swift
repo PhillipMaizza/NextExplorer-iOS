@@ -16,7 +16,7 @@
             PadSelectToolbar(
                 isSelecting: store.isSelecting,
                 isAllSelected: store.isAllSelected,
-                canSelect: store.canSelectItems && !store.isSearching,
+                canSelect: store.canSelectItems,
                 onToggle: toggleSelectMode,
                 onSelectAll: { store.send(store.isAllSelected ? .deselectAllButtonTapped : .selectAllButtonTapped) }
             )
@@ -33,7 +33,8 @@
                         optionTitle: { $0.title },
                         directionTitle: { $0.title },
                         onSelectOption: { store.send(.sortOptionChanged($0), animation: DSMotion.listChange) },
-                        onSelectDirection: { store.send(.sortDirectionChanged($0), animation: DSMotion.listChange) },
+                        onSelectDirection: { store.send(.sortDirectionChanged($0), animation: DSMotion.listChange)
+                        },
                         icon: IconKit.sort
                     )
                 ))

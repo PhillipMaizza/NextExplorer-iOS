@@ -3,16 +3,16 @@ import CoreModels
 import DesignSystem
 import FilesClient
 import FilesSupport
+import FolderPickerFeature
 import Localization
 import SwiftUI
 
 private enum Metrics {
-    static let width: CGFloat = 560
-    static let browserHeight: CGFloat = 220
+    static let width: CGFloat = .dialogWidthLarge
 }
 
 /// Assign or edit a user volume as a native sheet: a label, the access mode, and for a new
-/// volume a folder browser on the server (click to choose, double click to open).
+/// volume the folder on the server, chosen in the shared folder picker.
 struct RegularVolumeAssignSheet: View {
     @Bindable var store: StoreOf<UserVolumesFeature>
 
@@ -22,7 +22,7 @@ struct RegularVolumeAssignSheet: View {
         FormSheet(
             title: isEditing ? L10n.UserDetail.volumeSheetTitleEdit : L10n.UserDetail.volumeSheetTitleNew,
             confirmTitle: isEditing ? L10n.EditShare.save : L10n.UserDetail.volumeSheetSaveNew,
-            isConfirmEnabled: sheet?.isSubmitEnabled ?? false,
+            isConfirmEnabled: store.isVolumeSaveEnabled,
             phase: FormSheetPhase(isWorking: sheet?.isSubmitting ?? false),
             errorMessage: sheet?.errorMessage ?? sheet?.labelError ?? sheet?.pathError,
             width: Metrics.width,
@@ -41,115 +41,35 @@ struct RegularVolumeAssignSheet: View {
                 DSSegmentedControl(
                     L10n.UserDetail.volumeSheetAccessMode,
                     options: ShareAccessMode.allCases,
-                    selection: $store.volumeAccessMode
+                    selection: $store.volumeAccessMode,
+                    isFullWidth: true
                 ) { $0.title }
             }
             FormSheetRow(L10n.UserDetail.volumeSheetDirectory) {
-                if isEditing {
-                    Text(sheet?.selectedPath ?? "")
-                        .monospaced()
-                        .foregroundStyle(Color.secondaryDS)
-                        .textSelection(.enabled)
-                } else {
-                    browser(selectedPath: sheet?.selectedPath ?? "")
-                }
+                folderRow(path: sheet?.selectedPath ?? "", isEditing: isEditing)
             }
         }
-        .task { store.send(.volumeBrowseRequested(nil)) }
+        .sheet(item: $store.scope(state: \.folderPicker, action: \.folderPicker)) {
+            DestinationPickerView(store: $0)
+        }
     }
 
-    private var listing: AdminDirectoryListing? {
-        store.sheet?.listing
-    }
-
-    private var browserHeader: some View {
-        HStack(spacing: .space8) {
-            Button { store.send(.volumeBrowseRequested(listing?.parent)) } label: {
-                IconKit.back.foregroundStyle(Color.secondaryDS)
-            }
-            .buttonStyle(.plain)
-            .disabled(listing?.parent == nil)
-            .accessibilityLabelWithTooltip(L10n.UserDetail.directoryPickerGoUp)
-            Text(listing?.current ?? "")
-                .monospaced()
+    private func folderRow(path: String, isEditing: Bool) -> some View {
+        HStack(spacing: .space12) {
+            ItemTile(name: "", isDirectory: true)
+            Text(path.isEmpty ? L10n.Uploads.reviewChooseFolder : path)
+                .type(.body2(.regular), style: path.isEmpty ? .secondary : .primaryOnSurface)
                 .lineLimit(1)
                 .truncationMode(.head)
+                .textSelection(.enabled)
             Spacer(minLength: .zero)
-        }
-        .regularListRow(isSelected: false)
-    }
-
-    private var browserFooter: some View {
-        HStack {
-            Spacer(minLength: .zero)
-            if let current = listing?.current {
-                Button(L10n.UserDetail.directoryPickerUseThis) { store.send(.volumePathSelected(current)) }
+            if !isEditing {
+                Button(L10n.MacSettings.choose) { store.send(.volumeFolderButtonTapped) }
                     .buttonStyle(.ds(.secondary, size: .small))
             }
         }
-        .padding(.vertical, .space8)
-        .regularListRow(isSelected: false)
-    }
-
-    private func browser(selectedPath: String) -> some View {
-        VStack(spacing: .zero) {
-            browserHeader
-            Hairline()
-            ScrollView {
-                LazyVStack(spacing: .zero) {
-                    ForEach(listing?.directories ?? [], id: \.path) { directory in
-                        directoryRow(directory, isSelected: directory.path == selectedPath)
-                        #if os(iOS)
-                            Hairline()
-                        #endif
-                    }
-                    if let browseError = store.sheet?.browsePhase.errorMessage {
-                        DSNote(
-                            browseError,
-                            kind: .error,
-                            actionTitle: L10n.Common.retry,
-                            action: { store.send(.volumeBrowseRetryButtonTapped) }
-                        )
-                        .regularListRow(isSelected: false)
-                        .regularDialogReveal()
-                    }
-                }
-                .animation(DSMotion.stateFade, value: listing?.current)
-                .animation(DSMotion.quickFade, value: selectedPath)
-            }
-            .frame(height: Metrics.browserHeight)
-            .overlay {
-                if store.sheet?.browsePhase == .loading, listing == nil {
-                    DSSpinner(size: .small)
-                        .regularDialogReveal()
-                }
-            }
-            Hairline()
-            browserFooter
-        }
-        .regularListBox()
-    }
-
-    private func directoryRow(_ directory: AdminDirectory, isSelected: Bool) -> some View {
-        HStack(spacing: .space8) {
-            ItemIcon(kind: "", isDirectory: true)
-            Text(directory.name).lineLimit(1)
-            Spacer(minLength: .zero)
-            DSChevron()
-        }
-        .foregroundStyle(Color.regularChromeText)
-        .regularListRow(isSelected: isSelected)
-        #if os(iOS)
-            .regularMinHeight(.xxLarge)
-        #endif
-            .regularSelectable(
-                isSelected: isSelected,
-                onSelect: { store.send(.volumePathSelected(directory.path)) },
-                open: (
-                    L10n.UserDetail.directoryPickerOpen(directory.name),
-                    { store.send(.volumeBrowseRequested(directory.path)) }
-                )
-            )
+        .padding(.space12)
+        .regularGroupedRows()
     }
 }
 

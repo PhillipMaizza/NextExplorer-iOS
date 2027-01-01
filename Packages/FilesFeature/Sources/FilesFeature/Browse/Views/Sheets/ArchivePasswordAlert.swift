@@ -21,11 +21,12 @@
                 onConfirm: submit,
                 onCancel: { onCancel() },
                 accessory: {
-                    VStack(alignment: .leading, spacing: .space12) {
+                    VStack(alignment: .leading, spacing: .space8) {
+                        DSFieldLabel(L10n.Browse.archivePasswordPlaceholder)
                         DSSecureField(
                             L10n.Browse.archivePasswordPlaceholder,
                             text: $password,
-                            prompt: Text(L10n.Browse.archivePasswordPlaceholder),
+                            prompt: Text(""),
                             error: prompt.isInvalid ? L10n.Browse.archivePasswordInvalid : nil
                         )
                         .onSubmit(submit)

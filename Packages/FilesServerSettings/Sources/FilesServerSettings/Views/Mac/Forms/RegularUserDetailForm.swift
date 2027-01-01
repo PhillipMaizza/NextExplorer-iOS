@@ -11,6 +11,26 @@ private enum Metrics {
     static let tallRowHeight: CGFloat = .size64
 }
 
+struct RegularUserDetailTools: View {
+    let store: StoreOf<UserDetailFeature>
+
+    var body: some View {
+        switch store.tab {
+        case .profile:
+            RegularPaneSaveButton(
+                title: L10n.UserDetail.profileSave,
+                isSaving: store.isSavingProfile,
+                isEnabled: store.isProfileSaveEnabled
+            ) { store.send(.saveProfileButtonTapped) }
+        case .volumes:
+            Button(L10n.UserDetail.volumesAssign) { store.send(.volumes(.addVolumeButtonTapped)) }
+                .buttonStyle(.ds(.primary))
+        case .security:
+            EmptyView()
+        }
+    }
+}
+
 struct RegularUserDetailForm: View {
     @Bindable var store: StoreOf<UserDetailFeature>
     let hasVolumesTab: Bool
@@ -43,6 +63,7 @@ struct RegularUserDetailForm: View {
             VStack(alignment: .leading, spacing: .space4) {
                 Text(user.displayLabel)
                     .type(.headline4)
+                    .accessibilityAddTraits(.isHeader)
                 Text(user.email ?? "")
                     .type(.body3(.regular), style: .secondary)
             }
@@ -63,14 +84,10 @@ struct RegularUserDetailForm: View {
                 profileFieldRows
             }
             profileNotes
-            HStack {
-                Spacer(minLength: .zero)
-                RegularPaneSaveButton(
-                    title: L10n.UserDetail.profileSave,
-                    isSaving: store.isSavingProfile,
-                    isEnabled: store.isProfileSaveEnabled
-                ) { store.send(.saveProfileButtonTapped) }
-            }
+            #if os(macOS)
+                RegularUserDetailTools(store: store)
+                    .frame(maxWidth: .infinity, alignment: .trailing)
+            #endif
             FormGroup(L10n.UserDetail.sectionRoles) {
                 roleRow
             }
@@ -226,9 +243,10 @@ struct RegularUserDetailForm: View {
                 }
             }
             FormFootnote(L10n.UserDetail.volumesFootnote)
-            Button(L10n.UserDetail.volumesAssign) { store.send(.volumes(.addVolumeButtonTapped)) }
-                .buttonStyle(.ds(.primary, size: .small))
-                .padding(.top, .space8)
+            #if os(macOS)
+                RegularUserDetailTools(store: store)
+                    .frame(maxWidth: .infinity, alignment: .trailing)
+            #endif
         }
     }
 
@@ -243,21 +261,19 @@ struct RegularUserDetailForm: View {
                         .monospaced()
                         .lineLimit(1)
                         .truncationMode(.middle)
+                    DSChip(text: volume.accessMode.title, tone: .gray)
+                        .padding(.top, .space4)
                 }
             }
         } control: {
             HStack(spacing: .space8) {
-                DSChip(
-                    text: volume.accessMode.title,
-                    tone: volume.accessMode.chipTone
-                )
                 Button(L10n.Common.edit) { store.send(.volumes(.editVolumeButtonTapped(volume))) }
-                    .buttonStyle(.ds(.ghost, size: .small))
+                    .buttonStyle(.ds(.secondary, size: .small))
                     .accessibilityLabel(L10n.UserDetail.volumeEditAccessibility(volume.label))
                 Button(L10n.Common.remove, role: .destructive) {
                     store.send(.volumes(.removeVolumeButtonTapped(volume)))
                 }
-                .buttonStyle(.ds(.ghost, size: .small))
+                .buttonStyle(.ds(.secondary, size: .small))
                 .accessibilityLabel(L10n.UserDetail.volumeRemoveAccessibility(volume.label))
             }
         }

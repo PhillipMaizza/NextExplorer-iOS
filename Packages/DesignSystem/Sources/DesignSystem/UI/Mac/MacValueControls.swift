@@ -3,7 +3,11 @@ import SwiftUI
 
 private enum Constants {
     static let sliderWidth: CGFloat = 220
-    static let knobShadowOpacity: Double = 0.3
+    #if os(iOS)
+        static let sliderHitInset = -DSHitTarget.expansion(for: CGSize(width: sliderWidth, height: .size18)).height
+    #else
+        static let sliderHitInset: CGFloat = .zero
+    #endif
     static let stepperButtonWidth: CGFloat = 30
     static let stepperValueWidth: CGFloat = .size56
     static let stepperGlyph: CGFloat = 13
@@ -40,16 +44,12 @@ public struct RegularSlider: View {
                 Capsule().fill(Color.accent).frame(width: knobX, height: .size6)
                 Circle()
                     .fill(Color.white)
-                    .shadow(
-                        color: .black.opacity(Constants.knobShadowOpacity),
-                        radius: .size2,
-                        y: 1
-                    )
+                    .elevation(.level1)
                     .frame(width: .size18, height: .size18)
                     .offset(x: knobX - .size18 / 2)
             }
             .frame(maxHeight: .infinity)
-            .contentShape(Rectangle())
+            .contentShape(Rectangle().inset(by: Constants.sliderHitInset))
             .gesture(DragGesture(minimumDistance: 0).onChanged { drag in
                 commit(fraction: drag.location.x / max(travel, 1))
             })

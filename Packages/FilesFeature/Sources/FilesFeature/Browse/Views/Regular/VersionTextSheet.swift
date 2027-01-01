@@ -16,14 +16,15 @@ struct VersionTextSheet: View {
     var body: some View {
         VStack(spacing: 0) {
             Text(preview.title)
-                .type(.subtitle1, style: .primaryOnSurface)
+                .type(.headline4)
                 .lineLimit(1)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(Metrics.padding)
             Divider()
             ScrollView {
                 Text(preview.content)
-                    .font(.body.monospaced())
+                    .type(.body3(.regular))
+                    .monospaced()
                     .textSelection(.enabled)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(Metrics.padding)
@@ -37,10 +38,10 @@ struct VersionTextSheet: View {
             }
             Divider()
             DialogButtons(
-                confirmTitle: L10n.Common.close,
-                cancelTitle: nil,
-                onCancel: {},
-                onConfirm: { dismiss() }
+                confirmTitle: nil,
+                cancelTitle: L10n.Common.close,
+                onCancel: { dismiss() },
+                onConfirm: {}
             )
             .padding(Metrics.padding)
         }

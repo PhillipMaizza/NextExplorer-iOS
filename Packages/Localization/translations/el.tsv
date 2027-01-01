@@ -138,14 +138,8 @@ browse.readyToPaste	Έτοιμο για επικόλληση
 browse.readyToMove	Έτοιμο για μετακίνηση
 browse.actionPasteIntoFolder	Επικόλληση στον φάκελο
 browse.actionClearClipboard	Εκκαθάριση προχείρου
-browse.clipboardCopiedOne	Αντιγράφηκε το %@
-browse.clipboardCopiedMany	Αντιγράφηκαν %lld στοιχεία
 browse.progressMoving	Μετακίνηση…
 browse.progressCopying	Αντιγραφή…
-browse.transferMoved#one	Μετακινήθηκε %lld στοιχείο
-browse.transferMoved#other	Μετακινήθηκαν %lld στοιχεία
-browse.transferCopied#one	Αντιγράφηκε %lld στοιχείο
-browse.transferCopied#other	Αντιγράφηκαν %lld στοιχεία
 browse.transferMovedWithSkipped#one	Μετακινήθηκε %1$lld στοιχείο, παραλείφθηκαν %2$lld
 browse.transferMovedWithSkipped#other	Μετακινήθηκαν %1$lld στοιχεία, παραλείφθηκαν %2$lld
 browse.transferCopiedWithSkipped#one	Αντιγράφηκε %1$lld στοιχείο, παραλείφθηκαν %2$lld
@@ -366,7 +360,6 @@ createShare.permissionUpload	Μεταφόρτωση αρχείων και φακ
 createShare.versionsVisible	Εμφάνιση εκδόσεων αρχείων
 createShare.versionsVisibleHint	Όσοι χρησιμοποιούν αυτή την κοινή χρήση βλέπουν τις προηγούμενες εκδόσεις των αρχείων της και μπορούν να τις επαναφέρουν αν έχουν δικαίωμα επεξεργασίας.
 createShare.versionsDownload	Λήψη εκδόσεων
-createShare.passwordAnyoneOnly	Μόνο για «Όποιος έχει τον σύνδεσμο». Τα άτομα που επιλέγετε συνδέονται αντί για αυτό.
 editShare.title	Επεξεργασία συνδέσμου κοινοποίησης
 editShare.save	Αποθήκευση αλλαγών
 editShare.passwordKeepHint	Αφήστε το κενό για να διατηρηθεί ο τρέχων κωδικός πρόσβασης
@@ -527,8 +520,6 @@ trashSettings.unavailableReplaced	Άλλος δίσκος στη θέση του
 trashSettings.unavailableUnreadable	Μη αναγνώσιμο
 trashSettings.usage	%1$@ από %2$@
 trashSettings.noBudget	χωρίς όριο
-trashSettings.zoneItems	Στοιχεία: %1$lld · %2$@
-trashSettings.zoneVersions	Εκδόσεις: %1$lld · %2$@
 trashSettings.lastPass	Τελευταία συντήρηση: %@
 trashSettings.lastPassPurged	%1$@ · αφαιρέθηκαν: %2$lld
 trashSettings.never	όχι ακόμη
@@ -567,9 +558,6 @@ versionedFiles.sortPath	Διαδρομή
 versionedFiles.none	Κανένα αρχείο δεν έχει προηγούμενες εκδόσεις.
 versionedFiles.unavailable	Οι εκδόσεις αρχείων είναι διαθέσιμες μόνο στους διαχειριστές.
 versionedFiles.zoneUnknown	Άγνωστος τόμος
-versionedFiles.zoneKindPersonal	Προσωπικός φάκελος του %@
-versionedFiles.zoneKindUserVolume	Εκχωρημένος τόμος %@
-versionedFiles.rowSummary	Εκδόσεις: %1$lld · %2$@
 versionedFiles.versionUnavailable	Μη διαθέσιμη
 versionedFiles.versionBy	Από %@
 versionedFiles.deleteSelectedNone	Διαγραφή επιλεγμένων
@@ -911,7 +899,6 @@ changePassword.fieldConfirmPasswordLabel	Επιβεβαίωση νέου κωδ�
 changePassword.fieldConfirmPassword	Εισαγάγετε ξανά τον νέο κωδικό πρόσβασης
 changePassword.fieldNewPasswordPrompt	Τουλάχιστον %lld χαρακτήρες
 changePassword.submitButton	Ενημέρωση κωδικού πρόσβασης
-changePassword.success	Ο κωδικός πρόσβασής σας ενημερώθηκε.
 changePassword.addNavigationTitle	Προσθήκη κωδικού πρόσβασης
 changePassword.addIntro	Αυτός ο λογαριασμός συνδέεται με single sign-on και δεν έχει ακόμη κωδικό πρόσβασης. Προσθέστε έναν για να συνδέεστε και με τη διεύθυνση email ή το όνομα χρήστη σας.
 changePassword.addSubmitButton	Προσθήκη κωδικού πρόσβασης
@@ -919,10 +906,8 @@ changePassword.errorMinLength	Χρησιμοποιήστε τουλάχιστο�
 changePassword.errorMismatch	Οι κωδικοί πρόσβασης δεν ταιριάζουν.
 changePassword.wrongCurrent	Ο τρέχων κωδικός είναι λάθος.
 twoFactor.navigationTitle	Έλεγχος ταυτότητας δύο παραγόντων
-twoFactor.offTitle	Ο έλεγχος ταυτότητας δύο παραγόντων είναι ανενεργός
 twoFactor.offIntro	Προσθέστε ένα δεύτερο βήμα στη σύνδεση. Μετά τον κωδικό πρόσβασης θα εισαγάγετε έναν κωδικό από μια εφαρμογή ελέγχου ταυτότητας.
 twoFactor.turnOnButton	Ενεργοποίηση
-twoFactor.enrollIntro	Σαρώστε αυτόν τον κωδικό QR με την εφαρμογή ελέγχου ταυτότητας ή πληκτρολογήστε το κλειδί με το χέρι. Έπειτα εισαγάγετε τον 6ψήφιο κωδικό που εμφανίζει η εφαρμογή.
 twoFactor.stepAddKey	Προσθέστε το κλειδί στην εφαρμογή σας
 twoFactor.openAppButton	Άνοιγμα στην εφαρμογή ελέγχου ταυτότητας
 twoFactor.showQRCode	Εμφάνιση κωδικού QR
@@ -1032,14 +1017,11 @@ login.diagnosticsTitle	Αρχείο καταγραφής σύνδεσης
 login.diagnosticsIntro	Αυτό το αρχείο καταγραφής δείχνει τι απάντησε ο διακομιστής σε κάθε βήμα, ώστε να βρεθεί γιατί αποτυγχάνει η σύνδεση. Δεν περιέχει ποτέ τον κωδικό σας, τη διεύθυνση που πληκτρολογήσατε ή το όνομα χρήστη σας. Στείλτε το στον διαχειριστή του διακομιστή ή στον προγραμματιστή.
 browse.nameErrorReserved	Ο διακομιστής χρησιμοποιεί αυτό το όνομα. Επιλέξτε άλλο.
 browse.nameErrorSeparators	Ένα όνομα δεν μπορεί να περιέχει / ή \.
-browse.searchMatchLineLabel	Γραμμή %lld
 browse.searchTooShort	Πληκτρολογήστε τουλάχιστον %lld χαρακτήρες για αναζήτηση σε υποφακέλους.
 browse.searchStoppedEarly	Η αναζήτηση σταμάτησε στο χρονικό της όριο. Αυτά είναι τα αποτελέσματα που βρέθηκαν μέχρι τώρα.
 browse.searchFirstOnly	Εμφανίζονται τα πρώτα %lld αποτελέσματα.
 browse.searchShowMore	Εμφάνιση περισσότερων
 browse.searchMatchedByName	Όνομα
-browse.searchMatchedByContent	Περιεχόμενο
-browse.searchMatchedByBoth	Όνομα και περιεχόμενο
 browse.searchInFolder	Στον φάκελο %@
 browse.searchLineSnippet	γραμμή %1$lld: «%2$@»
 createShare.errorPasswordRequired	Εισαγάγετε έναν κωδικό πρόσβασης ή απενεργοποιήστε την προστασία με κωδικό.
@@ -1153,14 +1135,12 @@ macSettings.username	Όνομα χρήστη
 macSettings.email	Email
 macSettings.role	Ρόλος
 macSettings.roleAdmin	Διαχειριστής
-macSettings.roleUser	Χρήστης
 macSettings.status	Κατάσταση
 macSettings.statusSignedIn	Συνδεδεμένος
 macSettings.cache	Προσωρινή μνήμη
 macSettings.cachedFiles	Αρχεία στην κρυφή μνήμη
 macSettings.support	Βοήθεια και υποστήριξη
 macSettings.permission	Δικαίωμα
-macSettings.icon	Εικονίδιο
 menu.go	Μετάβαση
 menu.showAll	Εμφάνιση όλων
 uploads.notifyDone	Οι μεταφορτώσεις ολοκληρώθηκαν
@@ -1419,8 +1399,6 @@ trash.unavailable	Μη διαθέσιμος τόμος
 trash.removedToday	Αφαιρείται σήμερα
 trash.timeLeft	Απομένουν %@
 trash.lastDay	Τελευταία ημέρα
-trash.removedIn#one	Αφαιρείται σε %lld ημέρα
-trash.removedIn#other	Αφαιρείται σε %lld ημέρες
 trash.locationPersonal	Προσωπικός φάκελος
 trash.locationUnknown	Άγνωστη θέση
 trash.deletedByYou	Εσείς
@@ -1850,3 +1828,46 @@ serverSettings.detailSeparator	 ·
 settings.maxUploadSize	Μέγιστο μέγεθος μεταφόρτωσης
 settings.maxUploadSizeHelp	Ανά αρχείο, σε MB. Το 0 σημαίνει χωρίς όριο.
 uploads.overLimit	Είναι μεγαλύτερο από το μέγιστο μέγεθος μεταφόρτωσης που ορίσατε.
+browse.clipboardReadyOne	Έτοιμο για επικόλληση: %@
+browse.clipboardReadyMany#one	%lld στοιχείο έτοιμο για επικόλληση
+browse.clipboardReadyMany#other	%lld στοιχεία έτοιμα για επικόλληση
+browse.transferMovedTo#one	Μετακινήθηκε %1$lld στοιχείο στον φάκελο %2$@
+browse.transferMovedTo#other	Μετακινήθηκαν %1$lld στοιχεία στον φάκελο %2$@
+browse.transferCopiedTo#one	Αντιγράφηκε %1$lld στοιχείο στον φάκελο %2$@
+browse.transferCopiedTo#other	Αντιγράφηκαν %1$lld στοιχεία στον φάκελο %2$@
+shared.statOpened	Άνοιγμα
+createShare.passwordNeedsLink	Μόνο για συνδέσμους ανοιχτούς σε όλους
+uploadSettings.chunkedEnablePlain	Τα μεγάλα αρχεία στέλνονται σε τμήματα. Χρήσιμο πίσω από διακομιστή μεσολάβησης που περιορίζει το μέγεθος αρχείων.
+ffmpegSettings.serverPathHelp	Εισαγάγετε τις διαδρομές όπως τις βλέπει ο διακομιστής, από την πρώτη /. Αν ο διακομιστής εκτελείται σε Docker, το πρόγραμμα πρέπει να βρίσκεται και μέσα στο κοντέινερ.
+searchIndexSettings.purpose	Αναζήτηση μέσα σε έγγραφα και επιλογή φακέλων που θα παραλειφθούν.
+folderSizeSettings.purpose	Εμφάνιση του μεγέθους των φακέλων και επιλογή φακέλων που θα παραλειφθούν.
+activityLog.clearButton	Άδειασμα
+trashSettings.keepDeletedFor	Διατήρηση διαγραμμένων για
+trashSettings.tiersPlain	Έπειτα παραμένει μία έκδοση ανά εβδομάδα. Η επεξεργασία ενός αρχείου Office αποθηκεύει μία έκδοση στο τέλος και περισσότερες ενδιάμεσα με τον ρυθμό που ορίστηκε παραπάνω. Οι εκδόσεις που επιλέξατε να κρατήσετε δεν αφαιρούνται ποτέ.
+settings.sectionSorting	Ταξινόμηση
+login.helpShort	Βοήθεια
+login.logShort	Καταγραφή
+lock.reason	Κλειδώθηκε από την επιλογή «Απαίτηση σύνδεσης». Συνδεθείτε ξανά για να ανοίξετε τα αρχεία σας.
+browse.searchHitInText	Στο κείμενο
+browse.searchHitInBoth	Στο όνομα και στο κείμενο
+browse.searchHitLine	γραμμή %lld
+offline.thisIPadOnly	Μόνο σε αυτό το iPad
+offline.thisMacOnly	Μόνο σε αυτό το Mac
+trash.columnDaysLeft	Ημέρες που απομένουν
+trash.deletedForGoodToday	Οριστική διαγραφή σήμερα
+trash.deletedForGoodIn#one	Οριστική διαγραφή σε %lld ημέρα
+trash.deletedForGoodIn#other	Οριστική διαγραφή σε %lld ημέρες
+trash.restoreItems#one	Επαναφορά %lld στοιχείου
+trash.restoreItems#other	Επαναφορά %lld στοιχείων
+serverTools.cannotOpenFormats	Δεν είναι δυνατό το άνοιγμα αρχείων %@
+serverTools.purposeFfmpeg	Δημιουργεί μικρογραφίες και προεπισκοπήσεις βίντεο.
+serverTools.purposeFfprobe	Διαβάζει διάρκεια, μέγεθος και μορφή βίντεο και μουσικής.
+serverTools.purposeRipgrep	Αναζητά λέξεις μέσα σε αρχεία.
+serverTools.purposeRsync	Αντιγράφει και μετακινεί μεγάλους φακέλους.
+serverTools.purposeSevenZip	Ανοίγει και δημιουργεί αρχειοθήκες.
+fileInfo.dateUnknown	Άγνωστη ημερομηνία
+dialog.keepFile	Διατήρηση αρχείου
+emptyGuide.sessionExpiredTitle	Η συνεδρία σας έληξε
+trash.deleteForbidden	Δεν έχετε πλέον πρόσβαση στον φάκελό του.
+versionedFiles.deleteVersions#one	Διαγραφή %lld έκδοσης
+versionedFiles.deleteVersions#other	Διαγραφή %lld εκδόσεων

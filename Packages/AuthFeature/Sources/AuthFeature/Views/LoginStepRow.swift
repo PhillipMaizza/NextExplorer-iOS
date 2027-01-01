@@ -35,7 +35,6 @@ struct LoginStepRow<Mark: View>: View {
             if state.isSelected {
                 RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
                     .fill(Color.regularSelection)
-                    .elevation(.level1)
             }
         }
         .accessibilityElement(children: .combine)

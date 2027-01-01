@@ -67,7 +67,7 @@ public struct EmptyStateView: View {
         .padding(.horizontal, isCard ? .space16 : 0)
     }
 
-    private static let embeddedWidth: CGFloat = 420
+    private static let embeddedWidth: CGFloat = .dialogWidthMedium
 
     public nonisolated static func headlineAndDetail(_ message: String) -> (headline: String, detail: String?) {
         guard let end = message.range(of: ". ") else {

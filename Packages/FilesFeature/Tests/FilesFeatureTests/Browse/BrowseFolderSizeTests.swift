@@ -156,7 +156,7 @@ struct BrowseFolderSizeTests {
     func sortsFoldersByTheirCountedSize() {
         let big = BrowseFixtures.folder("Big")
         let small = BrowseFixtures.folder("Small")
-        let sorted = BrowseFeature.sorted(
+        let sorted = FileItem.sorted(
             [small, big],
             by: .size,
             direction: .descending,

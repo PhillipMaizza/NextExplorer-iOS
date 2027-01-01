@@ -5,12 +5,12 @@
     import SwiftUI
 
     private enum Metrics {
-        static let backRowTop: CGFloat = .space12
+        static let backRowInset: CGFloat = .space12
         static let headerFade: CGFloat = .space16
     }
 
     public struct PadPushedPage<Tools: View, Content: View>: View {
-        private let title: String
+        private let title: String?
         private let subtitle: String?
         private let canGoBack: () -> Bool
         private let onBack: () -> Void
@@ -19,7 +19,7 @@
         private let content: () -> Content
 
         public init(
-            title: String,
+            title: String?,
             subtitle: String? = nil,
             canGoBack: @escaping () -> Bool = { true },
             onBack: @escaping () -> Void,
@@ -44,12 +44,15 @@
                     }
                     .buttonStyle(.regularToolbar)
                     Spacer(minLength: .zero)
-                    tools()
-                        .fixedSize(horizontal: true, vertical: false)
+                    TransferRingItem()
+                    HStack(spacing: .space8, content: tools)
+                        .layoutPriority(1)
                 }
                 .padding(.horizontal, PaneInset.header)
-                .padding(.top, Metrics.backRowTop)
-                PaneHeader(title: title, subtitle: subtitle, bottom: .zero)
+                .padding(.vertical, Metrics.backRowInset)
+                if let title {
+                    PaneHeader(title: title, subtitle: subtitle, bottom: .zero)
+                }
                 content()
                     .overlay(alignment: .top) {
                         LinearGradient(

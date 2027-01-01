@@ -7,7 +7,7 @@ that key to fall back to English in the catalog. Placeholder integrity is re-che
 
     /tmp/xlate-venv/bin/python Scripts/machine-translate.py [lang ...]
 
-Default targets are the languages NOT hand-authored (es/it/pt are kept as-is).
+Without a language it fills the ones in DEFAULT_TARGETS.
 """
 import re
 import sys

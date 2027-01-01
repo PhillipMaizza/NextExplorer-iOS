@@ -6,21 +6,34 @@ public enum ListSectionMetrics {
     static let titleInset: CGFloat = .space8
 }
 
+private struct PhoneOnlyInset: ViewModifier {
+    let edge: Edge.Set
+    let inset: CGFloat
+    @Environment(\.isRegularLayout) private var isRegularLayout
+
+    func body(content: Content) -> some View {
+        content.padding(edge, isRegularLayout ? .zero : inset)
+    }
+}
+
 public extension View {
     func listTitleEdge() -> some View {
-        padding(.leading, Device.isPhone ? ListSectionMetrics.titleInset - ListSectionMetrics.headerInset : .zero)
+        modifier(PhoneOnlyInset(
+            edge: .leading,
+            inset: ListSectionMetrics.titleInset - ListSectionMetrics.headerInset
+        ))
     }
 
     func cardTitleEdge() -> some View {
-        padding(.leading, Device.isPhone ? ListSectionMetrics.titleInset : .zero)
+        modifier(PhoneOnlyInset(edge: .leading, inset: ListSectionMetrics.titleInset))
     }
 
     func listCardWidth() -> some View {
-        padding(.trailing, Device.isPhone ? -ListSectionMetrics.headerInset : .zero)
+        modifier(PhoneOnlyInset(edge: .trailing, inset: -ListSectionMetrics.headerInset))
     }
 
     func listFooterEdge() -> some View {
-        padding(.leading, Device.isPhone ? .space12 - ListSectionMetrics.headerInset : .zero)
+        modifier(PhoneOnlyInset(edge: .leading, inset: .space12 - ListSectionMetrics.headerInset))
     }
 }
 

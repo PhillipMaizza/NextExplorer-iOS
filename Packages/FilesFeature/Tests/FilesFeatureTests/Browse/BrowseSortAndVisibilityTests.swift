@@ -186,4 +186,21 @@ struct BrowseSortAndVisibilityTests {
 
         #expect(state.displayedSearchResults?.isEmpty == true)
     }
+
+    @Test("Search hits can be selected together, and those outside the open folder offer what the server decides")
+    func selectingSearchHits() async {
+        let outside = SearchResultItem(name: TestFile.photo, path: TestFolder.inbox, kind: TestKind.text)
+        var state = BrowseFixtures.loadedState(TestFolder.docs)
+        state.search.searchQuery = "photo"
+        state.isSelecting = true
+        state.search.searchResults = [outside]
+        let store = TestStore(initialState: state) { BrowseFeature() }
+
+        await store.send(.selectAllButtonTapped) { $0.selectedItemIDs = [outside.id] }
+        #expect(store.state.isAllSelected)
+        #expect(store.state.selectedItems.map(\.id) == [outside.id])
+        let actions = store.state.actions(for: store.state.selectedItems)
+        #expect(actions.canMove && actions.canCopy && actions.canDelete)
+        #expect(!actions.canRename)
+    }
 }

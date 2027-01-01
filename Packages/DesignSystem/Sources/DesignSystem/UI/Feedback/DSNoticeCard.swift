@@ -91,7 +91,7 @@ public struct DSNoticeCard: View {
             .overlay(shape.fill(Color.regularButtonRaised.opacity(.opacityHalf)))
             .overlay(shape.strokeBorder(Color.regularRaisedLine, lineWidth: .borderWidthHairline))
             .compositingGroup()
-            .elevation(.level4, alpha: .opacityFaint)
+            .elevation(.notice)
     }
 
     private var halo: some View {

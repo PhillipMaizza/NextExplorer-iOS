@@ -3,5 +3,6 @@ public enum LoadFailure: Equatable, Sendable {
     case serverProblem
     case noAccess
     case clientCertificate
+    case sessionExpired
     case other
 }

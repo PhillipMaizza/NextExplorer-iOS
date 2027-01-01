@@ -238,16 +238,6 @@ public struct UploadReviewView<Preview: View, Rename: View>: View {
 
     public var body: some View {
         sheetBody
-            .task {
-                #if os(macOS)
-                    let asksForFolderFirst = true
-                #else
-                    let asksForFolderFirst = isRegularLayout
-                #endif
-                if asksForFolderFirst, !store.hasDestination, store.folderPicker == nil {
-                    store.send(.pathButtonTapped)
-                }
-            }
             .interactiveDismissDisabled(!store.files.isEmpty || store.isPreparing)
             .dsAlert(isShown: store.isConfirmingCancel) {
                 DSAlertSheet(

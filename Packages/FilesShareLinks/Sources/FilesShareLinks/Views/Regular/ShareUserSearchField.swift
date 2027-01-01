@@ -3,34 +3,12 @@ import DesignSystem
 import Localization
 import SwiftUI
 
-private enum Metrics {
-    static let searchIcon: CGFloat = .size12
-}
-
 struct ShareUserSearchField: View {
     @Binding var query: String
     var isFocused: FocusState<Bool>.Binding
 
     var body: some View {
-        HStack(spacing: .space8) {
-            IconKit.search
-                .resizable()
-                .scaledToFit()
-                .frame(width: Metrics.searchIcon, height: Metrics.searchIcon)
-                .foregroundStyle(Color.secondaryDS)
-                .accessibilityHidden(true)
-            TextField(
-                L10n.CreateShare.addPeople,
-                text: $query,
-                prompt: Text(L10n.Common.search).foregroundStyle(Color.tertiaryText)
-            )
-            .textFieldStyle(.plain)
-            .labelsHidden()
-            .type(.body2(.regular))
-            .focused(isFocused)
-        }
-        .padding(.horizontal, .space8)
-        .regularFieldChrome(isFocused: isFocused.wrappedValue)
+        RegularSearchField(L10n.CreateShare.addPeople, text: $query, focus: isFocused)
     }
 }
 

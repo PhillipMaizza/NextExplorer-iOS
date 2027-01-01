@@ -41,7 +41,7 @@ public enum FieldSize: Sendable {
 
     static var platform: FieldSize {
         #if os(iOS)
-            Device.isPhone ? .touch : .regular
+            .touch
         #else
             .regular
         #endif
@@ -210,7 +210,6 @@ public struct PopupMenu<Items: View>: View {
         .buttonStyle(DSPressableButtonStyle())
         .menuIndicator(.hidden)
         .fixedSize(horizontal: !shouldFillWidth, vertical: true)
-        .regularDisabledDim()
         .accessibilityLabel(title)
         .accessibilityValue(valueLabel)
     }
@@ -249,7 +248,7 @@ public struct DatePopup: View {
             }
             .labelsHidden()
             .tint(Color.accent)
-            .frame(width: Constants.calendarWidth)
+            .regularWidth(Constants.calendarWidth)
             .padding(.space16)
         }
     }
@@ -270,6 +269,7 @@ private struct PopupLabel: View {
     @Environment(\.isRegularLayout) private var isRegularLayout
     @Environment(\.isBesideField) private var isBesideField
     @Environment(\.fieldSize) private var fieldSize
+    @Environment(\.isEnabled) private var isEnabled
     let valueLabel: String
     let shouldFillWidth: Bool
 
@@ -280,9 +280,9 @@ private struct PopupLabel: View {
     var body: some View {
         HStack(spacing: .space8) {
             Text(valueLabel)
-                .type(.body2(.regular))
+                .type(.body2(.regular), style: isEnabled ? .primaryOnSurface : .secondary)
                 .lineLimit(1)
-                .truncationMode(.head)
+                .truncationMode(.middle)
                 .frame(maxWidth: shouldFillWidth ? .infinity : nil, alignment: .leading)
             IconKit.chevronUpDown
                 .imageScale(.small)
@@ -294,8 +294,9 @@ private struct PopupLabel: View {
         .frame(maxWidth: isBesideField && !shouldFillWidth ? Constants.besideFieldMaxWidth : nil)
         .regularMinHeight(isBesideField ? fieldSize.height ?? .regular : .regular)
         .background(shape.fill(Color.regularField))
-        .overlay(shape.strokeBorder(Color.fieldBorder, lineWidth: .borderWidthHairline))
+        .overlay(shape.strokeBorder(isEnabled ? Color.fieldBorder : .regularLine, lineWidth: .borderWidthHairline))
         .contentShape(shape)
+        .dsMinimumHitTarget()
     }
 }
 

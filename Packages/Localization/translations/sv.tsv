@@ -135,15 +135,9 @@ browse.readyToPaste	Redo att klistra in
 browse.readyToMove	Redo att flytta
 browse.actionPasteIntoFolder	Klistra in i mapp
 browse.actionClearClipboard	Rensa urklipp
-browse.clipboardCopiedOne	%@ kopierad
-browse.clipboardCopiedMany	%lld objekt kopierade
 browse.progressMoving	Flyttar…
 browse.progressCopying	Kopierar…
 browse.progressDeleting	Raderar…
-browse.transferMoved#one	Flyttade %lld objekt
-browse.transferMoved#other	Flyttade %lld objekt
-browse.transferCopied#one	Kopierade %lld objekt
-browse.transferCopied#other	Kopierade %lld objekt
 browse.transferMovedWithSkipped#one	Flyttade %1$lld objekt, hoppade över %2$lld
 browse.transferMovedWithSkipped#other	Flyttade %1$lld objekt, hoppade över %2$lld
 browse.transferCopiedWithSkipped#one	Kopierade %1$lld objekt, hoppade över %2$lld
@@ -357,7 +351,6 @@ createShare.permissionUpload	Ladda upp filer och mappar
 createShare.versionsVisible	Visa filversioner
 createShare.versionsVisibleHint	De som använder den här delningen ser tidigare versioner av dess filer och kan återställa dem om de får redigera.
 createShare.versionsDownload	Ladda ner versioner
-createShare.passwordAnyoneOnly	Bara för Alla med länken. Personerna du väljer loggar in i stället.
 editShare.title	Redigera delningslänk
 editShare.save	Spara ändringar
 editShare.passwordKeepHint	Lämna tomt för att behålla det nuvarande lösenordet
@@ -673,7 +666,6 @@ changePassword.fieldConfirmPasswordLabel	Bekräfta nytt lösenord
 changePassword.fieldConfirmPassword	Ange det nya lösenordet igen
 changePassword.fieldNewPasswordPrompt	Minst %lld tecken
 changePassword.submitButton	Uppdatera lösenord
-changePassword.success	Ditt lösenord har uppdaterats.
 changePassword.errorMinLength	Använd minst %lld tecken.
 changePassword.errorMismatch	Lösenorden matchar inte.
 login.portHint	Lägg till en port, till exempel :3000. Många hemmaservrar använder inte standardporten.
@@ -689,14 +681,11 @@ login.errorRateLimited	För många försök. Vänta några minuter och försök 
 login.errorServer	Servern stötte på ett problem (fel %lld). Försök igen senare.
 browse.nameErrorReserved	Servern använder det namnet. Välj ett annat.
 browse.nameErrorSeparators	Ett namn får inte innehålla / eller \.
-browse.searchMatchLineLabel	Rad %lld
 browse.searchTooShort	Skriv minst %lld tecken för att söka i undermappar.
 browse.searchStoppedEarly	Sökningen stoppades vid tidsgränsen. Det här är resultaten som hittats hittills.
 browse.searchFirstOnly	Visar de första %lld resultaten.
 browse.searchShowMore	Visa fler
 browse.searchMatchedByName	Namn
-browse.searchMatchedByContent	Innehåll
-browse.searchMatchedByBoth	Namn och innehåll
 browse.searchInFolder	I %@
 browse.searchLineSnippet	rad %1$lld: ”%2$@”
 createShare.errorPasswordRequired	Ange ett lösenord eller stäng av lösenordsskydd.
@@ -856,14 +845,12 @@ macSettings.username	Användarnamn
 macSettings.email	E-post
 macSettings.role	Roll
 macSettings.roleAdmin	Administratör
-macSettings.roleUser	Användare
 macSettings.status	Status
 macSettings.statusSignedIn	Inloggad
 macSettings.cache	Cache
 macSettings.cachedFiles	Cachelagrade filer
 macSettings.support	Hjälp och support
 macSettings.permission	Behörighet
-macSettings.icon	Symbol
 menu.go	Gå
 menu.showAll	Visa alla
 uploads.notifyDone	Uppladdningar klara
@@ -1180,8 +1167,6 @@ trashSettings.unavailableReplaced	En annan disk på dess plats
 trashSettings.unavailableUnreadable	Oläsbar
 trashSettings.usage	%1$@ av %2$@
 trashSettings.noBudget	ingen gräns
-trashSettings.zoneItems	Objekt: %1$lld · %2$@
-trashSettings.zoneVersions	Versioner: %1$lld · %2$@
 trashSettings.lastPass	Senaste underhåll: %@
 trashSettings.lastPassPurged	%1$@ · borttagna: %2$lld
 trashSettings.never	inte ännu
@@ -1220,9 +1205,6 @@ versionedFiles.sortPath	Sökväg
 versionedFiles.none	Ingen fil har tidigare versioner.
 versionedFiles.unavailable	Filversioner är bara tillgängliga för administratörer.
 versionedFiles.zoneUnknown	Okänd volym
-versionedFiles.zoneKindPersonal	Personlig mapp för %@
-versionedFiles.zoneKindUserVolume	Tilldelad volym %@
-versionedFiles.rowSummary	Versioner: %1$lld · %2$@
 versionedFiles.versionUnavailable	Inte tillgänglig
 versionedFiles.versionBy	Av %@
 versionedFiles.deleteSelectedNone	Ta bort markerade
@@ -1319,7 +1301,6 @@ twoFactor.codeAccessibilityLabel	Autentiseringskod
 twoFactor.confirmButton	Verifiera och slå på
 twoFactor.copyCodesButton	Kopiera koder
 twoFactor.copyKeyAccessibilityLabel	Kopiera installationsnyckel
-twoFactor.enrollIntro	Skanna den här QR-koden med din autentiseringsapp eller skriv in nyckeln för hand. Ange sedan den sexsiffriga koden som appen visar.
 twoFactor.stepAddKey	Lägg till nyckeln i din app
 twoFactor.openAppButton	Öppna i autentiseringsappen
 twoFactor.showQRCode	Visa QR-kod
@@ -1331,7 +1312,6 @@ twoFactor.manageButton	Hantera
 twoFactor.navigationTitle	Tvåfaktorsautentisering
 twoFactor.newCodesButton	Hämta nya återställningskoder
 twoFactor.offIntro	Lägg till ett andra steg vid inloggning. Efter lösenordet anger du en kod från en autentiseringsapp.
-twoFactor.offTitle	Tvåfaktorsautentisering är av
 twoFactor.onTitle	Tvåfaktorsautentisering är på
 twoFactor.passwordConfirmButton	Hämta nya koder
 twoFactor.passwordField	Lösenord
@@ -1424,8 +1404,6 @@ trash.unavailable	Volymen är inte tillgänglig
 trash.removedToday	Tas bort i dag
 trash.timeLeft	%@ kvar
 trash.lastDay	Sista dagen
-trash.removedIn#one	Tas bort om %lld dag
-trash.removedIn#other	Tas bort om %lld dagar
 trash.locationPersonal	Personlig mapp
 trash.locationUnknown	Okänd
 trash.deletedByYou	Du
@@ -1853,3 +1831,46 @@ settings.signOutNamedTitle	Logga ut %@?
 settings.maxUploadSize	Maximal uppladdningsstorlek
 settings.maxUploadSizeHelp	Per fil, i MB. 0 betyder ingen gräns.
 uploads.overLimit	Den är större än din maximala uppladdningsstorlek.
+browse.clipboardReadyOne	%@ kan klistras in
+browse.clipboardReadyMany#one	%lld objekt kan klistras in
+browse.clipboardReadyMany#other	%lld objekt kan klistras in
+browse.transferMovedTo#one	Flyttade %1$lld objekt till %2$@
+browse.transferMovedTo#other	Flyttade %1$lld objekt till %2$@
+browse.transferCopiedTo#one	Kopierade %1$lld objekt till %2$@
+browse.transferCopiedTo#other	Kopierade %1$lld objekt till %2$@
+shared.statOpened	Öppnad
+createShare.passwordNeedsLink	Bara för länkar som alla kan öppna
+uploadSettings.chunkedEnablePlain	Stora filer skickas i delar. Användbart bakom en proxy som begränsar filstorleken.
+ffmpegSettings.serverPathHelp	Ange sökvägarna som servern ser dem, från det första /. Om servern körs i Docker måste programmet också finnas i containern.
+searchIndexSettings.purpose	Sök i dokument och välj mappar som ska hoppas över.
+folderSizeSettings.purpose	Visa hur stora mappar är och välj mappar som ska hoppas över.
+activityLog.clearButton	Töm
+trashSettings.keepDeletedFor	Behåll raderade objekt i
+trashSettings.tiersPlain	Därefter behålls en version per vecka. När du redigerar en Office-fil sparas en version när du är klar, och fler däremellan i den takt som valts ovan. Versioner du valt att behålla tas aldrig bort.
+settings.sectionSorting	Sortering
+login.helpShort	Hjälp
+login.logShort	Logg
+lock.reason	Låst av ”Kräv inloggning”. Logga in igen för att öppna dina filer.
+browse.searchHitInText	I text
+browse.searchHitInBoth	I namn och text
+browse.searchHitLine	rad %lld
+offline.thisIPadOnly	Bara den här iPaden
+offline.thisMacOnly	Bara den här datorn
+trash.columnDaysLeft	Dagar kvar
+trash.deletedForGoodToday	Raderas för gott i dag
+trash.deletedForGoodIn#one	Raderas för gott om %lld dag
+trash.deletedForGoodIn#other	Raderas för gott om %lld dagar
+trash.restoreItems#one	Återställ %lld objekt
+trash.restoreItems#other	Återställ %lld objekt
+serverTools.cannotOpenFormats	Kan inte öppna %@-filer
+serverTools.purposeFfmpeg	Skapar miniatyrer och förhandsvisningar av videor.
+serverTools.purposeFfprobe	Läser längd, storlek och format för videor och musik.
+serverTools.purposeRipgrep	Söker efter ord i filer.
+serverTools.purposeRsync	Kopierar och flyttar stora mappar.
+serverTools.purposeSevenZip	Öppnar och skapar arkiv.
+fileInfo.dateUnknown	Okänt datum
+dialog.keepFile	Behåll filen
+emptyGuide.sessionExpiredTitle	Din session har gått ut
+trash.deleteForbidden	Du har inte längre åtkomst till mappen.
+versionedFiles.deleteVersions#one	Radera %lld version
+versionedFiles.deleteVersions#other	Radera %lld versioner

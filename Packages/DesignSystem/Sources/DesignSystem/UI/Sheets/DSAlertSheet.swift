@@ -2,10 +2,6 @@ import CoreModels
 import Localization
 import SwiftUI
 
-private enum Constants {
-    static let titleLineLimit = 2
-}
-
 /// The app's confirmation prompt, presented with `.sheet(isPresented:) { DSAlertSheet(...) }`.
 /// Replaces the native `.alert` for deliberate actions (sign out, discard, delete): a
 /// `DSDynamicHeightSheet` card whose header icon + title and optional message sit in the
@@ -162,7 +158,7 @@ public struct DSAlertSheet: View {
             Text(title)
                 .type(.headline3)
                 .foregroundStyle(Color.primaryDS)
-                .lineLimit(Constants.titleLineLimit)
+                .fixedSize(horizontal: false, vertical: true)
 
             if let message {
                 Text(message)

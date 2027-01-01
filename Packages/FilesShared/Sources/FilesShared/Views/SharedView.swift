@@ -89,17 +89,28 @@ public struct SharedView<FolderStack: ViewModifier, Peek: ViewModifier>: View {
     }
 
     private var paneHeader: some View {
-        PaneHeader(
-            title: L10n.Shared.navigationTitle,
-            inset: PaneInset.sectionHeader,
-            bottom: PaneInset.listGap
-        ) {
-            DSSegmentedControl(
-                L10n.Shared.navigationTitle,
-                options: SharedFeature.Segment.allCases,
-                selection: segment,
-                label: { $0.title }
-            )
+        VStack(spacing: .zero) {
+            PaneHeader(
+                title: L10n.Shared.navigationTitle,
+                inset: PaneInset.sectionHeader,
+                bottom: PaneInset.listGap
+            ) {
+                DSSegmentedControl(
+                    L10n.Shared.navigationTitle,
+                    options: SharedFeature.Segment.allCases,
+                    selection: segment,
+                    label: { $0.title }
+                )
+            }
+            savedCopyBanner
+        }
+    }
+
+    @ViewBuilder
+    private var savedCopyBanner: some View {
+        if case let .cached(fetchedAt) = store.dataSources[store.segment] ?? .live {
+            SavedCopyBanner(fetchedAt: fetchedAt) { store.send(.refreshRequested) }
+                .transition(.opacity)
         }
     }
 
@@ -153,10 +164,7 @@ public struct SharedView<FolderStack: ViewModifier, Peek: ViewModifier>: View {
                         extraTopPadding: hasToolbarButton ? .zero : PinnedTitleMetrics.missingToolbar,
                         shouldShowSearchField: loadingStage.showsSearch(showsSearch, isLoading: isLoading)
                     ) {
-                        if case let .cached(fetchedAt) = store.dataSources[store.segment] ?? .live {
-                            SavedCopyBanner(fetchedAt: fetchedAt) { store.send(.refreshRequested) }
-                                .transition(.opacity)
-                        }
+                        savedCopyBanner
                     }
                 }
             }
@@ -170,12 +178,6 @@ public struct SharedView<FolderStack: ViewModifier, Peek: ViewModifier>: View {
                     store.send(.detailDismissed)
                 }
             )
-            .safeAreaInset(edge: .top, spacing: 0) {
-                if isRegularLayout, case let .cached(fetchedAt) = store.dataSources[store.segment] ?? .live {
-                    SavedCopyBanner(fetchedAt: fetchedAt) { store.send(.refreshRequested) }
-                        .transition(.opacity)
-                }
-            }
             .animation(DSMotion.stateFade, value: store.dataSources[store.segment])
             .prefersToolbarItemsInVerticalBar()
             .transferRingToolbar()

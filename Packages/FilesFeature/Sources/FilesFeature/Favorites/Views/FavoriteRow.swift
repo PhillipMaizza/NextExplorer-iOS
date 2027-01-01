@@ -72,6 +72,8 @@ struct FavoriteGridCell<Menu: View>: View {
     let onOpen: () -> Void
     @ViewBuilder let contextMenu: () -> Menu
 
+    @Environment(\.isRegularLayout) private var isRegularLayout
+
     var body: some View {
         SelectableGridCell(
             selectionID: favorite.id,
@@ -86,7 +88,7 @@ struct FavoriteGridCell<Menu: View>: View {
                 customIconTint: FavoriteColor.resolve(favorite.color),
                 isCustomIconFilled: FavoriteIcon.isFilled(favorite.icon),
                 isAvailableOffline: isKept,
-                subtitle: favorite.parentText
+                subtitle: isRegularLayout ? favorite.locationText : favorite.parentText
             )
         } contextMenu: {
             if !isSelecting {

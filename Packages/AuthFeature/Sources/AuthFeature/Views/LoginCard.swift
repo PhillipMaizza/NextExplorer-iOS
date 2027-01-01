@@ -2,5 +2,5 @@ import DesignSystem
 import SwiftUI
 
 enum LoginCard {
-    static let width: CGFloat = 440
+    static let width: CGFloat = .dialogWidthMedium
 }

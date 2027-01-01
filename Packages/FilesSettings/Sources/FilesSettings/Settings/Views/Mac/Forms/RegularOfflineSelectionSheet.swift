@@ -10,6 +10,7 @@ private enum Metrics {
     static let alreadyOfflineOpacity: Double = .opacityHalf
     static let rowHeight: CGFloat = .size56
     static let tileSize: CGFloat = .size32
+    static let lineInset: CGFloat = .space12 + .size20 + .space12 + tileSize + .space8
 }
 
 struct RegularOfflineSelectionSheet: View {
@@ -70,10 +71,12 @@ struct RegularOfflineSelectionSheet: View {
                     row(item)
                     if item.id != store.items.last?.id {
                         Hairline()
-                            .padding(.leading, .space12)
+                            .padding(.leading, Metrics.lineInset)
+                            .padding(.trailing, .space16)
                     }
                 }
             }
+            .padding(.horizontal, .space16)
             .animation(DSMotion.stateFade, value: store.directoryPath)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -84,12 +87,14 @@ struct RegularOfflineSelectionSheet: View {
         let isOffline = store.state.isAlreadyOffline(item)
         let isSelected = store.state.isSelected(item) || isOffline
         return HStack(spacing: .space12) {
-            Toggle(isOn: isSelected, onToggle: { store.send(.selectionToggled(item)) }) {
-                EmptyView()
+            Button { store.send(.selectionToggled(item)) } label: {
+                DSSelectionIndicator(isSelected: isSelected)
+                    .dsMinimumHitTarget()
             }
-            .toggleStyle(.regularCheckbox)
+            .buttonStyle(DSPressableButtonStyle())
             .disabled(isOffline)
             .accessibilityLabel(item.name)
+            .accessibilityAddTraits(isSelected ? .isSelected : [])
             Button {
                 if item.isDirectory {
                     store.send(.folderButtonTapped(item))
@@ -127,7 +132,7 @@ struct RegularOfflineSelectionSheet: View {
                     .regularDialogReveal()
             }
             DialogButtons(
-                confirmTitle: L10n.Offline.selectionDownload,
+                confirmTitle: L10n.Browse.actionKeepOffline,
                 isConfirmEnabled: store.canConfirm && !store.isOverFreeSpace,
                 onCancel: { store.send(.cancelButtonTapped) },
                 onConfirm: { store.send(.confirmButtonTapped) }

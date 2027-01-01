@@ -5,7 +5,8 @@ import Localization
 import SwiftUI
 
 private enum Metrics {
-    static let visibleLanguageRows = 6
+    static let visibleLanguageRows: CGFloat = 10.75
+    static let languageColumns = Array(repeating: GridItem(.flexible(), spacing: .zero), count: 3)
     static let flagWidth: CGFloat = .size20
 }
 
@@ -14,6 +15,7 @@ struct RegularAppearanceSettingsTab<Notice: View>: View {
 
     @AppStorage(AppStorageKeys.appearanceMode) private var appearance = AppearanceMode.system
     @AppStorage(AppStorageKeys.appLanguage) private var appLanguage = ""
+    @Environment(\.screen) private var screen
 
     var body: some View {
         FormPage {
@@ -33,25 +35,34 @@ struct RegularAppearanceSettingsTab<Notice: View>: View {
         appLanguage = code
     }
 
+    @ViewBuilder
     private var languageList: some View {
-        ScrollViewReader { proxy in
-            ScrollView {
-                FormRows {
-                    languageRow(L10n.Language.systemDefault, code: "") {
-                        IconKit.web.iconFrame(ActionMenuMetrics.iconSize)
-                            .foregroundStyle(Color.secondaryDS)
-                    }
-                    ForEach(LocalizationOverride.supportedLanguages, id: \.self) { code in
-                        languageRow(LocalizationOverride.displayName(for: code), code: code) {
-                            Text(LocalizationOverride.flag(for: code) ?? "")
-                        }
-                    }
+        if screen == .padPortrait {
+            ScrollViewReader { proxy in
+                ScrollView {
+                    FormRows { languageRows }
                 }
+                .regularHeight(points: ControlHeight.formRow.points * Metrics.visibleLanguageRows)
+                .onAppear { proxy.scrollTo(appLanguage, anchor: .center) }
             }
-            .regularHeight(points: ControlHeight.formRow.points(ofRows: Metrics.visibleLanguageRows))
-            .onAppear { proxy.scrollTo(appLanguage, anchor: .center) }
+            .accessibilityIdentifier(AccessibilityIdentifiers.Settings.languagePicker)
+        } else {
+            LazyVGrid(columns: Metrics.languageColumns, spacing: .zero) { languageRows }
+                .accessibilityIdentifier(AccessibilityIdentifiers.Settings.languagePicker)
         }
-        .accessibilityIdentifier(AccessibilityIdentifiers.Settings.languagePicker)
+    }
+
+    @ViewBuilder
+    private var languageRows: some View {
+        languageRow(L10n.Language.systemDefault, code: "") {
+            IconKit.web.iconFrame(ActionMenuMetrics.iconSize)
+                .foregroundStyle(Color.secondaryDS)
+        }
+        ForEach(LocalizationOverride.supportedLanguages, id: \.self) { code in
+            languageRow(LocalizationOverride.displayName(for: code), code: code) {
+                Text(LocalizationOverride.flag(for: code) ?? "")
+            }
+        }
     }
 
     private func languageRow(

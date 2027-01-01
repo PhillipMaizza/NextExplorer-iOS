@@ -106,10 +106,9 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
 
 #if os(iOS)
     private enum Metrics {
-        static let shadowOpacity: Double = 0.18
         static let enterScale: CGFloat = 0.96
-        static let shape = RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-        static let innerShape = RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
+        static let shape = RoundedRectangle(cornerRadius: .radiusLarge, style: .continuous)
+        static let innerShape = RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous)
     }
 
     extension EnvironmentValues {
@@ -178,11 +177,7 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
                 .background(Color.regularCard, in: Metrics.shape)
                 .overlay(Metrics.shape.strokeBorder(Color.regularLine))
                 .clipShape(Metrics.shape)
-                .shadow(
-                    color: .black.opacity(Metrics.shadowOpacity),
-                    radius: .space24,
-                    y: .space8
-                )
+                .elevation(.popover)
                 .environment(\.isInDSPopoverPanel, true)
                 .environment(\.closeDSPopover, DSPopoverCloser(close: close))
         }

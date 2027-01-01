@@ -35,11 +35,13 @@ struct RegularUsersList: View {
 
     var body: some View {
         VStack(spacing: .zero) {
-            DSTextField(
-                L10n.UserManagement.searchPrompt,
-                text: $store.searchQuery.sending(\.searchQueryChanged),
-                prompt: L10n.UserManagement.searchPrompt
-            )
+            HStack(spacing: .space8) {
+                RegularSearchField(
+                    L10n.UserManagement.searchPrompt,
+                    text: $store.searchQuery.sending(\.searchQueryChanged)
+                )
+                sortMenu
+            }
             .padding(.space12)
             if showsGuide {
                 #if os(iOS)
@@ -64,6 +66,24 @@ struct RegularUsersList: View {
         }
     }
 
+    private var sortMenu: some View {
+        SortMenu(
+            options: UserManagementFeature.SortOption.allCases,
+            directions: SortDirection.allCases,
+            sortOption: store.sortOption,
+            sortDirection: store.sortDirection,
+            optionTitle: { $0.title },
+            directionTitle: { $0.title },
+            onSelectOption: { store.send(.sortOptionChanged($0)) },
+            onSelectDirection: { store.send(.sortDirectionChanged($0)) },
+            isDisabled: store.users.isEmpty
+        )
+        .menuStyle(.button)
+        .buttonStyle(.regularToolbar)
+        .menuIndicator(.hidden)
+        .fixedSize()
+    }
+
     #if os(iOS)
         @ViewBuilder private var emptyGuide: some View {
             if store.isSearchWithoutResults {
@@ -71,7 +91,7 @@ struct RegularUsersList: View {
                     EmptyGuideTile(icon: IconKit.search)
                 } detail: {
                     Button(L10n.UserManagement.clearSearch) { store.send(.searchQueryChanged("")) }
-                        .buttonStyle(.ds(.primary))
+                        .buttonStyle(.ds(.secondary))
                         .padding(.top, .space16)
                 }
             } else if store.users.isEmpty, store.phase.errorMessage == nil, store.phase != .loading {
@@ -172,11 +192,14 @@ private struct RegularUserListRow: View {
             .foregroundStyle(Color.regularChromeText)
             .padding(.horizontal, .space12)
             .frame(maxWidth: .infinity, minHeight: Metrics.rowHeight, alignment: .leading)
-            .background(
-                RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
-                    .fill(fill)
-                    .cardShadow(color: isSelected ? .regularCardShadow : .clear)
-            )
+            .background {
+                let shape = RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
+                if isSelected {
+                    shape.fill(Color.regularSegment)
+                } else {
+                    shape.fill(isHovered ? Color.regularChromeHover : .clear)
+                }
+            }
             .contentShape(RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous))
         }
         .buttonStyle(.plain)
@@ -184,13 +207,6 @@ private struct RegularUserListRow: View {
         .animation(DSMotion.quickFade, value: isHovered)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
-    }
-
-    private var fill: Color {
-        if isSelected {
-            return .regularSelection
-        }
-        return isHovered ? .regularChromeHover : .clear
     }
 }
 

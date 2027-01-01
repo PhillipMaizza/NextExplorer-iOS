@@ -189,7 +189,6 @@ public struct AccountSecurityFeature {
             return .none
 
         case .changePassword(.presented(.delegate(.passwordChanged))):
-            guard Device.isPhone else { return .none }
             state.changePassword = nil
             state.passwordToast = DSToastNotice(L10n.UserManagement.toastPasswordUpdated, after: state.passwordToast)
             return .none

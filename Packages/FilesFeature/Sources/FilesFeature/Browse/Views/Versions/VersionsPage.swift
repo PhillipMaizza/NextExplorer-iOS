@@ -94,7 +94,7 @@
                         badge: L10n.FileInfo.versionCurrent,
                         badgeTone: .amber
                     )
-                    .shimmersWhenRedacted()
+                    .glowsWhenRedacted()
                     .listRowBackground(rowFill)
                 } header: {
                     DSFieldLabel(item.name).listTitleEdge()
@@ -130,7 +130,7 @@
                             subtitle: version.rowSubtitle,
                             badge: version.keptBadge
                         )
-                        .shimmersWhenRedacted()
+                        .glowsWhenRedacted()
                         if store.openingVersionID == version.id {
                             DSSpinner().controlSize(.small)
                         }

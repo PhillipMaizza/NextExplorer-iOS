@@ -4,15 +4,17 @@ import Localization
 import SwiftUI
 
 public struct SkeletonColumn: Identifiable {
-    public init(id: Kind, title: String, minWidth: CGFloat, isFixed: Bool, text: (@MainActor (FileItem) -> String)?) {
+    public init(
+        id: Kind,
+        title: String,
+        minWidth: CGFloat,
+        isFixed: Bool,
+        text: (@MainActor (FileItem) -> String)?
+    ) {
         self.id = id
-
         self.title = title
-
         self.minWidth = minWidth
-
         self.isFixed = isFixed
-
         self.text = text
     }
 
@@ -25,6 +27,12 @@ public struct SkeletonColumn: Identifiable {
     let minWidth: CGFloat
     let isFixed: Bool
     let text: (@MainActor (FileItem) -> String)?
+
+    #if os(iOS)
+        var regularWidth: RegularTableWidth {
+            isFixed ? .fixed(minWidth) : .flexible(min: minWidth)
+        }
+    #endif
 
     public static let locationText = String(repeating: "M", count: 14)
 

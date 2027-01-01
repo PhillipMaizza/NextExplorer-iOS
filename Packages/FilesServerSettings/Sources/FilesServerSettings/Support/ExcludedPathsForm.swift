@@ -42,8 +42,12 @@ extension ExcludedPathsForm {
 
     mutating func addNewPath() {
         guard newPathError == nil else { return }
-        draftPaths = ExcludedPaths(paths: draftPaths, environmentPaths: environmentPaths).adding(newPath)
+        exclude(newPath)
         newPath = ""
+    }
+
+    mutating func exclude(_ path: String) {
+        draftPaths = ExcludedPaths(paths: draftPaths, environmentPaths: environmentPaths).adding(path)
     }
 
     mutating func togglePath(_ path: String) {

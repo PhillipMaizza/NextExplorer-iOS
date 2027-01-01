@@ -156,7 +156,8 @@ public struct APITokensFeature {
 
         var isRenameEnabled: Bool {
             guard let rename, !isWorking else { return false }
-            return APITokensFeature.isValid(name: rename.name)
+            let name = rename.name.trimmed
+            return APITokensFeature.isValid(name: name) && tokens.first { $0.id == rename.id }?.name != name
         }
     }
 

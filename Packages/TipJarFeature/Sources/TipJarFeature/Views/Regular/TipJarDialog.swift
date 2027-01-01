@@ -45,7 +45,7 @@ struct TipJarDialog: View {
                 onConfirm: {}
             )
         }
-        .padding(.space24)
+        .dialogPadding()
         .frame(width: Metrics.width)
         .fittedSheetHeight()
         .regularSheetSurface()

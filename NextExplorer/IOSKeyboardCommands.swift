@@ -3,6 +3,7 @@
     import AppStorageKeys
     import ComposableArchitecture
     import FilesFeature
+    import FilesSettings
     import FilesSupport
     import Localization
     import SwiftUI
@@ -18,6 +19,10 @@
         /// Read by `body`, so every menu title is rebuilt in a newly chosen language.
         @AppStorage(AppStorageKeys.appLanguage) private var appLanguage = ""
         @FocusedValue(\.browseCreateAvailability) private var createAvailability
+        @FocusedValue(\.padItemActions) private var itemActions
+        @FocusedValue(\.toggleSidebar) private var toggleSidebar
+        @FocusedValue(\.printPreview) private var printPreview
+        @FocusedValue(\.previewZoom) private var previewZoom
 
         private static var sections: [AppMenu.Section] {
             AppMenu.sections(includingOffline: true)
@@ -33,6 +38,24 @@
                 Button(L10n.Menu.newFile) { send(.newFileRequested) }
                     .keyboardShortcut(BrowseShortcut.newFile)
                     .disabled(createAvailability?.canCreateFile == false)
+                Divider()
+                itemButton(L10n.Browse.open, itemActions?.open)
+                    .keyboardShortcut("o")
+                itemButton(L10n.Menu.getInfo, itemActions?.getInfo)
+                    .keyboardShortcut("i")
+                itemButton(L10n.Browse.actionRename, itemActions?.rename)
+                    .keyboardShortcut(.return)
+                itemButton(L10n.Browse.actionDuplicate, itemActions?.duplicate)
+                    .keyboardShortcut("d")
+            }
+            CommandGroup(replacing: .appSettings) {
+                Button(L10n.Tab.settings) { send(.tabSelected(.settings)) }
+                    .keyboardShortcut(",")
+            }
+            CommandGroup(replacing: .printItem) {
+                Button(L10n.OpenWith.print) { printPreview?() }
+                    .keyboardShortcut("p")
+                    .disabled(printPreview == nil)
             }
             CommandGroup(replacing: .pasteboard) {
                 Button(L10n.Browse.actionCut) {
@@ -60,6 +83,8 @@
                 .keyboardShortcut("a")
             }
             CommandGroup(after: .pasteboard) {
+                itemButton(L10n.Menu.copyPath, itemActions?.copyPath)
+                    .keyboardShortcut("c", modifiers: [.command, .option])
                 Divider()
                 Button(L10n.Common.search) { SearchFocusRequest.post() }
                     .keyboardShortcut("f")
@@ -68,6 +93,24 @@
                 Button(L10n.Menu.refresh) { send(.refreshMenuButtonTapped) }
                     .keyboardShortcut("r")
                 Divider()
+                Toggle(L10n.Settings.toggleShowHiddenFiles, isOn: shouldShowHiddenFiles)
+                    .keyboardShortcut(".", modifiers: [.command, .shift])
+                Divider()
+                Button(L10n.Menu.zoomIn) { previewZoom?.zoomIn() }
+                    .keyboardShortcut("+")
+                    .disabled(previewZoom == nil)
+                Button(L10n.Menu.zoomOut) { previewZoom?.zoomOut() }
+                    .keyboardShortcut("-")
+                    .disabled(previewZoom == nil)
+                Button(L10n.Menu.zoomToFit) { previewZoom?.zoomToFit() }
+                    .keyboardShortcut("0")
+                    .disabled(previewZoom == nil)
+                Divider()
+            }
+            CommandGroup(replacing: .sidebar) {
+                Button(L10n.Menu.toggleSidebar) { toggleSidebar?() }
+                    .keyboardShortcut("s", modifiers: [.command, .control])
+                    .disabled(toggleSidebar == nil)
             }
             CommandMenu(L10n.Menu.go) {
                 Button(L10n.Common.back) { send(.backRequested) }
@@ -76,6 +119,9 @@
                     .keyboardShortcut("]", modifiers: .command, localization: .withoutMirroring)
                 Button(L10n.Menu.enclosingFolder) { send(.enclosingFolderRequested) }
                     .keyboardShortcut(.upArrow)
+                Button(L10n.Menu.goToFolder) { send(.goToFolderPrompted) }
+                    .keyboardShortcut("g", modifiers: [.command, .shift])
+                    .disabled(toggleSidebar == nil)
                 Divider()
                 ForEach(Self.sections, id: \.tab) { section in
                     Button(section.title) { send(.tabSelected(section.tab)) }
@@ -89,6 +135,18 @@
         private func perform(_ command: BrowseTabFeature.FolderCommand, textAction: Selector) {
             guard !UIApplication.shared.sendAction(textAction, to: nil, from: nil, for: nil) else { return }
             send(.folderCommandRequested(command))
+        }
+
+        private func itemButton(_ title: String, _ action: (() -> Void)?) -> some View {
+            Button(title) { action?() }
+                .disabled(action == nil)
+        }
+
+        private var shouldShowHiddenFiles: Binding<Bool> {
+            Binding(
+                get: { store.showsHiddenFiles },
+                set: { send(.settings(.preferences(.showHiddenFilesToggled($0)))) }
+            )
         }
 
         private func send(_ action: MainTabFeature.Action) {

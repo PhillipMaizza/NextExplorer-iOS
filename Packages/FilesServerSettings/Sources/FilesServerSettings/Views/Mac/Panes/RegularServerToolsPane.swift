@@ -5,6 +5,10 @@ import FilesSupport
 import Localization
 import SwiftUI
 
+private enum Metrics {
+    static let columns = [GridItem(.adaptive(minimum: .dialogWidthSmall), spacing: .space16)]
+}
+
 /// The Server tools pane: the optional programs the server found, read only.
 public struct RegularServerToolsPane: View {
     let store: StoreOf<ServerToolsFeature>
@@ -21,57 +25,52 @@ public struct RegularServerToolsPane: View {
             isLoadingFirstTime: store.phase == .loading,
             onAppear: { store.send(.onAppear) }
         ) {
-            FormGroup {
+            LazyVGrid(columns: Metrics.columns, alignment: .leading, spacing: .space16) {
                 ForEach(store.phase == .loading ? ServerSettingsPlaceholder.tools : store.tools) { tool in
-                    RegularServerToolRow(tool: tool)
+                    RegularServerToolCard(tool: tool)
                 }
             }
         }
     }
 }
 
-private struct RegularServerToolRow: View {
+private struct RegularServerToolCard: View {
     let tool: ServerCapability
 
     var body: some View {
-        HStack(spacing: .space12) {
-            tool.status.icon
-                .imageScale(.medium)
-                .foregroundStyle(tool.status.tint)
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: .space2) {
+        VStack(alignment: .leading, spacing: .space8) {
+            HStack(spacing: .space8) {
                 Text(tool.displayName)
-                    .type(.body2(.regular))
-                    .monospaced()
-                if let detail = tool.detail {
-                    Text(detail).type(.body3(.regular), style: .secondary)
-                }
+                    .type(.body2(.semibold))
+                Spacer(minLength: .space8)
+                DSChip(text: tool.statusTitle, tone: tool.status.tone)
             }
-            Spacer(minLength: .space8)
-            DSChip(text: tool.statusTitle, tone: tool.status.tone)
+            if let purpose = tool.program?.purpose {
+                Text(purpose)
+                    .type(.body3(.regular))
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if let detail = tool.cardDetail {
+                Text(detail)
+                    .type(.body3(.regular), style: .secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
-        .padding(.horizontal, .space16)
-        .padding(.vertical, .space8)
-        .frame(minHeight: .size64)
+        .padding(.space16)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .regularGroupedRows()
         .accessibilityElement(children: .combine)
     }
 }
 
-private extension ServerCapability.Status {
-    var icon: Image {
-        switch self {
-        case .installed: IconKit.checkmarkCircleFill
-        case .missing: IconKit.closeCircle
-        case .notUsed: IconKit.removeCircle
-        }
-    }
-
-    var tint: Color {
-        switch self {
-        case .installed: .positive
-        case .missing: .negative
-        case .notUsed: .tertiaryText
-        }
+private extension ServerCapability {
+    var cardDetail: String? {
+        let formats = missingFormats.isEmpty
+            ? nil
+            : L10n.ServerTools.cannotOpenFormats(missingFormats.formatted(.list(type: .and)))
+        let source = installedVersion ?? (status == .missing ? installPackage.map(L10n.ServerTools.package) : nil)
+        let parts = [source, formats].compactMap(\.self)
+        return parts.isEmpty ? nil : parts.joined(separator: InspectorMetrics.separator)
     }
 }
 

@@ -180,16 +180,10 @@ struct AccountSwitchPanel: View {
 }
 
 struct AccountPanelSurface: View {
-    private enum Shadow {
-        static let radius: CGFloat = 30
-        static let y: CGFloat = 11
-        static let opacity: Double = 0.35
-    }
-
     var body: some View {
         RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous)
             .fill(Color.regularRaisedSurface)
-            .shadow(color: .black.opacity(Shadow.opacity), radius: Shadow.radius, y: Shadow.y)
+            .elevation(.panel)
     }
 }
 

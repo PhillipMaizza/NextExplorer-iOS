@@ -7,7 +7,6 @@
         static let titleLines = 2
         static let dividerHeight: CGFloat = .size40
         static let listCornerRadius: CGFloat = .size40
-        static let shadowOpacity = 0.1
         static let maxHomeIndicatorInset: CGFloat = 34
         static let maxListHeight: CGFloat = 360
         static let maxLandscapeListHeight: CGFloat = 160
@@ -86,7 +85,6 @@
         let actions: [DSPanelAction]
         @Environment(\.dynamicTypeSize) private var dynamicTypeSize
         @Environment(\.verticalSizeClass) private var verticalSizeClass
-        @Environment(\.colorScheme) private var colorScheme
         @State private var listHeight: CGFloat = .zero
 
         private var isLandscape: Bool {
@@ -107,7 +105,7 @@
                 .background {
                     shape
                         .fill(Color.backgroundSecondary)
-                        .elevation(colorScheme == .dark ? .level0 : .level8, alpha: Metrics.shadowOpacity)
+                        .elevation(.lightOnly)
                 }
                 .overlay(shape.strokeBorder(Color.secondaryDS.opacity(.opacityFaint), lineWidth: .borderWidthHairline))
                 .padding(.horizontal, .space8)
@@ -126,13 +124,7 @@
                     }
                     .scrollIndicators(.hidden)
                     .contentMargins(.trailing, .space24, for: .scrollContent)
-                    .mask {
-                        HStack(spacing: .zero) {
-                            Color.black
-                            LinearGradient(colors: [.black, .clear], startPoint: .leading, endPoint: .trailing)
-                                .frame(width: .space24)
-                        }
-                    }
+                    .trailingFade()
                     ForEach(actions.filter { $0.role == .destructive }) { action in
                         Divider().frame(height: Metrics.dividerHeight)
                         item(action).frame(width: Metrics.itemWidth)

@@ -24,8 +24,7 @@
         }
 
         private var sortedColumn: SharedTableColumns.Column? {
-            let keyPath = sortOrder.first?.keyPath
-            return SharedTableColumns.Column.displayOrder.first { $0.comparator(.forward).keyPath == keyPath }
+            SharedTableColumns.Column.sorted(by: sortOrder)
         }
 
         var body: some View {
@@ -35,13 +34,18 @@
             let rows = model.rows(placeholders: placeholders, sortOrder: sortOrder)
             RegularTable(
                 items: rows,
-                columns: SharedTableColumns(width: width, isByMe: model.isByMe).visible.map {
+                columns: SharedTableColumns(
+                    width: RegularTableMetrics.columnsWidth(in: width),
+                    isByMe: model.isByMe,
+                    sortedBy: sortedColumn
+                ).visible.map {
                     RegularTableColumn(id: $0, title: $0.title, width: Self.width(of: $0), isSortable: true)
                 },
                 sortedColumn: sortedColumn,
                 sortIndicator: SortIndicator(isAscending: sortOrder.first?.order != .reverse),
                 onSort: sort,
                 sections: Self.sections(model.sections(of: rows)),
+                header: model.isLoading ? .placeholder : .titles,
                 onOpen: { store.send(.detailOpened(segment, $0.item.id)) }
             ) { column, row in
                 SharedTableCell(

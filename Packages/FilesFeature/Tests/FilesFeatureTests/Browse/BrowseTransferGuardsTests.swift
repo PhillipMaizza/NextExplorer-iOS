@@ -61,7 +61,7 @@ struct BrowseTransferGuardsTests {
             $0.phase = .idle
         }
         await store.receive(\.delegate.transferred) {
-            $0.transferSuccessMessage = L10n.Browse.transferCopied(1)
+            $0.transferSuccessMessage = L10n.Browse.transferCopiedTo(1, TestFolder.archive)
         }
     }
 
@@ -95,7 +95,7 @@ struct BrowseTransferGuardsTests {
             $0.phase = .idle
         }
         await store.receive(\.delegate.transferred) {
-            $0.transferSuccessMessage = L10n.Browse.transferMoved(1)
+            $0.transferSuccessMessage = L10n.Browse.transferMovedTo(1, TestFolder.archive)
         }
     }
 

@@ -72,7 +72,7 @@ struct OfflineInspector: View {
                 }
                 InspectorGroup {
                     InspectorRow(L10n.FileInfo.rowSize, FileSizeFormat.string(item.size))
-                    InspectorRow(L10n.FileInfo.rowWhere, row.locationText, icon: IconKit.folderFill)
+                    InspectorRow(L10n.FileInfo.rowWhere, row.locationText, icon: row.locationIcon)
                     if let modified {
                         InspectorRow(L10n.FileInfo.rowModified, modified)
                     }

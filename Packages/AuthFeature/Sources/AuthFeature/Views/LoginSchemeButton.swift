@@ -66,6 +66,27 @@
     struct LoginSchemeMenu: View {
         @Binding var scheme: LoginFormFeature.URLScheme
         @Binding var isOpen: Bool
+
+        var body: some View {
+            LoginSchemeOptions(scheme: $scheme, isOpen: $isOpen)
+                .background(
+                    RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous)
+                        .fill(Color.regularCard)
+                        .elevation(.level16)
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous)
+                        .strokeBorder(Color.regularLine, lineWidth: .borderWidthHairline)
+                )
+                .transition(.scale(scale: .zero, anchor: Constants.menuAnchor).combined(with: .opacity))
+                .accessibilityElement(children: .contain)
+                .accessibilityAddTraits(.isModal)
+        }
+    }
+
+    struct LoginSchemeOptions: View {
+        @Binding var scheme: LoginFormFeature.URLScheme
+        @Binding var isOpen: Bool
         @Environment(\.screen) private var screen
 
         var body: some View {
@@ -75,18 +96,6 @@
                 }
             }
             .padding(.space8)
-            .background(
-                RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous)
-                    .fill(Color.regularCard)
-                    .elevation(.level16)
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous)
-                    .strokeBorder(Color.regularLine, lineWidth: .borderWidthHairline)
-            )
-            .transition(.scale(scale: .zero, anchor: Constants.menuAnchor).combined(with: .opacity))
-            .accessibilityElement(children: .contain)
-            .accessibilityAddTraits(.isModal)
         }
 
         private func icon(of scheme: LoginFormFeature.URLScheme) -> some View {
