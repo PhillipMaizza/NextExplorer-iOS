@@ -15,15 +15,16 @@ extension TrashFeature.State {
     }
 
     var displayedItems: [TrashItem] {
+        unsortedMatches.sorted(by: sortOption, sortDirection)
+    }
+
+    var unsortedMatches: [TrashItem] {
         let term = searchQuery.trimmingCharacters(in: .whitespaces)
-        let matches = term.isEmpty
-            ? items.elements
-            : items.elements.filter { $0.name.localizedStandardContains(term) }
-        return matches.sorted(by: sortOption, sortDirection)
+        return term.isEmpty ? items.elements : items.elements.filter { $0.name.localizedStandardContains(term) }
     }
 
     var searchMiss: String? {
-        searchQuery.trimmingCharacters(in: .whitespaces).isEmpty || !displayedItems.isEmpty
+        searchQuery.trimmingCharacters(in: .whitespaces).isEmpty || !unsortedMatches.isEmpty
             ? nil
             : L10n.EmptyState.noSearchMatches(searchQuery)
     }
@@ -33,8 +34,7 @@ extension TrashFeature.State {
     }
 
     var isAllSelected: Bool {
-        let shown = displayedItems
-        return !shown.isEmpty && selectedIDs.count == shown.count
+        !selectedIDs.isEmpty && selectedIDs.count == unsortedMatches.count
     }
 
     func opensDetails(_ item: TrashItem) -> Bool {

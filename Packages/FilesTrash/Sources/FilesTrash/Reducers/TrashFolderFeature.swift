@@ -226,16 +226,23 @@ public struct TrashFolderFeature {
                 }
                 return .merge(load(&state), .send(.delegate(.restored(isWholeFolder: false))))
 
-            case .restore(.shareChoiceDismissed):
-                if state.mode == .restoringWholeFolder {
-                    state.mode = .browsing
-                }
+            case .restore(.shareChoiceDismissed), .restore(.cancelButtonTapped), .restore(.response(.failure)):
+                keepFolderOpen(&state)
+                return .none
+
+            case let .restore(.response(.success(result))) where result.succeeded.isEmpty:
+                keepFolderOpen(&state)
                 return .none
 
             case .restore, .delegate:
                 return .none
             }
         }
+    }
+
+    private func keepFolderOpen(_ state: inout State) {
+        guard state.mode == .restoringWholeFolder else { return }
+        state.mode = .browsing
     }
 
     /// The chosen entries by their path inside the deleted folder. One request never names an entry
