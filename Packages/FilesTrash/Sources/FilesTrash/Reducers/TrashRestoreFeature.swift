@@ -146,7 +146,7 @@ public struct TrashRestoreFeature {
                 state.notice = TrashNotice.after(
                     state.notice,
                     lines: Self.summary(of: result, stayedCount: state.stayedCount),
-                    kind: result.succeeded.isEmpty ? .failure : (state.undoable.isEmpty ? .success : .undoable)
+                    kind: Self.kind(of: result, canUndo: !state.undoable.isEmpty)
                 )
                 return .send(.delegate(.finished))
 
@@ -242,14 +242,24 @@ public struct TrashRestoreFeature {
         }
     }
 
+    private static let maxRenamedLines = 3
+
+    static func kind(of result: TrashActionResult, canUndo: Bool) -> TrashNotice.Kind {
+        guard !result.succeeded.isEmpty else { return .failure }
+        guard result.failed.isEmpty else { return canUndo ? .undoablePartial : .partial }
+        return canUndo ? .undoable : .success
+    }
+
     /// Counts, renamed items, share links and failures, one line each: the first is the title.
     static func summary(of result: TrashActionResult, stayedCount: Int = 0) -> [String] {
         var lines: [String] = []
         if !result.succeeded.isEmpty {
             lines.append(L10n.Trash.restored(result.succeeded.count))
         }
-        for entry in result.succeeded where entry.isRenamed {
-            lines.append(L10n.Trash.renamed(entry.name ?? "", entry.restoredName ?? ""))
+        let renamed = result.succeeded.filter(\.isRenamed)
+        lines += renamed.prefix(maxRenamedLines).map { L10n.Trash.renamed($0.name ?? "", $0.restoredName ?? "") }
+        if renamed.count > maxRenamedLines {
+            lines.append(L10n.FileInfo.moreSelected(renamed.count - maxRenamedLines))
         }
         if result.sharesRestored > 0 {
             lines.append(L10n.Trash.sharesRestored(result.sharesRestored))
@@ -275,7 +285,7 @@ public struct TrashRestoreFeature {
 /// A result to show once as a toast: `sequence` makes a repeat of the same title show again.
 struct TrashNotice: Equatable, Sendable {
     enum Kind: Equatable, Sendable {
-        case success, undoable, partial, failure
+        case success, undoable, partial, undoablePartial, failure
     }
 
     let title: String

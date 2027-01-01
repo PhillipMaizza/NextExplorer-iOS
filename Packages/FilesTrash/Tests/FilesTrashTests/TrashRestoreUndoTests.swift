@@ -114,4 +114,39 @@ struct TrashRestoreUndoTests {
         }
         await store.receive(.delegate(.finished))
     }
+
+    @Test("A restore that left some items behind is a warning, and keeps Undo")
+    func aPartialRestoreWarns() async {
+        let left = TrashActionResult.Entry(key: "t4", status: .busy, name: TestFile.aText)
+        let store = store {
+            $0.filesClient.restoreTrash = { _, _, _, _, _ in TrashActionResult(items: [restored, left]) }
+        }
+
+        await store.send(.restore(.items(["t3", "t4"]), shareCount: 0)) { $0.phase = .inPlace }
+        await store.receive(\.response.success) {
+            $0.phase = .idle
+            $0.undoable = TrashRestoreFeature.restoredItems(in: TrashActionResult(items: [restored]))
+            $0.notice = TrashNotice(
+                title: L10n.Trash.restored(1),
+                reason: [
+                    renamedReason,
+                    L10n.Trash.notRestoredNamed(TestFile.aText),
+                    L10n.Trash.failureBusy,
+                ].joined(separator: "\n"),
+                kind: .undoablePartial,
+                sequence: 1
+            )
+        }
+        await store.receive(.delegate(.finished))
+    }
+
+    @Test("Many renamed items name the first three only, so the message stays short", arguments: [
+        (3, 3), (4, 3), (200, 3),
+    ])
+    func manyRenamedItemsStayShort(count: Int, named: Int) {
+        let result = TrashActionResult(items: Array(repeating: restored, count: count))
+        let lines = TrashRestoreFeature.summary(of: result)
+        #expect(lines.count { $0 == renamedReason } == named)
+        #expect(lines.contains(L10n.FileInfo.moreSelected(count - named)) == (count > named))
+    }
 }

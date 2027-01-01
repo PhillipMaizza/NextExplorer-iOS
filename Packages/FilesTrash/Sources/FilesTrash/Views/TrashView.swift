@@ -150,7 +150,7 @@ public struct TrashView: View {
         .listStyle(.insetGrouped)
         .contentMargins(.top, .space4, for: .scrollContent)
         .scrollContentBackground(.hidden)
-        .animation(DSMotion.listDiff, value: items)
+        .animation(DSMotion.listChange, value: items)
     }
 
     /// That the trash is off, under the list: deletes no longer come here. How long items stay is
