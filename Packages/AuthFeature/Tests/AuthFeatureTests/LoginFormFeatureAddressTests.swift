@@ -62,8 +62,8 @@ struct LoginFormFeatureAddressTests {
     func switchingSchemeKeepsHost() async {
         let store = Support.makeStore(LoginFormFeature.State(), clock: TestClock())
 
-        await store.send(.binding(.set(\.host, "192.168.1.187:3662"))) {
-            $0.host = "192.168.1.187:3662"
+        await store.send(.binding(.set(\.host, "192.168.1.50:3662"))) {
+            $0.host = "192.168.1.50:3662"
             $0.scheme = .http
         }
         await store.receive(\.certificate.lookUpRequested)
@@ -72,7 +72,7 @@ struct LoginFormFeatureAddressTests {
             $0.schemeChoice = .chosen($0.scheme)
         }
         await store.receive(\.certificate.lookUpRequested)
-        await store.send(.binding(.set(\.host, "192.168.1.187:36621"))) { $0.host = "192.168.1.187:36621" }
+        await store.send(.binding(.set(\.host, "192.168.1.50:36621"))) { $0.host = "192.168.1.50:36621" }
         await store.receive(\.certificate.lookUpRequested)
     }
 

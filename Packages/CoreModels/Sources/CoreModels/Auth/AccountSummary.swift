@@ -84,7 +84,7 @@ public extension URL {
     /// The server's address as a person reads it: the host, plus the port when one is explicit.
     var serverHost: String {
         guard let host else { return absoluteString }
-        // Keep an explicit port (e.g. a LAN instance at 192.168.1.187:3660), so it is
+        // Keep an explicit port (e.g. a LAN instance at 192.168.1.50:3660), so it is
         // distinguishable from a tunnel/domain entry for the same server. Default ports aren't in
         // the URL, so `port` is nil for them and nothing is appended.
         if let port {
