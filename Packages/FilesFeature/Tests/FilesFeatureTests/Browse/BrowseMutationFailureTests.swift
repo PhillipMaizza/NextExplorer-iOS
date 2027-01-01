@@ -66,6 +66,7 @@ struct BrowseMutationFailureTests {
             $0.items = IdentifiedArray(uniqueElements: listing)
             $0.access = BrowseTestSupport.readOnlyAccess
         }
+        await store.receive(\.offline.availabilityRequested)
         await store.receive(.delegate(.listingAnswered(.ok)))
         if !listing.isEmpty {
             await store.receive(\.offline.offlineAvailabilityComputed)
@@ -120,7 +121,7 @@ struct BrowseMutationFailureTests {
         }
 
         await store.send(.transfer(.transferResponse(.failure(error)))) {
-            $0.transferErrorMessage = error.userMessage
+            $0.transfer.transferErrorMessage = error.userMessage
             $0.toast.raise(.transferFailed(error.userMessage))
         }
         await store.receive(\.transfer.delegate.failed) {

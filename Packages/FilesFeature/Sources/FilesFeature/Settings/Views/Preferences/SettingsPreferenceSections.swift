@@ -109,7 +109,7 @@ struct GeneralSettingsSection: View {
             }
             .listRowBackground(Color.backgroundSecondary)
         }
-        if store.isOfficeEditorAvailable, filter.matches(L10n.Settings.toggleOpenInOnlyOffice) {
+        if store.serverInfo.isOfficeEditorAvailable, filter.matches(L10n.Settings.toggleOpenInOnlyOffice) {
             Section {
                 DSToggleRow(
                     title: L10n.Settings.toggleOpenInOnlyOffice,
@@ -253,25 +253,25 @@ struct StorageSettingsSection: View {
                     DSNavigationRow(
                         title: L10n.Settings.rowRemoveAllDownloads,
                         icon: IconKit.delete,
-                        accessory: .detail(FileSizeFormat.string(store.downloadsSize)),
+                        accessory: .detail(FileSizeFormat.string(store.storage.downloadsSize)),
                         role: .accent
                     ) {
                         store.send(.storage(.removeAllDownloadsTapped))
                     }
-                    .disabled(store.removeAllDownloadsPhase.isRunning || !store.hasDownloads)
-                    .settingsDimmed(!store.hasDownloads)
+                    .disabled(store.storage.removeAllDownloadsPhase.isRunning || !store.storage.hasDownloads)
+                    .settingsDimmed(!store.storage.hasDownloads)
                 }
                 if filter.matches(L10n.Settings.rowClearCache) {
                     DSNavigationRow(
                         title: L10n.Settings.rowClearCache,
                         icon: IconKit.delete,
-                        accessory: .detail(FileSizeFormat.string(store.cacheSize)),
+                        accessory: .detail(FileSizeFormat.string(store.storage.cacheSize)),
                         role: .accent
                     ) {
                         store.send(.storage(.clearCacheTapped))
                     }
-                    .disabled(store.clearCachePhase.isRunning || store.cacheSize == 0)
-                    .settingsDimmed(store.cacheSize <= 0)
+                    .disabled(store.storage.clearCachePhase.isRunning || store.storage.cacheSize == 0)
+                    .settingsDimmed(store.storage.cacheSize <= 0)
                 }
             } header: {
                 SettingsSectionHeader(L10n.Settings.sectionStorage)

@@ -39,9 +39,11 @@ public struct DownloadQueueFeature {
         case clearCompletedTapped
         case delegate(Delegate)
 
+        @CasePathable
         public enum Delegate: Equatable, Sendable {
             case itemSaved
             case queueFinished(FinishSummary)
+            case queueEmptied
         }
     }
 
@@ -152,7 +154,7 @@ public struct DownloadQueueFeature {
                 let finished: Effect<Action> = wasPending && !state.isActive && state.savedCount > 0
                     ? .send(.delegate(.queueFinished(state.finishSummary)))
                     : .none
-                return .merge(.cancel(id: CancelID.job(id)), .send(.startNextIfIdle), finished)
+                return .merge(.cancel(id: CancelID.job(id)), .send(.startNextIfIdle), finished, emptied(state))
 
             case .cancelAllTapped:
                 discardStaged(Array(state.jobs))
@@ -161,7 +163,7 @@ public struct DownloadQueueFeature {
                     ? .send(.delegate(.queueFinished(state.finishSummary)))
                     : .none
                 state.jobs.removeAll()
-                return .merge(cancels + [finished])
+                return .merge(cancels + [finished, emptied(state)])
 
             case .accountLeft:
                 let deviceSaver = deviceSaver
@@ -184,16 +186,22 @@ public struct DownloadQueueFeature {
 
             case .clearFinishedTapped:
                 state.jobs.removeAll { $0.status.isTerminal }
-                return .none
+                return emptied(state)
 
             case .clearCompletedTapped:
                 state.jobs.removeAll { $0.status == .completed }
-                return .none
+                return emptied(state)
 
             case .delegate:
                 return .none
             }
         }
+    }
+}
+
+private extension DownloadQueueFeature {
+    func emptied(_ state: State) -> Effect<Action> {
+        state.jobs.isEmpty ? .send(.delegate(.queueEmptied)) : .none
     }
 }
 

@@ -47,8 +47,8 @@ struct InspectorFollowsItemTests {
         var state = BrowseFeature.State(serverURL: serverURL, directoryPath: TestFolder.docs, title: TestFolder.docs)
         state.items = IdentifiedArray(uniqueElements: items)
         state.phase = .loaded
-        state.infoItem = item
-        state.infoPhase = .loaded
+        state.inspector.infoItem = item
+        state.inspector.infoPhase = .loaded
         return TestStore(initialState: state) {
             BrowseFeature()
         } withDependencies: {
@@ -64,11 +64,13 @@ struct InspectorFollowsItemTests {
             .send(.delete(.deleteResponse(.success(BrowseFeature.DeleteResult(removedIDs: [TestPath.docsReportPDF])))))
         await store.receive(\.delete.delegate.deleted) {
             $0.items = [notes]
-            $0.infoItem = nil
-            $0.infoPhase = .idle
         }
         await store.receive(\.delegate.contentsChanged)
         await store.receive(.delegate(.removed))
+        await store.receive(\.inspector.infoItemRemoved) {
+            $0.inspector.infoItem = nil
+            $0.inspector.infoPhase = .idle
+        }
     }
 
     @Test("Deleting another item keeps the inspector open on its item")
@@ -108,14 +110,18 @@ struct InspectorFollowsItemTests {
         )))) {
             $0.items = [renamed]
             $0.$undoStack.withLock { $0 = [FileUndoEntry(.renamed(renamed, previousName: SampleName.reportPDF))] }
-            $0.infoItem = renamed
-            $0.infoPhase = .loading
+        }
+        await store.receive(\.inspector.infoLoadRequested) {
+            $0.inspector.infoItem = renamed
+            $0.inspector.infoPhase = .loading
         }
         await store.receive(\.delegate.contentsChanged)
         await store.receive(.delegate(.renamed))
+        await store.receive(\.inspector.infoItemRemoved)
+        await store.receive(\.inspector.delegate.loadStarted)
         await store.receive(\.inspector.infoMetadataResponse.success) {
-            $0.infoPhase = .loaded
-            $0.infoMetadata = metadata
+            $0.inspector.infoPhase = .loaded
+            $0.inspector.infoMetadata = metadata
         }
         #expect(fetched.value == ["Docs/final.pdf"])
     }
@@ -181,14 +187,17 @@ struct InspectorFollowsItemTests {
 
         await store.send(.tableSelectionChanged([notes.id])) {
             $0.selectedItemIDs = [notes.id]
-            $0.infoItem = notes
-            $0.infoPhase = .loading
         }
+        await store.receive(\.inspector.infoLoadRequested) {
+            $0.inspector.infoItem = notes
+            $0.inspector.infoPhase = .loading
+        }
+        await store.receive(\.inspector.delegate.loadStarted)
         #expect(fetched.value.isEmpty)
         await clock.advance(by: BrowseFeature.Constants.inspectorFollowDelay)
         await store.receive(\.inspector.infoMetadataResponse.success) {
-            $0.infoPhase = .loaded
-            $0.infoMetadata = metadata(of: notes)
+            $0.inspector.infoPhase = .loaded
+            $0.inspector.infoMetadata = metadata(of: notes)
         }
         #expect(fetched.value == [TestPath.docsNotes])
     }
@@ -214,17 +223,23 @@ struct InspectorFollowsItemTests {
 
         await store.send(.tableSelectionChanged([notes.id])) {
             $0.selectedItemIDs = [notes.id]
-            $0.infoItem = notes
-            $0.infoPhase = .loading
         }
+        await store.receive(\.inspector.infoLoadRequested) {
+            $0.inspector.infoItem = notes
+            $0.inspector.infoPhase = .loading
+        }
+        await store.receive(\.inspector.delegate.loadStarted)
         await store.send(.tableSelectionChanged([draft.id])) {
             $0.selectedItemIDs = [draft.id]
-            $0.infoItem = draft
         }
+        await store.receive(\.inspector.infoLoadRequested) {
+            $0.inspector.infoItem = draft
+        }
+        await store.receive(\.inspector.delegate.loadStarted)
         await clock.advance(by: BrowseFeature.Constants.inspectorFollowDelay)
         await store.receive(\.inspector.infoMetadataResponse.success) {
-            $0.infoPhase = .loaded
-            $0.infoMetadata = metadata(of: draft)
+            $0.inspector.infoPhase = .loaded
+            $0.inspector.infoMetadata = metadata(of: draft)
         }
         #expect(fetched.value == ["Docs/draft.txt"])
     }
@@ -254,17 +269,20 @@ struct InspectorFollowsItemTests {
             $0.selectedItemIDs = [folder.id]
             $0.scrollTargetID = folder.id
             $0.createdFolderIDs = [folder.id]
-            $0.infoItem = folder
-            $0.infoPhase = .loading
         }
         await store.receive(\.delegate.contentsChanged)
+        await store.receive(\.inspector.infoLoadRequested) {
+            $0.inspector.infoItem = folder
+            $0.inspector.infoPhase = .loading
+        }
+        await store.receive(\.inspector.delegate.loadStarted)
         await clock.advance(by: BrowseFeature.Constants.inspectorFollowDelay)
         await store.receive(\.inspector.infoMetadataResponse.success) {
-            $0.infoPhase = .loaded
-            $0.infoMetadata = metadata(of: folder)
+            $0.inspector.infoPhase = .loaded
+            $0.inspector.infoMetadata = metadata(of: folder)
         }
         await store.receive(\.inspector.infoUsageResponse.success) {
-            $0.infoUsage = usage
+            $0.inspector.infoUsage = usage
         }
     }
 

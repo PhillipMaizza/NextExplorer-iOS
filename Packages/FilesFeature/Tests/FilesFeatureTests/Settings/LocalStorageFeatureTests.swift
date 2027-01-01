@@ -22,15 +22,16 @@ struct LocalStorageFeatureTests {
     }
 
     private func makeStore(
-        downloads: LocalStorageFeature.State? = nil,
+        removeAllDownloadsPhase: ConfirmPhase = .idle,
+        clearCachePhase: ConfirmPhase = .idle,
         configure: @escaping (inout DependencyValues) -> Void = { _ in }
     ) -> TestStoreOf<LocalStorageFeature> {
-        let state = downloads ?? LocalStorageFeature.State(
+        let state = LocalStorageFeature.State(
             hasDownloads: true,
             downloadsSize: 0,
             cacheSize: 0,
-            removeAllDownloadsPhase: .idle,
-            clearCachePhase: .idle
+            removeAllDownloadsPhase: removeAllDownloadsPhase,
+            clearCachePhase: clearCachePhase
         )
         state.$downloadScope.withLock { $0 = scope }
         return TestStore(initialState: state) {
@@ -102,7 +103,7 @@ struct LocalStorageFeatureTests {
     func confirmingDeletesEveryDownloadOfThisAccountAndTellsTheParent() async {
         let listed = LockIsolated<[String]>([])
         let deleted = LockIsolated<[URL]>([])
-        let store = makeStore {
+        let store = makeStore(removeAllDownloadsPhase: .confirming) {
             $0.localDownloadStore.list = { scope in
                 listed.withValue { $0.append(scope) }
                 return [Self.download("a.pdf", size: 10), Self.download("b.jpg", size: 20)]
@@ -125,7 +126,7 @@ struct LocalStorageFeatureTests {
     @Test
     func aDownloadThatCannotBeDeletedDoesNotStopTheRest() async {
         let attempted = LockIsolated<[URL]>([])
-        let store = makeStore {
+        let store = makeStore(removeAllDownloadsPhase: .confirming) {
             $0.localDownloadStore.list = { _ in [Self.download("a.pdf", size: 10), Self.download("b.jpg", size: 20)] }
             $0.localDownloadStore.delete = { url in
                 attempted.withValue { $0.append(url) }
@@ -147,7 +148,7 @@ struct LocalStorageFeatureTests {
 
     @Test
     func removingWithAnUnreadableFolderStillFinishes() async {
-        let store = makeStore {
+        let store = makeStore(removeAllDownloadsPhase: .confirming) {
             $0.localDownloadStore.list = { _ in throw FilesClientError.offline }
         }
 
@@ -171,7 +172,7 @@ struct LocalStorageFeatureTests {
     func confirmingClearsOnlyTheActiveAccountAndResetsTheSize() async {
         let previewClears = LockIsolated<[String]>([])
         let thumbnailClears = LockIsolated<[String]>([])
-        let store = makeStore {
+        let store = makeStore(clearCachePhase: .confirming) {
             $0.localThumbnailStore.clearScope = { scope in thumbnailClears.withValue { $0.append(scope) } }
             $0.previewCacheStore.clearAccount = { scope in previewClears.withValue { $0.append(scope) } }
         }
@@ -185,6 +186,35 @@ struct LocalStorageFeatureTests {
 
         #expect(previewClears.value == [scope])
         #expect(thumbnailClears.value == [scope])
+    }
+
+    @Test(
+        "A confirmed removal when nothing is being confirmed deletes nothing",
+        arguments: [ConfirmPhase.idle, .running]
+    )
+    func aStrayRemovalConfirmationDoesNothing(phase: ConfirmPhase) async {
+        let store = makeStore(removeAllDownloadsPhase: phase) {
+            $0.localDownloadStore.list = { _ in
+                Issue.record("a stray confirmation listed the downloads")
+                return []
+            }
+            $0.localDownloadStore.delete = { _ in Issue.record("a stray confirmation deleted a download") }
+        }
+
+        await store.send(.removeAllDownloadsConfirmed)
+    }
+
+    @Test(
+        "A confirmed cache clear when nothing is being confirmed clears nothing",
+        arguments: [ConfirmPhase.idle, .running]
+    )
+    func aStrayCacheClearConfirmationDoesNothing(phase: ConfirmPhase) async {
+        let store = makeStore(clearCachePhase: phase) {
+            $0.localThumbnailStore.clearScope = { _ in Issue.record("a stray confirmation cleared the thumbnails") }
+            $0.previewCacheStore.clearAccount = { _ in Issue.record("a stray confirmation cleared the previews") }
+        }
+
+        await store.send(.clearCacheConfirmed)
     }
 
     @Test

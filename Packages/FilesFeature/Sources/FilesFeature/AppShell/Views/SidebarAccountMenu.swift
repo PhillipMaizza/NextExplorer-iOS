@@ -40,7 +40,7 @@ import SwiftUI
 
         private var isPresented: Binding<Bool> {
             Binding(
-                get: { store.accountPanel.isOpen },
+                get: { store.account.accountPanel.isOpen },
                 set: { store.send(.account(.accountPanelChanged($0 ? .accounts : .closed))) }
             )
         }

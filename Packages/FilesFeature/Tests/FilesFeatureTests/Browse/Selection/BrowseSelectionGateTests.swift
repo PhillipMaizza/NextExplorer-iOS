@@ -18,7 +18,7 @@ struct BrowseSelectionGateTests {
         #expect(state.canSelectItems)
         state.dataSource = .cached(fetchedAt: MockDate.date)
         #expect(!state.canSelectItems)
-        state.offlineItemIDs = [photo.id]
+        state.offline.offlineItemIDs = [photo.id]
         #expect(state.canSelectItems)
     }
 

@@ -26,11 +26,11 @@ struct AccountChangeTests: SettingsFeatureTestSupport {
     ])
     func readings(_ testCase: ReadingCase) {
         var state = makeState()
-        state.accountChange = testCase.change
+        state.account.accountChange = testCase.change
 
-        #expect(state.isSigningOut == testCase.isSigningOut)
-        #expect(state.isConfirmingSignOut == testCase.isConfirmingSignOut)
-        #expect(state.hasAccountChangeFailed == testCase.hasFailed)
+        #expect(state.account.isSigningOut == testCase.isSigningOut)
+        #expect(state.account.isConfirmingSignOut == testCase.isConfirmingSignOut)
+        #expect(state.account.hasAccountChangeFailed == testCase.hasFailed)
     }
 
     @Test("Sign Out asks only from rest or after a failure, never over a sign out already running", arguments: [
@@ -43,13 +43,13 @@ struct AccountChangeTests: SettingsFeatureTestSupport {
     ])
     func signOutTapped(from: Change, expected: Change) async {
         var state = makeState()
-        state.accountChange = from
+        state.account.accountChange = from
         let store = makeStore(state: state)
 
         if from == expected {
             await store.send(.account(.signOutButtonTapped))
         } else {
-            await store.send(.account(.signOutButtonTapped)) { $0.accountChange = expected }
+            await store.send(.account(.signOutButtonTapped)) { $0.account.accountChange = expected }
         }
     }
 
@@ -63,13 +63,13 @@ struct AccountChangeTests: SettingsFeatureTestSupport {
     ])
     func cancelTapped(from: Change, expected: Change) async {
         var state = makeState()
-        state.accountChange = from
+        state.account.accountChange = from
         let store = makeStore(state: state)
 
         if from == expected {
             await store.send(.account(.cancelSignOutTapped))
         } else {
-            await store.send(.account(.cancelSignOutTapped)) { $0.accountChange = expected }
+            await store.send(.account(.cancelSignOutTapped)) { $0.account.accountChange = expected }
         }
     }
 
@@ -83,7 +83,7 @@ struct AccountChangeTests: SettingsFeatureTestSupport {
     ])
     func confirmTapped(from: Change, signsOut: Bool) async {
         var state = makeState()
-        state.accountChange = from
+        state.account.accountChange = from
         let store = makeStore(state: state)
 
         await store.send(.account(.confirmSignOutTapped))
@@ -101,13 +101,16 @@ struct AccountChangeTests: SettingsFeatureTestSupport {
         (.failed, .idle),
         (.signOutFailed, .confirmingSignOut),
     ])
-    func clearFailure(from: Change, expected: Change) {
+    func clearFailure(from: Change, expected: Change) async {
         var state = makeState()
-        state.accountChange = from
+        state.account.accountChange = from
+        let store = makeStore(state: state)
 
-        state.clearAccountChangeFailure()
-
-        #expect(state.accountChange == expected)
+        if from == expected {
+            await store.send(.account(.failureCleared))
+        } else {
+            await store.send(.account(.failureCleared)) { $0.account.accountChange = expected }
+        }
     }
 
     @Test("A failed sign out keeps its question up for a retry, any other failure leaves nothing open", arguments: [
@@ -118,12 +121,15 @@ struct AccountChangeTests: SettingsFeatureTestSupport {
         (.failed, .failed),
         (.signOutFailed, .failed),
     ])
-    func accountChangeFailed(from: Change, expected: Change) {
+    func accountChangeFailed(from: Change, expected: Change) async {
         var state = makeState()
-        state.accountChange = from
+        state.account.accountChange = from
+        let store = makeStore(state: state)
 
-        state.accountChangeFailed()
-
-        #expect(state.accountChange == expected)
+        if from == expected {
+            await store.send(.account(.changeFailed))
+        } else {
+            await store.send(.account(.changeFailed)) { $0.account.accountChange = expected }
+        }
     }
 }

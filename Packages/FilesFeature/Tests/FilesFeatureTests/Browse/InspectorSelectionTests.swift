@@ -30,7 +30,7 @@ import CoreModels
         private func showingSelection(in path: String = TestFolder.docs) -> BrowseFeature.State {
             var state = BrowseFixtures.state(path, title: TestFolder.docs, items: [report, notes])
             state.selectedItemIDs = [report.id, notes.id]
-            state.infoSource = .selection
+            state.inspector.infoSource = .selection
             return state
         }
 
@@ -40,12 +40,13 @@ import CoreModels
             state.selectedItemIDs = [report.id, notes.id]
             let store = BrowseFixtures.store(state)
 
-            await store.send(.infoSelectionTapped) {
-                $0.infoSource = .selection
+            await store.send(.infoSelectionTapped)
+            await store.receive(\.inspector.selectionInfoShown) {
+                $0.inspector.infoSource = .selection
             }
             await store.send(.infoSelectionTapped)
             await store.receive(\.inspector.infoDismissed) {
-                $0.infoSource = .browse
+                $0.inspector.infoSource = .browse
             }
         }
 
@@ -73,14 +74,17 @@ import CoreModels
             }
 
             await store.send(.inspector(.infoTapped(report))) {
-                $0.infoItem = report
-                $0.infoPhase = .loading
+                $0.inspector.infoItem = report
+                $0.inspector.infoPhase = .loading
             }
+            await store.receive(\.inspector.delegate.tapped)
             await store.send(.tableSelectionChanged([report.id, notes.id])) {
                 $0.selectedItemIDs = [report.id, notes.id]
-                $0.infoItem = nil
-                $0.infoPhase = .idle
-                $0.infoSource = .selection
+            }
+            await store.receive(\.inspector.selectionInfoShown) {
+                $0.inspector.infoItem = nil
+                $0.inspector.infoPhase = .idle
+                $0.inspector.infoSource = .selection
             }
             metadataGate.open()
         }
@@ -96,14 +100,17 @@ import CoreModels
 
             await store.send(.tableSelectionChanged([notes.id])) {
                 $0.selectedItemIDs = [notes.id]
-                $0.infoSource = .browse
-                $0.infoItem = notes
-                $0.infoPhase = .loading
             }
+            await store.receive(\.inspector.infoLoadRequested) {
+                $0.inspector.infoSource = .browse
+                $0.inspector.infoItem = notes
+                $0.inspector.infoPhase = .loading
+            }
+            await store.receive(\.inspector.delegate.loadStarted)
             await clock.advance(by: BrowseFeature.Constants.inspectorFollowDelay)
             await store.receive(\.inspector.infoMetadataResponse.success) {
-                $0.infoPhase = .loaded
-                $0.infoMetadata = notesMetadata
+                $0.inspector.infoPhase = .loaded
+                $0.inspector.infoMetadata = notesMetadata
             }
         }
 
@@ -117,12 +124,15 @@ import CoreModels
 
             await store.send(.tableSelectionChanged([])) {
                 $0.selectedItemIDs = []
-                $0.infoSource = .browse
-                $0.infoItem = folder
-                $0.infoPhase = .loading
             }
+            await store.receive(\.inspector.infoLoadRequested) {
+                $0.inspector.infoSource = .browse
+                $0.inspector.infoItem = folder
+                $0.inspector.infoPhase = .loading
+            }
+            await store.receive(\.inspector.delegate.loadStarted)
             await store.receive(\.inspector.infoMetadataResponse.failure) {
-                $0.infoPhase = .failed(L10n.Error.offline)
+                $0.inspector.infoPhase = .failed(L10n.Error.offline)
             }
             await store.receive(\.inspector.infoUsageResponse.failure)
         }
@@ -133,7 +143,9 @@ import CoreModels
 
             await store.send(.tableSelectionChanged([])) {
                 $0.selectedItemIDs = []
-                $0.infoSource = .browse
+            }
+            await store.receive(\.inspector.infoDismissed) {
+                $0.inspector.infoSource = .browse
             }
         }
 
@@ -144,7 +156,7 @@ import CoreModels
             var state = BrowseFixtures.state(TestFolder.docs, title: TestFolder.docs, items: [invoices, photos])
             state.hasLoadedFavorites = true
             state.selectedItemIDs = [invoices.id, photos.id]
-            state.infoSource = .selection
+            state.inspector.infoSource = .selection
             let store = BrowseFixtures.store(state) {
                 $0.filesClient.addFavorite = { _, path in BrowseFixtures.favorite(path) }
             }
@@ -167,13 +179,13 @@ import CoreModels
 
             await store.send(.copySelectionToTapped)
             await store.receive(\.transfer.pickDestination) {
-                $0.destinationPicker = DestinationPickerFeature.State(
+                $0.transfer.destinationPicker = DestinationPickerFeature.State(
                     serverURL: BrowseTestSupport.serverURL,
                     items: [notes, report],
                     isCopy: true
                 )
             }
-            #expect(store.state.destinationPicker?.purpose == .copy)
+            #expect(store.state.transfer.destinationPicker?.purpose == .copy)
         }
 
         @Test("Deleting all but one selected row shows the row left")
@@ -187,15 +199,20 @@ import CoreModels
             await store.receive(\.delete.delegate.deleted) {
                 $0.items = [report]
                 $0.selectedItemIDs = [report.id]
-                $0.infoSource = .browse
-                $0.infoItem = report
-                $0.infoPhase = .loading
             }
             await store.receive(\.delegate.contentsChanged)
             await store.receive(.delegate(.removed))
+            await store.receive(\.inspector.infoLoadRequested) {
+                $0.inspector.infoSource = .browse
+                $0.inspector.infoItem = report
+                $0.inspector.infoPhase = .loading
+            }
+            await store.receive(\.inspector.infoLoadRequested)
+            await store.receive(\.inspector.delegate.loadStarted)
+            await store.receive(\.inspector.delegate.loadStarted)
             await store.receive(\.inspector.infoMetadataResponse.success) {
-                $0.infoPhase = .loaded
-                $0.infoMetadata = reportMetadata
+                $0.inspector.infoPhase = .loaded
+                $0.inspector.infoMetadata = reportMetadata
             }
         }
 
@@ -214,14 +231,19 @@ import CoreModels
             await store.receive(\.delete.delegate.deleted) {
                 $0.items = []
                 $0.selectedItemIDs = []
-                $0.infoSource = .browse
-                $0.infoItem = folder
-                $0.infoPhase = .loading
             }
             await store.receive(\.delegate.contentsChanged)
             await store.receive(.delegate(.removed))
+            await store.receive(\.inspector.infoLoadRequested) {
+                $0.inspector.infoSource = .browse
+                $0.inspector.infoItem = folder
+                $0.inspector.infoPhase = .loading
+            }
+            await store.receive(\.inspector.infoLoadRequested)
+            await store.receive(\.inspector.delegate.loadStarted)
+            await store.receive(\.inspector.delegate.loadStarted)
             await store.receive(\.inspector.infoMetadataResponse.failure) {
-                $0.infoPhase = .failed(L10n.Error.offline)
+                $0.inspector.infoPhase = .failed(L10n.Error.offline)
             }
             await store.receive(\.inspector.infoUsageResponse.failure)
         }
@@ -231,8 +253,8 @@ import CoreModels
             let clock = TestClock()
             var state = BrowseFixtures.state(TestFolder.docs, title: TestFolder.docs, items: [report, notes])
             let folder = try #require(state.folderItem(now: MockDate.date))
-            state.infoItem = folder
-            state.infoPhase = .loaded
+            state.inspector.infoItem = folder
+            state.inspector.infoPhase = .loaded
             let store = BrowseFixtures.store(state) {
                 $0.continuousClock = clock
                 $0.filesClient.fetchMetadata = { _, _ in throw FilesClientError.offline }
@@ -242,13 +264,16 @@ import CoreModels
             await store.send(.delete(.deleteResponse(.success(BrowseFeature.DeleteResult(removedIDs: [notes.id])))))
             await store.receive(\.delete.delegate.deleted) {
                 $0.items = [report]
-                $0.infoPhase = .loading
             }
             await store.receive(\.delegate.contentsChanged)
             await store.receive(.delegate(.removed))
+            await store.receive(\.inspector.infoLoadRequested) {
+                $0.inspector.infoPhase = .loading
+            }
+            await store.receive(\.inspector.delegate.loadStarted)
             await clock.advance(by: BrowseFeature.Constants.inspectorFollowDelay)
             await store.receive(\.inspector.infoMetadataResponse.failure) {
-                $0.infoPhase = .failed(L10n.Error.offline)
+                $0.inspector.infoPhase = .failed(L10n.Error.offline)
             }
             await clock.advance(by: BrowseFeature.Constants.inspectorFollowDelay)
             await store.receive(\.inspector.infoUsageResponse.failure)

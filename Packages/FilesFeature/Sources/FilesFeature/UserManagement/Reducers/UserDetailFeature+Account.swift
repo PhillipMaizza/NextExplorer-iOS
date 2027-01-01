@@ -124,7 +124,7 @@ extension UserDetailFeature {
             .cancellable(id: CancelID.deleteUser, cancelInFlight: true)
 
         case let .deleteUserResponse(id, .success):
-            return .send(.delegate(.deleted(id)), animation: DSMotion.listDiff)
+            return .run { send in await send(.delegate(.deleted(id)), animation: DSMotion.listDiff) }
 
         case let .deleteUserResponse(_, .failure(error)):
             state.errorMessage = error.userMessage

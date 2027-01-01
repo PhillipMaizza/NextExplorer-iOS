@@ -55,6 +55,7 @@ public struct BrowseTabFeature {
         case newFolderInVisibleFolder
         case newFileInVisibleFolder
         /// Mac ⌘[: leave the visible folder for the screen under it.
+        case pathCleared
         case goBack
         case inspectorClosedForBack(StackElementID)
         /// Mac ⌘↑: open the folder that contains the visible one.
@@ -102,6 +103,10 @@ public struct BrowseTabFeature {
         }
         Reduce { state, action in
             switch action {
+            case .pathCleared:
+                state.path.removeAll()
+                return .none
+
             case .goBack:
                 return goBackOneScreen(&state)
 
@@ -129,13 +134,13 @@ public struct BrowseTabFeature {
                 guard let id = state.path.ids.last,
                       state.path[id: id]?.directoryPath.isEmpty == false
                 else { return .none }
-                return .send(.path(.element(id: id, action: .newItem(.newFolderTapped))))
+                return .send(.path(.element(id: id, action: .newFolderTapped)))
 
             case .newFileInVisibleFolder:
                 guard let id = state.path.ids.last,
                       state.path[id: id]?.directoryPath.isEmpty == false
                 else { return .none }
-                return .send(.path(.element(id: id, action: .newItem(.newFileTapped))))
+                return .send(.path(.element(id: id, action: .newFileTapped)))
 
             case .goForward:
                 state.goForward()

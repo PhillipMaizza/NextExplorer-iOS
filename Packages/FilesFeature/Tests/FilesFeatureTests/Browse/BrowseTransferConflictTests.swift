@@ -37,7 +37,7 @@ struct BrowseTransferConflictTests {
     private func pasteAndStopAtThePrompt(_ store: TestStoreOf<BrowseFeature>) async {
         await store.send(.pasteTapped(keepItemsAfterCopy: false))
         await store.receive(\.transfer.run) {
-            $0.transferPhase = .conflict(BrowseFeature.TransferConflict(retry: askRetry, collidingItems: [existing]))
+            $0.transfer.phase = .conflict(BrowseFeature.TransferConflict(retry: askRetry, collidingItems: [existing]))
         }
     }
 
@@ -68,7 +68,7 @@ struct BrowseTransferConflictTests {
         await pasteAndStopAtThePrompt(store)
         await store.send(.transfer(.transferConflictResolved(.replace))) {
             $0.isPerformingFileAction = true
-            $0.transferPhase = .running(BrowseFeature.TransferRetry(
+            $0.transfer.phase = .running(BrowseFeature.TransferRetry(
                 items: [incoming], destination: SampleName.documents, operation: .copy, shouldClearClipboard: true,
                 resolution: .replace, itemsToReplace: [existing]
             ), progress: 0)
@@ -97,18 +97,18 @@ struct BrowseTransferConflictTests {
         await pasteAndStopAtThePrompt(store)
         await store.send(.transfer(.transferConflictResolved(.replace))) {
             $0.isPerformingFileAction = true
-            $0.transferPhase = .running(BrowseFeature.TransferRetry(
+            $0.transfer.phase = .running(BrowseFeature.TransferRetry(
                 items: [incoming], destination: SampleName.documents, operation: .copy, shouldClearClipboard: true,
                 resolution: .replace, itemsToReplace: [existing]
             ), progress: 0)
         }
         await store.receive(\.transfer.transferResponse.failure) {
             $0.isPerformingFileAction = false
-            $0.transferPhase = .failed(BrowseFeature.TransferRetry(
+            $0.transfer.phase = .failed(BrowseFeature.TransferRetry(
                 items: [incoming], destination: SampleName.documents, operation: .copy, shouldClearClipboard: true,
                 resolution: .replace, itemsToReplace: [existing]
             ))
-            $0.transferErrorMessage = L10n.Trash.replaceKept(existing.name)
+            $0.transfer.transferErrorMessage = L10n.Trash.replaceKept(existing.name)
             $0.toast.raise(.transferFailed(L10n.Trash.replaceKept(existing.name)))
         }
         await store.receive(\.transfer.delegate.failed)
@@ -135,7 +135,7 @@ struct BrowseTransferConflictTests {
         await pasteAndStopAtThePrompt(store)
         await store.send(.transfer(.transferConflictResolved(.keepBoth))) {
             $0.isPerformingFileAction = true
-            $0.transferPhase = .running(BrowseFeature.TransferRetry(
+            $0.transfer.phase = .running(BrowseFeature.TransferRetry(
                 items: [incoming], destination: SampleName.documents, operation: .copy, shouldClearClipboard: true,
                 resolution: .keepBoth
             ), progress: 0)
@@ -155,7 +155,7 @@ struct BrowseTransferConflictTests {
 
         await pasteAndStopAtThePrompt(store)
         await store.send(.transfer(.transferConflictResolved(nil))) {
-            $0.transferPhase = .idle
+            $0.transfer.phase = .idle
         }
     }
 
@@ -176,7 +176,7 @@ struct BrowseTransferConflictTests {
         await store.send(.pasteTapped(keepItemsAfterCopy: true))
         await store.receive(\.transfer.run) {
             $0.isPerformingFileAction = true
-            $0.transferPhase = .running(BrowseFeature.TransferRetry(
+            $0.transfer.phase = .running(BrowseFeature.TransferRetry(
                 items: [existing], destination: SampleName.documents, operation: .copy, shouldClearClipboard: false,
                 resolution: .keepBoth
             ), progress: 0)

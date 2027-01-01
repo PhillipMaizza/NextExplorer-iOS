@@ -18,7 +18,7 @@ struct BrowseFileOperationsTests {
         var state = BrowseFixtures.state(items: [original])
         state.renameSheetItem = original
         if previewing {
-            state.previewItem = original
+            state.preview.previewItem = original
         }
         return state
     }
@@ -102,8 +102,10 @@ struct BrowseFileOperationsTests {
             $0.isPerformingFileAction = false
             $0.renameSheetItem = nil
             $0.items = [renamed]
-            $0.previewItem = renamed
             $0.$undoStack.withLock { $0.record(FileUndoEntry(.renamed(renamed, previousName: SampleName.vacationJPG))) }
+        }
+        await store.receive(\.preview.itemRenamed) {
+            $0.preview.previewItem = renamed
         }
         await store.receive(\.delegate.contentsChanged)
         await store.receive(.delegate(.renamed))
@@ -114,11 +116,12 @@ struct BrowseFileOperationsTests {
     @Test("Confirming a blank folder name closes the sheet without calling the server")
     func newFolderConfirmedWithABlankNameClosesTheSheetWithoutCallingTheServer() async {
         var state = BrowseFixtures.state(TestFolder.docs, title: TestFolder.docs)
-        state.isNewFolderSheetPresented = true
+        state.newItem.nameSheet = .newFolder
         let store = BrowseFixtures.store(state)
 
-        await store.send(.newItem(.newFolderConfirmed(TestValue.blank))) {
-            $0.isNewFolderSheetPresented = false
+        await store.send(.newFolderConfirmed(TestValue.blank))
+        await store.receive(\.newItem.createFolder) {
+            $0.newItem.nameSheet = nil
         }
     }
 
@@ -127,7 +130,7 @@ struct BrowseFileOperationsTests {
         let existing = BrowseFixtures.file(TestFile.oldText, in: TestFolder.docs)
         let created = BrowseFixtures.folder(TestFolder.reports, in: TestFolder.docs)
         var state = BrowseFixtures.state(TestFolder.docs, title: TestFolder.docs, items: [existing])
-        state.isNewFolderSheetPresented = true
+        state.newItem.nameSheet = .newFolder
         let gate = AsyncGate()
         let requested = LockIsolated<[String]>([])
         let store = BrowseFixtures.store(state) {
@@ -138,13 +141,16 @@ struct BrowseFileOperationsTests {
             }
         }
 
-        await store.send(.newItem(.newFolderConfirmed("  Reports  "))) {
+        await store.send(.newFolderConfirmed("  Reports  "))
+        await store.receive(\.newItem.createFolder) {
             $0.isPerformingFileAction = true
+            $0.newItem.isCreating = true
         }
         gate.open()
         await store.receive(\.newItem.newFolderResponse.success) {
             $0.isPerformingFileAction = false
-            $0.isNewFolderSheetPresented = false
+            $0.newItem.isCreating = false
+            $0.newItem.nameSheet = nil
             $0.$undoStack.withLock { $0.record(FileUndoEntry(.madeNew(created))) }
         }
         await store.receive(\.newItem.delegate.created) {
@@ -160,16 +166,19 @@ struct BrowseFileOperationsTests {
     @Test("A failed folder creation shows a readable message and keeps the sheet open for another try")
     func newFolderConfirmedFailureSurfacesAReadableErrorMessage() async {
         var state = BrowseFixtures.state(TestFolder.docs, title: TestFolder.docs)
-        state.isNewFolderSheetPresented = true
+        state.newItem.nameSheet = .newFolder
         let store = BrowseFixtures.store(state) {
             $0.filesClient.createFolder = { _, _, _ in throw FilesClientError.server(statusCode: 403) }
         }
 
-        await store.send(.newItem(.newFolderConfirmed(TestFolder.reports))) {
+        await store.send(.newFolderConfirmed(TestFolder.reports))
+        await store.receive(\.newItem.createFolder) {
             $0.isPerformingFileAction = true
+            $0.newItem.isCreating = true
         }
         await store.receive(\.newItem.newFolderResponse.failure) {
             $0.isPerformingFileAction = false
+            $0.newItem.isCreating = false
         }
         await store.receive(\.newItem.delegate.failed) {
             $0.fileActionErrorMessage = FilesClientError.server(statusCode: 403).userMessage
@@ -246,14 +255,15 @@ struct BrowseFileOperationsTests {
             $0.filesClient.serverFeatures = { _ in ServerFeatures(editorExtensions: ["sql"]) }
         }
 
-        await store.send(.newItem(.newFileTapped)) {
-            $0.isNewFileSheetPresented = true
+        await store.send(.newFileTapped)
+        await store.receive(\.newItem.newFileSheetRequested) {
+            $0.newItem.nameSheet = .newFile
         }
         await store.receive(\.newItem.newFileExtensionsLoaded) {
-            $0.newFileServerExtensions = ["sql"]
+            $0.newItem.newFileServerExtensions = ["sql"]
         }
         await store.send(.newItem(.newFileCancelled)) {
-            $0.isNewFileSheetPresented = false
+            $0.newItem.nameSheet = nil
         }
     }
 
@@ -266,8 +276,8 @@ struct BrowseFileOperationsTests {
         )
         let store = BrowseFixtures.store(BrowseFixtures.state("Shared/Drop", title: "Drop", access: access))
 
-        await store.send(.newItem(.newFileTapped))
-        await store.send(.newItem(.newFolderTapped))
+        await store.send(.newFileTapped)
+        await store.send(.newFolderTapped)
     }
 
     @Test(
@@ -276,29 +286,45 @@ struct BrowseFileOperationsTests {
     )
     func newFileConfirmedRefusesAFileTheEditorCannotOpen(_ name: String) async {
         var state = BrowseFixtures.state(TestFolder.docs, title: TestFolder.docs)
-        state.isNewFileSheetPresented = true
+        state.newItem.nameSheet = .newFile
         let store = BrowseFixtures.store(state)
 
-        await store.send(.newItem(.newFileConfirmed(name)))
+        await store.send(.newFileConfirmed(name))
+        await store.receive(\.newItem.createFile)
     }
 
     @Test("A failed file creation shows a readable message and keeps the sheet open")
     func newFileFailureKeepsTheSheetOpenWithAReadableError() async {
         var state = BrowseFixtures.state(TestFolder.docs, title: TestFolder.docs)
-        state.isNewFileSheetPresented = true
+        state.newItem.nameSheet = .newFile
         let store = BrowseFixtures.store(state) {
             $0.filesClient.createFile = { _, _, _ in throw FilesClientError.forbidden(message: nil) }
         }
 
-        await store.send(.newItem(.newFileConfirmed("notes.md"))) {
+        await store.send(.newFileConfirmed("notes.md"))
+        await store.receive(\.newItem.createFile) {
             $0.isPerformingFileAction = true
+            $0.newItem.isCreating = true
         }
         await store.receive(\.newItem.newFileResponse.failure) {
             $0.isPerformingFileAction = false
+            $0.newItem.isCreating = false
         }
         await store.receive(\.newItem.delegate.failed) {
             $0.fileActionErrorMessage = FilesClientError.forbidden(message: nil).userMessage
             $0.toast.raise(.warning(FilesClientError.forbidden(message: nil).userMessage))
         }
+    }
+
+    @Test("New Folder and New File wait while any file action runs")
+    func newItemsWaitForRunningWork() async {
+        var state = BrowseFixtures.state(TestFolder.docs, title: TestFolder.docs)
+        state.inFlight = .fileAction
+        let store = BrowseFixtures.store(state)
+
+        await store.send(.newFolderConfirmed(TestFolder.reports))
+        await store.receive(\.newItem.createFolder)
+        await store.send(.newFileConfirmed(SampleName.notesText))
+        await store.receive(\.newItem.createFile)
     }
 }

@@ -17,7 +17,7 @@ import CoreModels
         private func peeking(_ browser: ArchiveBrowserFeature.State? = nil) -> BrowseFeature.State {
             var state = BrowseFixtures.loadedState(items: [bundle])
             state.archiveExtensions = [TestKind.archive]
-            state.previewItem = bundle
+            state.preview.previewItem = bundle
             state.archiveBrowser = browser ?? ArchiveBrowserFeature.State(
                 archive: bundle,
                 serverURL: BrowseTestSupport.serverURL
@@ -37,10 +37,12 @@ import CoreModels
                 $0.archiveReader.release = { _ in released.withValue { $0 += 1 } }
             }
 
-            await store.send(.previewDismissed) {
-                $0.previewItem = nil
+            await store.send(.previewDismissed)
+            await store.receive(\.preview.dismissed) {
+                $0.preview.previewItem = nil
                 $0.archiveBrowser = nil
             }
+            await store.receive(\.preview.delegate.closed)
             await store.receive(.delegate(.previewClosed))
             await store.finish()
             #expect(released.value == releases)

@@ -41,10 +41,14 @@ struct MainTabUploadsTests: MainTabTestSupport {
             $0.uploads.jobs[id: UUID(0)]?.status = .uploading
             $0.uploads.jobs[id: UUID(0)]?.startedAt = MockDate.date
         }
+        await store.receive(\.transfers.queueActivityChanged)
         try await started.wait()
         await store.send(.uploads(.cancelAllTapped)) {
             $0.uploads.jobs = []
         }
+        await store.receive(\.uploads.delegate.queueEmptied)
+        await store.receive(\.transfers.queueActivityChanged)
+        await store.receive(\.transfers.queueEmptied)
         await store.finish()
         #expect(uploaded.value == ["/tmp/a.txt a.txt Inbox"])
     }
@@ -57,8 +61,9 @@ struct MainTabUploadsTests: MainTabTestSupport {
             changedPaths: [TestPath.documentsReports]
         )
 
-        await store.send(.uploads(.delegate(.queueFinished(summary)))) {
-            $0.uploadToast = MainTabFeature.UploadToast(
+        await store.send(.uploads(.delegate(.queueFinished(summary))))
+        await store.receive(\.transfers.uploadsFinished) {
+            $0.transfers.uploadToast = TransfersFeature.UploadToast(
                 message: L10n.Uploads.completeMany(2),
                 openDestination: TestPath.documentsReports
             )
@@ -67,10 +72,10 @@ struct MainTabUploadsTests: MainTabTestSupport {
         await store.receive(\.sharedBrowse.refreshDirectory)
         await store.receive(\.favorites.stack.refreshRequested)
         await store.receive(\.offline.uploadsLanded)
-        await store.send(.uploadToastOpenTapped(TestPath.documentsReports)) {
-            $0.uploadToast = nil
-            $0.selectedTab = .browse
+        await store.send(.transfers(.uploadToastOpenTapped(TestPath.documentsReports))) {
+            $0.transfers.uploadToast = nil
         }
+        await store.receive(\.transfers.delegate.openFolder)
         await store.receive(\.browse.directoryOpenRequested) {
             $0.browse.path[id: 0] = BrowseFeature.State(
                 serverURL: serverURL,
@@ -95,8 +100,12 @@ struct MainTabUploadsTests: MainTabTestSupport {
             uploadedCount: 1, failedCount: 0, lastDestination: TestFolder.inbox, changedPaths: [TestFolder.inbox]
         )
 
-        await store.send(.uploads(.delegate(.queueFinished(summary)))) {
-            $0.uploadToast = MainTabFeature.UploadToast(message: L10n.Uploads.complete, openDestination: nil)
+        await store.send(.uploads(.delegate(.queueFinished(summary))))
+        await store.receive(\.transfers.uploadsFinished) {
+            $0.transfers.uploadToast = TransfersFeature.UploadToast(
+                message: L10n.Uploads.complete,
+                openDestination: nil
+            )
         }
         await store.receive(\.browse.refreshDirectory)
         await store.receive(\.sharedBrowse.refreshDirectory)
@@ -109,6 +118,7 @@ struct MainTabUploadsTests: MainTabTestSupport {
             $0.browse.root.phase = .loaded
             $0.browse.root.access = BrowseTestSupport.readOnlyAccess
         }
+        await store.receive(\.browse.root.offline.availabilityRequested)
         await store.receive(\.browse.root.delegate.listingAnswered)
         await store.receive(\.browse.root.favoritesResponse) {
             $0.browse.root.hasLoadedFavorites = true
@@ -118,14 +128,14 @@ struct MainTabUploadsTests: MainTabTestSupport {
     @Test("Dismissing the upload toast clears it and leaves the folder alone")
     func dismissingTheUploadToastClearsIt() async {
         let state = makeState {
-            $0.uploadToast = MainTabFeature.UploadToast(
+            $0.transfers.uploadToast = TransfersFeature.UploadToast(
                 message: L10n.Uploads.completeMany(2),
                 openDestination: TestPath.documentsReports
             )
         }
         let store = makeStore(state)
 
-        await store.send(.uploadToastDismissed) { $0.uploadToast = nil }
+        await store.send(.transfers(.uploadToastDismissed)) { $0.transfers.uploadToast = nil }
     }
 
     @Test("A finished upload into a folder nobody is looking at refetches nothing")
@@ -142,8 +152,12 @@ struct MainTabUploadsTests: MainTabTestSupport {
             uploadedCount: 1, failedCount: 0, lastDestination: "Archive/2026", changedPaths: ["Archive/2026"]
         )
 
-        await store.send(.uploads(.delegate(.queueFinished(summary)))) {
-            $0.uploadToast = MainTabFeature.UploadToast(message: L10n.Uploads.complete, openDestination: "Archive/2026")
+        await store.send(.uploads(.delegate(.queueFinished(summary))))
+        await store.receive(\.transfers.uploadsFinished) {
+            $0.transfers.uploadToast = TransfersFeature.UploadToast(
+                message: L10n.Uploads.complete,
+                openDestination: "Archive/2026"
+            )
         }
         await store.receive(\.browse.refreshDirectory)
         await store.receive(\.sharedBrowse.refreshDirectory)
@@ -170,12 +184,13 @@ struct MainTabUploadsTests: MainTabTestSupport {
 
     func receiveResumeRefreshTail(_ store: TestStoreOf<MainTabFeature>) async {
         await store.receive(\.settings.preferences.preferencesResponse.success) {
-            $0.settings.preferencesPhase = .loaded
+            $0.settings.filePreferences.preferencesPhase = .loaded
         }
         await store.receive(\.browse.root.itemsResponse.success) {
             $0.browse.root.phase = .loaded
             $0.browse.root.access = BrowseTestSupport.readOnlyAccess
         }
+        await store.receive(\.browse.root.offline.availabilityRequested)
         await store.receive(\.browse.root.delegate.listingAnswered)
         await store.receive(\.browse.root.favoritesResponse) {
             $0.browse.root.hasLoadedFavorites = true
@@ -190,21 +205,18 @@ struct MainTabUploadsTests: MainTabTestSupport {
         )
         let asked = LockIsolated<[String]>([])
         let started = AsyncGate()
-        let store = makeStore {
-            $0.serveEmptyFolders()
+        let store = makeStore { $0.serveEmptyFolders()
             installKeptUploadDependencies(&$0, kept: kept, asked: asked, started: started)
         }
 
-        await store.send(.appBecameActive)
+        await store.send(.session(.delegate(.becameActive)))
         await store.receive(\.browse.pathStackRefreshRequested)
         await store.receive(\.sharedBrowse.pathStackRefreshRequested)
         await store.receive(\.favorites.stack.refreshAllRequested)
         await store.receive(\.uploads.appResumed)
         await store.receive(\.settings.preferences.loadPreferences)
         await store.receive(\.offline.autoSync)
-        await store.receive(\.browse.root.refreshButtonTapped) {
-            $0.browse.root.phase = .loading
-        }
+        await store.receive(\.browse.root.refreshButtonTapped) { $0.browse.root.phase = .loading }
         await store.receive(\.uploads.enqueue) {
             $0.uploads.jobs = [UploadsFeature.UploadJob(
                 id: UUID(0), fileURL: kept.fileURL, fileName: TestFile.aText,
@@ -215,11 +227,13 @@ struct MainTabUploadsTests: MainTabTestSupport {
             $0.uploads.jobs[id: UUID(0)]?.status = .uploading
             $0.uploads.jobs[id: UUID(0)]?.startedAt = MockDate.date
         }
+        await store.receive(\.transfers.queueActivityChanged)
         await receiveResumeRefreshTail(store)
         try await started.wait()
-        await store.send(.uploads(.cancelAllTapped)) {
-            $0.uploads.jobs = []
-        }
+        await store.send(.uploads(.cancelAllTapped)) { $0.uploads.jobs = [] }
+        await store.receive(\.uploads.delegate.queueEmptied)
+        await store.receive(\.transfers.queueActivityChanged)
+        await store.receive(\.transfers.queueEmptied)
         await store.finish()
         #expect(asked.value == [store.state.settings.uploadDefaults.accountID])
     }

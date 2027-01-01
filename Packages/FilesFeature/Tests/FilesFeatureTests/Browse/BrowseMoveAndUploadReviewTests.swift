@@ -43,7 +43,7 @@ struct BrowseMoveAndUploadReviewTests {
 
         await store.send(.moveTapped(here))
         await store.receive(\.transfer.pickDestination) {
-            $0.destinationPicker = DestinationPickerFeature.State(
+            $0.transfer.destinationPicker = DestinationPickerFeature.State(
                 serverURL: BrowseTestSupport.serverURL,
                 items: [here]
             )
@@ -52,18 +52,18 @@ struct BrowseMoveAndUploadReviewTests {
 
     func receiveCopyToArchive(_ store: TestStoreOf<BrowseFeature>, gate: AsyncGate) async {
         await store.receive(\.transfer.transferConflictCheckResponse) {
-            $0.transferPhase = $0.transferPhase.keepingBoth
+            $0.transfer.phase = $0.transfer.phase.keepingBoth
         }
         gate.open()
         await store.receive(\.transfer.transferResponse.success) {
             $0.isPerformingFileAction = false
-            $0.transferPhase = .idle
+            $0.transfer.phase = .idle
             $0.$undoStack.withLock {
                 $0.record(FileUndoEntry(.created([BrowseFixtures.file(TestFile.aText, in: TestFolder.archive)])))
             }
         }
         await store.receive(\.transfer.delegate.transferred) {
-            $0.transferSuccessMessage = L10n.Browse.transferCopied(1)
+            $0.transfer.transferSuccessMessage = L10n.Browse.transferCopied(1)
             $0.toast.raise(.transferred(L10n.Browse.transferCopied(1), canUndo: true))
         }
         await store.receive(.delegate(.directoryContentsChanged))
@@ -80,21 +80,24 @@ struct BrowseMoveAndUploadReviewTests {
 
         await store.send(.copyToTapped(here))
         await store.receive(\.transfer.pickDestination) {
-            $0.destinationPicker = DestinationPickerFeature.State(
+            $0.transfer.destinationPicker = DestinationPickerFeature.State(
                 serverURL: BrowseTestSupport.serverURL,
                 items: [here],
                 isCopy: true
             )
         }
-        #expect(store.state.destinationPicker?.purpose == .copy)
+        #expect(store.state.transfer.destinationPicker?.purpose == .copy)
         await store
             .send(.transfer(.destinationPicker(.presented(.delegate(.confirmed(destination: TestFolder.archive)))))) {
-                $0.destinationPicker = nil
-                $0.isPerformingFileAction = true
-                $0.transferPhase = .running(BrowseFeature.TransferRetry(
-                    items: [here], destination: TestFolder.archive, operation: .copy, shouldClearClipboard: false
-                ), progress: 0)
+                $0.transfer.destinationPicker = nil
             }
+        await store.receive(\.transfer.delegate.destinationChosen)
+        await store.receive(\.transfer.run) {
+            $0.isPerformingFileAction = true
+            $0.transfer.phase = .running(BrowseFeature.TransferRetry(
+                items: [here], destination: TestFolder.archive, operation: .copy, shouldClearClipboard: false
+            ), progress: 0)
+        }
         await receiveCopyToArchive(store, gate: gate)
         #expect(events.value == ["copy [\"\(here.id)\"] to Archive"])
     }
@@ -114,7 +117,7 @@ struct BrowseMoveAndUploadReviewTests {
             $0.selectedItemIDs = []
         }
         await store.receive(\.transfer.pickDestination) {
-            $0.destinationPicker = DestinationPickerFeature.State(
+            $0.transfer.destinationPicker = DestinationPickerFeature.State(
                 serverURL: BrowseTestSupport.serverURL,
                 items: [first, second]
             )
@@ -124,7 +127,7 @@ struct BrowseMoveAndUploadReviewTests {
     @Test("Cancelling the picker dismisses it and transfers nothing")
     func destinationPickerCancelDismissesWithoutTransferring() async {
         var state = makeState()
-        state.destinationPicker = DestinationPickerFeature.State(
+        state.transfer.destinationPicker = DestinationPickerFeature.State(
             serverURL: BrowseTestSupport.serverURL,
             items: [incoming]
         )
@@ -132,7 +135,7 @@ struct BrowseMoveAndUploadReviewTests {
         let store = BrowseFixtures.store(state)
 
         await store.send(.transfer(.destinationPicker(.presented(.delegate(.cancelled))))) {
-            $0.destinationPicker = nil
+            $0.transfer.destinationPicker = nil
         }
     }
 
@@ -145,12 +148,12 @@ struct BrowseMoveAndUploadReviewTests {
         gate: AsyncGate
     ) async {
         await store.receive(\.transfer.transferConflictCheckResponse) {
-            $0.transferPhase = $0.transferPhase.keepingBoth
+            $0.transfer.phase = $0.transfer.phase.keepingBoth
         }
         gate.open()
         await store.receive(\.transfer.transferResponse.success) {
             $0.isPerformingFileAction = false
-            $0.transferPhase = .idle
+            $0.transfer.phase = .idle
             $0.$undoStack.withLock {
                 $0.record(FileUndoEntry(.moved(moved.map {
                     FileUndoEntry.MovedItem(
@@ -161,7 +164,7 @@ struct BrowseMoveAndUploadReviewTests {
             }
         }
         await store.receive(\.transfer.delegate.transferred) {
-            $0.transferSuccessMessage = message
+            $0.transfer.transferSuccessMessage = message
             $0.toast.raise(.transferred(message, canUndo: true))
         }
         await store.receive(.delegate(.directoryContentsChanged))
@@ -175,7 +178,7 @@ struct BrowseMoveAndUploadReviewTests {
             items: [BrowseFixtures.file("copied.txt", in: TestFolder.inbox)],
             operation: .copy
         ) }
-        state.destinationPicker = DestinationPickerFeature.State(
+        state.transfer.destinationPicker = DestinationPickerFeature.State(
             serverURL: BrowseTestSupport.serverURL,
             items: [incoming]
         )
@@ -195,12 +198,15 @@ struct BrowseMoveAndUploadReviewTests {
 
         await store
             .send(.transfer(.destinationPicker(.presented(.delegate(.confirmed(destination: TestFolder.archive)))))) {
-                $0.destinationPicker = nil
-                $0.isPerformingFileAction = true
-                $0.transferPhase = .running(BrowseFeature.TransferRetry(
-                    items: [incoming], destination: TestFolder.archive, operation: .move, shouldClearClipboard: false
-                ), progress: 0)
+                $0.transfer.destinationPicker = nil
             }
+        await store.receive(\.transfer.delegate.destinationChosen)
+        await store.receive(\.transfer.run) {
+            $0.isPerformingFileAction = true
+            $0.transfer.phase = .running(BrowseFeature.TransferRetry(
+                items: [incoming], destination: TestFolder.archive, operation: .move, shouldClearClipboard: false
+            ), progress: 0)
+        }
         await receiveMoveToArchive(store, moved: [TestFile.aText], message: L10n.Browse.transferMoved(1), gate: gate)
         #expect(events.value == ["list Archive", "move [\"Inbox/a.txt\"] to Archive"])
     }
@@ -208,8 +214,8 @@ struct BrowseMoveAndUploadReviewTests {
     @Test("A second move with the same message raises its toast again")
     func aRepeatedMoveMessageIsRaisedAgain() async {
         var state = makeState()
-        state.transferSuccessMessage = L10n.Browse.transferMoved(1)
-        state.destinationPicker = DestinationPickerFeature.State(
+        state.transfer.transferSuccessMessage = L10n.Browse.transferMoved(1)
+        state.transfer.destinationPicker = DestinationPickerFeature.State(
             serverURL: BrowseTestSupport.serverURL,
             items: [incoming]
         )
@@ -226,13 +232,16 @@ struct BrowseMoveAndUploadReviewTests {
 
         await store
             .send(.transfer(.destinationPicker(.presented(.delegate(.confirmed(destination: TestFolder.archive)))))) {
-                $0.destinationPicker = nil
-                $0.isPerformingFileAction = true
-                $0.transferSuccessMessage = nil
-                $0.transferPhase = .running(BrowseFeature.TransferRetry(
-                    items: [incoming], destination: TestFolder.archive, operation: .move, shouldClearClipboard: false
-                ), progress: 0)
+                $0.transfer.destinationPicker = nil
             }
+        await store.receive(\.transfer.delegate.destinationChosen)
+        await store.receive(\.transfer.run) {
+            $0.isPerformingFileAction = true
+            $0.transfer.transferSuccessMessage = nil
+            $0.transfer.phase = .running(BrowseFeature.TransferRetry(
+                items: [incoming], destination: TestFolder.archive, operation: .move, shouldClearClipboard: false
+            ), progress: 0)
+        }
         await receiveMoveToArchive(store, moved: [TestFile.aText], message: L10n.Browse.transferMoved(1), gate: gate)
     }
 
@@ -241,7 +250,7 @@ struct BrowseMoveAndUploadReviewTests {
         let second = BrowseFixtures.file(TestFile.bText, in: TestFolder.inbox)
         let third = BrowseFixtures.file(TestFile.cText, in: TestFolder.inbox)
         var state = makeState()
-        state.destinationPicker = DestinationPickerFeature.State(
+        state.transfer.destinationPicker = DestinationPickerFeature.State(
             serverURL: BrowseTestSupport.serverURL,
             items: [incoming, second, third]
         )
@@ -260,13 +269,16 @@ struct BrowseMoveAndUploadReviewTests {
 
         await store
             .send(.transfer(.destinationPicker(.presented(.delegate(.confirmed(destination: TestFolder.archive)))))) {
-                $0.destinationPicker = nil
-                $0.isPerformingFileAction = true
-                $0.transferPhase = .running(BrowseFeature.TransferRetry(
-                    items: [incoming, second, third], destination: TestFolder.archive, operation: .move,
-                    shouldClearClipboard: false
-                ), progress: 0)
+                $0.transfer.destinationPicker = nil
             }
+        await store.receive(\.transfer.delegate.destinationChosen)
+        await store.receive(\.transfer.run) {
+            $0.isPerformingFileAction = true
+            $0.transfer.phase = .running(BrowseFeature.TransferRetry(
+                items: [incoming, second, third], destination: TestFolder.archive, operation: .move,
+                shouldClearClipboard: false
+            ), progress: 0)
+        }
         await receiveMoveToArchive(
             store,
             moved: [TestFile.aText, TestFile.bText],
@@ -281,7 +293,7 @@ struct BrowseMoveAndUploadReviewTests {
     func confirmingTheReviewSheetEnqueuesWithTheChosenDestination() async {
         var state = makeState()
         let files = [picked(TestFile.aPhoto, id: UUID(0)), picked(TestFile.bText, id: UUID(1))]
-        state.uploadReview = UploadReviewFeature.State(
+        state.uploads.uploadReview = UploadReviewFeature.State(
             serverURL: BrowseTestSupport.serverURL,
             files: files,
             startingDestination: SampleName.documents
@@ -292,7 +304,7 @@ struct BrowseMoveAndUploadReviewTests {
             files: files,
             destination: "Documents/Trips"
         )))))) {
-            $0.uploadReview = nil
+            $0.uploads.uploadReview = nil
         }
         await store.receive(\.uploads.delegate.uploadRequested)
         await store.receive(.delegate(.uploadRequested([

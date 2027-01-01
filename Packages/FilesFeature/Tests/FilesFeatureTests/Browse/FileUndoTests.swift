@@ -116,7 +116,7 @@ struct FileUndoTests {
         await store.send(.duplicateSelectionTapped)
         await store.receive(\.transfer.perform) {
             $0.isPerformingFileAction = true
-            $0.transferPhase = .running(BrowseFeature.TransferRetry(
+            $0.transfer.phase = .running(BrowseFeature.TransferRetry(
                 items: [misc], destination: TestFolder.docs, operation: .copy, shouldClearClipboard: false,
                 resolution: .keepBoth, itemsToReplace: []
             ), progress: 0)
@@ -124,7 +124,7 @@ struct FileUndoTests {
         gate.open()
         await store.receive(\.transfer.transferResponse.success) {
             $0.isPerformingFileAction = false
-            $0.transferPhase = .idle
+            $0.transfer.phase = .idle
             $0.$undoStack.withLock { $0 = [FileUndoEntry(.created([copy]))] }
         }
         await store.receive(\.transfer.delegate.transferred) {
@@ -161,19 +161,19 @@ struct FileUndoTests {
         await store.send(.itemsDroppedOnFolder(ids: [report.id], folder: archive))
         await store.receive(\.transfer.run) {
             $0.isPerformingFileAction = true
-            $0.transferPhase = .running(retry, progress: 0)
+            $0.transfer.phase = .running(retry, progress: 0)
         }
         await store.receive(\.transfer.transferConflictCheckResponse.success) {
-            $0.transferPhase = .running(retry.resolved(.keepBoth), progress: 0)
+            $0.transfer.phase = .running(retry.resolved(.keepBoth), progress: 0)
         }
         gate.open()
         await store.receive(\.transfer.transferResponse.success) {
             $0.isPerformingFileAction = false
-            $0.transferPhase = .idle
+            $0.transfer.phase = .idle
             $0.$undoStack.withLock { $0 = [movedEntry] }
         }
         await store.receive(\.transfer.delegate.transferred) {
-            $0.transferSuccessMessage = L10n.Browse.transferMoved(1)
+            $0.transfer.transferSuccessMessage = L10n.Browse.transferMoved(1)
             $0.toast.raise(.transferred(L10n.Browse.transferMoved(1), canUndo: true))
             $0.items = IdentifiedArray(uniqueElements: [archive])
         }

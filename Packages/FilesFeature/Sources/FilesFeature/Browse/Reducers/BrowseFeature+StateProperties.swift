@@ -21,9 +21,7 @@ public extension BrowseFeature {
         var scrollTargetID: FileItem.ID?
         public var favoritePaths: Set<String> = []
         public var listingFacts: ListingFacts = []
-        public var offlineItemIDs: Set<String> = []
-        public var offlinePinnedItemIDs: Set<String> = []
-        var offlineRemoval: OfflineRemovalRequest?
+        public var offline: BrowseOfflineFeature.State
         var keptShare: KeptFilesShare?
 
         public var serverFeatures: ServerCapabilities = []
@@ -35,12 +33,7 @@ public extension BrowseFeature {
         @Shared(.inMemory(AccountRole.isAdminSharedKey)) public var isAdmin = false
         var archiveExtensions: [String] = []
         var officeExtensions: [String] = []
-        public var folderSizeMode: FolderSizeMode = .off
-        public var folderSizes: [FileItem.ID: Int64] = [:]
-        public var excludedFolderSizeIDs: Set<FileItem.ID> = []
-        public var refusedFolderSizeRefreshIDs: Set<FileItem.ID> = []
-
-        var refreshingFolderSizeIDs: Set<FileItem.ID> = []
+        public var folderSizing: BrowseFolderSizesFeature.State
         public var access: FileAccess?
         public var shareName: String?
         public var shareTarget: FileItem?
@@ -51,22 +44,8 @@ public extension BrowseFeature {
         var listingFailure: ListingFailure?
         public var dataSource: DataSource = .live
         public var createdFolderIDs: Set<FileItem.ID> = []
-        public var searchQuery = ""
-        public var searchScope: SearchScope = .thisFolder
-        public var elsewherePhase: DataPhase = .idle
-        public var elsewhereResults: [SearchResultItem] = []
-
-        var volumeSearch = VolumeSearch()
-
-        public var searchResults: IdentifiedArrayOf<SearchResultItem>?
-        public var searchPhase: DataPhase = .idle
-        public var searchAnsweredTerm: String?
-        public var searchSavedItems: [String: FileItem]?
-        public var searchOnDeviceIDs: Set<String> = []
-        public var selectedSearchCategories: Set<FileCategory> = []
+        var search: BrowseSearchFeature.State
         public var selectedFolderCategories: Set<FileCategory> = []
-        public var searchLimit = FilesClient.searchLimitSteps[0]
-        public var searchShortfall: SearchShortfall?
         var rootSort: FolderSort?
         @Shared(.appStorage(AppStorageKeys.defaultSortOption)) var defaultSortOption = SortOption.name
         @Shared(.appStorage(AppStorageKeys.defaultSortDirection)) var defaultSortDirection = SortDirection.ascending
@@ -77,71 +56,51 @@ public extension BrowseFeature {
         @Shared(.inMemory(FileUndoEntry.sharedKey)) public var undoStack: [FileUndoEntry] = []
         @Shared(.inMemory(FileUndoEntry.redoSharedKey)) public var redoStack: [FileUndoEntry] = []
         @Shared(.inMemory(DownloadAccountScope.sharedKey)) public var downloadScope = ""
-        @Presents public var destinationPicker: DestinationPickerFeature.State?
-        @Presents public var uploadReview: UploadReviewFeature.State?
+        public var uploads: BrowseUploadsFeature.State
         @Presents public var permissions: PermissionsFeature.State?
         @Presents public var officeEditor: OfficeEditorFeature.State?
         @Presents var archiveBrowser: ArchiveBrowserFeature.State?
-        public var transferSuccessMessage: String?
-        public var transferErrorMessage: String?
-        var transferPhase: TransferPhase = .idle
+        public var transfer: BrowseTransferFeature.State
         public var awaitedArrivalIDs: Set<FileItem.ID> = []
         public var arrivalChecksLeft = 0
         public var clipboardStagedMessage: String?
         public var launchFolderNotice: String?
         @Shared(.inMemory(LaunchFolder.sharedKey)) public var launchFolder: String?
         public var renameSheetItem: FileItem?
-        public var nameSheet: NameSheet?
-        public var newFileServerExtensions: [String] = []
-        public var newlyCreatedFileID: FileItem.ID?
-        var deletePhase: BrowseDeleteFeature.Phase = .idle
+        public var newItem: BrowseNewItemFeature.State
         public var inFlight: InFlightWork = []
         public var fileActionErrorMessage: String?
         public var isSelecting = false
         public var selectedItemIDs: Set<FileItem.ID> = []
-        public var bulkDeleteProgress: Double?
-        public var keptDeletes: [KeptDelete] = []
-        public var archivePasswordPrompt: ArchivePasswordPrompt?
+        public var delete: BrowseDeleteFeature.State
+        public var archive: BrowseArchiveFeature.State
         public var bulkDownloadChoice: [FileItem]?
         public var trashNotice: MovedToTrashNotice?
-        public var fileActionProgressMessage: String?
         public var downloadSuccessMessage: String?
-        public var infoItem: FileItem?
-        public var infoMetadata: FileMetadata?
-        public var infoUsage: StorageUsage?
-        public var infoPhase: DataPhase = .idle
-        var infoPermissions: FilePermissions?
-        var sharedLinks: [Share]?
+        var inspector: BrowseInspectorFeature.State
         @Shared(.inMemory(SharedFeature.revisionKey)) var shareLinksRevision = 0
-        public var infoSource = InfoSource.browse
 
-        public var previewItem: FileItem?
-        var previewTraits: PreviewTraits = []
-
-        public var previewFileURL: URL?
-        public var previewPhase: DataPhase = .idle
-
-        public var textContent: String?
-        public var textPhase: DataPhase = .idle
-        var savingTexts: [String: String] = [:]
-
-        var textSaveConflict: TextSaveConflict?
-
-        public var textSaveError: String?
-        var textPreview = TextPreviewState()
-        var gallery = GalleryChrome()
+        var preview: BrowsePreviewFeature.State
 
         public init(serverURL: URL, directoryPath: String, title: String) {
             self.serverURL = serverURL
             self.directoryPath = directoryPath
             self.title = title
+            newItem = BrowseNewItemFeature.State(serverURL: serverURL, directoryPath: directoryPath)
+            transfer = BrowseTransferFeature.State(serverURL: serverURL, directoryPath: directoryPath)
+            delete = BrowseDeleteFeature.State(serverURL: serverURL, directoryPath: directoryPath)
+            archive = BrowseArchiveFeature.State(serverURL: serverURL)
             @Dependency(\.cacheScope) var cacheScopeSource
             cacheScope = cacheScopeSource.current()
+            offline = BrowseOfflineFeature.State(cacheScope: cacheScope, directoryPath: directoryPath)
+            uploads = BrowseUploadsFeature.State(serverURL: serverURL, directoryPath: directoryPath)
+            search = .init(serverURL: serverURL, cacheScope: cacheScope, directoryPath: directoryPath)
+            preview = BrowsePreviewFeature.State(serverURL: serverURL, directoryPath: directoryPath)
+            inspector = BrowseInspectorFeature.State(serverURL: serverURL, directoryPath: directoryPath)
+            folderSizing = BrowseFolderSizesFeature.State(
+                serverURL: serverURL, cacheScope: cacheScope, directoryPath: directoryPath
+            )
             @Dependency(\.jsonCacheStore) var jsonCacheStore
-            folderSizeMode = ListCache.load(
-                jsonCacheStore, BrowseFeature.folderSizeModeCacheNamespace, serverURL: serverURL, scope: cacheScope,
-                as: FolderSizeMode.self
-            )?.value ?? .off
             archiveExtensions = ListCache.load(
                 jsonCacheStore, BrowseFeature.archiveExtensionsCacheNamespace, serverURL: serverURL, scope: cacheScope,
                 as: [String].self

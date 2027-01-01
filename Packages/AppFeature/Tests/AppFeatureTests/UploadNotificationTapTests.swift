@@ -60,7 +60,7 @@ extension AppSuites {
             let pending = AppFeature.PendingUploadFolder(tap: tap(AppFixtures.accountA))
             let store = makeStore(signedIn(accounts: [AppFixtures.summaryA], pending: pending))
 
-            await store.send(.destination(.authenticated(.mainTab(.task)))) {
+            await store.send(.destination(.authenticated(.mainTab(.delegate(.started))))) {
                 $0.pendingUploadFolder = nil
             }
             await store.receive(\.destination.authenticated.mainTab.goToFolderRequested, TestPath.filesDocuments)
@@ -84,7 +84,7 @@ extension AppSuites {
                 accounts: [AppFixtures.summaryA, AppFixtures.summaryB],
                 pending: store.state.pendingUploadFolder
             ))
-            await switched.send(.destination(.authenticated(.mainTab(.task)))) {
+            await switched.send(.destination(.authenticated(.mainTab(.delegate(.started))))) {
                 $0.pendingUploadFolder = nil
             }
             await switched.receive(\.destination.authenticated.mainTab.goToFolderRequested, SampleName.photos)
@@ -95,7 +95,7 @@ extension AppSuites {
             let pending = AppFeature.PendingUploadFolder(tap: tap(AppFixtures.accountB), hasRequestedSwitch: true)
             let store = makeStore(signedIn(accounts: [AppFixtures.summaryA, AppFixtures.summaryB], pending: pending))
 
-            await store.send(.destination(.authenticated(.mainTab(.task)))) {
+            await store.send(.destination(.authenticated(.mainTab(.delegate(.started))))) {
                 $0.pendingUploadFolder = nil
             }
         }

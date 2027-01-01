@@ -6,12 +6,10 @@ import Localization
 extension MainTabFeature {
     func reduceOfflineAndDeviceSave(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .downloadQueue(.delegate(.queueFinished(summary))):
-            return Self.finishDeviceSave(summary, state: &state)
-        case .tabSelected(.downloads), .offline(.prepared), .offline(.completed),
-             .offline(.waitingForNetwork), .offline(.failed),
-             .offline(.unpinFinished):
-            if case .offline(.completed) = action,
+        case .tabSelected(.downloads):
+            return .send(.offlineManage(.onAppear))
+        case let .offline(.delegate(.runChanged(change))):
+            if change == .completed,
                state.selectedTab != .downloads,
                state.offlineProgress.filesDone > 0
             {
@@ -37,25 +35,6 @@ extension MainTabFeature {
              let .favorites(.delegate(.offlineUnpinRequested(path))),
              let .downloads(.delegate(.offlineUnpinRequested(path))):
             return .send(.offline(.unpinTapped(path: path)))
-        default:
-            return reduceDeviceExport(&state, action)
-        }
-    }
-
-    func reduceDeviceExport(_ state: inout State, _ action: Action) -> Effect<Action> {
-        switch action {
-        case let .deviceExportFinished(didSave):
-            let staged = state.pendingExportURLs
-            state.pendingExportURLs = []
-            deviceSaver.discard(staged)
-            if didSave {
-                state.downloadToast = L10n.DownloadQueue.savedToDevice
-            }
-            return .none
-        case .deviceShareFinished:
-            deviceSaver.discard(state.pendingShare?.urls ?? [])
-            state.pendingShare = nil
-            return .none
         default:
             return .none
         }

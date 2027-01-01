@@ -11,7 +11,7 @@ extension BrowseFeature {
             case let .versionsTapped(item):
                 guard state.isVersionsEnabled, !item.isDirectory else { return .none }
                 state.versionsItem = item
-                return closeInfo(&state)
+                return closeInfo()
 
             case .versionsClosed:
                 state.versionsItem = nil
@@ -26,6 +26,15 @@ extension BrowseFeature {
         case .permissions:
             return .none
 
+        case let .inspector(.delegate(.tapped(item))):
+            if state.isSearching, let hit = state.searchResults?[id: item.id] {
+                return .send(.inspector(.sourceSet(.search(hit))))
+            }
+            return state.previewItem == nil ? .none : .send(.inspector(.sourceSet(.preview)))
+
+        case .inspector(.delegate(.loadStarted)):
+            return state.previewItem == nil ? .none : .send(.inspector(.sourceSet(.preview)))
+
         default:
             return reducePreviewClose(&state, action)
         }
@@ -35,11 +44,13 @@ extension BrowseFeature {
         switch action {
         case .previewDismissed:
             if state.hasOpenOfficeEditor {
-                resetPreviewChrome(&state)
-                return .send(.officeEditor(.presented(.closeTapped)))
+                return .concatenate(
+                    .send(.preview(.chromeReset)),
+                    .send(.officeEditor(.presented(.closeTapped)))
+                )
             }
             state.officeEditor = nil
-            return closePreview(&state)
+            return .send(.preview(.dismissed))
 
         case .officeEditor(.presented(.delegate(.closed))):
             guard let editor = state.officeEditor,
@@ -50,11 +61,14 @@ extension BrowseFeature {
 
         case .officeEditor(.presented(.delegate(.unavailableOffline))):
             state.officeEditor = nil
-            guard let item = state.previewItem else { return .none }
-            return openPreview(&state, item: item)
+            return .send(.preview(.reloadRequested))
 
         case .preview(.delegate(.dismissRequested)):
             return .send(.previewDismissed)
+
+        case let .preview(.delegate(.saveRequested(text))):
+            guard let item = state.previewItem, state.actions(for: item).canEditText else { return .none }
+            return .send(.preview(.textSaveConfirmed(text)))
 
         case let .preview(.delegate(.saved(path, dateModified, size))):
             if let saved = state.items[id: path] {

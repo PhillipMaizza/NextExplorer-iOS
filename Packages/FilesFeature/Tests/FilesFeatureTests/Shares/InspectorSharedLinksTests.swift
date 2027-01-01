@@ -23,8 +23,8 @@ struct InspectorSharedLinksTests {
 
     private func inspecting(_ item: FileItem, links: [Share]? = nil) -> BrowseFeature.State {
         var state = BrowseFixtures.state()
-        state.infoItem = item
-        state.sharedLinks = links
+        state.inspector.infoItem = item
+        state.inspector.sharedLinks = links
         return state
     }
 
@@ -73,10 +73,10 @@ struct InspectorSharedLinksTests {
         }
 
         await store.send(.inspector(.sharedLinksRequested))
-        await store.receive(\.inspector.sharedLinksLoaded) { $0.sharedLinks = [mine] }
+        await store.receive(\.inspector.sharedLinksLoaded) { $0.inspector.sharedLinks = [mine] }
         isFailing.setValue(true)
         await store.send(.inspector(.sharedLinksRequested))
-        await store.receive(\.inspector.sharedLinksLoaded) { $0.sharedLinks = nil }
+        await store.receive(\.inspector.sharedLinksLoaded) { $0.inspector.sharedLinks = nil }
     }
 
     @Test

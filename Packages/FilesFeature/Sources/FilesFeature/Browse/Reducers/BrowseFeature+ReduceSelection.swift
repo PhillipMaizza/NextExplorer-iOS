@@ -44,14 +44,21 @@ extension BrowseFeature {
         case .bulkDeleteTapped:
             let selected = state.selectedItems
             guard state.actions(for: selected).canDelete else { return .none }
-            return BrowseDeleteFeature().ask(&state.deleteContext, .selection, items: selected).map(Action.delete)
+            return .send(.delete(.deleteRequested(.selection(selected))))
 
         case .bulkDeleteCancelTapped:
             guard state.bulkDeleteProgress != nil else { return .none }
-            state.isBulkActionInFlight = false
-            state.bulkDeleteProgress = nil
             // The server stops where it was: what it already removed is gone, so read the folder again.
-            return .merge(.cancel(id: state.cancelID(.bulkDelete)), load(&state))
+            return .merge(.send(.delete(.bulkDeleteStopped)), load(&state))
+
+        case .bulkDeleteConfirmed:
+            return .send(.delete(.bulkDeleteConfirmed(screenWork: state.inFlight)))
+
+        case .bulkDeletePermanentlyConfirmed:
+            return .send(.delete(.bulkDeletePermanentlyConfirmed(screenWork: state.inFlight)))
+
+        case .keptDeletePermanentlyConfirmed:
+            return .send(.delete(.keptDeletePermanentlyConfirmed(screenWork: state.inFlight)))
 
         case let .delete(.delegate(.bulkDeleted(result))):
             state.isSelecting = false
@@ -129,12 +136,12 @@ extension BrowseFeature {
                 ? targets.filter { !state.offlineItemIDs.contains($0.id) }
                 : []
             if !toPin.isEmpty {
-                state.offlineItemIDs.formUnion(toPin.map(\.id))
-                state.offlinePinnedItemIDs.formUnion(toPin.map(\.id))
-                return .send(.delegate(.offlinePinRequested(Array(toPin))))
+                return .concatenate(
+                    .send(.offline(.kept(Set(toPin.map(\.id)), isPinned: true))),
+                    .send(.delegate(.offlinePinRequested(Array(toPin))))
+                )
             }
-            state.offlineRemoval = offlineRemoval(of: Array(targets), state: state)
-            return .none
+            return .send(.offline(.removalRequested(offlineRemoval(of: Array(targets), state: state))))
 
         default:
             return .none

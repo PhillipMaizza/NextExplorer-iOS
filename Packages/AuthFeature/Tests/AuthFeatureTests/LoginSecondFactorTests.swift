@@ -224,7 +224,7 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
         #expect(store.state.password == Self.password)
     }
 
-    @Test("A password sign in started during an expired code's failure beat is set back to idle when the beat ends")
+    @Test("A password sign in started during an expired code's failure beat keeps its own phase when the beat ends")
     func passwordSignInDuringTheExpiredBeat() async {
         let clock = TestClock()
         let store = Support.makeStore(secondFactorState(code: TestAccount.totpCode), clock: clock) {
@@ -248,8 +248,8 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
             $0.errorMessage = nil
         }
         await clock.advance(by: .seconds(1))
-        await store.receive(\.revertSubmitToIdle) { $0.submitPhase = .idle }
         await store.send(.backButtonTapped) {
+            $0.submitPhase = .idle
             $0.currentPage = .server
             $0.authStatus = nil
         }

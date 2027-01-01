@@ -8,22 +8,8 @@ import ShareUploads
 extension MainTabFeature {
     func reduceAppBecameActive(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .sceneBecameActive:
-            let now = date.now
-            guard let last = state.lastActiveSync else {
-                state.lastActiveSync = now
-                return .none
-            }
-            #if os(macOS)
-                if now.timeIntervalSince(last) < Self.macActiveSyncInterval {
-                    return .none
-                }
-            #endif
-            state.lastActiveSync = now
-            return .send(.appBecameActive)
-
-        case .appBecameActive:
-            return .merge(
+        case .session(.delegate(.becameActive)):
+            .merge(
                 .send(.browse(.pathStackRefreshRequested)),
                 .send(.sharedBrowse(.pathStackRefreshRequested)),
                 .send(.favorites(.stack(.refreshAllRequested))),
@@ -34,38 +20,26 @@ extension MainTabFeature {
             )
 
         default:
-            return reduceObserveConnectivity(&state, action)
+            reduceObserveConnectivity(&state, action)
         }
     }
 
     func reduceObserveConnectivity(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
+        case let .userChanged(user):
+            state.$isAdmin.withLock { $0 = user.isAdmin }
+            return .send(.settings(.userChanged(user)))
+
         case .task:
             let sharedFiles = Self.drainSharedFileInbox(&state)
             state.$offlineProgress.withLock { $0 = OfflineDownloadProgress() }
-            let connectivity = connectivity
-            let clientCertificateClient = clientCertificateClient
-            let certificateOrigin = ClientCertificateOrigin(url: state.browse.root.serverURL)
             return .merge(
                 sharedFiles,
                 .send(.settings(.preferences(.loadPreferences))),
                 .send(.offline(.autoSync(force: false))),
                 queueDeferredShares(state),
-                .run { _ in
-                    if let certificateOrigin {
-                        _ = await clientCertificateClient.summary(certificateOrigin)
-                    }
-                },
-                .run { send in
-                    var isPreviouslyOnline = true
-                    for await online in connectivity.events() {
-                        defer { isPreviouslyOnline = online }
-                        if online, !isPreviouslyOnline {
-                            await send(.connectivityRestored)
-                        }
-                    }
-                }
-                .cancellable(id: CancelID.connectivity, cancelInFlight: true)
+                .send(.session(.task)),
+                .send(.delegate(.started))
             )
 
         default:
@@ -83,7 +57,7 @@ extension MainTabFeature {
 
     func reduceConnectivityRestoredAndBrowse(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .connectivityRestored:
+        case .session(.delegate(.connectivityRestored)):
             return .merge(
                 .send(.browse(.pathStackRefreshRequested)),
                 .send(.sharedBrowse(.pathStackRefreshRequested)),
@@ -91,7 +65,7 @@ extension MainTabFeature {
                 .send(.favorites(.stack(.refreshAllRequested))),
                 .send(.shared(.refreshRequested)),
                 .send(.offline(.autoSync(force: true))),
-                Self.refreshTrashIfLoaded(state)
+                .send(.trash(.refreshIfLoaded))
             )
 
         case .browse(.delegate(.favoritesChanged)),
@@ -153,8 +127,7 @@ extension MainTabFeature {
              .favorites(.delegate(.goToSharedTab)),
              .downloads(.delegate(.goToSharedTab)):
             state.selectedTab = .shared
-            state.shared.segment = .byMe
-            return .send(.shared(.refreshRequested))
+            return .send(.shared(.byMeRefreshRequested))
 
         case .settings(.delegate(.signOutButtonTapped)):
             return .send(.delegate(.signOutButtonTapped))
@@ -179,8 +152,7 @@ extension MainTabFeature {
     func reduceSettings(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case .settings(.delegate(.allDownloadsRemoved)):
-            state.downloads.downloads = []
-            return .none
+            return .send(.downloads(.allDownloadsRemoved))
 
         case let .settings(.delegate(.startOfflineDownload(items))):
             return .send(.offline(.startDownload(items)))
@@ -189,7 +161,7 @@ extension MainTabFeature {
             return .send(.offline(.cancelTapped))
 
         case .settings(.delegate(.openDownloadQueue)):
-            return .send(.transferSheetPresented(.downloads))
+            return .send(.transfers(.transferSheetPresented(.downloads)))
 
         case .settings(.delegate(.resyncOffline)):
             return .send(.offline(.resyncTapped))

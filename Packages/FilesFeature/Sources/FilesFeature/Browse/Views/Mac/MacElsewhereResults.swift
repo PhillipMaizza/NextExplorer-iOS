@@ -79,9 +79,9 @@
 
     #Preview("In other folders") {
         let state = BrowseFeature.State.preview { state in
-            state.searchQuery = "readme"
-            state.elsewherePhase = .loaded
-            state.elsewhereResults = [
+            state.search.searchQuery = "readme"
+            state.search.elsewherePhase = .loaded
+            state.search.elsewhereResults = [
                 SearchResultItem(name: "readme.txt", path: "Files/05 Text and Code", kind: "file", isNameMatch: true),
                 SearchResultItem(name: "readme.txt", path: "Files/qa-bundle", kind: "file", isNameMatch: true),
             ]

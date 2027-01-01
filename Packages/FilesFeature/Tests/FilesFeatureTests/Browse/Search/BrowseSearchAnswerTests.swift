@@ -38,10 +38,10 @@ struct BrowseSearchAnswerTests {
     private func answeredState(answer: [SearchResultItem]? = nil) -> BrowseFeature.State {
         var state = BrowseFixtures.state(SampleName.photos, title: SampleName.photos, items: [photo])
         state.phase = .loaded
-        state.searchQuery = TestSearch.term
-        state.searchResults = IdentifiedArray(uniqueElements: answer ?? [deepHit])
-        state.searchAnsweredTerm = TestSearch.term
-        state.searchPhase = .loaded
+        state.search.searchQuery = TestSearch.term
+        state.search.searchResults = IdentifiedArray(uniqueElements: answer ?? [deepHit])
+        state.search.searchAnsweredTerm = TestSearch.term
+        state.search.searchPhase = .loaded
         return state
     }
 
@@ -63,17 +63,19 @@ struct BrowseSearchAnswerTests {
         let store = store(answeredState(), clock: clock) { _ in [newerHit] }
 
         await store.send(.search(.searchQueryChanged(TestSearch.longerTerm))) {
-            $0.searchQuery = TestSearch.longerTerm
-            $0.searchPhase = .loading
+            $0.search.searchQuery = TestSearch.longerTerm
+        }
+        await store.receiveSearchStart {
+            $0.search.searchPhase = .loading
         }
         #expect(store.state.searchResults == [deepHit])
         #expect(store.state.isSearchPending)
 
         await clock.advance(by: FilesClient.searchDebounce)
         await store.receive(\.search.searchResultsResponse) {
-            $0.searchPhase = .loaded
-            $0.searchResults = [newerHit]
-            $0.searchAnsweredTerm = TestSearch.longerTerm
+            $0.search.searchPhase = .loaded
+            $0.search.searchResults = [newerHit]
+            $0.search.searchAnsweredTerm = TestSearch.longerTerm
         }
     }
 
@@ -83,23 +85,25 @@ struct BrowseSearchAnswerTests {
         let store = store(answeredState(answer: []), clock: clock) { _ in [] }
 
         await store.send(.search(.searchQueryChanged(TestSearch.longerTerm))) {
-            $0.searchQuery = TestSearch.longerTerm
-            $0.searchPhase = .loading
-            $0.searchResults = [photoMatch]
-            $0.searchAnsweredTerm = nil
+            $0.search.searchQuery = TestSearch.longerTerm
+        }
+        await store.receiveSearchStart {
+            $0.search.searchPhase = .loading
+            $0.search.searchResults = [photoMatch]
+            $0.search.searchAnsweredTerm = nil
         }
         await clock.advance(by: FilesClient.searchDebounce)
         await store.receive(\.search.searchResultsResponse) {
-            $0.searchPhase = .loaded
-            $0.searchResults = []
-            $0.searchAnsweredTerm = TestSearch.longerTerm
+            $0.search.searchPhase = .loaded
+            $0.search.searchResults = []
+            $0.search.searchAnsweredTerm = TestSearch.longerTerm
             #if os(macOS)
-                $0.elsewherePhase = .loading
+                $0.search.elsewherePhase = .loading
             #endif
         }
         #if os(macOS)
             await store.receive(\.search.searchElsewhereResponse) {
-                $0.elsewherePhase = .loaded
+                $0.search.elsewherePhase = .loaded
             }
         #endif
     }
@@ -109,13 +113,15 @@ struct BrowseSearchAnswerTests {
         let store = store(answeredState(), clock: TestClock()) { _ in [] }
 
         await store.send(.search(.searchQueryChanged(TestSearch.shortTerm))) {
-            $0.searchQuery = TestSearch.shortTerm
-            $0.searchPhase = .idle
-            $0.searchResults = [photoMatch]
-            $0.searchAnsweredTerm = nil
+            $0.search.searchQuery = TestSearch.shortTerm
+        }
+        await store.receiveSearchStart {
+            $0.search.searchPhase = .idle
+            $0.search.searchResults = [photoMatch]
+            $0.search.searchAnsweredTerm = nil
         }
         await store.receive(\.search.searchSavedItemsLoaded) {
-            $0.searchSavedItems = [:]
+            $0.search.searchSavedItems = [:]
         }
     }
 
@@ -123,19 +129,21 @@ struct BrowseSearchAnswerTests {
     func aFailureForANewerTermDropsTheEarlierAnswer() async {
         let clock = TestClock()
         var state = answeredState()
-        state.searchShortfall = .firstOnly(count: 100)
+        state.search.searchShortfall = .firstOnly(count: 100)
         let store = store(state, clock: clock) { _ in throw FilesClientError.server(statusCode: Constants.serverError) }
 
         await store.send(.search(.searchQueryChanged(TestSearch.longerTerm))) {
-            $0.searchQuery = TestSearch.longerTerm
-            $0.searchPhase = .loading
+            $0.search.searchQuery = TestSearch.longerTerm
+        }
+        await store.receiveSearchStart {
+            $0.search.searchPhase = .loading
         }
         await clock.advance(by: FilesClient.searchDebounce)
         await store.receive(\.search.searchResultsResponse) {
-            $0.searchPhase = .failed(L10n.Browse.searchFailed)
-            $0.searchResults = [photoMatch]
-            $0.searchAnsweredTerm = nil
-            $0.searchShortfall = nil
+            $0.search.searchPhase = .failed(L10n.Browse.searchFailed)
+            $0.search.searchResults = [photoMatch]
+            $0.search.searchAnsweredTerm = nil
+            $0.search.searchShortfall = nil
         }
         #expect(store.state.searchFailureMessage == L10n.Browse.searchFailed)
     }
@@ -147,10 +155,10 @@ struct BrowseSearchAnswerTests {
         }
 
         await store.send(.search(.searchRetryTapped)) {
-            $0.searchPhase = .loading
+            $0.search.searchPhase = .loading
         }
         await store.receive(\.search.searchResultsResponse) {
-            $0.searchPhase = .failed(L10n.Browse.searchFailed)
+            $0.search.searchPhase = .failed(L10n.Browse.searchFailed)
         }
         #expect(store.state.searchResults == [deepHit])
     }
@@ -158,16 +166,16 @@ struct BrowseSearchAnswerTests {
     @Test("Retry asks again at once, and an answer clears the failure")
     func retryAsksAgainAtOnce() async {
         var state = answeredState()
-        state.searchPhase = .failed(L10n.Browse.searchFailed)
+        state.search.searchPhase = .failed(L10n.Browse.searchFailed)
         let newerHit = newerHit
         let store = store(state, clock: TestClock()) { _ in [newerHit] }
 
         await store.send(.search(.searchRetryTapped)) {
-            $0.searchPhase = .loading
+            $0.search.searchPhase = .loading
         }
         await store.receive(\.search.searchResultsResponse) {
-            $0.searchPhase = .loaded
-            $0.searchResults = [newerHit]
+            $0.search.searchPhase = .loaded
+            $0.search.searchResults = [newerHit]
         }
         #expect(store.state.searchFailureMessage == nil)
     }
@@ -178,24 +186,26 @@ struct BrowseSearchAnswerTests {
         let store = store(answeredState(), clock: clock) { _ in throw FilesClientError.sessionExpired }
 
         await store.send(.search(.searchRetryTapped)) {
-            $0.searchPhase = .loading
+            $0.search.searchPhase = .loading
         }
         await store.receive(\.search.searchResultsResponse) {
-            $0.searchPhase = .failed(FilesClientError.sessionExpired.userMessage)
+            $0.search.searchPhase = .failed(FilesClientError.sessionExpired.userMessage)
         }
     }
 
     @Test("Clearing the search after a failure forgets it")
     func clearingTheSearchForgetsTheFailure() async {
         var state = answeredState()
-        state.searchPhase = .failed(L10n.Browse.searchFailed)
+        state.search.searchPhase = .failed(L10n.Browse.searchFailed)
         let store = store(state, clock: TestClock()) { _ in [] }
 
         await store.send(.search(.searchQueryChanged(""))) {
-            $0.searchQuery = ""
-            $0.searchPhase = .idle
-            $0.searchResults = nil
-            $0.searchAnsweredTerm = nil
+            $0.search.searchQuery = ""
+        }
+        await store.receiveSearchStart {
+            $0.search.searchPhase = .idle
+            $0.search.searchResults = nil
+            $0.search.searchAnsweredTerm = nil
         }
         #expect(store.state.searchFailureMessage == nil)
     }
@@ -227,12 +237,14 @@ struct BrowseSearchAnswerTests {
             BrowseFixtures.file(SampleName.notesText, in: path),
         ])
         state.phase = .loaded
-        state.searchScope = scope
+        state.search.searchScope = scope
         return state
     }
 
     private func instantIDs(_ query: String, in state: BrowseFeature.State) -> [String] {
-        BrowseSearchFeature.instantMatches(state.searchContext, query: query).map(\.id)
+        var child = state.search
+        child.inputs = state.searchInputs
+        return BrowseSearchFeature.instantMatches(child, query: query).map(\.id)
     }
 
     @Test("The instant matches come in the server's order, closest and shortest first, not folders first")

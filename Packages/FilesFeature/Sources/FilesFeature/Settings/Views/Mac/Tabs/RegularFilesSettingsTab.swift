@@ -42,7 +42,7 @@ extension RegularFilesSettingsTab {
         self.init(
             showHiddenFiles: Bindable(store).preferences.shouldShowHiddenFiles
                 .sending(\.preferences.showHiddenFilesToggled),
-            isOfficeEditorAvailable: store.isOfficeEditorAvailable
+            isOfficeEditorAvailable: store.serverInfo.isOfficeEditorAvailable
         )
     }
 }

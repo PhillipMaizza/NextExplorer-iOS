@@ -5,7 +5,7 @@ import Foundation
 
 @Reducer
 public struct BrowseInspectorFeature {
-    public struct State: Equatable {
+    public struct State: Equatable, Sendable, BrowseScreenScoped {
         var infoItem: FileItem?
         var infoMetadata: FileMetadata?
         var infoUsage: StorageUsage?
@@ -13,21 +13,37 @@ public struct BrowseInspectorFeature {
         var infoPermissions: FilePermissions?
         var sharedLinks: [Share]?
         var infoSource = BrowseFeature.InfoSource.browse
-        var serverURL: URL
-        var directoryPath: String
-        var hasPreview = false
-        var searchHits: IdentifiedArrayOf<SearchResultItem>?
+        let serverURL: URL
+        let directoryPath: String
+
+        init(serverURL: URL, directoryPath: String) {
+            self.serverURL = serverURL
+            self.directoryPath = directoryPath
+        }
     }
 
     public enum Action: Equatable, Sendable {
         case infoTapped(FileItem)
+        case infoLoadRequested(FileItem, settle: Duration?)
+        case selectionInfoShown
+        case searchPanelOpened
+        case searchResultInspected(SearchResultItem)
+        case sourceSet(BrowseFeature.InfoSource)
         case infoDismissed
+        case infoItemRemoved(FileItem.ID)
         case infoPermissionsRequested
         case infoPermissionsLoaded(FilePermissions?)
         case sharedLinksRequested
         case sharedLinksLoaded([Share]?)
         case infoMetadataResponse(Result<FileMetadata, FilesClientError>)
         case infoUsageResponse(Result<StorageUsage, FilesClientError>)
+        case delegate(Delegate)
+
+        @CasePathable
+        public enum Delegate: Equatable, Sendable {
+            case tapped(FileItem)
+            case loadStarted
+        }
     }
 
     public init() {}
@@ -49,7 +65,7 @@ public struct BrowseInspectorFeature {
     /// `settle` holds the requests back a moment, for an inspector following the selection: arrow
     /// keys skipping past rows then never ask the server for each one (a folder's size is a scan).
     func loadInfo(_ state: inout State, item: FileItem, settle: Duration? = nil) -> Effect<Action> {
-        state.infoSource = state.hasPreview ? .preview : .browse
+        state.infoSource = .browse
         state.infoItem = item
         state.infoMetadata = nil
         state.infoUsage = nil
@@ -75,16 +91,48 @@ public struct BrowseInspectorFeature {
         .cancellable(id: state.cancelID(.infoPermissions), cancelInFlight: true)
     }
 
+    func reduceInfoSource(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
+        case .selectionInfoShown:
+            let close = closeInfo(&state)
+            state.infoSource = .selection
+            return close
+
+        case .searchPanelOpened:
+            let close = closeInfo(&state)
+            state.infoSource = .search(nil)
+            return close
+
+        case let .searchResultInspected(result):
+            let load = loadInfo(&state, item: result.actionItem)
+            state.infoSource = .search(result)
+            return load
+
+        case let .sourceSet(source):
+            state.infoSource = source
+            return .none
+
+        default:
+            return .none
+        }
+    }
+
     func reduceInspector(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .infoTapped(item):
-            let load = loadInfo(&state, item: item)
-            if let hit = state.searchHits?[id: item.id] {
-                state.infoSource = .search(hit)
-            }
-            return load
+            return .merge(loadInfo(&state, item: item), .send(.delegate(.tapped(item))))
+
+        case let .infoLoadRequested(item, settle):
+            return .merge(loadInfo(&state, item: item, settle: settle), .send(.delegate(.loadStarted)))
+
+        case .selectionInfoShown, .searchPanelOpened, .searchResultInspected, .sourceSet, .delegate:
+            return reduceInfoSource(&state, action)
 
         case .infoDismissed:
+            return closeInfo(&state)
+
+        case let .infoItemRemoved(id):
+            guard state.infoItem?.id == id else { return .none }
             return closeInfo(&state)
 
         case let .infoMetadataResponse(.success(metadata)):
@@ -123,41 +171,6 @@ public struct BrowseInspectorFeature {
         case let .sharedLinksLoaded(links):
             state.sharedLinks = links
             return .none
-        }
-    }
-}
-
-extension BrowseInspectorFeature.State {
-    func cancelID(_ id: BrowseFeature.CancelID) -> BrowseFeature.ScreenCancelID {
-        BrowseFeature.ScreenCancelID(directoryPath: directoryPath, id: id)
-    }
-}
-
-extension BrowseFeature.State {
-    var inspectorContext: BrowseInspectorFeature.State {
-        get {
-            BrowseInspectorFeature.State(
-                infoItem: infoItem,
-                infoMetadata: infoMetadata,
-                infoUsage: infoUsage,
-                infoPhase: infoPhase,
-                infoPermissions: infoPermissions,
-                sharedLinks: sharedLinks,
-                infoSource: infoSource,
-                serverURL: serverURL,
-                directoryPath: directoryPath,
-                hasPreview: previewItem != nil,
-                searchHits: isSearching ? searchResults : nil
-            )
-        }
-        set {
-            infoItem = newValue.infoItem
-            infoMetadata = newValue.infoMetadata
-            infoUsage = newValue.infoUsage
-            infoPhase = newValue.infoPhase
-            infoPermissions = newValue.infoPermissions
-            sharedLinks = newValue.sharedLinks
-            infoSource = newValue.infoSource
         }
     }
 }

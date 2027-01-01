@@ -19,8 +19,7 @@ extension BrowseFeature {
                 itemID: result.id
             )))
             guard result.path == state.directoryPath else { return reveal }
-            state.searchQuery = ""
-            return .merge(search(&state), reveal)
+            return .merge(clearingSearch(state), reveal)
 
         case let .itemsDroppedFromOtherWindow(dropped, destination):
             guard state.access?.canReceive(dropped) ?? false else { return .none }
@@ -28,7 +27,7 @@ extension BrowseFeature {
             let items = dropped.filter { item in
                 item.path != destination && item.id != destination && !destination.hasPrefix(item.id + "/")
             }
-            return runTransfer(TransferRetry(
+            return runTransfer(state, TransferRetry(
                 items: items, destination: destination, operation: .move, shouldClearClipboard: false
             ))
 
@@ -46,11 +45,13 @@ extension BrowseFeature {
             state.fileActionErrorMessage = L10n.Uploads.stagingFailed
             return .none
 
-        case let .uploads(.delegate(.closePreviewFirst(urls, startingAt))):
-            return .concatenate(
-                .send(.previewDismissed),
-                .send(.uploads(.reviewSharedFiles(urls, startingAt: startingAt)))
-            )
+        case let .uploads(.delegate(.reviewWanted(urls, startingAt))):
+            let review = Effect<Action>.send(.uploads(.reviewSharedFiles(urls, startingAt: startingAt)))
+            return state.previewItem == nil ? review : .concatenate(.send(.previewDismissed), review)
+
+        case let .uploads(.delegate(.folderDropWanted(urls, folder))):
+            guard state.access?.canUpload ?? false else { return BrowseDropHandler.discardStagedFiles(urls) }
+            return .send(.uploads(.folderDropAllowed(urls, folder: folder)))
 
         case .uploads:
             return .none

@@ -59,6 +59,10 @@ extension OfflineTabFeature {
 
     func reduceSavedFileDelegates(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
+        case .allDownloadsRemoved:
+            state.downloads = []
+            return .none
+
         case let .savedFile(.delegate(.removed(id))):
             state.downloads.remove(id: id)
             return .none
@@ -90,6 +94,13 @@ extension OfflineTabFeature {
         case let .tableSelectionChanged(selection):
             state.tableSelection = selection
             return .none
+
+        case .closeInspectorRequested:
+            guard let id = state.stack.path.ids.last else {
+                state.tableSelection = []
+                return .none
+            }
+            return .send(.stack(.path(.element(id: id, action: .inspector(.infoDismissed)))))
 
         case let .itemSelectionToggled(id):
             state.selectedDownloadIDs.formSymmetricDifference([id])
@@ -187,8 +198,11 @@ extension OfflineTabFeature {
                 serverURL: serverURL,
                 folderTitle: folderName.isEmpty ? L10n.Browse.navigationTitle : folderName
             )
-            host.offlineItemIDs = [item.id]
-            host.offlinePinnedItemIDs = [item.id]
+            host.offline = BrowseOfflineFeature.State(
+                cacheScope: host.cacheScope,
+                directoryPath: host.directoryPath,
+                pinned: [item.id]
+            )
             return .send(.previewCover(.opened(host, item: item)))
 
         default:

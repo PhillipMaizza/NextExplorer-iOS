@@ -72,6 +72,10 @@ extension SettingsFeature {
         case .tipJar:
             return .none
 
+        case let .userChanged(user):
+            state.user = user
+            return .send(.admin(.userChanged(user)))
+
         case .tipToastShown:
             state.tipToast = nil
             return .none

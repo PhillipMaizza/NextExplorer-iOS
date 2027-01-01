@@ -37,6 +37,7 @@ public struct BrowseFeature {
         case keptListingResolved(CachedDirectory?)
         case serverFeaturesResponse(ServerFeatures)
         case folderSizes(BrowseFolderSizesFeature.Action)
+        case folderSizeRefreshTapped(FileItem.ID)
         case personalSpaceTapped
         case trashTapped
         case rowTapped(FileItem)
@@ -69,6 +70,10 @@ public struct BrowseFeature {
         case inspectorToastRaised(BrowseToastSlot.Kind)
         case padToastDismissed
         case renameResponse(Result<RenameResult, FilesClientError>)
+        case newFolderTapped
+        case newFileTapped
+        case newFolderConfirmed(String)
+        case newFileConfirmed(String)
         case newItem(BrowseNewItemFeature.Action)
         /// Confirm came from a full screen preview: dismiss the cover, then delete after a
         /// short settle so the list row animates out where the user can see it.
@@ -78,6 +83,8 @@ public struct BrowseFeature {
         case delete(BrowseDeleteFeature.Action)
         case extractTapped(FileItem, entryPaths: [String]? = nil)
         case extractHereTapped(FileItem)
+        case archivePasswordSubmitted(String)
+        case archivePasswordCancelled
         case compressTapped(FileItem)
         case compressSelectionTapped
         case archive(BrowseArchiveFeature.Action)
@@ -94,6 +101,9 @@ public struct BrowseFeature {
         case deselectAllTapped
         case bulkDeleteTapped
         case bulkDeleteCancelTapped
+        case bulkDeleteConfirmed
+        case bulkDeletePermanentlyConfirmed
+        case keptDeletePermanentlyConfirmed
         case bulkFavoriteTapped
         case bulkFavoriteResponse(BulkFavoriteToggleResult)
         case bulkDownloadTapped
@@ -138,6 +148,7 @@ public struct BrowseFeature {
         /// Mac: rows dragged onto a folder row in the same listing move into it.
         case itemsDroppedOnFolder(ids: [FileItem.ID], folder: FileItem)
         case transfer(BrowseTransferFeature.Action)
+        case retryTransferTapped
         case inspector(BrowseInspectorFeature.Action)
         #if os(iOS)
             case versionsTapped(FileItem)
@@ -218,5 +229,8 @@ public struct BrowseFeature {
 
     public var body: some ReducerOf<Self> {
         mirroringToasts(of: browsing)
+            .onChange(of: \.offlineHitOutsideListing) { _, id in
+                Reduce { _, _ in .send(.offline(.previewHitChanged(id))) }
+            }
     }
 }

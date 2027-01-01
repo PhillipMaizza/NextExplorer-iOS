@@ -136,8 +136,9 @@ extension AppSuites {
             await store.receive(\.sessionValidationResponse) {
                 $0.returnAccountID = nil
                 $0.$downloadScope.withLock { $0 = AppFixtures.downloadScopeB }
-                $0.destination = AppFixtures.confirmed(AppFixtures.serverB, AppFixtures.userB)
+                $0.destination = AppFixtures.validated(AppFixtures.serverB, AppFixtures.userB)
             }
+            await store.receiveSettingsUser(AppFixtures.serverB, AppFixtures.userB)
             await store.receive(\.accountsRefreshed)
             await store.finish()
 
@@ -172,8 +173,9 @@ extension AppSuites {
             await store.receive(\.sessionValidationResponse) {
                 $0.returnAccountID = nil
                 $0.$downloadScope.withLock { $0 = AppFixtures.downloadScopeA }
-                $0.destination = AppFixtures.confirmed(AppFixtures.serverA, AppFixtures.userA)
+                $0.destination = AppFixtures.validated(AppFixtures.serverA, AppFixtures.userA)
             }
+            await store.receiveSettingsUser(AppFixtures.serverA, AppFixtures.userA)
             await store.receive(\.accountsRefreshed)
             await store.finish()
 
@@ -207,8 +209,9 @@ extension AppSuites {
             confirmation.open()
             await store.receive(\.sessionValidationResponse) {
                 $0.$downloadScope.withLock { $0 = AppFixtures.downloadScopeA }
-                $0.destination = AppFixtures.confirmed(AppFixtures.serverA, AppFixtures.userA)
+                $0.destination = AppFixtures.validated(AppFixtures.serverA, AppFixtures.userA)
             }
+            await store.receiveSettingsUser(AppFixtures.serverA, AppFixtures.userA)
             await store.receive(\.accountsRefreshed)
             await store.finish()
 

@@ -54,19 +54,19 @@ public extension BrowseFeature.State {
     }
 
     var isSearchingMyFilesAndVolumes: Bool {
-        searchContext.isSearchingMyFilesAndVolumes
+        search.isSearchingMyFilesAndVolumes
     }
 
     var canWidenSearch: Bool {
-        searchContext.canWidenSearch
+        search.canWidenSearch
     }
 
     var effectiveSearchScope: BrowseFeature.SearchScope {
-        searchContext.effectiveSearchScope
+        search.effectiveSearchScope
     }
 
     internal var searchBasePath: String {
-        searchContext.searchBasePath
+        search.searchBasePath
     }
 
     var sortOption: BrowseFeature.SortOption {
@@ -167,7 +167,7 @@ public extension BrowseFeature.State {
     }
 
     var isSearchOffline: Bool {
-        searchContext.isSearchOffline
+        search.isSearchOffline
     }
 
     var searchFailureMessage: String? {
@@ -179,7 +179,7 @@ public extension BrowseFeature.State {
     }
 
     var canShowMoreSearchResults: Bool {
-        searchContext.canShowMoreSearchResults
+        search.canShowMoreSearchResults
     }
 
     var displayedItems: IdentifiedArrayOf<FileItem> {
@@ -264,11 +264,11 @@ public extension BrowseFeature.State {
     }
 
     internal var visibleVolumeResults: [SearchResultItem] {
-        searchContext.visibleVolumeResults
+        search.visibleVolumeResults(showingHidden: preferences.shouldShowHiddenFiles)
     }
 
     var availableSearchCategories: [FileCategory] {
-        searchContext.availableSearchCategories
+        search.availableSearchCategories(showingHidden: preferences.shouldShowHiddenFiles)
     }
 
     var searchCategoryCounts: [FileCategory: Int] {
@@ -276,7 +276,7 @@ public extension BrowseFeature.State {
     }
 
     internal var visibleSearchResults: [SearchResultItem] {
-        searchContext.visibleSearchResults
+        search.visibleSearchResults(showingHidden: preferences.shouldShowHiddenFiles)
     }
 
     internal static func category(of result: SearchResultItem) -> FileCategory {

@@ -88,6 +88,7 @@ public struct OfflineTabFeature {
         case onAppear
         case sortSheetTapped
         case refreshButtonTapped
+        case allDownloadsRemoved
         case downloadsResponse(Result<[LocalDownload], FilesClientError>)
         case savedFile(SavedFileActionsFeature.Action)
         case searchQueryChanged(String)
@@ -97,6 +98,7 @@ public struct OfflineTabFeature {
         case selectModeToggled
         case preferenceToggled(UserPreferenceKey, Bool)
         case tableSelectionChanged(Set<String>)
+        case closeInspectorRequested
         case offlineRunPhaseChanged(OfflineDownloadProgress.Phase)
         case inspectedLocalFileRequested(OfflineTableRow)
         case inspectedLocalFileResolved(rowID: String, URL?)

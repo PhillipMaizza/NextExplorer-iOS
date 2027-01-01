@@ -18,7 +18,7 @@ extension BrowseFeature {
             return load(&state)
 
         case .refreshButtonTapped:
-            return .merge(load(&state), refreshSearch(&state))
+            return .merge(load(&state), refreshSearch(state))
 
         case .offlineAvailabilityRequested:
             return offlineAvailabilityEffect(&state)
@@ -29,8 +29,11 @@ extension BrowseFeature {
     }
 
     private func unpins(_ paths: [String], _ state: inout State) -> Effect<Action> {
-        state.searchOnDeviceIDs = state.searchOnDeviceIDs.filter { !Self.isTakenOff($0, by: paths) }
-        return .merge(paths.map { .send(.delegate(.offlineUnpinRequested(path: $0))) })
+        let unpinRequests = paths.map { Effect<Action>.send(.delegate(.offlineUnpinRequested(path: $0))) }
+        let search: [Effect<Action>] = state.searchOnDeviceIDs.isEmpty
+            ? []
+            : [.send(.search(.onDeviceTakenOff(paths: paths)))]
+        return .merge(search + unpinRequests)
     }
 
     func reduceOfflineRemoval(_ state: inout State, _ action: Action) -> Effect<Action> {
@@ -45,18 +48,19 @@ extension BrowseFeature {
         case let .offline(.delegate(.takenOff(paths))):
             let unpins = unpins(paths, &state)
             if state.isKeptOffline {
-                Self.dropTakenOff(paths, from: &state)
-                listingChanged(&state)
+                Self.dropTakenOff(paths, keeping: state.offlineItemIDs, from: &state)
+                return .merge(listingChanged(state), unpins)
             }
             return unpins
 
         case let .keptItemsRemoved(paths):
             guard state.isKeptOffline else { return .none }
-            state.offlineItemIDs = state.offlineItemIDs.filter { !Self.isTakenOff($0, by: paths) }
-            state.offlinePinnedItemIDs = state.offlinePinnedItemIDs.filter { !Self.isTakenOff($0, by: paths) }
-            Self.dropTakenOff(paths, from: &state)
-            listingChanged(&state)
-            return .none
+            Self.dropTakenOff(
+                paths,
+                keeping: state.offlineItemIDs.filter { !Self.isTakenOff($0, by: paths) },
+                from: &state
+            )
+            return .merge(listingChanged(state), .send(.offline(.keptItemsRemoved(paths: paths))))
 
         default:
             return reduceOfflineToggle(&state, action)
@@ -67,16 +71,17 @@ extension BrowseFeature {
         switch action {
         case let .offlineToggleTapped(item):
             if state.offlineItemIDs.contains(item.id) || state.searchOnDeviceIDs.contains(item.id) {
-                state.offlineRemoval = offlineRemoval(of: [item], state: state)
-                return .none
+                return .send(.offline(.removalRequested(offlineRemoval(of: [item], state: state))))
             }
             guard state.actions(for: item).canKeepOffline else { return .none }
-            state.offlinePinnedItemIDs.insert(item.id)
-            state.offlineItemIDs.insert(item.id)
-            if state.searchHit(id: item.id) != nil {
-                state.searchOnDeviceIDs.insert(item.id)
-            }
-            return .send(.delegate(.offlinePinRequested([item])))
+            let markOnDevice: Effect<Action> = state.searchHit(id: item.id) != nil
+                ? .send(.search(.onDeviceMarked(item.id)))
+                : .none
+            return .concatenate(
+                markOnDevice,
+                .send(.offline(.kept([item.id], isPinned: true))),
+                .send(.delegate(.offlinePinRequested([item])))
+            )
 
         default:
             return reduceItemsResponse(&state, action)
@@ -96,11 +101,11 @@ extension BrowseFeature {
             if isShareRoot, let shareName = state.shareName {
                 state.title = shareName
             }
-            listingChanged(&state)
             return .merge(
+                listingChanged(state),
                 recheckArrivals(&state),
                 offlineAvailabilityEffect(&state),
-                folderSizesAfterListing(&state),
+                folderSizesAfterListing(state),
                 prefetch(
                     serverURL: state.serverURL,
                     paths: result.items.filter(\.isDirectory).map(\.id),
@@ -159,8 +164,7 @@ extension BrowseFeature {
                 state.items = IdentifiedArrayOf.firstWins(Self.sortedAlphabetically(cached.items))
                 state.access = Self.shownAccess(cached.access, isNarrowed: true)
                 state.dataSource = .cached(fetchedAt: cached.fetchedAt)
-                listingChanged(&state)
-                return offlineAvailabilityEffect(&state)
+                return .merge(listingChanged(state), offlineAvailabilityEffect(&state))
             } else if !state.items.isEmpty {
                 state.phase = .loaded
                 state.access = state.access.map { Self.shownAccess($0, isNarrowed: true) }
@@ -176,8 +180,7 @@ extension BrowseFeature {
             state.isShowingCachePaint = false
             state.items = IdentifiedArrayOf.firstWins(Self.sortedAlphabetically(kept.items))
             state.access = Self.shownAccess(kept.access, isNarrowed: true)
-            listingChanged(&state)
-            return offlineAvailabilityEffect(&state)
+            return .merge(listingChanged(state), offlineAvailabilityEffect(&state))
 
         default:
             return reduceCachedListingPaint(&state, action)
@@ -191,8 +194,7 @@ extension BrowseFeature {
             state.items = IdentifiedArray(uniqueElements: Self.sortedAlphabetically(cached.items))
             state.access = Self.shownAccess(cached.access, isNarrowed: state.isKeptOffline)
             state.isShowingCachePaint = true
-            listingChanged(&state)
-            return .none
+            return listingChanged(state)
 
         default:
             return reduceServerFeatures(&state, action)
@@ -238,7 +240,6 @@ extension BrowseFeature {
     func applyServerFeatures(_ state: inout State, _ features: ServerFeatures) -> Effect<Action> {
         state.adoptServerFeatures(features)
         let archiveExtensions = state.archiveExtensions
-        let modeSaved = rememberFolderSizeMode(&state, features.folderSizeMode)
         let jsonCacheStore = jsonCacheStore
         let serverURL = state.serverURL
         let cacheScope = state.cacheScope
@@ -253,8 +254,7 @@ extension BrowseFeature {
                 save(Self.archiveExtensionsCacheNamespace, archiveExtensions)
                 save(Self.officeExtensionsCacheNamespace, features.officeExtensions)
             },
-            modeSaved,
-            loadFolderSizes(state)
+            .send(.folderSizes(.modeAdopted(features.folderSizeMode, state.folderSizeListing)))
         )
     }
 }

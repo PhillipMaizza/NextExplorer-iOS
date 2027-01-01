@@ -171,6 +171,7 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
                 $0.stack.path[id: pathIDs[index]]?.items = [refreshed]
                 $0.stack.path[id: pathIDs[index]]?.access = access
             }
+            await store.receive(\.stack.path[id: pathIDs[index]].offline.availabilityRequested)
             await store.receive(.stack(.path(.element(id: pathIDs[index], action: .delegate(.listingAnswered(.ok))))))
             await store.receive(\.stack.path[id: pathIDs[index]].offline.offlineAvailabilityComputed)
         }
@@ -233,9 +234,12 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
             $0.previewCover.host = .previewHost(for: kept, serverURL: serverURL, folderTitle: SampleName.photos)
         }
         await store.receive(\.previewCover.host.rowTapped)
-        await store.send(.previewCover(.host(.presented(.previewDismissed)))) {
-            $0.previewCover.host?.previewItem = nil
+        await store.receive(\.previewCover.host.preview.opened)
+        await store.send(.previewCover(.host(.presented(.previewDismissed))))
+        await store.receive(.previewCover(.host(.presented(.preview(.dismissed))))) {
+            $0.previewCover.host?.preview.previewItem = nil
         }
+        await store.receive(.previewCover(.host(.presented(.preview(.delegate(.closed))))))
         await store.receive(.previewCover(.host(.presented(.delegate(.previewClosed))))) {
             $0.previewCover.host = nil
         }

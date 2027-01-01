@@ -24,9 +24,9 @@ public enum TestID {
         "test-\(processID)-\(next())"
     }
 
-    /// A UUID no other call in the process shares.
+    /// A UUID no other call in any test process shares: the whole pid, not its low 16 bits.
     public static func uuid() -> UUID {
-        UUID(uuidString: "00000000-0000-0000-" + String(format: "%04x", processID & 0xFFFF) + "-" + String(
+        UUID(uuidString: String(format: "%08x-0000-0000-0000-", processID) + String(
             format: "%012d",
             next()
         )) ?? UUID(uuid: (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0))

@@ -27,7 +27,7 @@ struct AccountSwitchPanel: View {
     var revealConfirmation: () -> Void = {}
 
     private var isAddPageShown: Bool {
-        store.accountPanel == .addAccount
+        store.account.accountPanel == .addAccount
     }
 
     var body: some View {
@@ -42,7 +42,7 @@ struct AccountSwitchPanel: View {
         #if os(macOS)
             mainPage
                 .padding(.space12)
-                .animation(DSMotion.quickFade, value: store.accountPanel)
+                .animation(DSMotion.quickFade, value: store.account.accountPanel)
         #else
             ZStack(alignment: .topLeading) {
                 if isAddPageShown {
@@ -55,7 +55,7 @@ struct AccountSwitchPanel: View {
             }
             .padding(.space12)
             .clipShape(Rectangle())
-            .animation(DSMotion.pageTransition, value: store.accountPanel)
+            .animation(DSMotion.pageTransition, value: store.account.accountPanel)
         #endif
     }
 

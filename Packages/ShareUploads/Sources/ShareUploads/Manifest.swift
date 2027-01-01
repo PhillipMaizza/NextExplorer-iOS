@@ -190,6 +190,13 @@ struct Manifest: Codable, Equatable {
         return true
     }
 
+    static func removeKeepingClaim(_ directory: URL, using remove: (URL) -> Void) {
+        for name in FileManager.default.names(in: directory) where name != finishedMarker {
+            remove(directory.appendingPathComponent(name))
+        }
+        remove(directory)
+    }
+
     static func releaseClaim(_ directory: URL) {
         try? FileManager.default.removeItem(at: markerURL(directory))
     }

@@ -44,8 +44,9 @@ struct BrowsePreviewTests {
         // No filesClient override: any preview, download or text fetch fails the test as unimplemented.
         let store = BrowseFixtures.store()
 
-        await store.send(.rowTapped(file)) {
-            $0.previewItem = file
+        await store.send(.rowTapped(file))
+        await store.receive(\.preview.opened) {
+            $0.preview.previewItem = file
             #if os(macOS)
                 if viewer.name == FilesFeatureTestValue.bundleName {
                     $0.archiveBrowser = ArchiveBrowserFeature.State(archive: file, serverURL: $0.serverURL)
@@ -61,13 +62,14 @@ struct BrowsePreviewTests {
             $0.filesClient.fetchTextContent = { _, _ in TestValue.helloWorld }
         }
 
-        await store.send(.rowTapped(file)) {
-            $0.previewItem = file
-            $0.textPhase = .loading
+        await store.send(.rowTapped(file))
+        await store.receive(\.preview.opened) {
+            $0.preview.previewItem = file
+            $0.preview.textPhase = .loading
         }
         await store.receive(\.preview.textContentResponse.success) {
-            $0.textPhase = .loaded
-            $0.textContent = TestValue.helloWorld
+            $0.preview.textPhase = .loaded
+            $0.preview.textContent = TestValue.helloWorld
         }
     }
 
@@ -78,12 +80,13 @@ struct BrowsePreviewTests {
             $0.filesClient.fetchTextContent = { _, _ in throw FilesClientError.server(statusCode: 500) }
         }
 
-        await store.send(.rowTapped(file)) {
-            $0.previewItem = file
-            $0.textPhase = .loading
+        await store.send(.rowTapped(file))
+        await store.receive(\.preview.opened) {
+            $0.preview.previewItem = file
+            $0.preview.textPhase = .loading
         }
         await store.receive(\.preview.textContentResponse.failure) {
-            $0.textPhase = .failed(FilesClientError.server(statusCode: 500).userMessage)
+            $0.preview.textPhase = .failed(FilesClientError.server(statusCode: 500).userMessage)
         }
     }
 
@@ -127,13 +130,14 @@ struct BrowsePreviewTests {
             }
         }
 
-        await store.send(.rowTapped(file)) {
-            $0.previewItem = file
-            $0.previewPhase = .loading
+        await store.send(.rowTapped(file))
+        await store.receive(\.preview.opened) {
+            $0.preview.previewItem = file
+            $0.preview.previewPhase = .loading
         }
         await store.receive(\.preview.previewFileResponse.success) {
-            $0.previewPhase = .loaded
-            $0.previewFileURL = download.fileURL
+            $0.preview.previewPhase = .loaded
+            $0.preview.previewFileURL = download.fileURL
         }
         #expect(calls.value == ["\(download.endpoint) \(download.name)"])
     }
@@ -145,28 +149,31 @@ struct BrowsePreviewTests {
             $0.filesClient.previewFile = { _, _ in throw FilesClientError.server(statusCode: 415) }
         }
 
-        await store.send(.rowTapped(file)) {
-            $0.previewItem = file
-            $0.previewPhase = .loading
+        await store.send(.rowTapped(file))
+        await store.receive(\.preview.opened) {
+            $0.preview.previewItem = file
+            $0.preview.previewPhase = .loading
         }
         await store.receive(\.preview.previewFileResponse.failure) {
-            $0.previewPhase = .failed(FilesClientError.server(statusCode: 415).userMessage)
+            $0.preview.previewPhase = .failed(FilesClientError.server(statusCode: 415).userMessage)
         }
     }
 
     @Test("Dismissing the preview clears every part of its state")
     func previewDismissedClearsAllPreviewState() async {
         var state = BrowseFixtures.state()
-        state.previewItem = BrowseFixtures.file(SampleName.notesText, size: 10)
-        state.previewFileURL = URL(fileURLWithPath: "/tmp/notes.txt")
-        state.previewPhase = .failed("some error")
+        state.preview.previewItem = BrowseFixtures.file(SampleName.notesText, size: 10)
+        state.preview.previewFileURL = URL(fileURLWithPath: "/tmp/notes.txt")
+        state.preview.previewPhase = .failed("some error")
         let store = BrowseFixtures.store(state)
 
-        await store.send(.previewDismissed) {
-            $0.previewItem = nil
-            $0.previewFileURL = nil
-            $0.previewPhase = .idle
+        await store.send(.previewDismissed)
+        await store.receive(\.preview.dismissed) {
+            $0.preview.previewItem = nil
+            $0.preview.previewFileURL = nil
+            $0.preview.previewPhase = .idle
         }
+        await store.receive(\.preview.delegate.closed)
         await store.receive(.delegate(.previewClosed))
     }
 
@@ -187,6 +194,7 @@ struct BrowsePreviewTests {
         }
 
         await store.send(.rowTapped(stub))
+        await store.receive(\.preview.googleDocsPointerTapped)
         await store.receive(\.preview.googleDocsPointerResponse)
         await store.finish()
 
@@ -205,13 +213,14 @@ struct BrowsePreviewTests {
         }
 
         await store.send(.rowTapped(stub))
+        await store.receive(\.preview.googleDocsPointerTapped)
         await store.receive(\.preview.googleDocsPointerResponse) {
-            $0.previewItem = stub
-            $0.textPhase = .loading
+            $0.preview.previewItem = stub
+            $0.preview.textPhase = .loading
         }
         await store.receive(\.preview.textContentResponse.success) {
-            $0.textPhase = .loaded
-            $0.textContent = TestFailure.notJSON
+            $0.preview.textPhase = .loaded
+            $0.preview.textContent = TestFailure.notJSON
         }
     }
 
@@ -249,23 +258,25 @@ struct BrowsePreviewTests {
     @Test("Saving text sends it to the server and shows it as the new content")
     func textSaveTappedSavesContentAndUpdatesState() async {
         var state = BrowseFixtures.state(access: BrowseTestSupport.fullAccess)
-        state.previewItem = BrowseFixtures.file(SampleName.notesText, size: 10)
-        state.textContent = TestValue.hello
+        state.preview.previewItem = BrowseFixtures.file(SampleName.notesText, size: 10)
+        state.preview.textContent = TestValue.hello
         let saved = LockIsolated<[String]>([])
         let store = BrowseFixtures.store(state) {
             $0.filesClient
                 .saveTextContent = { _, path, content in saved.withValue { $0.append("\(path): \(content)") } }
         }
 
-        await store.send(.preview(.textSaveTapped(TestValue.helloWorld))) {
-            $0.savingTexts = [SampleName.notesText: TestValue.helloWorld]
+        await store.send(.preview(.textSaveTapped(TestValue.helloWorld)))
+        await store.receive(\.preview.delegate.saveRequested)
+        await store.receive(\.preview.textSaveConfirmed) {
+            $0.preview.savingTexts = [SampleName.notesText: TestValue.helloWorld]
         }
         await store.receive(\.preview.textSaveResponse) {
-            $0.savingTexts = [:]
-            $0.textContent = TestValue.helloWorld
-            $0.previewItem = BrowseFixtures.file(SampleName.notesText, size: 10)
+            $0.preview.savingTexts = [:]
+            $0.preview.textContent = TestValue.helloWorld
+            $0.preview.previewItem = BrowseFixtures.file(SampleName.notesText, size: 10)
                 .changing(dateModified: MockDate.date, size: Int64(TestValue.helloWorld.utf8.count))
-            $0.textPreview.notice = .saved
+            $0.preview.textPreview.notice = .saved
         }
         await store.receive(\.preview.delegate.saved)
         await store.receive(\.delegate.contentsChanged)
@@ -275,28 +286,31 @@ struct BrowsePreviewTests {
     @Test("Saving text where the server refuses writes sends nothing")
     func savingTextWithoutWriteAccessSendsNothing() async {
         var state = BrowseFixtures.state(access: BrowseTestSupport.readOnlyAccess)
-        state.previewItem = BrowseFixtures.file(SampleName.notesText, size: 10)
-        state.textContent = TestValue.hello
+        state.preview.previewItem = BrowseFixtures.file(SampleName.notesText, size: 10)
+        state.preview.textContent = TestValue.hello
         let store = BrowseFixtures.store(state)
 
         await store.send(.preview(.textSaveTapped("changed")))
+        await store.receive(\.preview.delegate.saveRequested)
     }
 
     @Test("A failed save shows a readable message and keeps the old content")
     func textSaveTappedFailureSurfacesAReadableErrorMessage() async {
         var state = BrowseFixtures.state(access: BrowseTestSupport.fullAccess)
-        state.previewItem = BrowseFixtures.file(SampleName.notesText, size: 10)
-        state.textContent = TestValue.hello
+        state.preview.previewItem = BrowseFixtures.file(SampleName.notesText, size: 10)
+        state.preview.textContent = TestValue.hello
         let store = BrowseFixtures.store(state) {
             $0.filesClient.saveTextContent = { _, _, _ in throw FilesClientError.server(statusCode: 500) }
         }
 
-        await store.send(.preview(.textSaveTapped(TestValue.helloWorld))) {
-            $0.savingTexts = [SampleName.notesText: TestValue.helloWorld]
+        await store.send(.preview(.textSaveTapped(TestValue.helloWorld)))
+        await store.receive(\.preview.delegate.saveRequested)
+        await store.receive(\.preview.textSaveConfirmed) {
+            $0.preview.savingTexts = [SampleName.notesText: TestValue.helloWorld]
         }
         await store.receive(\.preview.textSaveResponse) {
-            $0.savingTexts = [:]
-            $0.textSaveError = FilesClientError.server(statusCode: 500).userMessage
+            $0.preview.savingTexts = [:]
+            $0.preview.textSaveError = FilesClientError.server(statusCode: 500).userMessage
         }
     }
 
@@ -327,14 +341,16 @@ struct BrowsePreviewTests {
     )
     func anActionFromThePreviewDismissesTheCoverThenSwitchesTabsAfterASettle(_ handoff: Handoff) async {
         var state = BrowseFixtures.state()
-        state.previewItem = BrowseFixtures.file("archive.bin")
+        state.preview.previewItem = BrowseFixtures.file("archive.bin")
         let clock = TestClock()
         let store = BrowseFixtures.store(state) { $0.continuousClock = clock }
 
         await store.send(handoff.action)
-        await store.receive(.previewDismissed) {
-            $0.previewItem = nil
+        await store.receive(.previewDismissed)
+        await store.receive(\.preview.dismissed) {
+            $0.preview.previewItem = nil
         }
+        await store.receive(\.preview.delegate.closed)
         await store.receive(.delegate(.previewClosed))
         await clock.advance(by: .milliseconds(349))
         await store.send(.scrollTargetShown)

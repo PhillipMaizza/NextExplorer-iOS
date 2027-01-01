@@ -60,12 +60,12 @@
         private var newMenu: some View {
             Menu {
                 if store.createAvailability.canCreateFolder {
-                    Button { store.send(.newItem(.newFolderTapped)) } label: {
+                    Button { store.send(.newFolderTapped) } label: {
                         Label { Text(L10n.Browse.actionNewFolder) } icon: { IconKit.folder }
                     }
                 }
                 if store.createAvailability.canCreateFile {
-                    Button { store.send(.newItem(.newFileTapped)) } label: {
+                    Button { store.send(.newFileTapped) } label: {
                         Label { Text(L10n.Browse.actionNewFile) } icon: { IconKit.newFile }
                     }
                 }

@@ -220,6 +220,8 @@ import CoreModels
 
             await store.send(.cancelAllTapped) { $0.jobs = [] }
 
+            await store.receive(\.delegate.queueEmptied)
+
             #expect(discarded.value == [staged(SampleName.reportPDF)])
         }
     }

@@ -102,37 +102,37 @@ private let browsePreviewEmptyAccess = FileAccess(
 
 #Preview("Browse: no search results") {
     browsePreview(mutateState: {
-        $0.searchQuery = "vacation"
-        $0.searchResults = []
+        $0.search.searchQuery = "vacation"
+        $0.search.searchResults = []
     })
 }
 
 #Preview("Browse: searching everywhere") {
     browsePreview(mutateState: {
-        $0.searchQuery = "vacation"
-        $0.searchScope = .everywhere
-        $0.searchPhase = .loading
+        $0.search.searchQuery = "vacation"
+        $0.search.searchScope = .everywhere
+        $0.search.searchPhase = .loading
     })
 }
 
 #Preview("Browse: search failed") {
     browsePreview(mutateState: {
-        $0.searchQuery = "vacation"
-        $0.searchResults = []
-        $0.searchPhase = .failed(L10n.Browse.searchFailed)
+        $0.search.searchQuery = "vacation"
+        $0.search.searchResults = []
+        $0.search.searchPhase = .failed(L10n.Browse.searchFailed)
     })
 }
 
 #Preview("Browse: delete alert, linked shares") {
     browsePreview(mutateState: {
         $0.items = IdentifiedArray(uniqueElements: browsePreviewItems)
-        $0.deletePhase = .confirming(.item(browsePreviewItems[1]), .loaded(DeleteImpact(shareCount: 2)))
+        $0.delete.phase = .confirming(.item(browsePreviewItems[1]), .loaded(DeleteImpact(shareCount: 2)))
     })
 }
 
 #Preview("Browse: delete alert, share check unavailable") {
     browsePreview(mutateState: {
         $0.items = IdentifiedArray(uniqueElements: browsePreviewItems)
-        $0.deletePhase = .confirming(.item(browsePreviewItems[1]), .unavailable)
+        $0.delete.phase = .confirming(.item(browsePreviewItems[1]), .unavailable)
     })
 }

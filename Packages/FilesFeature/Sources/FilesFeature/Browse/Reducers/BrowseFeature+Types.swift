@@ -271,6 +271,10 @@ public extension BrowseFeature {
             return progress
         }
 
+        var isRunning: Bool {
+            progress != nil
+        }
+
         var conflict: TransferConflict? {
             guard case let .conflict(conflict) = self else { return nil }
             return conflict
@@ -343,11 +347,7 @@ extension BrowseScreenScoped {
     }
 }
 
-extension BrowseFeature.State {
-    func cancelID(_ id: BrowseFeature.CancelID) -> BrowseFeature.ScreenCancelID {
-        BrowseFeature.ScreenCancelID(directoryPath: directoryPath, id: id)
-    }
-}
+extension BrowseFeature.State: BrowseScreenScoped {}
 
 extension IdentifiedArrayOf where Element: Identifiable, ID == Element.ID {
     static func firstWins(_ elements: some Sequence<Element>) -> Self {

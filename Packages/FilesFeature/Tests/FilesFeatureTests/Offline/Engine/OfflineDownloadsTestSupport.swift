@@ -161,5 +161,6 @@ extension OfflineDownloadsTestSupport {
 
     func receiveWaiting(_ store: Harness) async {
         await store.receive(\.waitingForNetwork) { $0.$progress.withLock { $0.phase = .waitingForNetwork } }
+        await store.receive(\.delegate.runChanged)
     }
 }

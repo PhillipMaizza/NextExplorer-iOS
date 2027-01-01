@@ -5,11 +5,20 @@ import Foundation
 
 @Reducer
 public struct ServerInfoFeature {
+    @ObservableState
     public struct State: Equatable {
         var serverURL: URL
         var features: ServerFeatures?
-        var serverUsage: IdentifiedArrayOf<SettingsFeature.VolumeUsage>
+        var serverUsage: IdentifiedArrayOf<SettingsFeature.VolumeUsage> = []
         @Shared(.inMemory(Branding.sharedKey)) var branding = Branding()
+
+        var isVolumeUsageEnabled: Bool {
+            features?.isVolumeUsageEnabled ?? false
+        }
+
+        var isOfficeEditorAvailable: Bool {
+            !(features?.officeExtensions.isEmpty ?? true)
+        }
     }
 
     public enum Action: Equatable, Sendable {
@@ -89,18 +98,6 @@ public struct ServerInfoFeature {
 
         case .serverUsageResponse(_, .failure):
             return .none
-        }
-    }
-}
-
-extension SettingsFeature.State {
-    var serverInfoContext: ServerInfoFeature.State {
-        get {
-            ServerInfoFeature.State(serverURL: serverURL, features: features, serverUsage: serverUsage)
-        }
-        set {
-            features = newValue.features
-            serverUsage = newValue.serverUsage
         }
     }
 }

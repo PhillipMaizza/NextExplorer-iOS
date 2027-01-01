@@ -10,6 +10,7 @@ private enum Constants {
     static let photo = BrowseFixtures.file(SampleName.vacationJPG, in: TestFolder.docs)
     static let notes = BrowseFixtures.file(TestFile.aText, in: TestFolder.docs)
     static let twoShares = DeleteImpact(shareCount: 2)
+    static let selection = [photo, notes]
     static let keptPhoto = BrowseFeature.KeptDelete(item: photo, reason: .tooLarge, size: nil, budgetBytes: nil)
 
     static func deleted(_ items: [FileItem]) -> DeleteOutcome {
@@ -24,8 +25,7 @@ struct BrowseDeleteFeatureTests {
         BrowseDeleteFeature.State(
             phase: phase,
             serverURL: BrowseTestSupport.serverURL,
-            directoryPath: TestFolder.docs,
-            selectedItems: [Constants.photo, Constants.notes]
+            directoryPath: TestFolder.docs
         )
     }
 
@@ -43,12 +43,12 @@ struct BrowseDeleteFeatureTests {
         answer: Result<DeleteImpact, FilesClientError>,
         check: BrowseFeature.DeleteImpactCheck
     ) async {
-        let store = TestStore(initialState: state(.confirming(.selection, .checking))) {
+        let store = TestStore(initialState: state(.confirming(.selection(Constants.selection), .checking))) {
             BrowseDeleteFeature()
         }
 
         await store.send(.deleteImpactResponse(answer)) {
-            $0.phase = .confirming(.selection, check)
+            $0.phase = .confirming(.selection(Constants.selection), check)
         }
     }
 
@@ -98,7 +98,7 @@ struct BrowseDeleteFeatureTests {
             }
         }
 
-        await store.send(.keptDeletePermanentlyConfirmed) {
+        await store.send(.keptDeletePermanentlyConfirmed(screenWork: [])) {
             $0.keptDeletes = []
             $0.inFlight = .fileAction
         }
@@ -124,13 +124,16 @@ struct BrowseDeleteFeatureTests {
 
     @Test("A bulk delete clears its progress and hands the result to the screen")
     func bulkDeleteReportsUp() async {
-        let store = TestStore(initialState: state(.confirming(.selection, .loaded(Constants.twoShares)))) {
+        let store = TestStore(initialState: state(.confirming(
+            .selection(Constants.selection),
+            .loaded(Constants.twoShares)
+        ))) {
             BrowseDeleteFeature()
         } withDependencies: {
             $0.filesClient.deleteItems = { _, items, _, _ in Constants.deleted(items) }
         }
 
-        await store.send(.bulkDeleteConfirmed) {
+        await store.send(.bulkDeleteConfirmed(screenWork: [])) {
             $0.phase = .idle
             $0.inFlight = .bulkAction
             $0.bulkDeleteProgress = 0
@@ -144,15 +147,32 @@ struct BrowseDeleteFeatureTests {
         )))
     }
 
+    @Test("A bulk confirm with no confirmation open deletes nothing", arguments: [false, true])
+    func bulkConfirmWithoutPrompt(permanent: Bool) async {
+        let store = TestStore(initialState: state()) {
+            BrowseDeleteFeature()
+        }
+
+        await store.send(
+            permanent
+                ? .bulkDeletePermanentlyConfirmed(screenWork: [])
+                : .bulkDeleteConfirmed(screenWork: [])
+        )
+    }
+
     @Test("A failed bulk delete clears its progress and hands the error to the screen")
     func bulkDeleteFailureReportsUp() async {
-        let store = TestStore(initialState: state()) {
+        let store = TestStore(initialState: state(.confirming(
+            .selection(Constants.selection),
+            .loaded(Constants.twoShares)
+        ))) {
             BrowseDeleteFeature()
         } withDependencies: {
             $0.filesClient.deleteItems = { _, _, _, _ in throw FilesClientError.offline }
         }
 
-        await store.send(.bulkDeleteConfirmed) {
+        await store.send(.bulkDeleteConfirmed(screenWork: [])) {
+            $0.phase = .idle
             $0.inFlight = .bulkAction
             $0.bulkDeleteProgress = 0
         }

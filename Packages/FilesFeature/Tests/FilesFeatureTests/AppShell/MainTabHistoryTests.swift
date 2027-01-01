@@ -69,7 +69,7 @@ struct MainTabHistoryTests {
         state.selectedTab = .favorites
         let store = TestStore(initialState: state) { MainTabFeature() }
         await store.send(.closeInspectorRequested)
-        await store.receive(\.favorites.infoDismissed) {
+        await store.receive(\.favorites.closeInspectorRequested) {
             $0.favorites.infoItem = nil
             $0.favorites.infoPhase = .idle
         }
@@ -81,16 +81,17 @@ struct MainTabHistoryTests {
         var state = MainTabFeature.State(serverURL: TestHost.serverURL, user: User.preview)
         state.selectedTab = .favorites
         var pushed = folder("docs")
-        pushed.infoItem = BrowseFixtures.file(SampleName.notesText, in: TestPath.docsLowercase, size: 1)
-        pushed.infoPhase = .loaded
+        pushed.inspector.infoItem = BrowseFixtures.file(SampleName.notesText, in: TestPath.docsLowercase, size: 1)
+        pushed.inspector.infoPhase = .loaded
         state.favorites.stack.path.append(pushed)
         #expect(state.isInspectorOpen)
 
         let store = TestStore(initialState: state) { MainTabFeature() }
         await store.send(.closeInspectorRequested)
+        await store.receive(\.favorites.closeInspectorRequested)
         await store.receive(\.favorites.stack.path[id: 0].inspector.infoDismissed) {
-            $0.favorites.stack.path[id: 0]?.infoItem = nil
-            $0.favorites.stack.path[id: 0]?.infoPhase = .idle
+            $0.favorites.stack.path[id: 0]?.inspector.infoItem = nil
+            $0.favorites.stack.path[id: 0]?.inspector.infoPhase = .idle
         }
         #expect(!store.state.isInspectorOpen)
     }
@@ -105,7 +106,7 @@ struct MainTabHistoryTests {
 
         let store = TestStore(initialState: state) { MainTabFeature() }
         await store.send(.closeInspectorRequested)
-        await store.receive(\.downloads.tableSelectionChanged) { $0.downloads.tableSelection = [] }
+        await store.receive(\.downloads.closeInspectorRequested) { $0.downloads.tableSelection = [] }
         #expect(!store.state.isInspectorOpen)
     }
 
@@ -151,6 +152,7 @@ struct MainTabHistoryTests {
 
         let store = TestStore(initialState: state) { MainTabFeature() }
         await store.send(.backRequested)
+        await store.receive(\.trash.folderUpRequested)
         await store.receive(\.trash.folder.dismiss) {
             $0.trash.folder = nil
         }

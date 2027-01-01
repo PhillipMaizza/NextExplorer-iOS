@@ -69,8 +69,9 @@ extension AppSuites {
             await store.receive(\.sessionValidationResponse) {
                 $0.returnAccountID = nil
                 $0.$downloadScope.withLock { $0 = downloadScope }
-                $0.destination = AppFixtures.confirmed(serverURL, user)
+                $0.destination = AppFixtures.validated(serverURL, user)
             }
+            await store.receiveSettingsUser(serverURL, user)
             await store.receive(\.accountsRefreshed)
         }
 
@@ -231,6 +232,7 @@ extension AppSuites {
                         $0.mainTab.downloadQueue.jobs[id: UUID(0)]?.startedAt = MockDate.date
                     }
                 }
+                await store.receive(\.destination.authenticated.mainTab.transfers.queueActivityChanged)
                 try? await downloadStarted.wait()
 
                 await switchToAccount(

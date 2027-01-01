@@ -73,17 +73,20 @@ extension LoginFormFeature {
         )
         let authClient = authClient
         let clock = clock
-        return .run { send in
-            switch await Self.resultAfterMinimumSpinner(
-                clock: clock,
-                { try await authClient.login(url, identifier, password) }
-            ) {
-            case let .success(user): await send(.submitSucceeded(user, url))
-            case .failure(.secondFactorRequired): await send(.secondFactorRequested)
-            case let .failure(error): await send(.submitFailed(error))
+        return .merge(
+            .cancel(id: CancelID.submitRevert),
+            .run { send in
+                switch await Self.resultAfterMinimumSpinner(
+                    clock: clock,
+                    { try await authClient.login(url, identifier, password) }
+                ) {
+                case let .success(user): await send(.submitSucceeded(user, url))
+                case .failure(.secondFactorRequired): await send(.secondFactorRequested)
+                case let .failure(error): await send(.submitFailed(error))
+                }
             }
-        }
-        .cancellable(id: CancelID.submit, cancelInFlight: true)
+            .cancellable(id: CancelID.submit, cancelInFlight: true)
+        )
     }
 
     func signedIn(_ state: inout State, _ user: User, _ url: URL) -> Effect<Action> {

@@ -16,7 +16,7 @@ extension BrowseFeature {
 
         case let .deleteTapped(item):
             guard state.actions(for: item).canDelete else { return .none }
-            return BrowseDeleteFeature().ask(&state.deleteContext, .item(item), items: [item]).map(Action.delete)
+            return .send(.delete(.deleteRequested(.item(item))))
 
         case let .favoriteToggleButtonTapped(item):
             // Mirrors the real server: `favoritesService.validatePath` 400s on anything
@@ -114,12 +114,8 @@ extension BrowseFeature {
             if state.selectedItemIDs.remove(result.originalID) != nil {
                 state.selectedItemIDs.insert(result.renamed.id)
             }
-            renameInSearch(&state, from: result.originalID, to: result.renamed)
             // A rename from a preview keeps the cover up: repoint it at the renamed item
             // so its title/actions follow.
-            if state.previewItem?.id == result.originalID {
-                state.previewItem = result.renamed
-            }
             syncListingCache(state)
             let favoritesSync: Effect<Action> = repointFavorites(
                 &state,
@@ -127,10 +123,16 @@ extension BrowseFeature {
                 to: result.renamed.id
             ) ? .send(.delegate(.favoritesChanged)) : .none
             // The Mac inspector follows the rename instead of showing the old path.
+            let searchRename: Effect<Action> = state.hasSearchState
+                ? .send(.search(.hitRenamed(from: result.originalID, to: result.renamed)))
+                : .none
+            let repoint: Effect<Action> = state.previewItem?.id == result.originalID
+                ? .send(.preview(.itemRenamed(from: result.originalID, to: result.renamed)))
+                : .none
             if state.infoItem?.id == result.originalID {
-                return .merge(loadInfo(&state, item: result.renamed), favoritesSync)
+                return .merge(searchRename, repoint, loadInfo(item: result.renamed), favoritesSync)
             }
-            return favoritesSync
+            return .merge(searchRename, repoint, favoritesSync)
 
         case let .renameResponse(.failure(error)):
             state.isPerformingFileAction = false
@@ -140,11 +142,30 @@ extension BrowseFeature {
             state.fileActionErrorMessage = error.userMessage
             return refetchAfterAmbiguousFailure(&state, error)
 
+        default:
+            return reduceNewItem(&state, action)
+        }
+    }
+
+    func reduceNewItem(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
+        case .newFolderTapped:
+            state.canCreateFolderHere ? .send(.newItem(.newFolderSheetRequested)) : .none
+
+        case .newFileTapped:
+            state.canCreateFileHere ? .send(.newItem(.newFileSheetRequested)) : .none
+
+        case let .newFolderConfirmed(name):
+            .send(.newItem(.createFolder(name, screenWork: state.inFlight)))
+
+        case let .newFileConfirmed(name):
+            .send(.newItem(.createFile(name, screenWork: state.inFlight)))
+
         case let .newItem(.delegate(delegate)):
-            return applyNewItem(&state, delegate)
+            applyNewItem(&state, delegate)
 
         default:
-            return reduceDeleteOutcome(&state, action)
+            reduceDeleteOutcome(&state, action)
         }
     }
 
@@ -166,26 +187,18 @@ extension BrowseFeature {
             state.createdFolderIDs.insert(item.id)
             return .none
         }
-        state.newlyCreatedFileID = item.id
-        return sendAfterSettle(state, .rowTapped(item))
+        return .merge(.send(.preview(.fileCreated(item.id))), sendAfterSettle(state, .rowTapped(item)))
     }
 
-    func extract(
-        _ state: inout State,
-        _ item: FileItem,
-        operation: @escaping @Sendable (FilesClient, URL) async throws -> [FileItem]
-    ) -> Effect<Action> {
-        guard state.actions(for: item).canExtract else { return .none }
-        return BrowseArchiveFeature().extract(&state.archiveContext, operation: operation).map(Action.archive)
+    func extract(_ state: State, _ item: FileItem, _ extraction: BrowseArchiveFeature.Extraction) -> Effect<Action> {
+        state.actions(for: item).canExtract
+            ? .send(.archive(.extractRequested(extraction, screenWork: state.inFlight)))
+            : .none
     }
 
-    func extractZip(_ state: inout State, _ prompt: ArchivePasswordPrompt) -> Effect<Action> {
-        guard state.actions(for: prompt.item).canExtract else { return .none }
-        return BrowseArchiveFeature().extractZip(&state.archiveContext, prompt, password: nil).map(Action.archive)
-    }
-
-    func compress(_ state: inout State, items: [FileItem]) -> Effect<Action> {
-        guard state.actions(for: items).canCompress else { return .none }
-        return BrowseArchiveFeature().compress(&state.archiveContext, items: items).map(Action.archive)
+    func compress(_ state: State, items: [FileItem]) -> Effect<Action> {
+        state.actions(for: items).canCompress
+            ? .send(.archive(.compressRequested(items, screenWork: state.inFlight)))
+            : .none
     }
 }

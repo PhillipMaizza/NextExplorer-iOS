@@ -56,6 +56,7 @@ struct MainTabFanOutTests: MainTabTestSupport {
             $0.shared.phases[.byMe] = .loading
         }
         await store.receive(\.offline.autoSync)
+        await store.receive(\.trash.refreshIfLoaded)
         await store.receive(\.browse.root.refreshButtonTapped) {
             $0.browse.root.phase = .loading
         }
@@ -85,6 +86,7 @@ struct MainTabFanOutTests: MainTabTestSupport {
             $0.browse.root.phase = .loaded
             $0.browse.root.access = BrowseTestSupport.readOnlyAccess
         }
+        await store.receive(\.browse.root.offline.availabilityRequested)
         await store.receive(\.browse.root.delegate.listingAnswered)
         try await gates.favoritesCalls.arrival(1)
         gates.photosListing.open()
@@ -92,6 +94,7 @@ struct MainTabFanOutTests: MainTabTestSupport {
             $0.favorites.stack.path[id: pushedID]?.phase = .loaded
             $0.favorites.stack.path[id: pushedID]?.access = BrowseTestSupport.readOnlyAccess
         }
+        await store.receive(\.favorites.stack.path[id: pushedID].offline.availabilityRequested)
         await store.receive(\.favorites.stack.path[id: pushedID].delegate.listingAnswered)
         try await gates.favoritesCalls.arrival(2)
         gates.favoritesCalls.release(1)
@@ -108,7 +111,7 @@ struct MainTabFanOutTests: MainTabTestSupport {
     func appBecameActiveSyncsTheBrowseTabsPathStack() async {
         let store = makeStore { $0.serveEmptyFolders() }
 
-        await store.send(.appBecameActive)
+        await store.send(.session(.delegate(.becameActive)))
         await store.receive(\.browse.pathStackRefreshRequested)
         await store.receive(\.sharedBrowse.pathStackRefreshRequested)
         await store.receive(\.favorites.stack.refreshAllRequested)
@@ -119,12 +122,13 @@ struct MainTabFanOutTests: MainTabTestSupport {
             $0.browse.root.phase = .loading
         }
         await store.receive(\.settings.preferences.preferencesResponse.success) {
-            $0.settings.preferencesPhase = .loaded
+            $0.settings.filePreferences.preferencesPhase = .loaded
         }
         await store.receive(\.browse.root.itemsResponse.success) {
             $0.browse.root.phase = .loaded
             $0.browse.root.access = BrowseTestSupport.readOnlyAccess
         }
+        await store.receive(\.browse.root.offline.availabilityRequested)
         await store.receive(\.browse.root.delegate.listingAnswered)
         await store.receive(\.browse.root.favoritesResponse) {
             $0.browse.root.hasLoadedFavorites = true
@@ -144,7 +148,7 @@ struct MainTabFanOutTests: MainTabTestSupport {
         let gates = FanOutGates()
         let store = makeStore(state) { installFanOutDependencies(&$0, gates: gates) }
 
-        await store.send(.connectivityRestored)
+        await store.send(.session(.delegate(.connectivityRestored)))
         await receiveReconnectWave(store, pushedID: pushedID)
 
         try await receiveReconnectResponses(store, gates: gates, pushedID: pushedID)
@@ -209,11 +213,9 @@ struct MainTabFanOutTests: MainTabTestSupport {
             $0.filesClient.shareableUsers = { _ in [] }
         }
 
-        await store.send(source.action) {
-            $0.selectedTab = .shared
+        await store.send(source.action) { $0.selectedTab = .shared }
+        await store.receive(\.shared.byMeRefreshRequested) {
             $0.shared.segment = .byMe
-        }
-        await store.receive(\.shared.refreshRequested) {
             $0.shared.phases[.byMe] = .loading
         }
         await store.receive(\.shared.sharesResponse) {

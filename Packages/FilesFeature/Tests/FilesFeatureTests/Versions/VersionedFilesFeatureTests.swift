@@ -255,7 +255,7 @@ struct VersionedFilesFeatureTests: VersionedFilesTestSupport {
         }
 
         await store.send(.admin(.paneOpened(.versions)))
-        #expect(store.state.versionedFiles == nil)
+        #expect(store.state.admin.versionedFiles == nil)
     }
 
     @Test
@@ -267,7 +267,7 @@ struct VersionedFilesFeatureTests: VersionedFilesTestSupport {
 
         await store
             .send(.admin(.paneOpened(.versions))) {
-                $0.versionedFiles = VersionedFilesFeature.State(serverURL: serverURL)
+                $0.admin.versionedFiles = VersionedFilesFeature.State(serverURL: serverURL)
             }
     }
 }

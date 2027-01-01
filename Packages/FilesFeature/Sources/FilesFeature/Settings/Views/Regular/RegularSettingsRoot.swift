@@ -105,7 +105,7 @@
             }
             .navigationDestination(isPresented: promptShown(.licenses)) { LicensesView() }
             .navigationDestination(item: $store.scope(
-                state: \.offlineManage,
+                state: \.offline.offlineManage,
                 action: \.offline.offlineManage
             )) { manageStore in
                 RegularOfflineManagePane(store: manageStore)

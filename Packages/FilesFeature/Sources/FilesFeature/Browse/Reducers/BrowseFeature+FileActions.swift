@@ -56,14 +56,15 @@ extension BrowseFeature {
     /// prompt, and announces what went to the trash.
     func applyDeleteResult(_ state: inout State, _ result: DeleteResult) -> Effect<Action> {
         var hasFavorited = false
-        dropFromSearch(&state, ids: Set(result.removedIDs))
+        let dropFromSearch: Effect<Action> = state.hasSearchState
+            ? .send(.search(.resultsDropped(Set(result.removedIDs))))
+            : .none
         for itemID in result.removedIDs {
             state.items.remove(id: itemID)
             if repointFavorites(&state, from: itemID, to: nil) {
                 hasFavorited = true
             }
         }
-        state.keptDeletes = result.kept
         if !result.trashed.isEmpty {
             recordUndo(&state, FileUndoEntry(.trashed(result.trashed)))
         }
@@ -76,35 +77,7 @@ extension BrowseFeature {
         if !result.removedIDs.isEmpty {
             syncListingCache(state)
         }
-        return hasFavorited ? .send(.delegate(.favoritesChanged)) : .none
-    }
-
-    func dropFromSearch(_ state: inout State, ids: Set<String>) {
-        state.searchResults?.removeAll { ids.contains($0.id) }
-        state.elsewhereResults.removeAll { ids.contains($0.id) }
-        state.searchOnDeviceIDs.subtract(ids)
-    }
-
-    func renameInSearch(_ state: inout State, from originalID: String, to renamed: FileItem) {
-        let rename: (SearchResultItem) -> SearchResultItem = { hit in
-            guard hit.id == originalID else { return hit }
-            return SearchResultItem(
-                name: renamed.name,
-                path: hit.path,
-                kind: hit.kind,
-                matchLine: hit.matchLine,
-                matchLineNumber: hit.matchLineNumber,
-                isNameMatch: hit.isNameMatch,
-                isContentMatch: hit.isContentMatch
-            )
-        }
-        if let results = state.searchResults {
-            state.searchResults = IdentifiedArrayOf.firstWins(results.map(rename))
-        }
-        state.elsewhereResults = state.elsewhereResults.map(rename)
-        if state.searchOnDeviceIDs.remove(originalID) != nil {
-            state.searchOnDeviceIDs.insert(renamed.id)
-        }
+        return .merge(dropFromSearch, hasFavorited ? .send(.delegate(.favoritesChanged)) : .none)
     }
 
     func repointFavorites(_ state: inout State, from path: String, to newPath: String?) -> Bool {

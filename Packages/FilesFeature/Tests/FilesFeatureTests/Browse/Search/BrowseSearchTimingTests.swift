@@ -42,9 +42,11 @@ struct BrowseSearchTimingTests {
 
     private func type(_ query: String, into store: TestStoreOf<BrowseFeature>) async {
         await store.send(.search(.searchQueryChanged(query))) {
-            $0.searchQuery = query
-            $0.searchResults = []
-            $0.searchPhase = .loading
+            $0.search.searchQuery = query
+        }
+        await store.receiveSearchStart {
+            $0.search.searchResults = []
+            $0.search.searchPhase = .loading
         }
     }
 
@@ -60,9 +62,9 @@ struct BrowseSearchTimingTests {
 
         await clock.advance(by: TestSearchTiming.lastMoment)
         await store.receive(\.search.searchResultsResponse) {
-            $0.searchAnsweredTerm = TestSearch.term
-            $0.searchPhase = .loaded
-            $0.searchResults = [hit]
+            $0.search.searchAnsweredTerm = TestSearch.term
+            $0.search.searchPhase = .loaded
+            $0.search.searchResults = [hit]
         }
         #expect(queries.value == [TestSearch.term])
     }
@@ -76,16 +78,18 @@ struct BrowseSearchTimingTests {
         await type(TestSearch.term, into: store)
         await clock.advance(by: TestSearchTiming.partOfDebounce)
         await store.send(.search(.searchQueryChanged(TestSearch.longerTerm))) {
-            $0.searchQuery = TestSearch.longerTerm
+            $0.search.searchQuery = TestSearch.longerTerm
         }
+        await store.receive(\.search.delegate.inputsWanted)
+        await store.receive(\.search.inputsProvided)
         await clock.advance(by: TestSearchTiming.partOfDebounce)
         #expect(queries.value.isEmpty)
 
         await clock.advance(by: TestSearchTiming.restOfDebounce)
         await store.receive(\.search.searchResultsResponse) {
-            $0.searchAnsweredTerm = TestSearch.longerTerm
-            $0.searchPhase = .loaded
-            $0.searchResults = [hit]
+            $0.search.searchAnsweredTerm = TestSearch.longerTerm
+            $0.search.searchPhase = .loaded
+            $0.search.searchResults = [hit]
         }
         #expect(queries.value == [TestSearch.longerTerm])
     }
@@ -99,13 +103,13 @@ struct BrowseSearchTimingTests {
         await type(TestSearch.term, into: store)
         await clock.advance(by: TestSearchTiming.partOfDebounce)
         await store.send(.search(.searchQueryChanged(Constants.termWithSpace))) {
-            $0.searchQuery = Constants.termWithSpace
+            $0.search.searchQuery = Constants.termWithSpace
         }
         await clock.advance(by: TestSearchTiming.restOfDebounce)
         await store.receive(\.search.searchResultsResponse) {
-            $0.searchAnsweredTerm = TestSearch.term
-            $0.searchPhase = .loaded
-            $0.searchResults = [hit]
+            $0.search.searchAnsweredTerm = TestSearch.term
+            $0.search.searchPhase = .loaded
+            $0.search.searchResults = [hit]
         }
         #expect(queries.value == [TestSearch.term])
     }
@@ -123,22 +127,22 @@ struct BrowseSearchTimingTests {
         await type(TestSearch.term, into: store)
         await clock.advance(by: FilesClient.searchDebounce)
         await store.receive(\.search.searchResultsResponse) {
-            $0.searchAnsweredTerm = TestSearch.term
-            $0.searchPhase = .loaded
-            $0.searchResults = [hit]
-            $0.searchShortfall = .firstOnly(count: 100)
+            $0.search.searchAnsweredTerm = TestSearch.term
+            $0.search.searchPhase = .loaded
+            $0.search.searchResults = [hit]
+            $0.search.searchShortfall = .firstOnly(count: 100)
         }
         await store.send(.search(.searchShowMoreTapped)) {
-            $0.searchLimit = 300
-            $0.searchPhase = .loading
+            $0.search.searchLimit = 300
+            $0.search.searchPhase = .loading
         }
         await store.receive(\.search.searchResultsResponse) {
-            $0.searchAnsweredTerm = TestSearch.term
-            $0.searchPhase = .loaded
+            $0.search.searchAnsweredTerm = TestSearch.term
+            $0.search.searchPhase = .loaded
         }
 
         await store.send(.search(.searchQueryChanged(Constants.termWithSpace))) {
-            $0.searchQuery = Constants.termWithSpace
+            $0.search.searchQuery = Constants.termWithSpace
         }
         await clock.advance(by: FilesClient.searchDebounce)
         await store.finish()
@@ -148,8 +152,8 @@ struct BrowseSearchTimingTests {
     @Test("Choosing the scope already in use changes nothing and asks nothing")
     func choosingTheSameScopeIsANoOp() async {
         var state = BrowseFixtures.state(SampleName.photos)
-        state.searchQuery = TestSearch.term
-        state.searchResults = [hit]
+        state.search.searchQuery = TestSearch.term
+        state.search.searchResults = [hit]
         let clock = TestClock()
         let queries = LockIsolated<[String]>([])
         let store = searchingStore(state, clock: clock, queries: queries)
@@ -170,9 +174,9 @@ struct BrowseSearchTimingTests {
         #expect(!store.state.isSearchTermTooShort)
         await clock.advance(by: FilesClient.searchDebounce)
         await store.receive(\.search.searchResultsResponse) {
-            $0.searchAnsweredTerm = Constants.emojiTerm
-            $0.searchPhase = .loaded
-            $0.searchResults = [hit]
+            $0.search.searchAnsweredTerm = Constants.emojiTerm
+            $0.search.searchPhase = .loaded
+            $0.search.searchResults = [hit]
         }
         #expect(queries.value == [Constants.emojiTerm])
     }
@@ -184,11 +188,13 @@ struct BrowseSearchTimingTests {
         let store = searchingStore(clock: clock, queries: queries)
 
         await store.send(.search(.searchQueryChanged(TestSearch.shortTerm))) {
-            $0.searchQuery = TestSearch.shortTerm
-            $0.searchResults = []
+            $0.search.searchQuery = TestSearch.shortTerm
+        }
+        await store.receiveSearchStart {
+            $0.search.searchResults = []
         }
         await store.receive(\.search.searchSavedItemsLoaded) {
-            $0.searchSavedItems = [:]
+            $0.search.searchSavedItems = [:]
         }
         #expect(!store.state.isSearchPending)
 
@@ -196,9 +202,9 @@ struct BrowseSearchTimingTests {
         #expect(store.state.isSearchPending)
         await clock.advance(by: FilesClient.searchDebounce)
         await store.receive(\.search.searchResultsResponse) {
-            $0.searchAnsweredTerm = TestSearch.term
-            $0.searchPhase = .loaded
-            $0.searchResults = [hit]
+            $0.search.searchAnsweredTerm = TestSearch.term
+            $0.search.searchPhase = .loaded
+            $0.search.searchResults = [hit]
         }
         #expect(!store.state.isSearchPending)
     }
@@ -212,9 +218,9 @@ struct BrowseSearchTimingTests {
         await type(TestSearch.longerTerm, into: store)
         await store.send(.search(.searchResultsResponse(.success(SearchPage(items: [hit])), term: TestSearch.term)))
         await store.receive(\.search.searchResultsResponse) {
-            $0.searchAnsweredTerm = TestSearch.longerTerm
-            $0.searchPhase = .loaded
-            $0.searchResults = [hit]
+            $0.search.searchAnsweredTerm = TestSearch.longerTerm
+            $0.search.searchPhase = .loaded
+            $0.search.searchResults = [hit]
         }
         #expect(queries.value == [TestSearch.longerTerm], "asked without waiting out the debounce")
 
@@ -231,9 +237,9 @@ struct BrowseSearchTimingTests {
         await type(TestSearch.longerTerm, into: store)
         await store.send(.search(.searchResultsResponse(.failure(.offline), term: TestSearch.term)))
         await store.receive(\.search.searchResultsResponse) {
-            $0.searchAnsweredTerm = TestSearch.longerTerm
-            $0.searchPhase = .loaded
-            $0.searchResults = [hit]
+            $0.search.searchAnsweredTerm = TestSearch.longerTerm
+            $0.search.searchPhase = .loaded
+            $0.search.searchResults = [hit]
         }
         #expect(queries.value == [TestSearch.longerTerm])
     }

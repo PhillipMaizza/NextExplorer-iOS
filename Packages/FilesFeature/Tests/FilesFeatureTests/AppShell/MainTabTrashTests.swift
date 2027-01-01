@@ -19,7 +19,7 @@ struct MainTabTrashTests: MainTabTestSupport {
         }
 
         await store.send(.tabSelected(.trash)) { $0.selectedTab = .trash }
-        await store.receive(\.trash.refreshPulled)
+        await store.receive(\.trash.refreshIfLoaded)
         await store.receive(\.trash.loadResponse.success) {
             $0.trash.items = [Self.item]
             $0.trash.retentionDays = 30
@@ -27,6 +27,7 @@ struct MainTabTrashTests: MainTabTestSupport {
 
         let fresh = makeStore()
         await fresh.send(.tabSelected(.trash)) { $0.selectedTab = .trash }
+        await fresh.receive(\.trash.refreshIfLoaded)
     }
 
     @Test("Returning to Shared already shown fetches its segment again; one never opened waits for its screen")
@@ -47,6 +48,7 @@ struct MainTabTrashTests: MainTabTestSupport {
         }
 
         await store.send(.tabSelected(.shared)) { $0.selectedTab = .shared }
+        await store.receive(\.shared.reopened)
         await store.receive(\.shared.segmentChanged)
         await store.receive(\.shared.sharesResponse) {
             $0.shared.dataSources[.byMe] = .live
@@ -55,6 +57,7 @@ struct MainTabTrashTests: MainTabTestSupport {
 
         let fresh = makeStore()
         await fresh.send(.tabSelected(.shared)) { $0.selectedTab = .shared }
+        await fresh.receive(\.shared.reopened)
     }
 
     @Test("Go to Shared from the empty Browse root opens Shared on the links shared with me")
@@ -64,6 +67,27 @@ struct MainTabTrashTests: MainTabTestSupport {
         }
 
         await store.send(.sharedWithMeRequested) { $0.selectedTab = .shared }
+        await store.receive(\.sharedBrowse.pathCleared)
+        await store.receive(\.shared.segmentChanged) {
+            $0.shared.segment = .withMe
+            $0.shared.phases[.withMe] = .loading
+        }
+        await store.receive(\.shared.sharesResponse) {
+            $0.shared.phases[.withMe] = .loaded
+            $0.shared.dataSources[.withMe] = .live
+        }
+    }
+
+    @Test("Go to Shared closes the folders pushed inside a received share")
+    func sharedWithMeRequestedClosesPushedFolders() async {
+        let state = makeState {
+            $0.selectedTab = .favorites
+            $0.sharedBrowse.path.append(BrowseFeature.State(serverURL: serverURL, directoryPath: "Share/A", title: "A"))
+        }
+        let store = makeStore(state) { $0.filesClient.sharedWithMeLinks = { _ in [] } }
+
+        await store.send(.sharedWithMeRequested) { $0.selectedTab = .shared }
+        await store.receive(\.sharedBrowse.pathCleared) { $0.sharedBrowse.path.removeAll() }
         await store.receive(\.shared.segmentChanged) {
             $0.shared.segment = .withMe
             $0.shared.phases[.withMe] = .loading

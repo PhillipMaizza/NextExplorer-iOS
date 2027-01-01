@@ -89,22 +89,22 @@ private enum Constants {
 }
 
 #Preview("No matches") {
-    BrowseNoResultsState(store: Store(initialState: .preview(mutate: { $0.searchQuery = "invoice" })) {
+    BrowseNoResultsState(store: Store(initialState: .preview(mutate: { $0.search.searchQuery = "invoice" })) {
         BrowseFeature()
     })
 }
 
 #Preview("No matches anywhere") {
     let state = BrowseFeature.State.preview { state in
-        state.searchQuery = "invoice"
-        state.elsewherePhase = .loaded
+        state.search.searchQuery = "invoice"
+        state.search.elsewherePhase = .loaded
     }
     BrowseNoResultsState(store: Store(initialState: state) { BrowseFeature() })
 }
 
 #if os(iOS)
     #Preview("iPad, landscape") {
-        BrowseNoResultsState(store: Store(initialState: .preview(mutate: { $0.searchQuery = "invoice" })) {
+        BrowseNoResultsState(store: Store(initialState: .preview(mutate: { $0.search.searchQuery = "invoice" })) {
             BrowseFeature()
         })
         .environment(\.screen, .padLandscape)
@@ -115,8 +115,8 @@ private enum Constants {
 
     #Preview("iPad, portrait, dark, anywhere") {
         let state = BrowseFeature.State.preview { state in
-            state.searchQuery = "invoice"
-            state.elsewherePhase = .loaded
+            state.search.searchQuery = "invoice"
+            state.search.elsewherePhase = .loaded
         }
         BrowseNoResultsState(store: Store(initialState: state) { BrowseFeature() })
             .environment(\.screen, .padLandscape)
@@ -128,7 +128,7 @@ private enum Constants {
 #endif
 
 #Preview("Term too short") {
-    BrowseNoResultsState(store: Store(initialState: .preview(mutate: { $0.searchQuery = "v" })) {
+    BrowseNoResultsState(store: Store(initialState: .preview(mutate: { $0.search.searchQuery = "v" })) {
         BrowseFeature()
     })
 }

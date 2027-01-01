@@ -25,7 +25,7 @@ import TestUtils
                 title: TestFolder.docs
             )
             state.isVersionsEnabled = isVersionsEnabled
-            state.infoItem = file
+            state.inspector.infoItem = file
             return TestStore(initialState: state) { BrowseFeature() }
         }
 
@@ -35,8 +35,8 @@ import TestUtils
 
             await store.send(.versionsTapped(file)) {
                 $0.versionsItem = file
-                $0.infoItem = nil
             }
+            await store.receive(\.inspector.infoDismissed) { $0.inspector.infoItem = nil }
             await store.send(.versionsClosed) { $0.versionsItem = nil }
         }
 

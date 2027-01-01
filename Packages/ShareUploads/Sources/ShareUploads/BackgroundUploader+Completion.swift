@@ -58,7 +58,7 @@ extension BackgroundUploader {
             failures: failures
         ))
         if failures.isEmpty {
-            Self.removeFinished(directory)
+            removeFinished(directory)
         }
         let identifier = Self.identifierPrefix + id
         let session = lock.withLock { sessions.removeValue(forKey: identifier) }

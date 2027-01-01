@@ -25,6 +25,10 @@ extension FavoritesFeature {
         case .infoDismissed:
             return closeInfo(&state)
 
+        case .closeInspectorRequested:
+            guard let id = state.stack.path.ids.last else { return closeInfo(&state) }
+            return .send(.stack(.path(.element(id: id, action: .inspector(.infoDismissed)))))
+
         case .infoPermissionsRequested:
             state.infoPermissions = nil
             guard let item = state.infoItem else { return .cancel(id: CancelID.infoPermissions) }

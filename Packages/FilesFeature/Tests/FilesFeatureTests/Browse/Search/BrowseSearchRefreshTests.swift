@@ -49,6 +49,12 @@ struct BrowseSearchRefreshTests {
         }
     }
 
+    private func receiveListingSettled(_ store: TestStoreOf<BrowseFeature>) async {
+        await store.receive(\.offline.availabilityRequested)
+        await store.receive(.delegate(.listingAnswered(.ok)))
+        await store.receive(\.offline.offlineAvailabilityComputed)
+    }
+
     @Test("A listing that lands while the server search waits refreshes the instant matches and leaves the wait alone")
     func aListingDuringThePendingSearchLeavesItAlone() async {
         let clock = TestClock()
@@ -56,23 +62,27 @@ struct BrowseSearchRefreshTests {
         let store = searchingStore(loadedState(), clock: clock, queries: queries)
 
         await store.send(.search(.searchQueryChanged(TestSearch.term))) {
-            $0.searchQuery = TestSearch.term
-            $0.searchResults = []
-            $0.searchPhase = .loading
+            $0.search.searchQuery = TestSearch.term
+        }
+        await store.receiveSearchStart {
+            $0.search.searchResults = []
+            $0.search.searchPhase = .loading
         }
         await clock.advance(by: TestSearchTiming.partOfDebounce)
         await store.send(.itemsResponse(.success(listed([photo])))) {
             $0.items = [photo]
             $0.access = BrowseTestSupport.readOnlyAccess
-            $0.searchResults = [photoMatch]
         }
-        await store.receive(.delegate(.listingAnswered(.ok)))
-        await store.receive(\.offline.offlineAvailabilityComputed)
+        await store.receive(\.search.listingChanged) {
+            $0.search.inputs = $0.searchInputs
+            $0.search.searchResults = [photoMatch]
+        }
+        await receiveListingSettled(store)
         await clock.advance(by: TestSearchTiming.restOfDebounce)
         await store.receive(\.search.searchResultsResponse) {
-            $0.searchAnsweredTerm = TestSearch.term
-            $0.searchPhase = .loaded
-            $0.searchResults = [deepHit]
+            $0.search.searchAnsweredTerm = TestSearch.term
+            $0.search.searchPhase = .loaded
+            $0.search.searchResults = [deepHit]
         }
         #expect(queries.value == [TestSearch.term])
     }
@@ -80,10 +90,10 @@ struct BrowseSearchRefreshTests {
     @Test("A listing that lands after the server answered keeps its results and asks nothing")
     func aListingAfterTheAnswerKeepsTheResults() async {
         var state = loadedState()
-        state.searchQuery = TestSearch.term
-        state.searchResults = [deepHit]
-        state.searchAnsweredTerm = TestSearch.term
-        state.searchPhase = .loaded
+        state.search.searchQuery = TestSearch.term
+        state.search.searchResults = [deepHit]
+        state.search.searchAnsweredTerm = TestSearch.term
+        state.search.searchPhase = .loaded
         let clock = TestClock()
         let queries = LockIsolated<[String]>([])
         let store = searchingStore(state, clock: clock, queries: queries)
@@ -92,8 +102,7 @@ struct BrowseSearchRefreshTests {
             $0.items = [photo]
             $0.access = BrowseTestSupport.readOnlyAccess
         }
-        await store.receive(.delegate(.listingAnswered(.ok)))
-        await store.receive(\.offline.offlineAvailabilityComputed)
+        await receiveListingSettled(store)
         await clock.advance(by: FilesClient.searchDebounce)
         await store.finish()
         #expect(queries.value.isEmpty)
@@ -106,19 +115,23 @@ struct BrowseSearchRefreshTests {
         let store = searchingStore(loadedState(), clock: clock, queries: queries)
 
         await store.send(.search(.searchQueryChanged(TestSearch.shortTerm))) {
-            $0.searchQuery = TestSearch.shortTerm
-            $0.searchResults = []
+            $0.search.searchQuery = TestSearch.shortTerm
+        }
+        await store.receiveSearchStart {
+            $0.search.searchResults = []
         }
         await store.receive(\.search.searchSavedItemsLoaded) {
-            $0.searchSavedItems = [:]
+            $0.search.searchSavedItems = [:]
         }
         await store.send(.itemsResponse(.success(listed([photo])))) {
             $0.items = [photo]
             $0.access = BrowseTestSupport.readOnlyAccess
-            $0.searchResults = [photoMatch]
         }
-        await store.receive(.delegate(.listingAnswered(.ok)))
-        await store.receive(\.offline.offlineAvailabilityComputed)
+        await store.receive(\.search.listingChanged) {
+            $0.search.inputs = $0.searchInputs
+            $0.search.searchResults = [photoMatch]
+        }
+        await receiveListingSettled(store)
         #expect(queries.value.isEmpty)
     }
 
@@ -126,8 +139,8 @@ struct BrowseSearchRefreshTests {
     func aShortTermFollowsTheSavedCopy() async {
         var state = BrowseFixtures.state(SampleName.photos, title: SampleName.photos)
         state.phase = .loading
-        state.searchQuery = TestSearch.shortTerm
-        state.searchResults = []
+        state.search.searchQuery = TestSearch.shortTerm
+        state.search.searchResults = []
         let store = BrowseFixtures.store(state)
 
         await store.send(.cachedListingPainted(CachedDirectory(
@@ -139,7 +152,10 @@ struct BrowseSearchRefreshTests {
             $0.items = [photo]
             $0.access = BrowseTestSupport.readOnlyAccess
             $0.isShowingCachePaint = true
-            $0.searchResults = [photoMatch]
+        }
+        await store.receive(\.search.listingChanged) {
+            $0.search.inputs = $0.searchInputs
+            $0.search.searchResults = [photoMatch]
         }
     }
 
@@ -148,8 +164,8 @@ struct BrowseSearchRefreshTests {
         var state = BrowseFixtures.state(SampleName.photos, title: SampleName.photos, items: [photo])
         state.phase = .loading
         state.isShowingCachePaint = true
-        state.searchQuery = TestSearch.shortTerm
-        state.searchResults = [photoMatch]
+        state.search.searchQuery = TestSearch.shortTerm
+        state.search.searchResults = [photoMatch]
         let error = FilesClientError.server(statusCode: 404)
         let store = BrowseFixtures.store(state)
 
@@ -159,7 +175,10 @@ struct BrowseSearchRefreshTests {
             $0.items = []
             $0.access = nil
             $0.phase = .failed(error.userMessage)
-            $0.searchResults = []
+        }
+        await store.receive(\.search.listingChanged) {
+            $0.search.inputs = $0.searchInputs
+            $0.search.searchResults = []
         }
         await store.receive(.delegate(.listingAnswered(.notFound)))
     }
@@ -167,10 +186,10 @@ struct BrowseSearchRefreshTests {
     func answeredSearchState() -> BrowseFeature.State {
         var state = loadedState()
         state.items = [photo]
-        state.searchQuery = TestSearch.term
-        state.searchResults = [deepHit]
-        state.searchAnsweredTerm = TestSearch.term
-        state.searchPhase = .loaded
+        state.search.searchQuery = TestSearch.term
+        state.search.searchResults = [deepHit]
+        state.search.searchAnsweredTerm = TestSearch.term
+        state.search.searchPhase = .loaded
         return state
     }
 
@@ -199,23 +218,22 @@ struct BrowseSearchRefreshTests {
 
         await store.send(.refreshButtonTapped) {
             $0.phase = .loading
-            $0.searchPhase = .loading
+        }
+        await store.receive(\.search.refreshRequested) {
+            $0.search.searchPhase = .loading
         }
         await store.receive(\.itemsResponse.success) {
             $0.phase = .loaded
             $0.access = BrowseTestSupport.readOnlyAccess
         }
-        await store.receive(.delegate(.listingAnswered(.ok)))
-        await store.receive(\.offline.offlineAvailabilityComputed)
+        await receiveListingSettled(store)
         search.open()
         await store.receive(\.search.searchResultsResponse) {
-            $0.searchPhase = .loaded
-            $0.searchResults = [refreshed]
+            $0.search.searchPhase = .loaded
+            $0.search.searchResults = [refreshed]
         }
         favorites.open()
-        await store.receive(\.favoritesResponse) {
-            $0.hasLoadedFavorites = true
-        }
+        await store.receive(\.favoritesResponse) { $0.hasLoadedFavorites = true }
         #expect(queries.value == [TestSearch.term])
     }
 }

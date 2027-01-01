@@ -80,7 +80,7 @@ struct PreviewHostActions: ViewModifier {
             .dsAlert(isPresented: isShowingKept) {
                 BrowseDeleteCopy.keptAlert(
                     host.keptDeletes,
-                    onDeletePermanently: { host.send(.delete(.keptDeletePermanentlyConfirmed)) },
+                    onDeletePermanently: { host.send(.keptDeletePermanentlyConfirmed) },
                     onDismiss: { host.send(.delete(.keptDeleteDismissed)) }
                 )
             }
@@ -129,7 +129,7 @@ extension BrowseFeature.State {
     /// set for the first frame; `rowTapped` then fetches it (or opens the kept copy offline).
     static func previewHost(for item: FileItem, serverURL: URL, folderTitle: String) -> Self {
         var host = Self(serverURL: serverURL, directoryPath: item.path, title: folderTitle)
-        host.previewItem = item
+        host.preview.previewItem = item
         return host
     }
 }

@@ -17,12 +17,8 @@ struct BrowseInspectorFeatureTests {
         kind: SearchResultItem.fileKind
     )
 
-    private func state(searchHits: IdentifiedArrayOf<SearchResultItem>? = nil) -> BrowseInspectorFeature.State {
-        BrowseInspectorFeature.State(
-            serverURL: BrowseTestSupport.serverURL,
-            directoryPath: TestFolder.docs,
-            searchHits: searchHits
-        )
+    private func state() -> BrowseInspectorFeature.State {
+        BrowseInspectorFeature.State(serverURL: BrowseTestSupport.serverURL, directoryPath: TestFolder.docs)
     }
 
     private func metadata(of item: FileItem, size: Int64) -> FileMetadata {
@@ -36,19 +32,26 @@ struct BrowseInspectorFeatureTests {
         )
     }
 
-    @Test("Info on a search hit marks it as the search's and takes the server's size")
+    @Test("Info on a search hit, once the screen marks it, takes the server's size")
     func infoOnASearchHitFollowsTheServerSize() async {
         let fresh = metadata(of: report, size: TestFile.byteCount + 1)
-        let initial = state(searchHits: [hit])
-        let store = TestStore(initialState: initial) { BrowseInspectorFeature() } withDependencies: {
-            $0.filesClient.fetchMetadata = { _, _ in fresh }
+        let gate = AsyncGate()
+        let store = TestStore(initialState: state()) { BrowseInspectorFeature() } withDependencies: {
+            $0.filesClient.fetchMetadata = { _, _ in
+                try await gate.wait()
+                return fresh
+            }
         }
 
         await store.send(.infoTapped(report)) {
             $0.infoItem = report
             $0.infoPhase = .loading
+        }
+        await store.receive(\.delegate.tapped)
+        await store.send(.sourceSet(.search(hit))) {
             $0.infoSource = .search(hit)
         }
+        gate.open()
         await store.receive(\.infoMetadataResponse.success) {
             $0.infoPhase = .loaded
             $0.infoMetadata = fresh
@@ -56,19 +59,25 @@ struct BrowseInspectorFeatureTests {
         }
     }
 
-    @Test("Info opened over a preview belongs to the preview, and closing clears everything")
+    @Test("Info the screen marks as the preview's is cleared by closing")
     func infoOverAPreviewThenClosed() async {
-        var initial = state()
-        initial.hasPreview = true
-        let store = TestStore(initialState: initial) { BrowseInspectorFeature() } withDependencies: {
-            $0.filesClient.fetchMetadata = { _, _ in throw FilesClientError.offline }
+        let gate = AsyncGate()
+        let store = TestStore(initialState: state()) { BrowseInspectorFeature() } withDependencies: {
+            $0.filesClient.fetchMetadata = { _, _ in
+                try await gate.wait()
+                throw FilesClientError.offline
+            }
         }
 
-        await store.send(.infoTapped(report)) {
+        await store.send(.infoLoadRequested(report, settle: nil)) {
             $0.infoItem = report
             $0.infoPhase = .loading
+        }
+        await store.receive(\.delegate.loadStarted)
+        await store.send(.sourceSet(.preview)) {
             $0.infoSource = .preview
         }
+        gate.open()
         await store.receive(\.infoMetadataResponse.failure) {
             $0.infoPhase = .failed(FilesClientError.offline.userMessage)
         }
@@ -88,6 +97,47 @@ struct BrowseInspectorFeatureTests {
 
         await store.send(.infoUsageResponse(.success(StorageUsage(path: photos.id, size: 0, free: 0, total: 0)))) {
             $0.infoUsage = nil
+        }
+    }
+
+    @Test("The selection panel replaces the item shown, the search panel and a hit load their own source")
+    func selectionAndSearchSources() async {
+        var initial = state()
+        initial.infoItem = photos
+        initial.infoPhase = .loaded
+        let store = TestStore(initialState: initial) { BrowseInspectorFeature() } withDependencies: {
+            $0.filesClient.fetchMetadata = { _, _ in throw FilesClientError.offline }
+        }
+
+        await store.send(.selectionInfoShown) {
+            $0.infoItem = nil
+            $0.infoPhase = .idle
+            $0.infoSource = .selection
+        }
+        await store.send(.searchPanelOpened) {
+            $0.infoSource = .search(nil)
+        }
+        await store.send(.searchResultInspected(hit)) {
+            $0.infoItem = hit.actionItem
+            $0.infoPhase = .loading
+            $0.infoSource = .search(hit)
+        }
+        await store.receive(\.infoMetadataResponse.failure) {
+            $0.infoPhase = .failed(FilesClientError.offline.userMessage)
+        }
+    }
+
+    @Test("A removed item closes the inspector only while it is the one shown")
+    func aRemovedItemClosesOnlyTheInspectorShowingIt() async {
+        var initial = state()
+        initial.infoItem = report
+        initial.infoPhase = .loaded
+        let store = TestStore(initialState: initial) { BrowseInspectorFeature() }
+
+        await store.send(.infoItemRemoved(photos.id))
+        await store.send(.infoItemRemoved(report.id)) {
+            $0.infoItem = nil
+            $0.infoPhase = .idle
         }
     }
 }

@@ -12,14 +12,27 @@ public struct AccountSecurityFeature {
     public struct State: Equatable {
         var serverURL: URL
         var accountID: String
-        var passwordStatus: SettingsFeature.PasswordStatus
-        var localSignInStatus: SettingsFeature.LocalSignInStatus
-        var clientCertificateStatus: ClientCertificateFeature.Status
+        var passwordStatus = SettingsFeature.PasswordStatus.unknown
+        var localSignInStatus = SettingsFeature.LocalSignInStatus.unknown
+        var clientCertificateStatus = ClientCertificateFeature.Status.loading
         @Presents var changePassword: ChangePasswordFeature.State?
         @Presents var twoFactor: TwoFactorFeature.State?
         @Presents var apiTokens: APITokensFeature.State?
         @Presents var clientCertificate: ClientCertificateFeature.State?
         @Shared(.inMemory(AccountSummary.sharedKey)) var accounts: [AccountSummary] = []
+
+        var shouldShowPasswordRow: Bool {
+            localSignInStatus == .enabled || localSignInStatus == .unconfirmed
+        }
+
+        var shouldShowTwoFactorRow: Bool {
+            shouldShowPasswordRow && (passwordStatus == .present || passwordStatus == .unconfirmed)
+        }
+
+        var clientCertificateDetail: String {
+            @Dependency(\.date.now) var now
+            return clientCertificateStatus.settingsDetail(now: now)
+        }
 
         var isSignInStatusSettled: Bool {
             [.present, .absent].contains(passwordStatus) && [.enabled, .disabled].contains(localSignInStatus)
@@ -203,33 +216,6 @@ public struct AccountSecurityFeature {
              .changePasswordButtonTapped, .twoFactorButtonTapped, .apiTokensButtonTapped,
              .requireSignInChanged:
             return .none
-        }
-    }
-}
-
-extension SettingsFeature.State {
-    var securityContext: AccountSecurityFeature.State {
-        get {
-            AccountSecurityFeature.State(
-                serverURL: serverURL,
-                accountID: activeAccount.id,
-                passwordStatus: passwordStatus,
-                localSignInStatus: localSignInStatus,
-                clientCertificateStatus: clientCertificateStatus,
-                changePassword: changePassword,
-                twoFactor: twoFactor,
-                apiTokens: apiTokens,
-                clientCertificate: clientCertificate
-            )
-        }
-        set {
-            passwordStatus = newValue.passwordStatus
-            localSignInStatus = newValue.localSignInStatus
-            clientCertificateStatus = newValue.clientCertificateStatus
-            changePassword = newValue.changePassword
-            twoFactor = newValue.twoFactor
-            apiTokens = newValue.apiTokens
-            clientCertificate = newValue.clientCertificate
         }
     }
 }

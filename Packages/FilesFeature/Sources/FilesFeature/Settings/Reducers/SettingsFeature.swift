@@ -21,8 +21,7 @@ public struct SettingsFeature {
     public struct State: Equatable {
         public var serverURL: URL
         public var user: User
-        public var accountChange = AccountChange.idle
-        public var accountPanel = AccountPanel.closed
+        var account = AccountSwitcherFeature.State()
 
         public enum AccountPanel: Equatable, Sendable {
             case closed
@@ -45,10 +44,6 @@ public struct SettingsFeature {
             case signOutFailed
         }
 
-        /// Whether the account has a password, from `GET /api/auth/methods`.
-        public var passwordStatus: PasswordStatus = .unknown
-        /// Whether the server allows password sign in, from `GET /api/auth/status`.
-        public var localSignInStatus: LocalSignInStatus = .unknown
         public var pendingSelection: SettingsCategory?
         public var prompt: Prompt?
 
@@ -60,36 +55,17 @@ public struct SettingsFeature {
         @Shared(.appStorage(AppStorageKeys.macSettingsPane)) public var macCategory = SettingsCategory.appearance
         var windowOwnerAccountID: String?
 
-        /// Held by the feature, not created inline in the view: a `Store` built in a
-        /// `NavigationLink`'s destination builder is torn down and rebuilt empty on any
-        /// parent re render, such as returning from the background, which is what left the
-        /// user list blank.
-        @Presents public var userManagement: UserManagementFeature.State?
-        @Presents public var changePassword: ChangePasswordFeature.State?
-        @Presents public var twoFactor: TwoFactorFeature.State?
-        @Presents public var apiTokens: APITokensFeature.State?
-        @Presents public var serverDetails: ServerDetailsFeature.State?
-        @Presents public var thumbnailSettings: ThumbnailSettingsFeature.State?
-        @Presents public var uploadSettings: UploadSettingsFeature.State?
-        @Presents public var ffmpegSettings: FFmpegSettingsFeature.State?
-        @Presents public var launchFolderPicker: DestinationPickerFeature.State?
-        @Presents public var serverTools: ServerToolsFeature.State?
-        @Presents public var searchIndexSettings: SearchIndexSettingsFeature.State?
-        @Presents public var folderSizeSettings: FolderSizeSettingsFeature.State?
-        @Presents public var activityLog: ActivityLogFeature.State?
-        @Presents public var trashSettings: TrashSettingsFeature.State?
-        @Presents public var versionedFiles: VersionedFilesFeature.State?
-        @Presents public var accessRules: AccessRulesFeature.State?
-        @Presents public var offlineSelection: OfflineSelectionFeature.State?
-        @Presents public var offlineManage: OfflineManageFeature.State?
         @Presents public var tipJar: TipJarFeature.State?
-        @Presents public var clientCertificate: ClientCertificateFeature.State?
-        public var clientCertificateStatus: ClientCertificateFeature.Status = .loading
         public var uploadDefaults: UploadDefaultsFeature.State
+        var security: AccountSecurityFeature.State
+        var admin: AdminSettingsFeature.State
+        var offline: OfflineSettingsFeature.State
+        var storage = LocalStorageFeature.State()
+        var serverInfo: ServerInfoFeature.State
+        var filePreferences: FilePreferencesFeature.State
         /// One shot signal: set when a tip completes so the view can raise the thank you toast,
         /// cleared by `tipToastShown`.
         public var tipToast: String?
-        public var savedToast: String?
         /// Server branding, fetched on appear and shared with `ServerDetailsFeature` so an
         /// admin's edit there is reflected in the server row the moment it saves.
         @Shared(.inMemory(Branding.sharedKey)) public var branding = Branding()
@@ -104,18 +80,6 @@ public struct SettingsFeature {
         /// actual switch / remove / add work is owned upstream (it needs `authClient`); this only
         /// renders the list and emits intent.
         @Shared(.inMemory(AccountSummary.sharedKey)) public var accounts: [AccountSummary] = []
-        /// Set when the user taps to sign an account out of the switcher, driving the confirm
-        /// dialog; cleared on cancel or confirm.
-        public var accountPendingRemoval: AccountSummary?
-        public var accountPendingSwitch: String?
-        public var preferencesPhase: DataPhase = .idle
-        public var removeAllDownloadsPhase: ConfirmPhase = .idle
-        /// Checked independently of the Downloads tab's own state (which may never have
-        /// loaded, if the user hasn't visited that tab this session): this is what actually
-        /// disables "Remove All Downloads" until there's proof there's nothing to remove.
-        public var hasDownloads = true
-        public var downloadsSize: Int64 = 0
-        public var cacheSize: Int64 = 0
         /// The section pages open over the root (General, Display, ...). Held here rather than in
         /// the view so the open page survives the tab bar rebuilding its views.
         public var pages: [SettingsPage] = []
@@ -125,34 +89,27 @@ public struct SettingsFeature {
         /// run is showing its progress; only then does it earn a page of its own. Until then its
         /// menu row opens the picker straight away.
         public var isOfflineOnItsOwnPage: Bool {
-            offlineSize > 0 || offlineProgress.phase != .idle
+            offline.offlineSize > 0 || offlineProgress.phase != .idle
         }
 
-        public var clearCachePhase: ConfirmPhase = .idle
-        /// Durable offline store size for this account, read from `OfflineFileStore` on appear and
-        /// refreshed when a download run completes.
-        public var offlineSize: Int64 = 0
-        public var removeOfflinePhase: ConfirmPhase = .idle
         /// Live offline download progress, published by the session lifetime engine so this screen
         /// reflects a run started here even after the user navigated away and back.
         @Shared(.inMemory(OfflineDownloadProgress.sharedKey)) public var offlineProgress = OfflineDownloadProgress()
 
-        /// `GET /api/features`, once it answers. Server disk usage (one row per volume) shows only
-        /// when it reports `volumeUsage.enabled`, the ONLYOFFICE switch only when it offers office types.
-        public var features: ServerFeatures?
-        public var isVolumeUsageEnabled: Bool {
-            features?.isVolumeUsageEnabled ?? false
-        }
-
-        public var isOfficeEditorAvailable: Bool {
-            !(features?.officeExtensions.isEmpty ?? true)
-        }
-
-        public var serverUsage: IdentifiedArrayOf<VolumeUsage> = []
-
         public init(serverURL: URL, user: User) {
             self.serverURL = serverURL
             self.user = user
+            security = AccountSecurityFeature.State(
+                serverURL: serverURL,
+                accountID: Self.accountID(serverURL: serverURL, username: user.username)
+            )
+            offline = OfflineSettingsFeature.State(serverURL: serverURL)
+            serverInfo = ServerInfoFeature.State(serverURL: serverURL)
+            filePreferences = FilePreferencesFeature.State(
+                serverURL: serverURL,
+                accountID: Self.accountID(serverURL: serverURL, username: user.username)
+            )
+            admin = AdminSettingsFeature.State(serverURL: serverURL, isAdmin: user.isAdmin, userID: user.id)
             uploadDefaults = UploadDefaultsFeature.State(
                 serverURL: serverURL,
                 accountID: Self.accountID(serverURL: serverURL, username: user.username)
@@ -176,6 +133,7 @@ public struct SettingsFeature {
         case macWindowDisappeared
         case tipJarButtonTapped
         case tipThanked
+        case userChanged(User)
         case tipJar(PresentationAction<TipJarFeature.Action>)
         case uploadDefaults(UploadDefaultsFeature.Action)
         case tipToastShown
@@ -219,25 +177,25 @@ public struct SettingsFeature {
         Scope(state: \.uploadDefaults, action: \.uploadDefaults) {
             UploadDefaultsFeature()
         }
-        Scope(state: \.serverInfoContext, action: \.serverInfo) {
+        Scope(state: \.serverInfo, action: \.serverInfo) {
             ServerInfoFeature()
         }
-        Scope(state: \.preferencesContext, action: \.preferences) {
+        Scope(state: \.filePreferences, action: \.preferences) {
             FilePreferencesFeature()
         }
-        Scope(state: \.storageContext, action: \.storage) {
+        Scope(state: \.storage, action: \.storage) {
             LocalStorageFeature()
         }
-        Scope(state: \.offlineContext, action: \.offline) {
+        Scope(state: \.offline, action: \.offline) {
             OfflineSettingsFeature()
         }
-        Scope(state: \.securityContext, action: \.security) {
+        Scope(state: \.security, action: \.security) {
             AccountSecurityFeature()
         }
-        Scope(state: \.accountContext, action: \.account) {
+        Scope(state: \.account, action: \.account) {
             AccountSwitcherFeature()
         }
-        Scope(state: \.adminContext, action: \.admin) {
+        Scope(state: \.admin, action: \.admin) {
             AdminSettingsFeature()
         }
         Reduce(reduceSettings)

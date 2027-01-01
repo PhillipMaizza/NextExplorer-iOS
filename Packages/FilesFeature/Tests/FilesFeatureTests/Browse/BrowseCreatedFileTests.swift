@@ -11,7 +11,7 @@ import TestUtils
 struct BrowseCreatedFileTests {
     private static func docsWithNewFileSheet() -> BrowseFeature.State {
         var state = BrowseFixtures.state(TestFolder.docs, title: TestFolder.docs)
-        state.isNewFileSheetPresented = true
+        state.newItem.nameSheet = .newFile
         return state
     }
 
@@ -19,45 +19,58 @@ struct BrowseCreatedFileTests {
     func newFileConfirmedCreatesTheFileAndOpensIt() async {
         let created = BrowseFixtures.file(SampleName.notesText, in: TestFolder.docs)
         let requested = LockIsolated<[String]>([])
-        let gate = AsyncGate()
-        let clock = TestClock()
+        let (gate, clock) = (AsyncGate(), TestClock())
         let store = BrowseFixtures.store(Self.docsWithNewFileSheet()) {
             installGatedCreateFile(&$0, created: created, requested: requested, gate: gate, clock: clock)
         }
 
-        await store.send(.newItem(.newFileConfirmed("  notes.txt  "))) { $0.isPerformingFileAction = true }
+        await store.send(.newFileConfirmed("  notes.txt  "))
+        await store.receive(\.newItem.createFile) {
+            $0.isPerformingFileAction = true
+            $0.newItem.isCreating = true
+        }
         gate.open()
         await store.receive(\.newItem.newFileResponse.success) {
             $0.isPerformingFileAction = false
-            $0.isNewFileSheetPresented = false
+            $0.newItem.isCreating = false
+            $0.newItem.nameSheet = nil
             $0.$undoStack.withLock { $0.record(FileUndoEntry(.madeNew(created))) }
         }
         await store.receive(\.newItem.delegate.created) {
             $0.items = [created]
             $0.selectedItemIDs = [created.id]
             $0.scrollTargetID = created.id
-            $0.newlyCreatedFileID = created.id
+        }
+        await store.receive(\.preview.fileCreated) {
+            $0.preview.newlyCreatedFileID = created.id
         }
         await store.receive(\.delegate.contentsChanged)
         await clock.advance(by: .milliseconds(349))
         await store.send(.scrollTargetShown) { $0.scrollTargetID = nil }
         await clock.advance(by: .milliseconds(1))
-        await store.receive(.rowTapped(created)) {
-            $0.previewItem = created
-            $0.textPhase = .loading
+        await receiveOpenedThenClosed(store, created)
+        #expect(requested.value == [TestPath.docsNotes])
+    }
+
+    private func receiveOpenedThenClosed(_ store: TestStoreOf<BrowseFeature>, _ created: FileItem) async {
+        await store.receive(.rowTapped(created))
+        await store.receive(\.preview.opened) {
+            $0.preview.previewItem = created
+            $0.preview.textPhase = .loading
         }
         await store.receive(\.preview.textContentResponse.success) {
-            $0.textPhase = .loaded
-            $0.textContent = ""
+            $0.preview.textPhase = .loaded
+            $0.preview.textContent = ""
         }
-        await store.send(.previewDismissed) {
-            $0.newlyCreatedFileID = nil
-            $0.previewItem = nil
-            $0.textPhase = .idle
-            $0.textContent = nil
+        await store.send(.previewDismissed)
+        await store.receive(\.preview.dismissed) {
+            $0.preview.newlyCreatedFileID = nil
+            $0.preview.previewItem = nil
+            $0.preview.textPhase = .idle
+            $0.preview.textContent = nil
         }
+        await store.receive(\.preview.delegate.closed)
         await store.receive(.delegate(.previewClosed))
-        #expect(requested.value == [TestPath.docsNotes])
     }
 }
 

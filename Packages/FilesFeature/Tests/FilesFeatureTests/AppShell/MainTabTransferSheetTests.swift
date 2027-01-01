@@ -69,21 +69,21 @@ struct MainTabTransferSheetTests: MainTabTestSupport {
     func openingAQueueShowsItsPanel(queue: TransferQueue) async {
         let store = makeStore()
 
-        await store.send(.transferSheetPresented(queue)) { $0.transferSheet = queue }
+        await store.send(.transfers(.transferSheetPresented(queue))) { $0.transfers.transferSheet = queue }
     }
 
     @Test
     func openingTheOtherQueueReplacesThePanel() async {
-        let store = makeStore(makeState { $0.transferSheet = .uploads })
+        let store = makeStore(makeState { $0.transfers.transferSheet = .uploads })
 
-        await store.send(.transferSheetPresented(.downloads)) { $0.transferSheet = .downloads }
+        await store.send(.transfers(.transferSheetPresented(.downloads))) { $0.transfers.transferSheet = .downloads }
     }
 
     @Test(arguments: [TransferQueue.uploads, .downloads])
     func dismissingClosesThePanel(queue: TransferQueue) async {
-        let store = makeStore(makeState { $0.transferSheet = queue })
+        let store = makeStore(makeState { $0.transfers.transferSheet = queue })
 
-        await store.send(.transferSheetPresented(nil)) { $0.transferSheet = nil }
+        await store.send(.transfers(.transferSheetPresented(nil))) { $0.transfers.transferSheet = nil }
     }
 
     private func makeQueueStore(_ state: MainTabFeature.State) -> TestStoreOf<MainTabFeature> {
@@ -98,20 +98,28 @@ struct MainTabTransferSheetTests: MainTabTestSupport {
         sheetBefore: TransferQueue,
         sheetAfter: TransferQueue?
     ) async {
-        let store = makeQueueStore(stateWithOneCompletedJobInEachQueue { $0.transferSheet = sheetBefore })
+        let store = makeQueueStore(stateWithOneCompletedJobInEachQueue { $0.transfers.transferSheet = sheetBefore })
 
         await store.send(emptying.action) {
             switch emptying.queue {
             case .uploads: $0.uploads.jobs = []
             case .downloads: $0.downloadQueue.jobs = []
             }
-            $0.transferSheet = sheetAfter
         }
         if case .uploads(.cancelJobTapped) = emptying.action {
             await store.receive(\.uploads.startNextIfIdle)
         }
         if case .downloadQueue(.cancelJobTapped) = emptying.action {
             await store.receive(\.downloadQueue.startNextIfIdle)
+        }
+        switch emptying.queue {
+        case .uploads: await store.receive(\.uploads.delegate.queueEmptied)
+        case .downloads: await store.receive(\.downloadQueue.delegate.queueEmptied)
+        }
+        if sheetAfter == sheetBefore {
+            await store.receive(\.transfers.queueEmptied)
+        } else {
+            await store.receive(\.transfers.queueEmptied) { $0.transfers.transferSheet = sheetAfter }
         }
     }
 
@@ -146,7 +154,7 @@ struct MainTabTransferSheetTests: MainTabTestSupport {
         let store = makeQueueStore(stateWithOneCompletedJobInEachQueue {
             $0.uploads.jobs.append(running)
             $0.downloadQueue.jobs.append(downloading)
-            $0.transferSheet = queue
+            $0.transfers.transferSheet = queue
         })
 
         switch queue {
@@ -176,7 +184,7 @@ struct MainTabTransferSheetTests: MainTabTestSupport {
         let store = makeQueueStore(stateWithOneCompletedJobInEachQueue {
             $0.uploads.jobs.append(second)
             $0.downloadQueue.jobs.append(secondDownload)
-            $0.transferSheet = queue
+            $0.transfers.transferSheet = queue
         })
 
         switch queue {
@@ -209,7 +217,7 @@ struct MainTabTransferSheetTests: MainTabTestSupport {
         let store = makeQueueStore(stateWithOneCompletedJobInEachQueue {
             $0.uploads.jobs.append(failed)
             $0.downloadQueue.jobs.append(failedDownload)
-            $0.transferSheet = queue
+            $0.transfers.transferSheet = queue
         })
 
         switch queue {
@@ -223,20 +231,22 @@ struct MainTabTransferSheetTests: MainTabTestSupport {
     func openingAnEmptyQueueStaysOpen() async {
         let store = makeStore()
 
-        await store.send(.transferSheetPresented(.downloads)) { $0.transferSheet = .downloads }
+        await store.send(.transfers(.transferSheetPresented(.downloads))) { $0.transfers.transferSheet = .downloads }
         #expect(store.state.downloadQueue.jobs.isEmpty)
     }
 
     @Test(arguments: [TransferQueue.uploads, .downloads])
     func showingTheDownloadsTabClosesOnlyTheDownloadsPanel(open: TransferQueue) async {
-        let store = makeStore(makeState { $0.transferSheet = open }) { $0.localDownloadStore.list = { _ in [] } }
+        let store = makeStore(makeState { $0.transfers.transferSheet = open }) { $0.localDownloadStore.list = { _ in
+            []
+        } }
 
-        await store.send(.openDownloadsTab) {
-            if open == .downloads {
-                $0.transferSheet = nil
-            }
-            $0.selectedTab = .downloads
+        if open == .downloads {
+            await store.send(.transfers(.openDownloadsTab)) { $0.transfers.transferSheet = nil }
+        } else {
+            await store.send(.transfers(.openDownloadsTab))
         }
+        await store.receive(\.transfers.delegate.showDownloads) { $0.selectedTab = .downloads }
         await store.receive(\.downloads.refreshButtonTapped) { $0.downloads.phase = .loading }
         await store.receive(\.downloads.downloadsResponse.success) { $0.downloads.phase = .loaded }
     }

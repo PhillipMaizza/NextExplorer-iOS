@@ -127,3 +127,13 @@ extension BrowseTestSupport {
         return state
     }
 }
+
+extension TestStoreOf<BrowseFeature> {
+    func receiveSearchStart(_ update: ((inout BrowseFeature.State) -> Void)? = nil) async {
+        await receive(\.search.delegate.inputsWanted)
+        await receive(\.search.inputsProvided) {
+            $0.search.inputs = $0.searchInputs
+            update?(&$0)
+        }
+    }
+}

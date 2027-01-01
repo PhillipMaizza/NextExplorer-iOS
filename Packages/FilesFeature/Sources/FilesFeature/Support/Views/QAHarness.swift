@@ -48,10 +48,10 @@ public struct QAHarness: View {
     }
 
     private static func seedSearch(_ state: inout MainTabFeature.State) {
-        state.browse.root.searchQuery = "waterfall"
-        state.browse.root.searchScope = .everywhere
-        state.browse.root.searchPhase = .loaded
-        state.browse.root.searchResults = IdentifiedArray(uniqueElements: [
+        state.browse.root.search.searchQuery = "waterfall"
+        state.browse.root.search.searchScope = .everywhere
+        state.browse.root.search.searchPhase = .loaded
+        state.browse.root.search.searchResults = IdentifiedArray(uniqueElements: [
             result(
                 "release-notes.md",
                 SampleName.projects,

@@ -56,6 +56,8 @@ public struct TrashFeature {
     public enum Action: Equatable, Sendable {
         case task
         case refreshPulled
+        case refreshIfLoaded
+        case folderUpRequested
         case retryTapped
         case loadResponse(Result<TrashListing, FilesClientError>)
         case itemTapped(TrashItem)
@@ -110,6 +112,13 @@ public struct TrashFeature {
             case .refreshPulled, .retryTapped:
                 return load(&state)
 
+            case .refreshIfLoaded:
+                return state.phase.hasLoaded ? load(&state) : .none
+
+            case .folderUpRequested:
+                guard let folder = state.folder else { return .none }
+                return .send(.folder(folder.canGoUp ? .presented(.upTapped) : .dismiss))
+
             case .restore(.delegate(.finished)):
                 state.isSelecting = false
                 state.selectedIDs = []
@@ -131,16 +140,7 @@ public struct TrashFeature {
                 return .merge(load(&state), .send(.delegate(.restored)))
 
             case let .loadResponse(.success(listing)):
-                state.phase = .loaded
-                state.items = IdentifiedArrayOf.firstWins(listing.items)
-                state.isEnabled = listing.isEnabled
-                state.retentionDays = listing.retentionDays
-                state.selectedIDs.formIntersection(state.items.ids)
-                if let opened = state.text.opened, state.items[id: opened.itemID] == nil {
-                    state.text = .closed
-                    return .cancel(id: CancelID.text)
-                }
-                return .none
+                return received(listing, into: &state)
 
             case let .loadResponse(.failure(error)):
                 // A reload over a list on screen keeps it and says why in a toast.
@@ -360,5 +360,20 @@ public struct TrashFeature {
 extension [TrashItem] {
     var shareCount: Int {
         reduce(0) { $0 + $1.shareCount }
+    }
+}
+
+private extension TrashFeature {
+    func received(_ listing: TrashListing, into state: inout State) -> Effect<Action> {
+        state.phase = .loaded
+        state.items = IdentifiedArrayOf.firstWins(listing.items)
+        state.isEnabled = listing.isEnabled
+        state.retentionDays = listing.retentionDays
+        state.selectedIDs.formIntersection(state.items.ids)
+        if let opened = state.text.opened, state.items[id: opened.itemID] == nil {
+            state.text = .closed
+            return .cancel(id: CancelID.text)
+        }
+        return .none
     }
 }

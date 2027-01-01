@@ -40,16 +40,17 @@ struct BrowseInfoAndPermissionsTests {
         }
 
         await store.send(.inspector(.infoTapped(photos))) {
-            $0.infoItem = photos
-            $0.infoPhase = .loading
+            $0.inspector.infoItem = photos
+            $0.inspector.infoPhase = .loading
         }
+        await store.receive(\.inspector.delegate.tapped)
         await store.receive(\.inspector.infoMetadataResponse.success) {
-            $0.infoPhase = .loaded
-            $0.infoMetadata = photosMetadata
+            $0.inspector.infoPhase = .loaded
+            $0.inspector.infoMetadata = photosMetadata
         }
         usageGate.open()
         await store.receive(\.inspector.infoUsageResponse.success) {
-            $0.infoUsage = usage
+            $0.inspector.infoUsage = usage
         }
         #expect(usagePaths.value == [SampleName.photos])
     }
@@ -59,28 +60,31 @@ struct BrowseInfoAndPermissionsTests {
         let notes = BrowseFixtures.file(SampleName.notesText, size: 12)
         let notesMetadata = metadata(notes, size: 12)
         var state = BrowseFixtures.state()
-        state.infoItem = photos
-        state.infoPhase = .loaded
-        state.previewItem = notes
+        state.inspector.infoItem = photos
+        state.inspector.infoPhase = .loaded
+        state.preview.previewItem = notes
         let store = BrowseFixtures.store(state) {
             $0.filesClient.fetchMetadata = { _, _ in notesMetadata }
         }
         #expect(!store.state.isInfoFromPreview)
 
         await store.send(.inspector(.infoTapped(notes))) {
-            $0.infoItem = notes
-            $0.infoPhase = .loading
-            $0.infoSource = .preview
+            $0.inspector.infoItem = notes
+            $0.inspector.infoPhase = .loading
+        }
+        await store.receive(\.inspector.delegate.tapped)
+        await store.receive(\.inspector.sourceSet) {
+            $0.inspector.infoSource = .preview
         }
         await store.receive(\.inspector.infoMetadataResponse.success) {
-            $0.infoPhase = .loaded
-            $0.infoMetadata = notesMetadata
+            $0.inspector.infoPhase = .loaded
+            $0.inspector.infoMetadata = notesMetadata
         }
         await store.send(.inspector(.infoDismissed)) {
-            $0.infoItem = nil
-            $0.infoMetadata = nil
-            $0.infoPhase = .idle
-            $0.infoSource = .browse
+            $0.inspector.infoItem = nil
+            $0.inspector.infoMetadata = nil
+            $0.inspector.infoPhase = .idle
+            $0.inspector.infoSource = .browse
         }
     }
 
@@ -97,19 +101,20 @@ struct BrowseInfoAndPermissionsTests {
         }
 
         await store.send(.inspector(.infoTapped(notes))) {
-            $0.infoItem = notes
-            $0.infoPhase = .loading
+            $0.inspector.infoItem = notes
+            $0.inspector.infoPhase = .loading
         }
+        await store.receive(\.inspector.delegate.tapped)
         await store.receive(\.inspector.infoMetadataResponse.success) {
-            $0.infoPhase = .loaded
-            $0.infoMetadata = notesMetadata
+            $0.inspector.infoPhase = .loaded
+            $0.inspector.infoMetadata = notesMetadata
         }
     }
 
     @Test("A usage answer of all zeros is dropped, so the server disk section stays hidden")
     func anAllZeroUsageResponseIsDropped() async {
         var state = BrowseFixtures.state()
-        state.infoUsage = StorageUsage(path: "x", size: 1, free: 1, total: 2)
+        state.inspector.infoUsage = StorageUsage(path: "x", size: 1, free: 1, total: 2)
         let store = BrowseFixtures.store(state)
 
         await store.send(.inspector(.infoUsageResponse(.success(StorageUsage(
@@ -118,7 +123,7 @@ struct BrowseInfoAndPermissionsTests {
             free: 0,
             total: 0
         ))))) {
-            $0.infoUsage = nil
+            $0.inspector.infoUsage = nil
         }
     }
 
@@ -130,11 +135,12 @@ struct BrowseInfoAndPermissionsTests {
         }
 
         await store.send(.inspector(.infoTapped(notes))) {
-            $0.infoItem = notes
-            $0.infoPhase = .loading
+            $0.inspector.infoItem = notes
+            $0.inspector.infoPhase = .loading
         }
+        await store.receive(\.inspector.delegate.tapped)
         await store.receive(\.inspector.infoMetadataResponse.failure) {
-            $0.infoPhase = .failed(FilesClientError.server(statusCode: 403).userMessage)
+            $0.inspector.infoPhase = .failed(FilesClientError.server(statusCode: 403).userMessage)
         }
     }
 
@@ -143,10 +149,10 @@ struct BrowseInfoAndPermissionsTests {
         let documents = BrowseFixtures.folder(SampleName.documents)
         let documentsMetadata = metadata(documents)
         var state = BrowseFixtures.state()
-        state.infoItem = photos
-        state.infoMetadata = metadata(photos)
-        state.infoUsage = StorageUsage(path: SampleName.photos, size: 1, free: 1, total: 2)
-        state.infoPhase = .failed("stale error")
+        state.inspector.infoItem = photos
+        state.inspector.infoMetadata = metadata(photos)
+        state.inspector.infoUsage = StorageUsage(path: SampleName.photos, size: 1, free: 1, total: 2)
+        state.inspector.infoPhase = .failed("stale error")
         let usageGate = AsyncGate()
         let store = BrowseFixtures.store(state) {
             $0.filesClient.fetchMetadata = { _, _ in documentsMetadata }
@@ -157,14 +163,15 @@ struct BrowseInfoAndPermissionsTests {
         }
 
         await store.send(.inspector(.infoTapped(documents))) {
-            $0.infoItem = documents
-            $0.infoMetadata = nil
-            $0.infoUsage = nil
-            $0.infoPhase = .loading
+            $0.inspector.infoItem = documents
+            $0.inspector.infoMetadata = nil
+            $0.inspector.infoUsage = nil
+            $0.inspector.infoPhase = .loading
         }
+        await store.receive(\.inspector.delegate.tapped)
         await store.receive(\.inspector.infoMetadataResponse.success) {
-            $0.infoPhase = .loaded
-            $0.infoMetadata = documentsMetadata
+            $0.inspector.infoPhase = .loaded
+            $0.inspector.infoMetadata = documentsMetadata
         }
         usageGate.open()
         // All zeros: dropped, so the usage stays empty.
@@ -174,17 +181,17 @@ struct BrowseInfoAndPermissionsTests {
     @Test("Dismissing the info clears every part of its state")
     func infoDismissedClearsAllInfoState() async {
         var state = BrowseFixtures.state()
-        state.infoItem = photos
-        state.infoMetadata = metadata(photos)
-        state.infoUsage = StorageUsage(path: SampleName.photos, size: 1, free: 1, total: 2)
-        state.infoPhase = .failed("some error")
+        state.inspector.infoItem = photos
+        state.inspector.infoMetadata = metadata(photos)
+        state.inspector.infoUsage = StorageUsage(path: SampleName.photos, size: 1, free: 1, total: 2)
+        state.inspector.infoPhase = .failed("some error")
         let store = BrowseFixtures.store(state)
 
         await store.send(.inspector(.infoDismissed)) {
-            $0.infoItem = nil
-            $0.infoMetadata = nil
-            $0.infoUsage = nil
-            $0.infoPhase = .idle
+            $0.inspector.infoItem = nil
+            $0.inspector.infoMetadata = nil
+            $0.inspector.infoUsage = nil
+            $0.inspector.infoPhase = .idle
         }
     }
 
@@ -235,7 +242,7 @@ struct BrowseInfoAndPermissionsTests {
         let isFailing = LockIsolated(false)
         let fetched = LockIsolated<[String]>([])
         var state = BrowseFixtures.state()
-        state.infoItem = photos
+        state.inspector.infoItem = photos
         let store = BrowseFixtures.store(state) {
             $0.continuousClock = clock
             $0.filesClient.fetchPermissions = { _, path in
@@ -250,11 +257,13 @@ struct BrowseInfoAndPermissionsTests {
         await store.send(.inspector(.infoPermissionsRequested))
         #expect(fetched.value.isEmpty)
         await clock.advance(by: BrowseFeature.Constants.inspectorFollowDelay)
-        await store.receive(\.inspector.infoPermissionsLoaded) { $0.infoPermissions = permissions(SampleName.photos) }
+        await store
+            .receive(\.inspector.infoPermissionsLoaded) { $0.inspector.infoPermissions = permissions(SampleName.photos)
+            }
         #expect(fetched.value == [SampleName.photos])
 
         isFailing.setValue(true)
-        await store.send(.inspector(.infoPermissionsRequested)) { $0.infoPermissions = nil }
+        await store.send(.inspector(.infoPermissionsRequested)) { $0.inspector.infoPermissions = nil }
         await clock.advance(by: BrowseFeature.Constants.inspectorFollowDelay)
         await store.receive(\.inspector.infoPermissionsLoaded)
     }
@@ -264,7 +273,7 @@ struct BrowseInfoAndPermissionsTests {
         let clock = TestClock()
         let fetched = LockIsolated<[String]>([])
         var state = BrowseFixtures.state()
-        state.infoItem = photos
+        state.inspector.infoItem = photos
         let store = BrowseFixtures.store(state) {
             $0.continuousClock = clock
             $0.filesClient.fetchPermissions = { _, path in
@@ -276,7 +285,9 @@ struct BrowseInfoAndPermissionsTests {
         await store.send(.inspector(.infoPermissionsRequested))
         await store.send(.inspector(.infoPermissionsRequested))
         await clock.advance(by: BrowseFeature.Constants.inspectorFollowDelay)
-        await store.receive(\.inspector.infoPermissionsLoaded) { $0.infoPermissions = permissions(SampleName.photos) }
+        await store
+            .receive(\.inspector.infoPermissionsLoaded) { $0.inspector.infoPermissions = permissions(SampleName.photos)
+            }
         #expect(fetched.value == [SampleName.photos])
     }
 
@@ -284,12 +295,12 @@ struct BrowseInfoAndPermissionsTests {
     func closingTheInspectorDropsItsPermissions() async {
         let clock = TestClock()
         var state = BrowseFixtures.state()
-        state.infoItem = photos
-        state.infoPermissions = permissions(SampleName.photos)
+        state.inspector.infoItem = photos
+        state.inspector.infoPermissions = permissions(SampleName.photos)
         let store = BrowseFixtures.store(state) { $0.continuousClock = clock }
 
-        await store.send(.inspector(.infoPermissionsRequested)) { $0.infoPermissions = nil }
-        await store.send(.inspector(.infoDismissed)) { $0.infoItem = nil }
+        await store.send(.inspector(.infoPermissionsRequested)) { $0.inspector.infoPermissions = nil }
+        await store.send(.inspector(.infoDismissed)) { $0.inspector.infoItem = nil }
         await clock.advance(by: BrowseFeature.Constants.inspectorFollowDelay)
     }
 

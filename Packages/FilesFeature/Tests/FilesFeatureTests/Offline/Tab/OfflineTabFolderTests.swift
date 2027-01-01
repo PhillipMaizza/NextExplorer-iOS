@@ -139,5 +139,7 @@ struct OfflineTabFolderTests {
         await store.send(.stack(.offlineAvailabilityRequested))
         await store.receive(\.stack.path[id: 0].offlineAvailabilityRequested)
         await store.receive(\.stack.path[id: 1].offlineAvailabilityRequested)
+        await store.receive(\.stack.path[id: 0].offline.availabilityRequested)
+        await store.receive(\.stack.path[id: 1].offline.availabilityRequested)
     }
 }

@@ -4,7 +4,7 @@ import SwiftUI
 
 /// Items the user asked to take out of Available Offline, held until they confirm. Removing deletes
 /// the copy on this device, so every surface asks first.
-struct OfflineRemovalRequest: Equatable, Sendable {
+public struct OfflineRemovalRequest: Equatable, Sendable {
     let paths: [String]
     let names: [String]
     /// Set when the picked items are everything left in the kept folder on screen: the folder itself

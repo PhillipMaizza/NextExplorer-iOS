@@ -75,7 +75,7 @@ enum SettingsHeaderTools: Equatable {
 extension SettingsFeature.State {
     func headerTools(for category: SettingsCategory) -> SettingsHeaderTools {
         switch category {
-        case .accounts: .addAccount(servers: accountRows.servers, isDisabled: isSigningOut)
+        case .accounts: .addAccount(servers: accountRows.servers, isDisabled: account.isSigningOut)
         case .apiTokens: newTokenTools
         case .server: serverDetailsTools
         case .thumbnails: thumbnailTools
@@ -85,19 +85,19 @@ extension SettingsFeature.State {
         case .searchIndex: searchIndexTools
         case .folderSize: folderSizeTools
         case .activity: activityTools
-        case .users: userManagement == nil ? .none : .createUser
+        case .users: admin.userManagement == nil ? .none : .createUser
         case .trash: trashTools
         case .appearance, .files, .folders, .storage, .serverTools, .versions, .about: .none
         }
     }
 
     private var newTokenTools: SettingsHeaderTools {
-        guard let tokens = apiTokens else { return .none }
+        guard let tokens = security.apiTokens else { return .none }
         return .newToken(isDisabled: tokens.phase != .loaded || tokens.hasReachedLimit || tokens.isWorking)
     }
 
     private var serverDetailsTools: SettingsHeaderTools {
-        guard let server = serverDetails else { return .none }
+        guard let server = admin.serverDetails else { return .none }
         return .save(.init(
             title: L10n.ServerDetails.updateButton,
             isSaving: server.isSaving,
@@ -107,7 +107,7 @@ extension SettingsFeature.State {
     }
 
     private var thumbnailTools: SettingsHeaderTools {
-        guard let thumbnails = thumbnailSettings, !thumbnails.isUnavailable else { return .none }
+        guard let thumbnails = admin.thumbnailSettings, !thumbnails.isUnavailable else { return .none }
         return .save(.init(
             title: L10n.ThumbnailSettings.saveButton,
             isSaving: thumbnails.isSaving,
@@ -117,7 +117,7 @@ extension SettingsFeature.State {
     }
 
     private var accessRuleTools: SettingsHeaderTools {
-        guard let rules = accessRules, !rules.isUnavailable else { return .none }
+        guard let rules = admin.accessRules, !rules.isUnavailable else { return .none }
         return .buttonAndSave(
             .init(title: L10n.AccessRules.addRule, isDisabled: rules.isSaving, tap: .addAccessRule),
             .init(
@@ -130,7 +130,7 @@ extension SettingsFeature.State {
     }
 
     private var uploadTools: SettingsHeaderTools {
-        guard let uploads = uploadSettings, !uploads.isUnavailable else { return .none }
+        guard let uploads = admin.uploadSettings, !uploads.isUnavailable else { return .none }
         return .save(.init(
             title: L10n.UploadSettings.saveButton,
             isSaving: uploads.isSaving,
@@ -140,7 +140,7 @@ extension SettingsFeature.State {
     }
 
     private var ffmpegTools: SettingsHeaderTools {
-        guard let ffmpeg = ffmpegSettings, !ffmpeg.isUnavailable else { return .none }
+        guard let ffmpeg = admin.ffmpegSettings, !ffmpeg.isUnavailable else { return .none }
         return .save(.init(
             title: L10n.FfmpegSettings.saveButton,
             isSaving: ffmpeg.isSaving,
@@ -150,7 +150,7 @@ extension SettingsFeature.State {
     }
 
     private var searchIndexTools: SettingsHeaderTools {
-        guard let search = searchIndexSettings, !search.isUnavailable else { return .none }
+        guard let search = admin.searchIndexSettings, !search.isUnavailable else { return .none }
         return .buttonAndSave(
             .init(
                 title: L10n.SearchIndexSettings.discardButton,
@@ -167,7 +167,7 @@ extension SettingsFeature.State {
     }
 
     private var folderSizeTools: SettingsHeaderTools {
-        guard let sizes = folderSizeSettings, !sizes.isUnavailable else { return .none }
+        guard let sizes = admin.folderSizeSettings, !sizes.isUnavailable else { return .none }
         return .buttonAndSave(
             .init(
                 title: L10n.FolderSizeSettings.discardButton,
@@ -184,7 +184,7 @@ extension SettingsFeature.State {
     }
 
     private var activityTools: SettingsHeaderTools {
-        guard let activity = activityLog, !activity.isUnavailable, activity.phase.errorMessage == nil else {
+        guard let activity = admin.activityLog, !activity.isUnavailable, activity.phase.errorMessage == nil else {
             return .none
         }
         return .buttonAndSave(
@@ -205,7 +205,7 @@ extension SettingsFeature.State {
     }
 
     private var trashTools: SettingsHeaderTools {
-        guard let trash = trashSettings, !trash.isUnavailable else { return .none }
+        guard let trash = admin.trashSettings, !trash.isUnavailable else { return .none }
         return .buttonAndSave(
             .init(
                 title: L10n.TrashSettings.runMaintenance,

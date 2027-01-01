@@ -5,23 +5,40 @@ import Foundation
 
 @Reducer
 public struct BrowseFolderSizesFeature {
-    public struct State: Equatable {
-        var folderSizeMode: FolderSizeMode = .off
+    public struct State: Equatable, Sendable {
+        var folderSizeMode: FolderSizeMode
         var folderSizes: [FileItem.ID: Int64] = [:]
         var excludedFolderSizeIDs: Set<FileItem.ID> = []
         var refusedFolderSizeRefreshIDs: Set<FileItem.ID> = []
         var refreshingFolderSizeIDs: Set<FileItem.ID> = []
-        var serverURL: URL
-        var cacheScope: String
-        var directoryPath: String
-        var items: IdentifiedArrayOf<FileItem>
-        var phase: DataPhase
+        let serverURL: URL
+        let cacheScope: String
+        let directoryPath: String
+
+        init(serverURL: URL, cacheScope: String, directoryPath: String) {
+            self.serverURL = serverURL
+            self.cacheScope = cacheScope
+            self.directoryPath = directoryPath
+            @Dependency(\.jsonCacheStore) var jsonCacheStore
+            folderSizeMode = ListCache.load(
+                jsonCacheStore, BrowseFeature.folderSizeModeCacheNamespace, serverURL: serverURL, scope: cacheScope,
+                as: FolderSizeMode.self
+            )?.value ?? .off
+        }
+    }
+
+    public struct Listing: Equatable, Sendable {
+        let folderIDs: [FileItem.ID]
+        let isLoaded: Bool
     }
 
     public enum Action: Equatable, Sendable {
+        case listingLoaded(Listing)
+        case modeAdopted(FolderSizeMode, Listing)
+        case load(attempt: Int, Listing)
+        case refreshRequested(FileItem.ID, Listing)
         case folderSizesResponse(attempt: Int, [FileItem.ID: FolderSize])
         case folderSizesDue(attempt: Int)
-        case folderSizeRefreshTapped(FileItem.ID)
         case folderSizeRefreshResponse(FileItem.ID, Result<FolderSize, FilesClientError>)
         case folderSizesUnavailable
         case delegate(Delegate)
@@ -29,6 +46,7 @@ public struct BrowseFolderSizesFeature {
         @CasePathable
         public enum Delegate: Equatable, Sendable {
             case refreshFailed(String)
+            case listingWanted(attempt: Int)
         }
     }
 
@@ -72,10 +90,9 @@ public struct BrowseFolderSizesFeature {
 
     /// Reads the indexed size of the folders in the listing (the first 500). Sizes only add to the
     /// rows, so a failed read leaves them as they were; a 404 means the server turned the feature off.
-    func load(_ state: State, attempt: Int = 0) -> Effect<Action> {
-        guard state.folderSizeMode != .off, state.phase == .loaded else { return .none }
-        let paths = state.items.filter(\.isDirectory).map(\.id)
-        guard !paths.isEmpty else { return .none }
+    func load(_ state: State, attempt: Int, _ listing: Listing) -> Effect<Action> {
+        guard state.loads(listing) else { return .none }
+        let paths = listing.folderIDs
         let serverURL = state.serverURL
         let filesClient = filesClient
         return .run { send in
@@ -88,11 +105,6 @@ public struct BrowseFolderSizesFeature {
             } catch {}
         }
         .cancellable(id: state.cancelID, cancelInFlight: true)
-    }
-
-    func listingLoaded(_ state: inout State) -> Effect<Action> {
-        state.refusedFolderSizeRefreshIDs = []
-        return load(state)
     }
 
     private func apply(_ state: inout State, attempt: Int, sizes: [FileItem.ID: FolderSize]) -> Effect<Action> {
@@ -120,17 +132,27 @@ public struct BrowseFolderSizesFeature {
 
     func reduceFolderSizes(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
+        case let .listingLoaded(listing):
+            state.refusedFolderSizeRefreshIDs = []
+            return load(state, attempt: 0, listing)
+
+        case let .modeAdopted(mode, listing):
+            return .merge(remember(mode, state: &state), load(state, attempt: 0, listing))
+
+        case let .load(attempt, listing):
+            return load(state, attempt: attempt, listing)
+
         case let .folderSizesResponse(attempt, sizes):
             return apply(&state, attempt: attempt, sizes: sizes)
 
         case let .folderSizesDue(attempt):
-            return load(state, attempt: attempt)
+            return .send(.delegate(.listingWanted(attempt: attempt)))
 
         case .folderSizesUnavailable:
             return remember(.off, state: &state)
 
-        case let .folderSizeRefreshTapped(id):
-            guard state.folderSizeMode != .off, state.items[id: id]?.isDirectory == true,
+        case let .refreshRequested(id, listing):
+            guard state.folderSizeMode != .off, listing.folderIDs.contains(id),
                   state.refreshingFolderSizeIDs.insert(id).inserted
             else { return .none }
             let serverURL = state.serverURL
@@ -142,7 +164,7 @@ public struct BrowseFolderSizesFeature {
             }
 
         case .folderSizeRefreshResponse(_, .success):
-            return load(state)
+            return .send(.delegate(.listingWanted(attempt: 0)))
 
         case let .folderSizeRefreshResponse(id, .failure(error)):
             state.refreshingFolderSizeIDs.remove(id)
@@ -158,33 +180,15 @@ public struct BrowseFolderSizesFeature {
 }
 
 extension BrowseFolderSizesFeature.State {
+    func loads(_ listing: BrowseFolderSizesFeature.Listing) -> Bool {
+        folderSizeMode != .off && listing.isLoaded && !listing.folderIDs.isEmpty
+    }
+
+    func acceptsListing(_ listing: BrowseFolderSizesFeature.Listing) -> Bool {
+        loads(listing) || !refusedFolderSizeRefreshIDs.isEmpty
+    }
+
     var cancelID: BrowseFeature.ScreenCancelID {
         BrowseFeature.ScreenCancelID(directoryPath: directoryPath, id: .folderSizes)
-    }
-}
-
-extension BrowseFeature.State {
-    var folderSizesContext: BrowseFolderSizesFeature.State {
-        get {
-            BrowseFolderSizesFeature.State(
-                folderSizeMode: folderSizeMode,
-                folderSizes: folderSizes,
-                excludedFolderSizeIDs: excludedFolderSizeIDs,
-                refusedFolderSizeRefreshIDs: refusedFolderSizeRefreshIDs,
-                refreshingFolderSizeIDs: refreshingFolderSizeIDs,
-                serverURL: serverURL,
-                cacheScope: cacheScope,
-                directoryPath: directoryPath,
-                items: items,
-                phase: phase
-            )
-        }
-        set {
-            folderSizeMode = newValue.folderSizeMode
-            folderSizes = newValue.folderSizes
-            excludedFolderSizeIDs = newValue.excludedFolderSizeIDs
-            refusedFolderSizeRefreshIDs = newValue.refusedFolderSizeRefreshIDs
-            refreshingFolderSizeIDs = newValue.refreshingFolderSizeIDs
-        }
     }
 }

@@ -1,3 +1,5 @@
+import ComposableArchitecture
+import CoreModels
 import DesignSystem
 import Foundation
 
@@ -105,30 +107,233 @@ public extension BrowseFeature.State {
     }
 
     var isNewFolderSheetPresented: Bool {
-        get { nameSheet[presenting: .newFolder] }
-        set { nameSheet[presenting: .newFolder] = newValue }
+        newItem.nameSheet == .newFolder
     }
 
     var isNewFileSheetPresented: Bool {
-        get { nameSheet[presenting: .newFile] }
-        set { nameSheet[presenting: .newFile] = newValue }
+        newItem.nameSheet == .newFile
     }
 
     var transferProgress: Double? {
-        transferPhase.progress
+        transfer.phase.progress
     }
 
     var pendingTransferRetry: BrowseFeature.TransferRetry? {
-        transferPhase.retry
+        transfer.phase.retry
     }
 
     var transferConflict: BrowseFeature.TransferConflict? {
-        transferPhase.conflict
+        transfer.phase.conflict
     }
 
     var isPerformingFileAction: Bool {
         get { inFlight.contains(.fileAction) }
         set { inFlight.set(.fileAction, to: newValue) }
+    }
+
+    var createWork: InFlightWork {
+        newItem.isCreating ? .fileAction : []
+    }
+
+    var transferWork: InFlightWork {
+        transfer.phase.isRunning ? .fileAction : []
+    }
+
+    var archivePasswordPrompt: BrowseFeature.ArchivePasswordPrompt? {
+        archive.archivePasswordPrompt
+    }
+
+    var fileActionProgressMessage: String? {
+        archive.fileActionProgressMessage
+    }
+
+    var bulkDeleteProgress: Double? {
+        delete.bulkDeleteProgress
+    }
+
+    var infoItem: FileItem? {
+        inspector.infoItem
+    }
+
+    var infoMetadata: FileMetadata? {
+        inspector.infoMetadata
+    }
+
+    var infoUsage: StorageUsage? {
+        inspector.infoUsage
+    }
+
+    var infoPhase: DataPhase {
+        inspector.infoPhase
+    }
+
+    internal var infoPermissions: FilePermissions? {
+        inspector.infoPermissions
+    }
+
+    internal var sharedLinks: [Share]? {
+        inspector.sharedLinks
+    }
+
+    var infoSource: BrowseFeature.InfoSource {
+        inspector.infoSource
+    }
+
+    var previewItem: FileItem? {
+        preview.previewItem
+    }
+
+    internal var previewTraits: PreviewTraits {
+        preview.previewTraits
+    }
+
+    var previewFileURL: URL? {
+        preview.previewFileURL
+    }
+
+    var previewPhase: DataPhase {
+        preview.previewPhase
+    }
+
+    var textContent: String? {
+        preview.textContent
+    }
+
+    var textPhase: DataPhase {
+        preview.textPhase
+    }
+
+    internal var savingTexts: [String: String] {
+        preview.savingTexts
+    }
+
+    internal var textSaveConflict: TextSaveConflict? {
+        preview.textSaveConflict
+    }
+
+    var textSaveError: String? {
+        preview.textSaveError
+    }
+
+    internal var textPreview: TextPreviewState {
+        preview.textPreview
+    }
+
+    internal var gallery: GalleryChrome {
+        preview.gallery
+    }
+
+    var newlyCreatedFileID: FileItem.ID? {
+        preview.newlyCreatedFileID
+    }
+
+    var searchQuery: String {
+        search.searchQuery
+    }
+
+    var searchScope: BrowseFeature.SearchScope {
+        search.searchScope
+    }
+
+    var elsewherePhase: DataPhase {
+        search.elsewherePhase
+    }
+
+    var elsewhereResults: [SearchResultItem] {
+        search.elsewhereResults
+    }
+
+    internal var volumeSearch: BrowseFeature.VolumeSearch {
+        search.volumeSearch
+    }
+
+    var searchResults: IdentifiedArrayOf<SearchResultItem>? {
+        search.searchResults
+    }
+
+    var searchPhase: DataPhase {
+        search.searchPhase
+    }
+
+    var searchAnsweredTerm: String? {
+        search.searchAnsweredTerm
+    }
+
+    var searchSavedItems: [String: FileItem]? {
+        search.searchSavedItems
+    }
+
+    var searchOnDeviceIDs: Set<String> {
+        search.searchOnDeviceIDs
+    }
+
+    var selectedSearchCategories: Set<FileCategory> {
+        search.selectedSearchCategories
+    }
+
+    var searchLimit: Int {
+        search.searchLimit
+    }
+
+    var searchShortfall: SearchShortfall? {
+        search.searchShortfall
+    }
+
+    internal var searchInputs: BrowseSearchFeature.Inputs {
+        BrowseSearchFeature.Inputs(
+            items: items,
+            favoritePaths: favoritePaths,
+            shouldShowHiddenFiles: preferences.shouldShowHiddenFiles
+        )
+    }
+
+    internal var hasSearchState: Bool {
+        searchResults != nil || !elsewhereResults.isEmpty || !searchOnDeviceIDs.isEmpty
+    }
+
+    var folderSizeMode: FolderSizeMode {
+        folderSizing.folderSizeMode
+    }
+
+    var folderSizes: [FileItem.ID: Int64] {
+        folderSizing.folderSizes
+    }
+
+    var excludedFolderSizeIDs: Set<FileItem.ID> {
+        folderSizing.excludedFolderSizeIDs
+    }
+
+    var refusedFolderSizeRefreshIDs: Set<FileItem.ID> {
+        folderSizing.refusedFolderSizeRefreshIDs
+    }
+
+    internal var refreshingFolderSizeIDs: Set<FileItem.ID> {
+        folderSizing.refreshingFolderSizeIDs
+    }
+
+    internal var folderSizeListing: BrowseFolderSizesFeature.Listing {
+        BrowseFolderSizesFeature.Listing(folderIDs: items.filter(\.isDirectory).map(\.id), isLoaded: phase == .loaded)
+    }
+
+    var offlineItemIDs: Set<String> {
+        offline.offlineItemIDs
+    }
+
+    var offlinePinnedItemIDs: Set<String> {
+        offline.offlinePinnedItemIDs
+    }
+
+    internal var offlineRemoval: OfflineRemovalRequest? {
+        offline.offlineRemoval
+    }
+
+    internal var offlineHitOutsideListing: FileItem.ID? {
+        guard isPreviewOutsideListing, let id = previewItem?.id, items[id: id] == nil else { return nil }
+        return id
+    }
+
+    var keptDeletes: [BrowseFeature.KeptDelete] {
+        delete.keptDeletes
     }
 
     var isBulkActionInFlight: Bool {
@@ -137,12 +342,10 @@ public extension BrowseFeature.State {
     }
 
     internal var isPreviewOutsideListing: Bool {
-        get { previewTraits.contains(.outsideListing) }
-        set { previewTraits.set(.outsideListing, to: newValue) }
+        previewTraits.contains(.outsideListing)
     }
 
     var isPreviewEditing: Bool {
-        get { previewTraits.contains(.editing) }
-        set { previewTraits.set(.editing, to: newValue) }
+        previewTraits.contains(.editing)
     }
 }

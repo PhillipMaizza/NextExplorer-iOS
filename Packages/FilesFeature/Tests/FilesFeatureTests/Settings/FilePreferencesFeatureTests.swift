@@ -49,6 +49,21 @@ struct FilePreferencesFeatureTests {
     }
 
     @Test
+    func theScreenAppearingStartsTheLoadAndShowsItAsLoading() async {
+        var state = makeState()
+        state.preferencesPhase = .idle
+        let store = makeStore(state: state) {
+            $0.filesClient.fetchPreferences = { _ in throw FilesClientError.offline }
+        }
+
+        await store.send(.loadRequested) { $0.preferencesPhase = .loading }
+        await store.receive(\.loadPreferences)
+        await store.receive(\.preferencesResponse.failure) {
+            $0.preferencesPhase = .failed(FilesClientError.offline.userMessage)
+        }
+    }
+
+    @Test
     func aFailedReloadSaysWhy() async {
         let store = makeStore {
             $0.filesClient.fetchPreferences = { _ in throw FilesClientError.offline }
@@ -224,6 +239,50 @@ struct FilePreferencesFeatureTests {
 
         await store.send(.launchFolderPicker(.dismiss)) {
             $0.launchFolderPicker = nil
+        }
+    }
+
+    @Test
+    func aFailureForAnotherAccountScopeIsDropped() async {
+        let scope = LockIsolated("first")
+        let store = makeStore {
+            $0.cacheScope.current = { scope.value }
+            $0.filesClient.fetchPreferences = { _ in
+                scope.setValue("second")
+                throw FilesClientError.offline
+            }
+        }
+
+        await store.send(.loadPreferences)
+        await store.finish()
+    }
+
+    @Test
+    func aFailedReloadKeepsThePreferencesAlreadyAdopted() async {
+        let adopted = UserPreferences(shouldShowHiddenFiles: true, shouldShowThumbnails: false)
+        let state = makeState()
+        state.$preferences.withLock { $0 = adopted }
+        let store = makeStore(state: state) {
+            $0.filesClient.fetchPreferences = { _ in throw FilesClientError.offline }
+        }
+
+        await store.send(.loadPreferences)
+        await store.receive(\.preferencesResponse.failure) {
+            $0.preferencesPhase = .failed(FilesClientError.offline.userMessage)
+        }
+
+        #expect(store.state.preferences == adopted)
+    }
+
+    @Test
+    func theLaunchFolderPickerOpensAtTheTopForAFolderAtTheTopLevel() async {
+        let store = makeStore(state: makeState(launchFolder: SampleName.media))
+
+        await store.send(.launchFolderChooseTapped) {
+            $0.launchFolderPicker = DestinationPickerFeature.State(
+                serverURL: SettingsTestSupport.serverURL,
+                launchFolderStartingAt: ""
+            )
         }
     }
 }

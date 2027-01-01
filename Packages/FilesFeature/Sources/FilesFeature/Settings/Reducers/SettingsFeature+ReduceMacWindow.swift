@@ -67,7 +67,7 @@ extension SettingsFeature {
     private func release(_ category: SettingsCategory, in state: State) -> Effect<Action> {
         if let pane = category.adminPane {
             .send(.admin(.paneLeft(pane)))
-        } else if category == .apiTokens, state.apiTokens != nil {
+        } else if category == .apiTokens, state.security.apiTokens != nil {
             .send(.security(.apiTokens(.dismiss)))
         } else {
             .none

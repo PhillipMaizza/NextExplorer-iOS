@@ -56,7 +56,7 @@ extension BrowseFeature {
     }
 
     func offlineAvailabilityEffect(_ state: inout State) -> Effect<Action> {
-        BrowseOfflineFeature().availability(&state.offlineContext).map(Action.offline)
+        .send(.offline(.availabilityRequested(state.items.elements)))
     }
 
     /// A mutation that timed out, that a gateway answered for, or whose success answer could not be
@@ -89,8 +89,7 @@ extension BrowseFeature {
             state.items = []
             state.access = nil
             state.phase = .failure(error)
-            listingChanged(&state)
-            return .none
+            return listingChanged(state)
         }
         if !state.items.isEmpty {
             state.phase = .loaded

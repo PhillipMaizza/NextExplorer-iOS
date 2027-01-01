@@ -18,7 +18,7 @@ extension MainTabFeature.State {
         }
         switch offlineProgress.phase {
         case .failed: return true
-        case .preparing, .downloading: return offlineRunReveal == .shown
+        case .preparing, .downloading: return transfers.offlineRunReveal == .shown
         case .idle, .completed, .waitingForNetwork: return false
         }
     }
@@ -39,12 +39,9 @@ extension MainTabFeature {
         case .browse:
             return .send(.browse(.commandInVisibleFolder(.closeInspector)))
         case .favorites:
-            guard let id = state.favorites.stack.path.ids.last else { return .send(.favorites(.infoDismissed)) }
-            return .send(.favorites(.stack(.path(.element(id: id, action: .inspector(.infoDismissed))))))
+            return .send(.favorites(.closeInspectorRequested))
         case .downloads:
-            guard let id = state.downloads.stack.path.ids.last
-            else { return .send(.downloads(.tableSelectionChanged([]))) }
-            return .send(.downloads(.stack(.path(.element(id: id, action: .inspector(.infoDismissed))))))
+            return .send(.downloads(.closeInspectorRequested))
         case .shared:
             guard state.sharedBrowse.path.isEmpty
             else { return .send(.sharedBrowse(.commandInVisibleFolder(.closeInspector))) }

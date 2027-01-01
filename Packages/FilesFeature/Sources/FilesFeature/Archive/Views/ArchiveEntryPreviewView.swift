@@ -19,7 +19,7 @@
         let serverURL: URL
         let text: ArchiveEntryText
         let loadText: (Bool) async -> Void
-        let resolveAsset: (String) async -> URL?
+        let resolveAsset: @MainActor (String) async -> URL?
         let onDismiss: () -> Void
 
         var body: some View {
@@ -130,7 +130,7 @@
         let item: FileItem
         let text: ArchiveEntryText
         let loadText: (Bool) async -> Void
-        let resolveAsset: (String) async -> URL?
+        let resolveAsset: @MainActor (String) async -> URL?
         let onDismiss: () -> Void
 
         @AppStorage(AppStorageKeys.renderHTMLPages) private var shouldRenderHTMLPages = false

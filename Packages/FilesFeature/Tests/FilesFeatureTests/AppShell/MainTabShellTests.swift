@@ -14,27 +14,31 @@ struct MainTabShellTests: MainTabTestSupport {
     @Test("The first activation only records its time; later ones sync, a Mac only after the pause")
     func activationsSyncAfterThePause() async {
         let now = LockIsolated(MockDate.date)
+        let (features, listing) = (AsyncGate(), AsyncGate())
         let store = makeStore {
             $0.date = DateGenerator { now.value }
             $0.connectivity = ConnectivityClient(isOnline: { false }, events: { AsyncStream { $0.finish() } })
             $0.filesClient = FilesClient.previewValue
+            $0.filesClient.serverFeatures = { serverURL in
+                try await features.wait()
+                return try await FilesClient.previewValue.serverFeatures(serverURL)
+            }
             $0.filesClient.browse = { _, path in
-                BrowseResult(items: [], access: BrowseTestSupport.fullAccess, path: path)
+                try await listing.wait()
+                return BrowseResult(items: [], access: BrowseTestSupport.fullAccess, path: path)
             }
         }
 
-        await store.send(.sceneBecameActive) {
-            $0.lastActiveSync = MockDate.date
-        }
+        await store.send(.session(.sceneBecameActive)) { $0.session.lastActiveSync = MockDate.date }
         #if os(macOS)
-            now.setValue(MockDate.date.addingTimeInterval(MainTabFeature.macActiveSyncInterval - 1))
-            await store.send(.sceneBecameActive)
-            #expect(store.state.lastActiveSync == MockDate.date)
+            now.setValue(MockDate.date.addingTimeInterval(SessionLifecycleFeature.macActiveSyncInterval - 1))
+            await store.send(.session(.sceneBecameActive))
+            #expect(store.state.session.lastActiveSync == MockDate.date)
         #endif
-        let later = MockDate.date.addingTimeInterval(MainTabFeature.macActiveSyncInterval)
+        let later = MockDate.date.addingTimeInterval(SessionLifecycleFeature.macActiveSyncInterval)
         now.setValue(later)
-        await store.send(.sceneBecameActive) { $0.lastActiveSync = later }
-        await store.receive(\.appBecameActive)
+        await store.send(.session(.sceneBecameActive)) { $0.session.lastActiveSync = later }
+        await store.receive(\.session.delegate.becameActive)
         await store.receive(\.browse.pathStackRefreshRequested)
         await store.receive(\.sharedBrowse.pathStackRefreshRequested)
         await store.receive(\.favorites.stack.refreshAllRequested)
@@ -42,12 +46,22 @@ struct MainTabShellTests: MainTabTestSupport {
         await store.receive(\.settings.preferences.loadPreferences)
         await store.receive(\.offline.autoSync)
         await store.receive(\.browse.root.refreshButtonTapped) { $0.browse.root.phase = .loading }
-        await store.receive(\.settings.preferences.preferencesResponse) { $0.settings.preferencesPhase = .loaded }
+        await store.receive(\.settings.preferences.preferencesResponse) {
+            $0.settings.filePreferences.preferencesPhase = .loaded
+        }
+        features.open()
         await store.receive(\.browse.root.serverFeaturesResponse) { $0.browse.root.serverFeatures = .userVolumes }
+        await store.receive(\.browse.root.folderSizes.modeAdopted)
+        listing.open()
+        await receiveRootListing(store)
+    }
+
+    private func receiveRootListing(_ store: TestStoreOf<MainTabFeature>) async {
         await store.receive(\.browse.root.itemsResponse) {
             $0.browse.root.phase = .loaded
             $0.browse.root.access = BrowseTestSupport.fullAccess
         }
+        await store.receive(\.browse.root.offline.availabilityRequested)
         await store.receive(\.browse.root.delegate.listingAnswered)
         await store.receive(\.browse.root.favoritesResponse) {
             $0.browse.root.favoritePaths = [SampleName.documents]
@@ -57,13 +71,17 @@ struct MainTabShellTests: MainTabTestSupport {
 
     @Test("A closed transfer toast stays closed until its queue changes or Show All opens it")
     func closedTransferToastsComeBack() async {
-        let store = makeStore { $0.continuousClock = ImmediateClock() }
+        let clock = TestClock()
+        let store = makeStore { $0.continuousClock = clock }
 
-        await store.send(.transferToastClosed(.uploads)) { $0.closedTransfers = [.uploads] }
-        await store.send(.transferToastClosed(.downloads)) { $0.closedTransfers = [.uploads, .downloads] }
-        await store.send(.transferToastShowAllTapped(.uploads)) {
-            $0.closedTransfers = [.downloads]
-            $0.transferSheet = .uploads
+        await store.send(.transfers(.transferToastClosed(.uploads))) { $0.transfers.closedTransfers = [.uploads] }
+        await store.send(.transfers(.transferToastClosed(.downloads))) { $0.transfers.closedTransfers = [
+            .uploads,
+            .downloads,
+        ] }
+        await store.send(.transfers(.transferToastShowAllTapped(.uploads))) {
+            $0.transfers.closedTransfers = [.downloads]
+            $0.transfers.transferSheet = .uploads
         }
         await store.send(.offline(.prepared(fileCount: 2))) {
             $0.$offlineProgress.withLock {
@@ -71,12 +89,14 @@ struct MainTabShellTests: MainTabTestSupport {
                 $0.filesTotal = 2
                 $0.downloadStartedAt = MockDate.date
             }
-            $0.offlineRunReveal = .pending
-            $0.closedTransfers = []
         }
+        await store.receive(\.offline.delegate.runChanged)
+        await store.receive(\.transfers.queueActivityChanged) { $0.transfers.closedTransfers = [] }
+        await store.receive(\.transfers.offlineRunChanged) { $0.transfers.offlineRunReveal = .pending }
         await store.receive(\.offlineManage.onAppear)
         await store.receive(\.offlineManage.usagesLoaded)
-        await store.receive(\.offlineRunRevealElapsed) { $0.offlineRunReveal = .shown }
+        await clock.advance(by: TransfersFeature.offlineRevealDelay)
+        await store.receive(\.transfers.offlineRunRevealElapsed) { $0.transfers.offlineRunReveal = .shown }
     }
 
     @Test("The offline activity shows once a run has lasted past the reveal delay, and a failure at once")
@@ -90,22 +110,26 @@ struct MainTabShellTests: MainTabTestSupport {
                 $0.filesTotal = 2
                 $0.downloadStartedAt = MockDate.date
             }
-            $0.offlineRunReveal = .pending
         }
+        await store.receive(\.offline.delegate.runChanged)
+        await store.receive(\.transfers.queueActivityChanged)
+        await store.receive(\.transfers.offlineRunChanged) { $0.transfers.offlineRunReveal = .pending }
         await store.receive(\.offlineManage.onAppear)
         await store.receive(\.offlineManage.usagesLoaded)
         #expect(!store.state.showsDownloadActivity)
 
-        await clock.advance(by: MainTabFeature.offlineRevealDelay - .milliseconds(1))
+        await clock.advance(by: TransfersFeature.offlineRevealDelay - .milliseconds(1))
         #expect(!store.state.showsDownloadActivity)
         await clock.advance(by: .milliseconds(1))
-        await store.receive(\.offlineRunRevealElapsed) { $0.offlineRunReveal = .shown }
+        await store.receive(\.transfers.offlineRunRevealElapsed) { $0.transfers.offlineRunReveal = .shown }
         #expect(store.state.showsDownloadActivity)
 
         await store.send(.offline(.completed)) {
             $0.$offlineProgress.withLock { $0.phase = .completed }
-            $0.offlineRunReveal = .hidden
         }
+        await store.receive(\.offline.delegate.runChanged)
+        await store.receive(\.transfers.queueActivityChanged)
+        await store.receive(\.transfers.offlineRunChanged) { $0.transfers.offlineRunReveal = .hidden }
         await store.receive(\.offlineManage.onAppear)
         await store.receive(\.offlineManage.usagesLoaded)
         #expect(!store.state.showsDownloadActivity)
@@ -116,7 +140,7 @@ struct MainTabShellTests: MainTabTestSupport {
     ])
     func quietPhasesShowNoActivity(phase: OfflineDownloadProgress.Phase) {
         let state = makeState {
-            $0.offlineRunReveal = .shown
+            $0.transfers.offlineRunReveal = .shown
             $0.$offlineProgress.withLock { $0.phase = phase }
         }
         #expect(!state.showsDownloadActivity)
@@ -149,8 +173,10 @@ struct MainTabShellTests: MainTabTestSupport {
 
             await store.send(.uploads(.cancelJobTapped(id: UUID(1)))) { $0.uploads.jobs = [finished] }
             await store.receive(\.uploads.startNextIfIdle)
-            await store.receive(\.uploads.delegate) {
-                $0.uploadToast = MainTabFeature.UploadToast(
+            await store.receive(\.uploads.delegate)
+            await store.receive(\.transfers.queueActivityChanged)
+            await store.receive(\.transfers.uploadsFinished) {
+                $0.transfers.uploadToast = TransfersFeature.UploadToast(
                     message: L10n.Uploads.complete,
                     openDestination: TestFolder.inbox
                 )
@@ -179,6 +205,9 @@ struct MainTabShellTests: MainTabTestSupport {
 
             await store.send(.uploads(.cancelJobTapped(id: UUID(1)))) { $0.uploads.jobs = [] }
             await store.receive(\.uploads.startNextIfIdle)
+            await store.receive(\.uploads.delegate.queueEmptied)
+            await store.receive(\.transfers.queueActivityChanged)
+            await store.receive(\.transfers.queueEmptied)
             await store.finish()
             #expect(posted.value == 0)
         }
@@ -187,11 +216,11 @@ struct MainTabShellTests: MainTabTestSupport {
         func savedDownloadReveal() async {
             let revealed = LockIsolated<[URL]>([])
             let saved = URL(fileURLWithPath: TestPath.tmpAText)
-            let store = makeStore(makeState { $0.lastSavedDownloadURL = saved }) {
+            let store = makeStore(makeState { $0.transfers.lastSavedDownloadURL = saved }) {
                 $0.finder = FinderClient(reveal: { url in revealed.withValue { $0.append(url) } })
             }
 
-            await store.send(.savedDownloadRevealTapped)
+            await store.send(.transfers(.savedDownloadRevealTapped))
             await store.finish()
             #expect(revealed.value == [saved])
         }
@@ -228,16 +257,25 @@ struct MainTabShellTests: MainTabTestSupport {
         await store.receive(\.browse.receiveSharedFiles)
         await store.receive(\.settings.preferences.loadPreferences)
         await store.receive(\.offline.autoSync)
+        await store.receive(\.session.task)
+        await store.receive(\.delegate.started)
         await store.receive(\.browse.root.uploads.receiveSharedFiles)
+        await store.receive(\.browse.root.uploads.delegate.reviewWanted)
         await store.receive(\.browse.root.uploads.reviewSharedFiles) {
-            $0.browse.root.uploadReview = UploadReviewFeature.State(serverURL: serverURL, startingDestination: "")
+            $0.browse.root.uploads.uploadReview = UploadReviewFeature.State(
+                serverURL: serverURL,
+                startingDestination: ""
+            )
         }
-        await store.receive(\.browse.root.uploads.uploadReview) { $0.browse.root.uploadReview?.preparingCount = 1 }
-        await store.receive(\.settings.preferences.preferencesResponse) { $0.settings.preferencesPhase = .loaded }
+        await store
+            .receive(\.browse.root.uploads.uploadReview) { $0.browse.root.uploads.uploadReview?.preparingCount = 1 }
+        await store.receive(\.settings.preferences.preferencesResponse) {
+            $0.settings.filePreferences.preferencesPhase = .loaded
+        }
         await store.receive(\.browse.root.uploads.uploadReview) {
-            $0.browse.root.uploadReview?.preparingCount = 0
-            $0.browse.root.uploadReview?.staging = .failed
-            $0.browse.root.uploadReview?.skippedCount = 1
+            $0.browse.root.uploads.uploadReview?.preparingCount = 0
+            $0.browse.root.uploads.uploadReview?.staging = .failed
+            $0.browse.root.uploads.uploadReview?.skippedCount = 1
         }
     }
 

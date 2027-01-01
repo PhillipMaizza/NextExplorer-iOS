@@ -13,12 +13,12 @@ struct SettingsPagesTests {
     @Test
     func offlineEarnsAPageOnlyOnceSomethingIsDownloaded() {
         var state = SettingsFeature.State(serverURL: SettingsTestSupport.serverURL, user: user)
-        state.offlineSize = 0
+        state.offline.offlineSize = 0
         #expect(!state.isOfflineOnItsOwnPage)
         state.$offlineProgress.withLock { $0.phase = .preparing }
         #expect(state.isOfflineOnItsOwnPage, "a run in progress shows on the page")
         state.$offlineProgress.withLock { $0.phase = .idle }
-        state.offlineSize = 1024
+        state.offline.offlineSize = 1024
         #expect(state.isOfflineOnItsOwnPage)
     }
 }

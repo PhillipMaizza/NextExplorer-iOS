@@ -54,6 +54,7 @@ public final class BackgroundUploader: NSObject, @unchecked Sendable {
         _ completion: @escaping @Sendable (LiveTasks) -> Void
     ) -> Void)?
     let removeEnvelope: @Sendable (URL) -> Void
+    let files: FileOperations
     let certificates: ClientCertificateChallengeHandler
     let trustEvaluator: any ServerTrustEvaluating
     let events: EventsEnvironment
@@ -75,7 +76,8 @@ public final class BackgroundUploader: NSObject, @unchecked Sendable {
         startTasks: (@Sendable (_ sessionIdentifier: String, _ specs: [UploadTaskSpec]) -> Void)? = nil,
         queryTasks: (@Sendable (_ sessionIdentifier: String, _ completion: @escaping @Sendable (LiveTasks) -> Void)
             -> Void)? = nil,
-        removeEnvelope: @escaping @Sendable (URL) -> Void = { try? FileManager.default.removeItem(at: $0) }
+        removeEnvelope: @escaping @Sendable (URL) -> Void = { try? FileManager.default.removeItem(at: $0) },
+        files: FileOperations = FileOperations()
     ) {
         self.events = events
         self.root = root
@@ -90,6 +92,7 @@ public final class BackgroundUploader: NSObject, @unchecked Sendable {
         self.startTasks = startTasks
         self.queryTasks = queryTasks
         self.removeEnvelope = removeEnvelope
+        self.files = files
     }
 
     static var defaultRoot: URL {

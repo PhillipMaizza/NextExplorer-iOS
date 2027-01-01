@@ -16,7 +16,7 @@ extension BrowseFeature {
                 // Google Drive stub files (`.gsheet`, `.gdoc`, …) link out to a real
                 // Google document: open that, don't show the JSON stub.
                 if item.isGoogleDocsPointer {
-                    return openGoogleDocsPointer(state, item: item)
+                    return .send(.preview(.googleDocsPointerTapped(item)))
                 }
                 // Sets `previewItem` unconditionally so the viewer presents immediately.
                 // • Files the app has no viewer for (archives it can't browse, known
@@ -26,13 +26,11 @@ extension BrowseFeature {
                 // • Images/RAW load themselves per page in the gallery view.
                 // • Browsable archives (.zip/.rar) list themselves in `ArchiveBrowserView`.
                 // Only PDFs and plain text files need a fetch here.
-                state.previewItem = item
-                state.isPreviewEditing = false
                 if state.canOpenInOfficeEditor(item) {
                     state.officeEditor = OfficeEditorFeature.State(item: item, serverURL: state.serverURL)
-                    return .none
+                    return .send(.preview(.shownInOfficeEditor(item)))
                 }
-                return openPreview(&state, item: item)
+                return .send(.preview(.opened(item)))
             }
             return .send(.delegate(.openFolder(item)))
 
@@ -53,11 +51,12 @@ extension BrowseFeature {
             state.selectedFolderCategories = []
             return .none
 
+        case let .search(.delegate(.inputsWanted(start))):
+            return .send(.search(.inputsProvided(state.searchInputs, start: start)))
+
         case let .searchResultInspected(result):
             guard state.isSearching else { return .none }
-            let load = loadInfo(&state, item: result.actionItem)
-            state.infoSource = .search(result)
-            return load
+            return .send(.inspector(.searchResultInspected(result)))
 
         default:
             return reduceSearchHits(&state, action)
@@ -70,9 +69,8 @@ extension BrowseFeature {
             guard !result.isDirectory else {
                 // Opening a folder ends the search, as in Finder, so the search never carries
                 // into the folder it opens.
-                state.searchQuery = ""
                 return .merge(
-                    search(&state),
+                    clearingSearch(state),
                     .send(.delegate(.openPath(path: result.id, title: result.name)))
                 )
             }
@@ -80,16 +78,22 @@ extension BrowseFeature {
             // A pinned copy opens first: the hit knows no size or date, so it takes the copy's own.
             let pinned = offlineFileStore.pinned(to: state.cacheScope)
             let item = pinned.matchingPinnedCopy(result.previewItem(openedAt: date.now))
-            state.isPreviewOutsideListing = true
             // The hit is not in the listing the offline marks come from, so its preview would
             // offer to keep a file that already is. Marked here, its removal is offered instead.
             if pinned.pinnedRoots().contains(where: { $0.path == item.id }) {
-                state.offlinePinnedItemIDs.insert(item.id)
-                state.offlineItemIDs.insert(item.id)
+                return .concatenate(
+                    .send(.preview(.outsideListingMarked)),
+                    .send(.offline(.kept([item.id], isPinned: true))),
+                    .send(.rowTapped(item))
+                )
             } else if pinned.coveringRoot(of: item.id) != nil {
-                state.offlineItemIDs.insert(item.id)
+                return .concatenate(
+                    .send(.preview(.outsideListingMarked)),
+                    .send(.offline(.kept([item.id], isPinned: false))),
+                    .send(.rowTapped(item))
+                )
             }
-            return .send(.rowTapped(item))
+            return .concatenate(.send(.preview(.outsideListingMarked)), .send(.rowTapped(item)))
 
         default:
             return reduceSort(&state, action)
@@ -123,22 +127,21 @@ extension BrowseFeature {
         let term = SearchTerm(query)
         guard term != SearchTerm(state.searchQuery) else { return .none }
         let closes = (!state.isSearching && state.isInspectorOpen) || (term.isEmpty && state.isInfoFromSearch)
-        return closes ? closeInfo(&state) : .none
+        return closes ? closeInfo() : .none
     }
 
-    func search(_ state: inout State) -> Effect<Action> {
-        let closesInspector = SearchTerm(state.searchQuery).isEmpty && state.isInfoFromSearch
-            ? closeInfo(&state)
+    func clearingSearch(_ state: State) -> Effect<Action> {
+        .merge(state.isInfoFromSearch ? closeInfo() : .none, .send(.search(.queryCleared)))
+    }
+
+    func refreshSearch(_ state: State) -> Effect<Action> {
+        SearchTerm(state.searchQuery).isSearchable ? .send(.search(.refreshRequested)) : .none
+    }
+
+    func listingChanged(_ state: State) -> Effect<Action> {
+        state.isSearching && !state.search.isShowingSearchAnswer
+            ? .send(.search(.listingChanged(state.searchInputs)))
             : .none
-        return .merge(closesInspector, BrowseSearchFeature().search(&state.searchContext).map(Action.search))
-    }
-
-    func refreshSearch(_ state: inout State) -> Effect<Action> {
-        BrowseSearchFeature().refreshSearch(&state.searchContext).map(Action.search)
-    }
-
-    func listingChanged(_ state: inout State) {
-        BrowseSearchFeature().listingChanged(&state.searchContext)
     }
 
     func saveSort(_ state: inout State, option: SortOption, direction: SortDirection) -> Effect<Action> {

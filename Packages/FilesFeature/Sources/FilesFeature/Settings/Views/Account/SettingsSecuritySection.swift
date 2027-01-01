@@ -9,23 +9,23 @@ struct SettingsSecuritySection: View {
 
     var body: some View {
         Section {
-            if store.shouldShowPasswordRow {
+            if store.security.shouldShowPasswordRow {
                 DSNavigationRow(
-                    title: store.passwordStatus == .absent
+                    title: store.security.passwordStatus == .absent
                         ? L10n.Settings.rowAddPassword
                         : L10n.Settings.rowChangePassword,
                     icon: IconKit.lock
                 ) {
                     store.send(.security(.changePasswordButtonTapped))
                 }
-                .disabled(store.isSigningOut)
+                .disabled(store.account.isSigningOut)
             }
-            if store.shouldShowTwoFactorRow {
+            if store.security.shouldShowTwoFactorRow {
                 DSNavigationRow(title: L10n.TwoFactor.navigationTitle, icon: IconKit.shield) {
                     store.send(.security(.twoFactorButtonTapped))
                 }
                 .accessibilityIdentifier(AccessibilityIdentifiers.Settings.twoFactorRow)
-                .disabled(store.isSigningOut)
+                .disabled(store.account.isSigningOut)
             }
             NavigationLink {
                 RequireSignInView(store: store)
@@ -38,7 +38,7 @@ struct SettingsSecuritySection: View {
                 .fullRowHitArea()
             }
             .accessibilityIdentifier(AccessibilityIdentifiers.Settings.requireSignInRow)
-            .disabled(store.isSigningOut)
+            .disabled(store.account.isSigningOut)
         } header: {
             SettingsSectionHeader(L10n.Settings.sectionSecurity)
         }

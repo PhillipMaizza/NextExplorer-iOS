@@ -57,10 +57,10 @@ struct SharedFileInboxTests {
 
     /// Receives a batch of one file staged into the open review: counted as preparing, landing, then drained.
     private func receiveStaging(_ store: TestStoreOf<BrowseFeature>, _ file: PickedFile) async {
-        await store.receive(\.uploads.uploadReview.presented.stage) { $0.uploadReview?.preparingCount = 1 }
+        await store.receive(\.uploads.uploadReview.presented.stage) { $0.uploads.uploadReview?.preparingCount = 1 }
         await store.receive(\.uploads.uploadReview.presented.filePrepared) {
-            $0.uploadReview?.files = [file]
-            $0.uploadReview?.preparingCount = 0
+            $0.uploads.uploadReview?.files = [file]
+            $0.uploads.uploadReview?.preparingCount = 0
         }
         await store.receive(\.uploads.uploadReview.presented.stagingBatchFinished)
     }
@@ -86,15 +86,16 @@ struct SharedFileInboxTests {
         await store.receive(\.browse.receiveSharedFiles)
         await store.receive(\.browse.root.uploads.receiveSharedFiles)
         // Finder or Files hands over no folder, so they go to the review sheet.
+        await store.receive(\.browse.root.uploads.delegate.reviewWanted)
         await store.receive(\.browse.root.uploads.reviewSharedFiles) {
-            $0.browse.root.uploadReview = Review(serverURL: serverURL, startingDestination: "")
+            $0.browse.root.uploads.uploadReview = Review(serverURL: serverURL, startingDestination: "")
         }
         await store.receive(\.browse.root.uploads.uploadReview.presented.stage) {
-            $0.browse.root.uploadReview?.preparingCount = 1
+            $0.browse.root.uploads.uploadReview?.preparingCount = 1
         }
         await store.receive(\.browse.root.uploads.uploadReview.presented.filePrepared) {
-            $0.browse.root.uploadReview?.files = [file]
-            $0.browse.root.uploadReview?.preparingCount = 0
+            $0.browse.root.uploads.uploadReview?.files = [file]
+            $0.browse.root.uploads.uploadReview?.preparingCount = 0
         }
         await store.receive(\.browse.root.uploads.uploadReview.presented.stagingBatchFinished)
     }
@@ -116,25 +117,30 @@ struct SharedFileInboxTests {
 
         await store.send(.receiveSharedFiles([scan]))
         await store.receive(\.path[id: 0].uploads.receiveSharedFiles)
+        await store.receive(\.path[id: 0].uploads.delegate.reviewWanted)
         await store.receive(\.path[id: 0].uploads.reviewSharedFiles) {
-            $0.path[id: 0]?.uploadReview = Review(serverURL: serverURL, startingDestination: SampleName.documents)
+            $0.path[id: 0]?.uploads.uploadReview = Review(
+                serverURL: serverURL,
+                startingDestination: SampleName.documents
+            )
         }
         await store.receive(\.path[id: 0].uploads.uploadReview.presented.stage) {
-            $0.path[id: 0]?.uploadReview?.preparingCount = 1
+            $0.path[id: 0]?.uploads.uploadReview?.preparingCount = 1
         }
         await store.receive(\.path[id: 0].uploads.uploadReview.presented.filePrepared) {
-            $0.path[id: 0]?.uploadReview?.files = [file]
-            $0.path[id: 0]?.uploadReview?.preparingCount = 0
+            $0.path[id: 0]?.uploads.uploadReview?.files = [file]
+            $0.path[id: 0]?.uploads.uploadReview?.preparingCount = 0
         }
         await store.receive(\.path[id: 0].uploads.uploadReview.presented.stagingBatchFinished)
-        #expect(store.state.root.uploadReview == nil)
+        #expect(store.state.root.uploads.uploadReview == nil)
     }
 
     @Test
     func moreSharedFilesJoinTheReviewAlreadyOpen() async {
         let file = Self.picked("Receipt.jpg")
         let store = browseStore(
-            state: { $0.uploadReview = Review(serverURL: serverURL, startingDestination: SampleName.documents) },
+            state: { $0.uploads.uploadReview = Review(serverURL: serverURL, startingDestination: SampleName.documents)
+            },
             dependencies: { $0.uploadStaging = Self.staging([file]) }
         )
 
@@ -159,7 +165,7 @@ struct SharedFileInboxTests {
         let store = browseStore(
             directoryPath: "",
             title: "Browse",
-            state: { $0.previewItem = FileItem(
+            state: { $0.preview.previewItem = FileItem(
                 name: "Notes.txt",
                 path: "",
                 dateModified: MockDate.date,
@@ -170,13 +176,20 @@ struct SharedFileInboxTests {
         )
 
         await store.send(.uploads(.receiveSharedFiles([scan])))
-        await store.receive(.uploads(.delegate(.closePreviewFirst([scan], startingAt: nil))))
-        await store.receive(\.previewDismissed) { $0.previewItem = nil }
+        await store.receive(.uploads(.delegate(.reviewWanted([scan], startingAt: nil))))
+        await store.receive(\.previewDismissed)
         await store.receive(\.uploads.reviewSharedFiles) {
-            $0.uploadReview = Review(serverURL: serverURL, startingDestination: "")
+            $0.uploads.uploadReview = Review(serverURL: serverURL, startingDestination: "")
         }
+        await store.receive(\.preview.dismissed) { $0.preview.previewItem = nil }
+        await store.receive(\.uploads.uploadReview.presented.stage) { $0.uploads.uploadReview?.preparingCount = 1 }
+        await store.receive(\.preview.delegate.closed)
         await store.receive(.delegate(.previewClosed))
-        await receiveStaging(store, file)
+        await store.receive(\.uploads.uploadReview.presented.filePrepared) {
+            $0.uploads.uploadReview?.files = [file]
+            $0.uploads.uploadReview?.preparingCount = 0
+        }
+        await store.receive(\.uploads.uploadReview.presented.stagingBatchFinished)
     }
 
     // MARK: Settings > Shared Files
@@ -193,8 +206,9 @@ struct SharedFileInboxTests {
         }
 
         await store.send(.uploads(.receiveSharedFiles([scan])))
+        await store.receive(\.uploads.delegate.reviewWanted)
         await store.receive(\.uploads.reviewSharedFiles) {
-            $0.uploadReview = Review(serverURL: serverURL, startingDestination: "Inbox/Scans")
+            $0.uploads.uploadReview = Review(serverURL: serverURL, startingDestination: "Inbox/Scans")
         }
         await receiveStaging(store, file)
     }
@@ -222,7 +236,7 @@ struct SharedFileInboxTests {
                 size: file.size
             ),
         ])))
-        #expect(store.state.uploadReview == nil)
+        #expect(store.state.uploads.uploadReview == nil)
     }
 
     @Test
@@ -241,7 +255,7 @@ struct SharedFileInboxTests {
             $0.fileActionErrorMessage = L10n.Uploads.stagingFailed
             $0.toast.raise(.warning(L10n.Uploads.stagingFailed))
         }
-        #expect(store.state.uploadReview == nil)
+        #expect(store.state.uploads.uploadReview == nil)
     }
 
     @Test
@@ -256,8 +270,9 @@ struct SharedFileInboxTests {
         }
 
         await store.send(.uploads(.receiveSharedFiles([scan])))
+        await store.receive(\.uploads.delegate.reviewWanted)
         await store.receive(\.uploads.reviewSharedFiles) {
-            $0.uploadReview = Review(serverURL: serverURL, startingDestination: SampleName.documents)
+            $0.uploads.uploadReview = Review(serverURL: serverURL, startingDestination: SampleName.documents)
         }
         await receiveStaging(store, file)
     }

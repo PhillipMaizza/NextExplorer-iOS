@@ -40,8 +40,10 @@ public struct UploadsFeature {
         case clearCompletedTapped
         case delegate(Delegate)
 
+        @CasePathable
         public enum Delegate: Equatable, Sendable {
             case queueFinished(FinishSummary)
+            case queueEmptied
         }
     }
 
@@ -178,7 +180,8 @@ public struct UploadsFeature {
                     .cancel(id: CancelID.job(id)),
                     discard(stagedURL.map { [$0] } ?? []),
                     .send(.startNextIfIdle),
-                    finished
+                    finished,
+                    emptied(state)
                 )
 
             case .cancelAllTapped:
@@ -188,7 +191,7 @@ public struct UploadsFeature {
                     ? .send(.delegate(.queueFinished(state.finishSummary)))
                     : .none
                 state.jobs.removeAll()
-                return .merge(cancels + [discard(stagedURLs), finished])
+                return .merge(cancels + [discard(stagedURLs), finished, emptied(state)])
 
             case let .retryTapped(id):
                 guard state.jobs[id: id]?.status.isFailed == true else { return .none }
@@ -224,7 +227,11 @@ public struct UploadsFeature {
     private func clear(_ state: inout State, where shouldClear: (UploadJob.Status) -> Bool) -> Effect<Action> {
         let stagedURLs = state.jobs.filter { shouldClear($0.status) }.map(\.fileURL)
         state.jobs.removeAll { shouldClear($0.status) }
-        return discard(stagedURLs)
+        return .merge(discard(stagedURLs), emptied(state))
+    }
+
+    private func emptied(_ state: State) -> Effect<Action> {
+        state.jobs.isEmpty ? .send(.delegate(.queueEmptied)) : .none
     }
 
     private func discard(_ urls: [URL]) -> Effect<Action> {

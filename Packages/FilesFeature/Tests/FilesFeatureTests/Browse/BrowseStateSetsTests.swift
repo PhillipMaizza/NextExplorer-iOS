@@ -66,34 +66,26 @@ struct BrowseStateSetsTests {
         roundTrip(testCase, all: Constants.allWork, in: \.inFlight)
     }
 
-    @Test("Each preview trait sets and clears only its own member", arguments: [
-        MemberCase(flag: \State.isPreviewOutsideListing, member: State.PreviewTraits.outsideListing),
-        MemberCase(flag: \State.isPreviewEditing, member: .editing),
-    ])
-    func previewTraits(_ testCase: MemberCase<State.PreviewTraits>) {
-        roundTrip(testCase, all: Constants.allTraits, in: \.previewTraits)
-    }
-
     struct NameSheetCase: Sendable {
         let current: State.NameSheet?
-        let flag: Flag
+        let sheet: State.NameSheet
         let value: Bool
         let expected: State.NameSheet?
     }
 
     @Test("Each name sheet flag drives its own sheet and leaves the other one's", arguments: [
-        NameSheetCase(current: .newFile, flag: \State.isNewFolderSheetPresented, value: true, expected: .newFolder),
-        NameSheetCase(current: .newFile, flag: \State.isNewFolderSheetPresented, value: false, expected: .newFile),
-        NameSheetCase(current: .newFolder, flag: \State.isNewFileSheetPresented, value: true, expected: .newFile),
-        NameSheetCase(current: .newFolder, flag: \State.isNewFileSheetPresented, value: false, expected: .newFolder),
+        NameSheetCase(current: .newFile, sheet: .newFolder, value: true, expected: .newFolder),
+        NameSheetCase(current: .newFile, sheet: .newFolder, value: false, expected: .newFile),
+        NameSheetCase(current: .newFolder, sheet: .newFile, value: true, expected: .newFile),
+        NameSheetCase(current: .newFolder, sheet: .newFile, value: false, expected: .newFolder),
     ])
     func nameSheet(_ testCase: NameSheetCase) {
         var state = BrowseFixtures.state()
-        state.nameSheet = testCase.current
+        state.newItem.nameSheet = testCase.current
 
-        state[keyPath: testCase.flag] = testCase.value
+        state.newItem.nameSheet[presenting: testCase.sheet] = testCase.value
 
-        #expect(state.nameSheet == testCase.expected)
+        #expect(state.newItem.nameSheet == testCase.expected)
         #expect(state.isNewFolderSheetPresented == (testCase.expected == .newFolder))
         #expect(state.isNewFileSheetPresented == (testCase.expected == .newFile))
     }

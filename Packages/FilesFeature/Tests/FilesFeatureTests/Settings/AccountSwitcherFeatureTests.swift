@@ -24,12 +24,13 @@ struct AccountSwitcherFeatureTests {
 
     private func makeStore(
         change: Change = .idle,
+        pendingRemoval: AccountSummary? = nil,
         pendingSwitch: String? = nil
     ) -> TestStoreOf<AccountSwitcherFeature> {
         let state = AccountSwitcherFeature.State(
             accountChange: change,
             accountPanel: .closed,
-            accountPendingRemoval: nil,
+            accountPendingRemoval: pendingRemoval,
             accountPendingSwitch: pendingSwitch
         )
         state.$accounts.withLock { [active, other] in $0 = [active, other] }
@@ -142,5 +143,77 @@ struct AccountSwitcherFeatureTests {
         await store.receive(\.delegate, .addAccountRequested(on: nil))
         await store.send(.addAccountTapped(on: server))
         await store.receive(\.delegate, .addAccountRequested(on: server))
+    }
+
+    @Test("A sign out the root started disables the screen, a failure clears only a failure", arguments: [
+        (Change.idle, Change.idle),
+        (.confirmingSignOut, .confirmingSignOut),
+        (.signingOut, .signingOut),
+        (.leaving, .leaving),
+        (.failed, .idle),
+        (.signOutFailed, .confirmingSignOut),
+    ])
+    func failureCleared(from: Change, expected: Change) async {
+        let store = makeStore(change: from)
+
+        if from == expected {
+            await store.send(.failureCleared)
+        } else {
+            await store.send(.failureCleared) { $0.accountChange = expected }
+        }
+    }
+
+    @Test("A failed sign out keeps its question up for a retry, any other failure leaves nothing open", arguments: [
+        (Change.idle, Change.failed),
+        (.confirmingSignOut, .failed),
+        (.signingOut, .signOutFailed),
+        (.leaving, .failed),
+        (.failed, .failed),
+        (.signOutFailed, .failed),
+    ])
+    func changeFailed(from: Change, expected: Change) async {
+        let store = makeStore(change: from)
+
+        if from == expected {
+            await store.send(.changeFailed)
+        } else {
+            await store.send(.changeFailed) { $0.accountChange = expected }
+        }
+    }
+
+    @Test
+    func theRootStartingASignOutAndAnotherAccountTakingOverMoveThePhase() async {
+        let store = makeStore(change: .confirmingSignOut)
+
+        await store.send(.signOutStarted) { $0.accountChange = .signingOut }
+        await store.send(.changeResolved) { $0.accountChange = .idle }
+        await store.send(.changeResolved)
+    }
+
+    @Test(
+        "The last account gone leaves a running sign out disabled while the prompt closes, and drops the removal",
+        arguments: [
+            (Change.idle, Change.idle),
+            (.confirmingSignOut, .idle),
+            (.signingOut, .leaving),
+            (.leaving, .leaving),
+            (.failed, .idle),
+            (.signOutFailed, .idle),
+        ]
+    )
+    func lastAccountLeft(from: Change, expected: Change) async {
+        let store = makeStore(change: from, pendingRemoval: other)
+
+        await store.send(.lastAccountLeft) {
+            $0.accountChange = expected
+            $0.accountPendingRemoval = nil
+        }
+    }
+
+    @Test
+    func theSettingsScreenHoldsAnAccountToSwitchToUntilTheEditsAreDecided() async {
+        let store = makeStore()
+
+        await store.send(.switchDiscardPrompted("other")) { $0.accountPendingSwitch = "other" }
     }
 }

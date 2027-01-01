@@ -39,15 +39,17 @@ import CoreModels
 
         private func searchFolder(_ store: TestStoreOf<BrowseFeature>, clock: TestClock<Duration>) async {
             await store.send(.search(.searchQueryChanged(TestSearch.term))) {
-                $0.searchQuery = TestSearch.term
-                $0.searchResults = []
-                $0.searchPhase = .loading
+                $0.search.searchQuery = TestSearch.term
+            }
+            await store.receiveSearchStart {
+                $0.search.searchResults = []
+                $0.search.searchPhase = .loading
             }
             await clock.advance(by: FilesClient.searchDebounce)
             await store.receive(\.search.searchResultsResponse) {
-                $0.searchAnsweredTerm = TestSearch.term
-                $0.searchPhase = .loaded
-                $0.elsewherePhase = .loading
+                $0.search.searchAnsweredTerm = TestSearch.term
+                $0.search.searchPhase = .loaded
+                $0.search.elsewherePhase = .loading
             }
         }
 
@@ -59,8 +61,8 @@ import CoreModels
 
             await searchFolder(store, clock: clock)
             await store.receive(\.search.searchElsewhereResponse) {
-                $0.elsewhereResults = [elsewhereHit]
-                $0.elsewherePhase = .loaded
+                $0.search.elsewhereResults = [elsewhereHit]
+                $0.search.elsewherePhase = .loaded
             }
             #expect(store.state.isShowingElsewhereResults)
         }
@@ -72,7 +74,7 @@ import CoreModels
 
             await searchFolder(store, clock: clock)
             await store.receive(\.search.searchElsewhereResponse) {
-                $0.elsewherePhase = .failed(FilesClientError.offline.userMessage)
+                $0.search.elsewherePhase = .failed(FilesClientError.offline.userMessage)
             }
             #expect(!store.state.isShowingElsewhereResults)
         }
@@ -88,20 +90,22 @@ import CoreModels
 
             await searchFolder(store, clock: clock)
             await store.send(.search(.searchQueryChanged(TestSearch.longerTerm))) {
-                $0.searchQuery = TestSearch.longerTerm
-                $0.searchPhase = .loading
-                $0.searchAnsweredTerm = nil
-                $0.elsewherePhase = .idle
+                $0.search.searchQuery = TestSearch.longerTerm
+            }
+            await store.receiveSearchStart {
+                $0.search.searchPhase = .loading
+                $0.search.searchAnsweredTerm = nil
+                $0.search.elsewherePhase = .idle
             }
             gate.open()
             await clock.advance(by: FilesClient.searchDebounce)
             await store.receive(\.search.searchResultsResponse) {
-                $0.searchAnsweredTerm = TestSearch.longerTerm
-                $0.searchPhase = .loaded
-                $0.elsewherePhase = .loading
+                $0.search.searchAnsweredTerm = TestSearch.longerTerm
+                $0.search.searchPhase = .loaded
+                $0.search.elsewherePhase = .loading
             }
             await store.receive(\.search.searchElsewhereResponse) {
-                $0.elsewherePhase = .loaded
+                $0.search.elsewherePhase = .loaded
             }
         }
 
@@ -113,20 +117,22 @@ import CoreModels
 
             await searchFolder(store, clock: clock)
             await store.receive(\.search.searchElsewhereResponse) {
-                $0.elsewhereResults = [elsewhereHit]
-                $0.elsewherePhase = .loaded
+                $0.search.elsewhereResults = [elsewhereHit]
+                $0.search.elsewherePhase = .loaded
             }
             await store.send(.search(.searchScopeChanged(.everywhere))) {
-                $0.searchScope = .everywhere
-                $0.searchPhase = .loading
-                $0.searchAnsweredTerm = nil
-                $0.elsewhereResults = []
-                $0.elsewherePhase = .idle
+                $0.search.searchScope = .everywhere
+            }
+            await store.receiveSearchStart {
+                $0.search.searchPhase = .loading
+                $0.search.searchAnsweredTerm = nil
+                $0.search.elsewhereResults = []
+                $0.search.elsewherePhase = .idle
             }
             await store.receive(\.search.searchResultsResponse) {
-                $0.searchPhase = .loaded
-                $0.searchResults = [elsewhereHit]
-                $0.searchAnsweredTerm = TestSearch.term
+                $0.search.searchPhase = .loaded
+                $0.search.searchResults = [elsewhereHit]
+                $0.search.searchAnsweredTerm = TestSearch.term
             }
         }
     }

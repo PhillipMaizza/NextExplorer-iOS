@@ -94,11 +94,12 @@ struct BrowseSelectionTests {
             }
         }
 
-        await store.send(.bulkDeleteTapped) {
-            $0.deletePhase = .confirming(.selection, .checking)
+        await store.send(.bulkDeleteTapped)
+        await store.receive(\.delete.deleteRequested) {
+            $0.delete.phase = .confirming(.selection(inFolder), .checking)
         }
         await store.receive(\.delete.deleteImpactResponse.success) {
-            $0.deletePhase = .confirming(.selection, .loaded(DeleteImpact(shareCount: 3)))
+            $0.delete.phase = .confirming(.selection(inFolder), .loaded(DeleteImpact(shareCount: 3)))
         }
         #expect(checked.value == [["A", "B.txt"]])
     }
@@ -106,7 +107,7 @@ struct BrowseSelectionTests {
     @Test("Confirming a bulk delete deletes every selected item in one call and leaves select mode")
     func bulkDeleteConfirmedDeletesEverySelectedItemInOneCall() async {
         var state = selectingState(selected: [folder.id, file.id])
-        state.deletePhase = .confirming(.selection, .idle)
+        state.delete.phase = .confirming(.selection(state.selectedItems), .idle)
         state.favoritePaths = [folder.id]
         let deleted = LockIsolated<[Set<String>]>([])
         let store = BrowseFixtures.store(state) {
@@ -117,17 +118,20 @@ struct BrowseSelectionTests {
             }
         }
 
-        await store.send(.delete(.bulkDeleteConfirmed)) {
-            $0.deletePhase = .idle
+        await store.send(.bulkDeleteConfirmed)
+        await store.receive(\.delete.bulkDeleteConfirmed) {
             $0.isBulkActionInFlight = true
-            $0.bulkDeleteProgress = 0
+            $0.delete.phase = .idle
+            $0.delete.inFlight.insert(.bulkAction)
+            $0.delete.bulkDeleteProgress = 0
         }
         await store.receive(\.delete.bulkDeleteProgressed) {
-            $0.bulkDeleteProgress = 0.5
+            $0.delete.bulkDeleteProgress = 0.5
         }
         await store.receive(\.delete.bulkDeleteResponse.success) {
             $0.isBulkActionInFlight = false
-            $0.bulkDeleteProgress = nil
+            $0.delete.inFlight.remove(.bulkAction)
+            $0.delete.bulkDeleteProgress = nil
         }
         await store.receive(\.delete.delegate.bulkDeleted) {
             $0.items = []
@@ -146,9 +150,9 @@ struct BrowseSelectionTests {
         var state = BrowseFixtures.state(items: [folder, file, dotfile])
         state.isSelecting = true
         state.selectedItemIDs = [folder.id, file.id, dotfile.id]
-        state.deletePhase = .confirming(.selection, .idle)
         // Turned off in another window while the three were selected.
         state.$preferences.withLock { $0.shouldShowHiddenFiles = false }
+        state.delete.phase = .confirming(.selection(state.selectedItems), .idle)
         let deleted = LockIsolated<[Set<String>]>([])
         let store = BrowseFixtures.store(state) {
             $0.filesClient.deleteItems = { _, items, _, _ in
@@ -158,14 +162,17 @@ struct BrowseSelectionTests {
         }
         #expect(store.state.selectedItems.map(\.id) == [folder.id, file.id])
 
-        await store.send(.delete(.bulkDeleteConfirmed)) {
-            $0.deletePhase = .idle
+        await store.send(.bulkDeleteConfirmed)
+        await store.receive(\.delete.bulkDeleteConfirmed) {
             $0.isBulkActionInFlight = true
-            $0.bulkDeleteProgress = 0
+            $0.delete.phase = .idle
+            $0.delete.inFlight.insert(.bulkAction)
+            $0.delete.bulkDeleteProgress = 0
         }
         await store.receive(\.delete.bulkDeleteResponse.success) {
             $0.isBulkActionInFlight = false
-            $0.bulkDeleteProgress = nil
+            $0.delete.inFlight.remove(.bulkAction)
+            $0.delete.bulkDeleteProgress = nil
         }
         await store.receive(\.delete.delegate.bulkDeleted) {
             $0.items = [dotfile]
@@ -192,18 +199,23 @@ struct BrowseSelectionTests {
 
     @Test("A failed bulk delete shows a readable message and keeps the selection")
     func bulkDeleteConfirmedFailureSurfacesAReadableErrorMessage() async {
-        let store = BrowseFixtures.store(selectingState(selected: [folder.id])) {
+        var state = selectingState(selected: [folder.id])
+        state.delete.phase = .confirming(.selection(state.selectedItems), .unavailable)
+        let store = BrowseFixtures.store(state) {
             $0.filesClient.deleteItems = { _, _, _, _ in throw FilesClientError.server(statusCode: 403) }
         }
 
-        await store.send(.delete(.bulkDeleteConfirmed)) {
-            $0.deletePhase = .idle
+        await store.send(.bulkDeleteConfirmed)
+        await store.receive(\.delete.bulkDeleteConfirmed) {
             $0.isBulkActionInFlight = true
-            $0.bulkDeleteProgress = 0
+            $0.delete.phase = .idle
+            $0.delete.inFlight.insert(.bulkAction)
+            $0.delete.bulkDeleteProgress = 0
         }
         await store.receive(\.delete.bulkDeleteResponse.failure) {
             $0.isBulkActionInFlight = false
-            $0.bulkDeleteProgress = nil
+            $0.delete.inFlight.remove(.bulkAction)
+            $0.delete.bulkDeleteProgress = nil
         }
         await store.receive(\.delete.delegate.failed) {
             $0.fileActionErrorMessage = FilesClientError.server(statusCode: 403).userMessage
@@ -215,7 +227,8 @@ struct BrowseSelectionTests {
     func bulkDeleteCancelEndsTheRunAndReloads() async {
         var state = selectingState(selected: [folder.id])
         state.isBulkActionInFlight = true
-        state.bulkDeleteProgress = 0.3
+        state.delete.inFlight = .bulkAction
+        state.delete.bulkDeleteProgress = 0.3
         let favorites = AsyncGate()
         let store = BrowseFixtures.store(state) {
             $0.serveEmptyFolders()
@@ -224,9 +237,12 @@ struct BrowseSelectionTests {
         }
 
         await store.send(.bulkDeleteCancelTapped) {
-            $0.isBulkActionInFlight = false
-            $0.bulkDeleteProgress = nil
             $0.phase = .loading
+        }
+        await store.receive(\.delete.bulkDeleteStopped) {
+            $0.isBulkActionInFlight = false
+            $0.delete.inFlight.remove(.bulkAction)
+            $0.delete.bulkDeleteProgress = nil
         }
         await store.receive(\.itemsResponse.success) {
             $0.phase = .loaded
@@ -234,6 +250,7 @@ struct BrowseSelectionTests {
             $0.items = []
             $0.selectedItemIDs = []
         }
+        await store.receive(\.offline.availabilityRequested)
         await store.receive(.delegate(.listingAnswered(.ok)))
         favorites.open()
         await store.receive(\.favoritesResponse) {
@@ -274,7 +291,7 @@ struct BrowseSelectionTests {
                 title: TestFolder.files,
                 access: BrowseTestSupport.fullAccess
             )
-            state.previewItem = item
+            state.preview.previewItem = item
             let store = BrowseFixtures.store(state)
 
             await store.send(.downloadTapped(item)) {

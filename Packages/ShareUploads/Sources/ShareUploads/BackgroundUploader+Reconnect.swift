@@ -142,11 +142,14 @@ extension BackgroundUploader {
         finishBatch(id: batchID, manifest: manifest)
     }
 
-    static func removeFinished(_ directory: URL) {
+    func removeFinished(_ directory: URL) {
         let tombstone = directory.deletingLastPathComponent()
             .appendingPathComponent(Constants.removingPrefix + UUID().uuidString, isDirectory: true)
-        let target = (try? FileManager.default.moveItem(at: directory, to: tombstone)) == nil ? directory : tombstone
-        try? FileManager.default.removeItem(at: target)
+        if (try? files.moveItem(directory, tombstone)) != nil {
+            files.removeItem(tombstone)
+        } else {
+            Manifest.removeKeepingClaim(directory, using: files.removeItem)
+        }
     }
 
     static func isStale(_ directory: URL, now: Date) -> Bool {

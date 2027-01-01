@@ -72,10 +72,16 @@ extension SharedFeature {
             state.filters[segment] = filter == .all ? nil : filter
             return .none
 
+        case .reopened:
+            guard state.phase.hasLoaded else { return .none }
+            return .send(.segmentChanged(state.segment))
+
         case .refreshRequested:
-            state.phases.removeAll()
-            state.requestedShareFileIDs.removeAll()
-            return .concatenate(load(&state, segment: state.segment), loadUsers(state))
+            return refresh(&state)
+
+        case .byMeRefreshRequested:
+            state.segment = .byMe
+            return refresh(&state)
 
         case let .sortOptionChanged(option):
             state.sortOption = option

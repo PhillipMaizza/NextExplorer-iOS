@@ -22,7 +22,7 @@ struct SettingsAccountsSection: View {
         if !isSplitViewDetail {
             Section {
                 AccountHeroRow(account: store.activeAccount) { card = .switcher }
-                    .disabled(store.isSigningOut)
+                    .disabled(store.account.isSigningOut)
                     .dsSheet(
                         isPresented: Binding(
                             get: { card.isShown },
@@ -48,7 +48,7 @@ struct SettingsAccountsSection: View {
         SwitchAccountCard(
             accounts: store.accountRows,
             activeName: store.activeAccount.displayName,
-            isSigningOut: store.isSigningOut,
+            isSigningOut: store.account.isSigningOut,
             isAddingAccount: card == .addAccount,
             onClose: { card = .hidden },
             pick: { card = .picked($0) },
@@ -59,15 +59,15 @@ struct SettingsAccountsSection: View {
 
     private var signOutRow: some View {
         DSNavigationRow(
-            title: store.isSigningOut ? L10n.Settings.signingOut : L10n.Settings.signOutButton,
+            title: store.account.isSigningOut ? L10n.Settings.signingOut : L10n.Settings.signOutButton,
             icon: IconKit.signOut,
             accessory: .none,
             role: .destructive,
-            isLoading: store.isSigningOut
+            isLoading: store.account.isSigningOut
         ) {
             store.send(.account(.signOutButtonTapped))
         }
-        .animation(DSMotion.quickFade, value: store.isSigningOut)
+        .animation(DSMotion.quickFade, value: store.account.isSigningOut)
     }
 
     private func finishPick() {
@@ -151,13 +151,13 @@ struct SettingsProfileSection: View {
                 DSNavigationRow(title: L10n.Settings.rowServer, icon: IconKit.server) {
                     store.send(.admin(.paneOpened(.server)))
                 }
-                .disabled(store.isSigningOut)
+                .disabled(store.account.isSigningOut)
             } else {
                 DSNavigationRow(title: L10n.Settings.rowServer, icon: IconKit.server, accessory: .none)
             }
             SettingsClientCertificateRow(
-                detail: store.clientCertificateDetail,
-                isDisabled: store.isSigningOut
+                detail: store.security.clientCertificateDetail,
+                isDisabled: store.account.isSigningOut
             ) { store.send(.security(.clientCertificateButtonTapped)) }
         }
         .listRowBackground(Color.backgroundSecondary)
@@ -239,9 +239,9 @@ struct SettingsServerStorageSection: View {
     let store: StoreOf<SettingsFeature>
 
     var body: some View {
-        if store.isVolumeUsageEnabled, !store.serverUsage.isEmpty {
+        if store.serverInfo.isVolumeUsageEnabled, !store.serverInfo.serverUsage.isEmpty {
             Section {
-                ForEach(store.serverUsage) { row in
+                ForEach(store.serverInfo.serverUsage) { row in
                     VStack(alignment: .leading, spacing: .space8) {
                         HStack {
                             Text(row.volume.name).type(.body2(.regular), style: .primaryOnSurface)

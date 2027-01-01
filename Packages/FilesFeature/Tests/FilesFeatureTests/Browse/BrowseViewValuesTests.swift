@@ -70,7 +70,7 @@ struct BrowseViewValuesTests {
         state.selectedItemIDs = [first.id, folder.id]
         #expect(state.selectionSummary.totalSize == nil)
 
-        state.folderSizes[folder.id] = 50
+        state.folderSizing.folderSizes[folder.id] = 50
         #expect(state.selectionSummary.totalSize == FileSizeFormat.string(150))
     }
 

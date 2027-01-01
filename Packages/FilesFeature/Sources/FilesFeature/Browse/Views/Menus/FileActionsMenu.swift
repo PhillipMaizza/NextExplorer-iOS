@@ -114,7 +114,7 @@ struct FileActionsMenu: View {
     private var editActions: some View {
         if store.state.offersFolderSizeRefresh(item) {
             MenuAction(L10n.Browse.actionRefreshSize, MenuIcon.refresh.image) {
-                store.send(.folderSizes(.folderSizeRefreshTapped(item.id)))
+                store.send(.folderSizeRefreshTapped(item.id))
             }
         }
         #if os(iOS)
@@ -282,8 +282,7 @@ private enum PreviewSample {
             directoryPath: "",
             title: "Files"
         )
-        state.offlineItemIDs = [folder.id]
-        state.offlinePinnedItemIDs = [folder.id]
+        state.offline = BrowseOfflineFeature.State(cacheScope: state.cacheScope, directoryPath: "", pinned: [folder.id])
         state.favoritePaths = [folder.id]
         return Menu(SampleName.projects) {
             FileActionsMenu(store: Store(initialState: state) { BrowseFeature() }, item: folder, onShare: { _ in })

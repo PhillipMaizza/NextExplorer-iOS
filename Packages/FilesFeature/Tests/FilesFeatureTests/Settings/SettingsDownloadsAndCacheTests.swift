@@ -24,8 +24,8 @@ struct SettingsDownloadsAndCacheTests: SettingsFeatureTestSupport {
     @Test
     func removeAllDownloadsConfirmedDeletesEveryDownloadOfThisAccountAndDelegatesUpward() async {
         var state = makeState()
-        state.removeAllDownloadsPhase = .confirming
-        state.downloadsSize = 30
+        state.storage.removeAllDownloadsPhase = .confirming
+        state.storage.downloadsSize = 30
         state.$downloadScope.withLock { $0 = Constants.accountA }
         let downloads = [
             download(TestFile.aPDF, size: 10),
@@ -44,12 +44,12 @@ struct SettingsDownloadsAndCacheTests: SettingsFeatureTestSupport {
         }
 
         await store.send(.storage(.removeAllDownloadsConfirmed)) {
-            $0.removeAllDownloadsPhase = .running
+            $0.storage.removeAllDownloadsPhase = .running
         }
         await store.receive(\.storage.removeAllDownloadsResponse) {
-            $0.removeAllDownloadsPhase = .idle
-            $0.hasDownloads = false
-            $0.downloadsSize = 0
+            $0.storage.removeAllDownloadsPhase = .idle
+            $0.storage.hasDownloads = false
+            $0.storage.downloadsSize = 0
         }
         await store.receive(\.storage.delegate)
         await store.receive(\.delegate, .allDownloadsRemoved)
@@ -61,7 +61,7 @@ struct SettingsDownloadsAndCacheTests: SettingsFeatureTestSupport {
     @Test
     func removeAllDownloadsConfirmedIsBestEffortWhenOneFileFailsToDelete() async {
         var state = makeState()
-        state.removeAllDownloadsPhase = .confirming
+        state.storage.removeAllDownloadsPhase = .confirming
         let downloads = [
             download(TestFile.aPDF, size: 10),
             download(TestFile.bPhoto, size: 20),
@@ -80,11 +80,11 @@ struct SettingsDownloadsAndCacheTests: SettingsFeatureTestSupport {
         }
 
         await store.send(.storage(.removeAllDownloadsConfirmed)) {
-            $0.removeAllDownloadsPhase = .running
+            $0.storage.removeAllDownloadsPhase = .running
         }
         await store.receive(\.storage.removeAllDownloadsResponse) {
-            $0.removeAllDownloadsPhase = .idle
-            $0.hasDownloads = false
+            $0.storage.removeAllDownloadsPhase = .idle
+            $0.storage.hasDownloads = false
         }
         await store.receive(\.storage.delegate)
         await store.receive(\.delegate, .allDownloadsRemoved)
@@ -95,8 +95,8 @@ struct SettingsDownloadsAndCacheTests: SettingsFeatureTestSupport {
     @Test
     func clearCacheConfirmedClearsOnlyTheActiveAccountAndResetsTheSize() async {
         var state = makeState()
-        state.clearCachePhase = .confirming
-        state.cacheSize = 4096
+        state.storage.clearCachePhase = .confirming
+        state.storage.cacheSize = 4096
         let previewClears = LockIsolated<[String]>([])
         let uploadThumbnailClears = LockIsolated<[String]>([])
         let store = TestStore(initialState: state) {
@@ -108,11 +108,11 @@ struct SettingsDownloadsAndCacheTests: SettingsFeatureTestSupport {
         }
 
         await store.send(.storage(.clearCacheConfirmed)) {
-            $0.clearCachePhase = .running
+            $0.storage.clearCachePhase = .running
         }
         await store.receive(\.storage.clearCacheResponse) {
-            $0.clearCachePhase = .idle
-            $0.cacheSize = 0
+            $0.storage.clearCachePhase = .idle
+            $0.storage.cacheSize = 0
         }
 
         #expect(previewClears.value == [Constants.accountA])

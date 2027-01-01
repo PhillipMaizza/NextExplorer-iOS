@@ -59,7 +59,7 @@ import TestUtils
         ) async {
             await store.receive(\.transfer.transferResponse.success) {
                 $0.isPerformingFileAction = false
-                $0.transferPhase = .idle
+                $0.transfer.phase = .idle
                 $0.$undoStack.withLock {
                     $0 = [FileUndoEntry(.moved([FileUndoEntry.MovedItem(item: moved, originalParent: other)]))]
                 }
@@ -96,7 +96,7 @@ import TestUtils
             ))
             await store.receive(\.transfer.run) {
                 $0.isPerformingFileAction = true
-                $0.transferPhase = .running(BrowseFeature.TransferRetry(
+                $0.transfer.phase = .running(BrowseFeature.TransferRetry(
                     items: [elsewhere], destination: TestFolder.docs, operation: .move, shouldClearClipboard: false,
                     resolution: .keepBoth, itemsToReplace: []
                 ), progress: 0)

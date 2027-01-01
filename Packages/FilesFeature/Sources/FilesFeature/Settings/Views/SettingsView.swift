@@ -51,15 +51,15 @@ struct SettingsView: View {
     // of `DSAlertSheet`'s own buttons, which drive the reducer directly.
 
     private var isConfirmingRemoveAllDownloads: Binding<Bool> {
-        .shown(store.removeAllDownloadsPhase.isConfirming)
+        .shown(store.storage.removeAllDownloadsPhase.isConfirming)
     }
 
     private var isConfirmingClearCache: Binding<Bool> {
-        .shown(store.clearCachePhase.isConfirming)
+        .shown(store.storage.clearCachePhase.isConfirming)
     }
 
     private var isConfirmingRemoveOffline: Binding<Bool> {
-        .shown(store.removeOfflinePhase.isConfirming)
+        .shown(store.offline.removeOfflinePhase.isConfirming)
     }
 
     /// The Mac shows Change Password as a window sheet (`AccountConfirmations`), opened from the
@@ -68,7 +68,7 @@ struct SettingsView: View {
         AccountConfirmations.isHostedByWindow
             ? .constant(nil)
             : $store.scope(
-                state: \.changePassword,
+                state: \.security.changePassword,
                 action: \.security.changePassword
             )
     }
@@ -76,11 +76,11 @@ struct SettingsView: View {
     private var twoFactorDestination: Binding<StoreOf<TwoFactorFeature>?> {
         AccountConfirmations.isHostedByWindow
             ? .constant(nil)
-            : $store.scope(state: \.twoFactor, action: \.security.twoFactor)
+            : $store.scope(state: \.security.twoFactor, action: \.security.twoFactor)
     }
 
     private var apiTokensDestination: Binding<StoreOf<APITokensFeature>?> {
-        $store.scope(state: \.apiTokens, action: \.security.apiTokens)
+        $store.scope(state: \.security.apiTokens, action: \.security.apiTokens)
     }
 
     var body: some View {
@@ -89,13 +89,13 @@ struct SettingsView: View {
             .tint(Color.accent)
         #endif
             .dsToast(userManagementToastBinding)
-            .onChange(of: store.userManagement?.toast) { _, toast in
+            .onChange(of: store.admin.userManagement?.toast) { _, toast in
                 guard let toast else { return }
                 userManagementToast = .success(toast)
             }
         #if os(macOS)
             // The Settings window is its own window on the Mac, away from the main window's toast.
-            .featureToast(error: store.hasAccountChangeFailed ? L10n.Settings.accountChangeFailed : nil)
+            .featureToast(error: store.account.hasAccountChangeFailed ? L10n.Settings.accountChangeFailed : nil)
         #endif
     }
 
@@ -170,7 +170,7 @@ struct SettingsView: View {
 
     private func serverDetailsDestination(_ content: some View) -> some View {
         content.navigationDestination(item: $store.scope(
-            state: \.serverDetails,
+            state: \.admin.serverDetails,
             action: \.admin.serverDetails
         )) { serverDetailsStore in
             ServerDetailsView(store: serverDetailsStore)
@@ -197,7 +197,7 @@ struct SettingsView: View {
 
     private func offlineDestination(_ content: some View) -> some View {
         content.navigationDestination(item: $store.scope(
-            state: \.offlineManage,
+            state: \.offline.offlineManage,
             action: \.offline.offlineManage
         )) { manageStore in
             OfflineManageView(store: manageStore)
@@ -206,7 +206,7 @@ struct SettingsView: View {
 
     private func userManagementDestination(_ content: some View) -> some View {
         content.navigationDestination(item: $store.scope(
-            state: \.userManagement,
+            state: \.admin.userManagement,
             action: \.admin.userManagement
         )) { userManagementStore in
             UserManagementView(store: userManagementStore)
@@ -291,7 +291,7 @@ struct SettingsView: View {
             // window raised a prompt shows it.
             .modifier(AccountConfirmations(store: store))
             .dsSheet(item: $store.scope(
-                state: \.clientCertificate,
+                state: \.security.clientCertificate,
                 action: \.security.clientCertificate
             )) { certificateStore in
                 ClientCertificateSheet(store: certificateStore)
@@ -306,7 +306,7 @@ struct SettingsView: View {
             .modifier(SettingsSavedToast(store: store))
             .modifier(FolderPickerSheets(store: store))
             .sheet(item: $store.scope(
-                state: \.offlineSelection,
+                state: \.offline.offlineSelection,
                 action: \.offline.offlineSelection
             )) { selectionStore in
                 if isRegularLayout {
@@ -360,7 +360,7 @@ private struct FolderPickerSheets: ViewModifier {
                 DestinationPickerView(store: pickerStore)
             }
             .sheet(item: $store.scope(
-                state: \.launchFolderPicker,
+                state: \.filePreferences.launchFolderPicker,
                 action: \.preferences.launchFolderPicker
             )) { pickerStore in
                 DestinationPickerView(store: pickerStore)

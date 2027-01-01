@@ -40,11 +40,13 @@ struct BrowseTrashUndoTests {
 
     func confirmDelete(_ store: TestStoreOf<BrowseFeature>, trashed: FileUndoEntry) async {
         await store.send(.delete(.deleteConfirmed)) {
-            $0.deletePhase = .idle
             $0.isPerformingFileAction = true
+            $0.delete.phase = .idle
+            $0.delete.inFlight.insert(.fileAction)
         }
         await store.receive(\.delete.deleteResponse.success) {
             $0.isPerformingFileAction = false
+            $0.delete.inFlight.remove(.fileAction)
             $0.$undoStack.withLock { $0 = [trashed] }
         }
         await store.receive(\.delete.delegate.deleted) {
@@ -63,7 +65,7 @@ struct BrowseTrashUndoTests {
     @Test("Undo after Move to Trash restores the item and selects it; Redo puts it back in the trash")
     func undoRestoresAndRedoTrashesAgain() async {
         var state = BrowseFixtures.loadedState(TestFolder.docs, items: [photo, notes])
-        state.deletePhase = .confirming(.item(photo), .idle)
+        state.delete.phase = .confirming(.item(photo), .idle)
         let restored = LockIsolated<[TrashTarget]>([])
         let deletes = LockIsolated<[Bool]>([])
         let trashID = LockIsolated(Constants.firstTrashID)
@@ -139,7 +141,7 @@ struct BrowseTrashUndoTests {
     @Test("A permanent delete leaves nothing to undo")
     func permanentDeleteRecordsNoUndo() async {
         var state = BrowseFixtures.loadedState(TestFolder.docs, items: [photo])
-        state.deletePhase = .confirming(.item(photo), .idle)
+        state.delete.phase = .confirming(.item(photo), .idle)
         let store = BrowseFixtures.store(state) {
             $0.directoryCacheStore = .inMemory()
             $0.filesClient.deleteItems = { _, items, _, _ in
@@ -148,11 +150,13 @@ struct BrowseTrashUndoTests {
         }
 
         await store.send(.delete(.deletePermanentlyConfirmed)) {
-            $0.deletePhase = .idle
             $0.isPerformingFileAction = true
+            $0.delete.phase = .idle
+            $0.delete.inFlight.insert(.fileAction)
         }
         await store.receive(\.delete.deleteResponse.success) {
             $0.isPerformingFileAction = false
+            $0.delete.inFlight.remove(.fileAction)
         }
         await store.receive(\.delete.delegate.deleted) {
             $0.items = []

@@ -19,14 +19,6 @@ public struct MainTabFeature {
         case browse, favorites, shared, downloads, settings, trash
     }
 
-    /// The "Upload complete" toast shown app wide once the queue drains. `openDestination` is
-    /// the folder to jump to when the user taps "Open": `nil` hides that button (they're
-    /// already looking at it, or nothing succeeded).
-    public struct UploadToast: Equatable, Sendable {
-        public var message: String
-        public var openDestination: String?
-    }
-
     @ObservableState
     public struct State: Equatable {
         public var selectedTab: Tab = .browse
@@ -43,8 +35,9 @@ public struct MainTabFeature {
         public var settings: SettingsFeature.State
         /// The trash as a sidebar section (iPad, Mac). Kept in memory only, so it ends with the session.
         public var trash: TrashFeature.State
+        public var session: SessionLifecycleFeature.State
         public var uploads: UploadsFeature.State
-        public var transferSheet: TransferQueue?
+        public var transfers = TransfersFeature.State()
         public var downloadQueue: DownloadQueueFeature.State
         /// The offline download engine, a session lifetime sibling so its long running download
         /// effect survives the user leaving the Settings screen that started it.
@@ -57,22 +50,11 @@ public struct MainTabFeature {
         /// show a dot until Offline is opened. Held in memory, so it ends with the session.
         public var hasUnseenOfflineFiles = false
         @Shared(.inMemory(SharedFileInbox.sharedKey)) public var sharedFileInbox: [URL] = []
-        public var uploadToast: UploadToast?
-        var closedTransfers: Set<TransferQueue> = []
-        var offlineRunReveal = OfflineRunReveal.hidden
-        var lastActiveSync: Date?
-        public var downloadToast: String?
         public var signedOutNotice: String?
         public var saveFailedNotice: String?
         @Shared(.inMemory(LaunchFolder.sharedKey)) public var launchFolder: String?
         public var launchFolderNotice: String?
-        /// iPhone and iPad: staged files waiting for the Save to Files panel.
-        public var pendingExportURLs: [URL] = []
-        var pendingShare: KeptFilesShare?
-        #if os(macOS)
-            /// Where the last Mac save landed, revealed by the confirmation's Show in Finder.
-            public var lastSavedDownloadURL: URL?
-        #endif
+        @Shared(.inMemory(AccountRole.isAdminSharedKey)) var isAdmin = false
 
         public init(serverURL: URL, user: User, launchFolder: String? = nil) {
             browse = BrowseTabFeature.State(serverURL: serverURL, isAdmin: user.isAdmin, launchFolder: launchFolder)
@@ -82,6 +64,7 @@ public struct MainTabFeature {
             shared = SharedFeature.State(serverURL: serverURL)
             settings = SettingsFeature.State(serverURL: serverURL, user: user)
             trash = TrashFeature.State(serverURL: serverURL)
+            session = SessionLifecycleFeature.State(serverURL: serverURL)
             uploads = UploadsFeature.State(serverURL: serverURL)
             downloadQueue = DownloadQueueFeature.State(serverURL: serverURL)
             offline = OfflineDownloadsFeature.State(serverURL: serverURL)
@@ -128,10 +111,6 @@ public struct MainTabFeature {
         }
     }
 
-    enum OfflineRunReveal: Equatable, Sendable {
-        case hidden, pending, shown
-    }
-
     public enum Action: Sendable {
         case tabSelected(Tab)
         case sharedWithMeRequested
@@ -155,17 +134,10 @@ public struct MainTabFeature {
         case spotlightOpened
         case macPrompt(PresentationAction<MacPrompt.Action>)
         case recentFoldersCleared
-        /// Sent when the scene becomes active again after being backgrounded: `BrowseTabFeature`
-        /// refetches the current folder and every pushed subfolder, since `BrowseFeature.onAppear`
-        /// deliberately no ops once a folder already has items loaded.
-        case appBecameActive
         case task
-        case sceneBecameActive
+        case userChanged(User)
         /// Drains `SharedFileInbox` into an upload review on the Browse tab.
         case sharedFilesReceived
-        /// The connection came back: refresh the list tabs so their offline "saved copy"
-        /// banners clear and they show live data without a manual pull.
-        case connectivityRestored
         case browse(BrowseTabFeature.Action)
         case sharedBrowse(BrowseTabFeature.Action)
         case favorites(FavoritesFeature.Action)
@@ -173,31 +145,23 @@ public struct MainTabFeature {
         case downloads(OfflineTabFeature.Action)
         case settings(SettingsFeature.Action)
         case trash(TrashFeature.Action)
+        case session(SessionLifecycleFeature.Action)
         case uploads(UploadsFeature.Action)
         case downloadQueue(DownloadQueueFeature.Action)
         case offline(OfflineDownloadsFeature.Action)
         case offlineManage(OfflineManageFeature.Action)
-        case uploadToastOpenTapped(String)
-        case uploadToastDismissed
-        case transferToastClosed(TransferQueue)
-        case transferToastShowAllTapped(TransferQueue)
-        case offlineRunRevealElapsed
-        case savedDownloadRevealTapped
+        case transfers(TransfersFeature.Action)
         case titleBarDoubleClicked
-        case openDownloadsTab
-        case transferSheetPresented(TransferQueue?)
-        case downloadToastDismissed
         case accountsSignedOut([String])
         case signedOutNoticeDismissed
         case saveFailed
         case saveFailedNoticeDismissed
         case signedOutAddAccountTapped
-        /// The Save to Files panel closed; `didSave` is false when the user cancelled it.
-        case deviceExportFinished(didSave: Bool)
-        case deviceShareFinished
         case delegate(Delegate)
 
+        @CasePathable
         public enum Delegate: Equatable, Sendable {
+            case started
             case signOutButtonTapped
             case switchAccount(String)
             case removeAccount(String)
@@ -206,26 +170,13 @@ public struct MainTabFeature {
         }
     }
 
-    @Dependency(\.connectivity) var connectivity
-    @Dependency(\.deviceSaver) var deviceSaver
     @Dependency(\.shareUploads) var shareUploads
     @Dependency(\.launchFolders) var launchFolders
     @Dependency(\.uuid) var uuid
-    @Dependency(\.date) var date
-    @Dependency(\.continuousClock) var clock
-    @Dependency(\.finder) var finder
     #if os(macOS)
         @Dependency(\.transferNotifications) var transferNotifications
         @Dependency(\.window) var window
     #endif
-    @Dependency(\.clientCertificateClient) var clientCertificateClient
-
-    enum CancelID { case connectivity, offlineRunReveal }
-
-    /// Coming back to the app refetches every open folder and checks offline pins. A Mac user
-    /// switches apps all day, so there it waits this long since the last time.
-    static let macActiveSyncInterval: TimeInterval = 30
-    static let offlineRevealDelay: Duration = .milliseconds(700)
 
     public init() {}
 
@@ -277,6 +228,9 @@ public struct MainTabFeature {
             Scope(state: \.trash, action: \.trash) {
                 TrashFeature()
             }
+            Scope(state: \.session, action: \.session) {
+                SessionLifecycleFeature()
+            }
             Scope(state: \.uploads, action: \.uploads) {
                 UploadsFeature()
             }
@@ -285,6 +239,9 @@ public struct MainTabFeature {
             }
             Scope(state: \.offline, action: \.offline) {
                 OfflineDownloadsFeature()
+            }
+            Scope(state: \.transfers, action: \.transfers) {
+                TransfersFeature()
             }
             Scope(state: \.offlineManage, action: \.offlineManage) {
                 OfflineManageFeature()
@@ -308,31 +265,13 @@ public struct MainTabFeature {
             }
         }
         .onChange(of: \.uploads.isActive) { _, _ in
-            Reduce { state, _ in
-                state.closedTransfers.remove(.uploads)
-                return .none
-            }
+            Reduce { _, _ in .send(.transfers(.queueActivityChanged(.uploads))) }
         }
         .onChange(of: { $0.downloadQueue.isActive || $0.offlineProgress.isActive }) { _, _ in
-            Reduce { state, _ in
-                state.closedTransfers.remove(.downloads)
-                return .none
-            }
+            Reduce { _, _ in .send(.transfers(.queueActivityChanged(.downloads))) }
         }
         .onChange(of: { $0.offlineProgress.isActive }) { _, isActive in
-            Reduce { state, _ in
-                guard isActive else {
-                    state.offlineRunReveal = .hidden
-                    return .cancel(id: CancelID.offlineRunReveal)
-                }
-                state.offlineRunReveal = .pending
-                let clock = clock
-                return .run { send in
-                    try await clock.sleep(for: Self.offlineRevealDelay)
-                    await send(.offlineRunRevealElapsed)
-                }
-                .cancellable(id: CancelID.offlineRunReveal, cancelInFlight: true)
-            }
+            Reduce { _, _ in .send(.transfers(.offlineRunChanged(isActive: isActive))) }
         }
         #if os(macOS)
         .onChange(of: \.uploads.remainingCount) { old, new in

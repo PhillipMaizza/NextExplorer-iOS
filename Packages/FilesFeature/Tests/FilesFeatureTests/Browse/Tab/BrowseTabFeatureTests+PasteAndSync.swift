@@ -66,7 +66,7 @@ extension BrowseTabFeatureTests {
         await store.send(.path(.element(id: id, action: .pasteTapped(keepItemsAfterCopy: false))))
         await store.receive(\.path[id: id].transfer.run) {
             $0.path[id: id]?.isPerformingFileAction = true
-            $0.path[id: id]?.transferPhase = .running(BrowseFeature.TransferRetry(
+            $0.path[id: id]?.transfer.phase = .running(BrowseFeature.TransferRetry(
                 items: [misc], destination: TestFolder.docs, operation: .copy, shouldClearClipboard: true,
                 resolution: .keepBoth, itemsToReplace: []
             ), progress: 0)
@@ -83,12 +83,12 @@ extension BrowseTabFeatureTests {
         transfer.open()
         await store.receive(\.path[id: id].transfer.transferResponse.success) {
             $0.path[id: id]?.isPerformingFileAction = false
-            $0.path[id: id]?.transferPhase = .idle
+            $0.path[id: id]?.transfer.phase = .idle
             $0.path[id: id]?.$clipboard.withLock { $0 = nil }
             $0.path[id: id]?.$undoStack.withLock { $0 = [FileUndoEntry(.created([copy]))] }
         }
         await store.receive(\.path[id: id].transfer.delegate.transferred) {
-            $0.path[id: id]?.transferSuccessMessage = BrowseFixtures
+            $0.path[id: id]?.transfer.transferSuccessMessage = BrowseFixtures
                 .onScreenTransferMessage(L10n.Browse.transferCopied(1))
             if let toast = BrowseFixtures.onScreenTransferToast(L10n.Browse.transferCopied(1)) {
                 $0.path[id: id]?.toast.raise(toast)
@@ -125,6 +125,7 @@ extension BrowseTabFeatureTests {
             $0.root.phase = .loaded
             $0.root.access = readOnlyAccess
         }
+        await store.receive(\.root.offline.availabilityRequested)
         await store.receive(.root(.delegate(.listingAnswered(.ok))))
         try await favoritesCalls.arrival(0)
         favoritesCalls.release(0)
@@ -137,6 +138,7 @@ extension BrowseTabFeatureTests {
             $0.path[id: id]?.awaitedArrivalIDs = []
             $0.path[id: id]?.arrivalChecksLeft = 0
         }
+        await store.receive(\.path[id: id].offline.availabilityRequested)
         await store.receive(.path(.element(id: id, action: .delegate(.listingAnswered(.ok)))))
         await store.receive(\.path[id: id].offline.offlineAvailabilityComputed)
         try await favoritesCalls.arrival(1)
@@ -230,6 +232,7 @@ extension BrowseTabFeatureTests {
             $0.path[id: id]?.phase = .loaded
             $0.path[id: id]?.access = readOnlyAccess
         }
+        await store.receive(\.path[id: id].offline.availabilityRequested)
         await store.receive(.path(.element(id: id, action: .delegate(.listingAnswered(.ok)))))
         await store.receive(\.path[id: id].favoritesResponse) {
             $0.path[id: id]?.hasLoadedFavorites = true
@@ -239,6 +242,7 @@ extension BrowseTabFeatureTests {
             $0.root.phase = .loaded
             $0.root.access = readOnlyAccess
         }
+        await store.receive(\.root.offline.availabilityRequested)
         await store.receive(.root(.delegate(.listingAnswered(.ok))))
         await store.receive(\.root.favoritesResponse) {
             $0.root.hasLoadedFavorites = true

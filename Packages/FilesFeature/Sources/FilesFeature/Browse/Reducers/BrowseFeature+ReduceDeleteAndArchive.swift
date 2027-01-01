@@ -9,31 +9,30 @@ extension BrowseFeature {
     func reduceDeleteOutcome(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case .deleteConfirmedFromPreview:
-            return .merge(
-                .send(.previewDismissed),
-                BrowseDeleteFeature().confirm(&state.deleteContext, deferred: true).map(Action.delete)
-            )
+            return .merge(.send(.previewDismissed), .send(.delete(.deleteConfirmedAfterPreview(permanent: false))))
 
         case .deletePermanentlyConfirmedFromPreview:
-            return .merge(
-                .send(.previewDismissed),
-                BrowseDeleteFeature().confirm(&state.deleteContext, deferred: true, permanent: true)
-                    .map(Action.delete)
-            )
+            return .merge(.send(.previewDismissed), .send(.delete(.deleteConfirmedAfterPreview(permanent: true))))
 
         case let .delete(.delegate(.deleted(result))):
             return applyDeleteResult(&state, result)
 
         case let .extractTapped(item, entryPaths):
-            guard let entryPaths else {
-                return extractZip(&state, ArchivePasswordPrompt(item: item, destination: .newFolder))
-            }
-            return extract(&state, item) { filesClient, serverURL in
-                try await filesClient.extractArchiveEntries(serverURL, item, entryPaths)
-            }
+            let extraction = entryPaths.map { BrowseArchiveFeature.Extraction.entries(item, $0) }
+                ?? .zip(ArchivePasswordPrompt(item: item, destination: .newFolder))
+            return extract(state, item, extraction)
 
         case let .extractHereTapped(item):
-            return extractZip(&state, ArchivePasswordPrompt(item: item, destination: .currentFolder))
+            return extract(state, item, .zip(ArchivePasswordPrompt(item: item, destination: .currentFolder)))
+
+        case let .archivePasswordSubmitted(password):
+            let canExtract = state.archivePasswordPrompt.map { state.actions(for: $0.item).canExtract } ?? false
+            return .send(.archive(.archivePasswordSubmitted(
+                password, canExtract: canExtract, screenWork: state.inFlight
+            )))
+
+        case .archivePasswordCancelled:
+            return .send(.archive(.archivePasswordCancelled(screenWork: state.inFlight)))
 
         default:
             return reduceArchivePassword(&state, action)
@@ -44,7 +43,7 @@ extension BrowseFeature {
         switch action {
         case let .archive(.delegate(.extracted(extracted))):
             let here = extracted.filter { $0.path == state.directoryPath }
-            guard !here.isEmpty else { return refreshSearch(&state) }
+            guard !here.isEmpty else { return refreshSearch(state) }
             for item in here where state.items[id: item.id] == nil {
                 state.items.append(item)
             }
@@ -65,13 +64,13 @@ extension BrowseFeature {
             return refetchAfterAmbiguousFailure(&state, error)
 
         case let .compressTapped(item):
-            return compress(&state, items: [item])
+            return compress(state, items: [item])
 
         case .compressSelectionTapped:
-            return compress(&state, items: state.selectedItems)
+            return compress(state, items: state.selectedItems)
 
         case let .archive(.delegate(.compressed(compressed))):
-            guard compressed.path == state.directoryPath else { return refreshSearch(&state) }
+            guard compressed.path == state.directoryPath else { return refreshSearch(state) }
             state.items.append(compressed)
             state.selectedItemIDs = [compressed.id]
             state.scrollTargetID = compressed.id

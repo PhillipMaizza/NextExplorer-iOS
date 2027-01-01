@@ -55,7 +55,7 @@
             }
             .regularChromeBackground()
             .onKeyPress(.escape) {
-                guard store.settings.accountPanel.isOpen else { return .ignored }
+                guard store.settings.account.accountPanel.isOpen else { return .ignored }
                 closeAccountPanel()
                 return .handled
             }
@@ -103,7 +103,7 @@
         }
 
         private func closeAccountPanel() {
-            guard store.settings.accountPanel.isOpen else { return }
+            guard store.settings.account.accountPanel.isOpen else { return }
             store.send(.settings(.account(.accountPanelChanged(.closed))))
         }
 
@@ -113,7 +113,7 @@
 
         private var accountPanelOverlay: some View {
             ZStack(alignment: .bottomLeading) {
-                if store.settings.accountPanel.isOpen {
+                if store.settings.account.accountPanel.isOpen {
                     Color.clear
                         .contentShape(Rectangle())
                         .onTapGesture { closeAccountPanel() }
@@ -129,7 +129,7 @@
                     )
                 }
             }
-            .animation(DSMotion.pop, value: store.settings.accountPanel.isOpen)
+            .animation(DSMotion.pop, value: store.settings.account.accountPanel.isOpen)
         }
 
         private var resizeHandle: some View {

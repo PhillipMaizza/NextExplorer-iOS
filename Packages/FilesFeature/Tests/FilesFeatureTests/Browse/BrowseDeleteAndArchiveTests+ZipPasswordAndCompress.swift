@@ -19,9 +19,23 @@ extension BrowseDeleteAndArchiveTests {
     }
 
     func submitArchivePassword(_ store: TestStoreOf<BrowseFeature>, _ password: String) async {
-        await store.send(.archive(.archivePasswordSubmitted(password))) {
+        await store.send(.archivePasswordSubmitted(password))
+        await store.receive(\.archive.archivePasswordSubmitted) {
             $0.isPerformingFileAction = true
-            $0.fileActionProgressMessage = "Extracting…"
+            $0.archive.inFlight = .fileAction
+            $0.archive.fileActionProgressMessage = "Extracting…"
+        }
+    }
+
+    func receivePasswordAsked(
+        _ store: TestStoreOf<BrowseFeature>,
+        _ prompt: @escaping (inout BrowseFeature.State) -> Void
+    ) async {
+        await store.receive(\.archive.archivePasswordRequired) {
+            $0.isPerformingFileAction = false
+            $0.archive.inFlight = []
+            $0.archive.fileActionProgressMessage = nil
+            prompt(&$0)
         }
     }
 
@@ -35,27 +49,23 @@ extension BrowseDeleteAndArchiveTests {
         }
         let prompt = BrowseFeature.ArchivePasswordPrompt(item: archive, destination: .newFolder)
 
-        await store.send(.extractTapped(archive)) {
+        await store.send(.extractTapped(archive))
+        await store.receive(\.archive.extractRequested) {
             $0.isPerformingFileAction = true
-            $0.fileActionProgressMessage = "Extracting…"
+            $0.archive.inFlight = .fileAction
+            $0.archive.fileActionProgressMessage = "Extracting…"
         }
-        await store.receive(\.archive.archivePasswordRequired) {
-            $0.isPerformingFileAction = false
-            $0.fileActionProgressMessage = nil
-            $0.archivePasswordPrompt = prompt
-        }
-        await store.send(.archive(.archivePasswordSubmitted("")))
+        await receivePasswordAsked(store) { $0.archive.archivePasswordPrompt = prompt }
+        await store.send(.archivePasswordSubmitted(""))
+        await store.receive(\.archive.archivePasswordSubmitted)
         await submitArchivePassword(store, BrowseDeleteAndArchiveConstants.wrongPassword)
-        await store.receive(\.archive.archivePasswordRequired) {
-            $0.isPerformingFileAction = false
-            $0.fileActionProgressMessage = nil
-            $0.archivePasswordPrompt?.invalidAttempts = 1
-        }
+        await receivePasswordAsked(store) { $0.archive.archivePasswordPrompt?.invalidAttempts = 1 }
         await submitArchivePassword(store, BrowseDeleteAndArchiveConstants.rightPassword)
         await store.receive(\.archive.extractResponse.success) {
             $0.isPerformingFileAction = false
-            $0.fileActionProgressMessage = nil
-            $0.archivePasswordPrompt = nil
+            $0.archive.inFlight = []
+            $0.archive.fileActionProgressMessage = nil
+            $0.archive.archivePasswordPrompt = nil
         }
         await store.receive(\.archive.delegate.extracted) {
             $0.items = [archive, extracted]
@@ -77,17 +87,24 @@ extension BrowseDeleteAndArchiveTests {
             $0.filesClient.extractZipHere = { _, _, _ in throw FilesClientError.archivePasswordRequired }
         }
 
-        await store.send(.extractHereTapped(archive)) {
+        await store.send(.extractHereTapped(archive))
+        await store.receive(\.archive.extractRequested) {
             $0.isPerformingFileAction = true
-            $0.fileActionProgressMessage = "Extracting…"
+            $0.archive.inFlight = .fileAction
+            $0.archive.fileActionProgressMessage = "Extracting…"
         }
         await store.receive(\.archive.archivePasswordRequired) {
             $0.isPerformingFileAction = false
-            $0.fileActionProgressMessage = nil
-            $0.archivePasswordPrompt = BrowseFeature.ArchivePasswordPrompt(item: archive, destination: .currentFolder)
+            $0.archive.inFlight = []
+            $0.archive.fileActionProgressMessage = nil
+            $0.archive.archivePasswordPrompt = BrowseFeature.ArchivePasswordPrompt(
+                item: archive,
+                destination: .currentFolder
+            )
         }
-        await store.send(.archive(.archivePasswordCancelled)) {
-            $0.archivePasswordPrompt = nil
+        await store.send(.archivePasswordCancelled)
+        await store.receive(\.archive.archivePasswordCancelled) {
+            $0.archive.archivePasswordPrompt = nil
         }
     }
 
@@ -104,13 +121,16 @@ extension BrowseDeleteAndArchiveTests {
             $0.holdFavorites(favorites)
         }
 
-        await store.send(.compressTapped(folder)) {
+        await store.send(.compressTapped(folder))
+        await store.receive(\.archive.compressRequested) {
             $0.isPerformingFileAction = true
-            $0.fileActionProgressMessage = "Compressing…"
+            $0.archive.inFlight = .fileAction
+            $0.archive.fileActionProgressMessage = "Compressing…"
         }
         await store.receive(\.archive.compressResponse.success) {
             $0.isPerformingFileAction = false
-            $0.fileActionProgressMessage = nil
+            $0.archive.inFlight = []
+            $0.archive.fileActionProgressMessage = nil
         }
         await store.receive(\.archive.delegate.compressed) {
             $0.items = [folder, archive]
@@ -122,6 +142,7 @@ extension BrowseDeleteAndArchiveTests {
         await store.receive(\.itemsResponse.success) {
             $0.phase = .loaded
         }
+        await store.receive(\.offline.availabilityRequested)
         await store.receive(.delegate(.listingAnswered(.ok)))
         await store.receive(\.offline.offlineAvailabilityComputed)
         favorites.open()
@@ -147,13 +168,16 @@ extension BrowseDeleteAndArchiveTests {
             }
         }
 
-        await store.send(.compressSelectionTapped) {
+        await store.send(.compressSelectionTapped)
+        await store.receive(\.archive.compressRequested) {
             $0.isPerformingFileAction = true
-            $0.fileActionProgressMessage = "Compressing…"
+            $0.archive.inFlight = .fileAction
+            $0.archive.fileActionProgressMessage = "Compressing…"
         }
         await store.receive(\.archive.compressResponse.failure) {
             $0.isPerformingFileAction = false
-            $0.fileActionProgressMessage = nil
+            $0.archive.inFlight = []
+            $0.archive.fileActionProgressMessage = nil
         }
         await store.receive(\.archive.delegate.failed) {
             $0.fileActionErrorMessage = FilesClientError.server(statusCode: 403).userMessage

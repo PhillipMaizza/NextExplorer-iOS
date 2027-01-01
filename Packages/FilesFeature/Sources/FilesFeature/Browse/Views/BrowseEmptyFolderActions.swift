@@ -25,7 +25,7 @@ struct BrowseEmptyFolderActions: View {
             } else if store.canUploadHere, !store.isSelecting {
                 MacBrowseDropZone(
                     canCreateFolder: store.createAvailability.canCreateFolder,
-                    onCreateFolder: { store.send(.newItem(.newFolderTapped)) },
+                    onCreateFolder: { store.send(.newFolderTapped) },
                     onUpload: { picker = .files }
                 )
             } else if let guide = store.readOnlyEmptyGuide {
@@ -224,7 +224,7 @@ struct BrowseEmptyFolderActions: View {
                 title: L10n.Browse.actionNewFolder,
                 icon: IconKit.newFolder,
                 shortcut: BrowseShortcut.newFolder,
-                perform: { store.send(.newItem(.newFolderTapped)) }
+                perform: { store.send(.newFolderTapped) }
             ))
         }
         if store.createAvailability.canCreateFile {
@@ -232,7 +232,7 @@ struct BrowseEmptyFolderActions: View {
                 title: L10n.Browse.actionNewFile,
                 icon: IconKit.newFile,
                 shortcut: BrowseShortcut.newFile,
-                perform: { store.send(.newItem(.newFileTapped)) }
+                perform: { store.send(.newFileTapped) }
             ))
         }
         if showsPaste {

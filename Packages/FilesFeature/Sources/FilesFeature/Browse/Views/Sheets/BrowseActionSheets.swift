@@ -87,8 +87,8 @@ struct BrowseActionSheets: ViewModifier {
             ArchivePasswordAlert(
                 prompt: prompt,
                 isBusy: store.isPerformingFileAction,
-                onSubmit: { store.send(.archive(.archivePasswordSubmitted($0))) },
-                onCancel: { store.send(.archive(.archivePasswordCancelled)) }
+                onSubmit: { store.send(.archivePasswordSubmitted($0)) },
+                onCancel: { store.send(.archivePasswordCancelled) }
             )
         }
     }
@@ -118,8 +118,8 @@ struct BrowseActionSheets: ViewModifier {
                 ArchivePasswordSheet(
                     prompt: prompt,
                     isBusy: store.isPerformingFileAction,
-                    onSubmit: { store.send(.archive(.archivePasswordSubmitted($0))) },
-                    onCancel: { store.send(.archive(.archivePasswordCancelled)) }
+                    onSubmit: { store.send(.archivePasswordSubmitted($0)) },
+                    onCancel: { store.send(.archivePasswordCancelled) }
                 )
             }
         }
@@ -158,7 +158,7 @@ struct BrowseActionSheets: ViewModifier {
 
     private func cancelArchivePassword() {
         if store.archivePasswordPrompt != nil {
-            store.send(.archive(.archivePasswordCancelled))
+            store.send(.archivePasswordCancelled)
         }
     }
 
@@ -176,7 +176,7 @@ struct BrowseActionSheets: ViewModifier {
 
     /// The folder picker over whichever surface is frontmost.
     private var destinationPickerBinding: Binding<StoreOf<DestinationPickerFeature>?> {
-        let scoped = $store.scope(state: \.destinationPicker, action: \.transfer.destinationPicker)
+        let scoped = $store.scope(state: \.transfer.destinationPicker, action: \.transfer.destinationPicker)
         return Binding(
             get: { isFrontmost ? scoped.wrappedValue : nil },
             set: { scoped.wrappedValue = $0 }
@@ -213,7 +213,7 @@ struct BrowseActionSheets: ViewModifier {
     private var keptSheet: DSAlertSheet {
         BrowseDeleteCopy.keptAlert(
             store.keptDeletes,
-            onDeletePermanently: { store.send(.delete(.keptDeletePermanentlyConfirmed)) },
+            onDeletePermanently: { store.send(.keptDeletePermanentlyConfirmed) },
             onDismiss: { store.send(.delete(.keptDeleteDismissed)) }
         )
     }
@@ -323,10 +323,10 @@ struct BrowseListSheets: ViewModifier {
 
     private var bulkDeleteAlert: DSAlertSheet {
         BrowseDeleteCopy.alert(
-            title: BrowseDeleteCopy.bulkTitle(selected: store.selectedItems),
+            title: BrowseDeleteCopy.bulkTitle(selected: store.bulkDeleteItems),
             check: store.deleteImpactCheck,
-            onConfirm: { store.send(.delete(.bulkDeleteConfirmed)) },
-            onDeletePermanently: { store.send(.delete(.bulkDeletePermanentlyConfirmed)) },
+            onConfirm: { store.send(.bulkDeleteConfirmed) },
+            onDeletePermanently: { store.send(.bulkDeletePermanentlyConfirmed) },
             onDismiss: { store.send(.delete(.bulkDeleteCancelled)) }
         )
     }
@@ -352,7 +352,7 @@ struct BrowseListSheets: ViewModifier {
             additionalRule: { [items = store.items] name in
                 FileNameValidation.takenMessage(name, in: items)
             },
-            onConfirm: { store.send(.newItem(.newFolderConfirmed($0))) },
+            onConfirm: { store.send(.newFolderConfirmed($0)) },
             onCancel: { store.send(.newItem(.newFolderCancelled)) }
         )
     }
@@ -364,14 +364,14 @@ struct BrowseListSheets: ViewModifier {
             placeholder: L10n.Browse.newFilePlaceholder,
             confirmTitle: L10n.Browse.newFolderConfirm,
             isBusy: store.isPerformingFileAction,
-            additionalRule: { [extensions = store.newFileServerExtensions, items = store.items] name in
+            additionalRule: { [extensions = store.newItem.newFileServerExtensions, items = store.items] name in
                 EditableTextFiles.isEditable(name: name, serverExtensions: extensions)
                     ? FileNameValidation.takenMessage(name, in: items)
                     : L10n.Browse.newFileTypeHint
             },
             hint: L10n.Browse.newFileTypeHint,
             shouldCapitalizeWords: false,
-            onConfirm: { store.send(.newItem(.newFileConfirmed($0))) },
+            onConfirm: { store.send(.newFileConfirmed($0)) },
             onCancel: { store.send(.newItem(.newFileCancelled)) }
         )
     }

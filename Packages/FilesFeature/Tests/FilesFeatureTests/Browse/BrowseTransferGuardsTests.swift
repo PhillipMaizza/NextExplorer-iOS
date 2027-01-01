@@ -3,6 +3,7 @@ import CoreModels
 import FilesClient
 @testable import FilesFeature
 import Foundation
+import Localization
 import Testing
 import TestUtils
 
@@ -42,7 +43,7 @@ struct BrowseTransferGuardsTests {
     @Test("Perform starts the transfer even while a file action is in flight, unlike run")
     func performIgnoresInFlight() async {
         var state = BrowseTransferFeature.State(serverURL: BrowseTestSupport.serverURL, directoryPath: TestFolder.docs)
-        state.inFlight = .fileAction
+        state.phase = .running(Constants.retry, progress: 0.5)
         let store = TestStore(initialState: state) {
             BrowseTransferFeature()
         } withDependencies: {
@@ -51,15 +52,16 @@ struct BrowseTransferGuardsTests {
             }
         }
 
-        await store.send(.run(Constants.retry))
+        await store.send(.run(Constants.retry, onScreen: [], screenWork: .fileAction))
         await store.send(.perform(Constants.retry)) {
             $0.phase = .running(Constants.retry, progress: 0)
         }
         await store.receive(\.transferResponse.success) {
-            $0.inFlight = []
             $0.phase = .idle
         }
-        await store.receive(\.delegate.transferred)
+        await store.receive(\.delegate.transferred) {
+            $0.transferSuccessMessage = L10n.Browse.transferCopied(1)
+        }
     }
 
     @Test("Cancel is ignored while a prompt or a failure is showing", arguments: [
@@ -85,15 +87,15 @@ struct BrowseTransferGuardsTests {
             }
         }
 
-        await store.send(.run(retry)) {
-            $0.inFlight = .fileAction
+        await store.send(.run(retry, onScreen: [], screenWork: [])) {
             $0.phase = .running(retry, progress: 0)
         }
         await store.receive(\.transferResponse.success) {
-            $0.inFlight = []
             $0.phase = .idle
         }
-        await store.receive(\.delegate.transferred)
+        await store.receive(\.delegate.transferred) {
+            $0.transferSuccessMessage = L10n.Browse.transferMoved(1)
+        }
     }
 
     @Test("An answer arriving with no transfer on record is reported without a retry to keep")

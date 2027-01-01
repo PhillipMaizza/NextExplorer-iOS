@@ -125,16 +125,16 @@
         }
 
         func showAll() {
-            store.send(.transferSheetPresented(.downloads))
+            store.send(.transfers(.transferSheetPresented(.downloads)))
         }
 
         func finishedNotification() -> DSToastMessage? {
-            guard !isActive, hasFailures, store.transferSheet != .downloads else { return nil }
+            guard !isActive, hasFailures, store.transfers.transferSheet != .downloads else { return nil }
             return TransferQueue.downloads.finishedToast(failureTitle, clear: clear, retry: retry)
         }
 
         func notification() -> DSToastMessage? {
-            guard isActive, store.transferSheet != .downloads else { return nil }
+            guard isActive, store.transfers.transferSheet != .downloads else { return nil }
             return .transfer(
                 title,
                 id: TransferQueue.downloads.rawValue,
@@ -144,7 +144,7 @@
                     cancelTitle: TransferQueue.downloads.cancelTitle,
                     cancel: cancel
                 ),
-                action: (L10n.Menu.showAll, { store.send(.transferToastShowAllTapped(.downloads)) })
+                action: (L10n.Menu.showAll, { store.send(.transfers(.transferToastShowAllTapped(.downloads))) })
             )
         }
     }

@@ -54,22 +54,22 @@ extension BrowseFeature {
             let items = state.items.filter { item in
                 ids.contains(item.id) && item.id != folder.id && !folder.id.hasPrefix(item.id + "/")
             }
-            return runTransfer(TransferRetry(
+            return runTransfer(state, TransferRetry(
                 items: Array(items), destination: folder.id, operation: .move, shouldClearClipboard: false
             ))
 
         case .infoSelectionTapped:
             if state.isSearching {
                 guard !state.isInspectorOpen else { return .send(.inspector(.infoDismissed)) }
-                let close = closeInfo(&state)
-                state.infoSource = .search(nil)
-                return close
+                return .send(.inspector(.searchPanelOpened))
             }
             let items = state.selectedItems
             #if os(macOS)
                 guard !state.directoryPath.isEmpty else { return .none }
                 if items.count > 1 {
-                    return state.isInfoShowingSelection ? .send(.inspector(.infoDismissed)) : showSelectionInfo(&state)
+                    return state.isInfoShowingSelection
+                        ? .send(.inspector(.infoDismissed))
+                        : .send(.inspector(.selectionInfoShown))
                 }
             #endif
             guard let item = items.count == 1 ? items.first : items.isEmpty ? state.folderItem(now: date.now) : nil
@@ -90,14 +90,6 @@ extension BrowseFeature {
             if outcome.shouldClearClipboard {
                 state.$clipboard.withLock { $0 = nil }
             }
-            #if os(macOS)
-                let isLandingOnScreen = Self.trimmedPath(outcome.result.destination) == state.directoryPath
-            #elseif os(iOS)
-                let isLandingOnScreen = false
-            #endif
-            if !isLandingOnScreen {
-                state.transferSuccessMessage = Self.transferSuccessMessage(for: outcome)
-            }
             let movedFavorites = outcome.operation == .move
                 ? sources.map { repointFavorites(&state, from: $0.id, to: nil) }.contains(true)
                 : false
@@ -113,6 +105,13 @@ extension BrowseFeature {
 
         case .transfer(.delegate(.cancelled)):
             return load(&state)
+
+        case let .transfer(.delegate(.destinationChosen(retry))):
+            return runTransfer(state, retry)
+
+        case .retryTransferTapped:
+            guard let retry = state.transfer.phase.retry else { return .none }
+            return runTransfer(state, retry)
 
         default:
             return .none

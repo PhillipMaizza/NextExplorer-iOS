@@ -45,7 +45,7 @@
         }
 
         private var isShown: Bool {
-            store.transferSheet != nil
+            store.transfers.transferSheet != nil
         }
 
         var body: some View {
@@ -58,7 +58,7 @@
                             .accessibilityHidden(true)
                             .transition(.opacity)
                     }
-                    switch store.transferSheet {
+                    switch store.transfers.transferSheet {
                     case .uploads:
                         UploadsView(
                             store: store.scope(state: \.uploads, action: \.uploads),
@@ -84,7 +84,7 @@
         }
 
         private func dismiss() {
-            store.send(.transferSheetPresented(nil))
+            store.send(.transfers(.transferSheetPresented(nil)))
         }
 
         private func transition(_ queue: TransferQueue, isActive: Bool, in proxy: GeometryProxy) -> AnyTransition {
@@ -98,7 +98,7 @@
         }
 
         private func target(_ queue: TransferQueue, isActive: Bool, in proxy: GeometryProxy) -> CGRect? {
-            if isActive, !store.closedTransfers.contains(queue) {
+            if isActive, !store.transfers.closedTransfers.contains(queue) {
                 return CGRect(
                     x: proxy.size.width - Metrics.notificationInset - Metrics.notificationWidth,
                     y: proxy.size.height - Metrics.notificationInset - Metrics.notificationHeight,
@@ -135,7 +135,7 @@
             serverURL: SampleServer.cloudURL,
             user: User.preview
         )
-        state.transferSheet = .uploads
+        state.transfers.transferSheet = .uploads
         return Color.regularChrome
             .overlay {
                 MacTransferPanelLayer(

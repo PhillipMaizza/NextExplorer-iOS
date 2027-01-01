@@ -49,11 +49,12 @@ struct OfflineTabPinnedFileTests {
                 serverURL: BrowseTestSupport.serverURL,
                 folderTitle: SampleName.photos
             )
-            host.offlineItemIDs = [TestPath.photosPhoto]
-            host.offlinePinnedItemIDs = [TestPath.photosPhoto]
+            host.offline.offlineItemIDs = [TestPath.photosPhoto]
+            host.offline.offlinePinnedItemIDs = [TestPath.photosPhoto]
             $0.previewCover.host = host
         }
         await store.receive(\.previewCover.host.rowTapped)
+        await store.receive(\.previewCover.host.preview.opened)
     }
 
     @Test("A pinned file opens in a preview of the copy kept on the device")
@@ -88,9 +89,11 @@ struct OfflineTabPinnedFileTests {
         let store = makeStore()
         await openPhoto(store)
 
-        await store.send(.previewCover(.host(.presented(.previewDismissed)))) {
-            $0.previewCover.host?.previewItem = nil
+        await store.send(.previewCover(.host(.presented(.previewDismissed))))
+        await store.receive(.previewCover(.host(.presented(.preview(.dismissed))))) {
+            $0.previewCover.host?.preview.previewItem = nil
         }
+        await store.receive(.previewCover(.host(.presented(.preview(.delegate(.closed))))))
         await store.receive(.previewCover(.host(.presented(.delegate(.previewClosed))))) {
             $0.previewCover.host = nil
         }
@@ -113,8 +116,8 @@ struct OfflineTabPinnedFileTests {
         let store = makeStore()
         await openPhoto(store)
 
-        #expect(store.state.previewCover.host?.offlinePinnedItemIDs == [keptPhoto.id])
-        #expect(store.state.previewCover.host?.offlineItemIDs == [keptPhoto.id])
+        #expect(store.state.previewCover.host?.offline.offlinePinnedItemIDs == [keptPhoto.id])
+        #expect(store.state.previewCover.host?.offline.offlineItemIDs == [keptPhoto.id])
         #expect(store.state.previewCover.host?.access == nil, "Offered even before any folder access is known")
     }
 
@@ -123,8 +126,12 @@ struct OfflineTabPinnedFileTests {
         let store = makeStore()
         await openPhoto(store)
 
-        await store.send(.previewCover(.host(.presented(.offlineToggleTapped(keptPhoto))))) {
-            $0.previewCover.host?.offlineRemoval = OfflineRemovalRequest(paths: [keptPhoto.id], names: [keptPhoto.name])
+        await store.send(.previewCover(.host(.presented(.offlineToggleTapped(keptPhoto)))))
+        await store.receive(\.previewCover.host.presented.offline.removalRequested) {
+            $0.previewCover.host?.offline.offlineRemoval = OfflineRemovalRequest(
+                paths: [keptPhoto.id],
+                names: [keptPhoto.name]
+            )
         }
         await store
             .send(.previewCover(.host(.presented(.delegate(.offlineUnpinRequested(path: TestPath.photosPhoto))))))

@@ -49,7 +49,7 @@ struct OfflineSettingsSection: View {
                         if progress.phase == .waitingForNetwork {
                             OfflineWaitingNote(
                                 onResync: store
-                                    .offlineSize > 0 ? { store.send(.offline(.resyncOfflineTapped)) } : nil
+                                    .offline.offlineSize > 0 ? { store.send(.offline(.resyncOfflineTapped)) } : nil
                             )
                         }
                     }
@@ -63,7 +63,7 @@ struct OfflineSettingsSection: View {
                     DSNote(message, kind: .error)
                 }
 
-                if !progress.isActive, store.offlineSize > 0 {
+                if !progress.isActive, store.offline.offlineSize > 0 {
                     if filter.matches(L10n.Offline.resyncRow) {
                         DSNavigationRow(
                             title: L10n.Offline.resyncRow,
@@ -85,7 +85,7 @@ struct OfflineSettingsSection: View {
                         DSNavigationRow(
                             title: L10n.Offline.removeRow,
                             icon: IconKit.delete,
-                            accessory: .detail(FileSizeFormat.string(store.offlineSize)),
+                            accessory: .detail(FileSizeFormat.string(store.offline.offlineSize)),
                             role: .destructive
                         ) {
                             store.send(.offline(.removeOfflineTapped))
@@ -108,8 +108,8 @@ struct OfflineSettingsSection: View {
     }
 
     private var footerText: String {
-        if progress.phase == .completed, store.offlineSize > 0 {
-            return L10n.Offline.available(FileSizeFormat.string(store.offlineSize))
+        if progress.phase == .completed, store.offline.offlineSize > 0 {
+            return L10n.Offline.available(FileSizeFormat.string(store.offline.offlineSize))
         }
         return L10n.Offline.footnote
     }
@@ -177,7 +177,7 @@ private func offlinePreviewStore(
         $0.currentName = SampleName.reportPDF
     }
     var state = SettingsFeature.State(serverURL: PreviewFixture.serverURL, user: PreviewFixture.user)
-    state.offlineSize = offlineSize
+    state.offline.offlineSize = offlineSize
     return Store(initialState: state) { SettingsFeature() }
 }
 

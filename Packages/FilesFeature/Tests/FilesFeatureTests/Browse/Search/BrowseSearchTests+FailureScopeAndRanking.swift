@@ -17,13 +17,15 @@ extension BrowseSearchTests {
         }
 
         await store.send(.search(.searchQueryChanged(TestSearch.term))) {
-            $0.searchQuery = TestSearch.term
-            $0.searchResults = []
-            $0.searchPhase = .loading
+            $0.search.searchQuery = TestSearch.term
+        }
+        await store.receiveSearchStart {
+            $0.search.searchResults = []
+            $0.search.searchPhase = .loading
         }
         await clock.advance(by: FilesClient.searchDebounce)
         await store.receive(\.search.searchResultsResponse) {
-            $0.searchPhase = .failed(L10n.Browse.searchFailed)
+            $0.search.searchPhase = .failed(L10n.Browse.searchFailed)
         }
         #expect(store.state.searchFailureMessage == L10n.Browse.searchFailed)
         #expect(store.state.fileActionErrorMessage == nil)
@@ -32,7 +34,7 @@ extension BrowseSearchTests {
     @Test("Switching to Everywhere with a query already typed searches at once, without the typing wait")
     func changingScopeToEverywhereWithAnExistingQueryTriggersANetworkSearch() async {
         var state = BrowseFixtures.state()
-        state.searchQuery = TestSearch.term
+        state.search.searchQuery = TestSearch.term
         let result = SearchResultItem(
             name: SampleName.vacationJPG,
             path: SampleName.photos,
@@ -45,14 +47,16 @@ extension BrowseSearchTests {
         }
 
         await store.send(.search(.searchScopeChanged(.everywhere))) {
-            $0.searchScope = .everywhere
-            $0.searchResults = []
-            $0.searchPhase = .loading
+            $0.search.searchScope = .everywhere
+        }
+        await store.receiveSearchStart {
+            $0.search.searchResults = []
+            $0.search.searchPhase = .loading
         }
         await store.receive(\.search.searchResultsResponse) {
-            $0.searchPhase = .loaded
-            $0.searchAnsweredTerm = TestSearch.term
-            $0.searchResults = [result]
+            $0.search.searchPhase = .loaded
+            $0.search.searchAnsweredTerm = TestSearch.term
+            $0.search.searchResults = [result]
         }
     }
 
@@ -102,23 +106,25 @@ extension BrowseSearchTests {
     ) async {
         let (closest, content) = (ranked.closest, ranked.content)
         await store.send(.search(.searchQueryChanged(Constants.zetas))) {
-            $0.searchQuery = Constants.zetas
-            $0.searchLimit = 100
-            $0.searchPhase = .loading
+            $0.search.searchQuery = Constants.zetas
+            $0.search.searchLimit = 100
+        }
+        await store.receiveSearchStart {
+            $0.search.searchPhase = .loading
         }
         await clock.advance(by: FilesClient.searchDebounce)
         await store.receive(\.search.searchResultsResponse) {
-            $0.searchAnsweredTerm = Constants.zetas
-            $0.searchPhase = .loaded
-            $0.searchResults = [closest, content]
-            $0.searchShortfall = .firstOnly(count: 100)
+            $0.search.searchAnsweredTerm = Constants.zetas
+            $0.search.searchPhase = .loaded
+            $0.search.searchResults = [closest, content]
+            $0.search.searchShortfall = .firstOnly(count: 100)
         }
     }
 
     @Test("The server's ranking is kept, Show more widens it without a debounce, and a new query starts over")
     func searchKeepsTheServerRankingAndShowMoreWidensIt() async {
         var state = BrowseFixtures.state()
-        state.searchScope = .everywhere
+        state.search.searchScope = .everywhere
         let ranked = rankedResults()
         let (closest, content, more) = (ranked.closest, ranked.content, ranked.more)
         let limits = LockIsolated<[Int?]>([])
@@ -129,28 +135,30 @@ extension BrowseSearchTests {
         }
 
         await store.send(.search(.searchQueryChanged(Constants.zeta))) {
-            $0.searchQuery = Constants.zeta
-            $0.searchResults = []
-            $0.searchPhase = .loading
+            $0.search.searchQuery = Constants.zeta
+        }
+        await store.receiveSearchStart {
+            $0.search.searchResults = []
+            $0.search.searchPhase = .loading
         }
         await clock.advance(by: FilesClient.searchDebounce)
         await store.receive(\.search.searchResultsResponse) {
-            $0.searchAnsweredTerm = Constants.zeta
-            $0.searchPhase = .loaded
-            $0.searchResults = [closest, content]
-            $0.searchShortfall = .firstOnly(count: 100)
+            $0.search.searchAnsweredTerm = Constants.zeta
+            $0.search.searchPhase = .loaded
+            $0.search.searchResults = [closest, content]
+            $0.search.searchShortfall = .firstOnly(count: 100)
         }
         #expect(store.state.canShowMoreSearchResults)
 
         await store.send(.search(.searchShowMoreTapped)) {
-            $0.searchLimit = 300
-            $0.searchPhase = .loading
+            $0.search.searchLimit = 300
+            $0.search.searchPhase = .loading
         }
         await store.receive(\.search.searchResultsResponse) {
-            $0.searchAnsweredTerm = Constants.zeta
-            $0.searchPhase = .loaded
-            $0.searchResults = [closest, content, more]
-            $0.searchShortfall = nil
+            $0.search.searchAnsweredTerm = Constants.zeta
+            $0.search.searchPhase = .loaded
+            $0.search.searchResults = [closest, content, more]
+            $0.search.searchShortfall = nil
         }
         #expect(limits.value == [100, 300])
 
@@ -161,7 +169,7 @@ extension BrowseSearchTests {
     @Test("A search that stopped at its time limit says so, and cannot be widened")
     func aSearchStoppedAtItsTimeLimitSaysSo() async {
         var state = BrowseFixtures.state()
-        state.searchScope = .everywhere
+        state.search.searchScope = .everywhere
         let hit = SearchResultItem(
             name: SampleName.vacationJPG,
             path: SampleName.photos,
@@ -180,16 +188,18 @@ extension BrowseSearchTests {
         }
 
         await store.send(.search(.searchQueryChanged(TestSearch.term))) {
-            $0.searchQuery = TestSearch.term
-            $0.searchResults = []
-            $0.searchPhase = .loading
+            $0.search.searchQuery = TestSearch.term
+        }
+        await store.receiveSearchStart {
+            $0.search.searchResults = []
+            $0.search.searchPhase = .loading
         }
         await clock.advance(by: FilesClient.searchDebounce)
         await store.receive(\.search.searchResultsResponse) {
-            $0.searchAnsweredTerm = TestSearch.term
-            $0.searchPhase = .loaded
-            $0.searchResults = [hit]
-            $0.searchShortfall = .stoppedEarly
+            $0.search.searchAnsweredTerm = TestSearch.term
+            $0.search.searchPhase = .loaded
+            $0.search.searchResults = [hit]
+            $0.search.searchShortfall = .stoppedEarly
         }
         #expect(!store.state.canShowMoreSearchResults)
     }
@@ -197,11 +207,11 @@ extension BrowseSearchTests {
     @Test("A one character term is flagged as too short to search, an empty one is not")
     func aTermTooShortForTheServerIsFlagged() {
         var state = BrowseFixtures.state()
-        state.searchQuery = " p "
+        state.search.searchQuery = " p "
         #expect(state.isSearchTermTooShort)
-        state.searchQuery = "pa"
+        state.search.searchQuery = "pa"
         #expect(!state.isSearchTermTooShort)
-        state.searchQuery = ""
+        state.search.searchQuery = ""
         #expect(!state.isSearchTermTooShort)
     }
 
@@ -209,15 +219,16 @@ extension BrowseSearchTests {
     func openingAFolderFromSearchEndsTheSearch() async {
         let result = SearchResultItem(name: Constants.payslips, path: "", kind: SearchResultItem.directoryKind)
         var state = BrowseFixtures.state()
-        state.searchQuery = "pay"
-        state.searchResults = [result]
-        state.searchPhase = .loading
+        state.search.searchQuery = "pay"
+        state.search.searchResults = [result]
+        state.search.searchPhase = .loading
         let store = BrowseFixtures.store(state)
 
-        await store.send(.searchResultTapped(result)) {
-            $0.searchQuery = ""
-            $0.searchResults = nil
-            $0.searchPhase = .idle
+        await store.send(.searchResultTapped(result))
+        await store.receive(\.search.queryCleared) {
+            $0.search.searchQuery = ""
+            $0.search.searchResults = nil
+            $0.search.searchPhase = .idle
         }
         await store.receive(.delegate(.openPath(path: "Payslips", title: "Payslips")))
     }
@@ -243,11 +254,16 @@ extension BrowseSearchTests {
             name: SampleName.clipMP4,
             path: SampleName.media,
             kind: SearchResultItem.fileKind
-        ))) {
-            $0.isPreviewOutsideListing = true
+        )))
+        await store.receive(\.preview.outsideListingMarked) {
+            $0.preview.previewTraits.set(.outsideListing, to: true)
         }
-        await store.receive(.rowTapped(opened)) {
-            $0.previewItem = opened
+        await store.receive(.rowTapped(opened))
+        await store.receive(\.preview.opened) {
+            $0.preview.previewItem = opened
+        }
+        await store.receive(\.offline.previewHitChanged) {
+            $0.offline.previewHitID = opened.id
         }
     }
 }

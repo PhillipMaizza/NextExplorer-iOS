@@ -14,7 +14,7 @@ struct BrowseFolderSizeTests {
 
     private func loadedState(mode: FolderSizeMode = .full) -> BrowseFeature.State {
         var state = BrowseFixtures.loadedState(items: [docs, notesFile])
-        state.folderSizeMode = mode
+        state.folderSizing.folderSizeMode = mode
         return state
     }
 
@@ -32,8 +32,10 @@ struct BrowseFolderSizeTests {
         }
 
         await store.send(.folderSizes(.folderSizesDue(attempt: 0)))
+        await store.receive(\.folderSizes.delegate.listingWanted)
+        await store.receive(\.folderSizes.load)
         await store.receive(\.folderSizes.folderSizesResponse) {
-            $0.folderSizes = [docs.id: 2048]
+            $0.folderSizing.folderSizes = [docs.id: 2048]
         }
 
         #expect(asked.value == [docs.id])
@@ -49,7 +51,9 @@ struct BrowseFolderSizeTests {
         }
 
         await store.send(.folderSizes(.folderSizesDue(attempt: 0)))
-        #expect(store.state.folderSizes.isEmpty)
+        await store.receive(\.folderSizes.delegate.listingWanted)
+        await store.receive(\.folderSizes.load)
+        #expect(store.state.folderSizing.folderSizes.isEmpty)
     }
 
     @Test("A size the server is still working on is read again after a wait, then left alone once settled")
@@ -70,13 +74,17 @@ struct BrowseFolderSizeTests {
         }
 
         await store.send(.folderSizes(.folderSizesDue(attempt: 0)))
+        await store.receive(\.folderSizes.delegate.listingWanted)
+        await store.receive(\.folderSizes.load)
         await store.receive(\.folderSizes.folderSizesResponse) {
-            $0.folderSizes = [docs.id: 1]
+            $0.folderSizing.folderSizes = [docs.id: 1]
         }
         await clock.advance(by: BrowseFolderSizesFeature.retryDelays[0])
         await store.receive(\.folderSizes.folderSizesDue)
+        await store.receive(\.folderSizes.delegate.listingWanted)
+        await store.receive(\.folderSizes.load)
         await store.receive(\.folderSizes.folderSizesResponse) {
-            $0.folderSizes = [docs.id: 2]
+            $0.folderSizing.folderSizes = [docs.id: 2]
         }
         #expect(calls.value == 2)
     }
@@ -84,7 +92,7 @@ struct BrowseFolderSizeTests {
     @Test("A folder the indexer has not reached loses any figure it had")
     func unindexedFolderShowsNothing() async {
         var state = loadedState()
-        state.folderSizes[docs.id] = 512
+        state.folderSizing.folderSizes[docs.id] = 512
         let store = BrowseFixtures.store(state) {
             $0.filesClient.folderSizes = { _, paths in
                 Dictionary(uniqueKeysWithValues: paths.map { ($0, FolderSize()) })
@@ -92,8 +100,10 @@ struct BrowseFolderSizeTests {
         }
 
         await store.send(.folderSizes(.folderSizesDue(attempt: 0)))
+        await store.receive(\.folderSizes.delegate.listingWanted)
+        await store.receive(\.folderSizes.load)
         await store.receive(\.folderSizes.folderSizesResponse) {
-            $0.folderSizes = [:]
+            $0.folderSizing.folderSizes = [:]
         }
     }
 
@@ -106,8 +116,10 @@ struct BrowseFolderSizeTests {
         }
 
         await store.send(.folderSizes(.folderSizesDue(attempt: 0)))
+        await store.receive(\.folderSizes.delegate.listingWanted)
+        await store.receive(\.folderSizes.load)
         await store.receive(\.folderSizes.folderSizesResponse) {
-            $0.excludedFolderSizeIDs = [docs.id]
+            $0.folderSizing.excludedFolderSizeIDs = [docs.id]
         }
     }
 
@@ -116,16 +128,17 @@ struct BrowseFolderSizeTests {
         let other = BrowseFixtures.folder(TestFolder.capitalOther)
         var state = loadedState()
         state.items.append(other)
-        state.refreshingFolderSizeIDs = [docs.id]
+        state.folderSizing.refreshingFolderSizeIDs = [docs.id]
         let store = BrowseFixtures.store(state) {
             $0.filesClient.refreshFolderSize = { _, _ in throw FilesClientError.rateLimited }
         }
 
-        await store.send(.folderSizes(.folderSizeRefreshTapped(other.id))) {
-            $0.refreshingFolderSizeIDs = [docs.id, other.id]
+        await store.send(.folderSizeRefreshTapped(other.id))
+        await store.receive(\.folderSizes.refreshRequested) {
+            $0.folderSizing.refreshingFolderSizeIDs = [docs.id, other.id]
         }
         await store.receive(\.folderSizes.folderSizeRefreshResponse) {
-            $0.refreshingFolderSizeIDs = [docs.id]
+            $0.folderSizing.refreshingFolderSizeIDs = [docs.id]
         }
         await store.receive(.folderSizes(.delegate(.refreshFailed(FilesClientError.rateLimited.userMessage)))) {
             $0.fileActionErrorMessage = FilesClientError.rateLimited.userMessage
@@ -142,15 +155,16 @@ struct BrowseFolderSizeTests {
         }
 
         await store.send(.delegate(.directoryContentsChanged))
+        await store.receive(\.folderSizes.load)
         await store.receive(\.folderSizes.folderSizesResponse) {
-            $0.folderSizes = [docs.id: 7]
+            $0.folderSizing.folderSizes = [docs.id: 7]
         }
     }
 
     @Test("A 404 from the sizes route means the server turned the feature off, so it is remembered")
     func missingRouteTurnsTheFeatureOff() async {
         var state = loadedState()
-        state.folderSizes[docs.id] = 5
+        state.folderSizing.folderSizes[docs.id] = 5
         let store = BrowseFixtures.store(state) {
             $0.filesClient.folderSizes = { _, _ in
                 throw FilesClientError.serverMessage(statusCode: 404, message: "off")
@@ -158,9 +172,11 @@ struct BrowseFolderSizeTests {
         }
 
         await store.send(.folderSizes(.folderSizesDue(attempt: 0)))
+        await store.receive(\.folderSizes.delegate.listingWanted)
+        await store.receive(\.folderSizes.load)
         await store.receive(\.folderSizes.folderSizesUnavailable) {
-            $0.folderSizeMode = .off
-            $0.folderSizes = [:]
+            $0.folderSizing.folderSizeMode = .off
+            $0.folderSizing.folderSizes = [:]
         }
     }
 
@@ -192,21 +208,26 @@ struct BrowseFolderSizeTests {
             }
         }
 
-        await store.send(.folderSizes(.folderSizeRefreshTapped(docs.id))) {
-            $0.refreshingFolderSizeIDs = [docs.id]
+        await store.send(.folderSizeRefreshTapped(docs.id))
+        await store.receive(\.folderSizes.refreshRequested) {
+            $0.folderSizing.refreshingFolderSizeIDs = [docs.id]
         }
         await store.receive(\.folderSizes.folderSizeRefreshResponse)
+        await store.receive(\.folderSizes.delegate.listingWanted)
+        await store.receive(\.folderSizes.load)
         await store.receive(\.folderSizes.folderSizesResponse) {
-            $0.folderSizes = [docs.id: 9]
+            $0.folderSizing.folderSizes = [docs.id: 9]
         }
         // The read repeats on its backoff while the rescan runs, then stops.
         let delays = BrowseFolderSizesFeature.retryDelays
         for (index, delay) in delays.enumerated() {
             await clock.advance(by: delay)
             await store.receive(\.folderSizes.folderSizesDue)
+            await store.receive(\.folderSizes.delegate.listingWanted)
+            await store.receive(\.folderSizes.load)
             if index == delays.count - 1 {
                 await store.receive(\.folderSizes.folderSizesResponse) {
-                    $0.refreshingFolderSizeIDs = []
+                    $0.folderSizing.refreshingFolderSizeIDs = []
                 }
             } else {
                 await store.receive(\.folderSizes.folderSizesResponse)
@@ -223,12 +244,13 @@ struct BrowseFolderSizeTests {
             }
         }
 
-        await store.send(.folderSizes(.folderSizeRefreshTapped(docs.id))) {
-            $0.refreshingFolderSizeIDs = [docs.id]
+        await store.send(.folderSizeRefreshTapped(docs.id))
+        await store.receive(\.folderSizes.refreshRequested) {
+            $0.folderSizing.refreshingFolderSizeIDs = [docs.id]
         }
         await store.receive(\.folderSizes.folderSizeRefreshResponse) {
-            $0.refreshingFolderSizeIDs = []
-            $0.refusedFolderSizeRefreshIDs = [docs.id]
+            $0.folderSizing.refreshingFolderSizeIDs = []
+            $0.folderSizing.refusedFolderSizeRefreshIDs = [docs.id]
         }
         await store.receive(.folderSizes(.delegate(.refreshFailed("Excluded.")))) {
             $0.fileActionErrorMessage = "Excluded."
@@ -240,7 +262,7 @@ struct BrowseFolderSizeTests {
     @Test("A refusal is forgotten when the listing reloads, since one like \"not ready\" passes")
     func refusedRefreshIsOfferedAgainAfterAReload() async {
         var state = loadedState()
-        state.refusedFolderSizeRefreshIDs = [docs.id]
+        state.folderSizing.refusedFolderSizeRefreshIDs = [docs.id]
         let store = BrowseFixtures.store(state) {
             $0.filesClient.folderSizes = { _, _ in [:] }
         }
@@ -249,8 +271,10 @@ struct BrowseFolderSizeTests {
             items: [docs, notesFile],
             access: BrowseTestSupport.fullAccess,
             path: store.state.directoryPath
-        )))) {
-            $0.refusedFolderSizeRefreshIDs = []
+        ))))
+        await store.receive(\.offline.availabilityRequested)
+        await store.receive(\.folderSizes.listingLoaded) {
+            $0.folderSizing.refusedFolderSizeRefreshIDs = []
         }
         await store.receive(.delegate(.listingAnswered(.ok)))
         await store.receive(\.folderSizes.folderSizesResponse)
@@ -267,7 +291,8 @@ struct BrowseFolderSizeTests {
                 return FolderSize()
             }
         }
-        await store.send(.folderSizes(.folderSizeRefreshTapped(notesFile.id)))
+        await store.send(.folderSizeRefreshTapped(notesFile.id))
+        await store.receive(\.folderSizes.refreshRequested)
 
         store.exhaustivity = .on
         let off = BrowseFixtures.store(loadedState(mode: .off)) {
@@ -276,7 +301,8 @@ struct BrowseFolderSizeTests {
                 return FolderSize()
             }
         }
-        await off.send(.folderSizes(.folderSizeRefreshTapped(docs.id)))
+        await off.send(.folderSizeRefreshTapped(docs.id))
+        await off.receive(\.folderSizes.refreshRequested)
     }
 
     @Test("The server's answer for the mode is kept for the folders pushed later")
@@ -290,14 +316,15 @@ struct BrowseFolderSizeTests {
             $0.jsonCacheStore = cache
         }
 
-        await store.send(.serverFeaturesResponse(ServerFeatures(folderSizeMode: .shallow))) {
-            $0.folderSizeMode = .shallow
+        await store.send(.serverFeaturesResponse(ServerFeatures(folderSizeMode: .shallow)))
+        await store.receive(\.folderSizes.modeAdopted) {
+            $0.folderSizing.folderSizeMode = .shallow
         }
         await store.finish()
 
         let pushed = withDependencies { $0.jsonCacheStore = cache } operation: {
             BrowseFixtures.state(TestFolder.docs, title: TestFolder.docs)
         }
-        #expect(pushed.folderSizeMode == .shallow)
+        #expect(pushed.folderSizing.folderSizeMode == .shallow)
     }
 }

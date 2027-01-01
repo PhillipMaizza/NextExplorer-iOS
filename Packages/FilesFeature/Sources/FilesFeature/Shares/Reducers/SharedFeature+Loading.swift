@@ -68,6 +68,12 @@ extension SharedFeature {
         )
     }
 
+    func refresh(_ state: inout State) -> Effect<Action> {
+        state.phases.removeAll()
+        state.requestedShareFileIDs.removeAll()
+        return .concatenate(load(&state, segment: state.segment), loadUsers(state))
+    }
+
     func loadUsers(_ state: State) -> Effect<Action> {
         let serverURL = state.serverURL
         let filesClient = filesClient

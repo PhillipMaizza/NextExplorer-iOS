@@ -11,13 +11,13 @@ extension BrowseMoveAndUploadReviewTests {
     @Test("Cancelling a review that is still preparing closes it with nothing to discard")
     func cancellingTheUploadReviewSheetClosesIt() async {
         var state = makeState()
-        state.uploadReview = UploadReviewFeature.State(
+        state.uploads.uploadReview = UploadReviewFeature.State(
             serverURL: BrowseTestSupport.serverURL, startingDestination: SampleName.documents, preparingCount: 1
         )
         let store = BrowseFixtures.store(state)
 
         await store.send(.uploads(.uploadReview(.presented(.delegate(.cancelled))))) {
-            $0.uploadReview = nil
+            $0.uploads.uploadReview = nil
         }
     }
 
@@ -25,7 +25,7 @@ extension BrowseMoveAndUploadReviewTests {
     func cancellingTheUploadReviewSheetDiscardsTheStagedFiles() async {
         var state = makeState()
         let files = [picked(TestFile.aPhoto, id: UUID(0)), picked(TestFile.bText, id: UUID(1))]
-        state.uploadReview = UploadReviewFeature.State(
+        state.uploads.uploadReview = UploadReviewFeature.State(
             serverURL: BrowseTestSupport.serverURL,
             files: files,
             startingDestination: SampleName.documents
@@ -36,7 +36,7 @@ extension BrowseMoveAndUploadReviewTests {
         }
 
         await store.send(.uploads(.uploadReview(.presented(.delegate(.cancelled))))) {
-            $0.uploadReview = nil
+            $0.uploads.uploadReview = nil
         }
         await store.finish()
         #expect(discarded.value == [[
@@ -65,21 +65,21 @@ extension BrowseMoveAndUploadReviewTests {
             }
 
             await store.send(.uploads(.uploadSourcePicked(.documents(urls)))) {
-                $0.uploadReview = UploadReviewFeature.State(
+                $0.uploads.uploadReview = UploadReviewFeature.State(
                     serverURL: BrowseTestSupport.serverURL,
                     startingDestination: SampleName.documents
                 )
             }
             await store.receive(\.uploads.uploadReview.presented.stage) {
-                $0.uploadReview?.preparingCount = 2
+                $0.uploads.uploadReview?.preparingCount = 2
             }
             await store.receive(\.uploads.uploadReview.presented.filePrepared) {
-                $0.uploadReview?.files.append(first)
-                $0.uploadReview?.preparingCount = 1
+                $0.uploads.uploadReview?.files.append(first)
+                $0.uploads.uploadReview?.preparingCount = 1
             }
             await store.receive(\.uploads.uploadReview.presented.filePrepared) {
-                $0.uploadReview?.files.append(second)
-                $0.uploadReview?.preparingCount = 0
+                $0.uploads.uploadReview?.files.append(second)
+                $0.uploads.uploadReview?.preparingCount = 0
             }
             await store.receive(\.uploads.uploadReview.presented.stagingBatchFinished)
         }
