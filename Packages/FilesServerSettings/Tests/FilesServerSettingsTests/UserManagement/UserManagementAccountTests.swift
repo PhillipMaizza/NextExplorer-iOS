@@ -131,10 +131,10 @@ struct UserManagementAccountTests: UserManagementTestSupport {
         )
         let store = makeStore(loadedState([user], detail: "2"), updateUser: { promoted })
 
-        await store.send(.detail(.presented(.grantAdminButtonTapped))) { $0.detail?.userToGrantAdmin = user }
+        await store.send(.detail(.presented(.grantAdminButtonTapped))) { $0.detail?.confirmation = .grantAdmin(user) }
         #expect(calls.value.isEmpty)
         await store.send(.detail(.presented(.grantAdminConfirmed))) {
-            $0.detail?.userToGrantAdmin = nil
+            $0.detail?.confirmation = nil
             $0.detail?.running.insert(.updatingRoles)
         }
         await store.receive(\.detail.presented.rolesResponse.success) {
@@ -159,9 +159,9 @@ struct UserManagementAccountTests: UserManagementTestSupport {
         )
         let store = makeStore(loadedState([editor], detail: "2"), updateUser: { promoted })
 
-        await store.send(.detail(.presented(.grantAdminButtonTapped))) { $0.detail?.userToGrantAdmin = editor }
+        await store.send(.detail(.presented(.grantAdminButtonTapped))) { $0.detail?.confirmation = .grantAdmin(editor) }
         await store.send(.detail(.presented(.grantAdminConfirmed))) {
-            $0.detail?.userToGrantAdmin = nil
+            $0.detail?.confirmation = nil
             $0.detail?.running.insert(.updatingRoles)
         }
         await store.receive(\.detail.presented.rolesResponse.success) {
@@ -183,9 +183,9 @@ struct UserManagementAccountTests: UserManagementTestSupport {
         let user = makeUser(id: "2")
         let store = makeStore(loadedState([makeUser(id: "1", admin: true), user], detail: "2"), deleteUser: {})
 
-        await store.send(.detail(.presented(.deleteUserButtonTapped(user)))) { $0.detail?.userToDelete = user }
+        await store.send(.detail(.presented(.deleteUserButtonTapped(user)))) { $0.detail?.confirmation = .delete(user) }
         await store.send(.detail(.presented(.deleteUserConfirmed))) {
-            $0.detail?.userToDelete = nil
+            $0.detail?.confirmation = nil
             $0.detail?.running = [.removingUser]
         }
         await store.receive(\.detail.presented.deleteUserResponse) { $0.detail?.running = [] }
@@ -202,9 +202,10 @@ struct UserManagementAccountTests: UserManagementTestSupport {
         let other = makeUser(id: "3")
         let store = makeStore(loadedState([makeUser(id: "2"), other], detail: "2"), deleteUser: {})
 
-        await store.send(.detail(.presented(.deleteUserButtonTapped(other)))) { $0.detail?.userToDelete = other }
+        await store
+            .send(.detail(.presented(.deleteUserButtonTapped(other)))) { $0.detail?.confirmation = .delete(other) }
         await store.send(.detail(.presented(.deleteUserConfirmed))) {
-            $0.detail?.userToDelete = nil
+            $0.detail?.confirmation = nil
             $0.detail?.running = [.removingUser]
         }
         await store.receive(\.detail.presented.deleteUserResponse) { $0.detail?.running = [] }

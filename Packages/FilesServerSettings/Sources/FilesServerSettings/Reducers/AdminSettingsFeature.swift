@@ -110,8 +110,8 @@ public struct AdminSettingsFeature {
              .ffmpegSettings(.presented(.delegate(.saved))),
              .searchIndexSettings(.presented(.delegate(.saved))),
              .folderSizeSettings(.presented(.delegate(.saved))),
-             .activityLog(.presented(.saveSettingsResponse(.success))),
-             .trashSettings(.presented(.saveResponse(.success))):
+             .activityLog(.presented(.delegate(.saved))),
+             .trashSettings(.presented(.delegate(.saved))):
             state.savedToast = DSToastNotice(L10n.Settings.changesSaved, after: state.savedToast)
             return .none
 

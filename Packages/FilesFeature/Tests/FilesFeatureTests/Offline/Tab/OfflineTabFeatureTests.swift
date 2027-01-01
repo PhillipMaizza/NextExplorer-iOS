@@ -59,6 +59,7 @@ struct OfflineTabFeatureTests {
         await store.receive(\.downloadsResponse.success) {
             $0.downloads = [refreshed]
         }
+        await store.receive(.delegate(.listed))
     }
 
     @Test

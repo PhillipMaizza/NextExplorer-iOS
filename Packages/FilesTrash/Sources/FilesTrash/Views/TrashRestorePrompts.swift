@@ -46,11 +46,11 @@ struct TrashRestorePrompts: ViewModifier {
     }
 
     private var shareChoiceBinding: Binding<Bool> {
-        .shown(store.awaitingShareChoice != nil)
+        .shown(store.awaiting?.shareChoice != nil)
     }
 
     private var shareChoiceAlert: DSAlertSheet {
-        let request = store.awaitingShareChoice
+        let request = store.awaiting?.shareChoice
         var lines = [L10n.Trash.sharesChooseMessage(request?.shareCount ?? 0)]
         if request?.destination != nil {
             lines.append(L10n.Trash.sharesChooseElsewhere)
@@ -138,7 +138,7 @@ struct TrashTextSheet: View {
         .modifier(TrashRestorePrompts(
             store: Store(initialState: {
                 var state = TrashRestoreFeature.State(serverURL: TrashPreviewData.serverURL)
-                state.awaitingShareChoice = .init(target: .items(["t1"]), destination: "Files", shareCount: 2)
+                state.awaiting = .shareChoice(.init(target: .items(["t1"]), destination: "Files", shareCount: 2))
                 return state
             }()) { TrashRestoreFeature() },
             screenNotice: nil

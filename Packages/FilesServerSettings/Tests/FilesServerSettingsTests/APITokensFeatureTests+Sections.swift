@@ -6,6 +6,16 @@ import Testing
 import TestUtils
 
 extension APITokensFeatureTests {
+    @Test("Opening one token dialog replaces the one before it")
+    func oneDialogAtATime() async {
+        let store = makeStore(tokens: [backup])
+
+        await store.send(.renameButtonTapped(backup)) {
+            $0.dialog = .rename(APITokensFeature.Rename(id: backup.id, name: backup.name))
+        }
+        await store.send(.newTokenButtonTapped) { $0.dialog = .create(APITokensFeature.CreateForm()) }
+    }
+
     @Test("Expired tokens leave the list for a section of their own, in the order the server gave")
     func expiredTokensGetTheirOwnSection() throws {
         let state = APITokensFeature.State(serverURL: serverURL, tokens: [nightly, backup])
@@ -21,7 +31,7 @@ extension APITokensFeatureTests {
     @Test
     func anErrorOfTheOpenFormStaysInTheForm() {
         let store = makeStore(initial: {
-            $0.createForm = .init()
+            $0.dialog = .create(.init())
             $0.errorMessage = TestFailure.offline
         })
 

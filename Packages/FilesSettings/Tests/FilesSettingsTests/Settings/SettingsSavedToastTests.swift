@@ -66,9 +66,11 @@ struct SettingsSavedToastTests: SettingsFeatureTestSupport {
         await store.send(.admin(.trashSettings(.presented(.saveResponse(.success(
             TrashSettingsFeature.SavedSettings(trash: nil, versions: nil)
         )))))) {
-            $0.admin.savedToast = DSToastNotice(L10n.Settings.changesSaved, serial: 1)
             $0.admin.trashSettings?.phase = .loaded
             $0.admin.trashSettings?.zonesPhase = .loading
+        }
+        await store.receive(\.admin.trashSettings.delegate) {
+            $0.admin.savedToast = DSToastNotice(L10n.Settings.changesSaved, serial: 1)
         }
         await store.receive(\.admin.trashSettings.presented.zonesResponse.success) {
             $0.admin.trashSettings?.zonesPhase = .loaded
@@ -88,14 +90,18 @@ struct SettingsSavedToastTests: SettingsFeatureTestSupport {
         await store.send(.admin(.activityLog(.presented(.saveSettingsResponse(.success(
             ActivitySettings(isEnabled: true, retentionDays: 30)
         )))))) {
-            $0.admin.savedToast = DSToastNotice(L10n.Settings.changesSaved, serial: 1)
             $0.admin.activityLog?.loadedSettings = ActivitySettings(isEnabled: true, retentionDays: 30)
             $0.admin.activityLog?.draft.isEnabled = true
             $0.admin.activityLog?.draft.retentionText = "30"
+            $0.admin.activityLog?.isLogEnabled = true
             $0.admin.activityLog?.phase = .loading
+        }
+        await store.receive(\.admin.activityLog.delegate) {
+            $0.admin.savedToast = DSToastNotice(L10n.Settings.changesSaved, serial: 1)
         }
         await store.receive(\.admin.activityLog.presented.pageResponse) {
             $0.admin.activityLog?.phase = .loaded
+            $0.admin.activityLog?.isLogEnabled = false
         }
     }
 

@@ -47,6 +47,15 @@ public struct APITokensFeature {
         var name: String
     }
 
+    @CasePathable
+    @dynamicMemberLookup
+    enum Dialog: Equatable {
+        case create(CreateForm)
+        case issued(IssuedAPIToken)
+        case rename(Rename)
+        case revoke(APIToken)
+    }
+
     enum Change: Equatable {
         case rename(Rename)
         case revoke(APIToken)
@@ -62,16 +71,13 @@ public struct APITokensFeature {
         /// One request in flight at a time: the screen has a single action under way.
         public var isWorking = false
         var errorMessage: String?
-        var createForm: CreateForm?
-        var issued: IssuedAPIToken?
-        var rename: Rename?
-        var tokenPendingRevoke: APIToken?
+        var dialog: Dialog?
         var lastChange: Change?
         var openTokenID: APIToken.ID?
         var openTokenName = ""
 
         public var changeFailure: String? {
-            createForm == nil && rename == nil ? errorMessage : nil
+            dialog?.create == nil && dialog?.rename == nil ? errorMessage : nil
         }
 
         var isGuideShown: Bool {
@@ -108,12 +114,12 @@ public struct APITokensFeature {
         }
 
         var isCreateEnabled: Bool {
-            guard let form = createForm, !isWorking else { return false }
+            guard let form = dialog?.create, !isWorking else { return false }
             return APITokensFeature.isValid(name: form.name) && (!isPasswordRequired || !form.password.isEmpty)
         }
 
         var isCreateDirty: Bool {
-            createForm.map { $0 != CreateForm() } ?? false
+            dialog?.create.map { $0 != CreateForm() } ?? false
         }
 
         var createNameError: String? {
@@ -128,40 +134,6 @@ public struct APITokensFeature {
 
         var openTokenNameError: String? {
             APITokensFeature.lengthError(name: openTokenName)
-        }
-
-        var createName: String {
-            get { createForm?.name ?? "" }
-            set { createForm?.name = newValue }
-        }
-
-        var createScope: APIToken.Scope {
-            get { createForm?.scope ?? .read }
-            set { createForm?.scope = newValue }
-        }
-
-        var createExpiry: Expiry {
-            get { createForm?.expiry ?? .days90 }
-            set { createForm?.expiry = newValue }
-        }
-
-        var createPassword: String {
-            get { createForm?.password ?? "" }
-            set {
-                createForm?.password = newValue
-                createForm?.passwordError = nil
-            }
-        }
-
-        var renameName: String {
-            get { rename?.name ?? "" }
-            set { rename?.name = newValue }
-        }
-
-        var isRenameEnabled: Bool {
-            guard let rename, !isWorking else { return false }
-            let name = rename.name.trimmed
-            return APITokensFeature.isValid(name: name) && tokens.first { $0.id == rename.id }?.name != name
         }
     }
 
@@ -228,17 +200,19 @@ public struct APITokensFeature {
             case .newTokenButtonTapped:
                 guard state.phase == .loaded, !state.hasReachedLimit, !state.isWorking else { return .none }
                 state.errorMessage = nil
-                state.createForm = CreateForm()
+                state.dialog = .create(CreateForm())
                 return .none
 
             case .createCancelled:
-                state.createForm = nil
+                if state.dialog?.create != nil {
+                    state.dialog = nil
+                }
                 state.errorMessage = nil
                 guard !state.isWorking else { return .none }
                 return .cancel(id: CancelID.action)
 
             case .createSubmitted:
-                guard let form = state.createForm, state.isCreateEnabled else { return .none }
+                guard let form = state.dialog?.create, state.isCreateEnabled else { return .none }
                 state.isWorking = true
                 state.errorMessage = nil
                 let serverURL = state.serverURL
@@ -264,25 +238,28 @@ public struct APITokensFeature {
             case let .createResponse(.success(issued)):
                 state.isWorking = false
                 state.tokens.append(issued.token)
-                guard state.createForm != nil else { return .none }
-                state.createForm = nil
-                state.issued = issued
+                guard state.dialog?.create != nil else { return .none }
+                state.dialog = .issued(issued)
                 return .none
 
             case let .createResponse(.failure(error)):
                 state.isWorking = false
-                guard state.createForm != nil else { return .none }
+                guard state.dialog?.create != nil else { return .none }
                 // A wrong password is typed again, so the field does not keep it.
                 if case .serverMessage(401, _) = error {
-                    state.createForm?.password = ""
-                    state.createForm?.passwordError = error.userMessage
+                    state.editCreateForm {
+                        $0.password = ""
+                        $0.passwordError = error.userMessage
+                    }
                 } else {
                     state.errorMessage = error.userMessage
                 }
                 return .none
 
             case .issuedDismissed:
-                state.issued = nil
+                if state.dialog?.issued != nil {
+                    state.dialog = nil
+                }
                 return .none
 
             case let .tokenTapped(token):
@@ -302,21 +279,21 @@ public struct APITokensFeature {
             case let .renameButtonTapped(token):
                 guard !state.isWorking else { return .none }
                 state.errorMessage = nil
-                state.rename = Rename(id: token.id, name: token.name)
+                state.dialog = .rename(Rename(id: token.id, name: token.name))
                 return .none
 
             case .renameCancelled:
-                state.rename = nil
+                state.closeRename()
                 state.errorMessage = nil
                 return .none
 
             case .renameSubmitted:
-                guard let rename = state.rename, state.isRenameEnabled else { return .none }
+                guard let rename = state.dialog?.rename, state.isRenameEnabled else { return .none }
                 return save(rename, state: &state)
 
             case let .renameResponse(.success(token)):
                 state.isWorking = false
-                state.rename = nil
+                state.closeRename()
                 if let index = state.tokens.firstIndex(where: { $0.id == token.id }) {
                     state.tokens[index] = token
                 }
@@ -324,23 +301,25 @@ public struct APITokensFeature {
 
             case let .renameResponse(.failure(error)):
                 state.isWorking = false
-                state.rename = nil
+                state.closeRename()
                 state.errorMessage = error.userMessage
                 return .none
 
             case let .revokeButtonTapped(token):
                 guard !state.isWorking else { return .none }
                 state.errorMessage = nil
-                state.tokenPendingRevoke = token
+                state.dialog = .revoke(token)
                 return .none
 
             case .revokeCancelled:
-                state.tokenPendingRevoke = nil
+                if state.dialog?.revoke != nil {
+                    state.dialog = nil
+                }
                 return .none
 
             case .revokeConfirmed:
-                guard let token = state.tokenPendingRevoke, !state.isWorking else { return .none }
-                state.tokenPendingRevoke = nil
+                guard let token = state.dialog?.revoke, !state.isWorking else { return .none }
+                state.dialog = nil
                 return revoke(token, state: &state)
 
             case .changeFailureDismissed:

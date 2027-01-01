@@ -27,6 +27,7 @@ struct BrowseRootEmptyTests {
         await store.send(.serverFeaturesResponse(ServerFeatures(isUserVolumesEnabled: true))) {
             $0.isUserVolumesEnabled = true
         }
+        await store.receive(\.delegate.serverFeaturesLoaded)
         await store.receive(\.folderSizes.modeAdopted)
         await store.finish()
 

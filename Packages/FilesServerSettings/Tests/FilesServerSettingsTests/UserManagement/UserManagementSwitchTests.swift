@@ -24,9 +24,10 @@ struct UserManagementSwitchTests: UserManagementTestSupport {
         let state = loadedState([first, second], detail: "2")
         let store = makeStore(state, deleteUser: { try await gate.wait() })
 
-        await store.send(.detail(.presented(.deleteUserButtonTapped(first)))) { $0.detail?.userToDelete = first }
+        await store
+            .send(.detail(.presented(.deleteUserButtonTapped(first)))) { $0.detail?.confirmation = .delete(first) }
         await store.send(.detail(.presented(.deleteUserConfirmed))) {
-            $0.detail?.userToDelete = nil
+            $0.detail?.confirmation = nil
             $0.detail?.running = [.removingUser]
         }
         await store.send(.userButtonTapped("3"))
@@ -176,9 +177,10 @@ struct UserManagementSwitchTests: UserManagementTestSupport {
             deleteUser: { try await gate.wait() }
         )
 
-        await store.send(.detail(.presented(.deleteUserButtonTapped(first)))) { $0.detail?.userToDelete = first }
+        await store
+            .send(.detail(.presented(.deleteUserButtonTapped(first)))) { $0.detail?.confirmation = .delete(first) }
         await store.send(.detail(.presented(.deleteUserConfirmed))) {
-            $0.detail?.userToDelete = nil
+            $0.detail?.confirmation = nil
             $0.detail?.running = [.removingUser]
         }
         await store.send(.refreshRequested)

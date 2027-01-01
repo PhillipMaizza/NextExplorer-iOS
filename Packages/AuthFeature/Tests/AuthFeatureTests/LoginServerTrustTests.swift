@@ -1,5 +1,6 @@
 import AuthClient
 @testable import AuthFeature
+import ClientCertificateFeature
 import ComposableArchitecture
 import CoreModels
 import Foundation
@@ -50,8 +51,9 @@ struct LoginServerTrustTests: LoginClientCertificateSupport {
         let saved = LockIsolated<[PresentedCertificate]>([])
         let store = makeCertificateStore { certificate in saved.withValue { $0.append(certificate) } }
 
-        await store.send(.serverCertificateOffered(certificate)) { $0.serverTrust = offer }
-        await store.send(.serverTrust(.presented(.trustButtonTapped(certificate)))) { $0.serverTrust = nil }
+        await store.send(.serverCertificateOffered(certificate)) { $0.destination = .serverTrust(offer) }
+        await store
+            .send(.destination(.presented(.serverTrust(.trustButtonTapped(certificate))))) { $0.destination = nil }
         await store.receive(\.serverTrustSaved)
         await store.receive(.delegate(.serverTrusted))
         #expect(saved.value == [certificate])
@@ -61,8 +63,9 @@ struct LoginServerTrustTests: LoginClientCertificateSupport {
     func saveFailureIsReported() async {
         let store = makeCertificateStore { _ in throw AuthClientError.keychain("full") }
 
-        await store.send(.serverCertificateOffered(certificate)) { $0.serverTrust = offer }
-        await store.send(.serverTrust(.presented(.trustButtonTapped(certificate)))) { $0.serverTrust = nil }
+        await store.send(.serverCertificateOffered(certificate)) { $0.destination = .serverTrust(offer) }
+        await store
+            .send(.destination(.presented(.serverTrust(.trustButtonTapped(certificate))))) { $0.destination = nil }
         await store.receive(\.serverTrustSaved)
         await store.receive(.delegate(.serverTrustFailed))
     }
@@ -71,8 +74,8 @@ struct LoginServerTrustTests: LoginClientCertificateSupport {
     func dismissingSavesNothing() async {
         let store = makeCertificateStore { _ in Issue.record("nothing may be trusted") }
 
-        await store.send(.serverCertificateOffered(certificate)) { $0.serverTrust = offer }
-        await store.send(.serverTrust(.dismiss)) { $0.serverTrust = nil }
+        await store.send(.serverCertificateOffered(certificate)) { $0.destination = .serverTrust(offer) }
+        await store.send(.destination(.dismiss)) { $0.destination = nil }
     }
 
     @Test("A failed connection test on an untrusted certificate offers it, and trusting it tests again")
@@ -98,7 +101,7 @@ struct LoginServerTrustTests: LoginClientCertificateSupport {
             $0.errorMessage = L10n.Login.errorServerCertificateNotTrusted
         }
         await store.receive(\.certificate.lookUpRequested)
-        await store.receive(\.certificate.serverCertificateOffered) { $0.certificate.serverTrust = offer }
+        await store.receive(\.certificate.serverCertificateOffered) { $0.certificate.destination = .serverTrust(offer) }
         await LoginFormTestSupport.revealError(
             store,
             clock: clock,
@@ -109,6 +112,40 @@ struct LoginServerTrustTests: LoginClientCertificateSupport {
 
         await store.send(.certificate(.delegate(.serverTrusted)))
         await retestAfterTrust(store, clock: clock)
+    }
+
+    @Test("An untrusted certificate found while the certificate sheet is open does not ask over it")
+    func openSheetHoldsBackTheOffer() async {
+        let clock = TestClock()
+        let offered = certificate
+        let store = makeStore(
+            LoginFormFeature.State(
+                host: TestHost.serverWithPort,
+                certificate: .init(prompt: .init(origin: origin, kind: .missing))
+            ),
+            clock: clock,
+            fetchStatus: { _ in throw AuthClientError.untrustedServerCertificate(offered) }
+        )
+
+        await store.send(.testConnectionButtonTapped) { $0.connectionPhase = .testing }
+        await store.send(.certificate(.buttonTapped)) {
+            $0.certificate.destination = .sheet(ClientCertificateFeature.State(origin: origin))
+        }
+        await clock.advance(by: .seconds(0.25))
+        await store.receive(\.testConnectionResponse.failure) {
+            $0.connectionPhase = .failure
+            $0.errorMessage = L10n.Login.errorServerCertificateNotTrusted
+            $0.certificate.prompt = nil
+        }
+        await store.receive(\.certificate.lookUpRequested)
+        await store.receive(\.certificate.serverCertificateOffered)
+        await LoginFormTestSupport.revealError(
+            store,
+            clock: clock,
+            message: L10n.Login.errorServerCertificateNotTrusted
+        )
+        await clock.advance(by: .seconds(1))
+        await store.receive(\.revertToIdle) { $0.connectionPhase = .idle }
     }
 
     private func retestAfterTrust(

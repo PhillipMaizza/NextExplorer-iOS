@@ -193,6 +193,7 @@ public struct BrowseFeature {
             /// parent closes it and drops `removedPaths` from the screens below.
             case keptFolderEmptied(removedPaths: [String])
             case previewClosed
+            case serverFeaturesLoaded(ServerFeatures)
             case renamed
             case removed
             case contentsChanged(FolderContentsChange)

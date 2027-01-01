@@ -24,6 +24,7 @@ struct MainTabDelegateForwardingTests: MainTabTestSupport {
         await store.receive(\.browse.pathStackRefreshRequested)
         await store.receive(\.browse.root.refreshButtonTapped) { $0.browse.root.phase = .loading }
         await store.receive(\.browse.root.serverFeaturesResponse) { $0.browse.root.serverFeatures = .userVolumes }
+        await store.receive(\.browse.root.delegate.serverFeaturesLoaded)
         await store.receive(\.browse.root.folderSizes.modeAdopted)
         await store.receive(\.browse.root.itemsResponse) {
             $0.browse.root.phase = .loaded

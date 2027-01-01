@@ -90,10 +90,13 @@ struct APITokensFeatureTests {
     }
 
     func openedForm(_ store: Store, name: String = "ci", password: String? = nil) async {
-        await store.send(.newTokenButtonTapped) { $0.createForm = APITokensFeature.CreateForm() }
-        await store.send(.binding(.set(\.createName, name))) { $0.createForm?.name = name }
+        await store.send(.newTokenButtonTapped) { $0.dialog = .create(APITokensFeature.CreateForm()) }
+        await store.send(.binding(.set(\.createName, name))) { $0.dialog.modify(\.some.create) { $0.name = name } }
         if let password {
-            await store.send(.binding(.set(\.createPassword, password))) { $0.createForm?.password = password }
+            await store
+                .send(.binding(.set(\.createPassword, password))) {
+                    $0.dialog.modify(\.some.create) { $0.password = password }
+                }
         }
     }
 
@@ -160,7 +163,7 @@ struct APITokensFeatureTests {
         let store = makeStore(initial: { $0.errorMessage = TestValue.outdated })
 
         await store.send(.newTokenButtonTapped) {
-            $0.createForm = APITokensFeature.CreateForm()
+            $0.dialog = .create(APITokensFeature.CreateForm())
             $0.errorMessage = nil
         }
     }
@@ -196,16 +199,16 @@ struct APITokensFeatureTests {
     func createNeedsANameAndThePassword() async {
         let store = makeStore()
 
-        await store.send(.newTokenButtonTapped) { $0.createForm = APITokensFeature.CreateForm() }
+        await store.send(.newTokenButtonTapped) { $0.dialog = .create(APITokensFeature.CreateForm()) }
         #expect(!store.state.isCreateEnabled)
 
         await store
             .send(.binding(.set(\.createPassword, TestAccount.password))) {
-                $0.createForm?.password = TestAccount.password
+                $0.dialog.modify(\.some.create) { $0.password = TestAccount.password }
             }
         #expect(!store.state.isCreateEnabled)
 
-        await store.send(.binding(.set(\.createName, "ci"))) { $0.createForm?.name = "ci" }
+        await store.send(.binding(.set(\.createName, "ci"))) { $0.dialog.modify(\.some.create) { $0.name = "ci" } }
         #expect(store.state.isCreateEnabled)
     }
 
@@ -258,20 +261,24 @@ struct APITokensFeatureTests {
         let issued = IssuedAPIToken(token: nightly, secret: TestAPIToken.secret)
         let store = makeStore(create: { issued })
 
-        await store.send(.newTokenButtonTapped) { $0.createForm = APITokensFeature.CreateForm() }
-        await store.send(.binding(.set(\.createName, "  nightly  "))) { $0.createForm?.name = "  nightly  " }
-        await store.send(.binding(.set(\.createScope, .write))) { $0.createForm?.scope = .write }
-        await store.send(.binding(.set(\.createExpiry, .never))) { $0.createForm?.expiry = .never }
+        await store.send(.newTokenButtonTapped) { $0.dialog = .create(APITokensFeature.CreateForm()) }
+        await store
+            .send(.binding(.set(\.createName, "  nightly  "))) {
+                $0.dialog.modify(\.some.create) { $0.name = "  nightly  " }
+            }
+        await store
+            .send(.binding(.set(\.createScope, .write))) { $0.dialog.modify(\.some.create) { $0.scope = .write } }
+        await store
+            .send(.binding(.set(\.createExpiry, .never))) { $0.dialog.modify(\.some.create) { $0.expiry = .never } }
         await store
             .send(.binding(.set(\.createPassword, TestAccount.password))) {
-                $0.createForm?.password = TestAccount.password
+                $0.dialog.modify(\.some.create) { $0.password = TestAccount.password }
             }
         await store.send(.createSubmitted) { $0.isWorking = true }
         await store.receive(\.createResponse.success) {
             $0.isWorking = false
-            $0.createForm = nil
             $0.tokens = [backup, nightly]
-            $0.issued = issued
+            $0.dialog = .issued(issued)
         }
 
         #expect(createCalls.value == [CreateCall(
@@ -291,9 +298,8 @@ struct APITokensFeatureTests {
         await store.send(.createSubmitted) { $0.isWorking = true }
         await store.receive(\.createResponse.success) {
             $0.isWorking = false
-            $0.createForm = nil
             $0.tokens = [backup, nightly]
-            $0.issued = issued
+            $0.dialog = .issued(issued)
         }
 
         #expect(createCalls.value == [CreateCall(name: "ci", scope: .read, days: 90, password: nil)])
@@ -307,11 +313,13 @@ struct APITokensFeatureTests {
         await store.send(.createSubmitted) { $0.isWorking = true }
         await store.receive(\.createResponse.failure) {
             $0.isWorking = false
-            $0.createForm?.password = ""
-            $0.createForm?.passwordError = "That password is not right."
+            $0.dialog.modify(\.some.create) {
+                $0.password = ""
+                $0.passwordError = "That password is not right."
+            }
         }
 
-        #expect(store.state.createForm?.name == "ci")
+        #expect(store.state.dialog?.create?.name == "ci")
         #expect(store.state.tokens == [backup])
     }
 

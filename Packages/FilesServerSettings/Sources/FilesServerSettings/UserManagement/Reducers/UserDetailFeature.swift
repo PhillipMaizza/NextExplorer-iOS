@@ -37,6 +37,14 @@ public struct UserDetailFeature {
         }
     }
 
+    @CasePathable
+    @dynamicMemberLookup
+    enum Confirmation: Equatable {
+        case delete(User)
+        case grantAdmin(User)
+        case securityReset(UserSecurityReset)
+    }
+
     @ObservableState
     public struct State: Equatable {
         let serverURL: URL
@@ -52,9 +60,7 @@ public struct UserDetailFeature {
         var editUsername = ""
         var editEmail = ""
 
-        var securityResetToConfirm: UserSecurityReset?
-        var userToDelete: User?
-        var userToGrantAdmin: User?
+        var confirmation: Confirmation?
 
         var volumes: UserVolumesFeature.State
 
@@ -103,7 +109,7 @@ public struct UserDetailFeature {
         }
 
         var isConfirmingSecurityReset: Bool {
-            securityResetToConfirm?.confirmTitle != nil
+            confirmation?.securityReset?.confirmTitle != nil
         }
 
         public var isProfileDirty: Bool {

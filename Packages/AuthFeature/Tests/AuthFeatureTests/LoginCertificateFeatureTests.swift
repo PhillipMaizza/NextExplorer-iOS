@@ -29,7 +29,7 @@ struct LoginCertificateFeatureTests: LoginClientCertificateSupport {
 
         let offered = makeStore(.init(prompt: .init(origin: origin, kind: .rejected)))
         await offered.send(.buttonTapped) {
-            $0.sheet = ClientCertificateFeature.State(origin: origin)
+            $0.destination = .sheet(ClientCertificateFeature.State(origin: origin))
         }
     }
 
@@ -37,10 +37,10 @@ struct LoginCertificateFeatureTests: LoginClientCertificateSupport {
     func installDelegates() async {
         let store = makeStore(.init(
             prompt: .init(origin: origin, kind: .missing),
-            sheet: ClientCertificateFeature.State(origin: origin, status: .empty)
+            destination: .sheet(ClientCertificateFeature.State(origin: origin, status: .empty))
         ))
-        await store.send(.sheet(.presented(.delegate(.installed(summary))))) {
-            $0.sheet = nil
+        await store.send(.destination(.presented(.sheet(.delegate(.installed(summary)))))) {
+            $0.destination = nil
             $0.prompt = nil
             $0.inUse = summary
         }
@@ -51,21 +51,21 @@ struct LoginCertificateFeatureTests: LoginClientCertificateSupport {
     func removeClears() async {
         let store = makeStore(.init(
             inUse: summary,
-            sheet: ClientCertificateFeature.State(origin: origin, status: .installed(summary))
+            destination: .sheet(ClientCertificateFeature.State(origin: origin, status: .installed(summary)))
         ))
-        await store.send(.sheet(.presented(.delegate(.removed)))) { $0.inUse = nil }
+        await store.send(.destination(.presented(.sheet(.delegate(.removed))))) { $0.inUse = nil }
     }
 
     @Test("Change opens the sheet showing the certificate in use, or loading when there is none")
     func changeShowsTheCertificateInUse() async {
         let installed = makeStore(.init(inUse: summary))
         await installed.send(.changeButtonTapped(origin)) {
-            $0.sheet = ClientCertificateFeature.State(origin: origin, status: .installed(summary))
+            $0.destination = .sheet(ClientCertificateFeature.State(origin: origin, status: .installed(summary)))
         }
 
         let none = makeStore(.init())
         await none.send(.changeButtonTapped(origin)) {
-            $0.sheet = ClientCertificateFeature.State(origin: origin, status: .loading)
+            $0.destination = .sheet(ClientCertificateFeature.State(origin: origin, status: .loading))
         }
     }
 
@@ -74,9 +74,9 @@ struct LoginCertificateFeatureTests: LoginClientCertificateSupport {
         let store = makeStore(.init(
             prompt: .init(origin: origin, kind: .missing),
             inUse: summary,
-            sheet: ClientCertificateFeature.State(origin: origin, status: .empty)
+            destination: .sheet(ClientCertificateFeature.State(origin: origin, status: .empty))
         ))
-        await store.send(.sheet(.dismiss)) { $0.sheet = nil }
+        await store.send(.destination(.dismiss)) { $0.destination = nil }
     }
 
     @Test("A lookup reports the certificate installed for the origin when it differs from the one shown")

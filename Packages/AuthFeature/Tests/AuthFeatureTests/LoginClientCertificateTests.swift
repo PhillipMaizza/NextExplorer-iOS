@@ -99,7 +99,7 @@ struct LoginClientCertificateTests: LoginClientCertificateSupport {
         await store.receive(\.revertToIdle) { $0.connectionPhase = .idle }
 
         await store.send(.certificate(.buttonTapped)) {
-            $0.certificate.sheet = ClientCertificateFeature.State(origin: origin)
+            $0.certificate.destination = .sheet(ClientCertificateFeature.State(origin: origin))
         }
     }
 
@@ -111,7 +111,7 @@ struct LoginClientCertificateTests: LoginClientCertificateSupport {
                 host: TestHost.serverWithPort,
                 certificate: .init(
                     prompt: .init(origin: origin, kind: .missing),
-                    sheet: ClientCertificateFeature.State(origin: origin, status: .empty)
+                    destination: .sheet(ClientCertificateFeature.State(origin: origin, status: .empty))
                 )
             ),
             clock: clock,
@@ -119,8 +119,8 @@ struct LoginClientCertificateTests: LoginClientCertificateSupport {
             fetchStatus: { [passwordOnly] _ in passwordOnly }
         )
 
-        await store.send(.certificate(.sheet(.presented(.delegate(.installed(summary)))))) {
-            $0.certificate.sheet = nil
+        await store.send(.certificate(.destination(.presented(.sheet(.delegate(.installed(summary))))))) {
+            $0.certificate.destination = nil
             $0.certificate.prompt = nil
             $0.certificate.inUse = summary
         }

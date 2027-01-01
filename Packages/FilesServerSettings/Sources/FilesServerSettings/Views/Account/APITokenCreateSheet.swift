@@ -64,7 +64,7 @@ struct APITokenCreateSheet: View {
                         DSSecureField(
                             L10n.ApiTokens.fieldPassword,
                             text: $store.createPassword,
-                            error: store.createForm?.passwordError
+                            error: store.dialog?.create?.passwordError
                         )
                         .textContentType(.password)
                         .lastFieldStep(.password, in: $field) { store.send(.createSubmitted) }
@@ -124,11 +124,17 @@ extension APITokensFeature.Expiry {
 
 extension APIToken.Scope {
     var title: String {
-        self == .write ? L10n.ApiTokens.scopeWrite : L10n.ApiTokens.scopeRead
+        switch self {
+        case .write: L10n.ApiTokens.scopeWrite
+        case .read: L10n.ApiTokens.scopeRead
+        }
     }
 
     var chipTone: DSChip.Tone {
-        self == .write ? .green : .gray
+        switch self {
+        case .write: .green
+        case .read: .gray
+        }
     }
 }
 
@@ -140,7 +146,7 @@ private func createSheetPreview(isPasswordRequired: Bool, configure: (inout APIT
         isPasswordRequired: isPasswordRequired,
         phase: .loaded
     )
-    state.createForm = .init(name: "ci runner", scope: .write)
+    state.dialog = .create(.init(name: "ci runner", scope: .write))
     configure(&state)
     return APITokenCreateSheet(store: Store(initialState: state) { EmptyReducer() })
 }

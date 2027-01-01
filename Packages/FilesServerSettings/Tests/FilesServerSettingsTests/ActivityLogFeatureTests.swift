@@ -257,6 +257,27 @@ struct ActivityLogFeatureTests {
 
     // MARK: Settings
 
+    @Test("Switching the log on shows it as recording even when the list cannot be read again")
+    func savingTheSwitchShowsItAtOnce() async {
+        let saved = ActivitySettings(isEnabled: true, retentionDays: 30)
+        var state = loadedState(ActivitySettings(isEnabled: false, retentionDays: 30))
+        state.draft.isEnabled = true
+        let store = makeStore(
+            state,
+            page: { _, _ in throw FilesClientError.offline },
+            update: { _ in SystemSettings(activity: saved) }
+        )
+
+        await store.send(.saveSettingsButtonTapped) { $0.settingsStatus = .saving }
+        await store.receive(\.saveSettingsResponse.success) {
+            $0.settingsStatus = .ready
+            $0.loadedSettings = saved
+            $0.isLogEnabled = true
+        }
+        await store.receive(.delegate(.saved))
+        await store.receive(.pageResponse(.failure(.offline), isMore: false)) { $0.listError = L10n.Error.offline }
+    }
+
     // MARK: Emptying the log
 
     // MARK: Admin only

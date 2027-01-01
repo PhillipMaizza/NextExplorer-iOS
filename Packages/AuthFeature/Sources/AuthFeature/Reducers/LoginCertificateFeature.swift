@@ -10,21 +10,26 @@ public struct LoginCertificateFeature {
         case lookup
     }
 
+    @Reducer
+    public enum Destination {
+        case sheet(ClientCertificateFeature)
+        case serverTrust(AlertState<LoginCertificateFeature.Action.ServerTrust>)
+    }
+
     @ObservableState
     public struct State: Equatable {
         var prompt: LoginFormFeature.CertificatePrompt?
         var inUse: ClientCertificateSummary?
-        @Presents var sheet: ClientCertificateFeature.State?
-        @Presents var serverTrust: AlertState<Action.ServerTrust>?
+        @Presents var destination: Destination.State?
 
         public init(
             prompt: LoginFormFeature.CertificatePrompt? = nil,
             inUse: ClientCertificateSummary? = nil,
-            sheet: ClientCertificateFeature.State? = nil
+            destination: Destination.State? = nil
         ) {
             self.prompt = prompt
             self.inUse = inUse
-            self.sheet = sheet
+            self.destination = destination
         }
     }
 
@@ -33,9 +38,8 @@ public struct LoginCertificateFeature {
         case changeButtonTapped(ClientCertificateOrigin)
         case lookUpRequested(ClientCertificateOrigin?)
         case inUseLoaded(ClientCertificateSummary?)
-        case sheet(PresentationAction<ClientCertificateFeature.Action>)
+        case destination(PresentationAction<Destination.Action>)
         case serverCertificateOffered(PresentedCertificate)
-        case serverTrust(PresentationAction<ServerTrust>)
         case serverTrustSaved(Bool)
         case delegate(Delegate)
 
@@ -59,14 +63,14 @@ public struct LoginCertificateFeature {
             switch action {
             case .buttonTapped:
                 guard let prompt = state.prompt else { return .none }
-                state.sheet = ClientCertificateFeature.State(origin: prompt.origin)
+                state.destination = .sheet(ClientCertificateFeature.State(origin: prompt.origin))
                 return .none
 
             case let .changeButtonTapped(origin):
-                state.sheet = ClientCertificateFeature.State(
+                state.destination = .sheet(ClientCertificateFeature.State(
                     origin: origin,
                     status: state.inUse.map(ClientCertificateFeature.Status.installed) ?? .loading
-                )
+                ))
                 return .none
 
             case let .lookUpRequested(origin):
@@ -83,18 +87,19 @@ public struct LoginCertificateFeature {
                 state.inUse = summary
                 return .none
 
-            case let .sheet(.presented(.delegate(.installed(summary)))):
-                state.sheet = nil
+            case let .destination(.presented(.sheet(.delegate(.installed(summary))))):
+                state.destination = nil
                 state.prompt = nil
                 state.inUse = summary
                 return .send(.delegate(.installed))
 
-            case .sheet(.presented(.delegate(.removed))):
+            case .destination(.presented(.sheet(.delegate(.removed)))):
                 state.inUse = nil
                 return .none
 
             case let .serverCertificateOffered(certificate):
-                state.serverTrust = AlertState {
+                guard state.destination == nil else { return .none }
+                state.destination = .serverTrust(AlertState {
                     TextState(L10n.Login.trustCertificateTitle)
                 } actions: {
                     ButtonState(action: .trustButtonTapped(certificate)) {
@@ -105,10 +110,10 @@ public struct LoginCertificateFeature {
                     }
                 } message: {
                     TextState(L10n.Login.trustCertificateMessage(certificate.subject, certificate.fingerprintLines))
-                }
+                })
                 return .none
 
-            case let .serverTrust(.presented(.trustButtonTapped(certificate))):
+            case let .destination(.presented(.serverTrust(.trustButtonTapped(certificate)))):
                 return .run { [client = clientCertificateClient] send in
                     let isSaved = await (try? client.trustServer(certificate)) != nil
                     await send(.serverTrustSaved(isSaved))
@@ -117,13 +122,13 @@ public struct LoginCertificateFeature {
             case let .serverTrustSaved(isSaved):
                 return .send(.delegate(isSaved ? .serverTrusted : .serverTrustFailed))
 
-            case .serverTrust, .sheet, .delegate:
+            case .destination, .delegate:
                 return .none
             }
         }
-        .ifLet(\.$sheet, action: \.sheet) {
-            ClientCertificateFeature()
-        }
-        .ifLet(\.$serverTrust, action: \.serverTrust)
+        .ifLet(\.$destination, action: \.destination)
     }
 }
+
+extension LoginCertificateFeature.Destination.State: Equatable {}
+extension LoginCertificateFeature.Destination.Action: Equatable, Sendable {}

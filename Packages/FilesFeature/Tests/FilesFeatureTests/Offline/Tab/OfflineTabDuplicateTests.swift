@@ -24,5 +24,6 @@ struct OfflineTabDuplicateTests {
             $0.phase = .loaded
             $0.downloads = [first]
         }
+        await store.receive(.delegate(.listed))
     }
 }

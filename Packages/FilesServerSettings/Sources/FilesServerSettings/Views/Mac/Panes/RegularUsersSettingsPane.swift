@@ -116,7 +116,7 @@ private struct UserDetailDialogs: ViewModifier {
         DSAlertSheet(
             icon: .shield,
             title: L10n.UserDetail.grantAdminTitle,
-            message: store.userToGrantAdmin.map { L10n.UserDetail.grantAdminMessage($0.displayLabel) },
+            message: store.confirmation?.grantAdmin.map { L10n.UserDetail.grantAdminMessage($0.displayLabel) },
             confirmTitle: L10n.UserDetail.roleGrantAdmin,
             dismissTitle: L10n.Dialog.keepAsMember,
             role: .standard,
@@ -136,13 +136,13 @@ private struct UserDetailDialogs: ViewModifier {
             .dsAlert(isPresented: .shown(store.volumes.volumeToRemove != nil)) {
                 removeVolumeAlert(store: store.scope(state: \.volumes, action: \.volumes))
             }
-            .dsAlert(isPresented: .shown(store.userToGrantAdmin != nil)) {
+            .dsAlert(isPresented: .shown(store.confirmation?.grantAdmin != nil)) {
                 grantAdminSheet
             }
             .dsAlert(isPresented: .shown(store.isConfirmingSecurityReset)) {
                 securityResetAlert(store: store)
             }
-            .dsAlert(isPresented: .shown(store.userToDelete != nil)) {
+            .dsAlert(isPresented: .shown(store.confirmation?.delete != nil)) {
                 removeUserAlert(store: store)
             }
     }
@@ -168,7 +168,7 @@ private struct UserDetailDialogs: ViewModifier {
     )
     state.users = IdentifiedArray(uniqueElements: User.previewManagedUsers)
     state.phase = .loaded
-    state.detail = previewDetailState(userID: "u2") { $0.userToGrantAdmin = $0.user }
+    state.detail = previewDetailState(userID: "u2") { $0.confirmation = .grantAdmin($0.user) }
     return RegularUsersSettingsPane(store: Store(initialState: state) { UserManagementFeature() } withDependencies: {
         $0.filesClient = .previewValue
     })

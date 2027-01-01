@@ -93,6 +93,7 @@ struct BrowseOfficeAvailabilityTests {
             await store.send(.serverFeaturesResponse(ServerFeatures(officeExtensions: answer))) {
                 $0.officeExtensions = answer
             }
+            await store.receive(\.delegate.serverFeaturesLoaded)
             await store.receive(\.folderSizes.modeAdopted)
             await store.finish()
         }

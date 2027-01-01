@@ -12,14 +12,27 @@ public struct OfficeEditorFeature {
         public let item: FileItem
         let serverURL: URL
         var theme: OfficeEditorTheme = .light
-        var launch: OfficeLaunch?
-        var phase: DataPhase = .idle
+        var session = Session.idle
         var saveState: SaveState = .saved
-        public internal(set) var isClosing = false
 
         public init(item: FileItem, serverURL: URL) {
             self.item = item
             self.serverURL = serverURL
+        }
+
+        var launch: OfficeLaunch? {
+            switch session {
+            case let .open(launch): launch
+            case let .closing(launch): launch
+            case .idle, .opening, .failed: nil
+            }
+        }
+
+        public var isClosing: Bool {
+            switch session {
+            case .closing: true
+            case .idle, .opening, .open, .failed: false
+            }
         }
 
         public var sessionID: String? {
@@ -29,6 +42,14 @@ public struct OfficeEditorFeature {
         var isViewOnly: Bool {
             launch.map { !$0.canEdit } ?? false
         }
+    }
+
+    enum Session: Equatable, Sendable {
+        case idle
+        case opening
+        case open(OfficeLaunch)
+        case failed(String)
+        case closing(OfficeLaunch?)
     }
 
     enum SaveState: Equatable, Sendable {
@@ -82,7 +103,7 @@ public struct OfficeEditorFeature {
         Reduce { state, action in
             switch action {
             case let .task(theme):
-                guard state.phase == .idle else { return .none }
+                guard state.session == .idle else { return .none }
                 state.theme = theme
                 return open(&state)
 
@@ -90,8 +111,7 @@ public struct OfficeEditorFeature {
                 return open(&state)
 
             case let .launchResponse(.success(launch)):
-                state.launch = launch
-                state.phase = .loaded
+                state.session = .open(launch)
                 state.saveState = .saved
                 return .none
 
@@ -99,7 +119,7 @@ public struct OfficeEditorFeature {
                 return .send(.delegate(.unavailableOffline))
 
             case let .launchResponse(.failure(error)):
-                state.phase = .failed(error.userMessage)
+                state.session = .failed(error.userMessage)
                 return .none
 
             case .editor(.ready):
@@ -126,13 +146,12 @@ public struct OfficeEditorFeature {
             case .editor(.failed):
                 guard !state.isClosing else { return .none }
                 let stop = stopEditing(state)
-                state.launch = nil
-                state.phase = .failed(L10n.Error.network)
+                state.session = .failed(L10n.Error.network)
                 return stop
 
             case .editor(.requestClose), .closeButtonTapped:
                 guard !state.isClosing else { return .none }
-                state.isClosing = true
+                state.session = .closing(state.launch)
                 let stops: Effect<Action> = .merge(
                     .cancel(id: CancelID.launch),
                     .cancel(id: CancelID.heartbeat),
@@ -167,8 +186,7 @@ public struct OfficeEditorFeature {
     }
 
     private func open(_ state: inout State) -> Effect<Action> {
-        state.launch = nil
-        state.phase = .loading
+        state.session = .opening
         state.saveState = .saved
         let serverURL = state.serverURL
         let path = state.item.id

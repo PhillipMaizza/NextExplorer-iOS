@@ -57,7 +57,7 @@ public struct OfficeEditorView: View {
             if let launch = store.launch {
                 OfficeWebView(launch: launch) { store.send(.editor($0)) }
                     .ignoresSafeArea(edges: .bottom)
-            } else if let message = store.phase.errorMessage {
+            } else if case let .failed(message) = store.session {
                 EmptyGuide(title: L10n.OfficeEditor.openFailedTitle, isEmbedded: !isRegularLayout) {
                     EmptyGuideTile(icon: IconKit.error, tone: .negative)
                 } detail: {
@@ -87,7 +87,7 @@ public struct OfficeEditorView: View {
 
 #Preview("Failed") {
     var state = OfficeEditorFeature.State(item: officePreviewItem, serverURL: officePreviewServer)
-    state.phase = .failed(L10n.Error.offline)
+    state.session = .failed(L10n.Error.offline)
     return OfficeEditorView(store: Store(initialState: state) { EmptyReducer() })
 }
 

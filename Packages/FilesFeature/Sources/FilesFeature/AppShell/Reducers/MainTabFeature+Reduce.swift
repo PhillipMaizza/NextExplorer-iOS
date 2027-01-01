@@ -211,7 +211,7 @@ extension MainTabFeature {
         case let .downloadQueue(.delegate(.queueFinished(summary))):
             return .send(.transfers(.downloadsFinished(summary)))
 
-        case .downloads(.downloadsResponse):
+        case .downloads(.delegate(.listed)):
             return .send(.offlineManage(.onAppear))
 
         case .transfers(.delegate(.showDownloads)):

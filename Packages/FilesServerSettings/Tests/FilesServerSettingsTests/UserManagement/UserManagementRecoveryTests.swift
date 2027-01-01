@@ -24,10 +24,12 @@ struct UserManagementRecoveryTests: UserManagementTestSupport {
         let store = makeStore(loadedState([locked], detail: "2"), resetSecurity: {})
 
         await store
-            .send(.detail(.presented(.securityResetButtonTapped(.lock)))) { $0.detail?.securityResetToConfirm = .lock }
+            .send(.detail(.presented(.securityResetButtonTapped(.lock)))) {
+                $0.detail?.confirmation = .securityReset(.lock)
+            }
         #expect(store.state.detail?.isConfirmingSecurityReset == false)
         await store.receive(\.detail.presented.securityResetConfirmed) {
-            $0.detail?.securityResetToConfirm = nil
+            $0.detail?.confirmation = nil
             $0.detail?.running.insert(.resettingSecurity)
         }
         await store.receive(\.detail.presented.securityResetResponse) {
@@ -49,12 +51,12 @@ struct UserManagementRecoveryTests: UserManagementTestSupport {
 
         await store
             .send(.detail(.presented(.securityResetButtonTapped(.twoFactor)))) {
-                $0.detail?.securityResetToConfirm = .twoFactor
+                $0.detail?.confirmation = .securityReset(.twoFactor)
             }
         #expect(store.state.detail?.isConfirmingSecurityReset == true)
         #expect(calls.value.isEmpty)
         await store.send(.detail(.presented(.securityResetConfirmed))) {
-            $0.detail?.securityResetToConfirm = nil
+            $0.detail?.confirmation = nil
             $0.detail?.running.insert(.resettingSecurity)
         }
         await store.receive(\.detail.presented.securityResetResponse) {
@@ -76,10 +78,10 @@ struct UserManagementRecoveryTests: UserManagementTestSupport {
 
         await store
             .send(.detail(.presented(.securityResetButtonTapped(.passkeys)))) {
-                $0.detail?.securityResetToConfirm = .passkeys
+                $0.detail?.confirmation = .securityReset(.passkeys)
             }
         await store.send(.detail(.presented(.securityResetConfirmed))) {
-            $0.detail?.securityResetToConfirm = nil
+            $0.detail?.confirmation = nil
             $0.detail?.running.insert(.resettingSecurity)
         }
         await store.receive(\.detail.presented.securityResetResponse) {

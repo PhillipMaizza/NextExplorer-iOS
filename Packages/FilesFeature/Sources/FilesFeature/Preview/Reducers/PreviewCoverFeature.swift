@@ -93,7 +93,7 @@ public struct PreviewCoverFeature {
         case .openFolder, .openPath, .revealInFolder, .tab(.favoritesChanged), .tab(.launchFolderToggleRequested),
              .tab(.launchFolderInfoRequested), .tab(.uploadRequested),
              .directoryContentsChanged, .openDownloadsButtonTapped, .openTrashButtonTapped, .keptFolderEmptied,
-             .contentsChanged, .listingAnswered:
+             .contentsChanged, .listingAnswered, .serverFeaturesLoaded:
             return .none
         }
     }

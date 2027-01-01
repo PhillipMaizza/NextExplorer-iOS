@@ -37,7 +37,7 @@ extension OfflineTabFeature {
             state.phase = .loaded
             state.refreshFailure = nil
             state.downloads = IdentifiedArrayOf.firstWins(downloads)
-            return .none
+            return .send(.delegate(.listed))
 
         case let .downloadsResponse(.failure(error)):
             if state.downloads.isEmpty {
@@ -46,7 +46,7 @@ extension OfflineTabFeature {
                 state.phase = .loaded
                 state.refreshFailure = state.refreshFailure.next(error)
             }
-            return .none
+            return .send(.delegate(.listed))
 
         case let .searchQueryChanged(query):
             state.searchQuery = query

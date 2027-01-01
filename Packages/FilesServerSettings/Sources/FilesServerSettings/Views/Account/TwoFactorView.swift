@@ -66,7 +66,7 @@ public struct TwoFactorView: View {
                     offSection
                 case let .on(recoveryCodesLeft):
                     onSection(recoveryCodesLeft: recoveryCodesLeft)
-                case let .enrolling(setup):
+                case let .enrolling(setup, _):
                     enrollingSection(setup)
                 case let .showingRecoveryCodes(codes):
                     recoveryCodesSection(codes)
@@ -204,7 +204,7 @@ public struct TwoFactorView: View {
 
     @ViewBuilder
     private var qrCode: some View {
-        let isShown = store.qrCodeDisplay == .shown
+        let isShown = store.qrCode.display == .shown
         Button {
             store.send(.qrCodeToggled, animation: DSMotion.stateFade)
         } label: {
@@ -220,7 +220,7 @@ public struct TwoFactorView: View {
         .buttonStyle(DSPressableButtonStyle())
         if isShown {
             VStack(spacing: .space8) {
-                QRCodeView(png: store.qrCodePNG, accessibilityLabel: L10n.TwoFactor.qrAccessibilityLabel)
+                QRCodeView(png: store.qrCode.png, accessibilityLabel: L10n.TwoFactor.qrAccessibilityLabel)
                 Text(L10n.TwoFactor.qrHint).type(.body3(.regular), style: .secondary)
             }
             .frame(maxWidth: .infinity)

@@ -174,6 +174,7 @@ extension ActivityLogFeatureTests {
             $0.settingsStatus = .ready
             $0.loadedSettings = echoed
         }
+        await store.receive(.delegate(.saved))
         await store.receive(.pageResponse(.success(reloaded), isMore: false)) { $0.events = [event(TestValue.fresh)] }
 
         #expect(patches.value == [SystemSettingsPatch(activity: ActivitySettings(isEnabled: false, retentionDays: 14))])

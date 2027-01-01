@@ -234,7 +234,7 @@ struct AccountSecurityFeatureTests {
         let store = makeStore(state: state)
 
         await store.send(.apiTokens(.presented(.newTokenButtonTapped))) {
-            $0.apiTokens?.createForm = APITokensFeature.CreateForm()
+            $0.apiTokens?.dialog = .create(APITokensFeature.CreateForm())
         }
     }
 

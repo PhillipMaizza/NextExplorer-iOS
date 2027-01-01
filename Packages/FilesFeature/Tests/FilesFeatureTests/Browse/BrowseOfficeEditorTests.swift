@@ -86,7 +86,7 @@ struct BrowseOfficeEditorTests {
         var initial = state(officeExtensions: TestKind.officeEditorTypes)
         initial.preview.previewItem = letter
         initial.officeEditor = OfficeEditorFeature.State(item: letter, serverURL: BrowseTestSupport.serverURL)
-        initial.officeEditor?.isClosing = true
+        initial.officeEditor?.session = .closing(nil)
         let store = BrowseFixtures.store(initial)
 
         await store.send(.officeEditor(.presented(.delegate(.closed))))
@@ -106,12 +106,11 @@ struct BrowseOfficeEditorTests {
         var initial = state(officeExtensions: TestKind.officeEditorTypes)
         initial.preview.previewItem = letter
         var editor = OfficeEditorFeature.State(item: letter, serverURL: BrowseTestSupport.serverURL)
-        editor.launch = OfficeLaunch(
+        editor.session = .closing(OfficeLaunch(
             documentServerURL: BrowseTestSupport.serverURL,
             config: Data(),
             sessionID: Constants.session
-        )
-        editor.isClosing = true
+        ))
         initial.officeEditor = editor
         let store = BrowseFixtures.store(initial) {
             $0.serveEmptyFolders()
@@ -163,7 +162,7 @@ struct BrowseOfficeEditorTests {
         await store.receive(.delegate(.tab(.goToSharedTab)))
         await store.receive(.previewCover(.host(.presented(.preview(.chromeReset)))))
         await store.receive(.previewCover(.host(.presented(.officeEditor(.presented(.closeButtonTapped)))))) {
-            $0.previewCover.host?.officeEditor?.isClosing = true
+            $0.previewCover.host?.officeEditor?.session = .closing(nil)
         }
         await store.receive(.previewCover(.host(.presented(.officeEditor(.presented(.delegate(.closed)))))))
         await store.receive(.previewCover(.host(.presented(.previewDismissed)))) {
@@ -188,7 +187,7 @@ struct BrowseOfficeEditorTests {
         await store.send(.previewDismissed)
         await store.receive(\.preview.chromeReset)
         await store.receive(.officeEditor(.presented(.closeButtonTapped))) {
-            $0.officeEditor?.isClosing = true
+            $0.officeEditor?.session = .closing(nil)
         }
         await store.receive(.officeEditor(.presented(.delegate(.closed))))
         await store.receive(\.previewDismissed) {

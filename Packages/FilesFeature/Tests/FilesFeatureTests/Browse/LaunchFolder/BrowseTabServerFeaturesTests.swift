@@ -41,6 +41,14 @@ struct BrowseTabServerFeaturesTests {
     private func adopt(_ office: [String], _ archives: [String], in state: inout BrowseTabFeature.State) {
         state.root.officeExtensions = office
         state.root.archiveExtensions = archives
+        adoptBelowRoot(office, archives, in: &state)
+    }
+
+    private func adoptBelowRoot(
+        _ office: [String],
+        _ archives: [String],
+        in state: inout BrowseTabFeature.State
+    ) {
         for id in state.path.ids {
             state.path[id: id]?.officeExtensions = office
             state.path[id: id]?.archiveExtensions = archives
@@ -69,7 +77,11 @@ struct BrowseTabServerFeaturesTests {
             archiveExtensions: Constants.archives,
             officeExtensions: fresh
         )))) {
-            adopt(fresh, Constants.archives, in: &$0)
+            $0.root.officeExtensions = fresh
+            $0.root.archiveExtensions = Constants.archives
+        }
+        await store.receive(\.root.delegate.serverFeaturesLoaded) {
+            adoptBelowRoot(fresh, Constants.archives, in: &$0)
         }
         await store.receive(\.root.folderSizes.modeAdopted)
     }
@@ -81,6 +93,8 @@ struct BrowseTabServerFeaturesTests {
 
         await store.send(.root(.serverFeaturesResponse(ServerFeatures(isVersionsEnabled: true)))) {
             $0.root.serverFeatures = .versions
+        }
+        await store.receive(\.root.delegate.serverFeaturesLoaded) {
             for id in $0.path.ids {
                 $0.path[id: id]?.serverFeatures = .versions
             }
@@ -100,6 +114,7 @@ struct BrowseTabServerFeaturesTests {
         await store.send(.root(.serverFeaturesResponse(ServerFeatures(isVersionsEnabled: true)))) {
             $0.root.serverFeatures = .versions
         }
+        await store.receive(\.root.delegate.serverFeaturesLoaded)
         await store.receive(\.root.folderSizes.modeAdopted)
         await store.finish()
         let opened = withDependencies { $0.jsonCacheStore = cache } operation: {
@@ -157,7 +172,11 @@ struct BrowseTabServerFeaturesTests {
         }
         answerGate.open()
         await store.receive(\.root.serverFeaturesResponse) {
-            adopt(Constants.office, Constants.archives, in: &$0)
+            $0.root.officeExtensions = Constants.office
+            $0.root.archiveExtensions = Constants.archives
+        }
+        await store.receive(\.root.delegate.serverFeaturesLoaded) {
+            adoptBelowRoot(Constants.office, Constants.archives, in: &$0)
         }
         await store.receive(\.root.folderSizes.modeAdopted)
     }
@@ -181,7 +200,11 @@ struct BrowseTabServerFeaturesTests {
         await store.receive(.delegate(.launchFolderMissing))
         answerGate.open()
         await store.receive(\.root.serverFeaturesResponse) {
-            adopt(Constants.office, Constants.archives, in: &$0)
+            $0.root.officeExtensions = Constants.office
+            $0.root.archiveExtensions = Constants.archives
+        }
+        await store.receive(\.root.delegate.serverFeaturesLoaded) {
+            adoptBelowRoot(Constants.office, Constants.archives, in: &$0)
         }
         await store.receive(\.root.folderSizes.modeAdopted)
     }

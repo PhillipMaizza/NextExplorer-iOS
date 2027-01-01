@@ -14,10 +14,7 @@ public struct TrashRestoreFeature {
     @ObservableState
     public struct State: Equatable {
         var serverURL: URL
-        /// A restore waiting for the user to choose what happens to its share links.
-        var awaitingShareChoice: Request?
-        /// Restore To: the target waiting for the folder picker's answer.
-        var awaitingDestination: Request?
+        var awaiting: Awaiting?
         @Presents var destinationPicker: DestinationPickerFeature.State?
         var phase: Phase = .idle
         var notice: TrashNotice?
@@ -40,6 +37,13 @@ public struct TrashRestoreFeature {
         case idle
         case inPlace
         case toFolder(progress: Double?)
+    }
+
+    @CasePathable
+    @dynamicMemberLookup
+    enum Awaiting: Equatable, Sendable {
+        case shareChoice(Request)
+        case destination(Request)
     }
 
     struct Request: Equatable, Sendable {
@@ -84,11 +88,11 @@ public struct TrashRestoreFeature {
 
             case let .restoreTo(target, items, shareCount, stayedCount):
                 guard !state.isRestoring else { return .none }
-                state.awaitingDestination = Request(
+                state.awaiting = .destination(Request(
                     target: target,
                     shareCount: shareCount,
                     stayedCount: stayedCount
-                )
+                ))
                 state.destinationPicker = DestinationPickerFeature.State(
                     serverURL: state.serverURL,
                     restoringFrom: "",
@@ -98,26 +102,31 @@ public struct TrashRestoreFeature {
 
             case let .destinationPicker(.presented(.delegate(.confirmed(destination)))):
                 state.destinationPicker = nil
-                guard var request = state.awaitingDestination else { return .none }
-                state.awaitingDestination = nil
+                guard var request = state.awaiting?.destination else { return .none }
+                state.awaiting = nil
                 request.destination = destination
                 return ask(&state, request)
 
             case .destinationPicker(.presented(.delegate(.cancelled))):
                 state.destinationPicker = nil
-                state.awaitingDestination = nil
+                state.awaiting = nil
+                return .none
+
+            case .destinationPicker(.dismiss) where state.awaiting?.destination != nil:
+                state.awaiting = nil
                 return .none
 
             case .destinationPicker:
                 return .none
 
             case let .shareChoiceMade(choice):
-                guard let request = state.awaitingShareChoice else { return .none }
-                state.awaitingShareChoice = nil
+                guard let request = state.awaiting?.shareChoice else { return .none }
+                state.awaiting = nil
                 return run(&state, request, shares: choice)
 
             case .shareChoiceDismissed:
-                state.awaitingShareChoice = nil
+                guard state.awaiting?.shareChoice != nil else { return .none }
+                state.awaiting = nil
                 return .none
 
             case .cancelButtonTapped:
@@ -195,7 +204,7 @@ public struct TrashRestoreFeature {
     private func ask(_ state: inout State, _ request: Request) -> Effect<Action> {
         guard !state.isRestoring else { return .none }
         guard request.shareCount == 0 else {
-            state.awaitingShareChoice = request
+            state.awaiting = .shareChoice(request)
             return .none
         }
         // Nothing to bring back; the choice is sent anyway, since the server needs one.
@@ -302,6 +311,10 @@ public extension TrashActionResult.Status {
     }
 
     internal var deleteReason: String {
-        self == .forbidden ? L10n.Trash.deleteForbidden : reason
+        switch self {
+        case .forbidden: L10n.Trash.deleteForbidden
+        case .destinationForbidden, .blocked, .invalidDestination, .unavailable, .busy, .lost, .notFound,
+             .cancelled, .restored, .purged, .forgotten, .unknown: reason
+        }
     }
 }

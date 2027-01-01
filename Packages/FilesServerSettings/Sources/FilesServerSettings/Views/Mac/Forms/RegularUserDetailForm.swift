@@ -190,9 +190,7 @@ struct RegularUserDetailForm: View {
                         } control: {
                             Button(
                                 row.reset.actionTitle,
-                                role: row.reset == .passkeys
-                                    ? .destructive
-                                    : nil
+                                role: row.reset.buttonRole
                             ) {
                                 store.send(.securityResetButtonTapped(row.reset))
                             }

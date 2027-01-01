@@ -154,7 +154,7 @@ public struct BrowseTabFeature {
                 state.recordPop(from: id)
                 return .none
 
-            case let .root(.serverFeaturesResponse(features)):
+            case let .root(.delegate(.serverFeaturesLoaded(features))):
                 for id in state.path.ids {
                     state.path[id: id]?.adoptServerFeatures(features)
                 }
