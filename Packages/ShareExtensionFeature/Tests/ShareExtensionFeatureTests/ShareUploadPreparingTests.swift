@@ -172,6 +172,7 @@ extension ShareUploadFeatureTests {
             #expect(calls.preparedIndexes.count == 2)
             #expect(calls.preparedIndexes[0] == nil)
             #expect(calls.preparedIndexes[1] == [1, 4])
+            #expect(store.state.subtitle == L10n.ShareUpload.readyCount(4, 6))
         }
 
         @Test

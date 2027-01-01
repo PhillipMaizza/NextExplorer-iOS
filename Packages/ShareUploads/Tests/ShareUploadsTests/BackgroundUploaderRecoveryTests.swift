@@ -380,3 +380,19 @@ struct BackgroundUploaderRecoveryTests {
         #expect(harness.starter.started.isEmpty)
     }
 }
+
+extension BackgroundUploaderRecoveryTests {
+    @Test("The copy of a file refused for its size is deleted, one that can be sent again stays", arguments: [
+        (UploadFailureCause.tooLarge, false),
+        (.network, true),
+    ])
+    func aRefusedCopyIsDeleted(cause: UploadFailureCause, stays: Bool) throws {
+        let harness = try Harness()
+        defer { harness.tearDown() }
+        let batch = try harness.makeBatch(names: [TestFile.aPhoto])
+        harness.uploader.complete(batchID: batch.id, index: 0, result: .failure(cause))
+
+        let envelope = batch.directory.appendingPathComponent(batch.manifest.envelopes[0])
+        #expect(FileManager.default.fileExists(atPath: envelope.path) == stays)
+    }
+}

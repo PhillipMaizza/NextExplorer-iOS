@@ -130,6 +130,10 @@ extension ShareUploadFeature {
         return .run { _ in sharedItems.discard() }
     }
 
+    func announceProblem(_ state: State) -> Effect<Action> {
+        state.phase.problemMessage.map(announce) ?? .none
+    }
+
     func announce(_ message: String) -> Effect<Action> {
         let accessibility = accessibility
         return .run { _ in accessibility.announce(message) }

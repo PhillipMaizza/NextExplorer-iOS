@@ -46,7 +46,7 @@ struct ShareUploadStatus: View {
                 }
                 ShareUploadFailureList(failures: store.failures)
             case .partiallyPrepared:
-                Text(L10n.ShareUpload.readyCount(store.stagedCount, store.preparingTotal)).type(.body2(.semibold))
+                Text(store.readyText).type(.body2(.semibold))
                 ShareUploadFailureList(failures: store.failures)
             case .certificateRequired, .certificateRejected, .serverRefused:
                 problemNote

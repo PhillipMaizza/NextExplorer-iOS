@@ -286,5 +286,34 @@ extension ShareUploadFeatureTests {
             await clock.advance(by: Self.longerThanAnyCloseDelay)
             await store.finish()
         }
+
+        @Test("A share the server turns away is spoken, not only shown", arguments: [
+            (ShareUploadFeature.ConnectionCheck.signedOut, ShareUploadFeature.Phase.signedOut),
+            (.certificateRequired, .certificateRequired),
+            (.certificateRejected, .certificateRejected),
+        ])
+        func aRefusedConnectionIsAnnounced(
+            check: ShareUploadFeature.ConnectionCheck,
+            phase: ShareUploadFeature.Phase
+        ) async {
+            let announcements = LockIsolated<[String]>([])
+            var state = ShareUploadFeature.State()
+            state.phase = .checking
+            let credentials = SessionCredentials.preview
+            state.credentials = credentials
+            let store = TestStore(initialState: state) {
+                ShareUploadFeature()
+            } withDependencies: {
+                $0.shareAccessibility = ShareAccessibilityClient(
+                    isAssistiveTechnologyRunning: { false },
+                    announce: { message in announcements.withValue { $0.append(message) } }
+                )
+            }
+
+            await store.send(.connectionChecked(accountID: credentials.accountID, check)) { $0.phase = phase }
+            await store.finish()
+
+            #expect(announcements.value == [phase.problemMessage])
+        }
     }
 }

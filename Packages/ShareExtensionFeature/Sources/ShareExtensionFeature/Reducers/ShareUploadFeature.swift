@@ -156,7 +156,7 @@ public struct ShareUploadFeature {
             case let .sessionLoaded(credentials, defaults):
                 guard let credentials else {
                     state.phase = .signedOut
-                    return .none
+                    return announceProblem(state)
                 }
                 state.credentials = credentials
                 state.destination = defaults.folderPath ?? ""
@@ -192,7 +192,7 @@ public struct ShareUploadFeature {
                 case let .serverRefused(problem):
                     state.phase = .serverRefused(problem)
                 }
-                return .none
+                return announceProblem(state)
 
             case let .defaultFolderChecked(accountID, check):
                 guard state.phase == .checking, state.credentials?.accountID == accountID else { return .none }
@@ -212,11 +212,10 @@ public struct ShareUploadFeature {
                     return announce(L10n.ShareUpload.defaultFolderUnavailable)
                 case .signedOut:
                     state.phase = .signedOut
-                    return .none
                 case let .serverRefused(problem):
                     state.phase = .serverRefused(problem)
-                    return .none
                 }
+                return announceProblem(state)
 
             case let .nameChanged(index, text):
                 guard state.canEditNames, state.names.indices.contains(index) else { return .none }
