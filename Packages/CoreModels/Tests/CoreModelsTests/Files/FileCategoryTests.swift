@@ -37,4 +37,12 @@ struct FileCategoryTests {
     func fileKinds(kind: String, category: FileCategory) {
         #expect(FileCategory.of(kind: kind, isDirectory: false) == category)
     }
+
+    @Test(
+        "Every file the text editor opens counts as a document",
+        arguments: EditableTextFiles.defaultExtensions.sorted()
+    )
+    func editableTextIsADocument(kind: String) {
+        #expect(FileCategory.of(kind: kind, isDirectory: false) == .document)
+    }
 }

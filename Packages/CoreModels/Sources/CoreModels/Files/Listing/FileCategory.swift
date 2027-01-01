@@ -44,13 +44,9 @@ public enum FileCategory: String, CaseIterable, Sendable, Hashable, Identifiable
     /// PDFs, office files, and the plain text / data / code formats the app can open in its text
     /// editor. Mirrors the kinds `CodeEditorLanguage` and the office/preview paths already handle,
     /// so "Document" lines up with what actually opens as a readable document.
-    private static let documentExtensions: Set<String> = [
+    private static let documentExtensions: Set<String> = EditableTextFiles.defaultExtensions.union([
         "pdf",
         "doc", "docx", "xls", "xlsx", "ppt", "pptx", "odt", "ods", "odp", "pages", "numbers", "key", "rtf",
-        "txt", "md", "markdown", "log", "csv", "tsv",
-        "json", "xml", "yml", "yaml", "toml", "ini", "plist",
-        "html", "htm", "css", "scss",
-        "js", "jsx", "ts", "tsx", "py", "rb", "php", "go", "rs", "java",
-        "c", "cpp", "cc", "cxx", "h", "hpp", "cs", "sql", "sh", "bash", "zsh", "swift",
-    ]
+        "toml", "plist", "htm", "cc", "cxx", "sql",
+    ])
 }
