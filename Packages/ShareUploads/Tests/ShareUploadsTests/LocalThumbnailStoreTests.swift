@@ -261,6 +261,28 @@ struct LocalThumbnailStoreTests {
         #expect(throws: (any Error).self) { try batch.envelope(for: file, fileName: ThumbnailFixture.pngName) }
         #expect(seeds.entries.isEmpty)
     }
+
+    @Test("Discarding a batch that never started drops the seeds of its staged pictures")
+    func discardingTheBatchDropsItsSeeds() throws {
+        let root = try temporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let (file, _) = try ThumbnailFixture.png(in: root)
+        let dropped = SeedLog()
+        let uploader = BackgroundUploader(
+            root: root,
+            notifier: UploadNotifier { _ in },
+            defaults: .standard,
+            availableCapacity: { _ in nil }
+        )
+        var batch = try uploader.makeBatch(credentials: Harness.credentials, destination: SampleName.photos)
+        batch.thumbnailStore.seed = { _, _, _, _, _ in }
+        batch.thumbnailStore.discardSeed = { path, scope in dropped.append("\(path)|\(scope)") }
+        try batch.add(batch.envelope(for: file, fileName: ThumbnailFixture.pngName))
+
+        uploader.discard(batch)
+
+        #expect(dropped.entries == ["Photos/beach.png|\(Harness.credentials.accountID)"])
+    }
 }
 
 /// The seeds a staging asked for, in order.

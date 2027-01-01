@@ -44,6 +44,26 @@ struct UploadsQueueTests: UploadsTestSupport {
     }
 
     @Test
+    func aNewRunDiscardsStagedCopiesOfDroppedFailuresAndLeavesKeptShares() async {
+        let staged = FileManager.default.temporaryDirectory.appendingPathComponent(TestFile.aText)
+        let failed = Job(
+            id: UUID(0), fileURL: staged, fileName: TestFile.aText, destination: TestFolder.inbox,
+            progress: 0, status: .failed(TestFile.aText), startedAt: nil, autoRetryCount: 0
+        )
+        let store = makeStore(state([failed, job(TestFile.bText, 1, .failed(TestFile.bText))]))
+
+        await store.send(.enqueue([pending(TestFile.cText, 2)])) {
+            $0.jobs = [job(TestFile.cText, 2, .queued)]
+        }
+        await store.receive(\.startNextIfIdle) { markUploading(&$0, 2) }
+        await store.receive(\.uploadResponse) { markCompleted(&$0, 2) }
+        await store.receive(\.delegate.queueFinished)
+        await store.finish()
+
+        #expect(Set(discarded.value) == [staged, fileURL(TestFile.cText)])
+    }
+
+    @Test
     func aQueuedFileKeepsItsSizeForTheList() async {
         let store = makeStore(state())
         let picked = pending(TestFile.aText, 0)

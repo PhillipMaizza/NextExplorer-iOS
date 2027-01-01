@@ -24,9 +24,12 @@ extension ShareUploadFeature {
         }
     }
 
-    func checkConnection(_ credentials: SessionCredentials) -> Effect<Action> {
+    func checkConnection(_ credentials: SessionCredentials, adoptingSession: Bool = false) -> Effect<Action> {
         let authClient = authClient
         return .run { send in
+            if adoptingSession {
+                authClient.useSession(credentials)
+            }
             let check: ConnectionCheck
             do {
                 _ = try await authClient.me(credentials.serverBaseURL)
@@ -37,6 +40,10 @@ extension ShareUploadFeature {
                 check = .certificateRequired
             } catch AuthClientError.clientCertificateRejected {
                 check = .certificateRejected
+            } catch AuthClientError.untrustedServerCertificate {
+                check = .serverRefused(.notTrusted)
+            } catch AuthClientError.serverCertificateChanged {
+                check = .serverRefused(.changed)
             } catch {
                 check = .usable
             }
@@ -58,6 +65,10 @@ extension ShareUploadFeature {
                 check = .unavailable
             } catch FilesClientError.sessionExpired {
                 check = .signedOut
+            } catch FilesClientError.serverCertificateNotTrusted {
+                check = .serverRefused(.notTrusted)
+            } catch FilesClientError.serverCertificateChanged {
+                check = .serverRefused(.changed)
             } catch {
                 if Task.isCancelled {
                     return

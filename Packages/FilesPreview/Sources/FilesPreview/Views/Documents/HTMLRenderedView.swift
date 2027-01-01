@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import DesignSystem
 import FilesTextViewer
+import Localization
 import SwiftUI
 
 struct HTMLRenderedView: View {
@@ -12,20 +13,28 @@ struct HTMLRenderedView: View {
 
     var body: some View {
         Group {
-            if let staged = store.staged {
+            switch store.phase {
+            case .staging:
+                DSSpinner()
+            case let .staged(staged):
                 HTMLWebView(
                     fileURL: staged.fileURL,
                     readAccessURL: staged.fileURL.deletingLastPathComponent(),
                     contentRules: staged.contentRules
                 )
-            } else {
-                DSSpinner()
+            case .failed:
+                PreviewErrorView(message: L10n.Gallery.loadFailed) {
+                    store.send(.stageRequested(request))
+                }
             }
         }
         .task(id: html) {
-            await store.send(.stageRequested(.init(cacheKey: cacheKey, html: html, resolveAsset: resolveAsset)))
-                .finish()
+            await store.send(.stageRequested(request)).finish()
         }
+    }
+
+    private var request: HTMLPageFeature.Request {
+        .init(cacheKey: cacheKey, html: html, resolveAsset: resolveAsset)
     }
 }
 

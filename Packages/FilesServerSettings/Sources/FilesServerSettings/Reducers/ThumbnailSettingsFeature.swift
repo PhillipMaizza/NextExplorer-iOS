@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import FilesClient
 import Foundation
+import NXTFoundation
 
 /// An admin editing the server's thumbnail generation config via `PATCH /api/settings`.
 /// Mirrors the web client's `SettingsFilesThumbnails.vue`. These settings affect every
@@ -115,11 +116,5 @@ public struct ThumbnailSettingsFeature {
                 return .none
             }
         }
-    }
-}
-
-private extension Comparable {
-    func clamped(to range: ClosedRange<Self>) -> Self {
-        min(max(self, range.lowerBound), range.upperBound)
     }
 }

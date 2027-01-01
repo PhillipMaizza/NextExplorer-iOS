@@ -23,6 +23,7 @@ let package = Package(
                 "AppStorageKeys",
                 "Localization",
                 "CoreModels",
+                .product(name: "NXTFoundation", package: "NXTUtils"),
                 .product(name: "NXTAppKit", package: "NXTUtils", condition: .when(platforms: [.macOS])),
             ],
             resources: [

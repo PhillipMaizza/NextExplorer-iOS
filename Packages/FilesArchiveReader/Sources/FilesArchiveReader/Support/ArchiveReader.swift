@@ -121,9 +121,7 @@ public final class ArchiveSource: @unchecked Sendable {
 
     private static func openDestination(for size: UInt64, at destinationURL: URL) throws -> FileHandle {
         try ArchiveReader.guardExtraction(uncompressedSize: size, destination: destinationURL)
-        guard FileManager.default.createFile(atPath: destinationURL.path, contents: nil) else {
-            throw ArchiveReaderError.entryNotFound
-        }
+        try Data().write(to: destinationURL)
         return try FileHandle(forWritingTo: destinationURL)
     }
 

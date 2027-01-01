@@ -103,10 +103,7 @@ enum ProgressiveImageLoader {
         func urlSession(
             _: URLSession, task _: URLSessionTask, didReceive challenge: URLAuthenticationChallenge
         ) async -> (URLSession.AuthChallengeDisposition, URLCredential?) {
-            if let answer = ClientCertificateChallengeHandler.shared.handle(challenge) {
-                return answer
-            }
-            return await PinnedServerTrustEvaluator(store: .shared).evaluate(challenge)
+            await ClientCertificateChallengeHandler.shared.answer(challenge)
         }
 
         func urlSession(_: URLSession, task _: URLSessionTask, didCompleteWithError error: Error?) {

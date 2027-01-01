@@ -161,6 +161,31 @@ struct OfflineTabRenameAndDeleteTests {
     }
 
     @Test
+    func deletingTheTableSelectionReplacesAnEarlierSelectionAndAsksForConfirmation() async {
+        let earlier = download(Constants.oldName)
+        let first = download(Constants.newName)
+        let second = download("third.pdf")
+        var initial = state(downloads: [earlier, first, second])
+        initial.selectedDownloadIDs = [earlier.id]
+        let store = TestStore(initialState: initial) { OfflineTabFeature() }
+
+        await store.send(.deleteSelectionButtonTapped([first.id, second.id])) {
+            $0.selectedDownloadIDs = [first.id, second.id]
+            $0.bulkDeletePhase = .confirming
+        }
+    }
+
+    @Test
+    func deletingAnEmptyTableSelectionClearsTheSelectionWithoutAsking() async {
+        let earlier = download(Constants.oldName)
+        var initial = state(downloads: [earlier])
+        initial.selectedDownloadIDs = [earlier.id]
+        let store = TestStore(initialState: initial) { OfflineTabFeature() }
+
+        await store.send(.deleteSelectionButtonTapped([])) { $0.selectedDownloadIDs = [] }
+    }
+
+    @Test
     func confirmedBulkDeleteRemovesOnlyTheFilesThatWereActuallyDeletedAndKeepsTheOthersSelected() async {
         let first = download(Constants.oldName)
         let stuck = download("locked.pdf")

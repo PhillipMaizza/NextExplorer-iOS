@@ -111,7 +111,7 @@ extension AppSuites {
                     try? await accountList.wait()
                     return []
                 }
-                $0.authClient.clearActiveSession = { credentialsB }
+                $0.authClient.removeAccount = { _ in credentialsB }
                 $0.authClient.me = { [userB = AppFixtures.userB] _ in
                     try await confirmation.wait()
                     return userB
@@ -155,7 +155,7 @@ extension AppSuites {
                     try? await accountList.wait()
                     return []
                 }
-                $0.authClient.clearActiveSession = { credentialsC }
+                $0.authClient.removeAccount = { _ in credentialsC }
                 $0.authClient.switchAccount = { $0 == credentialsB.accountID ? credentialsB : nil }
                 $0.authClient.me = { [userB = AppFixtures.userB] _ in
                     try await confirmation.wait()

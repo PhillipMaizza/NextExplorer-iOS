@@ -185,7 +185,7 @@ public struct APITokensFeature {
             case .createCancelled:
                 state.createForm = nil
                 state.errorMessage = nil
-                state.isWorking = false
+                guard !state.isWorking else { return .none }
                 return .cancel(id: CancelID.action)
 
             case .createSubmitted:
@@ -214,13 +214,15 @@ public struct APITokensFeature {
 
             case let .createResponse(.success(issued)):
                 state.isWorking = false
-                state.createForm = nil
                 state.tokens.append(issued.token)
+                guard state.createForm != nil else { return .none }
+                state.createForm = nil
                 state.issued = issued
                 return .none
 
             case let .createResponse(.failure(error)):
                 state.isWorking = false
+                guard state.createForm != nil else { return .none }
                 state.errorMessage = error.userMessage
                 // A wrong password is typed again, so the field does not keep it.
                 if case .serverMessage(401, _) = error {

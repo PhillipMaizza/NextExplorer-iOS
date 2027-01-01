@@ -24,7 +24,7 @@ extension MainTabFeature {
     }
 
     static func open(_ path: String, title: String, in state: inout State) -> Effect<Action> {
-        guard ReceivedShareSpace.shareRoot(of: path) != nil else {
+        guard PersonalSpace.receivedShareRoot(of: path) != nil else {
             state.selectedTab = .browse
             return .send(.browse(.directoryOpenRequested(path: path, title: title)))
         }

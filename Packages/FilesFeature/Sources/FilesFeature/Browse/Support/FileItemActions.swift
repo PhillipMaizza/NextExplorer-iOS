@@ -43,7 +43,7 @@ extension BrowseFeature.State {
             canRename: isSingle && access.canWrite && !isRoot,
             canEditText: isSingle && access.canWrite,
             canEditPermissions: isSingle && isAdmin && access.canWrite && isOnServer
-                && ReceivedShareSpace.shareRoot(of: directoryPath) == nil,
+                && PersonalSpace.receivedShareRoot(of: directoryPath) == nil,
             canCopy: isOnServer && !isRoot,
             canDuplicate: isOnServer && isListed && !isRoot && access.canReceive(picked),
             canMove: access.canMove && !isRoot,

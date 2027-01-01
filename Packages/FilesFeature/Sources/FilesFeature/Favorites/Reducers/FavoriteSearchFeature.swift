@@ -3,6 +3,7 @@ import CoreModels
 import FilesClient
 import FilesSupport
 import Foundation
+import NXTFoundation
 
 @Reducer
 public struct FavoriteSearchFeature {
@@ -211,7 +212,7 @@ public struct FavoriteSearchFeature {
                     offlineFileStore: offlineFileStore
                 )
             }
-            let kept = await withTaskCancellationHandler { await read.value } onCancel: { read.cancel() }
+            let kept = await read.valueForwardingCancellation
             guard !Task.isCancelled else { return nil }
             return kept.matches.isEmpty && !kept.heldItems
                 ? .fileSearchResponse(.failure(.offline), term: term.text)

@@ -51,6 +51,7 @@ extension ShareUploadFeatureTests {
                 .sessionUnreadable: (canOpenApp ? .openApp : nil, canOpenApp ? .retry : nil),
                 .certificateRequired: (canOpenApp ? .openApp : nil, canOpenApp ? .retry : nil),
                 .certificateRejected: (canOpenApp ? .openApp : nil, canOpenApp ? .retry : nil),
+                .serverRefused(.changed): (canOpenApp ? .openApp : nil, canOpenApp ? .retry : nil),
             ]
             #expect(expected.count == ShareUploadFeature.Phase.previewCases.count, "every phase is covered")
             for (phase, buttons) in expected {

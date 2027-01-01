@@ -83,7 +83,7 @@ extension AppSuites {
             await store.finish()
 
             #expect(
-                recorder.events.value == [.activeSessionCleared] + WipeRecorder
+                recorder.events.value == [.accountRemoved(AppFixtures.accountA)] + WipeRecorder
                     .accountWipe(AppFixtures.accountA) + WipeRecorder.fullTeardown
             )
         }
@@ -97,7 +97,7 @@ extension AppSuites {
                     try await confirmation.wait()
                     throw AuthClientError.network(TestFailure.offline)
                 }
-                $0.authClient.clearActiveSession = {
+                $0.authClient.removeAccount = { _ in
                     Issue.record("an unreachable server does not prove the session is gone")
                     return nil
                 }

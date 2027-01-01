@@ -50,7 +50,7 @@ public extension TransferJobQueue {
     mutating func enqueue(_ added: [Job]) -> Bool {
         guard !added.isEmpty else { return false }
         if !isActive {
-            jobs.removeAll { $0.status.isTerminal }
+            jobs.removeAll { $0.status.isTerminal && !$0.status.isInterrupted }
         }
         jobs.append(contentsOf: added)
         return true

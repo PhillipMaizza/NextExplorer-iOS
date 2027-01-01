@@ -22,4 +22,21 @@ struct UploadResumeLinksTests {
         #expect(link.uploadURL == nil)
         #expect(defaults.bool(forKey: TestFolder.other))
     }
+
+    @Test
+    func anEditThatKeepsTheSizeChangesTheFingerprint() throws {
+        let fileURL = FileManager.default.temporaryDirectory.appendingPathComponent(TestID.name())
+        defer { try? FileManager.default.removeItem(at: fileURL) }
+        try Data("abcd".utf8).write(to: fileURL)
+        let before = try TusResumeMemory.fingerprint(of: fileURL, size: 4)
+        try FileManager.default.setAttributes(
+            [.modificationDate: MockDate.date.addingTimeInterval(60)], ofItemAtPath: fileURL.path
+        )
+
+        #expect(try TusResumeMemory.fingerprint(of: fileURL, size: 4) != before)
+        #expect(try TusResumeMemory.fingerprint(of: fileURL, size: 4) == TusResumeMemory.fingerprint(
+            of: fileURL,
+            size: 4
+        ))
+    }
 }

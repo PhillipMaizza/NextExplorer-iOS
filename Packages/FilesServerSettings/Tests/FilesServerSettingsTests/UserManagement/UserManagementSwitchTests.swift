@@ -38,7 +38,7 @@ struct UserManagementSwitchTests: UserManagementTestSupport {
     }
 
     @Test
-    func aVolumeSaveStillRunningAfterASwitchLandsAndToasts() async {
+    func aVolumeSaveStillRunningAfterASwitchToastsAndStaysOffTheOtherUser() async {
         let gate = AsyncGate()
         let second = makeUser(id: "3")
         let created = media
@@ -69,10 +69,52 @@ struct UserManagementSwitchTests: UserManagementTestSupport {
         gate.open()
         await store.receive(\.detail.presented.volumes.volumeResponse.success) {
             $0.detail?.volumes.sheet = nil
-            $0.detail?.volumes.volumes[id: "v9"] = created
         }
         await store.receive(\.detail.presented.volumes.delegate.toast)
         await store.receive(\.detail.presented.delegate.toast) { $0.toast = L10n.UserManagement.toastVolumeSaved }
+    }
+
+    @Test(arguments: [true, false])
+    func aLateVolumeSaveLeavesTheNextUsersSheetAlone(succeeds: Bool) async {
+        let gate = AsyncGate()
+        let second = makeUser(id: "3")
+        let created = media
+        let state = loadedState([makeUser(id: "2"), second], detail: "2")
+        let store = makeStore(state, addVolume: {
+            try await gate.wait()
+            guard succeeds else { throw FilesClientError.offline }
+            return created
+        })
+
+        await store.send(.detail(.presented(.volumes(.addVolumeButtonTapped)))) {
+            $0.detail?.volumes.sheet = .init(userID: "2")
+        }
+        await store.send(.detail(.presented(.volumes(.volumePathSelected(TestPath.srvMedia))))) {
+            $0.detail?.volumes.sheet?.selectedPath = TestPath.srvMedia
+            $0.detail?.volumes.sheet?.label = "media"
+        }
+        await store.send(.detail(.presented(.volumes(.volumeSubmitButtonTapped)))) {
+            $0.detail?.volumes.sheet?.isSubmitting = true
+        }
+        let sheet = store.state.detail?.volumes.sheet
+        await store.send(.userButtonTapped("3"))
+        await store.receive(\.detail.presented.switchedTo) {
+            var switched = detailState(of: second, in: state)
+            switched.volumes.sheet = sheet
+            $0.detail = switched
+        }
+        await store.send(.detail(.presented(.volumes(.volumeSheetDismissed)))) { $0.detail?.volumes.sheet = nil }
+        await store.send(.detail(.presented(.volumes(.addVolumeButtonTapped)))) {
+            $0.detail?.volumes.sheet = .init(userID: "3")
+        }
+        gate.open()
+        if succeeds {
+            await store.receive(\.detail.presented.volumes.volumeResponse.success)
+            await store.receive(\.detail.presented.volumes.delegate.toast)
+            await store.receive(\.detail.presented.delegate.toast) { $0.toast = L10n.UserManagement.toastVolumeSaved }
+        } else {
+            await store.receive(\.detail.presented.volumes.volumeResponse.failure)
+        }
     }
 
     @Test

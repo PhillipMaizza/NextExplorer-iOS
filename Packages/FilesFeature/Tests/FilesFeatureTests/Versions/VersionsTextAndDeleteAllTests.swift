@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import FilesClient
 @testable import FilesFeature
+import FolderPickerFeature
 import Foundation
 import Testing
 import TestUtils
@@ -72,6 +73,25 @@ struct VersionsTextAndDeleteAllTests {
 }
 
 extension VersionsTextAndDeleteAllTests {
+    @Test("A confirmation asked about one file is not carried over to the next")
+    func loadingAnotherFileDropsTheDialogAndThePicker() async {
+        let next = VersionsFeatureTests.file(TestFile.bText)
+        var initial = state(dialog: .deleteAll)
+        initial.replacePicker = DestinationPickerFeature.State(serverURL: serverURL, replacing: item)
+        let store = TestStore(initialState: initial) {
+            VersionsFeature()
+        } withDependencies: {
+            $0.filesClient.serverFeatures = { _ in throw FilesClientError.offline }
+            $0.filesClient.fetchVersions = { _, _ in throw FilesClientError.offline }
+        }
+
+        await store.send(.loadRequested(item: next, serverURL: serverURL, account: "demo")) {
+            $0.item = next
+            $0.dialog = nil
+            $0.replacePicker = nil
+        }
+    }
+
     @Test("Asking to delete one version or all of them opens that confirmation, and nothing is deleted yet")
     func deleteButtonsOnlyAsk() async {
         let calls = LockIsolated(0)

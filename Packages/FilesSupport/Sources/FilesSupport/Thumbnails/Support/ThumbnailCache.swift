@@ -81,6 +81,8 @@ extension ThumbnailCache: DependencyKey {
         if let cached = try? Data(contentsOf: fileURL) {
             return cached
         }
+        let scope = CacheAccountScope.current
+        let wipeStamp = CacheAccountScope.wipeStamp(scope)
         // Stream to a temp file rather than buffering. `thumbnailURL` can fall back to a
         // full size preview, so accumulating the response in memory (worse, byte by byte)
         // burned seconds of CPU and stalled the UI. `NetworkClient`'s download session
@@ -98,6 +100,9 @@ extension ThumbnailCache: DependencyKey {
         // server can point it anywhere, so an uncapped buffer here is an OOM vector per grid cell.
         guard downloadedSize <= NetworkClient.defaultMaxInMemoryResponseBytes else {
             throw URLError(.dataLengthExceedsMaximum)
+        }
+        guard !Task.isCancelled, CacheAccountScope.wipeStamp(scope) == wipeStamp else {
+            return try Data(contentsOf: downloadedURL)
         }
         try FileManager.default.createDirectory(
             at: fileURL.deletingLastPathComponent(),
@@ -130,8 +135,10 @@ extension ThumbnailCache: DependencyKey {
                 }
             }
         }
+        let scope = CacheAccountScope.current
+        let wipeStamp = CacheAccountScope.wipeStamp(scope)
         let resolved = try await resolve()
-        if let recordURL {
+        if let recordURL, !Task.isCancelled, CacheAccountScope.wipeStamp(scope) == wipeStamp {
             try? FileManager.default.createDirectory(
                 at: recordURL.deletingLastPathComponent(),
                 withIntermediateDirectories: true

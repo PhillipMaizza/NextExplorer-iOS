@@ -45,6 +45,7 @@ public struct ShareUploadFeature {
         /// is sent.
         case certificateRequired
         case certificateRejected
+        case serverRefused(ServerCertificateProblem)
     }
 
     @ObservableState
@@ -149,8 +150,7 @@ public struct ShareUploadFeature {
                 }
                 state.phase = .checking
                 // This extension's own cookie jar only: the app's active account stays as it is.
-                authClient.useSession(credentials)
-                return .merge(.cancel(id: CancelID.folder), checkConnection(credentials))
+                return .merge(.cancel(id: CancelID.folder), checkConnection(credentials, adoptingSession: true))
 
             case let .sessionLoaded(credentials, defaults):
                 guard let credentials else {
@@ -187,6 +187,8 @@ public struct ShareUploadFeature {
                     state.phase = .certificateRequired
                 case .certificateRejected:
                     state.phase = .certificateRejected
+                case let .serverRefused(problem):
+                    state.phase = .serverRefused(problem)
                 }
                 return .none
 
@@ -208,6 +210,9 @@ public struct ShareUploadFeature {
                     return announce(L10n.ShareUpload.defaultFolderUnavailable)
                 case .signedOut:
                     state.phase = .signedOut
+                    return .none
+                case let .serverRefused(problem):
+                    state.phase = .serverRefused(problem)
                     return .none
                 }
 
@@ -322,7 +327,7 @@ public struct ShareUploadFeature {
                     state.credentials = nil
                     state.accounts = []
                     return loadSession()
-                case .certificateRequired, .certificateRejected:
+                case .certificateRequired, .certificateRejected, .serverRefused:
                     guard let credentials = state.credentials else { return .none }
                     state.phase = .checking
                     return checkConnection(credentials)

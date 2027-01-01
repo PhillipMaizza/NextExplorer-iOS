@@ -41,15 +41,11 @@ enum OfflineCache {
         applicationSupport()?.appendingPathComponent(rootDirectoryName, isDirectory: true)
     }
 
-    private static func hex(_ string: String) -> String {
-        string.sha256Hex()
-    }
-
     /// The current account's offline area. Created (and hardened: encrypted at rest, excluded from
     /// backup, since a pinned file is the user's data) on first use.
     static func scopeDirectory(create: Bool, scope: String = CacheAccountScope.current) -> URL? {
         guard let rootURL = root() else { return nil }
-        let directory = rootURL.appendingPathComponent(hex(scope), isDirectory: true)
+        let directory = rootURL.appendingPathComponent(scope.sha256Hex(), isDirectory: true)
         guard create else { return directory }
         do {
             try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
@@ -74,11 +70,16 @@ enum OfflineCache {
         guard let scopeURL = scopeDirectory(create: create, scope: scope) else { return nil }
         return scopeURL
             .appendingPathComponent(slotsDirectoryName, isDirectory: true)
-            .appendingPathComponent(hex(path), isDirectory: true)
+            .appendingPathComponent(path.sha256Hex(), isDirectory: true)
     }
 
     private static func fileName(forPath path: String) -> String {
-        SafeFileName.component((path as NSString).lastPathComponent)
+        dataFileName((path as NSString).lastPathComponent)
+    }
+
+    static func dataFileName(_ name: String) -> String {
+        let safe = SafeFileName.component(name)
+        return [metaSidecarName, pathSidecarName].contains(safe) ? "_" + safe : safe
     }
 
     static func metaValue(dateModified: Date, size: Int64) -> String {
@@ -260,14 +261,14 @@ enum OfflineCache {
         guard let folder = listingsDirectory(create: true) else { return }
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         guard let data = try? JSONEncoder().encode(directory) else { return }
-        let url = folder.appendingPathComponent(hex(directory.path) + ".json")
+        let url = folder.appendingPathComponent(directory.path.sha256Hex() + ".json")
         try? data.write(to: url, options: .atomic)
         FileProtection.apply(to: [folder, url])
     }
 
     static func listing(forPath path: String) -> CachedDirectory? {
         guard let folder = listingsDirectory(create: false),
-              let data = try? Data(contentsOf: folder.appendingPathComponent(hex(path) + ".json")),
+              let data = try? Data(contentsOf: folder.appendingPathComponent(path.sha256Hex() + ".json")),
               let directory = try? JSONDecoder().decode(CachedDirectory.self, from: data),
               directory.schemaVersion == CachedDirectory.currentSchemaVersion
         else { return nil }

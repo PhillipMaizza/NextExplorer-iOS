@@ -16,7 +16,6 @@
     public enum TextInputAutocapitalization {
         case never
         case words
-        case sentences
         case characters
     }
 

@@ -40,6 +40,8 @@ struct TusResumeMemory {
         defer { try? handle.close() }
         var hasher = SHA256()
         hasher.update(data: Data(String(size).utf8))
+        let modified = try FileManager.default.attributesOfItem(atPath: fileURL.path)[.modificationDate] as? Date
+        hasher.update(data: Data(String(modified?.timeIntervalSince1970 ?? 0).utf8))
         try hasher.update(data: handle.read(upToCount: sampleBytes) ?? Data())
         if size > sampleBytes {
             try handle.seek(toOffset: UInt64(max(sampleBytes, size - sampleBytes)))

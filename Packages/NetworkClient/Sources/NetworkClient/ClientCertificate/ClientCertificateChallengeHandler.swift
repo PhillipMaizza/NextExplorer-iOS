@@ -68,6 +68,16 @@ public final class ClientCertificateChallengeHandler: Sendable {
         return (.useCredential, credential)
     }
 
+    public func answer(
+        _ challenge: URLAuthenticationChallenge,
+        trust: ServerTrustEvaluating = PinnedServerTrustEvaluator(store: .shared)
+    ) async -> (URLSession.AuthChallengeDisposition, URLCredential?) {
+        if let answer = handle(challenge) {
+            return answer
+        }
+        return await trust.evaluate(challenge)
+    }
+
     func recentOutcome(for url: URL?) -> Outcome? {
         guard let url, let origin = ClientCertificateOrigin(url: url) else { return nil }
         // Read before taking the mutex: the store has its own lock and calls back into this one.

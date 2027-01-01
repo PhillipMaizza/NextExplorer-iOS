@@ -269,11 +269,11 @@ public struct BrowseTabFeature {
             case .path(.element(id: _, action: .delegate(.openDownloadsButtonTapped))):
                 return .send(.delegate(.openDownloadsButtonTapped))
 
-            case let .directoryOpenRequested(path, _) where path == ReceivedShareSpace.rootPath:
+            case let .directoryOpenRequested(path, _) where path == PersonalSpace.receivedSharesRootPath:
                 return .send(.delegate(.openSharedWithMe))
 
             case let .directoryOpenRequested(path, title) where state.isInReceivedShare
-                && ReceivedShareSpace.shareRoot(of: path) == nil:
+                && PersonalSpace.receivedShareRoot(of: path) == nil:
                 return .send(.delegate(.openOutsideShare(path: path, title: title)))
 
             case let .path(.element(id, action: .delegate(.listingAnswered(answer))))

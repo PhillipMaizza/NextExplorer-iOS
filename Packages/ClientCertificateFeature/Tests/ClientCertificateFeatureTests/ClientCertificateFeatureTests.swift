@@ -341,3 +341,15 @@ private enum Constants {
     static let passphrase = "secret"
     static let secondRejectedPassphrase = "nope2"
 }
+
+extension ClientCertificateFeatureTests {
+    @Test("A file that finishes reading during an import changes nothing", arguments: [true, false])
+    func aFileLoadedWhileImportingIsIgnored(isReadable: Bool) async {
+        var importing = ClientCertificateFeature.State(origin: origin, status: .empty)
+        importing.pendingFile = file
+        importing.importPhase = .importing
+        let store = TestStore(initialState: importing) { ClientCertificateFeature() }
+
+        await store.send(.fileLoaded(isReadable ? file : nil))
+    }
+}

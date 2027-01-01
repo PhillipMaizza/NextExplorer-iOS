@@ -3,7 +3,7 @@ import Foundation
 import Synchronization
 
 final class UploadSettingsMemo: Sendable {
-    private let settings = Mutex<[String: UploadSettings?]>([:])
+    private let settings = Mutex<[String: UploadSettings]>([:])
 
     func settings(for serverURL: URL, fetch: () async -> UploadSettings?) async -> UploadSettings? {
         if let known = settings.withLock({ $0[serverURL.absoluteString] }) {
@@ -14,7 +14,7 @@ final class UploadSettingsMemo: Sendable {
 
     func refresh(for serverURL: URL, fetch: () async -> UploadSettings?) async -> UploadSettings? {
         let fetched = await fetch()
-        settings.withLock { $0[serverURL.absoluteString] = .some(fetched) }
+        settings.withLock { $0[serverURL.absoluteString] = fetched }
         return fetched
     }
 }

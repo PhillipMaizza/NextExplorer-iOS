@@ -15,6 +15,7 @@ extension ShareUploadFeature.Phase {
         case .failed: L10n.ShareUpload.failed
         case .certificateRequired: L10n.ShareUpload.certificateRequired
         case .certificateRejected: L10n.ShareUpload.certificateRejected
+        case let .serverRefused(problem): problem.message
         case .loading, .checking, .ready, .preparing, .handingOff, .partiallyPrepared, .started: nil
         }
     }
@@ -28,7 +29,7 @@ extension ShareUploadFeature.State {
         case .preparing, .handingOff: L10n.ShareUpload.preparing(preparingStep, preparingTotal)
         case .partiallyPrepared: L10n.ShareUpload.readyCount(stagedCount)
         case .loading, .started, .signedOut, .locked, .sessionUnreadable, .nothingToUpload, .failed,
-             .certificateRequired, .certificateRejected: nil
+             .certificateRequired, .certificateRejected, .serverRefused: nil
         }
     }
 
@@ -42,5 +43,14 @@ extension ShareUploadFeature.State {
 
     var folderButtonTitle: String {
         destination.isEmpty ? L10n.ShareUpload.folderChoose : L10n.Common.change
+    }
+}
+
+extension ShareUploadFeature.ServerCertificateProblem {
+    var message: String {
+        switch self {
+        case .notTrusted: L10n.Error.serverCertificateNotTrusted
+        case .changed: L10n.Error.serverCertificateChanged
+        }
     }
 }

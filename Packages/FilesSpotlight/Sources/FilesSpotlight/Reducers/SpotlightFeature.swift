@@ -233,7 +233,8 @@ public struct SpotlightFeature {
                 )
                 let matches = term.ranked(SavedSearch.searchMatches(items, term: term, below: ""))
                 return SpotlightFeature.folderFirst(matches, below: base)
-            }.value
+            }.valueForwardingCancellation
+            guard !Task.isCancelled else { return }
             await send(.savedMatchesLoaded(matches))
         }
         .cancellable(id: CancelID.search, cancelInFlight: true)

@@ -89,7 +89,7 @@ extension AppFeature {
             accountCacheWipe.markPending(accountID)
             var next: SessionCredentials?
             do {
-                next = try await authClient.clearActiveSession()
+                next = try await authClient.removeAccount(accountID)
             } catch {
                 accountCacheWipe.wipe(accountID)
                 accountCacheWipe.pendingWipes.remove(accountID)

@@ -252,7 +252,7 @@
             case .started: .done(startedMessage)
             case .ready where entry == .defaultFolderUnavailable: .problem(L10n.ShareUpload.defaultFolderUnavailable)
             case .signedOut, .locked, .sessionUnreadable, .nothingToUpload, .failed, .certificateRequired,
-                 .certificateRejected: phase.problemMessage.map(ShareUploadMacNotice.Notice.problem)
+                 .certificateRejected, .serverRefused: phase.problemMessage.map(ShareUploadMacNotice.Notice.problem)
             case .loading, .checking, .ready, .preparing, .handingOff, .partiallyPrepared: nil
             }
         }

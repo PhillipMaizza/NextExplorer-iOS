@@ -32,6 +32,27 @@ struct AuthClientLoginTests: AuthClientLiveHarness {
         #expect(credentials.authMode == .local)
     }
 
+    @Test("A sign-in cancelled after the server answered stores no account")
+    func cancelledSignInPersistsNothing() async throws {
+        let keychainClient = KeychainClient.inMemory()
+        let gate = AsyncGate()
+        let running = LockIsolated<Task<User, any Error>?>(nil)
+        let client = makeClient(cookieStorage: makeCookieStorage(), keychainClient: keychainClient) { request in
+            try await gate.wait()
+            running.value?.cancel()
+            let url = try #require(request.url)
+            let body = try AuthClientFixture.sessionUserAdmin.data()
+            return try (body, signInResponse(url: url, cookieValue: TestSession.loginCookieValue))
+        }
+
+        let task = Task { try await client.login(serverURL, TestAccount.username, TestAccount.password) }
+        running.setValue(task)
+        gate.open()
+
+        await #expect(throws: CancellationError.self) { try await task.value }
+        #expect(try keychainClient.load(TestStorageKey.storedSessions) == nil)
+    }
+
     @Test("login edge case: invalid credentials surfaces as AuthClientError.invalidCredentials, nothing persisted")
     func loginInvalidCredentials() async throws {
         let keychainClient = KeychainClient.inMemory()

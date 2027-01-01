@@ -28,7 +28,8 @@ struct SharedDetailTests {
         _ id: String,
         users: [String]? = nil,
         age: TimeInterval = 0,
-        filePath: String? = nil
+        filePath: String? = nil,
+        expiresAt: Date? = nil
     ) -> Share {
         Share(
             id: id,
@@ -40,6 +41,7 @@ struct SharedDetailTests {
             accessMode: .readonly,
             sharingType: users == nil ? .anyone : .users,
             hasPassword: false,
+            expiresAt: expiresAt,
             permittedUserIds: users,
             createdAt: MockDate.date.addingTimeInterval(age),
             updatedAt: MockDate.date

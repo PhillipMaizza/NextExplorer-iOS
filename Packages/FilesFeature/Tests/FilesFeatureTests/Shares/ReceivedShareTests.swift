@@ -143,7 +143,7 @@ struct ReceivedSharePathTests {
         ] as [(String, String?)]
     )
     func shareRoot(path: String, expected: String?) {
-        #expect(ReceivedShareSpace.shareRoot(of: path) == expected)
+        #expect(PersonalSpace.receivedShareRoot(of: path) == expected)
     }
 }
 

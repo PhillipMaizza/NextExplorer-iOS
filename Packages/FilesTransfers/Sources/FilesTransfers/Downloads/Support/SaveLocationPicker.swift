@@ -70,20 +70,27 @@ public extension DependencyValues {
     /// overwrite, so an existing file there is replaced.
     enum MacDownloadSaving {
         static func copy(_ source: URL, to destination: URL) throws {
-            let fileManager = FileManager.default
-            if fileManager.fileExists(atPath: destination.path) {
-                try fileManager.removeItem(at: destination)
-            }
-            try fileManager.copyItem(at: source, to: destination)
+            try replace(destination) { try FileManager.default.copyItem(at: source, to: $0) }
         }
 
         /// Puts a finished download in place, replacing whatever the save panel agreed to replace.
         static func move(_ source: URL, to destination: URL) throws {
+            try replace(destination) { try FileManager.default.moveItem(at: source, to: $0) }
+        }
+
+        private static func replace(_ destination: URL, stage: (URL) throws -> Void) throws {
             let fileManager = FileManager.default
-            if fileManager.fileExists(atPath: destination.path) {
-                try fileManager.removeItem(at: destination)
-            }
-            try fileManager.moveItem(at: source, to: destination)
+            guard fileManager.fileExists(atPath: destination.path) else { return try stage(destination) }
+            let folder = try fileManager.url(
+                for: .itemReplacementDirectory,
+                in: .userDomainMask,
+                appropriateFor: destination,
+                create: true
+            )
+            defer { try? fileManager.removeItem(at: folder) }
+            let staged = folder.appendingPathComponent(destination.lastPathComponent)
+            try stage(staged)
+            _ = try fileManager.replaceItemAt(destination, withItemAt: staged)
         }
 
         /// A name in `folder` that doesn't clash with anything already there ("name 2.ext").

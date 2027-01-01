@@ -39,6 +39,7 @@ struct ShareUploadDisplayTests {
             (.failed, false),
             (.certificateRequired, false),
             (.certificateRejected, false),
+            (.serverRefused(.changed), false),
         ]
     )
     func subtitleExistsOnlyWhereThereIsSomethingToSay(_ phase: ShareUploadFeature.Phase, _ hasSubtitle: Bool) {
@@ -71,6 +72,7 @@ struct ShareUploadDisplayTests {
                 (.failed, true),
                 (.certificateRequired, true),
                 (.certificateRejected, true),
+                (.serverRefused(.changed), true),
             ]
         )
         func noticeAppearsOnlyForOutcomes(_ phase: ShareUploadFeature.Phase, _ hasNotice: Bool) {
@@ -103,6 +105,7 @@ extension ShareUploadDisplayTests {
         (.failed, false),
         (.certificateRequired, false),
         (.certificateRejected, false),
+        (.serverRefused(.changed), false),
     ])
     func workingPhases(phase: ShareUploadFeature.Phase, isWorking: Bool) {
         #expect(phase.isWorking == isWorking)

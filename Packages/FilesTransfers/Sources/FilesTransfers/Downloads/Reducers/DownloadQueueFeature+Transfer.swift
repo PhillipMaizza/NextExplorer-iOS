@@ -181,12 +181,14 @@ extension DownloadQueueFeature {
         }
     #endif
 
-    func discardStaged(_ jobs: [DownloadJob]) {
+    func discardStaged(_ jobs: [DownloadJob]) -> Effect<Action> {
         #if os(iOS)
             let staged = jobs.compactMap { $0.deviceDestination.shouldKeepStagedCopy ? $0.savedURL : nil }
-            if !staged.isEmpty {
-                deviceSaver.discard(staged)
-            }
+            guard !staged.isEmpty else { return .none }
+            let deviceSaver = deviceSaver
+            return .run { _ in deviceSaver.discard(staged) }
+        #else
+            return .none
         #endif
     }
 

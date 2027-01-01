@@ -76,7 +76,7 @@ extension FilesService {
         }
         let candidates = [String.Encoding.utf16LittleEndian, .utf16BigEndian].compactMap { encoding -> String? in
             guard let text = String(data: data, encoding: encoding), isPlausibleUTF16Text(text),
-                  !isASCIIPairPattern(data, encoding: encoding)
+                  !isASCIIPairPattern(data)
             else { return nil }
             return text
         }
@@ -99,7 +99,7 @@ extension FilesService {
         return Double(plausibleCount) / Double(totalCount) >= TextDecoding.minimumPlausibleShare
     }
 
-    private static func isASCIIPairPattern(_ data: Data, encoding _: String.Encoding) -> Bool {
+    private static func isASCIIPairPattern(_ data: Data) -> Bool {
         let bytes = Array(data.prefix(TextDecoding.sampleBytes))
         let pairs = stride(from: 0, to: bytes.count - 1, by: TextDecoding.utf16UnitBytes).map { (
             bytes[$0],

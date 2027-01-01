@@ -86,14 +86,14 @@ struct InspectorSharedLinksTests {
     func aFolderInsideAReceivedShareHasNoLinksOfItsOwn() {
         let inside = FileItem(
             name: "Plans",
-            path: "\(ReceivedShareSpace.rootPath)/token",
+            path: "\(PersonalSpace.receivedSharesRootPath)/token",
             dateModified: MockDate.date,
             size: 0,
             kind: FileItem.directoryKind
         )
         let links = [share("x", space: "volume", path: inside.id)]
 
-        #expect(ReceivedShareSpace.shareRoot(of: inside.id) != nil)
+        #expect(PersonalSpace.receivedShareRoot(of: inside.id) != nil)
         #expect(inspecting(inside, links: links).infoSharedLinks == nil)
     }
 

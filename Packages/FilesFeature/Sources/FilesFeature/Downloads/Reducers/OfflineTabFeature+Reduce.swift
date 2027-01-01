@@ -148,6 +148,13 @@ extension OfflineTabFeature {
             state.bulkDeletePhase = .confirming
             return .none
 
+        case let .deleteSelectionButtonTapped(ids):
+            state.clearSelection()
+            state.selectedDownloadIDs = ids
+            guard !ids.isEmpty else { return .none }
+            state.bulkDeletePhase = .confirming
+            return .none
+
         case .bulkDeleteCancelled:
             state.bulkDeletePhase = .idle
             return .none

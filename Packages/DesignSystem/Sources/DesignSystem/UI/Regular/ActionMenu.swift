@@ -1,3 +1,4 @@
+import NXTFoundation
 import SwiftUI
 
 public enum ActionMenuMetrics {
@@ -46,19 +47,6 @@ public struct ActionMenuPanel<Content: View>: View {
         .frame(width: Metrics.width)
         .buttonStyle(.plain)
         .presentationBackground(Color.regularCard)
-    }
-}
-
-extension Array {
-    func separated(isDivider: (Element) -> Bool) -> [Element] {
-        var kept: [Element] = []
-        for row in self where !isDivider(row) || kept.last.map(isDivider) == false {
-            kept.append(row)
-        }
-        while let last = kept.last, isDivider(last) {
-            kept.removeLast()
-        }
-        return kept
     }
 }
 

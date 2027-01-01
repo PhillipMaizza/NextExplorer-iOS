@@ -124,11 +124,16 @@ extension UserVolumesFeature {
             .cancellable(id: CancelID.save, cancelInFlight: true)
 
         case let .volumeResponse(.success(volume)):
-            state.sheet = nil
-            state.volumes[id: volume.id] = volume
+            if state.sheet?.userID == volume.userId {
+                state.sheet = nil
+            }
+            if state.userID == volume.userId {
+                state.volumes[id: volume.id] = volume
+            }
             return .send(.delegate(.toast(L10n.UserManagement.toastVolumeSaved)))
 
         case let .volumeResponse(.failure(error)):
+            guard state.sheet?.isSubmitting == true else { return .none }
             state.sheet?.isSubmitting = false
             state.sheet?.errorMessage = error.userMessage
             return .none

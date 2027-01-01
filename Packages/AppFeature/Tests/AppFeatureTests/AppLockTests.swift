@@ -66,6 +66,35 @@ extension AppSuites {
             #expect(recorder.events.value == [.thumbnailMemoryCleared])
         }
 
+        @Test("Leaving from the lock screen still locks another account set to lock immediately")
+        func leavingTheLockScreenLocksTheOtherAccount() async {
+            let other = {
+                var credentials = AppFixtures.credentials(AppFixtures.serverB, TestUser.bob)
+                credentials.requireSignIn = RequireSignIn(lockAfter: .immediately)
+                return credentials
+            }()
+            let state = AppFeature.State(destination: .locked(LockFeature.State(account: lockedSummaryA)))
+            state.$accounts.withLock {
+                $0 = [lockedSummaryA, AccountSummary(other, isActive: false)]
+            }
+            let locked = AccountSummary(other.locked, isActive: false)
+            let store = makeStore(state, sessions: [policyA.locked, other.locked]) {
+                $0.authClient.lockSessions = { shouldLock in shouldLock(other) ? [other] : [] }
+            }
+
+            await store.send(.appLeft) {
+                $0.leftAt = LockFixture.leftAt
+            }
+            await store.receive(\.accountsLocked)
+            accountList.open()
+            await store.receive(\.accountsRefreshed) { [lockedSummaryA] in
+                $0.$accounts.withLock { $0 = [lockedSummaryA, locked] }
+            }
+            await store.finish()
+
+            #expect(ended.value == [AppFixtures.accountB])
+        }
+
         @Test("Switching to a locked account stops the leaving account's offline work and shows the lock")
         func switchToLockedAccount() async {
             let lockedB = {

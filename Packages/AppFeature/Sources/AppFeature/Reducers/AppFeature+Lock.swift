@@ -12,7 +12,7 @@ extension AppFeature {
     func reduceLock(into state: inout State, action: Action) -> Effect<Action> {
         switch action {
         case .appLeft:
-            guard case .authenticated = state.destination else { return .none }
+            guard state.accounts.contains(where: { !$0.isLocked && $0.requireSignIn != nil }) else { return .none }
             state.leftAt = date.now
             return lockDue(&state, away: .zero)
         case .appReturned:

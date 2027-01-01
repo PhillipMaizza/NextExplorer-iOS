@@ -69,21 +69,38 @@ extension APITokensFeatureTests {
     }
 
     @Test
-    func cancellingWhileTheCreateIsInFlightStopsWaitingForIt() async {
+    func aCreateCancelledInFlightListsTheTokenAndDropsTheSecret() async {
+        let gate = AsyncGate()
+        let issued = IssuedAPIToken(token: nightly, secret: "s")
         let store = makeStore(create: {
-            try await suspendUntilCancelled()
+            try await gate.wait()
+            return issued
+        })
+
+        await openedForm(store, password: TestAccount.password)
+        await store.send(.createSubmitted) { $0.isWorking = true }
+        await store.send(.createCancelled) { $0.createForm = nil }
+        await store.send(.newTokenButtonTapped)
+        gate.open()
+        await store.receive(\.createResponse.success) {
+            $0.isWorking = false
+            $0.tokens = [backup, nightly]
+        }
+    }
+
+    @Test
+    func aCreateCancelledInFlightThatFailsLeavesNoError() async {
+        let gate = AsyncGate()
+        let store = makeStore(create: {
+            try await gate.wait()
             throw FilesClientError.offline
         })
 
         await openedForm(store, password: TestAccount.password)
         await store.send(.createSubmitted) { $0.isWorking = true }
-        await store.send(.createCancelled) {
-            $0.createForm = nil
-            $0.isWorking = false
-        }
-        await store.finish()
-
-        #expect(store.state.tokens == [backup])
+        await store.send(.createCancelled) { $0.createForm = nil }
+        gate.open()
+        await store.receive(\.createResponse.failure) { $0.isWorking = false }
     }
 
     @Test

@@ -82,6 +82,7 @@ extension ArchiveBrowserFeature {
             )
             await send(.assetResolved(entry: entry.path, relativePath: relativePath, url))
         }
+        .cancellable(id: CancelID.asset)
     }
 
     static func resolveAsset(

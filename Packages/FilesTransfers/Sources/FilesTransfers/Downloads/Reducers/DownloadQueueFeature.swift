@@ -133,23 +133,23 @@ public struct DownloadQueueFeature {
                 return .concatenate(saved, .send(.delegate(.queueFinished(state.finishSummary))))
 
             case let .cancelJobButtonTapped(id):
-                discardStaged(state.jobs[id: id].map { [$0] } ?? [])
+                let discard = discardStaged(state.jobs[id: id].map { [$0] } ?? [])
                 let drained = state.removeJob(id: id)
                 // Cancelling the last pending job means no download response will announce the
                 // drain, so items that already landed still need their confirmation and refresh.
                 let finished: Effect<Action> = drained
                     ? .send(.delegate(.queueFinished(state.finishSummary)))
                     : .none
-                return .merge(.cancel(id: CancelID.job(id)), .send(.startNextIfIdle), finished, emptied(state))
+                return .merge(.cancel(id: CancelID.job(id)), discard, .send(.startNextIfIdle), finished, emptied(state))
 
             case .cancelAllButtonTapped:
-                discardStaged(Array(state.jobs))
+                let discard = discardStaged(Array(state.jobs))
                 let cancels = state.jobs.map { Effect<Action>.cancel(id: CancelID.job($0.id)) }
                 let finished: Effect<Action> = state.hasLandedWhileActive
                     ? .send(.delegate(.queueFinished(state.finishSummary)))
                     : .none
                 state.jobs.removeAll()
-                return .merge(cancels + [finished, emptied(state)])
+                return .merge(cancels + [discard, finished, emptied(state)])
 
             case .accountLeft:
                 let deviceSaver = deviceSaver

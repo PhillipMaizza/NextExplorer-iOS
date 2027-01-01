@@ -6,6 +6,7 @@ import FilesSupport
 import Foundation
 import Localization
 import NetworkClient
+import NXTFoundation
 
 @Reducer
 public struct ArchiveBrowserFeature {
@@ -102,12 +103,14 @@ public struct ArchiveBrowserFeature {
         case closed
     }
 
-    private enum CancelID: Hashable {
+    enum CancelID: Hashable {
         case source
         case level
         case entry
         case text
+        case thumbnails
         case thumbnail(String)
+        case asset
     }
 
     @Dependency(\.filesClient) var filesClient
@@ -198,6 +201,7 @@ public struct ArchiveBrowserFeature {
                     await send(.thumbnailLoaded(path: entry.path, thumbnail))
                 }
                 .cancellable(id: CancelID.thumbnail(entry.path), cancelInFlight: true)
+                .cancellable(id: CancelID.thumbnails)
 
             case let .thumbnailLoaded(path, thumbnail):
                 state.thumbnails[path] = thumbnail
@@ -234,10 +238,7 @@ public struct ArchiveBrowserFeature {
 
             case .closed:
                 let cancels = Effect<Action>.merge(
-                    .cancel(id: CancelID.source),
-                    .cancel(id: CancelID.level),
-                    .cancel(id: CancelID.entry),
-                    .cancel(id: CancelID.text)
+                    [CancelID.source, .level, .entry, .text, .thumbnails, .asset].map { .cancel(id: $0) }
                 )
                 let scratch = Self.scratchDirectory(for: state.archive)
                 let sessionScratchStore = sessionScratchStore
@@ -314,7 +315,7 @@ public struct ArchiveBrowserFeature {
     static func scratchDirectory(for archive: FileItem) -> URL {
         FileManager.default.temporaryDirectory
             .appendingPathComponent(SessionScratchLocation.archiveBrowser, isDirectory: true)
-            .appendingPathComponent(archive.id.replacingOccurrences(of: "/", with: "_"), isDirectory: true)
+            .appendingPathComponent(archive.id.sha256Hex(), isDirectory: true)
     }
 
     private static func attempt<Value>(_ operation: () async throws -> Value) async -> Result<Value, Failure> {

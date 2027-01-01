@@ -22,6 +22,11 @@ public extension ShareUploadFeature {
         }
     }
 
+    enum ServerCertificateProblem: Hashable, Sendable {
+        case notTrusted
+        case changed
+    }
+
     struct UploadFailure: Error, Equatable {}
 
     enum ConnectionCheck: Equatable, Sendable {
@@ -29,11 +34,13 @@ public extension ShareUploadFeature {
         case signedOut
         case certificateRequired
         case certificateRejected
+        case serverRefused(ServerCertificateProblem)
     }
 
     enum DefaultFolderCheck: Equatable, Sendable {
         case usable
         case unavailable
         case signedOut
+        case serverRefused(ServerCertificateProblem)
     }
 }
