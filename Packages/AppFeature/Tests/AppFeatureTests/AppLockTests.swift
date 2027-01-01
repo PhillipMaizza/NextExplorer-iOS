@@ -39,6 +39,17 @@ extension AppSuites {
             #expect(recorder.events.value.isEmpty, "the account keeps its offline files")
         }
 
+        @Test("A Mac window opened again keeps the account open instead of starting the app over")
+        func reopenedWindowKeepsTheAccount() async {
+            let store = makeStore(signedInWithPolicy())
+
+            await store.send(.onAppear)
+            await store.finish()
+
+            #expect(ended.value.isEmpty)
+            #expect(recorder.events.value.isEmpty)
+        }
+
         @Test("Coming back after the lock time locks the account, stops its offline work and ends its session")
         func returnAfterTimeoutLocks() async {
             let store = makeStore(signedInWithPolicy())

@@ -192,6 +192,7 @@ public struct AppFeature {
         Reduce { state, action in
             switch action {
             case .onAppear:
+                guard case .loading = state.destination else { return .none }
                 let observers = backgroundObservers
                 return .merge(
                     lockAndRestore,
