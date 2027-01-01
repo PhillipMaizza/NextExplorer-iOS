@@ -91,7 +91,10 @@ public struct DestinationPickerFeature {
                 return .concatenate(load(&state), loadRecents(state), loadLocations(state))
 
             case .retryButtonTapped:
-                return load(&state)
+                guard state.purpose != .serverFolder, state.recents.isEmpty, state.locations.isEmpty else {
+                    return load(&state)
+                }
+                return .concatenate(load(&state), loadRecents(state), loadLocations(state))
 
             case let .foldersResponse(.success(result)):
                 state.phase = .loaded

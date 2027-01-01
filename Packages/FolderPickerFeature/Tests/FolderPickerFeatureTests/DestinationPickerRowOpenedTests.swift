@@ -191,6 +191,7 @@ struct DestinationPickerRowOpenedTests: DestinationPickerTestHelpers {
     func enteringAFolderClearsTheHighlight() async {
         var state = moveState()
         state.highlightedRow = pickedFile.id
+        state.recents = [SampleName.media]
         let documents = documents
         let store = TestStore(initialState: state) { DestinationPickerFeature() } withDependencies: {
             $0.filesClient.browse = { _, path in BrowseResult(items: [documents], access: access(), path: path) }

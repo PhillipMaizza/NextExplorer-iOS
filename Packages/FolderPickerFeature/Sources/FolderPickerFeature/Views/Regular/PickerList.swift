@@ -27,8 +27,13 @@ struct PickerList<Row: Identifiable, RowLabel: View, Footer: View>: View {
             .focusable()
             .focused($isFocused)
             .focusEffectDisabled()
-            .onKeyPress(.downArrow) { move(by: 1, proxy) }
-            .onKeyPress(.upArrow) { move(by: -1, proxy) }
+            .onKeyPress(.downArrow) { move(by: 1) }
+            .onKeyPress(.upArrow) { move(by: -1) }
+            .onChange(of: selection) { _, id in
+                if let id {
+                    proxy.scrollTo(id)
+                }
+            }
         }
     }
 
@@ -48,13 +53,12 @@ struct PickerList<Row: Identifiable, RowLabel: View, Footer: View>: View {
             .accessibilityAction(named: L10n.Browse.open) { onOpen(row) }
     }
 
-    private func move(by offset: Int, _ proxy: ScrollViewProxy) -> KeyPress.Result {
+    private func move(by offset: Int) -> KeyPress.Result {
         let ids = rows.map(\.id)
         let current = selection.flatMap { ids.firstIndex(of: $0) }
         let index = current.map { $0 + offset } ?? (offset > 0 ? 0 : ids.count - 1)
         guard ids.indices.contains(index) else { return .handled }
         onSelect(ids[index])
-        proxy.scrollTo(ids[index])
         return .handled
     }
 }

@@ -3,6 +3,7 @@ import CoreModels
 import FilesClient
 @testable import FolderPickerFeature
 import Foundation
+import Localization
 import Testing
 import TestUtils
 
@@ -109,5 +110,24 @@ struct DestinationPickerRecentsTests: DestinationPickerTestHelpers {
 
         state.navigationHistory = [TestFolder.inbox]
         #expect(!state.showsRecentsSection)
+    }
+
+    @Test("Retry after opening without a connection also brings back Recent and Locations")
+    func retryLoadsTheShortcutsToo() async {
+        var state = DestinationPickerFeature.State(
+            serverURL: serverURL,
+            items: [file(TestFile.aText, path: TestFolder.inbox)]
+        )
+        state.phase = .failed(L10n.Browse.destinationPickerLoadFailed)
+        let store = TestStore(initialState: state) { DestinationPickerFeature() } withDependencies: {
+            $0.filesClient.serverFeatures = { _ in ServerFeatures() }
+            $0.filesClient.browse = { _, _ in BrowseResult(items: [], access: access(), path: "") }
+            $0.filesClient.recentDestinations = { _ in [SampleName.documents] }
+        }
+
+        await store.send(.retryButtonTapped) { $0.phase = .loading }
+        await store.receive(\.foldersResponse.success) { finishLoad(&$0, folders: []) }
+        await store.receive(\.recentsResponse) { $0.recents = [SampleName.documents] }
+        await store.receive(\.locationsResponse)
     }
 }
