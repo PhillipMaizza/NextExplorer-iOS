@@ -1,0 +1,39 @@
+name: Rerun
+
+# GitHub cancels a job when no macOS runner picks it up in time. Nothing ran, so it says nothing
+# about the change: start those jobs again. A job that ran and failed is left alone.
+
+on:
+  workflow_run:
+    workflows: [CI, UI tests]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  rerun:
+    name: Start jobs that got no Mac
+    if: github.event.workflow_run.conclusion != 'success' && github.event.workflow_run.run_attempt < 10
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      checks: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      RUN_ID: ${{ github.event.workflow_run.id }}
+    steps:
+      - name: Rerun when every unfinished job only lacked a runner
+        run: |
+          set -euo pipefail
+          JOBS=$(gh api "repos/${REPO}/actions/runs/${RUN_ID}/jobs?per_page=100" \
+            --jq '.jobs[] | select(.conclusion != "success" and .conclusion != "skipped") | .id')
+          for JOB in ${JOBS}; do
+            MESSAGES=$(gh api "repos/${REPO}/check-runs/${JOB}/annotations" --jq '.[].message')
+            if ! grep -q "not acquired by Runner" <<< "${MESSAGES}"; then
+              echo "Job ${JOB} ran or was cancelled for another reason; leaving the run as it is"
+              exit 0
+            fi
+          done
+          if [ -n "${JOBS}" ]; then gh run rerun "${RUN_ID}" --failed --repo "${REPO}"; fi

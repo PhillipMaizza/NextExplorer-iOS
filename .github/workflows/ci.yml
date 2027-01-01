@@ -216,9 +216,7 @@ jobs:
             -derivedDataPath "${DERIVED_DATA}" \
             -clonedSourcePackagesDirPath "${SPM_CHECKOUTS}" \
             -onlyUsePackageVersionsFromResolvedFile \
-            -enableCodeCoverage NO \
-            COMPILATION_CACHE_ENABLE_CACHING=YES \
-            COMPILATION_CACHE_CAS_PATH="${DERIVED_DATA}/CompilationCache.noindex"
+            -enableCodeCoverage NO
 
       # Runs after the package tests, on the same DerivedData, destination and workspace, so it
       # reuses every module they compiled and only builds the app target.
@@ -232,9 +230,7 @@ jobs:
             -clonedSourcePackagesDirPath "${SPM_CHECKOUTS}" \
             -onlyUsePackageVersionsFromResolvedFile \
             CLANG_COVERAGE_MAPPING=NO \
-            CODE_SIGNING_ALLOWED=NO \
-            COMPILATION_CACHE_ENABLE_CACHING=YES \
-            COMPILATION_CACHE_CAS_PATH="${DERIVED_DATA}/CompilationCache.noindex"
+            CODE_SIGNING_ALLOWED=NO
 
       # Only main saves: GitHub scopes a pull request's cache to that pull request, so a save
       # there helps nobody else, and main's copy is what every pull request restores.
@@ -244,13 +240,6 @@ jobs:
         with:
           path: ${{ env.SPM_CHECKOUTS }}
           key: spm-${{ runner.os }}-${{ hashFiles('**/Package.resolved') }}
-
-      # Each save carries the last one's entries forward, and the repository's cache space is shared.
-      - name: Cap the compilation cache
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: |
-          CACHE="${DERIVED_DATA}/CompilationCache.noindex"
-          if [ -d "${CACHE}" ] && [ "$(du -sk "${CACHE}" | cut -f1)" -gt $((3 * 1024 * 1024)) ]; then rm -rf "${CACHE}"; fi
 
       - name: Save DerivedData
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -284,8 +273,11 @@ jobs:
 
       - name: Set build folders
         run: |
-          echo "DERIVED_DATA=${RUNNER_TEMP}/DerivedData" >> "${GITHUB_ENV}"
-          echo "SPM_CHECKOUTS=${RUNNER_TEMP}/SourcePackages" >> "${GITHUB_ENV}"
+          {
+            echo "DERIVED_DATA=${RUNNER_TEMP}/DerivedData"
+            echo "SPM_CHECKOUTS=${RUNNER_TEMP}/SourcePackages"
+            echo "RELEASE_CACHE=${RUNNER_TEMP}/ReleaseCompilationCache"
+          } >> "${GITHUB_ENV}"
 
       - name: Restore SwiftPM checkouts
         uses: actions/cache/restore@v6
@@ -327,9 +319,23 @@ jobs:
             -derivedDataPath "${DERIVED_DATA}" \
             -clonedSourcePackagesDirPath "${SPM_CHECKOUTS}" \
             -onlyUsePackageVersionsFromResolvedFile \
-            -enableCodeCoverage NO \
-            COMPILATION_CACHE_ENABLE_CACHING=YES \
-            COMPILATION_CACHE_CAS_PATH="${DERIVED_DATA}/CompilationCache.noindex"
+            -enableCodeCoverage NO
+
+      # The Release build starts from an empty DerivedData, so this cache is all it can reuse. It has
+      # its own folder: shared with the Debug builds it outgrew its limit and was deleted on every run.
+      - name: Restore the Release compilation cache
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ env.RELEASE_CACHE }}
+          key: release-cache-xcode${{ steps.xcode.outputs.version }}-${{ github.sha }}
+          restore-keys: release-cache-xcode${{ steps.xcode.outputs.version }}-
+
+      # Each save carries the last one's entries forward. Starting over happens before the build, so
+      # what main saves always holds at least one whole build.
+      - name: Start the Release compilation cache over when it is too big
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          if [ -d "${RELEASE_CACHE}" ] && [ "$(du -sk "${RELEASE_CACHE}" | cut -f1)" -gt $((3 * 1024 * 1024)) ]; then rm -rf "${RELEASE_CACHE}"; fi
 
       # The same target also ships as a native macOS app; build it so a change can't quietly
       # break the Mac side (every Mac difference sits behind #if os(macOS)). Release, as the Mac
@@ -353,14 +359,14 @@ jobs:
             ONLY_ACTIVE_ARCH=YES \
             DEBUG_INFORMATION_FORMAT=dwarf \
             COMPILATION_CACHE_ENABLE_CACHING=YES \
-            COMPILATION_CACHE_CAS_PATH="${DERIVED_DATA}/CompilationCache.noindex"
+            COMPILATION_CACHE_CAS_PATH="${RELEASE_CACHE}"
 
-      # Each save carries the last one's entries forward, and the repository's cache space is shared.
-      - name: Cap the compilation cache
+      - name: Save the Release compilation cache
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: |
-          CACHE="${DERIVED_DATA}/CompilationCache.noindex"
-          if [ -d "${CACHE}" ] && [ "$(du -sk "${CACHE}" | cut -f1)" -gt $((3 * 1024 * 1024)) ]; then rm -rf "${CACHE}"; fi
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ env.RELEASE_CACHE }}
+          key: release-cache-xcode${{ steps.xcode.outputs.version }}-${{ github.sha }}
 
       - name: Save DerivedData
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
