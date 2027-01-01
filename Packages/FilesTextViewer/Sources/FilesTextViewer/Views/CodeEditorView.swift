@@ -83,8 +83,19 @@
             self.onTap = onTap
         }
 
-        public func makeUIView(context: Context) -> TextView {
+        static func makeTextView() -> TextView {
             let view = TextView()
+            view.smartQuotesType = .no
+            view.smartDashesType = .no
+            view.smartInsertDeleteType = .no
+            view.autocorrectionType = .no
+            view.autocapitalizationType = .none
+            view.spellCheckingType = .no
+            return view
+        }
+
+        public func makeUIView(context: Context) -> TextView {
+            let view = Self.makeTextView()
             view.semanticContentAttribute = .forceLeftToRight
             view.contentInsetAdjustmentBehavior = .never
             Self.apply(contentInsets, to: view)
