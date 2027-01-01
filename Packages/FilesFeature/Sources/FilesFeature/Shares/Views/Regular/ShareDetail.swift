@@ -28,7 +28,7 @@ struct ShareDetail: View {
     }
 
     private var pendingEdit: EditShareFeature.State? {
-        store.editPopover == .inline && store.editSheet?.share.id == share.id ? store.editSheet : nil
+        store.edit?.presentation == .popover(.inline) && store.edit?.share.id == share.id ? store.edit : nil
     }
 
     private var shownChoice: ShareAccessChoice {
@@ -231,9 +231,9 @@ struct ShareDetail: View {
 
     private func isPresenting(_ popover: SharedFeature.EditPopover, when isShown: Bool = true) -> Binding<Bool> {
         Binding(
-            get: { isShown && store.editPopover == popover && store.editSheet?.share.id == share.id },
+            get: { isShown && store.edit?.presentation == .popover(popover) && store.edit?.share.id == share.id },
             set: { isPresented in
-                if !isPresented, store.editPopover == popover {
+                if !isPresented, store.edit?.presentation == .popover(popover) {
                     store.send(.editPopoverDismissed)
                 }
             }
@@ -265,7 +265,7 @@ struct EditPopoverHost<Content: View>: View {
     @State private var heldStore: StoreOf<EditShareFeature>?
 
     var body: some View {
-        if let editStore = heldStore ?? store.scope(state: \.editSheet, action: \.editSheet.presented) {
+        if let editStore = heldStore ?? store.scope(state: \.edit, action: \.edit.presented) {
             content(editStore)
                 .onAppear { heldStore = editStore }
         }

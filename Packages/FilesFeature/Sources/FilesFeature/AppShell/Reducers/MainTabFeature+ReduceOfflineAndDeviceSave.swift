@@ -23,8 +23,9 @@ extension MainTabFeature {
                 .send(.offline(.pinnedRootsRemoved)),
                 .send(.browse(.offlineAvailabilityChanged)),
                 .send(.sharedBrowse(.offlineAvailabilityChanged)),
+                .send(.favorites(.stack(.offlineAvailabilityRequested))),
                 .send(.favorites(.offlineAvailabilityChanged)),
-                .send(.downloads(.offlineAvailabilityChanged))
+                .send(.downloads(.stack(.offlineAvailabilityRequested)))
             )
         case let .browse(.delegate(.offlinePinRequested(items))),
              let .sharedBrowse(.delegate(.offlinePinRequested(items))),

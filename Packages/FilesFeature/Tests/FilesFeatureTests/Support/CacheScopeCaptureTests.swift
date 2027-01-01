@@ -104,6 +104,7 @@ struct CacheScopeCaptureTests {
             $0.phase = .loaded
             $0.favorites = [favorite()]
         }
+        await store.receive(\.search.favoritesChanged) { $0.search.favoritePaths = [favorite().path] }
         await store.receive(\.offlineAvailabilityComputed)
 
         let key = ListCache.key(FavoritesFeature.cacheNamespace, serverURL: Fixture.server)

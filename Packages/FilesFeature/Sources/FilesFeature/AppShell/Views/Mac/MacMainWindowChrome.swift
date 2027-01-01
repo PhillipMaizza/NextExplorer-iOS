@@ -16,7 +16,7 @@
         private var windowTitle: String {
             let folderTitle: String? = switch store.selectedTab {
             case .browse: store.browse.path.last?.title ?? store.browse.root.title
-            case .favorites: store.favorites.path.last?.title
+            case .favorites: store.favorites.stack.path.last?.title
             case .shared: store.sharedBrowse.path.last?.title
             case .downloads, .settings, .trash: nil
             }

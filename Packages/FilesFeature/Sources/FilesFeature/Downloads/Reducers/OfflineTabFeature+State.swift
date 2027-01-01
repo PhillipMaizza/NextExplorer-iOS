@@ -71,7 +71,7 @@ extension OfflineTabFeature.State {
     }
 
     var deleteConfirmationTitle: String {
-        guard let item = deleteConfirmationItem else { return L10n.Downloads.deleteConfirmTitle }
+        guard let item = savedFile.deleteConfirmationItem else { return L10n.Downloads.deleteConfirmTitle }
         return L10n.Downloads.deleteConfirmOne(item.fileName)
     }
 
@@ -91,7 +91,8 @@ extension OfflineTabFeature.State {
     }
 
     var inspectedRowID: String? {
-        guard tableSelection.count == 1, path.isEmpty, previewHost == nil, serverURL != nil else { return nil }
+        guard tableSelection.count == 1, stack.path.isEmpty, previewCover.host == nil,
+              serverURL != nil else { return nil }
         return tableSelection.first
     }
 

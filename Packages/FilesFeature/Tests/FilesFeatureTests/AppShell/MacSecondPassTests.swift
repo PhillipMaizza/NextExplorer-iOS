@@ -180,7 +180,7 @@ import TestUtils
         @Test("View in Shared from a search preview closes it and switches tab")
         func viewInSharedFromASearchPreviewClosesItAndSwitchesTab() async {
             var state = FavoritesFeature.State(serverURL: serverURL)
-            state.previewHost = BrowseFeature.State(
+            state.previewCover.host = BrowseFeature.State(
                 serverURL: serverURL,
                 directoryPath: TestFolder.docs,
                 title: TestFolder.docs
@@ -189,9 +189,10 @@ import TestUtils
                 FavoritesFeature()
             }
 
-            await store.send(.viewSharesFromPreviewTapped) {
-                $0.previewHost = nil
+            await store.send(.previewCover(.viewSharesTapped)) {
+                $0.previewCover.host = nil
             }
+            await store.receive(.previewCover(.delegate(.goToSharedTab)))
             await store.receive(.delegate(.goToSharedTab))
         }
     }

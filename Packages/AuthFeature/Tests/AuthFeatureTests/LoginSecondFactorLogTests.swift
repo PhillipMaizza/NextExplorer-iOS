@@ -24,12 +24,16 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
             }
         }
 
-        await store.send(.binding(.set(\.code, TestValue.shortCode))) { $0.code = TestValue.shortCode }
+        await store.send(.secondFactor(.binding(.set(\.code, TestValue.shortCode)))) {
+            $0.secondFactor.code = TestValue.shortCode
+        }
         #expect(calls.value.isEmpty)
 
-        await store.send(.binding(.set(\.code, TestAccount.totpCode))) { $0.code = TestAccount.totpCode }
-        await store.receive(.codeSubmitButtonTapped) { $0.submitPhase = .submitting }
-        try await Support.finishSuccessfulSubmit(store, clock: clock, user: user)
+        await store.send(.secondFactor(.binding(.set(\.code, TestAccount.totpCode)))) {
+            $0.secondFactor.code = TestAccount.totpCode
+        }
+        await store.receive(.secondFactor(.codeSubmitButtonTapped)) { $0.secondFactor.phase = .submitting }
+        try await Support.finishSuccessfulSubmit(store, clock: clock, user: user, viaSecondFactor: true)
 
         #expect(calls.value == [SecondFactorTOTPCall(url: Support.serverURL, code: TestAccount.totpCode)])
     }
@@ -59,7 +63,8 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
             }
         }
 
-        await store.send(.binding(.set(\.code, testCase.typed))) { $0.code = testCase.typed }
+        await store
+            .send(.secondFactor(.binding(.set(\.code, testCase.typed)))) { $0.secondFactor.code = testCase.typed }
 
         #expect(calls.value == 0)
     }
@@ -70,12 +75,12 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
         state.errorMessage = TestValue.outdated
         let store = Support.makeStore(state, clock: TestClock())
 
-        await store.send(.toggleCodeModeTapped) {
-            $0.codeMode = .recovery
-            $0.code = ""
+        await store.send(.secondFactor(.toggleCodeModeTapped)) {
+            $0.secondFactor.codeMode = .recovery
+            $0.secondFactor.code = ""
             $0.errorMessage = nil
         }
-        await store.send(.toggleCodeModeTapped) { $0.codeMode = .authenticator }
+        await store.send(.secondFactor(.toggleCodeModeTapped)) { $0.secondFactor.codeMode = .authenticator }
     }
 
     @Test("Toggling the mode cancels the pending dismissal of the error it cleared")
@@ -85,19 +90,18 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
             $0.authClient.loginTOTP = { _, _ in throw AuthClientError.invalidCode }
         }
 
-        await store.send(.codeSubmitButtonTapped) { $0.submitPhase = .submitting }
+        await store.send(.secondFactor(.codeSubmitButtonTapped)) { $0.secondFactor.phase = .submitting }
         await clock.advance(by: .seconds(0.25))
-        await store.receive(\.submitFailed) {
-            $0.submitPhase = .failure
+        await store.receive(.secondFactor(.delegate(.failed(.invalidCode)))) {
+            $0.secondFactor.phase = .failure
             $0.errorMessage = L10n.Login.errorInvalidCode
-            $0.code = ""
+            $0.secondFactor.code = ""
         }
-        await store.send(.toggleCodeModeTapped) {
-            $0.codeMode = .recovery
+        await store.send(.secondFactor(.toggleCodeModeTapped)) {
+            $0.secondFactor.codeMode = .recovery
             $0.errorMessage = nil
         }
-        await clock.advance(by: .seconds(1))
-        await store.receive(\.revertSubmitToIdle) { $0.submitPhase = .idle }
+        await Support.expireCodeError(store, clock: clock)
 
         await clock.advance(by: .seconds(10))
         await store.finish()
@@ -114,12 +118,11 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
 
         await store.send(.secondFactorBackButtonTapped) {
             $0.currentPage = .credentials
-            $0.code = ""
-            $0.codeMode = .authenticator
-            $0.submitPhase = .idle
+            $0.secondFactor = SecondFactorFeature.State()
             $0.errorMessage = nil
             $0.invalidFieldsScope = nil
         }
+        await store.receive(\.secondFactor.closed)
     }
 
     @Test("cancellation: a code check still running when the user goes back never lands on the screen")
@@ -129,12 +132,12 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
             $0.authClient.loginTOTP = { _, _ in user }
         }
 
-        await store.send(.codeSubmitButtonTapped) { $0.submitPhase = .submitting }
+        await store.send(.secondFactor(.codeSubmitButtonTapped)) { $0.secondFactor.phase = .submitting }
         await store.send(.secondFactorBackButtonTapped) {
             $0.currentPage = .credentials
-            $0.code = ""
-            $0.submitPhase = .idle
+            $0.secondFactor = SecondFactorFeature.State()
         }
+        await store.receive(\.secondFactor.closed)
 
         await clock.advance(by: .seconds(10))
         await store.finish()
@@ -151,14 +154,14 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
                     .loginTOTP = { _, _ in throw AuthClientError.network("Could not connect to \(Support.host)") }
             }
 
-        await store.send(.codeSubmitButtonTapped) { $0.submitPhase = .submitting }
+        await store.send(.secondFactor(.codeSubmitButtonTapped)) { $0.secondFactor.phase = .submitting }
         await clock.advance(by: .seconds(0.25))
-        await store.receive(\.submitFailed) {
-            $0.submitPhase = .failure
+        await store.receive(.secondFactor(.delegate(.failed(.network("Could not connect to \(Support.host)"))))) {
+            $0.secondFactor.phase = .failure
             $0.errorMessage = L10n.Login.errorUnreachable
         }
         await Support.revealError(store, clock: clock, message: L10n.Login.errorUnreachable)
-        await Support.expireSubmitError(store, clock: clock)
+        await Support.expireCodeError(store, clock: clock)
 
         #expect(store.state.diagnostics.entries == [
             Support.entry("code: sending, other, 11 characters"),
@@ -215,6 +218,7 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
             $0.connectionPhase = .failure
             $0.errorMessage = L10n.Login.errorServer(502)
         }
+        await store.receive(\.certificate.lookUpRequested)
         await Support.revealError(store, clock: clock, message: L10n.Login.errorServer(502))
         await clock.advance(by: .seconds(1))
         await store.receive(\.revertToIdle) { $0.connectionPhase = .idle }
@@ -238,6 +242,7 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
             $0.connectionPhase = .success
             $0.authStatus = Support.passwordOnly
         }
+        await store.receive(\.certificate.lookUpRequested)
         await clock.advance(by: .seconds(0.5))
         await store.receive(\.advanceToCredentials) { $0.currentPage = .credentials }
 
@@ -254,9 +259,10 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
 
         await store.send(.accountAlreadyAdded(Self.identifier)) {
             $0.currentPage = .credentials
-            $0.code = ""
+            $0.secondFactor = SecondFactorFeature.State()
             $0.errorMessage = L10n.Login.errorAccountAlreadyAdded(Self.identifier)
         }
+        await store.receive(\.secondFactor.closed)
         await Support.revealError(
             store,
             clock: clock,

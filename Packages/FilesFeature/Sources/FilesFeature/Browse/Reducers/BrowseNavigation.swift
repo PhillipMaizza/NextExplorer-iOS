@@ -78,7 +78,7 @@ enum BrowseNavigation {
 }
 
 /// A folder stack with Finder style history: Back, Forward and Enclosing Folder. `BrowseTabFeature`
-/// and `FavoritesFeature` both host one.
+/// and `BrowseStackFeature` both host one.
 protocol BrowseHistoryState {
     var path: StackState<BrowseFeature.State> { get set }
     /// Folders left by going back, nearest last, so Forward (⌘]) can reopen them.
@@ -160,5 +160,3 @@ extension BrowseHistoryState {
 }
 
 extension BrowseTabFeature.State: BrowseHistoryState {}
-extension FavoritesFeature.State: BrowseHistoryState {}
-extension OfflineTabFeature.State: BrowseHistoryState {}

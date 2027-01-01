@@ -6,51 +6,6 @@ import Foundation
 import Localization
 
 extension FavoritesFeature {
-    func reduceFileSearchResponseAndSearchCategoryToggled(_ state: inout State, _ action: Action) -> Effect<Action> {
-        switch action {
-        case let .fileSearchResponse(.success(results), _):
-            state.fileSearchResults = IdentifiedArrayOf.firstWins(SearchTerm(state.searchQuery).ranked(results))
-            state.searchPhase = .loaded
-            state.selectedSearchCategories.formIntersection(state.availableSearchCategories)
-            return .none
-
-        case let .searchCategoryToggled(category):
-            state.selectedSearchCategories.formSymmetricDifference([category])
-            return .none
-
-        case .searchFilterCleared:
-            state.selectedSearchCategories = []
-            return .none
-
-        case let .fileSearchResponse(.failure(error), _):
-            if state.fileSearchResults == nil {
-                state.searchPhase = .failure(error)
-            } else {
-                state.searchPhase = .loaded
-                state.actionErrorMessage = error.userMessage
-            }
-            return .none
-
-        case .searchRetryTapped:
-            return favoriteSearch(&state, isDebounced: false)
-
-        case .computeSearchOnDevice:
-            return .searchOnDevice(
-                state.fileSearchResults?.elements ?? [],
-                ids: &state.searchOnDeviceIDs,
-                store: offlineFileStore.pinned(to: state.cacheScope),
-                cancelID: CancelID.searchOnDevice
-            ) { .searchOnDeviceComputed($0) }
-
-        case let .searchOnDeviceComputed(ids):
-            state.searchOnDeviceIDs = ids
-            return .none
-
-        default:
-            return reduceSearchResultTappedAndSearchResultEnclosingFolderTapped(&state, action)
-        }
-    }
-
     func reduceSearchResultTappedAndSearchResultEnclosingFolderTapped(
         _ state: inout State,
         _ action: Action
@@ -58,43 +13,40 @@ extension FavoritesFeature {
         switch action {
         case let .searchResultTapped(result):
             guard !result.isDirectory else {
-                pushFolder(result.id, title: result.name, in: &state)
-                return .none
+                return .send(.stack(.folderPushed(path: result.id, title: result.name)))
             }
             let item = offlineFileStore.pinned(to: state.cacheScope).matchingPinnedCopy(
                 result.previewItem(openedAt: date.now)
             )
-            state.previewHost = .previewHost(
+            let host = BrowseFeature.State.previewHost(
                 for: item,
                 serverURL: state.serverURL,
                 folderTitle: result.enclosingFolderTitle
             )
-            return .send(.previewHost(.presented(.rowTapped(item))))
+            return .send(.previewCover(.opened(host, item: item)))
 
         case let .searchResultEnclosingFolderTapped(result):
-            pushFolder(result.path, title: result.enclosingFolderTitle, in: &state)
-            BrowseNavigation.reveal(.select(result.id), on: &state.path)
-            return .none
+            return .send(.stack(.folderPushedAndRevealed(
+                path: result.path,
+                title: result.enclosingFolderTitle,
+                itemID: result.id
+            )))
 
-        case let .path(.element(id: _, action: .delegate(.downloadRequested(items)))),
-             let .previewHost(.presented(.delegate(.downloadRequested(items)))):
+        case let .stack(.delegate(.browse(.downloadRequested(items)))),
+             let .previewCover(.delegate(.downloadRequested(items))):
             return .send(.delegate(.downloadRequested(items)))
 
-        case let .path(.element(id: _, action: .delegate(.offlinePinRequested(items)))),
-             let .previewHost(.presented(.delegate(.offlinePinRequested(items)))):
+        case let .stack(.delegate(.browse(.offlinePinRequested(items)))),
+             let .previewCover(.delegate(.offlinePinRequested(items))):
             return .send(.delegate(.offlinePinRequested(items)))
 
-        case let .path(.element(id: _, action: .delegate(.offlineUnpinRequested(path)))),
-             let .previewHost(.presented(.delegate(.offlineUnpinRequested(path)))):
+        case let .stack(.delegate(.browse(.offlineUnpinRequested(path)))),
+             let .previewCover(.delegate(.offlineUnpinRequested(path))):
             return .send(.delegate(.offlineUnpinRequested(path: path)))
 
-        case let .path(.element(id: _, action: .delegate(.saveRequested(requests)))),
-             let .previewHost(.presented(.delegate(.saveRequested(requests)))):
+        case let .stack(.delegate(.browse(.saveRequested(requests)))),
+             let .previewCover(.delegate(.saveRequested(requests))):
             return .send(.delegate(.saveRequested(requests)))
-
-        case .previewHost(.presented(.delegate(.previewClosed))):
-            state.previewHost = nil
-            return .none
 
         default:
             return reduceViewSharesFromPreviewTappedAndPreviewHost(&state, action)
@@ -103,21 +55,13 @@ extension FavoritesFeature {
 
     func reduceViewSharesFromPreviewTappedAndPreviewHost(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .viewSharesFromPreviewTapped:
-            guard state.previewHost?.hasOpenOfficeEditor != true else {
-                return .merge(.send(.previewHost(.presented(.previewDismissed))), .send(.delegate(.goToSharedTab)))
-            }
-            state.previewHost = nil
+        case .previewCover(.delegate(.goToSharedTab)):
             return .send(.delegate(.goToSharedTab))
 
-        case .previewHost(.presented(.delegate(.renamed))):
-            return .send(.searchRetryTapped)
+        case .previewCover(.delegate(.renamed)), .previewCover(.delegate(.removed)):
+            return .send(.search(.searchRetryTapped))
 
-        case .previewHost(.presented(.delegate(.removed))):
-            state.previewHost = nil
-            return .send(.searchRetryTapped)
-
-        case .previewHost:
+        case .previewCover:
             return .none
 
         case let .preferenceToggled(key, value):
@@ -180,7 +124,7 @@ extension FavoritesFeature {
             return search
 
         default:
-            return reducePathDelegates(&state, action)
+            return reduceStackDelegates(&state, action)
         }
     }
 }

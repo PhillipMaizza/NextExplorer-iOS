@@ -26,7 +26,7 @@ extension MainTabFeature {
             return .merge(
                 .send(.browse(.pathStackRefreshRequested)),
                 .send(.sharedBrowse(.pathStackRefreshRequested)),
-                .send(.favorites(.pathStackRefreshRequested)),
+                .send(.favorites(.stack(.refreshAllRequested))),
                 .send(.uploads(.appResumed)),
                 .send(.settings(.preferences(.loadPreferences))),
                 queueDeferredShares(state),
@@ -88,7 +88,7 @@ extension MainTabFeature {
                 .send(.browse(.pathStackRefreshRequested)),
                 .send(.sharedBrowse(.pathStackRefreshRequested)),
                 .send(.favorites(.refreshButtonTapped)),
-                .send(.favorites(.pathStackRefreshRequested)),
+                .send(.favorites(.stack(.refreshAllRequested))),
                 .send(.shared(.refreshRequested)),
                 .send(.offline(.autoSync(force: true))),
                 Self.refreshTrashIfLoaded(state)

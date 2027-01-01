@@ -18,8 +18,11 @@ struct LoginFormFeatureAddressTests {
             currentPage: .secondFactor,
             connectionPhase: .success,
             host: Support.host,
-            code: TestAccount.totpCode,
-            codeMode: .recovery,
+            secondFactor: SecondFactorFeature.State(
+                serverURL: URL(string: Support.serverURL),
+                code: TestAccount.totpCode,
+                codeMode: .recovery
+            ),
             submitPhase: .failure,
             oidcPhase: .success,
             errorMessage: TestValue.outdated,
@@ -36,18 +39,23 @@ struct LoginFormFeatureAddressTests {
             $0.scheme = .http
             $0.isSchemeSetByUser = true
         }
+        await store.receive(\.certificate.lookUpRequested)
         await store.send(.binding(.set(\.host, LoginFormConstants.nasHost))) { $0.host = LoginFormConstants.nasHost }
+        await store.receive(\.certificate.lookUpRequested)
         await store
             .send(.binding(.set(\.host, LoginFormConstants.nasLocalHost))) { $0.host = LoginFormConstants.nasLocalHost }
+        await store.receive(\.certificate.lookUpRequested)
 
         await store.send(.binding(.set(\.host, ""))) {
             $0.host = ""
             $0.isSchemeSetByUser = false
         }
+        await store.receive(\.certificate.lookUpRequested)
         await store.send(.binding(.set(\.host, TestHost.example))) {
             $0.host = TestHost.example
             $0.scheme = .https
         }
+        await store.receive(\.certificate.lookUpRequested)
     }
 
     @Test("regression: picking https after typing an IP keeps the address")
@@ -58,11 +66,14 @@ struct LoginFormFeatureAddressTests {
             $0.host = "192.168.1.187:3662"
             $0.scheme = .http
         }
+        await store.receive(\.certificate.lookUpRequested)
         await store.send(.binding(.set(\.scheme, .https))) {
             $0.scheme = .https
             $0.isSchemeSetByUser = true
         }
+        await store.receive(\.certificate.lookUpRequested)
         await store.send(.binding(.set(\.host, "192.168.1.187:36621"))) { $0.host = "192.168.1.187:36621" }
+        await store.receive(\.certificate.lookUpRequested)
     }
 
     @Test("regression: a typed scheme prefix gives way to the picker")
@@ -73,11 +84,13 @@ struct LoginFormFeatureAddressTests {
             $0.host = LoginFormConstants.boxURLString
             $0.scheme = .http
         }
+        await store.receive(\.certificate.lookUpRequested)
         await store.send(.binding(.set(\.scheme, .https))) {
             $0.host = LoginFormConstants.boxHostWithPort
             $0.scheme = .https
             $0.isSchemeSetByUser = true
         }
+        await store.receive(\.certificate.lookUpRequested)
     }
 
     struct ResetCase: Sendable {
@@ -102,14 +115,15 @@ struct LoginFormFeatureAddressTests {
             $0.host = testCase.expectedHost
             $0.currentPage = .server
             $0.connectionPhase = .idle
-            $0.code = ""
-            $0.codeMode = .authenticator
+            $0.secondFactor = SecondFactorFeature.State()
             $0.submitPhase = .idle
             $0.oidcPhase = .idle
             $0.errorMessage = nil
             $0.invalidFieldsScope = nil
             $0.authStatus = nil
         }
+        await store.receive(\.secondFactor.closed)
+        await store.receive(\.certificate.lookUpRequested)
     }
 
     @Test("regression: the field reporting the same address again does not cancel a connection test")
@@ -132,6 +146,7 @@ struct LoginFormFeatureAddressTests {
             $0.connectionPhase = .success
             $0.authStatus = Support.passwordOnly
         }
+        await store.receive(\.certificate.lookUpRequested)
         await clock.advance(by: .seconds(0.5))
         await store.receive(\.advanceToCredentials) { $0.currentPage = .credentials }
     }
@@ -148,6 +163,7 @@ struct LoginFormFeatureAddressTests {
             $0.host = LoginFormConstants.newHost
             $0.connectionPhase = .idle
         }
+        await store.receive(\.certificate.lookUpRequested)
 
         await clock.advance(by: .seconds(5))
         await store.finish()

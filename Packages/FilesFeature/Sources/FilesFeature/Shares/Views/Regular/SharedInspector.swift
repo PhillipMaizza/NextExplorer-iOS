@@ -75,10 +75,12 @@ struct SharedInspector: View {
             }
             .padding(InspectorMetrics.padding)
             .background {
-                if store.editPopover == .label {
+                if let editStore = store.scope(state: \.edit, action: \.edit.presented),
+                   editStore.presentation == .popover(.label)
+                {
                     Color.clear
                         .contentShape(Rectangle())
-                        .onTapGesture { store.send(.labelEditEnded) }
+                        .onTapGesture { editStore.send(.labelEditEnded) }
                 }
             }
         }

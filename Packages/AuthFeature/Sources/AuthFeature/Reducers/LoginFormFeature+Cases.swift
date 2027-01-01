@@ -21,21 +21,7 @@ extension LoginFormFeature {
         } else if !state.isSchemeSetByUser, let first = trimmed.first {
             state.scheme = first.isNumber ? .http : .https
         }
-        state.resetConnection()
-        return .concatenate(Self.cancelInFlightWork(), lookUpCertificateInUse(state))
-    }
-
-    func codeEdited(_ state: inout State) -> Effect<Action> {
-        switch state.codeMode {
-        case .recovery:
-            state.code = String(state.code.prefix(LoginFormConstants.maxRecoveryCodeLength))
-            return .none
-        case .authenticator:
-            state.code = CredentialRules.authenticatorCode(state.code)
-            guard state.code.count == CredentialRules.authenticatorCodeLength,
-                  state.submitPhase == .idle else { return .none }
-            return .send(.codeSubmitButtonTapped)
-        }
+        return resetConnection(&state)
     }
 
     func statusReceived(_ state: inout State, _ status: AuthStatus) -> Effect<Action> {
@@ -44,7 +30,7 @@ extension LoginFormFeature {
             "server status: password sign in \(status.isLocalEnabled ? "on" : "off"), single sign on \(status.isOIDCEnabled ? "on" : "off"), redirected to https \(status.isRedirectedToHTTPS)",
             at: now
         )
-        state.certificatePrompt = nil
+        state.certificate.prompt = nil
         if status.isRedirectedToHTTPS {
             state.scheme = .https
             if let host = Self.hostText(state.host, port: status.redirectedPort) {
@@ -88,9 +74,10 @@ extension LoginFormFeature {
         let authClient = authClient
         let clock = clock
         return .run { send in
-            async let result = Self.result { try await authClient.login(url, identifier, password) }
-            try? await clock.sleep(for: LoginFormConstants.minimumSpinnerDuration)
-            switch await result {
+            switch await Self.resultAfterMinimumSpinner(
+                clock: clock,
+                { try await authClient.login(url, identifier, password) }
+            ) {
             case let .success(user): await send(.submitSucceeded(user, url))
             case .failure(.secondFactorRequired): await send(.secondFactorRequested)
             case let .failure(error): await send(.submitFailed(error))
@@ -99,49 +86,54 @@ extension LoginFormFeature {
         .cancellable(id: CancelID.submit, cancelInFlight: true)
     }
 
-    func codeSubmitted(_ state: inout State) -> Effect<Action> {
-        let code = state.code.trimmed
-        guard state.currentPage == .secondFactor,
-              state.submitPhase == .idle,
-              !code.isEmpty,
-              let url = Self.normalizedURL(scheme: state.scheme, host: state.host)
-        else {
-            return .none
-        }
-        state.submitPhase = .submitting
-        state.clearError()
-        state.diagnostics.record("code: sending, \(LoginDiagnostics.describe(code: code))", at: now)
-        let authClient = authClient
-        let clock = clock
-        return .run { send in
-            async let result = Self.result { try await authClient.loginTOTP(url, code) }
-            try? await clock.sleep(for: LoginFormConstants.minimumSpinnerDuration)
-            switch await result {
-            case let .success(user): await send(.submitSucceeded(user, url))
-            case let .failure(error): await send(.submitFailed(error))
-            }
-        }
-        .cancellable(id: CancelID.submit, cancelInFlight: true)
+    func signedIn(_ state: inout State, _ user: User, _ url: URL) -> Effect<Action> {
+        state.diagnostics.record("sign in: signed in", at: now)
+        return handOff(clock, user, url, id: .successAdvance)
     }
 
     func submitFailed(_ state: inout State, _ error: AuthClientError) -> Effect<Action> {
-        state.logError(state.currentPage == .secondFactor ? "code" : "sign in", error, at: now)
+        showFailure(&state, error, step: "sign in")
         state.submitPhase = .failure
-        if error == .secondFactorExpired {
-            state.currentPage = .credentials
-            state.code = ""
-            state.codeMode = .authenticator
-        }
-        if error == .invalidCode, state.codeMode == .authenticator {
-            state.code = ""
-        }
+        return Self.scheduleSubmitRevert(clock)
+    }
+
+    func codeRefused(_ state: inout State, _ error: AuthClientError) -> Effect<Action> {
+        showFailure(&state, error, step: "code")
+        guard error == .secondFactorExpired else { return .none }
+        state.currentPage = .credentials
+        state.submitPhase = .failure
+        return Self.scheduleSubmitRevert(clock)
+    }
+
+    private func showFailure(_ state: inout State, _ error: AuthClientError, step: String) {
+        state.logError(step, error, at: now)
         state.errorMessage = Self.message(for: error)
         switch error {
         case .invalidCredentials: state.invalidFieldsScope = .identifierAndPassword
         case .sessionExpired: state.invalidFieldsScope = .password
         default: state.invalidFieldsScope = nil
         }
-        return Self.scheduleSubmitRevert(clock)
+    }
+
+    func codeCheckStarted(_ state: inout State, phase: SubmitPhase) {
+        guard phase == .submitting else { return }
+        state.clearError()
+        state.diagnostics.record(
+            "code: sending, \(LoginDiagnostics.describe(code: state.secondFactor.code.trimmed))",
+            at: now
+        )
+    }
+
+    func resetConnection(_ state: inout State) -> Effect<Action> {
+        let closesCodePage = closeSecondFactor(&state)
+        state.resetConnection()
+        return .concatenate(Self.cancelInFlightWork(), closesCodePage, lookUpCertificateInUse(state))
+    }
+
+    func closeSecondFactor(_ state: inout State) -> Effect<Action> {
+        let wasOpen = state.secondFactor.serverURL != nil
+        state.secondFactor = SecondFactorFeature.State()
+        return wasOpen ? .send(.secondFactor(.closed)) : .none
     }
 
     func errorMessageChanged(_ state: inout State, to errorMessage: String?) -> Effect<Action> {
@@ -150,13 +142,8 @@ extension LoginFormFeature {
             state.invalidFieldHighlight = .none
             return .cancel(id: CancelID.errorReveal)
         }
-        let clock = clock
-        let motionSpeed = motionSpeed
-        return .run { send in
-            try await clock.waitForStep(LoginFormConstants.pageSettleDelay, speed: motionSpeed)
-            await send(.errorRevealed(errorMessage))
-        }
-        .cancellable(id: CancelID.errorReveal, cancelInFlight: true)
+        return Self.afterPageSettles(.errorRevealed(errorMessage), clock: clock, motionSpeed: motionSpeed)
+            .cancellable(id: CancelID.errorReveal, cancelInFlight: true)
     }
 
     func errorRevealed(_ state: inout State, message: String) -> Effect<Action> {

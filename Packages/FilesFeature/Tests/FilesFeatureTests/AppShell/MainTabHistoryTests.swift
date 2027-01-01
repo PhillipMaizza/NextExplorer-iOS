@@ -36,21 +36,21 @@ struct MainTabHistoryTests {
         #expect(!state.canGoBack)
 
         let docs = folder("docs")
-        state.downloads.forwardStack = [docs]
+        state.downloads.stack.forwardStack = [docs]
         let store = TestStore(initialState: state) { MainTabFeature() }
 
         await store.send(.forwardRequested)
-        await store.receive(\.downloads.goForward) {
-            $0.downloads.forwardStack = []
-            $0.downloads.path[id: 0] = docs
+        await store.receive(\.downloads.stack.goForward) {
+            $0.downloads.stack.forwardStack = []
+            $0.downloads.stack.path[id: 0] = docs
         }
         #expect(store.state.canGoBack)
         #expect(store.state.canGoUp)
 
         await store.send(.backRequested)
-        await store.receive(\.downloads.goBack) {
-            $0.downloads.path.removeAll()
-            $0.downloads.forwardStack = [docs]
+        await store.receive(\.downloads.stack.goBack) {
+            $0.downloads.stack.path.removeAll()
+            $0.downloads.stack.forwardStack = [docs]
         }
         #expect(!store.state.canGoBack)
     }
@@ -83,14 +83,14 @@ struct MainTabHistoryTests {
         var pushed = folder("docs")
         pushed.infoItem = BrowseFixtures.file(SampleName.notesText, in: TestPath.docsLowercase, size: 1)
         pushed.infoPhase = .loaded
-        state.favorites.path.append(pushed)
+        state.favorites.stack.path.append(pushed)
         #expect(state.isInspectorOpen)
 
         let store = TestStore(initialState: state) { MainTabFeature() }
         await store.send(.closeInspectorRequested)
-        await store.receive(\.favorites.path[id: 0].inspector.infoDismissed) {
-            $0.favorites.path[id: 0]?.infoItem = nil
-            $0.favorites.path[id: 0]?.infoPhase = .idle
+        await store.receive(\.favorites.stack.path[id: 0].inspector.infoDismissed) {
+            $0.favorites.stack.path[id: 0]?.infoItem = nil
+            $0.favorites.stack.path[id: 0]?.infoPhase = .idle
         }
         #expect(!store.state.isInspectorOpen)
     }

@@ -39,11 +39,12 @@ extension MainTabFeature {
         case .browse:
             return .send(.browse(.commandInVisibleFolder(.closeInspector)))
         case .favorites:
-            guard let id = state.favorites.path.ids.last else { return .send(.favorites(.infoDismissed)) }
-            return .send(.favorites(.path(.element(id: id, action: .inspector(.infoDismissed)))))
+            guard let id = state.favorites.stack.path.ids.last else { return .send(.favorites(.infoDismissed)) }
+            return .send(.favorites(.stack(.path(.element(id: id, action: .inspector(.infoDismissed))))))
         case .downloads:
-            guard let id = state.downloads.path.ids.last else { return .send(.downloads(.tableSelectionChanged([]))) }
-            return .send(.downloads(.path(.element(id: id, action: .inspector(.infoDismissed)))))
+            guard let id = state.downloads.stack.path.ids.last
+            else { return .send(.downloads(.tableSelectionChanged([]))) }
+            return .send(.downloads(.stack(.path(.element(id: id, action: .inspector(.infoDismissed))))))
         case .shared:
             guard state.sharedBrowse.path.isEmpty
             else { return .send(.sharedBrowse(.commandInVisibleFolder(.closeInspector))) }
@@ -58,10 +59,10 @@ extension MainTabFeature.State {
     var canGoBack: Bool {
         switch selectedTab {
         case .browse: browse.canGoBackFromScreen
-        case .favorites: favorites.canGoBack
+        case .favorites: favorites.stack.canGoBack
         case .trash: trash.folder != nil
         case .shared: sharedBrowse.canGoBack
-        case .downloads: downloads.canGoBack
+        case .downloads: downloads.stack.canGoBack
         case .settings: false
         }
     }
@@ -73,8 +74,8 @@ extension MainTabFeature.State {
     var isInspectorOpen: Bool {
         switch selectedTab {
         case .browse: browse.trash == nil && browse.visibleFolder.isInspectorOpen
-        case .favorites: favorites.path.last.map(\.isInspectorOpen) ?? (favorites.infoItem != nil)
-        case .downloads: downloads.path.last.map(\.isInspectorOpen) ?? (downloads.inspectedRowID != nil)
+        case .favorites: favorites.stack.path.last.map(\.isInspectorOpen) ?? (favorites.infoItem != nil)
+        case .downloads: downloads.stack.path.last.map(\.isInspectorOpen) ?? (downloads.inspectedRowID != nil)
         case .shared: sharedBrowse.path.last.map(\.isInspectorOpen) ?? shared.isInspectorOpen
         case .settings, .trash: false
         }
@@ -83,9 +84,9 @@ extension MainTabFeature.State {
     var canGoForward: Bool {
         switch selectedTab {
         case .browse: browse.canGoForward
-        case .favorites: favorites.canGoForward
+        case .favorites: favorites.stack.canGoForward
         case .shared: sharedBrowse.canGoForward
-        case .downloads: downloads.canGoForward
+        case .downloads: downloads.stack.canGoForward
         case .settings, .trash: false
         }
     }

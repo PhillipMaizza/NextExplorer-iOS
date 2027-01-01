@@ -176,7 +176,7 @@ struct SharedDetailTests {
             [share, other],
             detail: SharedFeature.Detail(segment: .byMe, id: Constants.itemID, pushedShareID: "a")
         )
-        initial.editSheet = EditShareFeature.State(serverURL: serverURL, share: share, now: MockDate.date)
+        initial.edit = EditShareFeature.State(serverURL: serverURL, share: share, now: MockDate.date)
         let updated = Share(
             id: "a", shareToken: "toka", ownerId: "me", sourcePath: Constants.path, sourceSpace: TestPath.personalSpace,
             isDirectory: true, accessMode: .readwrite, sharingType: .anyone, hasPassword: true,
@@ -184,9 +184,9 @@ struct SharedDetailTests {
         )
         let store = TestStore(initialState: initial) { SharedFeature() }
 
-        await store.send(.editSheet(.presented(.delegate(.updated(updated))))) {
+        await store.send(.edit(.presented(.delegate(.updated(updated))))) {
             $0.byMe[id: "a"] = updated
-            $0.editSheet = nil
+            $0.edit = nil
             $0.actionSuccessMessage = L10n.EditShare.saved
         }
     }
@@ -198,7 +198,7 @@ struct SharedDetailTests {
             [share, roadmap("b", age: 1)],
             detail: SharedFeature.Detail(segment: .byMe, id: Constants.itemID, pushedShareID: "a")
         )
-        initial.editSheet = EditShareFeature.State(serverURL: serverURL, share: share, now: MockDate.date)
+        initial.edit = EditShareFeature.State(serverURL: serverURL, share: share, now: MockDate.date)
         let store = TestStore(initialState: initial) { SharedFeature() } withDependencies: {
             $0.date = .constant(MockDate.date)
         }
@@ -206,14 +206,14 @@ struct SharedDetailTests {
         await store.send(.detailShareSelected("a"))
         await store.send(.detailShareSelected(nil)) {
             $0.detail?.pushedShareID = nil
-            $0.editSheet = nil
+            $0.edit = nil
         }
         await store.send(.editTapped(share)) {
-            $0.editSheet = EditShareFeature.State(serverURL: serverURL, share: share, now: MockDate.date)
+            $0.edit = EditShareFeature.State(serverURL: serverURL, share: share, now: MockDate.date)
         }
         await store.send(.detailDismissed) {
             $0.detail = nil
-            $0.editSheet = nil
+            $0.edit = nil
         }
     }
 
@@ -222,13 +222,13 @@ struct SharedDetailTests {
         let share = roadmap("a")
         let other = roadmap("b", age: 1)
         var initial = state([share, other])
-        initial.editSheet = EditShareFeature.State(serverURL: serverURL, share: share, now: MockDate.date)
+        initial.edit = EditShareFeature.State(serverURL: serverURL, share: share, now: MockDate.date)
         let store = TestStore(initialState: initial) { SharedFeature() }
 
         await store.send(.sharesResponse(.byMe, .success([other]))) {
             $0.byMe = [other]
             $0.dataSources[.byMe] = .live
-            $0.editSheet = nil
+            $0.edit = nil
         }
     }
 
@@ -251,20 +251,20 @@ struct SharedDetailTests {
         let store = TestStore(initialState: state([share])) { SharedFeature() } withDependencies: {
             $0.date = .constant(MockDate.date)
         }
-        var limited = EditShareFeature.State(serverURL: serverURL, share: share, now: MockDate.date)
-        limited.target = .users
 
         await store.send(.editPopoverTapped(share, .password)) {
-            $0.editPopover = .password
-            $0.editSheet = EditShareFeature.State(serverURL: serverURL, share: share, now: MockDate.date)
+            $0.edit = EditShareFeature.State(
+                serverURL: serverURL, share: share, now: MockDate.date, presentation: .popover(.password)
+            )
         }
         await store.send(.editPopoverTapped(share, .limit)) {
-            $0.editPopover = .limit
-            $0.editSheet = limited
+            $0.edit = EditShareFeature.State(
+                serverURL: serverURL, share: share, now: MockDate.date, presentation: .popover(.limit)
+            )
         }
+        #expect(store.state.edit?.target == .users)
         await store.send(.editPopoverDismissed) {
-            $0.editPopover = nil
-            $0.editSheet = nil
+            $0.edit = nil
         }
     }
 

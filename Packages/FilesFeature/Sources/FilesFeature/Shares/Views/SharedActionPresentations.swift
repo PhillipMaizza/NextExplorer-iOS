@@ -21,13 +21,13 @@ struct SharedActionPresentations: ViewModifier {
     private var editSheetStore: Binding<StoreOf<EditShareFeature>?> {
         Binding(
             get: {
-                isRegularLayout && store.editPopover == nil
-                    ? store.scope(state: \.editSheet, action: \.editSheet.presented)
+                isRegularLayout && store.edit?.presentation == .sheet
+                    ? store.scope(state: \.edit, action: \.edit.presented)
                     : nil
             },
             set: { newValue in
-                if newValue == nil, store.editPopover == nil, store.editSheet != nil {
-                    store.send(.editSheet(.dismiss))
+                if newValue == nil, store.edit?.presentation == .sheet {
+                    store.send(.edit(.dismiss))
                 }
             }
         )

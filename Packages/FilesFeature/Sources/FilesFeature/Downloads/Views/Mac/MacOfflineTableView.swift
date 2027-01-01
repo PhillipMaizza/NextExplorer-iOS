@@ -179,7 +179,7 @@
             if !paths.isEmpty {
                 offlineStore.send(.removeSelectionTapped(paths: paths), animation: DSMotion.listDiff)
             } else if downloads.count == 1, let download = downloads.first {
-                store.send(.deleteTapped(download))
+                store.send(.savedFile(.deleteTapped(download)))
             } else if downloads.count > 1 {
                 store.send(.deselectAllTapped)
                 for download in downloads {

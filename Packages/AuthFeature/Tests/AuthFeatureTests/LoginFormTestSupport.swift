@@ -46,9 +46,20 @@ enum LoginFormTestSupport {
 
     /// Lets a sign in that succeeds run its minimum spinner time and its success beat, then expects
     /// the hand off to the app.
-    static func finishSuccessfulSubmit(_ store: Store, clock: TestClock<Duration>, user: User) async throws {
+    static func finishSuccessfulSubmit(
+        _ store: Store,
+        clock: TestClock<Duration>,
+        user: User,
+        viaSecondFactor: Bool = false
+    ) async throws {
         await clock.advance(by: .seconds(0.25))
-        await store.receive(\.submitSucceeded) { $0.submitPhase = .success }
+        if viaSecondFactor {
+            try await store.receive(.secondFactor(.delegate(.signedIn(user, url(serverURL))))) {
+                $0.secondFactor.phase = .success
+            }
+        } else {
+            await store.receive(\.submitSucceeded) { $0.submitPhase = .success }
+        }
         await clock.advance(by: .seconds(0.5))
         try await store.receive(.delegate(.authenticated(user, url(serverURL))))
     }
@@ -76,6 +87,11 @@ enum LoginFormTestSupport {
     static func expireSubmitError(_ store: Store, clock: TestClock<Duration>) async {
         await clock.advance(by: .seconds(1))
         await store.receive(\.revertSubmitToIdle) { $0.submitPhase = .idle }
+    }
+
+    static func expireCodeError(_ store: Store, clock: TestClock<Duration>) async {
+        await clock.advance(by: .seconds(1))
+        await store.receive(\.secondFactor.failureDisplayElapsed) { $0.secondFactor.phase = .idle }
     }
 
     static func url(_ string: String) throws -> URL {

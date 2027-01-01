@@ -61,7 +61,7 @@
                 case let .pinned(usage):
                     removeButton(usage)
                 case let .saved(download):
-                    Button { store.send(.deleteTapped(download)) } label: {
+                    Button { store.send(.savedFile(.deleteTapped(download))) } label: {
                         Label { Text(L10n.Common.delete) } icon: { IconKit.delete }
                     }
                     .tint(.negative)

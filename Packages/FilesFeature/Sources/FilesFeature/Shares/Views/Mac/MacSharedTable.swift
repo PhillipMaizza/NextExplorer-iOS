@@ -135,7 +135,7 @@
             .openShortcut(isEnabled: isFocused) { open(selection, in: rows) }
             // Escape deselects, which closes the inspector.
             .onExitCommand {
-                if store.editPopover != nil {
+                if case .popover? = store.edit?.presentation {
                     store.send(.editPopoverDismissed)
                 } else {
                     selection = []

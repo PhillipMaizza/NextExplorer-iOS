@@ -9,14 +9,7 @@ import NetworkClient
 
 extension LoginFormFeature {
     func lookUpCertificateInUse(_ state: State) -> Effect<Action> {
-        guard let origin = Self.origin(scheme: state.scheme, host: state.host) else { return .none }
-        return .run { [client = clientCertificateClient, shown = state.certificateInUse] send in
-            let summary = await client.summary(origin)
-            if summary != shown {
-                await send(.certificateInUseLoaded(summary))
-            }
-        }
-        .cancellable(id: CancelID.certificateLookup, cancelInFlight: true)
+        .send(.certificate(.lookUpRequested(Self.origin(scheme: state.scheme, host: state.host))))
     }
 
     static func certificatePrompt(for error: AuthClientError, scheme: URLScheme, host: String) -> CertificatePrompt? {
@@ -60,13 +53,19 @@ extension LoginFormFeature {
     }
 
     func focusAfterPageSettles(_ action: Action) -> Effect<Action> {
-        let clock = clock
-        let motionSpeed = motionSpeed
-        return .run { send in
+        Self.afterPageSettles(action, clock: clock, motionSpeed: motionSpeed)
+            .cancellable(id: CancelID.focusDelay, cancelInFlight: true)
+    }
+
+    static func afterPageSettles<PageAction: Sendable>(
+        _ action: PageAction,
+        clock: any Clock<Duration>,
+        motionSpeed: @escaping @Sendable () async -> Double
+    ) -> Effect<PageAction> {
+        .run { send in
             try await clock.waitForStep(LoginFormConstants.pageSettleDelay, speed: motionSpeed)
             await send(action)
         }
-        .cancellable(id: CancelID.focusDelay, cancelInFlight: true)
     }
 
     static func scheduleRevert(
@@ -74,11 +73,26 @@ extension LoginFormFeature {
         sending action: Action,
         id: CancelID
     ) -> Effect<Action> {
+        afterFailureDisplay(action, clock: clock).cancellable(id: id, cancelInFlight: true)
+    }
+
+    static func afterFailureDisplay<FailureAction: Sendable>(
+        _ action: FailureAction,
+        clock: any Clock<Duration>
+    ) -> Effect<FailureAction> {
         .run { send in
             try await clock.sleep(for: LoginFormConstants.failureDisplayDuration)
             await send(action)
         }
-        .cancellable(id: id, cancelInFlight: true)
+    }
+
+    static func resultAfterMinimumSpinner<Value: Sendable>(
+        clock: any Clock<Duration>,
+        _ operation: @escaping @Sendable () async throws -> Value
+    ) async -> Result<Value, AuthClientError> {
+        async let result = Self.result(operation)
+        try? await clock.sleep(for: LoginFormConstants.minimumSpinnerDuration)
+        return await result
     }
 
     static func scheduleRevertToIdle(_ clock: any Clock<Duration>) -> Effect<Action> {

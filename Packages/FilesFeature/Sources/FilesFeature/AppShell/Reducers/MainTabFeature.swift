@@ -122,7 +122,7 @@ public struct MainTabFeature {
             switch selectedTab {
             case .browse: browse.visibleFolder.failureGuide
             case .shared: sharedBrowse.path.last?.failureGuide
-            case .favorites: favorites.path.last?.failureGuide
+            case .favorites: favorites.stack.path.last?.failureGuide
             case .downloads, .settings, .trash: nil
             }
         }
@@ -237,7 +237,7 @@ public struct MainTabFeature {
             switch action {
             case .browse(.path(.popFrom)): selectedTab != .browse
             case .sharedBrowse(.path(.popFrom)): selectedTab != .shared
-            case .favorites(.path(.popFrom)): selectedTab != .favorites
+            case .favorites(.stack(.path(.popFrom))): selectedTab != .favorites
             default: false
             }
         #else

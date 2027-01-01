@@ -36,6 +36,7 @@ struct SelectionSweepTests: FavoritesTestSupport {
             makeFavorite(id: Constants.firstID, path: SampleName.documents),
             makeFavorite(id: Constants.secondID, path: SampleName.photos, position: 1),
         ]
+        state.syncSearchPaths()
         state.isSelecting = isSelecting
         return state
     }

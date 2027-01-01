@@ -31,16 +31,20 @@ extension LoginSecondFactorSupport {
     func secondFactorState(
         code: String = "",
         mode: LoginFormFeature.CodeMode = .authenticator,
-        submitPhase: LoginFormFeature.SubmitPhase = .idle
+        submitPhase: LoginFormFeature.SubmitPhase = .idle,
+        page: LoginFormFeature.Page = .secondFactor
     ) -> LoginFormFeature.State {
         LoginFormFeature.State(
-            currentPage: .secondFactor,
+            currentPage: page,
             host: LoginFormTestSupport.host,
             identifier: Self.identifier,
             password: Self.password,
-            code: code,
-            codeMode: mode,
-            submitPhase: submitPhase,
+            secondFactor: SecondFactorFeature.State(
+                serverURL: page == .secondFactor ? URL(string: LoginFormTestSupport.serverURL) : nil,
+                code: code,
+                codeMode: mode,
+                phase: submitPhase
+            ),
             authStatus: LoginFormTestSupport.passwordOnly
         )
     }

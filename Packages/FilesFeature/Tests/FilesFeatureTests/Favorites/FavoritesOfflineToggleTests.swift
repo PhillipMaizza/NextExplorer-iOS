@@ -28,6 +28,7 @@ struct FavoritesOfflineToggleTests: FavoritesTestSupport {
     }) -> TestStoreOf<FavoritesFeature> {
         var state = FavoritesFeature.State(serverURL: serverURL)
         configure(&state)
+        state.syncSearchPaths()
         return TestStore(initialState: state) { FavoritesFeature() }
     }
 

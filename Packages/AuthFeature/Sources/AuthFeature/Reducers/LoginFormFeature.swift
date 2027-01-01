@@ -1,5 +1,4 @@
 import AuthClient
-import ClientCertificateFeature
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
@@ -35,7 +34,6 @@ public struct LoginFormFeature {
     /// abandoned can never land its result (or an auto advance) on the current screen.
     enum CancelID: CaseIterable {
         case connectionTest
-        case certificateLookup
         case successAdvance
         case failureRevert
         case submit
@@ -56,13 +54,10 @@ public struct LoginFormFeature {
         case serverPageAppeared
         case credentialsPageAppeared(isLocked: Bool)
         case credentialsFocusDelayElapsed(isLocked: Bool)
-        case secondFactorFocusRequested
-        case secondFactorFocusDelayElapsed
         case submitAfterKeyboardDismissed(KeyboardSubmission)
         case errorRevealed(String)
         case invalidFieldHighlightExpired
         case logoLoaded(Data)
-        case toggleCodeModeTapped
         case togglePasswordVisibility
         case testConnectionButtonTapped
         case testConnectionResponse(Result<AuthStatus, AuthClientError>)
@@ -76,16 +71,14 @@ public struct LoginFormFeature {
         case secondFactorRequested
         case advanceToSecondFactor
         case secondFactorBackButtonTapped
-        case codeSubmitButtonTapped
         case submitSucceeded(User, URL)
         case submitFailed(AuthClientError)
         case ssoButtonTapped
         case oidcResponse(Result<User, AuthClientError>, URL)
         case accountAlreadyAdded(String)
-        case clientCertificateButtonTapped
         case changeClientCertificateTapped
-        case certificateInUseLoaded(ClientCertificateSummary?)
-        case clientCertificate(PresentationAction<ClientCertificateFeature.Action>)
+        case secondFactor(SecondFactorFeature.Action)
+        case certificate(LoginCertificateFeature.Action)
         case delegate(Delegate)
 
         public enum Delegate: Equatable, Sendable {
@@ -97,7 +90,6 @@ public struct LoginFormFeature {
     @Dependency(\.continuousClock) var clock
     @Dependency(\.motionSpeed) var motionSpeed
     @Dependency(\.loginLogDate) var logDate
-    @Dependency(\.clientCertificateClient) var clientCertificateClient
     @Dependency(\.localNetworkPrimer) var localNetworkPrimer
 
     public init() {}
@@ -113,13 +105,29 @@ public struct LoginFormFeature {
         .onChange(of: \.errorMessage) { _, errorMessage in
             Reduce { state, _ in errorMessageChanged(&state, to: errorMessage) }
         }
-        .ifLet(\.$clientCertificate, action: \.clientCertificate) {
-            ClientCertificateFeature()
-        }
     }
 
     @ReducerBuilder<State, Action>
     private var fieldAndActionReducers: some ReducerOf<Self> {
+        Scope(state: \.certificate, action: \.certificate) {
+            LoginCertificateFeature()
+        }
+        Scope(state: \.secondFactor, action: \.secondFactor) {
+            SecondFactorFeature()
+        }
+        .onChange(of: \.secondFactor.codeMode) { _, _ in
+            Reduce { state, _ in
+                state.errorMessage = nil
+                return .none
+            }
+        }
+        .onChange(of: \.secondFactor.phase) { _, phase in
+            Reduce { state, _ in
+                codeCheckStarted(&state, phase: phase)
+                return .none
+            }
+        }
+
         BindingReducer()
             .onChange(of: \.host) { previousHost, editedHost in
                 Reduce { state, _ in hostEdited(&state, previous: previousHost, editedText: editedHost) }
@@ -139,11 +147,7 @@ public struct LoginFormFeature {
                 // would contradict the picker, so it goes.
                 state.host = Self.strippingSchemePrefix(state.host)
                 state.isSchemeSetByUser = true
-                state.resetConnection()
-                return .concatenate(Self.cancelInFlightWork(), lookUpCertificateInUse(state))
-
-            case .binding(\.code):
-                return codeEdited(&state)
+                return resetConnection(&state)
 
             case .binding:
                 return .none
@@ -166,15 +170,6 @@ public struct LoginFormFeature {
                 credentialsFocusDelayElapsed(&state, isLocked: isLocked)
                 return .none
 
-            case .secondFactorFocusRequested:
-                state.focusedField = nil
-                return focusAfterPageSettles(.secondFactorFocusDelayElapsed)
-
-            case .secondFactorFocusDelayElapsed:
-                guard state.currentPage == .secondFactor else { return .none }
-                state.focusedField = .code
-                return .none
-
             case let .submitAfterKeyboardDismissed(submission):
                 return submitAfterKeyboardDismissed(submission)
 
@@ -189,30 +184,18 @@ public struct LoginFormFeature {
                 state.logoImageData = imageData
                 return .none
 
-            case .toggleCodeModeTapped:
-                state.codeMode = state.codeMode == .authenticator ? .recovery : .authenticator
-                state.code = ""
-                state.errorMessage = nil
-                return .none
-
             case .togglePasswordVisibility:
                 state.passwordReveal.toggle()
                 return .none
 
             case .secondFactorBackButtonTapped:
+                let closesCodePage = closeSecondFactor(&state)
                 state.currentPage = .credentials
-                state.code = ""
-                state.codeMode = .authenticator
-                state.submitPhase = .idle
                 state.clearError()
-                return .merge(
-                    .cancel(id: CancelID.submit),
-                    .cancel(id: CancelID.submitRevert)
-                )
+                return closesCodePage
 
             case .backButtonTapped:
-                state.resetConnection()
-                return .concatenate(Self.cancelInFlightWork(), lookUpCertificateInUse(state))
+                return resetConnection(&state)
 
             case let .stepSelected(page):
                 switch (state.currentPage, page) {
@@ -240,9 +223,9 @@ public struct LoginFormFeature {
                 return .merge(
                     .cancel(id: CancelID.successAdvance),
                     .run { send in
-                        async let statusResult = Self.result { try await authClient.fetchStatus(url) }
-                        try? await clock.sleep(for: LoginFormConstants.minimumSpinnerDuration)
-                        await send(.testConnectionResponse(statusResult))
+                        await send(.testConnectionResponse(
+                            Self.resultAfterMinimumSpinner(clock: clock) { try await authClient.fetchStatus(url) }
+                        ))
                     }
                     .cancellable(id: CancelID.connectionTest, cancelInFlight: true)
                 )
@@ -255,7 +238,7 @@ public struct LoginFormFeature {
                 state.authStatus = nil
                 state.logError("server status", error, at: now)
                 state.errorMessage = Self.message(for: error)
-                state.certificatePrompt = Self.certificatePrompt(for: error, scheme: state.scheme, host: state.host)
+                state.certificate.prompt = Self.certificatePrompt(for: error, scheme: state.scheme, host: state.host)
                 return .merge(
                     Self.scheduleRevertToIdle(clock),
                     lookUpCertificateInUse(state)
@@ -293,18 +276,19 @@ public struct LoginFormFeature {
 
             case .advanceToSecondFactor:
                 state.submitPhase = .idle
-                state.code = ""
-                state.codeMode = .authenticator
                 state.currentPage = .secondFactor
-                return .none
-
-            case .codeSubmitButtonTapped:
-                return codeSubmitted(&state)
+                guard let serverURL = state.serverURL else { return .none }
+                return .send(.secondFactor(.opened(serverURL)))
 
             case let .submitSucceeded(user, url):
-                state.diagnostics.record("sign in: signed in", at: now)
                 state.submitPhase = .success
-                return handOff(clock, user, url, id: .successAdvance)
+                return signedIn(&state, user, url)
+
+            case let .secondFactor(.delegate(.signedIn(user, url))):
+                return signedIn(&state, user, url)
+
+            case let .secondFactor(.delegate(.failed(error))):
+                return codeRefused(&state, error)
 
             case let .submitFailed(error):
                 return submitFailed(&state, error)
@@ -343,42 +327,22 @@ public struct LoginFormFeature {
                 return .none
 
             case let .accountAlreadyAdded(name):
+                let closesCodePage = closeSecondFactor(&state)
                 state.currentPage = .credentials
-                state.code = ""
                 state.submitPhase = .idle
                 state.oidcPhase = .idle
                 state.invalidFieldsScope = nil
                 state.errorMessage = L10n.Login.errorAccountAlreadyAdded(name)
-                return .none
-
-            case .clientCertificateButtonTapped:
-                guard let prompt = state.certificatePrompt else { return .none }
-                state.clientCertificate = ClientCertificateFeature.State(origin: prompt.origin)
-                return .none
-
-            case let .clientCertificate(.presented(.delegate(.installed(summary)))):
-                state.clientCertificate = nil
-                state.certificatePrompt = nil
-                state.certificateInUse = summary
-                return .send(.testConnectionButtonTapped)
-
-            case .clientCertificate(.presented(.delegate(.removed))):
-                state.certificateInUse = nil
-                return .none
+                return closesCodePage
 
             case .changeClientCertificateTapped:
                 guard let origin = Self.origin(scheme: state.scheme, host: state.host) else { return .none }
-                state.clientCertificate = ClientCertificateFeature.State(
-                    origin: origin,
-                    status: state.certificateInUse.map(ClientCertificateFeature.Status.installed) ?? .loading
-                )
-                return .none
+                return .send(.certificate(.changeTapped(origin)))
 
-            case let .certificateInUseLoaded(summary):
-                state.certificateInUse = summary
-                return .none
+            case .certificate(.delegate(.installed)):
+                return .send(.testConnectionButtonTapped)
 
-            case .clientCertificate:
+            case .certificate, .secondFactor:
                 return .none
 
             case .delegate:

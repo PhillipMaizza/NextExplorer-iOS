@@ -59,7 +59,7 @@ struct SharedDetailSheet: View {
             }
         }
         .tint(Color.accent)
-        .interactiveDismissDisabled(store.editSheet?.isLeavingGuarded == true)
+        .interactiveDismissDisabled(store.edit?.isLeavingGuarded == true)
         .modifier(SharedActionPresentations(store: store, toast: $toast))
         .dsToast($toast)
         .onChange(of: item, initial: true) { _, newItem in

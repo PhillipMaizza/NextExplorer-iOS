@@ -34,59 +34,6 @@ extension OfflineTabFeature {
         .cancellable(id: CancelID.inspectedLocalFile, cancelInFlight: true)
     }
 
-    func confirmDelete(_ state: inout State) -> Effect<Action> {
-        guard let download = state.deleteConfirmationItem else { return .none }
-        state.deleteConfirmationItem = nil
-        let localDownloadStore = localDownloadStore
-        return .run { send in
-            do {
-                try localDownloadStore.delete(download.url)
-                await send(.deleteResponse(.success(download.id)), animation: DSMotion.listDiff)
-            } catch {
-                guard !Task.isCancelled else { return }
-                await send(.deleteResponse(.failure(Self.localStoreError(error))))
-            }
-        }
-    }
-
-    func confirmRename(_ state: inout State, newName: String) -> Effect<Action> {
-        guard let download = state.renameItem else { return .none }
-        let trimmed = newName.trimmed
-        guard !trimmed.isEmpty, trimmed != download.fileName else {
-            state.renameItem = nil
-            return .none
-        }
-        let localDownloadStore = localDownloadStore
-        let downloadScope = state.downloadScope
-        return .run { send in
-            do {
-                _ = try localDownloadStore.rename(download.url, trimmed)
-                let list = try localDownloadStore.list(downloadScope)
-                await send(.renameResponse(.success(list)))
-            } catch {
-                guard !Task.isCancelled else { return }
-                await send(.renameResponse(.failure(Self.localStoreError(error))))
-            }
-        }
-    }
-
-    static func localStoreError(_ error: Error) -> FilesClientError {
-        if let filesError = error as? FilesClientError {
-            return filesError
-        }
-        let message: String = switch (error as? CocoaError)?.code {
-        case .fileWriteFileExists:
-            L10n.Downloads.errorNameExists
-        case .fileWriteInvalidFileName:
-            L10n.Downloads.errorInvalidName
-        case .fileNoSuchFile, .fileReadNoSuchFile:
-            L10n.Downloads.errorMissing
-        default:
-            L10n.Downloads.errorGeneric
-        }
-        return .serverMessage(statusCode: 0, message: message)
-    }
-
     func confirmBulkDelete(_ state: inout State) -> Effect<Action> {
         state.bulkDeletePhase = .idle
         let targets = state.downloads.filter { state.selectedDownloadIDs.contains($0.id) }

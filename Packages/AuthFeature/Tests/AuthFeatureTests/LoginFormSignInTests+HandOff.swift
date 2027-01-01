@@ -31,6 +31,7 @@ extension LoginFormSignInTests {
             $0.oidcPhase = .idle
             $0.authStatus = nil
         }
+        await store.receive(\.certificate.lookUpRequested)
         await clock.advance(by: .seconds(1))
     }
 }

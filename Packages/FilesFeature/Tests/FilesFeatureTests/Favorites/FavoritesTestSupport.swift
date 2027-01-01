@@ -33,3 +33,15 @@ extension FavoritesTestSupport {
         )
     }
 }
+
+extension FavoritesFeature.State {
+    mutating func syncSearchPaths() {
+        search.favoritePaths = favorites.map(\.path)
+    }
+}
+
+extension FavoritesTestSupport {
+    func receiveSearchPaths(_ store: TestStoreOf<FavoritesFeature>, _ favorites: [Favorite]) async {
+        await store.receive(\.search.favoritesChanged) { $0.search.favoritePaths = favorites.map(\.path) }
+    }
+}

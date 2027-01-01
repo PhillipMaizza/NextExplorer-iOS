@@ -121,6 +121,7 @@ struct LoginFormTimingTests {
             $0.currentPage = .server
             $0.authStatus = nil
         }
+        await store.receive(\.certificate.lookUpRequested)
         await clock.advance(by: .seconds(0.4))
     }
 
@@ -129,12 +130,12 @@ struct LoginFormTimingTests {
         let clock = TestClock()
         var state = Support.credentialsState()
         state.currentPage = .secondFactor
-        state.focusedField = .code
+        state.secondFactor = SecondFactorFeature.State(serverURL: URL(string: Support.serverURL), isCodeFocused: true)
         let store = Support.makeStore(state, clock: clock)
 
-        await store.send(.secondFactorFocusRequested) { $0.focusedField = nil }
+        await store.send(.secondFactor(.focusRequested)) { $0.secondFactor.isCodeFocused = false }
         await clock.advance(by: .seconds(0.4))
-        await store.receive(\.secondFactorFocusDelayElapsed) { $0.focusedField = .code }
+        await store.receive(\.secondFactor.focusDelayElapsed) { $0.secondFactor.isCodeFocused = true }
     }
 
     @Test("Switching the code mode twice in a row restarts the wait, so the focus returns once")
@@ -142,13 +143,14 @@ struct LoginFormTimingTests {
         let clock = TestClock()
         var state = Support.credentialsState()
         state.currentPage = .secondFactor
+        state.secondFactor.serverURL = URL(string: Support.serverURL)
         let store = Support.makeStore(state, clock: clock)
 
-        await store.send(.secondFactorFocusRequested)
+        await store.send(.secondFactor(.focusRequested))
         await clock.advance(by: .seconds(0.3))
-        await store.send(.secondFactorFocusRequested)
+        await store.send(.secondFactor(.focusRequested))
         await clock.advance(by: .seconds(0.4))
-        await store.receive(\.secondFactorFocusDelayElapsed) { $0.focusedField = .code }
+        await store.receive(\.secondFactor.focusDelayElapsed) { $0.secondFactor.isCodeFocused = true }
     }
 
     @Test("A code focus that arrives after the user went back to the password page is dropped")
@@ -156,9 +158,9 @@ struct LoginFormTimingTests {
         let clock = TestClock()
         let store = Support.makeStore(Support.credentialsState(), clock: clock)
 
-        await store.send(.secondFactorFocusRequested)
+        await store.send(.secondFactor(.focusRequested))
         await clock.advance(by: .seconds(0.4))
-        await store.receive(\.secondFactorFocusDelayElapsed)
+        await store.receive(\.secondFactor.focusDelayElapsed)
     }
 
     // MARK: - Keyboard
@@ -208,6 +210,7 @@ struct LoginFormTimingTests {
 
         await store.send(.submitAfterKeyboardDismissed(.signIn))
         await store.send(.backButtonTapped)
+        await store.receive(\.certificate.lookUpRequested)
         await clock.advance(by: .seconds(0.5))
     }
 

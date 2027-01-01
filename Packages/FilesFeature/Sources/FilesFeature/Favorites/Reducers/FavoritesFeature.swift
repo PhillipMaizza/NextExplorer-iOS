@@ -48,36 +48,24 @@ public struct FavoritesFeature {
             dataSource == .live || selectedOfflineAction == .remove
         }
 
-        public var searchQuery = ""
-        /// Recursive file search across every favorited folder's subtree, run while `searchQuery`
-        /// is non-empty. `nil` until the first search of a session; the fan out merges one backend
-        /// search per favorite. Distinct from `displayedFavorites`, which only ever name filters the
-        /// favorite folders themselves.
-        public var fileSearchResults: IdentifiedArrayOf<SearchResultItem>?
-        public var searchOnDeviceIDs: Set<String> = []
-        /// Lifecycle of the file search above: `.loading` on first run with no prior results,
-        /// `.loaded` once merged results land, `.failed` when every favorite's search errored.
-        public var searchPhase: DataPhase = .idle
-        public var selectedSearchCategories: Set<FileCategory> = []
+        public var search: FavoriteSearchFeature.State
         @Presents public var editSheet: FavoriteEditFeature.State?
         /// A `BrowseFeature` scoped to a search hit's parent folder, presented as a full screen
         /// preview cover over the results: so tapping a file result opens it directly (no visible
         /// folder navigation) and dismissing returns straight to the results. Reuses Browse's whole
         /// preview subsystem rather than duplicating it.
-        @Presents public var previewHost: BrowseFeature.State?
+        var previewCover = PreviewCoverFeature.State()
         public var isSelecting = false
         public var selectedFavoriteIDs: Set<Favorite.ID> = []
         public var bulkRemovePhase: ConfirmPhase = .idle
         public var removingIDs: Set<Favorite.ID> = []
         /// Browsing into a favorited folder pushes here, same shape as `BrowseTabFeature`:
         /// this keeps navigation inside the Favorites tab rather than jumping to Browse.
-        public var path = StackState<BrowseFeature.State>()
-        /// Folders left by going back, nearest last, so Forward (⌘]) can reopen them. Opening
-        /// anything else clears it, as in Finder.
-        public var forwardStack: [BrowseFeature.State] = []
+        var stack: BrowseStackFeature.State
 
         public init(serverURL: URL) {
             self.serverURL = serverURL
+            stack = BrowseStackFeature.State(serverURL: serverURL, origin: .favorites)
             @Dependency(\.cacheScope) var cacheScopeSource
             cacheScope = cacheScopeSource.current()
             // Paint the last saved copy synchronously at construction, so the very first frame of
@@ -88,46 +76,51 @@ public struct FavoritesFeature {
             // `onAppear` still refetches (stale-while-revalidate); `dataSource` stays `.live` so an
             // online refetch doesn't flash a "saved copy" banner.
             @Dependency(\.jsonCacheStore) var jsonCacheStore
-            if let cached = ListCache.load(
+            let cached = ListCache.load(
                 jsonCacheStore,
                 FavoritesFeature.cacheNamespace,
                 serverURL: serverURL,
                 scope: cacheScope,
                 as: [Favorite].self
-            ) {
-                favorites = IdentifiedArrayOf.firstWins(cached.value.sorted { $0.position < $1.position })
-            }
+            )
+            let cachedFavorites = IdentifiedArrayOf.firstWins(cached?.value.sorted { $0.position < $1.position } ?? [])
+            favorites = cachedFavorites
+            search = FavoriteSearchFeature.State(
+                serverURL: serverURL,
+                cacheScope: cacheScope,
+                favoritePaths: cachedFavorites.map(\.path)
+            )
         }
 
         /// Favorites are shown in the user's own order (`position`, drag to reorder): the
         /// only transform here is the search filter. `favorites` is kept in `position` order
         /// by `load` and every reorder response.
         public var displayedFavorites: [Favorite] {
-            let term = SearchTerm(searchQuery)
+            let term = SearchTerm(search.searchQuery)
             guard !term.isEmpty else { return Array(favorites) }
             return favorites.filter { term.matches($0.displayName) }
         }
 
         /// Drag reorder only makes sense over the full, unfiltered list.
         public var canReorder: Bool {
-            searchQuery.isEmpty && !isSelecting
+            search.searchQuery.isEmpty && !isSelecting
         }
 
         /// True once the term is long enough for the server, so the view swaps the favorites list
         /// for file results. A shorter term filters the favorites by name instead.
         public var isSearching: Bool {
-            SearchTerm(searchQuery).isSearchable
+            SearchTerm(search.searchQuery).isSearchable
         }
 
         /// Typed, but too short for the server: the favorites are filtered by name and a hint
         /// says how many characters the file search needs.
         public var isSearchTermTooShort: Bool {
-            SearchTerm(searchQuery).isTooShort
+            SearchTerm(search.searchQuery).isTooShort
         }
 
         /// A file search for the typed term is waiting or running, whatever is on screen.
         public var isSearchPending: Bool {
-            isSearching && searchPhase == .loading
+            isSearching && search.searchPhase == .loading
         }
 
         public var hasNoMatchingFavorites: Bool {
@@ -137,26 +130,21 @@ public struct FavoritesFeature {
         /// File search results with hidden entries dropped unless the preference is on.
         /// `displayedSearchResults` split into what is on this device and what is only on the server.
         public var searchResultSections: SearchResultSections {
-            SearchResultSections(displayedSearchResults, onDeviceIDs: searchOnDeviceIDs)
+            SearchResultSections(displayedSearchResults, onDeviceIDs: search.searchOnDeviceIDs)
         }
 
         public var displayedSearchResults: [SearchResultItem] {
-            let visible = visibleSearchResults
-            guard !selectedSearchCategories.isEmpty else { return visible }
-            return visible.filter { selectedSearchCategories.contains(BrowseFeature.State.category(of: $0)) }
+            let visible = search.visibleSearchResults
+            guard !search.selectedSearchCategories.isEmpty else { return visible }
+            return visible.filter { search.selectedSearchCategories.contains(BrowseFeature.State.category(of: $0)) }
         }
 
         public var availableSearchCategories: [FileCategory] {
-            FileCategory.present(in: visibleSearchResults)
+            search.availableSearchCategories
         }
 
         public var searchCategoryCounts: [FileCategory: Int] {
-            FileCategory.counts(in: visibleSearchResults)
-        }
-
-        private var visibleSearchResults: [SearchResultItem] {
-            guard let fileSearchResults else { return [] }
-            return fileSearchResults.filter { shouldShowHiddenFiles || !isHiddenFileName($0.name) }
+            FileCategory.counts(in: search.visibleSearchResults)
         }
 
         public var shouldShowHiddenFiles: Bool {
@@ -209,20 +197,12 @@ public struct FavoritesFeature {
         case editSheet(PresentationAction<FavoriteEditFeature.Action>)
         case favoritesMoved(IndexSet, Int)
         case reorderResponse(Result<[Favorite], FilesClientError>)
-        case searchQueryChanged(String)
-        case fileSearchResponse(Result<[SearchResultItem], FilesClientError>, term: String)
-        case searchRetryTapped
-        case searchCategoryToggled(FileCategory)
-        case searchFilterCleared
-        /// The results changed, or what is kept offline did: find which results are on the device.
-        case computeSearchOnDevice
-        case searchOnDeviceComputed(Set<String>)
-        case viewSharesFromPreviewTapped
+        case search(FavoriteSearchFeature.Action)
         case searchResultTapped(SearchResultItem)
         /// A search result's Show in Enclosing Folder: pushes the folder it lives in, keeping the
         /// search under it to come back to.
         case searchResultEnclosingFolderTapped(SearchResultItem)
-        case previewHost(PresentationAction<BrowseFeature.Action>)
+        case previewCover(PreviewCoverFeature.Action)
         case selectModeToggled
         case preferenceToggled(UserPreferenceKey, Bool)
         case itemSelectionToggled(Favorite.ID)
@@ -233,22 +213,8 @@ public struct FavoritesFeature {
         case bulkRemoveCancelled
         case bulkRemoveConfirmed
         case bulkRemoveResponse(removedPaths: [String], attempted: Int)
-        case path(StackActionOf<BrowseFeature>)
-        /// Mac ⌘[: leave the visible folder for the screen under it.
-        case goBack
-        /// Mac ⌘↑: open the folder that contains the visible one, back to the list from a
-        /// favorite's own folder.
-        case goToEnclosingFolder
-        /// Mac ⌘]: reopen the folder last left by going back.
-        case goForward
-        case directoryOpenRequested(path: String, title: String)
-        /// Re-fetches every pushed subfolder currently on the live navigation stack: sent
-        /// when the app becomes active again after being backgrounded.
-        case pathStackRefreshRequested
-        /// Refetches only the pushed screens whose `directoryPath` equals `path`. Sent after
-        /// an upload finishes so just the affected folder reloads.
-        case refreshDirectory(path: String)
-        /// A download landed: recompute the "available offline" badges on pushed folders.
+        case stack(BrowseStackFeature.Action)
+        /// A download landed: find the on device search results again.
         case offlineAvailabilityChanged
         case tableSelectionChanged(Set<Favorite.ID>)
         case infoSelectionTapped
@@ -286,26 +252,19 @@ public struct FavoritesFeature {
 
     static let cacheNamespace = "favorites"
 
-    enum CancelID: Hashable { case reorder, load, remove(Favorite.ID), search, offlineAvailability,
-                                   searchOnDevice, info, infoPermissions, sharedLinks
-    }
-
-    enum Constants {
-        static let searchLimit = 100
+    enum CancelID: Hashable { case reorder, load, remove(Favorite.ID), offlineAvailability,
+                                   info, infoPermissions, sharedLinks
     }
 
     public init() {}
 
     public var body: some ReducerOf<Self> {
+        Scope(state: \.search, action: \.search) { FavoriteSearchFeature() }
+        Scope(state: \.previewCover, action: \.previewCover) { PreviewCoverFeature() }
+        Scope(state: \.stack, action: \.stack) { BrowseStackFeature() }
         Reduce(reduceFavorites)
-            .forEach(\.path, action: \.path) {
-                BrowseFeature()
-            }
             .ifLet(\.$editSheet, action: \.editSheet) {
                 FavoriteEditFeature()
-            }
-            .ifLet(\.$previewHost, action: \.previewHost) {
-                BrowseFeature()
             }
             .ifLet(\.$shareLink, action: \.shareLink) {
                 CreateShareLinkFeature()

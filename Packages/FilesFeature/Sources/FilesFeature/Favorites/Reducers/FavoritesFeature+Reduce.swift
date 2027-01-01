@@ -15,29 +15,13 @@ extension FavoritesFeature {
         case .sharedLinksRequested, .sharedLinksLoaded, .infoShareTapped:
             return reduceSharing(&state, action)
 
-        case .goBack:
-            state.goBack()
-            return .none
-
-        case .goToEnclosingFolder:
-            state.goToEnclosingFolder(serverURL: state.serverURL, isFirstScreenTop: true)
-            return .none
-
-        case .goForward:
-            state.goForward()
-            return .none
-
-        case let .path(.popFrom(id)):
-            state.recordPop(from: id)
-            return .none
-
         case .onAppear:
             let availability = offlineAvailabilityEffect(&state)
             guard state.phase.shouldLoadOnAppear else { return availability }
             return .merge(load(&state), availability)
 
         case .refreshButtonTapped:
-            return .merge(load(&state), refreshSearch(&state))
+            return .merge(load(&state), refreshSearch(state))
 
         case let .offlineRunPhaseChanged(phase):
             return phase == .completed ? .send(.offlineAvailabilityRequested) : .none
@@ -142,8 +126,7 @@ extension FavoritesFeature {
     func reduceRowTappedAndRemoveTapped(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .rowTapped(favorite):
-            pushFolder(favorite.path, title: favorite.displayName, in: &state)
-            return .none
+            return .send(.stack(.folderPushed(path: favorite.path, title: favorite.displayName)))
 
         case let .removeTapped(favorite):
             guard state.removingIDs.insert(favorite.id).inserted else { return .none }
@@ -163,8 +146,8 @@ extension FavoritesFeature {
             let removedPath = state.favorites[id: id]?.path
             state.favorites.remove(id: id)
             syncCache(state)
-            guard let removedPath, removedPath == state.infoItem?.id else { return .none }
-            return closeInfo(&state)
+            guard let removedPath, removedPath == state.infoItem?.id else { return favoritesChanged(state) }
+            return .merge(favoritesChanged(state), closeInfo(&state))
 
         case let .removeResponse(id, .failure(error)):
             state.removingIDs.remove(id)
@@ -178,7 +161,7 @@ extension FavoritesFeature {
         case let .editSheet(.presented(.delegate(.updated(favorite)))):
             state.favorites[id: favorite.id] = favorite
             state.editSheet = nil
-            return .send(.delegate(.favoritesChanged))
+            return .merge(favoritesChanged(state), .send(.delegate(.favoritesChanged)))
 
         case .editSheet, .shareLink:
             return .none
@@ -199,12 +182,15 @@ extension FavoritesFeature {
             let orderedIDs = items.map(\.id)
             let serverURL = state.serverURL
             let filesClient = filesClient
-            return .run { send in
-                try await send(.reorderResponse(apiResult {
-                    try await filesClient.reorderFavorites(serverURL, orderedIDs)
-                }))
-            }
-            .cancellable(id: CancelID.reorder, cancelInFlight: true)
+            return .merge(
+                favoritesChanged(state),
+                .run { send in
+                    try await send(.reorderResponse(apiResult {
+                        try await filesClient.reorderFavorites(serverURL, orderedIDs)
+                    }))
+                }
+                .cancellable(id: CancelID.reorder, cancelInFlight: true)
+            )
 
         case let .reorderResponse(.success(favorites)):
             let search = replaceFavorites(favorites, in: &state)
@@ -215,17 +201,15 @@ extension FavoritesFeature {
             state.actionErrorMessage = L10n.Favorites.reorderFailed
             return load(&state)
 
-        case let .searchQueryChanged(query):
-            let isNewTerm = SearchTerm(query) != SearchTerm(state.searchQuery)
-            state.searchQuery = query
-            guard isNewTerm else { return .none }
-            return favoriteSearch(&state)
+        case let .search(.delegate(.failed(message))):
+            state.actionErrorMessage = message
+            return .none
 
-        case let .fileSearchResponse(_, term) where term != SearchTerm(state.searchQuery).text:
-            return state.searchPhase == .loading ? favoriteSearch(&state, isDebounced: false) : .none
+        case .search:
+            return .none
 
         default:
-            return reduceFileSearchResponseAndSearchCategoryToggled(&state, action)
+            return reduceSearchResultTappedAndSearchResultEnclosingFolderTapped(&state, action)
         }
     }
 }

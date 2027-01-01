@@ -16,6 +16,7 @@ struct FavoritesLoadingTests: FavoritesTestSupport {
         let refreshed = makeFavorite(id: "2", path: "New")
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.favorites = [existing]
+        state.syncSearchPaths()
 
         let store = TestStore(initialState: state) {
             FavoritesFeature()
@@ -30,6 +31,7 @@ struct FavoritesLoadingTests: FavoritesTestSupport {
             $0.phase = .loaded
             $0.favorites = [refreshed]
         }
+        await receiveSearchPaths(store, [refreshed])
         await store.receive(\.offlineAvailabilityComputed)
     }
 
@@ -40,12 +42,13 @@ struct FavoritesLoadingTests: FavoritesTestSupport {
             FavoritesFeature()
         }
 
-        await store.send(.rowTapped(favorite)) {
-            $0.path.append(BrowseFeature.State(
+        await store.send(.rowTapped(favorite))
+        await store.receive(\.stack.folderPushed) {
+            $0.stack.path[id: 0] = BrowseFeature.State(
                 serverURL: serverURL,
                 directoryPath: TestPath.photosVacation,
                 title: "My Trip"
-            ))
+            )
         }
     }
 
@@ -56,12 +59,13 @@ struct FavoritesLoadingTests: FavoritesTestSupport {
             FavoritesFeature()
         }
 
-        await store.send(.rowTapped(favorite)) {
-            $0.path.append(BrowseFeature.State(
+        await store.send(.rowTapped(favorite))
+        await store.receive(\.stack.folderPushed) {
+            $0.stack.path[id: 0] = BrowseFeature.State(
                 serverURL: serverURL,
                 directoryPath: TestPath.photosVacation,
                 title: TestFolder.vacation
-            ))
+            )
         }
     }
 
@@ -156,6 +160,7 @@ struct FavoritesLoadingTests: FavoritesTestSupport {
             $0.phase = .loaded
             $0.favorites = [root, subfolder, unrelated]
         }
+        await receiveSearchPaths(store, [root, subfolder, unrelated])
         // The pinned root and the favorite that sits under it are both flagged; the unrelated one
         // is not.
         await store.receive(\.offlineAvailabilityComputed) {
@@ -180,6 +185,7 @@ struct FavoritesLoadingTests: FavoritesTestSupport {
             $0.phase = .loaded
             $0.favorites = [fav]
         }
+        await receiveSearchPaths(store, [fav])
         await store.receive(\.offlineAvailabilityComputed)
 
         #expect(store.state.dataSource == .live)
@@ -225,6 +231,7 @@ struct FavoritesLoadingTests: FavoritesTestSupport {
             $0.phase = .loaded
             $0.favorites = [favorite]
         }
+        await receiveSearchPaths(store, [favorite])
         await store.receive(\.offlineAvailabilityComputed)
     }
 
@@ -232,6 +239,7 @@ struct FavoritesLoadingTests: FavoritesTestSupport {
     func onAppearIsANoOpWhenFavoritesAreAlreadyLoaded() async {
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.favorites = [makeFavorite()]
+        state.syncSearchPaths()
         state.phase = .loaded
 
         let store = TestStore(initialState: state) {
@@ -261,6 +269,7 @@ struct FavoritesLoadingTests: FavoritesTestSupport {
     func favoritesResponseWithAnEmptyListClearsExistingFavorites() async {
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.favorites = [makeFavorite()]
+        state.syncSearchPaths()
 
         let store = TestStore(initialState: state) {
             FavoritesFeature()
@@ -270,6 +279,7 @@ struct FavoritesLoadingTests: FavoritesTestSupport {
             $0.favorites = []
             $0.phase = .loaded
         }
+        await receiveSearchPaths(store, [])
     }
 }
 

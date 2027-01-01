@@ -61,6 +61,7 @@ struct FavoritesInfoTests: FavoritesTestSupport {
             makeFavorite(id: "1", path: SampleName.documents),
             makeFavorite(id: "2", path: SampleName.photos, position: 1),
         ]
+        state.syncSearchPaths()
         state.tableSelection = ids
         return state
     }
@@ -161,5 +162,6 @@ struct FavoritesInfoTests: FavoritesTestSupport {
             $0.infoMetadata = nil
             $0.infoPhase = .idle
         }
+        await store.receive(\.search.favoritesChanged) { $0.search.favoritePaths = [SampleName.photos] }
     }
 }

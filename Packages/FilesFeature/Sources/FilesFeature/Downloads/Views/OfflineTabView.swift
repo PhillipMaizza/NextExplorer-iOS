@@ -58,7 +58,7 @@ struct OfflineTabView: FileListModeView {
     }
 
     var body: some View {
-        NavigationStack(path: $store.scope(state: \.path, action: \.path)) {
+        NavigationStack(path: $store.scope(state: \.stack.path, action: \.stack.path)) {
             Group {
                 FileListModeContent(
                     isTable: isTable,
@@ -96,7 +96,7 @@ struct OfflineTabView: FileListModeView {
                     store: store,
                     offlineStore: offlineStore,
                     pinned: displayedPinned
-                ) { store.send(.downloadPreviewTapped($0)) }
+                ) { store.send(.savedFile(.downloadPreviewTapped($0))) }
             )
             // No refresh control: the tab lists what is on the device, read again on appear and
             // whenever an offline run finishes; there is nothing on the server to sync.
@@ -164,23 +164,7 @@ struct OfflineTabView: FileListModeView {
                     },
                     onCancel: { offlineStore.send(.removeCancelled) }
                 )
-                .downloadRenameSheet(store: store)
-                .modifier(PreviewHostCover(
-                    host: $store.scope(state: \.previewHost, action: \.previewHost),
-                    zoom: zoom,
-                    onViewShares: { store.send(.viewSharesFromPreviewTapped) }
-                ))
-                .fullScreenCover(item: $store.previewedDownload) { download in
-                    ZoomingPreview(sourceID: download.id, context: zoom) {
-                        FilePreviewContainerView(
-                            fileURL: download.url,
-                            errorMessage: nil,
-                            onDismiss: { store.send(.binding(.set(\.previewedDownload, nil))) },
-                            onRename: { store.send(.renameTapped(download)) },
-                            onDelete: { store.send(.deleteTapped(download)) }
-                        )
-                    }
-                }
+                .downloadSavedFileSheets(store: store, zoom: zoom)
                 .navigationBarTitleDisplayMode(.inline)
                 .navigationHistoryTitle(L10n.Tab.offline)
                 .task {
@@ -212,6 +196,6 @@ struct OfflineTabView: FileListModeView {
         #if os(iOS)
             .modifier(PadFolderInspector(screen: store.visibleFolder))
         #endif
-            .instantPushOnMac(depth: store.path.count)
+            .instantPushOnMac(depth: store.stack.path.count)
     }
 }

@@ -82,9 +82,8 @@ public struct SharedFeature {
         public var actionSuccessMessage: String?
         public var deleteConfirmationShare: Share?
         public var deletingIDs: Set<Share.ID> = []
-        /// The share being edited: a page pushed inside the detail sheet on iOS, a sheet on the Mac.
-        @Presents public var editSheet: EditShareFeature.State?
-        public var editPopover: EditPopover?
+        /// The share being edited and where it shows: a pushed page, a sheet, or a detail popover.
+        @Presents public var edit: EditShareFeature.State?
         public var customShareID: Share.ID?
         public var detail: Detail?
         public var searchQuery = ""
@@ -229,10 +228,9 @@ public struct SharedFeature {
         case editTapped(Share)
         case editPopoverTapped(Share, EditPopover)
         case editPopoverDismissed
-        case labelEditEnded
         case accessChoiceChosen(Share, ShareAccessChoice)
         case permissionsChosen(Share, SharePermissions)
-        case editSheet(PresentationAction<EditShareFeature.Action>)
+        case edit(PresentationAction<EditShareFeature.Action>)
         case actionToastShown
         case detailOpened(Segment, Item.ID)
         case detailDismissed
@@ -269,7 +267,7 @@ public struct SharedFeature {
 
     public var body: some ReducerOf<Self> {
         Reduce(reduceShared)
-            .ifLet(\.$editSheet, action: \.editSheet) {
+            .ifLet(\.$edit, action: \.edit) {
                 EditShareFeature()
             }
     }

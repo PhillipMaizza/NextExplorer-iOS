@@ -56,7 +56,7 @@ struct LoginCredentialsPage: View {
         VStack(alignment: .leading, spacing: dialogCancel == nil ? Constants.spacing : FormSheetMetrics.spacing) {
             heading
             #if os(iOS)
-                if let summary = store.certificateInUse, horizontalSizeClass == .compact {
+                if let summary = store.certificate.inUse, horizontalSizeClass == .compact {
                     LoginCertificateStatus(summary: summary) {
                         focusedField = nil
                         store.send(.changeClientCertificateTapped)
@@ -103,7 +103,7 @@ struct LoginCredentialsPage: View {
                     buttonRect: $ssoButtonRect,
                     action: { submit(.singleSignOn) }
                 )
-                if store.certificateInUse != nil {
+                if store.certificate.inUse != nil {
                     Text(L10n.Login.ssoClientCertificateNote)
                         .type(.body3(.regular), style: .secondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -182,7 +182,7 @@ struct LoginCredentialsPage: View {
             branding: store.branding,
             host: store.host,
             logoImageData: store.logoImageData,
-            certificate: store.certificateInUse
+            certificate: store.certificate.inUse
         ) {
             store.send(.backButtonTapped)
         }

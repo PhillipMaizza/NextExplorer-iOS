@@ -82,7 +82,6 @@ public extension LoginFormFeature {
     enum FocusField: Equatable, Hashable, Sendable {
         case identifier
         case password
-        case code
     }
 
     enum InvalidFieldHighlight: Equatable, Sendable {
@@ -136,8 +135,7 @@ public extension LoginFormFeature {
         var isSchemeSetByUser: Bool = false
         public var identifier: String
         public var password: String
-        public var code: String
-        public var codeMode: CodeMode
+        public var secondFactor: SecondFactorFeature.State
         @ObservationStateIgnored var diagnostics = LoginDiagnostics()
 
         var serverURL: URL? {
@@ -149,15 +147,15 @@ public extension LoginFormFeature {
         }
 
         var canAddCertificate: Bool {
-            certificatePrompt == nil && certificateInUse == nil && serverURL != nil
+            certificate.prompt == nil && certificate.inUse == nil && serverURL != nil
         }
 
         var canSubmitCredentials: Bool {
             !identifier.trimmed.isEmpty && !password.isEmpty
         }
 
-        var canSubmitCode: Bool {
-            !code.trimmed.isEmpty && submitPhase == .idle
+        var hasSignedIn: Bool {
+            submitPhase == .success || secondFactor.phase == .success
         }
 
         public var showsMissingPortHint: Bool {
@@ -175,9 +173,7 @@ public extension LoginFormFeature {
         public var invalidFieldsScope: InvalidFieldScope?
         public var authStatus: AuthStatus?
         public var branding: Branding?
-        public var certificatePrompt: CertificatePrompt?
-        public var certificateInUse: ClientCertificateSummary?
-        @Presents public var clientCertificate: ClientCertificateFeature.State?
+        public var certificate: LoginCertificateFeature.State
         public var browserSession: OIDCBrowserSession = .shared
 
         public init(
@@ -187,8 +183,7 @@ public extension LoginFormFeature {
             host: String = "",
             identifier: String = "",
             password: String = "",
-            code: String = "",
-            codeMode: CodeMode = .authenticator,
+            secondFactor: SecondFactorFeature.State = .init(),
             passwordReveal: PasswordReveal = .hidden,
             submitPhase: SubmitPhase = .idle,
             oidcPhase: OIDCPhase = .idle,
@@ -196,9 +191,7 @@ public extension LoginFormFeature {
             invalidFieldsScope: InvalidFieldScope? = nil,
             authStatus: AuthStatus? = nil,
             branding: Branding? = nil,
-            certificatePrompt: CertificatePrompt? = nil,
-            certificateInUse: ClientCertificateSummary? = nil,
-            clientCertificate: ClientCertificateFeature.State? = nil
+            certificate: LoginCertificateFeature.State = .init()
         ) {
             self.currentPage = currentPage
             self.connectionPhase = connectionPhase
@@ -206,8 +199,7 @@ public extension LoginFormFeature {
             self.host = host
             self.identifier = identifier
             self.password = password
-            self.code = code
-            self.codeMode = codeMode
+            self.secondFactor = secondFactor
             self.passwordReveal = passwordReveal
             self.submitPhase = submitPhase
             self.oidcPhase = oidcPhase
@@ -215,9 +207,7 @@ public extension LoginFormFeature {
             self.invalidFieldsScope = invalidFieldsScope
             self.authStatus = authStatus
             self.branding = branding
-            self.certificatePrompt = certificatePrompt
-            self.certificateInUse = certificateInUse
-            self.clientCertificate = clientCertificate
+            self.certificate = certificate
         }
 
         public init(knownServer serverURL: URL, identifier: String = "") {
@@ -235,6 +225,7 @@ public extension LoginFormFeature {
 
         var isSignInLogOffered: Bool {
             submitPhase == .idle
+                && secondFactor.phase == .idle
                 && oidcPhase == .idle
                 && diagnostics.problemCount >= LoginDiagnostics.problemsBeforeOffer
         }
@@ -250,17 +241,16 @@ public extension LoginFormFeature {
         mutating func resetConnection() {
             currentPage = .server
             connectionPhase = .idle
-            code = ""
-            codeMode = .authenticator
+            secondFactor = SecondFactorFeature.State()
             submitPhase = .idle
             oidcPhase = .idle
             authStatus = nil
             branding = nil
             logoImageData = nil
             clearError()
-            certificatePrompt = nil
+            certificate.prompt = nil
             if LoginFormFeature.origin(scheme: scheme, host: host) == nil {
-                certificateInUse = nil
+                certificate.inUse = nil
             }
         }
 

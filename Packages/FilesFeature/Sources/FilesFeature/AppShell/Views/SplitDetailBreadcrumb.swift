@@ -82,7 +82,7 @@ private enum PreviewSample {
         for screen in pushed {
             let folder = BrowseFeature.State(serverURL: serverURL, directoryPath: screen.path, title: screen.title)
             switch tab {
-            case .favorites: state.favorites.path.append(folder)
+            case .favorites: state.favorites.stack.path.append(folder)
             case .shared: state.sharedBrowse.path.append(folder)
             default: state.browse.path.append(folder)
             }

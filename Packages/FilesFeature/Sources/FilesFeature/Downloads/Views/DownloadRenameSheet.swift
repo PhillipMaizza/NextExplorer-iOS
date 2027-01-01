@@ -5,11 +5,12 @@ import Localization
 import SwiftUI
 
 private struct DownloadRenameSheet: ViewModifier {
-    @Bindable var store: StoreOf<OfflineTabFeature>
+    let store: StoreOf<OfflineTabFeature>
 
     func body(content: Content) -> some View {
-        content
-            .dsSheet(item: $store.renameItem) { item in
+        @Bindable var saved = store.scope(state: \.savedFile, action: \.savedFile)
+        return content
+            .dsSheet(item: $saved.renameItem) { item in
                 NameInputSheet(
                     icon: IconKit.rename,
                     title: L10n.Browse.renameTitle,
@@ -17,10 +18,42 @@ private struct DownloadRenameSheet: ViewModifier {
                     confirmTitle: L10n.Common.save,
                     initialName: item.fileName,
                     isBusy: false,
-                    onConfirm: { store.send(.renameConfirmed($0)) },
-                    onCancel: { store.send(.renameCancelled) }
+                    onConfirm: { saved.send(.renameConfirmed($0)) },
+                    onCancel: { saved.send(.renameCancelled) }
                 )
             }
+    }
+}
+
+private struct OfflinePreviewHostCover: ViewModifier {
+    @Bindable var store: StoreOf<OfflineTabFeature>
+    let zoom: PreviewZoomContext
+
+    func body(content: Content) -> some View {
+        content.modifier(PreviewHostCover(
+            host: $store.scope(state: \.previewCover.host, action: \.previewCover.host),
+            zoom: zoom,
+            onViewShares: { store.send(.previewCover(.viewSharesTapped)) }
+        ))
+    }
+}
+
+struct SavedFilePreviewCover: ViewModifier {
+    @Bindable var store: StoreOf<SavedFileActionsFeature>
+    let zoom: PreviewZoomContext
+
+    func body(content: Content) -> some View {
+        content.fullScreenCover(item: $store.previewedDownload) { download in
+            ZoomingPreview(sourceID: download.id, context: zoom) {
+                FilePreviewContainerView(
+                    fileURL: download.url,
+                    errorMessage: nil,
+                    onDismiss: { store.send(.previewDismissed) },
+                    onRename: { store.send(.renameTapped(download)) },
+                    onDelete: { store.send(.deleteTapped(download)) }
+                )
+            }
+        }
     }
 }
 
@@ -28,11 +61,17 @@ extension View {
     func downloadRenameSheet(store: StoreOf<OfflineTabFeature>) -> some View {
         modifier(DownloadRenameSheet(store: store))
     }
+
+    func downloadSavedFileSheets(store: StoreOf<OfflineTabFeature>, zoom: PreviewZoomContext) -> some View {
+        downloadRenameSheet(store: store)
+            .modifier(OfflinePreviewHostCover(store: store, zoom: zoom))
+            .modifier(SavedFilePreviewCover(store: store.scope(state: \.savedFile, action: \.savedFile), zoom: zoom))
+    }
 }
 
 #Preview("Rename") {
     var state = OfflineTabFeature.State()
-    state.renameItem = LocalDownload(
+    state.savedFile.renameItem = LocalDownload(
         url: URL(fileURLWithPath: "/tmp/report.pdf"),
         fileName: SampleName.reportPDF,
         size: 1_200_000,

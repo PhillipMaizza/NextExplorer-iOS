@@ -21,19 +21,20 @@ struct LoginClientCertificateTests: LoginClientCertificateSupport {
             LoginFormFeature.State(
                 currentPage: .credentials,
                 host: TestHost.serverWithPort,
-                certificateInUse: summary
+                certificate: .init(inUse: summary)
             ),
             clock: TestClock(),
             certificates: [origin: summary]
         )
 
         await store.send(.backButtonTapped) { $0.currentPage = .server }
+        await store.receive(\.certificate.lookUpRequested)
     }
 
     @Test("The certificate stays while the origin does, and follows it when it changes")
     func hostEditFollowsTheInstalledCertificate() async {
         let store = makeStore(
-            LoginFormFeature.State(host: TestHost.serverWithPort, certificateInUse: summary),
+            LoginFormFeature.State(host: TestHost.serverWithPort, certificate: .init(inUse: summary)),
             clock: TestClock(),
             certificates: [origin: summary]
         )
@@ -41,14 +42,17 @@ struct LoginClientCertificateTests: LoginClientCertificateSupport {
         await store.send(.binding(.set(\.host, "\(TestHost.serverWithPort)/"))) {
             $0.host = "\(TestHost.serverWithPort)/"
         }
+        await store.receive(\.certificate.lookUpRequested)
         await store.send(.binding(.set(\.host, TestHost.nextExplorer))) {
             $0.host = TestHost.nextExplorer
         }
-        await store.receive(\.certificateInUseLoaded) { $0.certificateInUse = nil }
+        await store.receive(\.certificate.lookUpRequested)
+        await store.receive(\.certificate.inUseLoaded) { $0.certificate.inUse = nil }
         await store.send(.binding(.set(\.host, TestHost.serverWithPort))) {
             $0.host = TestHost.serverWithPort
         }
-        await store.receive(\.certificateInUseLoaded) { $0.certificateInUse = summary }
+        await store.receive(\.certificate.lookUpRequested)
+        await store.receive(\.certificate.inUseLoaded) { $0.certificate.inUse = summary }
     }
 
     struct CertificateFailure: Sendable {
@@ -87,14 +91,15 @@ struct LoginClientCertificateTests: LoginClientCertificateSupport {
         await store.receive(\.testConnectionResponse.failure) {
             $0.connectionPhase = .failure
             $0.errorMessage = failure.message
-            $0.certificatePrompt = .init(origin: origin, kind: failure.kind)
+            $0.certificate.prompt = .init(origin: origin, kind: failure.kind)
         }
+        await store.receive(\.certificate.lookUpRequested)
         await LoginFormTestSupport.revealError(store, clock: clock, message: failure.message)
         await clock.advance(by: .seconds(1))
         await store.receive(\.revertToIdle) { $0.connectionPhase = .idle }
 
-        await store.send(.clientCertificateButtonTapped) {
-            $0.clientCertificate = ClientCertificateFeature.State(origin: origin)
+        await store.send(.certificate(.buttonTapped)) {
+            $0.certificate.sheet = ClientCertificateFeature.State(origin: origin)
         }
     }
 
@@ -104,25 +109,29 @@ struct LoginClientCertificateTests: LoginClientCertificateSupport {
         let store = makeStore(
             LoginFormFeature.State(
                 host: TestHost.serverWithPort,
-                certificatePrompt: .init(origin: origin, kind: .missing),
-                clientCertificate: ClientCertificateFeature.State(origin: origin, status: .empty)
+                certificate: .init(
+                    prompt: .init(origin: origin, kind: .missing),
+                    sheet: ClientCertificateFeature.State(origin: origin, status: .empty)
+                )
             ),
             clock: clock,
             certificates: [origin: summary],
             fetchStatus: { [passwordOnly] _ in passwordOnly }
         )
 
-        await store.send(.clientCertificate(.presented(.delegate(.installed(summary))))) {
-            $0.clientCertificate = nil
-            $0.certificatePrompt = nil
-            $0.certificateInUse = summary
+        await store.send(.certificate(.sheet(.presented(.delegate(.installed(summary)))))) {
+            $0.certificate.sheet = nil
+            $0.certificate.prompt = nil
+            $0.certificate.inUse = summary
         }
+        await store.receive(.certificate(.delegate(.installed)))
         await store.receive(\.testConnectionButtonTapped) { $0.connectionPhase = .testing }
         await clock.advance(by: .seconds(0.25))
         await store.receive(\.testConnectionResponse.success) {
             $0.connectionPhase = .success
             $0.authStatus = passwordOnly
         }
+        await store.receive(\.certificate.lookUpRequested)
         await finishSuccessBeat(store, clock: clock)
     }
 
@@ -133,16 +142,17 @@ struct LoginClientCertificateTests: LoginClientCertificateSupport {
             LoginFormFeature.State(
                 connectionPhase: .testing,
                 host: TestHost.serverWithPort,
-                certificatePrompt: .init(origin: origin, kind: .missing)
+                certificate: .init(prompt: .init(origin: origin, kind: .missing))
             ),
             clock: clock
         )
 
         await store.send(.testConnectionResponse(.success(passwordOnly))) {
             $0.authStatus = passwordOnly
-            $0.certificatePrompt = nil
+            $0.certificate.prompt = nil
             $0.connectionPhase = .success
         }
+        await store.receive(\.certificate.lookUpRequested)
         await finishSuccessBeat(store, clock: clock)
     }
 
@@ -196,6 +206,7 @@ struct LoginClientCertificateTests: LoginClientCertificateSupport {
             $0.host = testCase.expected
             $0.connectionPhase = .success
         }
+        await store.receive(\.certificate.lookUpRequested)
         await finishSuccessBeat(store, clock: clock)
     }
 
@@ -221,6 +232,7 @@ struct LoginClientCertificateTests: LoginClientCertificateSupport {
             $0.authStatus = status
             $0.connectionPhase = .success
         }
+        await store.receive(\.certificate.lookUpRequested)
         await finishSuccessBeat(store, clock: clock)
     }
 
@@ -238,6 +250,7 @@ struct LoginClientCertificateTests: LoginClientCertificateSupport {
             $0.scheme = .https
             $0.connectionPhase = .success
         }
+        await store.receive(\.certificate.lookUpRequested)
         await finishSuccessBeat(store, clock: clock)
     }
 }

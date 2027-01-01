@@ -1,12 +1,135 @@
 import ComposableArchitecture
 import CoreModels
-import DesignSystem
 import FilesClient
 import Foundation
-import Localization
 
-extension FavoritesFeature {
-    func favoriteSearch(_ state: inout State, isDebounced: Bool = true) -> Effect<Action> {
+@Reducer
+public struct FavoriteSearchFeature {
+    @ObservableState
+    public struct State: Equatable {
+        public var searchQuery = ""
+        public var fileSearchResults: IdentifiedArrayOf<SearchResultItem>?
+        public var searchPhase: DataPhase = .idle
+        public var selectedSearchCategories: Set<FileCategory> = []
+        public var searchOnDeviceIDs: Set<String> = []
+        var favoritePaths: [String]
+        let serverURL: URL
+        let cacheScope: String
+        @Shared(.inMemory(UserPreferences.sharedKey)) var preferences = UserPreferences()
+
+        init(serverURL: URL, cacheScope: String, favoritePaths: [String]) {
+            self.serverURL = serverURL
+            self.cacheScope = cacheScope
+            self.favoritePaths = favoritePaths
+        }
+
+        var visibleSearchResults: [SearchResultItem] {
+            fileSearchResults?.filter { preferences.shouldShowHiddenFiles || !isHiddenFileName($0.name) } ?? []
+        }
+
+        var availableSearchCategories: [FileCategory] {
+            FileCategory.present(in: visibleSearchResults)
+        }
+    }
+
+    public enum Action: Equatable, Sendable {
+        case searchQueryChanged(String)
+        case favoritesChanged([String])
+        case fileSearchResponse(Result<[SearchResultItem], FilesClientError>, term: String)
+        case searchRetryTapped
+        case searchCategoryToggled(FileCategory)
+        case searchFilterCleared
+        case computeSearchOnDevice
+        case searchOnDeviceComputed(Set<String>)
+        case delegate(Delegate)
+
+        public enum Delegate: Equatable, Sendable {
+            case failed(String)
+        }
+    }
+
+    enum CancelID: Hashable { case search, searchOnDevice }
+
+    enum Constants {
+        static let searchLimit = 100
+    }
+
+    @Dependency(\.filesClient) var filesClient
+    @Dependency(\.directoryCacheStore) var directoryCacheStore
+    @Dependency(\.offlineFileStore) var offlineFileStore
+    @Dependency(\.continuousClock) var clock
+
+    public init() {}
+
+    public var body: some ReducerOf<Self> {
+        Reduce(reduceSearch)
+    }
+
+    func reduceSearch(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
+        case let .searchQueryChanged(query):
+            let isNewTerm = SearchTerm(query) != SearchTerm(state.searchQuery)
+            state.searchQuery = query
+            guard isNewTerm else { return .none }
+            return search(&state)
+
+        case let .fileSearchResponse(_, term) where term != SearchTerm(state.searchQuery).text:
+            return state.searchPhase == .loading ? search(&state, isDebounced: false) : .none
+
+        case let .fileSearchResponse(.success(results), _):
+            state.fileSearchResults = IdentifiedArrayOf.firstWins(SearchTerm(state.searchQuery).ranked(results))
+            state.searchPhase = .loaded
+            state.selectedSearchCategories.formIntersection(state.availableSearchCategories)
+            return .none
+
+        case let .fileSearchResponse(.failure(error), _):
+            guard state.fileSearchResults == nil else {
+                state.searchPhase = .loaded
+                return .send(.delegate(.failed(error.userMessage)))
+            }
+            state.searchPhase = .failure(error)
+            return .none
+
+        case .searchRetryTapped:
+            return search(&state, isDebounced: false)
+
+        default:
+            return reduceFilters(&state, action)
+        }
+    }
+
+    func reduceFilters(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
+        case let .searchCategoryToggled(category):
+            state.selectedSearchCategories.formSymmetricDifference([category])
+            return .none
+
+        case .searchFilterCleared:
+            state.selectedSearchCategories = []
+            return .none
+
+        case .computeSearchOnDevice:
+            return .searchOnDevice(
+                state.fileSearchResults?.elements ?? [],
+                ids: &state.searchOnDeviceIDs,
+                store: offlineFileStore.pinned(to: state.cacheScope),
+                cancelID: CancelID.searchOnDevice
+            ) { .searchOnDeviceComputed($0) }
+
+        case let .searchOnDeviceComputed(ids):
+            state.searchOnDeviceIDs = ids
+            return .none
+
+        case let .favoritesChanged(paths):
+            state.favoritePaths = paths
+            return .none
+
+        case .delegate, .searchQueryChanged, .fileSearchResponse, .searchRetryTapped:
+            return .none
+        }
+    }
+
+    func search(_ state: inout State, isDebounced: Bool = true) -> Effect<Action> {
         let term = SearchTerm(state.searchQuery)
         guard term.isSearchable else {
             state.fileSearchResults = nil
@@ -14,15 +137,14 @@ extension FavoritesFeature {
             state.searchPhase = .idle
             return .cancel(id: CancelID.search)
         }
-        let favoritePaths = state.favorites.map(\.path)
-        guard !favoritePaths.isEmpty else {
+        guard !state.favoritePaths.isEmpty else {
             state.fileSearchResults = []
             state.searchPhase = .loaded
             return .cancel(id: CancelID.search)
         }
         state.searchPhase = .loading
         let search = FavoriteSearch(
-            paths: favoritePaths,
+            paths: state.favoritePaths,
             term: term,
             serverURL: state.serverURL,
             filesClient: filesClient,
@@ -51,7 +173,7 @@ extension FavoritesFeature {
 
         func response() async throws -> Action? {
             let query = term.text
-            let outcomes = try await FavoritesFeature.searchEveryFavorite(
+            let outcomes = try await FavoriteSearchFeature.searchEveryFavorite(
                 paths,
                 serverURL: serverURL,
                 query: query,
@@ -80,7 +202,7 @@ extension FavoritesFeature {
             let directoryCacheStore = directoryCacheStore
             let offlineFileStore = offlineFileStore
             let read = Task.detached(priority: .userInitiated) {
-                FavoritesFeature.keptMatches(
+                FavoriteSearchFeature.keptMatches(
                     under: paths,
                     term: term,
                     serverURL: serverURL,
@@ -137,33 +259,5 @@ extension FavoritesFeature {
             return BrowseFeature.searchMatches(items, term: term, below: path)
         }
         return (matches, heldItems)
-    }
-
-    func syncCache(_ state: State) {
-        ListCache.save(
-            jsonCacheStore,
-            Self.cacheNamespace,
-            serverURL: state.serverURL,
-            scope: state.cacheScope,
-            value: Array(state.favorites)
-        )
-    }
-
-    func confirmBulkRemove(_ state: inout State) -> Effect<Action> {
-        state.bulkRemovePhase = .idle
-        let targets = state.favorites.filter { state.selectedFavoriteIDs.contains($0.id) }
-        guard !targets.isEmpty else { return .none }
-        let serverURL = state.serverURL
-        let filesClient = filesClient
-        return .run { send in
-            var removedPaths: [String] = []
-            for favorite in targets where await (try? filesClient.removeFavorite(serverURL, favorite.path)) != nil {
-                removedPaths.append(favorite.path)
-            }
-            await send(
-                .bulkRemoveResponse(removedPaths: removedPaths, attempted: targets.count),
-                animation: DSMotion.listDiff
-            )
-        }
     }
 }

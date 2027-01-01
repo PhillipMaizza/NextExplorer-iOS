@@ -44,7 +44,7 @@ import TestUtils
 
         private func searchPreview() -> FavoritesFeature.State {
             var state = FavoritesFeature.State(serverURL: serverURL)
-            state.previewHost = BrowseFeature.State(
+            state.previewCover.host = BrowseFeature.State(
                 serverURL: serverURL,
                 directoryPath: TestFolder.docs,
                 title: TestFolder.docs
@@ -59,16 +59,17 @@ import TestUtils
             }
 
             await store
-                .send(.previewHost(.presented(.delete(.deleteResponse(.success(
+                .send(.previewCover(.host(.presented(.delete(.deleteResponse(.success(
                     BrowseFeature
                         .DeleteResult(removedIDs: [TestPath.docsAText])
-                ))))))
-            await store.receive(\.previewHost.presented.delete.delegate.deleted)
-            await store.receive(\.previewHost.presented.delegate.contentsChanged)
-            await store.receive(.previewHost(.presented(.delegate(.removed)))) {
-                $0.previewHost = nil
+                )))))))
+            await store.receive(\.previewCover.host.presented.delete.delegate.deleted)
+            await store.receive(\.previewCover.host.presented.delegate.contentsChanged)
+            await store.receive(.previewCover(.host(.presented(.delegate(.removed))))) {
+                $0.previewCover.host = nil
             }
-            await store.receive(\.searchRetryTapped)
+            await store.receive(.previewCover(.delegate(.removed)))
+            await store.receive(\.search.searchRetryTapped)
         }
 
         @Test("Renaming the file of a search preview keeps the preview and refreshes the results behind it")
@@ -84,18 +85,19 @@ import TestUtils
                 FavoritesFeature()
             }
 
-            await store.send(.previewHost(.presented(.renameResponse(.success(BrowseFeature.RenameResult(
+            await store.send(.previewCover(.host(.presented(.renameResponse(.success(BrowseFeature.RenameResult(
                 originalID: TestPath.docsAText,
                 renamed: renamed
-            )))))) {
-                $0.previewHost?.$undoStack.withLock { $0 = [FileUndoEntry(.renamed(
+            ))))))) {
+                $0.previewCover.host?.$undoStack.withLock { $0 = [FileUndoEntry(.renamed(
                     renamed,
                     previousName: TestFile.aText
                 ))] }
             }
-            await store.receive(\.previewHost.presented.delegate.contentsChanged)
-            await store.receive(.previewHost(.presented(.delegate(.renamed))))
-            await store.receive(\.searchRetryTapped)
+            await store.receive(\.previewCover.host.presented.delegate.contentsChanged)
+            await store.receive(.previewCover(.host(.presented(.delegate(.renamed)))))
+            await store.receive(.previewCover(.delegate(.renamed)))
+            await store.receive(\.search.searchRetryTapped)
         }
 
         struct TransferEdge: Sendable {
@@ -219,7 +221,8 @@ import TestUtils
             let request = DownloadSaveRequest(item: item, target: .into(URL(fileURLWithPath: TestPath.tmp)))
             let store = TestStore(initialState: searchPreview()) { FavoritesFeature() }
 
-            await store.send(.previewHost(.presented(.delegate(.saveRequested([request])))))
+            await store.send(.previewCover(.host(.presented(.delegate(.saveRequested([request]))))))
+            await store.receive(.previewCover(.delegate(.saveRequested([request]))))
             await store.receive(.delegate(.saveRequested([request])))
         }
     }

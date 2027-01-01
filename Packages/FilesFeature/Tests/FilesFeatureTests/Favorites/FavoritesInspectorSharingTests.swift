@@ -91,7 +91,7 @@ struct FavoritesInspectorSharingTests: FavoritesTestSupport {
         var state = inspecting()
         #expect(state.isInspectorShown)
 
-        state.path.append(BrowseFeature.State(
+        state.stack.path.append(BrowseFeature.State(
             serverURL: serverURL,
             directoryPath: SampleName.documents,
             title: SampleName.documents

@@ -156,7 +156,7 @@ import TestUtils
             }
             await store.receive(\.browse.root.delegate.contentsChanged)
             await store.receive(\.browse.root.delegate.renamed)
-            await store.receive(\.favorites.refreshDirectory)
+            await store.receive(\.favorites.stack.refreshRequested)
         }
 
         @Test("A failed change reloads nothing")
@@ -180,23 +180,23 @@ import TestUtils
             var pushedID = StackElementID(0)
             let listing = AsyncGate()
             let store = makeStore {
-                $0.favorites.path.append(pushed)
+                $0.favorites.stack.path.append(pushed)
                 $0.browse.path.append(pushed)
-                pushedID = $0.favorites.path.ids[0]
+                pushedID = $0.favorites.stack.path.ids[0]
             } configure: {
                 $0.holdFolderListings([TestFolder.docs: listing])
             }
             let browseID = store.state.browse.path.ids[0]
 
             let created = BrowseFeature.Action.newItem(.delegate(.created(folder, opensEditor: false)))
-            await store.send(.favorites(.path(.element(id: pushedID, action: created)))) {
-                $0.favorites.path[id: pushedID]?.items = [folder]
-                $0.favorites.path[id: pushedID]?.selectedItemIDs = [folder.id]
-                $0.favorites.path[id: pushedID]?.scrollTargetID = folder.id
-                $0.favorites.path[id: pushedID]?.$undoStack.withLock { $0 = [FileUndoEntry(.madeNew(folder))] }
-                $0.favorites.path[id: pushedID]?.createdFolderIDs = [folder.id]
+            await store.send(.favorites(.stack(.path(.element(id: pushedID, action: created))))) {
+                $0.favorites.stack.path[id: pushedID]?.items = [folder]
+                $0.favorites.stack.path[id: pushedID]?.selectedItemIDs = [folder.id]
+                $0.favorites.stack.path[id: pushedID]?.scrollTargetID = folder.id
+                $0.favorites.stack.path[id: pushedID]?.$undoStack.withLock { $0 = [FileUndoEntry(.madeNew(folder))] }
+                $0.favorites.stack.path[id: pushedID]?.createdFolderIDs = [folder.id]
             }
-            await store.receive(\.favorites.path[id: pushedID].delegate.contentsChanged)
+            await store.receive(\.favorites.stack.path[id: pushedID].delegate.contentsChanged)
             await store.receive(\.browse.refreshDirectory)
             await store.receive(\.browse.path[id: browseID].refreshButtonTapped) {
                 $0.browse.path[id: browseID]?.phase = .loading
@@ -229,10 +229,10 @@ import TestUtils
             }
             await store.receive(\.browse.refreshDirectory)
             await store.receive(\.sharedBrowse.refreshDirectory)
-            await store.receive(\.favorites.refreshDirectory)
+            await store.receive(\.favorites.stack.refreshRequested)
             await store.receive(\.browse.refreshDirectory)
             await store.receive(\.sharedBrowse.refreshDirectory)
-            await store.receive(\.favorites.refreshDirectory)
+            await store.receive(\.favorites.stack.refreshRequested)
             await store.receive(\.offline.uploadsLanded)
         }
 

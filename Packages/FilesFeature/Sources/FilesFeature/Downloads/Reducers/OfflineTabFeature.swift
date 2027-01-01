@@ -46,9 +46,7 @@ public struct OfflineTabFeature {
             phase.errorMessage
         }
 
-        public var deleteConfirmationItem: LocalDownload?
-        public var renameItem: LocalDownload?
-        public var previewedDownload: LocalDownload?
+        var savedFile = SavedFileActionsFeature.State()
         public var isSortSheetPresented = false
         public var searchQuery = ""
         public var sortOption: SortOption = .name
@@ -69,15 +67,15 @@ public struct OfflineTabFeature {
         /// Where pinned folders open: the tab browses them like Browse does. Nil only in tests and
         /// previews that never open one.
         public var serverURL: URL?
-        public var path = StackState<BrowseFeature.State>()
-        public var forwardStack: [BrowseFeature.State] = []
-        @Presents public var previewHost: BrowseFeature.State?
+        var stack: BrowseStackFeature.State
+        var previewCover = PreviewCoverFeature.State()
         /// The account the tab belongs to, so a pinned file opens from its own kept copy.
         let cacheScope: String
         let keptCopyLookup: OfflineKeptCopyLookup
 
         public init(serverURL: URL? = nil) {
             self.serverURL = serverURL
+            stack = BrowseStackFeature.State(serverURL: serverURL, origin: .offline)
             @Dependency(\.cacheScope) var cacheScopeSource
             cacheScope = cacheScopeSource.current()
             @Dependency(\.offlineFileStore) var offlineFileStore
@@ -88,18 +86,10 @@ public struct OfflineTabFeature {
     public enum Action: BindableAction, Equatable, Sendable {
         case binding(BindingAction<State>)
         case onAppear
-        case downloadPreviewTapped(LocalDownload)
         case sortSheetTapped
         case refreshButtonTapped
         case downloadsResponse(Result<[LocalDownload], FilesClientError>)
-        case deleteTapped(LocalDownload)
-        case deleteCancelled
-        case deleteConfirmed
-        case deleteResponse(Result<String, FilesClientError>)
-        case renameTapped(LocalDownload)
-        case renameCancelled
-        case renameConfirmed(String)
-        case renameResponse(Result<[LocalDownload], FilesClientError>)
+        case savedFile(SavedFileActionsFeature.Action)
         case searchQueryChanged(String)
         case sortOptionChanged(SortOption)
         case sortDirectionChanged(BrowseFeature.SortDirection)
@@ -129,13 +119,8 @@ public struct OfflineTabFeature {
         case openFolderTapped(path: String)
         /// A pinned file row was tapped: it opens from its kept copy, with or without a connection.
         case pinnedFileTapped(path: String)
-        case previewHost(PresentationAction<BrowseFeature.Action>)
-        case viewSharesFromPreviewTapped
-        /// Pins changed: pushed folders recompute which of their items are offline.
-        case offlineAvailabilityChanged
-        case path(StackActionOf<BrowseFeature>)
-        case goBack
-        case goForward
+        case previewCover(PreviewCoverFeature.Action)
+        case stack(BrowseStackFeature.Action)
         case delegate(Delegate)
 
         public enum Delegate: Equatable, Sendable {
@@ -160,12 +145,9 @@ public struct OfflineTabFeature {
 
     public var body: some ReducerOf<Self> {
         BindingReducer()
+        Scope(state: \.savedFile, action: \.savedFile) { SavedFileActionsFeature() }
+        Scope(state: \.previewCover, action: \.previewCover) { PreviewCoverFeature() }
+        Scope(state: \.stack, action: \.stack) { BrowseStackFeature() }
         Reduce(reduceOfflineTab)
-            .forEach(\.path, action: \.path) {
-                BrowseFeature()
-            }
-            .ifLet(\.$previewHost, action: \.previewHost) {
-                BrowseFeature()
-            }
     }
 }

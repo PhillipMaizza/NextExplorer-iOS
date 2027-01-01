@@ -23,6 +23,7 @@ struct LoginFormBindingTests {
             $0.isSchemeSetByUser = true
             $0.connectionPhase = .idle
         }
+        await store.receive(\.certificate.lookUpRequested)
     }
 
     @Test("A paste onto an address that is already at its cap changes nothing and keeps the connection")

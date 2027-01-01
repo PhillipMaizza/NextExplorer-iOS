@@ -1,0 +1,93 @@
+import ClientCertificateFeature
+import ComposableArchitecture
+import CoreModels
+import NetworkClient
+
+@Reducer
+public struct LoginCertificateFeature {
+    enum CancelID {
+        case lookup
+    }
+
+    @ObservableState
+    public struct State: Equatable {
+        public var prompt: LoginFormFeature.CertificatePrompt?
+        public var inUse: ClientCertificateSummary?
+        @Presents public var sheet: ClientCertificateFeature.State?
+
+        public init(
+            prompt: LoginFormFeature.CertificatePrompt? = nil,
+            inUse: ClientCertificateSummary? = nil,
+            sheet: ClientCertificateFeature.State? = nil
+        ) {
+            self.prompt = prompt
+            self.inUse = inUse
+            self.sheet = sheet
+        }
+    }
+
+    public enum Action: Equatable, Sendable {
+        case buttonTapped
+        case changeTapped(ClientCertificateOrigin)
+        case lookUpRequested(ClientCertificateOrigin?)
+        case inUseLoaded(ClientCertificateSummary?)
+        case sheet(PresentationAction<ClientCertificateFeature.Action>)
+        case delegate(Delegate)
+
+        public enum Delegate: Equatable, Sendable {
+            case installed
+        }
+    }
+
+    @Dependency(\.clientCertificateClient) var clientCertificateClient
+
+    public init() {}
+
+    public var body: some ReducerOf<Self> {
+        Reduce { state, action in
+            switch action {
+            case .buttonTapped:
+                guard let prompt = state.prompt else { return .none }
+                state.sheet = ClientCertificateFeature.State(origin: prompt.origin)
+                return .none
+
+            case let .changeTapped(origin):
+                state.sheet = ClientCertificateFeature.State(
+                    origin: origin,
+                    status: state.inUse.map(ClientCertificateFeature.Status.installed) ?? .loading
+                )
+                return .none
+
+            case let .lookUpRequested(origin):
+                guard let origin else { return .cancel(id: CancelID.lookup) }
+                return .run { [client = clientCertificateClient, shown = state.inUse] send in
+                    let summary = await client.summary(origin)
+                    if summary != shown {
+                        await send(.inUseLoaded(summary))
+                    }
+                }
+                .cancellable(id: CancelID.lookup, cancelInFlight: true)
+
+            case let .inUseLoaded(summary):
+                state.inUse = summary
+                return .none
+
+            case let .sheet(.presented(.delegate(.installed(summary)))):
+                state.sheet = nil
+                state.prompt = nil
+                state.inUse = summary
+                return .send(.delegate(.installed))
+
+            case .sheet(.presented(.delegate(.removed))):
+                state.inUse = nil
+                return .none
+
+            case .sheet, .delegate:
+                return .none
+            }
+        }
+        .ifLet(\.$sheet, action: \.sheet) {
+            ClientCertificateFeature()
+        }
+    }
+}

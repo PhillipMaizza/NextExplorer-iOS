@@ -51,7 +51,7 @@ struct MainTabFanOutTests: MainTabTestSupport {
         await store.receive(\.favorites.refreshButtonTapped) {
             $0.favorites.phase = .loading
         }
-        await store.receive(\.favorites.pathStackRefreshRequested)
+        await store.receive(\.favorites.stack.refreshAllRequested)
         await store.receive(\.shared.refreshRequested) {
             $0.shared.phases[.byMe] = .loading
         }
@@ -59,8 +59,8 @@ struct MainTabFanOutTests: MainTabTestSupport {
         await store.receive(\.browse.root.refreshButtonTapped) {
             $0.browse.root.phase = .loading
         }
-        await store.receive(\.favorites.path[id: pushedID].refreshButtonTapped) {
-            $0.favorites.path[id: pushedID]?.phase = .loading
+        await store.receive(\.favorites.stack.path[id: pushedID].refreshButtonTapped) {
+            $0.favorites.stack.path[id: pushedID]?.phase = .loading
         }
     }
 
@@ -88,19 +88,19 @@ struct MainTabFanOutTests: MainTabTestSupport {
         await store.receive(\.browse.root.delegate.listingAnswered)
         try await gates.favoritesCalls.arrival(1)
         gates.photosListing.open()
-        await store.receive(\.favorites.path[id: pushedID].itemsResponse.success) {
-            $0.favorites.path[id: pushedID]?.phase = .loaded
-            $0.favorites.path[id: pushedID]?.access = BrowseTestSupport.readOnlyAccess
+        await store.receive(\.favorites.stack.path[id: pushedID].itemsResponse.success) {
+            $0.favorites.stack.path[id: pushedID]?.phase = .loaded
+            $0.favorites.stack.path[id: pushedID]?.access = BrowseTestSupport.readOnlyAccess
         }
-        await store.receive(\.favorites.path[id: pushedID].delegate.listingAnswered)
+        await store.receive(\.favorites.stack.path[id: pushedID].delegate.listingAnswered)
         try await gates.favoritesCalls.arrival(2)
         gates.favoritesCalls.release(1)
         await store.receive(\.browse.root.favoritesResponse) {
             $0.browse.root.hasLoadedFavorites = true
         }
         gates.favoritesCalls.release(2)
-        await store.receive(\.favorites.path[id: pushedID].favoritesResponse) {
-            $0.favorites.path[id: pushedID]?.hasLoadedFavorites = true
+        await store.receive(\.favorites.stack.path[id: pushedID].favoritesResponse) {
+            $0.favorites.stack.path[id: pushedID]?.hasLoadedFavorites = true
         }
     }
 
@@ -111,7 +111,7 @@ struct MainTabFanOutTests: MainTabTestSupport {
         await store.send(.appBecameActive)
         await store.receive(\.browse.pathStackRefreshRequested)
         await store.receive(\.sharedBrowse.pathStackRefreshRequested)
-        await store.receive(\.favorites.pathStackRefreshRequested)
+        await store.receive(\.favorites.stack.refreshAllRequested)
         await store.receive(\.uploads.appResumed)
         await store.receive(\.settings.preferences.loadPreferences)
         await store.receive(\.offline.autoSync)
@@ -134,13 +134,13 @@ struct MainTabFanOutTests: MainTabTestSupport {
     @Test("Reconnecting reloads every tab, and the folder pushed in Favorites too, not just the Favorites root")
     func connectivityRestoredRefreshesTheFavoritesTabPushedStackNotJustItsRoot() async throws {
         let state = makeState {
-            $0.favorites.path.append(BrowseFeature.State(
+            $0.favorites.stack.path.append(BrowseFeature.State(
                 serverURL: serverURL,
                 directoryPath: SampleName.photos,
                 title: SampleName.photos
             ))
         }
-        let pushedID = state.favorites.path.ids[0]
+        let pushedID = state.favorites.stack.path.ids[0]
         let gates = FanOutGates()
         let store = makeStore(state) { installFanOutDependencies(&$0, gates: gates) }
 
@@ -167,6 +167,9 @@ struct MainTabFanOutTests: MainTabTestSupport {
         await store.receive(\.favorites.favoritesResponse.success) {
             $0.favorites.phase = .loaded
             $0.favorites.favorites = [Self.favorite]
+        }
+        await store.receive(\.favorites.search.favoritesChanged) {
+            $0.favorites.search.favoritePaths = [Self.favorite.path]
         }
         await store.receive(\.favorites.offlineAvailabilityComputed)
     }

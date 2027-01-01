@@ -65,7 +65,7 @@ struct MainTabUploadsTests: MainTabTestSupport {
         }
         await store.receive(\.browse.refreshDirectory)
         await store.receive(\.sharedBrowse.refreshDirectory)
-        await store.receive(\.favorites.refreshDirectory)
+        await store.receive(\.favorites.stack.refreshRequested)
         await store.receive(\.offline.uploadsLanded)
         await store.send(.uploadToastOpenTapped(TestPath.documentsReports)) {
             $0.uploadToast = nil
@@ -100,7 +100,7 @@ struct MainTabUploadsTests: MainTabTestSupport {
         }
         await store.receive(\.browse.refreshDirectory)
         await store.receive(\.sharedBrowse.refreshDirectory)
-        await store.receive(\.favorites.refreshDirectory)
+        await store.receive(\.favorites.stack.refreshRequested)
         await store.receive(\.offline.uploadsLanded)
         await store.receive(\.browse.root.refreshButtonTapped) {
             $0.browse.root.phase = .loading
@@ -147,7 +147,7 @@ struct MainTabUploadsTests: MainTabTestSupport {
         }
         await store.receive(\.browse.refreshDirectory)
         await store.receive(\.sharedBrowse.refreshDirectory)
-        await store.receive(\.favorites.refreshDirectory)
+        await store.receive(\.favorites.stack.refreshRequested)
         await store.receive(\.offline.uploadsLanded)
     }
 
@@ -198,7 +198,7 @@ struct MainTabUploadsTests: MainTabTestSupport {
         await store.send(.appBecameActive)
         await store.receive(\.browse.pathStackRefreshRequested)
         await store.receive(\.sharedBrowse.pathStackRefreshRequested)
-        await store.receive(\.favorites.pathStackRefreshRequested)
+        await store.receive(\.favorites.stack.refreshAllRequested)
         await store.receive(\.uploads.appResumed)
         await store.receive(\.settings.preferences.loadPreferences)
         await store.receive(\.offline.autoSync)

@@ -137,7 +137,7 @@ struct OfflineInspectorPane: ViewModifier {
         case let .pinned(usage):
             offlineStore.send(.removeSelectionTapped(paths: [usage.root.path]), animation: DSMotion.listDiff)
         case let .saved(download):
-            store.send(.deleteTapped(download))
+            store.send(.savedFile(.deleteTapped(download)))
         }
     }
 }
