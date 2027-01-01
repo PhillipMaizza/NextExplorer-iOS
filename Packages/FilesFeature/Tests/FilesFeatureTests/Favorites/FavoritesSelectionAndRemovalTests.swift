@@ -27,11 +27,14 @@ struct FavoritesSelectionAndRemovalTests: FavoritesTestSupport {
             }
         }
 
-        // The second tap cancels the first request, so only one reaches the end of the gate.
-        await store.send(.removeTapped(favorite))
+        // The second tap is ignored while the first request runs, so only one is ever sent.
+        await store.send(.removeTapped(favorite)) { $0.removingIDs = [favorite.id] }
         await store.send(.removeTapped(favorite))
         gate.open()
-        await store.receive(\.removeResponse) { $0.favorites = [] }
+        await store.receive(\.removeResponse) {
+            $0.removingIDs = []
+            $0.favorites = []
+        }
 
         #expect(completions.value == 1)
     }

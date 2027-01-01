@@ -51,7 +51,11 @@
                 .padding(.horizontal, padding)
                 .regularMinHeight(DSButtonSize.medium.regularHeight)
                 .background(DSButtonStyle.primary.regularFill)
-                .modifier(ButtonInteraction(shape: Rectangle(), isPressed: configuration.isPressed))
+                .modifier(ButtonInteraction(
+                    shape: Rectangle(),
+                    isPressed: configuration.isPressed,
+                    scalesOnPress: false
+                ))
         }
     }
 

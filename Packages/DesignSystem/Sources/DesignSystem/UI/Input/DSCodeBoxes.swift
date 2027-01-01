@@ -42,7 +42,6 @@ public struct DSCodeBoxes: View {
         static let regularHiddenFieldOpacity: Double = 0.01
         static let idleBorderWidth: CGFloat = 1
         static let activeBorderWidth: CGFloat = 2
-        static let staggerStep: Double = 0.04
         static let hiddenScale: CGFloat = 0.85
         #if os(macOS)
             static var boxFill: Color {
@@ -74,7 +73,7 @@ public struct DSCodeBoxes: View {
                     .opacity(isShown ? 1 : 0)
                     .scaleEffect(isShown || reduceMotion ? 1 : Constants.hiddenScale)
                     .offset(y: isShown || reduceMotion ? 0 : .space8)
-                    .animation(DSMotion.appear.delay(Double(index) * Constants.staggerStep), value: isShown)
+                    .animation(DSMotion.appear.delay(Double(index) * DSMotion.staggerStep), value: isShown)
             }
         }
         .onAppear { isShown = true }

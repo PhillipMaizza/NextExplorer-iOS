@@ -1611,3 +1611,5 @@ macSettings.anotherServer	Інший сервер
 macSettings.anotherServerDetail	Введіть адресу сервера
 login.errorAccountAlreadyAdded	Ви вже ввійшли як %@. Перейдіть до цього облікового запису.
 common.saveFailed	Не вдалося зберегти. Спробуйте ще раз.
+dialog.keepFiles	Залишити файли
+dialog.staySignedIn	Залишитися в акаунті

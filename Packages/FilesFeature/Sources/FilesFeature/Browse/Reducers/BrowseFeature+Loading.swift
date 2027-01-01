@@ -1,7 +1,6 @@
 import ComposableArchitecture
 import CoreModels
 import FilesClient
-import FolderPickerFeature
 import Foundation
 
 extension BrowseFeature {
@@ -56,32 +55,8 @@ extension BrowseFeature {
         favorites.map(\.path).filter { knownItems[id: $0]?.isDirectory ?? true }
     }
 
-    /// Recomputes which of the current items are available offline, off the main actor (a per item
-    /// disk `stat`, too much for a large listing on the main thread), then commits the ids. An item
-    /// counts as available when it is a pinned root or sits under one, or a file has a stored copy.
-    /// `pinned` is the part the user pinned directly.
     func offlineAvailabilityEffect(_ state: inout State) -> Effect<Action> {
-        let items = state.items.elements
-        guard !items.isEmpty else {
-            state.offlineItemIDs = []
-            state.offlinePinnedItemIDs = []
-            return .none
-        }
-        // A detached task drops the account pinned on this task, so the store is bound to it here.
-        let offlineFileStore = offlineFileStore.pinned(to: state.cacheScope)
-        return .run { send in
-            let (all, pinned) = await Task.detached(priority: .utility) {
-                OfflineAvailability.classify(
-                    items,
-                    roots: offlineFileStore.pinnedRoots(),
-                    id: \.id,
-                    isDirectory: \.isDirectory,
-                    hasCopy: { offlineFileStore.localURL($0) != nil }
-                )
-            }.value
-            await send(.offlineAvailabilityComputed(all: all, pinned: pinned))
-        }
-        .cancellable(id: state.cancelID(.offlineAvailability), cancelInFlight: true)
+        BrowseOfflineFeature().availability(&state.offlineContext).map(Action.offline)
     }
 
     /// A mutation that timed out, that a gateway answered for, or whose success answer could not be

@@ -201,7 +201,7 @@ struct BrowseDropHandlerTests {
         let resolution = resolve(folder: folder, files: [staged], canUpload: true)
         BrowseDropHandler.discard(resolution.discardedFiles)
 
-        #expect(resolution.actions == [.filesDroppedOnFolder([staged], folder: folder)])
+        #expect(resolution.actions == [.uploads(.filesDroppedOnFolder([staged], folder: folder))])
         #expect(resolution.discardedFiles.isEmpty)
         #expect(FileManager.default.fileExists(atPath: staged.path))
     }

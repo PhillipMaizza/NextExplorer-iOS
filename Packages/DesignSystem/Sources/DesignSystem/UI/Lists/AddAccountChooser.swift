@@ -129,7 +129,7 @@ private struct AddAccountChoiceRow: View {
                 )
                 .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(DSPressableButtonStyle())
         .onHover { isHovered = $0 }
     }
 }

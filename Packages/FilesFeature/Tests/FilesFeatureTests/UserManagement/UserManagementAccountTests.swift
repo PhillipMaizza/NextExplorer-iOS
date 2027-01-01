@@ -18,30 +18,27 @@ struct UserManagementAccountTests: UserManagementTestSupport {
     @Test
     func savingTheProfileSendsTheTrimmedFieldsThenUpdatesTheUserAndToasts() async {
         let user = makeUser(id: "2")
-        let updated = User(
-            id: "2",
-            username: TestUser.user2,
-            email: TestUser.newEmail,
-            displayName: TestValue.renamed,
-            roles: []
-        )
+        let updated = User(id: "2", username: TestUser.user2, email: TestUser.newEmail, displayName: TestValue.renamed)
         let store = makeStore(loadedState([user], detail: "2"), updateUser: { updated })
 
-        await store.send(.binding(.set(\.editDisplayName, "  Renamed  "))) { $0.editDisplayName = "  Renamed  " }
-        await store.send(.binding(.set(\.editEmail, " new@example.com "))) { $0.editEmail = " new@example.com " }
-        await store.send(.saveProfileTapped) { $0.running.insert(.savingProfile) }
-        await store.receive(\.profileResponse.success) {
-            $0.running.remove(.savingProfile)
-            $0.users[id: "2"] = User(
-                id: "2",
-                username: TestUser.user2,
-                email: TestUser.newEmail,
-                displayName: TestValue.renamed,
-                roles: [],
-                authMethods: user.authMethods
-            )
-            $0.editDisplayName = TestValue.renamed
-            $0.editEmail = TestUser.newEmail
+        await store
+            .send(.detail(.presented(.binding(.set(\.editDisplayName, "  Renamed  "))))) {
+                $0.detail?.editDisplayName = "  Renamed  "
+            }
+        await store
+            .send(.detail(.presented(.binding(.set(\.editEmail, " new@example.com "))))) {
+                $0.detail?.editEmail = " new@example.com "
+            }
+        await store.send(.detail(.presented(.saveProfileTapped))) { $0.detail?.running.insert(.savingProfile) }
+        let merged = updated.withListFields(from: user)
+        await store.receive(\.detail.presented.profileResponse.success) {
+            $0.detail?.running.remove(.savingProfile)
+            $0.detail?.user = merged
+            $0.detail?.editDisplayName = TestValue.renamed
+            $0.detail?.editEmail = TestUser.newEmail
+        }
+        await store.receive(\.detail.presented.delegate.updated) { $0.users[id: "2"] = merged }
+        await store.receive(\.detail.presented.delegate.toast) {
             $0.toast = L10n.UserManagement.toastProfileUpdated
         }
         #expect(calls.value == [.updateUser(
@@ -52,7 +49,7 @@ struct UserManagementAccountTests: UserManagementTestSupport {
                 displayName: TestValue.renamed
             )
         )])
-        #expect(!store.state.isProfileDirty)
+        #expect(store.state.detail?.isProfileDirty == false)
     }
 
     @Test
@@ -61,13 +58,16 @@ struct UserManagementAccountTests: UserManagementTestSupport {
             throw FilesClientError.serverMessage(statusCode: 409, message: TestFailure.emailInUse)
         })
 
-        await store.send(.binding(.set(\.editEmail, "dupe@example.com"))) { $0.editEmail = "dupe@example.com" }
-        await store.send(.saveProfileTapped) { $0.running.insert(.savingProfile) }
-        await store.receive(\.profileResponse.failure) {
-            $0.running.remove(.savingProfile)
-            $0.detailErrorMessage = TestFailure.emailInUse
+        await store
+            .send(.detail(.presented(.binding(.set(\.editEmail, "dupe@example.com"))))) {
+                $0.detail?.editEmail = "dupe@example.com"
+            }
+        await store.send(.detail(.presented(.saveProfileTapped))) { $0.detail?.running.insert(.savingProfile) }
+        await store.receive(\.detail.presented.profileResponse.failure) {
+            $0.detail?.running.remove(.savingProfile)
+            $0.detail?.errorMessage = TestFailure.emailInUse
         }
-        #expect(store.state.editEmail == "dupe@example.com")
+        #expect(store.state.detail?.editEmail == "dupe@example.com")
     }
 
     struct ProfileEditCase: Sendable {
@@ -114,17 +114,23 @@ struct UserManagementAccountTests: UserManagementTestSupport {
         let store = makeStore(loadedState([unchanged], detail: "2"), updateUser: { unchanged })
 
         if testCase.username != TestUser.user2 {
-            await store.send(.binding(.set(\.editUsername, testCase.username))) { $0.editUsername = testCase.username }
+            await store
+                .send(.detail(.presented(.binding(.set(\.editUsername, testCase.username))))) {
+                    $0.detail?.editUsername = testCase.username
+                }
         }
         if testCase.email != TestUser.user2Email {
-            await store.send(.binding(.set(\.editEmail, testCase.email))) { $0.editEmail = testCase.email }
+            await store
+                .send(.detail(.presented(.binding(.set(\.editEmail, testCase.email))))) {
+                    $0.detail?.editEmail = testCase.email
+                }
         }
 
-        #expect(store.state.profileUsernameError == testCase.usernameError)
-        #expect(store.state.profileEmailError == testCase.emailError)
-        #expect(store.state.isProfileSaveEnabled == testCase.isSaveEnabled)
+        #expect(store.state.detail?.profileUsernameError == testCase.usernameError)
+        #expect(store.state.detail?.profileEmailError == testCase.emailError)
+        #expect(store.state.detail?.isProfileSaveEnabled == testCase.isSaveEnabled)
         if !testCase.isSaveEnabled {
-            await store.send(.saveProfileTapped)
+            await store.send(.detail(.presented(.saveProfileTapped)))
             #expect(calls.value.isEmpty)
         }
     }
@@ -142,15 +148,18 @@ struct UserManagementAccountTests: UserManagementTestSupport {
         )
         let store = makeStore(loadedState([user], detail: "2"), updateUser: { promoted })
 
-        await store.send(.grantAdminTapped) { $0.userToGrantAdmin = user }
+        await store.send(.detail(.presented(.grantAdminTapped))) { $0.detail?.userToGrantAdmin = user }
         #expect(calls.value.isEmpty)
-        await store.send(.grantAdminConfirmed) {
-            $0.userToGrantAdmin = nil
-            $0.running.insert(.updatingRoles)
+        await store.send(.detail(.presented(.grantAdminConfirmed))) {
+            $0.detail?.userToGrantAdmin = nil
+            $0.detail?.running.insert(.updatingRoles)
         }
-        await store.receive(\.rolesResponse.success) {
-            $0.running.remove(.updatingRoles)
-            $0.users[id: "2"] = promoted
+        await store.receive(\.detail.presented.rolesResponse.success) {
+            $0.detail?.running.remove(.updatingRoles)
+            $0.detail?.user = promoted
+        }
+        await store.receive(\.detail.presented.delegate.updated) { $0.users[id: "2"] = promoted }
+        await store.receive(\.detail.presented.delegate.toast) {
             $0.toast = L10n.UserManagement.toastAdminGranted
         }
         #expect(calls.value == [.updateUser(id: "2", request: UpdateUserRequest(roles: [TestRole.admin]))])
@@ -167,14 +176,17 @@ struct UserManagementAccountTests: UserManagementTestSupport {
         )
         let store = makeStore(loadedState([editor], detail: "2"), updateUser: { promoted })
 
-        await store.send(.grantAdminTapped) { $0.userToGrantAdmin = editor }
-        await store.send(.grantAdminConfirmed) {
-            $0.userToGrantAdmin = nil
-            $0.running.insert(.updatingRoles)
+        await store.send(.detail(.presented(.grantAdminTapped))) { $0.detail?.userToGrantAdmin = editor }
+        await store.send(.detail(.presented(.grantAdminConfirmed))) {
+            $0.detail?.userToGrantAdmin = nil
+            $0.detail?.running.insert(.updatingRoles)
         }
-        await store.receive(\.rolesResponse.success) {
-            $0.running.remove(.updatingRoles)
-            $0.users[id: "2"] = promoted
+        await store.receive(\.detail.presented.rolesResponse.success) {
+            $0.detail?.running.remove(.updatingRoles)
+            $0.detail?.user = promoted
+        }
+        await store.receive(\.detail.presented.delegate.updated) { $0.users[id: "2"] = promoted }
+        await store.receive(\.detail.presented.delegate.toast) {
             $0.toast = L10n.UserManagement.toastAdminGranted
         }
         #expect(calls.value == [.updateUser(
@@ -188,9 +200,9 @@ struct UserManagementAccountTests: UserManagementTestSupport {
         let user = makeUser(id: "2")
         let store = makeStore(loadedState([user], detail: "2"), updateUser: { user })
 
-        await store.send(.grantAdminTapped) { $0.userToGrantAdmin = user }
-        await store.send(.grantAdminCancelled) { $0.userToGrantAdmin = nil }
-        await store.send(.grantAdminConfirmed)
+        await store.send(.detail(.presented(.grantAdminTapped))) { $0.detail?.userToGrantAdmin = user }
+        await store.send(.detail(.presented(.grantAdminCancelled))) { $0.detail?.userToGrantAdmin = nil }
+        await store.send(.detail(.presented(.grantAdminConfirmed)))
         #expect(calls.value.isEmpty)
     }
 
@@ -198,17 +210,17 @@ struct UserManagementAccountTests: UserManagementTestSupport {
     func grantingAdminIsANoOpForAUserWhoIsAlreadyAdmin() async {
         let store = makeStore(loadedState([makeUser(id: "2", admin: true)], detail: "2"))
 
-        await store.send(.grantAdminTapped)
+        await store.send(.detail(.presented(.grantAdminTapped)))
         #expect(calls.value.isEmpty)
     }
 
     @Test
     func grantingAdminIsIgnoredWhileARoleUpdateIsRunning() async {
         var state = loadedState([makeUser(id: "2")], detail: "2")
-        state.running.insert(.updatingRoles)
+        state.detail?.running.insert(.updatingRoles)
         let store = makeStore(state)
 
-        await store.send(.grantAdminTapped)
+        await store.send(.detail(.presented(.grantAdminTapped)))
         #expect(calls.value.isEmpty)
     }
 
@@ -219,14 +231,14 @@ struct UserManagementAccountTests: UserManagementTestSupport {
             throw FilesClientError.serverMessage(statusCode: 403, message: TestFailure.adminRequired)
         })
 
-        await store.send(.grantAdminTapped) { $0.userToGrantAdmin = user }
-        await store.send(.grantAdminConfirmed) {
-            $0.userToGrantAdmin = nil
-            $0.running.insert(.updatingRoles)
+        await store.send(.detail(.presented(.grantAdminTapped))) { $0.detail?.userToGrantAdmin = user }
+        await store.send(.detail(.presented(.grantAdminConfirmed))) {
+            $0.detail?.userToGrantAdmin = nil
+            $0.detail?.running.insert(.updatingRoles)
         }
-        await store.receive(\.rolesResponse.failure) {
-            $0.running.remove(.updatingRoles)
-            $0.detailErrorMessage = TestFailure.adminRequired
+        await store.receive(\.detail.presented.rolesResponse.failure) {
+            $0.detail?.running.remove(.updatingRoles)
+            $0.detail?.errorMessage = TestFailure.adminRequired
         }
     }
 
@@ -235,11 +247,12 @@ struct UserManagementAccountTests: UserManagementTestSupport {
         let user = makeUser(id: "2")
         let store = makeStore(loadedState([makeUser(id: "1", admin: true), user], detail: "2"), deleteUser: {})
 
-        await store.send(.deleteUserTapped(user)) { $0.userToDelete = user }
-        await store.send(.deleteUserConfirmed) { $0.userToDelete = nil }
-        await store.receive(\.deleteUserResponse) {
+        await store.send(.detail(.presented(.deleteUserTapped(user)))) { $0.detail?.userToDelete = user }
+        await store.send(.detail(.presented(.deleteUserConfirmed))) { $0.detail?.userToDelete = nil }
+        await store.receive(\.detail.presented.deleteUserResponse)
+        await store.receive(\.detail.presented.delegate.deleted) {
             $0.users.remove(id: "2")
-            $0.detailUserID = nil
+            $0.detail = nil
             $0.toast = L10n.UserManagement.toastUserRemoved
         }
         #expect(calls.value == [.deleteUser(id: "2")])
@@ -250,23 +263,25 @@ struct UserManagementAccountTests: UserManagementTestSupport {
         let other = makeUser(id: "3")
         let store = makeStore(loadedState([makeUser(id: "2"), other], detail: "2"), deleteUser: {})
 
-        await store.send(.deleteUserTapped(other)) { $0.userToDelete = other }
-        await store.send(.deleteUserConfirmed) { $0.userToDelete = nil }
-        await store.receive(\.deleteUserResponse) {
+        await store.send(.detail(.presented(.deleteUserTapped(other)))) { $0.detail?.userToDelete = other }
+        await store.send(.detail(.presented(.deleteUserConfirmed))) { $0.detail?.userToDelete = nil }
+        await store.receive(\.detail.presented.deleteUserResponse)
+        await store.receive(\.detail.presented.delegate.deleted) {
             $0.users.remove(id: "3")
             $0.toast = L10n.UserManagement.toastUserRemoved
         }
+        await store.receive(\.detail.presented.listAnswered) { $0.detail?.otherUsers = [] }
         #expect(store.state.detailUserID == "2")
     }
 
     @Test
     func cancellingADeleteLeavesTheListAlone() async {
         let user = makeUser(id: "2")
-        let store = makeStore(loadedState([user]), deleteUser: {})
+        let store = makeStore(loadedState([user], detail: "2"), deleteUser: {})
 
-        await store.send(.deleteUserTapped(user)) { $0.userToDelete = user }
-        await store.send(.deleteUserCancelled) { $0.userToDelete = nil }
-        await store.send(.deleteUserConfirmed)
+        await store.send(.detail(.presented(.deleteUserTapped(user)))) { $0.detail?.userToDelete = user }
+        await store.send(.detail(.presented(.deleteUserCancelled))) { $0.detail?.userToDelete = nil }
+        await store.send(.detail(.presented(.deleteUserConfirmed)))
         #expect(calls.value.isEmpty)
     }
 
@@ -277,9 +292,11 @@ struct UserManagementAccountTests: UserManagementTestSupport {
             throw FilesClientError.serverMessage(statusCode: 400, message: "Cannot remove the last admin.")
         })
 
-        await store.send(.deleteUserTapped(admin)) { $0.userToDelete = admin }
-        await store.send(.deleteUserConfirmed) { $0.userToDelete = nil }
-        await store.receive(\.deleteUserResponse) { $0.detailErrorMessage = "Cannot remove the last admin." }
+        await store.send(.detail(.presented(.deleteUserTapped(admin)))) { $0.detail?.userToDelete = admin }
+        await store.send(.detail(.presented(.deleteUserConfirmed))) { $0.detail?.userToDelete = nil }
+        await store
+            .receive(\.detail.presented.deleteUserResponse) { $0.detail?.errorMessage = "Cannot remove the last admin."
+            }
         #expect(store.state.users[id: "1"] == admin)
         #expect(store.state.phase.errorMessage == nil)
     }

@@ -1,0 +1,44 @@
+import ComposableArchitecture
+import CoreModels
+import FilesClient
+@testable import FilesFeature
+import Foundation
+import Localization
+import Testing
+import TestUtils
+
+extension UserDetailFeatureTests {
+    @Test
+    func aListAnswerForAnotherUserIsIgnored() async {
+        let store = makeStore(makeState())
+
+        await store.send(.listAnswered(other, otherUsers: [user]))
+    }
+
+    @Test
+    func switchingEndsTheFormsRequestsAndStartsTheNewUsersScreenOver() async {
+        var state = makeState()
+        state.tab = .security
+        state.errorMessage = "x"
+        state.editDisplayName = "Typed"
+        state.running = [.savingProfile, .updatingRoles, .resettingSecurity]
+        state.volumes.volumes = [UserVolume(id: "v1", userId: "2", label: "A", path: "/a", accessMode: .readwrite)]
+        state.volumes.phase = .loaded
+        let store = makeStore(state)
+
+        await store.send(.switchedTo(other, otherUsers: [user], isOwnAccount: true)) {
+            $0.user = other
+            $0.otherUsers = [user]
+            $0.isOwnAccount = true
+            $0.tab = .profile
+            $0.errorMessage = nil
+            $0.running = []
+            $0.editDisplayName = "Joe"
+            $0.editUsername = "joe"
+            $0.editEmail = "joe@example.com"
+            $0.volumes.userID = "3"
+            $0.volumes.volumes = []
+            $0.volumes.phase = .idle
+        }
+    }
+}

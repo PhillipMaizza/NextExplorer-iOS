@@ -27,9 +27,9 @@ struct MainTabSessionStartTests: MainTabTestSupport {
         await store.send(.task) {
             $0.$offlineProgress.withLock { $0 = OfflineDownloadProgress() }
         }
-        await store.receive(\.settings.loadPreferences)
+        await store.receive(\.settings.preferences.loadPreferences)
         await store.receive(\.offline.autoSync)
-        await store.receive(\.settings.preferencesResponse.success) {
+        await store.receive(\.settings.preferences.preferencesResponse.success) {
             $0.settings.preferencesPhase = .loaded
         }
         #expect(!store.state.isOfflineBarVisible)

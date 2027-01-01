@@ -62,6 +62,7 @@ public struct RegularTransferProgressLabel: View {
             if let fraction {
                 Text(fraction.formatted(.percent.precision(.fractionLength(0))))
                     .monospacedDigit()
+                    .rollingNumber(fraction.formatted(.percent.precision(.fractionLength(0))))
                     .foregroundStyle(Color.primaryDS)
             }
         }

@@ -63,21 +63,21 @@ import CoreModels
                 $0.path.append(BrowseNavigation.screen(for: photos, serverURL: serverURL, openedFrom: $0.root))
                 $0.inspectorLeftOpenPaths = [""]
             }
-            await store.receive(\.path[id: 0].infoTapped) {
+            await store.receive(\.path[id: 0].inspector.infoTapped) {
                 $0.path[id: 0]?.infoItem = photos
                 $0.path[id: 0]?.infoPhase = .loading
             }
-            await store.receive(\.root.infoDismissed) {
+            await store.receive(\.root.inspector.infoDismissed) {
                 $0.root.infoItem = nil
                 $0.root.infoPhase = .idle
             }
             metadataGate.open()
-            await store.receive(\.path[id: 0].infoMetadataResponse.success) {
+            await store.receive(\.path[id: 0].inspector.infoMetadataResponse.success) {
                 $0.path[id: 0]?.infoPhase = .loaded
                 $0.path[id: 0]?.infoMetadata = metadata(of: photos)
             }
             usageGate.open()
-            await store.receive(\.path[id: 0].infoUsageResponse.success)
+            await store.receive(\.path[id: 0].inspector.infoUsageResponse.success)
         }
 
         @Test("Going back to a folder the inspector followed from selects and shows the folder just left")
@@ -101,17 +101,17 @@ import CoreModels
             await store.receive(\.root.tableSelectionChanged) {
                 $0.root.selectedItemIDs = [photos.id]
             }
-            await store.receive(\.root.infoTapped) {
+            await store.receive(\.root.inspector.infoTapped) {
                 $0.root.infoItem = photos
                 $0.root.infoPhase = .loading
             }
             metadataGate.open()
-            await store.receive(\.root.infoMetadataResponse.success) {
+            await store.receive(\.root.inspector.infoMetadataResponse.success) {
                 $0.root.infoPhase = .loaded
                 $0.root.infoMetadata = metadata(of: photos)
             }
             usageGate.open()
-            await store.receive(\.root.infoUsageResponse.success)
+            await store.receive(\.root.inspector.infoUsageResponse.success)
         }
 
         @Test("Going back to a folder that had no inspector closes it first, then goes back")
@@ -129,7 +129,7 @@ import CoreModels
             closed.infoPhase = .idle
 
             await store.send(.goBack)
-            await store.receive(\.path[id: 0].infoDismissed) {
+            await store.receive(\.path[id: 0].inspector.infoDismissed) {
                 $0.path[id: 0] = closed
             }
             await clock.advance(by: .seconds(DSMotion.quickFadeDuration))
@@ -152,7 +152,7 @@ import CoreModels
             let inbox = BrowseFixtures.folder(TestFolder.inbox, in: photos.id)
 
             await store.send(.goBack)
-            await store.receive(\.path[id: 0].infoDismissed) {
+            await store.receive(\.path[id: 0].inspector.infoDismissed) {
                 $0.path[id: 0]?.infoItem = nil
                 $0.path[id: 0]?.infoPhase = .idle
             }
@@ -177,7 +177,7 @@ import CoreModels
             closed.infoSource = .browse
 
             await store.send(.goBack)
-            await store.receive(\.path[id: 0].infoDismissed) {
+            await store.receive(\.path[id: 0].inspector.infoDismissed) {
                 $0.path[id: 0] = closed
             }
             await clock.advance(by: .seconds(DSMotion.quickFadeDuration))

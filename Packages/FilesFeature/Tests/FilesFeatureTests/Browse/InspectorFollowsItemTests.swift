@@ -60,20 +60,28 @@ struct InspectorFollowsItemTests {
     func deletingTheInspectedItemClosesTheInspector() async {
         let store = makeStore(showing: report, among: [report, notes])
 
-        await store.send(.deleteResponse(.success(BrowseFeature.DeleteResult(removedIDs: [TestPath.docsReportPDF])))) {
+        await store
+            .send(.delete(.deleteResponse(.success(BrowseFeature.DeleteResult(removedIDs: [TestPath.docsReportPDF])))))
+        await store.receive(\.delete.delegate.deleted) {
             $0.items = [notes]
             $0.infoItem = nil
             $0.infoPhase = .idle
         }
+        await store.receive(\.delegate.contentsChanged)
+        await store.receive(.delegate(.removed))
     }
 
     @Test("Deleting another item keeps the inspector open on its item")
     func removingAnotherItemKeepsTheInspectorOpen() async {
         let store = makeStore(showing: report, among: [report, notes])
 
-        await store.send(.deleteResponse(.success(BrowseFeature.DeleteResult(removedIDs: [TestPath.docsNotes])))) {
+        await store
+            .send(.delete(.deleteResponse(.success(BrowseFeature.DeleteResult(removedIDs: [TestPath.docsNotes])))))
+        await store.receive(\.delete.delegate.deleted) {
             $0.items = [report]
         }
+        await store.receive(\.delegate.contentsChanged)
+        await store.receive(.delegate(.removed))
     }
 
     @Test("Renaming the inspected item repoints the inspector and loads the new path")
@@ -103,7 +111,9 @@ struct InspectorFollowsItemTests {
             $0.infoItem = renamed
             $0.infoPhase = .loading
         }
-        await store.receive(\.infoMetadataResponse.success) {
+        await store.receive(\.delegate.contentsChanged)
+        await store.receive(.delegate(.renamed))
+        await store.receive(\.inspector.infoMetadataResponse.success) {
             $0.infoPhase = .loaded
             $0.infoMetadata = metadata
         }
@@ -121,6 +131,8 @@ struct InspectorFollowsItemTests {
             $0.items = [report, renamedNotes]
             $0.$undoStack.withLock { $0 = [FileUndoEntry(.renamed(renamedNotes, previousName: SampleName.notesText))] }
         }
+        await store.receive(\.delegate.contentsChanged)
+        await store.receive(.delegate(.renamed))
     }
 
     @Test("A selected row stays selected under its new name")
@@ -138,6 +150,8 @@ struct InspectorFollowsItemTests {
             $0.selectedItemIDs = [report.id, renamedNotes.id]
             $0.$undoStack.withLock { $0 = [FileUndoEntry(.renamed(renamedNotes, previousName: SampleName.notesText))] }
         }
+        await store.receive(\.delegate.contentsChanged)
+        await store.receive(.delegate(.renamed))
     }
 
     // MARK: The selection moves
@@ -172,7 +186,7 @@ struct InspectorFollowsItemTests {
         }
         #expect(fetched.value.isEmpty)
         await clock.advance(by: BrowseFeature.Constants.inspectorFollowDelay)
-        await store.receive(\.infoMetadataResponse.success) {
+        await store.receive(\.inspector.infoMetadataResponse.success) {
             $0.infoPhase = .loaded
             $0.infoMetadata = metadata(of: notes)
         }
@@ -208,7 +222,7 @@ struct InspectorFollowsItemTests {
             $0.infoItem = draft
         }
         await clock.advance(by: BrowseFeature.Constants.inspectorFollowDelay)
-        await store.receive(\.infoMetadataResponse.success) {
+        await store.receive(\.inspector.infoMetadataResponse.success) {
             $0.infoPhase = .loaded
             $0.infoMetadata = metadata(of: draft)
         }
@@ -232,21 +246,24 @@ struct InspectorFollowsItemTests {
             $0.filesClient.fetchUsage = { _, _ in usage }
         }
 
-        await store.send(.newFolderResponse(.success(folder))) {
+        await store.send(.newItem(.newFolderResponse(.success(folder)))) {
+            $0.$undoStack.withLock { $0 = [FileUndoEntry(.madeNew(folder))] }
+        }
+        await store.receive(\.newItem.delegate.created) {
             $0.items = [report, folder]
             $0.selectedItemIDs = [folder.id]
             $0.scrollTargetID = folder.id
-            $0.$undoStack.withLock { $0 = [FileUndoEntry(.madeNew(folder))] }
             $0.createdFolderIDs = [folder.id]
             $0.infoItem = folder
             $0.infoPhase = .loading
         }
+        await store.receive(\.delegate.contentsChanged)
         await clock.advance(by: BrowseFeature.Constants.inspectorFollowDelay)
-        await store.receive(\.infoMetadataResponse.success) {
+        await store.receive(\.inspector.infoMetadataResponse.success) {
             $0.infoPhase = .loaded
             $0.infoMetadata = metadata(of: folder)
         }
-        await store.receive(\.infoUsageResponse.success) {
+        await store.receive(\.inspector.infoUsageResponse.success) {
             $0.infoUsage = usage
         }
     }

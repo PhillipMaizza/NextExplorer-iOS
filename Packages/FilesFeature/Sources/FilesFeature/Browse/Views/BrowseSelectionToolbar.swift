@@ -33,7 +33,7 @@ struct BrowseSelectionActionsMenu: View {
     var body: some View {
         SelectionActionsMenu(
             availability: store.selectionAvailability,
-            onInfo: { store.send(.infoTapped($0)) },
+            onInfo: { store.send(.inspector(.infoTapped($0))) },
             onRename: { store.send(.renameTapped($0)) },
             onShareLink: onShareLink,
             onShareKept: { store.send(.keptShareTapped(store.selectedItems)) },

@@ -69,16 +69,18 @@ struct SettingsView: View {
             ? .constant(nil)
             : $store.scope(
                 state: \.changePassword,
-                action: \.changePassword
+                action: \.security.changePassword
             )
     }
 
     private var twoFactorDestination: Binding<StoreOf<TwoFactorFeature>?> {
-        AccountConfirmations.isHostedByWindow ? .constant(nil) : $store.scope(state: \.twoFactor, action: \.twoFactor)
+        AccountConfirmations.isHostedByWindow
+            ? .constant(nil)
+            : $store.scope(state: \.twoFactor, action: \.security.twoFactor)
     }
 
     private var apiTokensDestination: Binding<StoreOf<APITokensFeature>?> {
-        $store.scope(state: \.apiTokens, action: \.apiTokens)
+        $store.scope(state: \.apiTokens, action: \.security.apiTokens)
     }
 
     var body: some View {
@@ -169,7 +171,7 @@ struct SettingsView: View {
     private func serverDetailsDestination(_ content: some View) -> some View {
         content.navigationDestination(item: $store.scope(
             state: \.serverDetails,
-            action: \.serverDetails
+            action: \.admin.serverDetails
         )) { serverDetailsStore in
             ServerDetailsView(store: serverDetailsStore)
         }
@@ -196,7 +198,7 @@ struct SettingsView: View {
     private func offlineDestination(_ content: some View) -> some View {
         content.navigationDestination(item: $store.scope(
             state: \.offlineManage,
-            action: \.offlineManage
+            action: \.offline.offlineManage
         )) { manageStore in
             OfflineManageView(store: manageStore)
         }
@@ -205,7 +207,7 @@ struct SettingsView: View {
     private func userManagementDestination(_ content: some View) -> some View {
         content.navigationDestination(item: $store.scope(
             state: \.userManagement,
-            action: \.userManagement
+            action: \.admin.userManagement
         )) { userManagementStore in
             UserManagementView(store: userManagementStore)
         }
@@ -253,8 +255,8 @@ struct SettingsView: View {
             message: L10n.Settings.removeAllDownloadsMessage,
             confirmTitle: L10n.Settings.removeAllDownloadsConfirm,
             role: .destructive,
-            onConfirm: { store.send(.removeAllDownloadsConfirmed) },
-            onDismiss: { store.send(.removeAllDownloadsCancelled) }
+            onConfirm: { store.send(.storage(.removeAllDownloadsConfirmed)) },
+            onDismiss: { store.send(.storage(.removeAllDownloadsCancelled)) }
         )
     }
 
@@ -265,8 +267,8 @@ struct SettingsView: View {
             message: L10n.Settings.clearCacheMessage,
             confirmTitle: L10n.Settings.clearCacheConfirm,
             role: .destructive,
-            onConfirm: { store.send(.clearCacheConfirmed) },
-            onDismiss: { store.send(.clearCacheCancelled) }
+            onConfirm: { store.send(.storage(.clearCacheConfirmed)) },
+            onDismiss: { store.send(.storage(.clearCacheCancelled)) }
         )
     }
 
@@ -277,8 +279,8 @@ struct SettingsView: View {
             message: L10n.Offline.removeConfirmMessage,
             confirmTitle: L10n.Offline.removeConfirm,
             role: .destructive,
-            onConfirm: { store.send(.removeOfflineConfirmed) },
-            onDismiss: { store.send(.removeOfflineCancelled) }
+            onConfirm: { store.send(.offline(.removeOfflineConfirmed)) },
+            onDismiss: { store.send(.offline(.removeOfflineCancelled)) }
         )
     }
 
@@ -288,7 +290,10 @@ struct SettingsView: View {
             // On the Mac the main window hosts these too, for its sidebar account menu; whichever
             // window raised a prompt shows it.
             .modifier(AccountConfirmations(store: store))
-            .dsSheet(item: $store.scope(state: \.clientCertificate, action: \.clientCertificate)) { certificateStore in
+            .dsSheet(item: $store.scope(
+                state: \.clientCertificate,
+                action: \.security.clientCertificate
+            )) { certificateStore in
                 ClientCertificateSheet(store: certificateStore)
             }
             .dsAlert(isPresented: isConfirmingRemoveAllDownloads) {
@@ -299,17 +304,11 @@ struct SettingsView: View {
             }
             .modifier(TipJarPresentation(store: store, host: .settings))
             .modifier(SettingsSavedToast(store: store))
-            // Here rather than on its section: a sheet attached inside a `List` section may not present.
+            .modifier(FolderPickerSheets(store: store))
             .sheet(item: $store.scope(
-                state: \.uploadDefaults.folderPicker,
-                action: \.uploadDefaults.folderPicker
-            )) { pickerStore in
-                DestinationPickerView(store: pickerStore)
-            }
-            .sheet(item: $store.scope(state: \.launchFolderPicker, action: \.launchFolderPicker)) { pickerStore in
-                DestinationPickerView(store: pickerStore)
-            }
-            .sheet(item: $store.scope(state: \.offlineSelection, action: \.offlineSelection)) { selectionStore in
+                state: \.offlineSelection,
+                action: \.offline.offlineSelection
+            )) { selectionStore in
                 if isRegularLayout {
                     RegularOfflineSelectionSheet(store: selectionStore)
                 } else {
@@ -324,7 +323,7 @@ struct SettingsView: View {
             }
             .onChange(of: store.offlineProgress.phase) { _, phase in
                 if phase == .completed {
-                    store.send(.refreshOfflineSize)
+                    store.send(.offline(.refreshOfflineSize))
                 }
             }
     }
@@ -335,7 +334,7 @@ struct SettingsView: View {
             set: { newValue in
                 userManagementToast = newValue
                 if newValue == nil {
-                    store.send(.userManagement(.presented(.toastDismissed)))
+                    store.send(.admin(.userManagement(.presented(.toastDismissed))))
                 }
             }
         )
@@ -345,5 +344,26 @@ struct SettingsView: View {
 #Preview("Settings") {
     NavigationStack {
         SettingsView(store: Store(initialState: .preview) { SettingsFeature() })
+    }
+}
+
+/// Here rather than on their sections: a sheet attached inside a `List` section may not present.
+private struct FolderPickerSheets: ViewModifier {
+    @Bindable var store: StoreOf<SettingsFeature>
+
+    func body(content: Content) -> some View {
+        content
+            .sheet(item: $store.scope(
+                state: \.uploadDefaults.folderPicker,
+                action: \.uploadDefaults.folderPicker
+            )) { pickerStore in
+                DestinationPickerView(store: pickerStore)
+            }
+            .sheet(item: $store.scope(
+                state: \.launchFolderPicker,
+                action: \.preferences.launchFolderPicker
+            )) { pickerStore in
+                DestinationPickerView(store: pickerStore)
+            }
     }
 }

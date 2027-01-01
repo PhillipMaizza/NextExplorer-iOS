@@ -114,6 +114,18 @@ public extension BrowseFeature.State {
         set { nameSheet[presenting: .newFile] = newValue }
     }
 
+    var transferProgress: Double? {
+        transferPhase.progress
+    }
+
+    var pendingTransferRetry: BrowseFeature.TransferRetry? {
+        transferPhase.retry
+    }
+
+    var transferConflict: BrowseFeature.TransferConflict? {
+        transferPhase.conflict
+    }
+
     var isPerformingFileAction: Bool {
         get { inFlight.contains(.fileAction) }
         set { inFlight.set(.fileAction, to: newValue) }

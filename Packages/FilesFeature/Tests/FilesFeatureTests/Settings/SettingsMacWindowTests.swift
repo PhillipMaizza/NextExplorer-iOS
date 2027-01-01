@@ -68,7 +68,7 @@ struct SettingsMacWindowTests: SettingsFeatureTestSupport {
         let store = makeStore(state: state(user: admin, category: .files, isThumbnailsDirty: true))
 
         await store.send(.categoryLeft(.thumbnails))
-        await store.receive(\.adminPaneLeft) { $0.thumbnailSettings = nil }
+        await store.receive(\.admin.paneLeft) { $0.thumbnailSettings = nil }
     }
 
     @Test
@@ -78,7 +78,7 @@ struct SettingsMacWindowTests: SettingsFeatureTestSupport {
         let store = makeStore(state: tokens)
 
         await store.send(.categoryLeft(.apiTokens))
-        await store.receive(\.apiTokens.dismiss) { $0.apiTokens = nil }
+        await store.receive(\.security.apiTokens.dismiss) { $0.apiTokens = nil }
     }
 
     @Test
@@ -94,7 +94,7 @@ struct SettingsMacWindowTests: SettingsFeatureTestSupport {
 
         await store.send(.macWindowAppeared) { $0.windowOwnerAccountID = $0.accountID }
         await store.send(.macWindowDisappeared)
-        await store.receive(\.adminPaneLeft)
+        await store.receive(\.admin.paneLeft)
 
         let dirty = makeStore(state: state(user: admin, category: .thumbnails, isThumbnailsDirty: true))
         await dirty.send(.macWindowAppeared) { $0.windowOwnerAccountID = $0.accountID }

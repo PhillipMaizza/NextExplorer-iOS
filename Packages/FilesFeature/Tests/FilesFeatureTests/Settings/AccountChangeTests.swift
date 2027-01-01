@@ -47,9 +47,9 @@ struct AccountChangeTests: SettingsFeatureTestSupport {
         let store = makeStore(state: state)
 
         if from == expected {
-            await store.send(.signOutButtonTapped)
+            await store.send(.account(.signOutButtonTapped))
         } else {
-            await store.send(.signOutButtonTapped) { $0.accountChange = expected }
+            await store.send(.account(.signOutButtonTapped)) { $0.accountChange = expected }
         }
     }
 
@@ -67,9 +67,9 @@ struct AccountChangeTests: SettingsFeatureTestSupport {
         let store = makeStore(state: state)
 
         if from == expected {
-            await store.send(.cancelSignOutTapped)
+            await store.send(.account(.cancelSignOutTapped))
         } else {
-            await store.send(.cancelSignOutTapped) { $0.accountChange = expected }
+            await store.send(.account(.cancelSignOutTapped)) { $0.accountChange = expected }
         }
     }
 
@@ -86,8 +86,9 @@ struct AccountChangeTests: SettingsFeatureTestSupport {
         state.accountChange = from
         let store = makeStore(state: state)
 
-        await store.send(.confirmSignOutTapped)
+        await store.send(.account(.confirmSignOutTapped))
         if signsOut {
+            await store.receive(\.account.delegate)
             await store.receive(\.delegate, .signOutButtonTapped)
         }
     }

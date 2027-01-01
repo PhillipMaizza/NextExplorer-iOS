@@ -17,21 +17,35 @@ struct UserManagementDetailTests: UserManagementTestSupport {
 
     @Test
     func tappingAUserOpensDetailAndSeedsTheProfileForm() async {
-        var state = loadedState([makeUser(id: "2")])
-        state.detailTab = .security
-        state.detailErrorMessage = TestValue.outdated
+        let user = makeUser(id: "2")
+        let state = loadedState([user])
         let store = makeStore(state)
 
         await store.send(.userTapped("2")) {
-            $0.detailUserID = "2"
-            $0.detailTab = .profile
-            $0.detailErrorMessage = nil
-            $0.editDisplayName = TestUser.user2Name
-            $0.editUsername = TestUser.user2
-            $0.editEmail = TestUser.user2Email
+            $0.detail = detailState(of: user, in: state)
         }
         #expect(volumeLoads.value.isEmpty)
         #expect(featureCalls.value == 0)
+        #expect(store.state.detail?.editDisplayName == TestUser.user2Name)
+        #expect(store.state.detail?.editUsername == TestUser.user2)
+        #expect(store.state.detail?.editEmail == TestUser.user2Email)
+    }
+
+    @Test
+    func tappingTheOpenUserAgainStartsItsScreenOver() async {
+        let user = makeUser(id: "2")
+        var state = loadedState([user], detail: "2")
+        state.detail?.tab = .security
+        state.detail?.errorMessage = TestValue.outdated
+        state.detail?.editDisplayName = TestValue.renamed
+        let store = makeStore(state)
+
+        await store.send(.userTapped("2"))
+        await store.receive(\.detail.presented.reopened) {
+            $0.detail?.tab = .profile
+            $0.detail?.errorMessage = nil
+            $0.detail?.editDisplayName = TestUser.user2Name
+        }
     }
 
     @Test
@@ -43,15 +57,14 @@ struct UserManagementDetailTests: UserManagementTestSupport {
 
     @Test
     func openingDetailRetriesAFailedFeatureFlagLoad() async {
-        var state = loadedState([makeUser(id: "2")])
+        let user = makeUser(id: "2")
+        var state = loadedState([user])
         state.isUserVolumesEnabled = nil
+        let opened = state
         let store = makeStore(state, features: { ServerFeatures(isUserVolumesEnabled: true) })
 
         await store.send(.userTapped("2")) {
-            $0.detailUserID = "2"
-            $0.editDisplayName = TestUser.user2Name
-            $0.editUsername = TestUser.user2
-            $0.editEmail = TestUser.user2Email
+            $0.detail = detailState(of: user, in: opened)
         }
         await store.receive(\.featuresResponse) {
             $0.isUserVolumesEnabled = true
@@ -61,21 +74,19 @@ struct UserManagementDetailTests: UserManagementTestSupport {
 
     @Test
     func openingDetailLoadsVolumesWhenTheFeatureIsOn() async {
-        let store = makeStore(
-            loadedState([makeUser(id: "2")], isVolumesEnabled: true),
-            volumes: { [projects] _ in [projects] }
-        )
+        let user = makeUser(id: "2")
+        let state = loadedState([user], isVolumesEnabled: true)
+        let store = makeStore(state, volumes: { [projects] _ in [projects] })
 
         await store.send(.userTapped("2")) {
-            $0.detailUserID = "2"
-            $0.editDisplayName = TestUser.user2Name
-            $0.editUsername = TestUser.user2
-            $0.editEmail = TestUser.user2Email
-            $0.volumesPhase = .loading
+            $0.detail = detailState(of: user, in: state)
         }
-        await store.receive(\.volumesResponse.success) {
-            $0.volumesPhase = .loaded
-            $0.volumes = [projects]
+        await store.receive(\.detail.presented.volumes.load) {
+            $0.detail?.volumes.phase = .loading
+        }
+        await store.receive(\.detail.presented.volumes.volumesResponse.success) {
+            $0.detail?.volumes.phase = .loaded
+            $0.detail?.volumes.volumes = [projects]
         }
         #expect(volumeLoads.value == ["2"])
     }
@@ -87,13 +98,13 @@ struct UserManagementDetailTests: UserManagementTestSupport {
             volumes: { _ in throw FilesClientError.server(statusCode: 500) }
         )
 
-        await store.send(.detailTabChanged(.volumes)) {
-            $0.detailTab = .volumes
-            $0.volumesPhase = .loading
+        await store.send(.detail(.presented(.tabChanged(.volumes)))) { $0.detail?.tab = .volumes }
+        await store.receive(\.detail.presented.volumes.load) { $0.detail?.volumes.phase = .loading }
+        await store.receive(\.detail.presented.volumes.volumesResponse.failure) {
+            $0.detail?.volumes.phase = .failed(L10n.Error.server(500))
         }
-        await store.receive(\.volumesResponse.failure) {
-            $0.volumesPhase = .failed(L10n.Error.server(500))
-            $0.detailErrorMessage = L10n.Error.server(500)
+        await store.receive(\.detail.presented.volumes.delegate.failed) {
+            $0.detail?.errorMessage = L10n.Error.server(500)
         }
     }
 
@@ -104,20 +115,18 @@ struct UserManagementDetailTests: UserManagementTestSupport {
             volumes: { [projects] _ in [projects] }
         )
 
-        await store.send(.detailTabChanged(.security)) { $0.detailTab = .security }
+        await store.send(.detail(.presented(.tabChanged(.security)))) { $0.detail?.tab = .security }
         #expect(volumeLoads.value.isEmpty)
 
-        await store.send(.detailTabChanged(.volumes)) {
-            $0.detailTab = .volumes
-            $0.volumesPhase = .loading
-        }
-        await store.receive(\.volumesResponse.success) {
-            $0.volumesPhase = .loaded
-            $0.volumes = [projects]
+        await store.send(.detail(.presented(.tabChanged(.volumes)))) { $0.detail?.tab = .volumes }
+        await store.receive(\.detail.presented.volumes.load) { $0.detail?.volumes.phase = .loading }
+        await store.receive(\.detail.presented.volumes.volumesResponse.success) {
+            $0.detail?.volumes.phase = .loaded
+            $0.detail?.volumes.volumes = [projects]
         }
 
-        await store.send(.detailTabChanged(.security)) { $0.detailTab = .security }
-        await store.send(.detailTabChanged(.volumes)) { $0.detailTab = .volumes }
+        await store.send(.detail(.presented(.tabChanged(.security)))) { $0.detail?.tab = .security }
+        await store.send(.detail(.presented(.tabChanged(.volumes)))) { $0.detail?.tab = .volumes }
         #expect(volumeLoads.value == ["2"])
     }
 
@@ -125,34 +134,28 @@ struct UserManagementDetailTests: UserManagementTestSupport {
     func theVolumesTabNeverLoadsWhenTheFeatureIsOff() async {
         let store = makeStore(loadedState([makeUser(id: "2")], detail: "2"), volumes: { _ in [] })
 
-        await store.send(.detailTabChanged(.volumes)) { $0.detailTab = .volumes }
+        await store.send(.detail(.presented(.tabChanged(.volumes)))) { $0.detail?.tab = .volumes }
         #expect(volumeLoads.value.isEmpty)
     }
 
     @Test
     func dismissingTheDetailDropsAVolumesLoadStillInFlight() async {
         let gate = AsyncGate()
-        let store = makeStore(
-            loadedState([makeUser(id: "2")], isVolumesEnabled: true),
-            volumes: { [projects] _ in
-                try await gate.wait()
-                return [projects]
-            }
-        )
+        let user = makeUser(id: "2")
+        let state = loadedState([user], isVolumesEnabled: true)
+        let store = makeStore(state, volumes: { [projects] _ in
+            try await gate.wait()
+            return [projects]
+        })
 
         await store.send(.userTapped("2")) {
-            $0.detailUserID = "2"
-            $0.editDisplayName = TestUser.user2Name
-            $0.editUsername = TestUser.user2
-            $0.editEmail = TestUser.user2Email
-            $0.volumesPhase = .loading
+            $0.detail = detailState(of: user, in: state)
         }
-        await store.send(.detailDismissed) {
-            $0.detailUserID = nil
-            $0.volumesPhase = .idle
+        await store.receive(\.detail.presented.volumes.load) {
+            $0.detail?.volumes.phase = .loading
         }
+        await store.send(.detailDismissed) { $0.detail = nil }
         await store.finish()
-        #expect(store.state.volumes.isEmpty)
     }
 
     @Test
@@ -164,13 +167,11 @@ struct UserManagementDetailTests: UserManagementTestSupport {
             return unchanged
         })
 
-        await store
-            .send(.binding(.set(\.editDisplayName, TestValue.renamed))) { $0.editDisplayName = TestValue.renamed }
-        await store.send(.saveProfileTapped) { $0.running.insert(.savingProfile) }
-        await store.send(.detailDismissed) {
-            $0.detailUserID = nil
-            $0.running.remove(.savingProfile)
+        await store.send(.detail(.presented(.binding(.set(\.editDisplayName, TestValue.renamed))))) {
+            $0.detail?.editDisplayName = TestValue.renamed
         }
+        await store.send(.detail(.presented(.saveProfileTapped))) { $0.detail?.running.insert(.savingProfile) }
+        await store.send(.detailDismissed) { $0.detail = nil }
         await store.finish()
         #expect(store.state.toast == nil)
     }
@@ -180,20 +181,19 @@ struct UserManagementDetailTests: UserManagementTestSupport {
         let gate = AsyncGate()
         let first = makeUser(id: "2")
         let second = makeUser(id: "3")
-        let store = makeStore(loadedState([first, second], detail: "2"), updateUser: {
+        let state = loadedState([first, second], detail: "2")
+        let store = makeStore(state, updateUser: {
             try await gate.wait()
             return first
         })
 
-        await store
-            .send(.binding(.set(\.editDisplayName, TestValue.renamed))) { $0.editDisplayName = TestValue.renamed }
-        await store.send(.saveProfileTapped) { $0.running.insert(.savingProfile) }
-        await store.send(.userTapped("3")) {
-            $0.detailUserID = "3"
-            $0.running.remove(.savingProfile)
-            $0.editDisplayName = second.displayName ?? ""
-            $0.editUsername = second.username
-            $0.editEmail = second.email ?? ""
+        await store.send(.detail(.presented(.binding(.set(\.editDisplayName, TestValue.renamed))))) {
+            $0.detail?.editDisplayName = TestValue.renamed
+        }
+        await store.send(.detail(.presented(.saveProfileTapped))) { $0.detail?.running.insert(.savingProfile) }
+        await store.send(.userTapped("3"))
+        await store.receive(\.detail.presented.switchedTo) {
+            $0.detail = detailState(of: second, in: state)
         }
         await store.finish()
         #expect(store.state.toast == nil)
@@ -204,10 +204,18 @@ struct UserManagementDetailTests: UserManagementTestSupport {
         let user = makeUser(id: "2")
         let store = makeStore(loadedState([user], detail: "2"))
 
-        await store.send(.grantAdminTapped) { $0.userToGrantAdmin = user }
-        await store.send(.detailDismissed) {
-            $0.detailUserID = nil
-            $0.userToGrantAdmin = nil
-        }
+        await store.send(.detail(.presented(.grantAdminTapped))) { $0.detail?.userToGrantAdmin = user }
+        await store.send(.detailDismissed) { $0.detail = nil }
+    }
+
+    @Test
+    func volumeFieldWritesAreDroppedWhileNoSheetIsOpen() async {
+        let store = makeStore(loadedState([makeUser(id: "2")], detail: "2"))
+
+        await store.send(.detail(.presented(.volumes(.binding(.set(\.volumeLabel, "media"))))))
+        await store.send(.detail(.presented(.volumes(.binding(.set(\.volumeAccessMode, .readonly))))))
+
+        #expect(store.state.detail?.volumes.volumeLabel.isEmpty == true)
+        #expect(store.state.detail?.volumes.volumeAccessMode == .readwrite)
     }
 }

@@ -2,7 +2,6 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import FilesClient
-import FolderPickerFeature
 import Foundation
 import Localization
 
@@ -69,6 +68,7 @@ public struct FavoritesFeature {
         public var isSelecting = false
         public var selectedFavoriteIDs: Set<Favorite.ID> = []
         public var bulkRemovePhase: ConfirmPhase = .idle
+        public var removingIDs: Set<Favorite.ID> = []
         /// Browsing into a favorited folder pushes here, same shape as `BrowseTabFeature`:
         /// this keeps navigation inside the Favorites tab rather than jumping to Browse.
         public var path = StackState<BrowseFeature.State>()

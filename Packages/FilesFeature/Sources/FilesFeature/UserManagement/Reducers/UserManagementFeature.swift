@@ -2,7 +2,6 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import FilesClient
-import FolderPickerFeature
 import Foundation
 import Localization
 import SwiftUI
@@ -20,23 +19,6 @@ public struct UserManagementFeature {
         /// User list and feature flag load. A new load supersedes any in flight one.
         case load
         case reload
-        /// Per user volume loads, so switching users mid fetch can't land stale volumes.
-        case volumes
-        /// Profile save for the open detail user. Its own id so it can't silently cancel a
-        /// concurrent grant or delete, and vice versa; all three are cancelled with the detail.
-        case saveProfile
-        /// Grant admin for the open detail user, cancelled with the detail.
-        case grantRole
-        /// Delete for the open detail user, cancelled with the detail.
-        case deleteUser
-        /// Unlock, two factor reset or passkey reset for the open detail user, cancelled with the detail.
-        case securityReset
-        /// Volume assign and update for the open detail user, cancelled with the detail. Separate
-        /// from `volumeRemoval` so removing a volume can't cancel a save whose sheet is spinning.
-        case volumeSave
-        /// Removal of one volume, cancelled with the detail. Per volume so confirming the same one twice
-        /// runs a single DELETE (the second would 404) while two different volumes both complete.
-        case volumeRemoval(String)
         case createUser
         case setPassword
     }
@@ -73,6 +55,15 @@ public struct UserManagementFeature {
                 : nil
         }
 
+        var request: CreateUserRequest {
+            CreateUserRequest(
+                email: email.trimmed,
+                username: username.trimmed.isEmpty ? nil : username.trimmed,
+                password: password,
+                isAdmin: isAdmin
+            )
+        }
+
         var isSubmitEnabled: Bool {
             CredentialRules.isEmailShaped(email)
                 && CredentialRules.isPasswordLongEnough(password)
@@ -101,46 +92,6 @@ public struct UserManagementFeature {
         }
     }
 
-    /// Local state for the Assign or Edit Volume sheet. `editingVolumeID == nil` means add.
-    public struct VolumeSheetState: Equatable, Sendable {
-        public var userID: String
-        public var editingVolumeID: String?
-        public var label = ""
-        public var selectedPath = ""
-        public var accessMode: ShareAccessMode = .readwrite
-        public var isSubmitting = false
-        public var errorMessage: String?
-        public var browsePhase: DataPhase = .idle
-        public var listing: AdminDirectoryListing?
-        var otherVolumes: [UserVolume] = []
-
-        var isEditing: Bool {
-            editingVolumeID != nil
-        }
-
-        var isSubmitEnabled: Bool {
-            !label.trimmed.isEmpty && !selectedPath.trimmed.isEmpty && !isSubmitting && labelError == nil
-                && pathError == nil
-        }
-
-        var labelError: String? {
-            if ReservedVolumeLabel.contains(label) {
-                return L10n.UserDetail.volumeErrorReservedLabel(label.trimmed)
-            }
-            return otherVolumes.contains { $0.label == label.trimmed } ? L10n.UserDetail.volumeErrorLabelTaken : nil
-        }
-
-        var pathError: String? {
-            guard !isEditing, !selectedPath.trimmed.isEmpty else { return nil }
-            let path = URL(fileURLWithPath: selectedPath).standardizedFileURL.path
-            return otherVolumes.contains { $0.path == path } ? L10n.UserDetail.volumeErrorPathTaken : nil
-        }
-    }
-
-    public enum Operation: Sendable {
-        case savingProfile, updatingRoles, resettingSecurity
-    }
-
     @ObservableState
     public struct State: Equatable {
         public let serverURL: URL
@@ -156,54 +107,13 @@ public struct UserManagementFeature {
         /// shouldn't block the user list, so a failed one is retried once when a detail screen opens.
         public var isUserVolumesEnabled: Bool?
 
-        public var detailUserID: User.ID?
-        public var detailTab: DetailTab = .profile
-        public var detailErrorMessage: String?
-
-        /// Independent writes that can overlap.
-        public var running: Set<Operation> = []
-
-        // Profile form, seeded from the selected user each time detail opens.
-        public var editDisplayName = ""
-        public var editUsername = ""
-        public var editEmail = ""
-        public var isSavingProfile: Bool {
-            running.contains(.savingProfile)
+        @Presents public var detail: UserDetailFeature.State?
+        public var detailUserID: User.ID? {
+            detail.flatMap { users[id: $0.user.id]?.id }
         }
 
-        public var isUpdatingRoles: Bool {
-            running.contains(.updatingRoles)
-        }
-
-        /// Pending two factor or passkey reset confirmation for the detail user. Both drop a
-        /// sign in protection, so they ask first; releasing a lock does not.
-        public var securityResetToConfirm: UserSecurityReset?
-        public var isResettingSecurity: Bool {
-            running.contains(.resettingSecurity)
-        }
-
-        /// Whether the two factor or passkey confirmation is on screen; a lock release never asks.
-        var isConfirmingSecurityReset: Bool {
-            securityResetToConfirm?.confirmTitle != nil
-        }
-
-        public var volumes: IdentifiedArrayOf<UserVolume> = []
-        /// The current detail user's volumes load. `.loaded` stops a user with genuinely zero
-        /// volumes from hitting the endpoint again on every tab switch.
-        public var volumesPhase: DataPhase = .idle
-        public var volumeToRemove: UserVolume?
-        /// Volumes whose DELETE is in flight. A second confirm for one of them is ignored: cancelling
-        /// the first request only stops listening for it, so the server could apply it and then 404 the
-        /// second.
-        public var removingVolumeIDs: Set<String> = []
-
-        public var userToDelete: User?
-        /// Pending "Grant Admin" confirmation. The server refuses to demote an admin, so the
-        /// grant is irreversible from the app and always asks first.
-        public var userToGrantAdmin: User?
         public var createSheet: CreateUserState?
         public var passwordSheet: PasswordSheetState?
-        public var volumeSheet: VolumeSheetState?
 
         /// Set by a successful mutation; the view turns it into a toast, then clears it.
         public var toast: String?
@@ -211,14 +121,6 @@ public struct UserManagementFeature {
         public init(serverURL: URL, currentUserID: String) {
             self.serverURL = serverURL
             self.currentUserID = currentUserID
-        }
-
-        public var detailUser: User? {
-            detailUserID.flatMap { users[id: $0] }
-        }
-
-        public var isViewingOwnAccount: Bool {
-            detailUserID == currentUserID
         }
 
         /// Substring filter on display name, username and email, then sorted per the sort
@@ -251,46 +153,6 @@ public struct UserManagementFeature {
         public var isSearchWithoutResults: Bool {
             !searchQuery.trimmed.isEmpty && !users.isEmpty && displayedUsers.isEmpty
         }
-
-        public var isProfileDirty: Bool {
-            guard let user = detailUser else { return false }
-            return editDisplayName != (user.displayName ?? "")
-                || editUsername != user.username
-                || editEmail != (user.email ?? "")
-        }
-
-        /// Inline error for the Profile email field. The server requires a non empty email and
-        /// 409s on a duplicate; the shape check is a client side nicety.
-        public var profileEmailError: String? {
-            if editEmail.trimmed.isEmpty {
-                return L10n.UserManagement.errorEmailRequired
-            }
-            guard CredentialRules.isEmailShaped(editEmail) else { return L10n.UserManagement.errorEmailInvalid }
-            let key = CredentialRules.emailKey(editEmail)
-            return otherUsers.contains { $0.email.map(CredentialRules.emailKey) == key }
-                ? L10n.UserManagement.errorEmailTaken
-                : nil
-        }
-
-        /// The server stores a blank username as `null`, which can't decode back, so the form
-        /// refuses to submit an empty one.
-        public var profileUsernameError: String? {
-            if editUsername.trimmed.isEmpty {
-                return L10n.UserManagement.errorUsernameRequired
-            }
-            let key = CredentialRules.usernameKey(editUsername)
-            return otherUsers.contains { CredentialRules.usernameKey($0.username) == key }
-                ? L10n.UserManagement.errorUsernameTaken
-                : nil
-        }
-
-        private var otherUsers: [User] {
-            users.filter { $0.id != detailUserID }
-        }
-
-        public var isProfileSaveEnabled: Bool {
-            isProfileDirty && !isSavingProfile && profileEmailError == nil && profileUsernameError == nil
-        }
     }
 
     public enum Action: BindableAction, Equatable, Sendable {
@@ -307,50 +169,16 @@ public struct UserManagementFeature {
 
         case userTapped(User.ID)
         case detailDismissed
-        case detailTabChanged(DetailTab)
-        case volumesResponse(Result<[UserVolume], FilesClientError>)
-
-        case saveProfileTapped
-        case profileResponse(Result<User, FilesClientError>)
-
-        case grantAdminTapped
-        case grantAdminCancelled
-        case grantAdminConfirmed
-        case rolesResponse(Result<User, FilesClientError>)
-
-        case securityResetTapped(UserSecurityReset)
-        case securityResetConfirmed
-        case securityResetCancelled
-        case securityResetResponse(User.ID, UserSecurityReset, Result<Bool, FilesClientError>)
-
-        case deleteUserTapped(User)
-        case deleteUserConfirmed
-        case deleteUserCancelled
-        case deleteUserResponse(User.ID, Result<Bool, FilesClientError>)
+        case detail(PresentationAction<UserDetailFeature.Action>)
 
         case createUserTapped
         case createSheetDismissed
         case createSubmitTapped
         case createResponse(Result<User, FilesClientError>)
 
-        case setPasswordTapped
         case passwordSheetDismissed
         case passwordSubmitTapped
         case passwordResponse(Result<Bool, FilesClientError>)
-
-        case addVolumeTapped
-        case editVolumeTapped(UserVolume)
-        case volumeSheetDismissed
-        case volumeBrowseRequested(String?)
-        case volumeBrowseLoaded(AdminDirectoryListing)
-        case volumeBrowseFailed(String)
-        case volumePathSelected(String)
-        case volumeSubmitTapped
-        case volumeResponse(Result<UserVolume, FilesClientError>)
-        case removeVolumeTapped(UserVolume)
-        case removeVolumeConfirmed
-        case removeVolumeCancelled
-        case removeVolumeResponse(UserVolume, Result<Bool, FilesClientError>)
 
         case toastDismissed
     }
@@ -362,5 +190,8 @@ public struct UserManagementFeature {
     public var body: some ReducerOf<Self> {
         BindingReducer()
         Reduce(reduceUsers)
+            .ifLet(\.$detail, action: \.detail) {
+                UserDetailFeature()
+            }
     }
 }

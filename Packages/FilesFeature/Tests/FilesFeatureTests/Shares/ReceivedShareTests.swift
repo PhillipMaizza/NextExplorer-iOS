@@ -252,11 +252,11 @@ struct ReceivedShareInfoTests {
             $0.filesClient.fetchMetadata = { _, _ in metadata }
         }
 
-        await store.send(.infoTapped(folder)) {
+        await store.send(.inspector(.infoTapped(folder))) {
             $0.infoItem = folder
             $0.infoPhase = .loading
         }
-        await store.receive(\.infoMetadataResponse) {
+        await store.receive(\.inspector.infoMetadataResponse) {
             $0.infoPhase = .loaded
             $0.infoMetadata = metadata
         }

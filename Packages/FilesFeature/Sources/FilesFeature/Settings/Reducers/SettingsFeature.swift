@@ -162,49 +162,9 @@ public struct SettingsFeature {
 
     public enum Action: Sendable {
         case onAppear
-        /// Asks the server which sign in rows the account gets, for a menu shown before Settings.
-        case signInStatusRequested
         case pagesChanged([SettingsPage])
-        case userManagementButtonTapped
-        case userManagement(PresentationAction<UserManagementFeature.Action>)
-        case changePasswordButtonTapped
-        case twoFactorButtonTapped
         case accountSettingsTapped
         case categoryPathChanged([SettingsCategory])
-        case accountPanelChanged(State.AccountPanel)
-        case requireSignInChanged(RequireSignIn?)
-        case apiTokensButtonTapped
-        case authMethodsResponse(Result<[SignInMethod], FilesClientError>)
-        case authStatusResponse(Result<AuthStatus, FilesClientError>)
-        case changePassword(PresentationAction<ChangePasswordFeature.Action>)
-        case twoFactor(PresentationAction<TwoFactorFeature.Action>)
-        case apiTokens(PresentationAction<APITokensFeature.Action>)
-        case serverDetailsButtonTapped
-        case serverDetails(PresentationAction<ServerDetailsFeature.Action>)
-        case thumbnailSettingsButtonTapped
-        case thumbnailSettings(PresentationAction<ThumbnailSettingsFeature.Action>)
-        case uploadSettingsButtonTapped
-        case uploadSettings(PresentationAction<UploadSettingsFeature.Action>)
-        case serverToolsButtonTapped
-        case serverTools(PresentationAction<ServerToolsFeature.Action>)
-        case ffmpegSettingsButtonTapped
-        case ffmpegSettings(PresentationAction<FFmpegSettingsFeature.Action>)
-        case launchFolderPicker(PresentationAction<DestinationPickerFeature.Action>)
-        case searchIndexSettingsButtonTapped
-        case searchIndexSettings(PresentationAction<SearchIndexSettingsFeature.Action>)
-        case folderSizeSettingsButtonTapped
-        case folderSizeSettings(PresentationAction<FolderSizeSettingsFeature.Action>)
-        case activityLogButtonTapped
-        case activityLog(PresentationAction<ActivityLogFeature.Action>)
-        case trashSettingsButtonTapped
-        case trashSettings(PresentationAction<TrashSettingsFeature.Action>)
-        case versionedFilesButtonTapped
-        case versionedFiles(PresentationAction<VersionedFilesFeature.Action>)
-        case accessRulesButtonTapped
-        case accessRules(PresentationAction<AccessRulesFeature.Action>)
-        /// The Mac Settings window left an admin pane (another category, or the window closed):
-        /// it is released so coming back loads it fresh.
-        case adminPaneLeft(AdminPane)
         case macCategorySelected(SettingsCategory)
         case categoryLeft(SettingsCategory)
         case selectionDiscardConfirmed
@@ -214,58 +174,18 @@ public struct SettingsFeature {
         case promptDismissed(State.Prompt)
         case macWindowAppeared
         case macWindowDisappeared
-        case offlineDownloadButtonTapped
-        case offlineSelection(PresentationAction<OfflineSelectionFeature.Action>)
-        case offlineManageButtonTapped
-        case offlineManage(PresentationAction<OfflineManageFeature.Action>)
-        case cancelOfflineDownloadTapped
-        case openDownloadQueueTapped
-        case resyncOfflineTapped
-        case removeOfflineTapped
-        case removeOfflineCancelled
-        case removeOfflineConfirmed
-        case refreshOfflineSize
-        case offlineSizeResponse(Int64)
         case tipJarButtonTapped
         case tipThanked
         case tipJar(PresentationAction<TipJarFeature.Action>)
-        case clientCertificateButtonTapped
-        case clientCertificateStatusLoaded(ClientCertificateSummary?)
-        case clientCertificate(PresentationAction<ClientCertificateFeature.Action>)
         case uploadDefaults(UploadDefaultsFeature.Action)
         case tipToastShown
-        case savedToastShown
-        case brandingResponse(Result<Branding, FilesClientError>)
-        case serverFeaturesResponse(ServerFeatures)
-        case volumesResponse([Volume])
-        case serverUsageResponse(path: String, Result<StorageUsage, FilesClientError>)
-        case loadPreferences
-        case launchFolderClearTapped
-        case launchFolderChooseTapped
-        case preferencesResponse(Result<UserPreferences, FilesClientError>)
-        case showHiddenFilesToggled(Bool)
-        case setShowThumbnails(Bool)
-        case signOutButtonTapped
-        case cancelSignOutTapped
-        case confirmSignOutTapped
-        case switchAccountTapped(String)
-        case addAccountTapped(on: URL?)
-        case removeAccountTapped(AccountSummary)
-        case removeAccountCancelled
-        case switchDiscardingChangesConfirmed
-        case switchDiscardingChangesCancelled
-        case removeAccountConfirmed
-        case removeAllDownloadsTapped
-        case removeAllDownloadsCancelled
-        case removeAllDownloadsConfirmed
-        case removeAllDownloadsResponse
-        case hasDownloadsResponse(Bool)
-        case downloadsSizeResponse(Int64)
-        case cacheSizeResponse(Int64)
-        case clearCacheTapped
-        case clearCacheCancelled
-        case clearCacheConfirmed
-        case clearCacheResponse
+        case serverInfo(ServerInfoFeature.Action)
+        case preferences(FilePreferencesFeature.Action)
+        case storage(LocalStorageFeature.Action)
+        case offline(OfflineSettingsFeature.Action)
+        case security(AccountSecurityFeature.Action)
+        case account(AccountSwitcherFeature.Action)
+        case admin(AdminSettingsFeature.Action)
         case delegate(Delegate)
 
         public enum Delegate: Equatable, Sendable {
@@ -292,20 +212,6 @@ public struct SettingsFeature {
     }
 
     @Dependency(\.filesClient) var filesClient
-    @Dependency(\.localDownloadStore) var localDownloadStore
-    @Dependency(\.previewCacheStore) var previewCacheStore
-    @Dependency(\.directoryCacheStore) var directoryCacheStore
-    @Dependency(\.jsonCacheStore) var jsonCacheStore
-    @Dependency(\.localThumbnailStore) var localThumbnailStore
-
-    @Dependency(\.offlineFileStore) var offlineFileStore
-    @Dependency(\.clientCertificateClient) var clientCertificateClient
-    @Dependency(\.cacheScope) var cacheScope
-    @Dependency(\.launchFolders) var launchFolders
-
-    enum CancelID: Hashable { case serverUsage, volumeUsage, offlineSize,
-                                   authMethods, authStatus, preferences
-    }
 
     public init() {}
 
@@ -313,79 +219,30 @@ public struct SettingsFeature {
         Scope(state: \.uploadDefaults, action: \.uploadDefaults) {
             UploadDefaultsFeature()
         }
+        Scope(state: \.serverInfoContext, action: \.serverInfo) {
+            ServerInfoFeature()
+        }
+        Scope(state: \.preferencesContext, action: \.preferences) {
+            FilePreferencesFeature()
+        }
+        Scope(state: \.storageContext, action: \.storage) {
+            LocalStorageFeature()
+        }
+        Scope(state: \.offlineContext, action: \.offline) {
+            OfflineSettingsFeature()
+        }
+        Scope(state: \.securityContext, action: \.security) {
+            AccountSecurityFeature()
+        }
+        Scope(state: \.accountContext, action: \.account) {
+            AccountSwitcherFeature()
+        }
+        Scope(state: \.adminContext, action: \.admin) {
+            AdminSettingsFeature()
+        }
         Reduce(reduceSettings)
-            .ifLet(\.$launchFolderPicker, action: \.launchFolderPicker) {
-                DestinationPickerFeature()
-            }
-            .ifLet(\.$userManagement, action: \.userManagement) {
-                UserManagementFeature()
-            }
-            .ifLet(\.$changePassword, action: \.changePassword) {
-                ChangePasswordFeature()
-            }
-            .ifLet(\.$twoFactor, action: \.twoFactor) {
-                TwoFactorFeature()
-            }
-            .ifLet(\.$apiTokens, action: \.apiTokens) {
-                APITokensFeature()
-            }
-            .ifLet(\.$serverDetails, action: \.serverDetails) {
-                ServerDetailsFeature()
-            }
-            .ifLet(\.$thumbnailSettings, action: \.thumbnailSettings) {
-                ThumbnailSettingsFeature()
-            }
-            .ifLet(\.$accessRules, action: \.accessRules) {
-                AccessRulesFeature()
-            }
-            .ifLet(\.$offlineSelection, action: \.offlineSelection) {
-                OfflineSelectionFeature()
-            }
-            .ifLet(\.$offlineManage, action: \.offlineManage) {
-                OfflineManageFeature()
-            }
-            .ifLet(\.$clientCertificate, action: \.clientCertificate) {
-                ClientCertificateFeature()
-            }
             .ifLet(\.$tipJar, action: \.tipJar) {
                 TipJarFeature()
             }
-        EmptyReducer()
-            .ifLet(\.$uploadSettings, action: \.uploadSettings) {
-                UploadSettingsFeature()
-            }
-            .ifLet(\.$ffmpegSettings, action: \.ffmpegSettings) {
-                FFmpegSettingsFeature()
-            }
-            .ifLet(\.$serverTools, action: \.serverTools) {
-                ServerToolsFeature()
-            }
-            .ifLet(\.$searchIndexSettings, action: \.searchIndexSettings) {
-                SearchIndexSettingsFeature()
-            }
-            .ifLet(\.$folderSizeSettings, action: \.folderSizeSettings) {
-                FolderSizeSettingsFeature()
-            }
-        EmptyReducer()
-            .ifLet(\.$activityLog, action: \.activityLog) {
-                ActivityLogFeature()
-            }
-            .ifLet(\.$trashSettings, action: \.trashSettings) {
-                TrashSettingsFeature()
-            }
-            .ifLet(\.$versionedFiles, action: \.versionedFiles) {
-                VersionedFilesFeature()
-            }
-    }
-}
-
-extension SettingsFeature {
-    func saveLaunchFolder(_ state: inout State, _ path: String?) -> Effect<Action> {
-        LaunchFolder.save(
-            path,
-            to: state.$launchFolder,
-            accountID: state.uploadDefaults.accountID,
-            client: launchFolders
-        )
     }
 }

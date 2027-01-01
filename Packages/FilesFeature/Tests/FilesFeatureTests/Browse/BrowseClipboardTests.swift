@@ -114,10 +114,10 @@ struct BrowseClipboardTests {
             }
         }
 
-        await store.send(.pasteTapped(keepItemsAfterCopy: false)) {
+        await store.send(.pasteTapped(keepItemsAfterCopy: false))
+        await store.receive(\.transfer.run) {
             $0.isPerformingFileAction = true
-            $0.transferProgress = 0
-            $0.pendingTransferRetry = pasteRetry(shouldClearClipboard: true)
+            $0.transferPhase = .running(pasteRetry(shouldClearClipboard: true), progress: 0)
         }
         gate.open()
         await BrowseFixtures.receiveCopyIntoOpenFolder(
@@ -139,13 +139,13 @@ struct BrowseClipboardTests {
             }
         }
 
-        await store.send(.pasteTapped(keepItemsAfterCopy: false)) {
+        await store.send(.pasteTapped(keepItemsAfterCopy: false))
+        await store.receive(\.transfer.run) {
             $0.isPerformingFileAction = true
-            $0.transferProgress = 0
-            $0.pendingTransferRetry = pasteRetry(shouldClearClipboard: true)
+            $0.transferPhase = .running(pasteRetry(shouldClearClipboard: true), progress: 0)
         }
-        await store.receive(\.transferProgressed) {
-            $0.transferProgress = 0.5
+        await store.receive(\.transfer.transferProgressed) {
+            $0.transferPhase = .running(pasteRetry(shouldClearClipboard: true), progress: 0.5)
         }
         gate.open()
         await BrowseFixtures.receiveCopyIntoOpenFolder(
@@ -157,8 +157,7 @@ struct BrowseClipboardTests {
     func transferCancelEndsTheRunAndReloads() async {
         var state = makeState()
         state.isPerformingFileAction = true
-        state.transferProgress = 0.3
-        state.pendingTransferRetry = pasteRetry(shouldClearClipboard: false)
+        state.transferPhase = .running(pasteRetry(shouldClearClipboard: false), progress: 0.3)
         let favorites = AsyncGate()
         let store = BrowseFixtures.store(state) {
             $0.serveEmptyFolders()
@@ -166,10 +165,11 @@ struct BrowseClipboardTests {
             $0.holdFavorites(favorites)
         }
 
-        await store.send(.transferCancelTapped) {
+        await store.send(.transfer(.transferCancelTapped)) {
             $0.isPerformingFileAction = false
-            $0.transferProgress = nil
-            $0.pendingTransferRetry = nil
+            $0.transferPhase = .idle
+        }
+        await store.receive(\.transfer.delegate.cancelled) {
             $0.phase = .loading
         }
         await store.receive(\.itemsResponse.success) {
@@ -177,6 +177,7 @@ struct BrowseClipboardTests {
             $0.access = BrowseTestSupport.readOnlyAccess
             $0.items = []
         }
+        await store.receive(.delegate(.listingAnswered(.ok)))
         favorites.open()
         await store.receive(\.favoritesResponse) {
             $0.hasLoadedFavorites = true
@@ -188,7 +189,7 @@ struct BrowseClipboardTests {
     func transferCancelWithNothingRunningDoesNothing() async {
         let store = BrowseFixtures.store(makeState())
 
-        await store.send(.transferCancelTapped)
+        await store.send(.transfer(.transferCancelTapped))
     }
 
     @Test("Paste keeps the clipboard when keep items after copy is on")
@@ -203,10 +204,10 @@ struct BrowseClipboardTests {
             }
         }
 
-        await store.send(.pasteTapped(keepItemsAfterCopy: true)) {
+        await store.send(.pasteTapped(keepItemsAfterCopy: true))
+        await store.receive(\.transfer.run) {
             $0.isPerformingFileAction = true
-            $0.transferProgress = 0
-            $0.pendingTransferRetry = pasteRetry(shouldClearClipboard: false)
+            $0.transferPhase = .running(pasteRetry(shouldClearClipboard: false), progress: 0)
         }
         gate.open()
         await BrowseFixtures.receiveCopyIntoOpenFolder(
@@ -228,13 +229,13 @@ struct BrowseClipboardTests {
             }
         }
 
-        await store.send(.pasteTapped(keepItemsAfterCopy: false)) {
+        await store.send(.pasteTapped(keepItemsAfterCopy: false))
+        await store.receive(\.transfer.run) {
             $0.isPerformingFileAction = true
-            $0.transferProgress = 0
-            $0.pendingTransferRetry = BrowseFeature.TransferRetry(
+            $0.transferPhase = .running(BrowseFeature.TransferRetry(
                 items: [incoming, second, third], destination: SampleName.documents, operation: .copy,
                 shouldClearClipboard: true, resolution: .keepBoth
-            )
+            ), progress: 0)
         }
         gate.open()
         await BrowseFixtures.receiveCopyIntoOpenFolder(
@@ -256,17 +257,18 @@ struct BrowseClipboardTests {
             ) }
         }
 
-        await store.send(.pasteTapped(keepItemsAfterCopy: false)) {
+        await store.send(.pasteTapped(keepItemsAfterCopy: false))
+        await store.receive(\.transfer.run) {
             $0.isPerformingFileAction = true
-            $0.transferProgress = 0
-            $0.pendingTransferRetry = pasteRetry(shouldClearClipboard: true)
+            $0.transferPhase = .running(pasteRetry(shouldClearClipboard: true), progress: 0)
         }
-        await store.receive(\.transferResponse.failure) {
+        await store.receive(\.transfer.transferResponse.failure) {
             $0.isPerformingFileAction = false
-            $0.transferProgress = nil
+            $0.transferPhase = .failed(pasteRetry(shouldClearClipboard: true))
             $0.transferErrorMessage = "Nope."
             $0.toast.raise(.transferFailed("Nope."))
         }
+        await store.receive(\.transfer.delegate.failed)
     }
 
     // MARK: Duplicate

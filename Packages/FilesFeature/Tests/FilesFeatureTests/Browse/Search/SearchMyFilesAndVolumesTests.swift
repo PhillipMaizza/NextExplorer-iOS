@@ -63,7 +63,7 @@ struct SearchMyFilesAndVolumesTests {
     }
 
     private func typeQuery(_ store: TestStoreOf<BrowseFeature>, splits: Bool) async {
-        await store.send(.searchQueryChanged(Constants.query)) {
+        await store.send(.search(.searchQueryChanged(Constants.query))) {
             $0.searchQuery = Constants.query
             $0.searchResults = []
             $0.searchPhase = .loading
@@ -85,13 +85,13 @@ struct SearchMyFilesAndVolumesTests {
 
         await typeQuery(store, splits: true)
         await clock.advance(by: FilesClient.searchDebounce)
-        await store.receive(\.searchResultsResponse) {
+        await store.receive(\.search.searchResultsResponse) {
             $0.searchPhase = .loaded
             $0.searchResults = [myHit]
             $0.searchAnsweredTerm = Constants.query
         }
         gate.open()
-        await store.receive(\.searchVolumesResponse) {
+        await store.receive(\.search.searchVolumesResponse) {
             $0.volumeSearch.phase = .loaded
             $0.volumeSearch.results = volumes
         }
@@ -109,7 +109,7 @@ struct SearchMyFilesAndVolumesTests {
 
         await typeQuery(store, splits: false)
         await clock.advance(by: FilesClient.searchDebounce)
-        await store.receive(\.searchResultsResponse) {
+        await store.receive(\.search.searchResultsResponse) {
             $0.searchPhase = .loaded
             $0.searchAnsweredTerm = Constants.query
         }
@@ -124,7 +124,7 @@ struct SearchMyFilesAndVolumesTests {
         let store = store(Constants.myFilesFolder, clock: clock, asked: asked) { [] }
 
         await typeQuery(store, splits: true)
-        await store.send(.searchQueryChanged("")) {
+        await store.send(.search(.searchQueryChanged(""))) {
             $0.searchQuery = ""
             $0.searchResults = nil
             $0.searchPhase = .idle
@@ -162,13 +162,13 @@ struct SearchMyFilesAndVolumesTests {
 
         await typeQuery(store, splits: true)
         await clock.advance(by: FilesClient.searchDebounce)
-        await store.receive(\.searchResultsResponse) {
+        await store.receive(\.search.searchResultsResponse) {
             $0.searchPhase = .loaded
             $0.searchResults = [myHit]
             $0.searchAnsweredTerm = Constants.query
         }
         gate.open()
-        await store.receive(\.searchVolumesResponse) {
+        await store.receive(\.search.searchVolumesResponse) {
             $0.volumeSearch.phase = testCase.phase
         }
     }
@@ -197,11 +197,11 @@ struct SearchMyFilesAndVolumesTests {
             }
         }
 
-        await store.send(.searchVolumesShowMoreTapped) {
+        await store.send(.search(.searchVolumesShowMoreTapped)) {
             $0.volumeSearch.limit = FilesClient.searchLimitSteps[1]
             $0.volumeSearch.phase = .loading
         }
-        await store.receive(\.searchVolumesResponse) {
+        await store.receive(\.search.searchVolumesResponse) {
             $0.volumeSearch.phase = .loaded
             $0.volumeSearch.results = more
             $0.volumeSearch.shortfall = nil
@@ -218,7 +218,7 @@ struct SearchMyFilesAndVolumesTests {
         state.volumeSearch.phase = .loading
         let store = BrowseFixtures.store(state)
 
-        await store.send(.searchVolumesResponse(.success([volumeHit]), term: "pla"))
+        await store.send(.search(.searchVolumesResponse(.success([volumeHit]), term: "pla")))
     }
 
     @Test("Kind chips filter both sections and count both")

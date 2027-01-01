@@ -1,7 +1,6 @@
 import ComposableArchitecture
 import CoreModels
 import FilesClient
-import FolderPickerFeature
 import Foundation
 
 private enum PreferenceSyncID: Hashable {

@@ -3,7 +3,6 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import FilesClient
-import FolderPickerFeature
 import Foundation
 import Localization
 import NetworkClient
@@ -25,7 +24,7 @@ public extension SettingsFeature.State {
         case .ffmpeg: ffmpegSettings?.isDirty == true
         case .activity: activityLog?.isSettingsDirty == true
         case .trash: trashSettings?.isDirty == true
-        case .users: userManagement?.isProfileDirty == true
+        case .users: userManagement?.detail?.isProfileDirty == true
         case .versions, .serverTools: false
         }
     }
@@ -68,10 +67,6 @@ public extension SettingsFeature.State {
 
     var shouldShowTwoFactorRow: Bool {
         shouldShowPasswordRow && (passwordStatus == .present || passwordStatus == .unconfirmed)
-    }
-
-    internal var isSignInStatusSettled: Bool {
-        [.present, .absent].contains(passwordStatus) && [.enabled, .disabled].contains(localSignInStatus)
     }
 }
 

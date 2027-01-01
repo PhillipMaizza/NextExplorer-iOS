@@ -77,6 +77,24 @@ extension UserManagementTestSupport {
         )
     }
 
+    func detailState(
+        of user: User,
+        in state: State,
+        volumes: [UserVolume]? = nil
+    ) -> UserDetailFeature.State {
+        var detail = UserDetailFeature.State(
+            serverURL: serverURL,
+            user: user,
+            otherUsers: state.otherUsers(than: user.id),
+            isOwnAccount: user.id == state.currentUserID
+        )
+        if let volumes {
+            detail.volumes.volumes = IdentifiedArray(uniqueElements: volumes)
+            detail.volumes.phase = .loaded
+        }
+        return detail
+    }
+
     /// A list that already loaded, optionally with a user's detail open and its form seeded the way `userTapped` does.
     func loadedState(
         _ users: [User],
@@ -89,14 +107,7 @@ extension UserManagementTestSupport {
         state.phase = .loaded
         state.isUserVolumesEnabled = isVolumesEnabled
         if let detail, let user = state.users[id: detail] {
-            state.detailUserID = detail
-            state.editDisplayName = user.displayName ?? ""
-            state.editUsername = user.username
-            state.editEmail = user.email ?? ""
-        }
-        if let volumes {
-            state.volumes = IdentifiedArray(uniqueElements: volumes)
-            state.volumesPhase = .loaded
+            state.detail = detailState(of: user, in: state, volumes: volumes)
         }
         return state
     }

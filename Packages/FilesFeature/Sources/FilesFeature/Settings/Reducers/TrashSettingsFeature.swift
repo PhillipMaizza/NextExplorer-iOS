@@ -1,7 +1,6 @@
 import ComposableArchitecture
 import CoreModels
 import FilesClient
-import FolderPickerFeature
 import Foundation
 
 /// The trash and file versions, for an administrator: whether deleting goes to the trash, how long

@@ -1489,3 +1489,5 @@ macSettings.anotherServer	Server Lain
 macSettings.anotherServerDetail	Masukkan alamat server
 login.errorAccountAlreadyAdded	Anda sudah masuk sebagai %@. Beralihlah ke akun itu.
 common.saveFailed	Tidak dapat menyimpan. Coba lagi.
+dialog.keepFiles	Simpan berkas
+dialog.staySignedIn	Tetap masuk

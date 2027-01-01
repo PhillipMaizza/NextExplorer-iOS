@@ -43,7 +43,7 @@ struct BrowseActionSheets: ViewModifier {
                     serverURL: store.serverURL,
                     account: store.cacheScope,
                     versions: store.scope(state: \.infoSheetVersions, action: \.infoSheetVersions),
-                    onDismiss: { store.send(.infoDismissed) },
+                    onDismiss: { store.send(.inspector(.infoDismissed)) },
                     onShowAllVersions: { store.send(.versionsTapped($0)) }
                 )
             }
@@ -77,7 +77,7 @@ struct BrowseActionSheets: ViewModifier {
 
     private var transferConflictAlert: DSAlertSheet {
         DSAlertSheet.transferConflict(store.transferConflict) { choice in
-            store.send(.transferConflictResolved(choice), animation: choice == nil ? nil : DSMotion.listDiff)
+            store.send(.transfer(.transferConflictResolved(choice)), animation: choice == nil ? nil : DSMotion.listDiff)
         }
     }
 
@@ -87,8 +87,8 @@ struct BrowseActionSheets: ViewModifier {
             ArchivePasswordAlert(
                 prompt: prompt,
                 isBusy: store.isPerformingFileAction,
-                onSubmit: { store.send(.archivePasswordSubmitted($0)) },
-                onCancel: { store.send(.archivePasswordCancelled) }
+                onSubmit: { store.send(.archive(.archivePasswordSubmitted($0))) },
+                onCancel: { store.send(.archive(.archivePasswordCancelled)) }
             )
         }
     }
@@ -118,8 +118,8 @@ struct BrowseActionSheets: ViewModifier {
                 ArchivePasswordSheet(
                     prompt: prompt,
                     isBusy: store.isPerformingFileAction,
-                    onSubmit: { store.send(.archivePasswordSubmitted($0)) },
-                    onCancel: { store.send(.archivePasswordCancelled) }
+                    onSubmit: { store.send(.archive(.archivePasswordSubmitted($0))) },
+                    onCancel: { store.send(.archive(.archivePasswordCancelled)) }
                 )
             }
         }
@@ -158,7 +158,7 @@ struct BrowseActionSheets: ViewModifier {
 
     private func cancelArchivePassword() {
         if store.archivePasswordPrompt != nil {
-            store.send(.archivePasswordCancelled)
+            store.send(.archive(.archivePasswordCancelled))
         }
     }
 
@@ -176,7 +176,7 @@ struct BrowseActionSheets: ViewModifier {
 
     /// The folder picker over whichever surface is frontmost.
     private var destinationPickerBinding: Binding<StoreOf<DestinationPickerFeature>?> {
-        let scoped = $store.scope(state: \.destinationPicker, action: \.destinationPicker)
+        let scoped = $store.scope(state: \.destinationPicker, action: \.transfer.destinationPicker)
         return Binding(
             get: { isFrontmost ? scoped.wrappedValue : nil },
             set: { scoped.wrappedValue = $0 }
@@ -197,9 +197,11 @@ struct BrowseActionSheets: ViewModifier {
         return BrowseDeleteCopy.alert(
             title: BrowseDeleteCopy.title(confirming: store.deleteConfirmationItem),
             check: store.deleteImpactCheck,
-            onConfirm: { store.send(fromPreview ? .deleteConfirmedFromPreview : .deleteConfirmed) },
-            onDeletePermanently: { store.send(.deletePermanentlyConfirmed(fromPreview: fromPreview)) },
-            onDismiss: { store.send(.deleteCancelled) }
+            onConfirm: { store.send(fromPreview ? .deleteConfirmedFromPreview : .delete(.deleteConfirmed)) },
+            onDeletePermanently: {
+                store.send(fromPreview ? .deletePermanentlyConfirmedFromPreview : .delete(.deletePermanentlyConfirmed))
+            },
+            onDismiss: { store.send(.delete(.deleteCancelled)) }
         )
     }
 
@@ -211,8 +213,8 @@ struct BrowseActionSheets: ViewModifier {
     private var keptSheet: DSAlertSheet {
         BrowseDeleteCopy.keptAlert(
             store.keptDeletes,
-            onDeletePermanently: { store.send(.keptDeletePermanentlyConfirmed) },
-            onDismiss: { store.send(.keptDeleteDismissed) }
+            onDeletePermanently: { store.send(.delete(.keptDeletePermanentlyConfirmed)) },
+            onDismiss: { store.send(.delete(.keptDeleteDismissed)) }
         )
     }
 
@@ -288,7 +290,7 @@ struct BrowseActionSheets: ViewModifier {
             get: { isFrontmost && isInfoSheetSurface ? store.infoSheetPhase : nil },
             set: {
                 if $0 == nil {
-                    store.send(.infoDismissed)
+                    store.send(.inspector(.infoDismissed))
                 }
             }
         )
@@ -304,15 +306,15 @@ struct BrowseListSheets: ViewModifier {
     func body(content: Content) -> some View {
         content
             .dsAlert(isPresented: .shown(
-                store.bulkDeletePhase.isConfirming && BrowseDeleteCopy.isReady(store.deleteImpactCheck)
+                store.isConfirmingBulkDelete && BrowseDeleteCopy.isReady(store.deleteImpactCheck)
             )) { bulkDeleteAlert }
             .dsSheet(isPresented: $isSortSheetPresented) { sortSheet }
             .dsSheet(isPresented: newFolderBinding) { newFolderSheet }
             .dsSheet(isPresented: newFileBinding) { newFileSheet }
             .offlineRemovalAlert(
                 store.previewItem == nil ? store.offlineRemoval : nil,
-                onConfirm: { store.send(.offlineRemovalConfirmed, animation: DSMotion.listDiff) },
-                onCancel: { store.send(.offlineRemovalCancelled) }
+                onConfirm: { store.send(.offline(.offlineRemovalConfirmed), animation: DSMotion.listDiff) },
+                onCancel: { store.send(.offline(.offlineRemovalCancelled)) }
             )
         #if os(iOS)
             .keptFilesShareSheet(store.keptShare) { store.send(.keptShareDismissed) }
@@ -323,9 +325,9 @@ struct BrowseListSheets: ViewModifier {
         BrowseDeleteCopy.alert(
             title: BrowseDeleteCopy.bulkTitle(selected: store.selectedItems),
             check: store.deleteImpactCheck,
-            onConfirm: { store.send(.bulkDeleteConfirmed) },
-            onDeletePermanently: { store.send(.bulkDeletePermanentlyConfirmed) },
-            onDismiss: { store.send(.bulkDeleteCancelled) }
+            onConfirm: { store.send(.delete(.bulkDeleteConfirmed)) },
+            onDeletePermanently: { store.send(.delete(.bulkDeletePermanentlyConfirmed)) },
+            onDismiss: { store.send(.delete(.bulkDeleteCancelled)) }
         )
     }
 
@@ -350,8 +352,8 @@ struct BrowseListSheets: ViewModifier {
             additionalRule: { [items = store.items] name in
                 FileNameValidation.takenMessage(name, in: items)
             },
-            onConfirm: { store.send(.newFolderConfirmed($0)) },
-            onCancel: { store.send(.newFolderCancelled) }
+            onConfirm: { store.send(.newItem(.newFolderConfirmed($0))) },
+            onCancel: { store.send(.newItem(.newFolderCancelled)) }
         )
     }
 
@@ -369,17 +371,17 @@ struct BrowseListSheets: ViewModifier {
             },
             hint: L10n.Browse.newFileTypeHint,
             shouldCapitalizeWords: false,
-            onConfirm: { store.send(.newFileConfirmed($0)) },
-            onCancel: { store.send(.newFileCancelled) }
+            onConfirm: { store.send(.newItem(.newFileConfirmed($0))) },
+            onCancel: { store.send(.newItem(.newFileCancelled)) }
         )
     }
 
     private var newFileBinding: Binding<Bool> {
-        cancelling(store.isNewFileSheetPresented, .newFileCancelled)
+        cancelling(store.isNewFileSheetPresented, .newItem(.newFileCancelled))
     }
 
     private var newFolderBinding: Binding<Bool> {
-        cancelling(store.isNewFolderSheetPresented, .newFolderCancelled)
+        cancelling(store.isNewFolderSheetPresented, .newItem(.newFolderCancelled))
     }
 
     private func cancelling(_ isPresented: Bool, _ action: BrowseFeature.Action) -> Binding<Bool> {

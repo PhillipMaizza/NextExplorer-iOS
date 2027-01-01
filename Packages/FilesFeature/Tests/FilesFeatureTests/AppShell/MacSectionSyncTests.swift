@@ -63,45 +63,44 @@ import TestUtils
                 ),
                 ChangeCase(
                     name: "new folder",
-                    action: .newFolderResponse(.success(item)),
+                    action: .newItem(.delegate(.created(item, opensEditor: false))),
                     expected: .folders([TestFolder.docs])
                 ),
                 ChangeCase(
                     name: "new file",
-                    action: .newFileResponse(.success(item)),
+                    action: .newItem(.delegate(.created(item, opensEditor: true))),
                     expected: .folders([TestFolder.docs])
                 ),
                 ChangeCase(
                     name: "delete",
-                    action: .deleteResponse(.success(.init(removedIDs: [TestPath.docsAText]))),
+                    action: .delete(.delegate(.deleted(.init(removedIDs: [TestPath.docsAText])))),
                     expected: .folders([TestFolder.docs])
                 ),
                 ChangeCase(
                     name: "bulk delete",
-                    action: .bulkDeleteResponse(.success(.init(removedIDs: [TestPath.docsAText]))),
+                    action: .delete(.delegate(.bulkDeleted(.init(removedIDs: [TestPath.docsAText])))),
                     expected: .folders([TestFolder.docs])
                 ),
                 ChangeCase(
                     name: "extract",
-                    action: .extractResponse(.success([item])),
+                    action: .archive(.delegate(.extracted([item]))),
                     expected: .folders([TestFolder.docs])
                 ),
                 ChangeCase(
                     name: "compress",
-                    action: .compressResponse(.success(item)),
+                    action: .archive(.delegate(.compressed(item))),
                     expected: .folders([TestFolder.docs])
                 ),
                 ChangeCase(
                     name: "text save",
-                    action: .textSaveResponse(path: TestPath.docsAText, result: .success("etag")),
+                    action: .preview(.textSaveResponse(path: TestPath.docsAText, result: .success("etag"))),
                     expected: .folders([TestFolder.docs])
                 ),
                 ChangeCase(
                     name: "transfer",
-                    action: .transferResponse(.success(.init(
-                        result: transferred,
-                        operation: .move,
-                        shouldClearClipboard: false
+                    action: .transfer(.delegate(.transferred(
+                        .init(result: transferred, operation: .move, shouldClearClipboard: false),
+                        sources: []
                     ))),
                     expected: .everything
                 ),
@@ -116,13 +115,13 @@ import TestUtils
                     expected: .everything
                 ),
                 ChangeCase(name: "rename failure", action: .renameResponse(.failure(.offline)), expected: nil),
-                ChangeCase(name: "delete failure", action: .deleteResponse(.failure(.offline)), expected: nil),
-                ChangeCase(name: "transfer failure", action: .transferResponse(.failure(.offline)), expected: nil),
+                ChangeCase(name: "delete failure", action: .delete(.delegate(.failed(.offline))), expected: nil),
+                ChangeCase(name: "transfer failure", action: .transfer(.delegate(.failed(.offline))), expected: nil),
                 ChangeCase(name: "undo failure", action: .undoResponse(.failure(.offline)), expected: nil),
                 ChangeCase(name: "redo failure", action: .redoResponse(.failure(.offline)), expected: nil),
                 ChangeCase(
                     name: "text save failure",
-                    action: .textSaveResponse(path: TestPath.docsAText, result: .failure(.offline)),
+                    action: .preview(.textSaveResponse(path: TestPath.docsAText, result: .failure(.offline))),
                     expected: nil
                 ),
                 ChangeCase(name: "a refresh", action: .refreshButtonTapped, expected: nil),
@@ -155,6 +154,8 @@ import TestUtils
                     previousName: TestFile.aText
                 ))] }
             }
+            await store.receive(\.browse.root.delegate.contentsChanged)
+            await store.receive(\.browse.root.delegate.renamed)
             await store.receive(\.favorites.refreshDirectory)
         }
 
@@ -187,13 +188,15 @@ import TestUtils
             }
             let browseID = store.state.browse.path.ids[0]
 
-            await store.send(.favorites(.path(.element(id: pushedID, action: .newFolderResponse(.success(folder)))))) {
+            let created = BrowseFeature.Action.newItem(.delegate(.created(folder, opensEditor: false)))
+            await store.send(.favorites(.path(.element(id: pushedID, action: created)))) {
                 $0.favorites.path[id: pushedID]?.items = [folder]
                 $0.favorites.path[id: pushedID]?.selectedItemIDs = [folder.id]
                 $0.favorites.path[id: pushedID]?.scrollTargetID = folder.id
                 $0.favorites.path[id: pushedID]?.$undoStack.withLock { $0 = [FileUndoEntry(.madeNew(folder))] }
                 $0.favorites.path[id: pushedID]?.createdFolderIDs = [folder.id]
             }
+            await store.receive(\.favorites.path[id: pushedID].delegate.contentsChanged)
             await store.receive(\.browse.refreshDirectory)
             await store.receive(\.browse.path[id: browseID].refreshButtonTapped) {
                 $0.browse.path[id: browseID]?.phase = .loading
@@ -203,6 +206,7 @@ import TestUtils
                 $0.browse.path[id: browseID]?.phase = .loaded
                 $0.browse.path[id: browseID]?.access = BrowseTestSupport.readOnlyAccess
             }
+            await store.receive(\.browse.path[id: browseID].delegate.listingAnswered)
             await store.receive(\.browse.path[id: browseID].favoritesResponse) {
                 $0.browse.path[id: browseID]?.hasLoadedFavorites = true
             }

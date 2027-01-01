@@ -43,7 +43,8 @@ struct MainTabNavigationTests: MainTabTestSupport {
     func settingsShowAllOpensTheDownloadsPanel() async {
         let store = makeStore()
 
-        await store.send(.settings(.openDownloadQueueTapped))
+        await store.send(.settings(.offline(.openDownloadQueueTapped)))
+        await store.receive(\.settings.offline.delegate)
         await store.receive(\.settings.delegate, .openDownloadQueue)
         await store.receive(\.transferSheetPresented, .downloads) {
             $0.transferSheet = .downloads

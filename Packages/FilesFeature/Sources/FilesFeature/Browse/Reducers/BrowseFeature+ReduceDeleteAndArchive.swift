@@ -1,92 +1,39 @@
 import ComposableArchitecture
 import CoreModels
 import FilesClient
-import FolderPickerFeature
 import Foundation
 import Localization
 import SwiftUI
 
 extension BrowseFeature {
-    func reduceNewFileFinishAndDelete(_ state: inout State, _ action: Action) -> Effect<Action> {
-        switch action {
-        case let .newFileResponse(.success(file)):
-            state.isPerformingFileAction = false
-            state.isNewFileSheetPresented = false
-            state.items.append(file)
-            state.selectedItemIDs = [file.id]
-            state.scrollTargetID = file.id
-            recordUndo(&state, FileUndoEntry(.madeNew(file)))
-            syncListingCache(state)
-            state.newlyCreatedFileID = file.id
-            return sendAfterSettle(state, .rowTapped(file))
-
-        case let .newFileResponse(.failure(error)):
-            state.isPerformingFileAction = false
-            state.fileActionErrorMessage = error.userMessage
-            return .none
-
-        case .deleteCancelled:
-            state.deleteConfirmationItem = nil
-            state.deleteImpactCheck = .idle
-            return .cancel(id: state.cancelID(.deleteImpact))
-
-        case let .deleteImpactResponse(.success(impact)):
-            state.deleteImpactCheck = .loaded(impact)
-            return .none
-
-        case .deleteImpactResponse(.failure):
-            state.deleteImpactCheck = .unavailable
-            return .none
-
-        case .deleteConfirmed:
-            return confirmDelete(&state)
-
-        default:
-            return reduceDeleteOutcome(&state, action)
-        }
-    }
-
     func reduceDeleteOutcome(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case .deleteConfirmedFromPreview:
             return .merge(
                 .send(.previewDismissed),
-                confirmDelete(&state, deferred: true)
+                BrowseDeleteFeature().confirm(&state.deleteContext, deferred: true).map(Action.delete)
             )
 
-        case let .deletePermanentlyConfirmed(fromPreview):
-            guard fromPreview else { return confirmDelete(&state, permanent: true) }
+        case .deletePermanentlyConfirmedFromPreview:
             return .merge(
                 .send(.previewDismissed),
-                confirmDelete(&state, deferred: true, permanent: true)
+                BrowseDeleteFeature().confirm(&state.deleteContext, deferred: true, permanent: true)
+                    .map(Action.delete)
             )
 
-        case .keptDeletePermanentlyConfirmed:
-            return deleteKeptPermanently(&state)
-
-        case .keptDeleteDismissed:
-            state.keptDeletes = []
-            return .none
-
-        case let .deleteResponse(.success(result)):
-            state.isPerformingFileAction = false
+        case let .delete(.delegate(.deleted(result))):
             return applyDeleteResult(&state, result)
-
-        case let .deleteResponse(.failure(error)):
-            state.isPerformingFileAction = false
-            state.fileActionErrorMessage = error.userMessage
-            return refetchAfterAmbiguousFailure(&state, error)
 
         case let .extractTapped(item, entryPaths):
             guard let entryPaths else {
-                return extractZip(&state, ArchivePasswordPrompt(item: item, destination: .newFolder), password: nil)
+                return extractZip(&state, ArchivePasswordPrompt(item: item, destination: .newFolder))
             }
             return extract(&state, item) { filesClient, serverURL in
                 try await filesClient.extractArchiveEntries(serverURL, item, entryPaths)
             }
 
         case let .extractHereTapped(item):
-            return extractZip(&state, ArchivePasswordPrompt(item: item, destination: .currentFolder), password: nil)
+            return extractZip(&state, ArchivePasswordPrompt(item: item, destination: .currentFolder))
 
         default:
             return reduceArchivePassword(&state, action)
@@ -95,31 +42,7 @@ extension BrowseFeature {
 
     func reduceArchivePassword(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case var .archivePasswordRequired(prompt):
-            state.isPerformingFileAction = false
-            state.fileActionProgressMessage = nil
-            if let shown = state.archivePasswordPrompt, shown.item == prompt.item,
-               shown.destination == prompt.destination
-            {
-                prompt = shown
-                prompt.invalidAttempts += 1
-            }
-            state.archivePasswordPrompt = prompt
-            return .none
-
-        case let .archivePasswordSubmitted(password):
-            guard let prompt = state.archivePasswordPrompt, !password.isEmpty else { return .none }
-            return extractZip(&state, prompt, password: password)
-
-        case .archivePasswordCancelled:
-            guard !state.isPerformingFileAction else { return .none }
-            state.archivePasswordPrompt = nil
-            return .none
-
-        case let .extractResponse(.success(extracted)):
-            state.isPerformingFileAction = false
-            state.fileActionProgressMessage = nil
-            state.archivePasswordPrompt = nil
+        case let .archive(.delegate(.extracted(extracted))):
             let here = extracted.filter { $0.path == state.directoryPath }
             guard !here.isEmpty else { return refreshSearch(&state) }
             for item in here where state.items[id: item.id] == nil {
@@ -137,10 +60,7 @@ extension BrowseFeature {
 
     func reduceCompress(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .extractResponse(.failure(error)):
-            state.isPerformingFileAction = false
-            state.fileActionProgressMessage = nil
-            state.archivePasswordPrompt = nil
+        case let .archive(.delegate(.failed(error))):
             state.fileActionErrorMessage = error.userMessage
             return refetchAfterAmbiguousFailure(&state, error)
 
@@ -150,21 +70,13 @@ extension BrowseFeature {
         case .compressSelectionTapped:
             return compress(&state, items: state.selectedItems)
 
-        case let .compressResponse(.success(compressed)):
-            state.isPerformingFileAction = false
-            state.fileActionProgressMessage = nil
+        case let .archive(.delegate(.compressed(compressed))):
             guard compressed.path == state.directoryPath else { return refreshSearch(&state) }
             state.items.append(compressed)
             state.selectedItemIDs = [compressed.id]
             state.scrollTargetID = compressed.id
             syncListingCache(state)
             return load(&state)
-
-        case let .compressResponse(.failure(error)):
-            state.isPerformingFileAction = false
-            state.fileActionProgressMessage = nil
-            state.fileActionErrorMessage = error.userMessage
-            return refetchAfterAmbiguousFailure(&state, error)
 
         case let .keptShareTapped(items):
             state.fileActionErrorMessage = nil

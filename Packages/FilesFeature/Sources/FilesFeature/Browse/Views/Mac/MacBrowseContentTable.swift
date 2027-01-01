@@ -25,7 +25,7 @@
                     serverURL: store.preferences.shouldShowThumbnails ? store.serverURL : nil,
                     shareNames: store.receivedShareNames,
                     onOpen: { store.send(.searchResultTapped($0)) },
-                    onShowEverywhere: { store.send(.searchScopeChanged(.everywhere)) },
+                    onShowEverywhere: { store.send(.search(.searchScopeChanged(.everywhere))) },
                     fileActions: hitActions
                 )
                 .transition(.opacity)
@@ -44,12 +44,12 @@
                     availableCategories: store.availableSearchCategories,
                     counts: store.searchCategoryCounts,
                     selectedCategories: store.selectedSearchCategories,
-                    onToggle: { store.send(.searchCategoryToggled($0)) },
-                    onShowAll: { store.send(.searchFilterCleared) }
+                    onToggle: { store.send(.search(.searchCategoryToggled($0))) },
+                    onShowAll: { store.send(.search(.searchFilterCleared)) }
                 )
                 if store.isSearchFailedBannerShown {
                     FailureBanner(title: L10n.EmptyGuide.searchFailedBanner, inset: PaneInset.sectionHeader) {
-                        store.send(.searchRetryTapped)
+                        store.send(.search(.searchRetryTapped))
                     }
                     .transition(.opacity)
                 }
@@ -119,7 +119,10 @@
                     store.send(.itemsDroppedFromOtherWindow(items, destination: folder.id))
                 },
                 canUploadToFolders: store.canUploadHere,
-                onFilesDroppedOnFolder: { urls, folder in store.send(.filesDroppedOnFolder(urls, folder: folder)) },
+                onFilesDroppedOnFolder: { urls, folder in store.send(.uploads(.filesDroppedOnFolder(
+                    urls,
+                    folder: folder
+                ))) },
                 contextMenu: { ids in
                     MacBrowseTableContextMenu(
                         store: store,

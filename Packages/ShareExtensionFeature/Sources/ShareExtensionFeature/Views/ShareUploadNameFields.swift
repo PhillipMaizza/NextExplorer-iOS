@@ -1,6 +1,5 @@
 import ComposableArchitecture
 import DesignSystem
-import FolderPickerFeature
 import Localization
 import SwiftUI
 
@@ -25,6 +24,7 @@ struct ShareUploadNameFields: View {
                 )
             }
         }
+        .onSubmit { store.send(.uploadTapped) }
     }
 }
 

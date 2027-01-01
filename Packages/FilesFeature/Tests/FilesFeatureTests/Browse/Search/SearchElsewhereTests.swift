@@ -38,13 +38,13 @@ import CoreModels
         }
 
         private func searchFolder(_ store: TestStoreOf<BrowseFeature>, clock: TestClock<Duration>) async {
-            await store.send(.searchQueryChanged(TestSearch.term)) {
+            await store.send(.search(.searchQueryChanged(TestSearch.term))) {
                 $0.searchQuery = TestSearch.term
                 $0.searchResults = []
                 $0.searchPhase = .loading
             }
             await clock.advance(by: FilesClient.searchDebounce)
-            await store.receive(\.searchResultsResponse) {
+            await store.receive(\.search.searchResultsResponse) {
                 $0.searchAnsweredTerm = TestSearch.term
                 $0.searchPhase = .loaded
                 $0.elsewherePhase = .loading
@@ -58,7 +58,7 @@ import CoreModels
             let store = store(clock: clock) { hits }
 
             await searchFolder(store, clock: clock)
-            await store.receive(\.searchElsewhereResponse) {
+            await store.receive(\.search.searchElsewhereResponse) {
                 $0.elsewhereResults = [elsewhereHit]
                 $0.elsewherePhase = .loaded
             }
@@ -71,7 +71,7 @@ import CoreModels
             let store = store(clock: clock) { throw FilesClientError.offline }
 
             await searchFolder(store, clock: clock)
-            await store.receive(\.searchElsewhereResponse) {
+            await store.receive(\.search.searchElsewhereResponse) {
                 $0.elsewherePhase = .failed(FilesClientError.offline.userMessage)
             }
             #expect(!store.state.isShowingElsewhereResults)
@@ -87,7 +87,7 @@ import CoreModels
             }
 
             await searchFolder(store, clock: clock)
-            await store.send(.searchQueryChanged(TestSearch.longerTerm)) {
+            await store.send(.search(.searchQueryChanged(TestSearch.longerTerm))) {
                 $0.searchQuery = TestSearch.longerTerm
                 $0.searchPhase = .loading
                 $0.searchAnsweredTerm = nil
@@ -95,12 +95,12 @@ import CoreModels
             }
             gate.open()
             await clock.advance(by: FilesClient.searchDebounce)
-            await store.receive(\.searchResultsResponse) {
+            await store.receive(\.search.searchResultsResponse) {
                 $0.searchAnsweredTerm = TestSearch.longerTerm
                 $0.searchPhase = .loaded
                 $0.elsewherePhase = .loading
             }
-            await store.receive(\.searchElsewhereResponse) {
+            await store.receive(\.search.searchElsewhereResponse) {
                 $0.elsewherePhase = .loaded
             }
         }
@@ -112,18 +112,18 @@ import CoreModels
             let store = store(clock: clock) { hits }
 
             await searchFolder(store, clock: clock)
-            await store.receive(\.searchElsewhereResponse) {
+            await store.receive(\.search.searchElsewhereResponse) {
                 $0.elsewhereResults = [elsewhereHit]
                 $0.elsewherePhase = .loaded
             }
-            await store.send(.searchScopeChanged(.everywhere)) {
+            await store.send(.search(.searchScopeChanged(.everywhere))) {
                 $0.searchScope = .everywhere
                 $0.searchPhase = .loading
                 $0.searchAnsweredTerm = nil
                 $0.elsewhereResults = []
                 $0.elsewherePhase = .idle
             }
-            await store.receive(\.searchResultsResponse) {
+            await store.receive(\.search.searchResultsResponse) {
                 $0.searchPhase = .loaded
                 $0.searchResults = [elsewhereHit]
                 $0.searchAnsweredTerm = TestSearch.term

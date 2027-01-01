@@ -63,7 +63,7 @@ struct GeneralSettingsSection: View {
                     DSToggleRow(
                         title: L10n.Settings.toggleShowHiddenFiles,
                         icon: IconKit.eye,
-                        isOn: $store.preferences.shouldShowHiddenFiles.sending(\.showHiddenFilesToggled)
+                        isOn: $store.preferences.shouldShowHiddenFiles.sending(\.preferences.showHiddenFilesToggled)
                     )
                 }
                 if filter.matches(L10n.Settings.toggleRenderHTML) {
@@ -180,7 +180,7 @@ struct DisplaySettingsSection: View {
                     DSToggleRow(
                         title: L10n.Settings.toggleShowThumbnails,
                         icon: IconKit.photo,
-                        isOn: $store.preferences.shouldShowThumbnails.sending(\.setShowThumbnails)
+                        isOn: $store.preferences.shouldShowThumbnails.sending(\.preferences.setShowThumbnails)
                     )
                 }
                 if !Platform.isMac, filter.matches(L10n.Settings.rowThumbnailSize) {
@@ -256,7 +256,7 @@ struct StorageSettingsSection: View {
                         accessory: .detail(FileSizeFormat.string(store.downloadsSize)),
                         role: .accent
                     ) {
-                        store.send(.removeAllDownloadsTapped)
+                        store.send(.storage(.removeAllDownloadsTapped))
                     }
                     .disabled(store.removeAllDownloadsPhase.isRunning || !store.hasDownloads)
                     .settingsDimmed(!store.hasDownloads)
@@ -268,7 +268,7 @@ struct StorageSettingsSection: View {
                         accessory: .detail(FileSizeFormat.string(store.cacheSize)),
                         role: .accent
                     ) {
-                        store.send(.clearCacheTapped)
+                        store.send(.storage(.clearCacheTapped))
                     }
                     .disabled(store.clearCachePhase.isRunning || store.cacheSize == 0)
                     .settingsDimmed(store.cacheSize <= 0)

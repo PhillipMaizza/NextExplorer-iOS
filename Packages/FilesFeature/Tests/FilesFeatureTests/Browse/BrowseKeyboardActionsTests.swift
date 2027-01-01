@@ -92,11 +92,10 @@ struct BrowseKeyboardActionsTests {
 
         await store.send(.deleteSelectionTapped)
         await store.receive(.deleteTapped(first)) {
-            $0.deleteConfirmationItem = first
-            $0.deleteImpactCheck = .checking
+            $0.deletePhase = .confirming(.item(first), .checking)
         }
-        await store.receive(\.deleteImpactResponse.success) {
-            $0.deleteImpactCheck = .loaded(DeleteImpact(shareCount: 0))
+        await store.receive(\.delete.deleteImpactResponse.success) {
+            $0.deletePhase = .confirming(.item(first), .loaded(DeleteImpact(shareCount: 0)))
         }
     }
 
@@ -108,11 +107,10 @@ struct BrowseKeyboardActionsTests {
 
         await store.send(.deleteSelectionTapped)
         await store.receive(.bulkDeleteTapped) {
-            $0.bulkDeletePhase = .confirming
-            $0.deleteImpactCheck = .checking
+            $0.deletePhase = .confirming(.selection, .checking)
         }
-        await store.receive(\.deleteImpactResponse.success) {
-            $0.deleteImpactCheck = .loaded(DeleteImpact(shareCount: 0))
+        await store.receive(\.delete.deleteImpactResponse.success) {
+            $0.deletePhase = .confirming(.selection, .loaded(DeleteImpact(shareCount: 0)))
         }
     }
 
@@ -141,7 +139,7 @@ struct BrowseKeyboardActionsTests {
         let store = BrowseFixtures.store(state)
 
         await store.send(.infoSelectionTapped)
-        await store.receive(\.infoDismissed) {
+        await store.receive(\.inspector.infoDismissed) {
             $0.infoItem = nil
         }
     }
@@ -162,18 +160,18 @@ struct BrowseKeyboardActionsTests {
         #expect(folder.isDirectory)
 
         await store.send(.infoSelectionTapped)
-        await store.receive(\.infoTapped) {
+        await store.receive(\.inspector.infoTapped) {
             $0.infoItem = folder
             $0.infoPhase = .loading
         }
-        await store.receive(\.infoMetadataResponse.failure) {
+        await store.receive(\.inspector.infoMetadataResponse.failure) {
             $0.infoPhase = .failed(L10n.Error.offline)
         }
         usageGate.open()
-        await store.receive(\.infoUsageResponse.failure)
+        await store.receive(\.inspector.infoUsageResponse.failure)
 
         await store.send(.infoSelectionTapped)
-        await store.receive(\.infoDismissed) {
+        await store.receive(\.inspector.infoDismissed) {
             $0.infoItem = nil
             $0.infoPhase = .idle
         }

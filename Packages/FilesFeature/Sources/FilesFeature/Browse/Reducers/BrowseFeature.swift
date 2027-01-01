@@ -21,15 +21,10 @@ public struct BrowseFeature {
         /// Recompute which visible items are available offline (from the offline store), off the
         /// main actor. Sent on appear and when a download finishes.
         case offlineAvailabilityRequested
-        /// The results changed, or what is kept offline did: find which results are on the device.
-        case searchOnDeviceInputsChanged
-        case searchOnDeviceComputed(Set<String>)
-        case offlineAvailabilityComputed(all: Set<String>, pinned: Set<String>)
+        case offline(BrowseOfflineFeature.Action)
         /// Pin the item for offline use, or unpin it when the user pinned it already. An item that is
         /// offline only through a pinned parent folder does nothing.
         case offlineToggleTapped(FileItem)
-        case offlineRemovalConfirmed
-        case offlineRemovalCancelled
         /// A screen above this one took `paths` off the device: an Offline tab screen stops listing them.
         case keptItemsRemoved(paths: [String])
         case itemsResponse(Result<BrowseResult, FilesClientError>)
@@ -41,31 +36,15 @@ public struct BrowseFeature {
         /// The listing kept with a pinned folder, read for an Offline tab screen; `nil` when none is kept.
         case keptListingResolved(CachedDirectory?)
         case serverFeaturesResponse(ServerFeatures)
-        case folderSizesResponse(attempt: Int, [FileItem.ID: FolderSize])
-        case folderSizesDue(attempt: Int)
-        case folderSizeRefreshTapped(FileItem.ID)
-        case folderSizeRefreshResponse(FileItem.ID, Result<FolderSize, FilesClientError>)
-        case folderSizesUnavailable
+        case folderSizes(BrowseFolderSizesFeature.Action)
         case personalSpaceTapped
         case trashTapped
         case rowTapped(FileItem)
-        case searchQueryChanged(String)
-        case searchScopeChanged(SearchScope)
-        case searchCategoryToggled(FileCategory)
-        case searchFilterCleared
+        case search(BrowseSearchFeature.Action)
         case folderCategoryToggled(FileCategory)
         case folderFilterCleared
         case searchResultTapped(SearchResultItem)
         case searchResultInspected(SearchResultItem)
-        case searchShowMoreTapped
-        /// Retry under a search that could not answer: asks again at once.
-        case searchRetryTapped
-        /// The listings saved below the search's folder, read off the main actor.
-        case searchSavedItemsLoaded([FileItem])
-        case searchResultsResponse(Result<SearchPage, FilesClientError>, term: String)
-        case searchElsewhereResponse(Result<SearchPage, FilesClientError>, term: String)
-        case searchVolumesResponse(Result<SearchPage, FilesClientError>, term: String)
-        case searchVolumesShowMoreTapped
         case sortOptionChanged(SortOption)
         case sortDirectionChanged(SortDirection)
         case sortChanged(SortOption, SortDirection)
@@ -90,43 +69,20 @@ public struct BrowseFeature {
         case inspectorToastRaised(BrowseToastSlot.Kind)
         case padToastDismissed
         case renameResponse(Result<RenameResult, FilesClientError>)
-        case newFolderTapped
-        case newFolderCancelled
-        case newFolderConfirmed(String)
-        case newFolderResponse(Result<FileItem, FilesClientError>)
-        case newFileTapped
-        case newFileCancelled
-        case newFileConfirmed(String)
-        case newFileExtensionsLoaded([String])
-        case newFileResponse(Result<FileItem, FilesClientError>)
-        case deleteCancelled
-        case deleteConfirmed
+        case newItem(BrowseNewItemFeature.Action)
         /// Confirm came from a full screen preview: dismiss the cover, then delete after a
         /// short settle so the list row animates out where the user can see it.
         case deleteConfirmedFromPreview
         /// Delete Permanently on a confirmation that would otherwise move the item to the trash.
-        case deletePermanentlyConfirmed(fromPreview: Bool)
-        /// The prompt about items the trash refused: delete them for good, or leave them.
-        case keptDeletePermanentlyConfirmed
-        case keptDeleteDismissed
-        case deleteImpactResponse(Result<DeleteImpact, FilesClientError>)
-        case deleteResponse(Result<DeleteResult, FilesClientError>)
+        case deletePermanentlyConfirmedFromPreview
+        case delete(BrowseDeleteFeature.Action)
         case extractTapped(FileItem, entryPaths: [String]? = nil)
         case extractHereTapped(FileItem)
-        case extractResponse(Result<[FileItem], FilesClientError>)
-        case archivePasswordRequired(ArchivePasswordPrompt)
-        case archivePasswordSubmitted(String)
-        case archivePasswordCancelled
         case compressTapped(FileItem)
         case compressSelectionTapped
-        case compressResponse(Result<FileItem, FilesClientError>)
+        case archive(BrowseArchiveFeature.Action)
         case downloadTapped(FileItem)
-        /// Files staged without the review sheet: a Mac drop or pick, or files shared from another
-        /// app when Settings says to upload them to the default folder without asking.
-        case directUploadStaged([PickedFile], destination: String, requested: Int)
         case searchResultEnclosingFolderTapped(SearchResultItem)
-        /// Files dropped on a folder row (Finder on a Mac, the Files app on an iPad).
-        case filesDroppedOnFolder([URL], folder: FileItem)
         /// Rows dragged in from another Browse window, moved into `destination`.
         case itemsDroppedFromOtherWindow([FileItem], destination: String)
         case selectModeToggled
@@ -137,12 +93,7 @@ public struct BrowseFeature {
         case selectAllTapped
         case deselectAllTapped
         case bulkDeleteTapped
-        case bulkDeleteCancelled
-        case bulkDeleteConfirmed
-        case bulkDeletePermanentlyConfirmed
-        case bulkDeleteProgressed(Double)
         case bulkDeleteCancelTapped
-        case bulkDeleteResponse(Result<DeleteResult, FilesClientError>)
         case bulkFavoriteTapped
         case bulkFavoriteResponse(BulkFavoriteToggleResult)
         case bulkDownloadTapped
@@ -157,13 +108,7 @@ public struct BrowseFeature {
         /// Pins every selected item that is not offline yet; when all of them are, unpins the ones
         /// the user pinned. Items offline only through a parent folder are left alone.
         case bulkOfflineTapped
-        case uploadSourcePicked(UploadReviewFeature.PickSource)
-        case filesDropped([URL])
-        /// Files another app shared in: opens the upload review here, or adds them to one already open.
-        case receiveSharedFiles([URL])
-        /// Shared files that go through the review sheet, starting in Settings' default folder.
-        case reviewSharedFiles([URL], startingAt: String?)
-        case uploadReview(PresentationAction<UploadReviewFeature.Action>)
+        case uploads(BrowseUploadsFeature.Action)
         case copyTapped(FileItem)
         case moveTapped(FileItem)
         case copyToTapped(FileItem)
@@ -192,14 +137,8 @@ public struct BrowseFeature {
         case infoSelectionTapped
         /// Mac: rows dragged onto a folder row in the same listing move into it.
         case itemsDroppedOnFolder(ids: [FileItem.ID], folder: FileItem)
-        case retryTransferTapped
-        case transferConflictCheckResponse(Result<[FileItem], FilesClientError>)
-        case transferConflictResolved(TransferConflictChoice?)
-        case transferProgressed(Double)
-        case transferCancelTapped
-        case transferResponse(Result<TransferOutcome, FilesClientError>)
-        case destinationPicker(PresentationAction<DestinationPickerFeature.Action>)
-        case infoTapped(FileItem)
+        case transfer(BrowseTransferFeature.Action)
+        case inspector(BrowseInspectorFeature.Action)
         #if os(iOS)
             case versionsTapped(FileItem)
             case versionsClosed
@@ -210,31 +149,11 @@ public struct BrowseFeature {
         case permissions(PresentationAction<PermissionsFeature.Action>)
         case officeEditor(PresentationAction<OfficeEditorFeature.Action>)
         case archiveBrowser(PresentationAction<ArchiveBrowserFeature.Action>)
-        case previewWithoutEditorTapped(FileItem)
-        case infoDismissed
-        case infoPermissionsRequested
-        case infoPermissionsLoaded(FilePermissions?)
-        case sharedLinksRequested
-        case sharedLinksLoaded([Share]?)
-        case infoMetadataResponse(Result<FileMetadata, FilesClientError>)
-        case infoUsageResponse(Result<StorageUsage, FilesClientError>)
         case previewDismissed
-        case previewEditTapped(FileItem)
-        case previewEditorClosed
-        case previewFileResponse(Result<URL, FilesClientError>)
-        case textContentResponse(Result<String, FilesClientError>)
-        case openInBrowserTapped(FileItem)
-        case googleDocsPointerResponse(item: FileItem, Result<URL, FilesClientError>)
-        case textSaveTapped(String)
-        case textContentRetryTapped
-        case textSaveResponse(path: String, result: Result<String, FilesClientError>)
-        case textSaveOverwriteTapped
-        case textSaveReloadTapped
-        case textSaveConflictDismissed
-        case textPreview(TextPreviewAction)
-        case gallery(GalleryAction)
+        case preview(BrowsePreviewFeature.Action)
         case delegate(Delegate)
 
+        @CasePathable
         public enum Delegate: Equatable, Sendable {
             case openFolder(FileItem)
             case openPath(path: String, title: String)
@@ -264,6 +183,16 @@ public struct BrowseFeature {
             /// An Offline tab screen took its own folder off the device with its last items: the
             /// parent closes it and drops `removedPaths` from the screens below.
             case keptFolderEmptied(removedPaths: [String])
+            case previewClosed
+            case renamed
+            case removed
+            case contentsChanged(FolderContentsChange)
+            case listingAnswered(ListingAnswer)
+        }
+
+        public enum ListingAnswer: Equatable, Sendable {
+            case ok
+            case notFound
         }
     }
 
@@ -280,10 +209,7 @@ public struct BrowseFeature {
     static let officeExtensionsCacheNamespace = "officeExtensions"
     @Dependency(\.continuousClock) var clock
     @Dependency(\.date) var date
-    @Dependency(\.uploadStaging) var uploadStaging
-    @Dependency(\.uploadDefaults) var uploadDefaults
     @Dependency(\.launchFolders) var launchFolders
-    @Dependency(\.openURL) var openURL
     @Dependency(\.offlineFileStore) var offlineFileStore
     @Dependency(\.connectivity) var connectivity
     @Dependency(\.saveLocationPicker) var saveLocationPicker
@@ -292,31 +218,5 @@ public struct BrowseFeature {
 
     public var body: some ReducerOf<Self> {
         mirroringToasts(of: browsing)
-    }
-}
-
-extension BrowseFeature {
-    func openUploadReview(
-        _ source: UploadReviewFeature.PickSource,
-        startingAt folder: String? = nil,
-        state: inout State
-    ) -> Effect<Action> {
-        state.uploadReview = UploadReviewFeature.State(
-            serverURL: state.serverURL,
-            startingDestination: folder.flatMap { $0.isEmpty ? nil : $0 } ?? state.directoryPath
-        )
-        return .send(.uploadReview(.presented(.stage(source))))
-    }
-
-    /// Stages the files and uploads them to `destination` straight away, no review sheet.
-    func stageDirectUpload(_ urls: [URL], destination: String) -> Effect<Action> {
-        let uploadStaging = uploadStaging
-        return .run { send in
-            var staged: [PickedFile] = []
-            for await file in uploadStaging.stageDocuments(urls) {
-                staged.append(file)
-            }
-            await send(.directUploadStaged(staged, destination: destination, requested: urls.count))
-        }
     }
 }

@@ -12,7 +12,7 @@ struct SettingsSavedToast: ViewModifier {
             .onChange(of: store.savedToast) { _, message in
                 guard let message else { return }
                 toast = .success(message)
-                store.send(.savedToastShown)
+                store.send(.admin(.savedToastShown))
             }
     }
 }

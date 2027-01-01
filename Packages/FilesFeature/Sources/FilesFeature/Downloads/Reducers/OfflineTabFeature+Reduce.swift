@@ -2,7 +2,6 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import FilesClient
-import FolderPickerFeature
 import Foundation
 import Localization
 import SwiftUI
@@ -256,12 +255,11 @@ extension OfflineTabFeature {
             state.previewHost = nil
             return .send(.delegate(.goToSharedTab))
 
-        case .previewHost(.presented(.previewDismissed)):
-            guard state.previewHost?.previewItem == nil else { return .none }
+        case .previewHost(.presented(.delegate(.previewClosed))):
             state.previewHost = nil
             return .none
 
-        case let .previewHost(.presented(.deleteResponse(.success(result)))) where !result.removedIDs.isEmpty:
+        case .previewHost(.presented(.delegate(.removed))):
             state.previewHost = nil
             return .none
 

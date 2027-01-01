@@ -111,11 +111,13 @@ struct BrowseSearchFooter: View {
             message: Self.message(store, isRegular: isRegular),
             canShowMore: store.canShowMoreSearchResults && store.searchPhase != .loading
                 && !store.isSearchingMyFilesAndVolumes,
-            onShowMore: { store.send(.searchShowMoreTapped) },
+            onShowMore: { store.send(.search(.searchShowMoreTapped)) },
             onSearchEverywhere: Self.canOfferWiderSearch(store, isRegular: isRegular)
-                ? { store.send(.searchScopeChanged(.everywhere)) }
+                ? { store.send(.search(.searchScopeChanged(.everywhere))) }
                 : nil,
-            onRetry: Self.failure(store, isRegular: isRegular) == nil ? nil : { store.send(.searchRetryTapped) }
+            onRetry: Self.failure(store, isRegular: isRegular) == nil
+                ? nil
+                : { store.send(.search(.searchRetryTapped)) }
         )
     }
 

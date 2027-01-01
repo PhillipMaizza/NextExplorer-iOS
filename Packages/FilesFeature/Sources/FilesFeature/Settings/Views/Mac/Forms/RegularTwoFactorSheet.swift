@@ -100,12 +100,14 @@ struct RegularTwoFactorSheet: View {
                     confirmTitle: store.phase.confirmTitle,
                     cancelTitle: store.phase.cancelTitle,
                     secondaryTitle: L10n.TwoFactor.newCodesButton,
+                    isSecondaryEnabled: !store.isWorking,
                     onSecondary: { store.send(.newRecoveryCodesTapped) },
                     onCancel: onClose,
                     onConfirm: onClose
                 ) {
                     Button(L10n.TwoFactor.turnOffButton, role: .destructive) { store.send(.turnOffTapped) }
                         .buttonStyle(.regularDS(.secondary, size: FormSheetMetrics.buttonSize))
+                        .disabled(store.isWorking)
                 }
             }
         case .enrolling:

@@ -85,12 +85,14 @@ struct MainTabFanOutTests: MainTabTestSupport {
             $0.browse.root.phase = .loaded
             $0.browse.root.access = BrowseTestSupport.readOnlyAccess
         }
+        await store.receive(\.browse.root.delegate.listingAnswered)
         try await gates.favoritesCalls.arrival(1)
         gates.photosListing.open()
         await store.receive(\.favorites.path[id: pushedID].itemsResponse.success) {
             $0.favorites.path[id: pushedID]?.phase = .loaded
             $0.favorites.path[id: pushedID]?.access = BrowseTestSupport.readOnlyAccess
         }
+        await store.receive(\.favorites.path[id: pushedID].delegate.listingAnswered)
         try await gates.favoritesCalls.arrival(2)
         gates.favoritesCalls.release(1)
         await store.receive(\.browse.root.favoritesResponse) {
@@ -111,18 +113,19 @@ struct MainTabFanOutTests: MainTabTestSupport {
         await store.receive(\.sharedBrowse.pathStackRefreshRequested)
         await store.receive(\.favorites.pathStackRefreshRequested)
         await store.receive(\.uploads.appResumed)
-        await store.receive(\.settings.loadPreferences)
+        await store.receive(\.settings.preferences.loadPreferences)
         await store.receive(\.offline.autoSync)
         await store.receive(\.browse.root.refreshButtonTapped) {
             $0.browse.root.phase = .loading
         }
-        await store.receive(\.settings.preferencesResponse.success) {
+        await store.receive(\.settings.preferences.preferencesResponse.success) {
             $0.settings.preferencesPhase = .loaded
         }
         await store.receive(\.browse.root.itemsResponse.success) {
             $0.browse.root.phase = .loaded
             $0.browse.root.access = BrowseTestSupport.readOnlyAccess
         }
+        await store.receive(\.browse.root.delegate.listingAnswered)
         await store.receive(\.browse.root.favoritesResponse) {
             $0.browse.root.hasLoadedFavorites = true
         }

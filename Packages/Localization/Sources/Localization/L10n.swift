@@ -397,6 +397,10 @@ public enum L10n {
     public enum DateFormat {
         public static var automatic: String { tr("dateFormat.automatic") }  // "Automatic"
     }
+    public enum Dialog {
+        public static var keepFiles: String { tr("dialog.keepFiles") }  // "Keep files"
+        public static var staySignedIn: String { tr("dialog.staySignedIn") }  // "Stay signed in"
+    }
     public enum DirectLinkMode {
         public static var auto: String { tr("directLinkMode.auto") }  // "Auto"
         public static var download: String { tr("directLinkMode.download") }  // "Download"

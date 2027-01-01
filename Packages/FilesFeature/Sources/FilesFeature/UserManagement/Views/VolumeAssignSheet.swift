@@ -10,7 +10,7 @@ private typealias Metrics = UserDetailMetrics
 /// Assign or edit a user volume: label, access mode, and (for a new volume) a drill down
 /// admin directory picker. Presented from `UserDetailView`'s Volumes tab.
 struct VolumeAssignSheet: View {
-    @Bindable var store: StoreOf<UserManagementFeature>
+    @Bindable var store: StoreOf<UserVolumesFeature>
     @Environment(\.dismiss) private var dismiss
 
     /// The directory currently being listed; `nil` is the server's volume root. Bound to a
@@ -18,8 +18,8 @@ struct VolumeAssignSheet: View {
     /// since rapid taps otherwise race and the slower one wins.
     @State private var browsePath: String?
 
-    private var sheet: UserManagementFeature.VolumeSheetState? {
-        store.volumeSheet
+    private var sheet: UserVolumesFeature.VolumeSheetState? {
+        store.sheet
     }
 
     var body: some View {
@@ -42,6 +42,7 @@ struct VolumeAssignSheet: View {
                     LabeledField(L10n.UserDetail.volumeSheetLabelField, uppercased: false) {
                         DSTextField(L10n.UserDetail.volumeSheetLabelPlaceholder, text: $store.volumeLabel)
                             .autocorrectionDisabled()
+                            .onSubmit { store.send(.volumeSubmitTapped) }
                     }
 
                     VStack(alignment: .leading, spacing: .space4) {
@@ -172,22 +173,27 @@ struct VolumeAssignSheet: View {
 }
 
 @MainActor
-private func volumeSheetPreview(_ sheet: UserManagementFeature.VolumeSheetState) -> some View {
+private func volumeSheetPreview(_ sheet: UserVolumesFeature.VolumeSheetState) -> some View {
     Color.clear.dsSheet(isPresented: .constant(true)) {
-        VolumeAssignSheet(store: Store(initialState: previewListState { $0.volumeSheet = sheet }) {
-            UserManagementFeature()
-        } withDependencies: {
-            $0.filesClient = .previewValue
-        })
+        VolumeAssignSheet(
+            store: Store(
+                initialState: previewDetailState(userID: "u2") { $0.volumes.sheet = sheet }
+                    .volumes
+            ) {
+                UserVolumesFeature()
+            } withDependencies: {
+                $0.filesClient = .previewValue
+            }
+        )
     }
 }
 
 #Preview("New volume") {
-    volumeSheetPreview(UserManagementFeature.VolumeSheetState(userID: "u2"))
+    volumeSheetPreview(UserVolumesFeature.VolumeSheetState(userID: "u2"))
 }
 
 #Preview("Editing volume") {
-    volumeSheetPreview(UserManagementFeature.VolumeSheetState(
+    volumeSheetPreview(UserVolumesFeature.VolumeSheetState(
         userID: "u2",
         editingVolumeID: "v1",
         label: "Media",
@@ -197,5 +203,5 @@ private func volumeSheetPreview(_ sheet: UserManagementFeature.VolumeSheetState)
 }
 
 #Preview("Reserved label") {
-    volumeSheetPreview(UserManagementFeature.VolumeSheetState(userID: "u2", label: "Share", selectedPath: "/mnt/media"))
+    volumeSheetPreview(UserVolumesFeature.VolumeSheetState(userID: "u2", label: "Share", selectedPath: "/mnt/media"))
 }

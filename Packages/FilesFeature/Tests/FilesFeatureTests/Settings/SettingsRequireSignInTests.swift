@@ -19,9 +19,10 @@ struct SettingsRequireSignInTests: SettingsFeatureTestSupport {
         let quick = RequireSignIn(lockAfter: .immediately, shouldKeepOfflineFiles: false)
 
         for policy in [RequireSignIn(), quick, nil] {
-            await store.send(.requireSignInChanged(policy)) {
+            await store.send(.security(.requireSignInChanged(policy))) {
                 $0.$accounts.withLock { $0[0].requireSignIn = policy }
             }
+            await store.receive(\.security.delegate)
             await store.receive(\.delegate, .requireSignInChanged(accountID: accountID, policy))
         }
     }

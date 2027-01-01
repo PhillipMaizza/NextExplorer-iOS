@@ -52,15 +52,16 @@ struct BrowseOfflineToggleTests: OfflineDownloadsTestSupport {
         state.offlineRemoval = OfflineRemovalRequest(paths: [trips.id], names: [TestFolder.trips])
         let store = BrowseFixtures.store(state)
 
-        await store.send(.offlineRemovalCancelled) { $0.offlineRemoval = nil }
+        await store.send(.offline(.offlineRemovalCancelled)) { $0.offlineRemoval = nil }
         await store.send(.offlineToggleTapped(trips)) {
             $0.offlineRemoval = OfflineRemovalRequest(paths: [trips.id], names: [TestFolder.trips])
         }
-        await store.send(.offlineRemovalConfirmed) {
+        await store.send(.offline(.offlineRemovalConfirmed)) {
             $0.offlineRemoval = nil
             $0.offlineItemIDs = []
             $0.offlinePinnedItemIDs = []
         }
+        await store.receive(\.offline.delegate.takenOff)
         await store.receive(.delegate(.offlineUnpinRequested(path: trips.id)))
     }
 
@@ -68,7 +69,7 @@ struct BrowseOfflineToggleTests: OfflineDownloadsTestSupport {
     func confirmingWithNothingPendingDoesNothing() async {
         let store = BrowseFixtures.store(BrowseFixtures.loadedState(TestFolder.docs, items: [trips]))
 
-        await store.send(.offlineRemovalConfirmed)
+        await store.send(.offline(.offlineRemovalConfirmed))
     }
 
     @Test("A file kept through its folder comes off on its own, the folder staying pinned")
@@ -81,10 +82,11 @@ struct BrowseOfflineToggleTests: OfflineDownloadsTestSupport {
         let request = OfflineRemovalRequest(paths: [tripsPhoto.id], names: [tripsPhoto.name])
 
         await store.send(.offlineToggleTapped(tripsPhoto)) { $0.offlineRemoval = request }
-        await store.send(.offlineRemovalConfirmed) {
+        await store.send(.offline(.offlineRemovalConfirmed)) {
             $0.offlineRemoval = nil
             $0.offlineItemIDs = [nested.id]
         }
+        await store.receive(\.offline.delegate.takenOff)
         await store.receive(.delegate(.offlineUnpinRequested(path: tripsPhoto.id)))
     }
 
@@ -96,9 +98,11 @@ struct BrowseOfflineToggleTests: OfflineDownloadsTestSupport {
         state.offlineRemoval = OfflineRemovalRequest(paths: [tripsPhoto.id], names: [tripsPhoto.name])
         let store = BrowseFixtures.store(state)
 
-        await store.send(.offlineRemovalConfirmed) {
+        await store.send(.offline(.offlineRemovalConfirmed)) {
             $0.offlineRemoval = nil
             $0.offlineItemIDs = [nested.id]
+        }
+        await store.receive(\.offline.delegate.takenOff) {
             $0.items = [nested]
         }
         await store.receive(.delegate(.offlineUnpinRequested(path: tripsPhoto.id)))
@@ -112,10 +116,11 @@ struct BrowseOfflineToggleTests: OfflineDownloadsTestSupport {
         state.offlineRemoval = OfflineRemovalRequest(paths: [TestPath.docsTrips], names: [TestFolder.trips])
         let store = BrowseFixtures.store(state)
 
-        await store.send(.offlineRemovalConfirmed) {
+        await store.send(.offline(.offlineRemovalConfirmed)) {
             $0.offlineRemoval = nil
             $0.offlineItemIDs = [tripsPhoto.id]
         }
+        await store.receive(\.offline.delegate.takenOff)
         await store.receive(.delegate(.offlineUnpinRequested(path: TestPath.docsTrips)))
     }
 
@@ -138,7 +143,7 @@ struct BrowseOfflineToggleTests: OfflineDownloadsTestSupport {
         }
 
         await store.send(.offlineAvailabilityRequested)
-        await store.receive(\.offlineAvailabilityComputed) {
+        await store.receive(\.offline.offlineAvailabilityComputed) {
             $0.offlineItemIDs = [tripsPhoto.id, nested.id]
             $0.offlinePinnedItemIDs = []
         }
@@ -154,7 +159,7 @@ struct BrowseOfflineToggleTests: OfflineDownloadsTestSupport {
         }
 
         await store.send(.offlineAvailabilityRequested)
-        await store.receive(\.offlineAvailabilityComputed) {
+        await store.receive(\.offline.offlineAvailabilityComputed) {
             $0.offlineItemIDs = [trips.id]
             $0.offlinePinnedItemIDs = [trips.id]
         }
@@ -169,7 +174,7 @@ struct BrowseOfflineToggleTests: OfflineDownloadsTestSupport {
         }
 
         await store.send(.offlineAvailabilityRequested)
-        await store.receive(\.offlineAvailabilityComputed)
+        await store.receive(\.offline.offlineAvailabilityComputed)
         #expect(store.state.offlineItemIDs.isEmpty)
         #expect(store.state.offlinePinnedItemIDs.isEmpty)
     }
@@ -253,11 +258,12 @@ struct BrowseOfflineToggleTests: OfflineDownloadsTestSupport {
             $0.selectedItemIDs = []
             $0.offlineRemoval = OfflineRemovalRequest(paths: [trips.id], names: [TestFolder.trips])
         }
-        await store.send(.offlineRemovalConfirmed) {
+        await store.send(.offline(.offlineRemovalConfirmed)) {
             $0.offlineRemoval = nil
             $0.offlineItemIDs = [other.id]
             $0.offlinePinnedItemIDs = []
         }
+        await store.receive(\.offline.delegate.takenOff)
         await store.receive(.delegate(.offlineUnpinRequested(path: trips.id)))
     }
 

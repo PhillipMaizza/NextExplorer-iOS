@@ -125,6 +125,7 @@
                     Text(L10n.Shared.itemCount(store.entries.count))
                         .type(.caption(.regular), style: .secondary)
                         .monospacedDigit()
+                        .rollingNumber(store.entries.count)
                 }
                 Spacer(minLength: .zero)
                 if store.entry != nil {

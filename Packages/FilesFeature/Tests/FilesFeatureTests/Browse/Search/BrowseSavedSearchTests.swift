@@ -118,11 +118,11 @@ struct BrowseSavedSearchTests {
             $0.directoryCacheStore = savedListings()
         }
 
-        await store.send(.searchQueryChanged(TestSearch.shortTerm)) {
+        await store.send(.search(.searchQueryChanged(TestSearch.shortTerm))) {
             $0.searchQuery = TestSearch.shortTerm
             $0.searchResults = [photoMatch]
         }
-        await store.receive(\.searchSavedItemsLoaded) {
+        await store.receive(\.search.searchSavedItemsLoaded) {
             $0.searchSavedItems = savedByID
             $0.searchResults = [photoMatch, deepMatch]
         }
@@ -143,11 +143,11 @@ struct BrowseSavedSearchTests {
             $0.offlineFileStore = offline
         }
 
-        await store.send(.searchQueryChanged(TestSearch.shortTerm)) {
+        await store.send(.search(.searchQueryChanged(TestSearch.shortTerm))) {
             $0.searchQuery = TestSearch.shortTerm
             $0.searchResults = [photoMatch]
         }
-        await store.receive(\.searchSavedItemsLoaded) {
+        await store.receive(\.search.searchSavedItemsLoaded) {
             $0.searchSavedItems = savedByID
             $0.searchResults = [photoMatch, deepMatch]
         }
@@ -162,17 +162,17 @@ struct BrowseSavedSearchTests {
             $0.filesClient.search = { _, _, _, _ in throw FilesClientError.offline }
         }
 
-        await store.send(.searchQueryChanged(TestSearch.term)) {
+        await store.send(.search(.searchQueryChanged(TestSearch.term))) {
             $0.searchQuery = TestSearch.term
             $0.searchResults = [photoMatch]
             $0.searchPhase = .loading
         }
         await clock.advance(by: FilesClient.searchDebounce)
-        await store.receive(\.searchResultsResponse) {
+        await store.receive(\.search.searchResultsResponse) {
             $0.searchPhase = .failed(FilesClientError.offline.userMessage)
         }
         #expect(store.state.isSearchOffline)
-        await store.receive(\.searchSavedItemsLoaded) {
+        await store.receive(\.search.searchSavedItemsLoaded) {
             $0.searchSavedItems = savedByID
             $0.searchResults = [photoMatch, deepMatch]
         }
@@ -192,13 +192,13 @@ struct BrowseSavedSearchTests {
             $0.filesClient.search = { _, _, _, _ in throw FilesClientError.server(statusCode: Constants.serverError) }
         }
 
-        await store.send(.searchQueryChanged(TestSearch.term)) {
+        await store.send(.search(.searchQueryChanged(TestSearch.term))) {
             $0.searchQuery = TestSearch.term
             $0.searchResults = [photoMatch]
             $0.searchPhase = .loading
         }
         await clock.advance(by: FilesClient.searchDebounce)
-        await store.receive(\.searchResultsResponse) {
+        await store.receive(\.search.searchResultsResponse) {
             $0.searchPhase = .failed(L10n.Browse.searchFailed)
         }
         #expect(store.state.searchResults == [photoMatch])
@@ -228,32 +228,32 @@ struct BrowseSavedSearchTests {
             $0.directoryCacheStore = counting
         }
 
-        await store.send(.searchQueryChanged(TestSearch.shortTerm)) {
+        await store.send(.search(.searchQueryChanged(TestSearch.shortTerm))) {
             $0.searchQuery = TestSearch.shortTerm
             $0.searchResults = [photoMatch]
         }
-        await store.receive(\.searchSavedItemsLoaded) {
+        await store.receive(\.search.searchSavedItemsLoaded) {
             $0.searchSavedItems = savedByID
             $0.searchResults = [photoMatch, deepMatch]
         }
         let readsForOneSearch = reads.value
-        await store.send(.searchQueryChanged(Constants.shortTermOtherCase)) {
+        await store.send(.search(.searchQueryChanged(Constants.shortTermOtherCase))) {
             $0.searchQuery = Constants.shortTermOtherCase
             $0.searchResults = [photoMatch, deepMatch]
         }
         #expect(reads.value == readsForOneSearch)
 
         // Everywhere reads from the root, which was never saved: nothing below it is known.
-        await store.send(.searchScopeChanged(.everywhere)) {
+        await store.send(.search(.searchScopeChanged(.everywhere))) {
             $0.searchScope = .everywhere
             $0.searchSavedItems = nil
             $0.searchResults = [photoMatch]
         }
-        await store.receive(\.searchSavedItemsLoaded) {
+        await store.receive(\.search.searchSavedItemsLoaded) {
             $0.searchSavedItems = [:]
         }
 
-        await store.send(.searchQueryChanged("")) {
+        await store.send(.search(.searchQueryChanged(""))) {
             $0.searchQuery = ""
             $0.searchResults = nil
             $0.searchSavedItems = nil

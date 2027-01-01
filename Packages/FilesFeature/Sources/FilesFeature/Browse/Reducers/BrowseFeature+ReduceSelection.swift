@@ -1,6 +1,5 @@
 import ComposableArchitecture
 import CoreModels
-import FolderPickerFeature
 import Foundation
 import Localization
 import SwiftUI
@@ -45,24 +44,7 @@ extension BrowseFeature {
         case .bulkDeleteTapped:
             let selected = state.selectedItems
             guard state.actions(for: selected).canDelete else { return .none }
-            state.bulkDeletePhase = .confirming
-            state.deleteImpactCheck = .checking
-            return checkDeleteImpact(&state, items: selected)
-
-        case .bulkDeleteCancelled:
-            state.bulkDeletePhase = .idle
-            state.deleteImpactCheck = .idle
-            return .cancel(id: state.cancelID(.deleteImpact))
-
-        case .bulkDeleteConfirmed:
-            return confirmBulkDelete(&state)
-
-        case .bulkDeletePermanentlyConfirmed:
-            return confirmBulkDelete(&state, permanent: true)
-
-        case let .bulkDeleteProgressed(fraction):
-            state.bulkDeleteProgress = fraction
-            return .none
+            return BrowseDeleteFeature().ask(&state.deleteContext, .selection, items: selected).map(Action.delete)
 
         case .bulkDeleteCancelTapped:
             guard state.bulkDeleteProgress != nil else { return .none }
@@ -71,16 +53,12 @@ extension BrowseFeature {
             // The server stops where it was: what it already removed is gone, so read the folder again.
             return .merge(.cancel(id: state.cancelID(.bulkDelete)), load(&state))
 
-        case let .bulkDeleteResponse(.success(result)):
-            state.isBulkActionInFlight = false
-            state.bulkDeleteProgress = nil
+        case let .delete(.delegate(.bulkDeleted(result))):
             state.isSelecting = false
             state.selectedItemIDs = []
             return applyDeleteResult(&state, result)
 
-        case let .bulkDeleteResponse(.failure(error)):
-            state.isBulkActionInFlight = false
-            state.bulkDeleteProgress = nil
+        case let .delete(.delegate(.failed(error))):
             state.fileActionErrorMessage = error.userMessage
             return refetchAfterAmbiguousFailure(&state, error)
 

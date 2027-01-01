@@ -214,11 +214,11 @@ struct SearchRevealTests {
             $0.filesClient.fetchMetadata = { _, _ in metadata }
         }
 
-        await store.send(.infoTapped(item)) {
+        await store.send(.inspector(.infoTapped(item))) {
             $0.infoItem = item
             $0.infoPhase = .loading
         }
-        await store.receive(\.infoMetadataResponse) {
+        await store.receive(\.inspector.infoMetadataResponse) {
             $0.infoMetadata = metadata
             $0.infoPhase = .loaded
         }

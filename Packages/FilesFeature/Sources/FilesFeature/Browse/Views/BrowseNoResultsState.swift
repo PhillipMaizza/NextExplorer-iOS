@@ -45,7 +45,7 @@ struct BrowseNoResultsState: View {
         ) {
             if canSearchEverywhere {
                 SearchGuideButton(title: L10n.Browse.searchEverywhere, icon: IconKit.search) {
-                    store.send(.searchScopeChanged(.everywhere))
+                    store.send(.search(.searchScopeChanged(.everywhere)))
                 }
             }
         }
@@ -72,7 +72,7 @@ struct BrowseNoResultsState: View {
                     size: .small,
                     isLoading: false,
                     action: {
-                        store.send(.searchScopeChanged(.everywhere))
+                        store.send(.search(.searchScopeChanged(.everywhere)))
                     }
                 )
                 .padding(.top, Constants.emptyStateSpacing)

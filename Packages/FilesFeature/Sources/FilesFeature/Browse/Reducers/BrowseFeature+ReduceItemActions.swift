@@ -1,7 +1,6 @@
 import ComposableArchitecture
 import CoreModels
 import FilesClient
-import FolderPickerFeature
 import Foundation
 import Localization
 import SwiftUI
@@ -17,9 +16,7 @@ extension BrowseFeature {
 
         case let .deleteTapped(item):
             guard state.actions(for: item).canDelete else { return .none }
-            state.deleteConfirmationItem = item
-            state.deleteImpactCheck = .checking
-            return checkDeleteImpact(&state, items: [item])
+            return BrowseDeleteFeature().ask(&state.deleteContext, .item(item), items: [item]).map(Action.delete)
 
         case let .favoriteToggleButtonTapped(item):
             // Mirrors the real server: `favoritesService.validatePath` 400s on anything
@@ -143,80 +140,34 @@ extension BrowseFeature {
             state.fileActionErrorMessage = error.userMessage
             return refetchAfterAmbiguousFailure(&state, error)
 
+        case let .newItem(.delegate(delegate)):
+            return applyNewItem(&state, delegate)
+
         default:
-            return reduceNewFolder(&state, action)
+            return reduceDeleteOutcome(&state, action)
         }
     }
 
-    func reduceNewFolder(_ state: inout State, _ action: Action) -> Effect<Action> {
-        switch action {
-        case .newFolderTapped:
-            // The menu hides it where the folder refuses new folders; a keyboard shortcut
-            // must not get past that either.
-            guard state.canCreateFolderHere else { return .none }
-            state.isNewFolderSheetPresented = true
-            return .none
-
-        case .newFolderCancelled:
-            state.isNewFolderSheetPresented = false
-            return .none
-
-        case let .newFolderConfirmed(name):
-            return confirmNewFolder(&state, name: name)
-
-        case let .newFolderResponse(.success(folder)):
-            state.isPerformingFileAction = false
-            state.isNewFolderSheetPresented = false
-            state.items.append(folder)
-            state.selectedItemIDs = [folder.id]
-            state.scrollTargetID = folder.id
-            recordUndo(&state, FileUndoEntry(.madeNew(folder)))
-            syncListingCache(state)
-            state.createdFolderIDs.insert(folder.id)
-            return .none
-
-        case let .newFolderResponse(.failure(error)):
-            state.isPerformingFileAction = false
-            // Keep the sheet open (mirrors rename) so a server rejection (a name taken, a
-            // permission) leaves the typed name in place for the user to correct and retry.
+    func applyNewItem(_ state: inout State, _ delegate: BrowseNewItemFeature.Action.Delegate) -> Effect<Action> {
+        let (item, opensEditor): (FileItem, Bool)
+        switch delegate {
+        case let .created(created, opens):
+            (item, opensEditor) = (created, opens)
+        case let .failed(error):
             state.fileActionErrorMessage = error.userMessage
             return .none
-
-        default:
-            return reduceNewFileStart(&state, action)
         }
-    }
-
-    func reduceNewFileStart(_ state: inout State, _ action: Action) -> Effect<Action> {
-        switch action {
-        case .newFileTapped:
-            guard state.canCreateFileHere else { return .none }
-            state.isNewFileSheetPresented = true
-            let serverURL = state.serverURL
-            let filesClient = filesClient
-            return .run { send in
-                if let extensions = try? await filesClient.serverFeatures(serverURL).editorExtensions,
-                   !extensions.isEmpty
-                {
-                    await send(.newFileExtensionsLoaded(extensions))
-                }
-            }
-            .cancellable(id: state.cancelID(.newFileExtensions), cancelInFlight: true)
-
-        case .newFileCancelled:
-            state.isNewFileSheetPresented = false
-            return .cancel(id: state.cancelID(.newFileExtensions))
-
-        case let .newFileExtensionsLoaded(extensions):
-            state.newFileServerExtensions = extensions
+        state.items.append(item)
+        state.selectedItemIDs = [item.id]
+        state.scrollTargetID = item.id
+        recordUndo(&state, FileUndoEntry(.madeNew(item)))
+        syncListingCache(state)
+        guard opensEditor else {
+            state.createdFolderIDs.insert(item.id)
             return .none
-
-        case let .newFileConfirmed(name):
-            return confirmNewFile(&state, name: name)
-
-        default:
-            return reduceNewFileFinishAndDelete(&state, action)
         }
+        state.newlyCreatedFileID = item.id
+        return sendAfterSettle(state, .rowTapped(item))
     }
 
     func extract(
@@ -224,51 +175,17 @@ extension BrowseFeature {
         _ item: FileItem,
         operation: @escaping @Sendable (FilesClient, URL) async throws -> [FileItem]
     ) -> Effect<Action> {
-        guard !state.isPerformingFileAction, state.actions(for: item).canExtract else { return .none }
-        state.isPerformingFileAction = true
-        state.fileActionProgressMessage = L10n.Browse.progressExtracting
-        let serverURL = state.serverURL
-        let filesClient = filesClient
-        return .run { send in
-            try await send(.extractResponse(apiResult { try await operation(filesClient, serverURL) }))
-        }
+        guard state.actions(for: item).canExtract else { return .none }
+        return BrowseArchiveFeature().extract(&state.archiveContext, operation: operation).map(Action.archive)
     }
 
-    func extractZip(
-        _ state: inout State,
-        _ prompt: ArchivePasswordPrompt,
-        password: String?
-    ) -> Effect<Action> {
-        guard !state.isPerformingFileAction, state.actions(for: prompt.item).canExtract else { return .none }
-        state.isPerformingFileAction = true
-        state.fileActionProgressMessage = L10n.Browse.progressExtracting
-        let serverURL = state.serverURL
-        let filesClient = filesClient
-        return .run { send in
-            let result = try await apiResult {
-                switch prompt.destination {
-                case .newFolder: try await [filesClient.extractZip(serverURL, prompt.item, password)]
-                case .currentFolder: try await filesClient.extractZipHere(serverURL, prompt.item, password)
-                }
-            }
-            switch result {
-            case .failure(.archivePasswordRequired), .failure(.archiveInvalidPassword):
-                return await send(.archivePasswordRequired(prompt))
-            default:
-                break
-            }
-            await send(.extractResponse(result))
-        }
+    func extractZip(_ state: inout State, _ prompt: ArchivePasswordPrompt) -> Effect<Action> {
+        guard state.actions(for: prompt.item).canExtract else { return .none }
+        return BrowseArchiveFeature().extractZip(&state.archiveContext, prompt, password: nil).map(Action.archive)
     }
 
     func compress(_ state: inout State, items: [FileItem]) -> Effect<Action> {
-        guard !state.isPerformingFileAction, state.actions(for: items).canCompress else { return .none }
-        state.isPerformingFileAction = true
-        state.fileActionProgressMessage = L10n.Browse.progressCompressing
-        let serverURL = state.serverURL
-        let filesClient = filesClient
-        return .run { send in
-            try await send(.compressResponse(apiResult { try await filesClient.compressItems(serverURL, items) }))
-        }
+        guard state.actions(for: items).canCompress else { return .none }
+        return BrowseArchiveFeature().compress(&state.archiveContext, items: items).map(Action.archive)
     }
 }

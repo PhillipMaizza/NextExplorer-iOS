@@ -65,7 +65,7 @@ struct BrowsePreviewTests {
             $0.previewItem = file
             $0.textPhase = .loading
         }
-        await store.receive(\.textContentResponse.success) {
+        await store.receive(\.preview.textContentResponse.success) {
             $0.textPhase = .loaded
             $0.textContent = TestValue.helloWorld
         }
@@ -82,7 +82,7 @@ struct BrowsePreviewTests {
             $0.previewItem = file
             $0.textPhase = .loading
         }
-        await store.receive(\.textContentResponse.failure) {
+        await store.receive(\.preview.textContentResponse.failure) {
             $0.textPhase = .failed(FilesClientError.server(statusCode: 500).userMessage)
         }
     }
@@ -131,7 +131,7 @@ struct BrowsePreviewTests {
             $0.previewItem = file
             $0.previewPhase = .loading
         }
-        await store.receive(\.previewFileResponse.success) {
+        await store.receive(\.preview.previewFileResponse.success) {
             $0.previewPhase = .loaded
             $0.previewFileURL = download.fileURL
         }
@@ -149,7 +149,7 @@ struct BrowsePreviewTests {
             $0.previewItem = file
             $0.previewPhase = .loading
         }
-        await store.receive(\.previewFileResponse.failure) {
+        await store.receive(\.preview.previewFileResponse.failure) {
             $0.previewPhase = .failed(FilesClientError.server(statusCode: 415).userMessage)
         }
     }
@@ -167,6 +167,7 @@ struct BrowsePreviewTests {
             $0.previewFileURL = nil
             $0.previewPhase = .idle
         }
+        await store.receive(.delegate(.previewClosed))
     }
 
     // MARK: Google Drive stubs and the browser
@@ -186,7 +187,7 @@ struct BrowsePreviewTests {
         }
 
         await store.send(.rowTapped(stub))
-        await store.receive(\.googleDocsPointerResponse)
+        await store.receive(\.preview.googleDocsPointerResponse)
         await store.finish()
 
         #expect(opened.value.map(\.absoluteString) == ["https://docs.google.com/spreadsheets/d/ABC/edit"])
@@ -204,11 +205,11 @@ struct BrowsePreviewTests {
         }
 
         await store.send(.rowTapped(stub))
-        await store.receive(\.googleDocsPointerResponse) {
+        await store.receive(\.preview.googleDocsPointerResponse) {
             $0.previewItem = stub
             $0.textPhase = .loading
         }
-        await store.receive(\.textContentResponse.success) {
+        await store.receive(\.preview.textContentResponse.success) {
             $0.textPhase = .loaded
             $0.textContent = TestFailure.notJSON
         }
@@ -225,7 +226,7 @@ struct BrowsePreviewTests {
             }
         }
 
-        await store.send(.openInBrowserTapped(page))
+        await store.send(.preview(.openInBrowserTapped(page)))
         await store.finish()
 
         #expect(opened.value == [URL(string: "\(TestHost.exampleURLString)/api/raw?path=site%2Findex.html")])
@@ -240,7 +241,7 @@ struct BrowsePreviewTests {
             }
         }
 
-        await store.send(.openInBrowserTapped(BrowseFixtures.file(SampleName.notesText, size: 4)))
+        await store.send(.preview(.openInBrowserTapped(BrowseFixtures.file(SampleName.notesText, size: 4))))
     }
 
     // MARK: Saving text
@@ -256,16 +257,18 @@ struct BrowsePreviewTests {
                 .saveTextContent = { _, path, content in saved.withValue { $0.append("\(path): \(content)") } }
         }
 
-        await store.send(.textSaveTapped(TestValue.helloWorld)) {
+        await store.send(.preview(.textSaveTapped(TestValue.helloWorld))) {
             $0.savingTexts = [SampleName.notesText: TestValue.helloWorld]
         }
-        await store.receive(\.textSaveResponse) {
+        await store.receive(\.preview.textSaveResponse) {
             $0.savingTexts = [:]
             $0.textContent = TestValue.helloWorld
             $0.previewItem = BrowseFixtures.file(SampleName.notesText, size: 10)
                 .changing(dateModified: MockDate.date, size: Int64(TestValue.helloWorld.utf8.count))
             $0.textPreview.notice = .saved
         }
+        await store.receive(\.preview.delegate.saved)
+        await store.receive(\.delegate.contentsChanged)
         #expect(saved.value == ["notes.txt: hello world"])
     }
 
@@ -276,7 +279,7 @@ struct BrowsePreviewTests {
         state.textContent = TestValue.hello
         let store = BrowseFixtures.store(state)
 
-        await store.send(.textSaveTapped("changed"))
+        await store.send(.preview(.textSaveTapped("changed")))
     }
 
     @Test("A failed save shows a readable message and keeps the old content")
@@ -288,10 +291,10 @@ struct BrowsePreviewTests {
             $0.filesClient.saveTextContent = { _, _, _ in throw FilesClientError.server(statusCode: 500) }
         }
 
-        await store.send(.textSaveTapped(TestValue.helloWorld)) {
+        await store.send(.preview(.textSaveTapped(TestValue.helloWorld))) {
             $0.savingTexts = [SampleName.notesText: TestValue.helloWorld]
         }
-        await store.receive(\.textSaveResponse) {
+        await store.receive(\.preview.textSaveResponse) {
             $0.savingTexts = [:]
             $0.textSaveError = FilesClientError.server(statusCode: 500).userMessage
         }
@@ -301,7 +304,7 @@ struct BrowsePreviewTests {
     func textSaveTappedWithNoPreviewItemDoesNothing() async {
         let store = BrowseFixtures.store()
 
-        await store.send(.textSaveTapped("orphaned content"))
+        await store.send(.preview(.textSaveTapped("orphaned content")))
     }
 
     // MARK: Actions that close the preview first
@@ -332,6 +335,7 @@ struct BrowsePreviewTests {
         await store.receive(.previewDismissed) {
             $0.previewItem = nil
         }
+        await store.receive(.delegate(.previewClosed))
         await clock.advance(by: .milliseconds(349))
         await store.send(.scrollTargetShown)
         await clock.advance(by: .milliseconds(1))

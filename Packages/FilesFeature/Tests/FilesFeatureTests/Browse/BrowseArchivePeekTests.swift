@@ -41,6 +41,7 @@ import CoreModels
                 $0.previewItem = nil
                 $0.archiveBrowser = nil
             }
+            await store.receive(.delegate(.previewClosed))
             await store.finish()
             #expect(released.value == releases)
         }

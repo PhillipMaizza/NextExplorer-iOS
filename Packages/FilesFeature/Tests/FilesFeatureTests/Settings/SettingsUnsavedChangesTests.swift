@@ -35,28 +35,35 @@ struct SettingsUnsavedChangesTests: SettingsFeatureTestSupport {
         state.thumbnailSettings = thumbnails
         let store = makeStore(state: state)
 
-        await store.send(.switchAccountTapped(TestValue.other)) { $0.accountPendingSwitch = TestValue.other }
-        await store.send(.switchDiscardingChangesCancelled) { $0.accountPendingSwitch = nil }
-        await store.send(.switchAccountTapped(TestValue.other)) { $0.accountPendingSwitch = TestValue.other }
-        await store.send(.switchDiscardingChangesConfirmed) { $0.accountPendingSwitch = nil }
+        await store.send(.account(.switchAccountTapped(TestValue.other)))
+        await store.receive(\.account.delegate) { $0.accountPendingSwitch = TestValue.other }
+        await store.send(.account(.switchDiscardingChangesCancelled)) { $0.accountPendingSwitch = nil }
+        await store.send(.account(.switchAccountTapped(TestValue.other)))
+        await store.receive(\.account.delegate) { $0.accountPendingSwitch = TestValue.other }
+        await store.send(.account(.switchDiscardingChangesConfirmed)) { $0.accountPendingSwitch = nil }
+        await store.receive(\.account.delegate)
         await store.receive(\.delegate, .switchAccount(TestValue.other))
     }
 
     @Test("A half edited user profile counts as unsaved, so switching account asks first")
     func userProfileEditIsUnsaved() async {
         var users = UserManagementFeature.State(serverURL: serverURL, currentUserID: "1")
-        users.users = [User(id: "2", username: TestUser.jdoe, email: TestUser.janeEmail, displayName: "Jane")]
-        users.detailUserID = "2"
-        users.editDisplayName = "Jane"
-        users.editUsername = TestUser.jdoe
-        users.editEmail = TestUser.janeEmail
+        let jane = User(id: "2", username: TestUser.jdoe, email: TestUser.janeEmail, displayName: "Jane")
+        users.users = [jane]
+        users.detail = UserDetailFeature.State(
+            serverURL: serverURL,
+            user: jane,
+            otherUsers: [],
+            isOwnAccount: false
+        )
         var state = makeState()
         state.userManagement = users
         #expect(!state.hasUnsavedChanges(in: .users))
 
-        state.userManagement?.editDisplayName = "Jane Dirty"
+        state.userManagement?.detail?.editDisplayName = "Jane Dirty"
         #expect(state.hasUnsavedChanges(in: .users))
         let store = makeStore(state: state)
-        await store.send(.switchAccountTapped(TestValue.other)) { $0.accountPendingSwitch = TestValue.other }
+        await store.send(.account(.switchAccountTapped(TestValue.other)))
+        await store.receive(\.account.delegate) { $0.accountPendingSwitch = TestValue.other }
     }
 }

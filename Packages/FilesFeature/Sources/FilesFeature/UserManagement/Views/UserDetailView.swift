@@ -11,52 +11,51 @@ private typealias Metrics = UserDetailMetrics
 /// stack by `UserManagementView`. Profile, Security and Volumes tabs, the last only with the
 /// `USER_VOLUMES` feature.
 struct UserDetailView: View {
-    @Bindable var store: StoreOf<UserManagementFeature>
+    let hasVolumesTab: Bool
+    @Bindable var store: StoreOf<UserDetailFeature>
 
-    private var tabs: [UserManagementFeature.DetailTab] {
-        store.isUserVolumesEnabled == true ? UserManagementFeature.DetailTab.allCases : [.profile, .security]
+    private var tabs: [UserDetailFeature.DetailTab] {
+        hasVolumesTab ? UserDetailFeature.DetailTab.allCases : [.profile, .security]
     }
 
     var body: some View {
         ScrollView {
-            if let user = store.detailUser {
-                VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
-                    header(user)
+            VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
+                header(store.user)
 
-                    if let error = store.detailErrorMessage {
-                        DSNote(error, kind: .error)
-                    }
-
-                    DSSegmentedControl(
-                        options: tabs,
-                        selection: Binding(
-                            get: { store.detailTab },
-                            set: { store.send(.detailTabChanged($0)) }
-                        ),
-                        label: { $0.title }
-                    )
-
-                    switch store.detailTab {
-                    case .profile:
-                        ProfileTabView(store: store, user: user)
-                    case .security:
-                        SecurityTabView(store: store, user: user)
-                    case .volumes:
-                        VolumesTabView(store: store)
-                    }
+                if let error = store.errorMessage {
+                    DSNote(error, kind: .error)
                 }
-                .padding(.horizontal, Metrics.horizontalPadding)
-                .padding(.vertical, Metrics.contentSpacing)
+
+                DSSegmentedControl(
+                    options: tabs,
+                    selection: Binding(
+                        get: { store.tab },
+                        set: { store.send(.tabChanged($0)) }
+                    ),
+                    label: { $0.title }
+                )
+
+                switch store.tab {
+                case .profile:
+                    ProfileTabView(store: store, user: store.user)
+                case .security:
+                    SecurityTabView(store: store, user: store.user)
+                case .volumes:
+                    VolumesTabView(store: store.scope(state: \.volumes, action: \.volumes))
+                }
             }
+            .padding(.horizontal, Metrics.horizontalPadding)
+            .padding(.vertical, Metrics.contentSpacing)
         }
         .backgroundGradient()
-        .navigationTitle(store.detailUser?.displayLabel ?? L10n.UserDetail.fallbackName)
+        .navigationTitle(store.user.displayLabel)
         .navigationBarTitleDisplayMode(.inline)
         .dsSheet(isPresented: volumeSheetPresented) {
-            VolumeAssignSheet(store: store)
+            VolumeAssignSheet(store: store.scope(state: \.volumes, action: \.volumes))
         }
         .dsAlert(isPresented: removeVolumeAlertPresented) {
-            removeVolumeAlert(store: store)
+            removeVolumeAlert(store: store.scope(state: \.volumes, action: \.volumes))
         }
         .dsAlert(isPresented: grantAdminAlertPresented) {
             DSAlertSheet(
@@ -100,13 +99,13 @@ struct UserDetailView: View {
     // MARK: Sheet bindings
 
     private var volumeSheetPresented: Binding<Bool> {
-        .shown(store.volumeSheet != nil, onDismiss: { store.send(.volumeSheetDismissed) })
+        .shown(store.volumes.sheet != nil, onDismiss: { store.send(.volumes(.volumeSheetDismissed)) })
     }
 
     /// Both confirmation sheets are dismiss disabled and only close through one
     /// of `DSAlertSheet`'s own buttons, which drive the reducer directly.
     private var removeVolumeAlertPresented: Binding<Bool> {
-        .shown(store.volumeToRemove != nil)
+        .shown(store.volumes.volumeToRemove != nil)
     }
 
     private var securityResetAlertPresented: Binding<Bool> {
@@ -127,80 +126,77 @@ struct UserDetailView: View {
 
 func previewDetailState(
     userID: User.ID,
-    tab: UserManagementFeature.DetailTab = .profile,
-    volumesEnabled: Bool = true,
-    mutate: (inout UserManagementFeature.State) -> Void = { _ in }
-) -> UserManagementFeature.State {
-    var state = UserManagementFeature.State(
+    tab: UserDetailFeature.DetailTab = .profile,
+    mutate: (inout UserDetailFeature.State) -> Void = { _ in }
+) -> UserDetailFeature.State {
+    let users = User.previewManagedUsers
+    var state = UserDetailFeature.State(
         serverURL: SampleServer.url,
-        currentUserID: "u1"
+        user: users.first { $0.id == userID } ?? users[0],
+        otherUsers: users.filter { $0.id != userID },
+        isOwnAccount: userID == "u1"
     )
-    state.users = IdentifiedArray(uniqueElements: User.previewManagedUsers)
-    state.detailUserID = userID
-    state.detailTab = tab
-    state.isUserVolumesEnabled = volumesEnabled
-    if let user = state.users[id: userID] {
-        state.editDisplayName = user.displayName ?? ""
-        state.editUsername = user.username
-        state.editEmail = user.email ?? ""
-    }
+    state.tab = tab
     mutate(&state)
     return state
 }
 
 #Preview("Detail: profile") {
     NavigationStack {
-        UserDetailView(store: Store(initialState: previewDetailState(userID: "u2")) {
-            UserManagementFeature()
+        UserDetailView(hasVolumesTab: true, store: Store(initialState: previewDetailState(userID: "u2")) {
+            UserDetailFeature()
         } withDependencies: { $0.filesClient = .previewValue })
     }
 }
 
 #Preview("Detail: security (SSO only)") {
     NavigationStack {
-        UserDetailView(store: Store(initialState: previewDetailState(userID: "u3", tab: .security)) {
-            UserManagementFeature()
-        } withDependencies: { $0.filesClient = .previewValue })
+        UserDetailView(
+            hasVolumesTab: true,
+            store: Store(initialState: previewDetailState(userID: "u3", tab: .security)) {
+                UserDetailFeature()
+            } withDependencies: { $0.filesClient = .previewValue }
+        )
     }
 }
 
 #Preview("Detail: volumes") {
     NavigationStack {
-        UserDetailView(store: Store(initialState: previewDetailState(userID: "u2", tab: .volumes) {
-            $0.volumes = IdentifiedArray(uniqueElements: UserVolume.previewVolumes(userID: "u2"))
-            $0.volumesPhase = .loaded
-        }) { UserManagementFeature() } withDependencies: { $0.filesClient = .previewValue })
+        UserDetailView(hasVolumesTab: true, store: Store(initialState: previewDetailState(userID: "u2", tab: .volumes) {
+            $0.volumes.volumes = IdentifiedArray(uniqueElements: UserVolume.previewVolumes(userID: "u2"))
+            $0.volumes.phase = .loaded
+        }) { UserDetailFeature() } withDependencies: { $0.filesClient = .previewValue })
     }
 }
 
 #Preview("Detail: volumes loading") {
     NavigationStack {
-        UserDetailView(store: Store(initialState: previewDetailState(userID: "u2", tab: .volumes) {
-            $0.volumesPhase = .loading
-        }) { UserManagementFeature() } withDependencies: { $0.filesClient = .previewValue })
+        UserDetailView(hasVolumesTab: true, store: Store(initialState: previewDetailState(userID: "u2", tab: .volumes) {
+            $0.volumes.phase = .loading
+        }) { UserDetailFeature() } withDependencies: { $0.filesClient = .previewValue })
     }
 }
 
 #Preview("Detail: admin viewing self") {
     NavigationStack {
-        UserDetailView(store: Store(initialState: previewDetailState(userID: "u1", volumesEnabled: false)) {
-            UserManagementFeature()
+        UserDetailView(hasVolumesTab: false, store: Store(initialState: previewDetailState(userID: "u1")) {
+            UserDetailFeature()
         } withDependencies: { $0.filesClient = .previewValue })
     }
 }
 
 #Preview("Detail: grant admin confirmation") {
     NavigationStack {
-        UserDetailView(store: Store(initialState: previewDetailState(userID: "u2") {
-            $0.userToGrantAdmin = $0.users[id: "u2"]
-        }) { UserManagementFeature() } withDependencies: { $0.filesClient = .previewValue })
+        UserDetailView(hasVolumesTab: true, store: Store(initialState: previewDetailState(userID: "u2") {
+            $0.userToGrantAdmin = $0.user
+        }) { UserDetailFeature() } withDependencies: { $0.filesClient = .previewValue })
     }
 }
 
 #Preview("Detail: error banner") {
     NavigationStack {
-        UserDetailView(store: Store(initialState: previewDetailState(userID: "u2") {
-            $0.detailErrorMessage = "Email already in use."
-        }) { UserManagementFeature() } withDependencies: { $0.filesClient = .previewValue })
+        UserDetailView(hasVolumesTab: true, store: Store(initialState: previewDetailState(userID: "u2") {
+            $0.errorMessage = "Email already in use."
+        }) { UserDetailFeature() } withDependencies: { $0.filesClient = .previewValue })
     }
 }

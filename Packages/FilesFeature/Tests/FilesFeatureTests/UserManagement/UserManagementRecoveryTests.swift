@@ -22,17 +22,18 @@ struct UserManagementRecoveryTests: UserManagementTestSupport {
     func releasingALockRunsAtOnceAndClearsItFromTheUser() async {
         let store = makeStore(loadedState([locked], detail: "2"), resetSecurity: {})
 
-        await store.send(.securityResetTapped(.lock)) { $0.securityResetToConfirm = .lock }
-        #expect(!store.state.isConfirmingSecurityReset)
-        await store.receive(\.securityResetConfirmed) {
-            $0.securityResetToConfirm = nil
-            $0.running.insert(.resettingSecurity)
+        await store.send(.detail(.presented(.securityResetTapped(.lock)))) { $0.detail?.securityResetToConfirm = .lock }
+        #expect(store.state.detail?.isConfirmingSecurityReset == false)
+        await store.receive(\.detail.presented.securityResetConfirmed) {
+            $0.detail?.securityResetToConfirm = nil
+            $0.detail?.running.insert(.resettingSecurity)
         }
-        await store.receive(\.securityResetResponse) {
-            $0.running.remove(.resettingSecurity)
-            $0.users[id: "2"] = locked.afterReset(.lock)
-            $0.toast = L10n.UserManagement.toastUnlocked
+        await store.receive(\.detail.presented.securityResetResponse) {
+            $0.detail?.running.remove(.resettingSecurity)
+            $0.detail?.user = locked.afterReset(.lock)
         }
+        await store.receive(\.detail.presented.delegate.updated) { $0.users[id: "2"] = locked.afterReset(.lock) }
+        await store.receive(\.detail.presented.delegate.toast) { $0.toast = L10n.UserManagement.toastUnlocked }
         #expect(calls.value == [.resetSecurity(userID: "2", reset: .lock)])
         #expect(store.state.users[id: "2"]?.isTwoFactorEnabled == true)
     }
@@ -41,18 +42,22 @@ struct UserManagementRecoveryTests: UserManagementTestSupport {
     func aTwoFactorResetAsksFirstThenClearsTheSecondFactor() async {
         let store = makeStore(loadedState([locked], detail: "2"), resetSecurity: {})
 
-        await store.send(.securityResetTapped(.twoFactor)) { $0.securityResetToConfirm = .twoFactor }
-        #expect(store.state.isConfirmingSecurityReset)
+        await store
+            .send(.detail(.presented(.securityResetTapped(.twoFactor)))) {
+                $0.detail?.securityResetToConfirm = .twoFactor
+            }
+        #expect(store.state.detail?.isConfirmingSecurityReset == true)
         #expect(calls.value.isEmpty)
-        await store.send(.securityResetConfirmed) {
-            $0.securityResetToConfirm = nil
-            $0.running.insert(.resettingSecurity)
+        await store.send(.detail(.presented(.securityResetConfirmed))) {
+            $0.detail?.securityResetToConfirm = nil
+            $0.detail?.running.insert(.resettingSecurity)
         }
-        await store.receive(\.securityResetResponse) {
-            $0.running.remove(.resettingSecurity)
-            $0.users[id: "2"] = locked.afterReset(.twoFactor)
-            $0.toast = L10n.UserManagement.toastTwoFactorReset
+        await store.receive(\.detail.presented.securityResetResponse) {
+            $0.detail?.running.remove(.resettingSecurity)
+            $0.detail?.user = locked.afterReset(.twoFactor)
         }
+        await store.receive(\.detail.presented.delegate.updated) { $0.users[id: "2"] = locked.afterReset(.twoFactor) }
+        await store.receive(\.detail.presented.delegate.toast) { $0.toast = L10n.UserManagement.toastTwoFactorReset }
         #expect(calls.value == [.resetSecurity(userID: "2", reset: .twoFactor)])
         #expect(store.state.users[id: "2"]?.isLocked == true)
     }
@@ -61,15 +66,18 @@ struct UserManagementRecoveryTests: UserManagementTestSupport {
     func removingPasskeysKeepsTheUserAsItWasAndToasts() async {
         let store = makeStore(loadedState([locked], detail: "2"), resetSecurity: {})
 
-        await store.send(.securityResetTapped(.passkeys)) { $0.securityResetToConfirm = .passkeys }
-        await store.send(.securityResetConfirmed) {
-            $0.securityResetToConfirm = nil
-            $0.running.insert(.resettingSecurity)
+        await store
+            .send(.detail(.presented(.securityResetTapped(.passkeys)))) { $0.detail?.securityResetToConfirm = .passkeys
+            }
+        await store.send(.detail(.presented(.securityResetConfirmed))) {
+            $0.detail?.securityResetToConfirm = nil
+            $0.detail?.running.insert(.resettingSecurity)
         }
-        await store.receive(\.securityResetResponse) {
-            $0.running.remove(.resettingSecurity)
-            $0.toast = L10n.UserManagement.toastPasskeysRemoved
+        await store.receive(\.detail.presented.securityResetResponse) {
+            $0.detail?.running.remove(.resettingSecurity)
         }
+        await store.receive(\.detail.presented.delegate.updated)
+        await store.receive(\.detail.presented.delegate.toast) { $0.toast = L10n.UserManagement.toastPasskeysRemoved }
         #expect(store.state.users[id: "2"] == locked)
     }
 
@@ -77,9 +85,12 @@ struct UserManagementRecoveryTests: UserManagementTestSupport {
     func cancellingTheConfirmationSendsNothing() async {
         let store = makeStore(loadedState([locked], detail: "2"), resetSecurity: {})
 
-        await store.send(.securityResetTapped(.twoFactor)) { $0.securityResetToConfirm = .twoFactor }
-        await store.send(.securityResetCancelled) { $0.securityResetToConfirm = nil }
-        await store.send(.securityResetConfirmed)
+        await store
+            .send(.detail(.presented(.securityResetTapped(.twoFactor)))) {
+                $0.detail?.securityResetToConfirm = .twoFactor
+            }
+        await store.send(.detail(.presented(.securityResetCancelled))) { $0.detail?.securityResetToConfirm = nil }
+        await store.send(.detail(.presented(.securityResetConfirmed)))
         #expect(calls.value.isEmpty)
     }
 
@@ -89,14 +100,17 @@ struct UserManagementRecoveryTests: UserManagementTestSupport {
             throw FilesClientError.serverMessage(statusCode: 404, message: "User not found")
         })
 
-        await store.send(.securityResetTapped(.twoFactor)) { $0.securityResetToConfirm = .twoFactor }
-        await store.send(.securityResetConfirmed) {
-            $0.securityResetToConfirm = nil
-            $0.running.insert(.resettingSecurity)
+        await store
+            .send(.detail(.presented(.securityResetTapped(.twoFactor)))) {
+                $0.detail?.securityResetToConfirm = .twoFactor
+            }
+        await store.send(.detail(.presented(.securityResetConfirmed))) {
+            $0.detail?.securityResetToConfirm = nil
+            $0.detail?.running.insert(.resettingSecurity)
         }
-        await store.receive(\.securityResetResponse) {
-            $0.running.remove(.resettingSecurity)
-            $0.detailErrorMessage = "User not found"
+        await store.receive(\.detail.presented.securityResetResponse) {
+            $0.detail?.running.remove(.resettingSecurity)
+            $0.detail?.errorMessage = "User not found"
         }
         #expect(store.state.users[id: "2"] == locked)
     }
@@ -104,13 +118,10 @@ struct UserManagementRecoveryTests: UserManagementTestSupport {
     @Test
     func closingTheDetailDropsAPendingConfirmation() async {
         var state = loadedState([locked], detail: "2")
-        state.securityResetToConfirm = .passkeys
+        state.detail?.securityResetToConfirm = .passkeys
         let store = makeStore(state)
 
-        await store.send(.detailDismissed) {
-            $0.detailUserID = nil
-            $0.securityResetToConfirm = nil
-        }
+        await store.send(.detailDismissed) { $0.detail = nil }
     }
 
     @Test

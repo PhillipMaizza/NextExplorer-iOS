@@ -2,7 +2,7 @@ import DesignSystem
 import SwiftUI
 
 private enum Constants {
-    static let duration: Double = 0.34
+    static let duration: Double = 0.3
     static let overscan: CGFloat = 1.1
 }
 
@@ -32,7 +32,7 @@ struct LoginFloodCircle: View {
                 .position(x: seed.midX, y: seed.midY)
                 .onAppear {
                     let target = coveringScale(in: proxy.size)
-                    withAnimation(.timingCurve(0.9, 0.0, 1, 0.1, duration: Constants.duration)) {
+                    withAnimation(.easeOut(duration: Constants.duration)) {
                         scale = target
                     }
                 }

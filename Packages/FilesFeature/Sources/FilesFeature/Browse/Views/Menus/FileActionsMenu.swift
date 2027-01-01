@@ -69,7 +69,7 @@ struct FileActionsMenu: View {
     private var previewAction: some View {
         if store.state.canOpenInOfficeEditor(item) {
             MenuAction(L10n.Browse.actionPreview, MenuIcon.preview.image) {
-                store.send(.previewWithoutEditorTapped(item))
+                store.send(.preview(.previewWithoutEditorTapped(item)))
             }
         }
     }
@@ -81,7 +81,7 @@ struct FileActionsMenu: View {
         #endif
         if isGetInfoAvailable, !store.shouldShowDeviceContent {
             MenuAction(L10n.Browse.actionGetInfo, MenuIcon.getInfo.image) {
-                store.send(.infoTapped(item))
+                store.send(.inspector(.infoTapped(item)))
             }
             .regularMenuShortcut("i")
             #if os(macOS)
@@ -105,7 +105,7 @@ struct FileActionsMenu: View {
         }
         if item.isHTML, !store.shouldShowDeviceContent {
             MenuAction(L10n.Browse.actionOpenInBrowser, MenuIcon.openInBrowser.image) {
-                store.send(.openInBrowserTapped(item))
+                store.send(.preview(.openInBrowserTapped(item)))
             }
         }
     }
@@ -114,7 +114,7 @@ struct FileActionsMenu: View {
     private var editActions: some View {
         if store.state.offersFolderSizeRefresh(item) {
             MenuAction(L10n.Browse.actionRefreshSize, MenuIcon.refresh.image) {
-                store.send(.folderSizeRefreshTapped(item.id))
+                store.send(.folderSizes(.folderSizeRefreshTapped(item.id)))
             }
         }
         #if os(iOS)

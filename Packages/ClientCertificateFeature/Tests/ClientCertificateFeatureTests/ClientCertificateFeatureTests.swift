@@ -1,5 +1,6 @@
 @testable import ClientCertificateFeature
 import ComposableArchitecture
+import CoreModels
 import Foundation
 import NetworkClient
 import Testing

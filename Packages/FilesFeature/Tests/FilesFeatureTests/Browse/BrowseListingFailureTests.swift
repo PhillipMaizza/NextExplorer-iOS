@@ -32,6 +32,7 @@ struct BrowseListingFailureTests {
             $0.phase = .failed(error.userMessage)
             $0.listingFailure = .folderMissing
         }
+        await store.receive(.delegate(.listingAnswered(.notFound)))
         await store.receive(\.favoritesResponse) {
             $0.hasLoadedFavorites = true
         }
@@ -72,12 +73,13 @@ struct BrowseListingFailureTests {
         await store.receive(\.itemsResponse.failure) {
             $0.listingFailure = .serverProblem(statusCode: statusCode)
         }
+        await store.receive(.delegate(.listingAnswered(.ok)))
         await store.receive(\.offlineListingResolved) {
             $0.isShowingCachePaint = false
             $0.phase = .loaded
             $0.dataSource = .cached(fetchedAt: fetchedAt)
         }
-        await store.receive(\.offlineAvailabilityComputed)
+        await store.receive(\.offline.offlineAvailabilityComputed)
         favorites.open()
         await store.receive(\.favoritesResponse) {
             $0.hasLoadedFavorites = true
@@ -99,12 +101,13 @@ struct BrowseListingFailureTests {
         await store.receive(\.itemsResponse.failure) {
             $0.listingFailure = .serverProblem(statusCode: 502)
         }
+        await store.receive(.delegate(.listingAnswered(.ok)))
         await store.receive(\.offlineListingResolved) {
             $0.phase = .loaded
             $0.access = $0.access.map { BrowseFeature.shownAccess($0, isNarrowed: true) }
             $0.dataSource = .cached(fetchedAt: MockDate.date)
         }
-        await store.receive(\.offlineAvailabilityComputed)
+        await store.receive(\.offline.offlineAvailabilityComputed)
         #expect(store.state.failureGuide == nil)
         favorites.open()
         await store.receive(\.favoritesResponse) {
@@ -128,6 +131,7 @@ struct BrowseListingFailureTests {
         await store.receive(\.itemsResponse.failure) {
             $0.listingFailure = .serverProblem(statusCode: 500)
         }
+        await store.receive(.delegate(.listingAnswered(.ok)))
         await store.receive(\.offlineListingResolved) {
             $0.phase = .failed(error.userMessage, reason: .serverProblem)
         }
@@ -157,6 +161,7 @@ struct BrowseListingFailureTests {
             $0.access = nil
             $0.phase = .failed(gone.userMessage)
         }
+        await store.receive(.delegate(.listingAnswered(.notFound)))
         favorites.open()
         await store.receive(\.favoritesResponse) {
             $0.hasLoadedFavorites = true
@@ -169,8 +174,8 @@ struct BrowseListingFailureTests {
         state.phase = .failed(FilesClientError.server(statusCode: 404).userMessage)
         let store = BrowseFixtures.store(state)
 
-        await store.send(.newFolderTapped)
-        await store.send(.newFileTapped)
+        await store.send(.newItem(.newFolderTapped))
+        await store.send(.newItem(.newFileTapped))
     }
 
     @Test("A server error with nothing saved fails, and Try Again clears the failure")
@@ -193,6 +198,7 @@ struct BrowseListingFailureTests {
         await store.receive(\.itemsResponse.failure) {
             $0.listingFailure = .serverProblem(statusCode: 500)
         }
+        await store.receive(.delegate(.listingAnswered(.ok)))
         await store.receive(\.offlineListingResolved) {
             $0.phase = .failure(serverError)
         }
@@ -207,6 +213,7 @@ struct BrowseListingFailureTests {
         await store.receive(\.itemsResponse.failure) {
             $0.phase = .failed(refused.userMessage)
         }
+        await store.receive(.delegate(.listingAnswered(.ok)))
         await store.receive(\.favoritesResponse)
     }
 }

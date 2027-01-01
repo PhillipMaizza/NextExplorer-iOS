@@ -73,7 +73,8 @@ struct ArrivalRecheckTests {
             $0.items = IdentifiedArray(uniqueElements: items)
             update(&$0)
         }
-        await store.receive(\.offlineAvailabilityComputed)
+        await store.receive(.delegate(.listingAnswered(.ok)))
+        await store.receive(\.offline.offlineAvailabilityComputed)
     }
 
     @Test
@@ -89,7 +90,8 @@ struct ArrivalRecheckTests {
             $0.items = IdentifiedArray(uniqueElements: [report])
             $0.arrivalChecksLeft = 2
         }
-        await store.receive(\.offlineAvailabilityComputed)
+        await store.receive(.delegate(.listingAnswered(.ok)))
+        await store.receive(\.offline.offlineAvailabilityComputed)
         #expect(fetches.value == 0)
 
         listing.setValue([report, copy])
@@ -114,7 +116,8 @@ struct ArrivalRecheckTests {
             $0.items = IdentifiedArray(uniqueElements: [report])
             $0.arrivalChecksLeft = 2
         }
-        await store.receive(\.offlineAvailabilityComputed)
+        await store.receive(.delegate(.listingAnswered(.ok)))
+        await store.receive(\.offline.offlineAvailabilityComputed)
         await recheck(store, clock: clock, expectingItems: [report]) { $0.arrivalChecksLeft = 1 }
         await recheck(store, clock: clock, expectingItems: [report]) { $0.arrivalChecksLeft = 0 }
         await recheck(store, clock: clock, expectingItems: [report]) { $0.awaitedArrivalIDs = [] }
@@ -136,7 +139,8 @@ struct ArrivalRecheckTests {
             $0.awaitedArrivalIDs = []
             $0.arrivalChecksLeft = 0
         }
-        await store.receive(\.offlineAvailabilityComputed)
+        await store.receive(.delegate(.listingAnswered(.ok)))
+        await store.receive(\.offline.offlineAvailabilityComputed)
         await store.finish()
 
         #expect(fetches.value == 0)

@@ -1720,3 +1720,6 @@ browse.searchInspectorTip	Select a result to see where it is and how it matched.
 fileInfo.rowMatched	Matched
 fileInfo.rowLine	Line
 fileInfo.quickShowInFolder	Show in Folder
+# Dialog buttons: each names what it does
+dialog.keepFiles	Keep files
+dialog.staySignedIn	Stay signed in

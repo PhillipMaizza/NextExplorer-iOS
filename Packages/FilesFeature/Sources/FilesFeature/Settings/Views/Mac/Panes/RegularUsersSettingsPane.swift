@@ -47,20 +47,21 @@ struct RegularUsersSettingsPane: View {
                     onDismiss: { store.send(.detailDismissed) }
                 )) {
                     PadPushedPage(
-                        title: store.detailUser?.displayLabel ?? "",
+                        title: store.detail?.user.displayLabel ?? "",
                         onBack: { store.send(.detailDismissed) }
                     ) {
                         detailForm
                     }
-                    .modifier(UserManagementDialogs(store: store, isActive: store.detailUserID != nil))
+                    .modifier(UserManagementDialogs(store: store, isActive: true))
                 }
         #endif
     }
 
     private var detailForm: some View {
         FormPage {
-            if let user = store.detailUser {
-                RegularUserDetailForm(store: store, user: user)
+            if store.detailUserID != nil, let detailStore = store.scope(state: \.detail, action: \.detail.presented) {
+                RegularUserDetailForm(store: detailStore, hasVolumesTab: store.isUserVolumesEnabled == true)
+                    .modifier(UserDetailDialogs(store: detailStore))
             }
         }
     }
@@ -69,6 +70,26 @@ struct RegularUsersSettingsPane: View {
 private struct UserManagementDialogs: ViewModifier {
     let store: StoreOf<UserManagementFeature>
     let isActive: Bool
+
+    func body(content: Content) -> some View {
+        content
+            .sheet(isPresented: .shown(
+                isActive && store.createSheet != nil,
+                onDismiss: { store.send(.createSheetDismissed) }
+            )) {
+                RegularCreateUserSheet(store: store)
+            }
+            .sheet(isPresented: .shown(
+                isActive && store.passwordSheet != nil,
+                onDismiss: { store.send(.passwordSheetDismissed) }
+            )) {
+                RegularSetPasswordSheet(store: store)
+            }
+    }
+}
+
+private struct UserDetailDialogs: ViewModifier {
+    let store: StoreOf<UserDetailFeature>
 
     private var grantAdminSheet: DSAlertSheet {
         DSAlertSheet(
@@ -85,33 +106,21 @@ private struct UserManagementDialogs: ViewModifier {
     func body(content: Content) -> some View {
         content
             .sheet(isPresented: .shown(
-                isActive && store.createSheet != nil,
-                onDismiss: { store.send(.createSheetDismissed) }
+                store.volumes.sheet != nil,
+                onDismiss: { store.send(.volumes(.volumeSheetDismissed)) }
             )) {
-                RegularCreateUserSheet(store: store)
+                RegularVolumeAssignSheet(store: store.scope(state: \.volumes, action: \.volumes))
             }
-            .sheet(isPresented: .shown(
-                isActive && store.passwordSheet != nil,
-                onDismiss: { store.send(.passwordSheetDismissed) }
-            )) {
-                RegularSetPasswordSheet(store: store)
+            .dsAlert(isPresented: .shown(store.volumes.volumeToRemove != nil)) {
+                removeVolumeAlert(store: store.scope(state: \.volumes, action: \.volumes))
             }
-            .sheet(isPresented: .shown(
-                isActive && store.volumeSheet != nil,
-                onDismiss: { store.send(.volumeSheetDismissed) }
-            )) {
-                RegularVolumeAssignSheet(store: store)
-            }
-            .dsAlert(isPresented: .shown(isActive && store.volumeToRemove != nil)) {
-                removeVolumeAlert(store: store)
-            }
-            .dsAlert(isPresented: .shown(isActive && store.userToGrantAdmin != nil)) {
+            .dsAlert(isPresented: .shown(store.userToGrantAdmin != nil)) {
                 grantAdminSheet
             }
-            .dsAlert(isPresented: .shown(isActive && store.isConfirmingSecurityReset)) {
+            .dsAlert(isPresented: .shown(store.isConfirmingSecurityReset)) {
                 securityResetAlert(store: store)
             }
-            .dsAlert(isPresented: .shown(isActive && store.userToDelete != nil)) {
+            .dsAlert(isPresented: .shown(store.userToDelete != nil)) {
                 removeUserAlert(store: store)
             }
     }
@@ -137,7 +146,7 @@ private struct UserManagementDialogs: ViewModifier {
     )
     state.users = IdentifiedArray(uniqueElements: User.previewManagedUsers)
     state.phase = .loaded
-    state.userToGrantAdmin = User.previewManagedUsers.first
+    state.detail = previewDetailState(userID: "u2") { $0.userToGrantAdmin = $0.user }
     return RegularUsersSettingsPane(store: Store(initialState: state) { UserManagementFeature() } withDependencies: {
         $0.filesClient = .previewValue
     })

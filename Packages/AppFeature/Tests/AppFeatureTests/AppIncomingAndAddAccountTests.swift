@@ -55,23 +55,25 @@ extension AppSuites {
             }
             await store.receive(\.destination.authenticated.mainTab.sharedFilesReceived)
             await store.receive(\.destination.authenticated.mainTab.browse.receiveSharedFiles)
-            await store.receive(\.destination.authenticated.mainTab.browse.root.receiveSharedFiles)
-            await store.receive(\.destination.authenticated.mainTab.browse.root.reviewSharedFiles) {
+            await store.receive(\.destination.authenticated.mainTab.browse.root.uploads.receiveSharedFiles)
+            await store.receive(\.destination.authenticated.mainTab.browse.root.uploads.reviewSharedFiles) {
                 updateReview(&$0) {
                     $0 = UploadReviewFeature.State(serverURL: AppFixtures.serverA, startingDestination: "")
                 }
             }
-            await store.receive(\.destination.authenticated.mainTab.browse.root.uploadReview.presented.stage) {
+            await store.receive(\.destination.authenticated.mainTab.browse.root.uploads.uploadReview.presented.stage) {
                 updateReview(&$0) { $0?.preparingCount = 1 }
             }
-            await store.receive(\.destination.authenticated.mainTab.browse.root.uploadReview.presented.filePrepared) {
-                updateReview(&$0) {
-                    $0?.files = [prepared]
-                    $0?.preparingCount = 0
-                }
-            }
             await store
-                .receive(\.destination.authenticated.mainTab.browse.root.uploadReview.presented.stagingBatchFinished)
+                .receive(\.destination.authenticated.mainTab.browse.root.uploads.uploadReview.presented.filePrepared) {
+                    updateReview(&$0) {
+                        $0?.files = [prepared]
+                        $0?.preparingCount = 0
+                    }
+                }
+            await store.receive(
+                \.destination.authenticated.mainTab.browse.root.uploads.uploadReview.presented.stagingBatchFinished
+            )
 
             await store.finish()
 

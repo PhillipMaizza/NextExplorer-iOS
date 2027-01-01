@@ -125,7 +125,6 @@ struct BrowseTabServerFeaturesTests {
         let id = store.state.path.ids[2]
 
         await store.send(.path(.element(id: id, action: .itemsResponse(answer.result)))) {
-            $0.pendingLaunchFolder = nil
             switch answer.result {
             case .success:
                 $0.path[id: id]?.phase = .loaded
@@ -133,6 +132,9 @@ struct BrowseTabServerFeaturesTests {
             case .failure:
                 $0.path[id: id]?.listingFailure = .serverProblem(statusCode: HTTPStatus.internalServerError.rawValue)
             }
+        }
+        await store.receive(.path(.element(id: id, action: .delegate(.listingAnswered(.ok))))) {
+            $0.pendingLaunchFolder = nil
         }
         if case .failure = answer.result {
             await store.receive(\.path[id: id].offlineListingResolved) {
@@ -154,6 +156,10 @@ struct BrowseTabServerFeaturesTests {
         let id = store.state.path.ids[2]
 
         await store.send(.path(.element(id: id, action: .itemsResponse(.failure(Constants.notFound))))) {
+            $0.path[id: id]?.phase = .failed(Constants.notFound.userMessage)
+            $0.path[id: id]?.listingFailure = .folderMissing
+        }
+        await store.receive(.path(.element(id: id, action: .delegate(.listingAnswered(.notFound))))) {
             $0.path.removeLast()
             $0.pendingLaunchFolder = nil
         }

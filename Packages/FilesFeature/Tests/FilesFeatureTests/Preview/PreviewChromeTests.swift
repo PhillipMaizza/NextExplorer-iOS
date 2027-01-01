@@ -20,8 +20,8 @@ struct PreviewChromeTests {
     func closeRequestedAsksThenCancelKeepsEditing() async {
         let store = BrowseFixtures.store(editingState())
 
-        await store.send(.textPreview(.closeRequested)) { $0.textPreview.closeFlow = .confirming }
-        await store.send(.textPreview(.closeCancelled)) { $0.textPreview.closeFlow = .idle }
+        await store.send(.preview(.textPreview(.closeRequested))) { $0.textPreview.closeFlow = .confirming }
+        await store.send(.preview(.textPreview(.closeCancelled))) { $0.textPreview.closeFlow = .idle }
     }
 
     @Test("Don't Save closes the preview without writing anything")
@@ -30,8 +30,10 @@ struct PreviewChromeTests {
         state.textPreview.closeFlow = .confirming
         let store = BrowseFixtures.store(state)
 
-        await store.send(.textPreview(.discardAndClose)) { $0.textPreview.closeFlow = .idle }
+        await store.send(.preview(.textPreview(.discardAndClose))) { $0.textPreview.closeFlow = .idle }
+        await store.receive(\.preview.delegate.dismissRequested)
         await store.receive(.previewDismissed) { $0.previewItem = nil; $0.textContent = nil }
+        await store.receive(.delegate(.previewClosed))
     }
 
     @Test("Don't Save from the gallery's editor goes back to the gallery")
@@ -41,8 +43,8 @@ struct PreviewChromeTests {
         state.textPreview.closeFlow = .confirming
         let store = BrowseFixtures.store(state)
 
-        await store.send(.textPreview(.discardAndClose)) { $0.textPreview.closeFlow = .idle }
-        await store.receive(.previewEditorClosed) { $0.isPreviewEditing = false }
+        await store.send(.preview(.textPreview(.discardAndClose))) { $0.textPreview.closeFlow = .idle }
+        await store.receive(.preview(.previewEditorClosed)) { $0.isPreviewEditing = false }
     }
 
     @Test("Save then close writes the text, shows the saved notice and closes once the save lands")
@@ -52,9 +54,11 @@ struct PreviewChromeTests {
         }
 
         await store
-            .send(.textPreview(.saveAndClose(TestValue.helloWorld))) { $0.textPreview.closeFlow = .savingThenClosing }
-        await store.receive(\.textSaveTapped) { $0.savingTexts = [SampleName.notesText: TestValue.helloWorld] }
-        await store.receive(\.textSaveResponse) {
+            .send(.preview(.textPreview(.saveAndClose(TestValue.helloWorld)))) {
+                $0.textPreview.closeFlow = .savingThenClosing
+            }
+        await store.receive(\.preview.textSaveTapped) { $0.savingTexts = [SampleName.notesText: TestValue.helloWorld] }
+        await store.receive(\.preview.textSaveResponse) {
             $0.savingTexts = [:]
             $0.textContent = TestValue.helloWorld
             $0.previewItem = $0.previewItem?.changing(
@@ -64,11 +68,15 @@ struct PreviewChromeTests {
             $0.textPreview.closeFlow = .idle
             $0.textPreview.notice = .saved
         }
+        await store.receive(\.preview.delegate.saved)
+        await store.receive(\.preview.delegate.dismissRequested)
+        await store.receive(\.delegate.contentsChanged)
         await store.receive(.previewDismissed) {
             $0.previewItem = nil
             $0.textContent = nil
             $0.textPreview = TextPreviewState()
         }
+        await store.receive(.delegate(.previewClosed))
     }
 
     @Test("A failed save while closing keeps the editor open and shows no notice")
@@ -77,9 +85,9 @@ struct PreviewChromeTests {
             $0.filesClient.saveTextContent = { _, _, _ in throw FilesClientError.server(statusCode: 500) }
         }
 
-        await store.send(.textPreview(.saveAndClose("x"))) { $0.textPreview.closeFlow = .savingThenClosing }
-        await store.receive(\.textSaveTapped) { $0.savingTexts = [SampleName.notesText: "x"] }
-        await store.receive(\.textSaveResponse) {
+        await store.send(.preview(.textPreview(.saveAndClose("x")))) { $0.textPreview.closeFlow = .savingThenClosing }
+        await store.receive(\.preview.textSaveTapped) { $0.savingTexts = [SampleName.notesText: "x"] }
+        await store.receive(\.preview.textSaveResponse) {
             $0.savingTexts = [:]
             $0.textSaveError = FilesClientError.server(statusCode: 500).userMessage
             $0.textPreview.closeFlow = .idle
@@ -110,7 +118,7 @@ struct PreviewChromeTests {
         state.gallery.controls = testCase.start
         let store = BrowseFixtures.store(state)
 
-        await store.send(.gallery(testCase.action)) {
+        await store.send(.preview(.gallery(testCase.action))) {
             $0.gallery.controls = testCase.end
             if case let .playTapped(id) = testCase.action {
                 $0.gallery.playingItemID = id
@@ -123,15 +131,15 @@ struct PreviewChromeTests {
         let clip = BrowseFixtures.file(SampleName.clipMP4, size: 10)
         let store = BrowseFixtures.store()
 
-        await store.send(.gallery(.appeared(clip))) { $0.gallery.playingItemID = clip.id }
-        await store.send(.gallery(.playbackStopped)) { $0.gallery.playingItemID = nil }
+        await store.send(.preview(.gallery(.appeared(clip)))) { $0.gallery.playingItemID = clip.id }
+        await store.send(.preview(.gallery(.playbackStopped))) { $0.gallery.playingItemID = nil }
     }
 
     @Test("A photo opens the gallery without playing anything")
     func galleryDoesNotAutoplayAPhoto() async {
         let store = BrowseFixtures.store()
 
-        await store.send(.gallery(.appeared(BrowseFixtures.file(TestFile.photo, size: 10))))
+        await store.send(.preview(.gallery(.appeared(BrowseFixtures.file(TestFile.photo, size: 10)))))
     }
 
     @Test("Dismissing the preview resets the gallery")
@@ -146,5 +154,6 @@ struct PreviewChromeTests {
             $0.previewItem = nil
             $0.gallery = GalleryChrome()
         }
+        await store.receive(.delegate(.previewClosed))
     }
 }

@@ -1,7 +1,6 @@
 import ComposableArchitecture
 import CoreModels
 import FilesClient
-import FolderPickerFeature
 import Foundation
 
 public extension EditShareFeature.State {
@@ -11,28 +10,6 @@ public extension EditShareFeature.State {
 
     var accessMode: ShareAccessMode {
         accessChoice.accessMode
-    }
-
-    init(serverURL: URL, share: Share, now: Date) {
-        self.serverURL = serverURL
-        self.share = share
-        openedAt = now
-        label = share.displayName
-        accessChoice = ShareAccessChoice(accessMode: share.accessMode, permissions: share.permissions)
-        permissions = share.permissions
-        target = share.sharingType
-        isPasswordEnabled = share.hasPassword
-        selectedUserIDs = Set(share.permittedUserIds ?? [])
-        let defaultExpiry = now.addingTimeInterval(CreateShareLinkFeature.defaultExpiryDays * Self.secondsPerDay)
-        let opened: (preset: EditShareFeature.ExpiryPreset, date: Date) = switch share.expiresAt {
-        case nil: (.never, defaultExpiry)
-        case let date? where date <= now: (.custom, defaultExpiry)
-        case let date?: (.custom, date)
-        }
-        expiryPreset = opened.preset
-        expiresAt = opened.date
-        openedExpiryPreset = opened.preset
-        openedExpiresAt = opened.date
     }
 
     internal static let secondsPerDay: TimeInterval = .day

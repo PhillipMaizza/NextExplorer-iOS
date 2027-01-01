@@ -1610,3 +1610,5 @@ macSettings.anotherServer	Jiný server
 macSettings.anotherServerDetail	Zadejte adresu serveru
 login.errorAccountAlreadyAdded	Už jste přihlášeni jako %@. Přepněte raději na tento účet.
 common.saveFailed	Nepodařilo se uložit. Zkuste to znovu.
+dialog.keepFiles	Ponechat soubory
+dialog.staySignedIn	Zůstat přihlášen

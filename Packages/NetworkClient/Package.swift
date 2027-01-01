@@ -8,6 +8,7 @@ let package = Package(
         .library(name: "NetworkClient", targets: ["NetworkClient"]),
     ],
     dependencies: [
+        .package(path: "../CoreModels"),
         .package(path: "../TestUtils"),
         .package(path: "../Keychain"),
         .package(url: "https://github.com/pointfreeco/swift-dependencies", from: "1.5.0"),
@@ -16,6 +17,7 @@ let package = Package(
         .target(
             name: "NetworkClient",
             dependencies: [
+                .product(name: "CoreModels", package: "CoreModels"),
                 .product(name: "Dependencies", package: "swift-dependencies"),
                 .product(name: "DependenciesMacros", package: "swift-dependencies"),
                 .product(name: "Keychain", package: "Keychain"),

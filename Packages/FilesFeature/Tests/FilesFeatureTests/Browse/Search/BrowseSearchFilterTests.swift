@@ -39,12 +39,12 @@ struct BrowseSearchFilterTests {
     func togglingACategoryNarrowsTheDisplayedResults() async {
         let store = BrowseFixtures.store(searchingState([image, document, video]))
 
-        await store.send(.searchCategoryToggled(.image)) {
+        await store.send(.search(.searchCategoryToggled(.image))) {
             $0.selectedSearchCategories = [.image]
         }
         #expect(store.state.displayedSearchResults?.map(\.id) == [image.id])
 
-        await store.send(.searchCategoryToggled(.video)) {
+        await store.send(.search(.searchCategoryToggled(.video))) {
             $0.selectedSearchCategories = [.image, .video]
         }
         #expect(Set(store.state.displayedSearchResults?.map(\.id) ?? []) == [image.id, video.id])
@@ -54,10 +54,10 @@ struct BrowseSearchFilterTests {
     func togglingTheSameCategoryTwiceReturnsToAll() async {
         let store = BrowseFixtures.store(searchingState([image, document, video]))
 
-        await store.send(.searchCategoryToggled(.image)) {
+        await store.send(.search(.searchCategoryToggled(.image))) {
             $0.selectedSearchCategories = [.image]
         }
-        await store.send(.searchCategoryToggled(.image)) {
+        await store.send(.search(.searchCategoryToggled(.image))) {
             $0.selectedSearchCategories = []
         }
         #expect(store.state.displayedSearchResults?.count == 3)
@@ -69,7 +69,7 @@ struct BrowseSearchFilterTests {
         state.selectedSearchCategories = [.image]
         let store = BrowseFixtures.store(state)
 
-        await store.send(.searchFilterCleared) {
+        await store.send(.search(.searchFilterCleared)) {
             $0.selectedSearchCategories = []
         }
         #expect(store.state.displayedSearchResults?.count == 3)
@@ -81,7 +81,7 @@ struct BrowseSearchFilterTests {
         state.selectedSearchCategories = [.image]
         let store = BrowseFixtures.store(state)
 
-        await store.send(.searchQueryChanged("")) {
+        await store.send(.search(.searchQueryChanged(""))) {
             $0.searchQuery = ""
             $0.searchResults = nil
             $0.selectedSearchCategories = []
@@ -109,13 +109,13 @@ struct BrowseSearchFilterTests {
             $0.filesClient.search = { _, _, _, _ in [videoHit] }
         }
 
-        await store.send(.searchQueryChanged(Constants.clipTerm)) {
+        await store.send(.search(.searchQueryChanged(Constants.clipTerm))) {
             $0.searchQuery = Constants.clipTerm
             $0.searchResults = []
             $0.searchPhase = .loading
         }
         await clock.advance(by: FilesClient.searchDebounce)
-        await store.receive(\.searchResultsResponse) {
+        await store.receive(\.search.searchResultsResponse) {
             $0.searchAnsweredTerm = Constants.clipTerm
             $0.searchPhase = .loaded
             $0.searchResults = [videoHit]
@@ -131,7 +131,7 @@ struct BrowseSearchFilterTests {
         let store = BrowseFixtures.store(state)
 
         // Image and video are pruned instead of stranding the list on an empty, unofferable filter.
-        await store.send(.searchResultsResponse(.success([document]), term: Constants.letterTerm)) {
+        await store.send(.search(.searchResultsResponse(.success([document]), term: Constants.letterTerm))) {
             $0.searchPhase = .loaded
             $0.searchAnsweredTerm = Constants.letterTerm
             $0.searchResults = [document]

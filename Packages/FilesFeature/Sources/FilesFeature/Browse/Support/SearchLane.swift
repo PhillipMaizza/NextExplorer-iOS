@@ -30,15 +30,15 @@ extension BrowseFeature.State {
                 title: L10n.Browse.myFiles,
                 sections: searchResultSections,
                 onShowMore: canShowMoreSearchResults && searchPhase != .loading
-                    ? { send(.searchShowMoreTapped) }
+                    ? { send(.search(.searchShowMoreTapped)) }
                     : nil
             ),
             SearchLane(
                 title: L10n.Search.volumes,
                 sections: volumeResultSections,
                 phase: volumeSearch.phase == .idle ? .loaded : volumeSearch.phase,
-                onShowMore: volumeSearch.canShowMore ? { send(.searchVolumesShowMoreTapped) } : nil,
-                onRetry: { send(.searchRetryTapped) }
+                onShowMore: volumeSearch.canShowMore ? { send(.search(.searchVolumesShowMoreTapped)) } : nil,
+                onRetry: { send(.search(.searchRetryTapped)) }
             ),
         ]
     }

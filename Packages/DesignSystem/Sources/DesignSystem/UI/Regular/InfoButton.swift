@@ -28,7 +28,7 @@ public struct InfoButton: View {
                 .padding(.space2)
                 .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(DSPressableButtonStyle())
         .accessibilityLabel(L10n.Common.moreInfo)
         .help(text)
         .dsPopover(isPresented: $isPresented, arrowEdge: .bottom) {

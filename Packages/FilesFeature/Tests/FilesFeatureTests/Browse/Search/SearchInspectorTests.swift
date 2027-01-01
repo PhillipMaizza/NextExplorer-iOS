@@ -49,7 +49,7 @@ struct SearchInspectorTests {
         }
         #expect(store.state.isInspectorOpen)
         await store.send(.infoSelectionTapped)
-        await store.receive(\.infoDismissed) {
+        await store.receive(\.inspector.infoDismissed) {
             $0.infoSource = .browse
         }
     }
@@ -68,7 +68,7 @@ struct SearchInspectorTests {
             $0.infoItem = hit.actionItem
             $0.infoPhase = .loading
         }
-        await store.receive(\.infoMetadataResponse.success) {
+        await store.receive(\.inspector.infoMetadataResponse.success) {
             $0.infoPhase = .loaded
             $0.infoMetadata = hitMetadata
             $0.infoItem = FileItem(
@@ -90,12 +90,12 @@ struct SearchInspectorTests {
         }
         #expect(hit.id == report.id)
 
-        await store.send(.infoTapped(report)) {
+        await store.send(.inspector(.infoTapped(report))) {
             $0.infoSource = .search(hit)
             $0.infoItem = report
             $0.infoPhase = .loading
         }
-        await store.receive(\.infoMetadataResponse.success) {
+        await store.receive(\.inspector.infoMetadataResponse.success) {
             $0.infoPhase = .loaded
             $0.infoMetadata = reportMetadata
         }
@@ -115,7 +115,7 @@ struct SearchInspectorTests {
         state.infoPhase = isInspectingHit ? .loaded : .idle
         let store = BrowseFixtures.store(state)
 
-        await store.send(.searchQueryChanged("")) {
+        await store.send(.search(.searchQueryChanged(""))) {
             $0.searchQuery = ""
             $0.searchResults = nil
             $0.infoSource = .browse
@@ -132,7 +132,7 @@ struct SearchInspectorTests {
         state.infoPhase = .loaded
         let store = BrowseFixtures.store(state)
 
-        await store.send(.searchQueryChanged("")) {
+        await store.send(.search(.searchQueryChanged(""))) {
             $0.searchQuery = ""
             $0.searchResults = nil
         }
@@ -151,7 +151,7 @@ struct SearchInspectorTests {
             $0.filesClient.search = { _, _, _, _ in [deepHit] }
         }
 
-        await store.send(.searchQueryChanged(TestSearch.term)) {
+        await store.send(.search(.searchQueryChanged(TestSearch.term))) {
             $0.searchQuery = TestSearch.term
             $0.searchResults = []
             $0.searchPhase = .loading
@@ -159,7 +159,7 @@ struct SearchInspectorTests {
             $0.infoPhase = .idle
         }
         await clock.advance(by: FilesClient.searchDebounce)
-        await store.receive(\.searchResultsResponse) {
+        await store.receive(\.search.searchResultsResponse) {
             $0.searchAnsweredTerm = TestSearch.term
             $0.searchPhase = .loaded
             $0.searchResults = [deepHit]

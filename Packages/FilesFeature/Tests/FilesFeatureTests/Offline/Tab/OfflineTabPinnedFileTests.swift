@@ -87,6 +87,9 @@ struct OfflineTabPinnedFileTests {
         await openPhoto(store)
 
         await store.send(.previewHost(.presented(.previewDismissed))) {
+            $0.previewHost?.previewItem = nil
+        }
+        await store.receive(.previewHost(.presented(.delegate(.previewClosed)))) {
             $0.previewHost = nil
         }
     }

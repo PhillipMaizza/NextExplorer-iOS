@@ -25,7 +25,7 @@ struct LaunchFolderSettingsTests {
             $0.launchFolders = launchFolders
         }
 
-        await store.send(.launchFolderClearTapped) {
+        await store.send(.preferences(.launchFolderClearTapped)) {
             $0.$launchFolder.withLock { $0 = nil }
         }
         #expect(launchFolders.load(accountID) == nil)
@@ -43,16 +43,17 @@ struct LaunchFolderSettingsTests {
             $0.launchFolders = launchFolders
         }
 
-        await store.send(.launchFolderChooseTapped) {
+        await store.send(.preferences(.launchFolderChooseTapped)) {
             $0.launchFolderPicker = DestinationPickerFeature.State(
                 serverURL: SettingsTestSupport.serverURL,
                 launchFolderStartingAt: SampleName.media
             )
         }
-        await store.send(.launchFolderPicker(.presented(.delegate(.confirmed(destination: TestFolder.docs))))) {
-            $0.launchFolderPicker = nil
-            $0.$launchFolder.withLock { $0 = TestFolder.docs }
-        }
+        await store
+            .send(.preferences(.launchFolderPicker(.presented(.delegate(.confirmed(destination: TestFolder.docs)))))) {
+                $0.launchFolderPicker = nil
+                $0.$launchFolder.withLock { $0 = TestFolder.docs }
+            }
         #expect(launchFolders.load(accountID) == TestFolder.docs)
     }
 

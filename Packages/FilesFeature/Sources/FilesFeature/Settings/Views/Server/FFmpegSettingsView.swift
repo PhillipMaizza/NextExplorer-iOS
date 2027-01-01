@@ -56,6 +56,7 @@ struct FFmpegSettingsView: View {
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .keyboardType(.URL)
+                .onSubmit { store.send(.saveTapped) }
         }
     }
 }

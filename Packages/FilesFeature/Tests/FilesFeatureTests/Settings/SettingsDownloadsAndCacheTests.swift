@@ -43,14 +43,15 @@ struct SettingsDownloadsAndCacheTests: SettingsFeatureTestSupport {
             $0.localDownloadStore.delete = { url in deletedURLs.withValue { $0.append(url) } }
         }
 
-        await store.send(.removeAllDownloadsConfirmed) {
+        await store.send(.storage(.removeAllDownloadsConfirmed)) {
             $0.removeAllDownloadsPhase = .running
         }
-        await store.receive(\.removeAllDownloadsResponse) {
+        await store.receive(\.storage.removeAllDownloadsResponse) {
             $0.removeAllDownloadsPhase = .idle
             $0.hasDownloads = false
             $0.downloadsSize = 0
         }
+        await store.receive(\.storage.delegate)
         await store.receive(\.delegate, .allDownloadsRemoved)
 
         #expect(listedScopes.value == [Constants.accountA])
@@ -78,13 +79,14 @@ struct SettingsDownloadsAndCacheTests: SettingsFeatureTestSupport {
             }
         }
 
-        await store.send(.removeAllDownloadsConfirmed) {
+        await store.send(.storage(.removeAllDownloadsConfirmed)) {
             $0.removeAllDownloadsPhase = .running
         }
-        await store.receive(\.removeAllDownloadsResponse) {
+        await store.receive(\.storage.removeAllDownloadsResponse) {
             $0.removeAllDownloadsPhase = .idle
             $0.hasDownloads = false
         }
+        await store.receive(\.storage.delegate)
         await store.receive(\.delegate, .allDownloadsRemoved)
 
         #expect(attempted.value == [URL(fileURLWithPath: "/tmp/a.pdf"), URL(fileURLWithPath: "/tmp/b.jpg")])
@@ -105,10 +107,10 @@ struct SettingsDownloadsAndCacheTests: SettingsFeatureTestSupport {
             $0.previewCacheStore.clearAccount = { scope in previewClears.withValue { $0.append(scope) } }
         }
 
-        await store.send(.clearCacheConfirmed) {
+        await store.send(.storage(.clearCacheConfirmed)) {
             $0.clearCachePhase = .running
         }
-        await store.receive(\.clearCacheResponse) {
+        await store.receive(\.storage.clearCacheResponse) {
             $0.clearCachePhase = .idle
             $0.cacheSize = 0
         }
@@ -130,7 +132,7 @@ struct SettingsDownloadsAndCacheTests: SettingsFeatureTestSupport {
         var lists = JSONCacheStore.inMemory()
         lists.totalSizeBytes = { 8 }
 
-        let size = SettingsFeature.cacheSizeBytes(
+        let size = LocalStorageFeature.cacheSizeBytes(
             scope: Constants.accountA,
             preview: PreviewCacheStore(size: { _ in Constants.previewBytes }, clear: {}, clearAccount: { _ in }),
             directories: directories,
@@ -154,7 +156,7 @@ struct SettingsDownloadsAndCacheTests: SettingsFeatureTestSupport {
         )
 
         let size = CacheAccountScope.withPinned(Constants.accountB) {
-            SettingsFeature.cacheSizeBytes(
+            LocalStorageFeature.cacheSizeBytes(
                 scope: Constants.accountA,
                 preview: preview,
                 directories: .inMemory(),

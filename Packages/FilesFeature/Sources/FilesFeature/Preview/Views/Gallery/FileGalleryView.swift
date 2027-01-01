@@ -113,7 +113,7 @@ struct FileGalleryView: View {
 
     /// The zip, rar or office document whose Open button presented it on its own.
     private var openedItem: Binding<FileItem?> {
-        Binding(get: { store.gallery.openedItem }, set: { store.send(.gallery(.itemOpened($0))) })
+        Binding(get: { store.gallery.openedItem }, set: { store.send(.preview(.gallery(.itemOpened($0)))) })
     }
 
     private var currentItem: FileItem? {
@@ -148,8 +148,8 @@ struct FileGalleryView: View {
                             preload: preload,
                             isPlaying: playingItemID == item.id,
                             barInsets: barInsets,
-                            onPlay: { store.send(.gallery(.playTapped(item.id))) },
-                            onOpen: { store.send(.gallery(.itemOpened(item))) },
+                            onPlay: { store.send(.preview(.gallery(.playTapped(item.id)))) },
+                            onOpen: { store.send(.preview(.gallery(.itemOpened(item)))) },
                             onToggleBars: toggleControls
                         )
                         .containerRelativeFrame([.horizontal, .vertical])
@@ -205,13 +205,13 @@ struct FileGalleryView: View {
                         ArchiveBrowserView(
                             item: opened,
                             serverURL: serverURL,
-                            onDismiss: { store.send(.gallery(.itemOpened(nil))) }
+                            onDismiss: { store.send(.preview(.gallery(.itemOpened(nil)))) }
                         )
                     } else {
                         QuickLookCover(
                             item: opened,
                             serverURL: serverURL,
-                            onDismiss: { store.send(.gallery(.itemOpened(nil))) }
+                            onDismiss: { store.send(.preview(.gallery(.itemOpened(nil)))) }
                         )
                     }
                 }
@@ -236,10 +236,10 @@ struct FileGalleryView: View {
                 // Keep the caller's zoom source and list scroll aligned with the page swiped to,
                 // and stop whatever played on the page left behind.
                 .onChange(of: selection) { _, _ in
-                    store.send(.gallery(.playbackStopped))
+                    store.send(.preview(.gallery(.playbackStopped)))
                     currentItem.map(onCurrentItemChange)
                 }
-                .onAppear { store.send(.gallery(.appeared(openingItem))) }
+                .onAppear { store.send(.preview(.gallery(.appeared(openingItem)))) }
                 .contentShape(Rectangle())
                 // A short fade, nothing more: the page is full bleed and never moves, so only the
                 // chrome itself crossfades.
@@ -303,7 +303,7 @@ struct FileGalleryView: View {
         let now = Date()
         guard now.timeIntervalSince(lastToggle) > Constants.toggleDebounce else { return }
         lastToggle = now
-        store.send(.gallery(.controlsToggled), animation: DSMotion.galleryFade)
+        store.send(.preview(.gallery(.controlsToggled)), animation: DSMotion.galleryFade)
     }
 
     private func isNear(_ index: Int) -> Bool {

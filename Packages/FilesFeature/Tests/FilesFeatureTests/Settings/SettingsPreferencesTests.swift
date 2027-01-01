@@ -20,13 +20,13 @@ struct SettingsPreferencesTests: SettingsFeatureTestSupport {
 
     @Test(arguments: [
         ToggleCase(
-            action: .showHiddenFilesToggled(true),
+            action: .preferences(.showHiddenFilesToggled(true)),
             key: .showHiddenFiles,
             value: true,
             expected: UserPreferences(shouldShowHiddenFiles: true, shouldShowThumbnails: true)
         ),
         ToggleCase(
-            action: .setShowThumbnails(false),
+            action: .preferences(.setShowThumbnails(false)),
             key: .showThumbnails,
             value: false,
             expected: UserPreferences(shouldShowHiddenFiles: false, shouldShowThumbnails: false)
@@ -59,7 +59,7 @@ struct SettingsPreferencesTests: SettingsFeatureTestSupport {
             $0.filesClient.updatePreference = { _, _, _ in throw FilesClientError.network(TestFailure.offline) }
         }
 
-        await store.send(.showHiddenFilesToggled(true)) { state in
+        await store.send(.preferences(.showHiddenFilesToggled(true))) { state in
             state.$preferences
                 .withLock { $0 = UserPreferences(shouldShowHiddenFiles: true, shouldShowThumbnails: true) }
         }
@@ -88,12 +88,12 @@ struct SettingsPreferencesTests: SettingsFeatureTestSupport {
             }
         }
 
-        await store.send(.showHiddenFilesToggled(true)) { state in
+        await store.send(.preferences(.showHiddenFilesToggled(true))) { state in
             state.$preferences
                 .withLock { $0 = UserPreferences(shouldShowHiddenFiles: true, shouldShowThumbnails: true) }
         }
         try await firstStarted.wait()
-        await store.send(.showHiddenFilesToggled(false)) { state in
+        await store.send(.preferences(.showHiddenFilesToggled(false))) { state in
             state.$preferences
                 .withLock { $0 = UserPreferences(shouldShowHiddenFiles: false, shouldShowThumbnails: true) }
         }

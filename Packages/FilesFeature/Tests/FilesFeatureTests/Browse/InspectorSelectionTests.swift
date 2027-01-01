@@ -44,7 +44,7 @@ import CoreModels
                 $0.infoSource = .selection
             }
             await store.send(.infoSelectionTapped)
-            await store.receive(\.infoDismissed) {
+            await store.receive(\.inspector.infoDismissed) {
                 $0.infoSource = .browse
             }
         }
@@ -72,7 +72,7 @@ import CoreModels
                 }
             }
 
-            await store.send(.infoTapped(report)) {
+            await store.send(.inspector(.infoTapped(report))) {
                 $0.infoItem = report
                 $0.infoPhase = .loading
             }
@@ -101,7 +101,7 @@ import CoreModels
                 $0.infoPhase = .loading
             }
             await clock.advance(by: BrowseFeature.Constants.inspectorFollowDelay)
-            await store.receive(\.infoMetadataResponse.success) {
+            await store.receive(\.inspector.infoMetadataResponse.success) {
                 $0.infoPhase = .loaded
                 $0.infoMetadata = notesMetadata
             }
@@ -121,10 +121,10 @@ import CoreModels
                 $0.infoItem = folder
                 $0.infoPhase = .loading
             }
-            await store.receive(\.infoMetadataResponse.failure) {
+            await store.receive(\.inspector.infoMetadataResponse.failure) {
                 $0.infoPhase = .failed(L10n.Error.offline)
             }
-            await store.receive(\.infoUsageResponse.failure)
+            await store.receive(\.inspector.infoUsageResponse.failure)
         }
 
         @Test("Clearing the selection at the root closes the inspector")
@@ -165,7 +165,8 @@ import CoreModels
             state.access = BrowseTestSupport.fullAccess
             let store = BrowseFixtures.store(state)
 
-            await store.send(.copySelectionToTapped) {
+            await store.send(.copySelectionToTapped)
+            await store.receive(\.transfer.pickDestination) {
                 $0.destinationPicker = DestinationPickerFeature.State(
                     serverURL: BrowseTestSupport.serverURL,
                     items: [notes, report],
@@ -182,14 +183,17 @@ import CoreModels
                 $0.filesClient.fetchMetadata = { _, _ in reportMetadata }
             }
 
-            await store.send(.deleteResponse(.success(BrowseFeature.DeleteResult(removedIDs: [notes.id])))) {
+            await store.send(.delete(.deleteResponse(.success(BrowseFeature.DeleteResult(removedIDs: [notes.id])))))
+            await store.receive(\.delete.delegate.deleted) {
                 $0.items = [report]
                 $0.selectedItemIDs = [report.id]
                 $0.infoSource = .browse
                 $0.infoItem = report
                 $0.infoPhase = .loading
             }
-            await store.receive(\.infoMetadataResponse.success) {
+            await store.receive(\.delegate.contentsChanged)
+            await store.receive(.delegate(.removed))
+            await store.receive(\.inspector.infoMetadataResponse.success) {
                 $0.infoPhase = .loaded
                 $0.infoMetadata = reportMetadata
             }
@@ -203,17 +207,23 @@ import CoreModels
             }
             let folder = try #require(store.state.folderItem(now: MockDate.date))
 
-            await store.send(.deleteResponse(.success(BrowseFeature.DeleteResult(removedIDs: [report.id, notes.id])))) {
+            await store.send(.delete(.deleteResponse(.success(BrowseFeature.DeleteResult(removedIDs: [
+                report.id,
+                notes.id,
+            ])))))
+            await store.receive(\.delete.delegate.deleted) {
                 $0.items = []
                 $0.selectedItemIDs = []
                 $0.infoSource = .browse
                 $0.infoItem = folder
                 $0.infoPhase = .loading
             }
-            await store.receive(\.infoMetadataResponse.failure) {
+            await store.receive(\.delegate.contentsChanged)
+            await store.receive(.delegate(.removed))
+            await store.receive(\.inspector.infoMetadataResponse.failure) {
                 $0.infoPhase = .failed(L10n.Error.offline)
             }
-            await store.receive(\.infoUsageResponse.failure)
+            await store.receive(\.inspector.infoUsageResponse.failure)
         }
 
         @Test("An inspector on the folder reloads its counts when the rows change")
@@ -229,16 +239,19 @@ import CoreModels
                 $0.filesClient.fetchUsage = { _, _ in throw FilesClientError.offline }
             }
 
-            await store.send(.deleteResponse(.success(BrowseFeature.DeleteResult(removedIDs: [notes.id])))) {
+            await store.send(.delete(.deleteResponse(.success(BrowseFeature.DeleteResult(removedIDs: [notes.id])))))
+            await store.receive(\.delete.delegate.deleted) {
                 $0.items = [report]
                 $0.infoPhase = .loading
             }
+            await store.receive(\.delegate.contentsChanged)
+            await store.receive(.delegate(.removed))
             await clock.advance(by: BrowseFeature.Constants.inspectorFollowDelay)
-            await store.receive(\.infoMetadataResponse.failure) {
+            await store.receive(\.inspector.infoMetadataResponse.failure) {
                 $0.infoPhase = .failed(L10n.Error.offline)
             }
             await clock.advance(by: BrowseFeature.Constants.inspectorFollowDelay)
-            await store.receive(\.infoUsageResponse.failure)
+            await store.receive(\.inspector.infoUsageResponse.failure)
         }
     }
 #endif

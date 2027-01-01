@@ -22,29 +22,29 @@ struct SettingsPresentationTests: SettingsFeatureTestSupport {
     @Test(arguments: [
         PresentCase(
             description: "user management",
-            tap: .userManagementButtonTapped,
-            dismiss: .userManagement(.dismiss),
+            tap: .admin(.paneOpened(.users)),
+            dismiss: .admin(.userManagement(.dismiss)),
             present: { $0.userManagement = UserManagementFeature.State(serverURL: $1, currentUserID: "1") },
             clear: { $0.userManagement = nil }
         ),
         PresentCase(
             description: "change password",
-            tap: .changePasswordButtonTapped,
-            dismiss: .changePassword(.dismiss),
+            tap: .security(.changePasswordButtonTapped),
+            dismiss: .security(.changePassword(.dismiss)),
             present: { $0.changePassword = ChangePasswordFeature.State(serverURL: $1) },
             clear: { $0.changePassword = nil }
         ),
         PresentCase(
             description: "two factor",
-            tap: .twoFactorButtonTapped,
-            dismiss: .twoFactor(.dismiss),
+            tap: .security(.twoFactorButtonTapped),
+            dismiss: .security(.twoFactor(.dismiss)),
             present: { $0.twoFactor = TwoFactorFeature.State(serverURL: $1) },
             clear: { $0.twoFactor = nil }
         ),
         PresentCase(
             description: "api tokens",
-            tap: .apiTokensButtonTapped,
-            dismiss: .apiTokens(.dismiss),
+            tap: .security(.apiTokensButtonTapped),
+            dismiss: .security(.apiTokens(.dismiss)),
             present: { $0.apiTokens = APITokensFeature.State(serverURL: $1, isPasswordRequired: true) },
             clear: { $0.apiTokens = nil }
         ),
@@ -72,7 +72,7 @@ struct SettingsPresentationTests: SettingsFeatureTestSupport {
             roles: [TestRole.admin]
         )))
 
-        await store.send(.userManagementButtonTapped) {
+        await store.send(.admin(.paneOpened(.users))) {
             $0.userManagement = UserManagementFeature.State(serverURL: serverURL, currentUserID: "admin-1")
         }
     }
@@ -87,67 +87,67 @@ struct SettingsPresentationTests: SettingsFeatureTestSupport {
     nonisolated static let adminPages = [
         AdminPageCase(
             description: "server details",
-            tap: .serverDetailsButtonTapped,
+            tap: .admin(.paneOpened(.server)),
             isOpen: { $0.serverDetails != nil },
             open: { $0.serverDetails = ServerDetailsFeature.State(serverURL: $1, branding: Branding()) }
         ),
         AdminPageCase(
             description: "thumbnails",
-            tap: .thumbnailSettingsButtonTapped,
+            tap: .admin(.paneOpened(.thumbnails)),
             isOpen: { $0.thumbnailSettings != nil },
             open: { $0.thumbnailSettings = ThumbnailSettingsFeature.State(serverURL: $1) }
         ),
         AdminPageCase(
             description: "access rules",
-            tap: .accessRulesButtonTapped,
+            tap: .admin(.paneOpened(.accessRules)),
             isOpen: { $0.accessRules != nil },
             open: { $0.accessRules = AccessRulesFeature.State(serverURL: $1) }
         ),
         AdminPageCase(
             description: "uploads",
-            tap: .uploadSettingsButtonTapped,
+            tap: .admin(.paneOpened(.uploads)),
             isOpen: { $0.uploadSettings != nil },
             open: { $0.uploadSettings = UploadSettingsFeature.State(serverURL: $1) }
         ),
         AdminPageCase(
             description: "ffmpeg",
-            tap: .ffmpegSettingsButtonTapped,
+            tap: .admin(.paneOpened(.ffmpeg)),
             isOpen: { $0.ffmpegSettings != nil },
             open: { $0.ffmpegSettings = FFmpegSettingsFeature.State(serverURL: $1) }
         ),
         AdminPageCase(
             description: "search index",
-            tap: .searchIndexSettingsButtonTapped,
+            tap: .admin(.paneOpened(.searchIndex)),
             isOpen: { $0.searchIndexSettings != nil },
             open: { $0.searchIndexSettings = SearchIndexSettingsFeature.State(serverURL: $1) }
         ),
         AdminPageCase(
             description: "folder size",
-            tap: .folderSizeSettingsButtonTapped,
+            tap: .admin(.paneOpened(.folderSize)),
             isOpen: { $0.folderSizeSettings != nil },
             open: { $0.folderSizeSettings = FolderSizeSettingsFeature.State(serverURL: $1) }
         ),
         AdminPageCase(
             description: "activity log",
-            tap: .activityLogButtonTapped,
+            tap: .admin(.paneOpened(.activity)),
             isOpen: { $0.activityLog != nil },
             open: { $0.activityLog = ActivityLogFeature.State(serverURL: $1) }
         ),
         AdminPageCase(
             description: "server tools",
-            tap: .serverToolsButtonTapped,
+            tap: .admin(.paneOpened(.serverTools)),
             isOpen: { $0.serverTools != nil },
             open: { $0.serverTools = ServerToolsFeature.State(serverURL: $1) }
         ),
         AdminPageCase(
             description: "trash",
-            tap: .trashSettingsButtonTapped,
+            tap: .admin(.paneOpened(.trash)),
             isOpen: { $0.trashSettings != nil },
             open: { $0.trashSettings = TrashSettingsFeature.State(serverURL: $1) }
         ),
         AdminPageCase(
             description: "versioned files",
-            tap: .versionedFilesButtonTapped,
+            tap: .admin(.paneOpened(.versions)),
             isOpen: { $0.versionedFiles != nil },
             open: { $0.versionedFiles = VersionedFilesFeature.State(serverURL: $1) }
         ),
@@ -175,7 +175,7 @@ struct SettingsPresentationTests: SettingsFeatureTestSupport {
         state.$branding.withLock { $0 = Branding(appName: TestFolder.rivendell, appLogoUrl: Branding.defaultLogoPath) }
         let store = makeStore(state: state)
 
-        await store.send(.serverDetailsButtonTapped) {
+        await store.send(.admin(.paneOpened(.server))) {
             $0.serverDetails = ServerDetailsFeature.State(
                 serverURL: serverURL,
                 branding: Branding(appName: TestFolder.rivendell, appLogoUrl: Branding.defaultLogoPath)

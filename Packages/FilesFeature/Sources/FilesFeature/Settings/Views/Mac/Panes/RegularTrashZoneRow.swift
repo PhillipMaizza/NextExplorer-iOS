@@ -34,8 +34,9 @@ struct RegularTrashZoneRow: View {
         } label: {
             HStack(spacing: .space4) {
                 Text(L10n.Common.moreInfo)
-                (disclosure.isExpanded ? IconKit.chevronUp : IconKit.chevronDown)
+                IconKit.chevronDown
                     .imageScale(.small)
+                    .rotationEffect(.degrees(disclosure.isExpanded ? 180 : 0))
             }
             .type(.body3(.semibold))
             .foregroundStyle(Color.accent)

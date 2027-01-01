@@ -42,14 +42,14 @@ struct OfflineSettingsSection: View {
                             icon: IconKit.availableOffline,
                             accessory: .chevron
                         ) {
-                            store.send(.offlineDownloadButtonTapped)
+                            store.send(.offline(.offlineDownloadButtonTapped))
                         }
                         .disabled(progress.isActive)
                         .settingsDimmed(progress.isActive)
                         if progress.phase == .waitingForNetwork {
                             OfflineWaitingNote(
                                 onResync: store
-                                    .offlineSize > 0 ? { store.send(.resyncOfflineTapped) } : nil
+                                    .offlineSize > 0 ? { store.send(.offline(.resyncOfflineTapped)) } : nil
                             )
                         }
                     }
@@ -70,7 +70,7 @@ struct OfflineSettingsSection: View {
                             icon: IconKit.retry,
                             accessory: .none
                         ) {
-                            store.send(.resyncOfflineTapped)
+                            store.send(.offline(.resyncOfflineTapped))
                         }
                     }
                     if filter.matches(L10n.Offline.preferOfflineToggle) {
@@ -88,7 +88,7 @@ struct OfflineSettingsSection: View {
                             accessory: .detail(FileSizeFormat.string(store.offlineSize)),
                             role: .destructive
                         ) {
-                            store.send(.removeOfflineTapped)
+                            store.send(.offline(.removeOfflineTapped))
                         }
                     }
                 }
@@ -144,7 +144,7 @@ struct OfflineSettingsSection: View {
                     .monospacedDigit()
                 Spacer()
                 Button {
-                    store.send(.cancelOfflineDownloadTapped)
+                    store.send(.offline(.cancelOfflineDownloadTapped))
                 } label: {
                     Text(L10n.Common.cancel)
                         .type(.label4, style: .link)

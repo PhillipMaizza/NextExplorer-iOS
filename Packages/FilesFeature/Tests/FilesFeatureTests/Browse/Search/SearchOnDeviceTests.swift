@@ -163,8 +163,8 @@ struct SearchOnDeviceTests {
             $0.offlineFileStore = .inMemory(localURLs: [photoHit.id: Constants.keptCopy])
         }
 
-        await store.send(.searchOnDeviceInputsChanged)
-        await store.receive(\.searchOnDeviceComputed) {
+        await store.send(.search(.searchOnDeviceInputsChanged))
+        await store.receive(\.search.searchOnDeviceComputed) {
             $0.searchOnDeviceIDs = [photoHit.id]
         }
 
@@ -182,21 +182,21 @@ struct SearchOnDeviceTests {
             $0.filesClient.search = { _, _, _, _ in throw FilesClientError.offline }
         }
 
-        await store.send(.searchQueryChanged(TestSearch.term)) {
+        await store.send(.search(.searchQueryChanged(TestSearch.term))) {
             $0.searchQuery = TestSearch.term
             $0.searchResults = [photoHit]
             $0.searchPhase = .loading
         }
         await clock.advance(by: FilesClient.searchDebounce)
-        await store.receive(\.searchResultsResponse) {
+        await store.receive(\.search.searchResultsResponse) {
             $0.searchPhase = .failed(FilesClientError.offline.userMessage)
         }
-        await store.receive(\.searchSavedItemsLoaded) {
+        await store.receive(\.search.searchSavedItemsLoaded) {
             $0.searchSavedItems = [plan.id: plan]
             $0.searchResults = [photoHit, planHit]
         }
-        await store.send(.searchOnDeviceInputsChanged)
-        await store.receive(\.searchOnDeviceComputed) {
+        await store.send(.search(.searchOnDeviceInputsChanged))
+        await store.receive(\.search.searchOnDeviceComputed) {
             $0.searchOnDeviceIDs = [planHit.id]
         }
 
@@ -226,21 +226,21 @@ struct SearchOnDeviceTests {
             $0.filesClient.search = { _, _, _, _ in throw FilesClientError.offline }
         }
 
-        await store.send(.searchQueryChanged(TestSearch.term)) {
+        await store.send(.search(.searchQueryChanged(TestSearch.term))) {
             $0.searchQuery = TestSearch.term
             $0.searchResults = [photoHit]
             $0.searchPhase = .loading
         }
         await clock.advance(by: FilesClient.searchDebounce)
-        await store.receive(\.searchResultsResponse) {
+        await store.receive(\.search.searchResultsResponse) {
             $0.searchPhase = .failed(FilesClientError.offline.userMessage)
         }
-        await store.receive(\.searchSavedItemsLoaded) {
+        await store.receive(\.search.searchSavedItemsLoaded) {
             $0.searchSavedItems = [kept.id: kept]
             $0.searchResults = [photoHit, planHit]
         }
-        await store.send(.searchOnDeviceInputsChanged)
-        await store.receive(\.searchOnDeviceComputed) {
+        await store.send(.search(.searchOnDeviceInputsChanged))
+        await store.receive(\.search.searchOnDeviceComputed) {
             $0.searchOnDeviceIDs = [planHit.id]
         }
     }
@@ -269,7 +269,7 @@ struct SearchOnDeviceTests {
         state.searchOnDeviceIDs = [planHit.id]
         let store = BrowseFixtures.store(state)
 
-        await store.send(.searchOnDeviceInputsChanged) {
+        await store.send(.search(.searchOnDeviceInputsChanged)) {
             $0.searchOnDeviceIDs = []
         }
     }

@@ -65,8 +65,8 @@ extension RegularFoldersSettingsTab {
         self.init(launchFolder: RegularLaunchFolderRow(
             path: store.launchFolder,
             account: L10n.Settings.launchFolderAccount(store.user.username),
-            onChoose: { store.send(.launchFolderChooseTapped) },
-            onClear: { store.send(.launchFolderClearTapped) }
+            onChoose: { store.send(.preferences(.launchFolderChooseTapped)) },
+            onClear: { store.send(.preferences(.launchFolderClearTapped)) }
         ))
     }
 }

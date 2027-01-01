@@ -68,8 +68,8 @@ struct UserManagementView: View {
         }
         .overlay { overlay }
         .refreshable { await store.send(.refreshRequested).finish() }
-        .navigationDestination(isPresented: detailPresented) {
-            UserDetailView(store: store)
+        .navigationDestination(item: $store.scope(state: \.detail, action: \.detail)) { detailStore in
+            UserDetailView(hasVolumesTab: store.isUserVolumesEnabled == true, store: detailStore)
         }
         .dsSheet(isPresented: createSheetPresented) {
             CreateUserSheet(store: store)
@@ -109,10 +109,6 @@ struct UserManagementView: View {
     }
 
     // MARK: Bindings
-
-    private var detailPresented: Binding<Bool> {
-        .shown(store.detailUserID != nil, onDismiss: { store.send(.detailDismissed) })
-    }
 
     private var sortSheetPresented: Binding<Bool> {
         .shown(store.sortSheet == .shown, onDismiss: { store.send(.sortSheetDismissed) })

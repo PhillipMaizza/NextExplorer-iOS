@@ -223,6 +223,7 @@ struct ButtonInteraction<S: InsettableShape>: ViewModifier {
     let shape: S
     let isPressed: Bool
     var bordersOnHover = false
+    var scalesOnPress = true
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.isFocused) private var isFocused
     @State private var isHovered = false
@@ -240,6 +241,7 @@ struct ButtonInteraction<S: InsettableShape>: ViewModifier {
             .regularFocusRing(isFocused, in: shape)
             .contentShape(shape)
             .regularDisabledDim()
+            .pressScale(isPressed && isEnabled && scalesOnPress)
             .onHover { isHovered = $0 }
             .animation(DSMotion.quickFade, value: isHovered)
             .animation(DSMotion.quickFade, value: isPressed)
@@ -251,6 +253,32 @@ struct ButtonInteraction<S: InsettableShape>: ViewModifier {
             return .opacityFaint
         }
         return isHovered ? .opacityHover : 0
+    }
+}
+
+public extension View {
+    func pressScale(_ isPressed: Bool) -> some View {
+        modifier(PressScale(isPressed: isPressed))
+    }
+}
+
+public extension View {
+    func swapInPlace(_ value: some Hashable) -> some View {
+        ZStack {
+            id(value).transition(.scale(scale: DSMotion.swapScale).combined(with: .opacity))
+        }
+        .animation(DSMotion.quickFade, value: value)
+    }
+}
+
+private struct PressScale: ViewModifier {
+    let isPressed: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func body(content: Content) -> some View {
+        content
+            .scaleEffect(isPressed && !reduceMotion ? DSMotion.pressedScale : 1)
+            .animation(reduceMotion ? nil : DSMotion.press, value: isPressed)
     }
 }
 

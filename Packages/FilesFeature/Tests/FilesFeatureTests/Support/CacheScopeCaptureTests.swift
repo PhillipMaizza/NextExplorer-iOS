@@ -46,7 +46,7 @@ struct CacheScopeCaptureTests {
             }
         }
 
-        await store.send(.loadPreferences)
+        await store.send(.preferences(.loadPreferences))
         box.setValue(TestAccountID.bob)
         answer.open()
         await store.finish()

@@ -1,7 +1,6 @@
 import ComposableArchitecture
 import CoreModels
 import FilesClient
-import FolderPickerFeature
 import Foundation
 
 /// The signed in account turning a second factor on or off, mirroring the web client's two factor

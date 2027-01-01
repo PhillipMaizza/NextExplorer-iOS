@@ -24,6 +24,7 @@ struct ToolbarCircleButtonStyle: ButtonStyle {
             .background(Circle().fill(configuration.isPressed ? Color.regularChromeHover : Color.regularChromeButton))
             .contentShape(Circle())
             .regularDisabledDim()
+            .pressScale(configuration.isPressed)
     }
 }
 

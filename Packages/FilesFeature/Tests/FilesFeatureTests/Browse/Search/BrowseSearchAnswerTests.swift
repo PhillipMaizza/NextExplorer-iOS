@@ -62,7 +62,7 @@ struct BrowseSearchAnswerTests {
         let newerHit = newerHit
         let store = store(answeredState(), clock: clock) { _ in [newerHit] }
 
-        await store.send(.searchQueryChanged(TestSearch.longerTerm)) {
+        await store.send(.search(.searchQueryChanged(TestSearch.longerTerm))) {
             $0.searchQuery = TestSearch.longerTerm
             $0.searchPhase = .loading
         }
@@ -70,7 +70,7 @@ struct BrowseSearchAnswerTests {
         #expect(store.state.isSearchPending)
 
         await clock.advance(by: FilesClient.searchDebounce)
-        await store.receive(\.searchResultsResponse) {
+        await store.receive(\.search.searchResultsResponse) {
             $0.searchPhase = .loaded
             $0.searchResults = [newerHit]
             $0.searchAnsweredTerm = TestSearch.longerTerm
@@ -82,14 +82,14 @@ struct BrowseSearchAnswerTests {
         let clock = TestClock()
         let store = store(answeredState(answer: []), clock: clock) { _ in [] }
 
-        await store.send(.searchQueryChanged(TestSearch.longerTerm)) {
+        await store.send(.search(.searchQueryChanged(TestSearch.longerTerm))) {
             $0.searchQuery = TestSearch.longerTerm
             $0.searchPhase = .loading
             $0.searchResults = [photoMatch]
             $0.searchAnsweredTerm = nil
         }
         await clock.advance(by: FilesClient.searchDebounce)
-        await store.receive(\.searchResultsResponse) {
+        await store.receive(\.search.searchResultsResponse) {
             $0.searchPhase = .loaded
             $0.searchResults = []
             $0.searchAnsweredTerm = TestSearch.longerTerm
@@ -98,7 +98,7 @@ struct BrowseSearchAnswerTests {
             #endif
         }
         #if os(macOS)
-            await store.receive(\.searchElsewhereResponse) {
+            await store.receive(\.search.searchElsewhereResponse) {
                 $0.elsewherePhase = .loaded
             }
         #endif
@@ -108,13 +108,13 @@ struct BrowseSearchAnswerTests {
     func aShortTermSwapsTheAnswerForInstantMatches() async {
         let store = store(answeredState(), clock: TestClock()) { _ in [] }
 
-        await store.send(.searchQueryChanged(TestSearch.shortTerm)) {
+        await store.send(.search(.searchQueryChanged(TestSearch.shortTerm))) {
             $0.searchQuery = TestSearch.shortTerm
             $0.searchPhase = .idle
             $0.searchResults = [photoMatch]
             $0.searchAnsweredTerm = nil
         }
-        await store.receive(\.searchSavedItemsLoaded) {
+        await store.receive(\.search.searchSavedItemsLoaded) {
             $0.searchSavedItems = [:]
         }
     }
@@ -126,12 +126,12 @@ struct BrowseSearchAnswerTests {
         state.searchShortfall = .firstOnly(count: 100)
         let store = store(state, clock: clock) { _ in throw FilesClientError.server(statusCode: Constants.serverError) }
 
-        await store.send(.searchQueryChanged(TestSearch.longerTerm)) {
+        await store.send(.search(.searchQueryChanged(TestSearch.longerTerm))) {
             $0.searchQuery = TestSearch.longerTerm
             $0.searchPhase = .loading
         }
         await clock.advance(by: FilesClient.searchDebounce)
-        await store.receive(\.searchResultsResponse) {
+        await store.receive(\.search.searchResultsResponse) {
             $0.searchPhase = .failed(L10n.Browse.searchFailed)
             $0.searchResults = [photoMatch]
             $0.searchAnsweredTerm = nil
@@ -146,10 +146,10 @@ struct BrowseSearchAnswerTests {
             throw FilesClientError.server(statusCode: Constants.serverError)
         }
 
-        await store.send(.searchRetryTapped) {
+        await store.send(.search(.searchRetryTapped)) {
             $0.searchPhase = .loading
         }
-        await store.receive(\.searchResultsResponse) {
+        await store.receive(\.search.searchResultsResponse) {
             $0.searchPhase = .failed(L10n.Browse.searchFailed)
         }
         #expect(store.state.searchResults == [deepHit])
@@ -162,10 +162,10 @@ struct BrowseSearchAnswerTests {
         let newerHit = newerHit
         let store = store(state, clock: TestClock()) { _ in [newerHit] }
 
-        await store.send(.searchRetryTapped) {
+        await store.send(.search(.searchRetryTapped)) {
             $0.searchPhase = .loading
         }
-        await store.receive(\.searchResultsResponse) {
+        await store.receive(\.search.searchResultsResponse) {
             $0.searchPhase = .loaded
             $0.searchResults = [newerHit]
         }
@@ -177,10 +177,10 @@ struct BrowseSearchAnswerTests {
         let clock = TestClock()
         let store = store(answeredState(), clock: clock) { _ in throw FilesClientError.sessionExpired }
 
-        await store.send(.searchRetryTapped) {
+        await store.send(.search(.searchRetryTapped)) {
             $0.searchPhase = .loading
         }
-        await store.receive(\.searchResultsResponse) {
+        await store.receive(\.search.searchResultsResponse) {
             $0.searchPhase = .failed(FilesClientError.sessionExpired.userMessage)
         }
     }
@@ -191,7 +191,7 @@ struct BrowseSearchAnswerTests {
         state.searchPhase = .failed(L10n.Browse.searchFailed)
         let store = store(state, clock: TestClock()) { _ in [] }
 
-        await store.send(.searchQueryChanged("")) {
+        await store.send(.search(.searchQueryChanged(""))) {
             $0.searchQuery = ""
             $0.searchPhase = .idle
             $0.searchResults = nil
@@ -232,7 +232,7 @@ struct BrowseSearchAnswerTests {
     }
 
     private func instantIDs(_ query: String, in state: BrowseFeature.State) -> [String] {
-        BrowseFeature.instantMatches(state, query: query).map(\.id)
+        BrowseSearchFeature.instantMatches(state.searchContext, query: query).map(\.id)
     }
 
     @Test("The instant matches come in the server's order, closest and shortest first, not folders first")

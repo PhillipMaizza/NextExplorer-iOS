@@ -96,12 +96,12 @@ struct MainTabSidebar: View {
 
         private var sidebarProfile: some View {
             Button {
-                store.send(.settings(.accountPanelChanged(isAccountOpen ? .closed : .accounts)))
+                store.send(.settings(.account(.accountPanelChanged(isAccountOpen ? .closed : .accounts))))
             } label: { accountLabel }
                 .buttonStyle(.plain)
                 .accessibilityLabel(L10n.Settings.sectionAccounts)
                 .accessibilityValue(store.settings.activeAccount.displayName)
-                .task { store.send(.settings(.signInStatusRequested)) }
+                .task { store.send(.settings(.security(.signInStatusRequested))) }
         }
     #else
         private var isAccountOpen: Bool {

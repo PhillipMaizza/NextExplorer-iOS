@@ -1596,3 +1596,5 @@ macSettings.anotherServer	Anderer Server
 macSettings.anotherServerDetail	Serveradresse eingeben
 login.errorAccountAlreadyAdded	Du bist bereits als %@ angemeldet. Wechsle stattdessen zu diesem Account.
 common.saveFailed	Speichern fehlgeschlagen. Versuche es erneut.
+dialog.keepFiles	Dateien behalten
+dialog.staySignedIn	Angemeldet bleiben

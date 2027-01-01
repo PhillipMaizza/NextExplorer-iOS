@@ -1571,3 +1571,5 @@ macSettings.anotherServer	שרת אחר
 macSettings.anotherServerDetail	יש להזין כתובת שרת
 login.errorAccountAlreadyAdded	כבר התחברת בתור %@. עבור לחשבון הזה במקום.
 common.saveFailed	השמירה נכשלה. נסו שוב.
+dialog.keepFiles	השאר את הקבצים
+dialog.staySignedIn	הישאר מחובר

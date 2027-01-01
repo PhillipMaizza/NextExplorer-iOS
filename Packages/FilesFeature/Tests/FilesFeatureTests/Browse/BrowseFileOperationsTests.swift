@@ -60,6 +60,8 @@ struct BrowseFileOperationsTests {
             $0.items = [renamed]
             $0.$undoStack.withLock { $0.record(FileUndoEntry(.renamed(renamed, previousName: SampleName.vacationJPG))) }
         }
+        await store.receive(\.delegate.contentsChanged)
+        await store.receive(.delegate(.renamed))
         #expect(requested.value == ["vacation.jpg to beach.jpg"])
     }
 
@@ -103,6 +105,8 @@ struct BrowseFileOperationsTests {
             $0.previewItem = renamed
             $0.$undoStack.withLock { $0.record(FileUndoEntry(.renamed(renamed, previousName: SampleName.vacationJPG))) }
         }
+        await store.receive(\.delegate.contentsChanged)
+        await store.receive(.delegate(.renamed))
     }
 
     // MARK: New folder
@@ -113,7 +117,7 @@ struct BrowseFileOperationsTests {
         state.isNewFolderSheetPresented = true
         let store = BrowseFixtures.store(state)
 
-        await store.send(.newFolderConfirmed(TestValue.blank)) {
+        await store.send(.newItem(.newFolderConfirmed(TestValue.blank))) {
             $0.isNewFolderSheetPresented = false
         }
     }
@@ -134,19 +138,22 @@ struct BrowseFileOperationsTests {
             }
         }
 
-        await store.send(.newFolderConfirmed("  Reports  ")) {
+        await store.send(.newItem(.newFolderConfirmed("  Reports  "))) {
             $0.isPerformingFileAction = true
         }
         gate.open()
-        await store.receive(\.newFolderResponse.success) {
+        await store.receive(\.newItem.newFolderResponse.success) {
             $0.isPerformingFileAction = false
             $0.isNewFolderSheetPresented = false
+            $0.$undoStack.withLock { $0.record(FileUndoEntry(.madeNew(created))) }
+        }
+        await store.receive(\.newItem.delegate.created) {
             $0.items = [existing, created]
             $0.selectedItemIDs = [created.id]
             $0.scrollTargetID = created.id
-            $0.$undoStack.withLock { $0.record(FileUndoEntry(.madeNew(created))) }
             $0.createdFolderIDs = [created.id]
         }
+        await store.receive(\.delegate.contentsChanged)
         #expect(requested.value == [TestPath.docsReports])
     }
 
@@ -158,11 +165,13 @@ struct BrowseFileOperationsTests {
             $0.filesClient.createFolder = { _, _, _ in throw FilesClientError.server(statusCode: 403) }
         }
 
-        await store.send(.newFolderConfirmed(TestFolder.reports)) {
+        await store.send(.newItem(.newFolderConfirmed(TestFolder.reports))) {
             $0.isPerformingFileAction = true
         }
-        await store.receive(\.newFolderResponse.failure) {
+        await store.receive(\.newItem.newFolderResponse.failure) {
             $0.isPerformingFileAction = false
+        }
+        await store.receive(\.newItem.delegate.failed) {
             $0.fileActionErrorMessage = FilesClientError.server(statusCode: 403).userMessage
             $0.toast.raise(.warning(FilesClientError.server(statusCode: 403).userMessage))
         }
@@ -183,13 +192,16 @@ struct BrowseFileOperationsTests {
 
         // A create edits this folder in place; the cache must now hold the new listing so an offline
         // revisit shows the folder, not the state before the create.
-        await store.send(.newFolderResponse(.success(newFolder))) {
+        await store.send(.newItem(.newFolderResponse(.success(newFolder)))) {
+            $0.$undoStack.withLock { $0.record(FileUndoEntry(.madeNew(newFolder))) }
+        }
+        await store.receive(\.newItem.delegate.created) {
             $0.items = [existing, newFolder]
             $0.selectedItemIDs = [newFolder.id]
             $0.scrollTargetID = newFolder.id
-            $0.$undoStack.withLock { $0.record(FileUndoEntry(.madeNew(newFolder))) }
             $0.createdFolderIDs = [newFolder.id]
         }
+        await store.receive(\.delegate.contentsChanged)
 
         let cached = cache.read(serverURL: BrowseTestSupport.serverURL, path: TestFolder.docs)
         #expect(cached?.items == [existing, newFolder])
@@ -234,13 +246,13 @@ struct BrowseFileOperationsTests {
             $0.filesClient.serverFeatures = { _ in ServerFeatures(editorExtensions: ["sql"]) }
         }
 
-        await store.send(.newFileTapped) {
+        await store.send(.newItem(.newFileTapped)) {
             $0.isNewFileSheetPresented = true
         }
-        await store.receive(\.newFileExtensionsLoaded) {
+        await store.receive(\.newItem.newFileExtensionsLoaded) {
             $0.newFileServerExtensions = ["sql"]
         }
-        await store.send(.newFileCancelled) {
+        await store.send(.newItem(.newFileCancelled)) {
             $0.isNewFileSheetPresented = false
         }
     }
@@ -254,67 +266,8 @@ struct BrowseFileOperationsTests {
         )
         let store = BrowseFixtures.store(BrowseFixtures.state("Shared/Drop", title: "Drop", access: access))
 
-        await store.send(.newFileTapped)
-        await store.send(.newFolderTapped)
-    }
-
-    func installGatedCreateFile(
-        _ deps: inout DependencyValues,
-        created: FileItem,
-        requested: LockIsolated<[String]>,
-        gate: AsyncGate
-    ) {
-        deps.filesClient.createFile = { _, path, name in
-            requested.withValue { $0.append("\(path)/\(name)") }
-            try await gate.wait()
-            return created
-        }
-        deps.filesClient.fetchTextContent = { _, _ in "" }
-    }
-
-    @Test("A created file is listed, recorded for undo, and opened in the editor once the sheet has closed")
-    func newFileConfirmedCreatesTheFileAndOpensIt() async {
-        let created = BrowseFixtures.file(SampleName.notesText, in: TestFolder.docs)
-        var state = BrowseFixtures.state(TestFolder.docs, title: TestFolder.docs)
-        state.isNewFileSheetPresented = true
-        let requested = LockIsolated<[String]>([])
-        let gate = AsyncGate()
-        let clock = TestClock()
-        let store = BrowseFixtures.store(state) {
-            $0.continuousClock = clock
-            installGatedCreateFile(&$0, created: created, requested: requested, gate: gate)
-        }
-
-        await store.send(.newFileConfirmed("  notes.txt  ")) { $0.isPerformingFileAction = true }
-        gate.open()
-        await store.receive(\.newFileResponse.success) {
-            $0.isPerformingFileAction = false
-            $0.isNewFileSheetPresented = false
-            $0.items = [created]
-            $0.selectedItemIDs = [created.id]
-            $0.scrollTargetID = created.id
-            $0.$undoStack.withLock { $0.record(FileUndoEntry(.madeNew(created))) }
-            $0.newlyCreatedFileID = created.id
-        }
-        // Opens only once the New File sheet has finished closing; an early open fails the send below.
-        await clock.advance(by: .milliseconds(349))
-        await store.send(.scrollTargetShown) { $0.scrollTargetID = nil }
-        await clock.advance(by: .milliseconds(1))
-        await store.receive(.rowTapped(created)) {
-            $0.previewItem = created
-            $0.textPhase = .loading
-        }
-        await store.receive(\.textContentResponse.success) {
-            $0.textPhase = .loaded
-            $0.textContent = ""
-        }
-        await store.send(.previewDismissed) {
-            $0.newlyCreatedFileID = nil
-            $0.previewItem = nil
-            $0.textPhase = .idle
-            $0.textContent = nil
-        }
-        #expect(requested.value == [TestPath.docsNotes])
+        await store.send(.newItem(.newFileTapped))
+        await store.send(.newItem(.newFolderTapped))
     }
 
     @Test(
@@ -326,7 +279,7 @@ struct BrowseFileOperationsTests {
         state.isNewFileSheetPresented = true
         let store = BrowseFixtures.store(state)
 
-        await store.send(.newFileConfirmed(name))
+        await store.send(.newItem(.newFileConfirmed(name)))
     }
 
     @Test("A failed file creation shows a readable message and keeps the sheet open")
@@ -337,11 +290,13 @@ struct BrowseFileOperationsTests {
             $0.filesClient.createFile = { _, _, _ in throw FilesClientError.forbidden(message: nil) }
         }
 
-        await store.send(.newFileConfirmed("notes.md")) {
+        await store.send(.newItem(.newFileConfirmed("notes.md"))) {
             $0.isPerformingFileAction = true
         }
-        await store.receive(\.newFileResponse.failure) {
+        await store.receive(\.newItem.newFileResponse.failure) {
             $0.isPerformingFileAction = false
+        }
+        await store.receive(\.newItem.delegate.failed) {
             $0.fileActionErrorMessage = FilesClientError.forbidden(message: nil).userMessage
             $0.toast.raise(.warning(FilesClientError.forbidden(message: nil).userMessage))
         }

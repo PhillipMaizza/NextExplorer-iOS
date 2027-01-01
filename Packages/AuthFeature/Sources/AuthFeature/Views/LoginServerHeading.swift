@@ -97,6 +97,7 @@ private extension LoginServerHeading {
             } icon: {
                 (isWarned ? IconKit.warningFill : IconKit.accessRules)
                     .foregroundStyle(isWarned ? Color.attention : Color.accent)
+                    .swapInPlace(isWarned)
             }
             .type(.body3(.regular), style: .secondary)
             ClientCertificateExpiryWarning(summary: certificate)

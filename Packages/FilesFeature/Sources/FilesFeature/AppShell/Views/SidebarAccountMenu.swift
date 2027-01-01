@@ -15,7 +15,7 @@ import SwiftUI
         @ViewBuilder let label: () -> Label
 
         var body: some View {
-            Button { store.send(.accountPanelChanged(.accounts)) } label: {
+            Button { store.send(.account(.accountPanelChanged(.accounts))) } label: {
                 label()
             }
             .buttonStyle(.plain)
@@ -26,7 +26,7 @@ import SwiftUI
                     store: store,
                     width: Metrics.width,
                     dismissThen: { action in
-                        store.send(.accountPanelChanged(.closed))
+                        store.send(.account(.accountPanelChanged(.closed)))
                         action()
                     },
                     openAccountSettings: {
@@ -41,7 +41,7 @@ import SwiftUI
         private var isPresented: Binding<Bool> {
             Binding(
                 get: { store.accountPanel.isOpen },
-                set: { store.send(.accountPanelChanged($0 ? .accounts : .closed)) }
+                set: { store.send(.account(.accountPanelChanged($0 ? .accounts : .closed))) }
             )
         }
     }

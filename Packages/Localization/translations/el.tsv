@@ -1527,3 +1527,5 @@ macSettings.anotherServer	Άλλος διακομιστής
 macSettings.anotherServerDetail	Εισαγάγετε διεύθυνση διακομιστή
 login.errorAccountAlreadyAdded	Έχετε ήδη συνδεθεί ως %@. Μεταβείτε σε αυτόν τον λογαριασμό.
 common.saveFailed	Δεν ήταν δυνατή η αποθήκευση. Δοκιμάστε ξανά.
+dialog.keepFiles	Διατήρηση αρχείων
+dialog.staySignedIn	Παραμονή σε σύνδεση

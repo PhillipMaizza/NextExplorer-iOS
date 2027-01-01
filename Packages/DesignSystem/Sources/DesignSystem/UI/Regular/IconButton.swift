@@ -64,7 +64,7 @@ public struct DSIconButton: View {
         Button(action: action) {
             IconGlyph(icon, isFilled: isFilled, size: size, tint: tint)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(DSPressableButtonStyle())
         .accessibilityLabelWithTooltip(label)
     }
 }

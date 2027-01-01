@@ -28,7 +28,7 @@ struct SettingsPasswordRowTests: SettingsFeatureTestSupport {
     func theSignInMethodsDecideWhetherTheAccountHasAPassword(_ testCase: MethodsCase) async {
         let store = makeStore()
 
-        await store.send(.authMethodsResponse(testCase.result)) { $0.passwordStatus = testCase.expected }
+        await store.send(.security(.authMethodsResponse(testCase.result))) { $0.passwordStatus = testCase.expected }
     }
 
     struct StatusCase: Sendable {
@@ -44,7 +44,7 @@ struct SettingsPasswordRowTests: SettingsFeatureTestSupport {
     func theServerStatusDecidesWhetherPasswordSignInIsOn(_ testCase: StatusCase) async {
         let store = makeStore()
 
-        await store.send(.authStatusResponse(testCase.result)) { $0.localSignInStatus = testCase.expected }
+        await store.send(.security(.authStatusResponse(testCase.result))) { $0.localSignInStatus = testCase.expected }
     }
 
     struct RowsCase: Sendable {
@@ -81,8 +81,8 @@ struct SettingsPasswordRowTests: SettingsFeatureTestSupport {
         state.localSignInStatus = .disabled
         let store = makeStore(state: state)
 
-        await store.send(.authMethodsResponse(.failure(.server(statusCode: 500))))
-        await store.send(.authStatusResponse(.failure(.server(statusCode: 500))))
+        await store.send(.security(.authMethodsResponse(.failure(.server(statusCode: 500)))))
+        await store.send(.security(.authStatusResponse(.failure(.server(statusCode: 500)))))
     }
 
     @Test("A menu shown before Settings asks for the sign in rows, until both answers are in")
@@ -96,11 +96,11 @@ struct SettingsPasswordRowTests: SettingsFeatureTestSupport {
             }
         }
 
-        await store.send(.signInStatusRequested)
-        await store.receive(\.authMethodsResponse) { $0.passwordStatus = .absent }
+        await store.send(.security(.signInStatusRequested))
+        await store.receive(\.security.authMethodsResponse) { $0.passwordStatus = .absent }
         statusGate.open()
-        await store.receive(\.authStatusResponse) { $0.localSignInStatus = .enabled }
-        await store.send(.signInStatusRequested)
+        await store.receive(\.security.authStatusResponse) { $0.localSignInStatus = .enabled }
+        await store.send(.security(.signInStatusRequested))
     }
 
     @Test(arguments: [
@@ -116,7 +116,7 @@ struct SettingsPasswordRowTests: SettingsFeatureTestSupport {
         state.passwordStatus = status
         let store = makeStore(state: state)
 
-        await store.send(.changePasswordButtonTapped) {
+        await store.send(.security(.changePasswordButtonTapped)) {
             $0.changePassword = ChangePasswordFeature.State(serverURL: serverURL, mode: mode)
         }
     }
@@ -134,7 +134,7 @@ struct SettingsPasswordRowTests: SettingsFeatureTestSupport {
         state.passwordStatus = status
         let store = makeStore(state: state)
 
-        await store.send(.apiTokensButtonTapped) {
+        await store.send(.security(.apiTokensButtonTapped)) {
             $0.apiTokens = APITokensFeature.State(serverURL: serverURL, isPasswordRequired: isPasswordRequired)
         }
     }
@@ -146,7 +146,7 @@ struct SettingsPasswordRowTests: SettingsFeatureTestSupport {
         state.changePassword = ChangePasswordFeature.State(serverURL: serverURL, mode: .add)
         let store = makeStore(state: state)
 
-        await store.send(.changePassword(.presented(.delegate(.passwordAdded)))) {
+        await store.send(.security(.changePassword(.presented(.delegate(.passwordAdded))))) {
             $0.passwordStatus = .present
             $0.changePassword = nil
         }

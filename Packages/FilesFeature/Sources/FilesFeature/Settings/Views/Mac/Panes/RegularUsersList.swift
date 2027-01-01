@@ -199,7 +199,7 @@ private func usersListPreview(_ mutate: (inout UserManagementFeature.State) -> V
     usersListPreview {
         $0.users = IdentifiedArray(uniqueElements: User.previewManagedUsers)
         $0.phase = .loaded
-        $0.detailUserID = User.previewManagedUsers.last?.id
+        $0.detail = previewDetailState(userID: User.previewManagedUsers.last?.id ?? "u2")
     }
 }
 

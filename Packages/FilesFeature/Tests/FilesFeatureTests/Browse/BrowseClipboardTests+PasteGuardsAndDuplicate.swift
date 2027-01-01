@@ -28,20 +28,21 @@ extension BrowseClipboardTests {
             }
         }
 
-        await store.send(.pasteTapped(keepItemsAfterCopy: false)) {
+        await store.send(.pasteTapped(keepItemsAfterCopy: false))
+        await store.receive(\.transfer.run) {
             $0.isPerformingFileAction = true
-            $0.transferProgress = 0
-            $0.pendingTransferRetry = pasteRetry(shouldClearClipboard: true)
+            $0.transferPhase = .running(pasteRetry(shouldClearClipboard: true), progress: 0)
         }
-        await store.receive(\.transferResponse.failure) {
+        await store.receive(\.transfer.transferResponse.failure) {
             $0.isPerformingFileAction = false
-            $0.transferProgress = nil
+            $0.transferPhase = .failed(pasteRetry(shouldClearClipboard: true))
             $0.transferErrorMessage = "Nope."
             $0.toast.raise(.transferFailed("Nope."))
         }
-        await store.send(.retryTransferTapped) {
+        await store.receive(\.transfer.delegate.failed)
+        await store.send(.transfer(.retryTransferTapped)) {
             $0.isPerformingFileAction = true
-            $0.transferProgress = 0
+            $0.transferPhase = .running(pasteRetry(shouldClearClipboard: true), progress: 0)
             $0.transferErrorMessage = nil
         }
         gate.open()
@@ -81,12 +82,16 @@ extension BrowseClipboardTests {
         await store.send(.pasteTapped(keepItemsAfterCopy: false))
     }
 
-    @Test("Duplicate copies the selection into its own folder and lets the server number the copy")
-    func duplicateCopiesTheSelectionIntoItsOwnFolderLettingTheServerRename() async {
+    @Test(
+        "Duplicate copies the selection into its own folder and lets the server number the copy, busy or not",
+        arguments: [false, true]
+    )
+    func duplicateCopiesTheSelectionIntoItsOwnFolderLettingTheServerRename(anotherFileActionRuns: Bool) async {
         let original = BrowseFixtures.file(TestFile.aText, in: SampleName.documents)
         var state = makeState()
         state.items = [original]
         state.selectedItemIDs = [original.id]
+        state.isPerformingFileAction = anotherFileActionRuns
         let gate = AsyncGate()
         let requests = LockIsolated<[String]>([])
         let store = BrowseFixtures.store(state) {
@@ -104,13 +109,13 @@ extension BrowseClipboardTests {
             }
         }
 
-        await store.send(.duplicateSelectionTapped) {
+        await store.send(.duplicateSelectionTapped)
+        await store.receive(\.transfer.perform) {
             $0.isPerformingFileAction = true
-            $0.transferProgress = 0
-            $0.pendingTransferRetry = BrowseFeature.TransferRetry(
+            $0.transferPhase = .running(BrowseFeature.TransferRetry(
                 items: [original], destination: SampleName.documents, operation: .copy, shouldClearClipboard: false,
                 resolution: .keepBoth
-            )
+            ), progress: 0)
         }
         gate.open()
         await BrowseFixtures.receiveCopyIntoOpenFolder(
@@ -159,15 +164,14 @@ extension BrowseClipboardTests {
             BrowseFixtures.folder(TestFolder.elsewhere, in: TestFolder.inbox),
             keepItemsAfterCopy: true
         ))
-        await store.send(.pasteIntoTapped(photos, keepItemsAfterCopy: true)) {
+        await store.send(.pasteIntoTapped(photos, keepItemsAfterCopy: true))
+        await store.receive(\.transfer.run) {
             $0.isPerformingFileAction = true
-            $0.transferProgress = 0
-            $0.pendingTransferRetry = retry
+            $0.transferPhase = .running(retry, progress: 0)
         }
-        await store.receive(\.transferConflictCheckResponse.success) {
+        await store.receive(\.transfer.transferConflictCheckResponse.success) {
             $0.isPerformingFileAction = false
-            $0.transferProgress = nil
-            $0.transferConflict = BrowseFeature.TransferConflict(retry: retry, collidingItems: [clash])
+            $0.transferPhase = .conflict(BrowseFeature.TransferConflict(retry: retry, collidingItems: [clash]))
         }
         #expect(asked.value == [photos.id])
     }

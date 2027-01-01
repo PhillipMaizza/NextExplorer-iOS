@@ -97,14 +97,17 @@
             ) {
                 RegularSettingsHeaderTools(
                     tools: store.state.headerTools(for: category),
-                    onAddAccount: { store.send(.addAccountTapped(on: $0)) },
+                    onAddAccount: { store.send(.account(.addAccountTapped(on: $0))) },
                     onTap: { store.send($0) }
                 )
             } content: {
                 SettingsPaneBody(store: store, category: category) { store.send(.licensesTapped) }
             }
             .navigationDestination(isPresented: promptShown(.licenses)) { LicensesView() }
-            .navigationDestination(item: $store.scope(state: \.offlineManage, action: \.offlineManage)) { manageStore in
+            .navigationDestination(item: $store.scope(
+                state: \.offlineManage,
+                action: \.offline.offlineManage
+            )) { manageStore in
                 RegularOfflineManagePane(store: manageStore)
             }
         }

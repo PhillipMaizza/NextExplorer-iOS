@@ -51,7 +51,7 @@ enum BrowseDropHandler {
     }
 
     /// The same deletion for a reducer that refuses a drop, off the main actor.
-    static func discardStagedFiles(_ urls: [URL]) -> Effect<BrowseFeature.Action> {
+    static func discardStagedFiles<Action>(_ urls: [URL]) -> Effect<Action> {
         .run { _ in discard(urls) }
     }
 }

@@ -9,6 +9,8 @@
         static let notificationWidth: CGFloat = 360
         static let notificationHeight: CGFloat = 150
         static let notificationInset: CGFloat = .space48
+        static let flightShadowRadius: CGFloat = .size24
+        static let flightShadowOpacity = 0.25
     }
 
     struct MacTransferButtonAnchorKey: PreferenceKey {
@@ -115,8 +117,16 @@
         func body(content: Content, phase: TransitionPhase) -> some View {
             content
                 .scaleEffect(phase.isIdentity ? 1 : scale)
-                .offset(phase.isIdentity ? .zero : offset)
                 .opacity(phase.isIdentity ? 1 : 0)
+                .shadow(
+                    color: .black.opacity(phase.isIdentity ? 0 : Metrics.flightShadowOpacity),
+                    radius: phase.isIdentity ? 0 : Metrics.flightShadowRadius,
+                    y: Metrics.flightShadowRadius / 2
+                )
+                .offset(y: phase.isIdentity ? 0 : offset.height)
+                .animation(DSMotion.arcAlong, value: phase.isIdentity)
+                .offset(x: phase.isIdentity ? 0 : offset.width)
+                .animation(DSMotion.arcAcross, value: phase.isIdentity)
         }
     }
 

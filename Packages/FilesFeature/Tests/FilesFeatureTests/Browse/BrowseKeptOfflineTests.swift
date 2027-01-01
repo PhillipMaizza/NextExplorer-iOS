@@ -40,6 +40,7 @@ struct BrowseKeptOfflineTests {
             $0.phase = .loaded
             $0.access = Constants.keptOfflineAccess
         }
+        await store.receive(.delegate(.listingAnswered(.ok)))
     }
 
     @Test("A listing on any other screen keeps the server's access")
@@ -50,6 +51,7 @@ struct BrowseKeptOfflineTests {
             $0.phase = .loaded
             $0.access = BrowseTestSupport.fullAccess
         }
+        await store.receive(.delegate(.listingAnswered(.ok)))
     }
 
     private let keptPhoto = BrowseFixtures.file(TestFile.aPhoto, in: TestPath.docsLowercase, size: 1)
@@ -74,7 +76,7 @@ struct BrowseKeptOfflineTests {
             $0.items = [keptPhoto]
             $0.access = Constants.keptOfflineAccess
         }
-        await store.receive(\.offlineAvailabilityComputed) { $0.offlineItemIDs = [keptPhoto.id] }
+        await store.receive(\.offline.offlineAvailabilityComputed) { $0.offlineItemIDs = [keptPhoto.id] }
     }
 
     @Test("An offline screen leaves out what was taken off inside the pinned folder")
@@ -94,7 +96,7 @@ struct BrowseKeptOfflineTests {
             $0.items = [keptPhoto]
             $0.access = Constants.keptOfflineAccess
         }
-        await store.receive(\.offlineAvailabilityComputed) { $0.offlineItemIDs = [keptPhoto.id] }
+        await store.receive(\.offline.offlineAvailabilityComputed) { $0.offlineItemIDs = [keptPhoto.id] }
     }
 
     @Test("With no network, a saved copy shows with the kept files it lacks, and only offline actions")
@@ -109,13 +111,14 @@ struct BrowseKeptOfflineTests {
         }
 
         await store.send(.itemsResponse(.failure(.offline)))
+        await store.receive(.delegate(.listingAnswered(.ok)))
         await store.receive(\.offlineListingResolved) {
             $0.phase = .loaded
             $0.items = [keptPhoto, savedNotes]
             $0.access = Constants.keptOfflineAccess
             $0.dataSource = .cached(fetchedAt: MockDate.date)
         }
-        await store.receive(\.offlineAvailabilityComputed) { $0.offlineItemIDs = [keptPhoto.id, savedNotes.id] }
+        await store.receive(\.offline.offlineAvailabilityComputed) { $0.offlineItemIDs = [keptPhoto.id, savedNotes.id] }
     }
 
     @Test("Share hands the kept copies of the picked files to the share sheet, leaving folders out")

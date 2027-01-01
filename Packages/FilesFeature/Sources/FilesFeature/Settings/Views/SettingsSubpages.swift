@@ -181,11 +181,11 @@ struct SettingsMenuSection<Footer: View>: View {
             if store.isOfflineOnItsOwnPage {
                 onOpen(.offline)
             } else {
-                store.send(.offlineDownloadButtonTapped)
+                store.send(.offline(.offlineDownloadButtonTapped))
             }
         case .administration: onOpen(.administration)
-        case .users: store.send(.userManagementButtonTapped)
-        case .developers: store.send(.apiTokensButtonTapped)
+        case .users: store.send(.admin(.paneOpened(.users)))
+        case .developers: store.send(.security(.apiTokensButtonTapped))
         case .support: onOpen(.support)
         case .legal: onOpen(.legal)
         case .licenses: onOpen(.licenses)

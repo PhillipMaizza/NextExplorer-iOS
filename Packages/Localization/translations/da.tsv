@@ -1527,3 +1527,5 @@ macSettings.anotherServer	En anden server
 macSettings.anotherServerDetail	Indtast en serveradresse
 login.errorAccountAlreadyAdded	Du er allerede logget ind som %@. Skift til den konto i stedet.
 common.saveFailed	Kunne ikke gemme. Prøv igen.
+dialog.keepFiles	Behold filer
+dialog.staySignedIn	Forbliv logget ind

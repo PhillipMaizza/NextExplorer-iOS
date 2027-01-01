@@ -11,22 +11,26 @@ private enum Metrics {
 }
 
 struct RegularUserDetailForm: View {
-    @Bindable var store: StoreOf<UserManagementFeature>
-    let user: User
+    @Bindable var store: StoreOf<UserDetailFeature>
+    let hasVolumesTab: Bool
 
-    private var tabs: [UserManagementFeature.DetailTab] {
-        UserManagementFeature.DetailTab.allCases.filter { $0 != .volumes || store.isUserVolumesEnabled == true }
+    private var user: User {
+        store.user
+    }
+
+    private var tabs: [UserDetailFeature.DetailTab] {
+        UserDetailFeature.DetailTab.allCases.filter { $0 != .volumes || hasVolumesTab }
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: .space16) {
             header
-            switch store.detailTab {
+            switch store.tab {
             case .profile: profileTab
             case .security: securityTab
             case .volumes: volumesTab
             }
-            if let error = store.detailErrorMessage {
+            if let error = store.errorMessage {
                 DSNote(error, kind: .error)
             }
         }
@@ -46,7 +50,7 @@ struct RegularUserDetailForm: View {
             DSSegmentedControl(
                 L10n.UserManagement.tabProfile,
                 options: tabs,
-                selection: $store.detailTab.sending(\.detailTabChanged)
+                selection: $store.tab.sending(\.tabChanged)
             ) { $0.title }
         }
         .padding(.horizontal, .space4)
@@ -70,7 +74,7 @@ struct RegularUserDetailForm: View {
                 roleRow
             }
             .padding(.top, .space8)
-            if !store.isViewingOwnAccount {
+            if !store.isOwnAccount {
                 dangerZone
                     .padding(.top, .space16)
             }
@@ -156,7 +160,7 @@ struct RegularUserDetailForm: View {
                     .buttonStyle(.regularDS(.secondary, size: .small))
                 }
             }
-            let recoveryRows = store.isViewingOwnAccount ? [] : UserRecoveryRow.rows(for: user)
+            let recoveryRows = store.isOwnAccount ? [] : UserRecoveryRow.rows(for: user)
             if !recoveryRows.isEmpty {
                 FormGroup(L10n.UserDetail.sectionAccountRecovery) {
                     ForEach(recoveryRows) { row in
@@ -199,25 +203,25 @@ struct RegularUserDetailForm: View {
     private var volumesTab: some View {
         VStack(alignment: .leading, spacing: .space8) {
             FormGroup(L10n.UserDetail.sectionAssignedVolumes) {
-                if store.volumesPhase == .loading {
+                if store.volumes.phase == .loading {
                     FormRow {
                         DSSpinner(size: .small)
                     } control: {
                         EmptyView()
                     }
-                } else if store.volumes.isEmpty {
+                } else if store.volumes.volumes.isEmpty {
                     FormRow {
                         Text(L10n.UserDetail.volumesNone).foregroundStyle(Color.regularChromeSecondary)
                     } control: {
                         EmptyView()
                     }
                 }
-                ForEach(store.volumes) { volume in
+                ForEach(store.volumes.volumes) { volume in
                     volumeRow(volume)
                 }
             }
             FormFootnote(L10n.UserDetail.volumesFootnote)
-            Button(L10n.UserDetail.volumesAssign) { store.send(.addVolumeTapped) }
+            Button(L10n.UserDetail.volumesAssign) { store.send(.volumes(.addVolumeTapped)) }
                 .buttonStyle(.regularDS(.primary, size: .small))
                 .padding(.top, .space8)
         }
@@ -242,10 +246,10 @@ struct RegularUserDetailForm: View {
                     text: volume.accessMode.title,
                     tone: volume.accessMode.chipTone
                 )
-                Button(L10n.Common.edit) { store.send(.editVolumeTapped(volume)) }
+                Button(L10n.Common.edit) { store.send(.volumes(.editVolumeTapped(volume))) }
                     .buttonStyle(.regularDS(.ghost, size: .small))
                     .accessibilityLabel(L10n.UserDetail.volumeEditAccessibility(volume.label))
-                Button(L10n.Common.remove, role: .destructive) { store.send(.removeVolumeTapped(volume)) }
+                Button(L10n.Common.remove, role: .destructive) { store.send(.volumes(.removeVolumeTapped(volume))) }
                     .buttonStyle(.regularDS(.destructiveText, size: .small))
                     .accessibilityLabel(L10n.UserDetail.volumeRemoveAccessibility(volume.label))
             }
@@ -273,28 +277,17 @@ struct RegularUserDetailForm: View {
 }
 
 @MainActor
-private func userDetailPreview(_ tab: UserManagementFeature.DetailTab) -> some View {
-    var state = UserManagementFeature.State(
-        serverURL: SampleServer.cloudURL,
-        currentUserID: "u1"
-    )
-    state.users = IdentifiedArray(uniqueElements: User.previewManagedUsers)
-    state.phase = .loaded
-    state.isUserVolumesEnabled = true
-    state.detailTab = tab
-    state.volumesPhase = .loaded
-    let user = User.previewManagedUsers.last ?? User(id: "u2", username: "jane", email: "jane@example.com")
-    state.detailUserID = user.id
-    state.editDisplayName = user.displayLabel
-    state.editEmail = user.email ?? ""
-    state.volumes = [UserVolume(
+private func userDetailPreview(_ tab: UserDetailFeature.DetailTab) -> some View {
+    var state = previewDetailState(userID: "u2", tab: tab)
+    state.volumes.phase = .loaded
+    state.volumes.volumes = [UserVolume(
         id: "v1",
-        userId: user.id,
+        userId: "u2",
         label: "Media",
         path: "/mnt/media",
         accessMode: .readonly
     )]
-    return RegularUserDetailForm(store: Store(initialState: state) { EmptyReducer() }, user: user)
+    return RegularUserDetailForm(store: Store(initialState: state) { EmptyReducer() }, hasVolumesTab: true)
         .padding(.space32)
         .previewCanvasWidth(.table)
         .background(Color.regularCard)

@@ -1,3 +1,4 @@
+import CoreModels
 #if os(macOS)
     import AppFeature
     import AppKit

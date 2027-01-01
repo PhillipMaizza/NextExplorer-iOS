@@ -59,12 +59,15 @@ import TestUtils
             }
 
             await store
-                .send(.previewHost(.presented(.deleteResponse(.success(
+                .send(.previewHost(.presented(.delete(.deleteResponse(.success(
                     BrowseFeature
                         .DeleteResult(removedIDs: [TestPath.docsAText])
-                ))))) {
-                    $0.previewHost = nil
-                }
+                ))))))
+            await store.receive(\.previewHost.presented.delete.delegate.deleted)
+            await store.receive(\.previewHost.presented.delegate.contentsChanged)
+            await store.receive(.previewHost(.presented(.delegate(.removed)))) {
+                $0.previewHost = nil
+            }
             await store.receive(\.searchRetryTapped)
         }
 
@@ -90,6 +93,8 @@ import TestUtils
                     previousName: TestFile.aText
                 ))] }
             }
+            await store.receive(\.previewHost.presented.delegate.contentsChanged)
+            await store.receive(.previewHost(.presented(.delegate(.renamed))))
             await store.receive(\.searchRetryTapped)
         }
 
@@ -193,13 +198,13 @@ import TestUtils
                 SettingsFeature()
             }
 
-            await store.send(.adminPaneLeft(.users)) {
+            await store.send(.admin(.paneLeft(.users))) {
                 $0.userManagement = nil
             }
-            await store.send(.adminPaneLeft(.server)) {
+            await store.send(.admin(.paneLeft(.server))) {
                 $0.serverDetails = nil
             }
-            await store.send(.adminPaneLeft(.thumbnails))
+            await store.send(.admin(.paneLeft(.thumbnails)))
         }
 
         @Test("A save requested from a search preview reaches the app shell")

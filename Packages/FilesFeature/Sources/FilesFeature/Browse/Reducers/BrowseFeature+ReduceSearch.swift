@@ -1,13 +1,11 @@
 import ComposableArchitecture
 import CoreModels
 import FilesClient
-import FolderPickerFeature
 import Foundation
 import NetworkClient
 import SwiftUI
 
 extension BrowseFeature {
-    /// Opening a row, searching the folder or everywhere, and sorting.
     func reduceSearch(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .rowTapped(item):
@@ -38,94 +36,13 @@ extension BrowseFeature {
             }
             return .send(.delegate(.openFolder(item)))
 
-        case let .previewWithoutEditorTapped(item):
-            state.previewItem = item
-            state.isPreviewEditing = false
-            return openPreview(&state, item: item)
-
-        case let .searchQueryChanged(query):
-            // A focus change or keyboard dismiss resends the same text through the field's
-            // binding, and a typed space leaves the term the server reads unchanged; rerunning
-            // `search` would reset results to the local prefill and refetch, flashing the
-            // list. Only a new term searches again; the pending one keeps its debounce.
-            let isNewTerm = SearchTerm(query) != SearchTerm(state.searchQuery)
-            let wasSearching = state.isSearching
-            state.searchQuery = query
-            guard isNewTerm else { return .none }
-            state.searchLimit = FilesClient.searchLimitSteps[0]
-            state.volumeSearch.limit = FilesClient.searchLimitSteps[0]
-            guard !wasSearching, state.isInspectorOpen else { return search(&state) }
-            return .merge(closeInfo(&state), search(&state))
-
         default:
-            return reduceSearchScope(&state, action)
+            return reduceFolderFilters(&state, action)
         }
     }
 
-    func reduceSearchScope(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceFolderFilters(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .searchScopeChanged(scope):
-            guard scope != state.searchScope else { return .none }
-            state.searchScope = scope
-            state.searchLimit = FilesClient.searchLimitSteps[0]
-            state.volumeSearch = VolumeSearch()
-            // Another folder to search from: what was saved below the old one says nothing.
-            state.searchSavedItems = nil
-            return .merge(.cancel(id: state.cancelID(.searchSavedItems)), search(&state, isDebounced: false))
-
-        case .searchShowMoreTapped:
-            guard state.canShowMoreSearchResults else { return .none }
-            state.searchLimit = FilesClient.searchLimitSteps.first { $0 > state.searchLimit } ?? state.searchLimit
-            state.searchPhase = .loading
-            return fetchSearchResults(state, isDebounced: false)
-
-        case .searchRetryTapped:
-            return refreshSearch(&state)
-
-        case .searchVolumesShowMoreTapped:
-            guard state.volumeSearch.canShowMore, state.volumeSearch.phase != .loading else { return .none }
-            let steps = FilesClient.searchLimitSteps
-            state.volumeSearch.limit = steps.first { $0 > state.volumeSearch.limit } ?? state.volumeSearch.limit
-            state.volumeSearch.phase = .loading
-            return fetchVolumeResults(state, isDebounced: false)
-
-        case let .searchVolumesResponse(_, term)
-            where term != SearchTerm(state.searchQuery).text || !state.isSearchingMyFilesAndVolumes:
-            return .none
-
-        case let .searchVolumesResponse(.success(page), _):
-            state.volumeSearch.phase = .loaded
-            state.volumeSearch.results = Array(
-                IdentifiedArrayOf.firstWins(page.items)
-            )
-            state.volumeSearch.shortfall = SearchShortfall(page)
-            return .none
-
-        default:
-            return reduceSearchFilters(&state, action)
-        }
-    }
-
-    func reduceSearchFilters(_ state: inout State, _ action: Action) -> Effect<Action> {
-        switch action {
-        case let .searchVolumesResponse(.failure(error), _):
-            state.volumeSearch.results = []
-            state.volumeSearch.shortfall = nil
-            state.volumeSearch.phase = Self.meansNoVolumes(error) ? .loaded : .failed(searchFailureMessage(error))
-            return .none
-
-        case let .searchSavedItemsLoaded(items):
-            savedSearchItemsLoaded(items, state: &state)
-            return .none
-
-        case let .searchCategoryToggled(category):
-            state.selectedSearchCategories.formSymmetricDifference([category])
-            return .none
-
-        case .searchFilterCleared:
-            state.selectedSearchCategories = []
-            return .none
-
         case let .folderCategoryToggled(category):
             state.selectedFolderCategories.formSymmetricDifference([category])
             // A pick the filter hides is dropped, so a bulk action never reaches a file off screen.
@@ -143,11 +60,11 @@ extension BrowseFeature {
             return load
 
         default:
-            return reduceSearchResults(&state, action)
+            return reduceSearchHits(&state, action)
         }
     }
 
-    func reduceSearchResults(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceSearchHits(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .searchResultTapped(result):
             guard !result.isDirectory else {
@@ -174,56 +91,13 @@ extension BrowseFeature {
             }
             return .send(.rowTapped(item))
 
-        case let .searchResultsResponse(_, term) where term != SearchTerm(state.searchQuery).text:
-            return state.searchPhase == .loading ? fetchSearchResults(state, isDebounced: false) : .none
-
-        case let .searchResultsResponse(.success(page), term):
-            state.searchPhase = .loaded
-            state.elsewherePhase = .idle
-            state.elsewhereResults = []
-            state.searchResults = IdentifiedArrayOf.firstWins(page.items)
-            state.searchAnsweredTerm = term
-            state.searchShortfall = SearchShortfall(page)
-            // Drop any selected category the new results no longer contain, so the filter
-            // can't strand the list on an empty set the sheet doesn't even offer.
-            state.selectedSearchCategories.formIntersection(Set(state.availableSearchCategories))
-            return searchElsewhereIfEmpty(&state, page: page, term: term)
-
-        case let .searchElsewhereResponse(_, term)
-            where term != SearchTerm(state.searchQuery).text || state.elsewherePhase != .loading:
-            return .none
-
         default:
-            return reduceElsewhereAndSort(&state, action)
+            return reduceSort(&state, action)
         }
     }
 
-    func reduceElsewhereAndSort(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceSort(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .searchElsewhereResponse(.success(page), _):
-            let folderPrefix = state.directoryPath + "/"
-            state.elsewhereResults = page.items.filter { !$0.id.hasPrefix(folderPrefix) }
-            state.elsewherePhase = .loaded
-            return .none
-
-        case let .searchElsewhereResponse(.failure(error), _):
-            state.elsewherePhase = .failed(searchFailureMessage(error))
-            return .none
-
-        case let .searchResultsResponse(.failure(error), term):
-            // Said under the results with Retry, otherwise a network blip during a search is
-            // indistinguishable from a genuine empty result.
-            state.searchPhase = .failed(searchFailureMessage(error))
-            // Offline, the saved listings stand in (read now if this search has not yet).
-            let readSaved = loadSavedSearchItemsIfNeeded(state)
-            // This term's own answer (a failed refresh or Show more) stays; an earlier term's
-            // gives way to this term's instant matches.
-            guard state.searchAnsweredTerm != term else { return readSaved }
-            state.searchResults = Self.instantMatches(state, query: term)
-            state.searchAnsweredTerm = nil
-            state.searchShortfall = nil
-            return readSaved
-
         case let .sortOptionChanged(option):
             return saveSort(&state, option: option, direction: state.sortDirection)
 
@@ -244,12 +118,27 @@ extension BrowseFeature {
 }
 
 extension BrowseFeature {
-    static func meansNoVolumes(_ error: FilesClientError) -> Bool {
-        switch error {
-        case .forbidden, .offline, .server(statusCode: HTTPStatus.notFound),
-             .serverMessage(statusCode: HTTPStatus.notFound, _): true
-        default: false
-        }
+    func reduceSearchInspector(_ state: inout State, _ action: Action) -> Effect<Action> {
+        guard case let .search(.searchQueryChanged(query)) = action else { return .none }
+        let term = SearchTerm(query)
+        guard term != SearchTerm(state.searchQuery) else { return .none }
+        let closes = (!state.isSearching && state.isInspectorOpen) || (term.isEmpty && state.isInfoFromSearch)
+        return closes ? closeInfo(&state) : .none
+    }
+
+    func search(_ state: inout State) -> Effect<Action> {
+        let closesInspector = SearchTerm(state.searchQuery).isEmpty && state.isInfoFromSearch
+            ? closeInfo(&state)
+            : .none
+        return .merge(closesInspector, BrowseSearchFeature().search(&state.searchContext).map(Action.search))
+    }
+
+    func refreshSearch(_ state: inout State) -> Effect<Action> {
+        BrowseSearchFeature().refreshSearch(&state.searchContext).map(Action.search)
+    }
+
+    func listingChanged(_ state: inout State) {
+        BrowseSearchFeature().listingChanged(&state.searchContext)
     }
 
     func saveSort(_ state: inout State, option: SortOption, direction: SortDirection) -> Effect<Action> {

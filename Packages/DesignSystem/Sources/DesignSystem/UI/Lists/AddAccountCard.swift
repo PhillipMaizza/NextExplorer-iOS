@@ -94,7 +94,7 @@ public struct AddAccountChoiceCard: View {
             .frame(minHeight: Metrics.rowHeight)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(DSPressableButtonStyle())
     }
 }
 

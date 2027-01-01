@@ -51,11 +51,11 @@ struct AccountConfirmations: ViewModifier {
         Binding(
             get: {
                 guard shouldShowPrompts, shouldHostSheets else { return nil }
-                return store.scope(state: \.changePassword, action: \.changePassword.presented)
+                return store.scope(state: \.changePassword, action: \.security.changePassword.presented)
             },
             set: { newValue in
                 if newValue == nil, store.changePassword != nil {
-                    store.send(.changePassword(.dismiss))
+                    store.send(.security(.changePassword(.dismiss)))
                 }
             }
         )
@@ -65,11 +65,11 @@ struct AccountConfirmations: ViewModifier {
         Binding(
             get: {
                 guard shouldShowPrompts, shouldHostSheets else { return nil }
-                return store.scope(state: \.twoFactor, action: \.twoFactor.presented)
+                return store.scope(state: \.twoFactor, action: \.security.twoFactor.presented)
             },
             set: { newValue in
                 if newValue == nil, store.twoFactor != nil {
-                    store.send(.twoFactor(.dismiss))
+                    store.send(.security(.twoFactor(.dismiss)))
                 }
             }
         )
@@ -81,10 +81,11 @@ struct AccountConfirmations: ViewModifier {
             title: L10n.Settings.signOutAlertTitle,
             message: L10n.Settings.signOutMessage,
             confirmTitle: L10n.Settings.signOutButton,
+            dismissTitle: L10n.Dialog.staySignedIn,
             role: .destructive,
             isConfirmLoading: store.isSigningOut,
-            onConfirm: { store.send(.confirmSignOutTapped) },
-            onDismiss: { store.send(.cancelSignOutTapped) }
+            onConfirm: { store.send(.account(.confirmSignOutTapped)) },
+            onDismiss: { store.send(.account(.cancelSignOutTapped)) }
         )
     }
 
@@ -94,9 +95,10 @@ struct AccountConfirmations: ViewModifier {
             title: L10n.Settings.accountSignOutTitle,
             message: L10n.Settings.accountSignOutMessage(store.accountPendingRemoval?.displayName ?? ""),
             confirmTitle: L10n.Settings.signOutButton,
+            dismissTitle: L10n.Dialog.staySignedIn,
             role: .destructive,
-            onConfirm: { store.send(.removeAccountConfirmed) },
-            onDismiss: { store.send(.removeAccountCancelled) }
+            onConfirm: { store.send(.account(.removeAccountConfirmed)) },
+            onDismiss: { store.send(.account(.removeAccountCancelled)) }
         )
     }
 
@@ -108,18 +110,18 @@ struct AccountConfirmations: ViewModifier {
             confirmTitle: L10n.EditShare.discard,
             dismissTitle: L10n.EditShare.keepEditing,
             role: .destructive,
-            onConfirm: { store.send(.switchDiscardingChangesConfirmed) },
-            onDismiss: { store.send(.switchDiscardingChangesCancelled) }
+            onConfirm: { store.send(.account(.switchDiscardingChangesConfirmed)) },
+            onDismiss: { store.send(.account(.switchDiscardingChangesCancelled)) }
         )
     }
 
     func body(content: Content) -> some View {
         content
             .sheet(item: twoFactorSheet) { twoFactorStore in
-                RegularTwoFactorSheet(store: twoFactorStore) { store.send(.twoFactor(.dismiss)) }
+                RegularTwoFactorSheet(store: twoFactorStore) { store.send(.security(.twoFactor(.dismiss))) }
             }
             .sheet(item: changePasswordSheet) { passwordStore in
-                RegularChangePasswordSheet(store: passwordStore) { store.send(.changePassword(.dismiss)) }
+                RegularChangePasswordSheet(store: passwordStore) { store.send(.security(.changePassword(.dismiss))) }
             }
             .dsAlert(isPresented: .shown(shouldShowPrompts && store.isConfirmingSignOut)) {
                 signOutSheet

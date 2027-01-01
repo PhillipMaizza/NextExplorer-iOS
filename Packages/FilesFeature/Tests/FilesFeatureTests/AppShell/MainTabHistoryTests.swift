@@ -88,7 +88,7 @@ struct MainTabHistoryTests {
 
         let store = TestStore(initialState: state) { MainTabFeature() }
         await store.send(.closeInspectorRequested)
-        await store.receive(\.favorites.path[id: 0].infoDismissed) {
+        await store.receive(\.favorites.path[id: 0].inspector.infoDismissed) {
             $0.favorites.path[id: 0]?.infoItem = nil
             $0.favorites.path[id: 0]?.infoPhase = .idle
         }

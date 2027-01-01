@@ -1,0 +1,94 @@
+import ComposableArchitecture
+import CoreModels
+import FilesClient
+@testable import FilesFeature
+import Foundation
+import Testing
+import TestUtils
+
+@Suite(.isolatedDependencies)
+@MainActor
+struct BrowsePreviewFeatureTests {
+    private let notes = BrowseFixtures.file(SampleName.notesText, in: TestFolder.docs, size: TestFile.byteCount)
+
+    private func previewing(canEditText: Bool = true) -> BrowsePreviewFeature.State {
+        var state = BrowsePreviewFeature.State(
+            serverURL: BrowseTestSupport.serverURL,
+            directoryPath: TestFolder.docs,
+            canEditText: canEditText
+        )
+        state.previewItem = notes
+        state.textContent = TestValue.helloWorld
+        state.textPhase = .loaded
+        return state
+    }
+
+    @Test("A save of the open file shows the saved text and tells the screen the new size")
+    func aSaveTellsTheScreen() async {
+        let edited = TestValue.helloWorld + TestValue.helloWorld
+        let size = Int64(edited.utf8.count)
+        let store = TestStore(initialState: previewing()) { BrowsePreviewFeature() } withDependencies: {
+            $0.date = .constant(MockDate.date)
+            $0.filesClient.saveTextContent = { _, _, _ in }
+        }
+
+        await store.send(.textSaveTapped(edited)) {
+            $0.savingTexts = [notes.id: edited]
+        }
+        await store.receive(\.textSaveResponse) {
+            $0.savingTexts = [:]
+            $0.textContent = edited
+            $0.previewItem = notes.changing(dateModified: MockDate.date, size: size)
+            $0.textPreview.notice = .saved
+        }
+        await store.receive(.delegate(.saved(path: notes.id, dateModified: MockDate.date, size: size)))
+    }
+
+    @Test("A save that fails after its file closed is handed to the screen to show")
+    func aFailedSaveOfAClosedFileGoesUp() async {
+        var initial = previewing()
+        initial.previewItem = nil
+        initial.savingTexts = [notes.id: TestValue.helloWorld]
+        let store = TestStore(initialState: initial) { BrowsePreviewFeature() }
+
+        await store.send(.textSaveResponse(path: notes.id, result: .failure(.offline))) {
+            $0.savingTexts = [:]
+        }
+        await store.receive(.delegate(.saveFailed(FilesClientError.offline.userMessage)))
+    }
+
+    @Test("Discarding the text of a file opened on its own asks the screen to close the preview")
+    func discardAsksTheScreenToClose() async {
+        var initial = previewing()
+        initial.textPreview.closeFlow = .confirming
+        let store = TestStore(initialState: initial) { BrowsePreviewFeature() }
+
+        await store.send(.textPreview(.discardAndClose)) {
+            $0.textPreview.closeFlow = .idle
+        }
+        await store.receive(\.delegate.dismissRequested)
+    }
+
+    @Test("Save does nothing where the folder does not allow editing")
+    func aSaveWithoutWriteAccessIsIgnored() async {
+        let store = TestStore(initialState: previewing(canEditText: false)) { BrowsePreviewFeature() }
+
+        await store.send(.textSaveTapped(TestValue.helloWorld))
+    }
+
+    @Test("Closing clears the file, its text and the chrome, and stops its reads")
+    func closeClearsEverything() {
+        var state = previewing()
+        state.previewTraits = [.editing, .outsideListing]
+        state.newlyCreatedFileID = notes.id
+        state.gallery.controls = .hidden
+
+        _ = BrowsePreviewFeature().close(&state)
+
+        #expect(state == BrowsePreviewFeature.State(
+            serverURL: BrowseTestSupport.serverURL,
+            directoryPath: TestFolder.docs,
+            canEditText: true
+        ))
+    }
+}

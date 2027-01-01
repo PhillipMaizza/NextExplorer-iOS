@@ -112,6 +112,7 @@
                 )
                 .type(.body2(.regular), style: .primaryOnSurface)
                 .autocorrectionDisabled()
+                .onSubmit { store.send(.saveTapped) }
                 .submitLabel(.done)
                 .accessibilityIdentifier(AccessibilityIdentifiers.Shared.editLabel)
             } header: {
@@ -208,6 +209,7 @@
                     )
                     .type(.body2(.regular), style: .primaryOnSurface)
                     .textContentType(.newPassword)
+                    .onSubmit { store.send(.saveTapped) }
                 }
             } header: {
                 DSFieldLabel(L10n.Common.password)

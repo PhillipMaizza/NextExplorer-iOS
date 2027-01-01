@@ -41,8 +41,8 @@ struct BrowsePreviewRouter: View {
                 .environment(\.canExportPreview, store.state.actions(for: item).canExport)
                 .offlineRemovalAlert(
                     store.offlineRemoval,
-                    onConfirm: { store.send(.offlineRemovalConfirmed, animation: DSMotion.listDiff) },
-                    onCancel: { store.send(.offlineRemovalCancelled) }
+                    onConfirm: { store.send(.offline(.offlineRemovalConfirmed), animation: DSMotion.listDiff) },
+                    onCancel: { store.send(.offline(.offlineRemovalCancelled)) }
                 )
         #endif
     }
@@ -77,10 +77,10 @@ struct BrowsePreviewRouter: View {
             onDownload: allowed.canDownload ? { store.send(.downloadTapped($0)) } : nil,
             offline: { offlineAction(for: $0) },
             onDelete: allowed.canDelete ? { store.send(.deleteTapped($0)) } : nil,
-            onInfo: { store.send(.infoTapped($0)) },
+            onInfo: { store.send(.inspector(.infoTapped($0))) },
             onMove: allowed.canMove ? { store.send(.moveTapped($0), animation: DSMotion.listDiff) } : nil,
             onCopy: allowed.canCopy ? { store.send(.copyTapped($0), animation: DSMotion.listDiff) } : nil,
-            onEdit: allowed.canEditText ? { store.send(.previewEditTapped($0)) } : nil
+            onEdit: allowed.canEditText ? { store.send(.preview(.previewEditTapped($0))) } : nil
         )
     }
 
@@ -196,7 +196,7 @@ struct BrowsePreviewRouter: View {
             store: editor,
             onShareLink: allowed.canShare ? { onShareTarget(item) } : nil,
             onDownload: allowed.canDownload ? { store.send(.downloadTapped(item)) } : nil,
-            onInfo: { store.send(.infoTapped(item)) }
+            onInfo: { store.send(.inspector(.infoTapped(item))) }
         )
     }
 
@@ -208,12 +208,12 @@ struct BrowsePreviewRouter: View {
             kind: item.kind,
             content: store.textContent,
             load: store.textLoad,
-            onSave: { store.send(.textSaveTapped($0)) },
-            onRetry: { store.send(.textContentRetryTapped) },
+            onSave: { store.send(.preview(.textSaveTapped($0))) },
+            onRetry: { store.send(.preview(.textContentRetryTapped)) },
             // Opened from the gallery's Edit, closing goes back to the gallery on this file.
-            onDismiss: { store.send(store.isPreviewEditing ? .previewEditorClosed : .previewDismissed) },
+            onDismiss: { store.send(store.isPreviewEditing ? .preview(.previewEditorClosed) : .previewDismissed) },
             state: store.textPreview,
-            send: { store.send(.textPreview($0)) },
+            send: { store.send(.preview(.textPreview($0))) },
             shouldStartEditing: store.newlyCreatedFileID == item.id || store.isPreviewEditing,
             canEdit: store.state.actions(for: item).canEditText
         )
@@ -225,9 +225,9 @@ struct BrowsePreviewRouter: View {
                 confirmTitle: L10n.TextPreview.conflictOverwrite,
                 neutralTitle: L10n.TextPreview.conflictReload,
                 role: .destructive,
-                onConfirm: { store.send(.textSaveOverwriteTapped) },
-                onNeutral: { store.send(.textSaveReloadTapped) },
-                onDismiss: { store.send(.textSaveConflictDismissed) }
+                onConfirm: { store.send(.preview(.textSaveOverwriteTapped)) },
+                onNeutral: { store.send(.preview(.textSaveReloadTapped)) },
+                onDismiss: { store.send(.preview(.textSaveConflictDismissed)) }
             )
         }
     }

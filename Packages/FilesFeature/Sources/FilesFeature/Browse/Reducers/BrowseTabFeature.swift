@@ -129,13 +129,13 @@ public struct BrowseTabFeature {
                 guard let id = state.path.ids.last,
                       state.path[id: id]?.directoryPath.isEmpty == false
                 else { return .none }
-                return .send(.path(.element(id: id, action: .newFolderTapped)))
+                return .send(.path(.element(id: id, action: .newItem(.newFolderTapped))))
 
             case .newFileInVisibleFolder:
                 guard let id = state.path.ids.last,
                       state.path[id: id]?.directoryPath.isEmpty == false
                 else { return .none }
-                return .send(.path(.element(id: id, action: .newFileTapped)))
+                return .send(.path(.element(id: id, action: .newItem(.newFileTapped))))
 
             case .goForward:
                 state.goForward()
@@ -181,7 +181,7 @@ public struct BrowseTabFeature {
                 return .send(.pathStackRefreshRequested)
 
             case let .receiveSharedFiles(urls):
-                return Self.sendToVisibleFolder(state, .receiveSharedFiles(urls))
+                return Self.sendToVisibleFolder(state, .uploads(.receiveSharedFiles(urls)))
 
             case .root(.delegate(.openDownloadsTapped)):
                 return .send(.delegate(.openDownloadsTapped))
@@ -264,8 +264,9 @@ public struct BrowseTabFeature {
                 && ReceivedShareSpace.shareRoot(of: path) == nil:
                 return .send(.delegate(.openOutsideShare(path: path, title: title)))
 
-            case let .path(.element(id, action: .itemsResponse(result))) where state.isOpeningLaunchFolder(id):
-                guard case let .failure(error) = result, error.isNotFound else {
+            case let .path(.element(id, action: .delegate(.listingAnswered(answer))))
+                where state.isOpeningLaunchFolder(id):
+                guard answer == .notFound else {
                     state.pendingLaunchFolder = nil
                     return askRootForFeatures(state)
                 }

@@ -28,6 +28,7 @@ struct APITokenCreateSheet: View {
                             focused: $isNameFocused
                         )
                         .accessibilityIdentifier(AccessibilityIdentifiers.Settings.apiTokenNameField)
+                        .onSubmit { store.send(.createSubmitted) }
                     }
                     LabeledField(L10n.ApiTokens.fieldAccess, uppercased: false) {
                         DSSegmentedControl(options: APIToken.Scope.allCases, selection: $store.createScope) { $0.title }

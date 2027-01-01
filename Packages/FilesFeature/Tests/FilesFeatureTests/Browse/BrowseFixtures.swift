@@ -163,6 +163,14 @@ enum BrowseFixtures {
         onScreenTransferMessage(message).map { .transferred($0, canUndo: true) }
     }
 
+    @MainActor
+    static func noteOnScreenTransfer(_ state: inout BrowseFeature.State, _ message: String) {
+        state.transferSuccessMessage = onScreenTransferMessage(message)
+        if let toast = onScreenTransferToast(message) {
+            state.toast.raise(toast)
+        }
+    }
+
     /// The transfer answer of a copy into the folder on screen, as the reducer applies it: the copies
     /// join the listing (unless `alreadyListed`, a name the folder held before) and are recorded for
     /// undo, and the listing waits for them to show up.
@@ -175,10 +183,15 @@ enum BrowseFixtures {
         clearsClipboard: Bool
     ) async {
         let copies = alreadyListed + listed
-        await store.receive(\.transferResponse.success) {
+        await store.receive(\.transfer.transferResponse.success) {
             $0.isPerformingFileAction = false
-            $0.transferProgress = nil
-            $0.pendingTransferRetry = nil
+            $0.transferPhase = .idle
+            $0.$undoStack.withLock { $0.record(FileUndoEntry(.created(copies))) }
+            if clearsClipboard {
+                $0.$clipboard.withLock { $0 = nil }
+            }
+        }
+        await store.receive(\.transfer.delegate.transferred) {
             $0.transferSuccessMessage = onScreenTransferMessage(message)
             if let toast = onScreenTransferToast(message) {
                 $0.toast.raise(toast)
@@ -186,16 +199,13 @@ enum BrowseFixtures {
             for item in listed {
                 $0.items.append(item)
             }
-            $0.$undoStack.withLock { $0.record(FileUndoEntry(.created(copies))) }
             $0.selectedItemIDs = Set(copies.map(\.id))
             $0.scrollTargetID = copies.first?.id
             $0.awaitedArrivalIDs = Set(copies.map(\.id))
             $0.arrivalChecksLeft = 3
-            if clearsClipboard {
-                $0.$clipboard.withLock { $0 = nil }
-            }
         }
         await store.receive(.delegate(.directoryContentsChanged))
+        await store.receive(.delegate(.contentsChanged(.everything)))
     }
 
     @MainActor
@@ -247,5 +257,12 @@ enum BrowseFixtures {
             deps.date = .constant(MockDate.date)
             configure(&deps)
         }
+    }
+}
+
+extension BrowseFeature.TransferPhase {
+    var keepingBoth: Self {
+        guard case let .running(retry, progress) = self else { return self }
+        return .running(retry.resolved(.keepBoth), progress: progress)
     }
 }

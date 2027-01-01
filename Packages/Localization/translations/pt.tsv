@@ -1596,3 +1596,5 @@ macSettings.anotherServer	Outro servidor
 macSettings.anotherServerDetail	Introduza o endereço de um servidor
 login.errorAccountAlreadyAdded	Já tem sessão iniciada como %@. Mude para essa conta.
 common.saveFailed	Não foi possível guardar. Tente novamente.
+dialog.keepFiles	Manter ficheiros
+dialog.staySignedIn	Manter sessão iniciada

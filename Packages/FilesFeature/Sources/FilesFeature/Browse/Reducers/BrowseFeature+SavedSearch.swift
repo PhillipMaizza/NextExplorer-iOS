@@ -10,33 +10,6 @@ extension BrowseFeature {
     /// The most saved items one search keeps: each keystroke of a short term matches them all.
     static let savedSearchItemsLimit = 5000
 
-    /// Reads the listings saved on the device below the search's folder, once, when a search needs
-    /// them: a term too short for the server, or a server that cannot be reached. Saved listings
-    /// are a fallback only: a reachable server's answer, or its real error, always
-    /// wins over them.
-    func loadSavedSearchItemsIfNeeded(_ state: State) -> Effect<Action> {
-        guard state.mayAnswerFromSavedListings, state.searchSavedItems == nil else { return .none }
-        let directoryCacheStore = directoryCacheStore.bound(to: state.cacheScope)
-        let offlineFileStore = offlineFileStore.pinned(to: state.cacheScope)
-        let serverURL = state.serverURL
-        let base = state.searchBasePath
-        return .run { send in
-            let read = Task.detached(priority: .userInitiated) {
-                Self.savedAndKeptItems(
-                    under: base,
-                    serverURL: serverURL,
-                    directoryCacheStore: directoryCacheStore,
-                    offlineFileStore: offlineFileStore
-                )
-            }
-            // A search that ends or moves stops the read too, not just its answer.
-            let items = await withTaskCancellationHandler { await read.value } onCancel: { read.cancel() }
-            guard !Task.isCancelled else { return }
-            await send(.searchSavedItemsLoaded(items))
-        }
-        .cancellable(id: state.cancelID(.searchSavedItems), cancelInFlight: true)
-    }
-
     /// What the device holds below `base`: the saved listings, and every pinned item below it even when
     /// the folders above it were never saved or their saved copies were dropped. Reads the disk, so call
     /// it off the main actor. Shared by Browse and Favorites search without a connection.
@@ -60,6 +33,12 @@ extension BrowseFeature {
         }
         // A listing knows the file's real size and date; the pinned stub only fills in files no listing has.
         return saved + pinnedFiles
+    }
+
+    /// `path` as the server sees it below the search's folder: the whole path from the root.
+    nonisolated static func relativePath(_ path: String, below base: String) -> String {
+        guard !base.isEmpty, path.hasPrefix(base + "/") else { return path }
+        return String(path.dropFirst(base.count + 1))
     }
 
     nonisolated static func isSearchedFromRoot(_ path: String) -> Bool {
@@ -125,6 +104,35 @@ extension BrowseFeature {
             size: 0,
             kind: (name as NSString).pathExtension.lowercased()
         )
+    }
+}
+
+extension BrowseSearchFeature {
+    /// Reads the listings saved on the device below the search's folder, once, when a search needs
+    /// them: a term too short for the server, or a server that cannot be reached. Saved listings
+    /// are a fallback only: a reachable server's answer, or its real error, always
+    /// wins over them.
+    func loadSavedSearchItemsIfNeeded(_ state: State) -> Effect<Action> {
+        guard state.mayAnswerFromSavedListings, state.searchSavedItems == nil else { return .none }
+        let directoryCacheStore = directoryCacheStore.bound(to: state.cacheScope)
+        let offlineFileStore = offlineFileStore.pinned(to: state.cacheScope)
+        let serverURL = state.serverURL
+        let base = state.searchBasePath
+        return .run { send in
+            let read = Task.detached(priority: .userInitiated) {
+                BrowseFeature.savedAndKeptItems(
+                    under: base,
+                    serverURL: serverURL,
+                    directoryCacheStore: directoryCacheStore,
+                    offlineFileStore: offlineFileStore
+                )
+            }
+            // A search that ends or moves stops the read too, not just its answer.
+            let items = await withTaskCancellationHandler { await read.value } onCancel: { read.cancel() }
+            guard !Task.isCancelled else { return }
+            await send(.searchSavedItemsLoaded(items))
+        }
+        .cancellable(id: state.cancelID(.searchSavedItems), cancelInFlight: true)
     }
 
     /// The saved listings arrived: they join the instant matches while those are what is shown.

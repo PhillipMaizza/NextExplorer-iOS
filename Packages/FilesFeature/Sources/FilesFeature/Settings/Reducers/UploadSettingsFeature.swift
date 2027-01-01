@@ -1,7 +1,6 @@
 import ComposableArchitecture
 import CoreModels
 import FilesClient
-import FolderPickerFeature
 import Foundation
 
 /// An admin editing how uploads are chunked via `PATCH /api/settings`. Mirrors the web client's

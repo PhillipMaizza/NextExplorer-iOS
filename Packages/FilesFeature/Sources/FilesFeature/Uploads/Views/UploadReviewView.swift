@@ -235,6 +235,7 @@ struct UploadReviewView: View {
                     title: L10n.Uploads.discardTitle,
                     message: L10n.Uploads.discardMessage,
                     confirmTitle: L10n.Uploads.discardConfirm,
+                    dismissTitle: L10n.Dialog.keepFiles,
                     role: .destructive,
                     onConfirm: { store.send(.confirmCancelTapped) },
                     onDismiss: { store.send(.cancelConfirmationDismissed) }

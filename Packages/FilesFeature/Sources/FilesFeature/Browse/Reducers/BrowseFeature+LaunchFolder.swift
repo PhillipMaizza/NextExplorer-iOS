@@ -14,7 +14,7 @@ extension BrowseFeature {
         case let .renameResponse(.success(result)) where result.renamed.isDirectory:
             return followLaunchFolder(&state, moves: [(result.originalID, result.renamed.id)])
 
-        case let .transferResponse(.success(outcome)) where outcome.operation == .move:
+        case let .transfer(.delegate(.transferred(outcome, _))) where outcome.operation == .move:
             return followLaunchFolder(
                 &state,
                 moves: outcome.result.items.filter { !$0.isSkipped }.map { ($0.from, $0.to) }

@@ -1,3 +1,4 @@
+import CoreModels
 import Foundation
 
 /// Shares a started task (a download, or a streamed read) with the cancellation handler wrapping

@@ -55,7 +55,7 @@ struct BrowseSearchRefreshTests {
         let queries = LockIsolated<[String]>([])
         let store = searchingStore(loadedState(), clock: clock, queries: queries)
 
-        await store.send(.searchQueryChanged(TestSearch.term)) {
+        await store.send(.search(.searchQueryChanged(TestSearch.term))) {
             $0.searchQuery = TestSearch.term
             $0.searchResults = []
             $0.searchPhase = .loading
@@ -66,9 +66,10 @@ struct BrowseSearchRefreshTests {
             $0.access = BrowseTestSupport.readOnlyAccess
             $0.searchResults = [photoMatch]
         }
-        await store.receive(\.offlineAvailabilityComputed)
+        await store.receive(.delegate(.listingAnswered(.ok)))
+        await store.receive(\.offline.offlineAvailabilityComputed)
         await clock.advance(by: TestSearchTiming.restOfDebounce)
-        await store.receive(\.searchResultsResponse) {
+        await store.receive(\.search.searchResultsResponse) {
             $0.searchAnsweredTerm = TestSearch.term
             $0.searchPhase = .loaded
             $0.searchResults = [deepHit]
@@ -91,7 +92,8 @@ struct BrowseSearchRefreshTests {
             $0.items = [photo]
             $0.access = BrowseTestSupport.readOnlyAccess
         }
-        await store.receive(\.offlineAvailabilityComputed)
+        await store.receive(.delegate(.listingAnswered(.ok)))
+        await store.receive(\.offline.offlineAvailabilityComputed)
         await clock.advance(by: FilesClient.searchDebounce)
         await store.finish()
         #expect(queries.value.isEmpty)
@@ -103,11 +105,11 @@ struct BrowseSearchRefreshTests {
         let queries = LockIsolated<[String]>([])
         let store = searchingStore(loadedState(), clock: clock, queries: queries)
 
-        await store.send(.searchQueryChanged(TestSearch.shortTerm)) {
+        await store.send(.search(.searchQueryChanged(TestSearch.shortTerm))) {
             $0.searchQuery = TestSearch.shortTerm
             $0.searchResults = []
         }
-        await store.receive(\.searchSavedItemsLoaded) {
+        await store.receive(\.search.searchSavedItemsLoaded) {
             $0.searchSavedItems = [:]
         }
         await store.send(.itemsResponse(.success(listed([photo])))) {
@@ -115,7 +117,8 @@ struct BrowseSearchRefreshTests {
             $0.access = BrowseTestSupport.readOnlyAccess
             $0.searchResults = [photoMatch]
         }
-        await store.receive(\.offlineAvailabilityComputed)
+        await store.receive(.delegate(.listingAnswered(.ok)))
+        await store.receive(\.offline.offlineAvailabilityComputed)
         #expect(queries.value.isEmpty)
     }
 
@@ -158,6 +161,7 @@ struct BrowseSearchRefreshTests {
             $0.phase = .failed(error.userMessage)
             $0.searchResults = []
         }
+        await store.receive(.delegate(.listingAnswered(.notFound)))
     }
 
     func answeredSearchState() -> BrowseFeature.State {
@@ -201,9 +205,10 @@ struct BrowseSearchRefreshTests {
             $0.phase = .loaded
             $0.access = BrowseTestSupport.readOnlyAccess
         }
-        await store.receive(\.offlineAvailabilityComputed)
+        await store.receive(.delegate(.listingAnswered(.ok)))
+        await store.receive(\.offline.offlineAvailabilityComputed)
         search.open()
-        await store.receive(\.searchResultsResponse) {
+        await store.receive(\.search.searchResultsResponse) {
             $0.searchPhase = .loaded
             $0.searchResults = [refreshed]
         }

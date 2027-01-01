@@ -88,7 +88,7 @@
             } else if isPersonalSpace(item) {
                 store.send(.personalSpaceTapped)
             } else if store.isInspectorOpen, store.infoItem?.id != item.id {
-                store.send(.infoTapped(item))
+                store.send(.inspector(.infoTapped(item)))
             } else {
                 onOpen(item)
             }

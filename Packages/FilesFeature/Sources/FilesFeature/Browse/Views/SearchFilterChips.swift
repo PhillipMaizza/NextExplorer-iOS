@@ -25,13 +25,15 @@ struct SearchFilterChips: View {
                     isSelected: selectedCategories.isEmpty,
                     action: onSelectAll
                 )
-                ForEach(availableCategories, id: \.self) { category in
+                ForEach(Array(availableCategories.enumerated()), id: \.element) { index, category in
                     chip(
                         title: category.title,
                         isSelected: selectedCategories.contains(category)
                     ) {
                         onToggle(category)
                     }
+                    .transition(.scale(scale: DSMotion.swapScale).combined(with: .opacity))
+                    .animation(DSMotion.pop.delay(Double(index) * DSMotion.staggerStep), value: availableCategories)
                 }
             }
         }

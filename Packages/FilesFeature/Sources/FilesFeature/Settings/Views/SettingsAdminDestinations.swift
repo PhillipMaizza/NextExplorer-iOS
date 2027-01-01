@@ -9,18 +9,27 @@ struct SettingsAdminDestinations: ViewModifier {
     func body(content: Content) -> some View {
         content
             .modifier(SettingsToolDestinations(store: store))
-            .navigationDestination(item: $store.scope(state: \.activityLog, action: \.activityLog)) { activityStore in
+            .navigationDestination(item: $store.scope(
+                state: \.activityLog,
+                action: \.admin.activityLog
+            )) { activityStore in
                 ActivityLogView(store: activityStore)
             }
-            .navigationDestination(item: $store.scope(state: \.serverTools, action: \.serverTools)) { toolsStore in
+            .navigationDestination(item: $store.scope(
+                state: \.serverTools,
+                action: \.admin.serverTools
+            )) { toolsStore in
                 ServerToolsView(store: toolsStore)
             }
-            .navigationDestination(item: $store.scope(state: \.trashSettings, action: \.trashSettings)) { trashStore in
+            .navigationDestination(item: $store.scope(
+                state: \.trashSettings,
+                action: \.admin.trashSettings
+            )) { trashStore in
                 TrashSettingsView(store: trashStore)
             }
             .navigationDestination(item: $store.scope(
                 state: \.versionedFiles,
-                action: \.versionedFiles
+                action: \.admin.versionedFiles
             )) { versionedStore in
                 VersionedFilesView(store: versionedStore)
             }
@@ -42,37 +51,37 @@ private struct SettingsToolDestinations: ViewModifier {
         content
             .navigationDestination(item: $store.scope(
                 state: \.thumbnailSettings,
-                action: \.thumbnailSettings
+                action: \.admin.thumbnailSettings
             )) { thumbnailStore in
                 ThumbnailSettingsView(store: thumbnailStore)
             }
             .navigationDestination(item: $store.scope(
                 state: \.accessRules,
-                action: \.accessRules
+                action: \.admin.accessRules
             )) { accessRulesStore in
                 AccessRulesView(store: accessRulesStore)
             }
             .navigationDestination(item: $store.scope(
                 state: \.uploadSettings,
-                action: \.uploadSettings
+                action: \.admin.uploadSettings
             )) { uploadStore in
                 UploadSettingsView(store: uploadStore)
             }
             .navigationDestination(item: $store.scope(
                 state: \.ffmpegSettings,
-                action: \.ffmpegSettings
+                action: \.admin.ffmpegSettings
             )) { ffmpegStore in
                 FFmpegSettingsView(store: ffmpegStore)
             }
             .navigationDestination(item: $store.scope(
                 state: \.searchIndexSettings,
-                action: \.searchIndexSettings
+                action: \.admin.searchIndexSettings
             )) { searchIndexStore in
                 SearchIndexSettingsView(store: searchIndexStore)
             }
             .navigationDestination(item: $store.scope(
                 state: \.folderSizeSettings,
-                action: \.folderSizeSettings
+                action: \.admin.folderSizeSettings
             )) { folderSizeStore in
                 FolderSizeSettingsView(store: folderSizeStore)
             }

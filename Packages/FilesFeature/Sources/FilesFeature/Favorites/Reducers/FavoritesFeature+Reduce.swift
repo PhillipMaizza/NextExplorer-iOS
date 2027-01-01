@@ -2,7 +2,6 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import FilesClient
-import FolderPickerFeature
 import Foundation
 import Localization
 
@@ -147,6 +146,7 @@ extension FavoritesFeature {
             return .none
 
         case let .removeTapped(favorite):
+            guard state.removingIDs.insert(favorite.id).inserted else { return .none }
             state.actionErrorMessage = nil
             let serverURL = state.serverURL
             let filesClient = filesClient
@@ -156,16 +156,18 @@ extension FavoritesFeature {
                     return true
                 }), animation: DSMotion.listDiff)
             }
-            .cancellable(id: CancelID.remove(favorite.id), cancelInFlight: true)
+            .cancellable(id: CancelID.remove(favorite.id))
 
         case let .removeResponse(id, .success):
+            state.removingIDs.remove(id)
             let removedPath = state.favorites[id: id]?.path
             state.favorites.remove(id: id)
             syncCache(state)
             guard let removedPath, removedPath == state.infoItem?.id else { return .none }
             return closeInfo(&state)
 
-        case let .removeResponse(_, .failure(error)):
+        case let .removeResponse(id, .failure(error)):
+            state.removingIDs.remove(id)
             state.actionErrorMessage = error.userMessage
             return .none
 

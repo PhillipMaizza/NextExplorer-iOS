@@ -230,22 +230,22 @@ struct SettingsHeaderToolsTests {
 
     @Test
     func everyTapReachesItsPaneThroughThePresentedAction() {
-        #expect(SettingsHeaderTap.newToken.action.is(\.apiTokens.presented.newTokenTapped))
-        #expect(SettingsHeaderTap.serverSave.action.is(\.serverDetails.presented.updateTapped))
-        #expect(SettingsHeaderTap.thumbnailsSave.action.is(\.thumbnailSettings.presented.saveTapped))
-        #expect(SettingsHeaderTap.addAccessRule.action.is(\.accessRules.presented.addRuleTapped))
-        #expect(SettingsHeaderTap.accessRulesSave.action.is(\.accessRules.presented.saveTapped))
-        #expect(SettingsHeaderTap.uploadsSave.action.is(\.uploadSettings.presented.saveTapped))
-        #expect(SettingsHeaderTap.ffmpegSave.action.is(\.ffmpegSettings.presented.saveTapped))
-        #expect(SettingsHeaderTap.searchIndexDiscard.action.is(\.searchIndexSettings.presented.discardTapped))
-        #expect(SettingsHeaderTap.searchIndexSave.action.is(\.searchIndexSettings.presented.saveTapped))
-        #expect(SettingsHeaderTap.folderSizeDiscard.action.is(\.folderSizeSettings.presented.discardTapped))
-        #expect(SettingsHeaderTap.folderSizeSave.action.is(\.folderSizeSettings.presented.saveTapped))
-        #expect(SettingsHeaderTap.activityClear.action.is(\.activityLog.presented.clearTapped))
-        #expect(SettingsHeaderTap.activitySave.action.is(\.activityLog.presented.saveSettingsTapped))
-        #expect(SettingsHeaderTap.createUser.action.is(\.userManagement.presented.createUserTapped))
-        #expect(SettingsHeaderTap.trashMaintenance.action.is(\.trashSettings.presented.maintenanceTapped))
-        #expect(SettingsHeaderTap.trashSave.action.is(\.trashSettings.presented.saveTapped))
+        #expect(SettingsHeaderTap.newToken.action.is(\.security.apiTokens.presented.newTokenTapped))
+        #expect(SettingsHeaderTap.serverSave.action.is(\.admin.serverDetails.presented.updateTapped))
+        #expect(SettingsHeaderTap.thumbnailsSave.action.is(\.admin.thumbnailSettings.presented.saveTapped))
+        #expect(SettingsHeaderTap.addAccessRule.action.is(\.admin.accessRules.presented.addRuleTapped))
+        #expect(SettingsHeaderTap.accessRulesSave.action.is(\.admin.accessRules.presented.saveTapped))
+        #expect(SettingsHeaderTap.uploadsSave.action.is(\.admin.uploadSettings.presented.saveTapped))
+        #expect(SettingsHeaderTap.ffmpegSave.action.is(\.admin.ffmpegSettings.presented.saveTapped))
+        #expect(SettingsHeaderTap.searchIndexDiscard.action.is(\.admin.searchIndexSettings.presented.discardTapped))
+        #expect(SettingsHeaderTap.searchIndexSave.action.is(\.admin.searchIndexSettings.presented.saveTapped))
+        #expect(SettingsHeaderTap.folderSizeDiscard.action.is(\.admin.folderSizeSettings.presented.discardTapped))
+        #expect(SettingsHeaderTap.folderSizeSave.action.is(\.admin.folderSizeSettings.presented.saveTapped))
+        #expect(SettingsHeaderTap.activityClear.action.is(\.admin.activityLog.presented.clearTapped))
+        #expect(SettingsHeaderTap.activitySave.action.is(\.admin.activityLog.presented.saveSettingsTapped))
+        #expect(SettingsHeaderTap.createUser.action.is(\.admin.userManagement.presented.createUserTapped))
+        #expect(SettingsHeaderTap.trashMaintenance.action.is(\.admin.trashSettings.presented.maintenanceTapped))
+        #expect(SettingsHeaderTap.trashSave.action.is(\.admin.trashSettings.presented.saveTapped))
     }
 
     @Test
