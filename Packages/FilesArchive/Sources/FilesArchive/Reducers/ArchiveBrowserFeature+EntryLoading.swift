@@ -7,7 +7,7 @@ import FilesTextViewer
 import Foundation
 import ShareUploads
 
-public struct ArchiveThumbnail: Equatable, @unchecked Sendable {
+public struct ArchiveThumbnail: Equatable, Sendable {
     let image: CGImage
 
     public static func == (lhs: Self, rhs: Self) -> Bool {

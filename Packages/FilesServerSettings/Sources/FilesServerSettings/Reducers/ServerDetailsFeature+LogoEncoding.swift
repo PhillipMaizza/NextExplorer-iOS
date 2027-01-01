@@ -8,7 +8,7 @@ import Foundation
     import UIKit
 #endif
 
-public struct PickedLogoImage: @unchecked Sendable, Equatable {
+public struct PickedLogoImage: Sendable, Equatable {
     let image: PlatformImage
 
     init(_ image: PlatformImage) {

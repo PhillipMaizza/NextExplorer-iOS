@@ -25,7 +25,7 @@ private enum Constants {
 /// Frame decode shared by both platforms' players: downsampled, frame count capped and total
 /// bitmap capped, so a crafted GIF can't exhaust memory.
 enum AnimatedImageDecoder {
-    struct Frames: @unchecked Sendable {
+    struct Frames: Sendable {
         let images: [CGImage]
         let duration: Double
     }

@@ -16,13 +16,13 @@ extension PendingAccountWipes {
     }
 
     /// Persisted in `defaults`, so the list survives a kill.
-    static func persisted(in defaults: UserDefaults = .standard) -> PendingAccountWipes {
+    static func persisted(in defaults: @escaping @Sendable () -> UserDefaults = { .standard }) -> PendingAccountWipes {
         let lock = NSLock()
-        nonisolated(unsafe) let defaults = defaults
         return PendingAccountWipes(
-            accounts: { lock.withLock { defaults.stringArray(forKey: Constants.defaultsKey) ?? [] } },
+            accounts: { lock.withLock { defaults().stringArray(forKey: Constants.defaultsKey) ?? [] } },
             add: { accountID in
                 lock.withLock {
+                    let defaults = defaults()
                     var ids = defaults.stringArray(forKey: Constants.defaultsKey) ?? []
                     if !ids.contains(accountID) {
                         ids.append(accountID)
@@ -32,6 +32,7 @@ extension PendingAccountWipes {
             },
             remove: { accountID in
                 lock.withLock {
+                    let defaults = defaults()
                     let ids = (defaults.stringArray(forKey: Constants.defaultsKey) ?? []).filter { $0 != accountID }
                     defaults.set(ids, forKey: Constants.defaultsKey)
                 }
