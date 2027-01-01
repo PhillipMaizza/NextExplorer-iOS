@@ -10,7 +10,7 @@ private enum Metrics {
     static let contentSpacing: CGFloat = .space24
     static let horizontalPadding: CGFloat = .space24
     static let topPadding: CGFloat = .space24
-    static let bottomPadding: CGFloat = .space48
+    static let bottomPadding: CGFloat = .space24
     static let footerSpacing: CGFloat = .space12
     static let passwordFieldID = "password"
 }
@@ -100,13 +100,13 @@ public struct ClientCertificateSheet: View {
     private func showPasswordField(_ proxy: ScrollViewProxy) {
         guard store.pendingFile != nil else { return }
         isPasswordFocused = store.failure?.isDeadFile != true
-        withAnimation(DSMotion.stateFade) { proxy.scrollTo(Metrics.passwordFieldID, anchor: .center) }
+        withAnimation(DSMotion.stateFade) { proxy.scrollTo(Metrics.passwordFieldID) }
     }
 
     private var phoneForm: some View {
         VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
             Text(L10n.ClientCertificate.intro)
-                .type(.body3(.regular), style: .secondary)
+                .type(.body2(.regular), style: .secondary)
                 .fixedSize(horizontal: false, vertical: true)
 
             if let failure = store.failure, failure != .wrongPassword {
@@ -129,6 +129,7 @@ public struct ClientCertificateSheet: View {
                     Text(file.name).type(.body2(.semibold)).lineLimit(1).truncationMode(.middle)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
+                .dsCard()
                 .accessibilityElement(children: .combine)
                 if store.failure?.isDeadFile != true {
                     DSFieldSection(L10n.ClientCertificate.passwordLabel) {

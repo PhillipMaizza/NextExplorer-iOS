@@ -96,7 +96,7 @@ struct RegularUserDetailForm: View {
         )
         profileField(
             L10n.UserDetail.profileEmailField,
-            prompt: L10n.UserDetail.profileEmailPlaceholder,
+            prompt: L10n.Common.emailPlaceholder,
             text: $store.editEmail
         )
     }

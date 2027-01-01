@@ -187,6 +187,9 @@ public struct MainTabView: View {
         return TransferRing(
             activity: store.transferRingActivity,
             hasFailures: store.hasTransferFailures,
+            failureLabel: store.isOfflineFailureVisible
+                ? L10n.Offline.downloadFailed
+                : L10n.ShareUpload.notificationAllFailedTitle,
             open: { store.send(.transfers(.transferSheetPresented(store.transferSheetEntry))) }
         )
     }

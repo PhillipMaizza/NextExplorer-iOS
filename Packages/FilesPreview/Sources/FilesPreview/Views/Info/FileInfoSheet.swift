@@ -60,6 +60,7 @@ public struct FileInfoSheet<Footer: View>: View {
         VStack(alignment: .leading, spacing: Constants.contentSpacing) {
             DSItemSheetHeader(
                 title: item.name,
+                titleLength: .full,
                 subtitle: InspectorLocation.trail(parent: item.path),
                 closeAccessibilityLabel: L10n.Common.close,
                 onClose: onDismiss

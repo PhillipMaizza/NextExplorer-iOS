@@ -226,4 +226,27 @@ struct TrashSettingsLoadingTests: TrashSettingsTestSupport {
 
         #expect(store.state.zones.map(\.id) == ["z1"])
     }
+
+    @Test
+    func volumesThatAreNotThereComeFirstAndTheRestKeepTheirOrder() {
+        var state = loadedState()
+        state.zones = [
+            TrashZone(id: "z1", name: "files"),
+            TrashZone(id: "z2", name: "backup", isAvailable: false),
+            TrashZone(id: "z3", name: "media"),
+        ]
+
+        #expect(state.zonesByUrgency.map(\.id) == ["z2", "z1", "z3"])
+    }
+
+    @Test
+    func aVolumeShowsOnlyItsOwnProblems() {
+        let broken = TrashZone(id: "z1", name: "files")
+        let problem = TrashVerification.Violation(invariant: "count", detail: "off by one")
+        var state = loadedState()
+        state.verification = [TrashVerification(zoneID: broken.id, violations: [problem])]
+
+        #expect(state.violations(in: broken) == [problem])
+        #expect(state.violations(in: TrashZone(id: "z2", name: "media")).isEmpty)
+    }
 }

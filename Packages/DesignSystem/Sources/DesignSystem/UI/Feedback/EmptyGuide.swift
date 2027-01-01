@@ -345,7 +345,7 @@ struct GuideCardSurface<Content: View>: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(padding)
             .background(
-                colorScheme.surfaceFill(isRegular: isRegularLayout),
+                isRegularLayout ? colorScheme.surfaceFill(isRegular: true) : .clear,
                 in: RoundedRectangle(cornerRadius: .radiusCard, style: .continuous)
             )
     }

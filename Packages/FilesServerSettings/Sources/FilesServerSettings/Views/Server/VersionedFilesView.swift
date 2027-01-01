@@ -62,6 +62,7 @@ public struct VersionedFilesView: View {
             query: $store.filter.query.sending(\.queryChanged),
             isNarrowed: store.filter.isNarrowed,
             onSubmit: { store.send(.searchSubmitted) },
+            onReset: { store.send(.filtersReset) },
             filters: { filterCards }
         )
     }

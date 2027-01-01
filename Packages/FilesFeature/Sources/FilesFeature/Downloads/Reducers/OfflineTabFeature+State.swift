@@ -38,7 +38,7 @@ extension OfflineTabFeature.State {
             case .name:
                 lhs.element.displayName.localizedCaseInsensitiveCompare(rhs.element.displayName) == .orderedAscending
             case .size:
-                lhs.element.sizeBytes < rhs.element.sizeBytes
+                lhs.element.sizeBytes ?? 0 < rhs.element.sizeBytes ?? 0
             case .dateAdded:
                 lhs.offset < rhs.offset
             }

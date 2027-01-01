@@ -515,6 +515,7 @@ trashSettings.keepAllHours	Διατήρηση κάθε έκδοσης (ώρες)
 trashSettings.hourlyDays	Έπειτα μία ανά ώρα (ημέρες)
 trashSettings.dailyDays	Έπειτα μία ανά ημέρα (ημέρες)
 trashSettings.maxPerFile	Μέγιστος αριθμός εκδόσεων ανά αρχείο
+trashSettings.maxPerFileSummary	Μέγιστος αριθμός εκδόσεων ανά αρχείο: %lld
 trashSettings.checkpointMinutes	Σημείο ελέγχου Office (λεπτά)
 trashSettings.tiersHelp	Μετά από αυτά τα επίπεδα, διατηρείται μία έκδοση ανά εβδομάδα. Μια συνεδρία επεξεργασίας Office αφήνει μία έκδοση, συν ένα σημείο ελέγχου το πολύ τόσο συχνά. Οι καρφιτσωμένες εκδόσεις ξεφεύγουν από την αραίωση και το όριο ανά αρχείο.
 trashSettings.versionsInvalid	Ελέγξτε τις τιμές: 1 έως 720 ώρες, 1 έως 365 ημέρες ανά ώρα, 1 έως 3650 ημέρες ανά ημέρα, 1 έως 1000 εκδόσεις ανά αρχείο, σημείο ελέγχου από 1 έως 1440 λεπτά.
@@ -770,7 +771,6 @@ userManagement.tabSecurity	Ασφάλεια
 userManagement.tabVolumes	Τόμοι
 userManagement.createNavigationTitle	Δημιουργία χρήστη
 userManagement.createEmailField	Email
-userManagement.createEmailPlaceholder	name@example.com
 userManagement.createUsernameField	Όνομα χρήστη (προαιρετικό)
 userManagement.createUsernamePlaceholder	Προκύπτει από το email
 userManagement.createPasswordPlaceholder	Τουλάχιστον %lld χαρακτήρες
@@ -811,7 +811,6 @@ userDetail.profileDisplayNamePlaceholder	Εμφανιζόμενο όνομα
 userDetail.profileUsernameField	Όνομα χρήστη
 userDetail.profileUsernamePlaceholder	Όνομα χρήστη
 userDetail.profileEmailField	Email
-userDetail.profileEmailPlaceholder	name@example.com
 userDetail.profileSave	Αποθήκευση αλλαγών
 userDetail.roleAdmin	Διαχειριστής
 userDetail.roleAdminSubtitle	Πλήρης έλεγχος αρχείων, κοινοποιήσεων και χρηστών.
@@ -870,7 +869,6 @@ userDetail.directoryPickerGoUp	Ένας φάκελος επάνω
 userDetail.directoryPickerUseThis	Χρήση αυτού του φακέλου
 userDetail.directoryPickerOpen	Άνοιγμα του %@
 userDetail.directoryPickerFailed	Δεν ήταν δυνατή η φόρτωση των φακέλων.
-userDetail.volumeEditFolderHint	Για να χρησιμοποιήσετε άλλον φάκελο, αφαιρέστε αυτόν τον τόμο και εκχωρήστε νέο.
 userDetail.failedGrantAdmin	Δεν ήταν δυνατός ο ορισμός του %@ ως διαχειριστή
 userDetail.failedRemoveUser	Δεν ήταν δυνατή η αφαίρεση του %@
 userDetail.failedRecovery	Δεν ήταν δυνατή η ενημέρωση της ανάκτησης λογαριασμού
@@ -1546,6 +1544,7 @@ common.increase	Αύξηση
 common.moreInfo	Περισσότερες πληροφορίες
 common.retryFailed	Νέα προσπάθεια για τα αποτυχημένα αρχεία
 common.filters	Φίλτρα
+common.resetFilters	Επαναφορά φίλτρων
 common.clearFinished	Εκκαθάριση ολοκληρωμένων
 versionedFiles.pathHeader	Διαδρομή
 versionedFiles.versionsHeader	Εκδόσεις
@@ -1752,6 +1751,7 @@ common.defaultValue	Προεπιλογή: %@
 common.pair	%1$@, %2$@
 common.expanded	Αναπτυγμένο
 common.collapsed	Συμπτυγμένο
+common.emailPlaceholder	name@example.com
 settings.otherAccounts#one	%lld άλλος λογαριασμός
 settings.otherAccounts#other	%lld άλλοι λογαριασμοί
 browse.searchEverywhereTitle	Δεν είναι εδώ;

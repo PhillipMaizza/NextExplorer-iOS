@@ -541,6 +541,7 @@ trashSettings.keepAllHours	Зберігати кожну версію (годи�
 trashSettings.hourlyDays	Потім по одній на годину (днів)
 trashSettings.dailyDays	Потім по одній на день (днів)
 trashSettings.maxPerFile	Найбільше версій на файл
+trashSettings.maxPerFileSummary	Найбільше версій на файл: %lld
 trashSettings.checkpointMinutes	Контрольна точка Office (хвилин)
 trashSettings.tiersHelp	Після цих ступенів зберігається одна версія на тиждень. Сеанс редагування в Office залишає одну версію, плюс контрольну точку не частіше ніж зазначено. Закріплені версії не проріджуються й не враховуються в обмеженні на файл.
 trashSettings.versionsInvalid	Перевірте значення: від 1 до 720 годин, від 1 до 365 днів на годину, від 1 до 3650 днів на день, від 1 до 1000 версій на файл, контрольна точка від 1 до 1440 хвилин.
@@ -795,7 +796,6 @@ userManagement.tabSecurity	Безпека
 userManagement.tabVolumes	Томи
 userManagement.createNavigationTitle	Створити користувача
 userManagement.createEmailField	Електронна пошта
-userManagement.createEmailPlaceholder	name@example.com
 userManagement.createUsernameField	Ім’я користувача (необов’язково)
 userManagement.createUsernamePlaceholder	Походить з електронної пошти
 userManagement.createPasswordPlaceholder	Щонайменше символів: %lld
@@ -836,7 +836,6 @@ userDetail.profileDisplayNamePlaceholder	Відображуване ім’я
 userDetail.profileUsernameField	Ім’я користувача
 userDetail.profileUsernamePlaceholder	Ім’я користувача
 userDetail.profileEmailField	Електронна пошта
-userDetail.profileEmailPlaceholder	name@example.com
 userDetail.profileSave	Зберегти зміни
 userDetail.roleAdmin	Адміністратор
 userDetail.roleAdminSubtitle	Повний контроль над файлами, спільним доступом і користувачами.
@@ -895,7 +894,6 @@ userDetail.directoryPickerGoUp	На папку вище
 userDetail.directoryPickerUseThis	Використати цю папку
 userDetail.directoryPickerOpen	Відкрити %@
 userDetail.directoryPickerFailed	Не вдалося завантажити папки.
-userDetail.volumeEditFolderHint	Щоб використовувати іншу папку, вилучіть цей том і призначте новий.
 userDetail.failedGrantAdmin	Не вдалося зробити %@ адміністратором
 userDetail.failedRemoveUser	Не вдалося вилучити %@
 userDetail.failedRecovery	Не вдалося оновити відновлення облікового запису
@@ -1639,6 +1637,7 @@ common.increase	Збільшити
 common.moreInfo	Докладніше
 common.retryFailed	Повторити невдалі файли
 common.filters	Фільтри
+common.resetFilters	Скинути фільтри
 common.clearFinished	Очистити завершені
 versionedFiles.pathHeader	Шлях
 versionedFiles.versionsHeader	Версії
@@ -1849,6 +1848,7 @@ common.defaultValue	Типово: %@
 common.pair	%1$@, %2$@
 common.expanded	Розгорнуто
 common.collapsed	Згорнуто
+common.emailPlaceholder	name@example.com
 settings.otherAccounts#one	%lld інший обліковий запис
 settings.otherAccounts#few	%lld інші облікові записи
 settings.otherAccounts#many	%lld інших облікових записів

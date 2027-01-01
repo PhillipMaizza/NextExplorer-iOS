@@ -533,7 +533,6 @@ userManagement.tabSecurity	安全性
 userManagement.tabVolumes	卷宗
 userManagement.createNavigationTitle	建立使用者
 userManagement.createEmailField	電子郵件
-userManagement.createEmailPlaceholder	name@example.com
 userManagement.createUsernameField	使用者名稱（選填）
 userManagement.createUsernamePlaceholder	由電子郵件衍生
 userManagement.createPasswordPlaceholder	至少 %lld 個字元
@@ -574,7 +573,6 @@ userDetail.profileDisplayNamePlaceholder	顯示名稱
 userDetail.profileUsernameField	使用者名稱
 userDetail.profileUsernamePlaceholder	使用者名稱
 userDetail.profileEmailField	電子郵件
-userDetail.profileEmailPlaceholder	name@example.com
 userDetail.profileSave	儲存更改
 userDetail.roleAdmin	管理員
 userDetail.roleAdminSubtitle	對檔案、共享和使用者的完全控制。
@@ -633,7 +631,6 @@ userDetail.directoryPickerGoUp	上一層檔案夾
 userDetail.directoryPickerUseThis	使用此檔案夾
 userDetail.directoryPickerOpen	打開 %@
 userDetail.directoryPickerFailed	無法載入檔案夾。
-userDetail.volumeEditFolderHint	若要使用其他檔案夾，請移除此卷宗並指派新的卷宗。
 userDetail.failedGrantAdmin	無法將 %@ 設為管理員
 userDetail.failedRemoveUser	無法移除 %@
 userDetail.failedRecovery	無法更新帳號復原
@@ -1151,6 +1148,7 @@ trashSettings.keepAllHours	保留所有版本（小時）
 trashSettings.hourlyDays	之後每小時一個（天）
 trashSettings.dailyDays	之後每天一個（天）
 trashSettings.maxPerFile	每個檔案最多版本數
+trashSettings.maxPerFileSummary	每個檔案最多版本數：%lld
 trashSettings.checkpointMinutes	Office 檢查點（分鐘）
 trashSettings.tiersHelp	超過這些階段後，每週保留一個版本。一次 Office 編輯工作階段保留一個版本，檢查點不會比此間隔更頻繁。已釘選的版本不受稀疏與每檔案上限影響。
 trashSettings.versionsInvalid	請檢查數值：1–720 小時、每小時 1–365 天、每天 1–3650 天、每個檔案 1–1000 個版本、檢查點 1–1440 分鐘。
@@ -1530,6 +1528,7 @@ common.increase	增加
 common.moreInfo	更多資訊
 common.retryFailed	重試失敗的檔案
 common.filters	篩選
+common.resetFilters	重置篩選
 common.clearFinished	清除已完成
 versionedFiles.pathHeader	路徑
 versionedFiles.versionsHeader	版本
@@ -1718,6 +1717,7 @@ excludedPaths.newPath	新增路徑
 common.defaultValue	預設值：%@
 common.expanded	已展開
 common.collapsed	已收合
+common.emailPlaceholder	name@example.com
 settings.otherAccounts#other	另外 %lld 個帳號
 browse.searchEverywhereTitle	這裡沒有?
 browse.searchEverywhereSubtitle	在所有資料夾中搜尋「%@」

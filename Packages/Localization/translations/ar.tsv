@@ -599,7 +599,6 @@ userManagement.tabSecurity	الأمان
 userManagement.tabVolumes	وحدات التخزين
 userManagement.createNavigationTitle	إنشاء مستخدم
 userManagement.createEmailField	البريد الإلكتروني
-userManagement.createEmailPlaceholder	name@example.com
 userManagement.createUsernameField	اسم المستخدم (اختياري)
 userManagement.createUsernamePlaceholder	مشتق من البريد الإلكتروني
 userManagement.createPasswordPlaceholder	‏%lld حرفًا على الأقل
@@ -640,7 +639,6 @@ userDetail.profileDisplayNamePlaceholder	الاسم المعروض
 userDetail.profileUsernameField	اسم المستخدم
 userDetail.profileUsernamePlaceholder	اسم المستخدم
 userDetail.profileEmailField	البريد الإلكتروني
-userDetail.profileEmailPlaceholder	name@example.com
 userDetail.profileSave	حفظ التغييرات
 userDetail.roleAdmin	مسؤول
 userDetail.roleAdminSubtitle	تحكّم كامل في الملفات والمشاركات والمستخدمين.
@@ -699,7 +697,6 @@ userDetail.directoryPickerGoUp	الانتقال إلى المجلد الأعلى
 userDetail.directoryPickerUseThis	استخدام هذا المجلد
 userDetail.directoryPickerOpen	فتح %@
 userDetail.directoryPickerFailed	تعذّر تحميل المجلدات.
-userDetail.volumeEditFolderHint	لاستخدام مجلد آخر، أزل وحدة التخزين هذه وعيّن وحدة جديدة.
 userDetail.failedGrantAdmin	تعذر تعيين %@ كمسؤول
 userDetail.failedRemoveUser	تعذرت إزالة %@
 userDetail.failedRecovery	تعذر تحديث استرداد الحساب
@@ -1261,6 +1258,7 @@ trashSettings.keepAllHours	الاحتفاظ بكل إصدار (بالساعات)
 trashSettings.hourlyDays	ثم إصدار واحد كل ساعة (بالأيام)
 trashSettings.dailyDays	ثم إصدار واحد كل يوم (بالأيام)
 trashSettings.maxPerFile	أقصى عدد من الإصدارات لكل ملف
+trashSettings.maxPerFileSummary	أقصى عدد من الإصدارات لكل ملف: %lld
 trashSettings.checkpointMinutes	نقطة تحقق Office (بالدقائق)
 trashSettings.tiersHelp	بعد هذه المراحل يُحتفظ بإصدار واحد كل أسبوع. تترك جلسة تحرير Office إصدارًا واحدًا، إضافة إلى نقطة تحقق بهذه الوتيرة على الأكثر. الإصدارات المثبّتة لا تخضع للتخفيف ولا لحد الملف الواحد.
 trashSettings.versionsInvalid	تحقق من القيم: من 1 إلى 720 ساعة، ومن 1 إلى 365 يومًا لكل ساعة، ومن 1 إلى 3650 يومًا لكل يوم، ومن 1 إلى 1000 إصدار لكل ملف، ونقطة تحقق من 1 إلى 1440 دقيقة.
@@ -1755,6 +1753,7 @@ common.increase	زيادة
 common.moreInfo	مزيد من المعلومات
 common.retryFailed	إعادة محاولة الملفات الفاشلة
 common.filters	عوامل التصفية
+common.resetFilters	إعادة تعيين عوامل التصفية
 common.clearFinished	مسح المكتملة
 versionedFiles.pathHeader	المسار
 versionedFiles.versionsHeader	الإصدارات
@@ -1963,6 +1962,7 @@ excludedPaths.newPath	إضافة مسار جديد
 common.defaultValue	الافتراضي: %@
 common.expanded	موسّع
 common.collapsed	مطوي
+common.emailPlaceholder	name@example.com
 settings.otherAccounts#zero	%lld حساب آخر
 settings.otherAccounts#one	%lld حساب آخر
 settings.otherAccounts#two	%lld حسابان آخران

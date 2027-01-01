@@ -74,6 +74,13 @@ public struct DSToastMessage: Equatable, Identifiable {
         tint == .attention || tint == .accentText ? .accent : tint
     }
 
+    var phoneIcon: Image? {
+        switch kind {
+        case .warning, .failure: IconKit.error
+        case .success, .progress, .transfer: icon
+        }
+    }
+
     var isSuccess: Bool {
         kind == .success
     }
@@ -118,8 +125,12 @@ public struct DSToastMessage: Equatable, Identifiable {
         }
     }
 
-    public static func briefFailure(_ text: String, id: String = UUID().uuidString) -> DSToastMessage {
-        DSToastMessage(.warning, id: id, icon: IconKit.errorFill, text: text, tint: .negativeText)
+    public static func briefFailure(
+        _ text: String,
+        detail: String? = nil,
+        id: String = UUID().uuidString
+    ) -> DSToastMessage {
+        DSToastMessage(.warning, id: id, icon: IconKit.errorFill, text: text, detail: detail, tint: .negativeText)
     }
 
     /// A persistent progress toast: no auto dismiss timer at all, since there's no fixed
@@ -242,7 +253,7 @@ public struct DSToastMessage: Equatable, Identifiable {
             id: id,
             icon: icon,
             text: text,
-            tint: .accent,
+            tint: .accentText,
             actionTitle: action?.title,
             action: action?.run,
             transfer: transfer

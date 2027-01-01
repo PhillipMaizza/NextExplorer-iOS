@@ -17,6 +17,8 @@ struct SharedSegmentList: View {
         /// Redacted skeleton rows, keyed by the placeholder name length. Uneven so the skeleton
         /// doesn't line up as flat columns.
         static let skeletonNameLengths = [9, 14, 6, 11, 8, 13, 7, 10]
+        static let skeletonPersonLength = 8
+        static let skeletonPeopleCount = 5
     }
 
     /// How far the list is pulled below rest, fed to the empty/error overlay so it follows the
@@ -46,18 +48,20 @@ struct SharedSegmentList: View {
     /// a row itself, so it scrolls with the items yet runs edge to edge past the inset cards.
     @State private var scrollOffset: CGFloat = 0
     @State private var railHeight: CGFloat = 0
+    @State private var loadingStage = LoadingStage.initial
 
     private var isRailShown: Bool {
-        listPhase != .loading && store.state.isFilterRowVisible(for: segment)
+        listPhase == .loading ? loadingStage == .due : store.state.isFilterRowVisible(for: segment)
     }
 
     var body: some View {
         let showsRail = isRailShown
         list(showsRail: showsRail)
+            .trackingLoading($loadingStage, isLoading: listPhase == .loading)
             .overlay(alignment: .top) {
                 if showsRail {
                     SharedScrollFollower(offset: $scrollOffset) {
-                        rail.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { railHeight = $0 }
+                        railCard.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { railHeight = $0 }
                     }
                 }
             }
@@ -67,7 +71,9 @@ struct SharedSegmentList: View {
         let sections = store.state.itemSections(for: segment)
         return DSGroupedList {
             if listPhase == .loading {
-                skeletonRows
+                if loadingStage == .due {
+                    skeletonRows
+                }
             } else {
                 section(for: sections.active, header: nil)
                 if !sections.expired.isEmpty {
@@ -124,12 +130,14 @@ struct SharedSegmentList: View {
 
     private var skeletonRows: some View {
         Section {
-            ForEach(Array(Self.placeholderItems.enumerated()), id: \.element.id) { index, item in
+            let items = segment == .byMe ? Self.placeholderItems : Self.receivedPlaceholderItems
+            ForEach(items) { item in
                 SharedItemRow(
                     item: item,
                     serverURL: store.serverURL,
                     isByMe: segment == .byMe,
                     isDeleting: false,
+                    shouldShowDivider: item.id != items.first?.id,
                     onTap: {}
                 )
                 .redacted(reason: .placeholder)
@@ -137,8 +145,7 @@ struct SharedSegmentList: View {
                 .allowsHitTesting(false)
                 .listRowInsets(EdgeInsets())
                 .listRowBackground(Color.backgroundSecondary)
-                .listRowSeparator(index == 0 ? .hidden : .visible, edges: .top)
-                .listRowSeparator(index == Self.placeholderItems.count - 1 ? .hidden : .visible, edges: .bottom)
+                .listRowSeparator(.hidden)
             }
         }
     }
@@ -160,6 +167,45 @@ struct SharedSegmentList: View {
         )
     }
 
+    static let receivedPlaceholderItems: [SharedFeature.Item] = placeholderShares.map { share in
+        SharedFeature.Item(
+            id: share.id,
+            name: share.displayName,
+            location: nil,
+            shares: [share],
+            badges: [ShareBadge(
+                id: share.id,
+                isAnyone: false,
+                people: [SharePerson(id: share.id, name: SkeletonEntry.text(Constants.skeletonPersonLength))],
+                unnamedCount: 0,
+                expiry: nil
+            )],
+            isExpired: false
+        )
+    }
+
+    private static let placeholderPeople: [SharedFeature.FilterOption] = placeholderShares
+        .prefix(Constants.skeletonPeopleCount)
+        .map { SharedFeature.FilterOption(
+            filter: .people([$0.id]),
+            name: SkeletonEntry.text(Constants.skeletonPersonLength),
+            count: 0
+        ) }
+
+    @ViewBuilder
+    private var railCard: some View {
+        if listPhase == .loading {
+            SharedPeopleRail(options: Self.placeholderPeople, selection: .all, onSelect: { _ in })
+                .redacted(reason: .placeholder)
+                .shimmering()
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+                .railCard()
+        } else {
+            rail
+        }
+    }
+
     private var rail: some View {
         let picked = store.state.pickedPeople(for: segment).count
         return VStack(spacing: .space8) {
@@ -178,12 +224,7 @@ struct SharedSegmentList: View {
                 .padding(.horizontal, .space16)
             }
         }
-        .padding(.vertical, .space12)
-        .background(Color.backgroundSecondary)
-        .clipShape(RoundedRectangle(cornerRadius: .radiusCard, style: .continuous))
-        .padding(.horizontal, .space16)
-        .padding(.top, .space4)
-        .padding(.bottom, .space12)
+        .railCard()
     }
 
     private func select(_ filter: SharedFeature.Filter) {
@@ -212,6 +253,17 @@ struct SharedSegmentList: View {
                 DSFieldLabel(header).listTitleEdge()
             }
         }
+    }
+}
+
+private extension View {
+    func railCard() -> some View {
+        padding(.vertical, .space12)
+            .background(Color.backgroundSecondary)
+            .clipShape(RoundedRectangle(cornerRadius: .radiusCard, style: .continuous))
+            .padding(.horizontal, .space16)
+            .padding(.top, .space4)
+            .padding(.bottom, .space12)
     }
 }
 

@@ -1,4 +1,3 @@
-import AVFoundation
 import ComposableArchitecture
 import DesignSystem
 import SwiftUI
@@ -11,25 +10,30 @@ import SwiftUI
 
 private enum Constants {
     static let playBadgeFraction: CGFloat = 0.4
-    static let playBadgeShadowRadius: CGFloat = 2
+    static let playBadgeShadowRadius: CGFloat = .space2
     static let renderScale: CGFloat = 3
     static let hiddenOpacity: Double = 0
     static let shownOpacity: Double = 1
-    static let frameTime = CMTime(seconds: 0, preferredTimescale: 60)
 }
 
-/// A first frame thumbnail for a locally staged video, generated once with
-/// `AVAssetImageGenerator` and marked with a play glyph so a row of picked media reads which
-/// items are footage. Mirrors how `AsyncImage` renders picked photos: a pure view concern with
-/// a neutral placeholder until the frame is ready.
-public struct VideoThumbnailView: View {
-    public init(url: URL, size: CGFloat) {
+public enum LocalThumbnailKind: Sendable {
+    case image
+    case video
+    case document
+}
+
+public struct LocalThumbnailView<Fallback: View>: View {
+    private let url: URL
+    private let size: CGFloat
+    private let kind: LocalThumbnailKind
+    private let fallback: Fallback
+
+    public init(url: URL, size: CGFloat, kind: LocalThumbnailKind, @ViewBuilder fallback: () -> Fallback) {
         self.url = url
         self.size = size
+        self.kind = kind
+        self.fallback = fallback()
     }
-
-    let url: URL
-    let size: CGFloat
 
     private enum FramePhase {
         case loading
@@ -50,27 +54,31 @@ public struct VideoThumbnailView: View {
     public var body: some View {
         ZStack {
             switch phase {
+            case let .loaded(frame) where kind == .document:
+                DocumentPagePicture(image: frame)
             case let .loaded(frame):
                 Image(platformImage: frame)
                     .resizable()
                     .scaledToFill()
             case .failed:
-                FileTypeIcon(kind: url.pathExtension)
+                fallback
             case .loading:
                 ThumbnailLoadingPlaceholder()
             }
-            IconKit.playCircle
-                .resizable()
-                .scaledToFit()
-                .foregroundStyle(.white)
-                .frame(width: size * Constants.playBadgeFraction, height: size * Constants.playBadgeFraction)
-                .shadow(radius: Constants.playBadgeShadowRadius)
-                .opacity(frame == nil ? Constants.hiddenOpacity : Constants.shownOpacity)
+            if kind == .video {
+                IconKit.playCircle
+                    .resizable()
+                    .scaledToFit()
+                    .foregroundStyle(.white)
+                    .frame(width: size * Constants.playBadgeFraction, height: size * Constants.playBadgeFraction)
+                    .shadow(radius: Constants.playBadgeShadowRadius)
+                    .opacity(frame == nil ? Constants.hiddenOpacity : Constants.shownOpacity)
+            }
         }
         .frame(width: size, height: size)
         .clipShape(RoundedRectangle(cornerRadius: .radiusSmall))
         .task(id: url) {
-            if let image = await thumbnailLoader.videoFrame(url, size * Constants.renderScale) {
+            if let image = await thumbnailLoader.localPicture(url, kind, size * Constants.renderScale) {
                 phase = .loaded(image)
             } else if !Task.isCancelled {
                 // A cancelled generate (row scrolled away) is not a failure; leave the
@@ -79,12 +87,11 @@ public struct VideoThumbnailView: View {
             }
         }
     }
+}
 
-    static func firstFrame(of url: URL, maxPixelSize: CGFloat) async -> PlatformImage? {
-        let generator = AVAssetImageGenerator(asset: AVURLAsset(url: url))
-        generator.appliesPreferredTrackTransform = true
-        generator.maximumSize = CGSize(width: maxPixelSize, height: maxPixelSize)
-        guard let cgImage = try? await generator.image(at: Constants.frameTime).image else { return nil }
-        return PlatformImage(cgImage: cgImage)
+#Preview("Nothing can draw it") {
+    LocalThumbnailView(url: URL(fileURLWithPath: "/nonexistent/report.pdf"), size: .size40, kind: .document) {
+        FileTypeIcon(kind: "pdf")
     }
+    .padding(.space16)
 }

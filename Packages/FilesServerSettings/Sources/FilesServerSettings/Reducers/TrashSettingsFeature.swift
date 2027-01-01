@@ -79,10 +79,17 @@ public struct TrashSettingsFeature {
         var totalViolations: Int {
             (verification ?? []).reduce(0) { $0 + $1.violationCount }
         }
+
+        var zonesByUrgency: [TrashZone] {
+            zones.filter { !$0.isAvailable } + zones.filter(\.isAvailable)
+        }
+
+        func violations(in zone: TrashZone) -> [TrashVerification.Violation] {
+            verification?.first { $0.zoneID == zone.id }?.violations ?? []
+        }
     }
 
-    public enum Action: BindableAction, Equatable, Sendable {
-        case binding(BindingAction<State>)
+    public enum Action: Equatable, Sendable {
         case onAppear
         case settingsResponse(Result<SystemSettings, FilesClientError>)
         case zonesResponse(Result<[TrashZone], FilesClientError>)
@@ -130,14 +137,8 @@ public struct TrashSettingsFeature {
     }
 
     public var body: some ReducerOf<Self> {
-        BindingReducer()
         Reduce { state, action in
             switch action {
-            case .binding:
-                state.versionsDraft.keepDigitsOnly()
-                state.errorMessage = nil
-                return .none
-
             case .onAppear:
                 guard !state.isSaving else { return .none }
                 state.phase.beginReload()

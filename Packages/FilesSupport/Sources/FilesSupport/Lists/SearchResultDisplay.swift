@@ -115,7 +115,7 @@ public extension SearchResultItem {
             dateModified: ThumbnailPlaceholder.date,
             size: ThumbnailPlaceholder.size,
             kind: kind,
-            supportsThumbnail: FileItem.isImageKind(kind) || FileItem.isRawImageKind(kind) || FileItem.isVideoKind(kind)
+            supportsThumbnail: FileItem.isServerThumbnailKind(kind)
         )
     }
 }

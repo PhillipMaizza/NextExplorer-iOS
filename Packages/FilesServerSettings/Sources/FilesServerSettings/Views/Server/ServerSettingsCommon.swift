@@ -173,7 +173,7 @@ struct ChoiceRow: View {
         ZStack {
             IconKit.radioUnselected
                 .resizable()
-                .foregroundStyle(Color.secondaryDS)
+                .foregroundStyle(Color.fieldBorder)
                 .opacity(isSelected ? 0 : 1)
             (indicator == .radio ? IconKit.radioSelected : IconKit.checkmarkCircleFill)
                 .resizable()
@@ -278,41 +278,6 @@ struct ChoiceRowList<Item: Hashable>: View {
                     isDisabled: isDisabled,
                     action: { onSelect(item) }
                 )
-            }
-        }
-    }
-}
-
-/// A labelled number field with its help line, for the admin forms that take a count or a size.
-struct SettingsNumberField: View {
-    let title: String
-    var showsTitle = true
-    var help: String?
-    var placeholder: String?
-    var defaultValue: Int?
-    @Binding var text: String
-    var keyboard: UIKeyboardType = .numberPad
-
-    var hint: String? {
-        let parts = [help, defaultValue.map { L10n.Common.defaultValue(String($0)) }].compactMap(\.self)
-        return parts.isEmpty ? nil : parts.joined(separator: " ")
-    }
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: ServerSettingsMetrics.rowSpacing) {
-            if showsTitle {
-                DSFieldLabel(title)
-            }
-            DSTextField(
-                title,
-                text: $text,
-                prompt: (defaultValue.map { String($0) } ?? placeholder).map { Text($0) }
-            )
-            .keyboardType(keyboard)
-            .autocorrectionDisabled()
-            .environment(\.hasOuterFieldLabel, true)
-            if let hint {
-                Text(hint).type(.body3(.regular), style: .tertiary)
             }
         }
     }

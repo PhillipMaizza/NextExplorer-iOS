@@ -557,7 +557,6 @@ userManagement.tabSecurity	Securitate
 userManagement.tabVolumes	Volume
 userManagement.createNavigationTitle	Creează utilizator
 userManagement.createEmailField	E-mail
-userManagement.createEmailPlaceholder	nume@exemplu.com
 userManagement.createUsernameField	Nume de utilizator (opțional)
 userManagement.createUsernamePlaceholder	Derivat din e-mail
 userManagement.createPasswordPlaceholder	Cel puțin %lld caractere
@@ -598,7 +597,6 @@ userDetail.profileDisplayNamePlaceholder	Nume afișat
 userDetail.profileUsernameField	Nume de utilizator
 userDetail.profileUsernamePlaceholder	Nume de utilizator
 userDetail.profileEmailField	E-mail
-userDetail.profileEmailPlaceholder	nume@exemplu.com
 userDetail.profileSave	Salvează modificările
 userDetail.roleAdmin	Administrator
 userDetail.roleAdminSubtitle	Control complet asupra fișierelor, partajărilor și utilizatorilor.
@@ -657,7 +655,6 @@ userDetail.directoryPickerGoUp	Un dosar mai sus
 userDetail.directoryPickerUseThis	Folosește acest dosar
 userDetail.directoryPickerOpen	Deschide %@
 userDetail.directoryPickerFailed	Nu s-au putut încărca dosarele.
-userDetail.volumeEditFolderHint	Pentru a folosi alt dosar, elimină acest volum și atribuie unul nou.
 userDetail.failedGrantAdmin	%@ nu a putut deveni administrator
 userDetail.failedRemoveUser	%@ nu a putut fi eliminat
 userDetail.failedRecovery	Recuperarea contului nu a putut fi actualizată
@@ -1195,6 +1192,7 @@ trashSettings.keepAllHours	Păstrați toate versiunile (ore)
 trashSettings.hourlyDays	Apoi una pe oră (zile)
 trashSettings.dailyDays	Apoi una pe zi (zile)
 trashSettings.maxPerFile	Cel mult versiuni per fișier
+trashSettings.maxPerFileSummary	Cel mult versiuni per fișier: %lld
 trashSettings.checkpointMinutes	Punct de control Office (minute)
 trashSettings.tiersHelp	După aceste trepte se păstrează o versiune pe săptămână. O sesiune de editare office lasă o versiune, plus un punct de control cel mult la acest interval. Versiunile fixate scapă de rărire și de limita per fișier.
 trashSettings.versionsInvalid	Verificați valorile: 1–720 ore, 1–365 zile orare, 1–3650 zile zilnice, 1–1000 versiuni per fișier, un punct de control de 1–1440 minute.
@@ -1620,6 +1618,7 @@ common.increase	Mărește
 common.moreInfo	Mai multe informații
 common.retryFailed	Reîncearcă fișierele eșuate
 common.filters	Filtre
+common.resetFilters	Resetează filtrele
 common.clearFinished	Șterge finalizatele
 versionedFiles.pathHeader	Cale
 versionedFiles.versionsHeader	Versiuni
@@ -1816,6 +1815,7 @@ excludedPaths.newPath	Adaugă o cale nouă
 common.defaultValue	Implicit: %@
 common.expanded	Extins
 common.collapsed	Restrâns
+common.emailPlaceholder	nume@exemplu.com
 settings.otherAccounts#one	%lld alt cont
 settings.otherAccounts#few	%lld alte conturi
 settings.otherAccounts#other	%lld de alte conturi

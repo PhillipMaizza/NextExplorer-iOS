@@ -13,7 +13,7 @@ private enum Metrics {
     static let horizontalPadding: CGFloat = .space16
     static let codeColumns = 2
     static let lowRecoveryCodes = 2
-    static let codeSpacing: CGFloat = .space16
+    static let codeSpacing: CGFloat = .space24
     static let codeStepID = "codeStep"
 }
 

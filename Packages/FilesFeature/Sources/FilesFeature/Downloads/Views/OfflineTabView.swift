@@ -37,6 +37,7 @@ struct OfflineTabView: FileListModeView {
 
     @Namespace var previewTransition
     @State var sourceVisibility = PreviewSourceVisibility()
+    @State var loadingStage = LoadingStage.initial
     @Environment(\.isRegularLayout) var isRegularLayout
 
     /// The pinned items to show: filtered by the search text and ordered like the downloads.
@@ -58,6 +59,12 @@ struct OfflineTabView: FileListModeView {
             isEmpty: store.downloads.isEmpty && offlineStore.isEmpty,
             hasNoResults: !store.searchQuery.isEmpty && store.displayedDownloads.isEmpty && displayedPinned.isEmpty
         )
+    }
+
+    private var inspectorPane: OfflineInspectorPane {
+        OfflineInspectorPane(store: store, offlineStore: offlineStore, pinned: displayedPinned) {
+            store.send(.savedFile(.downloadPreviewButtonTapped($0)))
+        }
     }
 
     var body: some View {
@@ -89,19 +96,18 @@ struct OfflineTabView: FileListModeView {
                     selectionTitle: store.isSelecting ? SelectionTitle.text(count: store.selectedCount) : nil,
                     subtitle: isTable && !listPhase.showsChrome ? nil : L10n.Offline.footnote,
                     searchText: $store.searchQuery.sending(\.searchQueryChanged),
-                    shouldShowSearchField: listPhase.showsSearch,
+                    shouldShowSearchField: loadingStage.showsSearch(
+                        listPhase.showsSearch,
+                        isLoading: listPhase == .loading
+                    ),
                     shouldFadeIntoContent: !isTable,
                     inspector: store.inspectorToggle
                 )
                 .animation(nil, value: listPhase)
             }
-            .modifier(
-                OfflineInspectorPane(
-                    store: store,
-                    offlineStore: offlineStore,
-                    pinned: displayedPinned
-                ) { store.send(.savedFile(.downloadPreviewButtonTapped($0))) }
-            )
+            #if os(macOS)
+            .modifier(inspectorPane)
+            #endif
             // No refresh control: the tab lists what is on the device, read again on appear and
             // whenever an offline run finishes; there is nothing on the server to sync.
             // Skeleton rows live inside the List/grid (see `listContent`/`gridContent`); the
@@ -113,6 +119,7 @@ struct OfflineTabView: FileListModeView {
                 }
             }
             .animation(DSMotion.contentReveal, value: listPhase)
+            .trackingLoading($loadingStage, isLoading: listPhase == .loading, showsSearch: listPhase.showsSearch)
             .featureToast(error: store.actionErrorMessage)
             #if os(iOS)
                 .modifier(PadOfflineChrome(
@@ -160,11 +167,11 @@ struct OfflineTabView: FileListModeView {
             #endif
                 .navigationBarTitleDisplayMode(.inline)
                 .navigationHistoryTitle(L10n.Tab.offline)
-                .task {
+                .onAppear {
+                    sourceVisibility.isScreenVisible = true
                     store.send(.onAppear)
                     offlineStore.send(.onAppear)
                 }
-                .onAppear { sourceVisibility.isScreenVisible = true }
                 .onDisappear { sourceVisibility.isScreenVisible = false }
                 // The account's folder can become known after the first listing (`me` answering, or the
                 // recorded one read at an offline launch): list it again so its files show.
@@ -187,6 +194,7 @@ struct OfflineTabView: FileListModeView {
         }
         .tint(Color.accent)
         #if os(iOS)
+            .modifier(inspectorPane)
             .modifier(PadFolderInspector(screen: store.visibleFolder))
         #endif
             .instantPushOnMac(depth: store.stack.path.count)

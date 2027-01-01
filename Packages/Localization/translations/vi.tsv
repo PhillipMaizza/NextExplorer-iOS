@@ -500,6 +500,7 @@ trashSettings.keepAllHours	Giữ mọi phiên bản (giờ)
 trashSettings.hourlyDays	Sau đó mỗi giờ một bản (ngày)
 trashSettings.dailyDays	Sau đó mỗi ngày một bản (ngày)
 trashSettings.maxPerFile	Tối đa số phiên bản mỗi tệp
+trashSettings.maxPerFileSummary	Tối đa số phiên bản mỗi tệp: %lld
 trashSettings.checkpointMinutes	Điểm kiểm tra Office (phút)
 trashSettings.tiersHelp	Sau các mức này, mỗi tuần giữ một phiên bản. Một phiên chỉnh sửa Office để lại một phiên bản, cộng một điểm kiểm tra với tần suất tối đa như vậy. Các phiên bản được ghim không bị thưa dần và không tính vào giới hạn mỗi tệp.
 trashSettings.versionsInvalid	Hãy kiểm tra các giá trị: 1 đến 720 giờ, 1 đến 365 ngày mỗi giờ, 1 đến 3650 ngày mỗi ngày, 1 đến 1000 phiên bản mỗi tệp, điểm kiểm tra từ 1 đến 1440 phút.
@@ -755,7 +756,6 @@ userManagement.tabSecurity	Bảo mật
 userManagement.tabVolumes	Volume
 userManagement.createNavigationTitle	Tạo người dùng
 userManagement.createEmailField	Email
-userManagement.createEmailPlaceholder	name@example.com
 userManagement.createUsernameField	Tên người dùng (không bắt buộc)
 userManagement.createUsernamePlaceholder	Lấy từ email
 userManagement.createPasswordPlaceholder	Ít nhất %lld ký tự
@@ -796,7 +796,6 @@ userDetail.profileDisplayNamePlaceholder	Tên hiển thị
 userDetail.profileUsernameField	Tên người dùng
 userDetail.profileUsernamePlaceholder	Tên người dùng
 userDetail.profileEmailField	Email
-userDetail.profileEmailPlaceholder	name@example.com
 userDetail.profileSave	Lưu thay đổi
 userDetail.roleAdmin	Quản trị viên
 userDetail.roleAdminSubtitle	Toàn quyền kiểm soát tệp, chia sẻ và người dùng.
@@ -855,7 +854,6 @@ userDetail.directoryPickerGoUp	Lên một thư mục
 userDetail.directoryPickerUseThis	Dùng thư mục này
 userDetail.directoryPickerOpen	Mở %@
 userDetail.directoryPickerFailed	Không thể tải các thư mục.
-userDetail.volumeEditFolderHint	Để dùng thư mục khác, hãy gỡ volume này và gán volume mới.
 userDetail.failedGrantAdmin	Không thể đặt %@ làm quản trị viên
 userDetail.failedRemoveUser	Không thể xóa %@
 userDetail.failedRecovery	Không thể cập nhật khôi phục tài khoản
@@ -1503,6 +1501,7 @@ common.increase	Tăng
 common.moreInfo	Thêm thông tin
 common.retryFailed	Thử lại các tệp bị lỗi
 common.filters	Bộ lọc
+common.resetFilters	Đặt lại bộ lọc
 common.clearFinished	Xóa mục đã xong
 versionedFiles.pathHeader	Đường dẫn
 versionedFiles.versionsHeader	Phiên bản
@@ -1703,6 +1702,7 @@ common.defaultValue	Mặc định: %@
 common.pair	%1$@, %2$@
 common.expanded	Đã mở rộng
 common.collapsed	Đã thu gọn
+common.emailPlaceholder	ten@vidu.com
 settings.otherAccounts#other	%lld tài khoản khác
 browse.searchEverywhereTitle	Không có ở đây?
 browse.searchEverywhereSubtitle	Tìm “%@” trong mọi thư mục

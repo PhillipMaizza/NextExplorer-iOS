@@ -75,6 +75,11 @@ public struct APITokensFeature {
             return now
         }
 
+        var tokenSections: (usable: [APIToken], expired: [APIToken]) {
+            let now = now
+            return (tokens.filter { !$0.isExpired(now: now) }, tokens.filter { $0.isExpired(now: now) })
+        }
+
         init(serverURL: URL, isPasswordRequired: Bool = true, phase: Phase = .loading, tokens: [APIToken] = []) {
             self.serverURL = serverURL
             self.isPasswordRequired = isPasswordRequired

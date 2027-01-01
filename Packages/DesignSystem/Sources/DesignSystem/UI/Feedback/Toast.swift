@@ -17,7 +17,7 @@ final class DSToastPresenter {
     private(set) var visibleInset: CGFloat = 0
     private(set) var host = Host.absent
     var panelHeight: CGFloat = 0
-    var accessoryHeight: CGFloat = 0
+    private var accessories: [UUID: CGFloat] = [:]
     private(set) var touch = Touch.free
     @ObservationIgnored private var requests: [Request] = []
     @ObservationIgnored private var appeared: [UUID] = []
@@ -95,6 +95,15 @@ final class DSToastPresenter {
         host == .mounted && visiblePlacement == .host
     }
 
+    var accessoryHeight: CGFloat {
+        accessories.values.max() ?? .zero
+    }
+
+    func setAccessory(_ id: UUID, height: CGFloat?) {
+        guard accessories[id] != height else { return }
+        accessories[id] = height
+    }
+
     var isHeld: Bool {
         touch == .held
     }
@@ -144,7 +153,7 @@ final class DSToastPresenter {
     }
 }
 
-private final class DSToastOwner {
+final class DSToastOwner {
     let id = UUID()
 
     deinit {
@@ -154,12 +163,10 @@ private final class DSToastOwner {
 }
 
 /// Where a toast is drawn. `screen`: by the screen that raised it. `host`: once, by the `dsToastHost` above
-/// the navigation stacks, so it keeps its place while folders are pushed and popped. `top`: under the
-/// navigation bar, clear of the buttons that raised it.
+/// the navigation stacks, so it keeps its place while folders are pushed and popped.
 public enum DSToastPlacement: Sendable {
     case screen
     case host
-    case top
 }
 
 public struct DSToastNotice: Equatable, Sendable {
@@ -221,16 +228,12 @@ private struct DSToastOverlay: View {
     }
 
     var body: some View {
-        ZStack(alignment: presenter.visiblePlacement == .top ? .top : .bottom) {
+        ZStack(alignment: .bottom) {
             // Keeps the overlay alive (and its lifecycle hooks firing) while nothing shows.
             Color.clear
                 .allowsHitTesting(false)
             if isDrawingHere, let message = presenter.visibleMessage {
-                DSToastCardView(
-                    message: message,
-                    extraBottomInset: extraBottomInset,
-                    edge: presenter.visiblePlacement == .top ? .top : .bottom
-                )
+                DSToastCardView(message: message, extraBottomInset: extraBottomInset)
             }
         }
         .animation(DSMotion.toast, value: presenter.visibleID)
@@ -300,11 +303,6 @@ private struct DSToastHostOverlay: View {
 }
 
 public extension View {
-    func liftsToasts() -> some View {
-        onGeometryChange(for: CGFloat.self, of: \.size.height) { DSToastPresenter.shared.accessoryHeight = $0 }
-            .onDisappear { DSToastPresenter.shared.accessoryHeight = .zero }
-    }
-
     /// Shows `message` as a bottom toast while not `nil`, auto clearing the binding after a
     /// few seconds. Set `message` to `nil` yourself to dismiss early. `extraBottomInset` lifts
     /// the toast above any of the screen's own bottom chrome (e.g. a breadcrumb bar) that a

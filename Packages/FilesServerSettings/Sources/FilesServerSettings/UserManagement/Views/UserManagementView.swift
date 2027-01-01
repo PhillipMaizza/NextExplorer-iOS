@@ -166,6 +166,7 @@ struct LabeledField<Content: View>: View {
                         .type(.body3(.regular), style: .primaryOnSurface)
                         .padding(.space16)
                         .presentationCompactAdaptation(.popover)
+                        .presentationBackground(Color.regularRaisedSurface)
                 }
             } else {
                 DSFieldLabel(title)

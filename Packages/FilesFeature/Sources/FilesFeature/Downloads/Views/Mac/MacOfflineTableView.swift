@@ -113,7 +113,13 @@
         }
 
         private func cell(_ column: OfflineColumn, _ row: OfflineTableRow) -> OfflineCell {
-            OfflineCell(column: column, row: row, phase: store.offlineRunPhase, favorites: favorites)
+            OfflineCell(
+                column: column,
+                row: row,
+                phase: store.offlineRunPhase,
+                favorites: favorites,
+                serverURL: store.preferences.shouldShowThumbnails ? store.serverURL : nil
+            )
         }
 
         /// A header click only reports the new order; the store owns it.

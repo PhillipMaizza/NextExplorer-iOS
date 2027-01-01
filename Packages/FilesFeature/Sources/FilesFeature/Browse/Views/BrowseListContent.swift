@@ -40,7 +40,7 @@ struct BrowseListContent<Menu: View>: View {
                                 BrowseSearchResultRows(store: store, results: lane.rows, source: source)
                             } header: {
                                 if !isFailureBannerShown {
-                                    BrowseSearchLaneHeader(lane: lane).listTitleEdge()
+                                    BrowseSearchLaneHeader(lane: lane, isListHeader: true).listTitleEdge()
                                 }
                             }
                         }

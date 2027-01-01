@@ -102,7 +102,6 @@ struct LaunchFolderRow: View {
                     .iconFrame(Constants.iconSize)
                     .foregroundStyle(Color.secondaryDS)
             }
-            .padding(.vertical, .space4)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

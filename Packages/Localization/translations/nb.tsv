@@ -515,6 +515,7 @@ trashSettings.keepAllHours	Behold hver versjon (timer)
 trashSettings.hourlyDays	Deretter én per time (dager)
 trashSettings.dailyDays	Deretter én per dag (dager)
 trashSettings.maxPerFile	Maks. antall versjoner per fil
+trashSettings.maxPerFileSummary	Maks. antall versjoner per fil: %lld
 trashSettings.checkpointMinutes	Office-sjekkpunkt (minutter)
 trashSettings.tiersHelp	Etter disse trinnene beholdes én versjon per uke. En redigeringsøkt i Office etterlater én versjon, pluss et sjekkpunkt høyst så ofte. Festede versjoner unngår uttynningen og grensen per fil.
 trashSettings.versionsInvalid	Sjekk verdiene: 1 til 720 timer, 1 til 365 dager per time, 1 til 3650 dager per dag, 1 til 1000 versjoner per fil, et sjekkpunkt fra 1 til 1440 minutter.
@@ -770,7 +771,6 @@ userManagement.tabSecurity	Sikkerhet
 userManagement.tabVolumes	Volumer
 userManagement.createNavigationTitle	Opprett bruker
 userManagement.createEmailField	E-post
-userManagement.createEmailPlaceholder	name@example.com
 userManagement.createUsernameField	Brukernavn (valgfritt)
 userManagement.createUsernamePlaceholder	Utledet fra e-post
 userManagement.createPasswordPlaceholder	Minst %lld tegn
@@ -811,7 +811,6 @@ userDetail.profileDisplayNamePlaceholder	Visningsnavn
 userDetail.profileUsernameField	Brukernavn
 userDetail.profileUsernamePlaceholder	Brukernavn
 userDetail.profileEmailField	E-post
-userDetail.profileEmailPlaceholder	name@example.com
 userDetail.profileSave	Lagre endringer
 userDetail.roleAdmin	Administrator
 userDetail.roleAdminSubtitle	Full kontroll over filer, delinger og brukere.
@@ -870,7 +869,6 @@ userDetail.directoryPickerGoUp	Opp én mappe
 userDetail.directoryPickerUseThis	Bruk denne mappen
 userDetail.directoryPickerOpen	Åpne %@
 userDetail.directoryPickerFailed	Kunne ikke laste mappene.
-userDetail.volumeEditFolderHint	Fjern dette volumet og tildel et nytt for å bruke en annen mappe.
 userDetail.failedGrantAdmin	Kunne ikke gjøre %@ til administrator
 userDetail.failedRemoveUser	Kunne ikke fjerne %@
 userDetail.failedRecovery	Kunne ikke oppdatere kontogjenopprettingen
@@ -1546,6 +1544,7 @@ common.increase	Øk
 common.moreInfo	Mer informasjon
 common.retryFailed	Prøv mislykkede filer igjen
 common.filters	Filtre
+common.resetFilters	Tilbakestill filtre
 common.clearFinished	Fjern fullførte
 versionedFiles.pathHeader	Bane
 versionedFiles.versionsHeader	Versjoner
@@ -1752,6 +1751,7 @@ common.defaultValue	Standard: %@
 common.pair	%1$@, %2$@
 common.expanded	Utvidet
 common.collapsed	Skjult
+common.emailPlaceholder	navn@eksempel.com
 settings.otherAccounts#one	%lld annen konto
 settings.otherAccounts#other	%lld andre kontoer
 browse.searchEverywhereTitle	Ikke her?

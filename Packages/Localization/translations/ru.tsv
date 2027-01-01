@@ -571,7 +571,6 @@ userManagement.tabSecurity	Безопасность
 userManagement.tabVolumes	Тома
 userManagement.createNavigationTitle	Создать пользователя
 userManagement.createEmailField	Эл. почта
-userManagement.createEmailPlaceholder	name@example.com
 userManagement.createUsernameField	Имя пользователя (необязательно)
 userManagement.createUsernamePlaceholder	Из адреса эл. почты
 userManagement.createPasswordPlaceholder	Не менее %lld символов
@@ -612,7 +611,6 @@ userDetail.profileDisplayNamePlaceholder	Отображаемое имя
 userDetail.profileUsernameField	Имя пользователя
 userDetail.profileUsernamePlaceholder	Имя пользователя
 userDetail.profileEmailField	Эл. почта
-userDetail.profileEmailPlaceholder	name@example.com
 userDetail.profileSave	Сохранить изменения
 userDetail.roleAdmin	Администратор
 userDetail.roleAdminSubtitle	Полный контроль над файлами, ссылками и пользователями.
@@ -671,7 +669,6 @@ userDetail.directoryPickerGoUp	На папку выше
 userDetail.directoryPickerUseThis	Использовать эту папку
 userDetail.directoryPickerOpen	Открыть %@
 userDetail.directoryPickerFailed	Не удалось загрузить папки.
-userDetail.volumeEditFolderHint	Чтобы использовать другую папку, удалите этот том и назначьте новый.
 userDetail.failedGrantAdmin	Не удалось сделать %@ администратором
 userDetail.failedRemoveUser	Не удалось удалить %@
 userDetail.failedRecovery	Не удалось обновить восстановление аккаунта
@@ -1217,6 +1214,7 @@ trashSettings.keepAllHours	Хранить все версии (часы)
 trashSettings.hourlyDays	Затем одну в час (дни)
 trashSettings.dailyDays	Затем одну в день (дни)
 trashSettings.maxPerFile	Не больше версий на файл
+trashSettings.maxPerFileSummary	Не больше версий на файл: %lld
 trashSettings.checkpointMinutes	Контрольная точка офиса (минуты)
 trashSettings.tiersHelp	После этих ступеней хранится одна версия в неделю. Сеанс редактирования в офисном редакторе оставляет одну версию и не чаще этого интервала контрольную точку. Закреплённые версии не прореживаются и не учитываются в лимите на файл.
 trashSettings.versionsInvalid	Проверьте значения: 1–720 часов, 1–365 дней по часу, 1–3650 дней по дню, 1–1000 версий на файл, контрольная точка 1–1440 минут.
@@ -1665,6 +1663,7 @@ common.increase	Увеличить
 common.moreInfo	Подробнее
 common.retryFailed	Повторить неудавшиеся файлы
 common.filters	Фильтры
+common.resetFilters	Сбросить фильтры
 common.clearFinished	Очистить завершённые
 versionedFiles.pathHeader	Путь
 versionedFiles.versionsHeader	Версии
@@ -1865,6 +1864,7 @@ excludedPaths.newPath	Добавить новый путь
 common.defaultValue	По умолчанию: %@
 common.expanded	Развёрнуто
 common.collapsed	Свёрнуто
+common.emailPlaceholder	name@example.com
 settings.otherAccounts#one	%lld другой аккаунт
 settings.otherAccounts#few	%lld других аккаунта
 settings.otherAccounts#many	%lld других аккаунтов

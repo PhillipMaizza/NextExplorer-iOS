@@ -92,7 +92,7 @@ public struct DSNavigationRow: View {
             }
         } icon: {
             if isLoading {
-                DSSpinner()
+                DSSpinner(size: .small)
                     .tint(role.iconColor)
                     .frame(width: .size20, height: .size20)
             } else {

@@ -74,6 +74,11 @@ public struct EmptyCard<Actions: View>: View {
 
 private struct EmptyCardIconStrip: View {
     let icons: EmptyCardIcons
+    @Environment(\.isRegularLayout) private var isRegularLayout
+
+    private var plainFill: Color {
+        isRegularLayout ? .backgroundPrimary : .backgroundSecondary
+    }
 
     var body: some View {
         tile(icons.highlighted, isHighlighted: true)
@@ -105,7 +110,7 @@ private struct EmptyCardIconStrip: View {
             .foregroundStyle(isHighlighted ? Color.onAccent : Color.secondaryDS)
             .frame(width: Metrics.tileSize, height: Metrics.tileSize)
             .background(
-                isHighlighted ? Color.accent : Color.backgroundPrimary,
+                isHighlighted ? Color.accent : plainFill,
                 in: RoundedRectangle(cornerRadius: .radiusLarge, style: .continuous)
             )
     }

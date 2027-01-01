@@ -33,6 +33,11 @@ public struct DSDynamicHeightSheet<Content: View, Header: View, Footer: View>: V
         1
     }
 
+    private enum Stop {
+        case content
+        case large
+    }
+
     private static var surface: Color {
         #if os(iOS)
             .sheetBackground
@@ -52,6 +57,9 @@ public struct DSDynamicHeightSheet<Content: View, Header: View, Footer: View>: V
     @State private var footerHeight: CGFloat = 0
     @State private var bottomInset: CGFloat = 0
     @State private var viewportHeight: CGFloat = 0
+    @State private var stop = Stop.content
+    @State private var detentHeight: CGFloat = 0
+    @State private var settledHeight: CGFloat = 0
     /// A focused text field can sit under the keyboard once it covers the lower part of the
     /// sheet. While the keyboard is up, unlock scrolling (even if the content otherwise fits)
     /// so SwiftUI's own keyboard inset can scroll the field back into view.
@@ -89,8 +97,6 @@ public struct DSDynamicHeightSheet<Content: View, Header: View, Footer: View>: V
         maxHeightFraction.map { Self.screenHeight * $0 }
     }
 
-    /// How tall the scrolling content may be before it has to scroll: the cap less the
-    /// always visible header and footer.
     private var contentAllowance: CGFloat? {
         capHeight.map { max(0, $0 - headerHeight - footerHeight - bottomInset) }
     }
@@ -122,8 +128,13 @@ public struct DSDynamicHeightSheet<Content: View, Header: View, Footer: View>: V
     }
 
     private var detents: Set<PresentationDetent> {
-        guard resolvedHeight > 0 else { return [.medium] }
-        return hasLargeDetent ? [.height(resolvedHeight), .large] : [.height(resolvedHeight)]
+        guard detentHeight > 0 else { return [.medium] }
+        return hasLargeDetent ? [.height(detentHeight), .large] : [.height(detentHeight)]
+    }
+
+    private var selectedDetent: PresentationDetent {
+        guard detentHeight > 0 else { return .medium }
+        return stop == .large && hasLargeDetent ? .large : .height(detentHeight)
     }
 
     /// A bare `GeometryReader` in the bottom `safeAreaInset` reports the whole inset region
@@ -200,8 +211,23 @@ public struct DSDynamicHeightSheet<Content: View, Header: View, Footer: View>: V
         #elseif os(macOS)
             .background(Self.surface)
         #endif
-            .presentationDetents(detents)
+            .onChange(of: resolvedHeight, initial: true) { _, height in
+                // Set during layout or while content animates, the new height is ignored.
+                DispatchQueue.main.async { resize(to: height) }
+            }
+            .presentationDetents(
+                detents,
+                selection: Binding(get: { selectedDetent }, set: { stop = $0 == .large ? .large : .content })
+            )
             .presentationDragIndicator(dragIndicator ?? (hasLargeDetent ? .visible : .hidden))
+    }
+
+    private func resize(to height: CGFloat) {
+        guard detentHeight > 0 else {
+            detentHeight = height
+            return
+        }
+        withAnimation(DSMotion.stateFade) { settledHeight = height } completion: { detentHeight = settledHeight }
     }
 
     /// Fixed mode locks `contentHeight` on the first non zero reading and ignores every later

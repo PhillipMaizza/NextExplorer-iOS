@@ -96,12 +96,12 @@ public struct SettingsView: View {
             .dsToast(
                 store.admin.userManagement?.toast,
                 onDismiss: { store.send(.admin(.userManagement(.presented(.toastDismissed)))) },
-                placement: .top
+                placement: .host
             )
             .dsToast(
                 store.security.passwordToast,
                 onDismiss: { store.send(.security(.passwordToastDismissed)) },
-                placement: .top
+                placement: .host
             )
         #if os(macOS)
             // The Settings window is its own window on the Mac, away from the main window's toast.

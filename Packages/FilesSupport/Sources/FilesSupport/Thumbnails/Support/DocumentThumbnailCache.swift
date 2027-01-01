@@ -71,6 +71,14 @@ extension DocumentThumbnailCache {
         ThumbnailRendering.firstPDFPage(at: url, maxPixel: maxPixel).map { PlatformImage(cgImage: $0) }
     }
 
+    static func renderPage(of url: URL, maxPixel: CGFloat) async -> PlatformImage? {
+        if url.pathExtension.lowercased() == Constants.pdfExtension {
+            await PDFPageRenderer.shared.render(pdfAt: url, maxPixel: maxPixel)
+        } else {
+            await renderQuickLookThumbnail(of: url, maxPixel: maxPixel)
+        }
+    }
+
     static func renderQuickLookThumbnail(of url: URL, maxPixel: CGFloat) async -> PlatformImage? {
         let request = QLThumbnailGenerator.Request(
             fileAt: url,
@@ -118,11 +126,7 @@ extension DocumentThumbnailCache {
             guard let fileURL else {
                 return nil
             }
-            let rendered = if fileURL.pathExtension.lowercased() == Constants.pdfExtension {
-                await PDFPageRenderer.shared.render(pdfAt: fileURL, maxPixel: maxPixel)
-            } else {
-                await renderQuickLookThumbnail(of: fileURL, maxPixel: maxPixel)
-            }
+            let rendered = await renderPage(of: fileURL, maxPixel: maxPixel)
             // A load stopped by a logout must not write its page back after the wipe.
             guard let rendered, !Task.isCancelled else {
                 return nil

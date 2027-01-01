@@ -5,7 +5,7 @@ import Foundation
 /// One pinned root plus how much of the offline store it accounts for, for the manage screen.
 public struct OfflinePinnedRootUsage: Equatable, Sendable, Identifiable {
     public let root: OfflinePinnedRoot
-    public let sizeBytes: Int64
+    public let sizeBytes: Int64?
     /// The date and size a pinned file was kept with; nil for a folder or a file not downloaded yet.
     public let copy: OfflineCopyMetadata?
 
@@ -13,7 +13,7 @@ public struct OfflinePinnedRootUsage: Equatable, Sendable, Identifiable {
         root.path
     }
 
-    public init(root: OfflinePinnedRoot, sizeBytes: Int64, copy: OfflineCopyMetadata? = nil) {
+    public init(root: OfflinePinnedRoot, sizeBytes: Int64?, copy: OfflineCopyMetadata? = nil) {
         self.root = root
         self.sizeBytes = sizeBytes
         self.copy = copy

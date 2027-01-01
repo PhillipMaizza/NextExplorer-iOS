@@ -17,7 +17,9 @@ extension FavoritesView {
         let lastID = favorites.last?.id
         return DSGroupedList {
             if listPhase == .loading {
-                SkeletonFileRows(entries: FavoritesSkeleton.entries)
+                if loadingStage == .due {
+                    SkeletonFileRows(entries: FavoritesSkeleton.entries)
+                }
             } else {
                 ForEach(favorites) { favorite in
                     FavoriteListRow(
@@ -51,7 +53,9 @@ extension FavoritesView {
         ScrollView {
             FileGrid(.folders) {
                 if listPhase == .loading {
-                    SkeletonGridCells(entries: FavoritesSkeleton.entries)
+                    if loadingStage == .due {
+                        SkeletonGridCells(entries: FavoritesSkeleton.entries)
+                    }
                 } else {
                     favoriteCells
                 }

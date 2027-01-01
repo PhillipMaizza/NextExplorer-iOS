@@ -32,18 +32,11 @@ struct ExcludedPathsEditor: View {
                     Text(emptyTitle)
                         .type(.body3(.regular), style: .tertiary)
                 }
-                ForEach(displayedPaths.filter(checkedPaths.contains), id: \.self) { path in
-                    HStack(spacing: ServerSettingsMetrics.rowSpacing) {
-                        pathLabel(path)
-                        Spacer(minLength: ServerSettingsMetrics.rowSpacing)
-                        Button { onToggle(path) } label: {
-                            IconKit.removeCircle
-                                .iconFrame(.iconMedium)
-                                .foregroundStyle(Color.negative)
-                                .dsMinimumHitTarget()
-                        }
-                        .buttonStyle(DSPressableButtonStyle())
-                        .accessibilityLabel(L10n.UserDetail.volumeRemoveAccessibility(path))
+                FlushRows(edges: .top) {
+                    ForEach(displayedPaths.filter(checkedPaths.contains), id: \.self) { path in
+                        addedPath(path)
+                            .padding(.vertical, ServerSettingsMetrics.choiceRowVerticalPadding)
+                        Divider()
                     }
                 }
                 VStack(spacing: ServerSettingsMetrics.rowSpacing) {
@@ -61,6 +54,21 @@ struct ExcludedPathsEditor: View {
         }
         .settingsDimmed(!isEnabled)
         .disabled(!isEnabled)
+    }
+
+    private func addedPath(_ path: String) -> some View {
+        HStack(spacing: ServerSettingsMetrics.rowSpacing) {
+            pathLabel(path)
+            Spacer(minLength: ServerSettingsMetrics.rowSpacing)
+            Button { onToggle(path) } label: {
+                IconKit.removeCircle
+                    .iconFrame(.size20)
+                    .foregroundStyle(Color.negative)
+                    .dsMinimumHitTarget()
+            }
+            .buttonStyle(DSPressableButtonStyle())
+            .accessibilityLabel(L10n.UserDetail.volumeRemoveAccessibility(path))
+        }
     }
 
     private func pathLabel(_ path: String) -> some View {

@@ -24,11 +24,13 @@ public struct SkeletonEntry: Hashable, Sendable {
 /// scroll container, which fights the navigation bar's large title. The shine is suppressed under
 /// Reduce Motion.
 public struct SkeletonFileRows: View {
-    public init(entries: [SkeletonEntry]) {
+    public init(entries: [SkeletonEntry], shouldWrapText: Bool = false) {
         self.entries = entries
+        self.shouldWrapText = shouldWrapText
     }
 
     let entries: [SkeletonEntry]
+    let shouldWrapText: Bool
 
     public var body: some View {
         ForEach(Array(entries.enumerated()), id: \.offset) { index, entry in
@@ -36,7 +38,8 @@ public struct SkeletonFileRows: View {
                 name: entry.name,
                 isDirectory: entry.isDirectory,
                 subtitle: entry.subtitle,
-                kind: entry.isDirectory ? nil : ""
+                kind: entry.isDirectory ? nil : "",
+                shouldWrapText: shouldWrapText
             )
             .redacted(reason: .placeholder)
             .shimmering()
@@ -55,11 +58,16 @@ public struct SkeletonGridCells: View {
 
     public var body: some View {
         ForEach(Array(entries.enumerated()), id: \.offset) { index, entry in
-            GridCellView(name: entry.name, isDirectory: entry.isDirectory, kind: entry.isDirectory ? nil : "")
-                .dsGridTile()
-                .redacted(reason: .placeholder)
-                .shimmering()
-                .spokenAsLoading(isFirst: index == 0)
+            GridCellView(
+                name: entry.name,
+                isDirectory: entry.isDirectory,
+                kind: entry.isDirectory ? nil : "",
+                subtitle: entry.subtitle
+            )
+            .dsGridTile()
+            .redacted(reason: .placeholder)
+            .shimmering()
+            .spokenAsLoading(isFirst: index == 0)
         }
     }
 }

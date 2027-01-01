@@ -122,7 +122,7 @@
             }
             .onChange(of: entryFailure) { _, failure in
                 guard let failure else { return }
-                toastMessage = .briefFailure(failure)
+                toastMessage = .briefFailure(message: failure)
                 store.send(.backButtonTapped)
             }
             .task { store.send(.task) }

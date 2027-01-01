@@ -547,7 +547,6 @@ userManagement.tabSecurity	Beveiliging
 userManagement.tabVolumes	Volumes
 userManagement.createNavigationTitle	Gebruiker aanmaken
 userManagement.createEmailField	E-mail
-userManagement.createEmailPlaceholder	naam@voorbeeld.com
 userManagement.createUsernameField	Gebruikersnaam (optioneel)
 userManagement.createUsernamePlaceholder	Afgeleid van e-mail
 userManagement.createPasswordPlaceholder	Minstens %lld tekens
@@ -588,7 +587,6 @@ userDetail.profileDisplayNamePlaceholder	Weergavenaam
 userDetail.profileUsernameField	Gebruikersnaam
 userDetail.profileUsernamePlaceholder	Gebruikersnaam
 userDetail.profileEmailField	E-mail
-userDetail.profileEmailPlaceholder	naam@voorbeeld.com
 userDetail.profileSave	Wijzigingen bewaren
 userDetail.roleAdmin	Beheerder
 userDetail.roleAdminSubtitle	Volledige controle over bestanden, deellinks en gebruikers.
@@ -647,7 +645,6 @@ userDetail.directoryPickerGoUp	Eén map omhoog
 userDetail.directoryPickerUseThis	Deze map gebruiken
 userDetail.directoryPickerOpen	%@ openen
 userDetail.directoryPickerFailed	Kan de mappen niet laden.
-userDetail.volumeEditFolderHint	Verwijder dit volume en wijs een nieuw toe om een andere map te gebruiken.
 userDetail.failedGrantAdmin	Kan %@ geen beheerder maken
 userDetail.failedRemoveUser	Kan %@ niet verwijderen
 userDetail.failedRecovery	Kan accountherstel niet bijwerken
@@ -1173,6 +1170,7 @@ trashSettings.keepAllHours	Elke versie bewaren (uren)
 trashSettings.hourlyDays	Daarna één per uur (dagen)
 trashSettings.dailyDays	Daarna één per dag (dagen)
 trashSettings.maxPerFile	Maximaal aantal versies per bestand
+trashSettings.maxPerFileSummary	Maximaal aantal versies per bestand: %lld
 trashSettings.checkpointMinutes	Office-tussenstand (minuten)
 trashSettings.tiersHelp	Na deze stappen wordt één versie per week bewaard. Een Office-bewerksessie laat één versie achter, plus hooguit zo vaak een tussenstand. Vastgezette versies ontsnappen aan het uitdunnen en aan de limiet per bestand.
 trashSettings.versionsInvalid	Controleer de waarden: 1 tot 720 uur, 1 tot 365 dagen per uur, 1 tot 3650 dagen per dag, 1 tot 1000 versies per bestand, een tussenstand van 1 tot 1440 minuten.
@@ -1575,6 +1573,7 @@ common.increase	Verhogen
 common.moreInfo	Meer info
 common.retryFailed	Mislukte bestanden opnieuw proberen
 common.filters	Filters
+common.resetFilters	Herstel filters
 common.clearFinished	Voltooide wissen
 versionedFiles.pathHeader	Pad
 versionedFiles.versionsHeader	Versies
@@ -1767,6 +1766,7 @@ excludedPaths.newPath	Een nieuw pad toevoegen
 common.defaultValue	Standaard: %@
 common.expanded	Uitgevouwen
 common.collapsed	Samengevouwen
+common.emailPlaceholder	naam@voorbeeld.com
 settings.otherAccounts#one	%lld ander account
 settings.otherAccounts#other	%lld andere accounts
 browse.searchEverywhereTitle	Niet hier?

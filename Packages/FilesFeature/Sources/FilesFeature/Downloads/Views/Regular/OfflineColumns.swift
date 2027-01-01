@@ -70,6 +70,7 @@ struct OfflineCell: View {
     let row: OfflineTableRow
     let phase: OfflineDownloadProgress.Phase
     let favorites: IdentifiedArrayOf<Favorite>
+    var serverURL: URL?
     var matchedSource: PreviewMatchedSource?
 
     var body: some View {
@@ -91,7 +92,7 @@ struct OfflineCell: View {
                 .truncationMode(.head)
                 .foregroundStyle(.secondary)
         case .size:
-            Text(FileSizeFormat.string(row.sortSize))
+            Text(row.size.map(FileSizeFormat.string) ?? "")
                 .foregroundStyle(.secondary)
                 .monospacedDigit()
         }
@@ -100,14 +101,14 @@ struct OfflineCell: View {
     private var icon: some View {
         Group {
             switch row {
-            case let .pinned(usage) where usage.root.isDirectory:
-                if let favorite = favorites.first(where: { $0.path == usage.root.path }) {
+            case let .pinned(usage):
+                if let file = usage.thumbnailFile {
+                    FileTile(item: file, serverURL: serverURL)
+                } else if let favorite = favorites.first(where: { $0.path == usage.root.path }) {
                     FavoriteTile(favorite: favorite)
                 } else {
                     ItemTile(kind: usage.kind, isDirectory: true, size: BrowseTableMetrics.tileSize)
                 }
-            case let .pinned(usage):
-                ItemTile(kind: usage.kind, isDirectory: false, size: BrowseTableMetrics.tileSize)
             case let .saved(download):
                 ItemTile(name: download.fileName, isDirectory: false)
             }

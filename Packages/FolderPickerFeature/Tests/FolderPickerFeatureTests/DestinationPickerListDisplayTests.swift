@@ -59,6 +59,17 @@ struct DestinationPickerListDisplayTests: DestinationPickerTestHelpers {
         #expect(state.statusMessage == SearchHint.tooShort)
     }
 
+    @Test("The iPhone says why a folder refuses the items, not that a folder is still to be chosen", arguments: [
+        ("", nil),
+        (SampleName.photos, L10n.Browse.destinationPickerIntoItself),
+    ] as [(String, String?)])
+    func phoneRefusal(folder: String, message: String?) {
+        var state = DestinationPickerFeature.State(serverURL: serverURL, items: [self.folder(SampleName.photos)])
+        state.directoryPath = folder
+        finishLoad(&state, folders: [])
+        #expect(state.phoneRefusalMessage == message)
+    }
+
     @Test("The root notice shows for an upload at the root without a search")
     func rootNotice() {
         var state = DestinationPickerFeature.State(serverURL: serverURL, uploadStartingAt: "")

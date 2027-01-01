@@ -219,7 +219,10 @@ struct LoginCredentialsPage: View {
             isInvalid: isIdentifierFieldInvalid,
             isFocused: focusedField == .identifier
         ) {
-            TextField(text: $store.identifier) {
+            TextField(
+                text: $store.identifier,
+                prompt: Text(verbatim: L10n.Common.emailPlaceholder).foregroundStyle(Color.tertiaryText)
+            ) {
                 EmptyView()
             }
             .textFieldStyle(.plain)
@@ -252,9 +255,7 @@ struct LoginCredentialsPage: View {
                 ZStack(alignment: .leading) {
                     SecureField(
                         text: $store.password,
-                        prompt: screen == .phone
-                            ? nil
-                            : Text(Constants.maskedPasswordPlaceholder).foregroundStyle(Color.tertiaryText)
+                        prompt: Text(Constants.maskedPasswordPlaceholder).foregroundStyle(Color.tertiaryText)
                     ) {
                         EmptyView()
                     }
@@ -271,9 +272,7 @@ struct LoginCredentialsPage: View {
 
                     TextField(
                         text: $store.password,
-                        prompt: screen == .phone
-                            ? nil
-                            : Text(Constants.maskedPasswordPlaceholder).foregroundStyle(Color.tertiaryText)
+                        prompt: Text(Constants.maskedPasswordPlaceholder).foregroundStyle(Color.tertiaryText)
                     ) {
                         EmptyView()
                     }

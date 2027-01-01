@@ -39,9 +39,11 @@ struct OfflineManageView: View {
                             )
                         }
                     } footer: {
-                        Text(L10n.Offline.available(FileSizeFormat.string(store.totalBytes)))
-                            .type(.body3(.regular), style: .tertiary)
-                            .listFooterEdge()
+                        if let totalBytes = store.totalBytes {
+                            Text(L10n.Offline.available(FileSizeFormat.string(totalBytes)))
+                                .type(.body3(.regular), style: .tertiary)
+                                .listFooterEdge()
+                        }
                     }
                     .listRowBackground(Color.backgroundSecondary)
                 }
@@ -79,7 +81,7 @@ struct OfflineManageRow: View {
     let actions: OfflinePinnedActions
 
     private var subtitle: String {
-        let size = FileSizeFormat.string(usage.sizeBytes)
+        let size = usage.sizeBytes.map(FileSizeFormat.string) ?? L10n.Common.loading
         let parent = usage.parentPath
         let parts = [size, parent.isEmpty ? nil : parent, syncState.title].compactMap(\.self)
         return parts.joined(separator: InspectorMetrics.separator)

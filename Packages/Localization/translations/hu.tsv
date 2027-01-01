@@ -515,6 +515,7 @@ trashSettings.keepAllHours	Minden verzió megtartása (óra)
 trashSettings.hourlyDays	Utána óránként egy (nap)
 trashSettings.dailyDays	Utána naponta egy (nap)
 trashSettings.maxPerFile	Legfeljebb ennyi verzió fájlonként
+trashSettings.maxPerFileSummary	Legfeljebb ennyi verzió fájlonként: %lld
 trashSettings.checkpointMinutes	Office-ellenőrzőpont (perc)
 trashSettings.tiersHelp	Ezek a szintek után hetente egy verzió marad meg. Egy Office-szerkesztési munkamenet egy verziót hagy hátra, plusz egy ellenőrzőpontot legfeljebb ilyen gyakran. A kitűzött verziókra nem vonatkozik a ritkítás és a fájlonkénti korlát.
 trashSettings.versionsInvalid	Ellenőrizze az értékeket: 1–720 óra, 1–365 nap óránként, 1–3650 nap naponta, 1–1000 verzió fájlonként, ellenőrzőpont 1–1440 perc.
@@ -770,7 +771,6 @@ userManagement.tabSecurity	Biztonság
 userManagement.tabVolumes	Kötetek
 userManagement.createNavigationTitle	Felhasználó létrehozása
 userManagement.createEmailField	E-mail
-userManagement.createEmailPlaceholder	name@example.com
 userManagement.createUsernameField	Felhasználónév (nem kötelező)
 userManagement.createUsernamePlaceholder	Az e-mailből származtatva
 userManagement.createPasswordPlaceholder	Legalább %lld karakter
@@ -811,7 +811,6 @@ userDetail.profileDisplayNamePlaceholder	Megjelenített név
 userDetail.profileUsernameField	Felhasználónév
 userDetail.profileUsernamePlaceholder	Felhasználónév
 userDetail.profileEmailField	E-mail
-userDetail.profileEmailPlaceholder	name@example.com
 userDetail.profileSave	Módosítások mentése
 userDetail.roleAdmin	Rendszergazda
 userDetail.roleAdminSubtitle	Teljes irányítás a fájlok, megosztások és felhasználók felett.
@@ -870,7 +869,6 @@ userDetail.directoryPickerGoUp	Egy mappával feljebb
 userDetail.directoryPickerUseThis	Mappa használata
 userDetail.directoryPickerOpen	%@ megnyitása
 userDetail.directoryPickerFailed	A mappákat nem sikerült betölteni.
-userDetail.volumeEditFolderHint	Másik mappa használatához távolítsa el ezt a kötetet, és rendeljen hozzá egy újat.
 userDetail.failedGrantAdmin	Nem sikerült rendszergazdává tenni: %@
 userDetail.failedRemoveUser	Nem sikerült eltávolítani: %@
 userDetail.failedRecovery	Nem sikerült frissíteni a fiók-helyreállítást
@@ -1546,6 +1544,7 @@ common.increase	Növelés
 common.moreInfo	További információ
 common.retryFailed	Sikertelen fájlok újrapróbálása
 common.filters	Szűrők
+common.resetFilters	Szűrők visszaállítása
 common.clearFinished	Befejezettek törlése
 versionedFiles.pathHeader	Útvonal
 versionedFiles.versionsHeader	Verziók
@@ -1752,6 +1751,7 @@ common.defaultValue	Alapértelmezett: %@
 common.pair	%1$@, %2$@
 common.expanded	Kibontva
 common.collapsed	Összecsukva
+common.emailPlaceholder	nev@pelda.com
 settings.otherAccounts#one	%lld másik fiók
 settings.otherAccounts#other	%lld másik fiók
 browse.searchEverywhereTitle	Nincs itt?

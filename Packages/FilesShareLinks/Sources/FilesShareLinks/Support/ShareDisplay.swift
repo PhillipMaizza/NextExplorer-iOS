@@ -179,7 +179,7 @@ public extension Share {
             dateModified: modified ?? updatedAt,
             size: size,
             kind: kind,
-            supportsThumbnail: FileItem.isImageKind(kind) || FileItem.isVideoKind(kind) || FileItem.isAudioKind(kind)
+            supportsThumbnail: FileItem.isServerThumbnailKind(kind) || FileItem.isAudioKind(kind)
         )
     }
 

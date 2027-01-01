@@ -27,7 +27,8 @@ struct ShareFactTile: View {
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(Metrics.padding)
+            .padding(.horizontal, Metrics.padding)
+            .padding(.vertical, .space16)
             .background(RoundedRectangle(cornerRadius: .radiusCard).fill(Color.backgroundSecondary))
         }
         .accessibilityElement(children: .combine)
@@ -43,34 +44,44 @@ struct ShareRecipientList: View {
     var body: some View {
         VStack(alignment: .leading, spacing: .space8) {
             DSFieldLabel(title)
-            VStack(spacing: .space12) {
+            Group {
                 if recipients.isEmpty {
-                    row(name: audienceTitle) {
-                        audienceIcon
-                            .resizable().scaledToFit()
-                            .foregroundStyle(Color.accent)
-                            .frame(width: Metrics.iconSize, height: Metrics.iconSize)
-                            .frame(width: Metrics.avatarSize, height: Metrics.avatarSize)
-                            .background(Circle().fill(Color.accent.opacity(.opacityFaint)))
-                    }
+                    audienceRow
                 } else {
-                    ForEach(recipients) { user in
-                        row(name: user.displayLabel) { AvatarView.person(user.displayLabel, size: Metrics.avatarSize) }
-                    }
+                    people
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(Metrics.padding)
-            .background(RoundedRectangle(cornerRadius: .radiusCard).fill(Color.backgroundSecondary))
+            .background(Color.backgroundSecondary)
+            .clipShape(RoundedRectangle(cornerRadius: .radiusCard))
         }
     }
 
-    private func row(name: String, @ViewBuilder avatar: () -> some View) -> some View {
+    private var audienceRow: some View {
         HStack(spacing: .space12) {
-            avatar()
-            Text(name).type(.body2(.regular), style: .primaryOnSurface).lineLimit(1)
-            Spacer(minLength: 0)
+            audienceIcon
+                .resizable().scaledToFit()
+                .foregroundStyle(Color.accent)
+                .frame(width: Metrics.iconSize, height: Metrics.iconSize)
+                .frame(width: Metrics.avatarSize, height: Metrics.avatarSize)
+                .background(Circle().fill(Color.accent.opacity(.opacityFaint)))
+            Text(audienceTitle).type(.body2(.regular), style: .primaryOnSurface).lineLimit(1)
         }
+        .padding(Metrics.padding)
+    }
+
+    private var people: some View {
+        ScrollView(.horizontal) {
+            HStack(alignment: .top, spacing: .space12) {
+                ForEach(recipients) { user in
+                    SharePersonTile(name: user.displayLabel)
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(user.displayLabel)
+                }
+            }
+            .padding(.space16)
+        }
+        .scrollIndicators(.hidden)
     }
 }
 

@@ -6,13 +6,20 @@ import SwiftUI
 private enum Metrics {
     static let shape = RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
     static let copiedHold: Duration = .milliseconds(1500)
+    static let singleLineScale: CGFloat = 0.5
 }
 
 public struct CopyField: View {
+    public enum Lines {
+        case wrapped
+        case single
+    }
+
     private let text: AttributedString
     private let copyLabel: String
     private let copiedLabel: String
     private let isCopied: Bool?
+    private let lines: Lines
     private let onCopy: () -> Void
     @State private var hasJustCopied = false
 
@@ -21,12 +28,14 @@ public struct CopyField: View {
         copyLabel: String = L10n.Common.copy,
         copiedLabel: String = L10n.Common.copied,
         isCopied: Bool? = nil,
+        lines: Lines = .wrapped,
         onCopy: @escaping () -> Void
     ) {
         self.text = text
         self.copyLabel = copyLabel
         self.copiedLabel = copiedLabel
         self.isCopied = isCopied
+        self.lines = lines
         self.onCopy = onCopy
     }
 
@@ -35,6 +44,7 @@ public struct CopyField: View {
         copyLabel: String = L10n.Common.copy,
         copiedLabel: String = L10n.Common.copied,
         isCopied: Bool? = nil,
+        lines: Lines = .wrapped,
         onCopy: @escaping () -> Void
     ) {
         self.init(
@@ -42,6 +52,7 @@ public struct CopyField: View {
             copyLabel: copyLabel,
             copiedLabel: copiedLabel,
             isCopied: isCopied,
+            lines: lines,
             onCopy: onCopy
         )
     }
@@ -54,6 +65,9 @@ public struct CopyField: View {
                 .type(.body3(.regular))
                 .monospaced()
                 .textSelection(.enabled)
+                .lineLimit(lines == .single ? 1 : nil)
+                .minimumScaleFactor(lines == .single ? Metrics.singleLineScale : 1)
+                .truncationMode(.middle)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .environment(\.layoutDirection, .leftToRight)

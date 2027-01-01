@@ -60,6 +60,7 @@ private struct SharedRailButton: View {
     let isSelected: Bool
     let isCompact: Bool
     let onTap: () -> Void
+    @Environment(\.redactionReasons) private var redactionReasons
 
     private var innerSize: CGFloat {
         (isCompact ? Constants.compactCircleSize : Constants.circleSize) - 2 * (Constants.ringWidth + Constants.ringGap)
@@ -82,7 +83,11 @@ private struct SharedRailButton: View {
                         )
                     }
                     .padding(Constants.ringWidth)
-                    .overlay(alignment: .bottomTrailing) { countBadge }
+                    .overlay(alignment: .bottomTrailing) {
+                        if !redactionReasons.contains(.placeholder) {
+                            countBadge
+                        }
+                    }
                 Text(label)
                     .type(.caption(isSelected ? .bold : .regular), style: isSelected ? .primaryOnSurface : .secondary)
                     .lineLimit(2)

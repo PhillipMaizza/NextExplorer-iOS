@@ -586,6 +586,7 @@ trashSettings.keepAllHours	Keep every version (hours)
 trashSettings.hourlyDays	Then one per hour (days)
 trashSettings.dailyDays	Then one per day (days)
 trashSettings.maxPerFile	Versions per file at most
+trashSettings.maxPerFileSummary	Versions per file at most: %lld
 trashSettings.checkpointMinutes	Office checkpoint (minutes)
 trashSettings.tiersHelp	After these tiers, one version per week is kept. An office editing session leaves one version, plus a checkpoint at most this often. Pinned versions escape the thinning and the per-file limit.
 trashSettings.versionsInvalid	Check the values: 1 to 720 hours, 1 to 365 days per hour, 1 to 3650 days per day, 1 to 1000 versions per file, a checkpoint from 1 to 1440 minutes.
@@ -897,7 +898,6 @@ userManagement.tabSecurity	Security
 userManagement.tabVolumes	Volumes
 userManagement.createNavigationTitle	Create user
 userManagement.createEmailField	Email
-userManagement.createEmailPlaceholder	name@example.com
 userManagement.createUsernameField	Username (optional)
 userManagement.createUsernamePlaceholder	Derived from email
 userManagement.createPasswordPlaceholder	At least %lld characters
@@ -940,7 +940,6 @@ userDetail.profileDisplayNamePlaceholder	Display name
 userDetail.profileUsernameField	Username
 userDetail.profileUsernamePlaceholder	Username
 userDetail.profileEmailField	Email
-userDetail.profileEmailPlaceholder	name@example.com
 userDetail.profileSave	Save changes
 userDetail.roleAdmin	Administrator
 userDetail.roleAdminSubtitle	Full control over files, shares and users.
@@ -999,7 +998,6 @@ userDetail.directoryPickerGoUp	Up one folder
 userDetail.directoryPickerUseThis	Use this folder
 userDetail.directoryPickerOpen	Open %@
 userDetail.directoryPickerFailed	Couldn't load folders.
-userDetail.volumeEditFolderHint	To use another folder, remove this volume and assign a new one.
 userDetail.failedGrantAdmin	Couldn't make %@ an administrator
 userDetail.failedRemoveUser	Couldn't remove %@
 userDetail.failedRecovery	Couldn't update account recovery
@@ -1545,10 +1543,12 @@ common.add	Add
 common.moreInfo	More info
 common.retryFailed	Try failed files again
 common.filters	Filters
+common.resetFilters	Reset filters
 common.minimize	Minimize
 common.clearFinished	Clear finished
 common.expanded	Expanded
 common.collapsed	Collapsed
+common.emailPlaceholder	name@example.com
 shareUpload.sessionUnreadable	NextExplorer couldn't read your sign in on this device. Open NextExplorer once, then share again.
 shareUpload.keepOpen	Keep this open until preparing finishes.
 shareUpload.checking	Checking connection to %@…

@@ -95,8 +95,8 @@ struct MainTabShellTests: MainTabTestSupport {
         }
         await store.receive(\.offline.delegate.runChanged)
         await store.receive(\.transfers.queueActivityChanged) { $0.transfers.closedTransfers = [] }
-        await store.receive(\.offlineManage.onAppear)
-        await store.receive(\.offlineManage.usagesLoaded) { $0.offlineManage.phase = .loaded }
+        await store.receive(\.offlineManage.onAppear) { $0.offlineManage.phase = .loaded }
+        await store.receive(\.offlineManage.usagesLoaded)
     }
 
     @Test("The offline activity shows as soon as a run is downloading and hides when it ends")
@@ -112,8 +112,8 @@ struct MainTabShellTests: MainTabTestSupport {
         }
         await store.receive(\.offline.delegate.runChanged)
         await store.receive(\.transfers.queueActivityChanged)
-        await store.receive(\.offlineManage.onAppear)
-        await store.receive(\.offlineManage.usagesLoaded) { $0.offlineManage.phase = .loaded }
+        await store.receive(\.offlineManage.onAppear) { $0.offlineManage.phase = .loaded }
+        await store.receive(\.offlineManage.usagesLoaded)
         #expect(store.state.showsDownloadActivity)
 
         await store.send(.offline(.completed)) {
@@ -318,5 +318,12 @@ struct MainTabShellTests: MainTabTestSupport {
         #expect(failed.isTransferRingVisible)
         #expect(failed.hasTransferFailures)
         #expect(failed.transferSheetEntry == .uploads)
+
+        let offlineFailed = makeState { state in
+            state.$offlineProgress.withLock { $0.phase = .failed("x") }
+        }
+        #expect(offlineFailed.isTransferRingVisible)
+        #expect(offlineFailed.transferRingActivity == .failed)
+        #expect(offlineFailed.transferSheetEntry == .downloads)
     }
 }

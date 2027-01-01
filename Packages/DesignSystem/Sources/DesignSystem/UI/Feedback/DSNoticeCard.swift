@@ -2,8 +2,14 @@ import CoreModels
 import Localization
 import SwiftUI
 
+private enum Metrics {
+    static let regularHalo: CGFloat = .size40
+    static let phoneHalo: CGFloat = .size32
+}
+
 public struct DSNoticeCard: View {
     @Environment(\.isRegularLayout) private var isRegularLayout
+    @Environment(\.colorScheme) private var colorScheme
 
     let message: DSToastMessage
     let closeLabel: String
@@ -22,35 +28,50 @@ public struct DSNoticeCard: View {
         self.onClose = onClose
     }
 
+    private var haloSize: CGFloat {
+        isRegularLayout ? Metrics.regularHalo : Metrics.phoneHalo
+    }
+
+    private var icon: Image? {
+        isRegularLayout ? message.icon : message.phoneIcon
+    }
+
     public var body: some View {
         HStack(alignment: .top, spacing: .space12) {
-            halo
-            VStack(alignment: .leading, spacing: .space4) {
-                Text(message.text)
-                    .type(.body2(.semibold))
-                    .foregroundStyle(Color.primaryDS)
-                    .accessibilityIdentifier(AccessibilityIdentifiers.Toast.message)
-                if let transfer = message.transfer {
-                    transferProgress(transfer)
-                } else if let detail = message.detail {
-                    Text(detail)
-                        .type(.body3(.regular))
-                        .foregroundStyle(Color.secondaryDS)
-                }
-                actionButton
+            HStack(alignment: isRegularLayout ? .top : .center, spacing: .space12) {
+                halo
+                texts
             }
-            .fixedSize(horizontal: false, vertical: true)
-            .frame(maxWidth: .infinity, minHeight: .size40, alignment: .leading)
             if !message.isPersistent, isRegularLayout || message.transfer?.phase != .running {
                 DSCloseButton(size: .small, accessibilityLabel: closeLabel, action: onClose)
-                    .frame(height: .size40)
+                    .frame(height: haloSize)
                     .accessibilityIdentifier(AccessibilityIdentifiers.Toast.close)
             }
         }
         .padding(.horizontal, .space16)
         .padding(.vertical, .space12)
         .background { surface }
+        .environment(\.colorScheme, isRegularLayout ? colorScheme : .dark)
         .accessibilityElement(children: .contain)
+    }
+
+    private var texts: some View {
+        VStack(alignment: .leading, spacing: .space4) {
+            Text(message.text)
+                .type(.body2(.semibold))
+                .foregroundStyle(Color.primaryDS)
+                .accessibilityIdentifier(AccessibilityIdentifiers.Toast.message)
+            if let transfer = message.transfer {
+                transferProgress(transfer)
+            } else if let detail = message.detail {
+                Text(detail)
+                    .type(.body3(.regular))
+                    .foregroundStyle(Color.secondaryDS)
+            }
+            actionButton
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: .infinity, minHeight: haloSize, alignment: .leading)
     }
 
     private var surface: some View {
@@ -65,9 +86,9 @@ public struct DSNoticeCard: View {
     private var halo: some View {
         Circle()
             .fill(message.cardTint.opacity(.opacityFaint))
-            .regularSquare(.size40)
+            .regularSquare(haloSize)
             .overlay {
-                if let icon = message.icon {
+                if let icon {
                     icon
                         .iconFrame(.iconSmall)
                         .foregroundStyle(message.tint)
@@ -78,16 +99,24 @@ public struct DSNoticeCard: View {
             .accessibilityHidden(true)
     }
 
-    @ViewBuilder
     private func transferProgress(_ transfer: DSToastMessage.Transfer) -> some View {
-        DSProgressBar(value: transfer.fraction)
-            .padding(.vertical, .space4)
-        if let fraction = transfer.fraction {
-            Text(fraction.formatted(.percent.precision(.fractionLength(0))))
-                .type(.caption(.regular))
-                .foregroundStyle(Color.secondaryDS)
-                .monospacedDigit()
+        HStack(spacing: .space8) {
+            DSProgressBar(value: transfer.fraction)
+                .padding(.vertical, .space4)
+            if let fraction = transfer.fraction {
+                percentLabel(1)
+                    .hidden()
+                    .overlay(alignment: .trailing) { percentLabel(fraction) }
+            }
         }
+    }
+
+    private func percentLabel(_ fraction: Double) -> some View {
+        Text(fraction.formatted(.percent.precision(.fractionLength(0))))
+            .type(.caption(.regular))
+            .foregroundStyle(Color.secondaryDS)
+            .monospacedDigit()
+            .fixedSize()
     }
 
     @ViewBuilder

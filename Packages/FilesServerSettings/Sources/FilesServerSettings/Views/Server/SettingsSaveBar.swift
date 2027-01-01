@@ -60,7 +60,7 @@ extension View {
     func settingsSaveBar(_ bar: SettingsSaveBar, isShown: Bool = true) -> some View {
         safeAreaInset(edge: .bottom, spacing: .zero) {
             if isShown {
-                bar
+                bar.liftsToasts()
             }
         }
     }

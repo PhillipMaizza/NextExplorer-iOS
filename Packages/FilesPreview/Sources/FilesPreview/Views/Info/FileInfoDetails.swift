@@ -99,7 +99,7 @@ struct FileInfoDetails: View {
             }
 
             if let image = metadata.image {
-                factsCard {
+                mediaCard {
                     if let width = image.width, let height = image.height {
                         row(L10n.FileInfo.rowDimensions, "\(width) × \(height)")
                     }
@@ -124,7 +124,7 @@ struct FileInfoDetails: View {
             }
 
             if let video = metadata.video {
-                factsCard {
+                mediaCard {
                     if let width = video.width, let height = video.height {
                         row(L10n.FileInfo.rowDimensions, "\(width) × \(height)")
                     }
@@ -223,6 +223,20 @@ struct FileInfoDetails: View {
             DSFactCard(content: content)
         } else {
             card(content)
+        }
+    }
+
+    @ViewBuilder
+    private func mediaCard(@ViewBuilder _ content: () -> some View) -> some View {
+        if layout == .phone {
+            VStack(alignment: .leading, spacing: .space8) {
+                DSFieldLabel(L10n.Settings.sectionInfo)
+                    .accessibilityAddTraits(.isHeader)
+                factsCard(content)
+            }
+            .padding(.top, .space8)
+        } else {
+            factsCard(content)
         }
     }
 

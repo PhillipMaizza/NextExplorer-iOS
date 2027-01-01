@@ -24,6 +24,7 @@ struct FavoritesView: FileListModeView {
     @State var pullOffset: CGFloat = 0
     @Namespace var previewTransition
     @State var sourceVisibility = PreviewSourceVisibility()
+    @State var loadingStage = LoadingStage.initial
     @Environment(\.isRegularLayout) var isRegularLayout
 
     /// The one screen state, derived from the store: skeleton until the first response lands
@@ -98,7 +99,13 @@ struct FavoritesView: FileListModeView {
     var rootContent: some View {
         Group {
             if store.isSearching {
-                FavoritesSearchResultsList(store: store, phase: listPhase, pullOffset: $pullOffset, zoom: zoom)
+                FavoritesSearchResultsList(
+                    store: store,
+                    phase: listPhase,
+                    loadingStage: loadingStage,
+                    pullOffset: $pullOffset,
+                    zoom: zoom
+                )
             } else {
                 FileListModeContent(
                     isTable: isTable,
@@ -115,6 +122,7 @@ struct FavoritesView: FileListModeView {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .trackingLoading($loadingStage, isLoading: listPhase == .loading, showsSearch: listPhase.showsSearch)
         .overlay {
             if isTable || !isRegularLayout {
                 stateOverlay
@@ -129,7 +137,10 @@ struct FavoritesView: FileListModeView {
                     : L10n.Shared
                         .itemCount(store.displayedFavorites.count),
                 searchText: $store.search.searchQuery.sending(\.search.searchQueryChanged),
-                shouldShowSearchField: listPhase.showsSearch,
+                shouldShowSearchField: loadingStage.showsSearch(
+                    listPhase.showsSearch,
+                    isLoading: listPhase == .loading
+                ),
                 shouldFadeIntoContent: !isTable,
                 isSearchPending: store.isSearchPending,
                 inspector: store.inspectorToggle

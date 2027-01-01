@@ -20,7 +20,7 @@ private enum Constants {
 /// design system idiom. Two screens: the form, then (`store.createdShare != nil`) the
 /// created link confirmation.
 public struct CreateShareLinkSheet: View {
-    let store: StoreOf<CreateShareLinkFeature>
+    @Bindable var store: StoreOf<CreateShareLinkFeature>
     /// When set, the created link state shows a "View in Shared" button that runs this
     /// (the caller dismisses the preview / switches to the Shared tab).
     var onViewShares: (() -> Void)?
@@ -50,6 +50,7 @@ public struct CreateShareLinkSheet: View {
                         .padding(.horizontal, Constants.horizontalPadding)
                         .padding(.vertical, Constants.verticalPadding)
                     CreateShareForm(store: store)
+                        .disabled(store.isCreating)
                     footerButtons
                 }
                 .background(Color.backgroundPrimary)
@@ -68,7 +69,7 @@ public struct CreateShareLinkSheet: View {
     private var sheetHeader: some View {
         DSSheetHeader(
             icon: IconKit.link,
-            title: store.createdShare == nil ? L10n.CreateShare.title : nil,
+            title: L10n.CreateShare.title,
             closeAccessibilityLabel: L10n.Common.close,
             onClose: { dismiss() }
         )
@@ -133,11 +134,29 @@ public struct CreateShareLinkSheet: View {
                     linkField(value: store.shareLinkText, field: .shareLink)
                 }
 
-                section(
-                    created.share.isDirectory
-                        ? L10n.CreateShare.directFolderLink
-                        : L10n.CreateShare.directFileLink
-                ) {
+                VStack(alignment: .leading, spacing: Constants.sectionSpacing) {
+                    HStack {
+                        DSFieldLabel(
+                            created.share.isDirectory
+                                ? L10n.CreateShare.directFolderLink
+                                : L10n.CreateShare.directFileLink
+                        )
+                        Spacer()
+                        if !created.share.isDirectory {
+                            Picker(
+                                L10n.CreateShare.directLinkMode,
+                                selection: $store.directLinkMode.sending(\.directLinkModeChanged)
+                            ) {
+                                ForEach(DirectLinkMode.allCases) { mode in
+                                    Text(mode.title).tag(mode)
+                                }
+                            }
+                            .labelsHidden()
+                            .pickerStyle(.menu)
+                            .fixedSize()
+                            .tint(Color.secondaryDS)
+                        }
+                    }
                     linkField(value: store.directLinkText, field: .directLink)
                 }
 

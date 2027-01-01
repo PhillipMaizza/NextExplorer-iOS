@@ -97,6 +97,11 @@ public extension OfflineFileStore {
         return item.changing(dateModified: metadata.dateModified, size: metadata.size)
     }
 
+    func unmeasuredUsage(of root: OfflinePinnedRoot) -> OfflinePinnedRootUsage {
+        let copy = root.isDirectory ? nil : copyMetadata(root.path)
+        return OfflinePinnedRootUsage(root: root, sizeBytes: copy?.size, copy: copy)
+    }
+
     /// The pinned folder that keeps `path` on the device, the nearest one when folders nest; nil when
     /// no pinned folder covers it.
     func coveringRoot(of path: String) -> String? {

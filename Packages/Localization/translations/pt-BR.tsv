@@ -519,6 +519,7 @@ trashSettings.keepAllHours	Guardar todas as versões (horas)
 trashSettings.hourlyDays	Depois uma por hora (dias)
 trashSettings.dailyDays	Depois uma por dia (dias)
 trashSettings.maxPerFile	Máximo de versões por arquivo
+trashSettings.maxPerFileSummary	Máximo de versões por arquivo: %lld
 trashSettings.checkpointMinutes	Ponto de controle do Office (minutos)
 trashSettings.tiersHelp	Depois dessas faixas, uma versão por semana é guardada. Uma sessão de edição do Office deixa uma versão, mais um ponto de controle no máximo nesse intervalo. Versões fixadas escapam do espaçamento e do limite por arquivo.
 trashSettings.versionsInvalid	Verifique os valores: 1 a 720 horas, 1 a 365 dias por hora, 1 a 3650 dias por dia, 1 a 1000 versões por arquivo, um ponto de controle de 1 a 1440 minutos.
@@ -774,7 +775,6 @@ userManagement.tabSecurity	Segurança
 userManagement.tabVolumes	Volumes
 userManagement.createNavigationTitle	Criar Usuário
 userManagement.createEmailField	E-mail
-userManagement.createEmailPlaceholder	nome@exemplo.com
 userManagement.createUsernameField	Nome de usuário (opcional)
 userManagement.createUsernamePlaceholder	Derivado do e-mail
 userManagement.createPasswordPlaceholder	Pelo menos %lld caracteres
@@ -815,7 +815,6 @@ userDetail.profileDisplayNamePlaceholder	Nome de Exibição
 userDetail.profileUsernameField	Nome de usuário
 userDetail.profileUsernamePlaceholder	Nome de usuário
 userDetail.profileEmailField	E-mail
-userDetail.profileEmailPlaceholder	nome@exemplo.com
 userDetail.profileSave	Salvar as alterações
 userDetail.roleAdmin	Administrador
 userDetail.roleAdminSubtitle	Controle total sobre arquivos, compartilhamentos e usuários.
@@ -874,7 +873,6 @@ userDetail.directoryPickerGoUp	Subir uma pasta
 userDetail.directoryPickerUseThis	Usar esta pasta
 userDetail.directoryPickerOpen	Abrir %@
 userDetail.directoryPickerFailed	Não foi possível carregar as pastas.
-userDetail.volumeEditFolderHint	Para usar outra pasta, remova este volume e atribua um novo.
 userDetail.failedGrantAdmin	Não foi possível tornar %@ administrador
 userDetail.failedRemoveUser	Não foi possível remover %@
 userDetail.failedRecovery	Não foi possível atualizar a recuperação da conta
@@ -1572,6 +1570,7 @@ common.increase	Aumentar
 common.moreInfo	Mais informações
 common.retryFailed	Tentar os arquivos com falha novamente
 common.filters	Filtros
+common.resetFilters	Redefinir Filtros
 common.clearFinished	Limpar concluídos
 versionedFiles.pathHeader	Caminho
 versionedFiles.versionsHeader	Versões
@@ -1764,6 +1763,7 @@ excludedPaths.newPath	Adicionar um novo caminho
 common.defaultValue	Padrão: %@
 common.expanded	Expandido
 common.collapsed	Recolhido
+common.emailPlaceholder	nome@exemplo.com
 settings.otherAccounts#one	%lld outra conta
 settings.otherAccounts#other	%lld outras contas
 browse.searchEverywhereTitle	Não está aqui?

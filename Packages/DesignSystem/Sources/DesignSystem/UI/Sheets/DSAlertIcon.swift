@@ -22,7 +22,7 @@ public enum DSAlertIcon: Sendable {
         switch self {
         case .delete: IconKit.delete
         case .warning: IconKit.warning
-        case .failure: IconKit.error
+        case .failure: IconKit.errorFill
         case .signOut: IconKit.signOut
         case .switchAccount: IconKit.people
         case .shield: IconKit.shield

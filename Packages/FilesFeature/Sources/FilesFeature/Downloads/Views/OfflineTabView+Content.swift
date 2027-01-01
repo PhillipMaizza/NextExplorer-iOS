@@ -35,7 +35,9 @@ extension OfflineTabView {
     var listContent: some View {
         DSGroupedList {
             if listPhase == .loading {
-                SkeletonFileRows(entries: OfflineTabSkeleton.entries)
+                if loadingStage == .due {
+                    SkeletonFileRows(entries: OfflineTabSkeleton.entries)
+                }
             } else {
                 if isShowingPinned {
                     OfflinePinnedSection(
@@ -71,7 +73,9 @@ extension OfflineTabView {
             VStack(alignment: .leading, spacing: FileGridMetrics.sectionSpacing) {
                 if listPhase == .loading {
                     FileGrid {
-                        SkeletonGridCells(entries: OfflineTabSkeleton.entries)
+                        if loadingStage == .due {
+                            SkeletonGridCells(entries: OfflineTabSkeleton.entries)
+                        }
                     }
                 } else {
                     OfflinePinnedGrid(

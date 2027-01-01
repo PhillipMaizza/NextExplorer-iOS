@@ -75,7 +75,7 @@ enum SettingsMenuEntry: CaseIterable {
         case .administration: IconKit.serverRack
         case .users: IconKit.people
         case .developers: IconKit.key
-        case .licenses: IconKit.document
+        case .licenses: IconKit.kindCode
         }
     }
 

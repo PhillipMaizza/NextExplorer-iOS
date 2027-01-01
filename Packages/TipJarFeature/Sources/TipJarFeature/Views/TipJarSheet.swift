@@ -12,6 +12,7 @@ private enum Metrics {
     static let rowHorizontalPadding: CGFloat = .space16
     static let emojiToTitle: CGFloat = .space12
     static let maxHeightFraction: CGFloat = 0.7
+    static let placeholderPrice = "MMMM"
 }
 
 /// "Buy me a coffee" tip jar: a short note and three consumable tiers, each row `emoji · title
@@ -60,7 +61,7 @@ struct TipJarSheet: View {
         case .idle, .loading:
             VStack(spacing: Metrics.rowSpacing) {
                 ForEach(TipProductID.all, id: \.self) { id in
-                    tierRow(TipProduct(id: id, displayName: L10n.TipJar.title, displayPrice: ""))
+                    tierRow(TipProduct(id: id, displayName: L10n.TipJar.title, displayPrice: Metrics.placeholderPrice))
                 }
             }
             .redacted(reason: .placeholder)

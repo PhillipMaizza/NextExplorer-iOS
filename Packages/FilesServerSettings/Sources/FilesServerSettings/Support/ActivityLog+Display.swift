@@ -50,11 +50,37 @@ extension ActivityLogFeature.RefreshPhase {
     }
 }
 
+struct ActivityDay: Equatable, Identifiable {
+    let day: Date?
+    let events: [ActivityEvent]
+
+    var id: Date? {
+        day
+    }
+
+    var title: String? {
+        day?.formatted(date: .abbreviated, time: .omitted)
+    }
+}
+
+extension ActivityLogFeature.State {
+    var eventDays: [ActivityDay] {
+        let calendar = Calendar.current
+        return Dictionary(grouping: events) { $0.date.map(calendar.startOfDay(for:)) }
+            .map(ActivityDay.init)
+            .sorted { ($0.day ?? .distantPast) > ($1.day ?? .distantPast) }
+    }
+}
+
 extension ActivityEvent {
+    var timeLine: String? {
+        date?.formatted(date: .omitted, time: .shortened)
+    }
+
     var timeColumnLine: String {
-        guard let date else { return "" }
+        guard let date, let timeLine else { return "" }
         return Calendar.current.isDateInToday(date)
-            ? date.formatted(date: .omitted, time: .shortened)
+            ? timeLine
             : date.formatted(Date.FormatStyle.dateTime.day().month(.abbreviated).hour().minute())
     }
 }

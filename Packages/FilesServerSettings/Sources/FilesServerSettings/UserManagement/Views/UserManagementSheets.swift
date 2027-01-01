@@ -41,7 +41,7 @@ struct CreateUserSheet: View {
                         DSTextField(
                             L10n.UserManagement.createEmailField,
                             text: $store.createEmail,
-                            prompt: Text(L10n.UserManagement.createEmailPlaceholder),
+                            prompt: Text(L10n.Common.emailPlaceholder),
                             error: sheet.emailError
                         )
                         .keyboardType(.emailAddress)
@@ -105,12 +105,19 @@ struct SetPasswordSheet: View {
     @Environment(\.dismiss) private var dismiss
     @FocusState private var isFieldFocused: Bool
 
+    private func intro(_ sheet: UserManagementFeature.PasswordSheetState) -> String {
+        sheet.hasExistingPassword
+            ? L10n.UserManagement.setPasswordResetIntro(sheet.userLabel)
+            : L10n.UserManagement.setPasswordSetIntro(sheet.userLabel)
+    }
+
     var body: some View {
         DSDynamicHeightSheet(maxHeightFraction: DSSheetHeight.tallFraction) {
             VStack(alignment: .leading, spacing: Metrics.sheetContentSpacing) {
                 DSSheetHeader(
-                    icon: IconKit.key,
+                    icon: IconKit.lock,
                     title: L10n.UserManagement.setPasswordNavigationTitle,
+                    message: store.passwordSheet.map(intro),
                     closeAccessibilityLabel: L10n.Common.close,
                     onClose: { dismiss() }
                 )
@@ -119,13 +126,6 @@ struct SetPasswordSheet: View {
                     if let error = sheet.errorMessage {
                         DSNote(error, kind: .error)
                     }
-                    Text(
-                        sheet.hasExistingPassword
-                            ? L10n.UserManagement.setPasswordResetIntro(sheet.userLabel)
-                            : L10n.UserManagement.setPasswordSetIntro(sheet.userLabel)
-                    )
-                    .type(.body3(.regular), style: .secondary)
-
                     LabeledField(L10n.UserManagement.setPasswordNewField) {
                         DSSecureField(
                             L10n.UserManagement.setPasswordNewField,

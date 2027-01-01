@@ -2,6 +2,7 @@
     import ComposableArchitecture
     import CoreModels
     import DesignSystem
+    import FilesSupport
     import SampleData
     import SwiftUI
 
@@ -37,7 +38,7 @@
                     switch slot.kind {
                     case let .clipboardStaged(text, _): .success(text, id: slot.id)
                     case let .success(text): .success(text, id: slot.id)
-                    case let .failure(text): .failure(text, id: slot.id)
+                    case let .failure(text): .failure(message: text, id: slot.id)
                     case nil, .warning, .downloaded, .transferred, .movedToTrash, .transferFailed: nil
                     }
                 },

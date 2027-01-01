@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import DesignSystem
+import FilesSupport
 import Localization
 import SwiftUI
 
@@ -55,11 +56,11 @@ struct BrowseToasts: ViewModifier {
         let id = store.toast.id
         return switch store.toast.kind {
         case nil: nil
-        case let .warning(text): .briefFailure(text, id: id)
+        case let .warning(text): .briefFailure(message: text, id: id)
         case let .success(text): .success(text, id: id)
         case let .clipboardStaged(text, isStagedInPreview):
             isRegularLayout || isStagedInPreview ? .success(text, id: id) : nil
-        case let .failure(text): .failure(text, id: id)
+        case let .failure(text): .failure(message: text, id: id)
         case let .downloaded(text, isInPreview):
             .downloading(text, actionTitle: L10n.Browse.showDownloads, id: id) {
                 // From a preview, close the cover first, then switch tabs after a settle.
@@ -80,7 +81,7 @@ struct BrowseToasts: ViewModifier {
                 }
             }
         case let .transferFailed(text):
-            .failure(text, actionTitle: L10n.Common.retry, id: id) {
+            .failure(message: text, actionTitle: L10n.Common.retry, id: id) {
                 store.send(.retryTransferButtonTapped, animation: DSMotion.listDiff)
             }
         }

@@ -547,7 +547,6 @@ userManagement.tabSecurity	Sécurité
 userManagement.tabVolumes	Volumes
 userManagement.createNavigationTitle	Créer un utilisateur
 userManagement.createEmailField	E-mail
-userManagement.createEmailPlaceholder	nom@exemple.com
 userManagement.createUsernameField	Nom d'utilisateur (facultatif)
 userManagement.createUsernamePlaceholder	Dérivé de l'e-mail
 userManagement.createPasswordPlaceholder	Au moins %lld caractères
@@ -588,7 +587,6 @@ userDetail.profileDisplayNamePlaceholder	Nom affiché
 userDetail.profileUsernameField	Nom d'utilisateur
 userDetail.profileUsernamePlaceholder	Nom d'utilisateur
 userDetail.profileEmailField	E-mail
-userDetail.profileEmailPlaceholder	nom@exemple.com
 userDetail.profileSave	Enregistrer
 userDetail.roleAdmin	Administrateur
 userDetail.roleAdminSubtitle	Contrôle total sur les fichiers, partages et utilisateurs.
@@ -647,7 +645,6 @@ userDetail.directoryPickerGoUp	Dossier parent
 userDetail.directoryPickerUseThis	Utiliser ce dossier
 userDetail.directoryPickerOpen	Ouvrir %@
 userDetail.directoryPickerFailed	Impossible de charger les dossiers.
-userDetail.volumeEditFolderHint	Pour utiliser un autre dossier, retirez ce volume et attribuez-en un nouveau.
 userDetail.failedGrantAdmin	Impossible de nommer %@ administrateur
 userDetail.failedRemoveUser	Impossible de supprimer %@
 userDetail.failedRecovery	Impossible de modifier la récupération du compte
@@ -1173,6 +1170,7 @@ trashSettings.keepAllHours	Garder toutes les versions (heures)
 trashSettings.hourlyDays	Puis une par heure (jours)
 trashSettings.dailyDays	Puis une par jour (jours)
 trashSettings.maxPerFile	Versions par fichier au plus
+trashSettings.maxPerFileSummary	Versions par fichier au plus : %lld
 trashSettings.checkpointMinutes	Point d'étape bureautique (minutes)
 trashSettings.tiersHelp	Au-delà de ces paliers, une version par semaine est gardée. Une session d'édition bureautique laisse une version, plus un point d'étape au plus à cette fréquence. Les versions épinglées échappent à l'espacement et à la limite par fichier.
 trashSettings.versionsInvalid	Vérifiez les valeurs : 1 à 720 heures, 1 à 365 jours par heure, 1 à 3650 jours par jour, 1 à 1000 versions par fichier, un point d'étape de 1 à 1440 minutes.
@@ -1575,6 +1573,7 @@ common.increase	Augmenter
 common.moreInfo	Plus d’infos
 common.retryFailed	Réessayer les fichiers en échec
 common.filters	Filtres
+common.resetFilters	Réinitialiser les filtres
 common.clearFinished	Effacer les terminés
 versionedFiles.pathHeader	Chemin
 versionedFiles.versionsHeader	Versions
@@ -1767,6 +1766,7 @@ excludedPaths.newPath	Ajouter un nouveau chemin
 common.defaultValue	Par défaut : %@
 common.expanded	Développé
 common.collapsed	Réduit
+common.emailPlaceholder	nom@exemple.com
 settings.otherAccounts#one	%lld autre compte
 settings.otherAccounts#other	%lld autres comptes
 browse.searchEverywhereTitle	Pas ici ?

@@ -8,27 +8,26 @@ struct FilterSearchField<Filters: View>: View {
     @Binding var query: String
     let isNarrowed: Bool
     let onSubmit: () -> Void
+    let onReset: () -> Void
     @ViewBuilder let filters: () -> Filters
     @State private var isShowingFilters = false
+    @FocusState private var isFocused: Bool
 
     var body: some View {
-        HStack(alignment: .bottom, spacing: .space8) {
-            DSTextField(L10n.Common.search, text: $query, prompt: Text(prompt))
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-                .submitLabel(.search)
-                .onSubmit(onSubmit)
+        SearchPill(text: $query, prompt: prompt, isFocused: $isFocused) {
             Button { isShowingFilters = true } label: {
                 IconKit.funnel
-                    .iconFrame(.iconMedium)
+                    .iconFrame(.size20)
                     .foregroundStyle(isNarrowed ? Color.onAccent : Color.primaryDS)
-                    .frame(width: .size44, height: .size44)
-                    .background(isNarrowed ? Color.accent : Color.buttonFill, in: Circle())
+                    .frame(width: .size32, height: .size32)
+                    .background(isNarrowed ? Color.accent : .clear, in: Circle())
+                    .dsMinimumHitTarget()
             }
             .buttonStyle(DSPressableButtonStyle())
             .accessibilityLabel(L10n.Common.filters)
             .accessibilityAddTraits(isNarrowed ? .isSelected : [])
         }
+        .onSubmit(onSubmit)
         .dsSheet(isPresented: $isShowingFilters) {
             DSDynamicHeightSheet(maxHeightFraction: DSSheetHeight.tallFraction) {
                 VStack(alignment: .leading, spacing: ServerSettingsMetrics.contentSpacing) {
@@ -40,20 +39,38 @@ struct FilterSearchField<Filters: View>: View {
                     filters()
                 }
                 .padding(.space24)
+            } footer: {
+                DSSheetFooter {
+                    Button(L10n.Common.resetFilters, action: onReset)
+                        .buttonStyle(.ds(.secondary, width: .full))
+                        .disabled(!isNarrowed)
+                }
             }
         }
     }
 }
 
 #Preview("No filter") {
-    FilterSearchField(prompt: "A name or a path", query: .constant(""), isNarrowed: false, onSubmit: {}) {
+    FilterSearchField(
+        prompt: "A name or a path",
+        query: .constant(""),
+        isNarrowed: false,
+        onSubmit: {},
+        onReset: {}
+    ) {
         Text("Filters")
     }
     .padding()
 }
 
 #Preview("Narrowed, dark") {
-    FilterSearchField(prompt: "A name or a path", query: .constant("notes"), isNarrowed: true, onSubmit: {}) {
+    FilterSearchField(
+        prompt: "A name or a path",
+        query: .constant("notes"),
+        isNarrowed: true,
+        onSubmit: {},
+        onReset: {}
+    ) {
         Text("Filters")
     }
     .padding()

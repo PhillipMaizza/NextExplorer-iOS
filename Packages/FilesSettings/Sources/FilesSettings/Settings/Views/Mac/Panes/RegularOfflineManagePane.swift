@@ -21,7 +21,7 @@ struct RegularOfflineManagePane: View {
     var body: some View {
         PaneCard(
             title: L10n.Offline.manageTitle,
-            subtitle: L10n.Offline.available(FileSizeFormat.string(store.totalBytes)),
+            subtitle: store.totalBytes.map { L10n.Offline.available(FileSizeFormat.string($0)) },
             crumbs: crumbs,
             onCrumbTapped: { _ in dismiss() }
         ) {
@@ -71,7 +71,7 @@ struct RegularOfflineManagePane: View {
             }
         } control: {
             HStack(spacing: .space16) {
-                Text(FileSizeFormat.string(usage.sizeBytes))
+                Text(usage.sizeBytes.map(FileSizeFormat.string) ?? "")
                     .foregroundStyle(Color.regularChromeSecondary)
                     .monospacedDigit()
                 Button(L10n.Common.remove, role: .destructive) {

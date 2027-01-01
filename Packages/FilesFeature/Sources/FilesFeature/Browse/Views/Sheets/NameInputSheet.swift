@@ -171,21 +171,23 @@ struct NameInputSheet: View {
         DSDynamicHeightSheet(maxHeightFraction: DSSheetHeight.tallFraction, isResizable: false) {
             VStack(alignment: .leading, spacing: Constants.contentSpacing) {
                 DSSheetHeader(icon: icon, title: title, closeAccessibilityLabel: L10n.Common.close, onClose: onCancel)
-                DSTextField(
-                    label,
-                    text: nameBinding,
-                    prompt: Text(placeholder ?? ""),
-                    error: validationError,
-                    focused: $isFieldFocused,
-                    selection: $selection
-                )
-                .textInputAutocapitalization(shouldCapitalizeWords ? .words : .never)
-                .autocorrectionDisabled()
-                .submitLabel(.done)
-                .onSubmit(submit)
-                .animation(DSMotion.quickFade, value: validationError)
-                if validationError == nil, let hint {
-                    DSNote(hint, kind: .info)
+                VStack(alignment: .leading, spacing: .space8) {
+                    DSTextField(
+                        label,
+                        text: nameBinding,
+                        prompt: Text(placeholder ?? ""),
+                        error: validationError,
+                        focused: $isFieldFocused,
+                        selection: $selection
+                    )
+                    .textInputAutocapitalization(shouldCapitalizeWords ? .words : .never)
+                    .autocorrectionDisabled()
+                    .submitLabel(.done)
+                    .onSubmit(submit)
+                    .animation(DSMotion.quickFade, value: validationError)
+                    if validationError == nil, let hint {
+                        DSNote(hint, kind: .info)
+                    }
                 }
                 Button(confirmTitle, action: submit)
                     .buttonStyle(.ds(.primary, width: .full, isLoading: isBusy))

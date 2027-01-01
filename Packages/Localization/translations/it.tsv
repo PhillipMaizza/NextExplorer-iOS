@@ -546,7 +546,6 @@ userManagement.tabSecurity	Sicurezza
 userManagement.tabVolumes	Volumi
 userManagement.createNavigationTitle	Crea utente
 userManagement.createEmailField	Email
-userManagement.createEmailPlaceholder	nome@esempio.com
 userManagement.createUsernameField	Nome utente (opzionale)
 userManagement.createUsernamePlaceholder	Derivato dall'email
 userManagement.createPasswordPlaceholder	Almeno %lld caratteri
@@ -587,7 +586,6 @@ userDetail.profileDisplayNamePlaceholder	Nome visualizzato
 userDetail.profileUsernameField	Nome utente
 userDetail.profileUsernamePlaceholder	Nome utente
 userDetail.profileEmailField	Email
-userDetail.profileEmailPlaceholder	nome@esempio.com
 userDetail.profileSave	Salva modifiche
 userDetail.roleAdmin	Amministratore
 userDetail.roleAdminSubtitle	Controllo completo su file, condivisioni e utenti.
@@ -646,7 +644,6 @@ userDetail.directoryPickerGoUp	Cartella superiore
 userDetail.directoryPickerUseThis	Usa questa cartella
 userDetail.directoryPickerOpen	Apri %@
 userDetail.directoryPickerFailed	Impossibile caricare le cartelle.
-userDetail.volumeEditFolderHint	Per usare un’altra cartella, rimuovi questo volume e assegnane uno nuovo.
 userDetail.failedGrantAdmin	Impossibile rendere amministratore %@
 userDetail.failedRemoveUser	Impossibile rimuovere %@
 userDetail.failedRecovery	Impossibile aggiornare il recupero dell’account
@@ -1173,6 +1170,7 @@ trashSettings.keepAllHours	Conserva tutte le versioni (ore)
 trashSettings.hourlyDays	Poi una all'ora (giorni)
 trashSettings.dailyDays	Poi una al giorno (giorni)
 trashSettings.maxPerFile	Numero massimo di versioni per file
+trashSettings.maxPerFileSummary	Numero massimo di versioni per file: %lld
 trashSettings.checkpointMinutes	Punto di controllo Office (minuti)
 trashSettings.tiersHelp	Dopo queste fasce si conserva una versione a settimana. Una sessione di modifica office lascia una versione, più un punto di controllo al massimo con questa frequenza. Le versioni fissate sfuggono al diradamento e al limite per file.
 trashSettings.versionsInvalid	Controlla i valori: da 1 a 720 ore, da 1 a 365 giorni orari, da 1 a 3650 giorni giornalieri, da 1 a 1000 versioni per file, un punto di controllo da 1 a 1440 minuti.
@@ -1575,6 +1573,7 @@ common.increase	Aumenta
 common.moreInfo	Altre informazioni
 common.retryFailed	Riprova i file non riusciti
 common.filters	Filtri
+common.resetFilters	Reimposta filtri
 common.clearFinished	Cancella completati
 versionedFiles.pathHeader	Percorso
 versionedFiles.versionsHeader	Versioni
@@ -1767,6 +1766,7 @@ excludedPaths.newPath	Aggiungi un nuovo percorso
 common.defaultValue	Predefinito: %@
 common.expanded	Espanso
 common.collapsed	Compresso
+common.emailPlaceholder	nome@esempio.com
 settings.otherAccounts#one	%lld altro account
 settings.otherAccounts#other	%lld altri account
 browse.searchEverywhereTitle	Non è qui?

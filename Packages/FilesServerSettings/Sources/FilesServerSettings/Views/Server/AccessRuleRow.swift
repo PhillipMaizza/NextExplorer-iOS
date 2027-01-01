@@ -28,7 +28,7 @@ struct AccessRuleRow: View {
                     .fixedSize()
                 DSChevron()
             }
-            .padding(.vertical, .space12)
+            .padding(.vertical, .space16)
             .contentShape(Rectangle())
         }
         .buttonStyle(DSPressableButtonStyle())

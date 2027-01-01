@@ -375,6 +375,7 @@ public enum L10n {
         public static var done: String { tr("common.done") }  // "Done"
         public static var download: String { tr("common.download") }  // "Download"
         public static var edit: String { tr("common.edit") }  // "Edit"
+        public static var emailPlaceholder: String { tr("common.emailPlaceholder") }  // "name@example.com"
         public static var expanded: String { tr("common.expanded") }  // "Expanded"
         public static var filters: String { tr("common.filters") }  // "Filters"
         public static var increase: String { tr("common.increase") }  // "Increase"
@@ -391,6 +392,7 @@ public enum L10n {
         public static func pair(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("common.pair", a0, a1) }
         public static var password: String { tr("common.password") }  // "Password"
         public static var remove: String { tr("common.remove") }  // "Remove"
+        public static var resetFilters: String { tr("common.resetFilters") }  // "Reset filters"
         public static var retry: String { tr("common.retry") }  // "Try again"
         public static var retryFailed: String { tr("common.retryFailed") }  // "Try failed files again"
         public static var save: String { tr("common.save") }  // "Save"
@@ -1593,6 +1595,7 @@ public enum L10n {
         public static func lastPass(_ a0: CVarArg) -> String { tr("trashSettings.lastPass", a0) }
         public static func lastPassPurged(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("trashSettings.lastPassPurged", a0, a1) }
         public static var maxPerFile: String { tr("trashSettings.maxPerFile") }  // "Versions per file at most"
+        public static func maxPerFileSummary(_ a0: CVarArg) -> String { tr("trashSettings.maxPerFileSummary", a0) }
         public static var maxPercent: String { tr("trashSettings.maxPercent") }  // "Share of each volume (%)"
         public static var maxPercentHelp: String { tr("trashSettings.maxPercentHelp") }  // "The most the trash may hold on a volume, from 1 to 90%."
         public static var maxSize: String { tr("trashSettings.maxSize") }  // "Size cap per volume (GiB)"
@@ -1770,7 +1773,6 @@ public enum L10n {
         public static var profileDisplayNameField: String { tr("userDetail.profileDisplayNameField") }  // "Display name"
         public static var profileDisplayNamePlaceholder: String { tr("userDetail.profileDisplayNamePlaceholder") }  // "Display name"
         public static var profileEmailField: String { tr("userDetail.profileEmailField") }  // "Email"
-        public static var profileEmailPlaceholder: String { tr("userDetail.profileEmailPlaceholder") }  // "name@example.com"
         public static var profileSave: String { tr("userDetail.profileSave") }  // "Save changes"
         public static var profileUsernameField: String { tr("userDetail.profileUsernameField") }  // "Username"
         public static var profileUsernamePlaceholder: String { tr("userDetail.profileUsernamePlaceholder") }  // "Username"
@@ -1801,7 +1803,6 @@ public enum L10n {
         public static var twoFactorReset: String { tr("userDetail.twoFactorReset") }  // "Reset two-factor"
         public static var twoFactorTitle: String { tr("userDetail.twoFactorTitle") }  // "Two-factor authentication"
         public static func volumeEditAccessibility(_ a0: CVarArg) -> String { tr("userDetail.volumeEditAccessibility", a0) }
-        public static var volumeEditFolderHint: String { tr("userDetail.volumeEditFolderHint") }
         public static var volumeErrorLabelTaken: String { tr("userDetail.volumeErrorLabelTaken") }  // "This user already has a volume with this name."
         public static var volumeErrorPathTaken: String { tr("userDetail.volumeErrorPathTaken") }  // "This folder is already assigned to this user."
         public static func volumeErrorReservedLabel(_ a0: CVarArg) -> String { tr("userDetail.volumeErrorReservedLabel", a0) }
@@ -1823,7 +1824,6 @@ public enum L10n {
         public static var badgeAdmin: String { tr("userManagement.badgeAdmin") }  // "Admin"
         public static var clearSearch: String { tr("userManagement.clearSearch") }  // "Clear search"
         public static var createEmailField: String { tr("userManagement.createEmailField") }  // "Email"
-        public static var createEmailPlaceholder: String { tr("userManagement.createEmailPlaceholder") }  // "name@example.com"
         public static var createGrantAdminSubtitle: String { tr("userManagement.createGrantAdminSubtitle") }
         public static var createGrantAdminToggle: String { tr("userManagement.createGrantAdminToggle") }  // "Make administrator"
         public static var createNavigationTitle: String { tr("userManagement.createNavigationTitle") }  // "Create user"

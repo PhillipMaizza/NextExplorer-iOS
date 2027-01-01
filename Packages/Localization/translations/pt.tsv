@@ -546,7 +546,6 @@ userManagement.tabSecurity	Segurança
 userManagement.tabVolumes	Volumes
 userManagement.createNavigationTitle	Criar utilizador
 userManagement.createEmailField	E-mail
-userManagement.createEmailPlaceholder	nome@exemplo.com
 userManagement.createUsernameField	Nome de utilizador (opcional)
 userManagement.createUsernamePlaceholder	Derivado do e-mail
 userManagement.createPasswordPlaceholder	Pelo menos %lld caracteres
@@ -587,7 +586,6 @@ userDetail.profileDisplayNamePlaceholder	Nome a apresentar
 userDetail.profileUsernameField	Nome de utilizador
 userDetail.profileUsernamePlaceholder	Nome de utilizador
 userDetail.profileEmailField	E-mail
-userDetail.profileEmailPlaceholder	nome@exemplo.com
 userDetail.profileSave	Guardar alterações
 userDetail.roleAdmin	Administrador
 userDetail.roleAdminSubtitle	Controlo total sobre ficheiros, partilhas e utilizadores.
@@ -646,7 +644,6 @@ userDetail.directoryPickerGoUp	Subir uma pasta
 userDetail.directoryPickerUseThis	Usar esta pasta
 userDetail.directoryPickerOpen	Abrir %@
 userDetail.directoryPickerFailed	Não foi possível carregar as pastas.
-userDetail.volumeEditFolderHint	Para usar outra pasta, remova este volume e atribua um novo.
 userDetail.failedGrantAdmin	Não foi possível tornar %@ administrador
 userDetail.failedRemoveUser	Não foi possível remover %@
 userDetail.failedRecovery	Não foi possível atualizar a recuperação da conta
@@ -1173,6 +1170,7 @@ trashSettings.keepAllHours	Manter todas as versões (horas)
 trashSettings.hourlyDays	Depois uma por hora (dias)
 trashSettings.dailyDays	Depois uma por dia (dias)
 trashSettings.maxPerFile	Máximo de versões por ficheiro
+trashSettings.maxPerFileSummary	Máximo de versões por ficheiro: %lld
 trashSettings.checkpointMinutes	Ponto de controlo do Office (minutos)
 trashSettings.tiersHelp	Depois destes escalões, mantém-se uma versão por semana. Uma sessão de edição do Office deixa uma versão, mais um ponto de controlo no máximo com esta frequência. As versões afixadas escapam à redução e ao limite por ficheiro.
 trashSettings.versionsInvalid	Verifique os valores: 1 a 720 horas, 1 a 365 dias por hora, 1 a 3650 dias por dia, 1 a 1000 versões por ficheiro, um ponto de controlo de 1 a 1440 minutos.
@@ -1575,6 +1573,7 @@ common.increase	Aumentar
 common.moreInfo	Mais informações
 common.retryFailed	Tentar novamente os ficheiros falhados
 common.filters	Filtros
+common.resetFilters	Repor filtros
 common.clearFinished	Limpar concluídos
 versionedFiles.pathHeader	Caminho
 versionedFiles.versionsHeader	Versões
@@ -1767,6 +1766,7 @@ excludedPaths.newPath	Adicionar um novo caminho
 common.defaultValue	Predefinição: %@
 common.expanded	Expandido
 common.collapsed	Recolhido
+common.emailPlaceholder	nome@exemplo.com
 settings.otherAccounts#one	%lld outra conta
 settings.otherAccounts#other	%lld outras contas
 browse.searchEverywhereTitle	Não está aqui?

@@ -7,7 +7,6 @@ import SwiftUI
 
 private enum Constants {
     static let circleSize: CGFloat = .size40
-    static let nameWidth: CGFloat = .size56
     static let rowSpacing: CGFloat = .space12
     /// Past this many people the rest wait behind the Show More circle.
     static let collapsedLimit = 10
@@ -69,14 +68,11 @@ struct SharedPeopleCircles: View {
         return DSFlowLayout(horizontalSpacing: .space12, verticalSpacing: Constants.rowSpacing) {
             ForEach(Array(shown.enumerated()), id: \.offset) { _, person in
                 if let person {
-                    circle(
-                        AvatarView.person(person.name, size: Constants.circleSize),
-                        caption: Self.nameLines(of: person.name)
-                    )
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel(person.name)
+                    SharePersonTile(name: person.name)
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(person.name)
                 } else {
-                    circle(SharedIconCircle(icon: IconKit.person), caption: L10n.Shared.sharedByUnknown)
+                    SharePersonTile(caption: L10n.Shared.sharedByUnknown) { SharedIconCircle(icon: IconKit.person) }
                         .accessibilityElement(children: .combine)
                 }
             }
@@ -92,7 +88,7 @@ struct SharedPeopleCircles: View {
         Button {
             withAnimation(DSMotion.disclosure) { disclosure.toggle() }
         } label: {
-            circle(
+            SharePersonTile(caption: disclosure.toggleTitle, isCaptionBold: true) {
                 Circle()
                     .fill(Color.accent.opacity(Constants.toggleFillOpacity))
                     .overlay {
@@ -105,37 +101,14 @@ struct SharedPeopleCircles: View {
                             Text(L10n.Shared.moreRecipients(hiddenCount)).type(.body3(.bold))
                         }
                     }
-                    .foregroundStyle(Color.accentText),
-                caption: disclosure.toggleTitle,
-                isCaptionBold: true
-            )
+                    .foregroundStyle(Color.accentText)
+            }
             .contentShape(Rectangle())
         }
         .buttonStyle(DSPressableButtonStyle())
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(disclosure.toggleTitle)
         .accessibilityAddTraits(.isButton)
-    }
-
-    /// `isCaptionBold` marks the Show More circle as a button among the names.
-    private func circle(_ avatar: some View, caption: String?, isCaptionBold: Bool = false) -> some View {
-        VStack(spacing: .space4) {
-            avatar.frame(width: Constants.circleSize, height: Constants.circleSize)
-            if let caption {
-                Text(caption)
-                    .type(.caption(isCaptionBold ? .bold : .regular), style: .secondary)
-                    .multilineTextAlignment(.center)
-                    .lineLimit(2)
-            }
-        }
-        .frame(width: Constants.nameWidth)
-    }
-
-    /// The first name, then the rest on a second line, so two people who share a first name
-    /// and initials still read apart.
-    static func nameLines(of name: String) -> String {
-        let parts = name.split(separator: " ", maxSplits: 1)
-        return parts.map(String.init).joined(separator: "\n")
     }
 }
 

@@ -27,6 +27,7 @@ struct VolumeAssignSheet: View {
                     title: sheet?.isEditing == true
                         ? L10n.UserDetail.volumeSheetTitleEdit
                         : L10n.UserDetail.volumeSheetTitleNew,
+                    message: sheet?.isEditing == true ? sheet?.selectedPath : nil,
                     closeAccessibilityLabel: L10n.Common.close,
                     onClose: { dismiss() }
                 )
@@ -36,22 +37,12 @@ struct VolumeAssignSheet: View {
                         DSNote(error, kind: .error)
                     }
 
-                    VStack(alignment: .leading, spacing: .space4) {
-                        DSFieldLabel(L10n.UserDetail.volumeSheetDirectory)
-                        if sheet.isEditing {
-                            Text(sheet.selectedPath)
-                                .type(.body2(.regular))
-                                .foregroundStyle(Color.secondaryDS)
-                                .lineLimit(1)
-                                .truncationMode(.middle)
-                                .leftToRightText()
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                            Text(L10n.UserDetail.volumeEditFolderHint)
-                                .type(.body3(.regular), style: .tertiary)
-                        } else {
+                    if !sheet.isEditing {
+                        VStack(alignment: .leading, spacing: .space4) {
+                            DSFieldLabel(L10n.UserDetail.volumeSheetDirectory)
                             directoryBrowser(selectedPath: sheet.selectedPath)
-                            if let error = sheet.pathError {
-                                DSNote(error, kind: .error, surface: .text)
+                            if !isSelectionListed {
+                                pathErrorNote
                             }
                         }
                     }
@@ -70,11 +61,7 @@ struct VolumeAssignSheet: View {
 
                     VStack(alignment: .leading, spacing: .space4) {
                         DSFieldLabel(L10n.UserDetail.volumeSheetAccessMode)
-                        DSSegmentedControl(
-                            options: ShareAccessMode.allCases,
-                            selection: $store.volumeAccessMode,
-                            label: { $0.title }
-                        )
+                        AccessModeRows(selection: $store.volumeAccessMode)
                     }
                 }
             }
@@ -95,6 +82,19 @@ struct VolumeAssignSheet: View {
         }
         .dsDiscardGuard(isDirty: store.isSheetDirty)
         .task { store.send(.volumeBrowseRequested(nil)) }
+    }
+
+    private var isSelectionListed: Bool {
+        guard let sheet, let listing = sheet.listing else { return false }
+        return listing.current == sheet.selectedPath
+            || listing.directories.contains { $0.path == sheet.selectedPath }
+    }
+
+    @ViewBuilder
+    private var pathErrorNote: some View {
+        if let error = sheet?.pathError {
+            DSNote(error, kind: .error, surface: .text)
+        }
     }
 
     private func listingHeader(_ listing: AdminDirectoryListing) -> some View {
@@ -131,9 +131,9 @@ struct VolumeAssignSheet: View {
                     store.send(.volumePathSelected(directory.path))
                 } label: {
                     HStack(spacing: .space8) {
+                        DSSelectionIndicator(isSelected: selectedPath == directory.path, mark: .radio)
                         rowLabel(directory.name)
                         Spacer(minLength: .space8)
-                        DSSelectionIndicator(isSelected: selectedPath == directory.path, mark: .radio)
                     }
                     .contentShape(Rectangle())
                 }
@@ -150,15 +150,18 @@ struct VolumeAssignSheet: View {
                 .buttonStyle(DSPressableButtonStyle())
                 .accessibilityLabel(L10n.UserDetail.directoryPickerOpen(directory.name))
             }
+            if selectedPath == directory.path {
+                pathErrorNote
+            }
         }
     }
 
     @ViewBuilder
     private func directoryBrowser(selectedPath: String) -> some View {
         if sheet?.listing == nil, sheet?.browsePhase != .loading, let browseError = sheet?.browsePhase.errorMessage {
-            DSNote(browseError, kind: .error)
-            Button(L10n.Common.retry) { store.send(.volumeBrowseRequested(nil)) }
-                .buttonStyle(.ds(.secondary, width: .full))
+            DSNote(browseError, kind: .error, actionTitle: L10n.Common.retry, actionStyle: .link) {
+                store.send(.volumeBrowseRequested(nil))
+            }
         } else {
             directoryCard(selectedPath: selectedPath)
         }
@@ -173,13 +176,16 @@ struct VolumeAssignSheet: View {
                 } label: {
                     let isSelected = selectedPath == listing.current
                     HStack(spacing: .space8) {
+                        DSSelectionIndicator(isSelected: isSelected, mark: .radio)
                         rowLabel(L10n.UserDetail.directoryPickerUseThis)
                         Spacer(minLength: .space8)
-                        DSSelectionIndicator(isSelected: isSelected, mark: .radio)
                     }
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(DSPressableButtonStyle())
+                if selectedPath == listing.current {
+                    pathErrorNote
+                }
 
                 directoryRows(listing, selectedPath: selectedPath)
             } else if sheet?.browsePhase == .loading {

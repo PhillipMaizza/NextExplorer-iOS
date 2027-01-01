@@ -179,6 +179,10 @@ public struct FileItem: Codable, Equatable, Identifiable, Sendable {
         videoExtensions.contains(kind.lowercased())
     }
 
+    public static func isServerThumbnailKind(_ kind: String) -> Bool {
+        isImageKind(kind) || isRawImageKind(kind) || isVideoKind(kind)
+    }
+
     public static func isAudioKind(_ kind: String) -> Bool {
         audioExtensions.contains(kind.lowercased())
     }

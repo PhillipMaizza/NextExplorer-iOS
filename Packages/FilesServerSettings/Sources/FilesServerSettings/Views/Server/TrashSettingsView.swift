@@ -18,136 +18,48 @@ public struct TrashSettingsView: View {
     public var body: some View {
         ServerSettingsPage(
             title: L10n.TrashSettings.navigationTitle,
-            subtitle: L10n.TrashSettings.subtitle,
+            subtitle: TrashSettingsHelp.overview,
             unavailableMessage: L10n.TrashSettings.unavailable,
             form: store.state,
             onAppear: { store.send(.onAppear) }
         ) {
-            trashCard
-            versionsCard
+            TrashDraftProblems(isTrashInvalid: store.isTrashInvalid, isVersionsInvalid: store.isVersionsInvalid)
+            optionRows
             zonesSection
         }
-        .settingsSaveBar(SettingsSaveBar(
-            saveTitle: L10n.TrashSettings.saveButton,
-            isSaving: store.isSaving,
-            isSaveEnabled: store.isSaveEnabled,
-            isDirty: store.isDirty,
-            errorMessage: store.errorMessage,
-            onSave: { store.send(.saveButtonTapped) },
-            onDiscard: { store.send(.discardButtonTapped) }
-        ))
+        .trashSaveBar(store)
     }
 
-    // MARK: Trash
-
-    @ViewBuilder
-    private var trashCard: some View {
-        Card(L10n.TrashSettings.trashHeader) {
-            DSToggleRow(
-                title: L10n.TrashSettings.enabled,
-                subtitle: L10n.TrashSettings.enabledHelp,
-                icon: IconKit.delete,
-                isOn: $store.trashDraft.isEnabled.sending(\.trashEnabledChanged)
-            )
-        }
-        Card(L10n.TrashSettings.retention) {
-            SettingsNumberField(
-                title: L10n.TrashSettings.retention,
-                showsTitle: false,
-                help: L10n.TrashSettings.retentionHelp,
-                defaultValue: TrashSettings().retentionDays,
-                text: $store.trashDraft.retentionText.sending(\.retentionChanged)
-            )
-        }
-        Card(L10n.TrashSettings.maxPercent) {
-            SettingsNumberField(
-                title: L10n.TrashSettings.maxPercent,
-                showsTitle: false,
-                help: L10n.TrashSettings.maxPercentHelp,
-                defaultValue: TrashSettings().maxPercent,
-                text: $store.trashDraft.maxPercentText.sending(\.maxPercentChanged)
-            )
-        }
-        Card(L10n.TrashSettings.maxSize) {
-            SettingsNumberField(
-                title: L10n.TrashSettings.maxSize,
-                showsTitle: false,
-                help: L10n.TrashSettings.maxSizeHelp,
-                placeholder: L10n.TrashSettings.maxSizeNone,
-                text: $store.trashDraft.maxSizeText.sending(\.maxSizeChanged),
-                keyboard: .decimalPad
-            )
-        }
-        if store.isTrashInvalid {
-            DSNote(L10n.TrashSettings.trashInvalid, kind: .error)
-        }
-        Text(L10n.TrashSettings.environmentNote).type(.body3(.regular), style: .tertiary)
-    }
-
-    // MARK: Versions
-
-    private var versionsCard: some View {
-        Card(L10n.TrashSettings.versionsHeader) {
-            Text(L10n.TrashSettings.versionsSubtitle).type(.body3(.regular), style: .secondary)
-            DSToggleRow(
-                title: L10n.TrashSettings.versionsEnabled,
-                subtitle: L10n.TrashSettings.versionsEnabledHelp,
-                icon: IconKit.time,
-                isOn: $store.versionsDraft.isEnabled.sending(\.versionsEnabledChanged)
-            )
-            VStack(alignment: .leading, spacing: ServerSettingsMetrics.fieldGroupSpacing) {
-                SettingsNumberField(
-                    title: L10n.TrashSettings.keepAllHours,
-                    defaultValue: VersionsSettings().keepAllHours,
-                    text: $store.versionsDraft.keepAllHoursText
-                )
-                SettingsNumberField(
-                    title: L10n.TrashSettings.hourlyDays,
-                    defaultValue: VersionsSettings().hourlyDays,
-                    text: $store.versionsDraft.hourlyDaysText
-                )
-                SettingsNumberField(
-                    title: L10n.TrashSettings.dailyDays,
-                    defaultValue: VersionsSettings().dailyDays,
-                    text: $store.versionsDraft.dailyDaysText
-                )
-                SettingsNumberField(
-                    title: L10n.TrashSettings.maxPerFile,
-                    defaultValue: VersionsSettings().maxPerFile,
-                    text: $store.versionsDraft.maxPerFileText
-                )
-                SettingsNumberField(
-                    title: L10n.TrashSettings.checkpointMinutes,
-                    defaultValue: VersionsSettings().sessionCheckpointMinutes,
-                    text: $store.versionsDraft.checkpointMinutesText
-                )
+    private var optionRows: some View {
+        DividedCardList(
+            items: TrashOption.options(trash: store.loadedTrash, versions: store.loadedVersions),
+            dividerInset: TrashOptionRow.textInset
+        ) { option in
+            NavigationLink {
+                switch option {
+                case .trash: TrashOptionsPage(store: store)
+                case .versions: VersionOptionsPage(store: store)
+                }
+            } label: {
+                TrashOptionRow(option: option)
             }
-            .padding(.top, ServerSettingsMetrics.fieldGroupInset)
-            Text(L10n.TrashSettings.tiersHelp).type(.body3(.regular), style: .tertiary)
-            if store.isVersionsInvalid {
-                DSNote(L10n.TrashSettings.versionsInvalid, kind: .error)
-            }
-            Text(L10n.TrashSettings.versionsEnvironmentNote).type(.body3(.regular), style: .tertiary)
-            Text(L10n.TrashSettings.sharedSpace).type(.body3(.regular), style: .tertiary)
+            .buttonStyle(DSPressableButtonStyle())
         }
     }
-
-    // MARK: Volumes
 
     private var zonesSection: some View {
         VStack(alignment: .leading, spacing: ServerSettingsMetrics.contentSpacing) {
             VStack(alignment: .leading, spacing: .space8) {
                 DSFieldLabel(L10n.TrashSettings.zonesHeader)
-                Text(L10n.TrashSettings.zonesSubtitle).type(.body3(.regular), style: .secondary)
+                if !store.zones.isEmpty {
+                    zoneRows
+                }
             }
             if let zonesError = store.zonesError {
                 DSNote(zonesError, kind: .error)
             }
             if store.zones.isEmpty, store.zonesPhase == .loaded {
                 DSNote(L10n.TrashSettings.zonesEmpty, kind: .info)
-            }
-            ForEach(store.zones) { zone in
-                zoneCard(zone)
             }
             verificationSummary
             VStack(spacing: ServerSettingsMetrics.rowSpacing) {
@@ -165,6 +77,17 @@ public struct TrashSettingsView: View {
         }
     }
 
+    private var zoneRows: some View {
+        DividedCardList(items: store.zonesByUrgency, dividerInset: .zero) { zone in
+            NavigationLink {
+                TrashZonePage(zone: zone, violations: store.state.violations(in: zone))
+            } label: {
+                TrashZoneRow(zone: zone, problems: store.state.violations(in: zone).count)
+            }
+            .buttonStyle(DSPressableButtonStyle())
+        }
+    }
+
     @ViewBuilder
     private var verificationSummary: some View {
         if store.verification != nil {
@@ -173,71 +96,6 @@ public struct TrashSettingsView: View {
             } else {
                 DSNote(L10n.TrashSettings.verifyIssues(store.totalViolations), kind: .error)
             }
-        }
-    }
-
-    private func zoneProblems(_ zone: TrashZone) -> some View {
-        VStack(alignment: .leading, spacing: .space4) {
-            Text(L10n.TrashSettings.lastPass(zone.lastPassLine))
-                .type(.body3(.regular), style: .tertiary)
-            if let violations = store.verification?.first(where: { $0.zoneID == zone.id })?.violations,
-               !violations.isEmpty
-            {
-                DSNote(L10n.TrashSettings.zoneProblems(violations.count), kind: .error)
-                ForEach(
-                    Array(violations.filter { !$0.invariant.isEmpty }.enumerated()),
-                    id: \.offset
-                ) { _, violation in
-                    DSNote(L10n.TrashSettings.violation(violation.invariant, violation.detail), kind: .error)
-                }
-            }
-        }
-    }
-
-    @ViewBuilder
-    private func zoneJournal(_ zone: TrashZone) -> some View {
-        if !zone.events.isEmpty {
-            VStack(alignment: .leading, spacing: .space8) {
-                DSFieldLabel(L10n.TrashSettings.journalHeader)
-                VStack(alignment: .leading, spacing: .space4) {
-                    ForEach(zone.events) { event in
-                        Text(TrashEventLabel.text(for: event)).type(.body3(.regular), style: .secondary)
-                    }
-                }
-            }
-        }
-    }
-
-    private func zoneCard(_ zone: TrashZone) -> some View {
-        Card {
-            VStack(alignment: .leading, spacing: .space4) {
-                Text(zone.kind.label(name: zone.name, ownerName: zone.ownerName)).type(
-                    .body2(.semibold),
-                    style: .primaryOnSurface
-                )
-                Text(zone.stateLine)
-                    .type(.body3(.regular), style: zone.isAvailable ? .secondary : .error)
-            }
-            VStack(alignment: .leading, spacing: .space8) {
-                if zone.isAvailable {
-                    DSUsageBar(fraction: zone.usedFraction)
-                }
-                VStack(alignment: .leading, spacing: .space4) {
-                    if zone.isAvailable {
-                        Text(L10n.TrashSettings.usage(ServerSettingsFormat.bytes(zone.heldBytes), zone.budgetLine))
-                            .type(.body3(.regular), style: .secondary)
-                    }
-                    Text(L10n.TrashSettings.zoneItems(zone.itemCount, ServerSettingsFormat.bytes(zone.usedBytes)))
-                        .type(.body3(.regular), style: .tertiary)
-                    Text(L10n.TrashSettings.zoneVersions(
-                        zone.versionCount,
-                        ServerSettingsFormat.bytes(zone.versionBytes)
-                    ))
-                    .type(.body3(.regular), style: .tertiary)
-                }
-            }
-            zoneProblems(zone)
-            zoneJournal(zone)
         }
     }
 }

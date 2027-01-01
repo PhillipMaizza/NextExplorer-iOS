@@ -571,7 +571,6 @@ userManagement.tabSecurity	Bezpieczeństwo
 userManagement.tabVolumes	Woluminy
 userManagement.createNavigationTitle	Utwórz użytkownika
 userManagement.createEmailField	E-mail
-userManagement.createEmailPlaceholder	imie@przyklad.com
 userManagement.createUsernameField	Nazwa użytkownika (opcjonalnie)
 userManagement.createUsernamePlaceholder	Wywnioskowana z e-maila
 userManagement.createPasswordPlaceholder	Co najmniej %lld znaków
@@ -612,7 +611,6 @@ userDetail.profileDisplayNamePlaceholder	Wyświetlana nazwa
 userDetail.profileUsernameField	Nazwa użytkownika
 userDetail.profileUsernamePlaceholder	Nazwa użytkownika
 userDetail.profileEmailField	E-mail
-userDetail.profileEmailPlaceholder	imie@przyklad.com
 userDetail.profileSave	Zapisz zmiany
 userDetail.roleAdmin	Administrator
 userDetail.roleAdminSubtitle	Pełna kontrola nad plikami, udostępnieniami i użytkownikami.
@@ -671,7 +669,6 @@ userDetail.directoryPickerGoUp	Folder wyżej
 userDetail.directoryPickerUseThis	Użyj tego folderu
 userDetail.directoryPickerOpen	Otwórz %@
 userDetail.directoryPickerFailed	Nie można wczytać folderów.
-userDetail.volumeEditFolderHint	Aby użyć innego folderu, usuń ten wolumin i przypisz nowy.
 userDetail.failedGrantAdmin	Nie udało się ustawić %@ jako administratora
 userDetail.failedRemoveUser	Nie udało się usunąć %@
 userDetail.failedRecovery	Nie udało się zaktualizować odzyskiwania konta
@@ -1217,6 +1214,7 @@ trashSettings.keepAllHours	Zachowuj wszystkie wersje (godziny)
 trashSettings.hourlyDays	Potem jedna na godzinę (dni)
 trashSettings.dailyDays	Potem jedna na dzień (dni)
 trashSettings.maxPerFile	Maksimum wersji na plik
+trashSettings.maxPerFileSummary	Maksimum wersji na plik: %lld
 trashSettings.checkpointMinutes	Punkt kontrolny biurowy (minuty)
 trashSettings.tiersHelp	Po tych progach zachowywana jest jedna wersja na tydzień. Sesja edycji biurowej zostawia jedną wersję i najwyżej jeden punkt kontrolny w tym odstępie. Przypięte wersje nie podlegają przerzedzaniu ani limitowi na plik.
 trashSettings.versionsInvalid	Sprawdź wartości: 1–720 godzin, 1–365 dni godzinowych, 1–3650 dni dziennych, 1–1000 wersji na plik, punkt kontrolny 1–1440 minut.
@@ -1665,6 +1663,7 @@ common.increase	Zwiększ
 common.moreInfo	Więcej informacji
 common.retryFailed	Ponów nieudane pliki
 common.filters	Filtry
+common.resetFilters	Resetuj filtry
 common.clearFinished	Wyczyść zakończone
 versionedFiles.pathHeader	Ścieżka
 versionedFiles.versionsHeader	Wersje
@@ -1865,6 +1864,7 @@ excludedPaths.newPath	Dodaj nową ścieżkę
 common.defaultValue	Domyślnie: %@
 common.expanded	Rozwinięte
 common.collapsed	Zwinięte
+common.emailPlaceholder	imie@przyklad.com
 settings.otherAccounts#one	%lld inne konto
 settings.otherAccounts#few	%lld inne konta
 settings.otherAccounts#many	%lld innych kont

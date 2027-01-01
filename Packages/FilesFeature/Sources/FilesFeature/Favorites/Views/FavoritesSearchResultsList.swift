@@ -13,6 +13,7 @@ struct FavoritesSearchResultsList: View {
     let store: StoreOf<FavoritesFeature>
     /// The screen's state: skeleton rows while `.loading`, list diffs animated only in `.content`.
     let phase: ListPhase
+    var loadingStage = LoadingStage.due
     @Binding var pullOffset: CGFloat
     /// The screen's preview zoom, so an opened hit grows from its row.
     var zoom: PreviewZoomContext?
@@ -78,7 +79,9 @@ struct FavoritesSearchResultsList: View {
         let sections = store.searchResultSections
         return DSGroupedList {
             if phase == .loading {
-                SkeletonFileRows(entries: FavoritesSkeleton.searchEntries)
+                if loadingStage == .due {
+                    SkeletonFileRows(entries: FavoritesSkeleton.searchEntries)
+                }
             } else if sections.isSplit {
                 Section {
                     rows(sections.onDevice)
@@ -141,7 +144,8 @@ enum FavoritesSkeleton {
 
     static let entries = [6, 12, 4, 9, 15, 7, 11, 5, 13, 8].map { SkeletonEntry(
         name: SkeletonEntry.text($0),
-        isDirectory: true
+        isDirectory: true,
+        subtitle: SkeletonEntry.text(7)
     ) }
 }
 
