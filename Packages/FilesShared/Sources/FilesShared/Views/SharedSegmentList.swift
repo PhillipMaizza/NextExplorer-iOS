@@ -28,45 +28,30 @@ struct SharedSegmentList: View {
         store.state.phase(for: segment)
     }
 
-    private var isEmpty: Bool {
-        store.state.isEmpty(for: segment)
-    }
-
-    /// The card skeleton until this segment has been fetched once, then error / empty /
-    /// no results / list.
-    private var listPhase: ListPhase {
-        .derive(
-            hasError: phase.errorMessage != nil,
-            hasLoaded: phase.hasLoaded,
-            isEmpty: isEmpty,
-            hasNoResults: store.state.isSearchWithoutResults(for: segment)
-        )
-    }
-
     /// The people row rides the list's scroll offset from above the first row instead of being
     /// a row itself, so it scrolls with the items yet runs edge to edge past the inset cards.
     @State private var scrollOffset: CGFloat = 0
     @State private var railHeight: CGFloat = 0
     @State private var loadingStage = LoadingStage.initial
 
-    private var isRailShown: Bool {
-        listPhase == .loading ? loadingStage == .due : store.state.isFilterRowVisible(for: segment)
-    }
-
     var body: some View {
-        let showsRail = isRailShown
-        list(showsRail: showsRail)
+        let listPhase = store.state.listPhase(for: segment)
+        let showsRail = listPhase == .loading
+            ? loadingStage == .due
+            : store.state.isFilterRowVisible(for: segment)
+        list(listPhase, showsRail: showsRail)
             .trackingLoading($loadingStage, isLoading: listPhase == .loading)
             .overlay(alignment: .top) {
                 if showsRail {
                     SharedScrollFollower(offset: $scrollOffset) {
-                        railCard.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { railHeight = $0 }
+                        railCard(listPhase)
+                            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { railHeight = $0 }
                     }
                 }
             }
     }
 
-    private func list(showsRail: Bool) -> some View {
+    private func list(_ listPhase: ListPhase, showsRail: Bool) -> some View {
         let sections = store.state.itemSections(for: segment)
         return DSGroupedList {
             if listPhase == .loading {
@@ -92,13 +77,13 @@ struct SharedSegmentList: View {
         .backgroundGradient(bottomEdge: .faded)
         .scrollPullOffset($pullOffset)
         .dismissKeyboardOnTap()
-        .overlay { stateOverlay(showsRail: showsRail) }
+        .overlay { stateOverlay(listPhase, showsRail: showsRail) }
         .syncRefreshFeedback(errorMessage: phase.errorMessage, shouldSignalErrorHaptic: false) {
             await store.send(.refreshRequested).finish()
         }
     }
 
-    private func stateOverlay(showsRail: Bool) -> some View {
+    private func stateOverlay(_ listPhase: ListPhase, showsRail: Bool) -> some View {
         ListStateOverlay(
             phase: listPhase,
             loadPhase: phase,
@@ -186,7 +171,7 @@ struct SharedSegmentList: View {
     }
 
     @ViewBuilder
-    private var railCard: some View {
+    private func railCard(_ listPhase: ListPhase) -> some View {
         if listPhase == .loading {
             SharedPeopleRailSkeleton().railCard()
         } else {

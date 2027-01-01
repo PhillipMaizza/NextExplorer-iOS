@@ -7,6 +7,13 @@ import Foundation
 struct SharedTableModel {
     let state: SharedFeature.State
     let segment: SharedFeature.Segment
+    let listPhase: ListPhase
+
+    init(state: SharedFeature.State, segment: SharedFeature.Segment) {
+        self.state = state
+        self.segment = segment
+        listPhase = state.listPhase(for: segment)
+    }
 
     var isByMe: Bool {
         segment == .byMe
@@ -14,15 +21,6 @@ struct SharedTableModel {
 
     var phase: DataPhase {
         state.phase(for: segment)
-    }
-
-    var listPhase: ListPhase {
-        .derive(
-            hasError: phase.errorMessage != nil,
-            hasLoaded: phase.hasLoaded,
-            isEmpty: state.isEmpty(for: segment),
-            hasNoResults: state.isSearchWithoutResults(for: segment)
-        )
     }
 
     var isLoading: Bool {
@@ -62,5 +60,17 @@ struct SharedTableModel {
     func opacity(for row: SharedTableRow) -> Double {
         let ids = row.child.map { [$0.id] } ?? row.item.shares.map(\.id)
         return ids.allSatisfy(state.deletingIDs.contains) ? SharedRowMetrics.deletingOpacity : 1
+    }
+}
+
+extension SharedFeature.State {
+    func listPhase(for segment: SharedFeature.Segment) -> ListPhase {
+        let phase = phase(for: segment)
+        return .derive(
+            hasError: phase.errorMessage != nil,
+            hasLoaded: phase.hasLoaded,
+            isEmpty: isEmpty(for: segment),
+            hasNoResults: isSearchWithoutResults(for: segment)
+        )
     }
 }

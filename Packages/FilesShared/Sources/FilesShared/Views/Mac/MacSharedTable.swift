@@ -57,14 +57,12 @@ import FilesShareLinks
             segment == .byMe
         }
 
-        private var isLoading: Bool {
-            model.listPhase == .loading
-        }
-
         var body: some View {
+            let model = model
+            let isLoading = model.isLoading
             let placeholders = loadingStage == .due ? SharedSegmentList.placeholderItems : []
             let rows = model.rows(placeholders: placeholders, sortOrder: sortOrder)
-            table(rows)
+            table(rows, model: model)
                 .boardTable(showsHeaders: !rows.isEmpty)
                 .id(placeholders.isEmpty)
                 .measuredTableWidth($width)
@@ -84,13 +82,15 @@ import FilesShareLinks
                     selection.formIntersection(ids)
                 }
                 .modifier(peek(SharedPeekRequest(
-                    item: selection.count == 1 ? peekItem(for: selection.first, in: rows) : nil,
-                    items: rows.compactMap { peekItem(for: $0.id, in: rows) },
+                    item: selection.count == 1 && !isLoading
+                        ? selection.first.flatMap { Self.row($0, in: rows) }.flatMap(peekItem(for:))
+                        : nil,
+                    items: isLoading ? [] : rows.compactMap(peekItem(for:)),
                     isPeeking: $isPeeking,
                     serverURL: store.serverURL,
                     isListFocused: $isFocused,
                     onSelect: { item in
-                        guard let row = rows.first(where: { peekItem(for: $0.id, in: rows)?.id == item.id })
+                        guard let row = rows.first(where: { peekItem(for: $0)?.id == item.id })
                         else { return }
                         selection = [row.id]
                     }
@@ -98,12 +98,12 @@ import FilesShareLinks
                 .sharedListStates(store: store, model: model, segment: segment)
         }
 
-        private func table(_ rows: [SharedTableRow]) -> some View {
+        private func table(_ rows: [SharedTableRow], model: SharedTableModel) -> some View {
             Group {
                 if rows.contains(where: { $0.children != nil }) {
-                    Table(rows, children: \.children, selection: $selection, sortOrder: $sortOrder) { columns }
+                    Table(rows, children: \.children, selection: $selection, sortOrder: $sortOrder) { columns(model) }
                 } else {
-                    Table(rows, selection: $selection, sortOrder: $sortOrder) { columns }
+                    Table(rows, selection: $selection, sortOrder: $sortOrder) { columns(model) }
                 }
             }
             .tableContextMenu(selection: selection) { ids in
@@ -139,41 +139,45 @@ import FilesShareLinks
         }
 
         @TableColumnBuilder<SharedTableRow, KeyPathComparator<SharedTableRow>>
-        private var columns: some TableColumnContent<SharedTableRow, KeyPathComparator<SharedTableRow>> {
+        private func columns(
+            _ model: SharedTableModel
+        ) -> some TableColumnContent<SharedTableRow, KeyPathComparator<SharedTableRow>> {
             let shown = SharedTableColumns(width: width, isByMe: isByMe, sortedBy: .sorted(by: sortOrder))
             TableColumn(L10n.Sort.name, value: \.name) { row in
-                cell(.name, row)
+                cell(.name, row, model)
                     .boardTableCell()
                     .rowTag(row.id)
             }
             .width(min: BrowseTableMetrics.nameColumnCompactWidth)
             if shown.shows(.audience) {
-                TableColumn(L10n.Shared.metaSharedWith, value: \.recipientCount) { cell(.audience, $0) }
+                TableColumn(L10n.Shared.metaSharedWith, value: \.recipientCount) { cell(.audience, $0, model) }
                     .width(Metrics.audienceColumnWidth)
             }
             if shown.shows(.sharer) {
-                TableColumn(L10n.Shared.metaSharedBy, value: \.sharer) { cell(.sharer, $0) }
+                TableColumn(L10n.Shared.metaSharedBy, value: \.sharer) { cell(.sharer, $0, model) }
                     .width(Metrics.sharerColumnWidth)
             }
             if shown.shows(.expires) {
-                TableColumn(L10n.Shared.metaExpires, value: \.expirySortDate) { cell(.expires, $0) }
+                TableColumn(L10n.Shared.metaExpires, value: \.expirySortDate) { cell(.expires, $0, model) }
                     .width(Metrics.dateColumnWidth)
             }
             if shown.shows(.lastOpened) {
-                TableColumn(L10n.Shared.metaLastOpened, value: \.lastOpenedSortDate) { cell(.lastOpened, $0) }
+                TableColumn(L10n.Shared.metaLastOpened, value: \.lastOpenedSortDate) { cell(.lastOpened, $0, model) }
                     .width(Metrics.dateColumnWidth)
             }
             if shown.shows(.downloads) {
-                TableColumn(L10n.Shared.metaDownloads, value: \.downloadCount) { cell(.downloads, $0) }
+                TableColumn(L10n.Shared.metaDownloads, value: \.downloadCount) { cell(.downloads, $0, model) }
                     .width(Metrics.downloadsColumnWidth)
             }
             if shown.shows(.received) {
-                TableColumn(L10n.Shared.metaReceived, value: \.createdAt) { cell(.received, $0) }
+                TableColumn(L10n.Shared.metaReceived, value: \.createdAt) { cell(.received, $0, model) }
                     .width(Metrics.dateColumnWidth)
             }
         }
 
-        private func cell(_ column: SharedTableColumns.Column, _ row: SharedTableRow) -> SharedTableCell {
+        private func cell(
+            _ column: SharedTableColumns.Column, _ row: SharedTableRow, _ model: SharedTableModel
+        ) -> SharedTableCell {
             SharedTableCell(
                 model: model,
                 column: column,
@@ -198,14 +202,17 @@ import FilesShareLinks
         }
 
         private func receivedShare(for ids: Set<SharedTableRow.ID>, in rows: [SharedTableRow]) -> Share? {
-            guard !isByMe, !isLoading, ids.count == 1, let id = ids.first, let row = Self.row(id, in: rows)
+            guard !isByMe, store.state.listPhase(for: segment) != .loading, ids.count == 1, let id = ids.first,
+                  let row = Self.row(
+                      id,
+                      in: rows
+                  )
             else { return nil }
             let share = row.share ?? row.item.shares[0]
             return store.state.isExpired(share) ? nil : share
         }
 
-        private func peekItem(for id: SharedTableRow.ID?, in rows: [SharedTableRow]) -> FileItem? {
-            guard !isLoading, let id, let row = Self.row(id, in: rows) else { return nil }
+        private func peekItem(for row: SharedTableRow) -> FileItem? {
             let share = row.item.shares[0]
             guard isByMe else { return store.state.isExpired(share) ? nil : share.receivedFileItem }
             return store.shareFiles[share.id] ?? share.item()
