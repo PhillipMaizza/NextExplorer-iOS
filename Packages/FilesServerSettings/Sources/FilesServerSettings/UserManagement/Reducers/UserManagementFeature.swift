@@ -117,6 +117,16 @@ public struct UserManagementFeature {
         case shown, hidden
     }
 
+    enum UnsavedLeave: Equatable, Sendable {
+        case asking(LeaveTarget)
+        case saving(LeaveTarget)
+    }
+
+    enum LeaveTarget: Equatable, Sendable {
+        case list
+        case user(User.ID)
+    }
+
     @ObservableState
     public struct State: Equatable {
         let serverURL: URL
@@ -135,6 +145,16 @@ public struct UserManagementFeature {
         var detailVisibility: DetailVisibility = .shown
         var detailUserID: User.ID? {
             detailVisibility == .shown ? detail?.user.id : nil
+        }
+
+        var leaving: UnsavedLeave?
+
+        var isAskingToLeave: Bool {
+            if case .asking = leaving { true } else { false }
+        }
+
+        var hasUnsavedProfile: Bool {
+            detailUserID != nil && detail?.isProfileDirty == true && detail?.isSavingProfile == false
         }
 
         var createSheet: CreateUserState?
@@ -209,6 +229,10 @@ public struct UserManagementFeature {
 
         case userButtonTapped(User.ID)
         case detailDismissed
+        case detailBackButtonTapped
+        case leaveSaveConfirmed
+        case leaveDiscardConfirmed
+        case leaveCancelled
         case detail(PresentationAction<UserDetailFeature.Action>)
 
         case createUserButtonTapped

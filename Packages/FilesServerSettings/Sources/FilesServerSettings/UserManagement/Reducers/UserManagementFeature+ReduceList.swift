@@ -68,9 +68,14 @@ extension UserManagementFeature {
     func reduceDetail(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .userButtonTapped(id):
+            guard id == state.detailUserID || !state.hasUnsavedProfile else {
+                state.leaving = .asking(.user(id))
+                return .none
+            }
             return openDetail(&state, id: id)
 
         case .detailDismissed:
+            state.leaving = nil
             state.detail = nil
             return .none
 
@@ -83,11 +88,51 @@ extension UserManagementFeature {
         case let .detail(.presented(.delegate(delegate))):
             return reduceDetailDelegate(&state, delegate)
 
+        case .detail(.presented(.profileResponse(.failure))):
+            state.leaving = nil
+            return .none
+
         case .detail:
             return .none
 
         default:
+            return reduceLeaving(&state, action)
+        }
+    }
+
+    private func reduceLeaving(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
+        case .detailBackButtonTapped:
+            guard !state.hasUnsavedProfile else {
+                state.leaving = .asking(.list)
+                return .none
+            }
+            return .send(.detailDismissed)
+
+        case .leaveCancelled:
+            state.leaving = nil
+            return .none
+
+        case .leaveDiscardConfirmed:
+            guard case let .asking(target) = state.leaving else { return .none }
+            return leave(&state, to: target)
+
+        case .leaveSaveConfirmed:
+            guard case let .asking(target) = state.leaving,
+                  state.detail?.isProfileSaveEnabled == true else { return .none }
+            state.leaving = .saving(target)
+            return .send(.detail(.presented(.saveProfileButtonTapped)))
+
+        default:
             return reduceSheets(&state, action)
+        }
+    }
+
+    private func leave(_ state: inout State, to target: LeaveTarget) -> Effect<Action> {
+        state.leaving = nil
+        switch target {
+        case .list: return .send(.detailDismissed)
+        case let .user(id): return openDetail(&state, id: id)
         }
     }
 
@@ -136,6 +181,7 @@ extension UserManagementFeature {
             state.toast = DSToastNotice(L10n.UserManagement.toastUserRemoved, after: state.toast)
             guard let open = state.detail?.user else { return .none }
             if open.id == id {
+                state.leaving = nil
                 state.detail = nil
                 return .none
             }
@@ -143,7 +189,8 @@ extension UserManagementFeature {
 
         case let .toast(message):
             state.toast = DSToastNotice(message, after: state.toast)
-            return .none
+            guard case let .saving(target) = state.leaving, state.detail?.isSavingProfile == false else { return .none }
+            return leave(&state, to: target)
 
         case let .setPasswordRequested(user):
             state.passwordSheet = PasswordSheetState(
