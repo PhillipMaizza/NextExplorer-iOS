@@ -27,6 +27,9 @@ struct CreateShareLinkDialog: View {
             isConfirmEnabled: store.isCreateEnabled,
             phase: FormSheetPhase(isWorking: store.isCreating),
             errorMessage: store.fieldError?.message ?? store.errorMessage ?? store.usersPhase.errorMessage,
+            onRetry: store.fieldError == nil && store.errorMessage == nil && store.usersPhase.errorMessage != nil
+                ? { store.send(.targetChanged(.users)) }
+                : nil,
             width: ShareFormMetrics.sheetWidth,
             layout: .stacked,
             onCancel: { dismiss() },
@@ -119,6 +122,9 @@ public struct EditShareDialog: View {
             isConfirmEnabled: store.isSaveEnabled,
             phase: FormSheetPhase(isWorking: store.isSaving),
             errorMessage: store.fieldError?.message ?? store.errorMessage ?? store.usersPhase.errorMessage,
+            onRetry: store.fieldError == nil && store.errorMessage == nil && store.usersPhase.errorMessage != nil
+                ? { store.send(.targetChanged(.users)) }
+                : nil,
             width: ShareFormMetrics.sheetWidth,
             layout: .stacked,
             onCancel: { dismiss() },

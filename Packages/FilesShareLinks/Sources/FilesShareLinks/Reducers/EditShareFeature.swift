@@ -176,6 +176,7 @@ public struct EditShareFeature {
             case let .targetChanged(target):
                 state.target = target
                 state.errorMessage = nil
+                clear(.passwordRequired, in: &state)
                 return state.loadUsersIfNeeded(filesClient, as: Action.shareableUsersResponse)
 
             case let .shareableUsersResponse(result):

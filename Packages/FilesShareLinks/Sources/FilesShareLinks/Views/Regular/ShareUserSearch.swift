@@ -21,6 +21,8 @@ struct ShareUserSearch: View {
                 DSSpinner(size: .small)
                 Text(L10n.CreateShare.loadingUsers).type(.body3(.regular), style: .secondary)
             }
+        } else if usersPhase.errorMessage != nil {
+            EmptyView()
         } else if users.isEmpty {
             Text(L10n.CreateShare.noOtherUsers).type(.body3(.regular), style: .secondary)
         } else {

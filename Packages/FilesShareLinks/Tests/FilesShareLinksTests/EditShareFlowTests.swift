@@ -235,4 +235,22 @@ struct EditShareFlowTests {
 
         await store.send(.task)
     }
+
+    @Test("Picking other people clears the missing password error, which no longer applies")
+    func changingTheAudienceClearsThePasswordError() async {
+        var initial = state()
+        initial.isPasswordEnabled = true
+        let store = TestStore(initialState: initial) { EditShareFeature() } withDependencies: {
+            $0.date = .constant(fixedNow)
+            $0.filesClient.shareableUsers = { _ in [] }
+        }
+
+        await store.send(.saveButtonTapped) { $0.fieldError = .passwordRequired }
+        await store.send(.targetChanged(.users)) {
+            $0.target = .users
+            $0.fieldError = nil
+            $0.usersPhase = .loading
+        }
+        await store.receive(\.shareableUsersResponse.success) { $0.usersPhase = .loaded }
+    }
 }
