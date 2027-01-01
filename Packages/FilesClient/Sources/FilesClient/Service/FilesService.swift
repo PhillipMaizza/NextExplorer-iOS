@@ -16,7 +16,7 @@ struct FilesService: Sendable {
     /// Deduplicates concurrent downloads that target the same cache file: e.g. a PDF's
     /// background thumbnail fetch and a tap to open of the same file. Without it both would
     /// download the bytes and then race on the `moveItem` into the shared slot.
-    let downloadCoordinator = PreviewDownloadCoordinator<URL>()
+    let downloadCoordinator = PreviewDownloadCoordinator<URL>(whenAbandoned: .cancels)
     let uploadSettings = UploadSettingsMemo()
     /// The account scope pinned copies are read from, taken when an operation starts.
     let activeScope: @Sendable () -> String
