@@ -32,7 +32,7 @@ struct ServerSettingsPage<Content: View>: View {
     var failureMessage: String?
     /// A failure that leaves the loaded page usable, such as a save that was refused.
     let errorMessage: String?
-    var errorTitle = L10n.Common.saveFailedTitle
+    var errorTitle: String? = L10n.Common.saveFailedTitle
     let isLoadingFirstTime: Bool
     /// A save is under way. The form is held still so what the admin typed is not overwritten by
     /// the server's answer.

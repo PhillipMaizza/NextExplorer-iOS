@@ -84,7 +84,7 @@ struct VersionedFilesFeatureTests: VersionedFilesTestSupport {
         await store.send(.searchSubmitted) { $0.running.insert(.reloading) }
         await store.receive(.pageResponse(.failure(.offline))) {
             $0.running.remove(.reloading)
-            $0.listError = L10n.Error.offline
+            $0.listFailure = .loading(L10n.Error.offline)
         }
         #expect(store.state.files.map(\.id) == ["f1"])
     }
@@ -130,6 +130,7 @@ struct VersionedFilesFeatureTests: VersionedFilesTestSupport {
 
         await store.send(testCase.action) {
             $0.filter = testCase.expected
+            $0.submittedFilter = testCase.expected
             $0.offset = 0
             $0.expanded = []
             $0.running.insert(.reloading)
@@ -149,6 +150,7 @@ struct VersionedFilesFeatureTests: VersionedFilesTestSupport {
 
         await store.send(.filtersReset) {
             $0.filter = expected
+            $0.submittedFilter = expected
             $0.offset = 0
             $0.expanded = []
             $0.running.insert(.reloading)
@@ -163,7 +165,10 @@ struct VersionedFilesFeatureTests: VersionedFilesTestSupport {
         let store = makeStore(loadedState(), page: { _, _ in page })
 
         await store.send(.queryChanged(TestValue.report)) { $0.filter.query = TestValue.report }
-        await store.send(.searchSubmitted) { $0.running.insert(.reloading) }
+        await store.send(.searchSubmitted) {
+            $0.submittedFilter.query = TestValue.report
+            $0.running.insert(.reloading)
+        }
         await receivePage(store, page)
         #expect(pageCalls.value == [VersionedFilesPageCall(
             filter: VersionedFilesFilter(query: TestValue.report),
@@ -263,5 +268,45 @@ struct VersionedFilesFeatureTests: VersionedFilesTestSupport {
         }
         await store.receive(.detailResponse(fileID: "f1", .success(detail))) { $0.details["f1"] = detail }
         #expect(detailCalls.value == ["f1", "f1"])
+    }
+
+    @Test("After a failed page, Next asks for the same page again instead of skipping one")
+    func aFailedNextPageIsAskedForAgain() async {
+        let files = (0 ..< 25).map { file("f\($0)") }
+        let store = makeStore(loadedState(files: files, total: 100), page: { _, _ in throw FilesClientError.offline })
+
+        for _ in 0 ..< 2 {
+            await store.send(.nextPageButtonTapped) {
+                $0.offset = 25
+                $0.running.insert(.reloading)
+                $0.listFailure = nil
+            }
+            await store.receive(\.pageResponse.failure) {
+                $0.running = []
+                $0.listFailure = .loading(L10n.Error.offline)
+            }
+        }
+        #expect(pageCalls.value.map(\.offset) == [25, 25])
+    }
+
+    @Test("A search typed but not submitted is not used by the next page")
+    func aTypedSearchWaitsForSubmit() async {
+        let files = (0 ..< 25).map { file("f\($0)") }
+        let page = VersionedFilesPage(files: files, total: 60, offset: 25)
+        let store = makeStore(loadedState(files: files, total: 60), page: { _, _ in page })
+
+        await store.send(.queryChanged(TestSearch.term)) { $0.filter.query = TestSearch.term }
+        await store.send(.nextPageButtonTapped) {
+            $0.offset = 25
+            $0.running.insert(.reloading)
+        }
+        await receivePage(store, page)
+        await store.send(.searchSubmitted) {
+            $0.submittedFilter.query = TestSearch.term
+            $0.offset = 0
+            $0.running.insert(.reloading)
+        }
+        await receivePage(store, page)
+        #expect(pageCalls.value.map(\.filter.query) == ["", TestSearch.term])
     }
 }

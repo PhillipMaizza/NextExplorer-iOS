@@ -38,8 +38,9 @@ struct ProfileTabView: View {
                 }
                 LabeledField(L10n.UserDetail.profileEmailField) {
                     DSTextField(
-                        L10n.Common.emailPlaceholder,
+                        L10n.UserDetail.profileEmailField,
                         text: $store.editEmail,
+                        prompt: L10n.Common.emailPlaceholder,
                         error: store.isProfileDirty ? store.profileEmailError : nil
                     )
                     .keyboardType(.emailAddress)

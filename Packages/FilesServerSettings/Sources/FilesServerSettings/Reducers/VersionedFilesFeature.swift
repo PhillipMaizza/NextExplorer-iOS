@@ -34,10 +34,28 @@ public struct VersionedFilesFeature {
         case reloading, writing
     }
 
+    enum ListFailure: Equatable {
+        case loading(String), deleting(String)
+
+        var message: String {
+            switch self {
+            case let .loading(message), let .deleting(message): message
+            }
+        }
+
+        var title: String? {
+            switch self {
+            case .loading: L10n.Common.loadFailedTitle
+            case .deleting: nil
+            }
+        }
+    }
+
     @ObservableState
     public struct State: Equatable {
         let serverURL: URL
         var filter = VersionedFilesFilter()
+        var submittedFilter = VersionedFilesFilter()
         var page: VersionedFilesPage?
         var offset = 0
         public var phase: DataPhase = .idle
@@ -50,7 +68,7 @@ public struct VersionedFilesFeature {
             running.contains(.reloading)
         }
 
-        var listError: String?
+        var listFailure: ListFailure?
 
         var expanded: Set<String> = []
         var details: [String: VersionedFileDetail] = [:]
@@ -112,9 +130,9 @@ public struct VersionedFilesFeature {
         } else {
             state.phase = .loading
         }
-        state.listError = nil
+        state.listFailure = nil
         let serverURL = state.serverURL
-        let filter = state.filter
+        let filter = state.submittedFilter
         let offset = state.offset
         let filesClient = filesClient
         return .api(
@@ -153,6 +171,7 @@ public struct VersionedFilesFeature {
     /// A filter changed: back to the first page with every row closed, or the list shows page four
     /// of a different search.
     private func refilter(_ state: inout State) -> Effect<Action> {
+        state.submittedFilter = state.filter
         state.offset = 0
         state.expanded = []
         return loadPage(&state)
@@ -183,7 +202,7 @@ public struct VersionedFilesFeature {
             case let .pageResponse(.failure(error)):
                 state.running.remove(.reloading)
                 if state.phase.hasLoaded {
-                    state.listError = error.userMessage
+                    state.listFailure = .loading(error.userMessage)
                 } else {
                     state.phase = .failed(error.userMessage, reason: error.loadFailure)
                 }
@@ -219,13 +238,13 @@ public struct VersionedFilesFeature {
 
             case .previousPageButtonTapped:
                 guard let page = state.page, page.hasPrevious else { return .none }
-                state.offset = max(0, state.offset - VersionedFilesPage.defaultPageSize)
+                state.offset = max(0, page.offset - VersionedFilesPage.defaultPageSize)
                 state.expanded = []
                 return loadPage(&state)
 
             case .nextPageButtonTapped:
                 guard let page = state.page, page.hasNext else { return .none }
-                state.offset += VersionedFilesPage.defaultPageSize
+                state.offset = page.offset + VersionedFilesPage.defaultPageSize
                 state.expanded = []
                 return loadPage(&state)
 
@@ -277,7 +296,7 @@ public struct VersionedFilesFeature {
                 guard let confirmation = state.confirmation else { return .none }
                 state.confirmation = nil
                 state.running.insert(.writing)
-                state.listError = nil
+                state.listFailure = nil
                 let fileID = confirmation.fileID
                 let ids = confirmation.versionIDs
                 let serverURL = state.serverURL
@@ -314,13 +333,13 @@ public struct VersionedFilesFeature {
                 }
                 // After the reload starts, which clears the message line.
                 if outcome.failed > 0 {
-                    state.listError = L10n.VersionedFiles.deleteFailed
+                    state.listFailure = .deleting(L10n.VersionedFiles.deleteFailed)
                 }
                 return effect
 
             case let .deleteResponse(_, .failure(error)):
                 state.running.remove(.writing)
-                state.listError = error.userMessage
+                state.listFailure = .deleting(error.userMessage)
                 return .none
             }
         }

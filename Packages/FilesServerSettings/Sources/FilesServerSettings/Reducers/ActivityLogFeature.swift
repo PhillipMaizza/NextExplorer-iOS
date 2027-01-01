@@ -197,7 +197,7 @@ public struct ActivityLogFeature {
                 return .none
 
             case let .settingsResponse(.failure(error)):
-                state.settingsError = error.userMessage
+                state.listError = error.userMessage
                 return .none
 
             case let .pageResponse(.success(page), isMore):

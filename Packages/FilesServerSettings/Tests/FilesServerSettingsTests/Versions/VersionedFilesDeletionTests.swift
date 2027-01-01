@@ -238,7 +238,7 @@ struct VersionedFilesDeletionTests: VersionedFilesTestSupport {
         }
         await store.receive(\.deleteResponse) {
             $0.running.remove(.writing)
-            $0.listError = "Could not delete."
+            $0.listFailure = .deleting("Could not delete.")
         }
         #expect(store.state.selection["f1"] == [TestETag.first])
     }
@@ -293,10 +293,10 @@ struct VersionedFilesDeletionTests: VersionedFilesTestSupport {
         await store.receive(\.deleteResponse) {
             $0.running.remove(.writing)
             $0.running.insert(.reloading)
-            $0.listError = L10n.VersionedFiles.deleteFailed
+            $0.listFailure = .deleting(L10n.VersionedFiles.deleteFailed)
         }
         await receivePage(store, page)
-        #expect(store.state.listError == L10n.VersionedFiles.deleteFailed)
+        #expect(store.state.listFailure == .deleting(L10n.VersionedFiles.deleteFailed))
     }
 
     @Test
