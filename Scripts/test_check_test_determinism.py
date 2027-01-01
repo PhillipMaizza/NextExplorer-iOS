@@ -27,6 +27,10 @@ class CountTests(unittest.TestCase):
         counts = check.count_in("try await Task.sleep(for: .seconds(1))\nThread.sleep(forTimeInterval: 1)\nusleep(5)\n")
         self.assertEqual(counts, {"Task.sleep": 1, "Thread.sleep": 2})
 
+    def test_real_preferences_are_found_but_the_in_memory_ones_are_not(self):
+        counts = check.count_in("UserDefaults(suiteName: name)\nUserDefaults.standard\nUserDefaults()\nInMemoryDefaults()\n")
+        self.assertEqual(counts, {"real UserDefaults": 3})
+
     def test_a_yield_spin_wait_is_found(self):
         self.assertEqual(check.count_in("while !done {\n    await Task.yield()\n}\n"), {"Task.yield": 1})
 

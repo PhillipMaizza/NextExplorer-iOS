@@ -68,6 +68,7 @@ A test gives the same result on every run, on every machine, under any load. CI 
 | `exhaustivity = .off`, `skipReceivedActions()` | assert every state change and receive every action |
 | `Int.random`, `shuffled()` | a seeded generator |
 | `URLSession.shared` | an injected client |
+| `UserDefaults(suiteName:)`, `UserDefaults.standard` | `InMemoryDefaults()` from `TestUtils`. A test never saves real preferences |
 
 Also:
 
@@ -78,7 +79,7 @@ Also:
 - Share test data: names and credentials used by several tests live once in `TestUtils` (`TestFolder`, `TestFile`, `TestAccount`, `TestHost`). Names a preview also shows come from `CoreModels`, not a second copy: file and folder names from `SampleName`, hosts from `SampleServer`, the authenticator secret and recovery code from `SampleSecret` (the `SampleData` package; `TestUtils` builds `TestHost` from it, and cannot import `CoreModels` because `CoreModels` tests import `TestUtils`). No inline JSON in a test (`Data("{...}".utf8)`, raw strings, interpolated payloads): JSON bodies are `.json` files under `Tests/<Target>/Fixtures/`, named by one `FixtureFile` enum per target with an audit test (see `CoreModelsFixture`).
 - Expected values are literals, never computed from the code under test.
 - Work that must overlap is held and released with explicit gates, never a timing window.
-- Each test owns its state: a unique temporary directory or `UserDefaults` suite per test.
+- Each test owns its state: a unique temporary directory or its own `InMemoryDefaults` per test.
 - A test that fails only on CI has a race. Fix the race. Do not add a retry or a longer timeout.
 - Turn off password AutoFill on the simulator you run UI tests on, as CI does: `xcrun simctl spawn <udid> defaults write com.apple.WebUI AutoFillPasswords -bool NO`. Otherwise iOS offers to save the password after each sign in, in a sheet that takes the next tap (`LoginScreen.signIn` declines it when it does show).
 - UI tests in CI rerun a failed test once, on its own (`Scripts/ci-ui-tests.py`). A test that passes only on that rerun is flagged as flaky: fix it like any other failure. CI runs the UI tests nightly on `main` and from "Run workflow" on any branch, not on pull requests: a pull request carries a local run of both suites instead, with `Scripts/run-ui-tests.sh`. For the iPad, run `SIM_NAME="iPad Pro 13-inch (M5)" Scripts/run-ui-tests.sh ios`.

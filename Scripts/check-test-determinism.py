@@ -15,6 +15,7 @@ Tests must give the same result on every run, on any machine. Scans Packages/*/T
   DispatchQueue asyncAfter     same
   XCTWaiter                    await the result instead of waiting for time to pass
   URLSession.shared            inject a client
+  UserDefaults(suiteName:), UserDefaults.standard   InMemoryDefaults() (TestUtils): a test never saves real preferences
   Int.random, shuffled(), randomElement()   seed a generator (SplitMix64)
   exhaustivity = .off, skipReceivedActions, skipInFlightEffects   assert every state change and every effect
   inline JSON in a test        a real .json file under Tests/<Target>/Fixtures/, named by the target's FixtureFile enum
@@ -52,6 +53,7 @@ PATTERNS = {
     "XCTWaiter": r"\bXCTWaiter\b|\bwaitForExpectations\b",
     "Task.yield": r"\bTask\.yield\(\)",
     "URLSession.shared": r"\bURLSession\.shared\b",
+    "real UserDefaults": r"\bUserDefaults\(suiteName:|\bUserDefaults\.standard\b|(?<![A-Za-z0-9_.])UserDefaults\(\)",
     "random": r"\b(Int|UInt|Double|Float|CGFloat|Bool)\.random\(|\.randomElement\(|\.shuffled\(\)|SystemRandomNumberGenerator",
     "exhaustivity off": r"exhaustivity\s*=\s*\.off",
     "skipReceivedActions": r"\bskipReceivedActions\b",

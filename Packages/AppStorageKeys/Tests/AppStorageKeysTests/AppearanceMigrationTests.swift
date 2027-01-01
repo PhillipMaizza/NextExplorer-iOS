@@ -25,10 +25,8 @@ struct AppearanceMigrationTests {
         "The two old keys become one mode, never overwrite a mode already chosen, and are removed",
         arguments: storedChoices
     )
-    func migrates(_ choice: StoredChoice) throws {
-        let suite = TestID.defaultsSuite()
-        let defaults = try #require(UserDefaults(suiteName: suite))
-        defer { defaults.removePersistentDomain(forName: suite) }
+    func migrates(_ choice: StoredChoice) {
+        let defaults = InMemoryDefaults()
         if let hasOverride = choice.hasOverride {
             defaults.set(hasOverride, forKey: AppStorageKeys.legacyAppearanceOverrideSet)
         }

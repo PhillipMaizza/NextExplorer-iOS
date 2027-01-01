@@ -28,10 +28,8 @@ struct ShareUploadsTests {
     }
 
     @Test("Upload defaults are kept per account and forgotten on removal")
-    func defaultsPerAccount() throws {
-        let suite = TestID.defaultsSuite()
-        let defaults = try #require(UserDefaults(suiteName: suite))
-        defer { defaults.removePersistentDomain(forName: suite) }
+    func defaultsPerAccount() {
+        let defaults = InMemoryDefaults()
         let client = UploadDefaultsClient.live(defaults: defaults)
 
         client.save("a", UploadDefaults(folderPath: SampleName.photos, shouldUploadWithoutAsking: true))
