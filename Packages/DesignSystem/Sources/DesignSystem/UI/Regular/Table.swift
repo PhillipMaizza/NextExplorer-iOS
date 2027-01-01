@@ -65,9 +65,11 @@ public extension View {
             .regularMinHeight(.large)
             .background(
                 DSTableMetrics.rowShape
-                    .fill(isSelected
-                        ? Color.accent.opacity(DSTableMetrics.selectionOpacity)
-                        : isShaded ? Color.regularRow : .clear)
+                    .fill(
+                        isSelected
+                            ? Color.accent.opacity(DSTableMetrics.selectionOpacity)
+                            : isShaded ? Color.regularRow : .clear
+                    )
             )
             .contentShape(DSTableMetrics.rowShape)
     }

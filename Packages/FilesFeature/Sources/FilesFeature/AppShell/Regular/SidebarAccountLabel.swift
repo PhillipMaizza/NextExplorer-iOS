@@ -57,10 +57,12 @@ struct SidebarAccountLabel: View {
         .padding(.vertical, .space8)
         .background(
             RoundedRectangle(cornerRadius: Metrics.rowRadius, style: .continuous)
-                .fill(isOpen
-                    ? Color.regularSelection
-                    : isHovered ? Color.regularChromeButton : Color
-                        .regularChromeHover)
+                .fill(
+                    isOpen
+                        ? Color.regularSelection
+                        : isHovered ? Color.regularChromeButton : Color
+                            .regularChromeHover
+                )
         )
         .contentShape(Rectangle())
         .onHover { isHovered = $0 }

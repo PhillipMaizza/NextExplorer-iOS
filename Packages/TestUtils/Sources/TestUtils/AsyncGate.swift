@@ -10,7 +10,9 @@ public final class AsyncGate: Sendable {
 
     private let state = Mutex(State())
 
-    public init() {}
+    public init(isOpen: Bool = false) {
+        state.withLock { $0.isOpen = isOpen }
+    }
 
     /// Returns once the gate opens, or throws `CancellationError` if the waiting task is cancelled first.
     public func wait() async throws {
@@ -41,6 +43,10 @@ public final class AsyncGate: Sendable {
             let waiter = state.withLock { $0.waiters.removeValue(forKey: id) }
             waiter?.resume(throwing: CancellationError())
         }
+    }
+
+    public func close() {
+        state.withLock { $0.isOpen = false }
     }
 
     public func open() {

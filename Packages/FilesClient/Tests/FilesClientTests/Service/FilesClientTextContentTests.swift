@@ -46,7 +46,7 @@ extension FilesClientLiveTests {
         }
 
         @Test(arguments: [(400, "movie.mp4"), (415, "binary.dat")])
-        func fetchTextContentMapsTooLargeBinaryOrUnsupportedToAServerError(status: Int, name: String) async throws {
+        func fetchTextContentMapsTooLargeBinaryOrUnsupportedToAServerError(status: Int, name: String) async {
             stub(statusCode: status, body: Data())
             await #expect(throws: FilesClientError.server(statusCode: status)) {
                 _ = try await makeClient().fetchTextContent(serverURL, name)
@@ -69,7 +69,7 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func saveTextContentMapsReadOnlyPathToAServerError() async throws {
+        func saveTextContentMapsReadOnlyPathToAServerError() async {
             stub(statusCode: 403, body: Data())
             await #expect(throws: FilesClientError.forbidden(message: nil)) {
                 try await makeClient().saveTextContent(serverURL, "readonly/notes.md", "content")

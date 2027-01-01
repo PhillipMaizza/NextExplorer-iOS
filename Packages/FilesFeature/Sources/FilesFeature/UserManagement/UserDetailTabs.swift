@@ -140,10 +140,12 @@ struct SecurityTabView: View {
                         .foregroundStyle(Color.secondaryDS)
                         .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)
                         .padding(.top, .space2)
-                    Text(user.hasLocalPassword
-                        ? L10n.UserDetail.passwordHasLocal
-                        : L10n.UserDetail.passwordSSOOnly)
-                        .type(.body3(.regular), style: .secondary)
+                    Text(
+                        user.hasLocalPassword
+                            ? L10n.UserDetail.passwordHasLocal
+                            : L10n.UserDetail.passwordSSOOnly
+                    )
+                    .type(.body3(.regular), style: .secondary)
                     Spacer(minLength: .space8)
                 }
                 DSButton(

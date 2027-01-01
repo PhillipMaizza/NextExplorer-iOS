@@ -61,8 +61,10 @@ struct InspectorHeader: View {
                                 .foregroundStyle(Color.white)
                                 .padding(.horizontal, .space8)
                                 .padding(.vertical, .space2)
-                                .background(Capsule()
-                                    .fill(Color.black.opacity(InspectorMetrics.pictureScrimOpacity)))
+                                .background(
+                                    Capsule()
+                                        .fill(Color.black.opacity(InspectorMetrics.pictureScrimOpacity))
+                                )
                                 .padding(Metrics.pictureInset)
                         }
                     }

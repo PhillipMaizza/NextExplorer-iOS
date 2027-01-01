@@ -42,8 +42,10 @@ struct RegularCreateUserSheet: View {
                 DSSecureField(
                     L10n.Common.password,
                     text: field(\.password, UserManagementFeature.Action.createPasswordChanged),
-                    prompt: Text(L10n.UserManagement
-                        .createPasswordPlaceholder(CredentialRules.minimumPasswordLength))
+                    prompt: Text(
+                        L10n.UserManagement
+                            .createPasswordPlaceholder(CredentialRules.minimumPasswordLength)
+                    )
                 )
                 DSFieldError(message: sheet?.passwordError)
             }
@@ -216,9 +218,10 @@ private func userSheetsState() -> UserManagementFeature.State {
 
 #Preview("Change password") {
     RegularChangePasswordSheet(
-        store: Store(initialState: ChangePasswordFeature
-            .State(serverURL: SampleServer.cloudURL))
-        {
+        store: Store(
+            initialState: ChangePasswordFeature
+                .State(serverURL: SampleServer.cloudURL)
+        ) {
             ChangePasswordFeature()
         },
         onClose: {}

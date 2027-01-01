@@ -158,8 +158,10 @@ struct SharedSharePage: View {
             Text(title)
                 .type(.body2(.semibold), style: style)
                 .frame(maxWidth: .infinity, minHeight: Constants.actionHeight)
-                .background(RoundedRectangle(cornerRadius: .radiusCard, style: .continuous)
-                    .fill(Color.backgroundSecondary))
+                .background(
+                    RoundedRectangle(cornerRadius: .radiusCard, style: .continuous)
+                        .fill(Color.backgroundSecondary)
+                )
                 .contentShape(Rectangle())
         }
         .buttonStyle(DSPressableButtonStyle())

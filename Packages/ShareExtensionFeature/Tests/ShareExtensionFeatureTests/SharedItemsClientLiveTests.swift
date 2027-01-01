@@ -218,7 +218,7 @@ struct SharedItemsClientLiveTests {
     }
 
     @Test("cancelling cancels the provider's Progress, drops the batch, and throws", .timeLimit(.minutes(1)))
-    func cancellingStopsTheLoadAndDiscardsTheBatch() async throws {
+    func cancellingStopsTheLoadAndDiscardsTheBatch() async {
         let progress = Progress(totalUnitCount: 100)
         let (started, signalStarted) = AsyncStream.makeStream(of: Void.self)
         let provider = NSItemProvider()

@@ -153,9 +153,11 @@
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                 .background(
                     RoundedRectangle(cornerRadius: .radiusCard, style: .continuous)
-                        .fill(isSelected
-                            ? Color.accent.opacity(Constants.selectedFillOpacity)
-                            : Color.backgroundSecondary)
+                        .fill(
+                            isSelected
+                                ? Color.accent.opacity(Constants.selectedFillOpacity)
+                                : Color.backgroundSecondary
+                        )
                 )
                 .overlay(
                     RoundedRectangle(cornerRadius: .radiusCard, style: .continuous)

@@ -20,10 +20,12 @@
     }
 
     #Preview {
-        MacSettingsContent(store: Store(initialState: MainTabFeature.State(
-            serverURL: SampleServer.cloudURL,
-            user: User.previewAdmin
-        )) { MainTabFeature() } withDependencies: { $0.filesClient = .previewValue })
-            .previewCanvas(.settingsWindow)
+        MacSettingsContent(
+            store: Store(initialState: MainTabFeature.State(
+                serverURL: SampleServer.cloudURL,
+                user: User.previewAdmin
+            )) { MainTabFeature() } withDependencies: { $0.filesClient = .previewValue }
+        )
+        .previewCanvas(.settingsWindow)
     }
 #endif

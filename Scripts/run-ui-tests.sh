@@ -10,6 +10,7 @@
 #   sudo automationmodetool enable-automationmode-without-authentication
 set -euo pipefail
 cd "$(dirname "$0")/.."
+export DEVELOPER_DIR="${DEVELOPER_DIR:-$(Scripts/latest-xcode.sh)}"
 
 SIM_NAME="${SIM_NAME:-iPhone 17 Pro (QA 27.2)}"
 RESULTS="$(mktemp -d)"

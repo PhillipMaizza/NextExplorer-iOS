@@ -104,10 +104,11 @@ public struct EmptyStateView: View {
                 .scaledToFit()
                 .foregroundColor(.secondaryDS)
                 .frame(width: Constants.iconSize, height: Constants.iconSize)
-                .animation(reduceMotion
-                    ? nil
-                    : DSMotion.pulse(duration: Constants.pulseDuration))
-                {
+                .animation(
+                    reduceMotion
+                        ? nil
+                        : DSMotion.pulse(duration: Constants.pulseDuration)
+                ) {
                     $0.scaleEffect(phase.iconScale)
                 }
             Text(message).type(.body1(.regular), style: .secondary)

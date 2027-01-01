@@ -85,8 +85,10 @@ struct SearchTermPropertyTests {
     func plainTermMatchesWhereverItIs() {
         var rng = SplitMix64(seed: 0x9A1C_7E53)
         for _ in 0 ..< Constants.iterations {
-            let term = SearchTerm(Self.name(using: &rng, maxLength: 5)
-                .filter { !Constants.globCharacters.contains($0) })
+            let term = SearchTerm(
+                Self.name(using: &rng, maxLength: 5)
+                    .filter { !Constants.globCharacters.contains($0) }
+            )
             guard !term.isEmpty else { continue }
             let text = term.text
             let name = Self.name(using: &rng, maxLength: 4) + text + Self.name(using: &rng, maxLength: 4)

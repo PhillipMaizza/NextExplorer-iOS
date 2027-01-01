@@ -14,6 +14,30 @@ extension DependencyValues {
         filesClient.browse = { _, path in BrowseResult(items: items, access: access, path: path) }
     }
 
+    mutating func holdFileActions(_ gate: AsyncGate) {
+        let client = filesClient
+        filesClient.transferItems = {
+            try await gate.wait()
+            return try await client.transferItems($0, $1, $2, $3, $4)
+        }
+        filesClient.renameItem = {
+            try await gate.wait()
+            return try await client.renameItem($0, $1, $2)
+        }
+        filesClient.deleteItems = {
+            try await gate.wait()
+            return try await client.deleteItems($0, $1, $2, $3)
+        }
+        filesClient.createFolder = {
+            try await gate.wait()
+            return try await client.createFolder($0, $1, $2)
+        }
+        filesClient.restoreTrash = {
+            try await gate.wait()
+            return try await client.restoreTrash($0, $1, $2, $3, $4)
+        }
+    }
+
     /// The favorites answer empty once the test opens the gate, after it has received the offline
     /// availability check that the listing started, so the two arrive in a fixed order.
     mutating func holdFavorites(_ gate: AsyncGate) {
@@ -21,6 +45,26 @@ extension DependencyValues {
             try await gate.wait()
             return []
         }
+    }
+}
+
+extension TestStoreOf<BrowseFeature> {
+    func undo(holding answers: AsyncGate) async {
+        answers.close()
+        await send(.undoTapped) {
+            $0.$undoStack.withLock { $0 = [] }
+            $0.isPerformingFileAction = true
+        }
+        answers.open()
+    }
+
+    func redo(holding answers: AsyncGate) async {
+        answers.close()
+        await send(.redoTapped) {
+            $0.$redoStack.withLock { $0 = [] }
+            $0.isPerformingFileAction = true
+        }
+        answers.open()
     }
 }
 

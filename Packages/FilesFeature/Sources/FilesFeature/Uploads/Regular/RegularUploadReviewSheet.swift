@@ -57,17 +57,21 @@ struct RegularUploadReviewSheet: View {
                 ItemTile(kind: "", isDirectory: true, size: Metrics.destinationTile)
             }
             VStack(alignment: .leading, spacing: .space2) {
-                Text(store.hasDestination
-                    ? PersonalSpace.folderTitle(store.destination)
-                    : L10n.Uploads.reviewChooseFolder)
-                    .type(.body2(.semibold), style: store.hasDestination ? .primaryOnSurface : .secondary)
-                    .lineLimit(1)
-                Text(store.hasDestination
-                    ? PersonalSpace.trail(store.destination)
-                    : L10n.Uploads.reviewPickFolderHint)
-                    .type(.body3(.regular), style: .secondary)
-                    .lineLimit(1)
-                    .truncationMode(.head)
+                Text(
+                    store.hasDestination
+                        ? PersonalSpace.folderTitle(store.destination)
+                        : L10n.Uploads.reviewChooseFolder
+                )
+                .type(.body2(.semibold), style: store.hasDestination ? .primaryOnSurface : .secondary)
+                .lineLimit(1)
+                Text(
+                    store.hasDestination
+                        ? PersonalSpace.trail(store.destination)
+                        : L10n.Uploads.reviewPickFolderHint
+                )
+                .type(.body3(.regular), style: .secondary)
+                .lineLimit(1)
+                .truncationMode(.head)
             }
             Spacer(minLength: .space8)
             Button(store.hasDestination ? L10n.Common.change : L10n.MacSettings.choose) { store.send(.pathTapped) }

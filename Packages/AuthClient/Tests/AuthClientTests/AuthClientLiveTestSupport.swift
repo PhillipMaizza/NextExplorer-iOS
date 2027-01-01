@@ -44,8 +44,10 @@ extension AuthClientLiveHarness {
             url: url,
             statusCode: 200,
             httpVersion: nil,
-            headerFields: [TestHTTP
-                .setCookie: "\(AuthClientConfiguration.CookieName.local)=\(cookieValue); Path=/; HttpOnly"]
+            headerFields: [
+                TestHTTP
+                    .setCookie: "\(AuthClientConfiguration.CookieName.local)=\(cookieValue); Path=/; HttpOnly",
+            ]
         ))
     }
 

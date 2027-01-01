@@ -41,7 +41,7 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func browseMaps401ToSessionExpired() async throws {
+        func browseMaps401ToSessionExpired() async {
             stub(statusCode: 401, body: Data())
             await #expect(throws: FilesClientError.sessionExpired) {
                 _ = try await makeClient().browse(serverURL, "")
@@ -49,7 +49,7 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func browseMaps429ToRateLimited() async throws {
+        func browseMaps429ToRateLimited() async {
             stub(statusCode: 429, body: Data())
             await #expect(throws: FilesClientError.rateLimited) {
                 _ = try await makeClient().browse(serverURL, "")
@@ -57,7 +57,7 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func browseMaps500ToServerErrorWithStatusCode() async throws {
+        func browseMaps500ToServerErrorWithStatusCode() async {
             stub(statusCode: 500, body: Data())
             await #expect(throws: FilesClientError.server(statusCode: 500)) {
                 _ = try await makeClient().browse(serverURL, "")
@@ -65,7 +65,7 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func browseMapsMalformedJSONToADecodingError() async throws {
+        func browseMapsMalformedJSONToADecodingError() async {
             stub(statusCode: 200, body: Data(TestFailure.notJSON.utf8))
             await #expect(throws: FilesClientError.self) {
                 _ = try await makeClient().browse(serverURL, "")
@@ -73,7 +73,7 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func browseMapsOfflineFailureToAnOfflineError() async throws {
+        func browseMapsOfflineFailureToAnOfflineError() async {
             StubURLProtocol.stub = nil
             StubURLProtocol.failure = URLError(.notConnectedToInternet)
             await #expect(throws: FilesClientError.offline) {
@@ -82,7 +82,7 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func browseMapsOtherTransportFailureToANetworkError() async throws {
+        func browseMapsOtherTransportFailureToANetworkError() async {
             StubURLProtocol.stub = nil
             StubURLProtocol.failure = URLError(.badServerResponse)
             let error = await #expect(throws: FilesClientError.self) {

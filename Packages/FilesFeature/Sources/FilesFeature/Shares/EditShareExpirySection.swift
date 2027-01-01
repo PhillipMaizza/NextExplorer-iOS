@@ -55,9 +55,11 @@
 
         /// Two by two on iPhone so every language has room; one row where the sheet is wide.
         private var presets: some View {
-            presetGrid(columns: screen.isRegular
-                ? EditShareFeature.ExpiryPreset.allCases.count
-                : Constants.compactColumns)
+            presetGrid(
+                columns: screen.isRegular
+                    ? EditShareFeature.ExpiryPreset.allCases.count
+                    : Constants.compactColumns
+            )
         }
 
         private func presetGrid(columns: Int) -> some View {
@@ -122,8 +124,10 @@
                 .type(.body2(.regular), style: calendar.isExpanded ? .custom(Color.primaryInverted) : .primaryOnSurface)
                 .padding(.horizontal, Constants.chipHorizontalPadding)
                 .padding(.vertical, Constants.chipVerticalPadding)
-                .background(RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
-                    .fill(calendar.isExpanded ? Color.accent : Color.backgroundPrimary))
+                .background(
+                    RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
+                        .fill(calendar.isExpanded ? Color.accent : Color.backgroundPrimary)
+                )
         }
 
         @ViewBuilder

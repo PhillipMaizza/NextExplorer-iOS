@@ -141,23 +141,25 @@ private struct RegularAccountRow: View {
             }
         }
         .regularSelectable(isSelected: isSelected, onSelect: onSelect)
-        .accessibilityLabel(account.isActive
-            ? L10n.Settings.accountActiveLabel(account.displayName, account.serverHost)
-            : L10n.Common.pair(account.displayName, account.serverHost))
-            .accessibilityActions {
-                if !account.isActive {
-                    Button(L10n.MacSettings.switchAccount) { store.send(.switchAccountTapped(account.id)) }
+        .accessibilityLabel(
+            account.isActive
+                ? L10n.Settings.accountActiveLabel(account.displayName, account.serverHost)
+                : L10n.Common.pair(account.displayName, account.serverHost)
+        )
+        .accessibilityActions {
+            if !account.isActive {
+                Button(L10n.MacSettings.switchAccount) { store.send(.switchAccountTapped(account.id)) }
+            }
+        }
+        .contextMenu {
+            if !account.isActive {
+                Button(L10n.MacSettings.switchAccount) { store.send(.switchAccountTapped(account.id)) }
+                Button(L10n.MacSettings.signOut, role: .destructive) {
+                    store.send(.removeAccountTapped(account))
                 }
             }
-            .contextMenu {
-                if !account.isActive {
-                    Button(L10n.MacSettings.switchAccount) { store.send(.switchAccountTapped(account.id)) }
-                    Button(L10n.MacSettings.signOut, role: .destructive) {
-                        store.send(.removeAccountTapped(account))
-                    }
-                }
-            }
-            .disabled(store.isSigningOut)
+        }
+        .disabled(store.isSigningOut)
     }
 }
 

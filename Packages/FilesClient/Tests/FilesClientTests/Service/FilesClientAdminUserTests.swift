@@ -218,7 +218,7 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func deleteUserWithoutAMessageFallsBackToTheBareStatus() async throws {
+        func deleteUserWithoutAMessageFallsBackToTheBareStatus() async {
             prepareEmpty(statusCode: 500)
 
             await #expect(throws: FilesClientError.server(statusCode: 500)) {
@@ -243,7 +243,7 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func resetUserSecuritySurfacesAMissingUserAsTheBareStatus() async throws {
+        func resetUserSecuritySurfacesAMissingUserAsTheBareStatus() async {
             prepareEmpty(statusCode: 404)
 
             await #expect(throws: FilesClientError.server(statusCode: 404)) {

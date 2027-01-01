@@ -115,10 +115,12 @@ struct SetPasswordSheet: View {
                     if let error = sheet.errorMessage {
                         DSNote(error, kind: .error)
                     }
-                    Text(sheet.hasExistingPassword
-                        ? L10n.UserManagement.setPasswordResetIntro(sheet.userLabel)
-                        : L10n.UserManagement.setPasswordSetIntro(sheet.userLabel))
-                        .type(.body3(.regular), style: .secondary)
+                    Text(
+                        sheet.hasExistingPassword
+                            ? L10n.UserManagement.setPasswordResetIntro(sheet.userLabel)
+                            : L10n.UserManagement.setPasswordSetIntro(sheet.userLabel)
+                    )
+                    .type(.body3(.regular), style: .secondary)
 
                     LabeledField(
                         L10n.UserManagement.setPasswordNewField,

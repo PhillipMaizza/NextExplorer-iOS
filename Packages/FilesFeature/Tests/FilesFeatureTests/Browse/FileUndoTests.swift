@@ -11,6 +11,7 @@ import TestUtils
 @MainActor
 struct FileUndoTests {
     private let serverURL = URL(fileURLWithPath: "/")
+    private let answers = AsyncGate(isOpen: true)
     private let access = FileAccess(
         canRead: true,
         canWrite: true,
@@ -78,13 +79,6 @@ struct FileUndoTests {
         }
     }
 
-    private func sendUndo(_ store: TestStoreOf<BrowseFeature>) async {
-        await store.send(.undoTapped) {
-            $0.$undoStack.withLock { $0 = [] }
-            $0.isPerformingFileAction = true
-        }
-    }
-
     private func state(_ path: String, items: [FileItem]) -> BrowseFeature.State {
         var state = BrowseFeature.State(serverURL: serverURL, directoryPath: path, title: path)
         state.items = IdentifiedArray(uniqueElements: items)
@@ -102,6 +96,7 @@ struct FileUndoTests {
         } withDependencies: {
             $0.date = .constant(now)
             configure(&$0)
+            $0.holdFileActions(answers)
         }
     }
 
@@ -141,7 +136,7 @@ struct FileUndoTests {
         }
         await store.receive(.delegate(.directoryContentsChanged))
 
-        await sendUndo(store)
+        await store.undo(holding: answers)
         await store.receive(\.undoResponse.success) { $0.isPerformingFileAction = false }
         await store.receive(.delegate(.directoryContentsChanged))
         await store.finish()
@@ -198,7 +193,7 @@ struct FileUndoTests {
         }
         await dropReport(report, on: archive, store: store, gate: gate, recording: movedEntry)
 
-        await sendUndo(store)
+        await store.undo(holding: answers)
         await store.receive(\.undoResponse.success) {
             $0.isPerformingFileAction = false
             $0.$redoStack.withLock { $0 = [movedEntry] }
@@ -236,7 +231,7 @@ struct FileUndoTests {
             $0.$undoStack.withLock { $0 = [FileUndoEntry(.renamed(renamedItem, previousName: SampleName.vacationJPG))] }
         }
 
-        await sendUndo(store)
+        await store.undo(holding: answers)
         await store.receive(\.undoResponse.success) {
             $0.isPerformingFileAction = false
             $0.$redoStack.withLock { $0 = [FileUndoEntry(.renamed(renamedItem, previousName: SampleName.vacationJPG))] }

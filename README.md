@@ -151,7 +151,7 @@ A real Mac app: a sidebar, sortable Finder style tables, an inspector, peek with
 
 - **Share links.** View only, Can download, Can edit or custom permissions, with passwords and expiry dates, plus direct links for single files. See what you shared and what others shared with you, filtered by person.
 - **Favorites.** Star the folders and files you reach for; a favorite follows its folder when it is renamed or moved.
-- **Uploads and downloads.** One transfers panel with live progress, retry and cancel, and notifications when they finish. Upload photos and videos from the camera, or send files to NextExplorer from any app's share sheet.
+- **Uploads and downloads.** One transfers panel with live progress, retry and cancel, and notifications when they finish. A transfer that waits for you says what it needs: a sign in, a setting or a certificate. Upload photos and videos from the camera, or send files to NextExplorer from any app's share sheet.
 - **Works offline.** Keep chosen files and folders on the device to open with no connection; folders pick up new files each time the app syncs. Recent folders stay readable when the connection drops and refresh when you are back.
 
 ### Accounts and security
@@ -177,7 +177,7 @@ A real Mac app: a sidebar, sortable Finder style tables, an inspector, peek with
 
 - **Only your server.** The app talks to the server you point it at and nothing else. No analytics, no third party trackers, no telemetry.
 - **Credentials stay on the device.** Session cookies and certificates live in the Keychain, only on this device and never synced. Copied API tokens, two factor keys and recovery codes stay off Universal Clipboard and expire from the clipboard after two minutes.
-- **Encrypted by default.** HTTPS with the system's certificate checks. Plain HTTP is available for servers on your own network, and the sign in screen warns that it isn't encrypted.
+- **Encrypted by default.** HTTPS with the system's certificate checks. A server with its own certificate is trusted only after you compare its fingerprint, and you can check that certificate again in the settings. Plain HTTP is available for servers on your own network, and the sign in screen warns that it isn't encrypted.
 - **Nothing leaks between accounts.** Cached copies belong to one account and are cleared on sign out, session expiry and fresh sign in.
 - **Untrusted files stay contained.** HTML previews run with JavaScript off and can't load anything remote, archive entries can't escape their folder, and file names from the server can't write outside the app's own folders.
 
@@ -222,7 +222,7 @@ Some choices worth calling out:
 
 <br/>
 
-1. Install Xcode 27 (what CI builds with; the code needs the iOS and macOS 26 SDKs or later).
+1. Install the newest Xcode release, 27 or later (CI takes the latest stable one; the code needs the iOS and macOS 26 SDKs or later).
 2. Clone the repo:
    ```sh
    git clone git@github.com:PhillipMaizza/NextExplorer-iOS.git

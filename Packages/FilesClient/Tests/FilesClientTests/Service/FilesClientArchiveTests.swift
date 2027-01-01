@@ -52,7 +52,7 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func listArchiveKeepsTheStatusOfAPasswordProtectedArchive() async throws {
+        func listArchiveKeepsTheStatusOfAPasswordProtectedArchive() async {
             stub(statusCode: HTTPStatus.conflict.rawValue, body: Data())
 
             await #expect(throws: FilesClientError.server(statusCode: HTTPStatus.conflict.rawValue)) {

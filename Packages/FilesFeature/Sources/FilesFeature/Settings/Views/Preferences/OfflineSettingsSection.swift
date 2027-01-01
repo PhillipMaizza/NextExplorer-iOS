@@ -47,8 +47,10 @@ struct OfflineSettingsSection: View {
                         .disabled(progress.isActive)
                         .settingsDimmed(progress.isActive)
                         if progress.phase == .waitingForNetwork {
-                            OfflineWaitingNote(onResync: store
-                                .offlineSize > 0 ? { store.send(.resyncOfflineTapped) } : nil)
+                            OfflineWaitingNote(
+                                onResync: store
+                                    .offlineSize > 0 ? { store.send(.resyncOfflineTapped) } : nil
+                            )
                         }
                     }
                 }
@@ -118,10 +120,11 @@ struct OfflineSettingsSection: View {
                 .type(.body3(.regular), style: .secondary)
                 .lineLimit(1)
                 // A slow breathing fade while a sync runs, so the row reads as actively working.
-                .animation(reduceMotion
-                    ? nil
-                    : DSMotion.pulse(duration: Constants.statusPulseDuration))
-                {
+                .animation(
+                    reduceMotion
+                        ? nil
+                        : DSMotion.pulse(duration: Constants.statusPulseDuration)
+                ) {
                     $0.opacity(isStatusPulsing ? Constants.statusPulseOpacity : 1)
                 }
                 .onAppear { isStatusPulsing = true }

@@ -123,10 +123,11 @@ struct RegularVersionedFileDetail: View {
                 EmptyView()
             } control: {
                 HStack(spacing: .space8) {
-                    Button(selectedCount == 0
-                        ? L10n.VersionedFiles.deleteSelectedNone
-                        : L10n.VersionedFiles.deleteSelected(selectedCount))
-                    {
+                    Button(
+                        selectedCount == 0
+                            ? L10n.VersionedFiles.deleteSelectedNone
+                            : L10n.VersionedFiles.deleteSelected(selectedCount)
+                    ) {
                         store.send(.deleteSelectedTapped(fileID: file.id))
                     }
                     .buttonStyle(.regularDS(.secondary, size: .small))

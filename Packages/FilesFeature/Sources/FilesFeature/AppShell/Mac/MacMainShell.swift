@@ -123,8 +123,10 @@
                         closeAccountPanel()
                     }
                     .padding(MacAccountPanel.padding(isRail: isRailShown))
-                    .transition(.scale(scale: SidebarWidth.panelAppearScale, anchor: .bottomLeading)
-                        .combined(with: .opacity))
+                    .transition(
+                        .scale(scale: SidebarWidth.panelAppearScale, anchor: .bottomLeading)
+                            .combined(with: .opacity)
+                    )
                 }
             }
             .animation(DSMotion.pop, value: store.settings.accountPanel.isOpen)

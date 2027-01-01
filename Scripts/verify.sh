@@ -1,6 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
+export DEVELOPER_DIR="${DEVELOPER_DIR:-$(Scripts/latest-xcode.sh)}"
 
 IPHONE=27C72F4C-1B08-41C5-A210-25B924004124
 IPAD=26A95D81-0FA8-4A30-A562-12B58DBF0538
@@ -13,24 +14,50 @@ checks() {
   python3 Scripts/check-house-rules.py --base origin/main
 }
 
+# One workspace and one DerivedData per platform, as CI does: a module built through a project
+# instead of the workspace recompiles, and so does one built into a second DerivedData.
+MAC_DERIVED_DATA=/tmp/nextplorer-build-mac
+IOS_DERIVED_DATA=/tmp/nextplorer-build
+
+CACHE_PATH="$HOME/Library/Caches/nextplorer-compilation"
+CACHE_LIMIT_KB=$((15 * 1024 * 1024))
+CACHE=(COMPILATION_CACHE_ENABLE_CACHING=YES COMPILATION_CACHE_CAS_PATH="$CACHE_PATH")
+
+# Xcode never shrinks a cache at a custom path.
+trim_cache() {
+  [ -d "$CACHE_PATH" ] || return 0
+  if [ "$(du -sk "$CACHE_PATH" | cut -f1)" -gt "$CACHE_LIMIT_KB" ]; then rm -rf "$CACHE_PATH"; fi
+}
+
 mac_tests() {
-  local flags=(-workspace PackageTests.xcworkspace -scheme PackageTests -destination 'platform=macOS' -derivedDataPath /tmp/nextplorer-pkgtests-mac)
+  local flags=(-workspace PackageTests.xcworkspace -scheme PackageTests -destination 'platform=macOS' -derivedDataPath "$MAC_DERIVED_DATA" -skipMacroValidation -skipPackagePluginValidation -enableCodeCoverage NO "${CACHE[@]}")
   xcodebuild build-for-testing "${flags[@]}"
   xcodebuild test-without-building "${flags[@]}"
 }
 
 app() {
+  local flags=(-workspace PackageTests.xcworkspace -scheme NextExplorer -skipMacroValidation -skipPackagePluginValidation CLANG_COVERAGE_MAPPING=NO "${CACHE[@]}")
   case "$1" in
-    ios) xcodebuild -project NextExplorer.xcodeproj -scheme NextExplorer -destination "id=$IPHONE" -derivedDataPath /tmp/nextplorer-build ENABLE_DEBUG_DYLIB=NO build ;;
-    ipad) xcodebuild -project NextExplorer.xcodeproj -scheme NextExplorer -destination "id=$IPAD" -derivedDataPath /tmp/nextplorer-build ENABLE_DEBUG_DYLIB=NO build ;;
-    mac) xcodebuild -project NextExplorer.xcodeproj -scheme NextExplorer -destination 'platform=macOS' -derivedDataPath /tmp/nextplorer-build-mac build ;;
+    ios) xcodebuild "${flags[@]}" -destination "id=$IPHONE" -derivedDataPath "$IOS_DERIVED_DATA" ENABLE_DEBUG_DYLIB=NO build ;;
+    ipad) xcodebuild "${flags[@]}" -destination "id=$IPAD" -derivedDataPath "$IOS_DERIVED_DATA" ENABLE_DEBUG_DYLIB=NO build ;;
+    mac) xcodebuild "${flags[@]}" -destination 'platform=macOS' -derivedDataPath "$MAC_DERIVED_DATA" CODE_SIGNING_ALLOWED=NO build ;;
     *) echo "usage: $0 app ios|ipad|mac" >&2; exit 2 ;;
   esac
 }
+
+# The Release build CI runs: code that only compiles in Debug breaks here and nowhere else.
+release() {
+  xcodebuild build -project NextExplorer.xcodeproj -scheme NextExplorer -configuration Release \
+    -destination 'generic/platform=macOS' -derivedDataPath /tmp/nextplorer-build-release \
+    -skipMacroValidation -skipPackagePluginValidation -onlyUsePackageVersionsFromResolvedFile CODE_SIGNING_ALLOWED=NO "${CACHE[@]}"
+}
+
+trim_cache
 
 case "${1:-}" in
   checks) checks ;;
   mac-tests) mac_tests ;;
   app) app "${2:-}" ;;
-  *) echo "usage: $0 checks|mac-tests|app ios|ipad|mac" >&2; exit 2 ;;
+  release) release ;;
+  *) echo "usage: $0 checks|mac-tests|app ios|ipad|mac|release" >&2; exit 2 ;;
 esac

@@ -20,6 +20,7 @@ struct FileRedoTests {
     }
 
     private let serverURL = URL(fileURLWithPath: "/")
+    private let answers = AsyncGate(isOpen: true)
     private let movedReport = FileItem(
         name: SampleName.reportPDF,
         path: Constants.archivePath,
@@ -54,6 +55,7 @@ struct FileRedoTests {
         } withDependencies: {
             $0.date = .constant(MockDate.date)
             configure(&$0)
+            $0.holdFileActions(answers)
         }
     }
 
@@ -68,10 +70,7 @@ struct FileRedoTests {
             }
         }
 
-        await store.send(.redoTapped) {
-            $0.$redoStack.withLock { $0 = [] }
-            $0.isPerformingFileAction = true
-        }
+        await store.redo(holding: answers)
         await store.receive(\.redoResponse.success) {
             $0.isPerformingFileAction = false
             $0.$undoStack.withLock { $0 = [entry] }
@@ -92,10 +91,7 @@ struct FileRedoTests {
             }
         }
 
-        await store.send(.redoTapped) {
-            $0.$redoStack.withLock { $0 = [] }
-            $0.isPerformingFileAction = true
-        }
+        await store.redo(holding: answers)
         await store.receive(\.redoResponse.success) {
             $0.isPerformingFileAction = false
             $0.$undoStack.withLock { $0 = [entry] }
@@ -112,10 +108,7 @@ struct FileRedoTests {
             $0.filesClient.renameItem = { _, item, _ in item }
         }
 
-        await store.send(.redoTapped) {
-            $0.$redoStack.withLock { $0 = [] }
-            $0.isPerformingFileAction = true
-        }
+        await store.redo(holding: answers)
         await store.receive(\.redoResponse.success) {
             $0.isPerformingFileAction = false
             $0.$undoStack.withLock { $0 = [entry] }
@@ -141,20 +134,14 @@ struct FileRedoTests {
             }
         }
 
-        await store.send(.undoTapped) {
-            $0.$undoStack.withLock { $0 = [] }
-            $0.isPerformingFileAction = true
-        }
+        await store.undo(holding: answers)
         await store.receive(\.undoResponse.success) {
             $0.isPerformingFileAction = false
             $0.$redoStack.withLock { $0 = [FileUndoEntry(.madeNew(made))] }
         }
         await store.receive(.delegate(.directoryContentsChanged))
 
-        await store.send(.redoTapped) {
-            $0.$redoStack.withLock { $0 = [] }
-            $0.isPerformingFileAction = true
-        }
+        await store.redo(holding: answers)
         // The server may pick another name: the next undo deletes what it made this time.
         await store.receive(\.redoResponse.success) {
             $0.isPerformingFileAction = false
@@ -173,10 +160,7 @@ struct FileRedoTests {
             $0.filesClient.deleteItems = { _, _, _, _ in DeleteOutcome() }
         }
 
-        await store.send(.undoTapped) {
-            $0.$undoStack.withLock { $0 = [] }
-            $0.isPerformingFileAction = true
-        }
+        await store.undo(holding: answers)
         await store.receive(\.undoResponse.success) { $0.isPerformingFileAction = false }
         await store.receive(.delegate(.directoryContentsChanged))
     }
@@ -204,10 +188,7 @@ struct FileRedoTests {
             $0.filesClient.renameItem = { _, _, _ in throw FilesClientError.offline }
         }
 
-        await store.send(.redoTapped) {
-            $0.$redoStack.withLock { $0 = [] }
-            $0.isPerformingFileAction = true
-        }
+        await store.redo(holding: answers)
         await store.receive(\.redoResponse.failure) {
             $0.isPerformingFileAction = false
             $0.fileActionErrorMessage = FilesClientError.offline.userMessage

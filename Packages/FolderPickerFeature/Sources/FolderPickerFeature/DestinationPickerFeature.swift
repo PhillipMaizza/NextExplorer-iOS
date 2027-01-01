@@ -98,9 +98,11 @@ public struct DestinationPickerFeature {
 
             case let .foldersResponse(.failure(error)):
                 state
-                    .phase = .failed(error == .sessionExpired
-                        ? L10n.Error.sessionExpired
-                        : L10n.Browse.destinationPickerLoadFailed)
+                    .phase = .failed(
+                        error == .sessionExpired
+                            ? L10n.Error.sessionExpired
+                            : L10n.Browse.destinationPickerLoadFailed
+                    )
                 return .none
 
             case let .searchQueryChanged(query):
@@ -127,9 +129,11 @@ public struct DestinationPickerFeature {
 
             case let .searchResultsResponse(.failure(error), _):
                 state.searchResults = []
-                state.searchPhase = .failed(error == .sessionExpired
-                    ? L10n.Error.sessionExpired
-                    : L10n.Browse.searchFailed)
+                state.searchPhase = .failed(
+                    error == .sessionExpired
+                        ? L10n.Error.sessionExpired
+                        : L10n.Browse.searchFailed
+                )
                 return .none
 
             case let .searchResultTapped(result):

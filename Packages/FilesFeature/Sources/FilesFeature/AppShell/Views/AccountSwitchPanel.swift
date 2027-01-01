@@ -221,12 +221,14 @@ private struct AccountSwitchRow: View {
                 Button(L10n.Settings.accountSignOut, role: .destructive, action: onRemove)
             }
         }
-        .accessibilityLabel(account.isActive
-            ? L10n.Settings.accountActiveLabel(account.displayName, account.serverHost)
-            : L10n.Common.pair(account.displayName, account.serverHost))
-            .accessibilityAddTraits(account.isActive ? .isSelected : [])
-            .accessibilityValue(account.adminBadgeValue)
-            .accessibilityAction(named: L10n.Settings.accountSignOut, onRemove)
+        .accessibilityLabel(
+            account.isActive
+                ? L10n.Settings.accountActiveLabel(account.displayName, account.serverHost)
+                : L10n.Common.pair(account.displayName, account.serverHost)
+        )
+        .accessibilityAddTraits(account.isActive ? .isSelected : [])
+        .accessibilityValue(account.adminBadgeValue)
+        .accessibilityAction(named: L10n.Settings.accountSignOut, onRemove)
     }
 }
 

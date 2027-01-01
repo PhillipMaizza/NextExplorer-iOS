@@ -150,7 +150,12 @@ jobs:
           key: spm-${{ runner.os }}-${{ hashFiles('**/Package.resolved') }}
           restore-keys: spm-${{ runner.os }}-
 
-      # CI stays on Xcode 27.1 (27A9275); 27.2 locally only adds device symbols for iOS 27.2.
+      - name: Select Xcode
+        id: xcode
+        uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
+        with:
+          xcode-version: latest-stable
+
       # Build output from the latest main run: only what changed recompiles. Keyed on the Xcode
       # build and the resolved dependencies; restore keys fall back to the closest older entry.
       - name: Restore DerivedData
@@ -160,15 +165,10 @@ jobs:
             ${{ env.DERIVED_DATA }}
             !${{ env.DERIVED_DATA }}/Logs
             !${{ env.DERIVED_DATA }}/Index.noindex
-          key: deriveddata-xcode27.1-${{ hashFiles('**/Package.resolved') }}-${{ github.sha }}
+          key: deriveddata-xcode${{ steps.xcode.outputs.version }}-${{ hashFiles('**/Package.resolved') }}-${{ github.sha }}
           restore-keys: |
-            deriveddata-xcode27.1-${{ hashFiles('**/Package.resolved') }}-
-            deriveddata-xcode27.1-
-
-      - name: Select Xcode
-        uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
-        with:
-          xcode-version: '27.1'
+            deriveddata-xcode${{ steps.xcode.outputs.version }}-${{ hashFiles('**/Package.resolved') }}-
+            deriveddata-xcode${{ steps.xcode.outputs.version }}-
 
       - name: Show toolchain
         run: |
@@ -208,7 +208,9 @@ jobs:
             -derivedDataPath "${DERIVED_DATA}" \
             -clonedSourcePackagesDirPath "${SPM_CHECKOUTS}" \
             -onlyUsePackageVersionsFromResolvedFile \
-            -enableCodeCoverage NO
+            -enableCodeCoverage NO \
+            COMPILATION_CACHE_ENABLE_CACHING=YES \
+            COMPILATION_CACHE_CAS_PATH="${DERIVED_DATA}/CompilationCache.noindex"
 
       # Runs after the package tests, on the same DerivedData, destination and workspace, so it
       # reuses every module they compiled and only builds the app target.
@@ -222,7 +224,9 @@ jobs:
             -clonedSourcePackagesDirPath "${SPM_CHECKOUTS}" \
             -onlyUsePackageVersionsFromResolvedFile \
             CLANG_COVERAGE_MAPPING=NO \
-            CODE_SIGNING_ALLOWED=NO
+            CODE_SIGNING_ALLOWED=NO \
+            COMPILATION_CACHE_ENABLE_CACHING=YES \
+            COMPILATION_CACHE_CAS_PATH="${DERIVED_DATA}/CompilationCache.noindex"
 
       # Only main saves: GitHub scopes a pull request's cache to that pull request, so a save
       # there helps nobody else, and main's copy is what every pull request restores.
@@ -233,6 +237,13 @@ jobs:
           path: ${{ env.SPM_CHECKOUTS }}
           key: spm-${{ runner.os }}-${{ hashFiles('**/Package.resolved') }}
 
+      # Each save carries the last one's entries forward, and the repository's cache space is shared.
+      - name: Cap the compilation cache
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          CACHE="${DERIVED_DATA}/CompilationCache.noindex"
+          if [ -d "${CACHE}" ] && [ "$(du -sk "${CACHE}" | cut -f1)" -gt $((3 * 1024 * 1024)) ]; then rm -rf "${CACHE}"; fi
+
       - name: Save DerivedData
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/cache/save@v6
@@ -241,7 +252,7 @@ jobs:
             ${{ env.DERIVED_DATA }}
             !${{ env.DERIVED_DATA }}/Logs
             !${{ env.DERIVED_DATA }}/Index.noindex
-          key: deriveddata-xcode27.1-${{ hashFiles('**/Package.resolved') }}-${{ github.sha }}
+          key: deriveddata-xcode${{ steps.xcode.outputs.version }}-${{ hashFiles('**/Package.resolved') }}-${{ github.sha }}
 
   # The Mac side of every change, beside the iPhone checks rather than after them.
   mac-build-and-test:
@@ -275,6 +286,12 @@ jobs:
           key: spm-${{ runner.os }}-${{ hashFiles('**/Package.resolved') }}
           restore-keys: spm-${{ runner.os }}-
 
+      - name: Select Xcode
+        id: xcode
+        uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
+        with:
+          xcode-version: latest-stable
+
       # The Mac build output has its own cache: the iPhone one holds simulator products only.
       - name: Restore DerivedData
         uses: actions/cache/restore@v6
@@ -283,15 +300,10 @@ jobs:
             ${{ env.DERIVED_DATA }}
             !${{ env.DERIVED_DATA }}/Logs
             !${{ env.DERIVED_DATA }}/Index.noindex
-          key: deriveddata-mac-xcode27.1-${{ hashFiles('**/Package.resolved') }}-${{ github.sha }}
+          key: deriveddata-mac-xcode${{ steps.xcode.outputs.version }}-${{ hashFiles('**/Package.resolved') }}-${{ github.sha }}
           restore-keys: |
-            deriveddata-mac-xcode27.1-${{ hashFiles('**/Package.resolved') }}-
-            deriveddata-mac-xcode27.1-
-
-      - name: Select Xcode
-        uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
-        with:
-          xcode-version: '27.1'
+            deriveddata-mac-xcode${{ steps.xcode.outputs.version }}-${{ hashFiles('**/Package.resolved') }}-
+            deriveddata-mac-xcode${{ steps.xcode.outputs.version }}-
 
       - name: Trust Swift package macros
         run: defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
@@ -307,14 +319,17 @@ jobs:
             -derivedDataPath "${DERIVED_DATA}" \
             -clonedSourcePackagesDirPath "${SPM_CHECKOUTS}" \
             -onlyUsePackageVersionsFromResolvedFile \
-            -enableCodeCoverage NO
+            -enableCodeCoverage NO \
+            COMPILATION_CACHE_ENABLE_CACHING=YES \
+            COMPILATION_CACHE_CAS_PATH="${DERIVED_DATA}/CompilationCache.noindex"
 
       # The same target also ships as a native macOS app; build it so a change can't quietly
       # break the Mac side (every Mac difference sits behind #if os(macOS)). Release, as the Mac
       # App Store archive is: code that only compiles in Debug (a DEBUG gated helper used by a
       # #Preview, which Release still compiles) once broke only the release build.
-      # Release has its own build folders, so it never shares objects with the Debug package tests;
-      # strict pins keep it on the shipped dependency versions.
+      # Its own DerivedData: a project build in the workspace's folder made the cached package
+      # modules recompile. One architecture and no dSYM, since nothing here is shipped. Strict pins
+      # keep it on the shipped dependency versions.
       - name: Build macOS app (Release)
         run: |
           xcodebuild build \
@@ -322,10 +337,22 @@ jobs:
             -scheme NextExplorer \
             -configuration Release \
             -destination 'generic/platform=macOS' \
-            -derivedDataPath "${DERIVED_DATA}" \
+            -derivedDataPath "${RUNNER_TEMP}/DerivedData-release" \
             -clonedSourcePackagesDirPath "${SPM_CHECKOUTS}" \
             -onlyUsePackageVersionsFromResolvedFile \
-            CODE_SIGNING_ALLOWED=NO
+            CODE_SIGNING_ALLOWED=NO \
+            ARCHS=arm64 \
+            ONLY_ACTIVE_ARCH=YES \
+            DEBUG_INFORMATION_FORMAT=dwarf \
+            COMPILATION_CACHE_ENABLE_CACHING=YES \
+            COMPILATION_CACHE_CAS_PATH="${DERIVED_DATA}/CompilationCache.noindex"
+
+      # Each save carries the last one's entries forward, and the repository's cache space is shared.
+      - name: Cap the compilation cache
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          CACHE="${DERIVED_DATA}/CompilationCache.noindex"
+          if [ -d "${CACHE}" ] && [ "$(du -sk "${CACHE}" | cut -f1)" -gt $((3 * 1024 * 1024)) ]; then rm -rf "${CACHE}"; fi
 
       - name: Save DerivedData
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -335,4 +362,4 @@ jobs:
             ${{ env.DERIVED_DATA }}
             !${{ env.DERIVED_DATA }}/Logs
             !${{ env.DERIVED_DATA }}/Index.noindex
-          key: deriveddata-mac-xcode27.1-${{ hashFiles('**/Package.resolved') }}-${{ github.sha }}
+          key: deriveddata-mac-xcode${{ steps.xcode.outputs.version }}-${{ hashFiles('**/Package.resolved') }}-${{ github.sha }}

@@ -46,9 +46,11 @@ struct TrashFolderTable: View {
             secondaryText(TrashRowText.sizeText(isDirectory: entry.isDirectory, size: entry.size))
                 .monospacedDigit()
         case .kind:
-            secondaryText(entry.isDirectory
-                ? L10n.FileInfo.navigationTitleFolder
-                : TrashRowText.kind(entry.name, isDirectory: false).uppercased())
+            secondaryText(
+                entry.isDirectory
+                    ? L10n.FileInfo.navigationTitleFolder
+                    : TrashRowText.kind(entry.name, isDirectory: false).uppercased()
+            )
         }
     }
 

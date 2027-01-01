@@ -123,8 +123,10 @@ struct BrowseFolderRows<Menu: View>: View {
                     #endif
                 }
                 .buttonStyle(DSPressableButtonStyle())
-                .accessibilityAddTraits(store.isSelecting && store.selectedItemIDs
-                    .contains(item.id) ? [.isSelected] : [])
+                .accessibilityAddTraits(
+                    store.isSelecting && store.selectedItemIDs
+                        .contains(item.id) ? [.isSelected] : []
+                )
                 .contextMenu {
                     if !store.isSelecting {
                         menu(item)
