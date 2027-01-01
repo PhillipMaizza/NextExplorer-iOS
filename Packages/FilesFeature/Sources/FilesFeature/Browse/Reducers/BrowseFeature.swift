@@ -36,6 +36,7 @@ public struct BrowseFeature {
         case keptItemsRemoved(paths: [String])
         case itemsResponse(Result<BrowseResult, FilesClientError>)
         case favoritesResponse([Favorite])
+        case favoritesRemoved(paths: [String])
         /// The saved listing read off the main actor for an offline failure, `nil` when none is stored.
         case offlineListingResolved(CachedDirectory?, FilesClientError)
         /// The saved listing read off the main actor to paint a first load, `nil` when none is stored.

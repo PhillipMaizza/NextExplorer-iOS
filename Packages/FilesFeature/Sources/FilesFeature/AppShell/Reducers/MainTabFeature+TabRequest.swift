@@ -6,6 +6,12 @@ extension MainTabFeature {
         case .favoritesChanged:
             return .send(.favorites(.refreshButtonTapped))
 
+        case let .favoritesRemoved(paths):
+            return .merge(
+                .send(.browse(.favoritesRemoved(paths: paths))),
+                .send(.sharedBrowse(.favoritesRemoved(paths: paths)))
+            )
+
         case let .launchFolderToggleRequested(path):
             return .send(.launchFolderChoice(.toggleRequested(path: path)))
 

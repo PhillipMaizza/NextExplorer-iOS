@@ -69,6 +69,7 @@ public struct BrowseTabFeature {
         case goForward
         /// A download landed: recompute the "available offline" badges on every live screen.
         case offlineAvailabilityChanged
+        case favoritesRemoved(paths: [String])
         /// Files another app shared in, handed to the topmost screen.
         case receiveSharedFiles([URL])
         /// Opens the trash: pushed over the root on iPhone and iPad, the sidebar's Trash on the Mac.
@@ -238,6 +239,12 @@ public struct BrowseTabFeature {
                 return .merge(
                     (state.showsRoot ? [.send(.root(.offlineAvailabilityRequested))] : [])
                         + state.path.ids.map { .send(.path(.element(id: $0, action: .offlineAvailabilityRequested))) }
+                )
+
+            case let .favoritesRemoved(paths):
+                return .merge(
+                    [.send(.root(.favoritesRemoved(paths: paths)))]
+                        + state.path.ids.map { .send(.path(.element(id: $0, action: .favoritesRemoved(paths: paths)))) }
                 )
 
             case let .path(.element(id: id, action: .delegate(.openFolder(item)))):
