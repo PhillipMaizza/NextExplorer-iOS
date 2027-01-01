@@ -160,6 +160,7 @@ extension FilesService {
         guard OfflineCache.slot(for: item, create: true, scope: scope) != nil else {
             throw FilesClientError.decoding(OfflineCache.openFailureMessage)
         }
+        let wipeStamp = CacheAccountScope.wipeStamp(scope)
         let url = serverURL.appendingPathComponent(APIPath.download)
         let request = try Self.jsonRequest(url: url, method: .post, body: DownloadRawFileBody(path: item.id))
 
@@ -176,7 +177,9 @@ extension FilesService {
         }
         defer { try? FileManager.default.removeItem(at: downloadedURL) }
         try Self.validate(response)
-        guard scope == activeScope() else { throw CancellationError() }
+        guard scope == activeScope(), CacheAccountScope.wipeStamp(scope) == wipeStamp else {
+            throw CancellationError()
+        }
         do {
             return try OfflineCache.store(downloadedURL: downloadedURL, item: item, scope: scope)
         } catch let error as FilesClientError {

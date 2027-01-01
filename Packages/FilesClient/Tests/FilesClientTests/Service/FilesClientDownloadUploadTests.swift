@@ -68,6 +68,29 @@ extension FilesClientLiveTests {
             #expect(OfflineCache.localURL(for: item, scope: startScope) == nil)
         }
 
+        @Test("A download that lands after its account was wiped puts nothing back on the device")
+        func anOfflineDownloadFinishingAfterAWipeStoresNothing() async {
+            stub(statusCode: 200, body: Data(TestValue.payload.utf8))
+            let scope = TestID.name()
+            StubURLProtocol.onRequest = { CacheAccountScope.markWiped(scope) }
+            defer { StubURLProtocol.onRequest = nil }
+            let service = FilesService(
+                networkClient: .live(protocolClasses: [StubURLProtocol.self]),
+                activeScope: { scope }
+            )
+            let item = FileItem(
+                name: TestFile.aText, path: TestFolder.docs,
+                dateModified: MockDate.date, size: 7, kind: TestKind.text
+            )
+            defer { OfflineFileStore.liveValue.removeAccount(scope) }
+
+            await #expect(throws: CancellationError.self) {
+                _ = try await service.offlineDownloadFile(serverURL: serverURL, item: item)
+            }
+
+            #expect(OfflineCache.localURL(for: item, scope: scope) == nil)
+        }
+
         @Test
         func downloadRawFileLowPrioritySharesTheCacheSlotWithDownloadRawFile() async throws {
             stub(statusCode: 200, body: Data("raw file bytes".utf8))
