@@ -187,8 +187,11 @@ public struct TrashFolderFeature {
                 return .cancel(id: CancelID.text)
 
             case .selectModeToggled:
-                guard state.mode != .restoringWholeFolder else { return .none }
-                state.mode = state.mode == .selecting ? .browsing : .selecting
+                switch state.mode {
+                case .restoringWholeFolder: return .none
+                case .selecting: state.mode = .browsing
+                case .browsing: state.mode = .selecting
+                }
                 state.selectedNames = []
                 return .none
 

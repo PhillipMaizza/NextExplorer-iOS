@@ -14,6 +14,13 @@
 
     public enum RegularTableHeader: Sendable {
         case titles, placeholder
+
+        var redaction: RedactionReasons {
+            switch self {
+            case .titles: []
+            case .placeholder: .placeholder
+            }
+        }
     }
 
     public struct RegularTableSection<Item: Identifiable>: Identifiable {

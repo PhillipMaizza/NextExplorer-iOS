@@ -166,7 +166,7 @@ public struct AccountSwitcherFeature {
             return .none
 
         case .changeFailed:
-            state.accountChange = state.accountChange == .signingOut ? .signOutFailed : .failed
+            state.accountChange = state.accountChange.afterFailing
             return .none
 
         case .failureCleared:

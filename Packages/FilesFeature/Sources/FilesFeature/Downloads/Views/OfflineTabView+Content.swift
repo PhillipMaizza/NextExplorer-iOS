@@ -95,7 +95,7 @@ extension OfflineTabView {
                 }
             }
             .gridMargin()
-            .animation(listPhase == .content ? DSMotion.listDiff : nil, value: store.displayedDownloads)
+            .animation(listPhase.rowAnimation, value: store.displayedDownloads)
         }
         .modifier(dragToSelect)
         .backgroundGradient(bottomEdge: .faded)

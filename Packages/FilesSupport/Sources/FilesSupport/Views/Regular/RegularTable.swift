@@ -251,7 +251,7 @@ public enum RegularTableMetrics {
                     .type(.body2(isSorted ? .semibold : .regular))
                     .foregroundStyle(Color.regularChromeText)
                     .lineLimit(1)
-                    .redacted(reason: headerStyle == .placeholder ? .placeholder : [])
+                    .redacted(reason: headerStyle.redaction)
                 Spacer(minLength: .zero)
                 if headerStyle == .titles, let icon = indicator.icon {
                     icon

@@ -53,6 +53,7 @@ struct UserDetailFeatureTests {
 
         await store.send(.grantAdminButtonTapped) { $0.confirmation = .grantAdmin(user) }
         await store.send(.deleteUserButtonTapped(user)) { $0.confirmation = .delete(user) }
+        await store.send(.securityResetConfirmed)
     }
 
     @Test

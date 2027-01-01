@@ -222,8 +222,8 @@ extension LoginFormFeature {
         case .invalidCredentials: L10n.Login.errorInvalidCredentials
         case .sessionExpired: L10n.Login.errorSessionExpired
         case .sessionCookieMissing, .secondFactorRequired: L10n.Login.errorIncomplete
-        case .network: page == .server ? L10n.Login.errorUnreachable : L10n.Error.offline
-        case .decoding: page == .server ? L10n.Login.errorUnexpectedResponse : L10n.Error.decoding
+        case .network: page.unreachableMessage
+        case .decoding: page.unexpectedResponseMessage
         case .keychain: L10n.Login.errorKeychain
         case .accountNameInUse: L10n.Login.errorAccountNameInUse
         case let .server(statusCode): L10n.Login.errorServer(statusCode)

@@ -47,6 +47,13 @@ public struct SettingsFeature {
             case failed
             case signOutFailed
 
+            var afterFailing: Self {
+                switch self {
+                case .signingOut: .signOutFailed
+                case .idle, .confirmingSignOut, .leaving, .switching, .failed, .signOutFailed: .failed
+                }
+            }
+
             var afterClearingFailure: Self {
                 switch self {
                 case .failed, .switching: .idle

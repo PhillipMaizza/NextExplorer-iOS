@@ -61,7 +61,7 @@ extension FavoritesView {
                 }
             }
             .gridMargin()
-            .animation(listPhase == .content ? DSMotion.listDiff : nil, value: store.displayedFavorites)
+            .animation(listPhase.rowAnimation, value: store.displayedFavorites)
         }
         .modifier(dragToSelect)
         .backgroundGradient(bottomEdge: .faded)

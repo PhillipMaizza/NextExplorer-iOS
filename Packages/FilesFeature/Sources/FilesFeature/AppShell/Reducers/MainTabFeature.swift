@@ -30,6 +30,13 @@ public struct MainTabFeature {
     public enum Tab: Equatable, Hashable, Sendable {
         /// `trash` is a sidebar section on iPad and the Mac; a phone reaches the trash from the Browse root.
         case browse, favorites, shared, downloads, settings, trash
+
+        var onPhone: Self {
+            switch self {
+            case .trash: .browse
+            case .browse, .favorites, .shared, .downloads, .settings: self
+            }
+        }
     }
 
     @ObservableState
@@ -87,7 +94,7 @@ public struct MainTabFeature {
         /// The tab bar's selection: the phone has no Trash tab, so a sidebar selection carried into
         /// compact width shows Browse.
         var phoneTab: Tab {
-            selectedTab == .trash ? .browse : selectedTab
+            selectedTab.onPhone
         }
 
         /// An upload or download the user started is still running, so quitting would stop it.
