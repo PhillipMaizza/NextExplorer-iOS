@@ -1,6 +1,7 @@
 import CoreModels
 import CryptoKit
 import Foundation
+import NXTFoundation
 
 public enum UploadResumeLinks {
     public static func forgetAll(in defaults: UserDefaults = .standard) {

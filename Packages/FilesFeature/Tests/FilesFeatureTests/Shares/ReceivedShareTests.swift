@@ -2,119 +2,31 @@ import ComposableArchitecture
 import CoreModels
 import FilesClient
 @testable import FilesFeature
+@testable import FilesShared
+import FilesShareLinks
+import FilesSupport
+import FilesSupportTestSupport
 import Foundation
 import Localization
 import Testing
 import TestUtils
 
-private enum Fixture {
-    static let token = "e8B5cREF5E"
-    static let folderName = "OnlyImg"
-    static let fileName = "secret.txt"
-    static let shareRoot = "share/\(token)"
-
-    static func received(
-        id: String = "r1",
-        isDirectory: Bool = true,
-        isDownloadAllowed: Bool = true,
-        expiresAt: Date? = nil
-    ) -> Share {
-        Share(
-            id: id,
-            shareToken: token,
-            ownerId: TestValue.other,
-            sourceName: isDirectory ? folderName : fileName,
-            isDirectory: isDirectory,
-            accessMode: .readonly,
-            sharingType: .users,
-            hasPassword: false,
-            permissions: SharePermissions(canDownload: isDownloadAllowed),
-            expiresAt: expiresAt,
-            label: "TO-ME",
-            createdAt: MockDate.date,
-            updatedAt: MockDate.date
-        )
-    }
-
-    static func ownFolder() -> Share {
-        Share(
-            id: "o1",
-            shareToken: token,
-            ownerId: "me",
-            sourcePath: folderName,
-            sourceSpace: TestPath.personalSpace,
-            isDirectory: true,
-            accessMode: .readonly,
-            sharingType: .anyone,
-            hasPassword: false,
-            createdAt: MockDate.date,
-            updatedAt: MockDate.date
-        )
-    }
-}
-
-@Suite(.isolatedDependencies)
-@MainActor
-struct ReceivedShareOpenTests {
-    private func makeStore(_ mutate: (inout SharedFeature.State) -> Void) -> TestStoreOf<SharedFeature> {
-        var state = SharedFeature.State(serverURL: TestHost.serverURL)
-        state.now = MockDate.date
-        mutate(&state)
-        return TestStore(initialState: state) { SharedFeature() }
-    }
-
-    @Test("Opening a folder shared with me asks to browse it under its own name")
-    func openingAReceivedFolderBrowsesIt() async {
-        let share = Fixture.received()
-        let store = makeStore { $0.withMe = [share] }
-
-        await store.send(.openButtonTapped(share))
-        await store.receive(\.delegate, .openFolder(path: Fixture.shareRoot, title: Fixture.folderName))
-    }
-
-    @Test("An expired share, a file share and a share of my own do not open as a folder")
-    func onlyLiveReceivedFoldersOpen() async {
-        let expired = Fixture.received(id: "r2", expiresAt: MockDate.date.addingTimeInterval(-60))
-        let file = Fixture.received(id: "r3", isDirectory: false)
-        let own = Fixture.ownFolder()
-        let store = makeStore {
-            $0.withMe = [expired, file]
-            $0.byMe = [own]
-        }
-
-        await store.send(.openButtonTapped(expired))
-        await store.send(.openButtonTapped(file))
-        await store.send(.openButtonTapped(own))
-    }
-
-    @Test(
-        "Download on a file shared with me fetches it by its shared path; a folder, an expired share or one without downloads sends nothing"
-    )
-    func downloadingAReceivedFile() async throws {
-        let file = Fixture.received(id: "r3", isDirectory: false)
-        let expired = Fixture.received(id: "r4", isDirectory: false, expiresAt: MockDate.date.addingTimeInterval(-60))
-        let folder = Fixture.received()
-        let viewOnly = Fixture.received(id: "r5", isDirectory: false, isDownloadAllowed: false)
-        let item = try #require(file.receivedFileItem)
-        let store = makeStore { $0.withMe = [file, expired, folder, viewOnly] }
-
-        await store.send(.downloadButtonTapped(file))
-        await store.receive(\.delegate, .downloadRequested([item]))
-        await store.send(.downloadButtonTapped(expired))
-        await store.send(.downloadButtonTapped(folder))
-        await store.send(.downloadButtonTapped(viewOnly))
-    }
-}
-
 @Suite(.isolatedDependencies)
 @MainActor
 struct ReceivedShareBrowseTests: MainTabTestSupport {
     private var screen: BrowseFeature.State {
-        BrowseFeature.State(serverURL: serverURL, directoryPath: Fixture.shareRoot, title: Fixture.folderName)
+        BrowseFeature.State(
+            serverURL: serverURL,
+            directoryPath: ReceivedShareFixtures.shareRoot,
+            title: ReceivedShareFixtures.folderName
+        )
     }
 
     private func openShare(_ store: TestStoreOf<MainTabFeature>) async {
-        await store.send(.shared(.delegate(.openFolder(path: Fixture.shareRoot, title: Fixture.folderName))))
+        await store.send(.shared(.delegate(.openFolder(
+            path: ReceivedShareFixtures.shareRoot,
+            title: ReceivedShareFixtures.folderName
+        ))))
         await store.receive(\.sharedBrowse.directoryOpenRequested) {
             $0.sharedBrowse.path[id: 0] = screen
         }
@@ -182,13 +94,13 @@ struct ReceivedShareBrowseTests: MainTabTestSupport {
     func goToFolderWithASharePathOpensUnderShared() async {
         let store = makeStore(makeState { $0.macPrompt = .goToFolder(GoToFolderFeature.State()) })
 
-        await store.send(.goToFolderRequested(Fixture.shareRoot)) {
+        await store.send(.goToFolderRequested(ReceivedShareFixtures.shareRoot)) {
             $0.selectedTab = .shared
             $0.macPrompt = nil
         }
         await store.receive(\.sharedBrowse.directoryOpenRequested) {
             $0.sharedBrowse.path[id: 0] = BrowseFeature.State(
-                serverURL: serverURL, directoryPath: Fixture.shareRoot, title: Fixture.token
+                serverURL: serverURL, directoryPath: ReceivedShareFixtures.shareRoot, title: ReceivedShareFixtures.token
             )
         }
     }
@@ -214,10 +126,10 @@ struct ReceivedShareBrowseTests: MainTabTestSupport {
 struct ReceivedSharePathTests {
     @Test("A received file is the one item inside its share, named and typed by the file")
     func receivedFileItem() throws {
-        let item = try #require(Fixture.received(isDirectory: false).receivedFileItem)
-        #expect(item.id == "\(Fixture.shareRoot)/\(Fixture.fileName)")
+        let item = try #require(ReceivedShareFixtures.received(isDirectory: false).receivedFileItem)
+        #expect(item.id == "\(ReceivedShareFixtures.shareRoot)/\(ReceivedShareFixtures.fileName)")
         #expect(item.kind == "txt")
-        #expect(Fixture.received().receivedFileItem == nil)
+        #expect(ReceivedShareFixtures.received().receivedFileItem == nil)
     }
 
     @Test(
@@ -240,7 +152,7 @@ struct ReceivedSharePathTests {
 struct ReceivedShareInfoTests {
     @Test("Get Info on a folder inside a received share loads its details but never the owner's disk")
     func infoInsideAShareSkipsTheOwnersDisk() async {
-        let folder = BrowseFixtures.folder("Sub", in: Fixture.shareRoot)
+        let folder = BrowseFixtures.folder("Sub", in: ReceivedShareFixtures.shareRoot)
         let metadata = FileMetadata(
             path: folder.id,
             name: folder.name,
@@ -249,7 +161,7 @@ struct ReceivedShareInfoTests {
             dateModified: MockDate.date,
             dateCreated: MockDate.date
         )
-        let store = BrowseFixtures.store(BrowseFixtures.state(Fixture.shareRoot, items: [folder])) {
+        let store = BrowseFixtures.store(BrowseFixtures.state(ReceivedShareFixtures.shareRoot, items: [folder])) {
             $0.filesClient.fetchMetadata = { _, _ in metadata }
         }
 

@@ -5,9 +5,7 @@ import Foundation
 public struct GoToFolderFeature {
     @ObservableState
     public struct State: Equatable {
-        public var path = ""
-
-        public init() {}
+        var path = ""
 
         var isGoEnabled: Bool {
             !path.trimmingCharacters(in: .whitespaces).isEmpty
@@ -18,7 +16,7 @@ public struct GoToFolderFeature {
         case binding(BindingAction<State>)
     }
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         BindingReducer()

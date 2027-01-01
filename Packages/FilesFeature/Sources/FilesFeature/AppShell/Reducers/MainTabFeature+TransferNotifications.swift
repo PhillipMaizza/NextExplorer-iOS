@@ -1,5 +1,7 @@
 #if os(macOS)
     import ComposableArchitecture
+    import FilesSupport
+    import FilesTransfers
     import Foundation
     import Localization
 

@@ -16,7 +16,7 @@ public struct DeleteImpact: Decodable, Equatable, Sendable {
 
     /// The `trash` object: the server's trash settings and, per item, trash or gone for good.
     public struct TrashPlan: Decodable, Equatable, Sendable {
-        public let isEnabled: Bool
+        let isEnabled: Bool
         public let retentionDays: Int?
         public let items: [Disposition]
 
@@ -58,11 +58,11 @@ public struct DeleteImpact: Decodable, Equatable, Sendable {
     }
 
     public struct Disposition: Decodable, Equatable, Sendable {
-        public let path: String
+        let path: String
         /// `disposition` is `trash`; anything else, an unknown value included, is read as gone for good.
-        public let isTrashBound: Bool
-        public let reason: TrashRefusal?
-        public let shareCount: Int
+        let isTrashBound: Bool
+        let reason: TrashRefusal?
+        let shareCount: Int
 
         public init(path: String, isTrashBound: Bool, reason: TrashRefusal? = nil, shareCount: Int = 0) {
             self.path = path
@@ -95,7 +95,7 @@ public enum TrashRefusal: String, Equatable, Sendable, CaseIterable {
     case noZone = "no-zone"
     case unknown
 
-    public init(serverValue: String) {
+    init(serverValue: String) {
         self = Self(rawValue: serverValue) ?? .unknown
     }
 }
@@ -120,7 +120,7 @@ public struct DeleteOutcome: Decodable, Equatable, Sendable {
     }
 
     /// The answers for items still on disk. Every other item asked for is gone.
-    public var kept: [Entry] {
+    var kept: [Entry] {
         items.filter { $0.status == .kept }
     }
 
@@ -146,12 +146,12 @@ public struct DeleteOutcome: Decodable, Equatable, Sendable {
             case trashed, deleted, missing, kept, unknown
         }
 
-        public let path: String
+        let path: String
         public let status: Status
         public let reason: TrashRefusal?
         public let size: Int64?
         public let budgetBytes: Int64?
-        public let trashItemID: String?
+        let trashItemID: String?
 
         public init(
             path: String,

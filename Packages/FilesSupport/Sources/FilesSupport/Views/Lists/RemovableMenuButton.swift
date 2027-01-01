@@ -13,8 +13,8 @@ public struct RemovableMenuButton: View {
         self.action = action
     }
 
-    public let title: String
-    public let icon: Image
+    let title: String
+    let icon: Image
     let isRemoval: Bool
     let action: () -> Void
 

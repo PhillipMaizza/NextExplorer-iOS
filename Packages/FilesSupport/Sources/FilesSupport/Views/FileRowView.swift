@@ -2,6 +2,7 @@ import AppStorageKeys
 import CoreModels
 import DesignSystem
 import Localization
+import SampleData
 import SwiftUI
 
 private enum Constants {
@@ -12,10 +13,10 @@ private enum Constants {
 }
 
 public struct FileRowView: View {
-    public let name: String
+    let name: String
     let isDirectory: Bool
     let dateModified: Date?
-    public let size: Int64?
+    let size: Int64?
     let customSubtitle: String?
     /// Whether the name and subtitle wrap instead of being cut to one line each: where the row's
     /// details matter more than an even list (the trash).
@@ -37,7 +38,7 @@ public struct FileRowView: View {
     /// favorite's custom icon, weight and colour.
     var customIcon: Image?
     var customIconTint: Color?
-    var isCustomIconFilled: Bool
+    let isCustomIconFilled: Bool
     /// When set, the leading thumbnail/icon is the source the preview cover's `.zoom`
     /// transition grows from and shrinks back to.
     var matchedSource: PreviewMatchedSource?

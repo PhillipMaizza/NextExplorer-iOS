@@ -649,6 +649,7 @@ settings.rowUserManagement	Správa uživatelů
 settings.rowChangePassword	Změnit heslo
 settings.rowAddPassword	Přidat heslo
 settings.rowServer	Server
+settings.rowBranding	Branding
 settings.storageFootnote	Složky se stahují jako zip, na serveru nezůstane nic. Odebrání stažených souborů nebo vymazání mezipaměti se týká jen tohoto zařízení; na serveru se nic nemění.
 settings.storageFootnoteMac	Vymazání mezipaměti se týká jen tohoto Macu; na serveru se nic nemění.
 settings.removeAllDownloadsTitle	Odebrat všechna stažení?
@@ -676,7 +677,6 @@ settings.dateFormatShowTime	Zobrazit čas
 language.navigationTitle	Jazyk
 language.systemDefault	Výchozí systémový
 language.systemDefaultSubtitle	Podle jazyka zařízení
-serverDetails.navigationTitle	Server
 serverDetails.changeLogo	Změnit ikonu
 serverDetails.takePhoto	Pořídit fotku
 serverDetails.chooseFromGallery	Nahrát z galerie

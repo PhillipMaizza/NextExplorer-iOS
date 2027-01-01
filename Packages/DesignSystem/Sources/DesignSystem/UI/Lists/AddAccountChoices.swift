@@ -1,18 +1,14 @@
 import CoreModels
 import Localization
+import SampleData
 import SwiftUI
 
-public struct AddAccountChoiceLabel: View {
+struct AddAccountChoiceLabel: View {
     private static let titleMinimumScale: CGFloat = 0.75
     let choice: AddAccountChoice
     let tileSize: CGFloat
 
-    public init(choice: AddAccountChoice, tileSize: CGFloat) {
-        self.choice = choice
-        self.tileSize = tileSize
-    }
-
-    public var body: some View {
+    var body: some View {
         HStack(spacing: .space12) {
             switch choice {
             case let .server(server):
@@ -37,22 +33,22 @@ public struct AddAccountChoiceLabel: View {
     }
 }
 
-public enum AddAccountChoice: Identifiable, Equatable {
+enum AddAccountChoice: Identifiable, Equatable {
     case server(AccountServer)
     case anotherServer
 
-    public static func all(_ servers: [AccountServer]) -> [AddAccountChoice] {
+    static func all(_ servers: [AccountServer]) -> [AddAccountChoice] {
         servers.map(AddAccountChoice.server) + [.anotherServer]
     }
 
-    public var id: String {
+    var id: String {
         switch self {
         case let .server(server): server.serverURL.absoluteString
         case .anotherServer: ""
         }
     }
 
-    public var serverURL: URL? {
+    var serverURL: URL? {
         switch self {
         case let .server(server): server.serverURL
         case .anotherServer: nil
@@ -96,7 +92,7 @@ private struct ServerInitialTile: View {
     }
 }
 
-public extension AccountServer {
+extension AccountServer {
     var initial: Character? {
         host.first { $0.isASCII && ($0.isLetter || $0.isNumber) }?.uppercased().first
     }

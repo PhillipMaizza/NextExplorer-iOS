@@ -3,6 +3,7 @@
     import FilesClient
     import Foundation
     import NetworkClient
+    import SampleData
 
     extension UITestSupport {
         static let accountPassword = UITestFixture.Credential.password.rawValue

@@ -105,7 +105,7 @@ public struct RegularButtonStyle: ButtonStyle {
     let size: DSButtonSize
     let tone: ButtonTone
 
-    public init(style: DSButtonStyle, size: DSButtonSize, tone: ButtonTone = .neutral) {
+    init(style: DSButtonStyle, size: DSButtonSize, tone: ButtonTone = .neutral) {
         self.style = style
         self.size = size
         self.tone = tone
@@ -179,7 +179,7 @@ private struct RegularButtonBody<Label: View>: View {
 public struct ToolbarButtonStyle: ButtonStyle {
     let isAccent: Bool
 
-    public init(isAccent: Bool = false) {
+    init(isAccent: Bool = false) {
         self.isAccent = isAccent
     }
 

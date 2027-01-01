@@ -9,7 +9,7 @@ public enum SortIndicator: Hashable, Sendable, CaseIterable {
         self = isAscending ? .ascending : .descending
     }
 
-    public var isSorted: Bool {
+    var isSorted: Bool {
         self != .none
     }
 
@@ -21,7 +21,7 @@ public enum SortIndicator: Hashable, Sendable, CaseIterable {
         }
     }
 
-    public var foreground: Color {
+    var foreground: Color {
         isSorted ? .regularChromeText : .regularChromeSecondary
     }
 }

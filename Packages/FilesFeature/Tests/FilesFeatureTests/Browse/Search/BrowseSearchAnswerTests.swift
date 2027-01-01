@@ -3,6 +3,8 @@ import CoreModels
 import DesignSystem
 import FilesClient
 @testable import FilesFeature
+import FilesSupport
+import FilesSupportTestSupport
 import Foundation
 import Localization
 import Testing
@@ -277,8 +279,8 @@ struct BrowseSearchAnswerTests {
 
     @Test("A path below a folder is what follows it, and the whole path below the root")
     func aPathBelowAFolder() {
-        #expect(BrowseFeature.relativePath(Constants.docsPDF, below: TestFolder.docs) == "a.pdf")
-        #expect(BrowseFeature.relativePath(Constants.docsPDF, below: "") == TestPath.docsAPDF)
-        #expect(BrowseFeature.relativePath(Constants.lookalikePDF, below: TestFolder.docs) == "Docsy/a.pdf")
+        #expect(SavedSearch.relativePath(Constants.docsPDF, below: TestFolder.docs) == "a.pdf")
+        #expect(SavedSearch.relativePath(Constants.docsPDF, below: "") == TestPath.docsAPDF)
+        #expect(SavedSearch.relativePath(Constants.lookalikePDF, below: TestFolder.docs) == "Docsy/a.pdf")
     }
 }

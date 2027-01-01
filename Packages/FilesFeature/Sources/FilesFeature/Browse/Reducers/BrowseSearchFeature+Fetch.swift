@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import FilesClient
+import FilesSupport
 import Foundation
 
 extension BrowseSearchFeature {
@@ -93,7 +94,7 @@ extension BrowseSearchFeature {
         let term = SearchTerm(query)
         let base = state.searchBasePath
         let saved = state.mayAnswerFromSavedListings ? Array((state.searchSavedItems ?? [:]).values) : []
-        let inFolder = BrowseFeature.searchMatches(state.items.elements + saved, term: term, below: base)
+        let inFolder = SavedSearch.searchMatches(state.items.elements + saved, term: term, below: base)
         // In the server's order, so its answer lands without shuffling what is already there.
         let results = term.ranked(inFolder + favoriteMatches(state, term: term))
         return IdentifiedArrayOf.firstWins(results)
@@ -166,14 +167,14 @@ extension BrowseSearchFeature {
         let base = state.searchBasePath
         return state.favoritePaths.compactMap { favoritePath in
             let isInScope = base.isEmpty
-                ? BrowseFeature.isSearchedFromRoot(favoritePath)
+                ? SavedSearch.isSearchedFromRoot(favoritePath)
                 : favoritePath.hasPrefix(base + "/")
             guard isInScope else { return nil }
             let name = (favoritePath as NSString).lastPathComponent
             let isDirectory = state.items[id: favoritePath]?.isDirectory ?? true
             guard term.matches(
                 name: name,
-                relativePath: BrowseFeature.relativePath(favoritePath, below: base),
+                relativePath: SavedSearch.relativePath(favoritePath, below: base),
                 isDirectory: isDirectory
             ) else { return nil }
             return SearchResultItem(
@@ -181,24 +182,6 @@ extension BrowseSearchFeature {
                 path: (favoritePath as NSString).deletingLastPathComponent,
                 kind: SearchResultItem.kind(isDirectory: isDirectory)
             )
-        }
-    }
-}
-
-/// The two ways a search answer can be short of the whole truth, as the web client says them.
-public enum SearchShortfall: Equatable, Sendable {
-    /// The search hit its time budget: these are the results found so far.
-    case stoppedEarly
-    /// The page is full; there may be more past the first `count`.
-    case firstOnly(count: Int)
-
-    init?(_ page: SearchPage) {
-        if page.isTruncated {
-            self = .stoppedEarly
-        } else if page.isComplete {
-            return nil
-        } else {
-            self = .firstOnly(count: page.limit ?? page.items.count)
         }
     }
 }

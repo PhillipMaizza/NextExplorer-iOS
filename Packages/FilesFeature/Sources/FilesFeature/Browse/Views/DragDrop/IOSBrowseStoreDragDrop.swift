@@ -1,6 +1,7 @@
 #if os(iOS)
     import ComposableArchitecture
     import CoreModels
+    import FilesSettings
     import SwiftUI
 
     /// Drag a row (the whole selection when it is part of one) onto a folder here, or out to the

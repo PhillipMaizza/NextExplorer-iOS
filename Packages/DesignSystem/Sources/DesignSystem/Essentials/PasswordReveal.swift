@@ -9,7 +9,7 @@ public enum PasswordReveal: Hashable, Sendable, CaseIterable {
         self == .revealed
     }
 
-    public var toggled: Self {
+    var toggled: Self {
         isRevealed ? .hidden : .revealed
     }
 

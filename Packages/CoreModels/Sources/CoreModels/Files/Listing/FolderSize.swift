@@ -6,7 +6,7 @@ import Foundation
 /// back even for a folder the user may not open.
 public struct FolderSize: Equatable, Sendable, Decodable {
     public let sizeBytes: Int64?
-    public let isIndexed: Bool
+    let isIndexed: Bool
     public let isDirty: Bool
     public let isExcluded: Bool
 

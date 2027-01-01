@@ -8,7 +8,7 @@ extension BackgroundUploader {
         FileManager.default.names(in: root).filter(\.isBatchID)
     }
 
-    public func hasPendingBatches() -> Bool {
+    func hasPendingBatches() -> Bool {
         !pendingBatchIDs().isEmpty
     }
 
@@ -53,7 +53,7 @@ extension BackgroundUploader {
         liveTaskCount == 0 && now.timeIntervalSince(startedAt) > staleAge
     }
 
-    public func reconnectPending(sessions: [SessionCredentials] = []) {
+    func reconnectPending(sessions: [SessionCredentials] = []) {
         sweepTombstones()
         let sessionsByAccount = Dictionary(sessions.map { ($0.accountID, $0) }, uniquingKeysWith: { first, _ in first })
         for id in pendingBatchIDs() {
@@ -157,7 +157,7 @@ extension BackgroundUploader {
         return now.timeIntervalSince(modified) > staleAge
     }
 
-    public func cancel(keepingAccounts accountIDs: Set<String>) {
+    func cancel(keepingAccounts accountIDs: Set<String>) {
         deferredUploads?.discard(keepingAccounts: accountIDs)
         sweepTombstones()
         var cancelled: [String] = []

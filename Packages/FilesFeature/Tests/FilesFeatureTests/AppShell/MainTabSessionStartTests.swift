@@ -3,6 +3,7 @@ import CoreModels
 import FilesClient
 @testable import FilesFeature
 @testable import FilesSettings
+@testable import FilesTransfers
 import Foundation
 import NetworkClient
 import Testing

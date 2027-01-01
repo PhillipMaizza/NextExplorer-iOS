@@ -1,7 +1,9 @@
 #if os(macOS)
     import CoreModels
     import DesignSystem
+    import FilesSupport
     import Localization
+    import SampleData
     import SwiftUI
 
     struct MacPeekCard<More: View>: View {
@@ -120,44 +122,6 @@
             }
             .padding(.horizontal, .space24)
             .padding(.vertical, .space12)
-        }
-    }
-
-    struct MacPeekHint: View {
-        let key: String
-        let title: String
-
-        var body: some View {
-            HStack(spacing: .space4) {
-                RegularKeyHint(key)
-                Text(title).type(.caption(.regular), style: .secondary)
-            }
-            .accessibilityElement(children: .combine)
-        }
-    }
-
-    private struct MacPeekCardChrome: ViewModifier {
-        private var shape: RoundedRectangle {
-            RoundedRectangle(cornerRadius: MacPeekMetrics.radius, style: .continuous)
-        }
-
-        func body(content: Content) -> some View {
-            content
-                .frame(maxWidth: MacPeekMetrics.maxWidth, maxHeight: MacPeekMetrics.maxHeight)
-                .background(Color.regularCard, in: shape)
-                .clipShape(shape)
-                .overlay(shape.strokeBorder(Color.regularLine))
-                .shadow(
-                    color: .black.opacity(MacPeekMetrics.shadowOpacity),
-                    radius: MacPeekMetrics.shadowRadius,
-                    y: MacPeekMetrics.shadowOffset
-                )
-        }
-    }
-
-    extension View {
-        func macPeekCardChrome() -> some View {
-            modifier(MacPeekCardChrome())
         }
     }
 

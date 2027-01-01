@@ -2,7 +2,10 @@
     import ComposableArchitecture
     import CoreModels
     import DesignSystem
+    import FilesSettings
+    import FilesSupport
     import Localization
+    import NXTSwiftUI
     import SwiftUI
 
     /// Favorites as a Mac table, matching Browse's: name and location columns, double click to

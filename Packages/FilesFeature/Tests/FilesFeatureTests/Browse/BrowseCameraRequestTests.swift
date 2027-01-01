@@ -1,5 +1,8 @@
 import ComposableArchitecture
 @testable import FilesFeature
+import FilesSettings
+import FilesSupport
+import FilesSupportTestSupport
 import Testing
 
 @Suite(.isolatedDependencies)

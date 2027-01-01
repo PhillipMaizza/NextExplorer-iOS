@@ -2,6 +2,8 @@
     import ComposableArchitecture
     import CoreModels
     import DesignSystem
+    import FilesPreview
+    import FilesSupport
     import Localization
     import SwiftUI
 

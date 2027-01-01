@@ -8,8 +8,8 @@ import Foundation
 /// must round trip through a reducer, belongs in TCA state, not here.
 public enum AppStorageKeys {
     public static let appearanceMode = "appearanceMode"
-    public static let legacyAppearanceOverrideSet = "hasSetAppearanceOverride"
-    public static let legacyPrefersDarkMode = "prefersDarkMode"
+    static let legacyAppearanceOverrideSet = "hasSetAppearanceOverride"
+    static let legacyPrefersDarkMode = "prefersDarkMode"
 
     public static let dateDisplayFormat = "dateDisplayFormat"
     public static let includeTimeInDates = "includeTimeInDates"
@@ -35,8 +35,8 @@ public enum AppStorageKeys {
 
     /// Per tab list/grid choice; the value is that tab's own `…ViewMode.rawValue`.
     public static let browseViewMode = "browseViewMode"
-    public static let favoritesViewMode = "favoritesViewMode"
-    public static let downloadsViewMode = "downloadsViewMode"
+    static let favoritesViewMode = "favoritesViewMode"
+    static let downloadsViewMode = "downloadsViewMode"
 
     public static let macSidebarCompact = "macSidebarCompact"
     public static let macSidebarWidth = "macSidebarWidth"
@@ -48,7 +48,7 @@ public enum AppStorageKeys {
     /// clean instead of inheriting the previous account's view modes and display choices.
     /// Device level chrome the user sets for themselves, not per account (appearance, language,
     /// haptics), is deliberately left untouched.
-    public static let sessionScopedKeys: [String] = [
+    static let sessionScopedKeys: [String] = [
         browseViewMode, favoritesViewMode, downloadsViewMode,
         defaultSortOption, defaultSortDirection,
         thumbnailSize, showFilenameExtensions, showTabLabels,

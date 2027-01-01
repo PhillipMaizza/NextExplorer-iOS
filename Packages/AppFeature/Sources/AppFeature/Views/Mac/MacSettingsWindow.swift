@@ -1,6 +1,7 @@
 #if os(macOS)
     import ComposableArchitecture
     import FilesFeature
+    import FilesSettings
     import SwiftUI
 
     private enum Metrics {

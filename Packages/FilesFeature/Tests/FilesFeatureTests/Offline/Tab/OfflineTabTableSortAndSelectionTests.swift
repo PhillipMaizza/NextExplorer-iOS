@@ -2,6 +2,8 @@ import ComposableArchitecture
 import CoreModels
 import FilesClient
 @testable import FilesFeature
+import FilesSettings
+import FilesSupport
 import Foundation
 import Testing
 import TestUtils
@@ -21,14 +23,14 @@ struct OfflineTabTableSortAndSelectionTests {
     )
 
     @Test(arguments: [
-        (OfflineTabFeature.SortOption.name, BrowseFeature.SortDirection.ascending, SortOrder.forward, true),
+        (OfflineTabFeature.SortOption.name, SortDirection.ascending, SortOrder.forward, true),
         (.name, .descending, .reverse, true),
         (.size, .ascending, .forward, false),
         (.size, .descending, .reverse, false),
     ])
     func theSortArrowFollowsTheStoresOptionAndDirection(
         option: OfflineTabFeature.SortOption,
-        direction: BrowseFeature.SortDirection,
+        direction: SortDirection,
         order: SortOrder,
         isName: Bool
     ) throws {

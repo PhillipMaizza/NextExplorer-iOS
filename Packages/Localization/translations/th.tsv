@@ -610,6 +610,7 @@ settings.rowUserManagement	การจัดการผู้ใช้
 settings.rowChangePassword	เปลี่ยนรหัสผ่าน
 settings.rowAddPassword	เพิ่มรหัสผ่าน
 settings.rowServer	เซิร์ฟเวอร์
+settings.rowBranding	การสร้างแบรนด์
 settings.storageFootnote	โฟลเดอร์จะดาวน์โหลดเป็นไฟล์ zip โดยไม่ทิ้งสิ่งใดไว้บนเซิร์ฟเวอร์ การนำการดาวน์โหลดออกหรือล้างแคชมีผลเฉพาะอุปกรณ์เครื่องนี้ ไม่มีสิ่งใดบนเซิร์ฟเวอร์ถูกแตะต้อง
 settings.storageFootnoteMac	การล้างแคชมีผลเฉพาะ Mac เครื่องนี้ ไม่มีสิ่งใดบนเซิร์ฟเวอร์ถูกแตะต้อง
 settings.removeAllDownloadsTitle	นำการดาวน์โหลดทั้งหมดออกหรือไม่
@@ -637,7 +638,6 @@ settings.dateFormatShowTime	แสดงเวลา
 language.navigationTitle	ภาษา
 language.systemDefault	ค่าเริ่มต้นของระบบ
 language.systemDefaultSubtitle	ใช้ภาษาของอุปกรณ์
-serverDetails.navigationTitle	เซิร์ฟเวอร์
 serverDetails.changeLogo	เปลี่ยนไอคอน
 serverDetails.takePhoto	ถ่ายภาพ
 serverDetails.chooseFromGallery	อัปโหลดจากคลังภาพ

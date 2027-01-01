@@ -13,7 +13,7 @@ public enum FormSheetLayout: Sendable {
     }
 }
 
-public extension EnvironmentValues {
+extension EnvironmentValues {
     @Entry var formSheetLayout = FormSheetLayout.columns
 }
 

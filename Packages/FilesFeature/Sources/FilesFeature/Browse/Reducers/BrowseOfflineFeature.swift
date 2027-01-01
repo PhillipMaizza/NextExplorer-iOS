@@ -1,6 +1,8 @@
 import ComposableArchitecture
 import CoreModels
 import FilesClient
+import FilesSettings
+import FilesSupport
 import Foundation
 
 @Reducer
@@ -41,7 +43,7 @@ public struct BrowseOfflineFeature {
 
     @Dependency(\.offlineFileStore) var offlineFileStore
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         Reduce(reduceOffline)

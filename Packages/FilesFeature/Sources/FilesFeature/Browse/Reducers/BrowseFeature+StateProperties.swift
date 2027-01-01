@@ -2,7 +2,12 @@ import AppStorageKeys
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
+import FilesArchive
 import FilesClient
+import FilesPermissions
+import FilesPreview
+import FilesShareLinks
+import FilesSupport
 import FolderPickerFeature
 import Foundation
 import NetworkClient
@@ -12,78 +17,78 @@ import SwiftUI
 public extension BrowseFeature {
     @ObservableState
     struct State: Equatable, Sendable {
-        public var serverURL: URL
+        var serverURL: URL
         let cacheScope: String
-        public var directoryPath: String
-        public var title: String
+        var directoryPath: String
+        var title: String
         public var items: IdentifiedArrayOf<FileItem> = []
         var reveal: BrowseReveal?
         var scrollTargetID: FileItem.ID?
-        public var favoritePaths: Set<String> = []
-        public var listingFacts: ListingFacts = []
-        public var offline: BrowseOfflineFeature.State
+        var favoritePaths: Set<String> = []
+        var listingFacts: ListingFacts = []
+        var offline: BrowseOfflineFeature.State
         var keptShare: KeptFilesShare?
 
-        public var serverFeatures: ServerCapabilities = []
+        var serverFeatures: ServerCapabilities = []
         #if os(iOS)
             var versionsItem: FileItem?
             var infoSheetVersions = VersionsFeature.State()
         #endif
         var inspectorVersions = VersionsFeature.State()
-        @Shared(.inMemory(AccountRole.isAdminSharedKey)) public var isAdmin = false
+        @Shared(.inMemory(AccountRole.isAdminSharedKey)) var isAdmin = false
         var archiveExtensions: [String] = []
         var featuresNeedingNewerServer: [ServerFeatureRequirement] = []
         var officeExtensions: [String] = []
-        public var folderSizing: BrowseFolderSizesFeature.State
-        public var access: FileAccess?
-        public var shareName: String?
-        public var shareTarget: FileItem?
+        var folderSizing: BrowseFolderSizesFeature.State
+        var access: FileAccess?
+        var shareName: String?
+        var shareTarget: FileItem?
         var presented: BrowsePresentation?
         var toast = BrowseToastSlot()
         var padToast = BrowseToastSlot()
-        public var phase: DataPhase = .idle
+        var phase: DataPhase = .idle
         var listingFailure: ListingFailure?
-        public var dataSource: DataSource = .live
-        public var createdFolderIDs: Set<FileItem.ID> = []
+        var dataSource: DataSource = .live
+        var createdFolderIDs: Set<FileItem.ID> = []
         var search: BrowseSearchFeature.State
-        public var selectedFolderCategories: Set<FileCategory> = []
+        var selectedFolderCategories: Set<FileCategory> = []
         var rootSort: FolderSort?
         @Shared(.appStorage(AppStorageKeys.defaultSortOption)) var defaultSortOption = SortOption.name
         @Shared(.appStorage(AppStorageKeys.defaultSortDirection)) var defaultSortDirection = SortDirection.ascending
         @Shared(.appStorage(AppStorageKeys.openOfficeInEditor)) var shouldOpenOfficeInEditor = true
 
-        @Shared(.inMemory(UserPreferences.sharedKey)) public var preferences = UserPreferences()
-        @Shared(.inMemory(FileClipboard.sharedKey)) public var clipboard: FileClipboard?
-        @Shared(.inMemory(FileUndoEntry.sharedKey)) public var undoStack: [FileUndoEntry] = []
-        @Shared(.inMemory(FileUndoEntry.redoSharedKey)) public var redoStack: [FileUndoEntry] = []
-        @Shared(.inMemory(DownloadAccountScope.sharedKey)) public var downloadScope = ""
+        @Shared(.inMemory(UserPreferences.sharedKey)) var preferences = UserPreferences()
+        @Shared(.inMemory(FileClipboard.sharedKey)) var clipboard: FileClipboard?
+        @Shared(.inMemory(FileUndoEntry.sharedKey)) var undoStack: [FileUndoEntry] = []
+        @Shared(.inMemory(FileUndoEntry.redoSharedKey)) var redoStack: [FileUndoEntry] = []
+        @Shared(.inMemory(DownloadAccountScope.sharedKey)) var downloadScope = ""
         public var uploads: BrowseUploadsFeature.State
-        @Presents public var permissions: PermissionsFeature.State?
-        @Presents public var officeEditor: OfficeEditorFeature.State?
+        @Presents var permissions: PermissionsFeature.State?
+        @Presents var officeEditor: OfficeEditorFeature.State?
         @Presents var archiveBrowser: ArchiveBrowserFeature.State?
-        public var transfer: BrowseTransferFeature.State
-        public var awaitedArrivalIDs: Set<FileItem.ID> = []
-        public var arrivalChecksLeft = 0
-        public var clipboardStagedMessage: String?
-        public var launchFolderNotice: String?
-        @Shared(.inMemory(LaunchFolder.sharedKey)) public var launchFolder: String?
-        public var renameSheetItem: FileItem?
-        public var newItem: BrowseNewItemFeature.State
-        public var inFlight: InFlightWork = []
-        public var fileActionErrorMessage: String?
-        public var isSelecting = false
-        public var selectedItemIDs: Set<FileItem.ID> = []
-        public var delete: BrowseDeleteFeature.State
-        public var archive: BrowseArchiveFeature.State
-        public var bulkDownloadChoice: [FileItem]?
-        public var trashNotice: MovedToTrashNotice?
-        public var downloadSuccessMessage: String?
+        var transfer: BrowseTransferFeature.State
+        var awaitedArrivalIDs: Set<FileItem.ID> = []
+        var arrivalChecksLeft = 0
+        var clipboardStagedMessage: String?
+        var launchFolderNotice: String?
+        @Shared(.inMemory(LaunchFolder.sharedKey)) var launchFolder: String?
+        var renameSheetItem: FileItem?
+        var newItem: BrowseNewItemFeature.State
+        var inFlight: InFlightWork = []
+        var fileActionErrorMessage: String?
+        var isSelecting = false
+        var selectedItemIDs: Set<FileItem.ID> = []
+        var delete: BrowseDeleteFeature.State
+        var archive: BrowseArchiveFeature.State
+        var bulkDownloadChoice: [FileItem]?
+        var trashNotice: MovedToTrashNotice?
+        var downloadSuccessMessage: String?
         var inspector: BrowseInspectorFeature.State
-        @Shared(.inMemory(SharedFeature.revisionKey)) var shareLinksRevision = 0
+        @Shared(.inMemory(ShareLinksRevision.key)) var shareLinksRevision = 0
 
         var preview: BrowsePreviewFeature.State
 
-        public init(serverURL: URL, directoryPath: String, title: String) {
+        init(serverURL: URL, directoryPath: String, title: String) {
             self.serverURL = serverURL
             self.directoryPath = directoryPath
             self.title = title

@@ -1,13 +1,13 @@
 import SwiftUI
 
-public struct RegularTransferStatus: View {
+struct RegularTransferStatus: View {
     let fileName: String?
     let timeLeft: String?
     let fraction: Double?
     let tint: Color
     let showsLabel: Bool
 
-    public init(
+    init(
         fileName: String?,
         timeLeft: String?,
         fraction: Double?,
@@ -21,7 +21,7 @@ public struct RegularTransferStatus: View {
         self.showsLabel = showsLabel
     }
 
-    public var body: some View {
+    var body: some View {
         VStack(alignment: .leading, spacing: .space8) {
             if let fileName {
                 HStack(alignment: .firstTextBaseline, spacing: .space12) {

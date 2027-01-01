@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
+import FilesSupport
 import SwiftUI
 
 /// Select mode's bottom bar: one menu holding every action for the picked items.

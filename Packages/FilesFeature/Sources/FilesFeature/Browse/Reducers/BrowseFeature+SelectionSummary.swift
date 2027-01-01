@@ -1,12 +1,13 @@
 import CoreModels
+import FilesSupport
 import Foundation
 
-public extension BrowseFeature.State {
+extension BrowseFeature.State {
     struct SelectionSummary: Equatable {
-        public let kinds: String
-        public let totalSize: String?
-        public let location: String?
-        public let modified: ClosedRange<Date>?
+        let kinds: String
+        let totalSize: String?
+        let location: String?
+        let modified: ClosedRange<Date>?
     }
 
     @MainActor var selectionSummary: SelectionSummary {

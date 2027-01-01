@@ -432,6 +432,7 @@ settings.rowTermsOfUse	Nutzungsbedingungen
 settings.rowUserManagement	Benutzerverwaltung
 settings.rowChangePassword	Passwort ändern
 settings.rowServer	Server
+settings.rowBranding	Branding
 settings.storageFootnote	Ordner werden als ZIP geladen, ohne etwas auf dem Server zu hinterlassen. Das Entfernen von Downloads oder das Leeren des Caches betrifft nur dieses Gerät; auf dem Server wird nichts berührt.
 settings.storageFootnoteMac	Das Leeren des Caches betrifft nur diesen Mac; auf dem Server wird nichts berührt.
 settings.removeAllDownloadsTitle	Alle Downloads entfernen?
@@ -448,7 +449,6 @@ settings.signOutOfAccount	%@ abmelden
 settings.signingOut	Wird abgemeldet…
 settings.dateFormatNavigationTitle	Datumsformat
 settings.dateFormatShowTime	Uhrzeit anzeigen
-serverDetails.navigationTitle	Server
 serverDetails.changeLogo	Symbol ändern
 serverDetails.takePhoto	Foto aufnehmen
 serverDetails.chooseFromGallery	Aus Galerie hochladen

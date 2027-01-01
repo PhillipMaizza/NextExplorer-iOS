@@ -3,8 +3,11 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import FilesClient
+import FilesServerSettings
+import FilesSupport
 import FolderPickerFeature
 import Localization
+import NXTSwiftUI
 import SwiftUI
 
 private enum Metrics {
@@ -175,7 +178,7 @@ public struct SettingsView: View {
             state: \.admin.serverDetails,
             action: \.admin.serverDetails
         )) { serverDetailsStore in
-            ServerDetailsView(store: serverDetailsStore, availability: store.serverInfo.availability)
+            ServerDetailsView(store: serverDetailsStore)
         }
     }
 

@@ -201,7 +201,7 @@ Native iOS 18+ and macOS 15+, SwiftUI, and [The Composable Architecture](https:/
 | `ShareExtensionFeature` / `ShareUploads` | The share extension and background uploads |
 | `NetworkClient` | HTTP layer, ETag revalidation, client certificate handshakes, connectivity |
 | `CoreModels` | Shared domain models and the rules that validate them |
-| `SampleData` | The sample hosts and secrets that previews and tests share, re-exported by `CoreModels` |
+| `SampleData` | The sample hosts and secrets that previews and tests share |
 | `DesignSystem` | Colours, typography and reusable components for iOS and the Mac |
 | `Localization` | 30 language string catalog and live in app language switch |
 | `Keychain` / `AppStorageKeys` | Credential storage and device preferences |

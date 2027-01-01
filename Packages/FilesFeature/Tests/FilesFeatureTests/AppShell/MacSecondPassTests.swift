@@ -1,10 +1,12 @@
 import CoreModels
+import FilesSupportTestSupport
 import TestUtils
 #if os(macOS)
     import ComposableArchitecture
     import CoreModels
     import FilesClient
     @testable import FilesFeature
+    @testable import FilesPreview
     import Foundation
     import Localization
     import Testing

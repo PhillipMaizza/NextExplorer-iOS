@@ -1,4 +1,5 @@
 import CoreModels
+import FilesSettings
 #if DEBUG
     import AuthClient
     import ComposableArchitecture
@@ -41,9 +42,9 @@ import CoreModels
     ///                                 media viewers) allow landscape, so elsewhere it is a no op.
     public enum UITestSupport {
         static let pinnedFileName = UITestFixture.File.notes.name
-        public static let legacyDownloadName = "legacy-report.pdf"
+        static let legacyDownloadName = "legacy-report.pdf"
 
-        public static let shouldDisableAnimations: Bool = {
+        static let shouldDisableAnimations: Bool = {
             let environment = ProcessInfo.processInfo.environment
             return environment[UITestEnvironment.mockKey] == UITestLaunchKey.on
                 && environment[UITestEnvironment.disableAnimationsKey] == UITestLaunchKey.on
@@ -188,7 +189,7 @@ import CoreModels
             #endif
         }
 
-        public static let serverURL = URL(string: "https://\(UITestFixture.Host.primary.rawValue)")!
+        static let serverURL = URL(string: "https://\(UITestFixture.Host.primary.rawValue)")!
         /// What `slowOperations` reports before it waits, and how long it waits (a cancel ends it sooner).
         static let heldProgress = 0.4
         static let heldSeconds = 600
@@ -202,7 +203,7 @@ import CoreModels
         static let rejectedIdentifier = UITestFixture.Credential.rejectedUser.rawValue
         static let validCode = UITestFixture.Credential.validCode.rawValue
         static let validRecoveryCode = UITestFixture.Credential.recoveryCode.rawValue
-        public static let user = User(
+        static let user = User(
             id: UITestFixture.SignedInAccount.id.rawValue,
             username: UITestFixture.SignedInAccount.username.rawValue,
             email: UITestFixture.SignedInAccount.email.rawValue,

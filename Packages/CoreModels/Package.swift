@@ -18,13 +18,13 @@ let package = Package(
             name: "CoreModels",
             dependencies: [
                 .product(name: "NXTFoundation", package: "NXTUtils"),
-                "Localization", "SampleData",
+                "Localization",
             ],
             swiftSettings: [.swiftLanguageMode(.v6)]
         ),
         .testTarget(
             name: "CoreModelsTests",
-            dependencies: ["CoreModels", "Localization", "TestUtils"],
+            dependencies: ["SampleData", "CoreModels", "Localization", "TestUtils"],
             resources: [.copy("Fixtures")],
             swiftSettings: [.swiftLanguageMode(.v6)]
         ),

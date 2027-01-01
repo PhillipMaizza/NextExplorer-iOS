@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import FilesClient
+import FilesSupport
 import Foundation
 import NetworkClient
 
@@ -74,8 +75,6 @@ public struct BrowseSearchFeature {
     @Dependency(\.continuousClock) var clock
     @Dependency(\.directoryCacheStore) var directoryCacheStore
     @Dependency(\.offlineFileStore) var offlineFileStore
-
-    public init() {}
 
     public var body: some ReducerOf<Self> {
         Reduce(reduceSearch)

@@ -3,18 +3,18 @@
     import DesignSystem
     import SwiftUI
 
-    public struct MacColumnsSkeleton: View {
-        public init(columns: @escaping (CGFloat) -> [SkeletonColumn], items: [FileItem]) {
+    struct MacColumnsSkeleton: View {
+        init(columns: @escaping (CGFloat) -> [SkeletonColumn], items: [FileItem]) {
             self.columns = columns
 
             self.items = items
         }
 
-        public let columns: (CGFloat) -> [SkeletonColumn]
+        let columns: (CGFloat) -> [SkeletonColumn]
         let items: [FileItem]
         @State private var width = CGFloat.infinity
 
-        public var body: some View {
+        var body: some View {
             Table(items) {
                 TableColumnForEach(columns(width)) { column in
                     TableColumn(column.title) { item in

@@ -4,7 +4,12 @@
     import ComposableArchitecture
     import CoreModels
     import DesignSystem
+    import FilesSettings
+    import FilesSupport
     import Localization
+    import NXTFoundation
+    import NXTSwiftUI
+    import SampleData
     import SwiftUI
 
     /// Browse's Mac only table: sortable columns on the store's own sort, double click to open, and the
@@ -12,9 +17,9 @@
     /// only forwards the new sort. Right click hands `contextMenu` the clicked rows, none for empty space.
     struct MacBrowseTableView<ContextMenu: View>: View {
         let items: IdentifiedArrayOf<FileItem>
-        let sortOption: BrowseFeature.SortOption
-        let sortDirection: BrowseFeature.SortDirection
-        let onSortChanged: (BrowseFeature.SortOption, BrowseFeature.SortDirection) -> Void
+        let sortOption: SortOption
+        let sortDirection: SortDirection
+        let onSortChanged: (SortOption, SortDirection) -> Void
         @Binding var selection: Set<FileItem.ID>
         /// Rows staged by Cut, drawn dimmed until pasted or cleared.
         let cutItemIDs: Set<FileItem.ID>
@@ -241,8 +246,8 @@
                 get: { [sortOption.tableComparator(sortDirection)] },
                 set: { newValue in
                     guard let first = newValue.first else { return }
-                    let option = BrowseFeature.SortOption(tableComparator: first)
-                    let direction: BrowseFeature.SortDirection = first.order == .forward ? .ascending : .descending
+                    let option = SortOption(tableComparator: first)
+                    let direction: SortDirection = first.order == .forward ? .ascending : .descending
                     Task { @MainActor in onSortChanged(option, direction) }
                 }
             )

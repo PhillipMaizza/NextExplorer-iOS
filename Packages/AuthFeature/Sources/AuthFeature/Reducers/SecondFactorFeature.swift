@@ -2,6 +2,7 @@ import AuthClient
 import ComposableArchitecture
 import CoreModels
 import Foundation
+import NXTFoundation
 
 @Reducer
 public struct SecondFactorFeature {
@@ -59,7 +60,7 @@ public struct SecondFactorFeature {
     @Dependency(\.continuousClock) var clock
     @Dependency(\.motionSpeed) var motionSpeed
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         BindingReducer()

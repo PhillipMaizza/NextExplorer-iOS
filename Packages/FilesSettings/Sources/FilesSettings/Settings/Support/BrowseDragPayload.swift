@@ -44,7 +44,7 @@ public struct ServerItemReference: Codable, Transferable {
     }
 
     /// A drag of `item`: the whole selection travels along when the row is part of it.
-    public init(dragging item: FileItem, selection: [FileItem] = [], origin: DragOrigin? = nil) {
+    init(dragging item: FileItem, selection: [FileItem] = [], origin: DragOrigin? = nil) {
         id = item.id
         self.origin = origin
         self.item = item

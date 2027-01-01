@@ -212,12 +212,3 @@ extension CachedDirectory {
         )
     }
 }
-
-/// Files handed to the system share sheet, identified by the files themselves.
-struct KeptFilesShare: Equatable, Identifiable, Sendable {
-    let urls: [URL]
-
-    var id: [URL] {
-        urls
-    }
-}

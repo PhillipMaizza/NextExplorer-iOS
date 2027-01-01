@@ -34,21 +34,21 @@ private struct DSGlassModifier<S: Shape>: ViewModifier {
 /// A shape of frosted material washed with a tint: the tint keeps its meaning (a toast's color, a
 /// sheet's dim) while what lies behind shows through blurred. With Reduce Transparency on, the tint
 /// alone at `fallbackOpacity`, so nothing behind bleeds through.
-public struct DSFrostedTint<S: Shape>: View {
+struct DSFrostedTint<S: Shape>: View {
     private let shape: S
     private let tint: Color
     private let tintOpacity: Double
     private let fallbackOpacity: Double
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
 
-    public init(_ shape: S, tint: Color, tintOpacity: Double, fallbackOpacity: Double = 1) {
+    init(_ shape: S, tint: Color, tintOpacity: Double, fallbackOpacity: Double = 1) {
         self.shape = shape
         self.tint = tint
         self.tintOpacity = tintOpacity
         self.fallbackOpacity = fallbackOpacity
     }
 
-    public var body: some View {
+    var body: some View {
         if reduceTransparency {
             shape.fill(tint.opacity(fallbackOpacity))
         } else {
@@ -62,19 +62,19 @@ public struct DSFrostedTint<S: Shape>: View {
 
 /// A sheet's surface: frosted, with enough of the page color over it that text stays easy to read.
 /// Solid page color with Reduce Transparency on.
-public struct DSSheetSurface<S: Shape>: View {
+struct DSSheetSurface<S: Shape>: View {
     private let shape: S
 
-    public init(in shape: S) {
+    init(in shape: S) {
         self.shape = shape
     }
 
-    public var body: some View {
+    var body: some View {
         DSFrostedTint(shape, tint: .backgroundPrimary, tintOpacity: DSSheetSurfaceTint.opacity)
     }
 }
 
-public extension DSSheetSurface where S == Rectangle {
+extension DSSheetSurface where S == Rectangle {
     init() {
         self.init(in: Rectangle())
     }

@@ -432,6 +432,7 @@ settings.rowTermsOfUse	Gebruiksvoorwaarden
 settings.rowUserManagement	Gebruikersbeheer
 settings.rowChangePassword	Wachtwoord wijzigen
 settings.rowServer	Server
+settings.rowBranding	Huisstijl
 settings.storageFootnote	Mappen worden als ZIP gedownload, zonder iets op de server achter te laten. Downloads verwijderen of de cache wissen heeft alleen invloed op dit apparaat; op de server verandert niets.
 settings.storageFootnoteMac	De cache wissen heeft alleen invloed op deze Mac; op de server verandert niets.
 settings.removeAllDownloadsTitle	Alle downloads verwijderen?
@@ -448,7 +449,6 @@ settings.signOutOfAccount	%@ afmelden
 settings.signingOut	Uitloggen…
 settings.dateFormatNavigationTitle	Datumnotatie
 settings.dateFormatShowTime	Tijd tonen
-serverDetails.navigationTitle	Server
 serverDetails.changeLogo	Symbool wijzigen
 serverDetails.takePhoto	Foto maken
 serverDetails.chooseFromGallery	Uploaden vanuit galerij

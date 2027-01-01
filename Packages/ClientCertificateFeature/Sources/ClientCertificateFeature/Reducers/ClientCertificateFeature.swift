@@ -45,13 +45,8 @@ public struct ClientCertificateFeature {
     }
 
     public struct PendingFile: Equatable, Sendable {
-        public var name: String
-        public var data: Data
-
-        public init(name: String, data: Data) {
-            self.name = name
-            self.data = data
-        }
+        var name: String
+        let data: Data
     }
 
     public enum Presentation: Equatable, Sendable {
@@ -61,12 +56,12 @@ public struct ClientCertificateFeature {
 
     @ObservableState
     public struct State: Equatable {
-        public let origin: ClientCertificateOrigin
-        public var status: Status
-        public var pendingFile: PendingFile?
-        public var passphrase: String
-        public var importPhase: ImportPhase
-        public var presentation: Presentation?
+        let origin: ClientCertificateOrigin
+        var status: Status
+        var pendingFile: PendingFile?
+        var passphrase: String
+        var importPhase: ImportPhase
+        var presentation: Presentation?
 
         public init(
             origin: ClientCertificateOrigin,
@@ -84,42 +79,42 @@ public struct ClientCertificateFeature {
             self.presentation = presentation
         }
 
-        public var serverName: String {
+        var serverName: String {
             origin.port == DefaultPort.https ? origin.host : "\(origin.host):\(origin.port)"
         }
 
-        public var installedSummary: ClientCertificateSummary? {
+        var installedSummary: ClientCertificateSummary? {
             guard case let .installed(summary) = status else { return nil }
             return summary
         }
 
-        public var isImporting: Bool {
+        var isImporting: Bool {
             importPhase == .importing
         }
 
-        public var failure: Failure? {
+        var failure: Failure? {
             guard case let .failed(failure) = importPhase else { return nil }
             return failure
         }
 
-        public var canInstall: Bool {
+        var canInstall: Bool {
             pendingFile != nil && !isImporting
         }
 
-        public enum ConfirmButton: Equatable, Sendable {
+        enum ConfirmButton: Equatable, Sendable {
             case chooseFile
             case replace
             case install
         }
 
-        public var confirmButton: ConfirmButton {
+        var confirmButton: ConfirmButton {
             if pendingFile != nil {
                 return .install
             }
             return installedSummary == nil ? .chooseFile : .replace
         }
 
-        public var isConfirmButtonEnabled: Bool {
+        var isConfirmButtonEnabled: Bool {
             pendingFile == nil ? status != .loading : canInstall
         }
 

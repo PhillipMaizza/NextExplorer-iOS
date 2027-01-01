@@ -2,7 +2,13 @@ import AppStorageKeys
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
+import FilesArchive
 import FilesClient
+import FilesPermissions
+import FilesPreview
+import FilesSettings
+import FilesSupport
+import FilesTransfers
 import FolderPickerFeature
 import Foundation
 import NetworkClient
@@ -222,8 +228,6 @@ public struct BrowseFeature {
     @Dependency(\.offlineFileStore) var offlineFileStore
     @Dependency(\.connectivity) var connectivity
     @Dependency(\.saveLocationPicker) var saveLocationPicker
-
-    public init() {}
 
     public var body: some ReducerOf<Self> {
         mirroringToasts(of: browsing)

@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import NetworkClient
+import SampleData
 import SwiftUI
 #if os(iOS)
     import UIKit
@@ -20,7 +21,7 @@ public struct ServerLogoThumbnail: View {
 
     let branding: Branding
     let serverURL: URL
-    public var size: CGFloat
+    var size: CGFloat
     /// A picked but unsaved logo, shown in place of the fetched one.
     var overrideImageData: Data?
 

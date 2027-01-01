@@ -1,6 +1,8 @@
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
+import FilesPreview
+import FilesSupport
 import SwiftUI
 
 /// The full screen preview a Browse screen opens, zooming from the tapped cell. It stays put

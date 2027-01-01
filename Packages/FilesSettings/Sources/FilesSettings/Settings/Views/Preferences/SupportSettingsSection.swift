@@ -20,7 +20,7 @@ public enum AppLinks {
         return components.url ?? support
     }
 
-    public static let support = URL(string: "https://phillipmaizza.com/nextexplorer")!
+    static let support = URL(string: "https://phillipmaizza.com/nextexplorer")!
     static let privacy = URL(string: "https://phillipmaizza.com/nextexplorer/privacy.html")!
     static let terms = URL(string: "https://phillipmaizza.com/nextexplorer/terms.html")!
 }

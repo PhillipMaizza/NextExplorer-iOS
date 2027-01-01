@@ -1,4 +1,5 @@
 import Foundation
+import NXTFoundation
 
 /// The `uploads` object of `GET /api/settings` (admin only). Mirrors `sanitizeUploads` in the
 /// backend's `settingsService.js`: chunked uploads and the auto fallback are mutually exclusive.
@@ -8,13 +9,13 @@ public struct UploadSettings: Equatable, Sendable, Codable {
     public static let fallbackMaxChunkSizeMiB = 512
     public static let defaultChunkSizeMiB = 8
 
-    public enum Chunking: Equatable, Sendable {
+    enum Chunking: Equatable, Sendable {
         case off
         case always
         case autoFallback
     }
 
-    public var chunking: Chunking
+    var chunking: Chunking
     public var chunkSizeBytes: Int
 
     public var isChunkedEnabled: Bool {
@@ -117,8 +118,8 @@ public enum FolderSizeMode: String, CaseIterable, Sendable, Codable {
 /// The folders a background feature (folder sizes, the search index) is told to leave alone.
 /// `environmentExcludedPaths` come from the server's environment and cannot be edited here.
 public struct ExcludedPaths: Equatable, Sendable, Decodable {
-    public var paths: [String]
-    public var environmentPaths: [String]
+    public let paths: [String]
+    public let environmentPaths: [String]
 
     public init(paths: [String] = [], environmentPaths: [String] = []) {
         self.paths = paths
@@ -151,7 +152,7 @@ public struct ExcludedPaths: Equatable, Sendable, Decodable {
 
 public struct SearchIndexSettings: Equatable, Sendable, Decodable {
     public var isEnabled: Bool
-    public var excluded: ExcludedPaths
+    public let excluded: ExcludedPaths
 
     public init(isEnabled: Bool = false, excluded: ExcludedPaths = ExcludedPaths()) {
         self.isEnabled = isEnabled
@@ -171,7 +172,7 @@ public struct SearchIndexSettings: Equatable, Sendable, Decodable {
 
 public struct FolderSizeSettings: Equatable, Sendable, Decodable {
     public var mode: FolderSizeMode
-    public var excluded: ExcludedPaths
+    public let excluded: ExcludedPaths
 
     public init(mode: FolderSizeMode = .off, excluded: ExcludedPaths = ExcludedPaths()) {
         self.mode = mode

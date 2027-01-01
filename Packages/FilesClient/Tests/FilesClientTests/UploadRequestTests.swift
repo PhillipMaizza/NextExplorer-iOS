@@ -10,8 +10,8 @@ struct UploadRequestTests {
 
     private struct Parts {
         var destination: String
-        var relativePath: String
-        var header: String
+        let relativePath: String
+        let header: String
         var body: Data
     }
 

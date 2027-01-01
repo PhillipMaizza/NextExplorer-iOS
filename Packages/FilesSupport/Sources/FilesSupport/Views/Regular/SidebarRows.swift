@@ -168,7 +168,7 @@ public struct SidebarRow<Trailing: View>: View {
             }
         }
 
-        public var iconSize: CGFloat {
+        var iconSize: CGFloat {
             switch self {
             case .compact: 17
             case .regular: 18
@@ -197,10 +197,10 @@ public struct SidebarRow<Trailing: View>: View {
         }
     }
 
-    public let title: String
-    public let icon: Image
+    let title: String
+    let icon: Image
     var isSelected = false
-    public var size: Size = .compact
+    var size: Size = .compact
     var shortcut: String?
     var hasDot = false
     let action: () -> Void
@@ -333,7 +333,7 @@ public extension View {
 
 public enum MacShortcutHint {
     public static let settings = "\u{2318},"
-    public static let search = "\u{2318}K"
+    static let search = "\u{2318}K"
     static let find = "\u{2318}F"
     public static let escape = "esc"
     public static let arrows = "\u{2191}\u{2193}"

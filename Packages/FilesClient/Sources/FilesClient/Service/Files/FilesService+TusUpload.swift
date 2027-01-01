@@ -1,6 +1,7 @@
 import CoreModels
 import Foundation
 import NetworkClient
+import NXTFoundation
 
 extension FilesService {
     private enum TusConstants {

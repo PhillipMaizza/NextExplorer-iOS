@@ -14,7 +14,7 @@ public struct FailureBanner: View {
         self.onRetry = onRetry
     }
 
-    public let title: String
+    let title: String
     var detail: String?
     var inset: CGFloat = PaneInset.card
     let onRetry: () -> Void

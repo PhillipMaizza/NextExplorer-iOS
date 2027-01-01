@@ -2,19 +2,11 @@ import ComposableArchitecture
 import CoreModels
 import FilesClient
 @testable import FilesFeature
+import FilesSupportTestSupport
 import Foundation
 import Synchronization
 import Testing
 import TestUtils
-
-extension BrowseTestSupport {
-    static let serverURL: URL = {
-        guard let url = URL(string: TestHost.exampleURLString) else {
-            preconditionFailure("The test server URL literal is valid")
-        }
-        return url
-    }()
-}
 
 extension DependencyValues {
     /// Every folder answers with an empty read only listing, no favorites exist and the server
@@ -41,14 +33,6 @@ extension DependencyValues {
         }
         filesClient.favorites = { _ in [] }
         filesClient.serverFeatures = { _ in throw FilesClientError.offline }
-    }
-}
-
-extension FilesClient {
-    func with(_ change: (inout FilesClient) -> Void) -> FilesClient {
-        var copy = self
-        change(&copy)
-        return copy
     }
 }
 

@@ -5,8 +5,8 @@ import SwiftUI
 
 private typealias Metrics = PickerMetrics
 
-public struct PickerFolderRow: Identifiable {
-    public let id: String
+struct PickerFolderRow: Identifiable {
+    let id: String
     let title: String
     let subtitle: String?
     let glyph: Image
@@ -56,7 +56,7 @@ public struct PickerSidebar: View {
     let rowHeight: CGFloat
     let tileSize: CGFloat
 
-    public init(
+    init(
         recentRows: [PickerFolderRow],
         locationRows: [PickerFolderRow],
         rowHeight: CGFloat = PickerMetrics.rowHeight,

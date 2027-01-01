@@ -1,5 +1,6 @@
 import CoreModels
 import Foundation
+import SampleData
 
 extension SettingsFeature.State {
     public static var preview: Self {

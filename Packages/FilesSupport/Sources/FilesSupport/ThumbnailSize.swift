@@ -22,7 +22,7 @@ public enum ThumbnailSize: String, CaseIterable, Identifiable, Sendable {
     }
 
     /// Files per row on a compact width screen (an iPhone): the grid size the user picks.
-    public var columnCount: Int {
+    var columnCount: Int {
         switch self {
         case .small: 4
         case .medium: 3
@@ -32,7 +32,7 @@ public enum ThumbnailSize: String, CaseIterable, Identifiable, Sendable {
 
     /// A file column's narrowest width on a regular width screen (an iPad, an open Duo), where a
     /// fixed count would make each tile huge: columns are added as the width allows instead.
-    public var minimumColumnWidth: CGFloat {
+    var minimumColumnWidth: CGFloat {
         switch self {
         case .small: 96
         case .medium: 128
@@ -42,11 +42,11 @@ public enum ThumbnailSize: String, CaseIterable, Identifiable, Sendable {
 
     /// Folder cards per row on a compact width screen: one fewer than files, never under two, as a card
     /// carries its name beside more room than a tile.
-    public var folderColumnCount: Int {
+    var folderColumnCount: Int {
         max(columnCount - 1, 2)
     }
 
-    public var minimumFolderColumnWidth: CGFloat {
+    var minimumFolderColumnWidth: CGFloat {
         switch self {
         case .small: 160
         case .medium: 200
@@ -55,12 +55,12 @@ public enum ThumbnailSize: String, CaseIterable, Identifiable, Sendable {
     }
 
     /// The roomiest size: wider pictures and bigger names, as two to a row allows.
-    public var isRoomy: Bool {
+    var isRoomy: Bool {
         self == .large
     }
 
     /// The densest size: folder cards shrink to fit three to a row.
-    public var isDense: Bool {
+    var isDense: Bool {
         self == .small
     }
 }

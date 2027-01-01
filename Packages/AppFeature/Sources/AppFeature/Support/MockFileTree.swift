@@ -2,6 +2,7 @@
     import CoreModels
     import FilesClient
     import Foundation
+    import NXTFoundation
 
     /// The UI tests' server side file tree, in memory for one app launch: every operation acts on
     /// the folder it names, as the real server does, so a move leaves one folder and lands in another

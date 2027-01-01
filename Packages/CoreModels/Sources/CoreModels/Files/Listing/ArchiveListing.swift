@@ -1,7 +1,7 @@
 import Foundation
 
 public struct ArchiveListing: Equatable, Sendable, Decodable {
-    public let inside: String
+    let inside: String
     public let entries: [ArchiveListingEntry]
 
     public init(inside: String, entries: [ArchiveListingEntry]) {

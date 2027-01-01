@@ -24,7 +24,7 @@ public enum CacheLayout {
         pdfThumbnailsDirectoryName,
     ]
     /// Joins the parts of an in memory or hashed cache key (scope, server, path).
-    public static let keySeparator = "\n"
+    static let keySeparator = "\n"
     public static let pathTrimCharacters = CharacterSet(charactersIn: "/")
 
     static func key(_ parts: String...) -> String {

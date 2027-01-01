@@ -8,6 +8,8 @@ let package = Package(
         .library(name: "AuthFeature", targets: ["AuthFeature"]),
     ],
     dependencies: [
+        .package(path: "../SampleData"),
+        .package(path: "../NXTUtils"),
         .package(path: "../TestUtils"),
         .package(path: "../CoreModels"),
         .package(path: "../AuthClient"),
@@ -21,6 +23,9 @@ let package = Package(
         .target(
             name: "AuthFeature",
             dependencies: [
+                "SampleData",
+                .product(name: "NXTSwiftUI", package: "NXTUtils"),
+                .product(name: "NXTFoundation", package: "NXTUtils"),
                 "CoreModels",
                 "AuthClient",
                 "ClientCertificateFeature",
@@ -34,6 +39,8 @@ let package = Package(
         .testTarget(
             name: "AuthFeatureTests",
             dependencies: [
+                "SampleData",
+                .product(name: "NXTSwiftUI", package: "NXTUtils"),
                 "TestUtils",
                 "AuthFeature",
                 "ClientCertificateFeature",

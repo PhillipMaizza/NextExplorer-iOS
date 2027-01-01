@@ -1,6 +1,7 @@
 #if os(macOS)
     import CoreModels
     import DesignSystem
+    import FilesSupport
     import SwiftUI
 
     @MainActor

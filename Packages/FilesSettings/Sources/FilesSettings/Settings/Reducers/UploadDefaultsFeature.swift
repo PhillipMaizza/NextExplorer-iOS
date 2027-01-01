@@ -11,24 +11,24 @@ import ShareUploads
 public struct UploadDefaultsFeature {
     @ObservableState
     public struct State: Equatable, Sendable {
-        public var serverURL: URL
+        var serverURL: URL
         /// `SessionCredentials.accountID` of the signed in account.
         public var accountID: String
-        public var defaults = UploadDefaults()
+        var defaults = UploadDefaults()
 
         /// The default folder as a row shows it: its path, or "None" when there is none.
-        public var folderTitle: String {
+        var folderTitle: String {
             defaults.folderPath.flatMap { $0.isEmpty ? nil : $0 } ?? L10n.Settings.uploadDefaultsFolderNone
         }
 
-        @Presents public var folderPicker: DestinationPickerFeature.State?
+        @Presents var folderPicker: DestinationPickerFeature.State?
 
-        public init(serverURL: URL, accountID: String) {
+        init(serverURL: URL, accountID: String) {
             self.serverURL = serverURL
             self.accountID = accountID
         }
 
-        public var hasFolder: Bool {
+        var hasFolder: Bool {
             !(defaults.folderPath ?? "").isEmpty
         }
     }
@@ -43,7 +43,7 @@ public struct UploadDefaultsFeature {
 
     @Dependency(\.uploadDefaults) var uploadDefaults
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         Reduce { state, action in

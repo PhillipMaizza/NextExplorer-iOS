@@ -2,6 +2,8 @@ import ComposableArchitecture
 import CoreModels
 import FilesClient
 @testable import FilesFeature
+@testable import FilesSupport
+import FilesSupportTestSupport
 import Foundation
 import Testing
 import TestUtils
@@ -254,7 +256,7 @@ struct SearchOnDeviceTests {
         let reads = LockIsolated<[String]>([])
         let listings = [TestFolder.docs: [trips], TestPath.docsTrips: [plan]]
 
-        let items = BrowseFeature.savedItems(
+        let items = SavedSearch.savedItems(
             under: [TestFolder.docs, TestPath.docsTrips],
             folderLimit: 10,
             itemLimit: 10

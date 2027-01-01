@@ -2,6 +2,11 @@
     import ComposableArchitecture
     import CoreModels
     import DesignSystem
+    import FilesSettings
+    import FilesShared
+    import FilesSupport
+    import FilesTransfers
+    import SampleData
     import SwiftUI
 
     /// The Mac split view's detail: the selected section. One split view whose detail swaps by

@@ -86,18 +86,18 @@ public struct DSSecureField: View {
     }
 #endif
 
-public struct RegularPathField: View {
+struct RegularPathField: View {
     private let path: String?
     private let placeholder: String
     private let onChoose: () -> Void
 
-    public init(path: String?, placeholder: String, onChoose: @escaping () -> Void) {
+    init(path: String?, placeholder: String, onChoose: @escaping () -> Void) {
         self.path = path
         self.placeholder = placeholder
         self.onChoose = onChoose
     }
 
-    public var body: some View {
+    var body: some View {
         HStack(spacing: .space8) {
             Text(path ?? placeholder)
                 .type(.body2(.regular), style: path == nil ? .secondary : .primaryOnSurface)

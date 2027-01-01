@@ -7,10 +7,8 @@ public protocol ServerTrustEvaluating: Sendable {
 
 /// Defers to standard system trust evaluation. The app itself uses `PinnedServerTrustEvaluator`,
 /// which only adds the servers the person chose to trust.
-public struct DefaultServerTrustEvaluator: ServerTrustEvaluating {
-    public init() {}
-
-    public func evaluate(_: URLAuthenticationChallenge) async -> (URLSession.AuthChallengeDisposition, URLCredential?) {
+struct DefaultServerTrustEvaluator: ServerTrustEvaluating {
+    func evaluate(_: URLAuthenticationChallenge) async -> (URLSession.AuthChallengeDisposition, URLCredential?) {
         (.performDefaultHandling, nil)
     }
 }

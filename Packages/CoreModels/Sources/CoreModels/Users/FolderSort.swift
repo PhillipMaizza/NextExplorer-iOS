@@ -3,7 +3,7 @@ import Foundation
 public struct FolderSort: Decodable, Equatable, Sendable {
     public let field: String
     public let isAscending: Bool
-    public let updatedAt: Int64?
+    let updatedAt: Int64?
 
     public init(field: String, isAscending: Bool, updatedAt: Int64? = nil) {
         self.field = field

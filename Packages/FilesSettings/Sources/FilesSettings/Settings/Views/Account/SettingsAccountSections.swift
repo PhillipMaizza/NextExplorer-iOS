@@ -1,6 +1,8 @@
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
+import FilesServerSettings
+import FilesSupport
 import Localization
 import SwiftUI
 
@@ -151,24 +153,15 @@ public extension SettingsFeature.State {
 // MARK: Server
 
 /// The bound server, in its own section below the accounts (no header). The host is shown on the
-/// account row, so it isn't repeated here. Admins tap through to `ServerDetailsView` to edit
-/// branding; everyone else gets the same row read only. Hidden while searching.
+/// account row, so it isn't repeated here. Everyone gets the read only Server page; admins also get
+/// Branding. Hidden while searching.
 struct SettingsProfileSection: View {
     let store: StoreOf<SettingsFeature>
 
     var body: some View {
         Section {
-            Group {
-                if store.user.isAdmin {
-                    DSNavigationRow(title: L10n.Settings.rowServer, icon: IconKit.server) {
-                        store.send(.admin(.paneOpened(.server)))
-                    }
-                    .disabled(store.account.isSigningOut)
-                } else {
-                    DSNavigationRow(title: L10n.Settings.rowServer, icon: IconKit.server) {
-                        store.send(.pagesChanged(store.pages + [.serverInfo]))
-                    }
-                }
+            DSNavigationRow(title: L10n.Settings.rowServer, icon: IconKit.server) {
+                store.send(.pagesChanged(store.pages + [.serverInfo]))
             }
             .overlay(alignment: .trailing) {
                 if store.serverInfo.showsOlderServerDot(on: .serverInfo) {
@@ -176,6 +169,12 @@ struct SettingsProfileSection: View {
                         .padding(.trailing, .space32)
                         .accessibilityHidden(true)
                 }
+            }
+            if store.user.isAdmin {
+                DSNavigationRow(title: SettingsCategory.branding.title, icon: SettingsCategory.branding.icon) {
+                    store.send(.admin(.paneOpened(.branding)))
+                }
+                .disabled(store.account.isSigningOut)
             }
             SettingsClientCertificateRow(
                 detail: store.security.clientCertificateDetail,
@@ -240,7 +239,7 @@ private extension SettingsServerAdminSection {
     func gatedRow(
         _ category: SettingsCategory,
         icon: Image,
-        pane: SettingsFeature.AdminPane
+        pane: AdminSettingsFeature.AdminPane
     ) -> some View {
         let note = store.serverInfo.serverNote(for: category)
         return DSNavigationRow(
@@ -259,6 +258,12 @@ struct SettingsServerInfoSection: View {
 
     var body: some View {
         let info = store.serverInfo
+        if !info.missingFeatures.isEmpty {
+            Section {
+                DSNote(L10n.Settings.serverOlderNote, kind: .warning)
+            }
+            .listRowBackground(Color.backgroundSecondary)
+        }
         Section {
             DSNavigationRow(
                 title: L10n.Settings.serverAddressRow,

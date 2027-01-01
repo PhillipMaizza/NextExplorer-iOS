@@ -38,7 +38,7 @@ public enum PermissionRight: CaseIterable, Hashable, Sendable {
 /// deliberately omits it.
 public struct FilePermissions: Decodable, Equatable, Sendable {
     public let path: String
-    public let mode: Int
+    let mode: Int
     public let owner: String
     public let group: String
     public let uid: Int
@@ -68,7 +68,7 @@ public struct FilePermissions: Decodable, Equatable, Sendable {
     }
 
     /// Just the nine permission bits, file type bits masked off.
-    public var permissionBits: Int {
+    var permissionBits: Int {
         mode & 0o777
     }
 

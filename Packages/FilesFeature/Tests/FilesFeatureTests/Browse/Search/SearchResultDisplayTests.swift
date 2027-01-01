@@ -1,6 +1,7 @@
 import CoreModels
 import FilesClient
 @testable import FilesFeature
+import FilesSupport
 import Localization
 import Testing
 import TestUtils

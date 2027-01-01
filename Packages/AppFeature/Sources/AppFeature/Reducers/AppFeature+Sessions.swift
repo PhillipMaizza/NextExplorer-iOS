@@ -6,6 +6,7 @@ import CoreModels
 import DesignSystem
 import FilesClient
 import FilesFeature
+import FilesSupport
 import Foundation
 import NetworkClient
 import ShareUploads

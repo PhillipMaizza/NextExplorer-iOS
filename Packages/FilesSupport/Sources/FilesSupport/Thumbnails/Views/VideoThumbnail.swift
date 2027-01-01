@@ -2,6 +2,9 @@ import AVFoundation
 import ComposableArchitecture
 import DesignSystem
 import SwiftUI
+#if os(macOS)
+    import NXTAppKit
+#endif
 #if os(iOS)
     import UIKit
 #endif
@@ -26,7 +29,7 @@ public struct VideoThumbnailView: View {
     }
 
     let url: URL
-    public let size: CGFloat
+    let size: CGFloat
 
     private enum FramePhase {
         case loading

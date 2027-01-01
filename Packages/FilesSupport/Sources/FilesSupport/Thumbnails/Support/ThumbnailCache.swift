@@ -3,6 +3,7 @@ import CoreModels
 import FilesClient
 import Foundation
 import NetworkClient
+import NXTFoundation
 
 /// Disk backed cache for thumbnail image bytes, keyed by the thumbnail's own URL. Safe to key
 /// on the URL alone (rather than the source file's `dateModified`/`size`, which aren't
@@ -12,7 +13,7 @@ import NetworkClient
 /// `Library/Caches/PreviewCache` root `PreviewCacheStore` reports on/clears, so "Clear Cache"
 /// in Settings covers thumbnails too.
 public struct ThumbnailCache: Sendable {
-    public var data: @Sendable (_ url: URL) async throws -> Data
+    let data: @Sendable (_ url: URL) async throws -> Data
     /// Resolves and remembers a file's thumbnail URL, so reopening a folder doesn't rehit
     /// `GET /api/thumbnails/*` once per file. The server bakes the file's content hash into
     /// the URL it returns, so a remembered mapping is valid only while the file is unchanged:
@@ -21,7 +22,7 @@ public struct ThumbnailCache: Sendable {
     /// for `emptyRecordLifetime`, so an unthumbnailable file isn't asked about again on every
     /// scroll yet a thumbnail made later is found. A throw (still being made, offline, a failed
     /// request) is passed on and remembers nothing.
-    public var resolvedURL: @Sendable (
+    let resolvedURL: @Sendable (
         _ path: String, _ signature: String, _ resolve: @Sendable () async throws -> URL?
     ) async throws -> URL?
     /// Empties the process wide in memory decoded thumbnail cache. Called at every session

@@ -2,7 +2,10 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import FilesClient
+import FilesSupport
 import Foundation
+import NXTFoundation
+import NXTSwiftUI
 
 @Reducer
 public struct BrowseNewItemFeature {
@@ -35,8 +38,6 @@ public struct BrowseNewItemFeature {
     }
 
     @Dependency(\.filesClient) var filesClient
-
-    public init() {}
 
     public var body: some ReducerOf<Self> {
         Reduce(reduceNewItem)

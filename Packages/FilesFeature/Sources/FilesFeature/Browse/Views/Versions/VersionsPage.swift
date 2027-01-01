@@ -4,6 +4,7 @@
     import Dependencies
     import DesignSystem
     import FilesClient
+    import FilesSupport
     import Localization
     import SwiftUI
 

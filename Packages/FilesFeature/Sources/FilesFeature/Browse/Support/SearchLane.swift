@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import CoreModels
+import FilesSupport
 import Localization
 
 struct SearchLane: Identifiable {

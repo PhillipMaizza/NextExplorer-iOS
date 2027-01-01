@@ -1,6 +1,7 @@
 import CoreModels
 import Dependencies
 import Foundation
+import NXTFoundation
 import Synchronization
 
 public struct DirectoryCacheStore: Sendable {
@@ -10,10 +11,10 @@ public struct DirectoryCacheStore: Sendable {
     public var lastWrittenAt: @Sendable (_ serverURL: URL, _ path: String) -> Date?
     /// Stores `result` as the listing for `path`, stamped `fetchedAt` and tagged `etag`, then
     /// evicts the oldest entries if the cache is over its cap.
-    public var write: @Sendable (
+    public let write: @Sendable (
         _ serverURL: URL, _ path: String, _ result: BrowseResult, _ etag: String?, _ fetchedAt: Date
     ) -> Void
-    public var touch: @Sendable (
+    public let touch: @Sendable (
         _ serverURL: URL, _ path: String, _ expectedETag: String?, _ fetchedAt: Date
     ) -> Void
     public var remove: @Sendable (_ serverURL: URL, _ path: String) -> Void

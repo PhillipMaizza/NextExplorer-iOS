@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import FilesClient
+import FilesSupport
 import FolderPickerFeature
 import Foundation
 import Localization
@@ -40,8 +41,6 @@ public struct BrowseTransferFeature {
     }
 
     @Dependency(\.filesClient) var filesClient
-
-    public init() {}
 
     public var body: some ReducerOf<Self> {
         Reduce(reduceTransfer)

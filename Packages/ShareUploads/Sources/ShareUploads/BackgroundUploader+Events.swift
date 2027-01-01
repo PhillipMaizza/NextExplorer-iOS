@@ -4,7 +4,7 @@ import Foundation
 import NetworkClient
 
 extension BackgroundUploader {
-    public func handleEvents(forSession identifier: String, completion: @escaping @Sendable () -> Void) {
+    func handleEvents(forSession identifier: String, completion: @escaping @Sendable () -> Void) {
         let token = registerEvents(forSession: identifier, completion: completion)
         let directory = directory(of: String(identifier.dropFirst(Self.identifierPrefix.count)))
         liveTasks(of: identifier) { [self] live in
@@ -61,8 +61,8 @@ struct EventsRegistration: Sendable {
 }
 
 struct EventsEnvironment: Sendable {
-    var schedule: @Sendable (_ delay: TimeInterval, _ work: @escaping @Sendable () -> Void) -> @Sendable () -> Void
-    var deliver: @Sendable (_ work: @escaping @Sendable () -> Void) -> Void
+    let schedule: @Sendable (_ delay: TimeInterval, _ work: @escaping @Sendable () -> Void) -> @Sendable () -> Void
+    let deliver: @Sendable (_ work: @escaping @Sendable () -> Void) -> Void
 
     static let live = EventsEnvironment(
         schedule: { delay, work in

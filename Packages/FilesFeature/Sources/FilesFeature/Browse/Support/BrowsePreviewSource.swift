@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
+import FilesSupport
 import SwiftUI
 
 /// What a row or cell needs to take part in the preview's zoom morph.
@@ -84,6 +85,18 @@ extension BrowseFeature.State {
         #else
             renameSheetItem != nil && renameSheetItem?.id == infoItem?.id && previewItem == nil ? .inspector : .sheet
         #endif
+    }
+}
+
+extension FileItem {
+    static var personalSpaceRow: FileItem {
+        FileItem(
+            name: PersonalSpace.rootPath,
+            path: "",
+            dateModified: .distantPast,
+            size: 0,
+            kind: FileItem.directoryKind
+        )
     }
 }
 

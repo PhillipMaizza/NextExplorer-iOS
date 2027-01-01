@@ -15,7 +15,7 @@ public enum DSAlertIcon: Sendable {
     case lock
     case camera
 
-    public var image: Image {
+    var image: Image {
         switch self {
         case .delete: IconKit.delete
         case .warning: IconKit.warning

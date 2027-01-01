@@ -30,7 +30,7 @@
             case kickoff = "Kickoff"
 
             /// The folder it sits in; nil at the root.
-            public var parent: Folder? {
+            var parent: Folder? {
                 switch self {
                 case .documents, .photos, .media, .projects, .teamLibrary: nil
                 case .invoices: .documents
@@ -217,10 +217,10 @@
         }
 
         /// The person a test adds through the new user form.
-        public enum NewUser: String, Sendable {
+        enum NewUser: String, Sendable {
             case casey
 
-            public var email: String {
+            var email: String {
                 "\(rawValue)@example.com"
             }
         }

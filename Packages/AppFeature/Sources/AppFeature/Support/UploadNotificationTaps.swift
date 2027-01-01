@@ -5,10 +5,10 @@ import Foundation
 /// store. Buffered, because a tap that launches the app arrives before the store is listening.
 public enum UploadNotificationTaps {
     public struct Tap: Equatable, Sendable {
-        public let accountID: String
-        public let folder: String
+        let accountID: String
+        let folder: String
 
-        public init(accountID: String, folder: String) {
+        init(accountID: String, folder: String) {
             self.accountID = accountID
             self.folder = folder
         }
@@ -16,7 +16,7 @@ public enum UploadNotificationTaps {
 
     private static let channel = AsyncStream<Tap>.makeStream(bufferingPolicy: .bufferingNewest(1))
 
-    public static var taps: AsyncStream<Tap> {
+    static var taps: AsyncStream<Tap> {
         channel.stream
     }
 
@@ -25,7 +25,7 @@ public enum UploadNotificationTaps {
     }
 }
 
-public extension AppFeature {
+extension AppFeature {
     /// A tapped notification's folder, held until the app is signed in to that account.
     struct PendingUploadFolder: Equatable, Sendable {
         let tap: UploadNotificationTaps.Tap

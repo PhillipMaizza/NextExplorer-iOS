@@ -3,14 +3,14 @@ import SwiftUI
 /// Classic SwiftUI shake: `animatableData` sweeping from one integer to the next drives a
 /// damped sine wave, so incrementing a `@State` counter under `withAnimation` triggers exactly
 /// one shake burst. Use via `.shake(trigger:)` below rather than the raw modifier.
-public struct DSShakeEffect: GeometryEffect {
-    public static let defaultShakeCount: CGFloat = 3
+struct DSShakeEffect: GeometryEffect {
+    static let defaultShakeCount: CGFloat = 3
 
-    public var travelDistance: CGFloat
-    public var numberOfShakes: CGFloat
-    public var animatableData: CGFloat
+    let travelDistance: CGFloat
+    let numberOfShakes: CGFloat
+    let animatableData: CGFloat
 
-    public init(
+    init(
         travelDistance: CGFloat = .size16,
         numberOfShakes: CGFloat = DSShakeEffect.defaultShakeCount,
         animatableData: CGFloat
@@ -20,7 +20,7 @@ public struct DSShakeEffect: GeometryEffect {
         self.animatableData = animatableData
     }
 
-    public func effectValue(size _: CGSize) -> ProjectionTransform {
+    func effectValue(size _: CGSize) -> ProjectionTransform {
         let translation = travelDistance * sin(animatableData * .pi * numberOfShakes)
         return ProjectionTransform(CGAffineTransform(translationX: translation, y: 0))
     }

@@ -419,6 +419,7 @@ settings.rowTermsOfUse	使用條款
 settings.rowUserManagement	使用者管理
 settings.rowChangePassword	更改密碼
 settings.rowServer	伺服器
+settings.rowBranding	品牌設定
 settings.storageFootnote	資料夾以 ZIP 形式下載，伺服器上不會留下任何檔案。刪除下載或清除快取只會影響此裝置，不會更動伺服器上的任何內容。
 settings.storageFootnoteMac	清除快取只會影響此 Mac，不會更動伺服器上的任何內容。
 settings.removeAllDownloadsTitle	移除所有下載？
@@ -435,7 +436,6 @@ settings.signOutOfAccount	登出 %@
 settings.signingOut	正在登出…
 settings.dateFormatNavigationTitle	日期格式
 settings.dateFormatShowTime	顯示時間
-serverDetails.navigationTitle	伺服器
 serverDetails.changeLogo	更改圖像
 serverDetails.takePhoto	拍照
 serverDetails.chooseFromGallery	從圖庫上傳

@@ -2,8 +2,10 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import FilesClient
+import FilesSettings
 import Foundation
 import Localization
+import NXTFoundation
 
 @Reducer
 public struct SavedFileActionsFeature {
@@ -37,8 +39,6 @@ public struct SavedFileActionsFeature {
     }
 
     @Dependency(\.localDownloadStore) var localDownloadStore
-
-    public init() {}
 
     public var body: some ReducerOf<Self> {
         BindingReducer()

@@ -1,5 +1,7 @@
 import CoreModels
 @testable import FilesFeature
+import FilesSettings
+import FilesSupport
 import Foundation
 import Testing
 import TestUtils
@@ -42,27 +44,6 @@ struct PresentationMappingTests {
     }
 
     @Test(arguments: [
-        (TransferJobStatus.queued, TransferQueueRow.Status.waiting),
-        (.running, .running(progress: nil, detail: TestFile.bText)),
-        (.completed, .done(SampleName.notesText)),
-        (.failed(TestFailure.serverDown), .failed(TestFailure.serverDown)),
-    ])
-    func downloadJobMapsToTransferStatus(
-        status: TransferJobStatus,
-        expected: TransferQueueRow.Status
-    ) {
-        let item = FileItem(
-            name: TestFile.aText,
-            path: TestFolder.docs,
-            dateModified: MockDate.date,
-            size: 1,
-            kind: TestKind.text
-        )
-        let job = DownloadQueueFeature.DownloadJob(id: TestID.uuid(), item: item, status: status)
-        #expect(job.transferStatus(detail: TestFile.bText, savedLabel: SampleName.notesText) == expected)
-    }
-
-    @Test(arguments: [
         (ListPhase.empty, false),
         (.content, true),
         (.loading, true),
@@ -71,15 +52,5 @@ struct PresentationMappingTests {
     ])
     func listPhaseShowsFootnoteExceptWhenEmpty(phase: ListPhase, expected: Bool) {
         #expect(phase.showsChrome == expected)
-    }
-
-    @Test(arguments: [
-        (TransferQueueRow.Status.waiting, [TransferRowAction.cancel]),
-        (.running(progress: nil, detail: nil), [.cancel]),
-        (.done(TestFile.aText), [.clear]),
-        (.failed(TestFailure.offline), [.retry, .clear]),
-    ])
-    func statusOffersItsActions(status: TransferQueueRow.Status, actions: [TransferRowAction]) {
-        #expect(status.macActions == actions)
     }
 }

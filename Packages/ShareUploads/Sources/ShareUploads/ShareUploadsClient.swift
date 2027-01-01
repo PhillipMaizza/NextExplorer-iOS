@@ -17,7 +17,7 @@ public struct ShareUploadsClient: Sendable {
     public var handleEvents: @Sendable (_ identifier: String, _ completion: @escaping @Sendable () -> Void)
         -> Bool = { _, _ in false }
     public var hasPendingBatches: @Sendable () -> Bool = { false }
-    public var reconnect: @Sendable (_ sessions: [SessionCredentials]) -> Void
+    public let reconnect: @Sendable (_ sessions: [SessionCredentials]) -> Void
     public var accountID: @Sendable (_ batchID: String) -> String?
     public var retryFailed: @Sendable (_ batchID: String, _ credentials: SessionCredentials) -> Int = { _, _ in 0 }
     public var makeBatch: @Sendable (_ credentials: SessionCredentials, _ destination: String) throws -> UploadBatch

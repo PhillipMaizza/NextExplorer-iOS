@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import FilesClient
 @testable import FilesFeature
+import FilesSupport
 import Foundation
 import Testing
 import TestUtils
@@ -33,7 +34,7 @@ struct OfflineTabPinnedOrderTests {
     private func order(
         query: String = "",
         _ sort: OfflineTabFeature.SortOption,
-        _ direction: BrowseFeature.SortDirection = .ascending
+        _ direction: SortDirection = .ascending
     ) -> [String] {
         var state = OfflineTabFeature.State()
         state.searchQuery = query

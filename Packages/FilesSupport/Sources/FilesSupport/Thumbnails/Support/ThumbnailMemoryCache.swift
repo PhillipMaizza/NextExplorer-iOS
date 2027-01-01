@@ -1,6 +1,9 @@
 import CoreModels
 import DesignSystem
 import Foundation
+#if os(macOS)
+    import NXTAppKit
+#endif
 
 enum ThumbnailMemoryCache {
     nonisolated(unsafe) static let shared: NSCache<NSURL, PlatformImage> = {

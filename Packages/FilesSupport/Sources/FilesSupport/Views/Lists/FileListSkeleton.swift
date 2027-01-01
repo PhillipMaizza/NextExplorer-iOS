@@ -10,7 +10,7 @@ public struct SkeletonEntry: Hashable, Sendable {
         self.subtitle = subtitle
     }
 
-    public let name: String
+    let name: String
     var isDirectory = false
     var subtitle: String?
 

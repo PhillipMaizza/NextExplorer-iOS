@@ -66,28 +66,25 @@ public extension BrowseFeature {
         }
     }
 
-    typealias SortOption = FilesSupport.SortOption
-    typealias SortDirection = FilesSupport.SortDirection
-
     struct FavoriteToggleResult: Equatable, Sendable {
-        public let path: String
-        public let isFavorite: Bool
+        let path: String
+        let isFavorite: Bool
     }
 
     struct RenameResult: Equatable, Sendable {
-        public let originalID: String
-        public let renamed: FileItem
+        let originalID: String
+        let renamed: FileItem
     }
 
     /// What a delete did: the rows to drop, the items the trash refused (still on disk), and how
     /// many went to the trash rather than away for good.
     struct DeleteResult: Equatable, Sendable {
-        public let removedIDs: [FileItem.ID]
-        public let kept: [KeptDelete]
-        public let trashedCount: Int
-        public let trashed: [FileUndoEntry.TrashedItem]
+        let removedIDs: [FileItem.ID]
+        let kept: [KeptDelete]
+        let trashedCount: Int
+        let trashed: [FileUndoEntry.TrashedItem]
 
-        public init(
+        init(
             removedIDs: [FileItem.ID],
             kept: [KeptDelete] = [],
             trashedCount: Int = 0,
@@ -127,21 +124,21 @@ public extension BrowseFeature {
     }
 
     struct ArchivePasswordPrompt: Equatable, Sendable {
-        public let item: FileItem
-        public let destination: ArchiveExtractDestination
-        public var invalidAttempts = 0
+        let item: FileItem
+        let destination: ArchiveExtractDestination
+        var invalidAttempts = 0
 
-        public var isInvalid: Bool {
+        var isInvalid: Bool {
             invalidAttempts > 0
         }
     }
 
     /// An item the trash would not take, left where it was.
     struct KeptDelete: Equatable, Sendable, Identifiable {
-        public let item: FileItem
-        public let reason: TrashRefusal?
-        public let size: Int64?
-        public let budgetBytes: Int64?
+        let item: FileItem
+        let reason: TrashRefusal?
+        let size: Int64?
+        let budgetBytes: Int64?
 
         public var id: FileItem.ID {
             item.id
@@ -151,8 +148,8 @@ public extension BrowseFeature {
     /// A delete sent `count` items to the trash; `sequence` makes each notice new, so the toast
     /// shows again for a second delete of the same size.
     struct MovedToTrashNotice: Equatable, Sendable {
-        public let count: Int
-        public let sequence: Int
+        let count: Int
+        let sequence: Int
     }
 
     /// State of the `POST /api/files/delete-impact` lookup that runs while a delete
@@ -167,12 +164,12 @@ public extension BrowseFeature {
     }
 
     struct BulkFavoriteToggleResult: Equatable, Sendable {
-        public let added: [String]
-        public let removed: [String]
-        public let failedCount: Int
-        public let totalCount: Int
+        let added: [String]
+        let removed: [String]
+        let failedCount: Int
+        let totalCount: Int
 
-        public init(added: [String], removed: [String], failedCount: Int = 0, totalCount: Int? = nil) {
+        init(added: [String], removed: [String], failedCount: Int = 0, totalCount: Int? = nil) {
             self.added = added
             self.removed = removed
             self.failedCount = failedCount
@@ -184,9 +181,9 @@ public extension BrowseFeature {
     /// shared clipboard once it succeeds: `move` always clears, `copy` clears unless the
     /// "Keep Items After Paste" setting is on.
     struct TransferOutcome: Equatable, Sendable {
-        public let result: TransferResult
-        public let operation: TransferOperation
-        public let shouldClearClipboard: Bool
+        let result: TransferResult
+        let operation: TransferOperation
+        let shouldClearClipboard: Bool
     }
 
     /// Everything needed to rerun a failed transfer from the "Retry" action on its toast, and
@@ -195,14 +192,14 @@ public extension BrowseFeature {
         /// How a name collision at the destination should be handled. `.ask` means the check
         /// hasn't run yet; `.keepBoth` lets the server auto rename (`file (1).txt`); `.replace`
         /// deletes `itemsToReplace` first, then transfers onto the freed names.
-        public enum Resolution: Equatable, Sendable { case ask, keepBoth, replace }
+        enum Resolution: Equatable, Sendable { case ask, keepBoth, replace }
 
         public let items: [FileItem]
-        public let destination: String
-        public let operation: TransferOperation
-        public let shouldClearClipboard: Bool
-        public var resolution: Resolution = .ask
-        public var itemsToReplace: [FileItem] = []
+        let destination: String
+        let operation: TransferOperation
+        let shouldClearClipboard: Bool
+        var resolution: Resolution = .ask
+        var itemsToReplace: [FileItem] = []
 
         func resolved(_ resolution: Resolution, replacing itemsToReplace: [FileItem] = []) -> TransferRetry {
             TransferRetry(
@@ -243,15 +240,15 @@ public extension BrowseFeature {
 
     /// A pending transfer that's blocked on the user answering a name collision prompt.
     struct TransferConflict: Equatable, Sendable {
-        public let retry: TransferRetry
+        let retry: TransferRetry
         /// The destination items that share a name with something being transferred: deleted
         /// first if the user picks "Replace".
-        public let collidingItems: [FileItem]
-        public var count: Int {
+        let collidingItems: [FileItem]
+        var count: Int {
             collidingItems.count
         }
 
-        public var firstName: String {
+        var firstName: String {
             collidingItems.first?.name ?? ""
         }
     }

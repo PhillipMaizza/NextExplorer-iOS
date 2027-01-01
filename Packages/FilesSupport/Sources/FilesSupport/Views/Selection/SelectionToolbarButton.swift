@@ -6,7 +6,7 @@ import SwiftUI
 /// Browse, Downloads and Favorites share one icon size, tint, press style and appear/disappear
 /// transition, rather than each screen restyling the same button.
 public struct SelectionToolbarButton: View {
-    public let icon: Image
+    let icon: Image
     var role: ButtonRole?
     var tint: Color?
     var accessibilityLabel: String?

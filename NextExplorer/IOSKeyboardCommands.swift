@@ -3,6 +3,7 @@
     import AppStorageKeys
     import ComposableArchitecture
     import FilesFeature
+    import FilesSupport
     import Localization
     import SwiftUI
     import UIKit

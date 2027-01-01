@@ -37,9 +37,9 @@ public enum BrowseBreadcrumbBarMetrics {
 /// favorited folder entirely instead of the leftmost tap just reopening that same folder.
 public struct BrowseBreadcrumbBar: View {
     public struct Crumb {
-        public let title: String
-        public let path: String
-        public let icon: Image?
+        let title: String
+        let path: String
+        let icon: Image?
 
         public init(title: String, path: String = "", icon: Image?) {
             self.title = title

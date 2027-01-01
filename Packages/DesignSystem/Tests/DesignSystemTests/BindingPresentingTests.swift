@@ -1,4 +1,5 @@
 @testable import DesignSystem
+import NXTSwiftUI
 import SwiftUI
 import Testing
 

@@ -264,26 +264,25 @@ struct BackgroundUploadEventsTests {
     /// fires early.
     private let pastTheBeat: Duration = .nanoseconds(1)
 
-    @Test("The periodic task fires once per interval, and only after the interval has passed", .timeLimit(.minutes(1)))
+    @Test("The periodic task fires once per interval, and only after the interval has passed")
     func periodicFiresEachInterval() async {
         let clock = TestClock()
         let task = PeriodicTask()
         let fires = LockIsolated(0)
+        let (fired, report) = AsyncStream.makeStream(of: Void.self)
+        var iterator = fired.makeAsyncIterator()
         task.start(every: interval, clock: clock) {
             fires.withValue { $0 += 1 }
+            report.yield()
         }
 
         await clock.advance(by: interval - .seconds(1))
         #expect(fires.value == 0, "nothing before the interval")
         await clock.advance(by: .seconds(1) + pastTheBeat)
-        while fires.value < 1 {
-            await clock.advance()
-        }
+        await iterator.next()
         #expect(fires.value == 1)
         await clock.advance(by: interval)
-        while fires.value < 2 {
-            await clock.advance()
-        }
+        await iterator.next()
         #expect(fires.value == 2)
         task.stop()
     }

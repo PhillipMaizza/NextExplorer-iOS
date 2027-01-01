@@ -74,9 +74,9 @@ public enum SearchMatchKind: Equatable, Sendable {
 public struct SearchPage: Equatable, Sendable, ExpressibleByArrayLiteral {
     public var items: [SearchResultItem]
     /// The search hit its time budget before looking everywhere.
-    public var isTruncated: Bool
+    public let isTruncated: Bool
     /// The page is full: there may be more past `limit`.
-    public var isComplete: Bool
+    public let isComplete: Bool
     public var limit: Int?
 
     public init(items: [SearchResultItem], isTruncated: Bool = false, isComplete: Bool = true, limit: Int? = nil) {

@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
+import FilesShareLinks
 import SwiftUI
 
 struct BrowseShareLinkSheet: View {

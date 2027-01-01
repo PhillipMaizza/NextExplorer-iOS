@@ -3,6 +3,7 @@ import Dependencies
 @testable import FilesClient
 import Foundation
 import NetworkClient
+import SampleData
 import Testing
 import TestUtils
 

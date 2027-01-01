@@ -1,5 +1,6 @@
 import CoreModels
 import Foundation
+import NXTFoundation
 import Synchronization
 
 public struct SearchTerm: Equatable, Sendable {

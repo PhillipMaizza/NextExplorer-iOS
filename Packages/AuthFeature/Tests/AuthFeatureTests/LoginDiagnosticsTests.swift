@@ -2,6 +2,7 @@ import AuthClient
 @testable import AuthFeature
 import CoreModels
 import Foundation
+import SampleData
 import Testing
 import TestUtils
 

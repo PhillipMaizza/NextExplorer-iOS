@@ -1,5 +1,8 @@
 import CoreModels
+@testable import FilesServerSettings
 @testable import FilesSettings
+import FilesSupportTestSupport
+@testable import FilesTransfers
 import TestUtils
 #if os(macOS)
     import AppKit
@@ -7,6 +10,7 @@ import TestUtils
     import CoreModels
     import FilesClient
     @testable import FilesFeature
+    @testable import FilesPreview
     import Foundation
     import Localization
     import NetworkClient
@@ -123,50 +127,11 @@ import TestUtils
             #expect(MainTabFeature.didDrain(old: edge.old, new: edge.new) == edge.didDrain)
         }
 
-        struct DockStep: Sendable {
-            let fraction: Double
-            let stepped: Double
-        }
-
-        @Test(
-            "The Dock bar moves in whole percents",
-            arguments: [
-                DockStep(fraction: 0.123_4, stepped: 0.12),
-                DockStep(fraction: 0.125_1, stepped: 0.13),
-                DockStep(fraction: 1, stepped: 1),
-            ]
-        )
-        func theDockBarMovesInWholePercents(_ step: DockStep) {
-            #expect(MacDockUploadStatus.stepped(step.fraction) == step.stepped)
-        }
-
         @Test("A gallery page never decodes past the Mac cap")
         func aGalleryPageNeverDecodesPastTheMacCap() {
             #expect(ImageGalleryPage.decodeTarget(screenLongSide: 1_440, scale: 2) == 5_760)
             let capped = ImageGalleryPage.decodeTarget(screenLongSide: 3_008, scale: 2)
             #expect(capped == ImageGalleryPage.maxDecodePixelDimension)
-        }
-
-        @Test("Syntax highlighting stays the same once its queries are cached")
-        func syntaxHighlightingStaysTheSameOnceItsQueriesAreCached() throws {
-            let language = try #require(MacSyntaxLanguage.forKind(TestKind.json))
-            let sample = try FilesFeatureFixture.highlighterSample.string()
-            let first = MacSyntaxHighlighter.spans(for: sample, language: language)
-            let second = MacSyntaxHighlighter.spans(for: sample, language: language)
-            #expect(!first.isEmpty)
-            #expect(first.map(\.range) == second.map(\.range))
-        }
-
-        @Test("Esc in the editor closes the preview instead of completing a word")
-        func escInTheEditorClosesThePreviewInsteadOfCompletingAWord() {
-            let coordinator = CodeEditorView.Coordinator(text: .constant(""))
-            let closed = LockIsolated(0)
-            coordinator.onEscape = { closed.withValue { $0 += 1 } }
-            let textView = NSTextView()
-
-            #expect(coordinator.textView(textView, doCommandBy: #selector(NSResponder.cancelOperation(_:))))
-            #expect(!coordinator.textView(textView, doCommandBy: #selector(NSResponder.insertNewline(_:))))
-            #expect(closed.value == 1)
         }
 
         @Test("Quitting asks only while an upload or download runs")
@@ -204,7 +169,7 @@ import TestUtils
             await store.send(.admin(.paneLeft(.users))) {
                 $0.admin.userManagement = nil
             }
-            await store.send(.admin(.paneLeft(.server))) {
+            await store.send(.admin(.paneLeft(.branding))) {
                 $0.admin.serverDetails = nil
             }
             await store.send(.admin(.paneLeft(.thumbnails)))

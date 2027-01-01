@@ -1,5 +1,11 @@
 import ComposableArchitecture
 import CoreModels
+import FilesSettings
+import FilesShared
+import FilesSpotlight
+import FilesSupport
+import FilesTransfers
+import FilesTrash
 import Foundation
 import Localization
 import NetworkClient
@@ -21,39 +27,39 @@ public struct MainTabFeature {
 
     @ObservableState
     public struct State: Equatable {
-        public var selectedTab: Tab = .browse
-        @Presents public var macPrompt: MacPrompt.State?
+        var selectedTab: Tab = .browse
+        @Presents var macPrompt: MacPrompt.State?
         /// Folders opened in Browse this session, newest first, for the Mac's Go ▸ Recent
         /// Folders and Dock menu. Session state, so it never outlives a sign out or an account
         /// switch.
         public var recentFolders: [String] = []
         public var browse: BrowseTabFeature.State
-        public var sharedBrowse: BrowseTabFeature.State
-        public var favorites: FavoritesFeature.State
-        public var shared: SharedFeature.State
-        public var downloads = OfflineTabFeature.State()
+        var sharedBrowse: BrowseTabFeature.State
+        var favorites: FavoritesFeature.State
+        var shared: SharedFeature.State
+        var downloads = OfflineTabFeature.State()
         public var settings: SettingsFeature.State
         /// The trash as a sidebar section (iPad, Mac). Kept in memory only, so it ends with the session.
         public var trash: TrashFeature.State
-        public var session: SessionLifecycleFeature.State
-        public var uploads: UploadsFeature.State
-        public var transfers = TransfersFeature.State()
+        var session: SessionLifecycleFeature.State
+        var uploads: UploadsFeature.State
+        var transfers = TransfersFeature.State()
         public var downloadQueue: DownloadQueueFeature.State
         /// The offline download engine, a session lifetime sibling so its long running download
         /// effect survives the user leaving the Settings screen that started it.
-        public var offline: OfflineDownloadsFeature.State
-        public var offlineManage = OfflineManageFeature.State()
+        var offline: OfflineDownloadsFeature.State
+        var offlineManage = OfflineManageFeature.State()
         /// Shared offline progress, reset when a fresh session mounts so a previous account's
         /// finished run never lingers on the new account's Settings screen.
-        @Shared(.inMemory(OfflineDownloadProgress.sharedKey)) public var offlineProgress = OfflineDownloadProgress()
+        @Shared(.inMemory(OfflineDownloadProgress.sharedKey)) var offlineProgress = OfflineDownloadProgress()
         /// A run stored new files while another section was on screen: the Offline tab and sidebar row
         /// show a dot until Offline is opened. Held in memory, so it ends with the session.
-        public var hasUnseenOfflineFiles = false
-        @Shared(.inMemory(SharedFileInbox.sharedKey)) public var sharedFileInbox: [URL] = []
-        public var signedOutNotice: String?
+        var hasUnseenOfflineFiles = false
+        @Shared(.inMemory(SharedFileInbox.sharedKey)) var sharedFileInbox: [URL] = []
+        var signedOutNotice: String?
         public var saveFailedNotice: String?
-        @Shared(.inMemory(LaunchFolder.sharedKey)) public var launchFolder: String?
-        public var launchFolderNotice: String?
+        @Shared(.inMemory(LaunchFolder.sharedKey)) var launchFolder: String?
+        var launchFolderNotice: String?
         @Shared(.inMemory(AccountRole.isAdminSharedKey)) var isAdmin = false
 
         public init(serverURL: URL, user: User, launchFolder: String? = nil) {
@@ -73,7 +79,7 @@ public struct MainTabFeature {
 
         /// The tab bar's selection: the phone has no Trash tab, so a sidebar selection carried into
         /// compact width shows Browse.
-        public var phoneTab: Tab {
+        var phoneTab: Tab {
             selectedTab == .trash ? .browse : selectedTab
         }
 

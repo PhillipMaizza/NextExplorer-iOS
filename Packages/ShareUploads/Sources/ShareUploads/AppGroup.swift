@@ -9,10 +9,10 @@ import Security
 /// (`<team>.com.phillipmaizza.nextexplorer`), which the sandbox grants from the entitlement alone;
 /// a `group.` identifier there also needs it in the provisioning profile, and without that every
 /// write to the group is refused.
-public enum AppGroup {
+enum AppGroup {
     /// `nil` when this build isn't entitled to the group (unsigned, tests, a profile without it):
     /// callers then use the process's own storage.
-    public static let identifier: String? = {
+    static let identifier: String? = {
         #if os(macOS)
             guard let prefix = AppIdentity.appIdentifierPrefix else { return nil }
             let group = prefix + AppIdentity.bundleIdentifier
@@ -24,11 +24,11 @@ public enum AppGroup {
         #endif
     }()
 
-    public static var containerURL: URL? {
+    static var containerURL: URL? {
         identifier.flatMap { FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: $0) }
     }
 
-    public static var defaults: UserDefaults {
+    static var defaults: UserDefaults {
         identifier.flatMap { UserDefaults(suiteName: $0) } ?? .standard
     }
 

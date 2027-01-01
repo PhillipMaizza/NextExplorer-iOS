@@ -31,7 +31,7 @@ public final class ClientCertificateChallengeHandler: Sendable {
 
     private let attribution = Mutex(Attribution())
 
-    public init(store: ClientIdentityStore, now: @escaping @Sendable () -> Date = { Date() }) {
+    init(store: ClientIdentityStore, now: @escaping @Sendable () -> Date = { Date() }) {
         self.store = store
         self.now = now
         store.addChangeObserver { [weak self] _ in self?.forgetVerified() }

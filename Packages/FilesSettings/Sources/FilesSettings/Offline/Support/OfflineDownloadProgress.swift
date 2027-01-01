@@ -31,7 +31,7 @@ public struct OfflineDownloadProgress: Equatable, Sendable {
     public var unitsDone: Double = 0
     /// The file currently downloading, for the "Downloading <name>" line.
     public var currentName = ""
-    public var downloadStartedAt: Date?
+    var downloadStartedAt: Date?
 
     public init() {}
 
@@ -66,7 +66,7 @@ public struct OfflineDownloadProgress: Equatable, Sendable {
     /// 0...1 over the processed file count (with sub file smoothing), so the bar and the
     /// "X of Y files" label always agree. A completed run reads full even if a file or two failed
     /// (those stay pending for the next sync).
-    public var fractionComplete: Double {
+    var fractionComplete: Double {
         if phase == .completed {
             return 1
         }

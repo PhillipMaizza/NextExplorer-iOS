@@ -42,7 +42,7 @@ public enum ThumbnailRendering {
 
     /// A thumbnail for a file of `type`: a decoded image for images, the first page for PDFs,
     /// `nil` for anything else or anything that fails to decode.
-    public static func thumbnail(of url: URL, type: UTType?, maxPixel: CGFloat) -> CGImage? {
+    static func thumbnail(of url: URL, type: UTType?, maxPixel: CGFloat) -> CGImage? {
         guard let type else { return nil }
         if type.conforms(to: .pdf) {
             return firstPDFPage(at: url, maxPixel: maxPixel)

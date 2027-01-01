@@ -4,6 +4,9 @@
     #endif
     import ComposableArchitecture
     import DesignSystem
+    import FilesSettings
+    import FilesSupport
+    import FilesTransfers
     import Localization
     import SwiftUI
 
@@ -119,6 +122,20 @@
                 timeLeft: offlineTimeLeft
             )
         }
+
+        #if os(macOS)
+            var queueActivity: OfflineQueueActivity {
+                OfflineQueueActivity(
+                    rowID: Self.offlineRowID,
+                    row: offlineRow,
+                    summary: offlineSummary,
+                    fraction: fraction,
+                    isActive: isActive,
+                    cancelRow: cancelOfflineRow,
+                    retryRow: retryOfflineRow
+                )
+            }
+        #endif
 
         var ringProgress: Double? {
             isActive ? fraction ?? .zero : nil

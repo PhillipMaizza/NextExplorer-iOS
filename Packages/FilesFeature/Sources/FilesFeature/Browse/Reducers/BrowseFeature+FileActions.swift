@@ -2,7 +2,9 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import FilesClient
+import FilesSupport
 import Foundation
+import NXTFoundation
 
 extension BrowseFeature {
     func toggleFavorite(_ state: inout State, item: FileItem) -> Effect<Action> {

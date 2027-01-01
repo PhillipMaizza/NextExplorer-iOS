@@ -9,5 +9,5 @@ public enum AuthClientConfiguration {
     /// `OIDC_MOBILE_REDIRECT_URIS` allowlist (default `nextexplorer://oidc-callback`).
     /// `ASWebAuthenticationSession` intercepts this scheme itself, so it does not need to be
     /// registered in Info.plist (and registering it would let another app claim it).
-    public static let oidcCallbackScheme = "nextexplorer"
+    static let oidcCallbackScheme = "nextexplorer"
 }

@@ -104,7 +104,7 @@ public struct UploadBatch: Sendable {
         let request: URLRequest?
 
         /// Takes the envelope back out, for a file whose staging was cancelled after it was written.
-        public func removeEnvelope() {
+        func removeEnvelope() {
             try? FileManager.default.removeItem(at: envelopeURL)
         }
 
@@ -116,7 +116,7 @@ public struct UploadBatch: Sendable {
     public let id: String
     let directory: URL
     let credentials: SessionCredentials
-    public let destination: String
+    let destination: String
     var availableCapacity: @Sendable (URL) -> Int64? = DiskSpace.availableCapacity
     var writeEnvelope: EnvelopeWriter = { serverURL, fileURL, fileName, destination, envelopeURL in
         try UploadRequest.make(
@@ -156,7 +156,7 @@ public struct UploadBatch: Sendable {
     /// Throws `ShareUploadError.insufficientSpace` when the device cannot hold the copy, and
     /// `CancellationError` when the batch was discarded meanwhile (it is never recreated). Whatever
     /// goes wrong, no partial envelope stays behind.
-    public func envelope(for fileURL: URL, fileName: String) throws -> StagedFile {
+    func envelope(for fileURL: URL, fileName: String) throws -> StagedFile {
         guard isOnDisk else { throw CancellationError() }
         let size = DiskSpace.size(of: fileURL)
         guard ledger.reserve(size, available: availableCapacity(directory)) else {

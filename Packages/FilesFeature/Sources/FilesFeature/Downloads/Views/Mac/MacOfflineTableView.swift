@@ -3,7 +3,11 @@
     import CoreModels
     import DesignSystem
     import FilesClient
+    import FilesSettings
+    import FilesSupport
+    import FilesTransfers
     import Localization
+    import NXTSwiftUI
     import SwiftUI
 
     /// The Offline tab as a Mac table, matching Favorites and Browse: name, location and size
@@ -112,7 +116,7 @@
                     let option: OfflineTabFeature.SortOption = first.keyPath == \OfflineTableRow.sortSize
                         ? .size
                         : .name
-                    store.send(.sortChanged(option, BrowseFeature.SortDirection(first.order)))
+                    store.send(.sortChanged(option, SortDirection(first.order)))
                 }
             )
         }

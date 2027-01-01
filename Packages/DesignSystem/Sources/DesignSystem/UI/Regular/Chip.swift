@@ -6,7 +6,7 @@ private enum Constants {
 }
 
 public struct DSChip: View {
-    public enum Kind: Sendable {
+    enum Kind: Sendable {
         case tag
         case pill
     }
@@ -77,7 +77,7 @@ public struct DSChip: View {
     private var size: Size = .regular
     private var icon: Image?
 
-    public init(
+    init(
         text: String,
         tint: Color = .tertiaryDS,
         style: Typography.TextStyle = .tertiary,

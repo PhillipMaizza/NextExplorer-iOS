@@ -22,10 +22,10 @@ public protocol FixtureFile: RawRepresentable, CaseIterable, Sendable where RawV
     var fileExtension: String { get }
 }
 
-public enum Fixture {
-    public struct Missing: Error, CustomStringConvertible {
+enum Fixture {
+    struct Missing: Error, CustomStringConvertible {
         let path: String
-        public var description: String {
+        var description: String {
             "Missing test fixture Fixtures/\(path)"
         }
     }

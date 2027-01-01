@@ -5,24 +5,24 @@ import SwiftUI
 /// that stays until whoever's driving it clears the binding themselves.
 public struct DSToastMessage: Equatable, Identifiable {
     public let id: String
-    public let icon: Image?
-    public let text: String
-    public let detail: String?
-    public let tint: Color
+    let icon: Image?
+    let text: String
+    let detail: String?
+    let tint: Color
     /// Progress and transfer toasts stay until their owner clears them; a success plays a success
     /// haptic where a warning or failure plays an error one.
     let kind: Kind
     /// An optional trailing action button (e.g. "Open"). Not part of `Equatable`, so a closure
     /// here doesn't need to conform.
-    public let actionTitle: String?
-    public let action: (() -> Void)?
-    public let transfer: Transfer?
+    let actionTitle: String?
+    let action: (() -> Void)?
+    let transfer: Transfer?
 
     enum Kind {
         case warning, success, failure, progress, transfer
     }
 
-    public var isPersistent: Bool {
+    var isPersistent: Bool {
         kind == .progress || kind == .transfer
     }
 
@@ -36,13 +36,13 @@ public struct DSToastMessage: Equatable, Identifiable {
             case finished
         }
 
-        public let phase: Phase
-        public let fraction: Double?
-        public let fileName: String?
-        public let timeLeft: String?
-        public let hasFailures: Bool
-        public let cancelTitle: String
-        public let cancel: () -> Void
+        let phase: Phase
+        let fraction: Double?
+        let fileName: String?
+        let timeLeft: String?
+        let hasFailures: Bool
+        let cancelTitle: String
+        let cancel: () -> Void
 
         public struct Progress {
             let fraction: Double?

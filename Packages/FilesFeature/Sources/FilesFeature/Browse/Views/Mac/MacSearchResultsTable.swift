@@ -1,7 +1,9 @@
 #if os(macOS)
     import CoreModels
     import DesignSystem
+    import FilesSupport
     import Localization
+    import SampleData
     import SwiftUI
 
     /// Browse search results as a Mac table, like the folder it searches: the name with the

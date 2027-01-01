@@ -34,7 +34,7 @@ public struct LegacyDownloadStore: Sendable {
     /// `delete`: the server file is never touched.
     public var rename: @Sendable (_ url: URL, _ newName: String) throws -> URL
     /// Remembers which account a scope belongs to, so removing the account finds its files.
-    public var recordOwner: @Sendable (_ accountID: String, _ scope: String) -> Void
+    public let recordOwner: @Sendable (_ accountID: String, _ scope: String) -> Void
     /// The folder recorded for an account, so a launch without a connection (no user id yet) still
     /// lists the account's own files; nil for an account never recorded.
     public var ownerScope: @Sendable (_ accountID: String) -> String?
@@ -45,7 +45,7 @@ public struct LegacyDownloadStore: Sendable {
     /// Moves what older versions saved in the shared, Files app visible folders into private
     /// storage. Each account's folder keeps its owner; files saved before accounts had their own
     /// folder have no known owner and are deleted, so no account can claim them.
-    public var moveSharedFilesToPrivateStorage: @Sendable () -> Void
+    public let moveSharedFilesToPrivateStorage: @Sendable () -> Void
 
     public init(
         save: @escaping @Sendable (_ sourceURL: URL, _ fileName: String, _ scope: String) throws -> URL,

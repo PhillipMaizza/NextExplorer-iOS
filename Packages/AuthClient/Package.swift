@@ -8,6 +8,7 @@ let package = Package(
         .library(name: "AuthClient", targets: ["AuthClient"]),
     ],
     dependencies: [
+        .package(path: "../SampleData"),
         .package(path: "../TestUtils"),
         .package(path: "../CoreModels"),
         .package(path: "../Keychain"),
@@ -28,7 +29,7 @@ let package = Package(
         ),
         .testTarget(
             name: "AuthClientTests",
-            dependencies: ["AuthClient", "TestUtils"],
+            dependencies: ["SampleData", "AuthClient", "TestUtils"],
             resources: [.copy("Fixtures")],
             swiftSettings: [.swiftLanguageMode(.v6)]
         ),

@@ -6,10 +6,14 @@ import CoreModels
 import DesignSystem
 import FilesClient
 import FilesFeature
+import FilesSettings
+import FilesSupport
+import FilesTransfers
 import Foundation
 import NetworkClient
 import ShareUploads
 import SwiftUI
+import TipJarFeature
 
 @Reducer
 public struct AppFeature {
@@ -24,38 +28,38 @@ public struct AppFeature {
     @ObservableState
     public struct State: Equatable {
         public var destination: Destination.State
-        @Presents public var addAccount: LoginFormFeature.State?
-        @Presents public var tipJar: TipJarFeature.State?
+        @Presents var addAccount: LoginFormFeature.State?
+        @Presents var tipJar: TipJarFeature.State?
         /// An account the add account sheet just signed in, adopted once the sheet has fully
         /// dismissed (`addAccountSheetDismissed`).
-        public var pendingAddedAccount: AddedAccount?
+        var pendingAddedAccount: AddedAccount?
         /// The folder of a tapped upload notification, waiting for its account's tabs to be up.
-        public var pendingUploadFolder: PendingUploadFolder?
+        var pendingUploadFolder: PendingUploadFolder?
         /// `true` only when the current authenticated session was reached by the user tapping
         /// the login button this launch: drives `AppView`'s zoom-from-the-button presentation.
         /// A restored/optimistic session (cold launch) leaves this `false` so the app just
         /// cross-fades in behind the splash instead.
-        public var didAuthenticateFromLogin = false
+        var didAuthenticateFromLogin = false
         /// Tripped by `apiResult` (FolderPickerFeature) the moment any authenticated request
         /// answers 401. Watched by `AppView`, which sends `sessionExpiryDetected`.
-        @Shared(.inMemory(SessionExpiry.sharedKey)) public var sessionDidExpire = false
+        @Shared(.inMemory(SessionExpiry.sharedKey)) var sessionDidExpire = false
         /// Cleared on every sign out so a staged copy/move never carries across into a
         /// different account's session.
-        @Shared(.inMemory(FileClipboard.sharedKey)) public var fileClipboard: FileClipboard?
-        @Shared(.inMemory(FileUndoEntry.sharedKey)) public var fileUndoStack: [FileUndoEntry] = []
-        @Shared(.inMemory(FileUndoEntry.redoSharedKey)) public var fileRedoStack: [FileUndoEntry] = []
+        @Shared(.inMemory(FileClipboard.sharedKey)) var fileClipboard: FileClipboard?
+        @Shared(.inMemory(FileUndoEntry.sharedKey)) var fileUndoStack: [FileUndoEntry] = []
+        @Shared(.inMemory(FileUndoEntry.redoSharedKey)) var fileRedoStack: [FileUndoEntry] = []
         @Shared(.inMemory(UserPreferences.sharedKey)) var preferences = UserPreferences()
-        @Shared(.inMemory(SharedFileInbox.sharedKey)) public var sharedFileInbox: [URL] = []
+        @Shared(.inMemory(SharedFileInbox.sharedKey)) var sharedFileInbox: [URL] = []
         /// The signed-in account's downloads scope (server + user id), so each account's saved
         /// files stay in their own folder. Set when a session is confirmed, cleared on sign out
         /// and expiry. Read by `BrowseFeature`/`OfflineTabFeature`/`SettingsFeature`.
-        @Shared(.inMemory(DownloadAccountScope.sharedKey)) public var downloadScope = ""
+        @Shared(.inMemory(DownloadAccountScope.sharedKey)) var downloadScope = ""
         /// Every signed-in account, for the Settings switcher. Rebuilt after any account change.
-        @Shared(.inMemory(AccountSummary.sharedKey)) public var accounts: [AccountSummary] = []
+        @Shared(.inMemory(AccountSummary.sharedKey)) var accounts: [AccountSummary] = []
         var splashPhase = SplashPhase.covering
-        public var leftAt: Date?
-        public var expiredAccountNames: [String] = []
-        public var returnAccountID: String?
+        var leftAt: Date?
+        var expiredAccountNames: [String] = []
+        var returnAccountID: String?
 
         public init(destination: Destination.State = .loading) {
             self.destination = destination
@@ -127,9 +131,9 @@ public struct AppFeature {
         case destination(Destination.Action)
     }
 
-    public struct AddedAccount: Equatable {
-        public let user: User
-        public let serverURL: URL
+    struct AddedAccount: Equatable {
+        let user: User
+        let serverURL: URL
     }
 
     @Dependency(\.authClient) var authClient

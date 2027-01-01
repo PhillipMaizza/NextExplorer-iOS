@@ -12,7 +12,7 @@ public struct CachedDirectory: Codable, Equatable, Sendable {
     /// than risking a decode against stale data.
     public static let currentSchemaVersion = 2
 
-    public var schemaVersion: Int
+    public let schemaVersion: Int
     public let path: String
     public let items: [FileItem]
     public let access: FileAccess

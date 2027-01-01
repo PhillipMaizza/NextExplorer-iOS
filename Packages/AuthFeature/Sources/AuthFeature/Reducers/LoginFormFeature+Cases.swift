@@ -3,6 +3,7 @@ import ComposableArchitecture
 import CoreModels
 import Foundation
 import Localization
+import NXTFoundation
 
 extension LoginFormFeature {
     func hostEdited(_ state: inout State, previous: String, editedText: String) -> Effect<Action> {

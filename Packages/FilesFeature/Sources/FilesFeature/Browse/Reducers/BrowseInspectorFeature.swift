@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import FilesClient
+import FilesSupport
 import Foundation
 
 @Reducer
@@ -46,7 +47,7 @@ public struct BrowseInspectorFeature {
         }
     }
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         Reduce(reduceInspector)

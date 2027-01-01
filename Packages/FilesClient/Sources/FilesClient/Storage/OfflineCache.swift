@@ -1,6 +1,7 @@
 import CoreModels
 import Dependencies
 import Foundation
+import NXTFoundation
 
 /// Filesystem layout for the durable offline store, shared by `OfflineFileStore` (the feature
 /// facing dependency) and `FilesService` (the offline first read path + the download writer). Unlike

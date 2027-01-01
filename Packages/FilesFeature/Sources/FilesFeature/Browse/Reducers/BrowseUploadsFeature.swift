@@ -2,6 +2,8 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import FilesClient
+import FilesSettings
+import FilesSupport
 import Foundation
 import ShareUploads
 
@@ -36,8 +38,6 @@ public struct BrowseUploadsFeature {
     @Dependency(\.filesClient) var filesClient
     @Dependency(\.uploadStaging) var uploadStaging
     @Dependency(\.uploadDefaults) var uploadDefaults
-
-    public init() {}
 
     static var shouldUploadDirectlyIntoFolder: Bool {
         !Device.isPhone

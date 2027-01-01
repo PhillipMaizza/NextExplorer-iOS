@@ -2,6 +2,10 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import FilesClient
+import FilesSettings
+import FilesSupport
+import FilesTransfers
+import FilesTrash
 import Foundation
 import Localization
 
@@ -12,18 +16,18 @@ public struct BrowseTabFeature {
     @ObservableState
     public struct State: Equatable {
         public var root: BrowseFeature.State
-        public var path = StackState<BrowseFeature.State>()
+        var path = StackState<BrowseFeature.State>()
         /// Folders left by going back, nearest last, so Forward (⌘]) can reopen them. Any
         /// other navigation clears it, as in Finder.
-        public var forwardStack: [BrowseFeature.State] = []
+        var forwardStack: [BrowseFeature.State] = []
         /// The trash, pushed over the root from its row or a delete's Open Trash.
-        @Presents public var trash: TrashFeature.State?
+        @Presents var trash: TrashFeature.State?
         var inspectorLeftOpenPaths: Set<String> = []
         var showsRoot = true
 
-        public var pendingLaunchFolder: String?
+        var pendingLaunchFolder: String?
 
-        public init(serverURL: URL, isAdmin: Bool = false, showsRoot: Bool = true, launchFolder: String? = nil) {
+        init(serverURL: URL, isAdmin: Bool = false, showsRoot: Bool = true, launchFolder: String? = nil) {
             root = BrowseFeature.State(serverURL: serverURL, directoryPath: "", title: L10n.Browse.navigationTitle)
             root.$isAdmin.withLock { $0 = isAdmin }
             self.showsRoot = showsRoot
@@ -95,7 +99,7 @@ public struct BrowseTabFeature {
         case goToPath
     }
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         Scope(state: \.root, action: \.root) {

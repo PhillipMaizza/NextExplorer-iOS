@@ -7,12 +7,10 @@ public final class KeychainMigrationGate: @unchecked Sendable {
     public static let shared = KeychainMigrationGate()
 
     /// A migration that never finishes must not hang every read for good.
-    public static let defaultMaxWait: TimeInterval = 10
+    static let defaultMaxWait: TimeInterval = 10
 
     private let condition = NSCondition()
     private var isMigrating = false
-
-    public init() {}
 
     public func begin() {
         condition.withLock { isMigrating = true }
@@ -25,7 +23,7 @@ public final class KeychainMigrationGate: @unchecked Sendable {
         }
     }
 
-    public func waitUntilFinished(maxWait: TimeInterval = KeychainMigrationGate.defaultMaxWait) {
+    func waitUntilFinished(maxWait: TimeInterval = KeychainMigrationGate.defaultMaxWait) {
         condition.lock()
         defer { condition.unlock() }
         let deadline = Date(timeIntervalSinceNow: maxWait)

@@ -1,9 +1,10 @@
 #if os(macOS)
     import CoreModels
+    import FilesSupport
     import Foundation
 
-    extension BrowseFeature.SortOption {
-        func tableComparator(_ direction: BrowseFeature.SortDirection) -> KeyPathComparator<FileItem> {
+    extension SortOption {
+        func tableComparator(_ direction: SortDirection) -> KeyPathComparator<FileItem> {
             let order: SortOrder = direction == .ascending ? .forward : .reverse
             return switch self {
             case .name: KeyPathComparator(\.name, order: order)

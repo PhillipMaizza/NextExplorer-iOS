@@ -2,6 +2,8 @@ import ComposableArchitecture
 import CoreModels
 import FilesClient
 @testable import FilesFeature
+import FilesSettings
+import FilesSupport
 import Foundation
 import Testing
 import TestUtils
@@ -48,7 +50,7 @@ struct OfflineTabListTests {
 
     struct SortCase: Sendable {
         let option: OfflineTabFeature.SortOption
-        let direction: BrowseFeature.SortDirection
+        let direction: SortDirection
         let expected: [String]
     }
 

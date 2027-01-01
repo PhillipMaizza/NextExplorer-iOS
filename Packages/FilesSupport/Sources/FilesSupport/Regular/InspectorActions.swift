@@ -25,7 +25,7 @@ public struct InspectorToggle {
         self.onToggle = onToggle
     }
 
-    public let isShown: Bool
+    let isShown: Bool
     let isOpen: Bool
     let onToggle: () -> Void
 }

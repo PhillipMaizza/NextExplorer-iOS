@@ -419,6 +419,7 @@ settings.rowTermsOfUse	이용약관
 settings.rowUserManagement	사용자 관리
 settings.rowChangePassword	비밀번호 변경
 settings.rowServer	서버
+settings.rowBranding	브랜딩
 settings.storageFootnote	폴더는 ZIP으로 다운로드되며 서버에는 아무것도 남지 않습니다. 다운로드를 삭제하거나 캐시를 지워도 이 기기에만 적용되며 서버에는 영향을 주지 않습니다.
 settings.storageFootnoteMac	캐시를 지워도 이 Mac에만 적용되며 서버에는 영향을 주지 않습니다.
 settings.removeAllDownloadsTitle	모든 다운로드를 제거할까요?
@@ -435,7 +436,6 @@ settings.signOutOfAccount	%@ 로그아웃
 settings.signingOut	로그아웃 중…
 settings.dateFormatNavigationTitle	날짜 형식
 settings.dateFormatShowTime	시간 표시
-serverDetails.navigationTitle	서버
 serverDetails.changeLogo	아이콘 변경
 serverDetails.takePhoto	사진 촬영
 serverDetails.chooseFromGallery	갤러리에서 업로드

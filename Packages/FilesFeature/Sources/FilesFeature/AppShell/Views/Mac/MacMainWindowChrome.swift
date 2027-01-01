@@ -2,7 +2,10 @@
     import ComposableArchitecture
     import CoreModels
     import DesignSystem
+    import FilesSettings
+    import FilesTransfers
     import Localization
+    import SampleData
     import SwiftUI
 
     /// Everything the main Mac window adds around the app shell: its title, the Dock upload

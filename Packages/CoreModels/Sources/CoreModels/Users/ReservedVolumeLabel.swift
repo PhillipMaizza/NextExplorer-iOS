@@ -1,4 +1,5 @@
 import Foundation
+import NXTFoundation
 
 public enum ReservedVolumeLabel: String, CaseIterable, Sendable {
     case personal

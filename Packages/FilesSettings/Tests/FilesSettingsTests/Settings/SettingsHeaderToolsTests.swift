@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import CoreModels
+@testable import FilesServerSettings
 @testable import FilesSettings
 import Foundation
 import Localization
@@ -22,7 +23,7 @@ struct SettingsHeaderToolsTests {
     ]
 
     private nonisolated static let paneCategories: [SettingsCategory] = [
-        .apiTokens, .server, .thumbnails, .accessRules, .uploads, .ffmpeg,
+        .apiTokens, .branding, .thumbnails, .accessRules, .uploads, .ffmpeg,
         .searchIndex, .folderSize, .activity, .users, .trash,
     ]
 
@@ -77,13 +78,13 @@ struct SettingsHeaderToolsTests {
         let branding = Branding(appName: "Explorer", appLogoUrl: Branding.defaultLogoPath)
         var details = ServerDetailsFeature.State(serverURL: serverURL, branding: branding)
         let clean = settings { $0.admin.serverDetails = details }
-        #expect(clean.headerTools(for: .server) == .save(.init(
+        #expect(clean.headerTools(for: .branding) == .save(.init(
             title: L10n.ServerDetails.updateButton, isSaving: false, isEnabled: false, tap: .serverSave
         )))
 
         details.nameDraft = "Rivendell"
         let edited = settings { $0.admin.serverDetails = details }
-        #expect(edited.headerTools(for: .server) == .save(.init(
+        #expect(edited.headerTools(for: .branding) == .save(.init(
             title: L10n.ServerDetails.updateButton, isSaving: false, isEnabled: true, tap: .serverSave
         )))
     }

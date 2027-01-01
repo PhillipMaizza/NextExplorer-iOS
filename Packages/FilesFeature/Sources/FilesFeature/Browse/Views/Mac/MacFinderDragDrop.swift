@@ -2,6 +2,8 @@
     import ComposableArchitecture
     import CoreModels
     import DesignSystem
+    import FilesSettings
+    import SampleData
     import SwiftUI
     import UniformTypeIdentifiers
 

@@ -1,0 +1,227 @@
+import ComposableArchitecture
+import CoreModels
+import DesignSystem
+import FilesSupport
+import Localization
+import SampleData
+import SwiftUI
+
+/// Create User as a native sheet: email, optional username, password and the admin switch.
+struct RegularCreateUserSheet: View {
+    @Bindable var store: StoreOf<UserManagementFeature>
+
+    var body: some View {
+        let sheet = store.createSheet
+        FormSheet(
+            title: L10n.UserManagement.createNavigationTitle,
+            confirmTitle: L10n.UserManagement.createSubmit,
+            isConfirmEnabled: sheet?.isSubmitEnabled ?? false,
+            phase: FormSheetPhase(isWorking: sheet?.isSubmitting ?? false),
+            errorMessage: sheet?.errorMessage,
+            onCancel: { store.send(.createSheetDismissed) },
+            onConfirm: { store.send(.createSubmitButtonTapped) }
+        ) {
+            FormSheetRow(L10n.UserManagement.createEmailField) {
+                DSTextField(
+                    L10n.UserManagement.createEmailField,
+                    text: $store.createEmail,
+                    prompt: L10n.UserManagement.createEmailPlaceholder
+                )
+                .textContentType(.emailAddress)
+                .autocorrectionDisabled()
+                DSFieldError(message: sheet?.emailError)
+            }
+            FormSheetRow(L10n.UserManagement.createUsernameField) {
+                DSTextField(
+                    L10n.UserManagement.createUsernameField,
+                    text: $store.createUsername,
+                    prompt: L10n.UserManagement.createUsernamePlaceholder
+                )
+                .autocorrectionDisabled()
+                DSFieldError(message: sheet?.usernameError)
+            }
+            FormSheetRow(L10n.Common.password) {
+                DSSecureField(
+                    L10n.Common.password,
+                    text: $store.createPassword,
+                    prompt: Text(
+                        L10n.UserManagement
+                            .createPasswordPlaceholder(CredentialRules.minimumPasswordLength)
+                    )
+                )
+                DSFieldError(message: sheet?.passwordError)
+            }
+        } below: {
+            FormGroup(L10n.UserDetail.sectionRoles) {
+                RegularSwitchRow(
+                    title: L10n.UserManagement.createGrantAdminToggle,
+                    isOn: $store.isNewUserAdmin
+                ) {
+                    Label {
+                        FormRowTitle(
+                            title: L10n.UserManagement.createGrantAdminToggle,
+                            subtitle: L10n.UserManagement.createGrantAdminSubtitle
+                        )
+                    } icon: {
+                        IconKit.shield
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: .iconSmall, height: .iconSmall)
+                    }
+                }
+                .toggleStyle(.regularSwitch)
+            }
+        }
+    }
+}
+
+struct RegularSetPasswordSheet: View {
+    @Bindable var store: StoreOf<UserManagementFeature>
+
+    var body: some View {
+        let sheet = store.passwordSheet
+        let isReset = sheet?.hasExistingPassword ?? false
+        FormSheet(
+            title: isReset ? L10n.UserManagement.setPasswordResetTitle : L10n.UserManagement.setPasswordSetTitle,
+            message: sheet.map {
+                isReset
+                    ? L10n.UserManagement.setPasswordResetIntro($0.userLabel)
+                    : L10n.UserManagement.setPasswordSetIntro($0.userLabel)
+            },
+            confirmTitle: isReset
+                ? L10n.UserManagement.setPasswordResetTitle
+                : L10n.UserManagement.setPasswordSetTitle,
+            isConfirmEnabled: sheet?.isSubmitEnabled ?? false,
+            phase: FormSheetPhase(isWorking: sheet?.isSubmitting ?? false),
+            errorMessage: sheet?.errorMessage,
+            onCancel: { store.send(.passwordSheetDismissed) },
+            onConfirm: { store.send(.passwordSubmitButtonTapped) }
+        ) {
+            FormSheetRow(L10n.UserManagement.setPasswordNewField) {
+                DSSecureField(
+                    L10n.UserManagement.setPasswordNewField,
+                    text: $store.newPassword,
+                    prompt: Text(L10n.UserManagement.setPasswordPlaceholder(CredentialRules.minimumPasswordLength))
+                )
+                DSFieldError(message: sheet?.passwordError)
+            }
+        }
+    }
+}
+
+public struct RegularChangePasswordSheet: View {
+    @Bindable var store: StoreOf<ChangePasswordFeature>
+    let onClose: () -> Void
+
+    public init(store: StoreOf<ChangePasswordFeature>, onClose: @escaping () -> Void) {
+        self.store = store
+        self.onClose = onClose
+    }
+
+    public var body: some View {
+        FormSheet(
+            title: store.mode.title,
+            message: store.mode.intro,
+            confirmTitle: store.mode.submitTitle,
+            isConfirmEnabled: store.isSubmitEnabled,
+            phase: FormSheetPhase(isWorking: store.isSubmitting),
+            errorMessage: store.errorMessage,
+            cancelTitle: store.hasSucceeded ? L10n.Common.close : L10n.Common.cancel,
+            layout: .platformDefault,
+            onCancel: onClose,
+            onConfirm: { store.send(.submitButtonTapped) }
+        ) {
+            if store.mode == .change {
+                FormSheetRow(L10n.ChangePassword.fieldCurrentPassword) {
+                    DSSecureField(
+                        L10n.ChangePassword.fieldCurrentPassword,
+                        text: $store.currentPassword.sending(\.currentPasswordChanged)
+                    )
+                    .textContentType(.password)
+                }
+            }
+            FormSheetRow(L10n.ChangePassword.fieldNewPasswordLabel) {
+                DSSecureField(
+                    L10n.ChangePassword.fieldNewPasswordLabel,
+                    text: $store.newPassword.sending(\.newPasswordChanged),
+                    prompt: Text(L10n.ChangePassword.fieldNewPasswordPrompt(CredentialRules.minimumPasswordLength))
+                )
+                .textContentType(.newPassword)
+                DSFieldError(message: newPasswordError)
+            }
+            FormSheetRow(L10n.ChangePassword.fieldConfirmPasswordLabel) {
+                DSSecureField(
+                    L10n.ChangePassword.fieldConfirmPasswordLabel,
+                    text: $store.confirmPassword.sending(\.confirmPasswordChanged),
+                    prompt: Text(L10n.ChangePassword.fieldConfirmPassword)
+                )
+                .textContentType(.newPassword)
+                DSFieldError(message: confirmError)
+            }
+            if store.hasSucceeded {
+                Text(L10n.ChangePassword.success)
+                    .foregroundStyle(Color.positiveText)
+                    .regularDialogReveal()
+            }
+        }
+    }
+
+    private var newPasswordError: String? {
+        store.newPasswordError?.message
+    }
+
+    private var confirmError: String? {
+        store.confirmError?.message
+    }
+}
+
+@MainActor
+private func userSheetsState() -> UserManagementFeature.State {
+    UserManagementFeature.State(
+        serverURL: SampleServer.cloudURL,
+        currentUserID: "u1"
+    )
+}
+
+#Preview("Create user") {
+    var state = userSheetsState()
+    state.createSheet = UserManagementFeature.CreateUserState()
+    return RegularCreateUserSheet(store: Store(initialState: state) { UserManagementFeature() })
+}
+
+#Preview("Create user, username taken") {
+    var state = userSheetsState()
+    state.createSheet = UserManagementFeature.CreateUserState(username: "jamie", takenUsernames: ["jamie"])
+    return RegularCreateUserSheet(store: Store(initialState: state) { UserManagementFeature() })
+}
+
+#Preview("Create user error") {
+    var state = userSheetsState()
+    var sheet = UserManagementFeature.CreateUserState()
+    sheet.email = "jane@example.com"
+    sheet.errorMessage = "A user with this email already exists."
+    state.createSheet = sheet
+    return RegularCreateUserSheet(store: Store(initialState: state) { UserManagementFeature() })
+}
+
+#Preview("Set password") {
+    var state = userSheetsState()
+    state.passwordSheet = UserManagementFeature.PasswordSheetState(
+        userID: "u2",
+        userLabel: SampleName.janeDoe,
+        hasExistingPassword: true
+    )
+    return RegularSetPasswordSheet(store: Store(initialState: state) { UserManagementFeature() })
+}
+
+#Preview("Change password") {
+    RegularChangePasswordSheet(
+        store: Store(
+            initialState: ChangePasswordFeature
+                .State(serverURL: SampleServer.cloudURL)
+        ) {
+            ChangePasswordFeature()
+        },
+        onClose: {}
+    )
+}

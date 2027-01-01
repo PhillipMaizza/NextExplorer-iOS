@@ -1,7 +1,9 @@
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
+import SampleData
 import SwiftUI
+import TipJarFeature
 
 /// The tip jar sheet and its thank you toast. iPhone hosts them in Settings, iPad in the main
 /// shell so the sidebar link opens the jar in place. On the Mac both the main window (the

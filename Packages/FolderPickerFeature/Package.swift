@@ -8,6 +8,8 @@ let package = Package(
         .library(name: "FolderPickerFeature", targets: ["FolderPickerFeature"]),
     ],
     dependencies: [
+        .package(path: "../SampleData"),
+        .package(path: "../NXTUtils"),
         .package(path: "../TestUtils"),
         .package(path: "../CoreModels"),
         .package(path: "../DesignSystem"),
@@ -19,6 +21,8 @@ let package = Package(
         .target(
             name: "FolderPickerFeature",
             dependencies: [
+                "SampleData",
+                .product(name: "NXTFoundation", package: "NXTUtils"),
                 "CoreModels",
                 "DesignSystem",
                 "FilesClient",

@@ -4,7 +4,7 @@ import Foundation
 
 @Reducer
 public struct BrowseStackFeature {
-    public enum Origin: Equatable, Sendable {
+    enum Origin: Equatable, Sendable {
         case favorites
         case offline
 
@@ -14,8 +14,8 @@ public struct BrowseStackFeature {
     }
 
     public struct State: Equatable, BrowseHistoryState {
-        public var path = StackState<BrowseFeature.State>()
-        public var forwardStack: [BrowseFeature.State] = []
+        var path = StackState<BrowseFeature.State>()
+        var forwardStack: [BrowseFeature.State] = []
         let serverURL: URL?
         let origin: Origin
     }
@@ -39,8 +39,6 @@ public struct BrowseStackFeature {
             case browse(BrowseFeature.Action.Delegate)
         }
     }
-
-    public init() {}
 
     public var body: some ReducerOf<Self> {
         Reduce(reduceStack)

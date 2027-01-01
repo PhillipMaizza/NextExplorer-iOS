@@ -4,6 +4,7 @@ import ComposableArchitecture
 import CoreModels
 import FilesClient
 import Foundation
+import SampleData
 
 extension AppFeature.State {
     static var previewSignedIn: Self {

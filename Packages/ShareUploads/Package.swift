@@ -8,6 +8,7 @@ let package = Package(
         .library(name: "ShareUploads", targets: ["ShareUploads"]),
     ],
     dependencies: [
+        .package(path: "../NXTUtils"),
         .package(path: "../TestUtils"),
         .package(path: "../CoreModels"),
         .package(path: "../FilesClient"),
@@ -19,6 +20,7 @@ let package = Package(
         .target(
             name: "ShareUploads",
             dependencies: [
+                .product(name: "NXTFoundation", package: "NXTUtils"),
                 "CoreModels",
                 "FilesClient",
                 "NetworkClient",

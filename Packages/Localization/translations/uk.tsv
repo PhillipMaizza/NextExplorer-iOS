@@ -649,6 +649,7 @@ settings.rowUserManagement	Керування користувачами
 settings.rowChangePassword	Змінити пароль
 settings.rowAddPassword	Додати пароль
 settings.rowServer	Сервер
+settings.rowBranding	Брендинг
 settings.storageFootnote	Папки завантажуються як zip, нічого не лишаючи на сервері. Вилучення завантажень чи очищення кешу стосується лише цього пристрою; на сервері нічого не змінюється.
 settings.storageFootnoteMac	Очищення кешу стосується лише цього Mac; на сервері нічого не змінюється.
 settings.removeAllDownloadsTitle	Вилучити всі завантаження?
@@ -676,7 +677,6 @@ settings.dateFormatShowTime	Показувати час
 language.navigationTitle	Мова
 language.systemDefault	Системна
 language.systemDefaultSubtitle	Відповідно до мови пристрою
-serverDetails.navigationTitle	Сервер
 serverDetails.changeLogo	Змінити значок
 serverDetails.takePhoto	Зробити фото
 serverDetails.chooseFromGallery	Вивантажити з галереї

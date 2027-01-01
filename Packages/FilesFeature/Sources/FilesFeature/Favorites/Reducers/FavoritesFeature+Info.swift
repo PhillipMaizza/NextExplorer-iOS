@@ -1,6 +1,8 @@
 import ComposableArchitecture
 import CoreModels
 import FilesClient
+import FilesShareLinks
+import FilesSupport
 import Foundation
 
 extension FavoritesFeature {

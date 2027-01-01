@@ -1,4 +1,5 @@
 import FilesFeature
+import FilesSettings
 
 public extension AppFeature.State {
     var recentFolders: [String] {

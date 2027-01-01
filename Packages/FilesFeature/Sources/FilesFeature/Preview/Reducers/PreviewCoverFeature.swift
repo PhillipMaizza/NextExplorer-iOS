@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import FilesClient
+import FilesTransfers
 
 @Reducer
 public struct PreviewCoverFeature {
@@ -28,8 +29,6 @@ public struct PreviewCoverFeature {
             case removed
         }
     }
-
-    public init() {}
 
     public var body: some ReducerOf<Self> {
         Reduce(reduceCover)

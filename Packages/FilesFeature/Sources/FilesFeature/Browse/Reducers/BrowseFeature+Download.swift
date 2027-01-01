@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import CoreModels
+import FilesTransfers
 import Foundation
 
 private enum ArchiveDownload {

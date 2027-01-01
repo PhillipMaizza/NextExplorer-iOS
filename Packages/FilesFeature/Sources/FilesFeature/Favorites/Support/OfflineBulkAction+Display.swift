@@ -1,4 +1,5 @@
 import DesignSystem
+import FilesSettings
 import SwiftUI
 
 extension OfflineBulkAction {

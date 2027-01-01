@@ -2,6 +2,7 @@ import AuthClient
 import ComposableArchitecture
 import CoreModels
 import Foundation
+import NXTFoundation
 
 /// What the sign in screen saw at each step, kept in memory so someone whose sign in fails can
 /// share it. The text is for the developer and stays in English. It never holds the password,

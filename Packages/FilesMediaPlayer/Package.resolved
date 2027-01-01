@@ -1,0 +1,15 @@
+{
+  "originHash" : "9390bd22a63a34cef458588a0e5978fcaa4ce82f5cea6e3f7c91d1d030353ec0",
+  "pins" : [
+    {
+      "identity" : "vlckit-spm",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/tylerjonesio/vlckit-spm",
+      "state" : {
+        "revision" : "e932bbd488872fdb74f6654d28c2f291eae03daf",
+        "version" : "3.6.0"
+      }
+    }
+  ],
+  "version" : 3
+}

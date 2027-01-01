@@ -4,11 +4,14 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import FilesClient
+import FilesServerSettings
+import FilesSupport
 import FolderPickerFeature
 import Foundation
 import Localization
 import NetworkClient
 import ShareUploads
+import TipJarFeature
 
 /// Account info, the two `user_settings` preferences that affect anything this app has
 /// built (`showHiddenFiles`, `showThumbnails`, see `UserPreferences`), and sign out.
@@ -19,7 +22,7 @@ import ShareUploads
 public struct SettingsFeature {
     @ObservableState
     public struct State: Equatable {
-        public var serverURL: URL
+        var serverURL: URL
         public var user: User
         public var account = AccountSwitcherFeature.State()
 
@@ -33,7 +36,7 @@ public struct SettingsFeature {
             }
         }
 
-        public enum AccountChange: Equatable, Sendable {
+        enum AccountChange: Equatable, Sendable {
             case idle
             case confirmingSignOut
             case signingOut
@@ -44,15 +47,15 @@ public struct SettingsFeature {
             case signOutFailed
         }
 
-        public var pendingSelection: SettingsCategory?
-        public var prompt: Prompt?
+        var pendingSelection: SettingsCategory?
+        var prompt: Prompt?
 
         public enum Prompt: Equatable, Sendable {
             case discardChanges
             case licenses
         }
 
-        @Shared(.appStorage(AppStorageKeys.macSettingsPane)) public var macCategory = SettingsCategory.appearance
+        @Shared(.appStorage(AppStorageKeys.macSettingsPane)) var macCategory = SettingsCategory.appearance
         var windowOwnerAccountID: String?
 
         @Presents public var tipJar: TipJarFeature.State?
@@ -65,36 +68,36 @@ public struct SettingsFeature {
         var filePreferences: FilePreferencesFeature.State
         /// One shot signal: set when a tip completes so the view can raise the thank you toast,
         /// cleared by `tipToastShown`.
-        public var tipToast: String?
+        var tipToast: String?
         /// Server branding, fetched on appear and shared with `ServerDetailsFeature` so an
         /// admin's edit there is reflected in the server row the moment it saves.
         @Shared(.inMemory(Branding.sharedKey)) public var branding = Branding()
-        @Shared(.inMemory(LaunchFolder.sharedKey)) public var launchFolder: String?
+        @Shared(.inMemory(LaunchFolder.sharedKey)) var launchFolder: String?
         /// Shared with `BrowseFeature` under the same in memory key, so toggling
         /// SampleName.showHiddenFiles here is reflected immediately in an already open folder.
         @Shared(.inMemory(UserPreferences.sharedKey)) public var preferences = UserPreferences()
         /// Current account's downloads scope, so the size/existence checks count only this
         /// account's files. Shared with `BrowseFeature`/`OfflineTabFeature` under one key.
-        @Shared(.inMemory(DownloadAccountScope.sharedKey)) public var downloadScope = ""
+        @Shared(.inMemory(DownloadAccountScope.sharedKey)) var downloadScope = ""
         /// Every signed in account for the multiserver switcher, published by `AppFeature`. The
         /// actual switch / remove / add work is owned upstream (it needs `authClient`); this only
         /// renders the list and emits intent.
-        @Shared(.inMemory(AccountSummary.sharedKey)) public var accounts: [AccountSummary] = []
+        @Shared(.inMemory(AccountSummary.sharedKey)) var accounts: [AccountSummary] = []
         /// The section pages open over the root (General, Display, ...). Held here rather than in
         /// the view so the open page survives the tab bar rebuilding its views.
-        public var pages: [SettingsPage] = []
+        var pages: [SettingsPage] = []
         var categoryPath: [SettingsCategory] = []
 
         /// Offline is one row (Download Files for Offline Use) until something is downloaded or a
         /// run is showing its progress; only then does it earn a page of its own. Until then its
         /// menu row opens the picker straight away.
-        public var isOfflineOnItsOwnPage: Bool {
+        var isOfflineOnItsOwnPage: Bool {
             offline.offlineSize > 0 || offlineProgress.phase != .idle
         }
 
         /// Live offline download progress, published by the session lifetime engine so this screen
         /// reflects a run started here even after the user navigated away and back.
-        @Shared(.inMemory(OfflineDownloadProgress.sharedKey)) public var offlineProgress = OfflineDownloadProgress()
+        @Shared(.inMemory(OfflineDownloadProgress.sharedKey)) var offlineProgress = OfflineDownloadProgress()
 
         public init(serverURL: URL, user: User) {
             self.serverURL = serverURL

@@ -1,6 +1,7 @@
 import CoreModels
 import Foundation
 import NetworkClient
+import SampleData
 
 public extension FilesClient {
     static let previewValue = FilesClient(

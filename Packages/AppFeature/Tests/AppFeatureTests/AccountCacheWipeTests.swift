@@ -5,6 +5,9 @@ import CoreModels
 import Dependencies
 import FilesClient
 import FilesFeature
+import FilesSettings
+import FilesSupport
+import FilesTransfers
 import Foundation
 import ShareUploads
 import Testing

@@ -1,4 +1,5 @@
 #if os(macOS)
+    import FilesSupport
     import SwiftUI
 
     /// What the Edit and File menus can do to the focused file table's selection.
@@ -10,7 +11,7 @@
         public let undo: (() -> Void)?
         public let paste: () -> Void
         public let delete: (() -> Void)?
-        public let rename: () -> Void
+        let rename: () -> Void
         public let selectAll: () -> Void
         public let getInfo: () -> Void
         public let canPaste: Bool
@@ -24,36 +25,27 @@
 
     /// The visible Browse screen's sort, for the View menu's Sort By.
     public struct BrowseViewOptions {
-        public let sortOption: BrowseFeature.SortOption
-        public let sortDirection: BrowseFeature.SortDirection
-        public let setSortOption: (BrowseFeature.SortOption) -> Void
-        public let setSortDirection: (BrowseFeature.SortDirection) -> Void
+        public let sortOption: SortOption
+        public let sortDirection: SortDirection
+        public let setSortOption: (SortOption) -> Void
+        public let setSortDirection: (SortDirection) -> Void
     }
 
-    public extension BrowseFeature.SortOption {
+    public extension SortOption {
         var menuTitle: String {
             title
         }
     }
 
-    public extension BrowseFeature.SortDirection {
+    public extension SortDirection {
         var menuTitle: String {
             title
-        }
-    }
-
-    public struct FocusedMenuAction {
-        let perform: () -> Void
-
-        public func callAsFunction() {
-            perform()
         }
     }
 
     public extension FocusedValues {
         @Entry var browseKeyboardActions: BrowseKeyboardActions?
         @Entry var duplicateBrowseSelection: FocusedMenuAction?
-        @Entry var archiveFolderBack: FocusedMenuAction?
         @Entry var browseViewOptions: BrowseViewOptions?
     }
 

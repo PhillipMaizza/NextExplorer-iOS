@@ -5,6 +5,9 @@ import DesignSystem
 import Foundation
 import Testing
 import TestUtils
+#if os(macOS)
+    import NXTAppKit
+#endif
 
 /// Covers the two pieces of `DocumentThumbnailCache` that run without a live server: rasterizing
 /// page one of a real PDF, and the short circuit that skips rerendering on a hit.

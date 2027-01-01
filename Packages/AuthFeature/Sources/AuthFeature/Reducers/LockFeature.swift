@@ -3,6 +3,7 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import Foundation
+import SampleData
 
 @Reducer
 public struct LockFeature {
@@ -11,7 +12,7 @@ public struct LockFeature {
         case addAccount
     }
 
-    public enum AccountList: Equatable, Sendable {
+    enum AccountList: Equatable, Sendable {
         case closed
         case open
         case closingToAdd
@@ -21,14 +22,14 @@ public struct LockFeature {
     @ObservableState
     public struct State: Equatable {
         public var account: AccountSummary
-        public var ssoPhase: SSOPhase = .idle
+        var ssoPhase: SSOPhase = .idle
         public var problem: Problem?
-        public var hovered: Hovered?
-        public var accountList = AccountList.closed
-        public var addAccountCard = AddAccountCardPhase.hidden
-        public var signOut: ConfirmPhase = .idle
+        var hovered: Hovered?
+        var accountList = AccountList.closed
+        var addAccountCard = AddAccountCardPhase.hidden
+        var signOut: ConfirmPhase = .idle
         @Presents public var signIn: LoginFormFeature.State?
-        @SharedReader(.inMemory(AccountSummary.sharedKey)) public var accounts: [AccountSummary] = []
+        @SharedReader(.inMemory(AccountSummary.sharedKey)) var accounts: [AccountSummary] = []
         var pendingSignIn: SignedIn?
         var signInHost: SignInHost = .sheet
 
@@ -36,23 +37,23 @@ public struct LockFeature {
             self.account = account
         }
 
-        public var shouldUnlockWithSSO: Bool {
+        var shouldUnlockWithSSO: Bool {
             account.authMode == .oidc
         }
 
-        public var switchableAccounts: [AccountSummary] {
+        var switchableAccounts: [AccountSummary] {
             accounts.count > 1 ? accounts : []
         }
 
-        public var otherSwitchableAccounts: [AccountSummary] {
+        var otherSwitchableAccounts: [AccountSummary] {
             switchableAccounts.filter { $0.id != account.id }
         }
 
-        public var listedAccounts: [AccountSummary] {
+        var listedAccounts: [AccountSummary] {
             accounts.isEmpty ? [account] : accounts
         }
 
-        public var isAccountListOpen: Bool {
+        var isAccountListOpen: Bool {
             get { accountList == .open }
             set {
                 if !newValue, accountList == .open {
@@ -61,17 +62,17 @@ public struct LockFeature {
             }
         }
 
-        public var isBusy: Bool {
+        var isBusy: Bool {
             ssoPhase == .signingIn || signOut.isRunning
         }
     }
 
-    public enum SSOPhase: Equatable, Sendable {
+    enum SSOPhase: Equatable, Sendable {
         case idle
         case signingIn
     }
 
-    public enum SignInHost: Equatable, Sendable {
+    enum SignInHost: Equatable, Sendable {
         case sheet
         case inline
     }
@@ -83,9 +84,9 @@ public struct LockFeature {
         case switchFailed
     }
 
-    public struct SignedIn: Equatable, Sendable {
-        public let user: User
-        public let serverURL: URL
+    struct SignedIn: Equatable, Sendable {
+        let user: User
+        let serverURL: URL
     }
 
     public enum Action: BindableAction {
@@ -282,7 +283,7 @@ public struct LockFeature {
     }
 }
 
-public extension LockFeature.State {
+extension LockFeature.State {
     static func preview(authMode: AuthMode) -> Self {
         let serverURL = SampleServer.url
         return Self(

@@ -7,10 +7,10 @@ public struct SignInMethod: Codable, Equatable, Sendable, Identifiable {
     public static let localPasswordType = "local_password"
 
     public let id: String
-    public let type: String
-    public let provider: String
-    public let lastUsedAt: String?
-    public let createdAt: String?
+    let type: String
+    let provider: String
+    let lastUsedAt: String?
+    let createdAt: String?
 
     public init(id: String, type: String, provider: String, lastUsedAt: String? = nil, createdAt: String? = nil) {
         self.id = id

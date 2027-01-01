@@ -209,7 +209,7 @@ public struct FileItem: Codable, Equatable, Identifiable, Sendable {
     /// archives and known binary formats: there's nothing useful to show, and for the
     /// text editor fallback specifically, no point round tripping to `/api/editor` just to
     /// have the server reject it as binary.
-    public var isPreviewable: Bool {
+    var isPreviewable: Bool {
         isStreamableMedia || isPreviewableViaDownload ||
             (!isArchive && !Self.knownBinaryExtensions.contains(lowercaseKind))
     }

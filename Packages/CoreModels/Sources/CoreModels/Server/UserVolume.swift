@@ -9,7 +9,7 @@ public struct UserVolume: Codable, Equatable, Identifiable, Sendable {
     public let path: String
     public let accessMode: ShareAccessMode
     public let createdAt: Date?
-    public let updatedAt: Date?
+    let updatedAt: Date?
 
     public init(
         id: String,

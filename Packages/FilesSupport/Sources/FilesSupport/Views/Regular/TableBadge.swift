@@ -10,7 +10,7 @@ public struct TableBadge: View {
         self.tint = tint
     }
 
-    public let image: Image
+    let image: Image
     let label: String
     var tint = Color.accent
 

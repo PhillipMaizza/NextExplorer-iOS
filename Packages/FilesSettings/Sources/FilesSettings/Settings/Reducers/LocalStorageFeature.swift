@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import FilesClient
+import FilesSupport
 import Foundation
 import ShareUploads
 
@@ -44,8 +45,6 @@ public struct LocalStorageFeature {
     @Dependency(\.jsonCacheStore) var jsonCacheStore
     @Dependency(\.localThumbnailStore) var localThumbnailStore
     @Dependency(\.cacheScope) var cacheScope
-
-    public init() {}
 
     public var body: some ReducerOf<Self> {
         Reduce(reduceLocalStorage)

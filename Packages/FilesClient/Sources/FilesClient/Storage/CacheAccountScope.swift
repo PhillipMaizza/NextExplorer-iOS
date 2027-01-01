@@ -1,5 +1,6 @@
 import CoreModels
 import Foundation
+import NXTFoundation
 import Synchronization
 
 public enum CacheAccountScope {
@@ -30,7 +31,7 @@ public enum CacheAccountScope {
         try await $pinnedScope.withValue(scope, operation: operation)
     }
 
-    public static func set(_ value: String) {
+    static func set(_ value: String) {
         state.withLock { $0.value = value }
         guard !value.isEmpty else { return }
         Task.detached(priority: .utility) { OfflineCache.preloadManifest(scope: value) }
@@ -48,7 +49,7 @@ public enum CacheAccountScope {
     }
 
     /// Call before wiping every account's caches.
-    public static func markEveryAccountWiped() {
+    static func markEveryAccountWiped() {
         state.withLock { $0.everyAccountWipes += 1 }
     }
 

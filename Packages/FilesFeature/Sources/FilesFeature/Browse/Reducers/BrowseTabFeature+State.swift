@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import FilesClient
+import FilesSupport
 import Foundation
 import Localization
 
@@ -10,7 +11,7 @@ extension BrowseTabFeature.State {
         pendingLaunchFolder != nil && path[id: id]?.directoryPath == pendingLaunchFolder
     }
 
-    public var currentDirectoryPath: String {
+    var currentDirectoryPath: String {
         visibleFolder.directoryPath
     }
 

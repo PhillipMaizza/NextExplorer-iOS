@@ -1,7 +1,9 @@
 import ComposableArchitecture
 import CoreModels
 import FilesClient
+import FilesSupport
 import Foundation
+import NXTFoundation
 import PhotosUI
 import SwiftUI
 
@@ -80,14 +82,14 @@ public enum UploadStagingLocation {
 /// arrived against the count requested to surface how many were skipped.
 public struct UploadStagingClient: Sendable {
     public var stageDocuments: @Sendable (_ urls: [URL]) -> AsyncStream<PickedFile>
-    public var stagePhotos: @Sendable (_ items: [PhotosPickerItem]) -> AsyncStream<PickedFile>
-    public var stageCameraCapture: @Sendable (_ url: URL) async -> PickedFile?
+    let stagePhotos: @Sendable (_ items: [PhotosPickerItem]) -> AsyncStream<PickedFile>
+    var stageCameraCapture: @Sendable (_ url: URL) async -> PickedFile?
     public var discard: @Sendable (_ urls: [URL]) async -> Void
     /// Deletes staged files old enough that no queue or review sheet can still need them:
     /// the catch all for a temp file orphaned by a staging run cancelled mid copy.
-    public var sweepStale: @Sendable () async -> Void
+    public let sweepStale: @Sendable () async -> Void
     /// Whether a staged file is still on disk, so a retry never requeues a deleted source.
-    public var sourceExists: @Sendable (_ url: URL) -> Bool
+    public let sourceExists: @Sendable (_ url: URL) -> Bool
 
     public init(
         stageDocuments: @escaping @Sendable (_ urls: [URL]) -> AsyncStream<PickedFile>,

@@ -2,6 +2,8 @@
     import AppKit
     import CoreModels
     import DesignSystem
+    import FilesSupport
+    import FilesTransfers
     import Localization
     import SwiftUI
 

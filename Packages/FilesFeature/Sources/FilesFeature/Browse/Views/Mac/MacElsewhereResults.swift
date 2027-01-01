@@ -3,6 +3,7 @@
     import CoreModels
     import DesignSystem
     import FilesClient
+    import FilesSupport
     import Localization
     import SwiftUI
 

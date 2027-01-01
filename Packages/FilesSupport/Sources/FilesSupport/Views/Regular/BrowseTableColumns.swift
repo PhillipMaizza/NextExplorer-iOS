@@ -1,0 +1,115 @@
+import CoreModels
+import DesignSystem
+import Localization
+import SwiftUI
+
+public struct BrowseTableColumns: Equatable {
+    private enum Column {
+        case date
+        case size
+        case kind
+    }
+
+    private let fit: TableColumnFit<Column>
+
+    public init(width: CGFloat) {
+        fit = TableColumnFit(
+            width: width,
+            nameWidth: BrowseTableMetrics.nameColumnMinWidth,
+            spacing: RegularTableMetrics.columnSpacing,
+            byPriority: [
+                (.date, BrowseTableMetrics.dateColumnWidth),
+                (.size, BrowseTableMetrics.sizeColumnWidth),
+                (.kind, BrowseTableMetrics.kindColumnWidth),
+            ]
+        )
+    }
+
+    public var showsDate: Bool {
+        fit.shows(.date)
+    }
+
+    public var showsSize: Bool {
+        fit.shows(.size)
+    }
+
+    public var showsKind: Bool {
+        fit.shows(.kind)
+    }
+
+    public var visible: [BrowseColumn] {
+        BrowseColumn.allCases.filter { column in
+            switch column {
+            case .name: true
+            case .date: showsDate
+            case .size: showsSize
+            case .kind: showsKind
+            }
+        }
+    }
+}
+
+public enum BrowseColumn: Hashable, CaseIterable {
+    case name, date, size, kind
+
+    public var title: String {
+        sortOption.title
+    }
+
+    public var sortOption: SortOption {
+        switch self {
+        case .name: .name
+        case .date: .dateModified
+        case .size: .size
+        case .kind: .kind
+        }
+    }
+
+    public init(_ option: SortOption) {
+        switch option {
+        case .name: self = .name
+        case .dateModified: self = .date
+        case .size: self = .size
+        case .kind: self = .kind
+        }
+    }
+
+    #if os(iOS)
+        public var regularWidth: RegularTableWidth {
+            switch self {
+            case .name: .flexible(min: BrowseTableMetrics.nameColumnCompactWidth)
+            case .date: .fixed(BrowseTableMetrics.dateColumnWidth)
+            case .size: .fixed(BrowseTableMetrics.sizeColumnWidth)
+            case .kind: .fixed(BrowseTableMetrics.kindColumnWidth)
+            }
+        }
+    #endif
+}
+
+public extension View {
+    func openShortcut(isEnabled: Bool, open: @escaping () -> Void) -> some View {
+        modifier(OpenShortcut(isEnabled: isEnabled, open: open))
+    }
+}
+
+private final class OpenAction {
+    var run: () -> Void = {}
+}
+
+private struct OpenShortcut: ViewModifier {
+    let isEnabled: Bool
+    let open: () -> Void
+    @State private var action = OpenAction()
+
+    func body(content: Content) -> some View {
+        action.run = open
+        return content.background {
+            Button(L10n.Browse.open) { action.run() }
+                .keyboardShortcut(.downArrow, modifiers: .command)
+                .disabled(!isEnabled)
+                .opacity(0)
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+        }
+    }
+}

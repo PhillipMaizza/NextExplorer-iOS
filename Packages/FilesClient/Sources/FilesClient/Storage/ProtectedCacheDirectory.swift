@@ -7,12 +7,12 @@ import Foundation
 public struct ProtectedCacheDirectory: Sendable {
     public let url: URL
     /// The extension of the entries the store writes; other files are never counted or evicted.
-    public let fileExtension: String
+    let fileExtension: String
 
     public struct Entry: Sendable {
         public let url: URL
-        public let modified: Date
-        public let size: Int64
+        let modified: Date
+        let size: Int64
     }
 
     /// Running totals of the entries, so a write checks the caps without listing the folder.

@@ -8,25 +8,25 @@ import Localization
 public extension DestinationPickerFeature {
     @ObservableState
     struct State: Equatable, Sendable {
-        public static let sidebarRecentLimit = 5
+        static let sidebarRecentLimit = 5
 
-        public var serverURL: URL
+        var serverURL: URL
         public var purpose: Purpose
         public var items: [FileItem]
-        public var directoryPath: String
-        public var navigationHistory: [String] = []
-        public var folders: IdentifiedArrayOf<FileItem> = []
-        public var currentAccess: FileAccess?
-        public var selection = Selection.none
+        var directoryPath: String
+        var navigationHistory: [String] = []
+        var folders: IdentifiedArrayOf<FileItem> = []
+        var currentAccess: FileAccess?
+        var selection = Selection.none
 
-        public enum Selection: Equatable, Sendable {
+        enum Selection: Equatable, Sendable {
             case none
             case folder(String)
             case file(String)
             case pendingFile(String)
         }
 
-        public var selectedFolderPath: String? {
+        var selectedFolderPath: String? {
             get {
                 if case let .folder(path) = selection {
                     path
@@ -43,7 +43,7 @@ public extension DestinationPickerFeature {
             }
         }
 
-        public var selectedFilePath: String? {
+        var selectedFilePath: String? {
             get {
                 if case let .file(path) = selection {
                     path
@@ -60,7 +60,7 @@ public extension DestinationPickerFeature {
             }
         }
 
-        public var pendingFileSelection: String? {
+        var pendingFileSelection: String? {
             get {
                 if case let .pendingFile(path) = selection {
                     path
@@ -77,25 +77,25 @@ public extension DestinationPickerFeature {
             }
         }
 
-        public var phase: DataPhase = .idle
-        public var searchQuery = ""
-        public var searchResults: IdentifiedArrayOf<SearchResultItem> = []
-        public var searchPhase: DataPhase = .idle
-        public var recents: [String] = []
-        public var locations: [FileItem] = []
-        public var files: [FileItem] = []
-        public var shareName: String?
-        @Presents public var newFolder: NewFolderFeature.State?
+        var phase: DataPhase = .idle
+        var searchQuery = ""
+        var searchResults: IdentifiedArrayOf<SearchResultItem> = []
+        var searchPhase: DataPhase = .idle
+        var recents: [String] = []
+        var locations: [FileItem] = []
+        var files: [FileItem] = []
+        var shareName: String?
+        @Presents var newFolder: NewFolderFeature.State?
 
-        public var crumbs: [PathCrumb] {
+        var crumbs: [PathCrumb] {
             PathCrumb.trail(for: directoryPath, shareName: shareName)
         }
 
-        public var destinationTrail: String {
+        var destinationTrail: String {
             PathTrail.text(destinationCrumbs.map(\.title).joined(separator: "/"))
         }
 
-        public var destinationName: String {
+        var destinationName: String {
             destinationCrumbs.last?.title ?? ""
         }
 
@@ -103,23 +103,23 @@ public extension DestinationPickerFeature {
             PathCrumb.trail(for: transferDestination, shareName: shareName)
         }
 
-        public var highlightedRow: String?
+        var highlightedRow: String?
 
-        public var sidebarRecents: [String] {
+        var sidebarRecents: [String] {
             Array(recents.prefix(Self.sidebarRecentLimit))
         }
 
-        public var activeLocation: String? {
+        var activeLocation: String? {
             guard !sidebarRecents.contains(directoryPath) else { return nil }
             return locations.map(\.id).first { $0 == directoryPath || directoryPath.hasPrefix("\($0)/") }
         }
 
-        public var canCreateFolder: Bool {
+        var canCreateFolder: Bool {
             !purpose.isPickingFile && !directoryPath.isEmpty && !showsSearchResults
                 && (currentAccess?.canCreateFolder ?? false)
         }
 
-        public var refusal: FileClipboard.Refusal? {
+        var refusal: FileClipboard.Refusal? {
             guard phase == .loaded else { return nil }
             switch purpose {
             case .move, .copy: return transferRefusal
@@ -132,31 +132,31 @@ public extension DestinationPickerFeature {
                 .refusal(into: transferDestination, canReceive: currentAccess?.canReceive(items) ?? false)
         }
 
-        public var displayedRecents: [String] {
+        var displayedRecents: [String] {
             recents.filter { $0 != directoryPath }
         }
 
-        public var showsRecentsSection: Bool {
+        var showsRecentsSection: Bool {
             navigationHistory.isEmpty && searchQuery.isEmpty && !displayedRecents.isEmpty
         }
 
-        public var showsLocationsSection: Bool {
+        var showsLocationsSection: Bool {
             navigationHistory.isEmpty && searchQuery.isEmpty && !directoryPath.isEmpty && !locations.isEmpty
         }
 
-        public var showsSearchResults: Bool {
+        var showsSearchResults: Bool {
             SearchTerm(searchQuery).isSearchable
         }
 
-        public var isRefiningSearch: Bool {
+        var isRefiningSearch: Bool {
             searchPhase == .loading && !searchResults.isEmpty
         }
 
-        public var isSearchTermTooShort: Bool {
+        var isSearchTermTooShort: Bool {
             SearchTerm(searchQuery).isTooShort
         }
 
-        public var displayedFolders: IdentifiedArrayOf<FileItem> {
+        var displayedFolders: IdentifiedArrayOf<FileItem> {
             let term = SearchTerm(searchQuery)
             guard term.isTooShort else { return folders }
             return folders.filter { folder in
@@ -199,15 +199,15 @@ public extension DestinationPickerFeature {
             directoryPath = startPath
         }
 
-        public var canNavigateBack: Bool {
+        var canNavigateBack: Bool {
             !navigationHistory.isEmpty
         }
 
-        public var transferDestination: String {
+        var transferDestination: String {
             selectedFolderPath ?? directoryPath
         }
 
-        public var canConfirm: Bool {
+        var canConfirm: Bool {
             switch purpose {
             case .move, .copy:
                 transferRefusal == nil

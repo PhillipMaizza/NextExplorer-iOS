@@ -1,6 +1,8 @@
 import ComposableArchitecture
 import CoreModels
 @testable import FilesFeature
+import FilesSupport
+import FilesSupportTestSupport
 import Foundation
 import Testing
 import TestUtils
@@ -12,8 +14,8 @@ import TestUtils
 struct BrowseSortAndVisibilityTests {
     private func makeState(
         shouldShowHiddenFiles: Bool = true,
-        sortOption: BrowseFeature.SortOption = .name,
-        sortDirection: BrowseFeature.SortDirection = .ascending,
+        sortOption: SortOption = .name,
+        sortDirection: SortDirection = .ascending,
         items: [FileItem] = []
     ) -> BrowseFeature.State {
         var state = BrowseFixtures.state(items: items)
@@ -28,8 +30,8 @@ struct BrowseSortAndVisibilityTests {
     // MARK: Sorting
 
     struct SortCase: Sendable, CustomTestStringConvertible {
-        let option: BrowseFeature.SortOption
-        let direction: BrowseFeature.SortDirection
+        let option: SortOption
+        let direction: SortDirection
         /// Listed in the opposite order of `expected`, so the sort has to move them.
         let items: [FileItem]
         let expected: [String]
@@ -107,10 +109,10 @@ struct BrowseSortAndVisibilityTests {
 
     @Test(
         "Folders sort before files whatever the option and direction",
-        arguments: [BrowseFeature.SortOption.name, .size, .dateModified, .kind],
-        [BrowseFeature.SortDirection.ascending, .descending]
+        arguments: [SortOption.name, .size, .dateModified, .kind],
+        [SortDirection.ascending, .descending]
     )
-    func foldersAlwaysSortBeforeFiles(option: BrowseFeature.SortOption, direction: BrowseFeature.SortDirection) {
+    func foldersAlwaysSortBeforeFiles(option: SortOption, direction: SortDirection) {
         let state = makeState(
             sortOption: option,
             sortDirection: direction,

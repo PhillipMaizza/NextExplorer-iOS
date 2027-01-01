@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import FilesClient
+import FilesSupport
 import FolderPickerFeature
 import Foundation
 import Localization
@@ -9,8 +10,6 @@ import Localization
 public struct VersionsFeature {
     @ObservableState
     public struct State: Equatable, Sendable {
-        public init() {}
-
         var histories: [FileItem.ID: FileVersionHistory] = [:]
         var isServerEnabled = false
         var errorMessage: String?
@@ -165,7 +164,7 @@ public struct VersionsFeature {
 
     static let textCharacterLimit = 200_000
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         Reduce(reduceVersions)

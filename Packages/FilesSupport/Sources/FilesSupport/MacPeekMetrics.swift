@@ -1,4 +1,5 @@
 #if os(macOS)
+    import CoreModels
     import DesignSystem
     import SwiftUI
 
@@ -19,6 +20,7 @@
         static let scrimDarkOpacity: Double = 0.55
         static let scrimLightOpacity: Double = 0.28
         public static let zoomScale: CGFloat = 0.94
+        public static let byteLimit: Int64 = .init(100 * ByteSize.mebibyte)
 
         public static func scrimOpacity(for colorScheme: ColorScheme) -> Double {
             colorScheme == .dark ? scrimDarkOpacity : scrimLightOpacity

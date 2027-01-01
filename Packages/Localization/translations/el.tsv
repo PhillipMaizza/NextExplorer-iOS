@@ -623,6 +623,7 @@ settings.rowUserManagement	Διαχείριση χρηστών
 settings.rowChangePassword	Αλλαγή κωδικού πρόσβασης
 settings.rowAddPassword	Προσθήκη κωδικού πρόσβασης
 settings.rowServer	Διακομιστής
+settings.rowBranding	Εταιρική ταυτότητα
 settings.storageFootnote	Οι φάκελοι κατεβαίνουν ως zip, χωρίς να μένει τίποτα στον διακομιστή. Η αφαίρεση λήψεων ή η εκκαθάριση της προσωρινής μνήμης επηρεάζει μόνο αυτήν τη συσκευή· τίποτα στον διακομιστή δεν αγγίζεται.
 settings.storageFootnoteMac	Η εκκαθάριση της προσωρινής μνήμης επηρεάζει μόνο αυτό το Mac· τίποτα στον διακομιστή δεν αγγίζεται.
 settings.removeAllDownloadsTitle	Αφαίρεση όλων των λήψεων;
@@ -650,7 +651,6 @@ settings.dateFormatShowTime	Εμφάνιση ώρας
 language.navigationTitle	Γλώσσα
 language.systemDefault	Προεπιλογή συστήματος
 language.systemDefaultSubtitle	Ακολούθηση της γλώσσας της συσκευής
-serverDetails.navigationTitle	Διακομιστής
 serverDetails.changeLogo	Αλλαγή εικονιδίου
 serverDetails.takePhoto	Λήψη φωτογραφίας
 serverDetails.chooseFromGallery	Μεταφόρτωση από τη Συλλογή

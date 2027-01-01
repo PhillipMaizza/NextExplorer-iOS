@@ -199,12 +199,12 @@ public struct CreatedShare: Equatable, Sendable, Decodable {
 /// Body for `POST /api/shares`. `userIds` is only sent when `target == .users`; the server
 /// ignores it otherwise. `expiresAt` must be in the future or the server 400s.
 public struct CreateShareLinkRequest: Equatable, Sendable {
-    public var sourcePath: String
+    public let sourcePath: String
     public var label: String?
     public var accessMode: ShareAccessMode
     public var target: ShareTarget
     public var password: String?
-    public var userIds: [String]
+    public let userIds: [String]
     public var expiresAt: Date?
     public var permissions: SharePermissions?
 
@@ -240,7 +240,7 @@ public struct UpdateShareRequest: Equatable, Sendable {
     public var target: ShareTarget
     public var expiresAt: Date?
     /// Only sent when `target == .users`; the server ignores it otherwise.
-    public var userIds: [String]
+    public let userIds: [String]
     public var password: PasswordChange
     public var permissions: SharePermissions?
 

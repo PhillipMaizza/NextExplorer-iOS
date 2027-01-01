@@ -85,11 +85,11 @@ struct SharedGroupKeychainStore: KeychainStore {
 /// The keychain access group the app and its Share Extension share. Read from the
 /// `AppIdentifierPrefix` key both Info.plists carry (`$(AppIdentifierPrefix)`); without it (a
 /// test host, a package test) there is no shared group and items stay where they always were.
-public enum KeychainSharing {
+enum KeychainSharing {
     static let sharedGroupSuffix = "\(AppIdentity.bundleIdentifier).shared"
     static let appGroupSuffix = AppIdentity.bundleIdentifier
 
-    public static var sharedAccessGroup: String? {
+    static var sharedAccessGroup: String? {
         AppIdentity.appIdentifierPrefix.map { $0 + sharedGroupSuffix }
     }
 

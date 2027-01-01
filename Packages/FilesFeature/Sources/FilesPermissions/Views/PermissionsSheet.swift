@@ -4,6 +4,7 @@ import DesignSystem
 import FilesClient
 import Localization
 import NetworkClient
+import SampleData
 import SwiftUI
 
 private enum Constants {

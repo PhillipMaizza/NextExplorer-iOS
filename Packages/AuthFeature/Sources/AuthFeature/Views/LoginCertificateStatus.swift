@@ -3,6 +3,7 @@ import CoreModels
 import DesignSystem
 import Localization
 import NetworkClient
+import NXTFoundation
 import SwiftUI
 
 /// "Using client certificate X · Change" on the login pages, so someone who picked the wrong

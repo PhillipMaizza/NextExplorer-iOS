@@ -1,6 +1,8 @@
 import ComposableArchitecture
 import CoreModels
 import FilesClient
+import FilesServerSettings
+import FilesSupport
 import Foundation
 import Localization
 
@@ -38,7 +40,7 @@ public struct ServerInfoFeature {
         }
 
         func showsOlderServerDot(on category: SettingsCategory) -> Bool {
-            (category == .serverInfo || category == .server) && !missingFeatures.isEmpty
+            category == .serverInfo && !missingFeatures.isEmpty
         }
 
         func shortServerNote(for category: SettingsCategory) -> String? {
@@ -67,8 +69,6 @@ public struct ServerInfoFeature {
     @Dependency(\.filesClient) var filesClient
 
     enum CancelID: Hashable { case serverUsage, volumeUsage }
-
-    public init() {}
 
     public var body: some ReducerOf<Self> {
         Reduce(reduceServerInfo)

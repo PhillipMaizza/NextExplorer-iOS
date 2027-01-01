@@ -4,7 +4,7 @@
 public struct Volume: Codable, Equatable, Identifiable, Sendable {
     public let name: String
     public let path: String
-    public let accessMode: String?
+    let accessMode: String?
 
     public var id: String {
         path

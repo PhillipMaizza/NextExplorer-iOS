@@ -1,0 +1,107 @@
+import ComposableArchitecture
+import CoreModels
+import FilesClient
+import Foundation
+import Localization
+import NXTFoundation
+
+@Reducer
+public struct UserVolumesFeature {
+    enum CancelID: Hashable {
+        case load
+        case save
+        case removal(String)
+    }
+
+    @ObservableState
+    public struct State: Equatable {
+        let serverURL: URL
+        internal(set) var userID: User.ID
+        var volumes: IdentifiedArrayOf<UserVolume> = []
+        var phase: DataPhase = .idle
+        var volumeToRemove: UserVolume?
+        var removingVolumeIDs: Set<String> = []
+        var sheet: VolumeSheetState?
+
+        init(serverURL: URL, userID: User.ID) {
+            self.serverURL = serverURL
+            self.userID = userID
+        }
+    }
+
+    public enum Action: BindableAction, Equatable, Sendable {
+        case binding(BindingAction<State>)
+        case delegate(Delegate)
+        case load
+        case volumesResponse(Result<[UserVolume], FilesClientError>)
+        case addVolumeButtonTapped
+        case editVolumeButtonTapped(UserVolume)
+        case volumeSheetDismissed
+        case volumeBrowseRequested(String?)
+        case volumeBrowseLoaded(AdminDirectoryListing)
+        case volumeBrowseFailed(String)
+        case volumePathSelected(String)
+        case volumeSubmitButtonTapped
+        case volumeResponse(Result<UserVolume, FilesClientError>)
+        case removeVolumeButtonTapped(UserVolume)
+        case removeVolumeConfirmed
+        case removeVolumeCancelled
+        case removeVolumeResponse(UserVolume, Result<Bool, FilesClientError>)
+
+        @CasePathable
+        public enum Delegate: Equatable, Sendable {
+            case toast(String)
+            case failed(String)
+        }
+    }
+
+    @Dependency(\.filesClient) var filesClient
+
+    init() {}
+
+    public var body: some ReducerOf<Self> {
+        BindingReducer()
+        Reduce(reduceLoading)
+        Reduce(reduceVolumeSheet)
+        Reduce(reduceVolumeBrowse)
+        Reduce(reduceVolumeSave)
+        Reduce(reduceVolumeRemoval)
+    }
+}
+
+extension UserVolumesFeature {
+    struct VolumeSheetState: Equatable, Sendable {
+        var userID: String
+        var editingVolumeID: String?
+        var label = ""
+        var selectedPath = ""
+        var accessMode: ShareAccessMode = .readwrite
+        var isSubmitting = false
+        var errorMessage: String?
+        var browsePhase: DataPhase = .idle
+        var listing: AdminDirectoryListing?
+        var otherVolumes: [UserVolume] = []
+
+        var isEditing: Bool {
+            editingVolumeID != nil
+        }
+
+        var isSubmitEnabled: Bool {
+            !label.trimmed.isEmpty && !selectedPath.trimmed.isEmpty && !isSubmitting && labelError == nil
+                && pathError == nil
+        }
+
+        var labelError: String? {
+            if ReservedVolumeLabel.contains(label) {
+                return L10n.UserDetail.volumeErrorReservedLabel(label.trimmed)
+            }
+            return otherVolumes.contains { $0.label == label.trimmed } ? L10n.UserDetail.volumeErrorLabelTaken : nil
+        }
+
+        var pathError: String? {
+            guard !isEditing, !selectedPath.trimmed.isEmpty else { return nil }
+            let path = URL(fileURLWithPath: selectedPath).standardizedFileURL.path
+            return otherVolumes.contains { $0.path == path } ? L10n.UserDetail.volumeErrorPathTaken : nil
+        }
+    }
+}

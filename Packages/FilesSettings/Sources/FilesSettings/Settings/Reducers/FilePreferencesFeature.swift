@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import FilesClient
+import FilesSupport
 import FolderPickerFeature
 import Foundation
 import ShareUploads
@@ -33,8 +34,6 @@ public struct FilePreferencesFeature {
     @Dependency(\.launchFolders) var launchFolders
 
     enum CancelID: Hashable { case preferences }
-
-    public init() {}
 
     public var body: some ReducerOf<Self> {
         Reduce(reducePreferences)

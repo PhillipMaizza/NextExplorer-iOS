@@ -1,7 +1,11 @@
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
+import FilesPreview
+import FilesSettings
+import FilesSupport
 import Foundation
+import NXTFoundation
 
 public extension BrowseFeature.State {
     struct ServerCapabilities: OptionSet, Equatable, Sendable {
@@ -13,11 +17,11 @@ public extension BrowseFeature.State {
 
         /// Personal folders are on (`features.personal.enabled`). Only the root screen asks, since
         /// the root volume listing never includes the account's own folder.
-        public static let personalSpace = Self(rawValue: 1 << 0)
+        static let personalSpace = Self(rawValue: 1 << 0)
         /// A trash (any server since mid September 2026): the root offers a Trash row.
-        public static let trash = Self(rawValue: 1 << 1)
-        public static let userVolumes = Self(rawValue: 1 << 2)
-        public static let versions = Self(rawValue: 1 << 3)
+        static let trash = Self(rawValue: 1 << 1)
+        static let userVolumes = Self(rawValue: 1 << 2)
+        static let versions = Self(rawValue: 1 << 3)
     }
 
     struct ListingFacts: OptionSet, Equatable, Sendable {
@@ -29,15 +33,15 @@ public extension BrowseFeature.State {
 
         /// A favorites answer has landed. Until then `favoritePaths` says nothing, and toggling a star
         /// would re add a folder that is already a favorite, resetting its label, icon and color.
-        public static let favoritesLoaded = Self(rawValue: 1 << 0)
+        static let favoritesLoaded = Self(rawValue: 1 << 0)
         /// The items on screen are the cache first paint of a load that has not answered yet, not
         /// something a live load confirmed: a real server error must not keep them (rule #11). Not
         /// derivable from `phase` and `dataSource`: a refresh over live items is also `.loading` and
         /// `.live`, and only this tells those items apart from an unconfirmed saved copy.
-        public static let cachePaint = Self(rawValue: 1 << 1)
+        static let cachePaint = Self(rawValue: 1 << 1)
         /// Pushed from the Offline tab: the screen offers only what works on files kept on the device
         /// (copy, share, save, remove from offline), so its access is narrowed when it lands.
-        public static let keptOffline = Self(rawValue: 1 << 2)
+        static let keptOffline = Self(rawValue: 1 << 2)
     }
 
     enum NameSheet: Equatable, Sendable {
@@ -52,23 +56,8 @@ public extension BrowseFeature.State {
             self.rawValue = rawValue
         }
 
-        public static let fileAction = Self(rawValue: 1 << 0)
-        public static let bulkAction = Self(rawValue: 1 << 1)
-    }
-
-    struct PreviewTraits: OptionSet, Equatable, Sendable {
-        public let rawValue: Int
-
-        public init(rawValue: Int) {
-            self.rawValue = rawValue
-        }
-
-        /// The open file came from a search hit, not this folder's listing: it can live in another
-        /// folder or be hidden here, so its gallery holds it alone.
-        public static let outsideListing = Self(rawValue: 1 << 0)
-        /// The gallery handed a text file to the editor (its Edit button): the cover shows the editor
-        /// for `previewItem` until it closes back to the gallery.
-        public static let editing = Self(rawValue: 1 << 1)
+        static let fileAction = Self(rawValue: 1 << 0)
+        static let bulkAction = Self(rawValue: 1 << 1)
     }
 
     var isPersonalSpaceEnabled: Bool {
@@ -183,7 +172,7 @@ public extension BrowseFeature.State {
         preview.previewItem
     }
 
-    internal var previewTraits: PreviewTraits {
+    internal var previewTraits: BrowsePreviewFeature.State.PreviewTraits {
         preview.previewTraits
     }
 
@@ -207,7 +196,7 @@ public extension BrowseFeature.State {
         preview.savingTexts
     }
 
-    internal var textSaveConflict: TextSaveConflict? {
+    internal var textSaveConflict: BrowsePreviewFeature.State.TextSaveConflict? {
         preview.textSaveConflict
     }
 

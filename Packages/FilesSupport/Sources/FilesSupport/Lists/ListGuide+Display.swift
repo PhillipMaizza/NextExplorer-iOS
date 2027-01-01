@@ -9,7 +9,7 @@ struct ListGuideBullet {
 }
 
 extension ListGuide {
-    public var title: String {
+    var title: String {
         switch self {
         case .favorites: L10n.EmptyGuide.favoritesTitle
         case .sharedByMe: L10n.EmptyGuide.sharedTitle
@@ -32,7 +32,7 @@ extension ListGuide {
         }
     }
 
-    public var icon: Image {
+    var icon: Image {
         switch self {
         case .favorites: IconKit.star
         case .sharedByMe, .sharedWithMe: IconKit.link

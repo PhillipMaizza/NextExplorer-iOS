@@ -14,7 +14,7 @@ public struct OfflineManageFeature {
 
         public init() {}
 
-        public var totalBytes: Int64 {
+        var totalBytes: Int64 {
             usages.reduce(Int64(0)) { $0 + $1.sizeBytes }
         }
 

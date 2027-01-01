@@ -1,4 +1,5 @@
 import Foundation
+import NXTFoundation
 
 /// Server side thumbnail generation config from `GET /api/settings` (admin only). Controls
 /// how `GET /api/thumbnails/*` builds images for every client. Verified against

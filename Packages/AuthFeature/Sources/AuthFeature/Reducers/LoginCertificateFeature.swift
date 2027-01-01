@@ -12,10 +12,10 @@ public struct LoginCertificateFeature {
 
     @ObservableState
     public struct State: Equatable {
-        public var prompt: LoginFormFeature.CertificatePrompt?
-        public var inUse: ClientCertificateSummary?
-        @Presents public var sheet: ClientCertificateFeature.State?
-        @Presents public var serverTrust: AlertState<Action.ServerTrust>?
+        var prompt: LoginFormFeature.CertificatePrompt?
+        var inUse: ClientCertificateSummary?
+        @Presents var sheet: ClientCertificateFeature.State?
+        @Presents var serverTrust: AlertState<Action.ServerTrust>?
 
         public init(
             prompt: LoginFormFeature.CertificatePrompt? = nil,
@@ -52,7 +52,7 @@ public struct LoginCertificateFeature {
 
     @Dependency(\.clientCertificateClient) var clientCertificateClient
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         Reduce { state, action in

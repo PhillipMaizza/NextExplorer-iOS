@@ -5,6 +5,8 @@ import ComposableArchitecture
 import CoreModels
 import FilesClient
 import FilesFeature
+import FilesSettings
+import FilesSupport
 import Foundation
 import Localization
 import Testing

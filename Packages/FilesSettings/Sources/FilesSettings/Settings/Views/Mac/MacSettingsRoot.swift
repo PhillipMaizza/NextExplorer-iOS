@@ -1,7 +1,9 @@
 #if os(macOS)
     import ComposableArchitecture
     import DesignSystem
+    import FilesSupport
     import Localization
+    import NXTSwiftUI
     import SwiftUI
 
     private enum Metrics {
@@ -40,7 +42,7 @@
         var body: some View {
             MacSettingsShell {
                 Section {
-                    ForEach(SettingsCategory.visibleToEveryone(isAdmin: store.user.isAdmin)) { sidebarRow($0) }
+                    ForEach(SettingsCategory.visibleToEveryone) { sidebarRow($0) }
                 }
                 if store.user.isAdmin {
                     Section(L10n.Settings.sectionAdmin) {

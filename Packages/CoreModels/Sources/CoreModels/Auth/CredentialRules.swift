@@ -1,4 +1,5 @@
 import Foundation
+import NXTFoundation
 
 public enum CredentialRules {
     /// The backend rejects anything shorter with `VALIDATION_PASSWORD_TOO_SHORT`.

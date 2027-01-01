@@ -49,7 +49,7 @@
             self.action = action
         }
 
-        public let isRefreshing: Bool
+        let isRefreshing: Bool
         let action: () -> Void
 
         public var body: some View {

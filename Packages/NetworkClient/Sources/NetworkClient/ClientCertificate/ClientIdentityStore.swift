@@ -4,7 +4,7 @@ import Keychain
 
 public final class ClientIdentityStore: @unchecked Sendable {
     private struct Record: Codable, Equatable {
-        var pkcs12: Data
+        let pkcs12: Data
         var passphrase: String
         var summary: ClientCertificateSummary
     }
@@ -29,15 +29,15 @@ public final class ClientIdentityStore: @unchecked Sendable {
         case allRemoved
     }
 
-    public init(keychain: KeychainClient) {
+    init(keychain: KeychainClient) {
         self.keychain = keychain
     }
 
-    public static let shared = ClientIdentityStore(keychain: .live(configuration: .clientIdentity))
+    static let shared = ClientIdentityStore(keychain: .live(configuration: .clientIdentity))
 
     /// Validates and saves `pkcs12` for `origin`, replacing any certificate already there.
     @discardableResult
-    public func install(
+    func install(
         pkcs12: Data,
         passphrase: String,
         for origin: ClientCertificateOrigin
@@ -63,7 +63,7 @@ public final class ClientIdentityStore: @unchecked Sendable {
     /// and removed at a session boundary (the keychain wrapper has no way to list its items).
     /// Also counts every origin this process has looked up, so a keychain that can't be read at
     /// that moment never hides a certificate from removal.
-    public func installedOrigins() -> Set<ClientCertificateOrigin> {
+    func installedOrigins() -> Set<ClientCertificateOrigin> {
         lock.withLock {
             let known = entries.compactMap { origin, entry in
                 if case .stored = entry {
@@ -79,7 +79,7 @@ public final class ClientIdentityStore: @unchecked Sendable {
     /// Removes every certificate except those for `keep`: the servers an account is still
     /// signed in to. Signing out of the last account passes an empty set, so the next person to
     /// use the device can't reach an mTLS server with the previous user's identity.
-    public func removeAll(except keep: Set<ClientCertificateOrigin>) {
+    func removeAll(except keep: Set<ClientCertificateOrigin>) {
         let removing = installedOrigins().subtracting(keep)
         for origin in removing {
             remove(for: origin)
@@ -91,7 +91,7 @@ public final class ClientIdentityStore: @unchecked Sendable {
 
     /// A failed keychain delete leaves the certificate in place, so the caller reading the summary
     /// back sees the truth instead of a "None" that would come back on the next launch.
-    public func remove(for origin: ClientCertificateOrigin) {
+    func remove(for origin: ClientCertificateOrigin) {
         guard (try? keychain.delete(origin.keychainKey)) != nil else { return }
         try? updateIndex { $0.remove(origin) }
         setEntry(.missing, for: origin)
@@ -135,12 +135,12 @@ public final class ClientIdentityStore: @unchecked Sendable {
     }
 
     /// Cheap enough for a view to ask: no key derivation, at most one keychain read per origin.
-    public func summary(for origin: ClientCertificateOrigin) -> ClientCertificateSummary? {
+    func summary(for origin: ClientCertificateOrigin) -> ClientCertificateSummary? {
         guard case let .stored(record, _) = entry(for: origin) else { return nil }
         return record.summary
     }
 
-    public func hasCertificate(for url: URL) -> Bool {
+    func hasCertificate(for url: URL) -> Bool {
         guard let origin = ClientCertificateOrigin(url: url) else { return false }
         return summary(for: origin) != nil
     }
@@ -207,6 +207,6 @@ public final class ClientIdentityStore: @unchecked Sendable {
     }
 }
 
-public extension KeychainConfiguration {
+extension KeychainConfiguration {
     static let clientIdentity = KeychainConfiguration(service: "app.nextplorer.clientIdentity")
 }

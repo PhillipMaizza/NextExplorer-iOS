@@ -41,7 +41,7 @@ private enum Constants {
 public final class DocumentThumbnailStore {
     static let shared = DocumentThumbnailStore()
 
-    public enum State {
+    enum State {
         /// Being fetched/rendered, not asked for yet, or not downloaded on a metered network (its
         /// next appearance asks again). The cell shows the kind's icon.
         case loading
@@ -59,15 +59,13 @@ public final class DocumentThumbnailStore {
 
     @MainActor
     @Observable
-    public final class Entry {
+    final class Entry {
         var state: State = .loading
     }
 
     private var entries: [String: Entry] = [:]
     private var order: [String] = []
     private var tasks: [String: Task<Void, Never>] = [:]
-
-    init() {}
 
     /// Whether `item` gets a drawn first page: a PDF, or a document Quick Look can draw, within its
     /// kind's size cap. One rule for every list row and grid tile.
@@ -104,7 +102,7 @@ public final class DocumentThumbnailStore {
         return entry
     }
 
-    public struct Services: Sendable {
+    struct Services: Sendable {
         let serverURL: URL
         let filesClient: FilesClient
         let cache: DocumentThumbnailCache
@@ -112,15 +110,15 @@ public final class DocumentThumbnailStore {
         let offlineFiles: OfflineFileStore
     }
 
-    public struct Conditions: Sendable {
+    struct Conditions: Sendable {
         let now: Date
         var isMetered = false
         var scope = CacheAccountScope.current
     }
 
-    public struct LoadContext: Sendable {
+    struct LoadContext: Sendable {
         let key: String
-        public let item: FileItem
+        let item: FileItem
         let services: Services
         let conditions: Conditions
         let wipeStamp: Int
@@ -169,7 +167,7 @@ public final class DocumentThumbnailStore {
     }
 
     @discardableResult
-    public func load(
+    func load(
         entry: Entry,
         key: String,
         item: FileItem,

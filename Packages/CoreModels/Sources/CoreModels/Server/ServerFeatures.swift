@@ -177,7 +177,7 @@ public struct ServerFeatures: Equatable, Sendable, Decodable {
 /// The `trash` section of `GET /api/features`.
 public struct TrashAvailability: Equatable, Sendable, Decodable {
     public let isEnabled: Bool
-    public let retentionDays: Int?
+    let retentionDays: Int?
 
     public init(isEnabled: Bool, retentionDays: Int?) {
         self.isEnabled = isEnabled

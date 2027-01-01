@@ -18,7 +18,7 @@ private enum Constants {
 /// The host keeps its navigation bar for the back button and toolbar actions, but with the
 /// system title hidden (`.navigationBarTitleDisplayMode(.inline)` + no title text).
 public struct PinnedTitleSearchHeader<Accessory: View>: View {
-    public let title: String
+    let title: String
     /// The selection count shown in place of `title` while selecting (`nil` otherwise). It swaps in
     /// and out with the selection circles, in the same step and motion, not when select mode flips.
     var selectionTitle: String?

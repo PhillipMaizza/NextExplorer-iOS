@@ -5,6 +5,39 @@
       location = "group:Packages/SampleData">
    </FileRef>
    <FileRef
+      location = "group:Packages/FilesArchiveReader">
+   </FileRef>
+   <FileRef
+      location = "group:Packages/FilesTextViewer">
+   </FileRef>
+   <FileRef
+      location = "group:Packages/FilesMediaPlayer">
+   </FileRef>
+   <FileRef
+      location = "group:Packages/FilesShared">
+   </FileRef>
+   <FileRef
+      location = "group:Packages/FilesShareLinks">
+   </FileRef>
+   <FileRef
+      location = "group:Packages/FilesSpotlight">
+   </FileRef>
+   <FileRef
+      location = "group:Packages/FilesTrash">
+   </FileRef>
+   <FileRef
+      location = "group:Packages/FilesTransfers">
+   </FileRef>
+   <FileRef
+      location = "group:Packages/FilesPreview">
+   </FileRef>
+   <FileRef
+      location = "group:Packages/FilesArchive">
+   </FileRef>
+   <FileRef
+      location = "group:Packages/FilesServerSettings">
+   </FileRef>
+   <FileRef
       location = "group:Packages/TipJarFeature">
    </FileRef>
    <FileRef

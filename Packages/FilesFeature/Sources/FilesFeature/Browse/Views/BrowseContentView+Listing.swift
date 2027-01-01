@@ -3,7 +3,11 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import FilesClient
+import FilesSettings
+import FilesSupport
+import FilesTransfers
 import Localization
+import NXTSwiftUI
 import PhotosUI
 import SwiftUI
 

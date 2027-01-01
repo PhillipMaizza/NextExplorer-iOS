@@ -1,6 +1,7 @@
 import CoreModels
 import DesignSystem
 import Localization
+import SampleData
 import SwiftUI
 
 private enum Metrics {

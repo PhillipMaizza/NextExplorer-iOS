@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import FilesClient
+import FilesSupport
 import Foundation
 
 @Reducer
@@ -15,7 +16,7 @@ public struct BrowseDeleteFeature {
         var directoryPath: String
     }
 
-    public enum Phase: Equatable, Sendable {
+    enum Phase: Equatable, Sendable {
         case idle
         case confirming(Target, BrowseFeature.DeleteImpactCheck)
     }
@@ -51,8 +52,6 @@ public struct BrowseDeleteFeature {
 
     @Dependency(\.filesClient) var filesClient
     @Dependency(\.continuousClock) var clock
-
-    public init() {}
 
     public var body: some ReducerOf<Self> {
         Reduce(reduceDelete)

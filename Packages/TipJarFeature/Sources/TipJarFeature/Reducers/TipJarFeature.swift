@@ -20,9 +20,9 @@ public struct TipJarFeature {
 
     @ObservableState
     public struct State: Equatable {
-        public var productsPhase: DataPhase
-        public var products: [TipProduct]
-        public var purchase: Purchase
+        var productsPhase: DataPhase
+        var products: [TipProduct]
+        var purchase: Purchase
 
         var purchasingID: String? {
             if case let .purchasing(id) = purchase {

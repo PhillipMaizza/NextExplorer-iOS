@@ -3,8 +3,11 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import FilesClient
+import FilesSettings
+import FilesSupport
 import FolderPickerFeature
 import Localization
+import NXTSwiftUI
 import SwiftUI
 
 /// The sheets and alerts a file action raises, over whichever surface is frontmost: the list, or
@@ -312,8 +315,12 @@ struct BrowseListSheets: ViewModifier {
                 store.isConfirmingBulkDelete && BrowseDeleteCopy.isReady(store.deleteImpactCheck)
             )) { bulkDeleteAlert }
             .dsSheet(isPresented: $isSortSheetPresented) { sortSheet }
-            .dsSheet(isPresented: newFolderBinding) { newFolderSheet }
-            .dsSheet(isPresented: newFileBinding) { newFileSheet }
+            .dsSheet(isPresented: cancelling(store.isNewFolderSheetPresented, .newItem(.newFolderCancelled))) {
+                newFolderSheet
+            }
+            .dsSheet(isPresented: cancelling(store.isNewFileSheetPresented, .newItem(.newFileCancelled))) {
+                newFileSheet
+            }
             .offlineRemovalAlert(
                 store.previewItem == nil ? store.offlineRemoval : nil,
                 onConfirm: { store.send(.offline(.offlineRemovalConfirmed), animation: DSMotion.listDiff) },
@@ -336,7 +343,7 @@ struct BrowseListSheets: ViewModifier {
 
     private var sortSheet: some View {
         SortSheet(
-            options: BrowseFeature.SortOption.allCases,
+            options: SortOption.allCases,
             sortOption: store.sortOption,
             sortDirection: store.sortDirection,
             onSelectOption: { store.send(.sortOptionChanged($0), animation: DSMotion.listChange) },
@@ -377,14 +384,6 @@ struct BrowseListSheets: ViewModifier {
             onConfirm: { store.send(.newFileConfirmed($0)) },
             onCancel: { store.send(.newItem(.newFileCancelled)) }
         )
-    }
-
-    private var newFileBinding: Binding<Bool> {
-        cancelling(store.isNewFileSheetPresented, .newItem(.newFileCancelled))
-    }
-
-    private var newFolderBinding: Binding<Bool> {
-        cancelling(store.isNewFolderSheetPresented, .newItem(.newFolderCancelled))
     }
 
     private func cancelling(_ isPresented: Bool, _ action: BrowseFeature.Action) -> Binding<Bool> {

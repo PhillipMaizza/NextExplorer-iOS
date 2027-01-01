@@ -70,6 +70,25 @@ struct OfflineSelectionFeatureTests {
     }
 
     @Test
+    func retryAfterAFailedListingLoadsItAgain() async {
+        let attempts = LockIsolated(0)
+        let result = listing([])
+        let store = makeStore {
+            $0.filesClient.browse = { _, _ in
+                if attempts.withValue({ $0 += 1; return $0 }) == 1 {
+                    throw FilesClientError.offline
+                }
+                return result
+            }
+        }
+
+        await store.send(.onAppear) { $0.phase = .loading }
+        await store.receive(\.itemsResponse.failure) { $0.phase = .failed(L10n.Offline.selectionLoadFailed) }
+        await store.send(.retryButtonTapped) { $0.phase = .loading }
+        await store.receive(\.itemsResponse.success) { $0.phase = .loaded }
+    }
+
+    @Test
     func listedFoldersShowTheirIndexedSizeBeforeAnySelection() async {
         let docs = folder(TestFolder.docs)
         let result = listing([docs])

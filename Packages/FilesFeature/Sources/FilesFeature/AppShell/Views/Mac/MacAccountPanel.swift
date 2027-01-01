@@ -3,6 +3,8 @@
     import CoreModels
     import DesignSystem
     import FilesClient
+    import FilesSettings
+    import FilesSupport
     import SwiftUI
 
     private enum Metrics {

@@ -1,3 +1,4 @@
+import NXTFoundation
 import SwiftUI
 
 /// Bridges the backend's favorite `icon` string (a Heroicon component name, optionally

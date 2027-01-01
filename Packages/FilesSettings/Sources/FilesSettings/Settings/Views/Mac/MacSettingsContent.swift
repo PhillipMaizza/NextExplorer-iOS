@@ -2,6 +2,7 @@
     import ComposableArchitecture
     import CoreModels
     import DesignSystem
+    import SampleData
     import SwiftUI
 
     /// The Settings screens for the Mac's own Settings window (⌘,), drawn as native grouped

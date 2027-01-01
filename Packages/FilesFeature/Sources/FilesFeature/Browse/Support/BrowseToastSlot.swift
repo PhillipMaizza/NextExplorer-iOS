@@ -1,4 +1,5 @@
 import ComposableArchitecture
+import FilesSettings
 import Foundation
 
 public struct BrowseToastSlot: Equatable, Sendable {

@@ -1,5 +1,6 @@
 #if os(iOS)
     import DesignSystem
+    import FilesTransfers
     import Localization
     import SwiftUI
 

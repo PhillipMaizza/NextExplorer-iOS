@@ -1,3 +1,4 @@
+import FilesSupport
 import SwiftUI
 
 /// What a slide across the Offline tab knows each item by: pinned items and saved files share one
@@ -6,7 +7,7 @@ public enum OfflineTabSweepID {
     private static let pinnedPrefix = "pinned:"
     private static let downloadPrefix = "saved:"
 
-    public static func pinned(_ path: String) -> String {
+    static func pinned(_ path: String) -> String {
         pinnedPrefix + path
     }
 

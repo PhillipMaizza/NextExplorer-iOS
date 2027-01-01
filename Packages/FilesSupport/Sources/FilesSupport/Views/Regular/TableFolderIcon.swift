@@ -12,10 +12,10 @@ public struct TableFolderIcon: View {
         self.size = size
     }
 
-    public let image: Image
+    let image: Image
     let tint: Color
     var isFilled = true
-    public var size: CGFloat = BrowseTableMetrics.iconSize
+    var size: CGFloat = BrowseTableMetrics.iconSize
 
     public var body: some View {
         image

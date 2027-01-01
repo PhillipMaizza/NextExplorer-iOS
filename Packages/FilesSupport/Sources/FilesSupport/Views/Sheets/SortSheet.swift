@@ -196,32 +196,6 @@ public struct SortSheet<Option: Hashable, Direction: Hashable>: View {
     let onSelectDirection: (Direction) -> Void
     let onDismiss: () -> Void
 
-    public init(
-        options: [Option],
-        directions: [Direction],
-        sortOption: Option,
-        sortDirection: Direction,
-        optionIcon: @escaping (Option) -> Image,
-        optionTitle: @escaping (Option) -> String,
-        directionIcon: @escaping (Direction) -> Image,
-        directionTitle: @escaping (Direction) -> String,
-        onSelectOption: @escaping (Option) -> Void,
-        onSelectDirection: @escaping (Direction) -> Void,
-        onDismiss: @escaping () -> Void
-    ) {
-        self.options = options
-        self.directions = directions
-        self.sortOption = sortOption
-        self.sortDirection = sortDirection
-        self.optionIcon = optionIcon
-        self.optionTitle = optionTitle
-        self.directionIcon = directionIcon
-        self.directionTitle = directionTitle
-        self.onSelectOption = onSelectOption
-        self.onSelectDirection = onSelectDirection
-        self.onDismiss = onDismiss
-    }
-
     public var body: some View {
         DSDynamicHeightSheet {
             content

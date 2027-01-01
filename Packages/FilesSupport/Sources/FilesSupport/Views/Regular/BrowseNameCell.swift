@@ -2,6 +2,7 @@ import AppStorageKeys
 import CoreModels
 import DesignSystem
 import Localization
+import SampleData
 import SwiftUI
 
 private enum Constants {
@@ -49,8 +50,8 @@ public struct BrowseNameCell: View {
         self.onRenameCancel = onRenameCancel
     }
 
-    public let item: FileItem
-    public let title: String
+    let item: FileItem
+    let title: String
     var glyph = IconKit.folderFill
     var serverURL: URL?
     var isRenaming = false

@@ -2,6 +2,8 @@ import ComposableArchitecture
 import CoreModels
 import FilesClient
 @testable import FilesFeature
+@testable import FilesSupport
+import FilesSupportTestSupport
 import Foundation
 import Localization
 import Testing
@@ -69,7 +71,7 @@ struct BrowseSavedSearchTests {
         let offline = OfflineFileStore.inMemory()
         offline.setPinnedRoots([OfflinePinnedRoot(path: photo.id, isDirectory: false)])
 
-        let items = BrowseFeature.savedAndKeptItems(
+        let items = SavedSearch.savedAndKeptItems(
             under: TestFolder.docs,
             serverURL: BrowseTestSupport.serverURL,
             directoryCacheStore: savedListings(),
@@ -94,17 +96,17 @@ struct BrowseSavedSearchTests {
             return listings[path]
         }
 
-        let items = BrowseFeature.savedItems(under: [TestFolder.docs], folderLimit: 10, itemLimit: 10, read: read)
+        let items = SavedSearch.savedItems(under: [TestFolder.docs], folderLimit: 10, itemLimit: 10, read: read)
         #expect(Set(items.map(\.id)) == Set([trips.id, unopened.id, photo.id, deepPhoto.id]))
         #expect(reads.value == [TestFolder.docs, TestPath.docsTrips, Constants.unopenedPath])
 
         reads.setValue([])
-        #expect(BrowseFeature.savedItems(under: [""], folderLimit: 2, itemLimit: 10, read: read).count == 4)
+        #expect(SavedSearch.savedItems(under: [""], folderLimit: 2, itemLimit: 10, read: read).count == 4)
         #expect(reads.value == ["", TestFolder.docs])
 
         // The item limit stops the walk too, keeping only what fits.
         reads.setValue([])
-        #expect(BrowseFeature.savedItems(under: [TestFolder.docs], folderLimit: 10, itemLimit: 2, read: read)
+        #expect(SavedSearch.savedItems(under: [TestFolder.docs], folderLimit: 10, itemLimit: 2, read: read)
             .map(\.id) == [
                 trips.id,
                 unopened.id,

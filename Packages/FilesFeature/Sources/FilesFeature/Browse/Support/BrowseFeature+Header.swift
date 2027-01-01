@@ -1,4 +1,5 @@
 import CoreModels
+import FilesSupport
 
 extension BrowseFeature.State {
     var headerSubtitle: String? {

@@ -1,0 +1,309 @@
+import ComposableArchitecture
+import CoreModels
+import DesignSystem
+import FilesSupport
+import Localization
+import SwiftUI
+
+private enum Metrics {
+    static let avatarSize: CGFloat = .size56
+    static let fieldWidth: CGFloat = 300
+    static let tallRowHeight: CGFloat = .size64
+}
+
+struct RegularUserDetailForm: View {
+    @Bindable var store: StoreOf<UserDetailFeature>
+    let hasVolumesTab: Bool
+
+    private var user: User {
+        store.user
+    }
+
+    private var tabs: [UserDetailFeature.DetailTab] {
+        UserDetailFeature.DetailTab.allCases.filter { $0 != .volumes || hasVolumesTab }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: .space16) {
+            header
+            switch store.tab {
+            case .profile: profileTab
+            case .security: securityTab
+            case .volumes: volumesTab
+            }
+            if let error = store.errorMessage {
+                DSNote(error, kind: .error)
+            }
+        }
+    }
+
+    private var header: some View {
+        HStack(spacing: .space12) {
+            AvatarView.person(user.displayLabel, size: Metrics.avatarSize)
+            VStack(alignment: .leading, spacing: .space4) {
+                Text(user.displayLabel)
+                    .type(.headline4)
+                Text(user.email ?? "")
+                    .type(.body3(.regular), style: .secondary)
+            }
+            .lineLimit(1)
+            Spacer(minLength: .space16)
+            DSSegmentedControl(
+                L10n.UserManagement.tabProfile,
+                options: tabs,
+                selection: $store.tab.sending(\.tabChanged)
+            ) { $0.title }
+        }
+        .padding(.horizontal, .space4)
+    }
+
+    private var profileTab: some View {
+        VStack(alignment: .leading, spacing: .space8) {
+            FormGroup(L10n.UserDetail.sectionGeneralInfo) {
+                profileFieldRows
+            }
+            profileNotes
+            HStack {
+                Spacer(minLength: .zero)
+                RegularPaneSaveButton(
+                    title: L10n.UserDetail.profileSave,
+                    isSaving: store.isSavingProfile,
+                    isEnabled: store.isProfileSaveEnabled
+                ) { store.send(.saveProfileButtonTapped) }
+            }
+            FormGroup(L10n.UserDetail.sectionRoles) {
+                roleRow
+            }
+            .padding(.top, .space8)
+            if !store.isOwnAccount {
+                dangerZone
+                    .padding(.top, .space16)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var profileFieldRows: some View {
+        profileField(
+            L10n.UserDetail.profileDisplayNameField,
+            prompt: L10n.UserDetail.profileDisplayNamePlaceholder,
+            text: $store.editDisplayName
+        )
+        profileField(
+            L10n.UserDetail.profileUsernameField,
+            prompt: L10n.UserDetail.profileUsernamePlaceholder,
+            text: $store.editUsername
+        )
+        profileField(
+            L10n.UserDetail.profileEmailField,
+            prompt: L10n.UserDetail.profileEmailPlaceholder,
+            text: $store.editEmail
+        )
+    }
+
+    private var roleRow: some View {
+        FormRow {
+            FormRowTitle(
+                title: L10n.UserDetail.roleAdmin,
+                subtitle: user.isAdmin ? L10n.UserDetail.roleAdminLocked : L10n.UserDetail.roleAdminSubtitle,
+                icon: IconKit.shield
+            )
+        } control: {
+            if store.isUpdatingRoles {
+                DSSpinner(size: .small)
+            } else if !user.isAdmin {
+                Button(L10n.UserDetail.roleGrantAdmin) { store.send(.grantAdminButtonTapped) }
+                    .buttonStyle(.regularDS(.secondary, size: .small))
+            }
+        }
+        .frame(minHeight: Metrics.tallRowHeight)
+    }
+
+    private var dangerZone: some View {
+        VStack(alignment: .leading, spacing: .space8) {
+            Text(L10n.UserDetail.dangerZoneTitle)
+                .type(.body2(.semibold))
+                .foregroundStyle(Color.negativeText)
+                .padding(.horizontal, .space4)
+                .accessibilityAddTraits(.isHeader)
+            FormGroup {
+                FormRow {
+                    FormRowTitle(
+                        title: L10n.UserDetail.dangerZoneRemoveUser,
+                        subtitle: L10n.UserDetail.dangerZoneSubtitle,
+                        icon: IconKit.delete
+                    )
+                } control: {
+                    Button(L10n.UserDetail.dangerZoneRemoveUser, role: .destructive) {
+                        store.send(.deleteUserButtonTapped(user))
+                    }
+                    .buttonStyle(.regularDS(.outline, size: .small))
+                }
+                .frame(minHeight: Metrics.tallRowHeight)
+            }
+        }
+    }
+
+    private var securityTab: some View {
+        VStack(alignment: .leading, spacing: .space16) {
+            FormGroup(L10n.UserDetail.sectionLocalPassword) {
+                FormRow {
+                    Text(user.hasLocalPassword ? L10n.UserDetail.passwordHasLocal : L10n.UserDetail.passwordSSOOnly)
+                        .fixedSize(horizontal: false, vertical: true)
+                } control: {
+                    Button(
+                        user.hasLocalPassword
+                            ? L10n.UserDetail.passwordReset
+                            : L10n.UserDetail.passwordSet
+                    ) {
+                        store.send(.setPasswordButtonTapped)
+                    }
+                    .buttonStyle(.regularDS(.secondary, size: .small))
+                }
+            }
+            let recoveryRows = store.isOwnAccount ? [] : UserRecoveryRow.rows(for: user)
+            if !recoveryRows.isEmpty {
+                FormGroup(L10n.UserDetail.sectionAccountRecovery) {
+                    ForEach(recoveryRows) { row in
+                        FormRow {
+                            FormRowTitle(title: row.title, subtitle: row.subtitle)
+                        } control: {
+                            Button(
+                                row.reset.actionTitle,
+                                role: row.reset == .passkeys
+                                    ? .destructive
+                                    : nil
+                            ) {
+                                store.send(.securityResetButtonTapped(row.reset))
+                            }
+                            .buttonStyle(.regularDS(.secondary, size: .small))
+                            .disabled(store.isResettingSecurity)
+                        }
+                        .frame(minHeight: Metrics.tallRowHeight)
+                    }
+                }
+            }
+            FormGroup(L10n.UserDetail.sectionSSO) {
+                FormRow {
+                    if user.oidcMethods.isEmpty {
+                        Text(L10n.UserDetail.ssoNone)
+                    } else {
+                        HStack(spacing: .space8) {
+                            ForEach(Array(user.oidcMethods.enumerated()), id: \.offset) { _, method in
+                                DSChip(text: method.provider ?? L10n.UserDetail.ssoBadge, tone: .green)
+                            }
+                        }
+                    }
+                } control: {
+                    EmptyView()
+                }
+            }
+        }
+    }
+
+    private var volumesTab: some View {
+        VStack(alignment: .leading, spacing: .space8) {
+            FormGroup(L10n.UserDetail.sectionAssignedVolumes) {
+                if store.volumes.phase == .loading {
+                    FormRow {
+                        DSSpinner(size: .small)
+                    } control: {
+                        EmptyView()
+                    }
+                } else if store.volumes.volumes.isEmpty {
+                    FormRow {
+                        Text(L10n.UserDetail.volumesNone).foregroundStyle(Color.regularChromeSecondary)
+                    } control: {
+                        EmptyView()
+                    }
+                }
+                ForEach(store.volumes.volumes) { volume in
+                    volumeRow(volume)
+                }
+            }
+            FormFootnote(L10n.UserDetail.volumesFootnote)
+            Button(L10n.UserDetail.volumesAssign) { store.send(.volumes(.addVolumeButtonTapped)) }
+                .buttonStyle(.regularDS(.primary, size: .small))
+                .padding(.top, .space8)
+        }
+    }
+
+    private func volumeRow(_ volume: UserVolume) -> some View {
+        FormRow {
+            HStack(spacing: .space12) {
+                ItemIcon(kind: "", isDirectory: true)
+                VStack(alignment: .leading, spacing: .space2) {
+                    Text(volume.label)
+                    Text(volume.path)
+                        .type(.body3(.regular), style: .secondary)
+                        .monospaced()
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                }
+            }
+        } control: {
+            HStack(spacing: .space8) {
+                DSChip(
+                    text: volume.accessMode.title,
+                    tone: volume.accessMode.chipTone
+                )
+                Button(L10n.Common.edit) { store.send(.volumes(.editVolumeButtonTapped(volume))) }
+                    .buttonStyle(.regularDS(.ghost, size: .small))
+                    .accessibilityLabel(L10n.UserDetail.volumeEditAccessibility(volume.label))
+                Button(L10n.Common.remove, role: .destructive) {
+                    store.send(.volumes(.removeVolumeButtonTapped(volume)))
+                }
+                .buttonStyle(.regularDS(.destructiveText, size: .small))
+                .accessibilityLabel(L10n.UserDetail.volumeRemoveAccessibility(volume.label))
+            }
+        }
+        .frame(minHeight: Metrics.tallRowHeight)
+    }
+
+    @ViewBuilder
+    private var profileNotes: some View {
+        if store.isProfileDirty, let error = store.profileUsernameError {
+            DSNote(error, kind: .error)
+        }
+        if store.isProfileDirty, let error = store.profileEmailError {
+            DSNote(error, kind: .error)
+        }
+    }
+
+    private func profileField(_ title: String, prompt: String, text: Binding<String>) -> some View {
+        FormRow(title) {
+            DSTextField(title, text: text, prompt: prompt)
+                .autocorrectionDisabled()
+                .frame(width: Metrics.fieldWidth)
+        }
+    }
+}
+
+@MainActor
+private func userDetailPreview(_ tab: UserDetailFeature.DetailTab) -> some View {
+    var state = previewDetailState(userID: "u2", tab: tab)
+    state.volumes.phase = .loaded
+    state.volumes.volumes = [UserVolume(
+        id: "v1",
+        userId: "u2",
+        label: "Media",
+        path: "/mnt/media",
+        accessMode: .readonly
+    )]
+    return RegularUserDetailForm(store: Store(initialState: state) { EmptyReducer() }, hasVolumesTab: true)
+        .padding(.space32)
+        .previewCanvasWidth(.table)
+        .background(Color.regularCard)
+}
+
+#Preview("Profile") {
+    userDetailPreview(.profile)
+}
+
+#Preview("Security") {
+    userDetailPreview(.security)
+}
+
+#Preview("Volumes") {
+    userDetailPreview(.volumes)
+}

@@ -623,6 +623,7 @@ settings.rowUserManagement	Felhasználókezelés
 settings.rowChangePassword	Jelszó módosítása
 settings.rowAddPassword	Jelszó hozzáadása
 settings.rowServer	Kiszolgáló
+settings.rowBranding	Arculat
 settings.storageFootnote	A mappák zip-ként töltődnek le, és semmi sem marad a kiszolgálón. A letöltések eltávolítása vagy a gyorsítótár ürítése csak ezt az eszközt érinti; a kiszolgálón semmihez sem nyúlunk.
 settings.storageFootnoteMac	A gyorsítótár ürítése csak ezt a Mac-et érinti; a kiszolgálón semmihez sem nyúlunk.
 settings.removeAllDownloadsTitle	Eltávolítja az összes letöltést?
@@ -650,7 +651,6 @@ settings.dateFormatShowTime	Idő megjelenítése
 language.navigationTitle	Nyelv
 language.systemDefault	Rendszer alapértelmezése
 language.systemDefaultSubtitle	Az eszköz nyelvének követése
-serverDetails.navigationTitle	Kiszolgáló
 serverDetails.changeLogo	Ikon módosítása
 serverDetails.takePhoto	Fénykép készítése
 serverDetails.chooseFromGallery	Feltöltés a Galériából

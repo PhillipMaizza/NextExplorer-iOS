@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import Localization
+import SampleData
 import SwiftUI
 
 /// A page the Settings root pushes: a section with more than one row, or the single screen a one

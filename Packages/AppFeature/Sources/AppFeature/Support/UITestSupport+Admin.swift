@@ -3,6 +3,7 @@
     import CoreModels
     import FilesClient
     import Foundation
+    import NXTFoundation
 
     extension UITestSupport {
         private typealias Person = UITestFixture.ManagedUser

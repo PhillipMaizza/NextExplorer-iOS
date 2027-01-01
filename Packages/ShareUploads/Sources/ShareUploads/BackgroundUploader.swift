@@ -2,6 +2,7 @@ import CoreModels
 import FilesClient
 import Foundation
 import NetworkClient
+import NXTFoundation
 
 /// Uploads files shared from other apps in a background URLSession, so they keep going after the
 /// share sheet closes and while the device sleeps. Each batch is staged in the App Group container
@@ -100,7 +101,7 @@ public final class BackgroundUploader: NSObject, @unchecked Sendable {
             .appendingPathComponent("SharedUploads", isDirectory: true)
     }
 
-    public static func ownsSession(_ identifier: String) -> Bool {
+    static func ownsSession(_ identifier: String) -> Bool {
         identifier.hasPrefix(identifierPrefix)
     }
 
@@ -125,7 +126,7 @@ public final class BackgroundUploader: NSObject, @unchecked Sendable {
 
     /// Hands every staged file to the system. The manifest goes first: a task can finish before
     /// this returns, and finishing needs it.
-    public func start(_ batch: UploadBatch) throws {
+    func start(_ batch: UploadBatch) throws {
         // A batch of only big files has nothing for the system to send: the app takes them over.
         guard !batch.staged.isEmpty else {
             try? FileManager.default.removeItem(at: batch.directory)
@@ -276,11 +277,11 @@ extension BackgroundUploader: URLSessionTaskDelegate {
 /// What a background session is still running: how many tasks, and which files of the batch they carry.
 struct LiveTasks: Equatable, Sendable {
     var count: Int
-    var indexes: Set<Int>
+    let indexes: Set<Int>
 }
 
 struct UploadTaskSpec: Equatable, Sendable {
-    var index: Int
+    let index: Int
     var request: URLRequest
-    var envelopeURL: URL
+    let envelopeURL: URL
 }

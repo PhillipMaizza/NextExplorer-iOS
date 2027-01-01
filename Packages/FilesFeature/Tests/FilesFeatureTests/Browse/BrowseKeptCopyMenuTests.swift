@@ -2,6 +2,8 @@
     import ComposableArchitecture
     import CoreModels
     @testable import FilesFeature
+    import FilesSupportTestSupport
+    @testable import FilesTransfers
     import Foundation
     import Testing
     import TestUtils

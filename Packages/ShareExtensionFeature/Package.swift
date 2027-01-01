@@ -8,6 +8,8 @@ let package = Package(
         .library(name: "ShareExtensionFeature", targets: ["ShareExtensionFeature"]),
     ],
     dependencies: [
+        .package(path: "../SampleData"),
+        .package(path: "../NXTUtils"),
         .package(path: "../TestUtils"),
         .package(path: "../AuthClient"),
         .package(path: "../CoreModels"),
@@ -23,6 +25,9 @@ let package = Package(
         .target(
             name: "ShareExtensionFeature",
             dependencies: [
+                "SampleData",
+                .product(name: "NXTSwiftUI", package: "NXTUtils"),
+                .product(name: "NXTFoundation", package: "NXTUtils"),
                 "AuthClient",
                 "CoreModels",
                 "DesignSystem",

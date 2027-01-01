@@ -2,12 +2,14 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import FilesClient
+import FilesSettings
+import FilesSupport
 import Foundation
 import Localization
 import SwiftUI
 
 extension OfflineTabFeature.State {
-    public var displayedDownloads: [LocalDownload] {
+    var displayedDownloads: [LocalDownload] {
         let matches = searchQuery.isEmpty
             ? Array(downloads)
             : downloads.filter { SearchMatch.matches(query: searchQuery, in: $0.fileName) }
@@ -82,7 +84,7 @@ extension OfflineTabFeature.State {
         return L10n.Downloads.deleteConfirmMany(selectedDownloadIDs.count)
     }
 
-    public var selectedCount: Int {
+    var selectedCount: Int {
         selectedDownloadIDs.count + selectedPinnedPaths.count
     }
 

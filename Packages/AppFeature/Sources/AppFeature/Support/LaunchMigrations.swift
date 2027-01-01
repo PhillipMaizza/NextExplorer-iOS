@@ -7,9 +7,9 @@ import Keychain
 public enum LaunchMigrations {
     /// The steps and the hold on keychain reads, replaceable in tests.
     struct Steps: Sendable {
-        var begin: @Sendable () -> Void
-        var sharedGroup: @Sendable () -> Void
-        var legacyMac: @Sendable () -> Void
+        let begin: @Sendable () -> Void
+        let sharedGroup: @Sendable () -> Void
+        let legacyMac: @Sendable () -> Void
         var finish: @Sendable () -> Void
 
         static let live = Steps(

@@ -1,5 +1,8 @@
 import ComposableArchitecture
 import DesignSystem
+import FilesSettings
+import FilesSupport
+import FilesTransfers
 import Localization
 import SwiftUI
 

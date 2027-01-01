@@ -3,7 +3,7 @@ import FilesClient
 import Foundation
 import NetworkClient
 
-public extension DirectoryCacheStore {
+extension DirectoryCacheStore {
     /// A store that keeps nothing: every read misses and every write is dropped. The Share
     /// Extension's folder picker browses with it, because the extension's own container sits
     /// outside the app's sign out wipe, so a saved listing there would outlive the account.
