@@ -16,65 +16,74 @@
             PadSelectToolbar(
                 isSelecting: store.isSelecting,
                 isAllSelected: store.isAllSelected,
-                canSelect: store.canSelectItems,
+                canSelect: false,
                 onToggle: toggleSelectMode,
                 onSelectAll: { store.send(store.isAllSelected ? .deselectAllButtonTapped : .selectAllButtonTapped) }
             )
             if !store.isSelecting {
-                PadToolbarSpacer()
-                PadViewModeToolbar(controls: PadGridControls(
-                    isGrid: isGrid,
-                    onToggle: { store.send(.preferenceToggled($0, $1)) },
-                    sort: SortMenu(
-                        options: SortOption.allCases,
-                        directions: SortDirection.allCases,
-                        sortOption: store.sortOption,
-                        sortDirection: store.sortDirection,
-                        optionTitle: { $0.title },
-                        directionTitle: { $0.title },
-                        onSelectOption: { store.send(.sortOptionChanged($0), animation: DSMotion.listChange) },
-                        onSelectDirection: { store.send(.sortDirectionChanged($0), animation: DSMotion.listChange)
-                        },
-                        icon: IconKit.sort
-                    )
-                ))
-                if store.canUploadHere {
+                if store.canUploadHere || canCreate {
                     PadToolbarSpacer()
                     ToolbarItem(placement: .topBarTrailing) {
-                        UploadSourceMenu(
-                            label: { Label { Text(L10n.Uploads.menuTitle) } icon: { IconKit.upload } },
-                            leadingActions: { EmptyView() },
-                            picker: uploads
-                        )
-                        .accessibilityIdentifier(AccessibilityIdentifiers.Browse.uploadMenu)
-                        .tint(Color.regularChromeText)
-                    }
-                }
-                if store.createAvailability.canCreateFolder || store.createAvailability.canCreateFile {
-                    PadToolbarSpacer()
-                    ToolbarItem(placement: .topBarTrailing) {
-                        newMenu
+                        addMenu
                             .tint(Color.regularChromeText)
                     }
+                }
+                PadToolbarSpacer()
+                PadMoreToolbar(
+                    controls: PadGridControls(
+                        isGrid: isGrid,
+                        onToggle: { store.send(.preferenceToggled($0, $1)) },
+                        sort: sortMenu
+                    ),
+                    onSelect: store.canSelectItems ? { toggleSelectMode() } : nil,
+                    onShowInfo: store.canShowInspector ? { showInfo() } : nil
+                )
+            }
+        }
+
+        private var canCreate: Bool {
+            store.createAvailability.canCreateFolder || store.createAvailability.canCreateFile
+        }
+
+        private var sortMenu: some View {
+            SortMenu(
+                options: SortOption.allCases,
+                directions: SortDirection.allCases,
+                sortOption: store.sortOption,
+                sortDirection: store.sortDirection,
+                optionTitle: { $0.title },
+                directionTitle: { $0.title },
+                onSelectOption: { store.send(.sortOptionChanged($0), animation: DSMotion.listChange) },
+                onSelectDirection: { store.send(.sortDirectionChanged($0), animation: DSMotion.listChange) }
+            )
+        }
+
+        private var addMenu: some View {
+            UploadSourceMenu(
+                label: { Label { Text(L10n.Uploads.menuTitle) } icon: { IconKit.plus } },
+                leadingActions: { createButtons },
+                shouldIncludeUploadSources: store.canUploadHere,
+                picker: uploads
+            )
+            .accessibilityIdentifier(AccessibilityIdentifiers.Browse.uploadMenu)
+        }
+
+        @ViewBuilder
+        private var createButtons: some View {
+            if store.createAvailability.canCreateFolder {
+                Button { store.send(.newFolderButtonTapped) } label: {
+                    Label { Text(L10n.Browse.actionNewFolder) } icon: { IconKit.folder }
+                }
+            }
+            if store.createAvailability.canCreateFile {
+                Button { store.send(.newFileButtonTapped) } label: {
+                    Label { Text(L10n.Browse.actionNewFile) } icon: { IconKit.newFile }
                 }
             }
         }
 
-        private var newMenu: some View {
-            Menu {
-                if store.createAvailability.canCreateFolder {
-                    Button { store.send(.newFolderButtonTapped) } label: {
-                        Label { Text(L10n.Browse.actionNewFolder) } icon: { IconKit.folder }
-                    }
-                }
-                if store.createAvailability.canCreateFile {
-                    Button { store.send(.newFileButtonTapped) } label: {
-                        Label { Text(L10n.Browse.actionNewFile) } icon: { IconKit.newFile }
-                    }
-                }
-            } label: {
-                Label { Text(L10n.Browse.actionNewFolder) } icon: { IconKit.plus }
-            }
+        private func showInfo() {
+            store.send(.infoSelectionButtonTapped)
         }
 
         private func toggleSelectMode() {

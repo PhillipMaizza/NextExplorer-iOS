@@ -148,13 +148,7 @@ public struct RegularStepper: View {
             }
         }
         .regularMinHeight(.regular)
-        .background(Constants.stepperShape.fill(Color.regularField))
-        .overlay(
-            Constants.stepperShape.strokeBorder(
-                isValueFocused ? Color.accent : Color.fieldBorder,
-                lineWidth: .borderWidthHairline
-            )
-        )
+        .fieldSurface(isValueFocused ? .focused : .idle, in: Constants.stepperShape)
         .regularDisabledDim()
         .accessibilityElement(children: .contain)
         .accessibilityLabel(label)

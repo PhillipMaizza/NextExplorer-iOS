@@ -5,6 +5,7 @@ import Localization
 import SwiftUI
 
 enum TrashColumnMetrics {
+    static let subtitleSkeletonLength = 44
     #if os(macOS)
         static let nameColumnMinWidth: CGFloat = 160
         static let locationColumnMinWidth: CGFloat = 110

@@ -13,7 +13,7 @@ struct RegularAdminPane<Content: View>: View {
 
     private enum Phase {
         case unavailable
-        case failed
+        case failed(String)
         case loading
         case loaded
     }
@@ -22,57 +22,69 @@ struct RegularAdminPane<Content: View>: View {
         if isUnavailable {
             return .unavailable
         }
-        if failureMessage != nil {
-            return .failed
+        if let failureMessage {
+            return .failed(failureMessage)
         }
         return isLoadingFirstTime ? .loading : .loaded
     }
 
     var body: some View {
-        Group {
-            if let failureMessage, phase == .failed {
-                RegularSettingsFailedCard(message: failureMessage, onRetry: onAppear)
-            } else {
-                page
-            }
-        }
-        .onAppear(perform: onAppear)
-    }
-
-    private var page: some View {
-        FormPage {
-            Group {
-                switch phase {
-                case .unavailable:
-                    DSNote(unavailableMessage, kind: .info)
-                case .loading:
+        ZStack {
+            switch phase {
+            case .unavailable:
+                RegularAdminOnlyPage(message: unavailableMessage)
+            case let .failed(message):
+                RegularSettingsFailedPage(message: message, onRetry: onAppear)
+            case .loading:
+                FormPage {
                     VStack(alignment: .leading, spacing: .space24) {
                         content()
                     }
                     .skeletonPage()
-                case .loaded, .failed:
-                    content()
                 }
+            case .loaded:
+                FormPage { content() }
             }
         }
+        .onAppear(perform: onAppear)
     }
 }
 
-struct RegularSettingsFailedCard: View {
+struct RegularAdminOnlyPage: View {
+    let message: String
+
+    var body: some View {
+        #if os(macOS)
+            FormPage {
+                DSNote(message, kind: .info)
+            }
+        #else
+            EmptyGuide(title: L10n.Common.unavailableTitle) {
+                EmptyGuideTile(icon: IconKit.shield)
+            } detail: {
+                GuideBody(message)
+            }
+        #endif
+    }
+}
+
+struct RegularSettingsFailedPage: View {
     let message: String
     let onRetry: () -> Void
 
     var body: some View {
-        EmptyGuide(title: L10n.Common.loadFailedTitle, isEmbedded: true) {
+        EmptyGuide(title: L10n.Common.loadFailedTitle) {
             EmptyGuideTile(icon: IconKit.error, tone: .negative)
         } detail: {
             GuideBody(message)
         } actions: {
             GuideButton(L10n.Common.retry, action: onRetry)
         }
+        #if os(macOS)
         .frame(maxWidth: .dialogWidthMedium)
         .padding(.space24)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        #endif
     }
 }
 

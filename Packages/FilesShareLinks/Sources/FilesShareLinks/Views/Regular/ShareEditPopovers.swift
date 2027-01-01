@@ -8,8 +8,10 @@ import SwiftUI
 private enum Metrics {
     #if os(iOS)
         static let width: CGFloat = 380
+        static let padding: CGFloat = .space24
     #else
         static let width: CGFloat = 350
+        static let padding: CGFloat = .space16
     #endif
     static let offOpacity: Double = .opacityHalf
     static let endsDate = Date.FormatStyle.dateTime.weekday(.abbreviated).month(.abbreviated).day().year()
@@ -64,7 +66,7 @@ struct ShareEditPopover<Content: View>: View {
                     .disabled(!(isSaveEnabled ?? store.isSaveEnabled))
             }
         }
-        .padding(.space16)
+        .padding(Metrics.padding)
         .frame(width: Metrics.width)
         .presentationBackground(Color.regularCard)
         .disabled(store.isSaving)
@@ -143,7 +145,8 @@ public struct ShareAudiencePopover: View {
             DSSegmentedControl(
                 L10n.CreateShare.sectionWhoCanAccess,
                 options: ShareTarget.allCases,
-                selection: $store.target.sending(\.targetChanged)
+                selection: $store.target.sending(\.targetChanged),
+                isFullWidth: true
             ) { $0.title }
             if store.target == .users {
                 ShareUserSearch(

@@ -176,7 +176,11 @@ struct LoginCredentialsPage: View {
             branding: store.branding,
             host: store.host,
             logoImageData: store.logoImageData,
-            certificate: store.certificate.inUse
+            certificate: store.certificate.inUse,
+            onReplaceCertificate: {
+                focusedField = nil
+                store.send(.changeClientCertificateButtonTapped)
+            }
         ) {
             store.send(.backButtonTapped)
         }

@@ -8,6 +8,7 @@ import SwiftUI
 
 private enum Constants {
     static let logoSize: CGFloat = .size56
+    static let certificateTileSize: CGFloat = .size40
     #if os(macOS)
         static var nameType: Typography.TextType {
             .headline2
@@ -25,9 +26,26 @@ struct LoginServerHeading: View {
     let host: String
     let logoImageData: Data?
     var certificate: ClientCertificateSummary?
+    var onReplaceCertificate: () -> Void = {}
     let onChange: () -> Void
 
+    private var expiry: ClientCertificateSummary.Expiry {
+        certificate?.expiry(now: Date()) ?? .valid
+    }
+
     var body: some View {
+        VStack(spacing: .zero) {
+            server
+            if let certificate, let notice = CertificateNotice(expiry) {
+                noticeRow(certificate, notice)
+            }
+        }
+        .background(Color.regularRow)
+        .clipShape(RoundedRectangle(cornerRadius: .radiusLarge, style: .continuous))
+        .overlay(alignment: .topTrailing) { changeButton }
+    }
+
+    private var server: some View {
         VStack(spacing: .space4) {
             LoginServerLogo(branding: branding, logoImageData: logoImageData, size: Constants.logoSize)
                 .padding(.bottom, .space8)
@@ -41,7 +59,7 @@ struct LoginServerHeading: View {
                         .lineLimit(1)
                         .truncationMode(.middle)
                 }
-                if let certificate {
+                if let certificate, expiry == .valid {
                     certificateLine(certificate)
                 }
             }
@@ -53,11 +71,6 @@ struct LoginServerHeading: View {
         .padding(.top, .space32)
         .padding(.bottom, .space24)
         .padding(.horizontal, .space48)
-        .background(
-            RoundedRectangle(cornerRadius: .radiusLarge, style: .continuous)
-                .fill(Color.regularRow)
-        )
-        .overlay(alignment: .topTrailing) { changeButton }
     }
 
     private var changeButton: some View {
@@ -81,6 +94,30 @@ struct LoginServerHeading: View {
     .background(Color.regularCard)
 }
 
+#Preview("Expired certificate") {
+    LoginServerHeading(
+        branding: nil,
+        host: SampleServer.filesHost,
+        logoImageData: nil,
+        certificate: .init(subject: SampleName.exampleIPhone, expiresAt: .distantPast),
+        onChange: {}
+    )
+    .padding(.space24)
+    .background(Color.regularCard)
+}
+
+#Preview("Certificate expires soon") {
+    LoginServerHeading(
+        branding: nil,
+        host: SampleServer.filesHost,
+        logoImageData: nil,
+        certificate: .init(subject: SampleName.exampleIPhone, expiresAt: Date().addingTimeInterval(.day)),
+        onChange: {}
+    )
+    .padding(.space24)
+    .background(Color.regularCard)
+}
+
 #Preview("Default server") {
     LoginServerHeading(branding: nil, host: SampleServer.filesHost, logoImageData: nil, onChange: {})
         .padding(.space24)
@@ -88,22 +125,86 @@ struct LoginServerHeading: View {
 }
 
 private extension LoginServerHeading {
-    func certificateLine(_ certificate: ClientCertificateSummary) -> some View {
-        let isWarned = certificate.expiry(now: Date()) != .valid
-        return VStack(spacing: .space4) {
-            Label {
-                Text(certificate.subject)
-                    .lineLimit(1)
-                    .truncationMode(.middle)
-            } icon: {
-                (isWarned ? IconKit.warning : IconKit.lock)
-                    .foregroundStyle(isWarned ? Color.accentText : Color.accent)
-                    .swapInPlace(isWarned)
+    func noticeRow(_ certificate: ClientCertificateSummary, _ notice: CertificateNotice) -> some View {
+        VStack(spacing: .zero) {
+            Rectangle()
+                .fill(Color.regularLine)
+                .frame(height: .borderWidthHairline)
+            HStack(spacing: .space12) {
+                EmptyGuideTile(icon: notice.icon, size: Constants.certificateTileSize, tone: notice.tone)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: .space2) {
+                    Text(certificate.subject)
+                        .type(.body2(.semibold))
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                    if let expiresAt = certificate.expiresAt {
+                        Text(notice.text(expiresAt.formatted(date: .abbreviated, time: .omitted)))
+                            .type(.body3(.regular))
+                            .foregroundStyle(notice.textColor)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityElement(children: .combine)
+                Button(L10n.Browse.transferConflictReplace, action: onReplaceCertificate)
+                    .buttonStyle(.ds(.secondary, size: .small))
+                    .accessibilityLabel(L10n.ClientCertificate.replace)
             }
-            .type(.body3(.regular), style: .secondary)
-            ClientCertificateExpiryWarning(summary: certificate)
-                .multilineTextAlignment(.center)
+            .padding(.space16)
         }
+    }
+
+    func certificateLine(_ certificate: ClientCertificateSummary) -> some View {
+        Label {
+            Text(certificate.subject)
+                .lineLimit(1)
+                .truncationMode(.middle)
+        } icon: {
+            IconKit.lock
+                .iconFrame(.size12)
+                .foregroundStyle(Color.accent)
+        }
+        .type(.body3(.regular), style: .secondary)
         .padding(.top, .space4)
+    }
+}
+
+private enum CertificateNotice {
+    case expiringSoon, expired
+
+    init?(_ expiry: ClientCertificateSummary.Expiry) {
+        switch expiry {
+        case .valid: return nil
+        case .expiringSoon: self = .expiringSoon
+        case .expired: self = .expired
+        }
+    }
+
+    var icon: Image {
+        switch self {
+        case .expiringSoon: IconKit.warning
+        case .expired: IconKit.error
+        }
+    }
+
+    var tone: EmptyGuideTile.Tone {
+        switch self {
+        case .expiringSoon: .accent
+        case .expired: .negative
+        }
+    }
+
+    var textColor: Color {
+        switch self {
+        case .expiringSoon: .accentText
+        case .expired: .negativeText
+        }
+    }
+
+    func text(_ date: String) -> String {
+        switch self {
+        case .expiringSoon: L10n.ClientCertificate.expires(date)
+        case .expired: L10n.ApiTokens.expired(date)
+        }
     }
 }

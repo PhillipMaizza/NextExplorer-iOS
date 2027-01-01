@@ -84,7 +84,7 @@ struct SharedSharePage: View {
                     isExpired: isExpired,
                     onClose: isPushed ? nil : { store.send(.detailDismissed) }
                 )
-                .padding(.horizontal, -ListSectionMetrics.headerInset)
+                .padding(.horizontal, -ListSectionMetrics.sheetHeaderInset)
                 .textCase(nil)
             }
 

@@ -105,7 +105,8 @@ public extension DestinationPickerFeature {
         }
 
         private func trail(to path: String) -> [PathCrumb] {
-            purpose == .serverFolder
+            guard !path.isEmpty else { return [] }
+            return purpose == .serverFolder
                 ? PathCrumb.serverTrail(for: path, below: serverRoot ?? path)
                 : PathCrumb.trail(for: path, shareName: shareName)
         }

@@ -170,9 +170,7 @@ public struct SharedView<FolderStack: ViewModifier, Peek: ViewModifier>: View {
             }
         #endif
             .paneSearch(
-                store.isCurrentSegmentEmpty && store.searchQuery.isEmpty
-                    ? nil
-                    : $store.searchQuery.sending(\.searchQueryChanged),
+                showsSearch ? $store.searchQuery.sending(\.searchQueryChanged) : nil,
                 prompt: L10n.Shared.searchPrompt,
                 inspector: InspectorToggle(isShown: store.isInspectorOpen, isOpen: store.isInspectorOpen) {
                     store.send(.detailDismissed)

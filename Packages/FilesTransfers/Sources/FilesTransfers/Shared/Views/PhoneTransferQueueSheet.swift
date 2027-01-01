@@ -7,7 +7,7 @@
     import SwiftUI
 
     private enum Constants {
-        static let panelWidth: CGFloat = 400
+        static let panelWidth: CGFloat = .dialogWidthMedium
         static let panelListHeight: CGFloat = 320
     }
 

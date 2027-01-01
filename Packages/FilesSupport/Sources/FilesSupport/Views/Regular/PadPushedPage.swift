@@ -5,7 +5,7 @@
     import SwiftUI
 
     private enum Metrics {
-        static let backRowInset: CGFloat = .space12
+        static let headerInset: CGFloat = .space16
         static let headerFade: CGFloat = .space16
     }
 
@@ -42,14 +42,13 @@
                     Button(action: onBack) {
                         Label { Text(L10n.Common.back) } icon: { IconKit.back }
                     }
-                    .buttonStyle(.regularToolbar)
+                    .buttonStyle(.regularToolbar(.xLarge))
                     Spacer(minLength: .zero)
                     TransferRingItem()
                     HStack(spacing: .space8, content: tools)
                         .layoutPriority(1)
                 }
-                .padding(.horizontal, PaneInset.header)
-                .padding(.vertical, Metrics.backRowInset)
+                .padding(Metrics.headerInset)
                 if let title {
                     PaneHeader(title: title, subtitle: subtitle, bottom: .zero)
                 }

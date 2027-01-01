@@ -14,7 +14,7 @@ public struct RegularServerAvailabilityGroups: View {
         if availability.isOlder {
             DSNote(L10n.Settings.serverOlderNote(availability.missing.neededVersion), kind: .warning)
         }
-        FormGroup(L10n.Settings.rowServer) {
+        FormGroup {
             FormRows {
                 valueRow(L10n.Settings.serverAddressRow, availability.address)
                 if let version = availability.version {

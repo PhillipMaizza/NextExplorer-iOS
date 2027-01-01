@@ -11,9 +11,9 @@ public enum SettingsUnit: Sendable {
     case gigabytes
     case pixels
 
-    private static let pluralSample = 5
+    public static let pluralSample = 5
 
-    func text(for value: Int = pluralSample, locale: Locale) -> String {
+    public func text(for value: Int = pluralSample, locale: Locale) -> String {
         switch self {
         case .days: Self.word(DateComponents(day: value), .day, locale)
         case .hours: Self.word(DateComponents(hour: value), .hour, locale)
@@ -25,16 +25,16 @@ public enum SettingsUnit: Sendable {
         }
     }
 
-    func labelled(_ title: String, locale: Locale) -> String {
+    public func labelled(_ title: String, locale: Locale) -> String {
         "\(title) (\(text(locale: locale)))"
     }
 
-    static func amount(_ value: Int, _ unit: SettingsUnit?, locale: Locale) -> String {
+    public static func amount(_ value: Int, _ unit: SettingsUnit?, locale: Locale) -> String {
         guard let unit else { return String(value) }
         return "\(value) \(unit.text(for: value, locale: locale))"
     }
 
-    static func limits(_ range: ClosedRange<Int>, _ unit: SettingsUnit?, locale: Locale) -> String {
+    public static func limits(_ range: ClosedRange<Int>, _ unit: SettingsUnit?, locale: Locale) -> String {
         L10n.Common.valueRange(String(range.lowerBound), amount(range.upperBound, unit, locale: locale))
     }
 

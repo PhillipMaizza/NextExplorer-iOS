@@ -75,11 +75,8 @@ struct BrowsePanels: ViewModifier {
 extension StoreOf<BrowseFeature> {
     var inspectorToggle: InspectorToggle {
         let isOpen = state.isInspectorOpen
-        return InspectorToggle(
-            isShown: !state.isSelecting && (isOpen || state.isSearching || !state.directoryPath.isEmpty),
-            isOpen: isOpen
-        ) { [self] in
-            send(isOpen ? .inspector(.infoDismissed) : .infoSelectionButtonTapped)
+        return InspectorToggle(isShown: isOpen && !state.isSelecting, isOpen: isOpen) { [self] in
+            send(.inspector(.infoDismissed))
         }
     }
 }

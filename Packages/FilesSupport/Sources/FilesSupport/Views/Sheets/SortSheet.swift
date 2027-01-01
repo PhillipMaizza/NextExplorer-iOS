@@ -117,8 +117,7 @@ public struct SortMenu<Option: Hashable, Direction: Hashable>: View {
             .pickerStyle(.inline)
             .labelsHidden()
         } label: {
-            icon
-                .foregroundStyle(Color.primaryDS)
+            Label { Text(L10n.Common.sort) } icon: { icon.foregroundStyle(Color.primaryDS) }
         }
         .disabled(isDisabled)
         .accessibilityLabel(L10n.Common.sort)

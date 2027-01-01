@@ -18,7 +18,6 @@ struct SharedSegmentList: View {
         /// doesn't line up as flat columns.
         static let skeletonNameLengths = [9, 14, 6, 11, 8, 13, 7, 10]
         static let skeletonSharerLengths = [7, 9, 14, 8, 15, 9, 6, 8]
-        static let skeletonPersonLengths = [7, 9, 6, 8, 7]
     }
 
     /// How far the list is pulled below rest, fed to the empty/error overlay so it follows the
@@ -187,22 +186,10 @@ struct SharedSegmentList: View {
         )
     }
 
-    private static let placeholderPeople: [SharedFeature.FilterOption] = zip(
-        placeholderShares,
-        Constants.skeletonPersonLengths
-    ).map { share, length in
-        SharedFeature.FilterOption(filter: .people([share.id]), name: SkeletonEntry.text(length), count: 0)
-    }
-
     @ViewBuilder
     private var railCard: some View {
         if listPhase == .loading {
-            SharedPeopleRail(options: Self.placeholderPeople, selection: .all, onSelect: { _ in })
-                .redacted(reason: .placeholder)
-                .glowing()
-                .allowsHitTesting(false)
-                .accessibilityHidden(true)
-                .railCard()
+            SharedPeopleRailSkeleton().railCard()
         } else {
             rail
         }

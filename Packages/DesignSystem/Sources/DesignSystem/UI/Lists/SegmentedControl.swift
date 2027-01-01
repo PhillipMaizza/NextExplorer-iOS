@@ -124,15 +124,15 @@ private struct SegmentTrack<S: Shape>: ViewModifier {
     let shape: S
     @Environment(\.colorScheme) private var colorScheme
 
-    private var lineOpacity: Double {
-        colorScheme == .dark ? .opacityFaint : .opacityDim
-    }
-
     func body(content: Content) -> some View {
         content
             .padding(Constants.inset)
-            .background(shape.fill(Color.regularSegment))
-            .overlay(shape.stroke(Color.secondaryDS.opacity(lineOpacity), lineWidth: .borderWidthHairline))
+            .background(shape.fill(colorScheme == .dark ? Color.regularSegment : .buttonFill))
+            .overlay {
+                if colorScheme == .dark {
+                    shape.stroke(Color.secondaryDS.opacity(.opacityFaint), lineWidth: .borderWidthHairline)
+                }
+            }
     }
 }
 

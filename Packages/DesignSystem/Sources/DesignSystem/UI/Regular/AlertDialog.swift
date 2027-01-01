@@ -12,6 +12,38 @@ private enum Constants {
     #endif
 }
 
+public enum DialogPlacement: Equatable, Sendable {
+    case sheet
+    case inline(leadingInset: CGFloat)
+}
+
+extension EnvironmentValues {
+    @Entry var dialogPlacement = DialogPlacement.sheet
+}
+
+private struct DialogCard: ViewModifier {
+    @Environment(\.dialogPlacement) private var placement
+
+    func body(content: Content) -> some View {
+        switch placement {
+        case .sheet:
+            content
+            #if os(iOS)
+                .fittedSheetHeight()
+                .regularSheetSurface()
+                .presentationSizing(.fitted)
+            #endif
+        case .inline:
+            content
+                .background(
+                    Color.backgroundPrimary,
+                    in: RoundedRectangle(cornerRadius: .radiusLarge, style: .continuous)
+                )
+                .elevation(.window)
+        }
+    }
+}
+
 public enum DSConfirmState: Sendable {
     case ready, disabled, preparing, loading
 
@@ -122,11 +154,7 @@ public struct AlertDialog<Accessory: View>: View {
         .padding(.horizontal, .space16)
         .frame(width: Constants.width)
         .interactiveDismissDisabled()
-        #if os(iOS)
-            .fittedSheetHeight()
-            .regularSheetSurface()
-            .presentationSizing(.fitted)
-        #endif
+        .modifier(DialogCard())
     }
 
     private var role: DSAlertSheet.Role {

@@ -23,6 +23,7 @@ struct ShareFormFields<Link: View>: View {
     let selectedUserIDs: Set<User.ID>
     let usersPhase: DataPhase
     let onToggleUser: (User.ID) -> Void
+    let onOpenPeople: () -> Void
     let isPasswordOn: Binding<Bool>
     let password: Binding<String>
     let hasSavedPassword: Bool
@@ -47,7 +48,8 @@ struct ShareFormFields<Link: View>: View {
                     DSSegmentedControl(
                         L10n.CreateShare.sectionWhoCanAccess,
                         options: ShareTarget.allCases,
-                        selection: target
+                        selection: target,
+                        isFullWidth: true
                     ) { $0.title }
                     Text(target.wrappedValue.hint)
                         .type(.caption(.regular), style: .secondary)
@@ -55,15 +57,28 @@ struct ShareFormFields<Link: View>: View {
                         .animation(nil, value: target.wrappedValue)
                 }
                 VStack(alignment: .leading, spacing: FormSheetMetrics.spacing) {
-                    if target.wrappedValue == .users {
-                        ShareUserSearch(
-                            users: users,
-                            selectedUserIDs: selectedUserIDs,
-                            usersPhase: usersPhase,
-                            onToggleUser: onToggleUser
-                        )
-                    }
+                    #if os(macOS)
+                        if target.wrappedValue == .users {
+                            ShareUserSearch(
+                                users: users,
+                                selectedUserIDs: selectedUserIDs,
+                                usersPhase: usersPhase,
+                                onToggleUser: onToggleUser
+                            )
+                        }
+                    #endif
                     FormGroup {
+                        #if os(iOS)
+                            if target.wrappedValue == .users {
+                                SharePeopleRow(
+                                    count: selectedUserIDs.count,
+                                    isLoading: usersPhase == .loading,
+                                    onOpen: onOpenPeople
+                                )
+                                .padding(.horizontal, .space16)
+                                .padding(.vertical, .space12)
+                            }
+                        #endif
                         ShareVersionsOptions(permissions: permissions)
                         passwordOption
                         ToggleOption(L10n.CreateShare.fieldExpires, isDetailTrailing: true, isOn: isExpiryOn) {
@@ -100,7 +115,7 @@ extension ShareFormFields where Link == EmptyView {
     init(
         itemName: String,
         isDirectory: Bool,
-        location: String,
+        location: String = "",
         label: Binding<String>,
         accessChoice: Binding<ShareAccessChoice>,
         permissions: Binding<SharePermissions>,
@@ -109,6 +124,7 @@ extension ShareFormFields where Link == EmptyView {
         selectedUserIDs: Set<User.ID>,
         usersPhase: DataPhase,
         onToggleUser: @escaping (User.ID) -> Void,
+        onOpenPeople: @escaping () -> Void,
         isPasswordOn: Binding<Bool>,
         password: Binding<String>,
         hasSavedPassword: Bool,
@@ -128,6 +144,7 @@ extension ShareFormFields where Link == EmptyView {
             selectedUserIDs: selectedUserIDs,
             usersPhase: usersPhase,
             onToggleUser: onToggleUser,
+            onOpenPeople: onOpenPeople,
             isPasswordOn: isPasswordOn,
             password: password,
             hasSavedPassword: hasSavedPassword,
@@ -153,6 +170,7 @@ private func shareFieldsPreview(target: ShareTarget, usersPhase: DataPhase = .lo
             selectedUserIDs: [],
             usersPhase: usersPhase,
             onToggleUser: { _ in },
+            onOpenPeople: {},
             isPasswordOn: .constant(true),
             password: .constant(""),
             hasSavedPassword: true,

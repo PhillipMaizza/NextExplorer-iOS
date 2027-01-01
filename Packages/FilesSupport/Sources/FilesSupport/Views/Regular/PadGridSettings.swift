@@ -12,7 +12,6 @@
         static let padding: CGFloat = .space16
         static let spacing: CGFloat = .space16
         static let toggleSpacing: CGFloat = .space12
-        static let viewModeWidth: CGFloat = 30
     }
 
     public struct PadGridControls<SortControl: View> {
@@ -42,43 +41,55 @@
         }
     }
 
-    struct PadViewModePicker: View {
+    struct PadMoreButton<SortControl: View>: View {
+        let controls: PadGridControls<SortControl>
+        let onSelect: (() -> Void)?
+        let onShowInfo: (() -> Void)?
         @AppStorage(AppStorageKeys.browseViewMode) private var viewMode = FileListViewMode.list
+        @State private var isGridSettingsShown = false
 
         var body: some View {
-            Picker(selection: $viewMode.animation(DSMotion.contentReveal)) {
-                IconKit.listBullet.sized(.size20, width: Constants.viewModeWidth)
-                    .accessibilityLabel(L10n.Select.listView)
-                    .tag(FileListViewMode.list)
-                IconKit.squareGrid.sized(.size20, width: Constants.viewModeWidth)
-                    .accessibilityLabel(L10n.Select.gridView)
-                    .tag(FileListViewMode.grid)
+            Menu {
+                if let onSelect {
+                    Button(action: onSelect) {
+                        Label { Text(L10n.Common.select) } icon: { IconKit.checkmark }
+                    }
+                }
+                Picker(selection: $viewMode.animation(DSMotion.contentReveal)) {
+                    Label { Text(L10n.Select.listView) } icon: { IconKit.listBullet }
+                        .tag(FileListViewMode.list)
+                    Label { Text(L10n.Select.gridView) } icon: { IconKit.squareGrid }
+                        .tag(FileListViewMode.grid)
+                } label: {
+                    EmptyView()
+                }
+                .pickerStyle(.inline)
+                if controls.isGrid {
+                    Section {
+                        controls.sort
+                        Button { isGridSettingsShown = true } label: {
+                            Label { Text(L10n.Grid.settingsButton) } icon: { IconKit.sliders }
+                        }
+                    }
+                }
+                if let onShowInfo {
+                    Section {
+                        Button(action: onShowInfo) {
+                            Label { Text(L10n.EmptyGuide.showDetails) } icon: { IconKit.inspectorToggle }
+                        }
+                    }
+                }
             } label: {
-                Text(viewMode == .grid ? L10n.Select.gridView : L10n.Select.listView)
+                Label { Text(L10n.Common.more) } icon: { IconKit.ellipsis }
             }
-            .pickerStyle(.segmented)
-            .fixedSize()
-            .accessibilityIdentifier(AccessibilityIdentifiers.Browse.viewModeSwitch)
-        }
-    }
-
-    struct PadGridSettingsButton: View {
-        let onToggle: (UserPreferenceKey, Bool) -> Void
-        @State private var isPresented = false
-
-        var body: some View {
-            Button {
-                isPresented = true
-            } label: {
-                Label { Text(L10n.Grid.settingsButton) } icon: { IconKit.sliders }
-            }
-            .accessibilityIdentifier(AccessibilityIdentifiers.Browse.gridSettingsButton)
+            .menuOrder(.fixed)
+            .accessibilityIdentifier(AccessibilityIdentifiers.Browse.moreMenu)
             .dsPopover(
-                isPresented: $isPresented,
+                isPresented: $isGridSettingsShown,
                 attachmentAnchor: .point(.bottomTrailing),
-                toolbarItemID: AccessibilityIdentifiers.Browse.gridSettingsButton
+                toolbarItemID: AccessibilityIdentifiers.Browse.moreMenu
             ) {
-                GridSettingsCard(onToggle: onToggle)
+                GridSettingsCard(onToggle: controls.onToggle)
             }
         }
     }

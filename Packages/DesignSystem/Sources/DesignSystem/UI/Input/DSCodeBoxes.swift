@@ -42,7 +42,6 @@ public struct DSCodeBoxes: View {
         static let regularHiddenFieldOpacity: Double = 0.01
         static let digitMinScale: CGFloat = 0.5
         static let hiddenScale: CGFloat = 0.85
-        static let boxFill = Color.regularField
     }
 
     private var activeIndex: Int {
@@ -100,8 +99,7 @@ public struct DSCodeBoxes: View {
             .lineLimit(1)
             .minimumScaleFactor(Constants.digitMinScale)
             .frame(width: .size48, height: .size56)
-            .background(Constants.boxFill, in: shape)
-            .fieldOutline(state, in: shape)
+            .fieldSurface(state, in: shape)
             .accessibilityHidden(true)
     }
 }

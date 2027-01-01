@@ -84,8 +84,10 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
 
         private func coverLayer(_ toolbarFrame: CGRect?) -> some View {
             DSPopoverLayer(
-                anchor: toolbarFrame ?? anchor,
+                anchor: toolbarFrame?.asToolbarButton ?? anchor,
                 alignment: alignment,
+                gap: toolbarItemID == nil ? Metrics.gap : Metrics.toolbarGap,
+                isPinnedToRightEdge: toolbarFrame != nil && layoutDirection == .leftToRight,
                 isPresented: isPresented,
                 onDismiss: { isPresented = false },
                 onHidden: { setCover(false) },
@@ -107,8 +109,17 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
 #if os(iOS)
     private enum Metrics {
         static let enterScale: CGFloat = 0.96
+        static let gap: CGFloat = .space8
+        static let toolbarGap: CGFloat = .space16
+        static let toolbarButtonHeight: CGFloat = .size48
         static let shape = RoundedRectangle(cornerRadius: .radiusLarge, style: .continuous)
         static let innerShape = RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous)
+    }
+
+    private extension CGRect {
+        var asToolbarButton: CGRect {
+            insetBy(dx: .zero, dy: (height - Metrics.toolbarButtonHeight) / 2)
+        }
     }
 
     extension EnvironmentValues {
@@ -128,32 +139,42 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
     private struct DSPopoverLayer<Content: View>: View {
         let anchor: CGRect
         let alignment: HorizontalAlignment
+        let gap: CGFloat
+        let isPinnedToRightEdge: Bool
         let isPresented: Bool
         let onDismiss: () -> Void
         let onHidden: () -> Void
         @ViewBuilder let content: () -> Content
 
         @State private var isPanelShown = false
+        @State private var openedWidth: CGFloat?
         @Environment(\.closeDSPopover) private var closeHost
 
         var body: some View {
             GeometryReader { proxy in
                 let origin = proxy.frame(in: .global).origin
+                let width = proxy.size.width
+                let widthChange = isPinnedToRightEdge ? width - (openedWidth ?? width) : .zero
                 ZStack(alignment: .topLeading) {
+                    PageDim()
+                        .opacity(isPanelShown ? 1 : 0)
+                        .allowsHitTesting(false)
                     Color.clear
                         .contentShape(Rectangle())
                         .onTapGesture(perform: onDismiss)
                         .accessibilityHidden(true)
                     if isPanelShown {
                         DSPopoverPlacement(
-                            anchor: anchor.offsetBy(dx: -origin.x, dy: -origin.y),
-                            alignment: alignment
+                            anchor: anchor.offsetBy(dx: widthChange - origin.x, dy: -origin.y),
+                            alignment: alignment,
+                            gap: gap
                         ) {
                             panel
                         }
                         .transition(.scale(scale: Metrics.enterScale).combined(with: .opacity))
                     }
                 }
+                .onAppear { openedWidth = width }
             }
             .ignoresSafeArea()
             .onEscape(perform: onDismiss)
@@ -193,141 +214,10 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
         }
     }
 
-    private struct OverFullScreenCover<Cover: View>: UIViewRepresentable {
-        let isPresented: Bool
-        let toolbarItemID: String?
-        @ViewBuilder let cover: (CGRect?) -> Cover
-
-        func makeUIView(context _: Context) -> UIView {
-            let view = UIView()
-            view.isUserInteractionEnabled = false
-            return view
-        }
-
-        func updateUIView(_ view: UIView, context: Context) {
-            context.coordinator.update(from: view, isPresented: isPresented, toolbarItemID: toolbarItemID, cover: cover)
-        }
-
-        func makeCoordinator() -> Coordinator {
-            Coordinator()
-        }
-
-        static func dismantleUIView(_: UIView, coordinator: Coordinator) {
-            coordinator.close()
-        }
-
-        @MainActor
-        final class Coordinator {
-            private enum Phase {
-                case hidden
-                case shown(UIHostingController<ClosableCover<Cover>>)
-                case closing
-            }
-
-            private var phase = Phase.hidden
-            private var toolbarFrame: CGRect?
-            private var pendingAction: (() -> Void)?
-
-            func update(
-                from view: UIView,
-                isPresented: Bool,
-                toolbarItemID: String?,
-                cover: (CGRect?) -> Cover
-            ) {
-                guard isPresented else {
-                    close()
-                    return
-                }
-                switch phase {
-                case .closing:
-                    return
-                case let .shown(host) where host.presentingViewController != nil:
-                    host.rootView = closable(cover(toolbarFrame))
-                    return
-                case .shown, .hidden:
-                    break
-                }
-                guard let window = view.window ?? ActiveWindowScene.current?.keyWindow,
-                      var presenter = window.rootViewController
-                else {
-                    return
-                }
-                toolbarFrame = toolbarItemID.flatMap { Self.frame(ofBarItem: $0, in: window) }
-                while let next = presenter.presentedViewController, !next.isBeingDismissed {
-                    presenter = next
-                }
-                let host = UIHostingController(rootView: closable(cover(toolbarFrame)))
-                host.modalPresentationStyle = .overFullScreen
-                host.view.backgroundColor = .clear
-                presenter.present(host, animated: false)
-                phase = .shown(host)
-            }
-
-            func close() {
-                if case let .shown(host) = phase {
-                    host.dismiss(animated: false)
-                }
-                phase = .hidden
-            }
-
-            private func close(then action: @escaping () -> Void) {
-                guard case let .shown(host) = phase else {
-                    action()
-                    return
-                }
-                phase = .closing
-                pendingAction = action
-                host.dismiss(animated: false) { [weak self] in self?.runPendingAction() }
-            }
-
-            private func runPendingAction() {
-                let action = pendingAction
-                pendingAction = nil
-                action?()
-            }
-
-            private func closable(_ cover: Cover) -> ClosableCover<Cover> {
-                ClosableCover(cover: cover) { [weak self] action in
-                    guard let self else { return action() }
-                    close(then: action)
-                }
-            }
-
-            private static func frame(ofBarItem id: String, in window: UIWindow) -> CGRect? {
-                navigationBars(in: window)
-                    .compactMap(\.topItem)
-                    .flatMap(barItems)
-                    .first { $0.accessibilityIdentifier == id }?
-                    .frame(in: window)
-            }
-
-            private static func barItems(of item: UINavigationItem) -> [UIBarButtonItem] {
-                let groups = item.leadingItemGroups + item.centerItemGroups + item.trailingItemGroups
-                return (item.leftBarButtonItems ?? []) + (item.rightBarButtonItems ?? [])
-                    + groups.flatMap(\.barButtonItems)
-            }
-
-            private static func navigationBars(in view: UIView) -> [UINavigationBar] {
-                if let bar = view as? UINavigationBar {
-                    return [bar]
-                }
-                return view.subviews.flatMap { navigationBars(in: $0) }
-            }
-        }
-    }
-
-    private struct ClosableCover<Cover: View>: View {
-        let cover: Cover
-        let close: @MainActor (_ then: @escaping () -> Void) -> Void
-
-        var body: some View {
-            cover.environment(\.closeDSPopover, DSPopoverCloser(close: close))
-        }
-    }
-
     private struct DSPopoverPlacement: Layout {
         let anchor: CGRect
         let alignment: HorizontalAlignment
+        let gap: CGFloat
 
         func sizeThatFits(proposal: ProposedViewSize, subviews _: Subviews, cache _: inout ()) -> CGSize {
             proposal.replacingUnspecifiedDimensions()
@@ -336,8 +226,8 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
         func placeSubviews(in bounds: CGRect, proposal _: ProposedViewSize, subviews: Subviews, cache _: inout ()) {
             guard let panel = subviews.first else { return }
             let size = panel.sizeThatFits(.unspecified)
-            let below = anchor.maxY + .space8
-            let above = anchor.minY - .space8 - size.height
+            let below = anchor.maxY + gap
+            let above = anchor.minY - gap - size.height
             let fitsBelow = below + size.height <= bounds.height - .space16
             let y = fitsBelow || above < .space16 ? below : above
             let x: CGFloat = switch alignment {

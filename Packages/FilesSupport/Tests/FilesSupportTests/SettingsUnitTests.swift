@@ -1,4 +1,4 @@
-@testable import FilesServerSettings
+import FilesSupport
 import Foundation
 import Testing
 import TestUtils

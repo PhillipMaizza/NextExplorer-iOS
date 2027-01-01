@@ -11,8 +11,6 @@ private enum Metrics {
         static let height: CGFloat = .size44
     #endif
     static let clearSize: CGFloat = .size24
-    static let focusWidth: CGFloat = 3
-    static let focusOpacity: Double = .opacityDim
 }
 
 public struct TopBarSearch: View {
@@ -112,16 +110,8 @@ public struct TopBarSearch: View {
             typedText = newText
             isFocused = false
         }
-        .focusEffectDisabled()
-        .overlay {
-            Capsule()
-                .strokeBorder(Color.accent.opacity(Metrics.focusOpacity), lineWidth: Metrics.focusWidth)
-                .padding(-Metrics.focusWidth)
-                .opacity(isFocused ? 1 : 0)
-                .allowsHitTesting(false)
-        }
+        .searchFocusLine(isFocused: isFocused)
         .animation(DSMotion.quickFade, value: text.wrappedValue.isEmpty)
-        .animation(DSMotion.quickFade, value: isFocused)
         .onAppear {
             if onDismiss != nil, text.wrappedValue.isEmpty {
                 isFocused = true

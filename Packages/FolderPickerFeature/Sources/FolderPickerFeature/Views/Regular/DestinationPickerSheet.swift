@@ -40,11 +40,6 @@ struct DestinationPickerSheet: View {
                         onCrumb: { store.send(.breadcrumbButtonTapped(path: $0)) }
                     )
                     Hairline()
-                    if store.showsRootNotice {
-                        DSNote(L10n.Uploads.destinationRootNotice, kind: .info)
-                            .padding(.horizontal, .space12)
-                            .padding(.top, .space8)
-                    }
                     ZStack(alignment: .top) {
                         boxContent
                     }
@@ -146,7 +141,7 @@ struct DestinationPickerSheet: View {
                 .frame(maxHeight: .infinity)
                 .regularDialogReveal()
         case let .searchFailed(message):
-            messageRow(message, isError: true)
+            failure(message)
                 .regularDialogReveal()
         case .noSearchResults, .noFolderMatches:
             messageRow(store.noSearchMatchesMessage)
@@ -155,11 +150,14 @@ struct DestinationPickerSheet: View {
             searchResultsList
                 .regularDialogReveal()
         case let .failed(message):
-            messageRow(message, isError: true) { store.send(.retryButtonTapped) }
+            failure(message) { store.send(.retryButtonTapped) }
                 .regularDialogReveal()
         case .noFolders:
-            messageRow(L10n.Browse.destinationPickerNoFolders)
-                .regularDialogReveal()
+            VStack(spacing: .zero) {
+                messageRow(L10n.Browse.destinationPickerNoFolders)
+                rootNotice.padding(.horizontal, .space16)
+            }
+            .regularDialogReveal()
         case .folders:
             foldersList
                 .id(store.directoryPath)
@@ -171,24 +169,38 @@ struct DestinationPickerSheet: View {
         pickerList(store.searchResultRows)
     }
 
+    @ViewBuilder
+    private var rootNotice: some View {
+        if store.showsRootNotice {
+            DSNote(L10n.Uploads.destinationRootNotice, kind: .warning)
+                .padding(.horizontal, Metrics.rowInset)
+                .padding(.top, .space8)
+                .padding(.bottom, .space12)
+        }
+    }
+
     private var foldersList: some View {
-        pickerList(store.folderRows) {
-            ForEach(store.fileRowsBelowFolders) { file in
+        let files = store.fileRowsBelowFolders
+        return pickerList(store.folderRows, isLastRowDivided: !files.isEmpty) {
+            ForEach(files) { file in
                 PickerRow(name: file.name, detail: nil, isDirectory: false, showsChevron: false)
                     .padding(.horizontal, Metrics.rowInset)
-                    .modifier(PadRowSeparator())
+                    .modifier(PadRowSeparator(isVisible: file.id != files.last?.id))
                     .opacity(.opacityHalf)
                     .accessibilityAddTraits(.isStaticText)
             }
+            rootNotice
         }
     }
 
     private func pickerList(
         _ rows: [RegularPickerRow],
+        isLastRowDivided: Bool = false,
         @ViewBuilder footer: @escaping () -> some View = { EmptyView() }
     ) -> some View {
         PickerList(
             rows: rows,
+            isLastRowDivided: isLastRowDivided,
             selection: store.highlightedRow,
             onSelect: { store.send(.rowSelected($0)) },
             onOpen: { store.send(.rowDoubleClicked($0.id)) },
@@ -206,19 +218,35 @@ struct DestinationPickerSheet: View {
         )
     }
 
-    private func messageRow(_ message: String, isError: Bool = false, retry: (() -> Void)? = nil) -> some View {
-        HStack(spacing: .space8) {
-            Text(message)
-                .type(.body2(.regular), style: isError ? .error : .secondary)
-                .lineLimit(2)
-            Spacer(minLength: .zero)
-            if let retry {
-                Button(L10n.Common.retry, action: retry)
-                    .buttonStyle(.ds(.secondary, size: .small))
+    private func failure(_ message: String, retry: (() -> Void)? = nil) -> some View {
+        #if os(iOS)
+            EmptyGuide(title: L10n.Common.loadFailedTitle) {
+                EmptyGuideTile(icon: IconKit.error, tone: .negative)
+            } detail: {
+                GuideBody(message)
+            } actions: {
+                if let retry {
+                    GuideButton(L10n.Common.retry, action: retry)
+                }
             }
-        }
-        .padding(.horizontal, Metrics.rowInset)
-        .frame(minHeight: Metrics.rowHeight)
+        #else
+            DSNote(
+                message,
+                kind: .error,
+                actionTitle: retry == nil ? nil : L10n.Common.retry,
+                action: { retry?() }
+            )
+            .padding(.horizontal, .space16)
+            .padding(.top, .space12)
+        #endif
+    }
+
+    private func messageRow(_ message: String) -> some View {
+        Text(message)
+            .type(.body2(.regular), style: .secondary)
+            .lineLimit(2)
+            .padding(.horizontal, Metrics.rowInset)
+            .frame(maxWidth: .infinity, minHeight: Metrics.rowHeight, alignment: .leading)
     }
 }
 

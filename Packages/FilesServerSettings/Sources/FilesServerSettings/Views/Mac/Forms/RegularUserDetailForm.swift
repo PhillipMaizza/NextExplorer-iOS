@@ -46,6 +46,7 @@ struct RegularUserDetailForm: View {
     var body: some View {
         VStack(alignment: .leading, spacing: .space16) {
             header
+                .padding(.bottom, .space16)
             switch store.tab {
             case .profile: profileTab
             case .security: securityTab
@@ -224,7 +225,7 @@ struct RegularUserDetailForm: View {
 
     private var volumesTab: some View {
         VStack(alignment: .leading, spacing: .space8) {
-            FormGroup(L10n.UserDetail.sectionAssignedVolumes) {
+            FormGroup(L10n.UserDetail.sectionAssignedVolumes, info: [L10n.UserDetail.volumesFootnote]) {
                 if store.volumes.phase == .loading {
                     ForEach(ServerSettingsPlaceholder.volumes) { volume in
                         volumeRow(volume)
@@ -242,7 +243,6 @@ struct RegularUserDetailForm: View {
                     }
                 }
             }
-            FormFootnote(L10n.UserDetail.volumesFootnote)
             #if os(macOS)
                 RegularUserDetailTools(store: store)
                     .frame(maxWidth: .infinity, alignment: .trailing)

@@ -86,10 +86,18 @@ struct ShareDetail: View {
     private func tiles(_ facts: SharedShareFacts) -> some View {
         let date = share.createdAt.formatted(Metrics.tileDate)
         if isByMe {
-            HStack(alignment: .top, spacing: .space8) {
-                ShareStatTile(value: facts.downloads, label: L10n.Shared.metaDownloads)
-                ShareStatTile(value: facts.lastOpenedShort, label: L10n.Shared.statOpened)
-                ShareStatTile(value: date, label: segment.dateLabel)
+            Grid(horizontalSpacing: .space8, verticalSpacing: .space8) {
+                GridRow {
+                    ShareStatTile(value: facts.downloads, label: L10n.Shared.metaDownloads)
+                    ShareStatTile(value: facts.lastOpenedShort, label: L10n.Shared.statOpened)
+                }
+                GridRow {
+                    ShareStatTile(value: date, label: segment.dateLabel)
+                    ShareStatTile(
+                        value: share.updatedAt.formatted(Metrics.tileDate),
+                        label: L10n.FileInfo.rowModified
+                    )
+                }
             }
             .fixedSize(horizontal: false, vertical: true)
         } else {
@@ -112,11 +120,6 @@ struct ShareDetail: View {
                 attachmentAnchor: .point(.trailing),
                 arrowEdge: .top
             ) { audiencePopover }
-            if !isByMe {
-                Text(L10n.Shared.controlsShare(store.state.sharedByLabel(for: share)))
-                    .type(.body3(.regular), style: .secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
             InspectorGroup {
                 if badge?.isAnyone == true {
                     ShareAnyoneRow(onLimit: canEdit ? { store.send(.editPopoverButtonTapped(share, .limit)) } : nil)
@@ -133,6 +136,11 @@ struct ShareDetail: View {
                         InspectorRow(L10n.Shared.people, L10n.Shared.peopleCount(unnamedCount))
                     }
                 }
+            }
+            if !isByMe {
+                Text(L10n.Shared.controlsShare(store.state.sharedByLabel(for: share)))
+                    .type(.body3(.regular), style: .secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
     }

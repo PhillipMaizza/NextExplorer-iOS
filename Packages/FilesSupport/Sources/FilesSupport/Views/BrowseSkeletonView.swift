@@ -58,13 +58,6 @@ public struct BrowseSkeletonView: View {
             .glowing()
     }
 
-    private func section(_ title: String, @ViewBuilder grid: () -> some View) -> some View {
-        VStack(alignment: .leading, spacing: FileGridMetrics.headerSpacing) {
-            placeholderRow(DSFieldLabel(title))
-            grid()
-        }
-    }
-
     @ViewBuilder
     private var content: some View {
         if isGridView {
@@ -72,7 +65,7 @@ public struct BrowseSkeletonView: View {
             // nothing jumps when it arrives. A blank well claims no file type.
             ScrollView {
                 VStack(alignment: .leading, spacing: FileGridMetrics.sectionSpacing) {
-                    section(L10n.Grid.sectionFolders) {
+                    SkeletonGridSection(L10n.Grid.sectionFolders) {
                         FileGrid(.folders) {
                             ForEach(Self.placeholderItems.prefix(Constants.placeholderFolderCount)) { item in
                                 placeholderRow(
@@ -90,7 +83,7 @@ public struct BrowseSkeletonView: View {
                             }
                         }
                     }
-                    section(L10n.Grid.sectionFiles) {
+                    SkeletonGridSection(L10n.Grid.sectionFiles) {
                         FileGrid {
                             ForEach(Self.placeholderItems) { item in
                                 placeholderRow(

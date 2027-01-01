@@ -99,7 +99,7 @@ struct OfflineCell: View {
                             )
                         }
                     }
-                    if row.pinned != nil, let title = OfflineSyncState(phase: phase).title {
+                    if row.pinned != nil, let title = OfflineSyncState(phase: phase).problemTitle {
                         Text(title).type(.caption(.regular)).foregroundStyle(.tableDetail)
                     }
                 }

@@ -46,30 +46,15 @@ struct RegularVolumeAssignSheet: View {
                 ) { $0.title }
             }
             FormSheetRow(L10n.UserDetail.volumeSheetDirectory) {
-                folderRow(path: sheet?.selectedPath ?? "", isEditing: isEditing)
+                RegularFolderField(
+                    path: sheet?.selectedPath ?? "",
+                    buttonTitle: isEditing ? nil : L10n.MacSettings.choose
+                ) { store.send(.volumeFolderButtonTapped) }
             }
         }
         .sheet(item: $store.scope(state: \.folderPicker, action: \.folderPicker)) {
             DestinationPickerView(store: $0)
         }
-    }
-
-    private func folderRow(path: String, isEditing: Bool) -> some View {
-        HStack(spacing: .space12) {
-            ItemTile(name: "", isDirectory: true)
-            Text(path.isEmpty ? L10n.Uploads.reviewChooseFolder : path)
-                .type(.body2(.regular), style: path.isEmpty ? .secondary : .primaryOnSurface)
-                .lineLimit(1)
-                .truncationMode(.head)
-                .textSelection(.enabled)
-            Spacer(minLength: .zero)
-            if !isEditing {
-                Button(L10n.MacSettings.choose) { store.send(.volumeFolderButtonTapped) }
-                    .buttonStyle(.ds(.secondary, size: .small))
-            }
-        }
-        .padding(.space12)
-        .regularGroupedRows()
     }
 }
 

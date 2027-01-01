@@ -35,6 +35,20 @@ import FilesSupportTestSupport
             return state
         }
 
+        @Test("Show details is offered in a folder or a search while the details are closed", arguments: [
+            (TestFolder.docs, "", true),
+            ("", "", false),
+            ("", "report", true),
+        ])
+        func detailsAreOfferedWhereThereIsSomethingToShow(path: String, query: String, isOffered: Bool) {
+            var state = BrowseFixtures.state(path, title: TestFolder.docs, items: [report])
+            state.search.searchQuery = query
+            #expect(state.canShowInspector == isOffered)
+
+            state.inspector.infoSource = .selection
+            #expect(!state.canShowInspector)
+        }
+
         @Test("Get Info on several selected items shows the selection, and again closes it")
         func getInfoOnSeveralItemsShowsTheSelection() async {
             var state = BrowseFixtures.state(TestFolder.docs, title: TestFolder.docs, items: [report, notes])

@@ -20,7 +20,11 @@
                 .navigationBarBackButtonHidden(isRegularLayout && store.isSelecting)
                 .toolbar {
                     if isRegularLayout {
-                        RegularBrowseToolbar(store: store, uploads: uploads, isGrid: isGrid)
+                        RegularBrowseToolbar(
+                            store: store,
+                            uploads: uploads,
+                            isGrid: isGrid
+                        )
                     }
                 }
                 .safeAreaInset(edge: .bottom, spacing: .zero) {

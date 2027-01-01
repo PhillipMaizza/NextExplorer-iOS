@@ -44,6 +44,24 @@ struct UserManagementListTests: UserManagementTestSupport {
         #expect(!store.state.isSearchWithoutResults)
     }
 
+    @Test("The list shows its load until users are there, then users stay through a failed refresh", arguments: [
+        (DataPhase.idle, UserManagementFeature.State.ListDisplay.loading),
+        (.loading, .loading),
+        (.loaded, .empty),
+        (.failed(L10n.Error.offline), .failed(L10n.Error.offline)),
+    ])
+    func listDisplayFollowsTheLoad(phase: DataPhase, display: UserManagementFeature.State.ListDisplay) {
+        var state = UserManagementFeature.State(serverURL: serverURL, currentUserID: TestID.name())
+        state.phase = phase
+        #expect(state.listDisplay == display)
+
+        state.users = [makeUser(id: "1")]
+        #expect(state.listDisplay == .users)
+
+        state.searchQuery = "nobody"
+        #expect(state.listDisplay == .noMatches)
+    }
+
     @Test
     func theListSortsByTypeThenNameByDefaultAndFollowsTheSortSheet() async {
         let users = [

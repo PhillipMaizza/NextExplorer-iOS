@@ -35,7 +35,7 @@ public struct RegularVersionedFilesPane: View {
 
     @ViewBuilder
     private var summary: some View {
-        if let page = store.page {
+        if let page = store.page ?? (store.phase == .loading ? VersionedFilesPage() : nil) {
             HStack(spacing: .space4) {
                 Text(
                     [
@@ -47,6 +47,7 @@ public struct RegularVersionedFilesPane: View {
                 .type(.body2(.regular), style: .secondary)
                 InfoButton(L10n.VersionedFiles.subtitle)
             }
+            .opacity(store.page == nil ? 0 : 1)
         }
     }
 

@@ -42,7 +42,7 @@ public struct VersionedFilesFeature {
         var offset = 0
         public var phase: DataPhase = .idle
         var running: Set<Operation> = []
-        var isNoAccess: Bool {
+        public var isNoAccess: Bool {
             if case .failed(_, .noAccess) = phase { true } else { false }
         }
 

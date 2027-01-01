@@ -1,27 +1,57 @@
 import SwiftUI
 
 public extension View {
-    func dsAlert(isPresented: Binding<Bool>, alert: @escaping () -> DSAlertSheet) -> some View {
-        modifier(DSAlertModifier(isPresented: isPresented, alert: alert))
+    func dsAlert(
+        isPresented: Binding<Bool>,
+        placement: DialogPlacement = .sheet,
+        alert: @escaping () -> DSAlertSheet
+    ) -> some View {
+        modifier(DSAlertModifier(isPresented: isPresented, placement: placement, alert: alert))
     }
 
-    func dsAlert(isShown: Bool, alert: @escaping () -> DSAlertSheet) -> some View {
-        dsAlert(isPresented: .constant(isShown), alert: alert)
+    func dsAlert(
+        isShown: Bool,
+        placement: DialogPlacement = .sheet,
+        alert: @escaping () -> DSAlertSheet
+    ) -> some View {
+        dsAlert(isPresented: .constant(isShown), placement: placement, alert: alert)
     }
 }
 
 private struct DSAlertModifier: ViewModifier {
     let isPresented: Binding<Bool>
+    let placement: DialogPlacement
     let alert: () -> DSAlertSheet
     @Environment(\.isRegularLayout) private var isRegularLayout
 
     func body(content: Content) -> some View {
-        if isRegularLayout {
+        if !isRegularLayout {
+            content.dsSheet(isPresented: isPresented, content: alert)
+        } else if case let .inline(leadingInset) = placement {
+            content
+                .disabled(isPresented.wrappedValue)
+                .accessibilityHidden(isPresented.wrappedValue)
+                .overlay { inlineDialog(leadingInset: leadingInset) }
+                .animation(DSMotion.stateFade, value: isPresented.wrappedValue)
+        } else {
             content.sheet(isPresented: isPresented) {
                 dialog(alert())
             }
-        } else {
-            content.dsSheet(isPresented: isPresented, content: alert)
+        }
+    }
+
+    @ViewBuilder
+    private func inlineDialog(leadingInset: CGFloat) -> some View {
+        if isPresented.wrappedValue {
+            ZStack {
+                PageDim()
+                dialog(alert())
+                    .environment(\.dialogPlacement, placement)
+                    .padding(.leading, leadingInset)
+            }
+            .accessibilityElement(children: .contain)
+            .accessibilityAddTraits(.isModal)
+            .transition(.opacity)
         }
     }
 

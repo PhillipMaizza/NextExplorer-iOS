@@ -90,8 +90,7 @@ public struct CopyField: View {
         .padding(.leading, .space12)
         .padding(.trailing, .space8)
         .padding(.vertical, .space12)
-        .background(Metrics.shape.fill(Color.regularField))
-        .overlay(Metrics.shape.strokeBorder(Color.regularLine, lineWidth: .borderWidthHairline))
+        .fieldSurface(in: Metrics.shape)
         .onChange(of: text) { hasJustCopied = false }
         .task(id: hasJustCopied) {
             guard hasJustCopied, await (try? DSMotion.waitForStep(Metrics.copiedHold)) != nil else { return }

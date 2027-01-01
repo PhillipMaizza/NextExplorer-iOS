@@ -11,7 +11,6 @@ import SwiftUI
 /// screen and an active filter stays visible), and nothing when there is only one kind to show.
 struct BrowseFilterChipRow: View {
     let store: StoreOf<BrowseFeature>
-    @Environment(\.isRegularLayout) private var isRegularLayout
 
     var body: some View {
         if store.isSearching {
@@ -31,7 +30,7 @@ struct BrowseFilterChipRow: View {
                 onSelectAll: { store.send(.folderFilterCleared, animation: DSMotion.listDiff) }
             )
             .disabled(store.isSelecting)
-        } else if !isRegularLayout, !store.isListingKnown, store.phase.errorMessage == nil,
+        } else if !store.isListingKnown, store.phase.errorMessage == nil,
                   !store.directoryPath.isEmpty
         {
             FilterChipsPlaceholder()

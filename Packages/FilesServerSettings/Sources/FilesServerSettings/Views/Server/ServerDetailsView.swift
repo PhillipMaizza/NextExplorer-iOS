@@ -3,8 +3,6 @@ import CoreModels
 import DesignSystem
 import FilesSupport
 import Localization
-import NXTSwiftUI
-import PhotosUI
 import SwiftUI
 #if os(macOS)
     import NXTAppKit
@@ -16,10 +14,6 @@ import SwiftUI
 private enum Metrics {
     static let contentSpacing: CGFloat = .space16
     static let horizontalPadding: CGFloat = .space16
-    static let logoSize: CGFloat = .size96
-    static let logoBadgeSize: CGFloat = .size32
-    static let logoBadgeIcon: CGFloat = .size12
-    static let logoBadgeBorder: CGFloat = .borderWidthFocused
 }
 
 /// Admin only editor for the server's app name and logo, pushed from the Settings Branding row.
@@ -35,7 +29,7 @@ public struct ServerDetailsView: View {
         ScrollView {
             detailsCard
                 .padding(.horizontal, Metrics.horizontalPadding)
-                .padding(.top, Metrics.logoSize / 2 + Metrics.contentSpacing)
+                .padding(.top, ServerLogoPicker.edgeOverlap + Metrics.contentSpacing)
                 .padding(.bottom, Metrics.contentSpacing)
         }
         .backgroundGradient(bottomEdge: .faded)
@@ -51,109 +45,28 @@ public struct ServerDetailsView: View {
         .navigationTitle(L10n.Settings.rowBranding)
         .navigationBarTitleDisplayMode(.inline)
         .scrollDismissesKeyboard(.interactively)
-        #if os(iOS)
-            .fullScreenCover(isPresented: isShowing(.camera)) {
-                PhotoCapturePicker { image in
-                    store.send(.pickerClosed)
-                    if let image {
-                        store.send(.logoImageChosen(PickedLogoImage(image)))
-                    }
-                }
-                .ignoresSafeArea()
-            }
-        #endif
-            .photosPicker(isPresented: isShowing(.gallery), selection: $store.galleryItem, matching: .images)
-            .dsAlert(isPresented: isShowing(.cameraDenied)) {
-                DSAlertSheet(
-                    icon: .camera,
-                    title: L10n.ServerDetails.cameraDeniedTitle,
-                    message: L10n.ServerDetails.cameraDeniedMessage,
-                    confirmTitle: L10n.Common.openSettings,
-                    dismissTitle: L10n.Dialog.notNow,
-                    onConfirm: {
-                        store.send(.pickerClosed)
-                        #if os(iOS)
-                            if let url = URL(string: UIApplication.openSettingsURLString) {
-                                UIApplication.shared.open(url)
-                            }
-                        #endif
-                    },
-                    onDismiss: { store.send(.pickerClosed) }
-                )
-            }
-            .onAppear { store.send(.onAppear) }
+        .serverLogoPickers(store)
+        .onAppear { store.send(.onAppear) }
     }
-
-    // MARK: Card
 
     private var detailsCard: some View {
         Card {
-            Text(store.serverURL.serverHost)
-                .type(.body2(.regular), style: .secondary)
-                .lineLimit(1)
-                .truncationMode(.middle)
-                .leftToRightText()
-                .textSelection(.enabled)
-                .accessibilityLabel(L10n.Common.pair(L10n.ServerDetails.urlLabel, store.serverURL.serverHost))
-                .frame(maxWidth: .infinity)
-                .padding(.top, Metrics.logoSize / 2)
-                .padding(.bottom, .space12)
-            LabeledField(L10n.ServerDetails.nameLabel, help: L10n.ServerDetails.nameHelp) {
-                DSTextField(
-                    L10n.ServerDetails.nameLabel,
-                    text: $store.nameDraft.sending(\.nameChanged),
-                    prompt: Text(L10n.ServerDetails.namePlaceholder),
-                    error: store.nameError
-                )
-                .textInputAutocapitalization(.words)
-                .autocorrectionDisabled()
-                .onSubmit { store.send(.updateButtonTapped) }
-            }
+            ServerDetailsFields(
+                serverURL: store.serverURL,
+                name: $store.nameDraft.sending(\.nameChanged),
+                nameError: store.nameError,
+                onSubmit: { store.send(.updateButtonTapped) }
+            )
         }
-        .overlay(alignment: .top) {
-            logoPicker
-                .alignmentGuide(.top) { dimension in dimension[VerticalAlignment.center] }
-        }
-    }
-
-    /// Tapping the logo opens the source menu directly: no separate button.
-    private var logoPicker: some View {
-        Menu {
-            #if os(iOS)
-                Button { store.send(.cameraButtonTapped) } label: {
-                    Label { Text(L10n.ServerDetails.takePhoto) } icon: { IconKit.camera }
-                }
-            #endif
-            Button { store.send(.galleryButtonTapped) } label: {
-                Label { Text(L10n.ServerDetails.chooseFromGallery) } icon: { IconKit.photoLibrary }
-            }
-        } label: {
-            ServerLogoThumbnail(
+        .serverLogoOnEdge {
+            ServerLogoPicker(
                 branding: store.branding,
                 serverURL: store.serverURL,
-                size: Metrics.logoSize,
-                overrideImageData: store.pendingLogoData
+                pendingLogoData: store.pendingLogoData,
+                onCamera: { store.send(.cameraButtonTapped) },
+                onGallery: { store.send(.galleryButtonTapped) }
             )
-            .overlay(alignment: .bottomTrailing) { logoBadge }
         }
-        .buttonStyle(.plain)
-        .accessibilityLabel(L10n.ServerDetails.changeLogo)
-    }
-
-    private var logoBadge: some View {
-        IconKit.cameraFill
-            .resizable().scaledToFit()
-            .frame(width: Metrics.logoBadgeIcon, height: Metrics.logoBadgeIcon)
-            .foregroundStyle(Color.onAccent)
-            .frame(width: Metrics.logoBadgeSize, height: Metrics.logoBadgeSize)
-            .background(Circle().fill(Color.accent))
-            .overlay(Circle().strokeBorder(Color.backgroundSecondary, lineWidth: Metrics.logoBadgeBorder))
-    }
-
-    // MARK: Pickers
-
-    private func isShowing(_ shown: ServerDetailsFeature.Picker) -> Binding<Bool> {
-        .shown(store.picker == shown, onDismiss: { store.send(.pickerDismissed(shown)) })
     }
 }
 

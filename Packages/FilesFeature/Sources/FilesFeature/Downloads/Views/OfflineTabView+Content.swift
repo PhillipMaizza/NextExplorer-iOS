@@ -73,11 +73,15 @@ extension OfflineTabView {
             VStack(alignment: .leading, spacing: FileGridMetrics.sectionSpacing) {
                 if listPhase == .loading {
                     if loadingStage == .due {
-                        FileGrid(.folders) {
-                            SkeletonGridCells(entries: OfflineTabSkeleton.gridFolders)
+                        SkeletonGridSection(L10n.Grid.sectionFolders) {
+                            FileGrid(.folders) {
+                                SkeletonGridCells(entries: OfflineTabSkeleton.gridFolders)
+                            }
                         }
-                        FileGrid {
-                            SkeletonGridCells(entries: OfflineTabSkeleton.gridFiles)
+                        SkeletonGridSection(L10n.Grid.sectionFiles) {
+                            FileGrid {
+                                SkeletonGridCells(entries: OfflineTabSkeleton.gridFiles)
+                            }
                         }
                     }
                 } else {

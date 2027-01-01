@@ -35,6 +35,10 @@ public extension View {
             min(Metrics.maxWidth, max(Metrics.minWidth, paneWidth * Metrics.paneShare))
         }
 
+        private var isOpen: Bool {
+            isExpanded || text?.wrappedValue.isEmpty == false
+        }
+
         private func field(_ text: Binding<String>) -> some View {
             TopBarSearch(text: text, prompt: prompt, onDismiss: { setExpanded(false) }) {}
                 .frame(width: fieldWidth)
@@ -57,7 +61,7 @@ public extension View {
                 .toolbar {
                     if isRegularLayout {
                         if let text {
-                            if isExpanded || !text.wrappedValue.isEmpty {
+                            if isOpen {
                                 if #available(iOS 26.0, *) {
                                     ToolbarSpacer(.fixed, placement: .topBarTrailing)
                                     ToolbarItem(placement: .topBarTrailing) { field(text) }

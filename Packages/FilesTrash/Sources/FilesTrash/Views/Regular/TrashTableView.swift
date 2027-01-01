@@ -26,7 +26,7 @@ public struct TrashTableView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .toolbarRefresh(onRefresh: { await store.send(.refreshPulled).finish() }, onFinished: {})
                 .paneSearch(
-                    store.items.isEmpty && store.searchQuery.isEmpty
+                    store.items.isEmpty && store.searchQuery.isEmpty && !isLoadingFirstTime
                         ? nil
                         : $store.searchQuery.sending(\.searchQueryChanged),
                     prompt: L10n.Trash.searchPrompt
@@ -38,7 +38,7 @@ public struct TrashTableView: View {
                             : L10n.Trash.title,
                         subtitle: store.isSelecting
                             ? SelectionTitle.subtitle(count: store.selectedIDs.count, of: store.items.count)
-                            : footnote.isEmpty || isGuideShown ? nil : footnote,
+                            : subtitle,
                         inset: PaneInset.sectionHeader,
                         bottom: PaneInset.listGap
                     ) {
@@ -48,6 +48,7 @@ public struct TrashTableView: View {
                         .buttonStyle(.ds(.secondary))
                         .disabled(store.items.isEmpty || store.isBusy || store.isSelecting)
                     }
+                    .environment(\.paneSubtitleRedaction, isLoadingFirstTime ? .placeholder : [])
                 }
                 .paneContentInset()
             #if os(iOS)
@@ -87,6 +88,17 @@ public struct TrashTableView: View {
             onCrumbTapped: { _ in store.send(.textDismissed) }
         )
         .paneContentInset()
+    }
+
+    private var isLoadingFirstTime: Bool {
+        !store.phase.hasLoaded && store.phase.errorMessage == nil && store.items.isEmpty
+    }
+
+    private var subtitle: String? {
+        if isLoadingFirstTime {
+            return SkeletonEntry.text(Metrics.subtitleSkeletonLength)
+        }
+        return footnote.isEmpty || isGuideShown ? nil : footnote
     }
 
     /// How long items stay, or that the trash is off, under the window title.

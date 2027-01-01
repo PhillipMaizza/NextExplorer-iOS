@@ -8,6 +8,7 @@ public struct LockView: View {
     @Bindable var store: StoreOf<LockFeature>
     #if os(iOS)
         @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+        @State private var sidebarWidth = CGFloat.zero
     #endif
 
     public init(store: StoreOf<LockFeature>) {
@@ -21,6 +22,7 @@ public struct LockView: View {
             #elseif os(iOS)
                 if horizontalSizeClass == .regular {
                     MacLockView(store: store) { unlockButton }
+                        .onPreferenceChange(LockSidebarWidthKey.self) { sidebarWidth = $0 }
                 } else {
                     LockPhoneView(store: store) {
                         unlockButton
@@ -37,7 +39,7 @@ public struct LockView: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(AccessibilityIdentifiers.Lock.screen)
-        .dsAlert(isShown: isSignOutAlertShown) {
+        .dsAlert(isShown: isSignOutAlertShown, placement: signOutPlacement) {
             DSAlertSheet(
                 icon: .signOut,
                 title: L10n.Settings.signOutNamedTitle(store.account.displayName),
@@ -91,6 +93,14 @@ public struct LockView: View {
 
     private var isSignOutAlertShown: Bool {
         !showsSignOutSpinner && store.signOut != .idle
+    }
+
+    private var signOutPlacement: DialogPlacement {
+        #if os(macOS)
+            .sheet
+        #else
+            horizontalSizeClass == .regular ? .inline(leadingInset: sidebarWidth) : .sheet
+        #endif
     }
 
     private var showsSignOutSpinner: Bool {

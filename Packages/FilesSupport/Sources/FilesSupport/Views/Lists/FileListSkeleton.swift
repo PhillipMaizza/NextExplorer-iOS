@@ -69,6 +69,26 @@ public struct SkeletonGridCells: View {
     }
 }
 
+public struct SkeletonGridSection<Cells: View>: View {
+    private let title: String
+    private let cells: () -> Cells
+
+    public init(_ title: String, @ViewBuilder cells: @escaping () -> Cells) {
+        self.title = title
+        self.cells = cells
+    }
+
+    public var body: some View {
+        VStack(alignment: .leading, spacing: FileGridMetrics.headerSpacing) {
+            DSFieldLabel(title)
+                .redacted(reason: .placeholder)
+                .glowing()
+                .accessibilityHidden(true)
+            cells()
+        }
+    }
+}
+
 public extension View {
     func skeletonRow(isFirst: Bool = true) -> some View {
         redacted(reason: .placeholder)

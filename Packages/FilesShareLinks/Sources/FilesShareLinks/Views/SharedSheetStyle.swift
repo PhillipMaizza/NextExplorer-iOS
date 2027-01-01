@@ -11,7 +11,9 @@ struct ShareFieldSection<Field: View>: View {
         Section {} header: {
             VStack(alignment: .leading, spacing: .space8) {
                 DSFieldLabel(label).cardTitleEdge()
-                field.environment(\.hasOuterFieldLabel, true)
+                field
+                    .environment(\.hasOuterFieldLabel, true)
+                    .padding(.horizontal, ListSectionMetrics.headerInset - ListSectionMetrics.sheetHeaderInset)
             }
             .textCase(nil)
             .padding(.horizontal, -ListSectionMetrics.headerInset)
