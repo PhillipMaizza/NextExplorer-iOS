@@ -248,7 +248,7 @@ extension ShareUploadFeatureTests {
             await store.receive(\.preparationFinished.failure) { $0.phase = .failed }
             await store.finish()
             #expect(store.state.failures.isEmpty)
-            #expect(store.state.primaryAction(canOpenApp: false) == .retry)
+            #expect(store.state.confirmControl == .retry)
 
             shouldFail.setValue(false)
             await store.send(.retryTapped) {

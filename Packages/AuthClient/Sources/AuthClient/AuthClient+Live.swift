@@ -45,7 +45,9 @@ public extension AuthClient {
                 try? await localAuthService.logout(serverURL: credentials.serverBaseURL, credentials: credentials)
             },
             setRequireSignIn: auth.setRequireSignIn,
-            setProfile: auth.setProfile
+            setProfile: auth.setProfile,
+            fetchLogo: localAuthService.logo,
+            useSession: auth.useSession
         )
     }
 }

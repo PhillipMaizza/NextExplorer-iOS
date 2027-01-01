@@ -1,4 +1,3 @@
-import AVFoundation
 import DesignSystem
 import Localization
 import PhotosUI
@@ -9,24 +8,6 @@ import SwiftUI
 
 private enum Constants {
     static let maxPhotoUploads = 20
-}
-
-/// Camera permission resolved *before* presenting `UIImagePickerController`: presenting it
-/// first shows the system prompt mid transition and the camera stalls behind it. Returns
-/// `true` when the picker may be shown, `false` when the caller should surface the denied
-/// alert instead.
-enum CameraAccess {
-    @MainActor
-    static func resolve() async -> Bool {
-        switch AVCaptureDevice.authorizationStatus(for: .video) {
-        case .authorized:
-            true
-        case .notDetermined:
-            await AVCaptureDevice.requestAccess(for: .video)
-        default:
-            false
-        }
-    }
 }
 
 typealias UploadPicker = UploadReviewFeature.Picker
@@ -150,13 +131,7 @@ struct UploadSourceMenu<MenuLabel: View, LeadingActions: View>: View {
         #if os(iOS)
             if UIImagePickerController.isSourceTypeAvailable(.camera) {
                 Button {
-                    Task {
-                        if await CameraAccess.resolve() {
-                            picker = .camera
-                        } else {
-                            picker = .cameraDenied
-                        }
-                    }
+                    picker = .cameraRequested
                 } label: {
                     Label { Text(L10n.Uploads.actionTakePhoto) } icon: { IconKit.camera }
                 }

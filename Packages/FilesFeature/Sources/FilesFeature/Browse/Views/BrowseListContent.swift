@@ -32,7 +32,7 @@ struct BrowseListContent<Menu: View>: View {
                 }
                 if store.isSearching {
                     let sections = store.searchResultSections
-                    let lanes = store.searchLanes.filter(\.isShown)
+                    let lanes = store.shownSearchLanes
                     if !lanes.isEmpty {
                         ForEach(lanes) { lane in
                             Section {
@@ -85,7 +85,12 @@ struct BrowseListContent<Menu: View>: View {
             // Scrolling the results dismisses the search keyboard, the expected gesture when the
             // results fill the screen and tapping a row would navigate rather than just defocus.
             .scrollDismissesKeyboard(.immediately)
-            .modifier(BrowseDragToSelect(store: store))
+            .dragToSelect(
+                isEnabled: store.isSelecting && !store.isSearching,
+                selection: store.selectedItemIDs,
+                order: { store.displayedItems.map(\.id) },
+                onChange: { store.send(.selectionSwept($0)) }
+            )
             .backgroundGradient()
             .safeAreaPadding(.bottom, bottomClearance)
             .scrollGalleryPageIntoView(proxy, id: scrollTargetID)
@@ -106,10 +111,9 @@ struct BrowseGridContent<Menu: View>: View {
     @Environment(\.isRegularLayout) private var isRegularLayout
 
     var body: some View {
-        // Bind once: `store.displayedItems` filters + localized sorts on every read, and this
-        // builder would otherwise hit it for the ForEach and the animation value separately.
-        let displayedItems = store.displayedItems
-        let groups = BrowseGridGroups(items: displayedItems)
+        // Bind once: `displayedItems` filters + localized sorts on every read, and the groups carry
+        // the result for the ForEach and the animation value alike.
+        let groups = store.gridGroups
         ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: FileGridMetrics.sectionSpacing) {
@@ -145,7 +149,7 @@ struct BrowseGridContent<Menu: View>: View {
                 .padding(FileGridMetrics.margin)
                 .animation(
                     DSMotion.listDiff,
-                    value: displayedItems
+                    value: groups.items
                 )
                 .animation(
                     DSMotion.listDiff,
@@ -158,7 +162,12 @@ struct BrowseGridContent<Menu: View>: View {
                 BrowsePasteTarget(store: store, shouldKeepClipboard: shouldKeepClipboard)
             }
             .scrollDismissesKeyboard(.immediately)
-            .modifier(BrowseDragToSelect(store: store))
+            .dragToSelect(
+                isEnabled: store.isSelecting && !store.isSearching,
+                selection: store.selectedItemIDs,
+                order: { store.displayedItems.map(\.id) },
+                onChange: { store.send(.selectionSwept($0)) }
+            )
             .backgroundGradient()
             .safeAreaPadding(.bottom, bottomClearance)
             .dismissKeyboardOnTap()
@@ -180,7 +189,7 @@ struct BrowseGridContent<Menu: View>: View {
     @ViewBuilder
     private var searchCells: some View {
         let sections = store.searchResultSections
-        let lanes = store.searchLanes.filter(\.isShown)
+        let lanes = store.shownSearchLanes
         if !lanes.isEmpty {
             ForEach(lanes) { lane in
                 VStack(alignment: .leading, spacing: FileGridMetrics.headerSpacing) {
@@ -208,16 +217,5 @@ struct BrowseGridContent<Menu: View>: View {
                 BrowseSearchResultCells(store: store, results: sections.remote, source: source)
             }
         }
-    }
-}
-
-/// A folder's items split for the grid: folder cards, then file tiles, each keeping its sort order.
-struct BrowseGridGroups: Equatable {
-    let folders: IdentifiedArrayOf<FileItem>
-    let files: IdentifiedArrayOf<FileItem>
-
-    init(items: IdentifiedArrayOf<FileItem>) {
-        folders = items.filter(\.isDirectory)
-        files = items.filter { !$0.isDirectory }
     }
 }

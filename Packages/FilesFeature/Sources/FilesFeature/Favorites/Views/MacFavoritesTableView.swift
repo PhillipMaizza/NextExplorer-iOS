@@ -1,0 +1,143 @@
+#if os(macOS)
+    import ComposableArchitecture
+    import CoreModels
+    import DesignSystem
+    import Localization
+    import SwiftUI
+
+    /// Favorites as a Mac table, matching Browse's: name and location columns, double click to
+    /// open, the favorite actions on right click, Delete to remove and drag to reorder. The
+    /// selection is the table's own; there is no select mode on the Mac.
+    struct MacFavoritesTableView: View {
+        let store: StoreOf<FavoritesFeature>
+        let favorites: [Favorite]
+
+        @State private var selection: Set<Favorite.ID> = []
+        @State private var sortOrder: [KeyPathComparator<Favorite>] = []
+        @FocusState private var isFocused: Bool
+        @State private var isPeeking = false
+        @State private var width: CGFloat = .zero
+
+        private var showsLocation: Bool {
+            FavoriteColumn.fit(width: width).shows(.location)
+        }
+
+        private var displayed: [Favorite] {
+            store.state.ordered(favorites, by: sortOrder)
+        }
+
+        var body: some View {
+            Table(of: Favorite.self, selection: $selection, sortOrder: $sortOrder) {
+                TableColumn(L10n.Sort.name, value: \.displayName) { favorite in
+                    cell(.name, favorite)
+                        .boardTableCell()
+                        .rowTag(favorite.id)
+                }
+                .width(min: BrowseTableMetrics.nameColumnMinWidth)
+                if showsLocation {
+                    TableColumn(L10n.FileInfo.rowLocation, value: \.path) { cell(.location, $0) }
+                        .width(min: BrowseTableMetrics.listLocationColumnMinWidth)
+                }
+            } rows: {
+                ForEach(displayed) { favorite in
+                    // The app's own private drag type: a plain string would drop the id as text
+                    // into other apps, and accept any text dragged in.
+                    TableRow(favorite)
+                        .draggable(ServerItemReference(
+                            id: favorite.id,
+                            origin: .current(serverURL: store.serverURL, scope: store.cacheScope)
+                        ))
+                        .dropDestination(for: ServerItemReference.self) { references in
+                            guard sortOrder.isEmpty else { return }
+                            let receiver = DragOrigin.current(serverURL: store.serverURL, scope: store.cacheScope)
+                            move(references.first { $0.origin == receiver }?.id, onto: favorite.id)
+                        }
+                }
+            }
+            .tableContextMenu(selection: selection) { ids in
+                if ids.count == 1, let favorite = favorite(for: ids.first) {
+                    store.contextMenu(for: favorite)
+                }
+            } primaryAction: { ids in
+                open(ids)
+            }
+            .openShortcut(isEnabled: isFocused) { open(selection) }
+            .boardTable(showsHeaders: !favorites.isEmpty)
+            .measuredTableWidth($width)
+            // The table's scroll view otherwise draws its header material up under the pinned title.
+            .clipped()
+            .focusedWhenOnTop($isFocused)
+            .onKeyPress(.return) {
+                guard selection.count == 1, let favorite = favorite(for: selection.first) else { return .ignored }
+                store.send(.rowTapped(favorite))
+                return .handled
+            }
+            .onDeleteCommand(perform: removeSelection)
+            .modifier(MacItemPeek(
+                item: favorite(for: selection.first).map { $0.fileItem(modified: FileItem.unknownDate) },
+                items: displayed.map { $0.fileItem(modified: FileItem.unknownDate) },
+                isPeeking: $isPeeking,
+                serverURL: store.serverURL,
+                shouldShowThumbnails: store.preferences.shouldShowThumbnails,
+                showsHiddenFiles: store.shouldShowHiddenFiles,
+                onSelect: { item in
+                    selection = Set(favorites.filter { $0.path == item.id }.map(\.id))
+                },
+                onOpen: { item in
+                    guard let favorite = favorites.first(where: { $0.path == item.id }) else { return }
+                    store.send(.rowTapped(favorite))
+                },
+                showsMore: false,
+                isListFocused: $isFocused,
+                more: { _ in EmptyView() }
+            ))
+            .onChange(of: favorites.map(\.id)) { _, ids in
+                selection.formIntersection(ids)
+            }
+            .onChange(of: selection) { _, ids in
+                store.send(.tableSelectionChanged(ids))
+            }
+        }
+
+        private func cell(_ column: FavoriteColumn, _ favorite: Favorite) -> FavoriteCell {
+            FavoriteCell(column: column, favorite: favorite, isOffline: store.offlineFavoriteIDs.contains(favorite.id))
+        }
+
+        private func open(_ ids: Set<Favorite.ID>) {
+            if ids.count == 1, let favorite = favorite(for: ids.first) {
+                store.send(.rowTapped(favorite))
+            }
+        }
+
+        private func favorite(for id: Favorite.ID?) -> Favorite? {
+            favorites.first { $0.id == id }
+        }
+
+        /// One favorite goes straight away, as its menu item does; several go through the bulk
+        /// remove confirmation.
+        private func removeSelection() {
+            if selection.count == 1, let favorite = favorite(for: selection.first) {
+                store.send(.removeTapped(favorite))
+            } else if selection.count > 1 {
+                store.send(.deselectAllTapped)
+                for id in selection {
+                    store.send(.itemSelectionToggled(id))
+                }
+                store.send(.bulkRemoveTapped)
+            }
+        }
+
+        private func move(_ draggedID: String?, onto targetID: String) {
+            guard let move = store.state.move(of: draggedID, onto: targetID) else { return }
+            store.send(.favoritesMoved(move.source, move.destination))
+        }
+    }
+
+    #Preview("Favorites table") {
+        MacFavoritesTableView(
+            store: FavoritePreviewData.store(),
+            favorites: FavoritePreviewData.favorites
+        )
+        .previewCanvas(.table)
+    }
+#endif

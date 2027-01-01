@@ -160,7 +160,7 @@ struct ActivityLogView: View {
                 }
                 Spacer(minLength: ServerSettingsMetrics.rowSpacing)
                 if let date = event.date {
-                    Text(date.formatted(date: .abbreviated, time: .shortened))
+                    Text(ServerSettingsFormat.dateAndTime(date))
                         .type(.body3(.regular), style: .tertiary)
                         .lineLimit(1)
                         .fixedSize()
@@ -270,7 +270,7 @@ private func activityPreview(
 
 extension View {
     func activityLogClearAlert(_ store: StoreOf<ActivityLogFeature>) -> some View {
-        dsAlert(isPresented: Binding(get: { store.clearPhase.isConfirming }, set: { _ in })) {
+        dsAlert(isPresented: .shown(store.clearPhase.isConfirming)) {
             DSAlertSheet(
                 icon: .delete,
                 title: L10n.ActivityLog.clearTitle,

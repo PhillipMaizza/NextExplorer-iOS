@@ -15,10 +15,9 @@
     }
 
     struct LockPhoneView<Unlock: View, SignOut: View>: View {
-        let store: StoreOf<LockFeature>
+        @Bindable var store: StoreOf<LockFeature>
         @ViewBuilder let unlock: () -> Unlock
         @ViewBuilder let signOut: () -> SignOut
-        @State private var addAccountCard = AddAccountCardPhase.hidden
 
         var body: some View {
             LoginBandPage {
@@ -46,26 +45,14 @@
             }
             .environment(\.regularInsetFill, .regularSegment)
             .addAccountCard(
-                $addAccountCard,
+                $store.addAccountCard,
                 servers: store.listedAccounts.servers,
                 back: store.accountList == .leftForAdd ? { store.send(.accountListTapped) } : nil,
                 add: { store.send(.addAccountTapped(on: $0)) }
             )
             .dsSheet(
-                isPresented: Binding(
-                    get: { store.accountList == .open },
-                    set: {
-                        if !$0, store.accountList == .open {
-                            store.send(.accountListDismissed)
-                        }
-                    }
-                ),
-                onDismiss: {
-                    if store.accountList == .closingToAdd {
-                        store.send(.accountListDismissed)
-                        addAccountCard = .shown
-                    }
-                }
+                isPresented: $store.isAccountListOpen,
+                onDismiss: { store.send(.accountListDismissed) }
             ) {
                 LockAccountsSheet(store: store)
             }
@@ -86,7 +73,7 @@
                 AvatarView.person(store.account.displayName, size: Constants.avatarSize)
                     .accessibilityHidden(true)
                     .overlay(alignment: .bottomTrailing) {
-                        LoginServerLogo(branding: nil, serverURL: nil, size: .size32, radius: .radiusControl)
+                        LoginServerLogo(branding: nil, logoImageData: nil, size: .size32, radius: .radiusControl)
                             .offset(x: .space12, y: .space8)
                             .accessibilityHidden(true)
                     }
@@ -104,7 +91,7 @@
         }
 
         private var accountsCard: some View {
-            let others = store.switchableAccounts.filter { $0.id != store.account.id }
+            let others = store.otherSwitchableAccounts
             return LockPhoneCard {
                 if others.count > 1 {
                     LockPhoneStackRow(accounts: Array(others.prefix(Constants.stackedAccounts))) {
@@ -124,7 +111,6 @@
                     }
                     LockPhoneAddAccountRow {
                         store.send(.addAccountRowTapped)
-                        addAccountCard = .shown
                     }
                 }
             }

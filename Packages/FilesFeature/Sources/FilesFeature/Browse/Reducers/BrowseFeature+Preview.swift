@@ -12,8 +12,9 @@ extension BrowseFeature {
         state.infoMetadata = nil
         state.infoUsage = nil
         state.infoPhase = .idle
+        state.infoPermissions = nil
         state.infoSource = .browse
-        return .cancel(id: state.cancelID(.info))
+        return .merge(.cancel(id: state.cancelID(.info)), .cancel(id: state.cancelID(.infoPermissions)))
     }
 
     func showSelectionInfo(_ state: inout State) -> Effect<Action> {
@@ -159,7 +160,11 @@ extension BrowseFeature.State {
         shouldOpenOfficeInEditor && item.isOfficeDocument && officeExtensions.contains(item.kind.lowercased())
     }
 
-    mutating func adoptExtensions(from features: ServerFeatures) {
+    mutating func adoptServerFeatures(_ features: ServerFeatures) {
+        isPersonalSpaceEnabled = features.isPersonalEnabled
+        isTrashAvailable = features.trash != nil
+        isUserVolumesEnabled = features.isUserVolumesEnabled
+        isVersionsEnabled = features.isVersionsEnabled
         officeExtensions = features.officeExtensions
         archiveExtensions = features.archiveExtensions ?? []
     }

@@ -1,0 +1,118 @@
+#if os(macOS)
+    import ComposableArchitecture
+    import CoreModels
+    import FilesClient
+    @testable import FilesFeature
+    import Foundation
+    import Localization
+    import SwiftUI
+    import Testing
+    import TestUtils
+
+    @MainActor
+    @Suite(.isolatedDependencies)
+    struct OpenWithFeatureTests {
+        private enum Constants {
+            static let downloaded = URL(fileURLWithPath: "/cache/report.pdf")
+            static let local = URL(fileURLWithPath: "/device/notes.txt")
+            static let editor = MacOpenWithApp(
+                url: URL(fileURLWithPath: "/Applications/Editor.app"),
+                name: "Editor",
+                icon: Image(systemName: "doc")
+            )
+        }
+
+        private struct Opened: Equatable {
+            let source: URL
+            let name: String
+            let app: URL?
+        }
+
+        private let report = BrowseFixtures.file(SampleName.reportPDF, in: TestFolder.docs)
+        private let failures = LockIsolated<[String]>([])
+        private let opened = LockIsolated<[Opened]>([])
+
+        private func store(
+            source: SystemShareSource,
+            download: @escaping @Sendable (URL, FileItem) async throws -> URL = { _, _ in Constants.downloaded },
+            open: @escaping @MainActor @Sendable (URL, String, URL?) async throws -> Void = { _, _, _ in }
+        ) -> TestStoreOf<OpenWithFeature> {
+            let failures = failures
+            let opened = opened
+            return TestStore(initialState: OpenWithFeature.State(source: source, apps: nil)) {
+                OpenWithFeature(onFailure: { message in failures.withValue { $0.append(message) } })
+            } withDependencies: {
+                $0.filesClient.downloadRawFile = download
+                $0.workspaceClient.open = { url, name, app in
+                    opened.withValue { $0.append(Opened(source: url, name: name, app: app)) }
+                    try await open(url, name, app)
+                }
+                $0.workspaceClient.readText = { _ in "hello" }
+                $0.uuid = .incrementing
+            }
+        }
+
+        @Test("A server file is downloaded, then opened in the chosen app")
+        func downloadsThenOpens() async {
+            let store = store(source: .remote(report, serverURL: BrowseTestSupport.serverURL))
+
+            await store.send(.openTapped(Constants.editor)) { $0.phase = .working }
+            await store.receive(\.finished) { $0.phase = .idle }
+
+            #expect(opened.value == [Opened(
+                source: Constants.downloaded,
+                name: report.name,
+                app: Constants.editor.url
+            )])
+        }
+
+        @Test("A local file is opened in the default app without downloading")
+        func opensLocalFile() async {
+            let store = store(
+                source: .local(Constants.local),
+                download: { _, _ in throw FilesClientError.offline }
+            )
+
+            await store.send(.openTapped(nil)) { $0.phase = .working }
+            await store.receive(\.finished) { $0.phase = .idle }
+
+            #expect(opened.value == [Opened(source: Constants.local, name: "notes.txt", app: nil)])
+        }
+
+        @Test("A failed download or open marks the failure, reports it and allows another try")
+        func failureIsReported() async {
+            let store = store(
+                source: .remote(report, serverURL: BrowseTestSupport.serverURL),
+                download: { _, _ in throw FilesClientError.offline }
+            )
+
+            await store.send(.openTapped(nil)) { $0.phase = .working }
+            await store.receive(\.failed) { $0.phase = .failed }
+            #expect(store.state.errorMessage == L10n.OpenWith.failed)
+            #expect(failures.value == [L10n.OpenWith.failed])
+            #expect(opened.value.isEmpty)
+
+            await store.send(.openTapped(nil)) { $0.phase = .working }
+            await store.receive(\.failed) { $0.phase = .failed }
+        }
+
+        @Test("A source with no file fails without a download")
+        func unavailableFails() async {
+            let store = store(source: .unavailable)
+
+            await store.send(.openTapped(nil)) { $0.phase = .working }
+            await store.receive(\.failed) { $0.phase = .failed }
+        }
+
+        @Test("View as Text shows the file's text")
+        func viewsAsText() async {
+            let store = store(source: .local(Constants.local))
+
+            await store.send(.viewAsTextTapped) { $0.phase = .working }
+            await store.receive(\.textRead) {
+                $0.phase = .idle
+                $0.rawText = RawTextDocument(id: UUID(0), name: "notes.txt", text: "hello")
+            }
+        }
+    }
+#endif

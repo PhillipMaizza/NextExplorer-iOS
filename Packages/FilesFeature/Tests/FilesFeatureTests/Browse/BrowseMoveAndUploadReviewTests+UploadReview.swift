@@ -65,7 +65,7 @@ extension BrowseMoveAndUploadReviewTests {
                 }
             }
 
-            await store.send(.beginUpload(.documents(urls))) {
+            await store.send(.uploadSourcePicked(.documents(urls))) {
                 $0.uploadReview = UploadReviewFeature.State(
                     serverURL: BrowseTestSupport.serverURL,
                     startingDestination: SampleName.documents

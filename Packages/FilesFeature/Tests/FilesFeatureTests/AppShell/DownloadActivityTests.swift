@@ -15,6 +15,22 @@
             return DownloadActivity(store: store, locale: MockDate.english)
         }
 
+        @Test(
+            "The toolbar ring runs while a download is active, starts at zero when it has no fraction, and is gone idle"
+        )
+        func ringProgressFollowsActivity() {
+            let downloading = activity {
+                $0.phase = .downloading
+                $0.filesTotal = 4
+                $0.filesDone = 1
+                $0.unitsDone = 1
+            }
+            #expect(downloading.ringProgress == 0.25)
+            #expect(activity { $0.phase = .preparing }.ringProgress == .zero)
+            #expect(activity { $0.phase = .idle }.ringProgress == nil)
+            #expect(activity { $0.phase = .failed(TestID.name()) }.ringProgress == nil)
+        }
+
         @Test("A downloading offline run is one active row with its file count")
         func downloadingRunIsAnActiveRow() {
             let activity = activity {
@@ -48,7 +64,7 @@
             #expect(activity.hasFailures)
             #expect(activity.failureTitle == "Lost connection")
             #expect(activity.offlineRow?.status == .failed("Lost connection"))
-            #expect(activity.notification {} == nil)
+            #expect(activity.notification() == nil)
         }
 
         @Test("An idle or finished run shows no row and no notification")
@@ -58,7 +74,7 @@
 
                 #expect(!activity.isActive)
                 #expect(activity.offlineRow == nil)
-                #expect(activity.notification {} == nil)
+                #expect(activity.notification() == nil)
             }
         }
     }

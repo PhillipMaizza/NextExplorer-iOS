@@ -1,0 +1,176 @@
+import ComposableArchitecture
+import CoreModels
+import FilesClient
+import FolderPickerFeature
+import Foundation
+import Localization
+
+@Reducer
+public struct VersionsFeature {
+    @ObservableState
+    public struct State: Equatable, Sendable {
+        public init() {}
+
+        var histories: [FileItem.ID: FileVersionHistory] = [:]
+        var isServerEnabled = false
+        var errorMessage: String?
+        var statusMessage: String?
+        var revealRequest: FileItem.ID?
+        var dialog: VersionsDialog?
+        @Presents var replacePicker: DestinationPickerFeature.State?
+        var menuNotice: VersionsMenuNotice?
+        #if os(iOS)
+            var sharedDownload: KeptFilesShare?
+        #endif
+        var serverURL: URL?
+        var account: String?
+        var featuresServerURL: URL?
+        var item: FileItem?
+
+        var history: FileVersionHistory? {
+            item.flatMap { histories[$0.id] }
+        }
+
+        func history(for item: FileItem) -> FileVersionHistory? {
+            histories[item.id]
+        }
+
+        func menuPhase(for item: FileItem) -> VersionsMenuPhase {
+            guard !item.isDirectory, isServerEnabled else { return .hidden }
+            guard let history = histories[item.id] else { return item.id == self.item?.id ? .loading : .unloaded }
+            return history.rights.canSee ? .loaded(history) : .hidden
+        }
+
+        var canViewText: Bool {
+            item.map { EditableTextFiles.isEditable(name: $0.name) } ?? false
+        }
+
+        func downloadName(of version: FileVersion, target: FileItem?) -> String? {
+            (target ?? item).map { VersionFormat.copyName(for: $0.name, version: version) }
+        }
+
+        var versionToRestore: FileVersion? {
+            if case let .restore(version, _) = dialog {
+                version
+            } else {
+                nil
+            }
+        }
+
+        var restoreTarget: FileItem? {
+            if case let .restore(_, target) = dialog {
+                target
+            } else {
+                nil
+            }
+        }
+
+        var versionToDelete: FileVersion? {
+            if case let .delete(version) = dialog {
+                version
+            } else {
+                nil
+            }
+        }
+
+        var versionToRename: FileVersion? {
+            if case let .rename(version, _) = dialog {
+                version
+            } else {
+                nil
+            }
+        }
+
+        var renameDraft: String {
+            if case let .rename(_, draft) = dialog {
+                draft
+            } else {
+                ""
+            }
+        }
+
+        var textPreview: VersionTextPreview? {
+            if case let .text(preview) = dialog {
+                preview
+            } else {
+                nil
+            }
+        }
+
+        var replacement: VersionReplacement? {
+            if case let .replace(replacement) = dialog {
+                replacement
+            } else {
+                nil
+            }
+        }
+
+        var isConfirmingDeleteAll: Bool {
+            dialog == .deleteAll
+        }
+    }
+
+    public enum Action: Equatable, Sendable {
+        case loadRequested(item: FileItem, serverURL: URL, account: String, settle: Duration = .zero)
+        case featuresLoaded(serverURL: URL, isVersionsEnabled: Bool)
+        case historyLoaded(FileVersionHistory, fileID: FileItem.ID, serverURL: URL, account: String)
+        case revealRequested(FileItem.ID)
+        case revealHandled
+
+        case restoreTapped(FileVersion, of: FileItem? = nil)
+        case restoreConfirmed(FileVersion)
+        case renameTapped(FileVersion)
+        case renameDraftChanged(String)
+        case renameConfirmed(FileVersion, label: String)
+        case deleteTapped(FileVersion)
+        case deleteConfirmed(FileVersion)
+        case deleteAllTapped
+        case deleteAllConfirmed
+        case pinToggled(FileVersion)
+        case saveCopyTapped(FileVersion, of: FileItem? = nil)
+        case viewTextTapped(FileVersion)
+        case textLoaded(VersionTextPreview, fileID: FileItem.ID)
+        case textFailed(String, fileID: FileItem.ID)
+        case replaceTapped(FileVersion)
+        case replacePicker(PresentationAction<DestinationPickerFeature.Action>)
+        case replaceConfirmed(VersionReplacement)
+        case downloadDestinationChosen(FileVersion, of: FileItem?, URL)
+        #if os(iOS)
+            case downloadTapped(FileVersion, of: FileItem? = nil)
+            case downloadReady(URL)
+            case shareFinished
+        #endif
+        case dialogDismissed(VersionsDialog.Kind)
+
+        case changeRefreshed(
+            FileVersionHistory?,
+            fileID: FileItem.ID,
+            serverURL: URL,
+            account: String,
+            success: String?
+        )
+        case menuSucceeded(String)
+        case changeFailed(String, fileID: FileItem.ID, isFromMenu: Bool)
+        case delegate(Delegate)
+
+        @CasePathable
+        public enum Delegate: Equatable, Sendable {
+            case filesChanged
+        }
+    }
+
+    @Dependency(\.filesClient) var filesClient
+    @Dependency(\.continuousClock) var clock
+    @Dependency(\.uuid) var uuid
+
+    static let textCharacterLimit = 200_000
+
+    public init() {}
+
+    public var body: some ReducerOf<Self> {
+        Reduce(reduceVersions)
+            .ifLet(\.$replacePicker, action: \.replacePicker) {
+                DestinationPickerFeature()
+            }
+    }
+}

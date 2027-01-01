@@ -24,7 +24,7 @@ extension LoginFormSignInTests {
         }
         await store.send(.ssoButtonTapped) { $0.oidcPhase = .authenticating }
         await store.receive(\.oidcResponse) { $0.oidcPhase = .success }
-        await store.send(.hostChanged(LoginFormConstants.nasHost)) {
+        await store.send(.binding(.set(\.host, LoginFormConstants.nasHost))) {
             $0.host = LoginFormConstants.nasHost
             $0.currentPage = .server
             $0.connectionPhase = .idle

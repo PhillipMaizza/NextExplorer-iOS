@@ -32,7 +32,7 @@ struct MacPromptTests: MainTabTestSupport {
     private func prompt(_ prompt: Prompt, in state: MainTabFeature.State) -> MainTabFeature.MacPrompt.State? {
         switch prompt {
         case .none: nil
-        case .goToFolder: .goToFolder
+        case .goToFolder: .goToFolder(GoToFolderFeature.State())
         case .spotlight: .spotlight(SpotlightFeature.State(serverURL: state.browse.root.serverURL, basePath: ""))
         }
     }

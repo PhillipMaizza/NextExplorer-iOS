@@ -38,14 +38,14 @@ struct LoginClientCertificateTests: LoginClientCertificateSupport {
             certificates: [origin: summary]
         )
 
-        await store.send(.hostChanged("\(TestHost.serverWithPort)/")) {
+        await store.send(.binding(.set(\.host, "\(TestHost.serverWithPort)/"))) {
             $0.host = "\(TestHost.serverWithPort)/"
         }
-        await store.send(.hostChanged(TestHost.nextExplorer)) {
+        await store.send(.binding(.set(\.host, TestHost.nextExplorer))) {
             $0.host = TestHost.nextExplorer
         }
         await store.receive(\.certificateInUseLoaded) { $0.certificateInUse = nil }
-        await store.send(.hostChanged(TestHost.serverWithPort)) {
+        await store.send(.binding(.set(\.host, TestHost.serverWithPort))) {
             $0.host = TestHost.serverWithPort
         }
         await store.receive(\.certificateInUseLoaded) { $0.certificateInUse = summary }
@@ -89,6 +89,7 @@ struct LoginClientCertificateTests: LoginClientCertificateSupport {
             $0.errorMessage = failure.message
             $0.certificatePrompt = .init(origin: origin, kind: failure.kind)
         }
+        await LoginFormTestSupport.revealError(store, clock: clock, message: failure.message)
         await clock.advance(by: .seconds(1))
         await store.receive(\.revertToIdle) { $0.connectionPhase = .idle }
 

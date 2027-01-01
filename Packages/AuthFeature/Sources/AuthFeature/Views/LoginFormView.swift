@@ -5,10 +5,6 @@ import CoreModels
 import DesignSystem
 import SwiftUI
 
-private enum Constants {
-    static let invalidFieldsDuration: Duration = .seconds(2)
-}
-
 public struct LoginFormView: View {
     @Bindable var store: StoreOf<LoginFormFeature>
     /// `false` while the launch splash still covers the screen: auto focusing the host field
@@ -27,11 +23,6 @@ public struct LoginFormView: View {
     @State private var shakeTrigger: CGFloat = 0
     @State private var identifierShakeTrigger: CGFloat = 0
     @State private var passwordShakeTrigger: CGFloat = 0
-    /// Mirrors `store.errorMessage`, delayed on the way in and immediate on the way out.
-    @State private var displayedErrorMessage: String?
-    /// Red borders the email/password fields for a couple seconds after a login failure; which
-    /// field(s) light up follows `store.invalidFieldsScope`.
-    @State private var invalidFields = InvalidFields.none
 
     public init(
         store: StoreOf<LoginFormFeature>,
@@ -53,7 +44,13 @@ public struct LoginFormView: View {
                 pages.loginDialogSurface()
             } else {
                 #if os(macOS)
-                    MacLoginLayout(store: store) { pages }
+                    MacLoginLayout(
+                        currentPage: store.currentPage,
+                        isDiagnosticsOffered: store.isSignInLogOffered,
+                        onStepSelected: { store.send(.stepSelected($0)) },
+                        onServerInfoTapped: { store.send(.serverInfoButtonTapped) },
+                        onDiagnosticsTapped: { store.send(.diagnosticsButtonTapped) }
+                    ) { pages }
                 #else
                     LoginTouchLayout(store: store, presentation: presentation) { pages(showing: $0) }
                 #endif
@@ -72,16 +69,16 @@ public struct LoginFormView: View {
             ClientCertificateSheet(store: certificateStore)
                 .resolvingScreen()
         }
-        .dsSheet(isPresented: Binding(
-            get: { store.presented == .serverInfo },
-            set: {
-                if !$0, store.presented == .serverInfo {
-                    store.send(.presentedChanged(nil))
-                }
-            }
-        )) {
-            ServerInfoSheet(onClose: { store.send(.presentedChanged(nil)) })
+        .dsSheet(isPresented: $store.presented.isPresenting(.serverInfo)) {
+            ServerInfoSheet(onClose: { store.presented = nil })
                 .resolvingScreen()
+        }
+        .dsSheet(isPresented: $store.presented.isPresenting(.diagnostics)) {
+            LoginDiagnosticsSheet(
+                header: store.diagnosticsHeader,
+                entries: store.diagnostics.entries,
+                onClose: { store.presented = nil }
+            )
         }
         .onChange(of: store.errorMessage) { _, newValue in
             guard newValue != nil else { return }
@@ -98,51 +95,8 @@ public struct LoginFormView: View {
                 }
             }
         }
-        .task(id: store.errorMessage) {
-            guard let message = store.errorMessage, !message.isEmpty else {
-                withAnimation(DSMotion.contentReveal) {
-                    displayedErrorMessage = nil
-                    invalidFields = .none
-                }
-                return
-            }
-            try? await DSMotion.waitForStep(LoginFormConstants.pageSettleDelay)
-            guard !Task.isCancelled else { return }
-            withAnimation(DSMotion.contentReveal) {
-                displayedErrorMessage = message
-            }
-
-            guard store.currentPage == .credentials else { return }
-            invalidFields = InvalidFields(scope: store.invalidFieldsScope)
-            try? await Task.sleep(for: Constants.invalidFieldsDuration)
-            guard !Task.isCancelled else { return }
-            withAnimation(DSMotion.contentReveal) {
-                invalidFields = .none
-            }
-        }
-    }
-
-    private enum InvalidFields {
-        case none
-        case identifier
-        case password
-        case identifierAndPassword
-
-        var isIdentifierInvalid: Bool {
-            self == .identifier || self == .identifierAndPassword
-        }
-
-        var isPasswordInvalid: Bool {
-            self == .password || self == .identifierAndPassword
-        }
-
-        init(scope: LoginFormFeature.InvalidFieldScope?) {
-            switch scope {
-            case .identifierAndPassword: self = .identifierAndPassword
-            case .password: self = .password
-            case nil: self = .identifier
-            }
-        }
+        .animation(DSMotion.contentReveal, value: store.displayedErrorMessage)
+        .animation(DSMotion.contentReveal, value: store.invalidFieldHighlight)
     }
 
     private var floodSeed: CGRect? {
@@ -160,16 +114,21 @@ public struct LoginFormView: View {
     private func lockedPages(_ locked: LockedSignIn) -> some View {
         switch store.currentPage {
         case .server:
-            LockSignInConnecting(locked: locked, store: store, errorMessage: displayedErrorMessage)
+            LockSignInConnecting(
+                locked: locked,
+                connectionPhase: store.connectionPhase,
+                errorMessage: store.displayedErrorMessage,
+                onRetry: { store.send(.testConnectionButtonTapped) }
+            )
         case .credentials:
             LoginCredentialsPage(
                 store: store,
                 horizontalSizeClass: horizontalSizeClass,
                 identifierShakeTrigger: identifierShakeTrigger,
                 passwordShakeTrigger: passwordShakeTrigger,
-                isIdentifierFieldInvalid: invalidFields.isIdentifierInvalid,
-                isPasswordFieldInvalid: invalidFields.isPasswordInvalid,
-                displayedErrorMessage: displayedErrorMessage,
+                isIdentifierFieldInvalid: store.invalidFieldHighlight.isIdentifierInvalid,
+                isPasswordFieldInvalid: store.invalidFieldHighlight.isPasswordInvalid,
+                displayedErrorMessage: store.displayedErrorMessage,
                 submitButtonRect: $submitButtonRect,
                 ssoButtonRect: $ssoButtonRect,
                 locked: locked
@@ -178,7 +137,7 @@ public struct LoginFormView: View {
             LoginSecondFactorPage(
                 store: store,
                 horizontalSizeClass: horizontalSizeClass,
-                displayedErrorMessage: displayedErrorMessage,
+                displayedErrorMessage: store.displayedErrorMessage,
                 submitButtonRect: $submitButtonRect,
                 isEmbedded: true
             )
@@ -197,7 +156,7 @@ public struct LoginFormView: View {
                     shouldAutoFocus: shouldAutoFocus,
                     horizontalSizeClass: horizontalSizeClass,
                     shakeTrigger: shakeTrigger,
-                    displayedErrorMessage: displayedErrorMessage,
+                    displayedErrorMessage: store.displayedErrorMessage,
                     presentation: presentation
                 )
                 .transition(.move(edge: .leading).combined(with: .opacity))
@@ -207,9 +166,9 @@ public struct LoginFormView: View {
                     horizontalSizeClass: horizontalSizeClass,
                     identifierShakeTrigger: identifierShakeTrigger,
                     passwordShakeTrigger: passwordShakeTrigger,
-                    isIdentifierFieldInvalid: invalidFields.isIdentifierInvalid,
-                    isPasswordFieldInvalid: invalidFields.isPasswordInvalid,
-                    displayedErrorMessage: displayedErrorMessage,
+                    isIdentifierFieldInvalid: store.invalidFieldHighlight.isIdentifierInvalid,
+                    isPasswordFieldInvalid: store.invalidFieldHighlight.isPasswordInvalid,
+                    displayedErrorMessage: store.displayedErrorMessage,
                     submitButtonRect: $submitButtonRect,
                     ssoButtonRect: $ssoButtonRect,
                     presentation: presentation
@@ -219,7 +178,7 @@ public struct LoginFormView: View {
                 LoginSecondFactorPage(
                     store: store,
                     horizontalSizeClass: horizontalSizeClass,
-                    displayedErrorMessage: displayedErrorMessage,
+                    displayedErrorMessage: store.displayedErrorMessage,
                     submitButtonRect: $submitButtonRect,
                     presentation: presentation
                 )

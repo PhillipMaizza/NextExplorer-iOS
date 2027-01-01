@@ -49,3 +49,12 @@ extension ActivityLogFeature.RefreshPhase {
         isCompact ? 0 : 1
     }
 }
+
+extension ActivityEvent {
+    var timeColumnLine: String {
+        guard let date else { return "" }
+        return Calendar.current.isDateInToday(date)
+            ? date.formatted(date: .omitted, time: .shortened)
+            : date.formatted(Date.FormatStyle.dateTime.day().month(.abbreviated).hour().minute())
+    }
+}

@@ -51,6 +51,36 @@ extension BrowseFeature {
             return .none
 
         default:
+            return reduceInfoLoads(&state, action)
+        }
+    }
+
+    func reduceInfoLoads(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
+        case .infoPermissionsRequested:
+            state.infoPermissions = nil
+            guard let item = state.infoItem else { return .cancel(id: state.cancelID(.infoPermissions)) }
+            return FileInfoLoad.permissionsEffect(
+                path: item.id,
+                serverURL: state.serverURL,
+                response: Action.infoPermissionsLoaded
+            )
+            .cancellable(id: state.cancelID(.infoPermissions), cancelInFlight: true)
+
+        case let .infoPermissionsLoaded(permissions):
+            state.infoPermissions = permissions
+            return .none
+
+        case .sharedLinksRequested:
+            guard state.infoItem != nil else { return .none }
+            return FileInfoLoad.sharedLinksEffect(serverURL: state.serverURL, response: Action.sharedLinksLoaded)
+                .cancellable(id: state.cancelID(.sharedLinks), cancelInFlight: true)
+
+        case let .sharedLinksLoaded(links):
+            state.sharedLinks = links
+            return .none
+
+        default:
             return reduceFolderUsageAndPreviewClose(&state, action)
         }
     }

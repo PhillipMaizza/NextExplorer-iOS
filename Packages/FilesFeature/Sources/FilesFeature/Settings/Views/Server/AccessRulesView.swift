@@ -112,17 +112,14 @@ struct AccessRulesView: View {
             DSToggleRow(
                 title: L10n.AccessRules.recursive,
                 icon: IconKit.folder,
-                isOn: Binding(
-                    get: { store.drafts[id: rule.id]?.isRecursive ?? false },
-                    set: { store.send(.recursiveToggled(id: rule.id, $0)) }
-                )
+                isOn: $store[isRecursiveOf: rule.id]
             )
 
             ChoiceRowList(
                 items: AccessRule.Permission.allCases,
                 title: \.title,
-                isSelected: { (store.drafts[id: rule.id]?.permission ?? .readWrite) == $0 },
-                onSelect: { store.send(.permissionChanged(id: rule.id, $0)) }
+                isSelected: { store.state[permissionOf: rule.id] == $0 },
+                onSelect: { $store[permissionOf: rule.id].wrappedValue = $0 }
             )
 
             removeButton(rule)

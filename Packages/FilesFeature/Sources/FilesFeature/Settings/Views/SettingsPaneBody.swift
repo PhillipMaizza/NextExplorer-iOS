@@ -11,7 +11,7 @@ struct SettingsPaneBody: View {
     static func subtitle(in store: StoreOf<SettingsFeature>, for category: SettingsCategory) -> String? {
         guard category == .trash else { return category.subtitle }
         return store.trashSettings?.latestMaintenanceZone
-            .map { L10n.TrashSettings.lastPass(TrashSettingsView.lastPass(for: $0)) }
+            .map { L10n.TrashSettings.lastPass($0.lastPassLine) }
     }
 
     var body: some View {

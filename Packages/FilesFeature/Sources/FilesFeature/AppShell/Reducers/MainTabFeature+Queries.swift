@@ -11,6 +11,19 @@ extension MainTabFeature.State {
     }
 }
 
+extension MainTabFeature.State {
+    var showsDownloadActivity: Bool {
+        if downloadQueue.isBarVisible {
+            return true
+        }
+        switch offlineProgress.phase {
+        case .failed: return true
+        case .preparing, .downloading: return offlineRunReveal == .shown
+        case .idle, .completed, .waitingForNetwork: return false
+        }
+    }
+}
+
 extension OfflineDownloadProgress.Phase {
     var shouldShowOfflineBar: Bool {
         switch self {

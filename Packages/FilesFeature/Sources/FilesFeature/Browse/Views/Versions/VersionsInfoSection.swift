@@ -1,4 +1,5 @@
 #if os(iOS)
+    import ComposableArchitecture
     import CoreModels
     import Dependencies
     import DesignSystem
@@ -14,12 +15,12 @@
         let item: FileItem
         let serverURL: URL
         let account: String
-        let model: VersionsModel
+        let store: StoreOf<VersionsFeature>
         let onShowAll: () -> Void
 
         var body: some View {
             Group {
-                if let history = model.history(for: item), history.rights.canSee {
+                if let history = store.state.history(for: item), history.rights.canSee {
                     VStack(alignment: .leading, spacing: Metrics.rowSpacing) {
                         DSFieldLabel(L10n.FileInfo.sectionVersions)
                             .accessibilityAddTraits(.isHeader)
@@ -31,7 +32,7 @@
                                 id: \.element.id
                             ) { index, version in
                                 VersionRow(
-                                    title: version.label ?? VersionsModel.date(version.modifiedAt),
+                                    title: version.label ?? VersionFormat.date(version.modifiedAt),
                                     subtitle: version.rowSubtitle,
                                     badge: version.keptBadge
                                 )
@@ -44,13 +45,15 @@
                     .transition(.opacity)
                 }
             }
-            .animation(DSMotion.stateFade, value: model.history(for: item))
-            .task(id: item.id) { await model.load(item: item, serverURL: serverURL, account: account) }
+            .animation(DSMotion.stateFade, value: store.state.history(for: item))
+            .task(id: item.id) {
+                await store.send(.loadRequested(item: item, serverURL: serverURL, account: account)).finish()
+            }
         }
     }
 
     #Preview("Folded, three versions") {
-        let model = withDependencies {
+        let store = withDependencies {
             $0.filesClient.fetchVersions = { _, _ in
                 FileVersionHistory(
                     isEnabled: true,
@@ -68,13 +71,13 @@
                 )
             }
         } operation: {
-            VersionsModel()
+            Store(initialState: VersionsFeature.State()) { VersionsFeature() }
         }
         VersionsInfoSection(
             item: browsePreviewItems[2],
             serverURL: URL(fileURLWithPath: "/"),
             account: "",
-            model: model,
+            store: store,
             onShowAll: {}
         )
         .padding(.space24)

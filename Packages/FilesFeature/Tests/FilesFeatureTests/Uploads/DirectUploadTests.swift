@@ -78,7 +78,7 @@ struct DirectUploadTests {
             $0.uploadStaging = staging(files)
         }
 
-        await store.send(.beginUpload(.documents([URL(fileURLWithPath: TestPath.tmpAPhoto)])))
+        await store.send(.uploadSourcePicked(.documents([URL(fileURLWithPath: TestPath.tmpAPhoto)])))
         await store.receive(\.directUploadStaged)
         await store.receive(\.delegate)
         #expect(store.state.uploadReview == nil)
@@ -93,7 +93,7 @@ struct DirectUploadTests {
             $0.uploadStaging = staging([photo])
         }
 
-        await store.send(.beginUpload(.documents([URL(fileURLWithPath: TestPath.tmpAPhoto)]))) {
+        await store.send(.uploadSourcePicked(.documents([URL(fileURLWithPath: TestPath.tmpAPhoto)]))) {
             $0.uploadReview = UploadReviewFeature.State(serverURL: serverURL, startingDestination: "")
         }
         await store.receive(\.uploadReview.presented.stage) {
@@ -162,6 +162,7 @@ struct DirectUploadTests {
         await store.send(.filesDropped([URL(fileURLWithPath: "/tmp/gone.jpg")]))
         await store.receive(\.directUploadStaged) {
             $0.fileActionErrorMessage = L10n.Uploads.stagingFailed
+            $0.toast.raise(.warning(L10n.Uploads.stagingFailed))
         }
     }
 }

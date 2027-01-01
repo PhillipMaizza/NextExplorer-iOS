@@ -1,5 +1,6 @@
 import AVFoundation
 import CoreModels
+import Dependencies
 import DesignSystem
 import Foundation
 import NetworkClient
@@ -45,6 +46,7 @@ enum AudioArtwork {
 
     /// Throws when the tags cannot be read; `nil` when they are read and hold no usable art.
     private static func readArtwork(url: URL, fileExtension: String, maxPixel: CGFloat) async throws -> PlatformImage? {
+        @Dependency(\.clientCertificateClient) var certificates
         var loader: ClientCertificateAssetLoader?
         let asset: AVURLAsset
         if url.isFileURL {
@@ -52,7 +54,7 @@ enum AudioArtwork {
         } else {
             // The same sources the player uses: the session cookie, or the client certificate loader.
             let cookies = HTTPCookieStorage.appSession.cookies(for: url) ?? []
-            if ClientIdentityStore.shared.hasCertificate(for: url),
+            if certificates.hasCertificate(url),
                let made = ClientCertificateAssetLoader(remoteURL: url, cookies: cookies, fileExtension: fileExtension)
             {
                 loader = made

@@ -50,9 +50,9 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
 
         // An empty path, because a pushed screen's stack id comes from a generator that a `receive`
         // assertion cannot rewind. What the stack holds after a jump to a real path is covered by
-        // navigateToDirectoryReplacesThePathStackWithASingleLevel.
+        // directoryOpenRequestedReplacesThePathStackWithASingleLevel.
         await store.send(.path(.element(id: 0, action: .delegate(.openPath(path: "", title: "Home")))))
-        await store.receive(\.navigateToDirectory) { $0.forwardStack = [$0.path.removeLast()] }
+        await store.receive(\.directoryOpenRequested) { $0.forwardStack = [$0.path.removeLast()] }
     }
 
     @Test("A pushed screen's favorites, downloads and Shared requests bubble up as delegates", arguments: [
@@ -80,7 +80,7 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
     }
 
     @Test
-    func navigateToDirectoryReplacesThePathStackWithASingleLevel() async {
+    func directoryOpenRequestedReplacesThePathStackWithASingleLevel() async {
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.path.append(BrowseFeature.State(serverURL: serverURL, directoryPath: "Old", title: "Old"))
 
@@ -88,13 +88,13 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
             FavoritesFeature()
         }
 
-        await store.send(.navigateToDirectory(path: "Music", title: "Music")) {
+        await store.send(.directoryOpenRequested(path: "Music", title: "Music")) {
             $0.path = StackState([BrowseFeature.State(serverURL: serverURL, directoryPath: "Music", title: "Music")])
         }
     }
 
     @Test
-    func navigateToDirectoryWithAnEmptyPathClearsTheStackForForward() async {
+    func directoryOpenRequestedWithAnEmptyPathClearsTheStackForForward() async {
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.path.append(BrowseFeature.State(serverURL: serverURL, directoryPath: "Old", title: "Old"))
 
@@ -102,7 +102,7 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
             FavoritesFeature()
         }
 
-        await store.send(.navigateToDirectory(path: "", title: "Home")) {
+        await store.send(.directoryOpenRequested(path: "", title: "Home")) {
             $0.forwardStack = [$0.path.removeLast()]
         }
     }
@@ -130,7 +130,7 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
     }
 
     @Test
-    func syncPathStackRefreshesEveryPushedSubfolder() async {
+    func pathStackRefreshRequestedRefreshesEveryPushedSubfolder() async {
         let state = pushedPhotosState()
         let pathIDs = state.path.ids
         let name = TestFile.capitalNewText
@@ -151,7 +151,7 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
             $0.filesClient.favorites = { _ in throw FilesClientError.offline }
         }
 
-        await store.send(.syncPathStack)
+        await store.send(.pathStackRefreshRequested)
         await store.receive(\.path[id: pathIDs[0]].refreshButtonTapped) {
             $0.path[id: pathIDs[0]]?.phase = .loading
         }
@@ -174,12 +174,12 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
     }
 
     @Test
-    func syncPathStackWithNoPushedScreensDoesNothing() async {
+    func pathStackRefreshRequestedWithNoPushedScreensDoesNothing() async {
         let store = TestStore(initialState: FavoritesFeature.State(serverURL: serverURL)) {
             FavoritesFeature()
         }
 
-        await store.send(.syncPathStack)
+        await store.send(.pathStackRefreshRequested)
     }
 
     @Test

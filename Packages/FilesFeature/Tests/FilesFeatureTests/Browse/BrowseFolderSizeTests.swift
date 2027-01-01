@@ -127,6 +127,7 @@ struct BrowseFolderSizeTests {
         await store.receive(\.folderSizeRefreshResponse) {
             $0.refreshingFolderSizeIDs = [docs.id]
             $0.fileActionErrorMessage = FilesClientError.rateLimited.userMessage
+            $0.toast.raise(.warning(FilesClientError.rateLimited.userMessage))
         }
     }
 
@@ -227,6 +228,7 @@ struct BrowseFolderSizeTests {
             $0.refreshingFolderSizeIDs = []
             $0.refusedFolderSizeRefreshIDs = [docs.id]
             $0.fileActionErrorMessage = "Excluded."
+            $0.toast.raise(.warning("Excluded."))
         }
         #expect(!store.state.offersFolderSizeRefresh(docs))
     }

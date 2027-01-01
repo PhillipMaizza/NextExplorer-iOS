@@ -36,14 +36,14 @@ public struct BrowseTabFeature {
     public enum Action: Equatable, Sendable {
         case root(BrowseFeature.Action)
         case path(StackActionOf<BrowseFeature>)
-        case navigateToDirectory(path: String, title: String)
+        case directoryOpenRequested(path: String, title: String)
         /// A search hit: opens the folder (or the one holding the file, then selects and opens it) on top
         /// of the folders already open, so Back returns to the previous one.
         case navigateToItem(folder: String, title: String, revealing: String?)
         case goToPath(String)
         /// Refetches the root folder and every pushed subfolder currently on the live
         /// navigation stack: sent when the app becomes active again after being backgrounded.
-        case syncPathStack
+        case pathStackRefreshRequested
         /// Refetches only the screens (root or pushed) whose `directoryPath` equals `path`.
         /// Sent after an upload finishes so just the affected folder reloads.
         case refreshDirectory(path: String)
@@ -147,10 +147,10 @@ public struct BrowseTabFeature {
 
             case let .root(.serverFeaturesResponse(features)):
                 for id in state.path.ids {
-                    state.path[id: id]?.adoptExtensions(from: features)
+                    state.path[id: id]?.adoptServerFeatures(features)
                 }
                 for index in state.forwardStack.indices {
-                    state.forwardStack[index].adoptExtensions(from: features)
+                    state.forwardStack[index].adoptServerFeatures(features)
                 }
                 return .none
 
@@ -164,7 +164,7 @@ public struct BrowseTabFeature {
                 return .none
 
             case let .root(.delegate(.openPath(path, title))):
-                return .send(.navigateToDirectory(path: path, title: title))
+                return .send(.directoryOpenRequested(path: path, title: title))
 
             case let .root(.delegate(.revealInFolder(path, title, itemID))),
                  let .path(.element(id: _, action: .delegate(.revealInFolder(path, title, itemID)))):
@@ -178,7 +178,7 @@ public struct BrowseTabFeature {
 
             case .root(.delegate(.directoryContentsChanged)),
                  .path(.element(id: _, action: .delegate(.directoryContentsChanged))):
-                return .send(.syncPathStack)
+                return .send(.pathStackRefreshRequested)
 
             case let .receiveSharedFiles(urls):
                 return Self.sendToVisibleFolder(state, .receiveSharedFiles(urls))
@@ -225,18 +225,18 @@ public struct BrowseTabFeature {
 
             case let .trash(.presented(.delegate(.openPath(path, title)))):
                 state.trash = nil
-                return .send(.navigateToDirectory(path: path, title: title))
+                return .send(.directoryOpenRequested(path: path, title: title))
 
             case .trash(.presented(.delegate(.restored))):
-                return .send(.syncPathStack)
+                return .send(.pathStackRefreshRequested)
 
             case .trash:
                 return .none
 
             case .offlineAvailabilityChanged:
                 return .merge(
-                    (state.showsRoot ? [.send(.root(.computeOfflineAvailability))] : [])
-                        + state.path.ids.map { .send(.path(.element(id: $0, action: .computeOfflineAvailability))) }
+                    (state.showsRoot ? [.send(.root(.offlineAvailabilityRequested))] : [])
+                        + state.path.ids.map { .send(.path(.element(id: $0, action: .offlineAvailabilityRequested))) }
                 )
 
             case let .path(.element(id: id, action: .delegate(.openFolder(item)))):
@@ -249,7 +249,7 @@ public struct BrowseTabFeature {
                 return .none
 
             case let .path(.element(id: _, action: .delegate(.openPath(path, title)))):
-                return .send(.navigateToDirectory(path: path, title: title))
+                return .send(.directoryOpenRequested(path: path, title: title))
 
             case .path(.element(id: _, action: .delegate(.favoritesChanged))):
                 return .send(.delegate(.favoritesChanged))
@@ -257,10 +257,10 @@ public struct BrowseTabFeature {
             case .path(.element(id: _, action: .delegate(.openDownloadsTapped))):
                 return .send(.delegate(.openDownloadsTapped))
 
-            case let .navigateToDirectory(path, _) where path == ReceivedShareSpace.rootPath:
+            case let .directoryOpenRequested(path, _) where path == ReceivedShareSpace.rootPath:
                 return .send(.delegate(.openSharedWithMe))
 
-            case let .navigateToDirectory(path, title) where state.isInReceivedShare
+            case let .directoryOpenRequested(path, title) where state.isInReceivedShare
                 && ReceivedShareSpace.shareRoot(of: path) == nil:
                 return .send(.delegate(.openOutsideShare(path: path, title: title)))
 
@@ -284,7 +284,7 @@ public struct BrowseTabFeature {
                     return missing
                 }
 
-            case let .navigateToDirectory(path, title):
+            case let .directoryOpenRequested(path, title):
                 state.jump(to: path, title: title)
                 return .none
 
@@ -303,7 +303,7 @@ public struct BrowseTabFeature {
                 }
                 .cancellable(id: CancelID.goToPath, cancelInFlight: true)
 
-            case .syncPathStack:
+            case .pathStackRefreshRequested:
                 return .merge(
                     (state.showsRoot ? [.send(.root(.refreshButtonTapped))] : [])
                         + state.path.ids.map { .send(.path(.element(id: $0, action: .refreshButtonTapped))) }

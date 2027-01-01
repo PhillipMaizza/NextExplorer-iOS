@@ -33,3 +33,14 @@ private func macLargeFieldBorder(isFocused: Bool, isInvalid: Bool) -> Color {
     }
     return isFocused ? .accentText : .regularLine
 }
+
+#Preview("Large field states") {
+    @Previewable @State var text = "Sample"
+    VStack(spacing: .space12) {
+        TextField("Idle", text: $text).regularLargeField(isFocused: false)
+        TextField("Focused", text: $text).regularLargeField(isFocused: true)
+        TextField("Invalid", text: $text).regularLargeField(isFocused: false, isInvalid: true)
+    }
+    .padding(.space24)
+    .background(Color.regularCard)
+}

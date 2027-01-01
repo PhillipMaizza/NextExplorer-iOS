@@ -1,4 +1,3 @@
-import ComposableArchitecture
 import DesignSystem
 import SwiftUI
 
@@ -16,12 +15,22 @@ private enum Constants {
 
 #if os(macOS)
     struct MacLoginLayout<Pages: View>: View {
-        let store: StoreOf<LoginFormFeature>
+        let currentPage: LoginFormFeature.Page
+        let isDiagnosticsOffered: Bool
+        let onStepSelected: (LoginFormFeature.Page) -> Void
+        let onServerInfoTapped: () -> Void
+        let onDiagnosticsTapped: () -> Void
         @ViewBuilder let pages: () -> Pages
 
         var body: some View {
             MacLoginShell {
-                MacLoginSidebar(store: store)
+                MacLoginSidebar(
+                    currentPage: currentPage,
+                    isDiagnosticsOffered: isDiagnosticsOffered,
+                    onStepSelected: onStepSelected,
+                    onServerInfoTapped: onServerInfoTapped,
+                    onDiagnosticsTapped: onDiagnosticsTapped
+                )
             } content: {
                 pages().macLoginColumn()
             }

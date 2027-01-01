@@ -9,6 +9,16 @@ import TestUtils
 
 extension TwoFactorFeatureTests {
     @Test
+    func aPasswordTypedWithNoPromptOpenIsDropped() async {
+        let store = makeStore(phase: .on(recoveryCodesLeft: 1), replace: { [codes] in codes })
+
+        await store.send(.binding(.set(\.promptPassword, TestAccount.password)))
+
+        #expect(store.state.promptPassword.isEmpty)
+        #expect(store.state.passwordPrompt == nil)
+    }
+
+    @Test
     func newRecoveryCodesAskForThePasswordFirstAndNeedOneToConfirm() async {
         let store = makeStore(phase: .on(recoveryCodesLeft: 1), replace: { [codes] in codes })
 
@@ -23,7 +33,10 @@ extension TwoFactorFeatureTests {
         let store = makeStore(phase: .on(recoveryCodesLeft: 1), replace: { [codes] in codes })
 
         await store.send(.newRecoveryCodesTapped) { $0.passwordPrompt = .init(action: .newRecoveryCodes) }
-        await store.send(.passwordChanged(TestAccount.password)) { $0.passwordPrompt?.password = TestAccount.password }
+        await store
+            .send(.binding(.set(\.promptPassword, TestAccount.password))) {
+                $0.passwordPrompt?.password = TestAccount.password
+            }
         await store.send(.passwordPromptConfirmed) { $0.isWorking = true }
         await store.receive(\.recoveryCodesResponse.success) {
             $0.isWorking = false
@@ -41,7 +54,7 @@ extension TwoFactorFeatureTests {
 
         await store.send(.newRecoveryCodesTapped) { $0.passwordPrompt = .init(action: .newRecoveryCodes) }
         await store
-            .send(.passwordChanged(TestAccount.rejectedPassword)) {
+            .send(.binding(.set(\.promptPassword, TestAccount.rejectedPassword))) {
                 $0.passwordPrompt?.password = TestAccount.rejectedPassword
             }
         await store.send(.passwordPromptConfirmed) { $0.isWorking = true }
@@ -58,7 +71,10 @@ extension TwoFactorFeatureTests {
         let store = makeStore(phase: .on(recoveryCodesLeft: 4), disable: {})
 
         await store.send(.turnOffTapped) { $0.passwordPrompt = .init(action: .turnOff) }
-        await store.send(.passwordChanged(TestAccount.password)) { $0.passwordPrompt?.password = TestAccount.password }
+        await store
+            .send(.binding(.set(\.promptPassword, TestAccount.password))) {
+                $0.passwordPrompt?.password = TestAccount.password
+            }
         await store.send(.passwordPromptConfirmed) { $0.isWorking = true }
         await store.receive(\.disableResponse.success) {
             $0.isWorking = false
@@ -76,7 +92,7 @@ extension TwoFactorFeatureTests {
 
         await store.send(.turnOffTapped) { $0.passwordPrompt = .init(action: .turnOff) }
         await store
-            .send(.passwordChanged(TestAccount.rejectedPassword)) {
+            .send(.binding(.set(\.promptPassword, TestAccount.rejectedPassword))) {
                 $0.passwordPrompt?.password = TestAccount.rejectedPassword
             }
         await store.send(.passwordPromptConfirmed) { $0.isWorking = true }
@@ -106,7 +122,10 @@ extension TwoFactorFeatureTests {
         let store = makeStore(phase: .on(recoveryCodesLeft: 4), disable: { try await gate.wait() })
 
         await store.send(.turnOffTapped) { $0.passwordPrompt = .init(action: .turnOff) }
-        await store.send(.passwordChanged(TestAccount.password)) { $0.passwordPrompt?.password = TestAccount.password }
+        await store
+            .send(.binding(.set(\.promptPassword, TestAccount.password))) {
+                $0.passwordPrompt?.password = TestAccount.password
+            }
         await store.send(.passwordPromptConfirmed) { $0.isWorking = true }
         await store.send(.passwordPromptCancelled) {
             $0.passwordPrompt = nil

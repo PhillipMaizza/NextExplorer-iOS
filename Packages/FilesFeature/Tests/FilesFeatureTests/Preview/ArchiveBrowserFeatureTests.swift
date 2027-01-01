@@ -154,15 +154,13 @@ struct ArchiveBrowserFeatureTests {
     }
 
     @Test("A file opens from only its own bytes, steps to the next file, and Back returns to the folder")
-    func fileOpensStepsAndCloses() async throws {
+    func fileOpensStepsAndCloses() async {
         let scratch = ArchiveBrowserFeature.scratchDirectory(for: archive)
-        defer { try? FileManager.default.removeItem(at: scratch) }
+        let moves = LockIsolated<[[URL]]>([])
         let store = store {
-            $0.filesClient.downloadArchiveEntry = { _, _, entryPath in
-                let url = FileManager.default.temporaryDirectory.appendingPathComponent(TestID.name())
-                try Data(entryPath.utf8).write(to: url)
-                return url
-            }
+            $0.filesClient.downloadArchiveEntry = { _, _, entryPath in URL(fileURLWithPath: "/\(entryPath)") }
+            $0.sessionScratchStore
+                .move = { source, destination in moves.withValue { $0.append([source, destination]) } }
         }
         await openRoot(store)
 
@@ -170,8 +168,10 @@ struct ArchiveBrowserFeatureTests {
         await store.receive(\.entryResponse) {
             $0.entry?.phase = .loaded(scratch.appendingPathComponent(SampleName.notesText))
         }
-        #expect(try String(contentsOf: scratch.appendingPathComponent(SampleName.notesText), encoding: .utf8) ==
-            SampleName.notesText)
+        #expect(moves.value == [[
+            URL(fileURLWithPath: "/\(SampleName.notesText)"),
+            scratch.appendingPathComponent(SampleName.notesText),
+        ]])
 
         await store.send(.stepped(1))
         await store.receive(\.fileOpened) { $0.entry = .init(path: TestFile.photo, phase: .loading) }
@@ -180,6 +180,26 @@ struct ArchiveBrowserFeatureTests {
         }
         await store.send(.backTapped) { $0.entry = nil }
         await store.send(.backTapped)
+    }
+
+    @Test("An asset beside the open file is written to scratch and handed back by its relative path")
+    func assetResolvesNextToTheOpenFile() async {
+        let scratch = ArchiveBrowserFeature.scratchDirectory(for: archive)
+        let prepared = LockIsolated<[URL]>([])
+        let store = store {
+            $0.filesClient.downloadArchiveEntry = { _, _, entryPath in URL(fileURLWithPath: "/\(entryPath)") }
+            $0.sessionScratchStore.prepare = { url in prepared.withValue { $0.append(url) } }
+        }
+        await openRoot(store)
+        await store.send(.fileOpened(inPhotos)) { $0.entry = .init(path: inPhotos.path, phase: .loading) }
+        await store.receive(\.entryResponse) {
+            $0.entry?.phase = .loaded(scratch.appendingPathComponent(inPhotos.path))
+        }
+
+        await store.send(.assetRequested("logo.png"))
+        let asset = scratch.appendingPathComponent("assets/\(SampleName.photos)/logo.png")
+        await store.receive(\.assetResolved) { $0.entry?.assets["logo.png"] = asset }
+        #expect(prepared.value == [asset])
     }
 
     @Test("A password protected archive explains itself instead of a status code")

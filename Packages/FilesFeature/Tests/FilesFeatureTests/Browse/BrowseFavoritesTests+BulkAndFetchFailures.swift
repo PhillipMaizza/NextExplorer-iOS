@@ -34,6 +34,7 @@ extension BrowseFavoritesTests {
             $0.isSelecting = false
             $0.selectedItemIDs = []
             $0.fileActionErrorMessage = L10n.Browse.bulkFavoriteFailed(1, 2)
+            $0.toast.raise(.warning(L10n.Browse.bulkFavoriteFailed(1, 2)))
         }
         await store.receive(.delegate(.favoritesChanged))
     }
@@ -68,6 +69,7 @@ extension BrowseFavoritesTests {
             $0.isSelecting = false
             $0.selectedItemIDs = []
             $0.fileActionErrorMessage = L10n.Browse.bulkFavoriteFailed(2, 2)
+            $0.toast.raise(.warning(L10n.Browse.bulkFavoriteFailed(2, 2)))
         }
     }
 

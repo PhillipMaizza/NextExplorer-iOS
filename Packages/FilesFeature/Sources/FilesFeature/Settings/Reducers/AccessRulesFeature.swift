@@ -33,6 +33,16 @@ public struct AccessRulesFeature {
             self.serverURL = serverURL
         }
 
+        subscript(isRecursiveOf id: AccessRule.ID) -> Bool {
+            get { drafts[id: id]?.isRecursive ?? false }
+            set { drafts[id: id]?.isRecursive = newValue }
+        }
+
+        subscript(permissionOf id: AccessRule.ID) -> AccessRule.Permission {
+            get { drafts[id: id]?.permission ?? .readWrite }
+            set { drafts[id: id]?.permission = newValue }
+        }
+
         var isDirty: Bool {
             guard let loaded else { return false }
             return Array(drafts) != loaded
@@ -47,14 +57,13 @@ public struct AccessRulesFeature {
         }
     }
 
-    public enum Action: Equatable, Sendable {
+    public enum Action: BindableAction, Equatable, Sendable {
+        case binding(BindingAction<State>)
         case onAppear
         case settingsResponse(Result<SystemSettings, FilesClientError>)
         case addRuleTapped
         case removeRule(id: AccessRule.ID)
         case pathChanged(id: AccessRule.ID, String)
-        case recursiveToggled(id: AccessRule.ID, Bool)
-        case permissionChanged(id: AccessRule.ID, AccessRule.Permission)
         case saveTapped
         case saveResponse(Result<[AccessRule], FilesClientError>)
         case delegate(Delegate)
@@ -72,8 +81,12 @@ public struct AccessRulesFeature {
     public init() {}
 
     public var body: some ReducerOf<Self> {
+        BindingReducer()
         Reduce { state, action in
             switch action {
+            case .binding:
+                return .none
+
             case .onAppear:
                 guard !state.isSaving else { return .none }
                 state.phase.beginReload()
@@ -131,14 +144,6 @@ public struct AccessRulesFeature {
             case let .pathChanged(id, value):
                 state.drafts[id: id]?.path = value
                 state.errorMessage = nil
-                return .none
-
-            case let .recursiveToggled(id, value):
-                state.drafts[id: id]?.isRecursive = value
-                return .none
-
-            case let .permissionChanged(id, permission):
-                state.drafts[id: id]?.permission = permission
                 return .none
 
             case .saveTapped:

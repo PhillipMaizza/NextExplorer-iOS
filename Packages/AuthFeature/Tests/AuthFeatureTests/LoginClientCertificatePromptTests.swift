@@ -48,7 +48,7 @@ struct LoginClientCertificatePromptTests: LoginClientCertificateSupport {
             clock: TestClock()
         )
 
-        await store.send(.hostChanged("\(TestHost.server):844")) {
+        await store.send(.binding(.set(\.host, "\(TestHost.server):844"))) {
             $0.host = "\(TestHost.server):844"
             $0.certificatePrompt = nil
         }
@@ -65,7 +65,7 @@ struct LoginClientCertificatePromptTests: LoginClientCertificateSupport {
             clock: TestClock()
         )
 
-        await store.send(.hostChanged(TestHost.serverWithPort))
+        await store.send(.binding(.set(\.host, TestHost.serverWithPort)))
     }
 
     struct PromptCase: Sendable {

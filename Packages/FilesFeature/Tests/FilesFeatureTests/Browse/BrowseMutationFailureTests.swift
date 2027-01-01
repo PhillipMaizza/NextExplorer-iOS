@@ -93,6 +93,7 @@ struct BrowseMutationFailureTests {
 
         await store.send(.deleteResponse(.failure(error))) {
             $0.fileActionErrorMessage = error.userMessage
+            $0.toast.raise(.warning(error.userMessage))
             $0.phase = .loading
         }
         await receiveRefetch(store, listing: [], favorites: favorites)
@@ -118,6 +119,7 @@ struct BrowseMutationFailureTests {
 
         await store.send(.transferResponse(.failure(error))) {
             $0.transferErrorMessage = error.userMessage
+            $0.toast.raise(.transferFailed(error.userMessage))
             $0.phase = .loading
         }
         // The server numbers the copy "a (2).txt", which sorts before "a.txt".
@@ -132,6 +134,7 @@ struct BrowseMutationFailureTests {
 
         await store.send(.deleteResponse(.failure(.server(statusCode: 500)))) {
             $0.fileActionErrorMessage = FilesClientError.server(statusCode: 500).userMessage
+            $0.toast.raise(.warning(FilesClientError.server(statusCode: 500).userMessage))
         }
     }
 

@@ -7,7 +7,7 @@ import SwiftUI
 /// window and the Settings window host it, and the one that was active when Add Account was
 /// chosen shows it, so it never opens behind (or brings forward) the other window.
 struct AddAccountSheet: ViewModifier {
-    let store: StoreOf<AppFeature>
+    @Bindable var store: StoreOf<AppFeature>
 
     #if os(macOS)
         @State private var isSheetOwner = false
@@ -15,28 +15,20 @@ struct AddAccountSheet: ViewModifier {
         @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     #endif
 
-    private var shouldShowSheet: Bool {
+    private var addAccountStore: Binding<StoreOf<LoginFormFeature>?> {
         #if os(macOS)
-            isSheetOwner
-        #else
-            true
-        #endif
-    }
-
-    private var sheetStore: Binding<StoreOf<LoginFormFeature>?> {
-        Binding(
-            get: { shouldShowSheet ? store.scope(state: \.addAccount, action: \.addAccount.presented) : nil },
-            set: { newValue in
-                if newValue == nil, store.addAccount != nil {
-                    store.send(.addAccount(.dismiss))
-                }
+            if isSheetOwner {
+                return $store.scope(state: \.addAccount, action: \.addAccount)
             }
-        )
+            return .constant(nil)
+        #else
+            $store.scope(state: \.addAccount, action: \.addAccount)
+        #endif
     }
 
     func body(content: Content) -> some View {
         content
-            .sheet(item: sheetStore, onDismiss: { store.send(.addAccountSheetDismissed) }) { addAccountStore in
+            .sheet(item: addAccountStore, onDismiss: { store.send(.addAccountSheetDismissed) }) { addAccountStore in
                 LoginFormView(
                     store: addAccountStore,
                     shouldAutoFocus: true,

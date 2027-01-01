@@ -21,8 +21,6 @@ struct BrowseContentView: View {
     /// Observed only to refresh the offline badges when a download completes.
     @AppStorage(AppStorageKeys.browseViewMode) var viewModeRaw = BrowseViewMode.list.rawValue
     @AppStorage(AppStorageKeys.keepClipboardAfterCopy) var shouldKeepClipboardPreference = false
-    @State var presented: Presented?
-    @State var toastMessage: DSToastMessage?
     /// Counts finished pulls to refresh, only as a `.hapticFeedback` trigger.
     @State var refreshCount = 0
     @State var photosSelection: [PhotosPickerItem] = []
@@ -106,8 +104,7 @@ struct BrowseContentView: View {
                         zoomContext: PreviewZoomContext(namespace: previewTransition, visibility: sourceVisibility),
                         galleryCurrentItemID: $galleryCurrentItemID,
                         shareTarget: shareTarget,
-                        isDestinationPickerOnScreen: $isDestinationPickerOnScreen,
-                        toastMessage: $toastMessage
+                        isDestinationPickerOnScreen: $isDestinationPickerOnScreen
                     )
                 }
             }
@@ -119,11 +116,9 @@ struct BrowseContentView: View {
             ))
             .modifier(BrowseToasts(
                 store: store,
-                toastMessage: $toastMessage,
                 isInPreview: false,
                 extraBottomInset: bottomChromeClearance
             ))
-            .modifier(BrowseToastEvents(store: store, toastMessage: $toastMessage))
             .modifier(BrowseScreenLifecycle(
                 store: store,
                 sourceVisibility: sourceVisibility,
@@ -133,9 +128,8 @@ struct BrowseContentView: View {
         #if os(macOS)
             .modifier(BrowsePanels(
                 store: store,
-                isPeeking: $presented.isPresenting(.peek),
+                isPeeking: presentation.isPresenting(.peek),
                 shareTarget: shareTarget,
-                toastMessage: $toastMessage,
                 onOpen: handleTap
             ))
         #endif
@@ -171,16 +165,14 @@ struct BrowseContentView: View {
         #endif
     }
 
-    enum Presented: Hashable, Sendable {
-        case sort
-        case peek
-        case upload(UploadPicker)
+    var presentation: Binding<BrowsePresentation?> {
+        $store.presented.sending(\.presentedChanged)
     }
 
     var uploadPicker: Binding<UploadPicker?> {
         Binding(
             get: {
-                if case let .upload(picker) = presented {
+                if case let .upload(picker) = store.presented {
                     picker
                 } else {
                     nil
@@ -188,9 +180,9 @@ struct BrowseContentView: View {
             },
             set: { picker in
                 if let picker {
-                    presented = .upload(picker)
-                } else if case .upload = presented {
-                    presented = nil
+                    store.send(.presentedChanged(.upload(picker)))
+                } else if case .upload = store.presented {
+                    store.send(.presentedChanged(nil))
                 }
             }
         )
@@ -201,7 +193,7 @@ struct BrowseContentView: View {
             store: store,
             item: item,
             onShare: { store.send(.shareTargetChanged($0)) },
-            onOpenWithFailed: { toastMessage = .failure($0) }
+            onOpenWithFailed: { store.send(.toastRaised(.failure($0))) }
         )
     }
 

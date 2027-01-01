@@ -75,8 +75,8 @@ public struct DSToastMessage: Equatable, Identifiable {
     }
 
     /// A brief, auto dismissing warning style toast.
-    public init(icon: Image, text: String) {
-        self.init(.warning, icon: icon, text: text, tint: .negativeText)
+    public init(icon: Image, text: String, id: String = UUID().uuidString) {
+        self.init(.warning, id: id, icon: icon, text: text, tint: .negativeText)
     }
 
     /// A persistent progress toast: no auto dismiss timer at all, since there's no fixed
@@ -94,10 +94,12 @@ public struct DSToastMessage: Equatable, Identifiable {
         _ text: String,
         detail: String? = nil,
         actionTitle: String? = nil,
+        id: String = UUID().uuidString,
         action: (() -> Void)? = nil
     ) -> DSToastMessage {
         DSToastMessage(
             .success,
+            id: id,
             icon: IconKit.checkmarkCircleFill,
             text: text,
             detail: detail,
@@ -112,10 +114,12 @@ public struct DSToastMessage: Equatable, Identifiable {
     public static func failure(
         _ text: String,
         actionTitle: String? = nil,
+        id: String = UUID().uuidString,
         action: (() -> Void)? = nil
     ) -> DSToastMessage {
         DSToastMessage(
             .failure,
+            id: id,
             icon: IconKit.errorFill,
             text: text,
             tint: .negativeText,

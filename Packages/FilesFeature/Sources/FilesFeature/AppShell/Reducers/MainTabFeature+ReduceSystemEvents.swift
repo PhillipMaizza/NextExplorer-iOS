@@ -8,11 +8,25 @@ import ShareUploads
 extension MainTabFeature {
     func reduceAppBecameActive(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
+        case .sceneBecameActive:
+            let now = date.now
+            guard let last = state.lastActiveSync else {
+                state.lastActiveSync = now
+                return .none
+            }
+            #if os(macOS)
+                if now.timeIntervalSince(last) < Self.macActiveSyncInterval {
+                    return .none
+                }
+            #endif
+            state.lastActiveSync = now
+            return .send(.appBecameActive)
+
         case .appBecameActive:
-            .merge(
-                .send(.browse(.syncPathStack)),
-                .send(.sharedBrowse(.syncPathStack)),
-                .send(.favorites(.syncPathStack)),
+            return .merge(
+                .send(.browse(.pathStackRefreshRequested)),
+                .send(.sharedBrowse(.pathStackRefreshRequested)),
+                .send(.favorites(.pathStackRefreshRequested)),
                 .send(.uploads(.appResumed)),
                 .send(.settings(.loadPreferences)),
                 queueDeferredShares(state),
@@ -20,18 +34,20 @@ extension MainTabFeature {
             )
 
         default:
-            reduceObserveConnectivity(&state, action)
+            return reduceObserveConnectivity(&state, action)
         }
     }
 
     func reduceObserveConnectivity(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .observeConnectivity:
+        case .task:
+            let sharedFiles = Self.drainSharedFileInbox(&state)
             state.$offlineProgress.withLock { $0 = OfflineDownloadProgress() }
             let connectivity = connectivity
             let clientCertificateClient = clientCertificateClient
             let certificateOrigin = ClientCertificateOrigin(url: state.browse.root.serverURL)
             return .merge(
+                sharedFiles,
                 .send(.settings(.loadPreferences)),
                 .send(.offline(.autoSync(force: false))),
                 queueDeferredShares(state),
@@ -57,14 +73,22 @@ extension MainTabFeature {
         }
     }
 
+    static func drainSharedFileInbox(_ state: inout State) -> Effect<Action> {
+        let urls = state.sharedFileInbox
+        guard !urls.isEmpty else { return .none }
+        state.$sharedFileInbox.withLock { $0 = [] }
+        state.selectedTab = .browse
+        return .send(.browse(.receiveSharedFiles(urls)))
+    }
+
     func reduceConnectivityRestoredAndBrowse(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case .connectivityRestored:
             return .merge(
-                .send(.browse(.syncPathStack)),
-                .send(.sharedBrowse(.syncPathStack)),
+                .send(.browse(.pathStackRefreshRequested)),
+                .send(.sharedBrowse(.pathStackRefreshRequested)),
                 .send(.favorites(.refreshButtonTapped)),
-                .send(.favorites(.syncPathStack)),
+                .send(.favorites(.pathStackRefreshRequested)),
                 .send(.shared(.refreshRequested)),
                 .send(.offline(.autoSync(force: true))),
                 Self.refreshTrashIfLoaded(state)
@@ -94,7 +118,7 @@ extension MainTabFeature {
             #endif
 
         case .trash(.delegate(.restored)):
-            return .send(.browse(.syncPathStack))
+            return .send(.browse(.pathStackRefreshRequested))
 
         case let .trash(.delegate(.openPath(path, title))):
             return Self.open(path, title: title, in: &state)

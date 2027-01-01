@@ -24,6 +24,10 @@ struct ThumbnailContentLoader {
 
     /// The file as far as its path says, enough to look up a kept copy or build its stream address.
     var item: FileItem {
+        Self.item(path: path)
+    }
+
+    static func item(path: String) -> FileItem {
         let name = (path as NSString).lastPathComponent
         return FileItem(
             name: name,

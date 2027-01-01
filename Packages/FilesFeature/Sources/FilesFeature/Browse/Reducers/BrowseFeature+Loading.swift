@@ -60,7 +60,7 @@ extension BrowseFeature {
     /// disk `stat`, too much for a large listing on the main thread), then commits the ids. An item
     /// counts as available when it is a pinned root or sits under one, or a file has a stored copy.
     /// `pinned` is the part the user pinned directly.
-    func computeOfflineAvailability(_ state: inout State) -> Effect<Action> {
+    func offlineAvailabilityEffect(_ state: inout State) -> Effect<Action> {
         let items = state.items.elements
         guard !items.isEmpty else {
             state.offlineItemIDs = []
@@ -120,7 +120,7 @@ extension BrowseFeature {
         if !state.items.isEmpty {
             state.phase = .loaded
             state.fileActionErrorMessage = error.userMessage
-            return computeOfflineAvailability(&state)
+            return offlineAvailabilityEffect(&state)
         }
         state.phase = .failure(error)
         return .none

@@ -7,16 +7,6 @@
     import Localization
     import SwiftUI
 
-    private enum OfflineRunReveal {
-        case hidden
-        case pending
-        case shown
-    }
-
-    private enum Metrics {
-        static let offlineShowDelay: Duration = .milliseconds(700)
-    }
-
     @MainActor
     struct DownloadActivity {
         static let offlineRowID = UUID(uuid: (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x0F, 0xF1))
@@ -130,6 +120,10 @@
             )
         }
 
+        var ringProgress: Double? {
+            isActive ? fraction ?? .zero : nil
+        }
+
         func showAll() {
             store.send(.transferSheetPresented(.downloads))
         }
@@ -139,7 +133,7 @@
             return TransferQueue.downloads.finishedToast(failureTitle, clear: clear, retry: retry)
         }
 
-        func notification(onShowAll: @escaping () -> Void) -> DSToastMessage? {
+        func notification() -> DSToastMessage? {
             guard isActive, store.transferSheet != .downloads else { return nil }
             return .transfer(
                 title,
@@ -150,10 +144,7 @@
                     cancelTitle: TransferQueue.downloads.cancelTitle,
                     cancel: cancel
                 ),
-                action: (L10n.Menu.showAll, {
-                    onShowAll()
-                    showAll()
-                })
+                action: (L10n.Menu.showAll, { store.send(.transferToastShowAllTapped(.downloads)) })
             )
         }
     }
@@ -169,43 +160,4 @@
             }
         }
     #endif
-
-    private struct DownloadActivityVisibility: ViewModifier {
-        let store: StoreOf<MainTabFeature>
-        @Binding var isVisible: Bool
-        @State private var offlineRunReveal = OfflineRunReveal.hidden
-
-        private var isOfflineVisible: Bool {
-            switch store.offlineProgress.phase {
-            case .failed: true
-            case .preparing, .downloading: offlineRunReveal == .shown
-            case .idle, .completed, .waitingForNetwork: false
-            }
-        }
-
-        private var shouldShow: Bool {
-            store.downloadQueue.isBarVisible || isOfflineVisible
-        }
-
-        func body(content: Content) -> some View {
-            content
-                .onChange(of: shouldShow, initial: true) { _, visible in isVisible = visible }
-                .task(id: store.offlineProgress.isActive) {
-                    guard store.offlineProgress.isActive else {
-                        offlineRunReveal = .hidden
-                        return
-                    }
-                    offlineRunReveal = .pending
-                    try? await Task.sleep(for: Metrics.offlineShowDelay)
-                    guard !Task.isCancelled, store.offlineProgress.isActive else { return }
-                    offlineRunReveal = .shown
-                }
-        }
-    }
-
-    extension View {
-        func downloadActivityVisible(_ store: StoreOf<MainTabFeature>, isVisible: Binding<Bool>) -> some View {
-            modifier(DownloadActivityVisibility(store: store, isVisible: isVisible))
-        }
-    }
 #endif

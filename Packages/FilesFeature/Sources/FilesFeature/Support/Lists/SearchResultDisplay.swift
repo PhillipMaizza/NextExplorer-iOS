@@ -61,7 +61,7 @@ extension SearchResultItem {
     /// Search results only report `dir`/`file` for kind, so a file's comes from its name: what
     /// the row icon shows and the preview opens it as.
     var displayKind: String {
-        isDirectory ? kind : (name as NSString).pathExtension.lowercased()
+        isDirectory ? kind : name.fileKind
     }
 
     /// The `FileItem` a tapped file hit opens in the preview, like a tapped row: its kind from its

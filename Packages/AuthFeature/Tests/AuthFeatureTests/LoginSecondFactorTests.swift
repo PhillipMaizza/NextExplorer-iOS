@@ -167,7 +167,12 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
             $0.code = testCase.expectedCode
             $0.codeMode = testCase.expectedMode
         }
+        let highlight: LoginFormFeature.InvalidFieldHighlight? = testCase.page == .credentials ? .identifier : nil
+        await Support.revealError(store, clock: clock, message: testCase.message, highlighting: highlight)
         await Support.expireSubmitError(store, clock: clock)
+        if highlight != nil {
+            await Support.expireFieldHighlight(store, clock: clock)
+        }
 
         #expect(store.state.diagnostics.entries == [
             Support.entry(testCase.sendingLog),
@@ -258,6 +263,6 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
             clock: TestClock()
         )
 
-        await store.send(.codeChanged(input.typed)) { $0.code = input.expected }
+        await store.send(.binding(.set(\.code, input.typed))) { $0.code = input.expected }
     }
 }

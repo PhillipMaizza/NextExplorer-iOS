@@ -15,55 +15,6 @@ private enum Constants {
     static let settleFromScale: CGFloat = 1.03
 }
 
-/// The image page lifecycle as one value, so no two states can be set at once: `loading`, a progressive `streaming`
-/// frame, the
-/// final `loaded` image, a `gif`, or a `failed` message. Not `Equatable` because `UIImage` isn't;
-/// the view animates off the derived `hasImage` / `isFinal` instead.
-enum GalleryImagePhase {
-    case loading
-    case streaming(PlatformImage)
-    case loaded(PlatformImage)
-    case gif(URL)
-    case failed(String)
-
-    var displayImage: PlatformImage? {
-        switch self {
-        case let .streaming(image), let .loaded(image): image
-        default: nil
-        }
-    }
-
-    var hasImage: Bool {
-        displayImage != nil
-    }
-
-    var isFinal: Bool {
-        if case .loaded = self {
-            true
-        } else {
-            false
-        }
-    }
-
-    static func loadFailure(_ error: Error) -> Self {
-        .failed((error as? FilesClientError)?.userMessage ?? FailureCopy.unreachable)
-    }
-
-    static var decodeFailure: Self {
-        .failed(FailureCopy.undecodable)
-    }
-}
-
-private enum FailureCopy {
-    static var unreachable: String {
-        Platform.isMac ? L10n.Gallery.checkConnection : L10n.Gallery.loadFailed
-    }
-
-    static var undecodable: String {
-        Platform.isMac ? L10n.Gallery.decodeFailed : L10n.Gallery.loadFailed
-    }
-}
-
 extension EnvironmentValues {
     @Entry var galleryPhaseOverride: GalleryImagePhase?
 }
@@ -77,13 +28,7 @@ struct ImageGalleryPage: View {
     var isNear: Bool = true
     var onZoomChange: (Bool) -> Void = { _ in }
 
-    @State private var phase: GalleryImagePhase = .loading
-    /// The date and size the shown image was loaded for, so a file replaced on the server loads again.
-    @State private var loadedSignature: String?
-    @State private var attempt = 0
-    @Dependency(\.filesClient) private var filesClient
-    @Dependency(\.offlineFileStore) private var offlineFileStore
-    @Dependency(\.connectivity) private var connectivity
+    @State private var store = Store(initialState: GalleryImageFeature.State()) { GalleryImageFeature() }
 
     @Environment(\.displayScale) private var displayScale
     @Environment(\.galleryPhaseOverride) private var phaseOverride
@@ -105,8 +50,7 @@ struct ImageGalleryPage: View {
     }
 
     private func retry() {
-        phase = .loading
-        attempt += 1
+        store.send(.retryTapped)
     }
 
     /// Decode ceiling for a still image. Generous enough that `ZoomableScrollView`'s 4x zoom
@@ -138,7 +82,7 @@ struct ImageGalleryPage: View {
     /// blanks to a spinner. Once even a rough streaming frame is up, it covers the placeholder.
     private var showsPlaceholder: Bool {
         guard item.supportsThumbnail else { return false }
-        if case .loading = phase {
+        if case .loading = store.phase {
             return true
         }
         return false
@@ -169,7 +113,7 @@ struct ImageGalleryPage: View {
                 .allowsHitTesting(false)
             }
 
-            switch phase {
+            switch store.phase {
             case let .gif(url):
                 // GIFs play their real animation via `AnimatedImageView`: a decoded still would
                 // only ever show the first frame.
@@ -193,8 +137,8 @@ struct ImageGalleryPage: View {
                         .accessibilityLabel(item.name)
                 }
                 .transition(.opacity)
-                .scaleEffect(phase.isFinal ? 1 : Constants.settleFromScale)
-                .animation(DSMotion.galleryFade, value: phase.isFinal)
+                .scaleEffect(store.phase.isFinal ? 1 : Constants.settleFromScale)
+                .animation(DSMotion.galleryFade, value: store.phase.isFinal)
             case let .failed(message):
                 failure(message)
             case .loading:
@@ -202,126 +146,16 @@ struct ImageGalleryPage: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .animation(DSMotion.galleryFade, value: phase.hasImage)
-        .task(id: "\(item.id)\u{0}\(item.cacheSignature)\u{0}\(isNear)\u{0}\(attempt)") { await load() }
+        .animation(DSMotion.galleryFade, value: store.phase.hasImage)
+        .task(id: "\(item.id)\u{0}\(item.cacheSignature)\u{0}\(isNear)\u{0}\(store.attempt)") {
+            await store.send(.loadRequested(.init(
+                item: item, serverURL: serverURL, isNear: isNear, target: maxPixelDimension,
+                phaseOverride: phaseOverride
+            ))).finish()
+        }
         #if os(macOS)
-            .modifier(MacPreviewZoom())
+        .modifier(MacPreviewZoom())
         #endif
-    }
-
-    @MainActor
-    private func load() async {
-        if let phaseOverride {
-            phase = phaseOverride
-            return
-        }
-        guard isNear else {
-            // Outside the retain window: release the decoded bitmap (and any GIF handle) so it
-            // stops counting against resident memory.
-            phase = .loading
-            return
-        }
-        if loadedSignature != item.cacheSignature {
-            loadedSignature = item.cacheSignature
-            phase = .loading
-        }
-        // Only load from a clean slate; a page already loaded (or mid stream) is left as is.
-        guard case .loading = phase else { return }
-
-        if item.kind.lowercased() == "gif" {
-            await loadGIF()
-            return
-        }
-        let target = maxPixelDimension
-        guard let source = await resolveSource() else { return }
-        switch source {
-        case let .local(localURL):
-            await decode(localURL, target: target)
-        case .download:
-            await decodeViaPreviewFile(target: target)
-        case let .stream(streamURL):
-            await stream(streamURL, target: target)
-        }
-    }
-
-    @MainActor
-    private func loadGIF() async {
-        do {
-            let fileURL = try await filesClient.previewFile(serverURL, item)
-            if !Task.isCancelled {
-                phase = .gif(fileURL)
-            }
-        } catch {
-            noteSessionExpiry(error)
-            if !Task.isCancelled {
-                phase = .loadFailure(error)
-            }
-        }
-    }
-
-    @MainActor
-    private func resolveSource() async -> GalleryImageSource? {
-        let item = item
-        let serverURL = serverURL
-        let store = offlineFileStore
-        let isOnline = connectivity.isOnline()
-        let source = await Task.detached(priority: .userInitiated) {
-            GalleryImageSource.resolve(
-                item: item,
-                serverURL: serverURL,
-                verifiedCopy: store.localURL(item),
-                anyPinnedCopy: store.localURLIgnoringStaleness(item),
-                isOnline: isOnline
-            )
-        }.value
-        return Task.isCancelled ? nil : source
-    }
-
-    @MainActor
-    private func stream(_ url: URL, target: CGFloat) async {
-        let cookies = HTTPCookieStorage.appSession.cookies(for: url) ?? []
-        var lastFrame: PlatformImage?
-        for await frame in ProgressiveImageLoader.frames(url: url, cookies: cookies, maxPixelDimension: target) {
-            if Task.isCancelled {
-                return
-            }
-            lastFrame = frame
-            phase = .streaming(frame)
-        }
-        if Task.isCancelled {
-            return
-        }
-        if let lastFrame {
-            // The last frame is the full quality one: settle it in.
-            phase = .loaded(lastFrame)
-            return
-        }
-        // Nothing decoded (a server error, not a cancellation): fall back to a plain download so a
-        // real failure surfaces its message instead of a silent blank behind the placeholder.
-        await decodeViaPreviewFile(target: target)
-    }
-
-    @MainActor
-    private func decode(_ fileURL: URL, target: CGFloat) async {
-        let decoded = await Task.detached(priority: .userInitiated) {
-            ImageDownsampling.image(from: fileURL, maxPixelDimension: target)
-        }.value
-        if Task.isCancelled {
-            return
-        }
-        phase = decoded.map(GalleryImagePhase.loaded) ?? .decodeFailure
-    }
-
-    @MainActor
-    private func decodeViaPreviewFile(target: CGFloat) async {
-        do {
-            try await decode(filesClient.previewFile(serverURL, item), target: target)
-        } catch {
-            noteSessionExpiry(error)
-            if !Task.isCancelled {
-                phase = .loadFailure(error)
-            }
-        }
     }
 }
 

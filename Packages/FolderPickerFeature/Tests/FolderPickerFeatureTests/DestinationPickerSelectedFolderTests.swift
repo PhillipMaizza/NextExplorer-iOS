@@ -35,6 +35,7 @@ struct DestinationPickerSelectedFolderTests: DestinationPickerTestHelpers {
 
         await store.send(.rowSelected(documents.id)) {
             $0.selectedFolderPath = documents.id
+            $0.highlightedRow = documents.id
         }
         await store.send(.confirmTapped)
         await store.receive(.delegate(.confirmed(destination: documents.id)))
@@ -48,6 +49,7 @@ struct DestinationPickerSelectedFolderTests: DestinationPickerTestHelpers {
 
         await store.send(.rowSelected(inboxResult.id)) {
             $0.selectedFolderPath = inboxResult.id
+            $0.highlightedRow = inboxResult.id
         }
         await store.send(.confirmTapped)
         await store.receive(.delegate(.confirmed(destination: inboxResult.id)))
@@ -57,10 +59,11 @@ struct DestinationPickerSelectedFolderTests: DestinationPickerTestHelpers {
     func aFileOrAMovedFolderIsNoDestination() async {
         let store = TestStore(initialState: loadedState(items: [documents])) { DestinationPickerFeature() }
 
-        await store.send(.rowSelected(notes.id))
+        await store.send(.rowSelected(notes.id)) { $0.highlightedRow = notes.id }
         #expect(store.state.transferDestination == "")
         await store.send(.rowSelected(documents.id)) {
             $0.selectedFolderPath = documents.id
+            $0.highlightedRow = documents.id
         }
         #expect(!store.state.canConfirm)
     }

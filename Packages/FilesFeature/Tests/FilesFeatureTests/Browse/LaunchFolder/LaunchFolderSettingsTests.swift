@@ -81,7 +81,7 @@ struct LaunchFolderSettingsTests {
     func goneFolderIsForgottenOnce() async {
         let accountID = SessionCredentials.accountID(serverURL: SettingsTestSupport.serverURL, username: TestUser.jane)
         let launchFolders = LaunchFolderClient.inMemory([accountID: TestPath.mediaPhotos])
-        let state = withDependencies { $0.cacheScope = CacheScopeSource(current: { accountID }) } operation: {
+        let state = withDependencies { $0.cacheScope.current = { accountID } } operation: {
             MainTabFeature.State(
                 serverURL: SettingsTestSupport.serverURL,
                 user: user,

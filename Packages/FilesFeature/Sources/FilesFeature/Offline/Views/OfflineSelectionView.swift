@@ -90,12 +90,6 @@ struct OfflineSelectionView: View {
         }
     }
 
-    @Dependency(\.deviceStorage) private var deviceStorage
-
-    private var isOverFreeSpace: Bool {
-        !store.isEstimating && store.estimatedBytes > deviceStorage.freeBytes()
-    }
-
     private var selectionFooter: some View {
         DSSheetFooter {
             VStack(spacing: .space12) {
@@ -108,7 +102,7 @@ struct OfflineSelectionView: View {
                         .monospacedDigit()
                         .multilineTextAlignment(.trailing)
                 }
-                if isOverFreeSpace {
+                if store.isOverFreeSpace {
                     DSNote(L10n.Offline.selectionInsufficientSpace, kind: .error)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
@@ -116,7 +110,7 @@ struct OfflineSelectionView: View {
                     L10n.Offline.selectionDownload,
                     action: { store.send(.confirmTapped) }
                 )
-                .disabled(!store.canConfirm || isOverFreeSpace)
+                .disabled(!store.canConfirm || store.isOverFreeSpace)
             }
         }
     }

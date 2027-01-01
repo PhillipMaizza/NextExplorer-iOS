@@ -23,7 +23,7 @@ struct SearchIndexSettingsView: View {
                     title: L10n.SearchIndexSettings.running,
                     subtitle: L10n.SearchIndexSettings.runningHelp,
                     icon: IconKit.search,
-                    isOn: Binding(get: { store.choice }, set: { store.send(.choiceChanged($0)) })
+                    isOn: $store.choice.sending(\.choiceChanged)
                 )
                 .disabled(store.isChoiceLocked)
                 if let lockedBy = store.lockedBy {

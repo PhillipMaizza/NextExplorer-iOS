@@ -39,6 +39,7 @@ public struct OfflineManageFeature {
     public enum Action: Equatable, Sendable {
         case onAppear
         case usagesLoaded([OfflinePinnedRootUsage])
+        case offlineRunPhaseChanged(OfflineDownloadProgress.Phase)
         /// Asks first: removing deletes the copy on this device.
         case removeTapped(path: String)
         /// The Mac table removes several rows at once; one confirmation covers them all.
@@ -62,6 +63,9 @@ public struct OfflineManageFeature {
             switch action {
             case .onAppear:
                 return load()
+
+            case let .offlineRunPhaseChanged(phase):
+                return phase == .completed ? load() : .none
 
             case let .usagesLoaded(usages):
                 state.usages = IdentifiedArray(uniqueElements: usages)

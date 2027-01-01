@@ -52,7 +52,9 @@ extension ShareUploadFeatureTests {
             await store.receive(\.connectionChecked) { $0.phase = phase }
             await store.finish()
             #expect(calls.all.isEmpty, "even Upload Without Asking sends nothing")
-            #expect(store.state.primaryAction(canOpenApp: true) == .openApp)
+            var state = store.state
+            state.canOpenApp = true
+            #expect(state.confirmControl == .openApp)
         }
 
         @Test

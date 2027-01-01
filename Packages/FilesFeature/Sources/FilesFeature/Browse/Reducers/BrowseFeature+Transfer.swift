@@ -170,4 +170,17 @@ extension BrowseFeature.State {
         guard let clipboard else { return false }
         return clipboard.canPaste(into: destination, canReceive: access?.canReceive(clipboard.items) ?? false)
     }
+
+    var isClipboardMenuShown: Bool {
+        clipboard != nil && !directoryPath.isEmpty
+    }
+
+    var canPasteHere: Bool {
+        canPaste(into: directoryPath)
+    }
+
+    var pasteActionTitle: String {
+        let count = clipboard?.items.count ?? 0
+        return count <= 1 ? L10n.Browse.actionPaste : L10n.Browse.actionPasteCount(count)
+    }
 }

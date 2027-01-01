@@ -18,9 +18,6 @@ private enum Metrics {
     static let logoBadgeIcon: CGFloat = .iconXSmall
     static let logoBadgeBorder: CGFloat = 2
     static let disabledFieldOpacity: Double = 0.55
-    /// Longest edge the uploaded logo is downscaled to before encoding.
-    static let logoMaxPixelSize: CGFloat = 512
-    static let logoJPEGQuality: CGFloat = 0.85
 }
 
 /// Admin only editor for the server's app name and logo, pushed from the Settings server row.
@@ -28,11 +25,6 @@ private enum Metrics {
 struct ServerDetailsView: View {
     @Bindable var store: StoreOf<ServerDetailsFeature>
 
-    private enum Picker {
-        case camera, cameraDenied, gallery
-    }
-
-    @State private var picker: Picker?
     @State private var gallerySelection: PhotosPickerItem?
 
     var body: some View {
@@ -62,9 +54,9 @@ struct ServerDetailsView: View {
         #if os(iOS)
             .fullScreenCover(isPresented: isShowing(.camera)) {
                 PhotoCapturePicker { image in
-                    picker = nil
+                    store.send(.pickerClosed)
                     if let image {
-                        handlePicked(image)
+                        store.send(.logoImageChosen(PickedLogoImage(image)))
                     }
                 }
                 .ignoresSafeArea()
@@ -83,14 +75,14 @@ struct ServerDetailsView: View {
                     message: L10n.ServerDetails.cameraDeniedMessage,
                     confirmTitle: L10n.Common.openSettings,
                     onConfirm: {
-                        picker = nil
+                        store.send(.pickerClosed)
                         #if os(iOS)
                             if let url = URL(string: UIApplication.openSettingsURLString) {
                                 UIApplication.shared.open(url)
                             }
                         #endif
                     },
-                    onDismiss: { picker = nil }
+                    onDismiss: { store.send(.pickerClosed) }
                 )
             }
             .onAppear { store.send(.onAppear) }
@@ -146,11 +138,11 @@ struct ServerDetailsView: View {
     private var logoPicker: some View {
         Menu {
             #if os(iOS)
-                Button { requestCamera() } label: {
+                Button { store.send(.cameraTapped) } label: {
                     Label { Text(L10n.ServerDetails.takePhoto) } icon: { IconKit.camera }
                 }
             #endif
-            Button { picker = .gallery } label: {
+            Button { store.send(.galleryTapped) } label: {
                 Label { Text(L10n.ServerDetails.chooseFromGallery) } icon: { IconKit.photoLibrary }
             }
         } label: {
@@ -178,79 +170,17 @@ struct ServerDetailsView: View {
 
     // MARK: Pickers
 
-    private func isShowing(_ shown: Picker) -> Binding<Bool> {
-        Binding(
-            get: { picker == shown },
-            set: {
-                if !$0, picker == shown {
-                    picker = nil
-                }
-            }
-        )
-    }
-
-    private func requestCamera() {
-        Task {
-            if await CameraAccess.resolve() {
-                picker = .camera
-            } else {
-                picker = .cameraDenied
-            }
-        }
+    private func isShowing(_ shown: ServerDetailsFeature.Picker) -> Binding<Bool> {
+        .shown(store.picker == shown, onDismiss: { store.send(.pickerDismissed(shown)) })
     }
 
     private func loadGalleryImage(_ item: PhotosPickerItem) async {
-        guard let data = try? await item.loadTransferable(type: Data.self) else {
+        guard let picked = try? await item.loadTransferable(type: Data.self) else {
             store.send(.logoPickFailed)
             return
         }
-        let prepared = await Task.detached(priority: .userInitiated) {
-            PlatformImage(data: data).flatMap(Self.prepareLogo)
-        }.value
         guard !Task.isCancelled else { return }
-        send(prepared)
-    }
-
-    private func handlePicked(_ image: PlatformImage) {
-        Task {
-            let prepared = await Task.detached(priority: .userInitiated) { Self.prepareLogo(image) }.value
-            send(prepared)
-        }
-    }
-
-    private func send(_ prepared: Data?) {
-        if let prepared {
-            store.send(.logoPicked(prepared))
-        } else {
-            store.send(.logoPickFailed)
-        }
-    }
-
-    /// Square crop agnostic downscale + JPEG encode, rejecting anything still over the 2 MB
-    /// the server (and `ServerDetailsFeature`) cap uploads at.
-    /// Runs off the main actor: it decodes and redraws the whole image.
-    nonisolated static func prepareLogo(_ image: PlatformImage) -> Data? {
-        let longestEdge = max(image.size.width, image.size.height)
-        let scale = longestEdge > Metrics.logoMaxPixelSize ? Metrics.logoMaxPixelSize / longestEdge : 1
-        let targetSize = CGSize(width: image.size.width * scale, height: image.size.height * scale)
-
-        #if os(macOS)
-            guard let cgImage = image.cgImage,
-                  let resized = PlatformImageRenderer.image(size: targetSize, opaque: false, { context in
-                      context.interpolationQuality = .high
-                      context.draw(cgImage, in: CGRect(origin: .zero, size: targetSize))
-                  })
-            else { return nil }
-        #else
-            let format = UIGraphicsImageRendererFormat.default()
-            format.scale = 1
-            let resized = UIGraphicsImageRenderer(size: targetSize, format: format).image { _ in
-                image.draw(in: CGRect(origin: .zero, size: targetSize))
-            }
-        #endif
-        guard let data = resized.jpegData(compressionQuality: Metrics.logoJPEGQuality),
-              data.count <= ServerDetailsFeature.maxLogoBytes else { return nil }
-        return data
+        store.send(.logoBytesChosen(picked))
     }
 }
 
@@ -295,7 +225,7 @@ private let previewLogoData: Data = {
             context.setFillColor(NSColor.white.cgColor)
             context.fillEllipse(in: PreviewLogo.dot)
         }
-        return image?.jpegData(compressionQuality: Metrics.logoJPEGQuality) ?? Data()
+        return image?.jpegData(compressionQuality: ServerDetailsFeature.logoJPEGQuality) ?? Data()
     #else
         let renderer = UIGraphicsImageRenderer(size: PreviewLogo.bounds.size)
         return renderer.image { ctx in
@@ -303,7 +233,7 @@ private let previewLogoData: Data = {
             ctx.fill(PreviewLogo.bounds)
             UIColor.white.setFill()
             ctx.cgContext.fillEllipse(in: PreviewLogo.dot)
-        }.jpegData(compressionQuality: Metrics.logoJPEGQuality) ?? Data()
+        }.jpegData(compressionQuality: ServerDetailsFeature.logoJPEGQuality) ?? Data()
     #endif
 }()
 

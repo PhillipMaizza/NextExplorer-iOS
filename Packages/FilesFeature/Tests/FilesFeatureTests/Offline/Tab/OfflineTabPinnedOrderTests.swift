@@ -35,8 +35,11 @@ struct OfflineTabPinnedOrderTests {
         _ sort: OfflineTabFeature.SortOption,
         _ direction: BrowseFeature.SortDirection = .ascending
     ) -> [String] {
-        OfflineTabFeature.displayedPinned(usages, searchQuery: query, sortOption: sort, sortDirection: direction)
-            .map(\.root.path)
+        var state = OfflineTabFeature.State()
+        state.searchQuery = query
+        state.sortOption = sort
+        state.sortDirection = direction
+        return state.displayedPinned(from: usages).map(\.root.path)
     }
 
     @Test(
@@ -57,5 +60,19 @@ struct OfflineTabPinnedOrderTests {
         #expect(order(query: "app", .name) == [Constants.apple])
         #expect(order(query: SampleName.photos, .name).isEmpty, "Only the item's own name is searched")
         #expect(order(query: "zzz", .name).isEmpty)
+    }
+
+    @Test
+    func theGridAsksForFoldersAndFilesSeparatelyEachInTheSameOrder() {
+        var state = OfflineTabFeature.State()
+        state.sortOption = .name
+        state.sortDirection = .descending
+
+        #expect(state.displayedPinned(from: usages, isDirectory: true).map(\.root.path) == [Constants.apple])
+        #expect(
+            state.displayedPinned(from: usages, isDirectory: false).map(\.root.path)
+                == [Constants.cherry, Constants.banana]
+        )
+        #expect(state.displayedPinned(from: usages).count == 3)
     }
 }

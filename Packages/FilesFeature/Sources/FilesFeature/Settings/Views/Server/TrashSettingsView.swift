@@ -164,7 +164,7 @@ struct TrashSettingsView: View {
 
     private func zoneProblems(_ zone: TrashZone) -> some View {
         VStack(alignment: .leading, spacing: .space4) {
-            Text(L10n.TrashSettings.lastPass(Self.lastPass(for: zone)))
+            Text(L10n.TrashSettings.lastPass(zone.lastPassLine))
                 .type(.body3(.regular), style: .tertiary)
             if let violations = store.verification?.first(where: { $0.zoneID == zone.id })?.violations,
                !violations.isEmpty
@@ -201,7 +201,7 @@ struct TrashSettingsView: View {
                     .body2(.semibold),
                     style: .primaryOnSurface
                 )
-                Text(Self.state(for: zone))
+                Text(zone.stateLine)
                     .type(.body3(.regular), style: zone.isAvailable ? .secondary : .error)
             }
             VStack(alignment: .leading, spacing: .space8) {
@@ -210,45 +210,21 @@ struct TrashSettingsView: View {
                 }
                 VStack(alignment: .leading, spacing: .space4) {
                     if zone.isAvailable {
-                        Text(L10n.TrashSettings.usage(Self.bytes(zone.heldBytes), budget(for: zone)))
+                        Text(L10n.TrashSettings.usage(ServerSettingsFormat.bytes(zone.heldBytes), zone.budgetLine))
                             .type(.body3(.regular), style: .secondary)
                     }
-                    Text(L10n.TrashSettings.zoneItems(zone.itemCount, Self.bytes(zone.usedBytes)))
+                    Text(L10n.TrashSettings.zoneItems(zone.itemCount, ServerSettingsFormat.bytes(zone.usedBytes)))
                         .type(.body3(.regular), style: .tertiary)
-                    Text(L10n.TrashSettings.zoneVersions(zone.versionCount, Self.bytes(zone.versionBytes)))
-                        .type(.body3(.regular), style: .tertiary)
+                    Text(L10n.TrashSettings.zoneVersions(
+                        zone.versionCount,
+                        ServerSettingsFormat.bytes(zone.versionBytes)
+                    ))
+                    .type(.body3(.regular), style: .tertiary)
                 }
             }
             zoneProblems(zone)
             zoneJournal(zone)
         }
-    }
-
-    static func state(for zone: TrashZone) -> String {
-        guard !zone.isAvailable else { return L10n.TrashSettings.available }
-        switch zone.reason {
-        case .replaced: return L10n.TrashSettings.unavailableReplaced
-        case .unreadable: return L10n.TrashSettings.unavailableUnreadable
-        case .missing, nil: return L10n.TrashSettings.unavailableMissing
-        }
-    }
-
-    private func budget(for zone: TrashZone) -> String {
-        zone.budgetBytes.map(Self.bytes) ?? L10n.TrashSettings.noBudget
-    }
-
-    static func lastPass(for zone: TrashZone) -> String {
-        guard let pass = zone.lastPass else { return L10n.TrashSettings.never }
-        let when = Self.date(pass.at) ?? L10n.TrashSettings.never
-        return L10n.TrashSettings.lastPassPurged(when, pass.purged)
-    }
-
-    static func bytes(_ count: Int) -> String {
-        ByteCountFormatter.string(fromByteCount: Int64(count), countStyle: .file)
-    }
-
-    static func date(_ iso: String?) -> String? {
-        iso.flatMap(ServerTimestamp.date(from:))?.formatted(date: .abbreviated, time: .shortened)
     }
 }
 

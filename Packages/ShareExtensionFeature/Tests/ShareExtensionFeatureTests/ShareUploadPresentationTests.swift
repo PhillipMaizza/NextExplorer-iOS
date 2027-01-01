@@ -56,13 +56,116 @@ extension ShareUploadFeatureTests {
             for (phase, buttons) in expected {
                 var state = ShareUploadFeature.State()
                 state.phase = phase
-                #expect(state.primaryAction(canOpenApp: canOpenApp) == buttons.primary, "primary of \(phase)")
-                #expect(state.secondaryAction(canOpenApp: canOpenApp) == buttons.secondary, "secondary of \(phase)")
+                state.canOpenApp = canOpenApp
+                #expect(state.confirmControl == buttons.primary, "primary of \(phase)")
+                #expect(state.retryControl == buttons.secondary, "secondary of \(phase)")
                 #expect(
-                    state.hasActions(canOpenApp: canOpenApp) == (buttons.primary != nil || buttons.secondary != nil),
+                    state.hasActions == (buttons.primary != nil || buttons.secondary != nil),
                     "footer of \(phase)"
                 )
             }
+        }
+
+        @Test(arguments: [true, false])
+        func openAppInstructionsShowOnlyWhereTheAppCannotBeOpened(canOpenApp: Bool) {
+            for phase in ShareUploadFeature.Phase.previewCases {
+                var state = ShareUploadFeature.State()
+                state.phase = phase
+                state.canOpenApp = canOpenApp
+                let expected = !canOpenApp && (phase == .signedOut || phase == .locked)
+                #expect(state.showsOpenAppInstructions == expected, "instructions of \(phase)")
+            }
+        }
+
+        @Test
+        func theUploadButtonWaitsForAFolderButRetryDoesNot() {
+            var state = ShareUploadFeature.State()
+            state.phase = .ready
+            #expect(!state.isConfirmControlEnabled)
+            state.credentials = .preview
+            state.destination = SampleName.photos
+            #expect(state.isConfirmControlEnabled)
+            state.phase = .failed
+            state.destination = ""
+            #expect(state.isConfirmControlEnabled)
+        }
+
+        @Test(
+            arguments: [
+                (ShareUploadFeature.Phase.loading, false, false),
+                (.signedOut, true, false),
+                (.sessionUnreadable, false, false),
+                (.ready, true, true),
+                (.failed, true, true),
+                (.started, true, true),
+            ]
+        )
+        func theAccountAndFolderSectionsNeedCredentialsAndAPhaseThatShowsThem(
+            phase: ShareUploadFeature.Phase,
+            showsAccount: Bool,
+            showsFolder: Bool
+        ) {
+            var state = ShareUploadFeature.State()
+            state.phase = phase
+            state.accounts = [.preview, .preview]
+            #expect(!state.showsAccountSection)
+            #expect(!state.showsFolderSection)
+            state.credentials = .preview
+            #expect(state.showsAccountSection == showsAccount)
+            #expect(state.showsFolderSection == showsFolder)
+        }
+
+        @Test(
+            arguments: [
+                (ShareUploadFeature.Phase.preparing, true),
+                (.handingOff, true),
+                (.ready, false),
+                (.started, false),
+            ]
+        )
+        func preparationProgressShowsWhileItemsAreRead(phase: ShareUploadFeature.Phase, shows: Bool) {
+            var state = ShareUploadFeature.State()
+            state.phase = phase
+            #expect(state.showsPreparationProgress == shows)
+        }
+
+        @Test(
+            arguments: [
+                (ShareUploadFeature.Phase.failed, true),
+                (.partiallyPrepared, true),
+                (.ready, false),
+            ]
+        )
+        func theFailureListShowsOnlyWhereItemsFailed(phase: ShareUploadFeature.Phase, shows: Bool) {
+            var state = ShareUploadFeature.State()
+            state.phase = phase
+            #expect(!state.showsFailureList)
+            state.failures = [ItemFailure(index: 1, name: "x", cause: .other)]
+            #expect(state.showsFailureList == shows)
+        }
+
+        @Test(
+            arguments: [
+                (ShareUploadFeature.Phase.ready, 1, true),
+                (.checking, 1, true),
+                (.ready, 0, false),
+                (.preparing, 1, false),
+            ]
+        )
+        func theLivePhotoNoteShowsBeforeTheUploadStarts(phase: ShareUploadFeature.Phase, photos: Int, shows: Bool) {
+            var state = ShareUploadFeature.State()
+            state.phase = phase
+            state.livePhotoCount = photos
+            #expect(state.showsLivePhotoNote == shows)
+        }
+
+        @Test
+        func theNamesTitleFollowsTheItemCount() {
+            var state = ShareUploadFeature.State()
+            state.names = [EditableItemName(SharedItemName(base: SampleName.photos))]
+            #expect(state.namesTitle == L10n.ShareUpload.nameLabel)
+            state.names.append(EditableItemName(SharedItemName(base: SampleName.photos)))
+            #expect(state.namesTitle == L10n.ShareUpload.namesLabel)
         }
 
         @Test

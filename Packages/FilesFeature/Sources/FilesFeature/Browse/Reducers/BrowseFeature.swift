@@ -15,21 +15,14 @@ import SwiftUI
 /// navigation stack: `BrowseTabFeature` owns the single flat `StackState` all pushes land on.
 @Reducer
 public struct BrowseFeature {
-    public enum InfoSource: Equatable, Sendable {
-        case browse
-        case selection
-        case preview
-        case search(SearchResultItem?)
-    }
-
     public enum Action: Equatable, Sendable {
         case onAppear
         case refreshButtonTapped
         /// Recompute which visible items are available offline (from the offline store), off the
         /// main actor. Sent on appear and when a download finishes.
-        case computeOfflineAvailability
+        case offlineAvailabilityRequested
         /// The results changed, or what is kept offline did: find which results are on the device.
-        case computeSearchOnDevice
+        case searchOnDeviceInputsChanged
         case searchOnDeviceComputed(Set<String>)
         case offlineAvailabilityComputed(all: Set<String>, pinned: Set<String>)
         /// Pin the item for offline use, or unpin it when the user pinned it already. An item that is
@@ -86,10 +79,16 @@ public struct BrowseFeature {
         case renameConfirmed(String)
         /// "Open" tapped on the download toast while a preview cover is up: dismiss the cover,
         /// then jump to the Downloads tab once it's gone.
-        case openDownloadsFromPreview
+        case previewDownloadsToastTapped
         /// "View in Shared" tapped on the created share link sheet while a preview cover is up.
         case goToSharedTabFromPreview
         case shareTargetChanged(FileItem?)
+        case presentedChanged(BrowsePresentation?)
+        case toastRaised(BrowseToastSlot.Kind)
+        case toastDismissed
+        /// A message from the inspector or its menus: the Mac shows it in the screen's toast, the iPad in `padToast`.
+        case inspectorToastRaised(BrowseToastSlot.Kind)
+        case padToastDismissed
         case renameResponse(Result<RenameResult, FilesClientError>)
         case newFolderTapped
         case newFolderCancelled
@@ -158,7 +157,7 @@ public struct BrowseFeature {
         /// Pins every selected item that is not offline yet; when all of them are, unpins the ones
         /// the user pinned. Items offline only through a parent folder are left alone.
         case bulkOfflineTapped
-        case beginUpload(UploadReviewFeature.PickSource)
+        case uploadSourcePicked(UploadReviewFeature.PickSource)
         case filesDropped([URL])
         /// Files another app shared in: opens the upload review here, or adds them to one already open.
         case receiveSharedFiles([URL])
@@ -204,13 +203,19 @@ public struct BrowseFeature {
         #if os(iOS)
             case versionsTapped(FileItem)
             case versionsClosed
+            case infoSheetVersions(VersionsFeature.Action)
         #endif
+        case inspectorVersions(VersionsFeature.Action)
         case permissionsTapped(FileItem)
         case permissions(PresentationAction<PermissionsFeature.Action>)
         case officeEditor(PresentationAction<OfficeEditorFeature.Action>)
         case archiveBrowser(PresentationAction<ArchiveBrowserFeature.Action>)
         case previewWithoutEditorTapped(FileItem)
         case infoDismissed
+        case infoPermissionsRequested
+        case infoPermissionsLoaded(FilePermissions?)
+        case sharedLinksRequested
+        case sharedLinksLoaded([Share]?)
         case infoMetadataResponse(Result<FileMetadata, FilesClientError>)
         case infoUsageResponse(Result<StorageUsage, FilesClientError>)
         case previewDismissed
@@ -263,11 +268,13 @@ public struct BrowseFeature {
     }
 
     @Dependency(\.filesClient) var filesClient
+    @Dependency(\.cameraAccess) var cameraAccess
     @Dependency(\.cacheScope) var cacheScopeSource
     @Dependency(\.directoryCacheStore) var directoryCacheStore
     @Dependency(\.jsonCacheStore) var jsonCacheStore
     static let personalSpaceCacheNamespace = "personalSpace"
     static let userVolumesCacheNamespace = "userVolumes"
+    static let versionsCacheNamespace = "versions"
     static let folderSizeModeCacheNamespace = "folderSizeMode"
     static let archiveExtensionsCacheNamespace = "archiveExtensions"
     static let officeExtensionsCacheNamespace = "officeExtensions"
@@ -280,81 +287,11 @@ public struct BrowseFeature {
     @Dependency(\.offlineFileStore) var offlineFileStore
     @Dependency(\.connectivity) var connectivity
     @Dependency(\.saveLocationPicker) var saveLocationPicker
-    /// Internal (not private) so the effect helpers extracted into `BrowseFeature+*.swift`
-    /// can reference these cancel ids across files.
-    enum CancelID: Hashable {
-        case search, searchVolumes, searchSavedItems, bulkDelete, transfer, googleDocsPointer, deleteImpact, load,
-             preview, info,
-             previewDeferredAction, folderSizes
-        case prefetchChildren, prefetchFavorites, offlineAvailability, searchOnDevice, arrivalRecheck, newFileExtensions
-        /// Per path, so spamming one item's star collapses to a single in flight toggle
-        /// (the latest tap wins) while other items toggle independently.
-        case favorite(String)
-        case folderSort(String)
-    }
 
     public init() {}
 
     public var body: some ReducerOf<Self> {
-        CombineReducers {
-            Reduce(reduceListing)
-            Reduce(reduceSearch)
-            Reduce(reduceItemActions)
-            Reduce(reduceSelection)
-            Reduce(reduceMoves)
-            Reduce(reduceInfo)
-            Reduce(reducePreviewChrome)
-            Reduce(reduceFolderSizes)
-            Reduce(reduceLaunchFolder)
-        }
-        .ifLet(\.$destinationPicker, action: \.destinationPicker) {
-            DestinationPickerFeature()
-        }
-        .ifLet(\.$uploadReview, action: \.uploadReview) {
-            UploadReviewFeature()
-        }
-        .ifLet(\.$permissions, action: \.permissions) {
-            PermissionsFeature()
-        }
-        .ifLet(\.$officeEditor, action: \.officeEditor) {
-            OfficeEditorFeature()
-        }
-        .ifLet(\.$archiveBrowser, action: \.archiveBrowser) {
-            ArchiveBrowserFeature()
-        }
-        .onChange(of: \.archivePeekID) { _, id in
-            Reduce { state, _ in
-                let closing = state.archiveBrowser
-                state.archiveBrowser = id == nil
-                    ? nil
-                    : state.previewItem.map {
-                        ArchiveBrowserFeature.State(archive: $0, serverURL: state.serverURL)
-                    }
-                return closing.map { ArchiveBrowserFeature.release($0.source) } ?? .none
-            }
-        }
-        // An inspector open on an item that left this folder (deleted, moved away, gone in a
-        // refresh) closes, rather than offering actions on a path that no longer exists.
-        .onChange(of: \.items) { old, items in
-            Reduce { state, _ in
-                state.selectedItemIDs.formIntersection(items.ids)
-                if state.isInfoShowingSelection {
-                    return settleSelectionInfo(&state)
-                }
-                guard let shown = state.infoItem else { return .none }
-                if shown.id == state.directoryPath {
-                    guard old.count != items.count, let folder = state.folderItem(now: date.now) else { return .none }
-                    return loadInfo(&state, item: folder, settle: Constants.inspectorFollowDelay)
-                }
-                guard items[id: shown.id] == nil else { return .none }
-                return closeInfo(&state)
-            }
-        }
-        .onChange(of: \.selectedItemIDs) { _, _ in
-            Reduce { state, _ in
-                settleSelectionInfo(&state)
-            }
-        }
+        mirroringToasts(of: browsing)
     }
 }
 

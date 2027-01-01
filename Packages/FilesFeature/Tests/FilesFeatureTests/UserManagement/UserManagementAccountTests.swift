@@ -27,8 +27,8 @@ struct UserManagementAccountTests: UserManagementTestSupport {
         )
         let store = makeStore(loadedState([user], detail: "2"), updateUser: { updated })
 
-        await store.send(.editDisplayNameChanged("  Renamed  ")) { $0.editDisplayName = "  Renamed  " }
-        await store.send(.editEmailChanged(" new@example.com ")) { $0.editEmail = " new@example.com " }
+        await store.send(.binding(.set(\.editDisplayName, "  Renamed  "))) { $0.editDisplayName = "  Renamed  " }
+        await store.send(.binding(.set(\.editEmail, " new@example.com "))) { $0.editEmail = " new@example.com " }
         await store.send(.saveProfileTapped) { $0.running.insert(.savingProfile) }
         await store.receive(\.profileResponse.success) {
             $0.running.remove(.savingProfile)
@@ -61,7 +61,7 @@ struct UserManagementAccountTests: UserManagementTestSupport {
             throw FilesClientError.serverMessage(statusCode: 409, message: TestFailure.emailInUse)
         })
 
-        await store.send(.editEmailChanged("dupe@example.com")) { $0.editEmail = "dupe@example.com" }
+        await store.send(.binding(.set(\.editEmail, "dupe@example.com"))) { $0.editEmail = "dupe@example.com" }
         await store.send(.saveProfileTapped) { $0.running.insert(.savingProfile) }
         await store.receive(\.profileResponse.failure) {
             $0.running.remove(.savingProfile)
@@ -114,10 +114,10 @@ struct UserManagementAccountTests: UserManagementTestSupport {
         let store = makeStore(loadedState([unchanged], detail: "2"), updateUser: { unchanged })
 
         if testCase.username != TestUser.user2 {
-            await store.send(.editUsernameChanged(testCase.username)) { $0.editUsername = testCase.username }
+            await store.send(.binding(.set(\.editUsername, testCase.username))) { $0.editUsername = testCase.username }
         }
         if testCase.email != TestUser.user2Email {
-            await store.send(.editEmailChanged(testCase.email)) { $0.editEmail = testCase.email }
+            await store.send(.binding(.set(\.editEmail, testCase.email))) { $0.editEmail = testCase.email }
         }
 
         #expect(store.state.profileUsernameError == testCase.usernameError)

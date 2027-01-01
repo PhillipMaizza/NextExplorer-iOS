@@ -1,9 +1,12 @@
+import ComposableArchitecture
 import CoreModels
+import FilesClient
 @testable import FilesFeature
 import Foundation
 import Testing
 import TestUtils
 
+@Suite(.isolatedDependencies)
 @MainActor
 struct InspectorSharedLinksTests {
     private func share(_ id: String, space: String, path: String) -> Share {
@@ -14,28 +17,89 @@ struct InspectorSharedLinksTests {
         )
     }
 
+    private func folder(_ path: String) -> FileItem {
+        FileItem(name: "QA mine", path: path, dateModified: MockDate.date, size: 0, kind: FileItem.directoryKind)
+    }
+
+    private func inspecting(_ item: FileItem, links: [Share]? = nil) -> BrowseFeature.State {
+        var state = BrowseFixtures.state()
+        state.infoItem = item
+        state.sharedLinks = links
+        return state
+    }
+
     @Test
     func aFolderInMyFilesShowsItsOwnLinksAndAVolumeFolderItsOwn() {
         let all = [
             share(TestValue.mine, space: TestPath.personalSpace, path: "QA mine"),
             share("volume", space: "volume", path: "/Files/QA mine/"),
         ]
-        let personal = FileItem(
-            name: "QA mine",
-            path: TestPath.personalSpace,
-            dateModified: MockDate.date,
-            size: 0,
-            kind: FileItem.directoryKind
-        )
-        let onVolume = FileItem(
-            name: "QA mine",
-            path: TestFolder.files,
-            dateModified: MockDate.date,
-            size: 0,
-            kind: FileItem.directoryKind
-        )
 
-        #expect(InspectorSharedLinks.links(all, for: personal)?.map(\.id) == [TestValue.mine])
-        #expect(InspectorSharedLinks.links(all, for: onVolume)?.map(\.id) == ["volume"])
+        #expect(inspecting(folder(TestPath.personalSpace), links: all).infoSharedLinks?.map(\.id) == [TestValue.mine])
+        #expect(inspecting(folder(TestFolder.files), links: all).infoSharedLinks?.map(\.id) == ["volume"])
+    }
+
+    @Test
+    func theLinksAreNilWhileTheyLoadAndWithNothingInspected() {
+        #expect(inspecting(folder(TestPath.personalSpace)).infoSharedLinks == nil)
+        #expect(BrowseFixtures.state().infoSharedLinks == nil)
+    }
+
+    @Test
+    func theLinksLoadOnlyWhileAnItemIsInspected() async {
+        let requested = LockIsolated(0)
+        let store = BrowseFixtures.store {
+            $0.filesClient.mySharedLinks = { _ in
+                requested.withValue { $0 += 1 }
+                return []
+            }
+        }
+
+        await store.send(.sharedLinksRequested)
+        #expect(requested.value == 0)
+    }
+
+    @Test
+    func theLoadedLinksAreKeptAndAFailedLoadLeavesNone() async {
+        let mine = share(TestValue.mine, space: TestPath.personalSpace, path: "QA mine")
+        let isFailing = LockIsolated(false)
+        let store = BrowseFixtures.store(inspecting(folder(TestPath.personalSpace))) {
+            $0.filesClient.mySharedLinks = { _ in
+                if isFailing.value {
+                    throw FilesClientError.offline
+                }
+                return [mine]
+            }
+        }
+
+        await store.send(.sharedLinksRequested)
+        await store.receive(\.sharedLinksLoaded) { $0.sharedLinks = [mine] }
+        isFailing.setValue(true)
+        await store.send(.sharedLinksRequested)
+        await store.receive(\.sharedLinksLoaded) { $0.sharedLinks = nil }
+    }
+
+    @Test
+    func aFolderInsideAReceivedShareHasNoLinksOfItsOwn() {
+        let inside = FileItem(
+            name: "Plans",
+            path: "\(ReceivedShareSpace.rootPath)/token",
+            dateModified: MockDate.date,
+            size: 0,
+            kind: FileItem.directoryKind
+        )
+        let links = [share("x", space: "volume", path: inside.id)]
+
+        #expect(ReceivedShareSpace.shareRoot(of: inside.id) != nil)
+        #expect(inspecting(inside, links: links).infoSharedLinks == nil)
+    }
+
+    @Test
+    func theShareSheetStartsFromTheClockAtTheMomentItBuilds() {
+        let state = BrowseFixtures.state()
+        #expect(withDependencies { $0.date = .constant(MockDate.date) } operation: { state.shareSheetNow } == MockDate
+            .date)
+        let later = MockDate.date.addingTimeInterval(TimeInterval.day)
+        #expect(withDependencies { $0.date = .constant(later) } operation: { state.shareSheetNow } == later)
     }
 }

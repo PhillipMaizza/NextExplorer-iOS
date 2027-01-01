@@ -48,4 +48,8 @@ extension StoreOf<BrowseFeature> {
     var searchLanes: [SearchLane] {
         state.searchLanes { [self] in send($0) }
     }
+
+    var shownSearchLanes: [SearchLane] {
+        searchLanes.filter(\.isShown)
+    }
 }

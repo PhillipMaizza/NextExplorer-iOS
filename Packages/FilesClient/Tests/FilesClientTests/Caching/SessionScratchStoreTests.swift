@@ -47,6 +47,30 @@ struct SessionScratchStoreTests {
         #expect(fileManager.fileExists(atPath: unrelated.path))
     }
 
+    @Test("A copy keeps the extension and leaves the original; a missing file copies to nothing; remove deletes")
+    func copyAndRemove() throws {
+        let fileManager = FileManager.default
+        let root = fileManager.temporaryDirectory.appendingPathComponent(
+            "scratch-copy-\(TestID.name())",
+            isDirectory: true
+        )
+        defer { try? fileManager.removeItem(at: root) }
+        try fileManager.createDirectory(at: root, withIntermediateDirectories: true)
+        let kept = root.appendingPathComponent(TestFile.photo)
+        try Data(Constants.scratchContent.utf8).write(to: kept)
+        let store = SessionScratchStore.live(temporaryDirectory: root)
+
+        let copy = try #require(store.copy(kept))
+        #expect(copy.pathExtension == kept.pathExtension)
+        #expect(copy.deletingLastPathComponent().standardizedFileURL == root.standardizedFileURL)
+        #expect(try String(contentsOf: copy, encoding: .utf8) == Constants.scratchContent)
+        #expect(store.copy(root.appendingPathComponent(TestID.name())) == nil)
+
+        store.remove(copy)
+        #expect(!fileManager.fileExists(atPath: copy.path))
+        #expect(fileManager.fileExists(atPath: kept.path))
+    }
+
     @Test("A fresh sign in keeps uploads staging and downloads streaming, and clears the rest")
     func purgeKeepsPendingUploads() throws {
         let fileManager = FileManager.default

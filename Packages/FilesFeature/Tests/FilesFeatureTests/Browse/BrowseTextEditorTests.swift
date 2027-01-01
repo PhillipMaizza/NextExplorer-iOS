@@ -94,6 +94,7 @@ struct BrowseTextEditorTests {
         await store.receive(\.textSaveResponse) {
             $0.savingTexts = [:]
             $0.fileActionErrorMessage = FilesClientError.server(statusCode: 500).userMessage
+            $0.toast.raise(.warning(FilesClientError.server(statusCode: 500).userMessage))
         }
     }
 

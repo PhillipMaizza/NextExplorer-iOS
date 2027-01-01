@@ -1,5 +1,4 @@
 #if os(iOS)
-    import ComposableArchitecture
     import DesignSystem
     import Localization
     import SwiftUI
@@ -31,7 +30,7 @@
     }
 
     struct LoginSchemeButton: View {
-        let store: StoreOf<LoginFormFeature>
+        let scheme: LoginFormFeature.URLScheme
         @Binding var isOpen: Bool
 
         var body: some View {
@@ -39,7 +38,7 @@
                 isOpen.toggle()
             } label: {
                 HStack(spacing: .space4) {
-                    Text(store.scheme.prefix)
+                    Text(scheme.prefix)
                         .type(.body2(.semibold))
                     IconKit.chevronDown
                         .resizable()
@@ -60,19 +59,19 @@
             }
             .buttonStyle(DSPressableButtonStyle())
             .accessibilityLabel(L10n.Login.schemeAccessibility)
-            .accessibilityValue(store.scheme.prefix)
+            .accessibilityValue(scheme.prefix)
         }
     }
 
     struct LoginSchemeMenu: View {
-        let store: StoreOf<LoginFormFeature>
+        @Binding var scheme: LoginFormFeature.URLScheme
         @Binding var isOpen: Bool
         @Environment(\.screen) private var screen
 
         var body: some View {
             VStack(spacing: .space4) {
-                ForEach(LoginFormFeature.URLScheme.allCases, id: \.self) { scheme in
-                    row(scheme)
+                ForEach(LoginFormFeature.URLScheme.allCases, id: \.self) { option in
+                    row(option)
                 }
             }
             .padding(.space8)
@@ -105,25 +104,25 @@
                 .accessibilityHidden(true)
         }
 
-        private func row(_ scheme: LoginFormFeature.URLScheme) -> some View {
-            let isSelected = scheme == store.scheme
+        private func row(_ option: LoginFormFeature.URLScheme) -> some View {
+            let isSelected = option == scheme
             return Button {
-                store.send(.schemeChanged(scheme))
+                scheme = option
                 isOpen = false
             } label: {
                 HStack(spacing: .space12) {
                     if screen.usesPadDesign {
                         checkmark(isShown: isSelected)
                     } else {
-                        icon(of: scheme)
+                        icon(of: option)
                     }
                     VStack(alignment: .leading, spacing: .space2) {
-                        Text(scheme.prefix).type(.body1(.semibold))
-                        Text(scheme.detail).type(.body3(.regular), style: .secondary)
+                        Text(option.prefix).type(.body1(.semibold))
+                        Text(option.detail).type(.body3(.regular), style: .secondary)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     if screen.usesPadDesign {
-                        icon(of: scheme)
+                        icon(of: option)
                     } else {
                         checkmark(isShown: isSelected)
                     }
@@ -145,14 +144,8 @@
 
     #Preview("Scheme") {
         VStack(alignment: .leading, spacing: .space8) {
-            LoginSchemeButton(
-                store: Store(initialState: LoginFormFeature.State()) { LoginFormFeature() },
-                isOpen: .constant(true)
-            )
-            LoginSchemeMenu(
-                store: Store(initialState: LoginFormFeature.State()) { LoginFormFeature() },
-                isOpen: .constant(true)
-            )
+            LoginSchemeButton(scheme: .https, isOpen: .constant(true))
+            LoginSchemeMenu(scheme: .constant(.https), isOpen: .constant(true))
         }
         .padding(.space24)
     }

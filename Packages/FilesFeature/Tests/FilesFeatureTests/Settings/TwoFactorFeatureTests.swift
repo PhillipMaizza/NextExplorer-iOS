@@ -118,7 +118,21 @@ struct TwoFactorFeatureTests {
             $0.isWorking = false
             $0.phase = .enrolling(setup)
         }
+        await store.receive(\.qrCodeRendered) { $0.qrCodePNG = TwoFactorFeature.qrCodePNG(for: setup.uri) }
+        #expect(store.state.qrCodePNG?.starts(with: Self.pngSignature) == true)
     }
+
+    @Test
+    func cancellingEnrolmentDropsTheRenderedCode() async {
+        let store = makeStore(phase: .enrolling(setup), initial: { $0.qrCodePNG = Data(Self.pngSignature) })
+
+        await store.send(.cancelSetupTapped) {
+            $0.phase = .off
+            $0.qrCodePNG = nil
+        }
+    }
+
+    private static let pngSignature: [UInt8] = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]
 
     @Test
     func turningOnWithoutAPasswordSessionShowsTheServersMessageAndStaysOff() async {

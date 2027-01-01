@@ -22,10 +22,7 @@ struct TextDocumentBody: View {
     var onTap: (() -> Void)?
     var onEscape: (() -> Void)?
 
-    @State private var renderedMarkdownHTML = ""
-    #if os(macOS)
-        @State private var pretty: PrettyVersion?
-    #endif
+    @State private var store = Store(initialState: TextDocumentFeature.State()) { TextDocumentFeature() }
     @AppStorage(AppStorageKeys.renderHTMLPages) private var shouldRenderHTMLPages = false
     @AppStorage(AppStorageKeys.renderMarkdownPages) private var shouldRenderMarkdownPages = false
     @Dependency(\.filesClient) private var filesClient
@@ -40,21 +37,8 @@ struct TextDocumentBody: View {
 
     var body: some View {
         document
-            // `MarkdownRenderer.html` parses the whole document; run it off the main thread so a
-            // large Markdown file doesn't freeze the UI on open. `.task(id:)` cancels a superseded
-            // render, so a fast content change can't land a stale HTML string.
             .task(id: content) {
-                guard isMarkdown else {
-                    renderedMarkdownHTML = ""
-                    return
-                }
-                let source = content ?? ""
-                let html = await Task.detached(priority: .userInitiated) {
-                    MarkdownRenderer.html(from: source)
-                }.value
-                if !Task.isCancelled {
-                    renderedMarkdownHTML = html
-                }
+                await store.send(.markdownRequested(content: content, isMarkdown: isMarkdown)).finish()
             }
     }
 
@@ -66,18 +50,21 @@ struct TextDocumentBody: View {
                 .padding(.top, contentInsets.top)
                 .padding(.bottom, contentInsets.bottom)
         } else if isMarkdown, shouldRenderMarkdownPages, !isEditing {
-            HTMLRenderedView(cacheKey: item.id, html: renderedMarkdownHTML, resolveAsset: resolveServerAsset)
+            HTMLRenderedView(cacheKey: item.id, html: store.renderedMarkdownHTML, resolveAsset: resolveServerAsset)
                 .padding(.top, contentInsets.top)
                 .padding(.bottom, contentInsets.bottom)
         } else {
             // Tree sitter highlighting (Runestone) whether or not editing: it helps reading as much
             // as writing.
             #if os(macOS)
-                if !isEditing, let pretty, pretty.source == text {
+                if !isEditing, let pretty = store.pretty, pretty.source == text {
                     CodeEditorView(kind: kind, text: .constant(pretty.text), isEditable: false, onEscape: onEscape)
                 } else {
                     CodeEditorView(kind: kind, text: $text, isEditable: isEditing, onEscape: onEscape)
-                        .task(id: isEditing ? nil : text) { await prettyPrint() }
+                        .task(id: isEditing ? nil : text) {
+                            guard !isEditing else { return }
+                            await store.send(.prettyPrintRequested(text: text, kind: kind)).finish()
+                        }
                 }
             #else
                 CodeEditorView(
@@ -95,24 +82,6 @@ struct TextDocumentBody: View {
             #endif
         }
     }
-
-    #if os(macOS)
-        private struct PrettyVersion {
-            let source: String
-            let text: String
-        }
-
-        private func prettyPrint() async {
-            guard !isEditing else { return }
-            let source = text
-            let kind = kind
-            let formatted = await Task.detached(priority: .userInitiated) {
-                PrettyText.format(source, kind: kind)
-            }.value
-            guard !Task.isCancelled, let formatted else { return }
-            pretty = PrettyVersion(source: source, text: formatted)
-        }
-    #endif
 
     /// Downloads a same folder asset (`downloadRawFile` has no extension restriction, unlike
     /// `previewFile`'s `GET /api/preview`) for both the HTML and the Markdown page.

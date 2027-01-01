@@ -106,6 +106,26 @@ struct SettingsClientCertificateTests {
         ))
     }
 
+    @Test("The row line is read at draw time against the clock, so it follows the date")
+    func theRowLineFollowsTheClock() {
+        let expiry = MockDate.date.addingTimeInterval(30 * Self.day)
+        var state = state(status: .installed(ClientCertificateSummary(
+            subject: TestCertificate.subject,
+            expiresAt: expiry
+        )))
+        let early = withDependencies { $0.date = .constant(MockDate.date) } operation: { state.clientCertificateDetail }
+        let late = withDependencies { $0.date = .constant(expiry.addingTimeInterval(-Self.day)) } operation: {
+            state.clientCertificateDetail
+        }
+        state.clientCertificateStatus = .empty
+        let removed = withDependencies { $0.date = .constant(MockDate.date) } operation: {
+            state.clientCertificateDetail
+        }
+        #expect(early == TestCertificate.subject)
+        #expect(late == L10n.Settings.clientCertificateExpiresSoon)
+        #expect(removed == L10n.Settings.clientCertificateNone)
+    }
+
     @Test(
         "The row value reads the certificate name, None, a warning, or nothing while loading",
         arguments: [

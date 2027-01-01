@@ -28,8 +28,8 @@ struct UserManagementVolumeTests: UserManagementTestSupport {
             $0.volumeSheet?.selectedPath = TestPath.srvMedia
             $0.volumeSheet?.label = "media"
         }
-        await store.send(.volumeLabelChanged(SampleName.media)) { $0.volumeSheet?.label = SampleName.media }
-        await store.send(.volumeAccessModeChanged(.readonly)) { $0.volumeSheet?.accessMode = .readonly }
+        await store.send(.binding(.set(\.volumeLabel, SampleName.media))) { $0.volumeSheet?.label = SampleName.media }
+        await store.send(.binding(.set(\.volumeAccessMode, .readonly))) { $0.volumeSheet?.accessMode = .readonly }
         await store.send(.volumeSubmitTapped) { $0.volumeSheet?.isSubmitting = true }
         await store.receive(\.volumeResponse.success) {
             $0.volumeSheet = nil
@@ -143,8 +143,8 @@ struct UserManagementVolumeTests: UserManagementTestSupport {
                 accessMode: .readwrite
             )
         }
-        await store.send(.volumeLabelChanged(TestValue.renamed)) { $0.volumeSheet?.label = TestValue.renamed }
-        await store.send(.volumeAccessModeChanged(.readonly)) { $0.volumeSheet?.accessMode = .readonly }
+        await store.send(.binding(.set(\.volumeLabel, TestValue.renamed))) { $0.volumeSheet?.label = TestValue.renamed }
+        await store.send(.binding(.set(\.volumeAccessMode, .readonly))) { $0.volumeSheet?.accessMode = .readonly }
         await store.send(.volumeSubmitTapped) { $0.volumeSheet?.isSubmitting = true }
         await store.receive(\.volumeResponse.success) {
             $0.volumeSheet = nil

@@ -88,6 +88,9 @@ extension BrowseTabFeatureTests {
             $0.path[id: id]?.$clipboard.withLock { $0 = nil }
             $0.path[id: id]?.transferSuccessMessage = BrowseFixtures
                 .onScreenTransferMessage(L10n.Browse.transferCopied(1))
+            if let toast = BrowseFixtures.onScreenTransferToast(L10n.Browse.transferCopied(1)) {
+                $0.path[id: id]?.toast.raise(toast)
+            }
             $0.path[id: id]?.items = [misc, copy]
             $0.path[id: id]?.$undoStack.withLock { $0 = [FileUndoEntry(.created([copy]))] }
             $0.path[id: id]?.selectedItemIDs = [copy.id]
@@ -108,7 +111,7 @@ extension BrowseTabFeatureTests {
             scenario.docsListing,
             scenario.favoritesCalls
         )
-        await store.receive(\.syncPathStack)
+        await store.receive(\.pathStackRefreshRequested)
         await store.receive(\.root.refreshButtonTapped) {
             $0.root.phase = .loading
         }
@@ -163,11 +166,11 @@ extension BrowseTabFeatureTests {
     }
 
     @Test("Syncing refreshes only the root when no folder is pushed")
-    func syncPathStackRefreshesOnlyTheRootWhenNoFolderIsPushed() async {
+    func pathStackRefreshRequestedRefreshesOnlyTheRootWhenNoFolderIsPushed() async {
         let listing = AsyncGate()
         let store = makeStore { $0.holdFolderListings(["": listing]) }
 
-        await store.send(.syncPathStack)
+        await store.send(.pathStackRefreshRequested)
         await store.receive(\.root.refreshButtonTapped) {
             $0.root.phase = .loading
         }
@@ -175,13 +178,13 @@ extension BrowseTabFeatureTests {
     }
 
     @Test("Syncing refreshes the root and every pushed subfolder")
-    func syncPathStackRefreshesTheRootAndEveryPushedSubfolder() async {
+    func pathStackRefreshRequestedRefreshesTheRootAndEveryPushedSubfolder() async {
         let state = makeState(pushing: [SampleName.photos, "Photos/Old"])
         let ids = state.path.ids
         let gates = ["": AsyncGate(), SampleName.photos: AsyncGate(), "Photos/Old": AsyncGate()]
         let store = makeStore(state) { $0.holdFolderListings(gates) }
 
-        await store.send(.syncPathStack)
+        await store.send(.pathStackRefreshRequested)
         await store.receive(\.root.refreshButtonTapped) {
             $0.root.phase = .loading
         }
@@ -244,7 +247,7 @@ extension BrowseTabFeatureTests {
         let store = makeStore(state) { $0.holdFolderListings(gates) }
 
         await store.send(.path(.element(id: id, action: .delegate(.directoryContentsChanged))))
-        await store.receive(\.syncPathStack)
+        await store.receive(\.pathStackRefreshRequested)
         await store.receive(\.root.refreshButtonTapped) {
             $0.root.phase = .loading
         }
@@ -263,7 +266,7 @@ extension BrowseTabFeatureTests {
         let store = makeStore(state) { $0.holdFolderListings(gates) }
 
         await store.send(.root(.delegate(.directoryContentsChanged)))
-        await store.receive(\.syncPathStack)
+        await store.receive(\.pathStackRefreshRequested)
         await store.receive(\.root.refreshButtonTapped) {
             $0.root.phase = .loading
         }

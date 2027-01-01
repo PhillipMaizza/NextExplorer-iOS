@@ -70,7 +70,7 @@ struct PreviewHostActions: ViewModifier {
             }
             .dsAlert(isPresented: isConfirmingDelete) {
                 BrowseDeleteCopy.alert(
-                    title: BrowseDeleteCopy.title(host),
+                    title: BrowseDeleteCopy.title(confirming: host.deleteConfirmationItem),
                     check: host.deleteImpactCheck,
                     onConfirm: { host.send(.deleteConfirmed) },
                     onDeletePermanently: { host.send(.deletePermanentlyConfirmed(fromPreview: false)) },

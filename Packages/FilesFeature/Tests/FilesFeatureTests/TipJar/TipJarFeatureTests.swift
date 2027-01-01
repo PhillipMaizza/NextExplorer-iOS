@@ -40,6 +40,22 @@ struct TipJarFeatureTests {
         }
     }
 
+    @Test("retry after a failed load fetches the products again")
+    func retryAfterFailure() async {
+        let store = TestStore(
+            initialState: TipJarFeature.State(productsPhase: .failed(L10n.TipJar.errorLoad))
+        ) {
+            TipJarFeature()
+        } withDependencies: {
+            $0.storeKitTipClient.products = { [sample] in sample }
+        }
+        await store.send(.retryTapped) { $0.productsPhase = .loading }
+        await store.receive(\.productsResponse) {
+            $0.products = sample
+            $0.productsPhase = .loaded
+        }
+    }
+
     @Test("a second task while already loaded does not refetch")
     func noRefetchWhenLoaded() async {
         let store = TestStore(initialState: TipJarFeature.State(productsPhase: .loaded, products: sample)) {

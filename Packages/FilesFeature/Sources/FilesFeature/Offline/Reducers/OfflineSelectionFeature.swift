@@ -62,6 +62,11 @@ public struct OfflineSelectionFeature {
             }
         }
 
+        public var isOverFreeSpace: Bool {
+            @Dependency(\.deviceStorage) var deviceStorage
+            return !isEstimating && estimatedBytes > deviceStorage.freeBytes()
+        }
+
         public func isSelected(_ item: FileItem) -> Bool {
             selection[item.id] != nil
         }

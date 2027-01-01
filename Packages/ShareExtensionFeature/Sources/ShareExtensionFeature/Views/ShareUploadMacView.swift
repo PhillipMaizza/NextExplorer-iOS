@@ -1,0 +1,306 @@
+#if os(macOS)
+    import ComposableArchitecture
+    import CoreModels
+    import Dependencies
+    import DesignSystem
+    import Localization
+    import SwiftUI
+
+    private enum Metrics {
+        static let width: CGFloat = 460
+        static let singleLine = 1
+        static let failureLineLimit = 2
+        static let minHeight: CGFloat = 240
+        static let failureListMaxHeight: CGFloat = .size96
+        static let logoSize: CGFloat = .size40
+        static let iconWidth: CGFloat = .size20
+        static let rowPadding: CGFloat = .space12
+        static let noticePadding: CGFloat = .space12
+        static let noticeOpacity: Double = .opacityFaint
+        static let borderOpacity: Double = .opacityHalf
+    }
+
+    /// The Mac share sheet: the app mark and what is being sent, the account and folder in one
+    /// grouped box, any problem as a tinted notice, then Cancel (Esc) and Upload (Return). It is
+    /// as tall as its content needs, so a long notice in German or Russian, or two accounts, never
+    /// clips.
+    struct ShareUploadMacView: View {
+        let store: StoreOf<ShareUploadFeature>
+
+        var body: some View {
+            VStack(alignment: .leading, spacing: .space16) {
+                header
+                if store.shouldShowNames {
+                    ShareUploadNameFields(store: store)
+                        .regularDialogReveal()
+                }
+                if store.showsAccountSection {
+                    details
+                        .regularDialogReveal()
+                }
+                if let notice = store.macNotice {
+                    ShareUploadMacNotice(notice: notice)
+                        .regularDialogReveal()
+                }
+                if store.showsPreparationProgress {
+                    preparingProgress
+                        .regularDialogReveal()
+                }
+                if store.showsFailureList {
+                    failureList
+                        .regularDialogReveal()
+                }
+                buttons
+            }
+            .padding(.space24)
+            .frame(width: Metrics.width)
+            .frame(minHeight: Metrics.minHeight, alignment: .top)
+            .fixedSize(horizontal: false, vertical: true)
+        }
+
+        private var buttons: some View {
+            let confirmControl = store.confirmControl
+            let retryControl = store.retryControl
+            return DialogButtons(
+                confirmTitle: confirmControl?.title,
+                isConfirmEnabled: store.isConfirmControlEnabled,
+                isWorking: store.isWorking,
+                cancelTitle: store.phase.cancelTitle,
+                secondaryTitle: retryControl?.title,
+                onSecondary: {
+                    if let retryControl {
+                        store.send(retryControl.action)
+                    }
+                },
+                onCancel: { store.send(.cancelTapped) },
+                onConfirm: {
+                    if let confirmControl {
+                        store.send(confirmControl.action)
+                    }
+                }
+            )
+        }
+
+        private var header: some View {
+            HStack(spacing: .space12) {
+                DSLogoMark(size: Metrics.logoSize)
+                VStack(alignment: .leading, spacing: .space2) {
+                    Text(L10n.ShareUpload.title).font(.title3.weight(.semibold))
+                    if let subtitle = store.subtitle {
+                        Text(subtitle).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                    }
+                    if store.showsLivePhotoNote {
+                        Text(L10n.ShareUpload.livePhotoNote).font(.callout).foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+            }
+        }
+
+        private var preparingProgress: some View {
+            VStack(alignment: .leading, spacing: .space4) {
+                ProgressView(value: store.preparationFraction)
+                    .animation(DSMotion.stateFade, value: store.preparationFraction)
+                Text(L10n.ShareUpload.keepOpen).font(.callout).foregroundStyle(.secondary)
+            }
+            .accessibilityElement(children: .combine)
+        }
+
+        private var failureList: some View {
+            VStack(alignment: .leading, spacing: .space4) {
+                Text(L10n.ShareUpload.failedItemsHeader).font(.callout.weight(.semibold))
+                ScrollView {
+                    VStack(alignment: .leading, spacing: .space4) {
+                        ForEach(store.failures) { failure in
+                            Text(failure.line)
+                                .font(.callout)
+                                .foregroundStyle(.secondary)
+                                .lineLimit(Metrics.failureLineLimit)
+                                .truncationMode(.middle)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                        }
+                    }
+                }
+                .frame(maxHeight: Metrics.failureListMaxHeight)
+            }
+            .accessibilityElement(children: .contain)
+        }
+
+        private var details: some View {
+            VStack(spacing: 0) {
+                ShareUploadMacRow(icon: IconKit.account, label: L10n.ShareUpload.accountLabel) {
+                    if store.canChooseAccount {
+                        Picker(L10n.ShareUpload.accountLabel, selection: Binding(
+                            get: { store.credentials?.accountID ?? "" },
+                            set: { store.send(.accountSelected($0)) }
+                        )) {
+                            ForEach(store.accounts, id: \.accountID) { account in
+                                Text(ShareUploadFeature.State.name(for: account)).tag(account.accountID)
+                            }
+                        }
+                        .labelsHidden()
+                        .frame(maxWidth: .infinity, alignment: .trailing)
+                        .accessibilityLabel(L10n.ShareUpload.accountLabel)
+                        .accessibilityValue(store.accountName)
+                        .accessibilityHint(L10n.ShareUpload.accountHint)
+                        .help(store.accountName)
+                    } else {
+                        Text(store.accountName)
+                            .lineLimit(Metrics.singleLine)
+                            .truncationMode(.middle)
+                            .help(store.accountName)
+                            .accessibilityLabel(L10n.ShareUpload.accountLabel)
+                            .accessibilityValue(store.accountName)
+                    }
+                }
+                if store.shouldShowDetails {
+                    Divider().padding(.leading, Metrics.rowPadding + Metrics.iconWidth + .space8)
+                    ShareUploadMacRow(icon: IconKit.folderFill, label: L10n.ShareUpload.folderLabel) {
+                        HStack(spacing: .space8) {
+                            if !store.destination.isEmpty {
+                                Text(store.destination)
+                                    .lineLimit(Metrics.singleLine)
+                                    .truncationMode(.middle)
+                                    .help(store.destination)
+                            }
+                            Button(store.folderButtonTitle) {
+                                store.send(.chooseFolderTapped)
+                            }
+                            .disabled(store.phase != .ready)
+                            .accessibilityLabel(L10n.ShareUpload.folderLabel)
+                            .accessibilityValue(store.destinationLabel)
+                            .accessibilityHint(L10n.ShareUpload.folderHint)
+                        }
+                    }
+                }
+            }
+            .background(Color.backgroundSecondary, in: RoundedRectangle(cornerRadius: .radiusMedium))
+            .overlay(
+                RoundedRectangle(cornerRadius: .radiusMedium)
+                    .strokeBorder(Color.borderPrimary.opacity(Metrics.borderOpacity))
+            )
+        }
+    }
+
+    struct ShareUploadMacRow<Value: View>: View {
+        let icon: Image
+        let label: String
+        @ViewBuilder let value: () -> Value
+
+        var body: some View {
+            HStack(spacing: .space8) {
+                icon
+                    .iconFrame(.iconSmall)
+                    .foregroundStyle(Color.accent)
+                    .frame(width: Metrics.iconWidth)
+                Text(label).foregroundStyle(.secondary).fixedSize()
+                Spacer(minLength: .space16)
+                value()
+            }
+            .padding(Metrics.rowPadding)
+        }
+    }
+
+    /// The outcome or the reason nothing can be sent, tinted green or red.
+    struct ShareUploadMacNotice: View {
+        enum Notice: Equatable {
+            case done(String)
+            case problem(String)
+
+            var icon: Image {
+                switch self {
+                case .done: IconKit.checkmark
+                case .problem: IconKit.warning
+                }
+            }
+
+            var tint: Color {
+                switch self {
+                case .done: .positiveText
+                case .problem: .negativeText
+                }
+            }
+        }
+
+        let notice: Notice
+
+        private var text: String {
+            switch notice {
+            case let .done(text), let .problem(text): text
+            }
+        }
+
+        var body: some View {
+            Label {
+                Text(text).fixedSize(horizontal: false, vertical: true)
+            } icon: {
+                notice.icon
+            }
+            .foregroundStyle(notice.tint)
+            .padding(Metrics.noticePadding)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(
+                notice.tint.opacity(Metrics.noticeOpacity),
+                in: RoundedRectangle(cornerRadius: .radiusMedium)
+            )
+        }
+    }
+
+    extension ShareUploadFeature.State {
+        var macNotice: ShareUploadMacNotice.Notice? {
+            switch phase {
+            case .started: .done(startedMessage)
+            case .ready where entry == .defaultFolderUnavailable: .problem(L10n.ShareUpload.defaultFolderUnavailable)
+            case .signedOut, .locked, .sessionUnreadable, .nothingToUpload, .failed, .certificateRequired,
+                 .certificateRejected: phase.problemMessage.map(ShareUploadMacNotice.Notice.problem)
+            case .loading, .checking, .ready, .preparing, .handingOff, .partiallyPrepared: nil
+            }
+        }
+    }
+
+    #Preview("Ready") { ShareUploadMacView(store: .preview(.ready)) }
+    #Preview("Two accounts") { ShareUploadMacView(store: .preview(.ready, accounts: 2)) }
+    #Preview("No folder yet") { ShareUploadMacView(store: .preview(.ready, destination: "")) }
+    #Preview("Live Photos") { ShareUploadMacView(store: .preview(.ready, livePhotos: 3)) }
+    #Preview("Long folder path") {
+        ShareUploadMacView(store: .preview(
+            .ready,
+            destination: "Photos/Family/2026/Summer holiday in the mountains/Day three"
+        ))
+    }
+
+    #Preview("Default folder gone") { ShareUploadMacView(store: .preview(
+        .ready,
+        destination: "",
+        entry: .defaultFolderUnavailable
+    )) }
+    #Preview("Checking") { ShareUploadMacView(store: .preview(.checking)) }
+    #Preview("Preparing") { ShareUploadMacView(store: .preview(.preparing)) }
+    #Preview("Handing off") { ShareUploadMacView(store: .preview(.handingOff)) }
+    #Preview("Partly prepared") { ShareUploadMacView(store: .preview(.partiallyPrepared)) }
+    #Preview("Failed") { ShareUploadMacView(store: .preview(.failed)) }
+    #Preview("Started") { ShareUploadMacView(store: .preview(.started)) }
+    #Preview("Started, big files kept for the app") {
+        ShareUploadMacView(store: .preview(.started, deferredCount: 2))
+    }
+
+    #Preview("Signed out") { ShareUploadMacView(store: .preview(.signedOut)) }
+    #Preview("Locked") { ShareUploadMacView(store: .preview(.locked)) }
+    #Preview("Session unreadable") { ShareUploadMacView(store: .preview(.sessionUnreadable)) }
+    #Preview("Nothing to upload") { ShareUploadMacView(store: .preview(.nothingToUpload)) }
+    #Preview("Certificate required") { ShareUploadMacView(store: .preview(.certificateRequired)) }
+    #Preview("Certificate refused") { ShareUploadMacView(store: .preview(.certificateRejected)) }
+    #Preview("Row") {
+        ShareUploadMacRow(icon: IconKit.folderFill, label: "Folder") { Text("Photos/2026") }
+            .frame(width: 420)
+    }
+
+    #Preview("Notices") {
+        VStack {
+            ShareUploadMacNotice(notice: .done("Uploading in the background."))
+            ShareUploadMacNotice(notice: .problem("The server refused your client certificate."))
+        }
+        .padding()
+        .frame(width: 420)
+    }
+#endif

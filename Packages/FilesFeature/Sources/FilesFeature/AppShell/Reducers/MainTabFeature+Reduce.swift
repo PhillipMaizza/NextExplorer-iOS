@@ -22,7 +22,7 @@ extension MainTabFeature {
             state.sharedBrowse.path.removeAll()
             return .send(.shared(.segmentChanged(.withMe)))
 
-        case .refreshSelectedTab where state.isBrowsingReceivedShare:
+        case .refreshMenuTapped where state.isBrowsingReceivedShare:
             return .send(.sharedBrowse(.refreshVisibleFolder))
 
         case .newFolderRequested where state.isBrowsingReceivedShare:
@@ -50,7 +50,7 @@ extension MainTabFeature {
 
     func reduceRefreshSelectedTabAndNewFolderRequested(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .refreshSelectedTab:
+        case .refreshMenuTapped:
             switch state.selectedTab {
             case .browse: return .send(.browse(.refreshVisibleFolder))
             case .favorites: return .send(.favorites(.refreshButtonTapped))
@@ -100,11 +100,13 @@ extension MainTabFeature {
             return Self.closeInspector(state)
 
         case .goToFolderPrompted:
-            state.macPrompt = .goToFolder
+            if state.macPrompt?.is(\.goToFolder) != true {
+                state.macPrompt = .goToFolder(GoToFolderFeature.State())
+            }
             return .none
 
         case .goToFolderDismissed:
-            if state.macPrompt == .goToFolder {
+            if state.macPrompt?.is(\.goToFolder) == true {
                 state.macPrompt = nil
             }
             return .none
@@ -163,12 +165,8 @@ extension MainTabFeature {
             case .shared, .settings: return .none
             }
 
-        case .sharedFilesArrived:
-            let urls = state.sharedFileInbox
-            guard !urls.isEmpty else { return .none }
-            state.$sharedFileInbox.withLock { $0 = [] }
-            state.selectedTab = .browse
-            return .send(.browse(.receiveSharedFiles(urls)))
+        case .sharedFilesReceived:
+            return Self.drainSharedFileInbox(&state)
 
         case let .browse(.delegate(.uploadRequested(files))),
              let .sharedBrowse(.delegate(.uploadRequested(files))),
@@ -237,9 +235,55 @@ extension MainTabFeature {
             state.selectedTab = .downloads
             return .send(.downloads(.refreshButtonTapped))
 
-        case .dismissDownloadToast:
+        case .downloadToastDismissed:
             state.downloadToast = nil
             return .none
+
+        default:
+            return reduceTransferToasts(&state, action)
+        }
+    }
+
+    func reduceTransferToasts(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
+        case let .transferToastClosed(queue):
+            state.closedTransfers.insert(queue)
+            return .none
+
+        case let .transferToastShowAllTapped(queue):
+            state.closedTransfers.remove(queue)
+            state.transferSheet = queue
+            return .none
+
+        case .offlineRunRevealElapsed:
+            if state.offlineProgress.isActive {
+                state.offlineRunReveal = .shown
+            }
+            return .none
+
+        default:
+            return reduceMacWindowActions(&state, action)
+        }
+    }
+
+    func reduceMacWindowActions(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
+        case .titleBarDoubleClicked:
+            #if os(macOS)
+                let window = window
+                return .run { _ in await window.titleBarDoubleClicked() }
+            #else
+                return .none
+            #endif
+
+        case .savedDownloadRevealTapped:
+            #if os(macOS)
+                guard let url = state.lastSavedDownloadURL else { return .none }
+                let finder = finder
+                return .run { _ in await finder.reveal(url) }
+            #else
+                return .none
+            #endif
 
         default:
             return reduceTransferSheet(&state, action)
@@ -322,14 +366,14 @@ extension MainTabFeature {
             }
             return .merge(effects)
 
-        case let .openUploadedLocation(destination):
+        case let .uploadToastOpenTapped(destination):
             state.uploadToast = nil
             let title = destination.isEmpty
                 ? L10n.Browse.navigationTitle
                 : (destination as NSString).lastPathComponent
             return Self.open(destination, title: title, in: &state)
 
-        case .dismissUploadToast:
+        case .uploadToastDismissed:
             state.uploadToast = nil
             return .none
 

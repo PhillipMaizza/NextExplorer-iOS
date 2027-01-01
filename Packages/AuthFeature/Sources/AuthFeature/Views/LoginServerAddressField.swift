@@ -1,4 +1,3 @@
-import ComposableArchitecture
 import DesignSystem
 import Localization
 import SwiftUI
@@ -9,7 +8,7 @@ enum LoginSchemeMenuPlacement {
 }
 
 struct LoginServerAddressField<HostField: View>: View {
-    let store: StoreOf<LoginFormFeature>
+    @Binding var scheme: LoginFormFeature.URLScheme
     var showInfo: (() -> Void)?
     var menuPlacement = LoginSchemeMenuPlacement.belowField
     @Binding var isSchemeMenuOpen: Bool
@@ -38,7 +37,7 @@ struct LoginServerAddressField<HostField: View>: View {
             #if os(iOS)
                 .overlay(alignment: .topLeading) {
                     if isSchemeMenuOpen, menuPlacement == .belowField {
-                        LoginSchemeMenu(store: store, isOpen: $isSchemeMenuOpen)
+                        LoginSchemeMenu(scheme: $scheme, isOpen: $isSchemeMenuOpen)
                             .offset(y: fieldHeight + .space4)
                     }
                 }
@@ -84,13 +83,13 @@ struct LoginServerAddressField<HostField: View>: View {
 
     private var schemeControl: some View {
         #if os(iOS)
-            LoginSchemeButton(store: store, isOpen: $isSchemeMenuOpen)
+            LoginSchemeButton(scheme: scheme, isOpen: $isSchemeMenuOpen)
                 .dsPopover(isPresented: popoverBinding, arrowEdge: .top) {
-                    LoginSchemeMenu(store: store, isOpen: $isSchemeMenuOpen)
+                    LoginSchemeMenu(scheme: $scheme, isOpen: $isSchemeMenuOpen)
                         .frame(width: LoginDialogMetrics.schemeMenuWidth)
                 }
         #else
-            Picker(selection: Binding(get: { store.scheme }, set: { store.send(.schemeChanged($0)) })) {
+            Picker(selection: $scheme) {
                 ForEach(LoginFormFeature.URLScheme.allCases, id: \.self) { scheme in
                     Text(scheme.displayName).tag(scheme)
                 }
@@ -119,7 +118,7 @@ extension View {
 #Preview("Address field") {
     @Previewable @State var isOpen = false
     LoginServerAddressField(
-        store: Store(initialState: LoginFormFeature.State(host: "other.example.com")) { LoginFormFeature() },
+        scheme: .constant(.https),
         isSchemeMenuOpen: $isOpen,
         isFocused: true,
         isInvalid: false,

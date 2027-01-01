@@ -5,10 +5,10 @@ import Foundation
 import Localization
 
 extension LoginFormFeature {
-    func hostChanged(_ state: inout State, _ rawText: String) -> Effect<Action> {
-        let text = String(rawText.prefix(LoginFormConstants.maxHostInputLength))
-        guard text != state.host else { return .none }
+    func hostEdited(_ state: inout State, previous: String, editedText: String) -> Effect<Action> {
+        let text = String(editedText.prefix(LoginFormConstants.maxHostInputLength))
         state.host = text
+        guard text != previous else { return .none }
         let trimmed = text.trimmed.lowercased()
         if trimmed.isEmpty {
             state.isSchemeSetByUser = false
@@ -25,13 +25,13 @@ extension LoginFormFeature {
         return .concatenate(Self.cancelInFlightWork(), lookUpCertificateInUse(state))
     }
 
-    func codeChanged(_ state: inout State, _ text: String) -> Effect<Action> {
+    func codeEdited(_ state: inout State) -> Effect<Action> {
         switch state.codeMode {
         case .recovery:
-            state.code = String(text.prefix(LoginFormConstants.maxRecoveryCodeLength))
+            state.code = String(state.code.prefix(LoginFormConstants.maxRecoveryCodeLength))
             return .none
         case .authenticator:
-            state.code = CredentialRules.authenticatorCode(text)
+            state.code = CredentialRules.authenticatorCode(state.code)
             guard state.code.count == CredentialRules.authenticatorCodeLength,
                   state.submitPhase == .idle else { return .none }
             return .send(.codeSubmitButtonTapped)
@@ -142,5 +142,67 @@ extension LoginFormFeature {
         default: state.invalidFieldsScope = nil
         }
         return Self.scheduleSubmitRevert(clock)
+    }
+
+    func errorMessageChanged(_ state: inout State, to errorMessage: String?) -> Effect<Action> {
+        guard let errorMessage, !errorMessage.isEmpty else {
+            state.displayedErrorMessage = nil
+            state.invalidFieldHighlight = .none
+            return .cancel(id: CancelID.errorReveal)
+        }
+        let clock = clock
+        let motionSpeed = motionSpeed
+        return .run { send in
+            try await clock.waitForStep(LoginFormConstants.pageSettleDelay, speed: motionSpeed)
+            await send(.errorRevealed(errorMessage))
+        }
+        .cancellable(id: CancelID.errorReveal, cancelInFlight: true)
+    }
+
+    func errorRevealed(_ state: inout State, message: String) -> Effect<Action> {
+        state.displayedErrorMessage = message
+        guard state.currentPage == .credentials else { return .none }
+        state.invalidFieldHighlight = InvalidFieldHighlight(scope: state.invalidFieldsScope)
+        let clock = clock
+        return .run { send in
+            try await clock.sleep(for: LoginFormConstants.invalidFieldsDuration)
+            await send(.invalidFieldHighlightExpired)
+        }
+        .cancellable(id: CancelID.errorReveal, cancelInFlight: true)
+    }
+
+    func credentialsPageAppeared(_ state: State, isLocked: Bool) -> Effect<Action> {
+        guard state.authStatus?.isLocalEnabled == true else { return .none }
+        return focusAfterPageSettles(.credentialsFocusDelayElapsed(isLocked: isLocked))
+    }
+
+    func credentialsFocusDelayElapsed(_ state: inout State, isLocked: Bool) {
+        guard state.currentPage == .credentials else { return }
+        state.focusedField = isLocked || !state.identifier.isEmpty ? .password : .identifier
+    }
+
+    func submitAfterKeyboardDismissed(_ submission: KeyboardSubmission) -> Effect<Action> {
+        let clock = clock
+        let motionSpeed = motionSpeed
+        return .run { send in
+            try await clock.waitForStep(LoginFormConstants.keyboardDismissDuration, speed: motionSpeed)
+            await send(submission.action)
+        }
+        .cancellable(id: CancelID.keyboardSubmit)
+    }
+
+    func credentialEdited(
+        _ state: inout State,
+        _ field: WritableKeyPath<State, String>,
+        _ previous: String,
+        _ editedText: String
+    ) -> Effect<Action> {
+        let limit = field == \State.identifier
+            ? LoginFormConstants.maxIdentifierLength
+            : LoginFormConstants.maxPasswordLength
+        state[keyPath: field] = String(editedText.prefix(limit))
+        guard state[keyPath: field] != previous else { return .none }
+        state.clearSubmitError()
+        return .none
     }
 }

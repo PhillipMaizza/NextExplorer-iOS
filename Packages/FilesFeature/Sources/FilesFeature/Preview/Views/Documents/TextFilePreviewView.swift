@@ -9,6 +9,10 @@ import SwiftUI
 /// so these kinds never go through `FilesClient.previewFile`; content comes from
 /// `GET /api/editor` as raw text and saves back via `PUT /api/editor` instead.
 struct TextFilePreviewView: View {
+    private enum Constants {
+        static let savedToastID = "text-preview-saved"
+    }
+
     let item: FileItem
     let serverURL: URL
     let fileName: String
@@ -60,7 +64,7 @@ struct TextFilePreviewView: View {
         Binding(
             get: {
                 #if os(iOS)
-                    state.notice == .saved ? .success(L10n.TextPreview.saved) : nil
+                    state.notice == .saved ? .success(L10n.TextPreview.saved, id: Constants.savedToastID) : nil
                 #else
                     nil
                 #endif

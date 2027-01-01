@@ -47,6 +47,28 @@ extension LoginFormFeature {
         .cancellable(id: CancelID.branding, cancelInFlight: true)
     }
 
+    func fetchLogo(_ branding: Branding, _ state: State) -> Effect<Action> {
+        guard let serverURL = state.serverURL, let logoURL = branding.resolvedLogoURL(serverURL: serverURL) else {
+            return .none
+        }
+        let authClient = authClient
+        return .run { send in
+            guard let imageData = try? await authClient.fetchLogo(logoURL) else { return }
+            await send(.logoLoaded(imageData))
+        }
+        .cancellable(id: CancelID.logoFetch, cancelInFlight: true)
+    }
+
+    func focusAfterPageSettles(_ action: Action) -> Effect<Action> {
+        let clock = clock
+        let motionSpeed = motionSpeed
+        return .run { send in
+            try await clock.waitForStep(LoginFormConstants.pageSettleDelay, speed: motionSpeed)
+            await send(action)
+        }
+        .cancellable(id: CancelID.focusDelay, cancelInFlight: true)
+    }
+
     static func scheduleRevert(
         _ clock: any Clock<Duration>,
         sending action: Action,

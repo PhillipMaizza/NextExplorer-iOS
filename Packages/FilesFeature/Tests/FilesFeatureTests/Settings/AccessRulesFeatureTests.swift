@@ -119,10 +119,23 @@ struct AccessRulesFeatureTests {
         }
         #expect(store.state.isDirty)
         await store.send(.pathChanged(id: id, TestFolder.reports)) { $0.drafts[id: id]?.path = TestFolder.reports }
-        await store.send(.recursiveToggled(id: id, false)) { $0.drafts[id: id]?.isRecursive = false }
-        await store.send(.permissionChanged(id: id, .hidden)) { $0.drafts[id: id]?.permission = .hidden }
+        await store.send(.binding(.set(\.[isRecursiveOf: id], false))) { $0.drafts[id: id]?.isRecursive = false }
+        await store.send(.binding(.set(\.[permissionOf: id], .hidden))) { $0.drafts[id: id]?.permission = .hidden }
         await store.send(.removeRule(id: id)) { $0.drafts = [] }
         #expect(!store.state.isDirty)
+    }
+
+    @Test
+    func fieldWritesForARuleThatIsGoneAreDropped() async {
+        let store = makeStore(loadedState())
+        let id = "00000000-0000-0000-0000-000000000000"
+
+        await store.send(.binding(.set(\.[isRecursiveOf: id], true)))
+        await store.send(.binding(.set(\.[permissionOf: id], .hidden)))
+
+        #expect(!store.state[isRecursiveOf: id])
+        #expect(store.state[permissionOf: id] == .readWrite)
+        #expect(store.state.drafts.isEmpty)
     }
 
     @Test

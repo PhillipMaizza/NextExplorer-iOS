@@ -164,11 +164,36 @@ struct UserManagementDetailTests: UserManagementTestSupport {
             return unchanged
         })
 
-        await store.send(.editDisplayNameChanged(TestValue.renamed)) { $0.editDisplayName = TestValue.renamed }
+        await store
+            .send(.binding(.set(\.editDisplayName, TestValue.renamed))) { $0.editDisplayName = TestValue.renamed }
         await store.send(.saveProfileTapped) { $0.running.insert(.savingProfile) }
         await store.send(.detailDismissed) {
             $0.detailUserID = nil
             $0.running.remove(.savingProfile)
+        }
+        await store.finish()
+        #expect(store.state.toast == nil)
+    }
+
+    @Test
+    func tappingAnotherUserDropsAProfileSaveStillInFlight() async {
+        let gate = AsyncGate()
+        let first = makeUser(id: "2")
+        let second = makeUser(id: "3")
+        let store = makeStore(loadedState([first, second], detail: "2"), updateUser: {
+            try await gate.wait()
+            return first
+        })
+
+        await store
+            .send(.binding(.set(\.editDisplayName, TestValue.renamed))) { $0.editDisplayName = TestValue.renamed }
+        await store.send(.saveProfileTapped) { $0.running.insert(.savingProfile) }
+        await store.send(.userTapped("3")) {
+            $0.detailUserID = "3"
+            $0.running.remove(.savingProfile)
+            $0.editDisplayName = second.displayName ?? ""
+            $0.editUsername = second.username
+            $0.editEmail = second.email ?? ""
         }
         await store.finish()
         #expect(store.state.toast == nil)

@@ -87,13 +87,15 @@ struct DestinationPickerSidebarTests: DestinationPickerTestHelpers {
         }
 
         await store.send(.newFolderTapped) { $0.newFolder = .init() }
-        await store.send(.newFolderNameChanged("  Archive ")) { $0.newFolder?.name = "  Archive " }
+        await store
+            .send(.newFolder(.presented(.binding(.set(\.name, "  Archive "))))) { $0.newFolder?.name = "  Archive " }
         await store.send(.newFolderConfirmed) { $0.newFolder?.phase = .loading }
         #if os(macOS)
             await store.receive(\.newFolderResponse.success) {
                 $0.newFolder = nil
                 $0.folders = [folder(TestFolder.archive, path: SampleName.documents)]
                 $0.selectedFolderPath = "\(SampleName.documents)/Archive"
+                $0.highlightedRow = "\(SampleName.documents)/Archive"
             }
         #else
             await store.receive(\.newFolderResponse.success) {
@@ -146,10 +148,13 @@ struct DestinationPickerSidebarTests: DestinationPickerTestHelpers {
         }
 
         await store.send(.newFolderTapped) { $0.newFolder = .init() }
-        await store.send(.newFolderNameChanged(TestFolder.archive)) { $0.newFolder?.name = TestFolder.archive }
+        await store
+            .send(.newFolder(.presented(.binding(.set(\.name, TestFolder.archive))))) {
+                $0.newFolder?.name = TestFolder.archive
+            }
         await store.send(.newFolderConfirmed) { $0.newFolder?.phase = .loading }
         await store.receive(\.newFolderResponse.failure) { $0.newFolder?.phase = .failed(L10n.Error.forbidden) }
-        await store.send(.newFolderNameChanged("Archives")) {
+        await store.send(.newFolder(.presented(.binding(.set(\.name, "Archives"))))) {
             $0.newFolder?.name = "Archives"
             $0.newFolder?.phase = .idle
         }

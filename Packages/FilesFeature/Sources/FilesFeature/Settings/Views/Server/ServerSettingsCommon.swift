@@ -326,7 +326,7 @@ struct ExcludedPathsEditor: View {
                         .submitLabel(.done)
                         .onSubmit(onAdd)
                     DSButton(addTitle, style: .secondary, action: onAdd)
-                        .disabled(newPath.trimmingCharacters(in: .whitespaces).isEmpty)
+                        .disabled(newPath.trimmed.isEmpty)
                         .formActionAlignment()
                 }
             }
@@ -361,4 +361,30 @@ struct SettingsNumberField: View {
             }
         }
     }
+}
+
+#Preview("Settings page") {
+    NavigationStack {
+        ServerSettingsPage(
+            title: "Thumbnails",
+            subtitle: "Previews the server builds for images.",
+            unavailableMessage: "Only admins can change this.",
+            isUnavailable: false,
+            errorMessage: ServerSettingsPreview.errorMessage,
+            isLoadingFirstTime: false,
+            onAppear: {}
+        ) {
+            Text("Page cards")
+        }
+    }
+}
+
+#Preview("Choice rows") {
+    VStack(spacing: 0) {
+        ChoiceRow(title: "Original", subtitle: "Keep every version", isSelected: true) {}
+        ChoiceRow(title: "Compressed", isSelected: false, indicator: .check) {}
+        ChoiceRow(title: "Unavailable", isSelected: false, isDisabled: true) {}
+        RefusedTag()
+    }
+    .padding()
 }

@@ -75,6 +75,7 @@
                 save: { _, _, _ in throw CocoaError(.fileWriteUnknown) },
                 list: { _ in downloads.value },
                 delete: { url in downloads.withValue { $0.removeAll { $0.url == url } } },
+                exists: { FileManager.default.fileExists(atPath: $0.path) },
                 rename: { url, _ in url }
             )
         }

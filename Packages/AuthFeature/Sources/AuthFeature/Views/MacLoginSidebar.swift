@@ -1,4 +1,3 @@
-import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import Localization
@@ -76,13 +75,21 @@ extension EnvironmentValues {
 }
 
 struct MacLoginSidebar: View {
-    let store: StoreOf<LoginFormFeature>
+    let currentPage: LoginFormFeature.Page
+    let isDiagnosticsOffered: Bool
+    let onStepSelected: (LoginFormFeature.Page) -> Void
+    let onServerInfoTapped: () -> Void
+    let onDiagnosticsTapped: () -> Void
 
     var body: some View {
         MacLoginSidebarFrame {
-            LoginStepList(store: store)
+            LoginStepList(currentPage: currentPage, onStepSelected: onStepSelected)
         } footer: {
-            MacLoginFooterLinks(store: store)
+            MacLoginFooterLinks(
+                isDiagnosticsOffered: isDiagnosticsOffered,
+                onServerInfoTapped: onServerInfoTapped,
+                onDiagnosticsTapped: onDiagnosticsTapped
+            )
         }
     }
 }
@@ -118,7 +125,9 @@ struct MacLoginSidebarFrame<Rows: View, Footer: View>: View {
 }
 
 struct MacLoginFooterLinks: View {
-    let store: StoreOf<LoginFormFeature>
+    let isDiagnosticsOffered: Bool
+    let onServerInfoTapped: () -> Void
+    let onDiagnosticsTapped: () -> Void
     @Environment(\.loginFooterStyle) private var style
 
     var body: some View {
@@ -137,12 +146,14 @@ struct MacLoginFooterLinks: View {
 
     @ViewBuilder
     private var rows: some View {
-        MacLoginFooterLink(title: L10n.Login.serverInfoTitle, icon: IconKit.regularSidebarHelp) {
-            store.send(.presentedChanged(.serverInfo))
-        }
+        MacLoginFooterLink(
+            title: L10n.Login.serverInfoTitle,
+            icon: IconKit.regularSidebarHelp,
+            action: onServerInfoTapped
+        )
         .accessibilityHint(L10n.Login.serverInfoAccessibility)
-        if store.isSignInLogOffered {
-            LoginDiagnosticsButton(diagnostics: store.diagnostics)
+        if isDiagnosticsOffered {
+            LoginDiagnosticsButton(isRow: false, onTap: onDiagnosticsTapped)
         }
     }
 }
@@ -206,22 +217,26 @@ struct MacLoginFooterLink: View {
 }
 
 #Preview("Server step") {
-    MacLoginSidebar(store: Store(initialState: LoginFormFeature.State()) { LoginFormFeature() })
-        .frame(height: 640)
-        .regularChromeBackground()
+    MacLoginSidebar(
+        currentPage: .server,
+        isDiagnosticsOffered: false,
+        onStepSelected: { _ in },
+        onServerInfoTapped: {},
+        onDiagnosticsTapped: {}
+    )
+    .frame(height: 640)
+    .regularChromeBackground()
 }
 
 #Preview("Footer links") {
-    MacLoginFooterLinks(store: Store(initialState: LoginFormFeature.State(host: SampleServer.host)) {
-        LoginFormFeature()
-    })
-    .padding(.space24)
-    .frame(width: 360)
-    .regularCard()
+    MacLoginFooterLinks(isDiagnosticsOffered: true, onServerInfoTapped: {}, onDiagnosticsTapped: {})
+        .padding(.space24)
+        .frame(width: 360)
+        .regularCard()
 }
 
 #Preview("Footer links, icons") {
-    MacLoginFooterLinks(store: Store(initialState: LoginFormFeature.State()) { LoginFormFeature() })
+    MacLoginFooterLinks(isDiagnosticsOffered: false, onServerInfoTapped: {}, onDiagnosticsTapped: {})
         .environment(\.loginFooterStyle, .icons)
         .padding(.space24)
         .regularCard()
@@ -229,12 +244,11 @@ struct MacLoginFooterLink: View {
 
 #Preview("Code step, dark") {
     MacLoginSidebar(
-        store: Store(initialState: LoginFormFeature.State(
-            currentPage: .secondFactor,
-            host: SampleServer.host
-        )) {
-            LoginFormFeature()
-        }
+        currentPage: .secondFactor,
+        isDiagnosticsOffered: false,
+        onStepSelected: { _ in },
+        onServerInfoTapped: {},
+        onDiagnosticsTapped: {}
     )
     .frame(height: 640)
     .regularChromeBackground()

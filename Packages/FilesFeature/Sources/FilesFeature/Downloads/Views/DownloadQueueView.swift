@@ -14,6 +14,10 @@ struct DownloadQueueView: View {
     #endif
     @Environment(\.locale) private var locale
 
+    private var queueRows: [TransferQueueRow] {
+        store.state.queueRows(locale: locale)
+    }
+
     var body: some View {
         #if os(macOS)
             MacTransferQueueSheet(
@@ -21,7 +25,7 @@ struct DownloadQueueView: View {
                 title: L10n.DownloadQueue.navigationTitle,
                 summary: summary,
                 progress: store.jobs.isEmpty ? activity?.fraction : store.overallProgress,
-                rows: (activity?.offlineRow).map { [$0] + rows } ?? rows,
+                rows: (activity?.offlineRow).map { [$0] + queueRows } ?? queueRows,
                 emptyMessage: L10n.DownloadQueue.emptyList,
                 canClear: store.hasCompletedJobs,
                 canRetryFailed: store.failedCount > 0,
@@ -53,7 +57,7 @@ struct DownloadQueueView: View {
         #else
             PhoneTransferQueueSheet(
                 title: L10n.DownloadQueue.navigationTitle,
-                rows: rows,
+                rows: queueRows,
                 emptyIcon: IconKit.download,
                 emptyMessage: L10n.DownloadQueue.emptyList,
                 emptyTitle: L10n.DownloadQueue.emptyTitle,
@@ -67,30 +71,12 @@ struct DownloadQueueView: View {
         #endif
     }
 
-    private var rows: [TransferQueueRow] {
-        store.jobs.map { job in
-            TransferQueueRow(
-                id: job.id,
-                name: job.fileName,
-                status: job.transferStatus(
-                    detail: DownloadProgressText.detail(for: job, locale: locale),
-                    savedLabel: savedLabel(job)
-                ),
-                subtitle: DownloadProgressText.size(of: job, locale: locale)
-            )
-        }
-    }
-
     #if os(macOS)
         private var summary: TransferQueueSummary {
             if store.jobs.isEmpty, let activity {
                 return activity.offlineSummary
             }
-            return TransferQueueSummary(
-                done: L10n.DownloadQueue.summary(store.savedCount, store.jobs.count),
-                failure: store.failedCount > 0 ? TransferFailureText.downloads(store.failedCount) : nil,
-                timeLeft: DownloadProgressText.timeLeft(store.currentJob?.estimatedSecondsRemaining, locale: locale)
-            )
+            return store.state.queueSummary(locale: locale)
         }
     #endif
 
@@ -104,14 +90,6 @@ struct DownloadQueueView: View {
 
     private func clear() {
         store.send(.clearFinishedTapped, animation: DSMotion.listDiff)
-    }
-
-    private func savedLabel(_ job: DownloadQueueFeature.DownloadJob) -> String {
-        guard job.receivedBytes > 0 else { return L10n.DownloadQueue.statusSaved }
-        return L10n.DownloadQueue.statusSaved + InspectorMetrics.separator + DownloadProgressText.bytes(
-            job.receivedBytes,
-            locale: locale
-        )
     }
 }
 

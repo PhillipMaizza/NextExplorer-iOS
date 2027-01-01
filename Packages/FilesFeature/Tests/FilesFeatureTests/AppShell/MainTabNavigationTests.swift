@@ -57,7 +57,7 @@ struct MainTabNavigationTests: MainTabTestSupport {
         }
 
         await store.send(.goToFolderPrompted) {
-            $0.macPrompt = .goToFolder
+            $0.macPrompt = .goToFolder(GoToFolderFeature.State())
         }
         await store.send(.goToFolderRequested(" /Documents/Reports/ ")) {
             $0.macPrompt = nil
@@ -159,7 +159,7 @@ struct MainTabNavigationTests: MainTabTestSupport {
     func aBlankGoToFolderPathDoesNothing() async {
         let store = makeStore(makeState {
             $0.selectedTab = .settings
-            $0.macPrompt = .goToFolder
+            $0.macPrompt = .goToFolder(GoToFolderFeature.State())
         })
 
         await store.send(.goToFolderRequested(" / ")) {
@@ -171,7 +171,7 @@ struct MainTabNavigationTests: MainTabTestSupport {
     func searchPanelReplacesGoToFolder() async {
         let store = makeStore(makeState {
             $0.selectedTab = .settings
-            $0.macPrompt = .goToFolder
+            $0.macPrompt = .goToFolder(GoToFolderFeature.State())
         })
 
         await store.send(.spotlightOpened) {
@@ -179,7 +179,7 @@ struct MainTabNavigationTests: MainTabTestSupport {
         }
         await store.send(.goToFolderDismissed)
         await store.send(.goToFolderPrompted) {
-            $0.macPrompt = .goToFolder
+            $0.macPrompt = .goToFolder(GoToFolderFeature.State())
         }
     }
 
@@ -209,7 +209,7 @@ struct MainTabNavigationTests: MainTabTestSupport {
     func openedFoldersFillRecentFoldersNewestFirstWithoutRepeats() async {
         let store = makeStore()
 
-        await store.send(.browse(.navigateToDirectory(path: SampleName.documents, title: SampleName.documents))) {
+        await store.send(.browse(.directoryOpenRequested(path: SampleName.documents, title: SampleName.documents))) {
             $0.browse.path = StackState([BrowseFeature.State(
                 serverURL: serverURL,
                 directoryPath: SampleName.documents,
@@ -217,7 +217,7 @@ struct MainTabNavigationTests: MainTabTestSupport {
             )])
             $0.recentFolders = [SampleName.documents]
         }
-        await store.send(.browse(.navigateToDirectory(path: "Photos/Trip", title: TestFolder.trip))) {
+        await store.send(.browse(.directoryOpenRequested(path: "Photos/Trip", title: TestFolder.trip))) {
             $0.browse.path = StackState([BrowseFeature.State(
                 serverURL: serverURL,
                 directoryPath: "Photos/Trip",
@@ -225,7 +225,7 @@ struct MainTabNavigationTests: MainTabTestSupport {
             )])
             $0.recentFolders = ["Photos/Trip", SampleName.documents]
         }
-        await store.send(.browse(.navigateToDirectory(path: SampleName.documents, title: SampleName.documents))) {
+        await store.send(.browse(.directoryOpenRequested(path: SampleName.documents, title: SampleName.documents))) {
             $0.browse.path = StackState([BrowseFeature.State(
                 serverURL: serverURL,
                 directoryPath: SampleName.documents,
@@ -247,7 +247,7 @@ struct MainTabNavigationTests: MainTabTestSupport {
             let path = "Folder\(index)"
             expected.insert(path, at: 0)
             expected = Array(expected.prefix(10))
-            await store.send(.browse(.navigateToDirectory(path: path, title: path))) {
+            await store.send(.browse(.directoryOpenRequested(path: path, title: path))) {
                 $0.browse.path = StackState([BrowseFeature.State(
                     serverURL: serverURL,
                     directoryPath: path,

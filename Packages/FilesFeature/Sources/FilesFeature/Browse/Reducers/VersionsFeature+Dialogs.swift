@@ -1,0 +1,236 @@
+import ComposableArchitecture
+import CoreModels
+import FilesClient
+import FolderPickerFeature
+import Foundation
+import Localization
+
+extension VersionsFeature {
+    func reduceDialogs(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
+        case let .restoreTapped(version, target):
+            present(.restore(version, target: target), &state)
+            return .none
+
+        case let .restoreConfirmed(version):
+            let target = state.restoreTarget
+            dismiss(.restore, &state)
+            let name = (target ?? state.item)?.name ?? ""
+            return perform(
+                &state,
+                on: target,
+                changesFiles: true,
+                success: L10n.FileInfo.versionRestored(name)
+            ) { client, serverURL, path, _ in
+                try await client.restoreVersion(serverURL, path, version.id)
+            }
+
+        default:
+            return reduceRenameDialogs(&state, action)
+        }
+    }
+
+    func reduceRenameDialogs(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
+        case let .renameTapped(version):
+            present(.rename(version, draft: version.label ?? ""), &state)
+            return .none
+
+        case let .renameDraftChanged(draft):
+            if case let .rename(version, _) = state.dialog {
+                state.dialog = .rename(version, draft: FileVersion.cappedLabel(draft))
+            }
+            return .none
+
+        case let .renameConfirmed(version, label):
+            let label = label.trimmed
+            dismiss(.rename, &state)
+            return perform(&state) { client, serverURL, path, _ in
+                _ = try await client.updateVersion(serverURL, path, version.id, label, nil)
+            }
+
+        default:
+            return reduceDeleteDialogs(&state, action)
+        }
+    }
+
+    func reduceDeleteDialogs(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
+        case let .deleteTapped(version):
+            present(.delete(version), &state)
+            return .none
+
+        case let .deleteConfirmed(version):
+            dismiss(.delete, &state)
+            return perform(&state) { client, serverURL, path, _ in
+                try await client.deleteVersions(serverURL, path, [version.id], false)
+            }
+
+        default:
+            return reduceTextAndDeletion(&state, action)
+        }
+    }
+
+    func reduceTextAndDeletion(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
+        case .deleteAllTapped:
+            present(.deleteAll, &state)
+            return .none
+
+        case .deleteAllConfirmed:
+            dismiss(.deleteAll, &state)
+            return perform(&state) { client, serverURL, path, _ in
+                try await client.deleteVersions(serverURL, path, [], true)
+            }
+
+        case let .viewTextTapped(version):
+            return viewText(&state, version)
+
+        case let .textLoaded(preview, fileID):
+            guard state.item?.id == fileID else { return .none }
+            state.errorMessage = nil
+            present(.text(preview), &state)
+            return .none
+
+        case let .textFailed(message, fileID):
+            guard state.item?.id == fileID else { return .none }
+            state.errorMessage = message
+            return .none
+
+        case let .dialogDismissed(kind):
+            dismiss(kind, &state)
+            return .none
+
+        default:
+            return reduceReplacement(&state, action)
+        }
+    }
+
+    func reduceReplacement(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
+        case let .replaceTapped(version):
+            guard let serverURL = state.serverURL, let item = state.item else { return .none }
+            present(.picking(version), &state)
+            state.replacePicker = DestinationPickerFeature.State(serverURL: serverURL, replacing: item)
+            return .none
+
+        case let .replacePicker(.presented(.delegate(delegate))):
+            pickerFinished(&state, delegate)
+            return .none
+
+        case .replacePicker(.dismiss):
+            dismiss(.picking, &state)
+            return .none
+
+        case .replacePicker:
+            return .none
+
+        case let .replaceConfirmed(replacement):
+            dismiss(.replace, &state)
+            let name = (replacement.targetPath as NSString).lastPathComponent
+            return perform(
+                &state,
+                changesFiles: true,
+                success: L10n.FileInfo.versionReplaced(name)
+            ) { client, serverURL, path, _ in
+                try await client.replaceWithVersion(serverURL, path, replacement.version.id, replacement.targetPath)
+            }
+
+        default:
+            return reduceVersionDownloads(&state, action)
+        }
+    }
+
+    func reduceVersionDownloads(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
+        #if os(iOS)
+            case let .downloadTapped(version, target):
+                return download(&state, version, of: target)
+
+            case let .downloadReady(url):
+                state.sharedDownload = KeptFilesShare(urls: [url])
+                return .none
+
+            case .shareFinished:
+                let url = state.sharedDownload?.urls.first
+                state.sharedDownload = nil
+                return .run { _ in
+                    if let url {
+                        try? FileManager.default.removeItem(at: url.deletingLastPathComponent())
+                    }
+                }
+        #endif
+
+        default:
+            return .none
+        }
+    }
+
+    private func pickerFinished(_ state: inout State, _ delegate: DestinationPickerFeature.Action.Delegate) {
+        state.replacePicker = nil
+        let picking: FileVersion? = if case let .picking(version) = state.dialog {
+            version
+        } else {
+            nil
+        }
+        state.dialog = nil
+        if case let .confirmed(destination) = delegate, let picking {
+            state.dialog = .replace(VersionReplacement(version: picking, targetPath: destination))
+        }
+    }
+
+    func present(_ dialog: VersionsDialog, _ state: inout State) {
+        state.replacePicker = nil
+        state.dialog = dialog
+    }
+
+    func dismiss(_ kind: VersionsDialog.Kind, _ state: inout State) {
+        guard state.dialog?.kind == kind else { return }
+        state.dialog = nil
+        if kind == .picking {
+            state.replacePicker = nil
+        }
+    }
+
+    func viewText(_ state: inout State, _ version: FileVersion) -> Effect<Action> {
+        guard let serverURL = state.serverURL, let item = state.item else { return .none }
+        state.statusMessage = nil
+        let filesClient = filesClient
+        return .run { send in
+            do {
+                let text = try await filesClient.versionText(serverURL, item.id, version.id)
+                let head = text.content.prefix(Self.textCharacterLimit)
+                await send(.textLoaded(
+                    VersionTextPreview(
+                        id: version.id,
+                        title: version.label ?? VersionFormat.date(text.modifiedAt),
+                        content: String(head),
+                        isTruncated: head.endIndex != text.content.endIndex
+                    ),
+                    fileID: item.id
+                ))
+            } catch {
+                noteSessionExpiry(error)
+                let message = (error as? FilesClientError)?.userMessage ?? error.localizedDescription
+                await send(.textFailed(message, fileID: item.id))
+            }
+        }
+    }
+
+    #if os(iOS)
+        func download(_ state: inout State, _ version: FileVersion, of target: FileItem?) -> Effect<Action> {
+            guard let name = state.downloadName(of: version, target: target) else { return .none }
+            let destination = FileManager.default.temporaryDirectory
+                .appendingPathComponent(uuid().uuidString, isDirectory: true)
+                .appendingPathComponent(name)
+            return perform(&state, on: target) { client, serverURL, path, send in
+                try FileManager.default.createDirectory(
+                    at: destination.deletingLastPathComponent(),
+                    withIntermediateDirectories: true
+                )
+                try await client.downloadVersion(serverURL, path, version.id, destination)
+                await send(.downloadReady(destination))
+            }
+        }
+    #endif
+}

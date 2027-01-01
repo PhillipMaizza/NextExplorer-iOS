@@ -14,12 +14,16 @@ extension OfflineTabView {
         let lastID = downloads.last?.id
         ForEach(downloads) { download in
             DownloadListRow(
-                store: store,
                 download: download,
                 zoom: zoom,
                 isFirst: download.id == firstID,
                 isLast: download.id == lastID,
-                onPreview: { previewedDownload = download }
+                isSelecting: store.isSelecting,
+                isSelected: store.selectedDownloadIDs.contains(download.id),
+                onToggleSelection: { store.send(.itemSelectionToggled(download.id)) },
+                onPreview: { store.send(.downloadPreviewTapped(download)) },
+                onDelete: { store.send(.deleteTapped(download)) },
+                onRename: { store.send(.renameTapped(download)) }
             )
         }
     }
@@ -31,16 +35,16 @@ extension OfflineTabView {
             } else {
                 if isShowingPinned {
                     OfflinePinnedSection(
-                        store: offlineStore,
                         usages: displayedPinned,
-                        phase: offlinePhase,
+                        phase: store.offlineRunPhase,
                         favorites: favorites,
                         serverURL: store.serverURL,
                         shouldShowThumbnails: store.preferences.shouldShowThumbnails,
                         isSelecting: store.isSelecting,
                         selectedPaths: store.selectedPinnedPaths,
                         zoom: zoom,
-                        onOpen: pinnedTapped
+                        onOpen: pinnedTapped,
+                        onRemove: removePinned
                     )
                 }
                 if isShowingPinned, !store.downloads.isEmpty {
@@ -52,7 +56,7 @@ extension OfflineTabView {
         }
         .listStyle(.insetGrouped)
         .scrollContentBackground(.hidden)
-        .modifier(OfflineTabDragToSelect(store: store, pinnedPaths: displayedPinned.map(\.root.path)))
+        .modifier(dragToSelect)
         .backgroundGradient()
         .dismissKeyboardOnTap()
     }
@@ -66,17 +70,8 @@ extension OfflineTabView {
                     }
                 } else {
                     OfflinePinnedGrid(
-                        cells: OfflinePinnedGridCells(
-                            store: offlineStore,
-                            usages: displayedPinned,
-                            favorites: favorites,
-                            serverURL: store.serverURL,
-                            shouldShowThumbnails: store.preferences.shouldShowThumbnails,
-                            isSelecting: store.isSelecting,
-                            selectedPaths: store.selectedPinnedPaths,
-                            zoom: zoom,
-                            onOpen: pinnedTapped
-                        )
+                        folders: pinnedCells(isDirectory: true),
+                        files: pinnedCells(isDirectory: false)
                     ) {
                         downloadCells
                     }
@@ -85,9 +80,38 @@ extension OfflineTabView {
             .padding(FileGridMetrics.margin)
             .animation(listPhase == .content ? DSMotion.listDiff : nil, value: store.displayedDownloads)
         }
-        .modifier(OfflineTabDragToSelect(store: store, pinnedPaths: displayedPinned.map(\.root.path)))
+        .modifier(dragToSelect)
         .backgroundGradient()
         .dismissKeyboardOnTap()
+    }
+
+    func pinnedCells(isDirectory: Bool) -> OfflinePinnedGridCells {
+        OfflinePinnedGridCells(
+            usages: store.state.displayedPinned(from: offlineStore.usages, isDirectory: isDirectory),
+            favorites: favorites,
+            serverURL: store.serverURL,
+            shouldShowThumbnails: store.preferences.shouldShowThumbnails,
+            isSelecting: store.isSelecting,
+            selectedPaths: store.selectedPinnedPaths,
+            zoom: zoom,
+            onOpen: pinnedTapped,
+            onRemove: removePinned
+        )
+    }
+
+    func removePinned(path: String) {
+        offlineStore.send(.removeTapped(path: path), animation: DSMotion.listDiff)
+    }
+
+    var dragToSelect: OfflineTabDragToSelect {
+        OfflineTabDragToSelect(
+            isSelecting: store.isSelecting,
+            selectedPinnedPaths: store.selectedPinnedPaths,
+            selectedDownloadIDs: store.selectedDownloadIDs,
+            pinnedPaths: displayedPinned.map(\.root.path),
+            displayedDownloadIDs: { store.displayedDownloads.map(\.id) },
+            onSweep: { store.send(.selectionSwept(pinnedPaths: $0, downloadIDs: $1)) }
+        )
     }
 
     var isShowingPinned: Bool {
@@ -97,10 +121,14 @@ extension OfflineTabView {
     var downloadCells: some View {
         ForEach(store.displayedDownloads) { download in
             DownloadGridCell(
-                store: store,
                 download: download,
                 zoom: zoom,
-                onPreview: { previewedDownload = download }
+                isSelecting: store.isSelecting,
+                isSelected: store.selectedDownloadIDs.contains(download.id),
+                onToggleSelection: { store.send(.itemSelectionToggled(download.id)) },
+                onPreview: { store.send(.downloadPreviewTapped(download)) },
+                onDelete: { store.send(.deleteTapped(download)) },
+                onRename: { store.send(.renameTapped(download)) }
             )
         }
     }
@@ -125,7 +153,7 @@ extension OfflineTabView {
             pinned: displayedPinned,
             saved: store.displayedDownloads,
             favorites: favorites,
-            onPreview: { previewedDownload = $0 }
+            onPreview: { store.send(.downloadPreviewTapped($0)) }
         )
         #if os(iOS)
         .previewZoom(zoom)

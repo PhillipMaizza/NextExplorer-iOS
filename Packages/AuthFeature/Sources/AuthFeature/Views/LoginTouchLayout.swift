@@ -49,8 +49,21 @@
                     phone
                 } else {
                     switch width {
-                    case .roomForSidebar: shell(MacLoginSidebar(store: store))
-                    case .narrow: shell(LoginStepRail(store: store))
+                    case .roomForSidebar:
+                        shell(MacLoginSidebar(
+                            currentPage: store.currentPage,
+                            isDiagnosticsOffered: store.isSignInLogOffered,
+                            onStepSelected: { store.send(.stepSelected($0)) },
+                            onServerInfoTapped: { store.send(.serverInfoButtonTapped) },
+                            onDiagnosticsTapped: { store.send(.diagnosticsButtonTapped) }
+                        ))
+                    case .narrow:
+                        shell(LoginStepRail(
+                            currentPage: store.currentPage,
+                            isDiagnosticsOffered: store.isSignInLogOffered,
+                            onServerInfoTapped: { store.send(.serverInfoButtonTapped) },
+                            onDiagnosticsTapped: { store.send(.diagnosticsButtonTapped) }
+                        ))
                     }
                 }
             }
@@ -61,8 +74,13 @@
         private var phone: some View {
             LoginBandPage {
                 LoginPhoneHeader(
-                    store: store,
+                    host: store.host,
+                    branding: store.branding,
+                    logoImageData: store.logoImageData,
+                    codeMode: store.codeMode,
+                    isEphemeralSession: store.browserSession == .ephemeral,
                     onClose: presentation.onClose,
+                    onBack: goBack,
                     page: shownPage,
                     logoPage: logoPage,
                     content: content
@@ -73,6 +91,14 @@
             }
             .environment(\.regularInsetFill, .regularSegment)
             .task(id: store.currentPage) { await turn(to: store.currentPage) }
+        }
+
+        private func goBack() {
+            switch store.currentPage {
+            case .server: break
+            case .credentials: store.send(.backButtonTapped)
+            case .secondFactor: store.send(.secondFactorBackButtonTapped)
+            }
         }
 
         private func turn(to page: LoginFormFeature.Page) async {

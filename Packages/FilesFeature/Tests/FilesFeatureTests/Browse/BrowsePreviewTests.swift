@@ -318,7 +318,7 @@ struct BrowsePreviewTests {
     @Test(
         "An action taken from the preview closes the cover first, then reaches the tab after the settle delay",
         arguments: [
-            Handoff(action: .openDownloadsFromPreview, delegate: .openDownloadsTapped),
+            Handoff(action: .previewDownloadsToastTapped, delegate: .openDownloadsTapped),
             Handoff(action: .goToSharedTabFromPreview, delegate: .goToSharedTab),
         ]
     )

@@ -62,10 +62,16 @@ struct DestinationPickerReplaceTests: DestinationPickerTestHelpers {
         let store = TestStore(initialState: loadedState()) { DestinationPickerFeature() }
         #expect(!store.state.canConfirm)
 
-        await store.send(.rowSelected(picked.id)) { $0.selectedFilePath = picked.id }
+        await store.send(.rowSelected(picked.id)) {
+            $0.selectedFilePath = picked.id
+            $0.highlightedRow = picked.id
+        }
         #expect(store.state.canConfirm)
 
-        await store.send(.rowSelected(folder(SampleName.documents).id)) { $0.selectedFilePath = nil }
+        await store.send(.rowSelected(folder(SampleName.documents).id)) {
+            $0.selectedFilePath = nil
+            $0.highlightedRow = folder(SampleName.documents).id
+        }
         #expect(!store.state.canConfirm)
     }
 
@@ -159,6 +165,7 @@ struct DestinationPickerReplaceTests: DestinationPickerTestHelpers {
         await store.receive(\.foldersResponse.success) {
             finishLoad(&$0, folders: [picked])
             $0.selectedFilePath = picked.id
+            $0.highlightedRow = picked.id
             $0.pendingFileSelection = nil
         }
     }

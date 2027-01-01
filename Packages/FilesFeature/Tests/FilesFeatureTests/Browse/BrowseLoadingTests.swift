@@ -131,6 +131,7 @@ struct BrowseLoadingTests {
         await store.receive(\.itemsResponse.failure) {
             $0.phase = .loaded
             $0.fileActionErrorMessage = FilesClientError.server(statusCode: 403).userMessage
+            $0.toast.raise(.warning(FilesClientError.server(statusCode: 403).userMessage))
         }
         await store.receive(\.offlineAvailabilityComputed)
         favorites.open()

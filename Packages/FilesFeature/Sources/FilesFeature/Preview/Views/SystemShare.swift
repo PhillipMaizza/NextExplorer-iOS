@@ -10,7 +10,7 @@ import SwiftUI
 
 /// What the system share button hands to `UIActivityViewController`: a file already on disk,
 /// or one that has to be downloaded from the server first. `.unavailable` omits the button.
-enum SystemShareSource {
+enum SystemShareSource: Equatable {
     case remote(FileItem, serverURL: URL)
     case local(URL?)
     case unavailable

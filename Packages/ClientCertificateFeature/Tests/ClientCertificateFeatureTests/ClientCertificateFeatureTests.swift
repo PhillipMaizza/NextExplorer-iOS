@@ -261,22 +261,50 @@ struct ClientCertificateFeatureTests {
         }
     }
 
-    @Test("Reading a real file keeps its name and bytes, and a huge one is refused")
-    func readFile() throws {
-        let directory = FileManager.default.temporaryDirectory.appending(path: TestID.name())
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        defer { try? FileManager.default.removeItem(at: directory) }
-        let small = directory.appending(path: Constants.certificateFileName)
-        try Data([9, 8, 7]).write(to: small)
-        let huge = directory.appending(path: "huge.p12")
-        try Data(count: 2 * 1024 * 1024).write(to: huge)
+    @Test(
+        "A picked file is read with the size limit and kept under its name; an unreadable one fails and keeps the earlier file"
+    )
+    func pickedFile() async {
+        let picked = URL(fileURLWithPath: "/picked/" + Constants.certificateFileName)
+        let limits = LockIsolated<[Int?]>([])
+        let store = TestStore(initialState: ClientCertificateFeature.State(origin: origin, status: .empty)) {
+            ClientCertificateFeature()
+        } withDependencies: {
+            $0.pickedFile.read = { url, maxBytes in
+                limits.withValue { $0.append(maxBytes) }
+                return url == picked ? Data([9, 8, 7]) : nil
+            }
+        }
 
-        #expect(ClientCertificateFeature.readFile(at: small) == .init(
-            name: Constants.certificateFileName,
-            data: Data([9, 8, 7])
-        ))
-        #expect(ClientCertificateFeature.readFile(at: huge) == nil)
-        #expect(ClientCertificateFeature.readFile(at: directory.appending(path: "missing.p12")) == nil)
+        await store.send(.filePicked(picked))
+        await store.receive(\.fileLoaded) {
+            $0.pendingFile = .init(name: Constants.certificateFileName, data: Data([9, 8, 7]))
+        }
+        await store.send(.filePicked(URL(fileURLWithPath: "/picked/other.p12")))
+        await store.receive(\.fileLoaded) {
+            $0.importPhase = .failed(.unreadable)
+        }
+        #expect(limits.value == [1024 * 1024, 1024 * 1024])
+    }
+
+    @Test("The confirm button follows the installed certificate and any picked file")
+    func confirmButton() {
+        let empty = ClientCertificateFeature.State(origin: origin, status: .empty)
+        let installed = ClientCertificateFeature.State(origin: origin, status: .installed(summary))
+        var picked = empty
+        picked.pendingFile = file
+        var importing = picked
+        importing.importPhase = .importing
+        #expect(ClientCertificateFeature.State(origin: origin).confirmButton == .chooseFile)
+        #expect(!ClientCertificateFeature.State(origin: origin).isConfirmButtonEnabled)
+        #expect(empty.confirmButton == .chooseFile)
+        #expect(empty.isConfirmButtonEnabled)
+        #expect(installed.confirmButton == .replace)
+        #expect(installed.isConfirmButtonEnabled)
+        #expect(picked.confirmButton == .install)
+        #expect(picked.isConfirmButtonEnabled)
+        #expect(importing.confirmButton == .install)
+        #expect(!importing.isConfirmButtonEnabled)
     }
 
     @Test("The server name hides the default port")

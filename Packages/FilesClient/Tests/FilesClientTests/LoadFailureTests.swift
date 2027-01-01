@@ -24,3 +24,17 @@ struct LoadFailureTests {
         #expect(error.loadFailure == expected)
     }
 }
+
+@Suite("Not found errors")
+struct NotFoundTests {
+    @Test("Only a 404 from the server reads as not found", arguments: [
+        (FilesClientError.server(statusCode: HTTPStatus.notFound.rawValue), true),
+        (.serverMessage(statusCode: HTTPStatus.notFound.rawValue, message: TestFailure.serverDown), true),
+        (.server(statusCode: HTTPStatus.conflict.rawValue), false),
+        (.forbidden(message: nil), false),
+        (.offline, false),
+    ])
+    func notFound(error: FilesClientError, expected: Bool) {
+        #expect(error.isNotFound == expected)
+    }
+}

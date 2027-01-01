@@ -176,7 +176,9 @@ extension ShareUploadFeatureTests {
                 $0.phase = .checking
             }
             await store.receive(\.connectionChecked) { $0.phase = .signedOut }
-            #expect(store.state.primaryAction(canOpenApp: true) == .openApp)
+            var state = store.state
+            state.canOpenApp = true
+            #expect(state.confirmControl == .openApp)
         }
 
         @Test
@@ -201,8 +203,10 @@ extension ShareUploadFeatureTests {
         func nothingSharedThatCanBeUploaded() async {
             let store = store(count: 0)
             await store.send(.onAppear) { $0.phase = .nothingToUpload }
-            #expect(store.state.primaryAction(canOpenApp: true) == nil)
-            #expect(store.state.secondaryAction(canOpenApp: true) == nil)
+            var state = store.state
+            state.canOpenApp = true
+            #expect(state.confirmControl == nil)
+            #expect(state.retryControl == nil)
         }
     }
 }

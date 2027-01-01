@@ -25,6 +25,7 @@ struct AccountCacheWipe: Sendable {
     let localThumbnailStore: LocalThumbnailStore
     let deviceSaver: DeviceSaver
     let pendingWipes: PendingAccountWipes
+    let cacheScope: CacheScopeClient
 
     /// Built from the current dependencies, for every place that wipes an account.
     static var fromDependencies: AccountCacheWipe {
@@ -38,6 +39,7 @@ struct AccountCacheWipe: Sendable {
         @Dependency(\.localThumbnailStore) var localThumbnailStore
         @Dependency(\.deviceSaver) var deviceSaver
         @Dependency(\.pendingAccountWipes) var pendingAccountWipes
+        @Dependency(\.cacheScope) var cacheScope
         return AccountCacheWipe(
             directoryCacheStore: directoryCacheStore,
             jsonCacheStore: jsonCacheStore,
@@ -48,7 +50,8 @@ struct AccountCacheWipe: Sendable {
             textEditorETagStore: textEditorETagStore,
             localThumbnailStore: localThumbnailStore,
             deviceSaver: deviceSaver,
-            pendingWipes: pendingAccountWipes
+            pendingWipes: pendingAccountWipes,
+            cacheScope: cacheScope
         )
     }
 
@@ -97,7 +100,7 @@ struct AccountCacheWipe: Sendable {
 
     func wipe(_ accountID: String) {
         // A download still landing for this account is dropped by its `CacheAccountScope.wipeStamp`.
-        CacheAccountScope.markWiped(accountID)
+        cacheScope.markWiped(accountID)
         // One cache for every account, so it is dropped whole: the active account refills it.
         thumbnailCache.clearMemory()
         directoryCacheStore.clear(scope: accountID)

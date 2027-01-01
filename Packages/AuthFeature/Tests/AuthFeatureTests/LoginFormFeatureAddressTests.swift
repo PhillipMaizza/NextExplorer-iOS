@@ -32,18 +32,19 @@ struct LoginFormFeatureAddressTests {
     func manualSchemePickSticks() async {
         let store = Support.makeStore(LoginFormFeature.State(), clock: TestClock())
 
-        await store.send(.schemeChanged(.http)) {
+        await store.send(.binding(.set(\.scheme, .http))) {
             $0.scheme = .http
             $0.isSchemeSetByUser = true
         }
-        await store.send(.hostChanged(LoginFormConstants.nasHost)) { $0.host = LoginFormConstants.nasHost }
-        await store.send(.hostChanged(LoginFormConstants.nasLocalHost)) { $0.host = LoginFormConstants.nasLocalHost }
+        await store.send(.binding(.set(\.host, LoginFormConstants.nasHost))) { $0.host = LoginFormConstants.nasHost }
+        await store
+            .send(.binding(.set(\.host, LoginFormConstants.nasLocalHost))) { $0.host = LoginFormConstants.nasLocalHost }
 
-        await store.send(.hostChanged("")) {
+        await store.send(.binding(.set(\.host, ""))) {
             $0.host = ""
             $0.isSchemeSetByUser = false
         }
-        await store.send(.hostChanged(TestHost.example)) {
+        await store.send(.binding(.set(\.host, TestHost.example))) {
             $0.host = TestHost.example
             $0.scheme = .https
         }
@@ -53,26 +54,26 @@ struct LoginFormFeatureAddressTests {
     func switchingSchemeKeepsHost() async {
         let store = Support.makeStore(LoginFormFeature.State(), clock: TestClock())
 
-        await store.send(.hostChanged("192.168.1.187:3662")) {
+        await store.send(.binding(.set(\.host, "192.168.1.187:3662"))) {
             $0.host = "192.168.1.187:3662"
             $0.scheme = .http
         }
-        await store.send(.schemeChanged(.https)) {
+        await store.send(.binding(.set(\.scheme, .https))) {
             $0.scheme = .https
             $0.isSchemeSetByUser = true
         }
-        await store.send(.hostChanged("192.168.1.187:36621")) { $0.host = "192.168.1.187:36621" }
+        await store.send(.binding(.set(\.host, "192.168.1.187:36621"))) { $0.host = "192.168.1.187:36621" }
     }
 
     @Test("regression: a typed scheme prefix gives way to the picker")
     func switchingSchemeDropsTypedPrefix() async {
         let store = Support.makeStore(LoginFormFeature.State(), clock: TestClock())
 
-        await store.send(.hostChanged(LoginFormConstants.boxURLString)) {
+        await store.send(.binding(.set(\.host, LoginFormConstants.boxURLString))) {
             $0.host = LoginFormConstants.boxURLString
             $0.scheme = .http
         }
-        await store.send(.schemeChanged(.https)) {
+        await store.send(.binding(.set(\.scheme, .https))) {
             $0.host = LoginFormConstants.boxHostWithPort
             $0.scheme = .https
             $0.isSchemeSetByUser = true
@@ -88,7 +89,7 @@ struct LoginFormFeatureAddressTests {
         "Editing the address or pressing back starts the handshake over",
         arguments: [
             ResetCase(
-                action: .hostChanged(LoginFormConstants.changedHostPath),
+                action: .binding(.set(\.host, LoginFormConstants.changedHostPath)),
                 expectedHost: LoginFormConstants.changedHostPath
             ),
             ResetCase(action: .backButtonTapped, expectedHost: TestHost.nextExplorer),
@@ -123,7 +124,7 @@ struct LoginFormFeatureAddressTests {
         }
 
         await store.send(.testConnectionButtonTapped) { $0.connectionPhase = .testing }
-        await store.send(.hostChanged(Support.host))
+        await store.send(.binding(.set(\.host, Support.host)))
 
         gate.open()
         await clock.advance(by: .seconds(0.25))
@@ -143,7 +144,7 @@ struct LoginFormFeatureAddressTests {
         }
 
         await store.send(.testConnectionButtonTapped) { $0.connectionPhase = .testing }
-        await store.send(.hostChanged(LoginFormConstants.newHost)) {
+        await store.send(.binding(.set(\.host, LoginFormConstants.newHost))) {
             $0.host = LoginFormConstants.newHost
             $0.connectionPhase = .idle
         }

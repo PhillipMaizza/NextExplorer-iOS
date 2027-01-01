@@ -15,6 +15,7 @@ public struct ClientCertificateClient: Sendable {
     public var remove: @Sendable (_ origin: ClientCertificateOrigin) async -> Void
     /// Removes every certificate except those for the given servers (an empty set removes all).
     public var removeAll: @Sendable (_ except: Set<ClientCertificateOrigin>) async -> Void
+    public var hasCertificate: @Sendable (_ url: URL) -> Bool = { _ in false }
 }
 
 public extension ClientCertificateClient {
@@ -33,7 +34,8 @@ public extension ClientCertificateClient {
             },
             removeAll: { keep in
                 await Task.detached(priority: .userInitiated) { store.removeAll(except: keep) }.value
-            }
+            },
+            hasCertificate: { store.hasCertificate(for: $0) }
         )
     }
 
@@ -50,7 +52,10 @@ public extension ClientCertificateClient {
                 return summary
             },
             remove: { origin in storage.withValue { $0[origin] = nil } },
-            removeAll: { keep in storage.withValue { $0 = $0.filter { keep.contains($0.key) } } }
+            removeAll: { keep in storage.withValue { $0 = $0.filter { keep.contains($0.key) } } },
+            hasCertificate: { url in
+                ClientCertificateOrigin(url: url).map { storage.value[$0] != nil } ?? false
+            }
         )
     }
 }

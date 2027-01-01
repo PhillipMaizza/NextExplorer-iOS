@@ -26,12 +26,7 @@ private enum Constants {
 /// The sign in form's second page: the server's name with a way back, then email and password,
 /// SSO, or both, as the server offers them.
 struct LoginCredentialsPage: View {
-    private enum Field: Hashable {
-        case identifier
-        case password
-    }
-
-    let store: StoreOf<LoginFormFeature>
+    @Bindable var store: StoreOf<LoginFormFeature>
     let horizontalSizeClass: UserInterfaceSizeClass?
     let identifierShakeTrigger: CGFloat
     let passwordShakeTrigger: CGFloat
@@ -44,7 +39,7 @@ struct LoginCredentialsPage: View {
     var locked: LockedSignIn?
     var presentation = LoginPresentation.firstLaunch
 
-    @FocusState private var focusedField: Field?
+    @FocusState private var focusedField: LoginFormFeature.FocusField?
     @Environment(\.screen) private var screen
     @Environment(\.dismiss) private var dismiss
 
@@ -52,12 +47,8 @@ struct LoginCredentialsPage: View {
         LoginPageScroll(isEmbedded: locked != nil || dialogCancel != nil, horizontalSizeClass: horizontalSizeClass) {
             form
         }
-        .task {
-            guard locked != nil, isLocalEnabled else { return }
-            try? await DSMotion.waitForStep(LoginFormConstants.pageSettleDelay)
-            guard !Task.isCancelled else { return }
-            focusedField = .password
-        }
+        .bind($store.focusedField, to: $focusedField)
+        .task { store.send(.credentialsPageAppeared(isLocked: locked != nil)) }
         .animation(DSMotion.appear, value: store.isSignInLogOffered)
     }
 
@@ -110,7 +101,7 @@ struct LoginCredentialsPage: View {
                     phase: store.oidcPhase,
                     isSSOOnly: isSSOOnly && screen.isRegular,
                     buttonRect: $ssoButtonRect,
-                    action: { submit(.ssoButtonTapped) }
+                    action: { submit(.singleSignOn) }
                 )
                 if store.certificateInUse != nil {
                     Text(L10n.Login.ssoClientCertificateNote)
@@ -122,7 +113,7 @@ struct LoginCredentialsPage: View {
                 if horizontalSizeClass == .compact {
                     Spacer(minLength: .zero)
                     if store.isSignInLogOffered {
-                        LoginDiagnosticsButton(diagnostics: store.diagnostics, isRow: true)
+                        LoginDiagnosticsButton(isRow: true) { store.send(.diagnosticsButtonTapped) }
                             .transition(.opacity.combined(with: .move(edge: .bottom)))
                     }
                 }
@@ -134,7 +125,7 @@ struct LoginCredentialsPage: View {
                     isWorking: store.submitPhase == .submitting || store.submitPhase == .codeRequired,
                     confirmIdentifier: AccessibilityIdentifiers.Login.submitButton,
                     onCancel: dialogCancel,
-                    onConfirm: { submit(.continueButtonTapped) }
+                    onConfirm: { submit(.signIn) }
                 )
             }
         }
@@ -190,15 +181,11 @@ struct LoginCredentialsPage: View {
         LoginServerHeading(
             branding: store.branding,
             host: store.host,
-            serverURL: serverURL,
+            logoImageData: store.logoImageData,
             certificate: store.certificateInUse
         ) {
             store.send(.backButtonTapped)
         }
-    }
-
-    private var serverURL: URL? {
-        LoginFormFeature.normalizedURL(scheme: store.scheme, host: store.host)
     }
 
     private func labeled(_ label: String, @ViewBuilder field: () -> some View) -> some View {
@@ -235,7 +222,7 @@ struct LoginCredentialsPage: View {
             // Native `prompt:` rather than a ZStack placeholder overlay: a sibling view stacked
             // on the field is a documented AutoFill target resolution hazard.
             TextField(
-                text: Binding(get: { store.identifier }, set: { store.send(.identifierChanged($0)) }),
+                text: $store.identifier,
                 // `verbatim` so the email shaped placeholder isn't markdown/link inferred (iOS 18
                 // renders an inferred email as a blue link, ignoring the prompt's own color).
                 prompt: Text(verbatim: Constants.identifierPrompt).foregroundStyle(Color.secondaryText)
@@ -253,11 +240,6 @@ struct LoginCredentialsPage: View {
             .focused($focusedField, equals: .identifier)
             .submitLabel(.next)
             .onSubmit { focusedField = .password }
-            .task {
-                try? await DSMotion.waitForStep(LoginFormConstants.pageSettleDelay)
-                guard !Task.isCancelled else { return }
-                focusedField = store.identifier.isEmpty ? .identifier : .password
-            }
         }
     }
 
@@ -276,7 +258,7 @@ struct LoginCredentialsPage: View {
                 // field identity so AutoFill keeps working across a visibility toggle.
                 ZStack(alignment: .leading) {
                     SecureField(
-                        text: Binding(get: { store.password }, set: { store.send(.passwordChanged($0)) }),
+                        text: $store.password,
                         prompt: Text(Constants.maskedPasswordPlaceholder).foregroundColor(Color.secondaryText)
                     ) {
                         EmptyView()
@@ -293,7 +275,7 @@ struct LoginCredentialsPage: View {
                     .textContentType(store.passwordReveal.isRevealed ? nil : .password)
 
                     TextField(
-                        text: Binding(get: { store.password }, set: { store.send(.passwordChanged($0)) }),
+                        text: $store.password,
                         prompt: Text(Constants.maskedPasswordPlaceholder).foregroundColor(Color.secondaryText)
                     ) {
                         EmptyView()
@@ -320,7 +302,7 @@ struct LoginCredentialsPage: View {
                     .submitLabel(.go)
                     .onSubmit {
                         guard isSubmitLocalEnabled, store.submitPhase == .idle else { return }
-                        submit(.continueButtonTapped)
+                        submit(.signIn)
                     }
 
                 if focusedField == .password {
@@ -349,15 +331,15 @@ struct LoginCredentialsPage: View {
     }
 
     private var isSubmitLocalEnabled: Bool {
-        !store.identifier.trimmed.isEmpty && !store.password.isEmpty
+        store.canSubmitCredentials
     }
 
     /// Drops the keyboard first, so its reflow doesn't shift the button mid collapse, and for
     /// SSO so it doesn't stay up behind the web sign in sheet.
-    private func submit(_ action: LoginFormFeature.Action) {
+    private func submit(_ submission: LoginFormFeature.KeyboardSubmission) {
         let wasFocused = focusedField != nil
         focusedField = nil
-        LoginKeyboard.send(action, to: store, afterDismissing: wasFocused)
+        LoginKeyboard.submit(submission, to: store, afterDismissing: wasFocused)
     }
 }
 
@@ -372,7 +354,7 @@ extension LoginCredentialsPage {
             // the collapsed button reads as the same object flooding the screen.
             style: phase.buttonStyle,
             size: .medium,
-            action: { submit(.continueButtonTapped) }
+            action: { submit(.signIn) }
         ) {
             LoginPhaseGlyph(
                 glyph: phase.glyph,

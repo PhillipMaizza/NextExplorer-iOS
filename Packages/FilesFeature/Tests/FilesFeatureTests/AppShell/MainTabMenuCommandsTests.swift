@@ -11,12 +11,12 @@ import TestUtils
 @MainActor
 struct MainTabMenuCommandsTests: MainTabTestSupport {
     @Test("Refresh on the Downloads tab reloads the downloads")
-    func refreshSelectedTabRefreshesTheDownloadsTabWhenItIsSelected() async {
+    func refreshMenuTappedRefreshesTheDownloadsTabWhenItIsSelected() async {
         let store = makeStore(makeState { $0.selectedTab = .downloads }) {
             $0.localDownloadStore.list = { _ in [] }
         }
 
-        await store.send(.refreshSelectedTab)
+        await store.send(.refreshMenuTapped)
         await store.receive(\.downloads.refreshButtonTapped) {
             $0.downloads.phase = .loading
         }
@@ -26,10 +26,10 @@ struct MainTabMenuCommandsTests: MainTabTestSupport {
     }
 
     @Test("Refresh on the Browse tab reloads the folder on screen")
-    func refreshSelectedTabRoutesToTheVisibleBrowseFolder() async {
+    func refreshMenuTappedRoutesToTheVisibleBrowseFolder() async {
         let store = makeStore { $0.serveEmptyFolders() }
 
-        await store.send(.refreshSelectedTab)
+        await store.send(.refreshMenuTapped)
         await store.receive(\.browse.refreshVisibleFolder)
         await store.receive(\.browse.root.refreshButtonTapped) {
             $0.browse.root.phase = .loading
@@ -44,10 +44,10 @@ struct MainTabMenuCommandsTests: MainTabTestSupport {
     }
 
     @Test("Refresh on Settings does nothing")
-    func refreshSelectedTabDoesNothingOnSettings() async {
+    func refreshMenuTappedDoesNothingOnSettings() async {
         let store = makeStore(makeState { $0.selectedTab = .settings })
 
-        await store.send(.refreshSelectedTab)
+        await store.send(.refreshMenuTapped)
     }
 
     @Test("New Folder is ignored outside Browse")

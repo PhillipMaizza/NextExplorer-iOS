@@ -14,6 +14,15 @@ public struct ShareUploadsClient: Sendable {
     public var retryRefused: @Sendable (_ credentials: SessionCredentials) -> Int = { _ in 0 }
     /// Big files the extension kept for the app, for `accountID`, still where the extension left them.
     public var pendingDeferred: @Sendable (_ accountID: String) -> [DeferredUpload] = { _ in [] }
+    public var handleEvents: @Sendable (_ identifier: String, _ completion: @escaping @Sendable () -> Void)
+        -> Bool = { _, _ in false }
+    public var hasPendingBatches: @Sendable () -> Bool = { false }
+    public var reconnect: @Sendable (_ sessions: [SessionCredentials]) -> Void
+    public var accountID: @Sendable (_ batchID: String) -> String?
+    public var retryFailed: @Sendable (_ batchID: String, _ credentials: SessionCredentials) -> Int = { _, _ in 0 }
+    public var makeBatch: @Sendable (_ credentials: SessionCredentials, _ destination: String) throws -> UploadBatch
+    public var start: @Sendable (_ batch: UploadBatch) throws -> Void
+    public var discard: @Sendable (_ batch: UploadBatch) -> Void
 }
 
 extension ShareUploadsClient: DependencyKey {
@@ -22,7 +31,19 @@ extension ShareUploadsClient: DependencyKey {
         accountsNeedingSignIn: { BackgroundUploader.shared.accountsNeedingSignIn() },
         clearNeedsSignIn: { BackgroundUploader.shared.clearNeedsSignIn(accountID: $0) },
         retryRefused: { BackgroundUploader.shared.retryRefused(credentials: $0) },
-        pendingDeferred: { DeferredUploads.live?.pending(accountID: $0) ?? [] }
+        pendingDeferred: { DeferredUploads.live?.pending(accountID: $0) ?? [] },
+        handleEvents: { identifier, completion in
+            guard BackgroundUploader.ownsSession(identifier) else { return false }
+            BackgroundUploader.shared.handleEvents(forSession: identifier, completion: completion)
+            return true
+        },
+        hasPendingBatches: { BackgroundUploader.shared.hasPendingBatches() },
+        reconnect: { BackgroundUploader.shared.reconnectPending(sessions: $0) },
+        accountID: { BackgroundUploader.shared.accountID(ofBatch: $0) },
+        retryFailed: { BackgroundUploader.shared.retryFailed(batchID: $0, credentials: $1) },
+        makeBatch: { try BackgroundUploader.shared.makeBatch(credentials: $0, destination: $1) },
+        start: { try BackgroundUploader.shared.start($0) },
+        discard: { BackgroundUploader.shared.discard($0) }
     )
 
     public static let testValue = ShareUploadsClient(
@@ -30,7 +51,15 @@ extension ShareUploadsClient: DependencyKey {
         accountsNeedingSignIn: { [] },
         clearNeedsSignIn: { _ in },
         retryRefused: { _ in 0 },
-        pendingDeferred: { _ in [] }
+        pendingDeferred: { _ in [] },
+        handleEvents: { _, _ in false },
+        hasPendingBatches: { false },
+        reconnect: { _ in },
+        accountID: { _ in nil },
+        retryFailed: { _, _ in 0 },
+        makeBatch: { _, _ in throw CocoaError(.fileNoSuchFile) },
+        start: { _ in },
+        discard: { _ in }
     )
 }
 

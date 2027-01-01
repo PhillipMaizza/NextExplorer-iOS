@@ -12,7 +12,7 @@ extension BrowseFeature {
     /// Uploads, drops, copy, move, paste, undo and the transfer conflict flow.
     func reduceMoves(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .beginUpload(source):
+        case let .uploadSourcePicked(source):
             guard source.count > 0 else { return .none }
             if Self.shouldUploadDirectlyIntoFolder, case let .documents(urls) = source, !state.directoryPath.isEmpty {
                 return stageDirectUpload(urls, destination: state.directoryPath)

@@ -1,143 +1,32 @@
+import ComposableArchitecture
 import DesignSystem
 import FilesClient
 import SwiftUI
 import WebKit
 
-enum SafeDestination {
-    static func within(_ baseDirectory: URL, _ relativePath: String) -> URL? {
-        let base = baseDirectory.standardizedFileURL
-        let candidate = base.appendingPathComponent(relativePath).standardizedFileURL
-        guard candidate.path == base.path || candidate.path.hasPrefix(base.path + "/") else { return nil }
-        return candidate
-    }
-}
-
 struct HTMLRenderedView: View {
     let cacheKey: String
     let html: String
-    let resolveAsset: (String) async -> URL?
+    let resolveAsset: @Sendable (String) async -> URL?
 
-    @State private var localHTMLURL: URL?
-    @State private var contentRules: WKContentRuleList?
+    @State private var store = Store(initialState: HTMLPageFeature.State()) { HTMLPageFeature() }
 
     var body: some View {
         Group {
-            if let localHTMLURL, let contentRules {
+            if let staged = store.staged {
                 HTMLWebView(
-                    fileURL: localHTMLURL,
-                    readAccessURL: localHTMLURL.deletingLastPathComponent(),
-                    contentRules: contentRules
+                    fileURL: staged.fileURL,
+                    readAccessURL: staged.fileURL.deletingLastPathComponent(),
+                    contentRules: staged.contentRules
                 )
             } else {
                 DSSpinner()
             }
         }
         .task(id: html) {
-            await prepare()
+            await store.send(.stageRequested(.init(cacheKey: cacheKey, html: html, resolveAsset: resolveAsset)))
+                .finish()
         }
-    }
-
-    private func prepare() async {
-        let directory = FileManager.default.temporaryDirectory
-            .appendingPathComponent(SessionScratchLocation.htmlPreview, isDirectory: true)
-            .appendingPathComponent(cacheKey.replacingOccurrences(of: "/", with: "_"), isDirectory: true)
-        guard let mainFileURL = await Self.writePage(html, into: directory, resolveAsset: resolveAsset),
-              // Without the rules the page could load remote images and styles, so it is never shown.
-              let rules = await LocalOnlyContentRules.compiled(),
-              !Task.isCancelled
-        else { return }
-        contentRules = rules
-        localHTMLURL = mainFileURL
-    }
-
-    /// Writes the page and the same folder assets it references into `directory` and returns the
-    /// page's file, or `nil` when it can't be written or the task was cancelled meanwhile. The file
-    /// work runs off the main thread, so a large page never stalls the UI.
-    static func writePage(
-        _ html: String,
-        into directory: URL,
-        resolveAsset: (String) async -> URL?
-    ) async -> URL? {
-        let mainFileURL = directory.appendingPathComponent(Constants.pageFileName)
-        let assetPaths: [String]? = await Task.detached(priority: .userInitiated) {
-            try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-            guard (try? html.write(to: mainFileURL, atomically: true, encoding: .utf8)) != nil else { return nil }
-            return Self.relativeAssetPaths(in: html)
-        }.value
-        guard let assetPaths else { return nil }
-        for relativePath in assetPaths {
-            guard !Task.isCancelled else { return nil }
-            guard let downloadedURL = await resolveAsset(relativePath) else { continue }
-            let localRelativePath = relativePath.hasPrefix("/") ? String(relativePath.dropFirst()) : relativePath
-            guard let destinationURL = SafeDestination.within(directory, localRelativePath) else { continue }
-            await Task.detached(priority: .userInitiated) {
-                Self.place(downloadedURL, at: destinationURL)
-            }.value
-        }
-        return Task.isCancelled ? nil : mainFileURL
-    }
-
-    private enum Constants {
-        static let pageFileName = "index.html"
-    }
-
-    private nonisolated static func place(_ sourceURL: URL, at destinationURL: URL) {
-        try? FileManager.default.createDirectory(
-            at: destinationURL.deletingLastPathComponent(),
-            withIntermediateDirectories: true
-        )
-        try? FileManager.default.removeItem(at: destinationURL)
-        try? FileManager.default.copyItem(at: sourceURL, to: destinationURL)
-    }
-
-    /// Every `href="..."`/`src="..."` value that isn't already absolute (`http(s)://`,
-    /// protocol relative `//`, `data:`, `mailto:`) or an in page anchor (`#section`); the
-    /// same folder assets a fetched HTML string alone has no way to reach.
-    nonisolated static func relativeAssetPaths(in html: String) -> [String] {
-        guard let regex = try? NSRegularExpression(
-            pattern: #"(?:href|src)\s*=\s*["']([^"'#][^"']*)["']"#,
-            options: [.caseInsensitive]
-        ) else {
-            return []
-        }
-        let range = NSRange(html.startIndex..., in: html)
-        return regex.matches(in: html, range: range).compactMap { match in
-            guard let valueRange = Range(match.range(at: 1), in: html) else { return nil }
-            let value = String(html[valueRange])
-            let isAbsolute = value.hasPrefix("http://") || value.hasPrefix("https://") || value.hasPrefix("//")
-                || value.hasPrefix("data:") || value.hasPrefix("mailto:")
-            return isAbsolute ? nil : value
-        }
-    }
-}
-
-/// Resolves a relative (or root absolute) asset reference against a file's own containing
-/// folder: shared by the server backed and archive backed `resolveAsset` closures so the
-/// same path joining logic (and the same root absolute becomes folder relative heuristic)
-/// isn't duplicated between them.
-enum RelativeAssetPath {
-    /// - Parameters:
-    ///   - relativePath: e.g. `"style.css"`, `"../shared/app.js"`, or `"/assets/app.js"`.
-    ///   - directory: the referencing file's own parent directory (server path, or archive
-    ///     folder path: same string shape either way: no leading slash, `""` for the root).
-    /// - Returns: `(parent, name)` split of the resolved path, or `nil` if it resolves to
-    ///   nothing sensible (e.g. an empty reference).
-    static func resolve(_ relativePath: String, relativeTo directory: String) -> (parent: String, name: String)? {
-        // Root absolute references have no real site root to anchor to here: treat them as
-        // relative to the file's own folder, the same heuristic a typical single folder
-        // static site upload effectively already assumes.
-        let cleanedReference = relativePath.hasPrefix("/") ? String(relativePath.dropFirst()) : relativePath
-        // `URL(fileURLWithPath:)` resolves a relative path against the process's working
-        // directory, so the folder is anchored at "/" (the volume root when it is empty) and
-        // sibling paths never pick up wherever the process happens to run.
-        let baseURL = URL(fileURLWithPath: "/" + directory, isDirectory: true)
-        let resolvedPath = URL(fileURLWithPath: cleanedReference, relativeTo: baseURL).standardizedFileURL.path
-        let cleanPath = resolvedPath.hasPrefix("/") ? String(resolvedPath.dropFirst()) : resolvedPath
-        guard !cleanPath.isEmpty else { return nil }
-        let parent = (cleanPath as NSString).deletingLastPathComponent
-        let name = (cleanPath as NSString).lastPathComponent
-        guard !name.isEmpty else { return nil }
-        return (parent, name)
     }
 }
 
@@ -160,8 +49,9 @@ enum LocalOnlyContentRules {
             forIdentifier: identifier,
             encodedContentRuleList: encoded
         )
-        cached = rules
-        return rules
+        // Concurrent first callers all compile; the first to finish wins so everyone shares one instance.
+        cached = cached ?? rules
+        return cached
     }
 
     /// The configuration every rendered page loads with. The content is an untrusted file from the

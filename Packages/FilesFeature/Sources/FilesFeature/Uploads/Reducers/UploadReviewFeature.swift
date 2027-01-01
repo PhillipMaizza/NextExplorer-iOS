@@ -41,6 +41,7 @@ public struct UploadReviewFeature {
         case photos
         case camera
         case cameraDenied
+        case cameraRequested
     }
 
     @ObservableState
@@ -134,6 +135,7 @@ public struct UploadReviewFeature {
     }
 
     @Dependency(\.uploadStaging) var uploadStaging
+    @Dependency(\.cameraAccess) var cameraAccess
     private enum CancelID { case staging }
 
     public init() {}
@@ -187,6 +189,11 @@ public struct UploadReviewFeature {
                     return .none
                 }
                 return .send(.delegate(.cancelled))
+
+            case .pickerChanged(.cameraRequested):
+                return .run { [cameraAccess] send in
+                    await send(.pickerChanged(cameraAccess.resolvedUploadPicker()))
+                }
 
             case let .pickerChanged(picker):
                 state.picker = picker

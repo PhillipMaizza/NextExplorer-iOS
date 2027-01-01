@@ -222,4 +222,80 @@ struct BrowseInfoAndPermissionsTests {
         let store = BrowseFixtures.store(permissionsState(isAdmin: false))
         await store.send(.permissionsTapped(Self.report))
     }
+
+    // MARK: Permissions
+
+    private nonisolated func permissions(_ path: String, owner: String = "alice") -> FilePermissions {
+        FilePermissions(path: path, mode: 0o644, owner: owner, group: "staff", uid: 501, gid: 20, isDirectory: false)
+    }
+
+    @Test("The inspector's permissions load after the follow delay and a failure leaves none")
+    func infoPermissionsLoadAfterTheFollowDelay() async {
+        let clock = TestClock()
+        let isFailing = LockIsolated(false)
+        let fetched = LockIsolated<[String]>([])
+        var state = BrowseFixtures.state()
+        state.infoItem = photos
+        let store = BrowseFixtures.store(state) {
+            $0.continuousClock = clock
+            $0.filesClient.fetchPermissions = { _, path in
+                fetched.withValue { $0.append(path) }
+                if isFailing.value {
+                    throw FilesClientError.offline
+                }
+                return permissions(path)
+            }
+        }
+
+        await store.send(.infoPermissionsRequested)
+        #expect(fetched.value.isEmpty)
+        await clock.advance(by: BrowseFeature.Constants.inspectorFollowDelay)
+        await store.receive(\.infoPermissionsLoaded) { $0.infoPermissions = permissions(SampleName.photos) }
+        #expect(fetched.value == [SampleName.photos])
+
+        isFailing.setValue(true)
+        await store.send(.infoPermissionsRequested) { $0.infoPermissions = nil }
+        await clock.advance(by: BrowseFeature.Constants.inspectorFollowDelay)
+        await store.receive(\.infoPermissionsLoaded)
+    }
+
+    @Test("A newer permissions request replaces the one still waiting")
+    func aNewerPermissionsRequestReplacesTheOneStillWaiting() async {
+        let clock = TestClock()
+        let fetched = LockIsolated<[String]>([])
+        var state = BrowseFixtures.state()
+        state.infoItem = photos
+        let store = BrowseFixtures.store(state) {
+            $0.continuousClock = clock
+            $0.filesClient.fetchPermissions = { _, path in
+                fetched.withValue { $0.append(path) }
+                return permissions(path)
+            }
+        }
+
+        await store.send(.infoPermissionsRequested)
+        await store.send(.infoPermissionsRequested)
+        await clock.advance(by: BrowseFeature.Constants.inspectorFollowDelay)
+        await store.receive(\.infoPermissionsLoaded) { $0.infoPermissions = permissions(SampleName.photos) }
+        #expect(fetched.value == [SampleName.photos])
+    }
+
+    @Test("Closing the inspector drops its permissions and cancels the one on the way")
+    func closingTheInspectorDropsItsPermissions() async {
+        let clock = TestClock()
+        var state = BrowseFixtures.state()
+        state.infoItem = photos
+        state.infoPermissions = permissions(SampleName.photos)
+        let store = BrowseFixtures.store(state) { $0.continuousClock = clock }
+
+        await store.send(.infoPermissionsRequested) { $0.infoPermissions = nil }
+        await store.send(.infoDismissed) { $0.infoItem = nil }
+        await clock.advance(by: BrowseFeature.Constants.inspectorFollowDelay)
+    }
+
+    @Test("Asking for permissions with nothing inspected loads nothing")
+    func permissionsWithNothingInspectedLoadNothing() async {
+        let store = BrowseFixtures.store()
+        await store.send(.infoPermissionsRequested)
+    }
 }

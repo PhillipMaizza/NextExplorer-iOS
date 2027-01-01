@@ -13,6 +13,8 @@ enum LoginFormConstants {
     /// spinner up briefly so the loading animation is actually visible.
     static let minimumSpinnerDuration: Duration = .seconds(0.25)
     static let successDisplayDuration: Duration = .seconds(0.5)
+    static let keyboardDismissDuration: Duration = .seconds(0.25)
+    static let invalidFieldsDuration: Duration = .seconds(2)
     static let failureDisplayDuration: Duration = .seconds(1)
     /// How long an error message stays on screen before it clears itself.
     /// Upper bounds on what the fields accept, so a pathological paste (a whole document
@@ -41,15 +43,25 @@ public struct LoginFormFeature {
         case oidc
         case oidcSuccessAdvance
         case branding
+        case logoFetch
+        case errorReveal
+        case focusDelay
+        case keyboardSubmit
     }
 
-    public enum Action: Equatable, Sendable {
-        case presentedChanged(Presented?)
-        case schemeChanged(URLScheme)
-        case hostChanged(String)
-        case identifierChanged(String)
-        case passwordChanged(String)
-        case codeChanged(String)
+    public enum Action: BindableAction, Equatable, Sendable {
+        case binding(BindingAction<State>)
+        case serverInfoButtonTapped
+        case diagnosticsButtonTapped
+        case serverPageAppeared
+        case credentialsPageAppeared(isLocked: Bool)
+        case credentialsFocusDelayElapsed(isLocked: Bool)
+        case secondFactorFocusRequested
+        case secondFactorFocusDelayElapsed
+        case submitAfterKeyboardDismissed(KeyboardSubmission)
+        case errorRevealed(String)
+        case invalidFieldHighlightExpired
+        case logoLoaded(Data)
         case toggleCodeModeTapped
         case togglePasswordVisibility
         case testConnectionButtonTapped
@@ -83,8 +95,10 @@ public struct LoginFormFeature {
 
     @Dependency(\.authClient) var authClient
     @Dependency(\.continuousClock) var clock
+    @Dependency(\.motionSpeed) var motionSpeed
     @Dependency(\.loginLogDate) var logDate
     @Dependency(\.clientCertificateClient) var clientCertificateClient
+    @Dependency(\.localNetworkPrimer) var localNetworkPrimer
 
     public init() {}
 
@@ -93,41 +107,87 @@ public struct LoginFormFeature {
     }
 
     public var body: some ReducerOf<Self> {
+        CombineReducers {
+            fieldAndActionReducers
+        }
+        .onChange(of: \.errorMessage) { _, errorMessage in
+            Reduce { state, _ in errorMessageChanged(&state, to: errorMessage) }
+        }
+        .ifLet(\.$clientCertificate, action: \.clientCertificate) {
+            ClientCertificateFeature()
+        }
+    }
+
+    @ReducerBuilder<State, Action>
+    private var fieldAndActionReducers: some ReducerOf<Self> {
+        BindingReducer()
+            .onChange(of: \.host) { previousHost, editedHost in
+                Reduce { state, _ in hostEdited(&state, previous: previousHost, editedText: editedHost) }
+            }
+            .onChange(of: \.identifier) { previousIdentifier, editedIdentifier in
+                Reduce { state, _ in credentialEdited(&state, \.identifier, previousIdentifier, editedIdentifier) }
+            }
+            .onChange(of: \.password) { previousPassword, editedPassword in
+                Reduce { state, _ in credentialEdited(&state, \.password, previousPassword, editedPassword) }
+            }
+
         Reduce { state, action in
             switch action {
-            case let .presentedChanged(presented):
-                state.presented = presented
-                return .none
-
-            case let .schemeChanged(scheme):
+            case .binding(\.scheme):
                 // The address stays as typed: an IP infers http, and someone whose server wants
                 // https on that IP (an mTLS proxy) taps https and keeps going. A typed prefix
                 // would contradict the picker, so it goes.
                 state.host = Self.strippingSchemePrefix(state.host)
-                state.scheme = scheme
                 state.isSchemeSetByUser = true
                 state.resetConnection()
                 return .concatenate(Self.cancelInFlightWork(), lookUpCertificateInUse(state))
 
-            case let .hostChanged(rawText):
-                return hostChanged(&state, rawText)
+            case .binding(\.code):
+                return codeEdited(&state)
 
-            case let .identifierChanged(text):
-                let identifier = String(text.prefix(LoginFormConstants.maxIdentifierLength))
-                guard identifier != state.identifier else { return .none }
-                state.identifier = identifier
-                state.clearSubmitError()
+            case .binding:
                 return .none
 
-            case let .passwordChanged(text):
-                let password = String(text.prefix(LoginFormConstants.maxPasswordLength))
-                guard password != state.password else { return .none }
-                state.password = password
-                state.clearSubmitError()
+            case .serverInfoButtonTapped:
+                state.presented = .serverInfo
                 return .none
 
-            case let .codeChanged(text):
-                return codeChanged(&state, text)
+            case .diagnosticsButtonTapped:
+                state.presented = .diagnostics
+                return .none
+
+            case .serverPageAppeared:
+                return .run { [localNetworkPrimer] _ in localNetworkPrimer() }
+
+            case let .credentialsPageAppeared(isLocked):
+                return credentialsPageAppeared(state, isLocked: isLocked)
+
+            case let .credentialsFocusDelayElapsed(isLocked):
+                credentialsFocusDelayElapsed(&state, isLocked: isLocked)
+                return .none
+
+            case .secondFactorFocusRequested:
+                state.focusedField = nil
+                return focusAfterPageSettles(.secondFactorFocusDelayElapsed)
+
+            case .secondFactorFocusDelayElapsed:
+                guard state.currentPage == .secondFactor else { return .none }
+                state.focusedField = .code
+                return .none
+
+            case let .submitAfterKeyboardDismissed(submission):
+                return submitAfterKeyboardDismissed(submission)
+
+            case let .errorRevealed(message):
+                return errorRevealed(&state, message: message)
+
+            case .invalidFieldHighlightExpired:
+                state.invalidFieldHighlight = .none
+                return .none
+
+            case let .logoLoaded(imageData):
+                state.logoImageData = imageData
+                return .none
 
             case .toggleCodeModeTapped:
                 state.codeMode = state.codeMode == .authenticator ? .recovery : .authenticator
@@ -211,7 +271,8 @@ public struct LoginFormFeature {
 
             case let .brandingLoaded(branding):
                 state.branding = branding
-                return .none
+                state.logoImageData = nil
+                return fetchLogo(branding, state)
 
             case .advanceToCredentials:
                 state.currentPage = .credentials
@@ -323,9 +384,6 @@ public struct LoginFormFeature {
             case .delegate:
                 return .none
             }
-        }
-        .ifLet(\.$clientCertificate, action: \.clientCertificate) {
-            ClientCertificateFeature()
         }
     }
 }

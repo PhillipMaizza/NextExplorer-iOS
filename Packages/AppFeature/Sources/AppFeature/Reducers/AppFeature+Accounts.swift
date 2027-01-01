@@ -27,7 +27,7 @@ extension AppFeature.State {
 
 extension AppFeature {
     func enterAccountScope(_ accountID: String) {
-        CacheAccountScope.set(accountID)
+        cacheScope.set(accountID)
         pendingAccountWipes.remove(accountID)
     }
 
@@ -190,8 +190,8 @@ extension AppFeature {
         state.returnAccountID = nil
         state.clearAccountSharedState()
         state.$downloadScope.withLock { $0 = "" }
-        CacheAccountScope.set("")
-        CacheAccountScope.markEveryAccountWiped()
+        cacheScope.set("")
+        cacheScope.markEveryAccountWiped()
         state.didAuthenticateFromLogin = false
         state.addAccount = nil
         state.pendingAddedAccount = nil
@@ -221,7 +221,10 @@ extension AppFeature {
             }
         }
         return .merge(
-            .run { @MainActor _ in AppStorageKeys.resetSessionPreferences() },
+            .run { @MainActor _ in
+                @Dependency(\.defaultAppStorage) var defaultAppStorage
+                AppStorageKeys.resetSessionPreferences(in: defaultAppStorage)
+            },
             .concatenate(wipe, refreshAccounts)
         )
     }

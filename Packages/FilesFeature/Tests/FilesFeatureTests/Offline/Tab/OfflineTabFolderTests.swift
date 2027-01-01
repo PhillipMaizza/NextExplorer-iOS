@@ -127,7 +127,7 @@ struct OfflineTabFolderTests {
         let store = TestStore(initialState: state) { OfflineTabFeature() }
 
         await store.send(.offlineAvailabilityChanged)
-        await store.receive(\.path[id: 0].computeOfflineAvailability)
-        await store.receive(\.path[id: 1].computeOfflineAvailability)
+        await store.receive(\.path[id: 0].offlineAvailabilityRequested)
+        await store.receive(\.path[id: 1].offlineAvailabilityRequested)
     }
 }

@@ -79,7 +79,7 @@ struct SharedFileInboxTests {
             $0.uploadStaging = Self.staging([file])
         }
 
-        await store.send(.sharedFilesArrived) {
+        await store.send(.sharedFilesReceived) {
             $0.selectedTab = .browse
             $0.$sharedFileInbox.withLock { $0 = [] }
         }
@@ -150,7 +150,7 @@ struct SharedFileInboxTests {
             MainTabFeature()
         }
 
-        await store.send(.sharedFilesArrived)
+        await store.send(.sharedFilesReceived)
     }
 
     @Test
@@ -235,6 +235,7 @@ struct SharedFileInboxTests {
         await store.send(.receiveSharedFiles([scan]))
         await store.receive(\.directUploadStaged) {
             $0.fileActionErrorMessage = L10n.Uploads.stagingFailed
+            $0.toast.raise(.warning(L10n.Uploads.stagingFailed))
         }
         #expect(store.state.uploadReview == nil)
     }

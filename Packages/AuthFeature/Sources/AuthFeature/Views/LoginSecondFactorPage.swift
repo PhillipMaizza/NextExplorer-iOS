@@ -34,7 +34,7 @@ struct LoginSecondFactorPage: View {
     }
 
     private var isSubmitEnabled: Bool {
-        !store.code.trimmed.isEmpty && store.submitPhase == .idle
+        store.canSubmitCode
     }
 
     var body: some View {
@@ -62,12 +62,9 @@ struct LoginSecondFactorPage: View {
             .animation(DSMotion.appear, value: store.codeMode)
             .animation(DSMotion.appear, value: store.isSignInLogOffered)
         }
-        .task(id: store.codeMode) {
-            isCodeFocused = false
-            try? await DSMotion.waitForStep(LoginFormConstants.pageSettleDelay)
-            guard !Task.isCancelled else { return }
-            isCodeFocused = true
-        }
+        .onChange(of: store.focusedField) { _, field in isCodeFocused = field == .code }
+        .onChange(of: isCodeFocused) { _, isFocused in store.focusedField = isFocused ? .code : nil }
+        .task(id: store.codeMode) { store.send(.secondFactorFocusRequested) }
         // The keyboard leaves before the button collapses, so the button is where the flood starts,
         // and comes back once a failed check has settled so the next attempt needs no extra tap.
         .onChange(of: store.submitPhase) { _, phase in
@@ -92,7 +89,7 @@ struct LoginSecondFactorPage: View {
             if horizontalSizeClass == .compact {
                 Spacer(minLength: .zero)
                 if store.isSignInLogOffered {
-                    LoginDiagnosticsButton(diagnostics: store.diagnostics, isRow: true)
+                    LoginDiagnosticsButton(isRow: true) { store.send(.diagnosticsButtonTapped) }
                         .transition(.opacity.combined(with: .move(edge: .bottom)))
                 }
             }
@@ -144,7 +141,7 @@ struct LoginSecondFactorPage: View {
         LoginServerHeading(
             branding: store.branding,
             host: store.host,
-            serverURL: LoginFormFeature.normalizedURL(scheme: store.scheme, host: store.host)
+            logoImageData: store.logoImageData
         ) {
             store.send(.secondFactorBackButtonTapped)
         }
@@ -180,16 +177,12 @@ struct LoginSecondFactorPage: View {
         #endif
     }
 
-    private var codeBinding: Binding<String> {
-        Binding(get: { store.code }, set: { store.send(.codeChanged($0)) })
-    }
-
     @ViewBuilder
     private var codeInput: some View {
         switch store.codeMode {
         case .authenticator:
             DSCodeBoxes(
-                code: codeBinding,
+                code: $store.code,
                 isFocused: $isCodeFocused,
                 length: CredentialRules.authenticatorCodeLength,
                 isInvalid: store.errorMessage != nil,
@@ -201,7 +194,7 @@ struct LoginSecondFactorPage: View {
         case .recovery:
             DSFieldContainer(label: L10n.Login.codeField, isFocused: isCodeFocused) {
                 TextField(
-                    text: codeBinding,
+                    text: $store.code,
                     prompt: Text(verbatim: Constants.recoveryCodePlaceholder).foregroundStyle(Color.secondaryText)
                 ) {
                     EmptyView()

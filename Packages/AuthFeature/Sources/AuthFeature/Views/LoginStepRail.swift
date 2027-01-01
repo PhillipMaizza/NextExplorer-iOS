@@ -1,15 +1,15 @@
-import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import SwiftUI
 
 struct LoginStepList: View {
-    let store: StoreOf<LoginFormFeature>
+    let currentPage: LoginFormFeature.Page
+    let onStepSelected: (LoginFormFeature.Page) -> Void
 
     var body: some View {
-        let current = LoginStep(page: store.currentPage)
-        ForEach(LoginStep.visible(on: store.currentPage), id: \.self) { step in
-            Button { store.send(.stepSelected(step.page)) } label: {
+        let current = LoginStep(page: currentPage)
+        ForEach(LoginStep.visible(on: currentPage), id: \.self) { step in
+            Button { onStepSelected(step.page) } label: {
                 LoginStepRow(step: step, state: step.state(current: current))
                     .contentShape(Rectangle())
             }
@@ -25,7 +25,10 @@ struct LoginStepList: View {
     }
 
     struct LoginStepRail: View {
-        let store: StoreOf<LoginFormFeature>
+        let currentPage: LoginFormFeature.Page
+        let isDiagnosticsOffered: Bool
+        let onServerInfoTapped: () -> Void
+        let onDiagnosticsTapped: () -> Void
 
         var body: some View {
             TouchRail {
@@ -33,15 +36,19 @@ struct LoginStepList: View {
                     .padding(.top, .space32)
                     .padding(.horizontal, .space8)
                 Spacer(minLength: .space24)
-                MacLoginFooterLinks(store: store)
-                    .environment(\.loginFooterStyle, .icons)
+                MacLoginFooterLinks(
+                    isDiagnosticsOffered: isDiagnosticsOffered,
+                    onServerInfoTapped: onServerInfoTapped,
+                    onDiagnosticsTapped: onDiagnosticsTapped
+                )
+                .environment(\.loginFooterStyle, .icons)
             }
         }
 
         private var steps: some View {
-            let current = LoginStep(page: store.currentPage)
+            let current = LoginStep(page: currentPage)
             return VStack(spacing: .space12) {
-                ForEach(LoginStep.visible(on: store.currentPage), id: \.self) { step in
+                ForEach(LoginStep.visible(on: currentPage), id: \.self) { step in
                     LoginStepTile(step: step, state: step.state(current: current))
                 }
             }
@@ -83,12 +90,10 @@ struct LoginStepList: View {
 
     #Preview("Rail, Log In") {
         LoginStepRail(
-            store: Store(initialState: LoginFormFeature.State(
-                currentPage: .credentials,
-                host: SampleServer.host
-            )) {
-                LoginFormFeature()
-            }
+            currentPage: .credentials,
+            isDiagnosticsOffered: false,
+            onServerInfoTapped: {},
+            onDiagnosticsTapped: {}
         )
         .frame(height: 900)
         .background(Color.regularChrome)
@@ -96,12 +101,10 @@ struct LoginStepList: View {
 
     #Preview("Rail, Code, dark") {
         LoginStepRail(
-            store: Store(initialState: LoginFormFeature.State(
-                currentPage: .secondFactor,
-                host: SampleServer.host
-            )) {
-                LoginFormFeature()
-            }
+            currentPage: .secondFactor,
+            isDiagnosticsOffered: true,
+            onServerInfoTapped: {},
+            onDiagnosticsTapped: {}
         )
         .frame(height: 900)
         .background(Color.regularChrome)

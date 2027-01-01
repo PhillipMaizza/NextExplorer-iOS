@@ -24,6 +24,16 @@ public struct TrashFolderFeature {
         public var text: TrashTextPreview.State = .closed
         public var notice: TrashNotice?
 
+        var now: Date {
+            @Dependency(\.date.now) var now
+            return now
+        }
+
+        var calendar: Calendar {
+            @Dependency(\.calendar) var calendar
+            return calendar
+        }
+
         public enum Mode: Equatable, Sendable {
             case browsing
             case selecting

@@ -1,6 +1,7 @@
 import AuthClient
 import ComposableArchitecture
 import CoreModels
+import DesignSystem
 import Foundation
 
 @Reducer
@@ -24,6 +25,7 @@ public struct LockFeature {
         public var problem: Problem?
         public var hovered: Hovered?
         public var accountList = AccountList.closed
+        public var addAccountCard = AddAccountCardPhase.hidden
         public var signOut: ConfirmPhase = .idle
         @Presents public var signIn: LoginFormFeature.State?
         @SharedReader(.inMemory(AccountSummary.sharedKey)) public var accounts: [AccountSummary] = []
@@ -42,8 +44,21 @@ public struct LockFeature {
             accounts.count > 1 ? accounts : []
         }
 
+        public var otherSwitchableAccounts: [AccountSummary] {
+            switchableAccounts.filter { $0.id != account.id }
+        }
+
         public var listedAccounts: [AccountSummary] {
             accounts.isEmpty ? [account] : accounts
+        }
+
+        public var isAccountListOpen: Bool {
+            get { accountList == .open }
+            set {
+                if !newValue, accountList == .open {
+                    accountList = .closed
+                }
+            }
         }
 
         public var isBusy: Bool {
@@ -73,7 +88,8 @@ public struct LockFeature {
         public let serverURL: URL
     }
 
-    public enum Action {
+    public enum Action: BindableAction {
+        case binding(BindingAction<State>)
         case ssoButtonTapped
         case ssoResponse(Result<User, AuthClientError>)
         case signInButtonTapped
@@ -114,8 +130,12 @@ public struct LockFeature {
     public init() {}
 
     public var body: some ReducerOf<Self> {
+        BindingReducer()
         Reduce { state, action in
             switch action {
+            case .binding:
+                return .none
+
             case .ssoButtonTapped:
                 guard !state.isBusy else { return .none }
                 state.ssoPhase = .signingIn
@@ -145,6 +165,7 @@ public struct LockFeature {
                 return startSignIn(&state, host: .sheet)
 
             case .inlineSignInStarted:
+                guard !state.shouldUnlockWithSSO, state.signIn == nil else { return .none }
                 return startSignIn(&state, host: .inline)
 
             case .changeServerTapped:
@@ -216,11 +237,17 @@ public struct LockFeature {
                 return .none
 
             case .accountListDismissed:
-                state.accountList = state.accountList == .closingToAdd ? .leftForAdd : .closed
+                guard state.accountList == .closingToAdd else {
+                    state.accountList = .closed
+                    return .none
+                }
+                state.accountList = .leftForAdd
+                state.addAccountCard = .shown
                 return .none
 
             case .addAccountRowTapped:
                 state.accountList = .closed
+                state.addAccountCard = .shown
                 return .none
 
             case let .accountTapped(accountID):

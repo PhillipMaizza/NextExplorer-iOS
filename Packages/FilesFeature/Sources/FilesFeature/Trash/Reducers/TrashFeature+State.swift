@@ -29,6 +29,10 @@ public extension TrashFeature.State {
             : L10n.EmptyState.noSearchMatches(searchQuery)
     }
 
+    var navigationDepth: Int {
+        [folder != nil, text.isPresented, folder?.text.isPresented == true].filter(\.self).count
+    }
+
     var isAllSelected: Bool {
         let shown = displayedItems
         return !shown.isEmpty && selectedIDs.count == shown.count

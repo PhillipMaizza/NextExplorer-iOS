@@ -164,6 +164,7 @@ import TestUtils
 
             await store.send(.browse(.root(.renameResponse(.failure(.offline))))) {
                 $0.browse.root.fileActionErrorMessage = FilesClientError.offline.userMessage
+                $0.browse.root.toast.raise(.warning(FilesClientError.offline.userMessage))
             }
         }
 

@@ -23,6 +23,10 @@ public struct SessionScratchStore: Sendable {
     }
 
     public var purge: @Sendable (_ scope: Scope) -> Void
+    public var remove: @Sendable (_ url: URL) -> Void
+    public var copy: @Sendable (_ url: URL) -> URL?
+    public var prepare: @Sendable (_ destination: URL) -> Void
+    public var move: @Sendable (_ source: URL, _ destination: URL) throws -> Void
 }
 
 public enum SessionScratchLocation {
@@ -61,14 +65,47 @@ public extension SessionScratchStore {
                 try? fileManager.removeItem(at: entry)
             }
             URLCache.shared.removeAllCachedResponses()
-        })
+        }, remove: { try? FileManager.default.removeItem(at: $0) }, copy: { kept in
+            let copy = temporaryDirectory
+                .appendingPathComponent(NetworkClient.temporaryDownloadName())
+                .appendingPathExtension(kept.pathExtension)
+            do {
+                try FileManager.default.copyItem(at: kept, to: copy)
+                return copy
+            } catch {
+                return nil
+            }
+        }, prepare: prepareDestination, move: moveFile)
+    }
+
+    private static func prepareDestination(_ destination: URL) {
+        let fileManager = FileManager.default
+        try? fileManager.createDirectory(
+            at: destination.deletingLastPathComponent(),
+            withIntermediateDirectories: true
+        )
+        try? fileManager.removeItem(at: destination)
+    }
+
+    private static func moveFile(_ source: URL, to destination: URL) throws {
+        let fileManager = FileManager.default
+        try fileManager.createDirectory(
+            at: destination.deletingLastPathComponent(),
+            withIntermediateDirectories: true
+        )
+        try? fileManager.removeItem(at: destination)
+        try fileManager.moveItem(at: source, to: destination)
     }
 }
 
 extension SessionScratchStore: DependencyKey {
     public static let liveValue: SessionScratchStore = .live()
-    public static let testValue = SessionScratchStore(purge: { _ in })
-    public static let previewValue = SessionScratchStore(purge: { _ in })
+    public static let testValue = SessionScratchStore(
+        purge: { _ in }, remove: { _ in }, copy: { _ in nil }, prepare: { _ in }, move: { _, _ in }
+    )
+    public static let previewValue = SessionScratchStore(
+        purge: { _ in }, remove: { _ in }, copy: { _ in nil }, prepare: { _ in }, move: { _, _ in }
+    )
 }
 
 public extension DependencyValues {

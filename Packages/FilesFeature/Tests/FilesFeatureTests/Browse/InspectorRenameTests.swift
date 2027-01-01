@@ -59,6 +59,7 @@ import CoreModels
                     $0.renameSheetItem = nil
                 }
                 $0.fileActionErrorMessage = FilesClientError.offline.userMessage
+                $0.toast.raise(.warning(FilesClientError.offline.userMessage))
             }
         }
     }

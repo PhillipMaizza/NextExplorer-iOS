@@ -192,9 +192,9 @@ extension SettingsFeature {
             state.versionedFiles = VersionedFilesFeature.State(serverURL: state.serverURL)
             return .none
 
-        case let .pendingSelectionChanged(category):
-            state.pendingSelection = category
-            return .none
+        case .macCategorySelected, .categoryLeft, .selectionDiscardConfirmed, .selectionDiscardCancelled,
+             .macWindowAppeared, .macWindowDisappeared, .discardPromptRequested, .licensesTapped, .promptDismissed:
+            return reduceMacWindow(&state, action)
 
         default:
             return reduceAdminPaneLeftAndOfflineDownloadButtonTapped(&state, action)

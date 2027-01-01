@@ -9,7 +9,7 @@ spec = importlib.util.spec_from_file_location("check_house_rules", SCRIPT)
 check = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(check)
 
-SOURCE = "Packages/FilesFeature/Sources/FilesFeature/Trash/TrashView.swift"
+SOURCE = "Packages/FilesFeature/Sources/FilesFeature/Trash/Views/TrashView.swift"
 TEST = "Packages/FilesFeature/Tests/FilesFeatureTests/TrashTests.swift"
 DIFF = """diff --git a/{path} b/{path}
 --- a/{path}
@@ -25,6 +25,53 @@ DIFF = """diff --git a/{path} b/{path}
 
 def lines_of(path, *texts, content=None, denylist=()):
     return check.check_lines(path, list(enumerate(texts, start=1)), content, list(denylist))
+
+
+VIEW_FILE = "Packages/AuthFeature/Sources/AuthFeature/Views/LoginRow.swift"
+VIEW_CONTENT = "struct LoginRow: View {\n}\n"
+
+
+class AgnosticViewTests(unittest.TestCase):
+    def test_a_view_reading_a_dependency_is_found(self):
+        found = lines_of(VIEW_FILE, "@Dependency(\\.date) var date", content=VIEW_CONTENT)
+        self.assertTrue(any("reads a dependency" in line for line in found))
+
+    def test_a_reducer_reading_a_dependency_passes(self):
+        found = lines_of(VIEW_FILE.replace("Views/LoginRow", "Reducers/LoginFeature"), "@Dependency(\\.date) var date", content="struct A {}\n")
+        self.assertEqual(found, [])
+
+    def test_a_leaf_view_taking_a_store_is_found_but_a_screen_passes(self):
+        leaf = lines_of(VIEW_FILE, "let store: StoreOf<LoginFeature>", content=VIEW_CONTENT)
+        screen = lines_of(VIEW_FILE.replace("LoginRow", "LoginScreen"), "let store: StoreOf<LoginFeature>", content=VIEW_CONTENT)
+        self.assertTrue(any("leaf view takes a store" in line for line in leaf))
+        self.assertEqual(screen, [])
+
+    def test_an_ad_hoc_binding_beside_a_store_is_found(self):
+        content = VIEW_CONTENT + "let store: StoreOf<A>\n"
+        found = lines_of(VIEW_FILE.replace("LoginRow", "LoginScreen"), "Binding(get: { x }, set: { _ in })", content=content)
+        self.assertTrue(any("ad hoc Binding" in line for line in found))
+
+    def test_a_new_view_file_outside_views_is_found(self):
+        outside = check.check_new_file("Packages/AuthFeature/Sources/AuthFeature/Support/Thing.swift", VIEW_CONTENT + "#Preview {}")
+        inside = check.check_new_file(VIEW_FILE, VIEW_CONTENT + "#Preview {}")
+        self.assertTrue(any("outside a Views folder" in line for line in outside))
+        self.assertEqual(inside, [])
+
+
+class ViewBaselineTests(unittest.TestCase):
+    def test_a_baselined_file_that_now_passes_or_is_gone_is_reported_but_a_violating_one_is_not(self):
+        violating = "struct LoginRow: View {\n    @Dependency(\\.date) var date\n}\n"
+        clean = "struct LoginRow: View {\n}\n"
+        saved = set(check.VIEW_BASELINE)
+        check.VIEW_BASELINE.clear()
+        check.VIEW_BASELINE.update({VIEW_FILE, "Packages/AuthFeature/Sources/AuthFeature/Views/Gone.swift"})
+        try:
+            self.assertEqual(check.check_view_baseline({VIEW_FILE: violating}),
+                             ["Packages/AuthFeature/Sources/AuthFeature/Views/Gone.swift: no longer needs its view rules allowance"])
+            self.assertTrue(any(VIEW_FILE in line for line in check.check_view_baseline({VIEW_FILE: clean})))
+        finally:
+            check.VIEW_BASELINE.clear()
+            check.VIEW_BASELINE.update(saved)
 
 
 class DiffTests(unittest.TestCase):

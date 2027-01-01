@@ -1,0 +1,108 @@
+import ComposableArchitecture
+import CoreModels
+@testable import FilesFeature
+import Testing
+import TestUtils
+
+@Suite(.isolatedDependencies)
+@MainActor
+struct SettingsMacWindowTests: SettingsFeatureTestSupport {
+    private func state(user: User, category: SettingsCategory, isThumbnailsDirty: Bool = false) -> SettingsFeature
+        .State
+    {
+        var state = makeState(user: user)
+        state.$macCategory.withLock { $0 = category }
+        if isThumbnailsDirty {
+            let loaded = ThumbnailSettings(isEnabled: true, size: 200, quality: 70, concurrency: 10)
+            var thumbnails = ThumbnailSettingsFeature.State(serverURL: serverURL)
+            thumbnails.loaded = loaded
+            thumbnails.draft = loaded
+            thumbnails.draft.size = 256
+            state.thumbnailSettings = thumbnails
+        }
+        return state
+    }
+
+    @Test(arguments: [
+        (SettingsCategory.thumbnails, false, SettingsCategory.appearance),
+        (SettingsCategory.thumbnails, true, SettingsCategory.thumbnails),
+        (SettingsCategory.apiTokens, false, SettingsCategory.apiTokens),
+        (SettingsCategory.apiTokens, true, SettingsCategory.apiTokens)
+    ])
+    func nonAdminNeverLandsOnAnAdminCategory(stored: SettingsCategory, isAdmin: Bool, shown: SettingsCategory) {
+        let state = state(user: isAdmin ? admin : user, category: stored)
+        #expect(state.visibleMacCategory == shown)
+    }
+
+    @Test
+    func selectingACategoryShowsItWhenNothingIsUnsaved() async {
+        let store = makeStore(state: state(user: admin, category: .thumbnails))
+
+        await store.send(.macCategorySelected(.files)) { $0.$macCategory.withLock { $0 = .files } }
+        await store.send(.macCategorySelected(.files))
+    }
+
+    @Test
+    func selectingAwayFromUnsavedEditsAsksAndKeepEditingStays() async {
+        let store = makeStore(state: state(user: admin, category: .thumbnails, isThumbnailsDirty: true))
+
+        await store.send(.macCategorySelected(.files)) { $0.pendingSelection = .files }
+        await store.send(.selectionDiscardCancelled) { $0.pendingSelection = nil }
+        #expect(store.state.macCategory == .thumbnails)
+    }
+
+    @Test
+    func discardOpensTheAskedCategory() async {
+        let store = makeStore(state: state(user: admin, category: .thumbnails, isThumbnailsDirty: true))
+
+        await store.send(.macCategorySelected(.files)) { $0.pendingSelection = .files }
+        await store.send(.selectionDiscardConfirmed) {
+            $0.pendingSelection = nil
+            $0.$macCategory.withLock { $0 = .files }
+        }
+        await store.send(.selectionDiscardConfirmed)
+    }
+
+    @Test
+    func leavingAnAdminPaneReleasesIt() async {
+        let store = makeStore(state: state(user: admin, category: .files, isThumbnailsDirty: true))
+
+        await store.send(.categoryLeft(.thumbnails))
+        await store.receive(\.adminPaneLeft) { $0.thumbnailSettings = nil }
+    }
+
+    @Test
+    func leavingTheAPITokensPaneDismissesIt() async {
+        var tokens = state(user: user, category: .apiTokens)
+        tokens.apiTokens = APITokensFeature.State(serverURL: serverURL)
+        let store = makeStore(state: tokens)
+
+        await store.send(.categoryLeft(.apiTokens))
+        await store.receive(\.apiTokens.dismiss) { $0.apiTokens = nil }
+    }
+
+    @Test
+    func leavingACategoryWithNothingToReleaseDoesNothing() async {
+        let store = makeStore(state: state(user: user, category: .files))
+
+        await store.send(.categoryLeft(.files))
+    }
+
+    @Test
+    func closingTheWindowReleasesThePaneUnlessItHasUnsavedEditsOrTheAccountChanged() async {
+        let store = makeStore(state: state(user: admin, category: .thumbnails))
+
+        await store.send(.macWindowAppeared) { $0.windowOwnerAccountID = $0.accountID }
+        await store.send(.macWindowDisappeared)
+        await store.receive(\.adminPaneLeft)
+
+        let dirty = makeStore(state: state(user: admin, category: .thumbnails, isThumbnailsDirty: true))
+        await dirty.send(.macWindowAppeared) { $0.windowOwnerAccountID = $0.accountID }
+        await dirty.send(.macWindowDisappeared)
+
+        var elsewhere = state(user: admin, category: .thumbnails)
+        elsewhere.windowOwnerAccountID = TestValue.other
+        let switched = makeStore(state: elsewhere)
+        await switched.send(.macWindowDisappeared)
+    }
+}

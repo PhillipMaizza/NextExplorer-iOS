@@ -43,6 +43,8 @@ public extension FilesClient {
 }
 
 extension FilesClient: DependencyKey {
+    public static let testValue = FilesClient()
+
     public static var liveValue: FilesClient {
         @Dependency(\.networkClient) var networkClient
         @Dependency(\.directoryCacheStore) var directoryCacheStore

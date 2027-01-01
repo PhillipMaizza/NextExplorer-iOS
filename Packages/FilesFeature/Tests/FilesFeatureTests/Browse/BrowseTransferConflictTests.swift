@@ -110,6 +110,7 @@ struct BrowseTransferConflictTests {
             $0.isPerformingFileAction = false
             $0.transferProgress = nil
             $0.transferErrorMessage = L10n.Trash.replaceKept(existing.name)
+            $0.toast.raise(.transferFailed(L10n.Trash.replaceKept(existing.name)))
         }
     }
 

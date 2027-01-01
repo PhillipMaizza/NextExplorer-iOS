@@ -117,6 +117,26 @@ struct SharedItemsClientLiveTests {
         client.discard()
     }
 
+    @Test("a start the uploader refuses discards the batch and rethrows")
+    func aRefusedStartDiscardsTheBatch() async throws {
+        let live = ShareUploadsClient.liveValue
+        let discarded = LockIsolated<[String]>([])
+        var uploads = live
+        uploads.start = { _ in throw CocoaError(.fileWriteUnknown) }
+        uploads.discard = { batch in
+            discarded.withValue { $0.append(batch.id) }
+            live.discard(batch)
+        }
+        let client = try SharedItemsClient.live(
+            providers: [readableProvider(named: TestFile.aPDF)], uploads: uploads, requestNotificationPermission: {}
+        )
+        _ = try await client.prepare(credentials, SampleName.photos, nil, [:]) { _ in }
+
+        #expect(throws: CocoaError.self) { try client.start() }
+
+        #expect(discarded.value.count == 1)
+    }
+
     @Test("an item with no file, such as a link, is skipped quietly")
     func aLinkIsNotAFailure() async throws {
         let link = try NSItemProvider(object: #require(URL(string: TestHost.exampleURLString)) as NSURL)

@@ -53,10 +53,10 @@ extension MainTabFeature {
     static func open(_ path: String, title: String, in state: inout State) -> Effect<Action> {
         guard ReceivedShareSpace.shareRoot(of: path) != nil else {
             state.selectedTab = .browse
-            return .send(.browse(.navigateToDirectory(path: path, title: title)))
+            return .send(.browse(.directoryOpenRequested(path: path, title: title)))
         }
         state.selectedTab = .shared
-        return .send(.sharedBrowse(.navigateToDirectory(path: path, title: title)))
+        return .send(.sharedBrowse(.directoryOpenRequested(path: path, title: title)))
     }
 
     static let recentFoldersLimit = 10

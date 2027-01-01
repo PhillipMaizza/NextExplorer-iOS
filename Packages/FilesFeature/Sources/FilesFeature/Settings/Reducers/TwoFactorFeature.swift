@@ -46,10 +46,16 @@ public struct TwoFactorFeature {
         public var isWorking = false
         public var errorMessage: String?
         public var passwordPrompt: PasswordPrompt?
+        public var qrCodePNG: Data?
 
         public init(serverURL: URL, phase: Phase = .loading) {
             self.serverURL = serverURL
             self.phase = phase
+        }
+
+        var promptPassword: String {
+            get { passwordPrompt?.password ?? "" }
+            set { passwordPrompt?.password = newValue }
         }
 
         var isPasswordPromptConfirmEnabled: Bool {
@@ -58,12 +64,14 @@ public struct TwoFactorFeature {
         }
     }
 
-    public enum Action: Equatable, Sendable {
+    public enum Action: BindableAction, Equatable, Sendable {
+        case binding(BindingAction<State>)
         case task
         case retryTapped
         case statusResponse(Result<TwoFactorStatus, FilesClientError>)
         case turnOnTapped
         case setupResponse(Result<TwoFactorSetup, FilesClientError>)
+        case qrCodeRendered(Data?)
         case codeChanged(String)
         case confirmTapped
         case confirmResponse(Result<[String], FilesClientError>)
@@ -71,7 +79,6 @@ public struct TwoFactorFeature {
         case recoveryCodesDoneTapped
         case newRecoveryCodesTapped
         case turnOffTapped
-        case passwordChanged(String)
         case passwordPromptCancelled
         case passwordPromptConfirmed
         case recoveryCodesResponse(Result<[String], FilesClientError>)
@@ -83,13 +90,18 @@ public struct TwoFactorFeature {
     private enum CancelID {
         case load
         case action
+        case qrCode
     }
 
     public init() {}
 
     public var body: some ReducerOf<Self> {
+        BindingReducer()
         Reduce { state, action in
             switch action {
+            case .binding:
+                return .none
+
             case .task, .retryTapped:
                 state.phase = .loading
                 state.errorMessage = nil
@@ -118,6 +130,12 @@ public struct TwoFactorFeature {
                 state.isWorking = false
                 state.code = ""
                 state.phase = .enrolling(setup)
+                state.qrCodePNG = nil
+                return .run { send in await send(.qrCodeRendered(Self.qrCodePNG(for: setup.uri))) }
+                    .cancellable(id: CancelID.qrCode, cancelInFlight: true)
+
+            case let .qrCodeRendered(png):
+                state.qrCodePNG = png
                 return .none
 
             case let .setupResponse(.failure(error)):
@@ -172,6 +190,7 @@ public struct TwoFactorFeature {
 
             case .cancelSetupTapped:
                 state.phase = .off
+                state.qrCodePNG = nil
                 state.code = ""
                 state.errorMessage = nil
                 state.isWorking = false
@@ -192,10 +211,6 @@ public struct TwoFactorFeature {
                 guard case .on = state.phase, !state.isWorking else { return .none }
                 state.errorMessage = nil
                 state.passwordPrompt = PasswordPrompt(action: .turnOff)
-                return .none
-
-            case let .passwordChanged(password):
-                state.passwordPrompt?.password = password
                 return .none
 
             case .passwordPromptCancelled:

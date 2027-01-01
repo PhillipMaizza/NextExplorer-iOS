@@ -24,10 +24,10 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
             }
         }
 
-        await store.send(.codeChanged(TestValue.shortCode)) { $0.code = TestValue.shortCode }
+        await store.send(.binding(.set(\.code, TestValue.shortCode))) { $0.code = TestValue.shortCode }
         #expect(calls.value.isEmpty)
 
-        await store.send(.codeChanged(TestAccount.totpCode)) { $0.code = TestAccount.totpCode }
+        await store.send(.binding(.set(\.code, TestAccount.totpCode))) { $0.code = TestAccount.totpCode }
         await store.receive(.codeSubmitButtonTapped) { $0.submitPhase = .submitting }
         try await Support.finishSuccessfulSubmit(store, clock: clock, user: user)
 
@@ -59,7 +59,7 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
             }
         }
 
-        await store.send(.codeChanged(testCase.typed)) { $0.code = testCase.typed }
+        await store.send(.binding(.set(\.code, testCase.typed))) { $0.code = testCase.typed }
 
         #expect(calls.value == 0)
     }
@@ -157,6 +157,7 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
             $0.submitPhase = .failure
             $0.errorMessage = L10n.Login.errorUnreachable
         }
+        await Support.revealError(store, clock: clock, message: L10n.Login.errorUnreachable)
         await Support.expireSubmitError(store, clock: clock)
 
         #expect(store.state.diagnostics.entries == [
@@ -182,7 +183,14 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
             $0.errorMessage = L10n.Login.errorInvalidCredentials
             $0.invalidFieldsScope = .identifierAndPassword
         }
+        await Support.revealError(
+            store,
+            clock: clock,
+            message: L10n.Login.errorInvalidCredentials,
+            highlighting: .identifierAndPassword
+        )
         await Support.expireSubmitError(store, clock: clock)
+        await Support.expireFieldHighlight(store, clock: clock)
 
         #expect(store.state.diagnostics.entries == [
             Support.entry("sign in: sending, name username shaped, 6 characters, password set"),
@@ -207,6 +215,7 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
             $0.connectionPhase = .failure
             $0.errorMessage = L10n.Login.errorServer(502)
         }
+        await Support.revealError(store, clock: clock, message: L10n.Login.errorServer(502))
         await clock.advance(by: .seconds(1))
         await store.receive(\.revertToIdle) { $0.connectionPhase = .idle }
 
@@ -240,12 +249,20 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
 
     @Test("an account already added after the code returns to the credentials page with the error")
     func accountAlreadyAddedAfterCodeReturnsToCredentials() async {
-        let store = Support.makeStore(secondFactorState(code: TestAccount.totpCode), clock: TestClock())
+        let clock = TestClock()
+        let store = Support.makeStore(secondFactorState(code: TestAccount.totpCode), clock: clock)
 
         await store.send(.accountAlreadyAdded(Self.identifier)) {
             $0.currentPage = .credentials
             $0.code = ""
             $0.errorMessage = L10n.Login.errorAccountAlreadyAdded(Self.identifier)
         }
+        await Support.revealError(
+            store,
+            clock: clock,
+            message: L10n.Login.errorAccountAlreadyAdded(Self.identifier),
+            highlighting: .identifier
+        )
+        await Support.expireFieldHighlight(store, clock: clock)
     }
 }

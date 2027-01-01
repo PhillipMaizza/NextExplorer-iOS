@@ -12,7 +12,6 @@ struct BrowsePreviewCover: View {
     @Binding var galleryCurrentItemID: String?
     @Binding var shareTarget: FileItem?
     @Binding var isDestinationPickerOnScreen: Bool
-    @Binding var toastMessage: DSToastMessage?
 
     /// Lifts a toast clear of the `previewChrome` bottom action bar.
     private static let toolbarToastInset: CGFloat = .size56
@@ -47,7 +46,6 @@ struct BrowsePreviewCover: View {
         // through the reducer so the cover dismisses before the tab switches.
         .modifier(BrowseToasts(
             store: store,
-            toastMessage: $toastMessage,
             isInPreview: true,
             extraBottomInset: Self.toolbarToastInset
         ))
@@ -62,7 +60,6 @@ struct BrowsePreviewCover: View {
         zoomContext: PreviewZoomContext(namespace: namespace, visibility: PreviewSourceVisibility()),
         galleryCurrentItemID: .constant(nil),
         shareTarget: .constant(nil),
-        isDestinationPickerOnScreen: .constant(false),
-        toastMessage: .constant(nil)
+        isDestinationPickerOnScreen: .constant(false)
     )
 }

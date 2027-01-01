@@ -100,7 +100,7 @@ struct SettingsDownloadsAndCacheTests: SettingsFeatureTestSupport {
         let store = TestStore(initialState: state) {
             SettingsFeature()
         } withDependencies: {
-            $0.cacheScope = CacheScopeSource(current: { Constants.accountA })
+            $0.cacheScope.current = { Constants.accountA }
             $0.localThumbnailStore.clearScope = { scope in uploadThumbnailClears.withValue { $0.append(scope) } }
             $0.previewCacheStore.clearAccount = { scope in previewClears.withValue { $0.append(scope) } }
         }

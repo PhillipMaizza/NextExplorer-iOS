@@ -6,7 +6,6 @@ private enum Constants {
     static let knobShadowOpacity: Double = 0.3
     static let stepperButtonWidth: CGFloat = 30
     static let stepperGlyph: CGFloat = 13
-    static let stepperMaxDigits = 6
     static let stepperShape = RoundedRectangle(cornerRadius: 9, style: .continuous)
 }
 
@@ -59,7 +58,7 @@ public struct RegularSlider: View {
         .regularDisabledDim()
         .accessibilityRepresentation {
             Slider(
-                value: Binding(get: { Double(value) }, set: { onChange(Int($0.rounded())) }),
+                value: Binding(get: { Double(value) }, set: { onChange(ValueRange.sliderValue($0)) }),
                 in: Double(range.lowerBound) ... Double(range.upperBound),
                 step: Double(step)
             ) {
@@ -68,17 +67,16 @@ public struct RegularSlider: View {
         }
     }
 
+    private var valueRange: ValueRange {
+        ValueRange(bounds: range, step: step)
+    }
+
     private var fraction: CGFloat {
-        let span = range.upperBound - range.lowerBound
-        guard span > 0 else { return 0 }
-        return CGFloat(min(max(value, range.lowerBound), range.upperBound) - range.lowerBound) / CGFloat(span)
+        CGFloat(valueRange.fraction(of: value))
     }
 
     private func commit(fraction: CGFloat) {
-        let clamped = min(max(fraction, 0), 1)
-        let raw = Double(range.lowerBound) + Double(range.upperBound - range.lowerBound) * Double(clamped)
-        let snapped = Int((raw / Double(step)).rounded()) * step
-        let next = min(max(snapped, range.lowerBound), range.upperBound)
+        let next = valueRange.snapped(fraction: Double(fraction))
         if next != value {
             onChange(next)
         }
@@ -111,7 +109,7 @@ public struct RegularStepper: View {
     public var body: some View {
         HStack(spacing: .zero) {
             stepButton(IconKit.minus, label: L10n.Common.decrease, isEnabled: value > range.lowerBound) {
-                onChange(max(value - step, range.lowerBound))
+                onChange(valueRange.stepped(from: value, direction: -1))
             }
             TextField(label, text: $text)
                 .textFieldStyle(.plain)
@@ -127,10 +125,9 @@ public struct RegularStepper: View {
                 .keyboardType(.numberPad)
             #endif
                 .onChange(of: text) { _, typed in
-                    let digits = typed.filter { $0.isASCII && $0.isWholeNumber }
-                        .prefix(Constants.stepperMaxDigits)
-                    if digits != typed[...] {
-                        text = String(digits)
+                    let digits = ValueRange.typedDigits(typed)
+                    if digits != typed {
+                        text = digits
                     }
                 }
                 .onSubmit(commit)
@@ -145,7 +142,7 @@ public struct RegularStepper: View {
                 .frame(width: .size56)
                 .padding(.horizontal, .space4)
             stepButton(IconKit.plus, label: L10n.Common.increase, isEnabled: value < range.upperBound) {
-                onChange(min(value + step, range.upperBound))
+                onChange(valueRange.stepped(from: value, direction: 1))
             }
         }
         .regularMinHeight(.regular)
@@ -162,12 +159,16 @@ public struct RegularStepper: View {
         .accessibilityLabel(label)
     }
 
+    private var valueRange: ValueRange {
+        ValueRange(bounds: range, step: step)
+    }
+
     private func commit() {
         guard let typed = Int(text) else {
             text = String(value)
             return
         }
-        let clamped = min(max(typed, range.lowerBound), range.upperBound)
+        let clamped = valueRange.clamped(typed)
         text = String(clamped)
         if clamped != value {
             onChange(clamped)

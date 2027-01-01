@@ -155,7 +155,10 @@ struct SettingsProfileSection: View {
             } else {
                 DSNavigationRow(title: L10n.Settings.rowServer, icon: IconKit.server, accessory: .none)
             }
-            SettingsClientCertificateRow(store: store)
+            SettingsClientCertificateRow(
+                detail: store.clientCertificateDetail,
+                isDisabled: store.isSigningOut
+            ) { store.send(.clientCertificateButtonTapped) }
         }
         .listRowBackground(Color.backgroundSecondary)
     }
@@ -271,4 +274,26 @@ extension StorageUsage {
             FileSizeFormat.string(capacity)
         )
     }
+}
+
+@MainActor
+private func previewAccountSections(@ViewBuilder _ section: (StoreOf<SettingsFeature>) -> some View) -> some View {
+    let store = StoreOf<SettingsFeature>(initialState: .preview) { EmptyReducer() }
+    return DSGroupedList { section(store) }
+}
+
+#Preview("Accounts") {
+    previewAccountSections { SettingsAccountsSection(store: $0) }
+}
+
+#Preview("Profile") {
+    previewAccountSections { SettingsProfileSection(store: $0) }
+}
+
+#Preview("Server admin") {
+    previewAccountSections { SettingsServerAdminSection(store: $0) }
+}
+
+#Preview("Server storage") {
+    previewAccountSections { SettingsServerStorageSection(store: $0) }
 }

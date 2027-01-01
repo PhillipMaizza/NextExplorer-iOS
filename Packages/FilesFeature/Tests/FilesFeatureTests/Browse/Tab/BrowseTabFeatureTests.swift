@@ -122,10 +122,10 @@ struct BrowseTabFeatureTests {
     func navigatingToANonEmptyPathReplacesTheEntirePathStack() async {
         let store = makeStore(makeState(pushing: ["A", TestPath.nestedLetters]))
 
-        await store.send(.navigateToDirectory(path: SampleName.photos, title: SampleName.photos)) {
+        await store.send(.directoryOpenRequested(path: SampleName.photos, title: SampleName.photos)) {
             $0.path = StackState([screen(SampleName.photos)])
         }
-        await store.send(.navigateToDirectory(path: SampleName.photos, title: SampleName.photos))
+        await store.send(.directoryOpenRequested(path: SampleName.photos, title: SampleName.photos))
     }
 
     @Test("Navigating to a folder already open lower in the stack pops back to it, loaded as it was")
@@ -134,7 +134,7 @@ struct BrowseTabFeatureTests {
         state.path[id: state.path.ids[0]]?.phase = .loaded
         let store = makeStore(state)
 
-        await store.send(.navigateToDirectory(path: "A", title: "A")) {
+        await store.send(.directoryOpenRequested(path: "A", title: "A")) {
             $0.forwardStack = [$0.path.removeLast()]
         }
     }
@@ -152,23 +152,23 @@ struct BrowseTabFeatureTests {
         }
     }
 
-    @Test("An open path request from the root is forwarded to navigateToDirectory")
+    @Test("An open path request from the root is forwarded to directoryOpenRequested")
     func openPathDelegateFromTheRootForwardsToNavigateToDirectory() async {
         let store = makeStore()
 
         await store.send(.root(.delegate(.openPath(path: SampleName.photos, title: SampleName.photos))))
-        await store.receive(\.navigateToDirectory) {
+        await store.receive(\.directoryOpenRequested) {
             $0.path[id: 0] = screen(SampleName.photos)
         }
     }
 
-    @Test("An open path request from a pushed screen is forwarded to navigateToDirectory")
+    @Test("An open path request from a pushed screen is forwarded to directoryOpenRequested")
     func openPathDelegateFromAPushedScreenForwardsToNavigateToDirectory() async {
         let state = makeState(pushing: ["A"])
         let store = makeStore(state)
 
         await store.send(.path(.element(id: state.path.ids[0], action: .delegate(.openPath(path: "", title: "Home")))))
-        await store.receive(.navigateToDirectory(path: "", title: "Home")) {
+        await store.receive(.directoryOpenRequested(path: "", title: "Home")) {
             $0.forwardStack = [$0.path.removeLast()]
         }
     }

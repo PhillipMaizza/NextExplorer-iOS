@@ -161,7 +161,7 @@ struct BrowseEmptyFolderActions: View {
     }
 
     private var pasteTitle: String {
-        BrowsePasteMenu.actionTitle(store)
+        store.pasteActionTitle
     }
 
     private func paste() {
@@ -240,7 +240,7 @@ struct BrowseEmptyFolderActions: View {
                 title: pasteTitle,
                 icon: IconKit.paste,
                 shortcut: BrowseShortcut.paste,
-                isEnabled: BrowsePasteMenu.canPaste(store),
+                isEnabled: store.canPasteHere,
                 perform: paste
             ))
         }

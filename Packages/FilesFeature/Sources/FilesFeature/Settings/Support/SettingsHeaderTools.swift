@@ -1,0 +1,234 @@
+import ComposableArchitecture
+import CoreModels
+import DesignSystem
+import Localization
+import SwiftUI
+
+enum SettingsHeaderTap: Equatable {
+    case newToken
+    case serverSave
+    case thumbnailsSave
+    case addAccessRule
+    case accessRulesSave
+    case uploadsSave
+    case ffmpegSave
+    case searchIndexDiscard
+    case searchIndexSave
+    case folderSizeDiscard
+    case folderSizeSave
+    case activityClear
+    case activitySave
+    case createUser
+    case trashMaintenance
+    case trashSave
+
+    var action: SettingsFeature.Action {
+        switch self {
+        case .newToken: .apiTokens(.presented(.newTokenTapped))
+        case .serverSave: .serverDetails(.presented(.updateTapped))
+        case .thumbnailsSave: .thumbnailSettings(.presented(.saveTapped))
+        case .addAccessRule: .accessRules(.presented(.addRuleTapped))
+        case .accessRulesSave: .accessRules(.presented(.saveTapped))
+        case .uploadsSave: .uploadSettings(.presented(.saveTapped))
+        case .ffmpegSave: .ffmpegSettings(.presented(.saveTapped))
+        case .searchIndexDiscard: .searchIndexSettings(.presented(.discardTapped))
+        case .searchIndexSave: .searchIndexSettings(.presented(.saveTapped))
+        case .folderSizeDiscard: .folderSizeSettings(.presented(.discardTapped))
+        case .folderSizeSave: .folderSizeSettings(.presented(.saveTapped))
+        case .activityClear: .activityLog(.presented(.clearTapped))
+        case .activitySave: .activityLog(.presented(.saveSettingsTapped))
+        case .createUser: .userManagement(.presented(.createUserTapped))
+        case .trashMaintenance: .trashSettings(.presented(.maintenanceTapped))
+        case .trashSave: .trashSettings(.presented(.saveTapped))
+        }
+    }
+
+    var animation: Animation? {
+        self == .addAccessRule ? DSMotion.listDiff : nil
+    }
+}
+
+enum SettingsHeaderTools: Equatable {
+    case none
+    case addAccount(servers: [AccountServer], isDisabled: Bool)
+    case newToken(isDisabled: Bool)
+    case createUser
+    case save(SaveButton)
+    case buttonAndSave(ToolButton, SaveButton)
+
+    struct SaveButton: Equatable {
+        let title: String
+        let isSaving: Bool
+        let isEnabled: Bool
+        let tap: SettingsHeaderTap
+    }
+
+    struct ToolButton: Equatable {
+        let title: String
+        var role: ButtonRole?
+        let isDisabled: Bool
+        var isRunning = false
+        let tap: SettingsHeaderTap
+    }
+}
+
+extension SettingsFeature.State {
+    func headerTools(for category: SettingsCategory) -> SettingsHeaderTools {
+        switch category {
+        case .accounts: .addAccount(servers: accountRows.servers, isDisabled: isSigningOut)
+        case .apiTokens: newTokenTools
+        case .server: serverDetailsTools
+        case .thumbnails: thumbnailTools
+        case .accessRules: accessRuleTools
+        case .uploads: uploadTools
+        case .ffmpeg: ffmpegTools
+        case .searchIndex: searchIndexTools
+        case .folderSize: folderSizeTools
+        case .activity: activityTools
+        case .users: userManagement == nil ? .none : .createUser
+        case .trash: trashTools
+        case .appearance, .files, .folders, .storage, .serverTools, .versions, .about: .none
+        }
+    }
+
+    private var newTokenTools: SettingsHeaderTools {
+        guard let tokens = apiTokens else { return .none }
+        return .newToken(isDisabled: tokens.phase != .loaded || tokens.hasReachedLimit || tokens.isWorking)
+    }
+
+    private var serverDetailsTools: SettingsHeaderTools {
+        guard let server = serverDetails else { return .none }
+        return .save(.init(
+            title: L10n.ServerDetails.updateButton,
+            isSaving: server.isSaving,
+            isEnabled: server.isSaveEnabled,
+            tap: .serverSave
+        ))
+    }
+
+    private var thumbnailTools: SettingsHeaderTools {
+        guard let thumbnails = thumbnailSettings, !thumbnails.isUnavailable else { return .none }
+        return .save(.init(
+            title: L10n.ThumbnailSettings.saveButton,
+            isSaving: thumbnails.isSaving,
+            isEnabled: thumbnails.isSaveEnabled,
+            tap: .thumbnailsSave
+        ))
+    }
+
+    private var accessRuleTools: SettingsHeaderTools {
+        guard let rules = accessRules, !rules.isUnavailable else { return .none }
+        return .buttonAndSave(
+            .init(title: L10n.AccessRules.addRule, isDisabled: rules.isSaving, tap: .addAccessRule),
+            .init(
+                title: L10n.AccessRules.saveButton,
+                isSaving: rules.isSaving,
+                isEnabled: rules.isSaveEnabled,
+                tap: .accessRulesSave
+            )
+        )
+    }
+
+    private var uploadTools: SettingsHeaderTools {
+        guard let uploads = uploadSettings, !uploads.isUnavailable else { return .none }
+        return .save(.init(
+            title: L10n.UploadSettings.saveButton,
+            isSaving: uploads.isSaving,
+            isEnabled: uploads.isSaveEnabled,
+            tap: .uploadsSave
+        ))
+    }
+
+    private var ffmpegTools: SettingsHeaderTools {
+        guard let ffmpeg = ffmpegSettings, !ffmpeg.isUnavailable else { return .none }
+        return .save(.init(
+            title: L10n.FfmpegSettings.saveButton,
+            isSaving: ffmpeg.isSaving,
+            isEnabled: ffmpeg.isSaveEnabled,
+            tap: .ffmpegSave
+        ))
+    }
+
+    private var searchIndexTools: SettingsHeaderTools {
+        guard let search = searchIndexSettings, !search.isUnavailable else { return .none }
+        return .buttonAndSave(
+            .init(
+                title: L10n.SearchIndexSettings.discardButton,
+                isDisabled: !search.isDirty || search.isSaving,
+                tap: .searchIndexDiscard
+            ),
+            .init(
+                title: L10n.SearchIndexSettings.saveButton,
+                isSaving: search.isSaving,
+                isEnabled: search.isSaveEnabled,
+                tap: .searchIndexSave
+            )
+        )
+    }
+
+    private var folderSizeTools: SettingsHeaderTools {
+        guard let sizes = folderSizeSettings, !sizes.isUnavailable else { return .none }
+        return .buttonAndSave(
+            .init(
+                title: L10n.FolderSizeSettings.discardButton,
+                isDisabled: !sizes.isDirty || sizes.isSaving,
+                tap: .folderSizeDiscard
+            ),
+            .init(
+                title: L10n.FolderSizeSettings.saveButton,
+                isSaving: sizes.isSaving,
+                isEnabled: sizes.isSaveEnabled,
+                tap: .folderSizeSave
+            )
+        )
+    }
+
+    private var activityTools: SettingsHeaderTools {
+        guard let activity = activityLog, !activity.isUnavailable, activity.phase.errorMessage == nil else {
+            return .none
+        }
+        return .buttonAndSave(
+            .init(
+                title: L10n.ActivityLog.clear,
+                role: .destructive,
+                isDisabled: activity.clearPhase.isRunning
+                    || activity.events.isEmpty && activity.submittedFilter == ActivityFilter(),
+                tap: .activityClear
+            ),
+            .init(
+                title: L10n.ActivityLog.saveButton,
+                isSaving: activity.isSavingSettings,
+                isEnabled: activity.isSaveSettingsEnabled,
+                tap: .activitySave
+            )
+        )
+    }
+
+    private var trashTools: SettingsHeaderTools {
+        guard let trash = trashSettings, !trash.isUnavailable else { return .none }
+        return .buttonAndSave(
+            .init(
+                title: L10n.TrashSettings.runMaintenance,
+                isDisabled: trash.isMaintaining || trash.zones.isEmpty,
+                isRunning: trash.isMaintaining,
+                tap: .trashMaintenance
+            ),
+            .init(
+                title: L10n.TrashSettings.saveButton,
+                isSaving: trash.isSaving,
+                isEnabled: trash.isSaveEnabled,
+                tap: .trashSave
+            )
+        )
+    }
+}
+
+extension StoreOf<SettingsFeature> {
+    func send(_ tap: SettingsHeaderTap) {
+        if let animation = tap.animation {
+            send(tap.action, animation: animation)
+        } else {
+            send(tap.action)
+        }
+    }
+}

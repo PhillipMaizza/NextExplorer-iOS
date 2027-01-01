@@ -48,7 +48,7 @@ struct BrowseScreenLifecycle: ViewModifier {
                 // Gone already (a jump replaced this screen): its element is no longer in the stack.
                 guard !Task.isCancelled else { return }
                 store.send(.onAppear)
-                store.send(.computeOfflineAvailability)
+                store.send(.offlineAvailabilityRequested)
             }
             .modifier(BrowseResultsLifecycle(store: store))
     }
@@ -72,7 +72,7 @@ private struct BrowseResultsLifecycle: ViewModifier {
                 results: (store.searchResults?.ids.elements ?? []) + store.volumeSearch.results.map(\.id),
                 offline: store.offlineItemIDs
             )) {
-                store.send(.computeSearchOnDevice)
+                store.send(.searchOnDeviceInputsChanged)
             }
             // A finished offline download can change what's available here, so refresh the badges.
             // The completion mutates shared state, so this `onChange` fires mid reduce; hop to the next
@@ -80,8 +80,8 @@ private struct BrowseResultsLifecycle: ViewModifier {
             .onOfflinePhaseChange { phase in
                 if phase == .completed {
                     Task { @MainActor in
-                        store.send(.computeOfflineAvailability)
-                        store.send(.computeSearchOnDevice)
+                        store.send(.offlineAvailabilityRequested)
+                        store.send(.searchOnDeviceInputsChanged)
                     }
                 }
             }
