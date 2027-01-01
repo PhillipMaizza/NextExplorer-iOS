@@ -11,17 +11,7 @@ public struct FFmpegSettingsFeature {
     @ObservableState
     public struct State: Equatable {
         public let serverURL: URL
-        public var loaded: FFmpegSettings?
-        public var draft = FFmpegSettings()
-        var phase: SettingsFormPhase = .idle
-        var isSaving: Bool {
-            phase.isSaving
-        }
-
-        public var errorMessage: String?
-        var isUnavailable: Bool {
-            phase.isUnavailable
-        }
+        var form = SettingsForm(draft: FFmpegSettings())
 
         public init(serverURL: URL) {
             self.serverURL = serverURL
@@ -31,21 +21,21 @@ public struct FFmpegSettingsFeature {
         /// would swallow a space in the middle of a path.
         var trimmedDraft: FFmpegSettings {
             FFmpegSettings(
-                ffmpegPath: draft.ffmpegPath.trimmingCharacters(in: .whitespaces),
-                ffprobePath: draft.ffprobePath.trimmingCharacters(in: .whitespaces)
+                ffmpegPath: form.draft.ffmpegPath.trimmingCharacters(in: .whitespaces),
+                ffprobePath: form.draft.ffprobePath.trimmingCharacters(in: .whitespaces)
             )
         }
 
         var isDirty: Bool {
-            loaded != nil && trimmedDraft != loaded
+            form.loaded != nil && trimmedDraft != form.loaded
         }
 
         /// The paths the admin changed, which is all that is sent.
         var patch: SystemSettingsPatch.FFmpegPatch {
             let trimmed = trimmedDraft
             return SystemSettingsPatch.FFmpegPatch(
-                ffmpegPath: trimmed.ffmpegPath == loaded?.ffmpegPath ? nil : trimmed.ffmpegPath,
-                ffprobePath: trimmed.ffprobePath == loaded?.ffprobePath ? nil : trimmed.ffprobePath
+                ffmpegPath: trimmed.ffmpegPath == form.loaded?.ffmpegPath ? nil : trimmed.ffmpegPath,
+                ffprobePath: trimmed.ffprobePath == form.loaded?.ffprobePath ? nil : trimmed.ffprobePath
             )
         }
 
@@ -54,7 +44,7 @@ public struct FFmpegSettingsFeature {
         }
 
         var isSaveEnabled: Bool {
-            isDirty && isValid && !isSaving
+            isDirty && isValid && !form.isSaving
         }
     }
 
@@ -82,9 +72,8 @@ public struct FFmpegSettingsFeature {
         Reduce { state, action in
             switch action {
             case .onAppear:
-                guard !state.isSaving else { return .none }
-                state.phase.beginReload()
-                state.errorMessage = nil
+                guard !state.form.isSaving else { return .none }
+                state.form.begin()
                 return .loadSettings(
                     filesClient,
                     serverURL: state.serverURL,
@@ -92,44 +81,28 @@ public struct FFmpegSettingsFeature {
                     response: { .loadResponse($0) }
                 )
 
-            case .loadResponse(.success) where state.isSaving:
+            case .loadResponse(.success) where state.form.isSaving:
                 return .none
 
             case let .loadResponse(.success(settings)):
-                state.phase = .loaded
-                guard let ffmpeg = settings.ffmpeg else {
-                    state.phase = .unavailable
-                    return .none
-                }
-                let untouched = !state.isDirty
-                state.loaded = ffmpeg
-                if untouched {
-                    state.draft = ffmpeg
-                }
+                state.form.received(settings.ffmpeg, isDirty: state.isDirty)
                 return .none
 
             case let .loadResponse(.failure(error)):
-                if state.loaded == nil {
-                    state.phase.loadFailed(error.userMessage)
-                } else {
-                    state.errorMessage = error.userMessage
-                }
+                state.form.loadFailed(error.userMessage)
                 return .none
 
             case let .ffmpegPathChanged(path):
-                state.draft.ffmpegPath = path
-                state.errorMessage = nil
+                state.form.edit { $0.ffmpegPath = path }
                 return .none
 
             case let .ffprobePathChanged(path):
-                state.draft.ffprobePath = path
-                state.errorMessage = nil
+                state.form.edit { $0.ffprobePath = path }
                 return .none
 
             case .saveButtonTapped:
                 guard state.isSaveEnabled else { return .none }
-                state.phase = .saving
-                state.errorMessage = nil
+                state.form.saving()
                 return .saveSettings(
                     filesClient,
                     serverURL: state.serverURL,
@@ -144,25 +117,16 @@ public struct FFmpegSettingsFeature {
                 )
 
             case let .saveResponse(.success(ffmpeg)):
-                state.phase = .loaded
-                state.loaded = ffmpeg
-                state.draft = ffmpeg
+                state.form.saved(ffmpeg)
                 return .send(.delegate(.saved))
 
             case let .saveResponse(.failure(error)):
-                state.phase = .loaded
-                state.errorMessage = error.userMessage
+                state.form.saveFailed(error.userMessage)
                 return .none
 
             case .delegate:
                 return .none
             }
         }
-    }
-}
-
-extension FFmpegSettingsFeature.State: ServerSettingsFormState {
-    var hasLoaded: Bool {
-        loaded != nil
     }
 }

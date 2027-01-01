@@ -150,7 +150,7 @@ struct MainTabTransferSheetTests: MainTabTestSupport {
     func clearingFinishedJobsWhileOneStillRunsKeepsThePanelOpen(queue: TransferQueue) async {
         let running = UploadsFeature.UploadJob(
             id: UUID(1), fileURL: URL(fileURLWithPath: TestPath.tmpBText), fileName: TestFile.bText,
-            destination: TestFolder.inbox, progress: 0.5, status: .uploading
+            destination: TestFolder.inbox, progress: 0.5, status: .running
         )
         let downloading = DownloadQueueFeature.DownloadJob(
             id: UUID(1),
@@ -161,7 +161,7 @@ struct MainTabTransferSheetTests: MainTabTestSupport {
                 size: 10,
                 kind: "mkv"
             ),
-            status: .downloading
+            status: .running
         )
         let store = makeQueueStore(stateWithOneCompletedJobInEachQueue {
             $0.uploads.jobs.append(running)

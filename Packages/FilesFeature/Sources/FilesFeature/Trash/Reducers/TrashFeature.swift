@@ -65,8 +65,7 @@ public struct TrashFeature {
         case selectionToggled(TrashItem.ID)
         case selectAllButtonTapped
         case selectionSwept(Set<TrashItem.ID>)
-        case sortOptionChanged(TrashSortOption)
-        case sortDirectionChanged(BrowseFeature.SortDirection)
+        case sortChanged(TrashSortOption, BrowseFeature.SortDirection)
         case searchQueryChanged(String)
         case restoreButtonTapped([TrashItem])
         case restoreToButtonTapped([TrashItem])
@@ -204,11 +203,8 @@ public struct TrashFeature {
                 state.selectedIDs = ids.intersection(state.items.ids)
                 return .none
 
-            case let .sortOptionChanged(option):
+            case let .sortChanged(option, direction):
                 state.sortOption = option
-                return .none
-
-            case let .sortDirectionChanged(direction):
                 state.sortDirection = direction
                 return .none
 

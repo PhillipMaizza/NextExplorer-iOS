@@ -10,15 +10,10 @@ public struct TransfersFeature {
         public var openDestination: String?
     }
 
-    enum OfflineRunReveal: Equatable, Sendable {
-        case hidden, pending, shown
-    }
-
     @ObservableState
     public struct State: Equatable {
         public var transferSheet: TransferQueue?
         var closedTransfers: Set<TransferQueue> = []
-        var offlineRunReveal = OfflineRunReveal.hidden
         public var uploadToast: UploadToast?
         public var downloadToast: String?
         public var deviceExport = DeviceExportFeature.State()
@@ -36,8 +31,6 @@ public struct TransfersFeature {
         case transferToastShowAllButtonTapped(TransferQueue)
         case queueActivityChanged(TransferQueue)
         case queueEmptied(TransferQueue)
-        case offlineRunChanged(isActive: Bool)
-        case offlineRunRevealElapsed
         case uploadsFinished(UploadsFeature.FinishSummary, isDestinationVisible: Bool)
         case uploadToastOpenButtonTapped(String)
         case uploadToastDismissed
@@ -55,12 +48,7 @@ public struct TransfersFeature {
         }
     }
 
-    @Dependency(\.continuousClock) var clock
     @Dependency(\.finder) var finder
-
-    enum CancelID { case offlineRunReveal }
-
-    static let offlineRevealDelay: Duration = .milliseconds(700)
 
     public init() {}
 
@@ -90,25 +78,6 @@ public struct TransfersFeature {
             case let .queueEmptied(queue):
                 if state.transferSheet == queue {
                     state.transferSheet = nil
-                }
-                return .none
-
-            case let .offlineRunChanged(isActive):
-                guard isActive else {
-                    state.offlineRunReveal = .hidden
-                    return .cancel(id: CancelID.offlineRunReveal)
-                }
-                state.offlineRunReveal = .pending
-                let clock = clock
-                return .run { send in
-                    try await clock.sleep(for: Self.offlineRevealDelay)
-                    await send(.offlineRunRevealElapsed)
-                }
-                .cancellable(id: CancelID.offlineRunReveal, cancelInFlight: true)
-
-            case .offlineRunRevealElapsed:
-                if state.offlineProgress.isActive {
-                    state.offlineRunReveal = .shown
                 }
                 return .none
 

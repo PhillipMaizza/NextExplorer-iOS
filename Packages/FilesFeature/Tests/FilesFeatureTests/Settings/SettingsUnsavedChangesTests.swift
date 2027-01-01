@@ -13,12 +13,12 @@ struct SettingsUnsavedChangesTests: SettingsFeatureTestSupport {
         #expect(!state.hasUnsavedChanges(in: .thumbnails))
 
         var thumbnails = ThumbnailSettingsFeature.State(serverURL: serverURL)
-        thumbnails.loaded = loaded
-        thumbnails.draft = loaded
+        thumbnails.form.loaded = loaded
+        thumbnails.form.draft = loaded
         state.admin.thumbnailSettings = thumbnails
         #expect(!state.hasUnsavedChanges(in: .thumbnails))
 
-        state.admin.thumbnailSettings?.draft.size = 256
+        state.admin.thumbnailSettings?.form.draft.size = 256
         #expect(state.hasUnsavedChanges(in: .thumbnails))
         #expect(!state.hasUnsavedChanges(in: .uploads))
         #expect(!state.hasUnsavedChanges(in: .users))
@@ -29,9 +29,9 @@ struct SettingsUnsavedChangesTests: SettingsFeatureTestSupport {
         let loaded = ThumbnailSettings(isEnabled: true, size: 200, quality: 70, concurrency: 10)
         var state = makeState()
         var thumbnails = ThumbnailSettingsFeature.State(serverURL: serverURL)
-        thumbnails.loaded = loaded
-        thumbnails.draft = loaded
-        thumbnails.draft.size = 256
+        thumbnails.form.loaded = loaded
+        thumbnails.form.draft = loaded
+        thumbnails.form.draft.size = 256
         state.admin.thumbnailSettings = thumbnails
         let store = makeStore(state: state)
 

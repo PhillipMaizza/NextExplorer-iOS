@@ -15,7 +15,7 @@ struct FFmpegSettingsView: View {
             title: L10n.FfmpegSettings.navigationTitle,
             subtitle: L10n.FfmpegSettings.subtitle,
             unavailableMessage: L10n.FfmpegSettings.unavailable,
-            form: store.state,
+            form: store.form,
             onAppear: { store.send(.onAppear) }
         ) {
             Card {
@@ -25,12 +25,12 @@ struct FFmpegSettingsView: View {
                     pathField(
                         title: L10n.FfmpegSettings.ffmpegPath,
                         placeholder: L10n.FfmpegSettings.ffmpegPlaceholder,
-                        text: $store.draft.ffmpegPath.sending(\.ffmpegPathChanged)
+                        text: $store.form.draft.ffmpegPath.sending(\.ffmpegPathChanged)
                     )
                     pathField(
                         title: L10n.FfmpegSettings.ffprobePath,
                         placeholder: L10n.FfmpegSettings.ffprobePlaceholder,
-                        text: $store.draft.ffprobePath.sending(\.ffprobePathChanged)
+                        text: $store.form.draft.ffprobePath.sending(\.ffprobePathChanged)
                     )
                 }
                 if !store.isValid {
@@ -40,7 +40,7 @@ struct FFmpegSettingsView: View {
                     .type(.body3(.regular), style: .tertiary)
             }
 
-            DSButton(L10n.FfmpegSettings.saveButton, style: .primary, isLoading: store.isSaving) {
+            DSButton(L10n.FfmpegSettings.saveButton, style: .primary, isLoading: store.form.isSaving) {
                 store.send(.saveButtonTapped)
             }
             .disabled(!store.isSaveEnabled)
@@ -66,9 +66,9 @@ struct FFmpegSettingsView: View {
     return NavigationStack {
         FFmpegSettingsView(store: Store(initialState: {
             var state = FFmpegSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
-            state.loaded = ffmpeg
-            state.draft = ffmpeg
-            state.phase = .loaded
+            state.form.loaded = ffmpeg
+            state.form.draft = ffmpeg
+            state.form.phase = .loaded
             return state
         }()) { FFmpegSettingsFeature() } withDependencies: {
             $0.filesClient.fetchSystemSettings = { _ in SystemSettings(ffmpeg: ffmpeg) }
@@ -81,9 +81,9 @@ struct FFmpegSettingsView: View {
     return NavigationStack {
         FFmpegSettingsView(store: Store(initialState: {
             var state = FFmpegSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
-            state.loaded = ffmpeg
-            state.draft = FFmpegSettings(ffmpegPath: "ffmpeg", ffprobePath: "")
-            state.phase = .loaded
+            state.form.loaded = ffmpeg
+            state.form.draft = FFmpegSettings(ffmpegPath: "ffmpeg", ffprobePath: "")
+            state.form.phase = .loaded
             return state
         }()) { FFmpegSettingsFeature() } withDependencies: {
             $0.filesClient.fetchSystemSettings = { _ in SystemSettings(ffmpeg: ffmpeg) }
@@ -95,7 +95,7 @@ struct FFmpegSettingsView: View {
     NavigationStack {
         FFmpegSettingsView(store: Store(initialState: {
             var state = FFmpegSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
-            state.phase = .failed(ServerSettingsPreview.errorMessage)
+            state.form.phase = .failed(ServerSettingsPreview.errorMessage)
             return state
         }()) { FFmpegSettingsFeature() } withDependencies: {
             $0.filesClient.fetchSystemSettings = { _ in throw FilesClientError.offline }
@@ -107,7 +107,7 @@ struct FFmpegSettingsView: View {
     NavigationStack {
         FFmpegSettingsView(store: Store(initialState: {
             var state = FFmpegSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
-            state.phase = .unavailable
+            state.form.phase = .unavailable
             return state
         }()) { FFmpegSettingsFeature() } withDependencies: {
             $0.filesClient.fetchSystemSettings = { _ in SystemSettings() }

@@ -64,10 +64,7 @@
 
         private func sort(by option: TrashSortOption) {
             let direction = store.sortDirection.afterTapping(option, current: store.sortOption)
-            if option != store.sortOption {
-                store.send(.sortOptionChanged(option))
-            }
-            store.send(.sortDirectionChanged(direction))
+            store.send(.sortChanged(option, direction))
         }
     }
 

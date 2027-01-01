@@ -4,6 +4,7 @@ import FilesClient
 import Foundation
 import Localization
 import NetworkClient
+import Synchronization
 
 /// The offline download engine. A session lifetime sibling of the tab features (mounted by
 /// `MainTabFeature`), so the long running download effect it starts survives the user leaving the
@@ -29,6 +30,10 @@ public struct OfflineDownloadsFeature {
             @Dependency(\.cacheScope) var cacheScope
             self.serverURL = serverURL
             scope = cacheScope.current()
+        }
+
+        func resetProgress() {
+            $progress.withLock { $0 = OfflineDownloadProgress() }
         }
     }
 
@@ -146,37 +151,40 @@ struct OfflineWalkResult: Equatable {
 /// `@unchecked Sendable` lock guarded class rather than an actor so the throttled progress callback
 /// (already rate limited in the network delegate) can record with a cheap synchronous lock rather
 /// than an `await` hop that would mean spawning a task per callback.
-final class DownloadProgressCounter: @unchecked Sendable {
-    private let lock = NSLock()
-    private var completedUnits = 0
-    private var successFiles = 0
-    private var inflight: [Int: Double] = [:]
-    private var completedKeys: Set<Int> = []
+final class DownloadProgressCounter: Sendable {
+    private struct State {
+        var completedUnits = 0
+        var successFiles = 0
+        var inflight: [Int: Double] = [:]
+        var completedKeys: Set<Int> = []
 
-    private var currentUnits: Double {
-        Double(completedUnits) + inflight.values.reduce(0, +)
+        var currentUnits: Double {
+            Double(completedUnits) + inflight.values.reduce(0, +)
+        }
     }
+
+    private let state = Mutex(State())
 
     /// Records a file's latest fractional progress (0...1, capped so a server over report can't push
     /// the bar past 100%). Returns `nil` for a late callback on an already completed file.
     func progress(key: Int, fileFraction: Double) -> (filesDone: Int, unitsDone: Double)? {
-        lock.withLock {
-            guard !completedKeys.contains(key) else { return nil }
-            inflight[key] = min(max(fileFraction, 0), 1)
-            return (successFiles, currentUnits)
+        state.withLock {
+            guard !$0.completedKeys.contains(key) else { return nil }
+            $0.inflight[key] = min(max(fileFraction, 0), 1)
+            return ($0.successFiles, $0.currentUnits)
         }
     }
 
     /// Marks a file finished: drops its fractional partial and folds a whole unit into the total.
     func complete(key: Int, success: Bool) -> (filesDone: Int, unitsDone: Double) {
-        lock.withLock {
-            inflight[key] = nil
-            completedKeys.insert(key)
-            completedUnits += 1
+        state.withLock {
+            $0.inflight[key] = nil
+            $0.completedKeys.insert(key)
+            $0.completedUnits += 1
             if success {
-                successFiles += 1
+                $0.successFiles += 1
             }
-            return (successFiles, currentUnits)
+            return ($0.successFiles, $0.currentUnits)
         }
     }
 }

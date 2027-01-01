@@ -1,6 +1,7 @@
 import CoreModels
 import Dependencies
 import Foundation
+import Synchronization
 
 /// A cached payload plus the moment it was fetched, so a feature can show a "saved copy · 5m ago"
 /// banner while offline.
@@ -218,41 +219,40 @@ extension JSONCacheStore: DependencyKey {
         )
     }
 
-    private final class InMemoryBox: @unchecked Sendable {
-        private let lock = NSLock()
-        private var entries: [String: CachedPayload] = [:]
+    private final class InMemoryBox: Sendable {
+        private let entries = Mutex<[String: CachedPayload]>([:])
 
         private func entryKey(_ scope: String, _ key: String) -> String {
             CacheLayout.key(scope, key)
         }
 
         func read(scope: String, key: String) -> CachedPayload? {
-            lock.withLock {
+            entries.withLock { entries in
                 entries[entryKey(scope, key)]
             }
         }
 
         func write(scope: String, key: String, data: Data) {
-            lock.withLock {
+            entries.withLock { entries in
                 entries[entryKey(scope, key)] = CachedPayload(data: data, fetchedAt: Date())
             }
         }
 
         func remove(scope: String, key: String) {
-            lock.withLock {
+            entries.withLock { entries in
                 entries[entryKey(scope, key)] = nil
             }
         }
 
         func clear(scope: String) {
-            lock.withLock {
+            entries.withLock { entries in
                 let prefix = CacheLayout.keyPrefix(for: scope)
                 entries = entries.filter { !$0.key.hasPrefix(prefix) }
             }
         }
 
         func clearAll() {
-            lock.withLock {
+            entries.withLock { entries in
                 entries.removeAll()
             }
         }

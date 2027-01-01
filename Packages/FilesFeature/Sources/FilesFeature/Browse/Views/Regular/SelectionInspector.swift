@@ -41,7 +41,7 @@ struct SelectionInspector: View {
                     if let location = summary.location {
                         InspectorRow(L10n.FileInfo.rowWhere, location, icon: IconKit.folderFill)
                     }
-                    InspectorRow(L10n.FileInfo.rowModified, modifiedRange(items), valueLineLimit: 2)
+                    InspectorRow(L10n.FileInfo.rowModified, modifiedRange(summary.modified), valueLineLimit: 2)
                 }
                 selectedList(items)
                 Text(L10n.FileInfo.selectionFootnote)
@@ -131,10 +131,11 @@ struct SelectionInspector: View {
         }
     }
 
-    private func modifiedRange(_ items: [FileItem]) -> String {
+    private func modifiedRange(_ range: ClosedRange<Date>?) -> String {
         let format = DateDisplayFormat(rawValue: dateFormatRaw) ?? .system
-        let dates = items.filter(\.hasKnownDate).map(\.dateModified)
-        guard let first = dates.min(), let last = dates.max() else { return L10n.Browse.noValue }
+        guard let range else { return L10n.Browse.noValue }
+        let first = range.lowerBound
+        let last = range.upperBound
         let start = format.string(from: first, includeTime: false)
         let end = format.string(from: last, includeTime: false)
         guard start != end else { return start }

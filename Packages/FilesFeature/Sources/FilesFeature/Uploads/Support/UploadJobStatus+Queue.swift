@@ -1,11 +1,11 @@
 import Foundation
 import Localization
 
-extension UploadsFeature.UploadJob.Status {
+extension TransferJobStatus {
     func queueStatus(progress: Double, timeLeft: String?, destination: String) -> TransferQueueRow.Status {
         switch self {
         case .queued: .waiting
-        case .uploading: .running(progress: progress, detail: timeLeft)
+        case .running: .running(progress: progress, detail: timeLeft)
         case .completed: .done(Self.destinationLabel(destination))
         case let .failed(message), let .interrupted(message): .failed(message)
         }

@@ -39,13 +39,7 @@ struct SearchGuide<Actions: View>: View {
     @ViewBuilder let actions: () -> Actions
 
     var body: some View {
-        GeometryReader { proxy in
-            ScrollView {
-                column
-                    .frame(maxWidth: .infinity, minHeight: proxy.size.height)
-            }
-            .scrollBounceBehavior(.basedOnSize)
-        }
+        ScrollOrCentreGuide { column }
     }
 
     private var column: some View {

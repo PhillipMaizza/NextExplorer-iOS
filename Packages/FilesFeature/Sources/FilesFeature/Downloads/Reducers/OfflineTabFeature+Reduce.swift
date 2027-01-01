@@ -41,11 +41,8 @@ extension OfflineTabFeature {
             state.searchQuery = query
             return .none
 
-        case let .sortOptionChanged(option):
+        case let .sortChanged(option, direction):
             state.sortOption = option
-            return .none
-
-        case let .sortDirectionChanged(direction):
             state.sortDirection = direction
             return .none
 

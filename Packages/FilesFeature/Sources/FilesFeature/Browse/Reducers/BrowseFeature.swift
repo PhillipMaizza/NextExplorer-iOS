@@ -77,9 +77,8 @@ public struct BrowseFeature {
         case newItem(BrowseNewItemFeature.Action)
         /// Confirm came from a full screen preview: dismiss the cover, then delete after a
         /// short settle so the list row animates out where the user can see it.
-        case deleteConfirmedFromPreview
+        case deleteConfirmedFromPreview(permanent: Bool)
         /// Delete Permanently on a confirmation that would otherwise move the item to the trash.
-        case deletePermanentlyConfirmedFromPreview
         case delete(BrowseDeleteFeature.Action)
         case extractButtonTapped(FileItem, entryPaths: [String]? = nil)
         case extractHereButtonTapped(FileItem)
@@ -101,8 +100,7 @@ public struct BrowseFeature {
         case deselectAllButtonTapped
         case bulkDeleteButtonTapped
         case bulkDeleteCancelButtonTapped
-        case bulkDeleteConfirmed
-        case bulkDeletePermanentlyConfirmed
+        case bulkDeleteConfirmed(permanent: Bool)
         case keptDeletePermanentlyConfirmed
         case bulkFavoriteButtonTapped
         case bulkFavoriteResponse(BulkFavoriteToggleResult)

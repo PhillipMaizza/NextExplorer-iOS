@@ -21,15 +21,7 @@ public struct TrashSettingsFeature {
         public var trashDraft = TrashDraft()
         public var versionsDraft = VersionsDraft()
         var phase: SettingsFormPhase = .idle
-        var isSaving: Bool {
-            phase.isSaving
-        }
-
         public var errorMessage: String?
-        var isUnavailable: Bool {
-            phase.isUnavailable
-        }
-
         public var zones: [TrashZone] = []
         public var zonesPhase: DataPhase = .idle
         public var zonesError: String?

@@ -12,12 +12,7 @@ import StoreKit
 public enum TipTransactionObserver {
     public static func run() async {
         for await update in Transaction.updates {
-            switch update {
-            case let .verified(transaction):
-                await TipTransactionSettler.settleIfTip(transaction, verificationError: nil)
-            case let .unverified(transaction, error):
-                await TipTransactionSettler.settleIfTip(transaction, verificationError: error)
-            }
+            await TipTransactionSettler.settleIfTip(update)
         }
     }
 }

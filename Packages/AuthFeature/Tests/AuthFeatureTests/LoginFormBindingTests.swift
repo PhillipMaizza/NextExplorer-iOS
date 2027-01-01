@@ -20,7 +20,7 @@ struct LoginFormBindingTests {
         )
 
         await store.send(.binding(.set(\.scheme, .https))) {
-            $0.isSchemeSetByUser = true
+            $0.schemeChoice = .chosen($0.scheme)
             $0.connectionPhase = .idle
         }
         await store.receive(\.certificate.lookUpRequested)

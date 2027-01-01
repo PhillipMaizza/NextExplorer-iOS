@@ -44,7 +44,7 @@
                 .environment(\.showBrowse, browseOpener)
                 .environment(\.showOffline, offlineOpener)
                 .environment(\.serverHost, store.browse.root.serverURL.host())
-                .monitorsDeviceNetwork()
+                .environment(\.deviceNetwork, store.session.network)
                 .environment(\.showMacSharedWithMe, sharedWithMeOpener)
                 .environment(\.showMacEnclosingFolder, enclosingFolderOpener)
                 .environment(\.showMacPreviousFolder, previousFolderOpener)

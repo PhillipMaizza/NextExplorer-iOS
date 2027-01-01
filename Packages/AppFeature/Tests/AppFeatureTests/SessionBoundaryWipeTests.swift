@@ -228,7 +228,7 @@ extension AppSuites {
                 }
                 await store.receive(\.destination.authenticated.mainTab.downloadQueue.startNextIfIdle) {
                     $0.destination.modify(\.authenticated) {
-                        $0.mainTab.downloadQueue.jobs[id: UUID(0)]?.status = .downloading
+                        $0.mainTab.downloadQueue.jobs[id: UUID(0)]?.status = .running
                         $0.mainTab.downloadQueue.jobs[id: UUID(0)]?.startedAt = MockDate.date
                     }
                 }

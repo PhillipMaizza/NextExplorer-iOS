@@ -182,4 +182,22 @@ struct SettingsPresentationTests: SettingsFeatureTestSupport {
             )
         }
     }
+
+    @Test
+    func pushingAnAdminCategoryOpensItsPaneAndPoppingOpensNothing() async {
+        let store = makeStore(state: makeState(user: admin))
+
+        await store.send(.categoryPathChanged([.thumbnails])) { $0.categoryPath = [.thumbnails] }
+        await store.receive(\.admin.paneOpened) {
+            $0.admin.thumbnailSettings = ThumbnailSettingsFeature.State(serverURL: serverURL)
+        }
+        await store.send(.categoryPathChanged([])) { $0.categoryPath = [] }
+    }
+
+    @Test
+    func pushingACategoryWithoutAPaneOpensNothing() async {
+        let store = makeStore(state: makeState(user: admin))
+
+        await store.send(.categoryPathChanged([.files])) { $0.categoryPath = [.files] }
+    }
 }

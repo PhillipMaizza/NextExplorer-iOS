@@ -17,9 +17,8 @@ extension MainTabFeature.State {
             return true
         }
         switch offlineProgress.phase {
-        case .failed: return true
-        case .preparing, .downloading: return transfers.offlineRunReveal == .shown
-        case .idle, .completed, .waitingForNetwork: return false
+        case .failed, .downloading: return true
+        case .idle, .preparing, .completed, .waitingForNetwork: return false
         }
     }
 }

@@ -130,13 +130,7 @@ struct ListingFailedGuide: View {
     }
 
     private var guide: some View {
-        GeometryReader { proxy in
-            ScrollView {
-                column
-                    .frame(maxWidth: .infinity, minHeight: proxy.size.height)
-            }
-            .scrollBounceBehavior(.basedOnSize)
-        }
+        ScrollOrCentreGuide { column }
     }
 
     private var column: some View {

@@ -33,26 +33,19 @@ struct MainTabInspectorAndActivityTests {
     }
 
     @Test(
-        "An Offline run shows its activity when it failed, and while running only once the reveal delay passed",
+        "An Offline run shows its activity while it downloads or has failed, not while it only prepares",
         arguments: [
-            (OfflineDownloadProgress.Phase.idle, TransfersFeature.OfflineRunReveal.shown, false),
-            (.completed, .shown, false),
-            (.waitingForNetwork, .shown, false),
-            (.failed("x"), .hidden, true),
-            (.preparing, .pending, false),
-            (.preparing, .shown, true),
-            (.downloading, .pending, false),
-            (.downloading, .shown, true),
+            (OfflineDownloadProgress.Phase.idle, false),
+            (.completed, false),
+            (.waitingForNetwork, false),
+            (.failed("x"), true),
+            (.preparing, false),
+            (.downloading, true),
         ]
     )
-    func offlineActivityFollowsThePhaseAndTheReveal(
-        phase: OfflineDownloadProgress.Phase,
-        reveal: TransfersFeature.OfflineRunReveal,
-        isShown: Bool
-    ) {
+    func offlineActivityFollowsThePhase(phase: OfflineDownloadProgress.Phase, isShown: Bool) {
         var state = state()
         state.$offlineProgress.withLock { $0.phase = phase }
-        state.transfers.offlineRunReveal = reveal
 
         #expect(state.showsDownloadActivity == isShown)
     }

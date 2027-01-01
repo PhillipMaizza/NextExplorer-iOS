@@ -100,15 +100,36 @@ struct SessionLifecycleFeatureTests {
 
         await store.send(.task)
         feed.yield(true)
+        await store.receive(\.connectivityChanged)
         feed.yield(false)
+        await store.receive(\.connectivityChanged) { $0.network = .disconnected }
         feed.yield(false)
+        await store.receive(\.connectivityChanged)
         feed.yield(true)
+        await store.receive(\.connectivityChanged) { $0.network = .connected }
         await store.receive(\.delegate.connectivityRestored)
         feed.yield(true)
+        await store.receive(\.connectivityChanged)
         feed.yield(false)
+        await store.receive(\.connectivityChanged) { $0.network = .disconnected }
         feed.yield(true)
+        await store.receive(\.connectivityChanged) { $0.network = .connected }
         await store.receive(\.delegate.connectivityRestored)
         feed.finish()
+        await store.finish()
+    }
+
+    @Test("Launching offline records the disconnected network so the offline guide shows")
+    func launchingOfflineRecordsTheDisconnectedNetwork() async {
+        let store = makeStore(connectivity: ConnectivityClient(isOnline: { false }, events: {
+            AsyncStream {
+                $0.yield(false)
+                $0.finish()
+            }
+        }))
+
+        await store.send(.task)
+        await store.receive(\.connectivityChanged) { $0.network = .disconnected }
         await store.finish()
     }
 
@@ -126,7 +147,9 @@ struct SessionLifecycleFeatureTests {
         feedFirst.yield(false)
         feedFirst.yield(true)
         feedSecond.yield(false)
+        await store.receive(\.connectivityChanged) { $0.network = .disconnected }
         feedSecond.yield(true)
+        await store.receive(\.connectivityChanged) { $0.network = .connected }
         await store.receive(\.delegate.connectivityRestored)
         feedFirst.finish()
         feedSecond.finish()

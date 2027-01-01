@@ -112,8 +112,7 @@
                     let option: OfflineTabFeature.SortOption = first.keyPath == \OfflineTableRow.sortSize
                         ? .size
                         : .name
-                    store.send(.sortOptionChanged(option))
-                    store.send(.sortDirectionChanged(BrowseFeature.SortDirection(first.order)))
+                    store.send(.sortChanged(option, BrowseFeature.SortDirection(first.order)))
                 }
             )
         }

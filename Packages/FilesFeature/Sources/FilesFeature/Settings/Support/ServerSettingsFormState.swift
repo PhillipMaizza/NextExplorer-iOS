@@ -2,11 +2,23 @@ import CoreModels
 import SwiftUI
 
 protocol ServerSettingsFormState {
-    var isUnavailable: Bool { get }
     var phase: SettingsFormPhase { get }
     var errorMessage: String? { get }
-    var isSaving: Bool { get }
     var hasLoaded: Bool { get }
+}
+
+extension ServerSettingsFormState {
+    var isSaving: Bool {
+        phase.isSaving
+    }
+
+    var isUnavailable: Bool {
+        phase.isUnavailable
+    }
+
+    var isLoadingFirstTime: Bool {
+        phase == .loading && !hasLoaded && !isUnavailable
+    }
 }
 
 extension ServerSettingsPage {
@@ -25,7 +37,7 @@ extension ServerSettingsPage {
             isUnavailable: form.isUnavailable,
             failureMessage: form.phase.errorMessage,
             errorMessage: form.errorMessage,
-            isLoadingFirstTime: form.phase == .loading && !form.hasLoaded && !form.isUnavailable,
+            isLoadingFirstTime: form.isLoadingFirstTime,
             isBusy: form.isSaving,
             onAppear: onAppear,
             content: content

@@ -6,6 +6,7 @@ public extension BrowseFeature.State {
         public let kinds: String
         public let totalSize: String?
         public let location: String?
+        public let modified: ClosedRange<Date>?
     }
 
     @MainActor var selectionSummary: SelectionSummary {
@@ -13,7 +14,8 @@ public extension BrowseFeature.State {
         return SelectionSummary(
             kinds: Self.kinds(of: items),
             totalSize: totalSize(of: items),
-            location: location(of: items)
+            location: location(of: items),
+            modified: Self.modified(of: items)
         )
     }
 
@@ -39,6 +41,15 @@ public extension BrowseFeature.State {
             }
         }
         return FileSizeFormat.string(total)
+    }
+
+    private static func modified(of items: [FileItem]) -> ClosedRange<Date>? {
+        var range: ClosedRange<Date>?
+        for item in items where item.hasKnownDate {
+            let date = item.dateModified
+            range = range.map { min($0.lowerBound, date) ... max($0.upperBound, date) } ?? date ... date
+        }
+        return range
     }
 
     private func location(of items: [FileItem]) -> String? {

@@ -112,7 +112,6 @@ struct ServerDetailsFeatureTests {
             $0.nameDraft = TestFolder.rivendell
             $0.$sharedBranding.withLock { $0 = saved }
         }
-        await store.receive(\.delegate)
     }
 
     @Test
@@ -143,7 +142,6 @@ struct ServerDetailsFeatureTests {
             $0.pendingLogoData = nil
             $0.$sharedBranding.withLock { $0 = saved }
         }
-        await store.receive(\.delegate)
     }
 
     @Test

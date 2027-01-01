@@ -67,7 +67,7 @@ struct DownloadQueueFeatureTests {
     /// Receives the start of the next queued job: it turns to downloading and records when it began.
     func receiveStart(_ store: TestStoreOf<DownloadQueueFeature>, id: Int) async {
         await store.receive(\.startNextIfIdle) {
-            $0.jobs[id: UUID(id)]?.status = .downloading
+            $0.jobs[id: UUID(id)]?.status = .running
             $0.jobs[id: UUID(id)]?.startedAt = MockDate.date
         }
     }
@@ -77,7 +77,7 @@ struct DownloadQueueFeatureTests {
         func overallProgressCountsSavedItemsAndTheOneInFlight() {
             var state = DownloadQueueFeature.State(serverURL: serverURL)
             #expect(state.overallProgress == nil)
-            var running = Job(id: UUID(1), item: file(TestFile.movie), status: .downloading)
+            var running = Job(id: UUID(1), item: file(TestFile.movie), status: .running)
             running.receivedBytes = 5
             running.expectedBytes = 10
             state.jobs = [
@@ -227,7 +227,7 @@ struct DownloadQueueFeatureTests {
     func progressTracksBytesAndDerivesARateAndTimeLeft() async {
         let start = MockDate.date
         let now = LockIsolated(start)
-        var running = DownloadQueueFeature.DownloadJob(id: UUID(0), item: file(TestFile.aMKV), status: .downloading)
+        var running = DownloadQueueFeature.DownloadJob(id: UUID(0), item: file(TestFile.aMKV), status: .running)
         running.startedAt = start
         var state = DownloadQueueFeature.State(serverURL: serverURL)
         state.jobs = [
@@ -268,7 +268,7 @@ struct DownloadQueueFeatureTests {
 
     @Test
     func aStreamedFolderZipReportsBytesWithoutATotal() {
-        var job = DownloadQueueFeature.DownloadJob(id: UUID(0), item: folder(SampleName.photos), status: .downloading)
+        var job = DownloadQueueFeature.DownloadJob(id: UUID(0), item: folder(SampleName.photos), status: .running)
         job.receivedBytes = 312_000_000
         job.bytesPerSecond = 1_000_000
         #expect(job.progress == nil)
@@ -278,7 +278,7 @@ struct DownloadQueueFeatureTests {
 
     @Test
     func progressTextShowsSizesAndTimeLeft() {
-        var job = DownloadQueueFeature.DownloadJob(id: UUID(0), item: file(TestFile.movie), status: .downloading)
+        var job = DownloadQueueFeature.DownloadJob(id: UUID(0), item: file(TestFile.movie), status: .running)
         job.receivedBytes = 400_000_000
         job.expectedBytes = 1_600_000_000
         job.bytesPerSecond = 10_000_000

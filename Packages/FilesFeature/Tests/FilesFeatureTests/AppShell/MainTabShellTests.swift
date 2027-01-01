@@ -71,8 +71,7 @@ struct MainTabShellTests: MainTabTestSupport {
 
     @Test("A closed transfer toast stays closed until its queue changes or Show All opens it")
     func closedTransferToastsComeBack() async {
-        let clock = TestClock()
-        let store = makeStore { $0.continuousClock = clock }
+        let store = makeStore()
 
         await store.send(.transfers(.transferToastClosed(.uploads))) { $0.transfers.closedTransfers = [.uploads] }
         await store.send(.transfers(.transferToastClosed(.downloads))) { $0.transfers.closedTransfers = [
@@ -92,17 +91,13 @@ struct MainTabShellTests: MainTabTestSupport {
         }
         await store.receive(\.offline.delegate.runChanged)
         await store.receive(\.transfers.queueActivityChanged) { $0.transfers.closedTransfers = [] }
-        await store.receive(\.transfers.offlineRunChanged) { $0.transfers.offlineRunReveal = .pending }
         await store.receive(\.offlineManage.onAppear)
         await store.receive(\.offlineManage.usagesLoaded)
-        await clock.advance(by: TransfersFeature.offlineRevealDelay)
-        await store.receive(\.transfers.offlineRunRevealElapsed) { $0.transfers.offlineRunReveal = .shown }
     }
 
-    @Test("The offline activity shows once a run has lasted past the reveal delay, and a failure at once")
-    func offlineActivityWaitsForTheRevealDelay() async {
-        let clock = TestClock()
-        let store = makeStore { $0.continuousClock = clock }
+    @Test("The offline activity shows as soon as a run is downloading and hides when it ends")
+    func offlineActivityFollowsTheRun() async {
+        let store = makeStore()
 
         await store.send(.offline(.prepared(fileCount: 2))) {
             $0.$offlineProgress.withLock {
@@ -113,15 +108,8 @@ struct MainTabShellTests: MainTabTestSupport {
         }
         await store.receive(\.offline.delegate.runChanged)
         await store.receive(\.transfers.queueActivityChanged)
-        await store.receive(\.transfers.offlineRunChanged) { $0.transfers.offlineRunReveal = .pending }
         await store.receive(\.offlineManage.onAppear)
         await store.receive(\.offlineManage.usagesLoaded)
-        #expect(!store.state.showsDownloadActivity)
-
-        await clock.advance(by: TransfersFeature.offlineRevealDelay - .milliseconds(1))
-        #expect(!store.state.showsDownloadActivity)
-        await clock.advance(by: .milliseconds(1))
-        await store.receive(\.transfers.offlineRunRevealElapsed) { $0.transfers.offlineRunReveal = .shown }
         #expect(store.state.showsDownloadActivity)
 
         await store.send(.offline(.completed)) {
@@ -129,18 +117,16 @@ struct MainTabShellTests: MainTabTestSupport {
         }
         await store.receive(\.offline.delegate.runChanged)
         await store.receive(\.transfers.queueActivityChanged)
-        await store.receive(\.transfers.offlineRunChanged) { $0.transfers.offlineRunReveal = .hidden }
         await store.receive(\.offlineManage.onAppear)
         await store.receive(\.offlineManage.usagesLoaded)
         #expect(!store.state.showsDownloadActivity)
     }
 
-    @Test("A run that ends before the delay never shows the offline activity", arguments: [
+    @Test("A run that is not downloading shows no offline activity", arguments: [
         OfflineDownloadProgress.Phase.idle, .completed, .waitingForNetwork,
     ])
     func quietPhasesShowNoActivity(phase: OfflineDownloadProgress.Phase) {
         let state = makeState {
-            $0.transfers.offlineRunReveal = .shown
             $0.$offlineProgress.withLock { $0.phase = phase }
         }
         #expect(!state.showsDownloadActivity)
@@ -162,7 +148,7 @@ struct MainTabShellTests: MainTabTestSupport {
             )
             let running = UploadsFeature.UploadJob(
                 id: UUID(1), fileURL: URL(fileURLWithPath: TestPath.tmpAText), fileName: TestFile.aText,
-                destination: TestFolder.inbox, progress: 0.5, status: .uploading
+                destination: TestFolder.inbox, progress: 0.5, status: .running
             )
             let store = makeStore(makeState { $0.uploads.jobs = [finished, running] }) {
                 $0.transferNotifications = TransferNotificationClient(
@@ -194,7 +180,7 @@ struct MainTabShellTests: MainTabTestSupport {
             let posted = LockIsolated(0)
             let running = UploadsFeature.UploadJob(
                 id: UUID(1), fileURL: URL(fileURLWithPath: TestPath.tmpAText), fileName: TestFile.aText,
-                destination: TestFolder.inbox, progress: 0.5, status: .uploading
+                destination: TestFolder.inbox, progress: 0.5, status: .running
             )
             let store = makeStore(makeState { $0.uploads.jobs = [running] }) {
                 $0.transferNotifications = TransferNotificationClient(

@@ -84,6 +84,27 @@ struct BrowseViewValuesTests {
         #expect(state.selectionSummary.location == nil)
     }
 
+    @Test("The modified range spans the oldest to the newest known date and skips unknown ones")
+    func theModifiedRangeSpansTheKnownDates() {
+        let older = BrowseFixtures.file(TestFile.aText, in: TestFolder.docs, modified: MockDate.date)
+        let newer = BrowseFixtures.file(
+            TestFile.aPDF,
+            in: TestFolder.docs,
+            modified: MockDate.date.addingTimeInterval(.day)
+        )
+        let unknown = BrowseFixtures.file(TestFile.bText, in: TestFolder.docs, modified: FileItem.unknownDate)
+        var state = BrowseFixtures.state(TestFolder.docs, items: [newer, unknown, older])
+
+        state.selectedItemIDs = [newer.id, unknown.id, older.id]
+        #expect(state.selectionSummary.modified == MockDate.date ... MockDate.date.addingTimeInterval(.day))
+
+        state.selectedItemIDs = [unknown.id]
+        #expect(state.selectionSummary.modified == nil)
+
+        state.selectedItemIDs = [older.id]
+        #expect(state.selectionSummary.modified == MockDate.date ... MockDate.date)
+    }
+
     @Test("The grid groups keep the shown items and split them by folder")
     func theGridGroupsKeepTheShownItemsAndSplitThem() {
         let state = BrowseFixtures.state(TestFolder.docs, items: [first, folder, second])

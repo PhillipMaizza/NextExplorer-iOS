@@ -9,6 +9,7 @@ public struct SessionLifecycleFeature {
     public struct State: Equatable {
         public let certificateOrigin: ClientCertificateOrigin?
         public var lastActiveSync: Date?
+        var network = DeviceNetwork.connected
 
         public init(serverURL: URL) {
             certificateOrigin = ClientCertificateOrigin(url: serverURL)
@@ -17,6 +18,7 @@ public struct SessionLifecycleFeature {
 
     public enum Action: Sendable {
         case task
+        case connectivityChanged(isOnline: Bool)
         case sceneBecameActive
         case delegate(Delegate)
 
@@ -41,6 +43,7 @@ public struct SessionLifecycleFeature {
         Reduce { state, action in
             switch action {
             case .task:
+                state.network = .connected
                 let connectivity = connectivity
                 let clientCertificateClient = clientCertificateClient
                 let certificateOrigin = state.certificateOrigin
@@ -51,16 +54,17 @@ public struct SessionLifecycleFeature {
                         }
                     },
                     .run { send in
-                        var isPreviouslyOnline = true
                         for await online in connectivity.events() {
-                            defer { isPreviouslyOnline = online }
-                            if online, !isPreviouslyOnline {
-                                await send(.delegate(.connectivityRestored))
-                            }
+                            await send(.connectivityChanged(isOnline: online))
                         }
                     }
                     .cancellable(id: CancelID.connectivity, cancelInFlight: true)
                 )
+
+            case let .connectivityChanged(isOnline):
+                let wasOffline = state.network == .disconnected
+                state.network = DeviceNetwork(isOnline: isOnline)
+                return isOnline && wasOffline ? .send(.delegate(.connectivityRestored)) : .none
 
             case .sceneBecameActive:
                 let now = date.now

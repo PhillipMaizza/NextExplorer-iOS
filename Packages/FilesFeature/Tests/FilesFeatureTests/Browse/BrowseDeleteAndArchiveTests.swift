@@ -69,7 +69,7 @@ struct BrowseDeleteAndArchiveTests {
             }
         }
 
-        await store.send(.delete(.deleteConfirmed)) {
+        await store.send(.delete(.deleteConfirmed(permanent: false))) {
             $0.isPerformingFileAction = true
             $0.delete.phase = .idle
             $0.delete.inFlight.insert(.fileAction)
@@ -96,7 +96,7 @@ struct BrowseDeleteAndArchiveTests {
             $0.filesClient.deleteItems = { _, _, _, _ in DeleteOutcome() }
         }
 
-        await store.send(.delete(.deleteConfirmed)) {
+        await store.send(.delete(.deleteConfirmed(permanent: false))) {
             $0.isPerformingFileAction = true
             $0.delete.phase = .idle
             $0.delete.inFlight.insert(.fileAction)
@@ -120,7 +120,7 @@ struct BrowseDeleteAndArchiveTests {
             $0.filesClient.deleteItems = { _, _, _, _ in throw FilesClientError.server(statusCode: 403) }
         }
 
-        await store.send(.delete(.deleteConfirmed)) {
+        await store.send(.delete(.deleteConfirmed(permanent: false))) {
             $0.isPerformingFileAction = true
             $0.delete.phase = .idle
             $0.delete.inFlight.insert(.fileAction)
@@ -150,7 +150,7 @@ struct BrowseDeleteAndArchiveTests {
             }
         }
 
-        await store.send(.deleteConfirmedFromPreview)
+        await store.send(.deleteConfirmedFromPreview(permanent: false))
         // The cover closes right away; the request waits for the settle so the row animates out of
         // the list, not in the middle of the transition.
         await store.receive(.previewDismissed)
@@ -193,7 +193,7 @@ struct BrowseDeleteAndArchiveTests {
             }
         }
 
-        await store.send(.deletePermanentlyConfirmedFromPreview)
+        await store.send(.deleteConfirmedFromPreview(permanent: true))
         await store.receive(.previewDismissed)
         await store.receive(\.delete.deleteConfirmedAfterPreview) {
             $0.isPerformingFileAction = true

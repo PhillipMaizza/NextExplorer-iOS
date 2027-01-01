@@ -21,16 +21,16 @@ struct ThumbnailSettingsView: View {
                 Text(L10n.ThumbnailSettings.subtitle)
                     .type(.body3(.regular), style: .secondary)
 
-                if store.isUnavailable {
+                if store.form.isUnavailable {
                     DSNote(L10n.ThumbnailSettings.unavailable, kind: .error)
                 } else {
                     formCard
 
-                    if let error = store.errorMessage ?? store.phase.errorMessage {
+                    if let error = store.form.errorMessage ?? store.form.phase.errorMessage {
                         DSNote(error, kind: .error)
                     }
 
-                    DSButton(L10n.ThumbnailSettings.saveButton, style: .primary, isLoading: store.isSaving) {
+                    DSButton(L10n.ThumbnailSettings.saveButton, style: .primary, isLoading: store.form.isSaving) {
                         store.send(.saveButtonTapped)
                     }
                     .disabled(!store.isSaveEnabled)
@@ -45,7 +45,7 @@ struct ThumbnailSettingsView: View {
         .navigationTitle(L10n.ThumbnailSettings.navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
         .overlay {
-            if store.phase == .loading, store.loaded == nil, !store.isUnavailable {
+            if store.form.isLoadingFirstTime {
                 DSSpinner()
             }
         }
@@ -59,7 +59,7 @@ struct ThumbnailSettingsView: View {
                     title: L10n.ThumbnailSettings.enable,
                     subtitle: L10n.ThumbnailSettings.enableHelp,
                     icon: IconKit.photo,
-                    isOn: $store.draft.isEnabled.sending(\.enabledChanged)
+                    isOn: $store.form.draft.isEnabled.sending(\.enabledChanged)
                 )
             }
 
@@ -73,7 +73,7 @@ struct ThumbnailSettingsView: View {
                         range: ThumbnailSettings.qualityRange,
                         step: ThumbnailSettings.qualityStep
                     ),
-                    value: store.draft.quality,
+                    value: store.form.draft.quality,
                     onChange: { store.send(.qualityChanged($0)) }
                 )
                 numericSection(
@@ -85,7 +85,7 @@ struct ThumbnailSettingsView: View {
                         range: ThumbnailSettings.sizeRange,
                         step: ThumbnailSettings.sizeStep
                     ),
-                    value: store.draft.size,
+                    value: store.form.draft.size,
                     onChange: { store.send(.sizeChanged($0)) }
                 )
                 numericSection(
@@ -97,12 +97,12 @@ struct ThumbnailSettingsView: View {
                         range: ThumbnailSettings.concurrencyRange,
                         step: ThumbnailSettings.concurrencyStep
                     ),
-                    value: store.draft.concurrency,
+                    value: store.form.draft.concurrency,
                     onChange: { store.send(.concurrencyChanged($0)) }
                 )
             }
-            .settingsDimmed(!store.draft.isEnabled)
-            .disabled(!store.draft.isEnabled)
+            .settingsDimmed(!store.form.draft.isEnabled)
+            .disabled(!store.form.draft.isEnabled)
         }
     }
 
@@ -159,10 +159,10 @@ private extension ThumbnailSettingsFeature.State {
         unavailable: Bool = false
     ) -> Self {
         var state = ThumbnailSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
-        state.loaded = loaded
-        state.draft = loaded ?? ThumbnailSettings()
-        state.phase = isLoading ? .loading : (unavailable ? .unavailable : (loaded != nil ? .loaded : .idle))
-        state.errorMessage = error
+        state.form.loaded = loaded
+        state.form.draft = loaded ?? ThumbnailSettings()
+        state.form.phase = isLoading ? .loading : (unavailable ? .unavailable : (loaded != nil ? .loaded : .idle))
+        state.form.errorMessage = error
         return state
     }
 }

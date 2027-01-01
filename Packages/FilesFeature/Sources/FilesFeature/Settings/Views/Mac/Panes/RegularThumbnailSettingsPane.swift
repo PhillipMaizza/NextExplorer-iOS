@@ -14,19 +14,19 @@ struct RegularThumbnailSettingsPane: View {
 
     var body: some View {
         FormPage {
-            if store.isUnavailable {
+            if store.form.isUnavailable {
                 DSNote(L10n.ThumbnailSettings.unavailable, kind: .info)
-            } else if store.phase == .loading, store.loaded == nil {
+            } else if store.form.isLoadingFirstTime {
                 DSSpinner(size: .small)
                     .frame(maxWidth: .infinity)
             } else {
                 settingsGroup
-                if let error = store.errorMessage ?? store.phase.errorMessage {
+                if let error = store.form.errorMessage ?? store.form.phase.errorMessage {
                     DSNote(error, kind: .error)
                 }
             }
         }
-        .disabled(store.isSaving)
+        .disabled(store.form.isSaving)
         .onAppear { store.send(.onAppear) }
     }
 
@@ -35,7 +35,7 @@ struct RegularThumbnailSettingsPane: View {
             RegularSwitchRow(
                 L10n.ThumbnailSettings.enable,
                 help: L10n.ThumbnailSettings.enableHelp,
-                isOn: $store.draft.isEnabled.sending(\.enabledChanged)
+                isOn: $store.form.draft.isEnabled.sending(\.enabledChanged)
             )
             Group {
                 FormRow {
@@ -47,13 +47,13 @@ struct RegularThumbnailSettingsPane: View {
                     HStack(spacing: .space12) {
                         RegularSlider(
                             label: L10n.ThumbnailSettings.quality,
-                            value: store.draft.quality,
+                            value: store.form.draft.quality,
                             range: ThumbnailSettings.qualityRange,
                             step: ThumbnailSettings.qualityStep
                         ) {
                             store.send(.qualityChanged($0))
                         }
-                        Text(store.draft.quality, format: .number)
+                        Text(store.form.draft.quality, format: .number)
                             .type(.body2(.regular), style: .secondary)
                             .monospacedDigit()
                             .frame(width: Metrics.qualityValueWidth, alignment: .trailing)
@@ -63,19 +63,19 @@ struct RegularThumbnailSettingsPane: View {
                 RegularStepperRow(
                     L10n.ThumbnailSettings.maxDimension,
                     help: L10n.ThumbnailSettings.maxDimensionHelp,
-                    value: store.draft.size,
+                    value: store.form.draft.size,
                     range: ThumbnailSettings.sizeRange,
                     step: ThumbnailSettings.sizeStep
                 ) { store.send(.sizeChanged($0)) }
                 RegularStepperRow(
                     L10n.ThumbnailSettings.concurrency,
                     help: L10n.ThumbnailSettings.concurrencyHelp,
-                    value: store.draft.concurrency,
+                    value: store.form.draft.concurrency,
                     range: ThumbnailSettings.concurrencyRange,
                     step: ThumbnailSettings.concurrencyStep
                 ) { store.send(.concurrencyChanged($0)) }
             }
-            .disabled(!store.draft.isEnabled)
+            .disabled(!store.form.draft.isEnabled)
         }
     }
 }
@@ -83,9 +83,9 @@ struct RegularThumbnailSettingsPane: View {
 #Preview("Thumbnails") {
     var state = ThumbnailSettingsFeature
         .State(serverURL: ServerSettingsPreview.serverURL)
-    state.loaded = ThumbnailSettings()
-    state.draft = ThumbnailSettings()
-    state.phase = .loaded
+    state.form.loaded = ThumbnailSettings()
+    state.form.draft = ThumbnailSettings()
+    state.form.phase = .loaded
     return RegularThumbnailSettingsPane(store: Store(initialState: state) { ThumbnailSettingsFeature() })
         .previewCanvas(.settingsWindow)
 }

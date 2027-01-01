@@ -39,7 +39,7 @@ struct BrowseTrashUndoTests {
     }
 
     func confirmDelete(_ store: TestStoreOf<BrowseFeature>, trashed: FileUndoEntry) async {
-        await store.send(.delete(.deleteConfirmed)) {
+        await store.send(.delete(.deleteConfirmed(permanent: false))) {
             $0.isPerformingFileAction = true
             $0.delete.phase = .idle
             $0.delete.inFlight.insert(.fileAction)
@@ -149,7 +149,7 @@ struct BrowseTrashUndoTests {
             }
         }
 
-        await store.send(.delete(.deletePermanentlyConfirmed)) {
+        await store.send(.delete(.deleteConfirmed(permanent: true))) {
             $0.isPerformingFileAction = true
             $0.delete.phase = .idle
             $0.delete.inFlight.insert(.fileAction)

@@ -5,9 +5,9 @@ extension DownloadQueueFeature.DownloadJob {
     ) -> TransferQueueRow.Status {
         switch status {
         case .queued: .waiting
-        case .downloading: .running(progress: progress, detail: detail())
+        case .running: .running(progress: progress, detail: detail())
         case .completed: .done(savedLabel())
-        case let .failed(message): .failed(message)
+        case let .failed(message), let .interrupted(message): .failed(message)
         }
     }
 }

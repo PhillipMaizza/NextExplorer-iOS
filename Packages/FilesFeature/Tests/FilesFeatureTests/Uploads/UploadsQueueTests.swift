@@ -102,7 +102,7 @@ struct UploadsQueueTests: UploadsTestSupport {
 
     @Test
     func enqueueingWhileBusyKeepsTheRunningJobAndAppendsTheNewOnes() async {
-        let store = makeStore(state([job(TestFile.aText, 0, .uploading, startedAt: MockDate.date)]), upload: { _, _ in
+        let store = makeStore(state([job(TestFile.aText, 0, .running, startedAt: MockDate.date)]), upload: { _, _ in
             try await suspendUntilCancelled()
             throw CancellationError()
         })
@@ -123,7 +123,7 @@ struct UploadsQueueTests: UploadsTestSupport {
     func progressEstimatesTheTimeLeftFromTheRateSoFar() async {
         let startedAt = now.addingTimeInterval(-4)
         let store = makeStore(state([
-            job(TestFile.aText, 0, .uploading, startedAt: startedAt),
+            job(TestFile.aText, 0, .running, startedAt: startedAt),
             job(TestFile.bText, 1, .queued),
         ]))
 
@@ -196,7 +196,7 @@ struct UploadsQueueTests: UploadsTestSupport {
         var queue = state()
         #expect(queue.overallProgress == nil)
 
-        var inFlight = job(TestFile.bText, 1, .uploading)
+        var inFlight = job(TestFile.bText, 1, .running)
         inFlight.progress = 0.5
         queue.jobs = [
             job(TestFile.aText, 0, .completed),
@@ -213,7 +213,7 @@ struct UploadsQueueTests: UploadsTestSupport {
     }
 
     struct BarCase: Sendable {
-        let statuses: [Job.Status]
+        let statuses: [TransferJobStatus]
         let isActive: Bool
         let isBarVisible: Bool
     }
@@ -223,7 +223,7 @@ struct UploadsQueueTests: UploadsTestSupport {
         arguments: [
             BarCase(statuses: [], isActive: false, isBarVisible: false),
             BarCase(statuses: [.queued], isActive: true, isBarVisible: true),
-            BarCase(statuses: [.uploading, .completed], isActive: true, isBarVisible: true),
+            BarCase(statuses: [.running, .completed], isActive: true, isBarVisible: true),
             BarCase(statuses: [.completed], isActive: false, isBarVisible: false),
             BarCase(statuses: [.completed, .failed("x")], isActive: false, isBarVisible: true),
         ]

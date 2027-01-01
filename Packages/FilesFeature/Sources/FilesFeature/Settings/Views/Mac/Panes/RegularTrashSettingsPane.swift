@@ -17,7 +17,7 @@ struct RegularTrashSettingsPane: View {
             isUnavailable: store.isUnavailable,
             unavailableMessage: L10n.TrashSettings.unavailable,
             failureMessage: store.phase.errorMessage,
-            isLoadingFirstTime: store.phase == .loading && store.loadedTrash == nil,
+            isLoadingFirstTime: store.isLoadingFirstTime,
             onAppear: { store.send(.onAppear) }
         ) {
             if let error = store.errorMessage {

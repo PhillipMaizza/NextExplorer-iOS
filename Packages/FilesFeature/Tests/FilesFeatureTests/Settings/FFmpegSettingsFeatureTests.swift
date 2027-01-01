@@ -39,9 +39,9 @@ struct FFmpegSettingsFeatureTests {
 
     private func loadedState(_ ffmpeg: FFmpegSettings = FFmpegSettings()) -> FFmpegSettingsFeature.State {
         var state = FFmpegSettingsFeature.State(serverURL: serverURL)
-        state.loaded = ffmpeg
-        state.draft = ffmpeg
-        state.phase = .loaded
+        state.form.loaded = ffmpeg
+        state.form.draft = ffmpeg
+        state.form.phase = .loaded
         return state
     }
 
@@ -52,11 +52,11 @@ struct FFmpegSettingsFeatureTests {
         let ffmpeg = FFmpegSettings(ffmpegPath: Constants.ffmpegPath, ffprobePath: TestPath.ffprobe)
         let store = store(settings: { SystemSettings(ffmpeg: ffmpeg) })
 
-        await store.send(.onAppear) { $0.phase = .loading }
+        await store.send(.onAppear) { $0.form.phase = .loading }
         await store.receive(\.loadResponse.success) {
-            $0.phase = .loaded
-            $0.loaded = ffmpeg
-            $0.draft = ffmpeg
+            $0.form.phase = .loaded
+            $0.form.loaded = ffmpeg
+            $0.form.draft = ffmpeg
         }
 
         #expect(!store.state.isDirty)
@@ -67,9 +67,9 @@ struct FFmpegSettingsFeatureTests {
     func aNonAdminResponseIsUnavailable() async {
         let store = store(settings: { SystemSettings() })
 
-        await store.send(.onAppear) { $0.phase = .loading }
+        await store.send(.onAppear) { $0.form.phase = .loading }
         await store.receive(\.loadResponse.success) {
-            $0.phase = .unavailable
+            $0.form.phase = .unavailable
         }
     }
 
@@ -77,8 +77,8 @@ struct FFmpegSettingsFeatureTests {
     func aLoadFailureIsTheFailedPhase() async {
         let store = store(settings: { throw FilesClientError.offline })
 
-        await store.send(.onAppear) { $0.phase = .loading }
-        await store.receive(\.loadResponse.failure) { $0.phase = .failed(L10n.Error.offline) }
+        await store.send(.onAppear) { $0.form.phase = .loading }
+        await store.receive(\.loadResponse.failure) { $0.form.phase = .failed(L10n.Error.offline) }
     }
 
     @Test
@@ -89,27 +89,27 @@ struct FFmpegSettingsFeatureTests {
         )
 
         await store.send(.onAppear)
-        await store.receive(\.loadResponse.failure) { $0.errorMessage = L10n.Error.timedOut }
+        await store.receive(\.loadResponse.failure) { $0.form.errorMessage = L10n.Error.timedOut }
     }
 
     @Test
     func reloadingKeepsAnEditInProgress() async {
         var state = loadedState()
-        state.draft.ffmpegPath = "/typed"
+        state.form.draft.ffmpegPath = "/typed"
         let store = store(state: state, settings: { SystemSettings(ffmpeg: FFmpegSettings(ffprobePath: "/server")) })
 
         await store.send(.onAppear)
         await store.receive(\.loadResponse.success) {
-            $0.loaded = FFmpegSettings(ffprobePath: "/server")
+            $0.form.loaded = FFmpegSettings(ffprobePath: "/server")
         }
 
-        #expect(store.state.draft == FFmpegSettings(ffmpegPath: "/typed"))
+        #expect(store.state.form.draft == FFmpegSettings(ffmpegPath: "/typed"))
     }
 
     @Test
     func nothingReloadsWhileASaveIsInFlight() async {
         var state = loadedState()
-        state.phase = .saving
+        state.form.phase = .saving
         let store = store(state: state)
 
         await store.send(.onAppear)
@@ -124,8 +124,8 @@ struct FFmpegSettingsFeatureTests {
     func pathsAreKeptAsTypedAndTrimmedWhenSent() async {
         let store = store(state: loadedState())
 
-        await store.send(.ffmpegPathChanged("  /usr/bin/ffmpeg ")) { $0.draft.ffmpegPath = "  /usr/bin/ffmpeg " }
-        await store.send(.ffprobePathChanged("\t/usr/bin/ffprobe")) { $0.draft.ffprobePath = "\t/usr/bin/ffprobe" }
+        await store.send(.ffmpegPathChanged("  /usr/bin/ffmpeg ")) { $0.form.draft.ffmpegPath = "  /usr/bin/ffmpeg " }
+        await store.send(.ffprobePathChanged("\t/usr/bin/ffprobe")) { $0.form.draft.ffprobePath = "\t/usr/bin/ffprobe" }
 
         #expect(store.state.trimmedDraft == FFmpegSettings(
             ffmpegPath: Constants.ffmpegPath,
@@ -136,12 +136,12 @@ struct FFmpegSettingsFeatureTests {
     @Test
     func typingClearsAShownError() async {
         var state = loadedState()
-        state.errorMessage = "Both paths must be absolute."
+        state.form.errorMessage = "Both paths must be absolute."
         let store = store(state: state)
 
         await store.send(.ffprobePathChanged("/p")) {
-            $0.draft.ffprobePath = "/p"
-            $0.errorMessage = nil
+            $0.form.draft.ffprobePath = "/p"
+            $0.form.errorMessage = nil
         }
     }
 
@@ -149,7 +149,7 @@ struct FFmpegSettingsFeatureTests {
     func aRelativePathIsInvalidAndCannotBeSaved(path: String) async {
         let store = store(state: loadedState())
 
-        await store.send(.ffmpegPathChanged(path)) { $0.draft.ffmpegPath = path }
+        await store.send(.ffmpegPathChanged(path)) { $0.form.draft.ffmpegPath = path }
         await store.send(.saveButtonTapped)
 
         #expect(!store.state.isValid)
@@ -161,7 +161,7 @@ struct FFmpegSettingsFeatureTests {
     func emptyPathsAreValidSoAnOverrideCanBeCleared() async {
         let store = store(state: loadedState(FFmpegSettings(ffmpegPath: Constants.ffmpegPath)))
 
-        await store.send(.ffmpegPathChanged("")) { $0.draft.ffmpegPath = "" }
+        await store.send(.ffmpegPathChanged("")) { $0.form.draft.ffmpegPath = "" }
 
         #expect(store.state.isValid)
         #expect(store.state.isSaveEnabled)
@@ -174,12 +174,12 @@ struct FFmpegSettingsFeatureTests {
         let echoed = FFmpegSettings(ffmpegPath: "/opt/ffmpeg", ffprobePath: "")
         let store = store(state: loadedState(), update: { _ in SystemSettings(ffmpeg: echoed) })
 
-        await store.send(.ffmpegPathChanged("/opt/ffmpeg")) { $0.draft.ffmpegPath = "/opt/ffmpeg" }
-        await store.send(.saveButtonTapped) { $0.phase = .saving }
+        await store.send(.ffmpegPathChanged("/opt/ffmpeg")) { $0.form.draft.ffmpegPath = "/opt/ffmpeg" }
+        await store.send(.saveButtonTapped) { $0.form.phase = .saving }
         await store.receive(\.saveResponse.success) {
-            $0.phase = .loaded
-            $0.loaded = echoed
-            $0.draft = echoed
+            $0.form.phase = .loaded
+            $0.form.loaded = echoed
+            $0.form.draft = echoed
         }
         await store.receive(.delegate(.saved))
 
@@ -204,11 +204,11 @@ struct FFmpegSettingsFeatureTests {
             throw FilesClientError.serverMessage(statusCode: 400, message: "Both paths must be absolute.")
         })
 
-        await store.send(.ffmpegPathChanged("/a")) { $0.draft.ffmpegPath = "/a" }
-        await store.send(.saveButtonTapped) { $0.phase = .saving }
+        await store.send(.ffmpegPathChanged("/a")) { $0.form.draft.ffmpegPath = "/a" }
+        await store.send(.saveButtonTapped) { $0.form.phase = .saving }
         await store.receive(\.saveResponse.failure) {
-            $0.phase = .loaded
-            $0.errorMessage = "Both paths must be absolute."
+            $0.form.phase = .loaded
+            $0.form.errorMessage = "Both paths must be absolute."
         }
 
         #expect(store.state.isDirty)
@@ -218,11 +218,11 @@ struct FFmpegSettingsFeatureTests {
     func anEchoWithoutFFmpegIsAFailedSave() async {
         let store = store(state: loadedState(), update: { _ in SystemSettings() })
 
-        await store.send(.ffmpegPathChanged("/a")) { $0.draft.ffmpegPath = "/a" }
-        await store.send(.saveButtonTapped) { $0.phase = .saving }
+        await store.send(.ffmpegPathChanged("/a")) { $0.form.draft.ffmpegPath = "/a" }
+        await store.send(.saveButtonTapped) { $0.form.phase = .saving }
         await store.receive(\.saveResponse.failure) {
-            $0.phase = .loaded
-            $0.errorMessage = L10n.Error.decoding
+            $0.form.phase = .loaded
+            $0.form.errorMessage = L10n.Error.decoding
         }
     }
 
@@ -249,7 +249,7 @@ struct FFmpegSettingsFeatureTests {
     ])
     func spacesAroundAPathAreTrimmedOnlyWhenItIsSent(_ testCase: TrimCase) {
         var state = loadedState()
-        state.draft = testCase.draft
+        state.form.draft = testCase.draft
 
         #expect(state.trimmedDraft == testCase.trimmed)
         #expect(state.isDirty)
@@ -276,7 +276,7 @@ struct FFmpegSettingsFeatureTests {
     ])
     func onlyTheChangedPathIsSent(_ testCase: PatchCase) {
         var state = loadedState(testCase.loaded)
-        state.draft = testCase.draft
+        state.form.draft = testCase.draft
 
         #expect(state.patch == testCase.patch)
     }

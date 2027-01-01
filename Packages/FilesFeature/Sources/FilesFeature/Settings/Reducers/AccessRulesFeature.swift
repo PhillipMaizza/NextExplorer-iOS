@@ -20,14 +20,6 @@ public struct AccessRulesFeature {
         /// Save failures only; a load failure lives in `phase`.
         public var errorMessage: String?
 
-        var isSaving: Bool {
-            phase.isSaving
-        }
-
-        var isUnavailable: Bool {
-            phase.isUnavailable
-        }
-
         public init(serverURL: URL) {
             self.serverURL = serverURL
         }
@@ -175,5 +167,11 @@ public struct AccessRulesFeature {
                 return .none
             }
         }
+    }
+}
+
+extension AccessRulesFeature.State: ServerSettingsFormState {
+    var hasLoaded: Bool {
+        loaded != nil
     }
 }

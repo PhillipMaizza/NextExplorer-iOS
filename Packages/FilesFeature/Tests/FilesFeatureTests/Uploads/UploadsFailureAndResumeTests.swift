@@ -219,7 +219,7 @@ struct UploadsFailureAndResumeTests: UploadsTestSupport {
     @Test
     func appResumedRequeuesFailedJobsAndLeavesActiveUploadsAlone() async {
         let store = makeStore(state([
-            job(TestFile.aText, 0, .uploading),
+            job(TestFile.aText, 0, .running),
             job(TestFile.bText, 1, .interrupted("connection lost")),
             job(TestFile.cText, 2, .completed),
             job(TestFile.dText, 3, .queued),
@@ -232,7 +232,7 @@ struct UploadsFailureAndResumeTests: UploadsTestSupport {
         await store.receive(\.startNextIfIdle)
         await store.finish()
 
-        #expect(store.state.jobs[id: UUID(0)]?.status == .uploading)
+        #expect(store.state.jobs[id: UUID(0)]?.status == .running)
         #expect(store.state.jobs[id: UUID(2)]?.status == .completed)
         #expect(store.state.jobs[id: UUID(3)]?.status == .queued)
         #expect(uploadCalls.value.isEmpty)
@@ -243,7 +243,7 @@ struct UploadsFailureAndResumeTests: UploadsTestSupport {
     func appResumedRestartsAnUploadThatWedgedWellPastAPlausibleTransferTime() async {
         let wedgedAt = now.addingTimeInterval(-600)
         let store = makeStore(
-            state([job(TestFile.aText, 0, .uploading, startedAt: wedgedAt), job(TestFile.bText, 1, .queued)]),
+            state([job(TestFile.aText, 0, .running, startedAt: wedgedAt), job(TestFile.bText, 1, .queued)]),
             upload: { _, _ in
                 try await suspendUntilCancelled()
                 throw CancellationError()
@@ -262,7 +262,7 @@ struct UploadsFailureAndResumeTests: UploadsTestSupport {
 
     @Test
     func anUploadJustUnderTheWedgeAgeIsLeftAlone() async {
-        let store = makeStore(state([job(TestFile.aText, 0, .uploading, startedAt: now.addingTimeInterval(-299))]))
+        let store = makeStore(state([job(TestFile.aText, 0, .running, startedAt: now.addingTimeInterval(-299))]))
 
         await store.send(.appResumed)
         await store.finish()
@@ -312,7 +312,7 @@ struct UploadsFailureAndResumeTests: UploadsTestSupport {
         let store = makeStore(state([job(
             TestFile.aText,
             0,
-            .uploading,
+            .running,
             autoRetryCount: 3,
             startedAt: now.addingTimeInterval(-600)
         )]))

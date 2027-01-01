@@ -36,7 +36,7 @@ struct BrowseBulkDeleteItemsTests {
         }
         await store.send(.itemSelectionToggled(inFolder[1].id)) { $0.selectedItemIDs = [inFolder[0].id] }
         #expect(store.state.bulkDeleteItems == inFolder)
-        await store.send(.bulkDeleteConfirmed)
+        await store.send(.bulkDeleteConfirmed(permanent: false))
         await store.receive(\.delete.bulkDeleteConfirmed) {
             $0.isBulkActionInFlight = true
             $0.delete.phase = .idle

@@ -81,11 +81,6 @@ public struct ServerDetailsFeature {
         case logoPickFailed
         case updateButtonTapped
         case saveResponse(Result<Branding, FilesClientError>)
-        case delegate(Delegate)
-
-        public enum Delegate: Equatable, Sendable {
-            case brandingUpdated(Branding)
-        }
     }
 
     @Dependency(\.filesClient) var filesClient
@@ -204,14 +199,11 @@ public struct ServerDetailsFeature {
                 state.nameDraft = branding.appName
                 state.pendingLogoData = nil
                 state.$sharedBranding.withLock { $0 = branding }
-                return .send(.delegate(.brandingUpdated(branding)))
+                return .none
 
             case let .saveResponse(.failure(error)):
                 state.isSaving = false
                 state.errorMessage = error.userMessage
-                return .none
-
-            case .delegate:
                 return .none
             }
         }

@@ -38,7 +38,7 @@ struct MainTabUploadsTests: MainTabTestSupport {
             )]
         }
         await store.receive(\.uploads.startNextIfIdle) {
-            $0.uploads.jobs[id: UUID(0)]?.status = .uploading
+            $0.uploads.jobs[id: UUID(0)]?.status = .running
             $0.uploads.jobs[id: UUID(0)]?.startedAt = MockDate.date
         }
         await store.receive(\.transfers.queueActivityChanged)
@@ -224,7 +224,7 @@ struct MainTabUploadsTests: MainTabTestSupport {
             )]
         }
         await store.receive(\.uploads.startNextIfIdle) {
-            $0.uploads.jobs[id: UUID(0)]?.status = .uploading
+            $0.uploads.jobs[id: UUID(0)]?.status = .running
             $0.uploads.jobs[id: UUID(0)]?.startedAt = MockDate.date
         }
         await store.receive(\.transfers.queueActivityChanged)

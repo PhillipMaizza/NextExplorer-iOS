@@ -37,8 +37,9 @@ extension SettingsFeature {
             return .send(.delegate(.addAccountRequested(on: serverURL)))
 
         case let .categoryPathChanged(path):
+            let pushed = path.count > state.categoryPath.count ? path.last : nil
             state.categoryPath = path
-            return .none
+            return pushed.map { open($0, in: state) } ?? .none
 
         default:
             return reduceChildDelegates(&state, action)

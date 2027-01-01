@@ -12,7 +12,7 @@ import NetworkClient
 @Reducer
 public struct DownloadQueueFeature {
     @ObservableState
-    public struct State: Equatable, Sendable {
+    public struct State: Equatable, Sendable, TransferJobQueue {
         public var serverURL: URL
         public var jobs: IdentifiedArrayOf<DownloadJob> = []
         @Shared(.inMemory(DownloadAccountScope.sharedKey)) public var downloadScope = ""
@@ -79,37 +79,22 @@ public struct DownloadQueueFeature {
                     // Save to Device takes files only: a folder has no single file to hand to Photos or Files.
                     let items = requested.filter { !$0.isDirectory }
                 #endif
-                guard !items.isEmpty else { return .none }
-                if !state.isActive {
-                    state.jobs.removeAll { $0.status.isTerminal }
-                }
-                for item in items {
-                    state.jobs.append(DownloadJob(id: uuid(), item: item, status: .queued))
-                }
-                return .send(.startNextIfIdle)
+                return enqueueJobs(&state, items.map { DownloadJob(id: uuid(), item: $0, status: .queued) })
 
             case let .enqueueSaves(requests):
-                guard !requests.isEmpty else { return .none }
-                if !state.isActive {
-                    state.jobs.removeAll { $0.status.isTerminal }
-                }
-                for request in requests {
+                return enqueueJobs(&state, requests.map { request in
                     var job = DownloadJob(id: uuid(), item: request.item, status: .queued, saveTarget: request.target)
                     job.archiveOf = request.archiveOf
-                    state.jobs.append(job)
-                }
-                return .send(.startNextIfIdle)
+                    return job
+                })
 
             case .startNextIfIdle:
-                guard state.currentJob == nil,
-                      let next = state.jobs.first(where: { $0.status == .queued })
-                else { return .none }
-                state.jobs[id: next.id]?.status = .downloading
+                guard let next = state.startNextQueued() else { return .none }
                 state.jobs[id: next.id]?.resetTransfer(startedAt: date.now)
                 return download(next, serverURL: state.serverURL, scope: state.downloadScope)
 
             case let .progress(id, progress):
-                guard var job = state.jobs[id: id], job.status == .downloading else { return .none }
+                guard var job = state.jobs[id: id], job.status == .running else { return .none }
                 job.receivedBytes = progress.receivedBytes
                 job.expectedBytes = progress.expectedBytes
                 if let startedAt = job.startedAt {
@@ -147,11 +132,10 @@ public struct DownloadQueueFeature {
 
             case let .cancelJobButtonTapped(id):
                 discardStaged(state.jobs[id: id].map { [$0] } ?? [])
-                let wasPending = state.jobs[id: id].map { !$0.status.isTerminal } ?? false
-                state.jobs.remove(id: id)
+                let drained = state.removeJob(id: id)
                 // Cancelling the last pending job means no download response will announce the
                 // drain, so items that already landed still need their confirmation and refresh.
-                let finished: Effect<Action> = wasPending && !state.isActive && state.savedCount > 0
+                let finished: Effect<Action> = drained
                     ? .send(.delegate(.queueFinished(state.finishSummary)))
                     : .none
                 return .merge(.cancel(id: CancelID.job(id)), .send(.startNextIfIdle), finished, emptied(state))
@@ -159,7 +143,7 @@ public struct DownloadQueueFeature {
             case .cancelAllButtonTapped:
                 discardStaged(Array(state.jobs))
                 let cancels = state.jobs.map { Effect<Action>.cancel(id: CancelID.job($0.id)) }
-                let finished: Effect<Action> = state.isActive && state.savedCount > 0
+                let finished: Effect<Action> = state.hasLandedWhileActive
                     ? .send(.delegate(.queueFinished(state.finishSummary)))
                     : .none
                 state.jobs.removeAll()
@@ -170,26 +154,19 @@ public struct DownloadQueueFeature {
                 return .merge(.cancel(id: CancelID.transfers), .run { _ in deviceSaver.discardAll() })
 
             case let .retryButtonTapped(id):
-                guard state.jobs[id: id]?.status.isFailed == true else { return .none }
-                state.jobs[id: id]?.status = .queued
-                state.jobs[id: id]?.resetTransfer(startedAt: nil)
+                guard state.requeueFailed(id: id, reset: { $0.resetTransfer(startedAt: nil) }) else { return .none }
                 return .send(.startNextIfIdle)
 
             case .retryAllFailedButtonTapped:
-                let failed = state.jobs.filter(\.status.isFailed)
-                guard !failed.isEmpty else { return .none }
-                for job in failed {
-                    state.jobs[id: job.id]?.status = .queued
-                    state.jobs[id: job.id]?.resetTransfer(startedAt: nil)
-                }
+                guard state.requeueFailed(reset: { $0.resetTransfer(startedAt: nil) }) else { return .none }
                 return .send(.startNextIfIdle)
 
             case .clearFinishedButtonTapped:
-                state.jobs.removeAll { $0.status.isTerminal }
+                state.removeJobs { $0.isTerminal }
                 return emptied(state)
 
             case .clearCompletedButtonTapped:
-                state.jobs.removeAll { $0.status == .completed }
+                state.removeJobs { $0 == .completed }
                 return emptied(state)
 
             case .delegate:
@@ -200,6 +177,11 @@ public struct DownloadQueueFeature {
 }
 
 private extension DownloadQueueFeature {
+    func enqueueJobs(_ state: inout State, _ jobs: [DownloadJob]) -> Effect<Action> {
+        guard state.enqueue(jobs) else { return .none }
+        return .send(.startNextIfIdle)
+    }
+
     func emptied(_ state: State) -> Effect<Action> {
         state.jobs.isEmpty ? .send(.delegate(.queueEmptied)) : .none
     }

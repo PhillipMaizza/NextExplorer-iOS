@@ -46,7 +46,7 @@ extension DownloadQueueFeatureTests {
         var state = DownloadQueueFeature.State(serverURL: serverURL)
         state.jobs = [
             Job(id: UUID(0), item: file(TestFile.aMKV), status: .completed),
-            Job(id: UUID(1), item: file(TestFile.bMKV), status: .downloading),
+            Job(id: UUID(1), item: file(TestFile.bMKV), status: .running),
         ]
         let store = makeStore(state)
 
@@ -60,7 +60,7 @@ extension DownloadQueueFeatureTests {
         var state = DownloadQueueFeature.State(serverURL: serverURL)
         state.jobs = [
             Job(id: UUID(0), item: file(TestFile.aMKV), status: .completed),
-            Job(id: UUID(1), item: file(TestFile.bMKV), status: .downloading),
+            Job(id: UUID(1), item: file(TestFile.bMKV), status: .running),
             Job(id: UUID(2), item: file("c.mkv"), status: .queued),
         ]
         let store = makeStore(state) {
@@ -93,7 +93,7 @@ extension DownloadQueueFeatureTests {
         var state = DownloadQueueFeature.State(serverURL: serverURL)
         state.jobs = [
             Job(id: UUID(0), item: file(TestFile.aMKV), status: .completed),
-            Job(id: UUID(1), item: file(TestFile.bMKV), status: .downloading),
+            Job(id: UUID(1), item: file(TestFile.bMKV), status: .running),
         ]
         let store = makeStore(state)
         await store.send(.cancelAllButtonTapped) { $0.jobs = [] }

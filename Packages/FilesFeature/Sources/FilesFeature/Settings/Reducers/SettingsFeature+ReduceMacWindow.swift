@@ -16,12 +16,11 @@ extension SettingsFeature {
         switch action {
         case let .macCategorySelected(category):
             guard category != state.visibleMacCategory else { return .none }
-            if state.hasUnsavedChanges(inCategory: state.visibleMacCategory) {
+            guard !state.hasUnsavedChanges(inCategory: state.visibleMacCategory) else {
                 state.pendingSelection = category
-            } else {
-                state.$macCategory.withLock { $0 = category }
+                return .none
             }
-            return .none
+            return show(category, in: &state)
 
         case let .categoryLeft(category):
             return release(category, in: state)
@@ -29,8 +28,7 @@ extension SettingsFeature {
         case .selectionDiscardConfirmed:
             guard let category = state.pendingSelection else { return .none }
             state.pendingSelection = nil
-            state.$macCategory.withLock { $0 = category }
-            return .none
+            return show(category, in: &state)
 
         case .selectionDiscardCancelled:
             state.pendingSelection = nil
@@ -52,7 +50,7 @@ extension SettingsFeature {
 
         case .macWindowAppeared:
             state.windowOwnerAccountID = state.accountID
-            return .none
+            return open(state.visibleMacCategory, in: state)
 
         case .macWindowDisappeared:
             guard state.accountID == state.windowOwnerAccountID,
@@ -61,6 +59,21 @@ extension SettingsFeature {
 
         default:
             return .none
+        }
+    }
+
+    private func show(_ category: SettingsCategory, in state: inout State) -> Effect<Action> {
+        state.$macCategory.withLock { $0 = category }
+        return open(category, in: state)
+    }
+
+    func open(_ category: SettingsCategory, in state: State) -> Effect<Action> {
+        if let pane = category.adminPane {
+            state.admin.isOpen(pane) ? .none : .send(.admin(.paneOpened(pane)))
+        } else if category == .apiTokens, state.security.apiTokens == nil {
+            .send(.security(.apiTokensButtonTapped))
+        } else {
+            .none
         }
     }
 

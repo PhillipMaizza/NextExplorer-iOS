@@ -55,7 +55,7 @@ struct AccessRulesView: View {
         .navigationBarTitleDisplayMode(.inline)
         .scrollDismissesKeyboard(.interactively)
         .overlay {
-            if store.phase == .loading, store.loaded == nil, !store.isUnavailable {
+            if store.isLoadingFirstTime {
                 DSSpinner()
             }
         }

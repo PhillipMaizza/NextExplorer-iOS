@@ -26,12 +26,8 @@ enum TipTransactionSettler {
     /// Returns whether the transaction was verified.
     @discardableResult
     static func settle(_ result: VerificationResult<Transaction>) async -> Bool {
-        switch result {
-        case let .verified(transaction):
-            await settle(transaction, verificationError: nil)
-        case let .unverified(transaction, error):
-            await settle(transaction, verificationError: error)
-        }
+        let (transaction, error) = result.transactionAndError
+        return await settle(transaction, verificationError: error)
     }
 
     @discardableResult
@@ -49,5 +45,19 @@ enum TipTransactionSettler {
     static func settleIfTip(_ transaction: some TipSettleable, verificationError: (any Error)?) async {
         guard TipProductID.all.contains(transaction.productID) else { return }
         await settle(transaction, verificationError: verificationError)
+    }
+
+    static func settleIfTip(_ result: VerificationResult<Transaction>) async {
+        let (transaction, error) = result.transactionAndError
+        await settleIfTip(transaction, verificationError: error)
+    }
+}
+
+private extension VerificationResult<Transaction> {
+    var transactionAndError: (Transaction, (any Error)?) {
+        switch self {
+        case let .verified(transaction): (transaction, nil)
+        case let .unverified(transaction, error): (transaction, error)
+        }
     }
 }

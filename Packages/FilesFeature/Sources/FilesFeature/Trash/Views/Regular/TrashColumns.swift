@@ -96,7 +96,7 @@ struct TrashCell: View {
         ForEach(store.displayedItems) { item in
             HStack(spacing: .space16) {
                 ForEach(TrashSortOption.displayOrder, id: \.self) { column in
-                    TrashCell(column: column, item: item, now: .now, calendar: .current)
+                    TrashCell(column: column, item: item, now: store.now, calendar: store.calendar)
                 }
             }
         }

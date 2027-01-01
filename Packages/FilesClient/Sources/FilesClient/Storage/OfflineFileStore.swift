@@ -1,6 +1,7 @@
 import CoreModels
 import Dependencies
 import Foundation
+import Synchronization
 
 /// Feature facing handle to the durable offline store. Reads (`localURL`) are also done inside
 /// `FilesService` so `previewFile`, `downloadRawFile` and streaming serve a pinned copy transparently;
@@ -205,12 +206,8 @@ extension OfflineFileStore: DependencyKey {
         )
     }
 
-    private final class InMemoryBox: @unchecked Sendable {
-        private let lock = NSLock()
-        private var roots: [OfflinePinnedRoot] = []
-        private var interrupted = false
-        private var lastSync: Date?
-        private var listings: [String: CachedDirectory] = [:]
+    private final class InMemoryBox: Sendable {
+        private let state = Mutex(InMemoryState())
         private let localURLs: [String: URL]
 
         init(localURLs: [String: URL]) {
@@ -218,70 +215,50 @@ extension OfflineFileStore: DependencyKey {
         }
 
         func localURL(for path: String) -> URL? {
-            lock.withLock {
-                localURLs[path]
-            }
+            localURLs[path]
         }
 
         func pinnedRoots() -> [OfflinePinnedRoot] {
-            lock.withLock {
-                roots
-            }
+            state.withLock { $0.roots }
         }
 
         func setPinnedRoots(_ newRoots: [OfflinePinnedRoot]) {
-            lock.withLock {
-                roots = newRoots
-            }
+            state.withLock { $0.roots = newRoots }
         }
 
         func removeRoot(path: String) {
-            lock.withLock {
-                roots = roots.takingOff(path)
-            }
+            state.withLock { $0.roots = $0.roots.takingOff(path) }
         }
 
         func saveListing(_ directory: CachedDirectory) {
-            lock.withLock {
-                listings[directory.path] = directory
-            }
+            state.withLock { $0.listings[directory.path] = directory }
         }
 
         func listing(_ path: String) -> CachedDirectory? {
-            lock.withLock {
-                listings[path]
-            }
+            state.withLock { $0.listings[path] }
         }
 
         func removeAll() {
-            lock.withLock {
-                roots = []
-                listings = [:]
+            state.withLock {
+                $0.roots = []
+                $0.listings = [:]
             }
         }
 
         func setInterrupted(_ value: Bool) {
-            lock.withLock {
-                interrupted = value
-            }
+            state.withLock { $0.interrupted = value }
         }
 
         func wasInterrupted() -> Bool {
-            lock.withLock {
-                interrupted
-            }
+            state.withLock { $0.interrupted }
         }
 
         func lastAutoSyncAt() -> Date? {
-            lock.withLock {
-                lastSync
-            }
+            state.withLock { $0.lastSync }
         }
 
         func setLastAutoSyncAt(_ date: Date) {
-            lock.withLock {
-                lastSync = date
-            }
+            state.withLock { $0.lastSync = date }
         }
     }
 }
@@ -291,4 +268,11 @@ public extension DependencyValues {
         get { self[OfflineFileStore.self] }
         set { self[OfflineFileStore.self] = newValue }
     }
+}
+
+private struct InMemoryState {
+    var roots: [OfflinePinnedRoot] = []
+    var interrupted = false
+    var lastSync: Date?
+    var listings: [String: CachedDirectory] = [:]
 }

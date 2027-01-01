@@ -270,9 +270,6 @@ public struct MainTabFeature {
         .onChange(of: { $0.downloadQueue.isActive || $0.offlineProgress.isActive }) { _, _ in
             Reduce { _, _ in .send(.transfers(.queueActivityChanged(.downloads))) }
         }
-        .onChange(of: { $0.offlineProgress.isActive }) { _, isActive in
-            Reduce { _, _ in .send(.transfers(.offlineRunChanged(isActive: isActive))) }
-        }
         #if os(macOS)
         .onChange(of: \.uploads.remainingCount) { old, new in
             Reduce { state, _ in uploadsNotification(state, old: old, new: new) }

@@ -1,6 +1,7 @@
 import CoreModels
 import Dependencies
 import Foundation
+import Synchronization
 
 public struct DirectoryCacheStore: Sendable {
     public var read: @Sendable (_ serverURL: URL, _ path: String) -> CachedDirectory?
@@ -278,9 +279,8 @@ extension DirectoryCacheStore: DependencyKey {
         )
     }
 
-    private final class InMemoryBox: @unchecked Sendable {
-        private let lock = NSLock()
-        private var entries: [String: CachedDirectory] = [:]
+    private final class InMemoryBox: Sendable {
+        private let entries = Mutex<[String: CachedDirectory]>([:])
 
         private func key(_ scope: String, _ serverURL: URL, _ path: String) -> String {
             CacheLayout.key(
@@ -291,19 +291,19 @@ extension DirectoryCacheStore: DependencyKey {
         }
 
         func read(scope: String, serverURL: URL, path: String) -> CachedDirectory? {
-            lock.withLock {
+            entries.withLock { entries in
                 entries[key(scope, serverURL, path)]
             }
         }
 
         func write(scope: String, serverURL: URL, path: String, entry: CachedDirectory) {
-            lock.withLock {
+            entries.withLock { entries in
                 entries[key(scope, serverURL, path)] = entry
             }
         }
 
         func touch(scope: String, serverURL: URL, path: String, expectedETag: String?, fetchedAt: Date) {
-            lock.withLock {
+            entries.withLock { entries in
                 let entryKey = key(scope, serverURL, path)
                 guard let current = entries[entryKey], current.etag == expectedETag else { return }
                 entries[entryKey] = current.refreshed(at: fetchedAt)
@@ -311,20 +311,20 @@ extension DirectoryCacheStore: DependencyKey {
         }
 
         func remove(scope: String, serverURL: URL, path: String) {
-            lock.withLock {
+            entries.withLock { entries in
                 entries[key(scope, serverURL, path)] = nil
             }
         }
 
         func clear(scope: String) {
-            lock.withLock {
+            entries.withLock { entries in
                 let prefix = CacheLayout.keyPrefix(for: scope)
                 entries = entries.filter { !$0.key.hasPrefix(prefix) }
             }
         }
 
         func clearAll() {
-            lock.withLock {
+            entries.withLock { entries in
                 entries.removeAll()
             }
         }

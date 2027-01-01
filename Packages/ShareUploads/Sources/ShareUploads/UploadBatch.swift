@@ -3,6 +3,7 @@ import FilesClient
 import Foundation
 import Localization
 import NetworkClient
+import Synchronization
 import UniformTypeIdentifiers
 
 public enum ShareUploadError: Error, Equatable, LocalizedError {
@@ -62,24 +63,23 @@ enum DiskSpace {
 /// The bytes envelopes being written right now will take. The volume's free space only drops as
 /// they are written, so files staged in parallel would each see room that the others are about
 /// to use: a file reserves its size here first, under a lock, and gives it back once written.
-final class SpaceLedger: @unchecked Sendable {
-    private let lock = NSLock()
-    private var reservedBytes: Int64 = 0
+final class SpaceLedger: Sendable {
+    private let reservedBytes = Mutex<Int64>(0)
 
     var inFlight: Int64 {
-        lock.withLock { reservedBytes }
+        reservedBytes.withLock { $0 }
     }
 
     func reserve(_ bytes: Int64, available: Int64?) -> Bool {
-        lock.withLock {
-            guard DiskSpace.hasRoom(forBytes: reservedBytes + bytes, available: available) else { return false }
-            reservedBytes += bytes
+        reservedBytes.withLock {
+            guard DiskSpace.hasRoom(forBytes: $0 + bytes, available: available) else { return false }
+            $0 += bytes
             return true
         }
     }
 
     func release(_ bytes: Int64) {
-        lock.withLock { reservedBytes = max(0, reservedBytes - bytes) }
+        reservedBytes.withLock { $0 = max(0, $0 - bytes) }
     }
 }
 

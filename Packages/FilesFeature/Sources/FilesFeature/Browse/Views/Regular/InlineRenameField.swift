@@ -20,13 +20,8 @@ struct InlineRenameField: View {
     @State private var name: String
     @State private var selection: TextSelection?
     @State private var isFinished = false
-    @State private var appearedAt = Date()
     @FocusState private var isFocused: Bool
     let showsExtension: Bool
-
-    /// Right after the context menu closes, focus bounces back to the table once; a loss
-    /// this early takes focus back instead of ending the rename.
-    static let focusSettleInterval: TimeInterval = 0.6
 
     init(
         originalName: String,
@@ -55,27 +50,13 @@ struct InlineRenameField: View {
 
     var body: some View {
         chromedField
-            .focused($isFocused)
-            .onAppear {
-                appearedAt = Date()
-                isFocused = true
-                // Started by Return, the table takes focus back once it finishes handling
-                // the key; asking again on the next turn of the run loop lands after that.
-                DispatchQueue.main.async { isFocused = true }
-            }
+            .settledFocus(
+                $isFocused,
+                onGain: { DispatchQueue.main.async { selection = TextSelection(range: stemRange) } },
+                onLoss: { finish(commit: true) }
+            )
             .onSubmit { finish(commit: true) }
             .onEscape { finish(commit: false) }
-            .onChange(of: isFocused) { _, focused in
-                guard !focused else {
-                    DispatchQueue.main.async { selection = TextSelection(range: stemRange) }
-                    return
-                }
-                if Date().timeIntervalSince(appearedAt) < Self.focusSettleInterval {
-                    isFocused = true
-                } else {
-                    finish(commit: true)
-                }
-            }
     }
 
     @ViewBuilder

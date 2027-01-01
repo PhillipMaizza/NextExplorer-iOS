@@ -1,18 +1,18 @@
 import Dependencies
 import Foundation
+import Synchronization
 
 /// Remembers the ETag of each text file the editor read or saved, so a save can tell that someone
 /// else changed the file in between. Keys carry the account scope the effect started under, so a
 /// late answer after an account switch lands in its own account, and `clear(scope:)` and `clearAll()`
 /// drop it at every session boundary (rule #11). Lock guarded so the `Sendable` service can share it.
-public final class TextEditorETagStore: @unchecked Sendable {
+public final class TextEditorETagStore: Sendable {
     private enum Constants {
         static let separator = "\n"
         static let pathSeparator = "/"
     }
 
-    private let lock = NSLock()
-    private var etags: [String: String] = [:]
+    private let etags = Mutex<[String: String]>([:])
 
     public init() {}
 
@@ -21,20 +21,20 @@ public final class TextEditorETagStore: @unchecked Sendable {
     }
 
     func etag(for key: String) -> String? {
-        lock.withLock { etags[key] }
+        etags.withLock { $0[key] }
     }
 
     func set(_ etag: String?, for key: String) {
-        lock.withLock { etags[key] = etag }
+        etags.withLock { $0[key] = etag }
     }
 
     public func clearAll() {
-        lock.withLock { etags.removeAll() }
+        etags.withLock { $0.removeAll() }
     }
 
     public func clear(scope: String) {
         let prefix = scope + Constants.separator
-        lock.withLock { etags = etags.filter { !$0.key.hasPrefix(prefix) } }
+        etags.withLock { $0 = $0.filter { !$0.key.hasPrefix(prefix) } }
     }
 
     /// Drops a path and, for a folder, everything beneath it: after a rename, move or delete the old
@@ -42,7 +42,7 @@ public final class TextEditorETagStore: @unchecked Sendable {
     func forget(scope: String, serverURL: URL, path: String) {
         let exact = Self.key(scope: scope, serverURL: serverURL, path: path)
         let beneath = exact + Constants.pathSeparator
-        lock.withLock { etags = etags.filter { $0.key != exact && !$0.key.hasPrefix(beneath) } }
+        etags.withLock { $0 = $0.filter { $0.key != exact && !$0.key.hasPrefix(beneath) } }
     }
 }
 

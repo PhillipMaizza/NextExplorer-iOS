@@ -8,11 +8,8 @@ import SwiftUI
 extension BrowseFeature {
     func reduceDeleteOutcome(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .deleteConfirmedFromPreview:
-            return .merge(.send(.previewDismissed), .send(.delete(.deleteConfirmedAfterPreview(permanent: false))))
-
-        case .deletePermanentlyConfirmedFromPreview:
-            return .merge(.send(.previewDismissed), .send(.delete(.deleteConfirmedAfterPreview(permanent: true))))
+        case let .deleteConfirmedFromPreview(permanent):
+            return .merge(.send(.previewDismissed), .send(.delete(.deleteConfirmedAfterPreview(permanent: permanent))))
 
         case let .delete(.delegate(.deleted(result))):
             return applyDeleteResult(&state, result)

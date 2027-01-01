@@ -116,7 +116,7 @@ struct BrowseDeleteRequestTests {
             $0.filesClient.deleteItems = { _, _, _, _ in throw FilesClientError.offline }
         }
 
-        await store.send(.deleteConfirmed) {
+        await store.send(.deleteConfirmed(permanent: false)) {
             $0.phase = .idle
             $0.inFlight = .fileAction
         }
@@ -136,7 +136,7 @@ struct BrowseDeleteRequestTests {
             }
         }
 
-        await store.send(.bulkDeleteConfirmed(screenWork: [])) {
+        await store.send(.bulkDeleteConfirmed(permanent: false, screenWork: [])) {
             $0.phase = .idle
             $0.inFlight = .bulkAction
             $0.bulkDeleteProgress = 0
@@ -162,7 +162,7 @@ struct BrowseDeleteRequestTests {
             }
         }
 
-        await store.send(.bulkDeleteConfirmed(screenWork: [])) {
+        await store.send(.bulkDeleteConfirmed(permanent: false, screenWork: [])) {
             $0.phase = .idle
             $0.inFlight = .bulkAction
             $0.bulkDeleteProgress = 0
@@ -183,7 +183,7 @@ struct BrowseDeleteRequestTests {
     func bulkConfirmWhileTheScreenIsBusy() async {
         let store = store(.confirming(.selection([Constants.photo]), .loaded(Constants.noShares)))
 
-        await store.send(.bulkDeletePermanentlyConfirmed(screenWork: .bulkAction)) {
+        await store.send(.bulkDeleteConfirmed(permanent: true, screenWork: .bulkAction)) {
             $0.phase = .idle
         }
     }

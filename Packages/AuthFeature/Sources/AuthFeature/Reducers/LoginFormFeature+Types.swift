@@ -107,6 +107,11 @@ public extension LoginFormFeature {
         }
     }
 
+    enum ErrorReveal: Equatable, Sendable {
+        case hidden
+        case shown(message: String, highlight: InvalidFieldHighlight)
+    }
+
     enum KeyboardSubmission: Equatable, Sendable {
         case testConnection
         case signIn
@@ -121,22 +126,53 @@ public extension LoginFormFeature {
         }
     }
 
+    enum SchemeChoice: Equatable, Sendable {
+        case inferred(URLScheme)
+        case chosen(URLScheme)
+
+        var scheme: URLScheme {
+            switch self {
+            case let .inferred(scheme), let .chosen(scheme): scheme
+            }
+        }
+
+        func replacing(_ scheme: URLScheme) -> Self {
+            switch self {
+            case .inferred: .inferred(scheme)
+            case .chosen: .chosen(scheme)
+            }
+        }
+    }
+
     @ObservableState
     struct State: Equatable {
         public var presented: Presented?
         public var focusedField: FocusField?
-        public var displayedErrorMessage: String?
-        var invalidFieldHighlight = InvalidFieldHighlight.none
+        var errorReveal = ErrorReveal.hidden
         var logoImageData: Data?
         public var currentPage: Page
         public var connectionPhase: ConnectionPhase
-        public var scheme: URLScheme
+        var schemeChoice: SchemeChoice
         public var host: String
-        var isSchemeSetByUser: Bool = false
         public var identifier: String
         public var password: String
         public var secondFactor: SecondFactorFeature.State
         @ObservationStateIgnored var diagnostics = LoginDiagnostics()
+
+        public var scheme: URLScheme {
+            get { schemeChoice.scheme }
+            set { schemeChoice = schemeChoice.replacing(newValue) }
+        }
+
+        public var displayedErrorMessage: String? {
+            guard case let .shown(message, _) = errorReveal else { return nil }
+            return message
+        }
+
+        var invalidFieldHighlight: InvalidFieldHighlight {
+            guard case let .shown(_, highlight) = errorReveal else { return .none }
+            return highlight
+        }
 
         var serverURL: URL? {
             LoginFormFeature.normalizedURL(scheme: scheme, host: host)
@@ -195,7 +231,7 @@ public extension LoginFormFeature {
         ) {
             self.currentPage = currentPage
             self.connectionPhase = connectionPhase
-            self.scheme = scheme
+            schemeChoice = .inferred(scheme)
             self.host = host
             self.identifier = identifier
             self.password = password

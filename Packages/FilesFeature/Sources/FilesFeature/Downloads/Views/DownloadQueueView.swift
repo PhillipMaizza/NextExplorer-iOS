@@ -102,7 +102,7 @@ private extension DownloadQueueFeature.State {
 }
 
 private func previewJob(
-    _ name: String, kind: String, status: DownloadQueueFeature.DownloadJob.Status,
+    _ name: String, kind: String, status: TransferJobStatus,
     received: Int64 = 0, expected: Int64? = nil, rate: Double? = nil
 ) -> DownloadQueueFeature.DownloadJob {
     var job = DownloadQueueFeature.DownloadJob(
@@ -122,12 +122,12 @@ private func previewJob(
             previewJob(
                 "Holiday.mp4",
                 kind: "mp4",
-                status: .downloading,
+                status: .running,
                 received: 420_000_000,
                 expected: 1_600_000_000,
                 rate: 12_000_000
             ),
-            previewJob(SampleName.photos, kind: FileItem.directoryKind, status: .downloading, received: 312_000_000),
+            previewJob(SampleName.photos, kind: FileItem.directoryKind, status: .running, received: 312_000_000),
             previewJob("Report.pdf", kind: "pdf", status: .completed, received: 2_400_000),
             previewJob("Big.iso", kind: "iso", status: .failed(SampleName.serverUnreachable)),
         ])) {

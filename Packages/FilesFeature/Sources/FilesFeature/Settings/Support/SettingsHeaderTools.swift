@@ -107,10 +107,10 @@ extension SettingsFeature.State {
     }
 
     private var thumbnailTools: SettingsHeaderTools {
-        guard let thumbnails = admin.thumbnailSettings, !thumbnails.isUnavailable else { return .none }
+        guard let thumbnails = admin.thumbnailSettings, !thumbnails.form.isUnavailable else { return .none }
         return .save(.init(
             title: L10n.ThumbnailSettings.saveButton,
-            isSaving: thumbnails.isSaving,
+            isSaving: thumbnails.form.isSaving,
             isEnabled: thumbnails.isSaveEnabled,
             tap: .thumbnailsSave
         ))
@@ -130,20 +130,20 @@ extension SettingsFeature.State {
     }
 
     private var uploadTools: SettingsHeaderTools {
-        guard let uploads = admin.uploadSettings, !uploads.isUnavailable else { return .none }
+        guard let uploads = admin.uploadSettings, !uploads.form.isUnavailable else { return .none }
         return .save(.init(
             title: L10n.UploadSettings.saveButton,
-            isSaving: uploads.isSaving,
+            isSaving: uploads.form.isSaving,
             isEnabled: uploads.isSaveEnabled,
             tap: .uploadsSave
         ))
     }
 
     private var ffmpegTools: SettingsHeaderTools {
-        guard let ffmpeg = admin.ffmpegSettings, !ffmpeg.isUnavailable else { return .none }
+        guard let ffmpeg = admin.ffmpegSettings, !ffmpeg.form.isUnavailable else { return .none }
         return .save(.init(
             title: L10n.FfmpegSettings.saveButton,
-            isSaving: ffmpeg.isSaving,
+            isSaving: ffmpeg.form.isSaving,
             isEnabled: ffmpeg.isSaveEnabled,
             tap: .ffmpegSave
         ))

@@ -109,9 +109,9 @@ struct SettingsHeaderToolsTests {
             title: L10n.FfmpegSettings.saveButton, isSaving: false, isEnabled: false, tap: .ffmpegSave
         )))
 
-        thumbnails.phase = .unavailable
-        uploads.phase = .unavailable
-        ffmpeg.phase = .unavailable
+        thumbnails.form.phase = .unavailable
+        uploads.form.phase = .unavailable
+        ffmpeg.form.phase = .unavailable
         let unavailable = settings {
             $0.admin.thumbnailSettings = thumbnails
             $0.admin.uploadSettings = uploads

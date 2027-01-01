@@ -1,36 +1,33 @@
 import Foundation
+import Synchronization
 
 /// A URLSession that is swapped for a brand new one whenever a client certificate changes.
 /// Flushing or resetting a session is not enough: it keeps its TLS session cache, so the next
 /// connection resumes the old handshake and the server still sees the identity that was just
 /// removed or replaced. A new session starts with an empty cache and handshakes from scratch.
-///
-/// `@unchecked Sendable`: `current` is only read and swapped behind `lock`.
-final class ReplaceableSession: @unchecked Sendable {
+final class ReplaceableSession: Sendable {
     private let configuration: URLSessionConfiguration
     private let delegate: URLSessionDelegate
-    private let lock = NSLock()
-    private var session: URLSession
+    private let session: Mutex<URLSession>
 
     init(configuration: URLSessionConfiguration, delegate: URLSessionDelegate) {
         self.configuration = configuration
         self.delegate = delegate
-        session = URLSession(configuration: configuration, delegate: delegate, delegateQueue: nil)
+        session = Mutex(URLSession(configuration: configuration, delegate: delegate, delegateQueue: nil))
     }
 
     var current: URLSession {
-        lock.withLock {
-            session
-        }
+        session.withLock { $0 }
     }
 
     /// Requests already running finish on the old session; signing out (`cancelsRunningTasks`)
     /// stops them too, so nothing keeps talking as the previous user.
     func replace(cancelsRunningTasks: Bool) {
-        lock.lock()
-        let old = session
-        session = URLSession(configuration: configuration, delegate: delegate, delegateQueue: nil)
-        lock.unlock()
+        let new = URLSession(configuration: configuration, delegate: delegate, delegateQueue: nil)
+        let old = session.withLock { session in
+            defer { session = new }
+            return session
+        }
         if cancelsRunningTasks {
             old.invalidateAndCancel()
         } else {

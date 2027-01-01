@@ -17,8 +17,8 @@ struct OfflineTabSortAndSearchTests {
         let store = store()
 
         await store.send(.searchQueryChanged("rep")) { $0.searchQuery = "rep" }
-        await store.send(.sortOptionChanged(.size)) { $0.sortOption = .size }
-        await store.send(.sortDirectionChanged(.descending)) { $0.sortDirection = .descending }
+        await store.send(.sortChanged(.size, .ascending)) { $0.sortOption = .size }
+        await store.send(.sortChanged(.size, .descending)) { $0.sortDirection = .descending }
         await store.send(.searchQueryChanged("")) { $0.searchQuery = "" }
     }
 

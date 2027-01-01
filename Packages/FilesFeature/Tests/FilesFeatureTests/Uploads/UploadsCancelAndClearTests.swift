@@ -52,7 +52,7 @@ struct UploadsCancelAndClearTests: UploadsTestSupport {
 
     @Test
     func cancellingTheLastPendingJobAfterSomeFinishedStillReportsTheFinishedFiles() async {
-        let store = makeStore(state([job(TestFile.aText, 0, .completed), job(TestFile.bText, 1, .uploading)]))
+        let store = makeStore(state([job(TestFile.aText, 0, .completed), job(TestFile.bText, 1, .running)]))
 
         await store.send(.cancelJobButtonTapped(id: UUID(1))) { $0.jobs[id: UUID(1)] = nil }
         await store.receive(\.startNextIfIdle)
@@ -68,7 +68,7 @@ struct UploadsCancelAndClearTests: UploadsTestSupport {
         let store = makeStore(
             state([
                 job(TestFile.aText, 0, .completed),
-                job(TestFile.bText, 1, .uploading),
+                job(TestFile.bText, 1, .running),
                 job(TestFile.cText, 2, .queued),
             ]),
             upload: { _, _ in
@@ -90,7 +90,7 @@ struct UploadsCancelAndClearTests: UploadsTestSupport {
     @Test
     func cancelAllWithFinishedFilesReportsThemToTheParent() async {
         let store = makeStore(state([
-            job(TestFile.aText, 0, .completed), job(TestFile.bText, 1, .uploading), job(TestFile.cText, 2, .queued),
+            job(TestFile.aText, 0, .completed), job(TestFile.bText, 1, .running), job(TestFile.cText, 2, .queued),
         ]))
 
         await store.send(.cancelAllButtonTapped) {
@@ -106,7 +106,7 @@ struct UploadsCancelAndClearTests: UploadsTestSupport {
 
     @Test
     func cancelAllWithNothingFinishedStaysQuiet() async {
-        let store = makeStore(state([job(TestFile.dText, 0, .uploading)]))
+        let store = makeStore(state([job(TestFile.dText, 0, .running)]))
 
         await store.send(.cancelAllButtonTapped) { $0.jobs = [] }
 
@@ -151,7 +151,7 @@ struct UploadsCancelAndClearTests: UploadsTestSupport {
 
     @Test
     func clearKeepsJobsThatAreStillRunning() async {
-        let running = job(TestFile.bText, 1, .uploading)
+        let running = job(TestFile.bText, 1, .running)
         let store = makeStore(state([job(TestFile.aText, 0, .completed), running]))
 
         await store.send(.clearFinishedButtonTapped) { $0.jobs = [running] }

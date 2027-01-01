@@ -92,8 +92,7 @@ public struct OfflineTabFeature {
         case downloadsResponse(Result<[LocalDownload], FilesClientError>)
         case savedFile(SavedFileActionsFeature.Action)
         case searchQueryChanged(String)
-        case sortOptionChanged(SortOption)
-        case sortDirectionChanged(BrowseFeature.SortDirection)
+        case sortChanged(SortOption, BrowseFeature.SortDirection)
         case sortHeaderButtonTapped(SortOption)
         case selectModeToggled
         case preferenceToggled(UserPreferenceKey, Bool)

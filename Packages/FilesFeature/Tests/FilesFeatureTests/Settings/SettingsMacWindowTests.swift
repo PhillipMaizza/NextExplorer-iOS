@@ -15,9 +15,9 @@ struct SettingsMacWindowTests: SettingsFeatureTestSupport {
         if isThumbnailsDirty {
             let loaded = ThumbnailSettings(isEnabled: true, size: 200, quality: 70, concurrency: 10)
             var thumbnails = ThumbnailSettingsFeature.State(serverURL: serverURL)
-            thumbnails.loaded = loaded
-            thumbnails.draft = loaded
-            thumbnails.draft.size = 256
+            thumbnails.form.loaded = loaded
+            thumbnails.form.draft = loaded
+            thumbnails.form.draft.size = 256
             state.admin.thumbnailSettings = thumbnails
         }
         return state
@@ -93,8 +93,11 @@ struct SettingsMacWindowTests: SettingsFeatureTestSupport {
         let store = makeStore(state: state(user: admin, category: .thumbnails))
 
         await store.send(.macWindowAppeared) { $0.windowOwnerAccountID = $0.accountID }
+        await store.receive(\.admin.paneOpened) {
+            $0.admin.thumbnailSettings = ThumbnailSettingsFeature.State(serverURL: serverURL)
+        }
         await store.send(.macWindowDisappeared)
-        await store.receive(\.admin.paneLeft)
+        await store.receive(\.admin.paneLeft) { $0.admin.thumbnailSettings = nil }
 
         let dirty = makeStore(state: state(user: admin, category: .thumbnails, isThumbnailsDirty: true))
         await dirty.send(.macWindowAppeared) { $0.windowOwnerAccountID = $0.accountID }
@@ -104,5 +107,56 @@ struct SettingsMacWindowTests: SettingsFeatureTestSupport {
         elsewhere.windowOwnerAccountID = TestValue.other
         let switched = makeStore(state: elsewhere)
         await switched.send(.macWindowDisappeared)
+    }
+
+    @Test
+    func selectingAnAdminCategoryOpensItsPane() async {
+        let store = makeStore(state: state(user: admin, category: .files))
+
+        await store.send(.macCategorySelected(.thumbnails)) { $0.$macCategory.withLock { $0 = .thumbnails } }
+        await store.receive(\.admin.paneOpened) {
+            $0.admin.thumbnailSettings = ThumbnailSettingsFeature.State(serverURL: serverURL)
+        }
+    }
+
+    @Test
+    func selectingTheAPITokensCategoryOpensTheTokens() async {
+        let store = makeStore(state: state(user: user, category: .files))
+
+        await store.send(.macCategorySelected(.apiTokens)) { $0.$macCategory.withLock { $0 = .apiTokens } }
+        await store.receive(\.security.apiTokensButtonTapped) {
+            $0.security.apiTokens = APITokensFeature.State(
+                serverURL: serverURL,
+                isPasswordRequired: $0.security.passwordStatus != .absent
+            )
+        }
+    }
+
+    @Test
+    func discardingOpensThePaneOfTheAskedCategory() async {
+        let store = makeStore(state: state(user: admin, category: .thumbnails, isThumbnailsDirty: true))
+
+        await store.send(.macCategorySelected(.trash)) { $0.pendingSelection = .trash }
+        await store.send(.selectionDiscardConfirmed) {
+            $0.pendingSelection = nil
+            $0.$macCategory.withLock { $0 = .trash }
+        }
+        await store.receive(\.admin.paneOpened) {
+            $0.admin.trashSettings = TrashSettingsFeature.State(serverURL: serverURL)
+        }
+    }
+
+    @Test
+    func restoringTheWindowOnAnOpenPaneLeavesItsEditsAlone() async {
+        let store = makeStore(state: state(user: admin, category: .thumbnails, isThumbnailsDirty: true))
+
+        await store.send(.macWindowAppeared) { $0.windowOwnerAccountID = $0.accountID }
+    }
+
+    @Test
+    func restoringTheWindowOnAnAdminCategoryAsANonAdminOpensNothing() async {
+        let store = makeStore(state: state(user: user, category: .thumbnails))
+
+        await store.send(.macWindowAppeared) { $0.windowOwnerAccountID = $0.accountID }
     }
 }

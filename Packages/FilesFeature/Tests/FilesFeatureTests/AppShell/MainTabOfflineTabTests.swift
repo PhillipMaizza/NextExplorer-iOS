@@ -53,7 +53,7 @@ struct MainTabOfflineTabTests: MainTabTestSupport {
             $0.downloadQueue.jobs = [DownloadQueueFeature.DownloadJob(id: UUID(0), item: Self.movie, status: .queued)]
         }
         await store.receive(\.downloadQueue.startNextIfIdle) {
-            $0.downloadQueue.jobs[id: UUID(0)]?.status = .downloading
+            $0.downloadQueue.jobs[id: UUID(0)]?.status = .running
             $0.downloadQueue.jobs[id: UUID(0)]?.startedAt = MockDate.date
         }
         await store.receive(\.transfers.queueActivityChanged)

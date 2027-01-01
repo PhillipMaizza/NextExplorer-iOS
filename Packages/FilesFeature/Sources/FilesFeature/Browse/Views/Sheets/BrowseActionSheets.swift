@@ -194,13 +194,16 @@ struct BrowseActionSheets: ViewModifier {
         // on the list. The gallery (and the list) delete in place. Either way
         // `deleteConfirmationItem` clears synchronously, so no binding flicker.
         let fromPreview = isInPreview && !store.isPreviewInGallery
+        func confirmAction(permanent: Bool) -> BrowseFeature.Action {
+            fromPreview
+                ? .deleteConfirmedFromPreview(permanent: permanent)
+                : .delete(.deleteConfirmed(permanent: permanent))
+        }
         return BrowseDeleteCopy.alert(
             title: BrowseDeleteCopy.title(confirming: store.deleteConfirmationItem),
             check: store.deleteImpactCheck,
-            onConfirm: { store.send(fromPreview ? .deleteConfirmedFromPreview : .delete(.deleteConfirmed)) },
-            onDeletePermanently: {
-                store.send(fromPreview ? .deletePermanentlyConfirmedFromPreview : .delete(.deletePermanentlyConfirmed))
-            },
+            onConfirm: { store.send(confirmAction(permanent: false)) },
+            onDeletePermanently: { store.send(confirmAction(permanent: true)) },
             onDismiss: { store.send(.delete(.deleteCancelled)) }
         )
     }
@@ -325,9 +328,9 @@ struct BrowseListSheets: ViewModifier {
         BrowseDeleteCopy.alert(
             title: BrowseDeleteCopy.bulkTitle(selected: store.bulkDeleteItems),
             check: store.deleteImpactCheck,
-            onConfirm: { store.send(.bulkDeleteConfirmed) },
-            onDeletePermanently: { store.send(.bulkDeletePermanentlyConfirmed) },
-            onDismiss: { store.send(.delete(.bulkDeleteCancelled)) }
+            onConfirm: { store.send(.bulkDeleteConfirmed(permanent: false)) },
+            onDeletePermanently: { store.send(.bulkDeleteConfirmed(permanent: true)) },
+            onDismiss: { store.send(.delete(.deleteCancelled)) }
         )
     }
 
