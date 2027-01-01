@@ -87,6 +87,7 @@ browse.actionDelete	Eliminar
 browse.actionDuplicate	Duplicar
 browse.renameTitle	Mudar o nome
 browse.renameNamePlaceholder	Nome
+browse.renameLabel	Novo nome
 browse.actionNewFolder	Criar pasta
 browse.newFolderTitle	Nova pasta
 browse.newFolderPlaceholder	Nome da pasta
@@ -202,9 +203,10 @@ uploads.destinationTitle	Enviar para
 uploads.destinationConfirm	Enviar para aqui
 uploads.reviewTitleOne	Enviar 1 ficheiro
 uploads.reviewTitleMany	Enviar %lld ficheiros
-uploads.reviewSectionFiles	Ficheiros
+uploads.reviewSameName	Mesmo nome
+uploads.reviewSameNameNote	Alguns ficheiros têm o mesmo nome. Mude o nome de um ou remova-o.
 uploads.reviewSectionPath	Caminho
-uploads.reviewSectionSize	Tamanho total
+uploads.reviewTotal	Total %@
 uploads.reviewChooseFolder	Escolha uma pasta
 uploads.reviewUploadButton	Enviar
 uploads.reviewPreparing	A preparar %lld…
@@ -303,6 +305,7 @@ shared.linkExpires	Expiração da ligação
 shared.tomorrow	Amanhã
 shared.inSevenDays	Daqui a 7 dias
 shared.inThirtyDays	Daqui a 30 dias
+shared.inSixtyDays	Daqui a 60 dias
 shared.endsOn	Termina a %@
 shared.deleteTitle	Eliminar a ligação de partilha?
 shared.deleteMessage	A ligação deixa de funcionar de imediato. O ficheiro ou pasta em si não é afetado.
@@ -328,7 +331,6 @@ createShare.fieldExpires	Expira
 createShare.submit	Criar ligação de partilha
 createShare.loadingUsers	A carregar utilizadores…
 createShare.noOtherUsers	Não há outros utilizadores com quem partilhar.
-createShare.sharingPrefix	A partilhar:
 createShare.createdBanner	Ligação de partilha criada com sucesso!
 createShare.viewInShared	Ver em Partilhados
 createShare.directLinkMode	Modo de ligação direta
@@ -638,7 +640,8 @@ login.passwordField	Palavra-passe
 login.submit	Iniciar sessão
 login.plaintextWarning	Esta ligação não está cifrada. A sua palavra-passe e sessão são enviadas em texto simples pela rede local.
 error.sessionExpired	A sua sessão expirou. Inicie sessão novamente.
-error.accountsSignedOut	Sessão terminada em %@. Inicie sessão novamente com Adicionar conta.
+error.accountsSignedOut	Sessão terminada em %@.
+error.accountsSignedOutHint	Inicie sessão novamente com Adicionar conta.
 error.rateLimited	Demasiados pedidos. Tente novamente em breve.
 error.network	Não foi possível contactar o servidor.
 error.offline	Não é possível contactar o servidor. Verifique a ligação e tente novamente.
@@ -940,6 +943,7 @@ browse.actionNewFile	Criar ficheiro
 browse.newFileTitle	Novo ficheiro
 browse.newFileTypeHint	Use um tipo de ficheiro que o editor consiga abrir, como .txt, .md ou .js.
 browse.newFilePlaceholder	notes.txt
+browse.newFileLabel	Nome do ficheiro
 shareUpload.title	Enviar para o NextExplorer
 shareUpload.itemCount	Ficheiros a enviar: %lld
 shareUpload.accountLabel	Conta
@@ -947,6 +951,7 @@ shareUpload.folderLabel	Pasta
 shareUpload.folderChoose	Escolher uma pasta
 shareUpload.upload	Enviar
 shareUpload.preparing	A preparar %lld de %lld…
+shareUpload.preparingCount	%lld de %lld
 shareUpload.started	A enviar em segundo plano. Receberá uma notificação quando terminar.
 shareUpload.signedOut	Inicie sessão no NextExplorer primeiro e partilhe novamente.
 shareUpload.nothingToUpload	Não há nada aqui que o NextExplorer possa enviar.
@@ -982,7 +987,6 @@ shareUpload.sessionUnreadable	O NextExplorer não conseguiu ler o seu início de
 shareUpload.keepOpen	Mantenha isto aberto até a preparação terminar.
 shareUpload.checking	A verificar a ligação a %@…
 shareUpload.openApp	Abrir o NextExplorer
-shareUpload.openAppInstructions	Abra o NextExplorer a partir do ecrã principal e partilhe novamente.
 shareUpload.certificateRequired	Este servidor precisa de um certificado de cliente. Abra o NextExplorer, adicione um nos Ajustes e partilhe novamente.
 shareUpload.certificateRejected	O servidor recusou o seu certificado de cliente. Abra o NextExplorer, substitua-o nos Ajustes e partilhe novamente.
 shareUpload.defaultFolderUnavailable	A sua pasta predefinida já não está disponível. Escolha outra pasta.
@@ -1355,7 +1359,6 @@ trash.keptTooLarge	“%1$@” tem %2$@, mais do que os %3$@ que a reciclagem do 
 trash.keptReason	“%1$@”: %2$@
 trash.movedToTrash#one	%lld item movido para a reciclagem
 trash.movedToTrash#other	%lld itens movidos para a reciclagem
-trash.openTrash	Abrir a reciclagem
 trash.replaceKept	“%@” não pôde ir para a reciclagem, por isso nada foi substituído.
 trash.subtitle#one	Os itens são eliminados definitivamente %lld dia depois de serem apagados.
 trash.subtitle#other	Os itens são eliminados definitivamente %lld dias depois de serem apagados.
@@ -1617,3 +1620,7 @@ settings.serverFeatureVersions	Versões dos ficheiros
 settings.serverFeatureActivity	Registo de atividade
 settings.serverFeatureFolderSizes	Tamanhos das pastas
 settings.serverOlderNote	Este servidor é mais antigo do que a app espera.
+excludedPaths.newPath	Adicionar um novo caminho
+common.defaultValue	Predefinição: %@
+settings.otherAccounts#one	%lld outra conta
+settings.otherAccounts#other	%lld outras contas

@@ -1,5 +1,6 @@
 import CoreModels
 import DesignSystem
+import FilesSupport
 import Localization
 import SwiftUI
 
@@ -12,9 +13,7 @@ struct SearchResultMenu: View {
     let onShowInFolder: () -> Void
 
     var body: some View {
-        Button(action: onOpen) {
-            Label { Text(L10n.Browse.open) } icon: { result.outlineIcon }
-        }
+        MenuAction(L10n.Browse.open, result.outlineIcon, action: onOpen)
         SearchResultLocationMenu(result: result, onShowInFolder: onShowInFolder)
     }
 }
@@ -24,12 +23,8 @@ struct SearchResultLocationMenu: View {
     let onShowInFolder: () -> Void
 
     var body: some View {
-        Button(action: onShowInFolder) {
-            Label { Text(L10n.Browse.showInEnclosingFolder) } icon: { IconKit.folder }
-        }
-        Button { PlatformPasteboard.copy(result.id) } label: {
-            Label { Text(L10n.Menu.copyPath) } icon: { IconKit.copy }
-        }
+        MenuAction(L10n.Browse.showInEnclosingFolder, IconKit.folder, action: onShowInFolder)
+        MenuAction(L10n.Menu.copyPath, IconKit.copy) { PlatformPasteboard.copy(result.id) }
     }
 }
 
@@ -45,12 +40,8 @@ struct MacSearchHitMenu<FileActions: View>: View {
         if isInOpenFolder {
             fileActions()
         } else {
-            Button(action: onOpen) {
-                Label { Text(L10n.Browse.open) } icon: { result.outlineIcon }
-            }
-            Button(action: onInfo) {
-                Label { Text(L10n.Browse.actionGetInfo) } icon: { IconKit.info }
-            }
+            MenuAction(L10n.Browse.open, result.outlineIcon, action: onOpen)
+            MenuAction(L10n.Browse.actionGetInfo, IconKit.info, action: onInfo)
         }
         Section {
             SearchResultLocationMenu(result: result, onShowInFolder: onShowInFolder)

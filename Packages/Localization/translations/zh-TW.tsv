@@ -87,6 +87,7 @@ browse.actionDelete	刪除
 browse.actionDuplicate	製作副本
 browse.renameTitle	重新命名
 browse.renameNamePlaceholder	名稱
+browse.renameLabel	新名稱
 browse.actionNewFolder	建立檔案夾
 browse.newFolderTitle	新檔案夾
 browse.newFolderPlaceholder	檔案夾名稱
@@ -195,9 +196,10 @@ uploads.destinationTitle	上傳到
 uploads.destinationConfirm	上傳到此處
 uploads.reviewTitleOne	上傳 1 個檔案
 uploads.reviewTitleMany	上傳 %lld 個檔案
-uploads.reviewSectionFiles	檔案
+uploads.reviewSameName	名稱相同
+uploads.reviewSameNameNote	有些檔案名稱相同。請重新命名其中一個，或將其移除。
 uploads.reviewSectionPath	路徑
-uploads.reviewSectionSize	總大小
+uploads.reviewTotal	總計 %@
 uploads.reviewChooseFolder	選擇一個檔案夾
 uploads.reviewUploadButton	上傳
 uploads.reviewPreparing	正在準備 %lld 個…
@@ -290,6 +292,7 @@ shared.linkExpires	連結到期
 shared.tomorrow	明天
 shared.inSevenDays	7 天後
 shared.inThirtyDays	30 天後
+shared.inSixtyDays	60 天後
 shared.endsOn	%@ 結束
 shared.deleteTitle	刪除共享連結？
 shared.deleteMessage	連結會立即停止運作。檔案或檔案夾本身不受影響。
@@ -315,7 +318,6 @@ createShare.fieldExpires	到期
 createShare.submit	建立共享連結
 createShare.loadingUsers	正在載入使用者…
 createShare.noOtherUsers	沒有其他可共享的使用者。
-createShare.sharingPrefix	正在共享：
 createShare.createdBanner	共享連結建立成功！
 createShare.viewInShared	在「共享」中查看
 createShare.directLinkMode	直接連結模式
@@ -626,7 +628,8 @@ login.passwordField	密碼
 login.submit	登入
 login.plaintextWarning	此連線未加密。您的密碼和工作階段以明文形式透過本地網路傳送。
 error.sessionExpired	您的工作階段已過期。請重新登入。
-error.accountsSignedOut	已登出 %@。請透過新增帳號重新登入。
+error.accountsSignedOut	已登出 %@。
+error.accountsSignedOutHint	請透過新增帳號重新登入。
 error.rateLimited	請求過多。請稍後重試。
 error.network	無法連線到伺服器。
 error.offline	無法連線到伺服器。請檢查網路連線後重試。
@@ -926,6 +929,7 @@ browse.actionNewFile	建立檔案
 browse.newFileTitle	新增檔案
 browse.newFileTypeHint	請使用編輯器可開啟的檔案類型，例如 .txt、.md 或 .js。
 browse.newFilePlaceholder	notes.txt
+browse.newFileLabel	檔案名稱
 shareUpload.title	上傳至 NextExplorer
 shareUpload.itemCount	要上傳的檔案：%lld
 shareUpload.accountLabel	帳號
@@ -933,6 +937,7 @@ shareUpload.folderLabel	資料夾
 shareUpload.folderChoose	選擇資料夾
 shareUpload.upload	上傳
 shareUpload.preparing	正在準備第 %lld 個，共 %lld 個…
+shareUpload.preparingCount	%lld/%lld
 shareUpload.started	正在背景上傳。完成後你會收到通知。
 shareUpload.signedOut	請先登入 NextExplorer，然後再次分享。
 shareUpload.nothingToUpload	這裡沒有 NextExplorer 可以上傳的內容。
@@ -962,7 +967,6 @@ shareUpload.sessionUnreadable	NextExplorer 無法讀取此裝置上的登入資�
 shareUpload.keepOpen	準備完成前請保持此視窗開啟。
 shareUpload.checking	正在檢查與 %@ 的連線…
 shareUpload.openApp	開啟 NextExplorer
-shareUpload.openAppInstructions	請從主畫面開啟 NextExplorer,然後再次分享。
 shareUpload.certificateRequired	此伺服器需要用戶端憑證。請開啟 NextExplorer,在「設定」中新增一個,然後再次分享。
 shareUpload.certificateRejected	伺服器拒絕了你的用戶端憑證。請開啟 NextExplorer,在「設定」中取代它,然後再次分享。
 shareUpload.defaultFolderUnavailable	你的預設資料夾已無法使用。請選擇其他資料夾。
@@ -1331,7 +1335,6 @@ trash.keptTitle	無法移至資源回收筒
 trash.keptTooLarge	「%1$@」大小為 %2$@，超過其卷宗資源回收筒可容納的 %3$@。
 trash.keptReason	「%1$@」：%2$@
 trash.movedToTrash#other	已將 %lld 個項目移到資源回收筒
-trash.openTrash	打開資源回收筒
 trash.replaceKept	「%@」無法移到資源回收筒，因此未取代任何內容。
 trash.subtitle#other	項目會在刪除 %lld 天後被永久刪除。
 trash.emptyState	資源回收筒是空的。
@@ -1577,3 +1580,6 @@ settings.serverFeatureVersions	檔案版本
 settings.serverFeatureActivity	活動記錄
 settings.serverFeatureFolderSizes	資料夾大小
 settings.serverOlderNote	此伺服器比 App 預期的版本更舊。
+excludedPaths.newPath	新增路徑
+common.defaultValue	預設值：%@
+settings.otherAccounts#other	另外 %lld 個帳號

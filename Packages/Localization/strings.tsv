@@ -25,6 +25,7 @@ common.sort	Sort
 common.select	Select
 common.deselect	Deselect
 common.search	Search
+common.defaultValue	Default: %@
 common.password	Password
 common.never	Never
 common.selectedCount	%lld Selected
@@ -117,6 +118,7 @@ browse.actionDelete	Delete
 browse.actionDuplicate	Duplicate
 browse.renameTitle	Rename
 browse.renameNamePlaceholder	Name
+browse.renameLabel	New name
 browse.actionNewFolder	Create Folder
 browse.newFolderTitle	New Folder
 browse.newFolderPlaceholder	Folder name
@@ -124,6 +126,7 @@ browse.newFolderConfirm	Create
 browse.actionNewFile	Create File
 browse.newFileTitle	New File
 browse.newFilePlaceholder	notes.txt
+browse.newFileLabel	File name
 browse.newFileTypeHint	Use a file type the editor can open, such as .txt, .md or .js.
 browse.deleteConfirmTitle	Delete?
 browse.deleteConfirmOne	Delete “%@”?
@@ -249,9 +252,9 @@ uploads.reviewPickFolderHint	Pick a folder to upload these files into.
 uploads.destinationRootNotice	Files can't be uploaded to the root folder. Open a folder to upload into.
 uploads.reviewTitleOne	Upload 1 file
 uploads.reviewTitleMany	Upload %lld files
-uploads.reviewSectionFiles	Files
+uploads.reviewSameName	Same name
+uploads.reviewSameNameNote	Some files share a name. Rename or remove one.
 uploads.reviewSectionPath	Path
-uploads.reviewSectionSize	Total size
 uploads.reviewChooseFolder	Choose a folder
 uploads.reviewUploadButton	Upload
 uploads.reviewPreparing	Preparing %lld…
@@ -309,6 +312,7 @@ shared.linkExpires	Link Expires
 shared.tomorrow	Tomorrow
 shared.inSevenDays	In 7 days
 shared.inThirtyDays	In 30 days
+shared.inSixtyDays	In 60 days
 shared.endsOn	Ends %@
 shared.deleteTitle	Delete Share Link?
 shared.deleteMessage	The link stops working immediately. The file or folder itself isn't touched.
@@ -383,7 +387,6 @@ createShare.fieldExpires	Expires
 createShare.submit	Create Share Link
 createShare.loadingUsers	Loading users…
 createShare.noOtherUsers	No other users to share with.
-createShare.sharingPrefix	Sharing:
 createShare.createdBanner	Share link created successfully!
 createShare.viewInShared	View in Shared
 createShare.directLinkMode	Direct link mode
@@ -497,6 +500,7 @@ folderSizeSettings.additional	Additional Exclusions
 folderSizeSettings.none	No paths configured
 folderSizeSettings.placeholder	Stacks/docker/overlay2
 folderSizeSettings.addButton	Add
+excludedPaths.newPath	Add a new path
 folderSizeSettings.unavailable	Folder size settings are only available to administrators.
 folderSizeSettings.saveButton	Save Changes
 folderSizeSettings.discardButton	Discard
@@ -715,6 +719,8 @@ settings.rowChangePassword	Change Password
 settings.rowAddPassword	Add Password
 settings.rowServer	Server
 settings.rowBranding	Branding
+settings.brandingNameAndLogo	Name and Logo
+settings.serverFeaturesHeader	Features
 settings.serverNeedsVersion	Needs server %@
 settings.serverNeeds	needs %@
 settings.serverVersionRow	Server version
@@ -741,6 +747,11 @@ settings.signOutAlertTitle	Sign Out?
 settings.signOutMessage	You'll need to sign in again to access your files. Cached previews, thumbnails, and saved folder listings on this device will be cleared.
 settings.signOutButton	Sign Out
 settings.switchAccountButton	Switch
+settings.otherAccounts#one	%lld other account
+settings.otherAccounts#other	%lld other accounts
+settings.moreAccountsBadge	+%lld
+settings.switchAccountTitle	Switch Account?
+settings.switchAccountMessage	Switch to %1$@ on %2$@?
 settings.signOutOfAccount	Sign Out of %@
 settings.signingOut	Signing Out…
 settings.sectionAccounts	Accounts
@@ -1006,7 +1017,8 @@ login.plaintextWarning	This connection isn't encrypted. Your password and sessio
 
 # ---- errors (FilesClientError.userMessage) ----
 error.sessionExpired	Your session expired. Sign in again.
-error.accountsSignedOut	Signed out of %@. Sign in again with Add Account.
+error.accountsSignedOut	Signed out of %@.
+error.accountsSignedOutHint	Sign in again with Add Account.
 error.rateLimited	Too many requests. Try again shortly.
 error.network	Couldn't reach the server.
 error.offline	Can't reach the server. Check your connection and try again.
@@ -1427,6 +1439,7 @@ shareUpload.folderLabel	Folder
 shareUpload.folderChoose	Choose a Folder
 shareUpload.upload	Upload
 shareUpload.preparing	Preparing %lld of %lld…
+shareUpload.preparingCount	%lld of %lld
 shareUpload.started	Uploading in the background. You'll get a notification when it's done.
 shareUpload.signedOut	Sign in to NextExplorer first, then share again.
 shareUpload.locked	NextExplorer is locked. Open it and sign in again, then share again.
@@ -1473,7 +1486,6 @@ shareUpload.sessionUnreadable	NextExplorer couldn't read your sign in on this de
 shareUpload.keepOpen	Keep this open until preparing finishes.
 shareUpload.checking	Checking connection to %@…
 shareUpload.openApp	Open NextExplorer
-shareUpload.openAppInstructions	Open NextExplorer from your Home Screen, then share again.
 shareUpload.certificateRequired	This server needs a client certificate. Open NextExplorer and add one in Settings, then share again.
 shareUpload.certificateRejected	The server refused your client certificate. Open NextExplorer and replace it in Settings, then share again.
 shareUpload.defaultFolderUnavailable	Your default folder is no longer available. Choose another folder.
@@ -1550,7 +1562,6 @@ trash.keptTooLarge	“%1$@” is %2$@, more than the %3$@ its volume's trash can
 trash.keptReason	“%1$@”: %2$@
 trash.movedToTrash#one	%lld item moved to the trash
 trash.movedToTrash#other	%lld items moved to the trash
-trash.openTrash	Open Trash
 trash.replaceKept	“%@” could not go to the trash, so nothing was replaced.
 trash.subtitle#one	Items are removed for good %lld day after they were deleted.
 trash.subtitle#other	Items are removed for good %lld days after they were deleted.

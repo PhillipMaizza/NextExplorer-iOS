@@ -87,6 +87,7 @@ browse.actionDelete	Eliminar
 browse.actionDuplicate	Duplicar
 browse.renameTitle	Renombrar
 browse.renameNamePlaceholder	Nombre
+browse.renameLabel	Nombre nuevo
 browse.actionNewFolder	Crear carpeta
 browse.newFolderTitle	Nueva carpeta
 browse.newFolderPlaceholder	Nombre de la carpeta
@@ -202,9 +203,10 @@ uploads.destinationTitle	Subir a
 uploads.destinationConfirm	Subir aquí
 uploads.reviewTitleOne	Subir 1 archivo
 uploads.reviewTitleMany	Subir %lld archivos
-uploads.reviewSectionFiles	Archivos
+uploads.reviewSameName	Mismo nombre
+uploads.reviewSameNameNote	Algunos archivos tienen el mismo nombre. Cambia el nombre de uno o quítalo.
 uploads.reviewSectionPath	Ruta
-uploads.reviewSectionSize	Tamaño total
+uploads.reviewTotal	Total %@
 uploads.reviewChooseFolder	Elige una carpeta
 uploads.reviewUploadButton	Subir
 uploads.reviewPreparing	Preparando %lld…
@@ -303,6 +305,7 @@ shared.linkExpires	Caducidad del enlace
 shared.tomorrow	Mañana
 shared.inSevenDays	En 7 días
 shared.inThirtyDays	En 30 días
+shared.inSixtyDays	En 60 días
 shared.endsOn	Termina el %@
 shared.deleteTitle	¿Eliminar el enlace de compartición?
 shared.deleteMessage	El enlace deja de funcionar de inmediato. El archivo o carpeta en sí no se modifica.
@@ -328,7 +331,6 @@ createShare.fieldExpires	Caduca
 createShare.submit	Crear enlace de compartición
 createShare.loadingUsers	Cargando usuarios…
 createShare.noOtherUsers	No hay otros usuarios con quien compartir.
-createShare.sharingPrefix	Compartiendo:
 createShare.createdBanner	¡Enlace de compartición creado correctamente!
 createShare.viewInShared	Ver en Compartidos
 createShare.directLinkMode	Modo de enlace directo
@@ -638,7 +640,8 @@ login.passwordField	Contraseña
 login.submit	Iniciar sesión
 login.plaintextWarning	Esta conexión no está cifrada. Tu contraseña y sesión se envían sin protección por la red local.
 error.sessionExpired	Tu sesión ha caducado. Inicia sesión de nuevo.
-error.accountsSignedOut	Se cerró la sesión de %@. Vuelve a iniciar sesión con Añadir cuenta.
+error.accountsSignedOut	Se cerró la sesión de %@.
+error.accountsSignedOutHint	Vuelve a iniciar sesión con Añadir cuenta.
 error.rateLimited	Demasiadas solicitudes. Inténtalo de nuevo en breve.
 error.network	No se pudo conectar con el servidor.
 error.offline	No se puede conectar con el servidor. Comprueba tu conexión e inténtalo de nuevo.
@@ -940,6 +943,7 @@ browse.actionNewFile	Crear archivo
 browse.newFileTitle	Nuevo archivo
 browse.newFileTypeHint	Usa un tipo de archivo que el editor pueda abrir, como .txt, .md o .js.
 browse.newFilePlaceholder	notes.txt
+browse.newFileLabel	Nombre del archivo
 shareUpload.title	Subir a NextExplorer
 shareUpload.itemCount	Archivos para subir: %lld
 shareUpload.accountLabel	Cuenta
@@ -947,6 +951,7 @@ shareUpload.folderLabel	Carpeta
 shareUpload.folderChoose	Elegir una carpeta
 shareUpload.upload	Subir
 shareUpload.preparing	Preparando %lld de %lld…
+shareUpload.preparingCount	%lld de %lld
 shareUpload.started	Subiendo en segundo plano. Recibirás una notificación cuando termine.
 shareUpload.signedOut	Primero inicia sesión en NextExplorer y vuelve a compartir.
 shareUpload.nothingToUpload	Aquí no hay nada que NextExplorer pueda subir.
@@ -982,7 +987,6 @@ shareUpload.sessionUnreadable	NextExplorer no pudo leer tu inicio de sesión en 
 shareUpload.keepOpen	Mantén esto abierto hasta que termine la preparación.
 shareUpload.checking	Comprobando la conexión con %@…
 shareUpload.openApp	Abrir NextExplorer
-shareUpload.openAppInstructions	Abre NextExplorer desde la pantalla de inicio y vuelve a compartir.
 shareUpload.certificateRequired	Este servidor necesita un certificado de cliente. Abre NextExplorer, añade uno en Ajustes y vuelve a compartir.
 shareUpload.certificateRejected	El servidor rechazó tu certificado de cliente. Abre NextExplorer, reemplázalo en Ajustes y vuelve a compartir.
 shareUpload.defaultFolderUnavailable	Tu carpeta predeterminada ya no está disponible. Elige otra carpeta.
@@ -1355,7 +1359,6 @@ trash.keptTooLarge	“%1$@” ocupa %2$@, más que los %3$@ que admite la papele
 trash.keptReason	“%1$@”: %2$@
 trash.movedToTrash#one	%lld elemento movido a la papelera
 trash.movedToTrash#other	%lld elementos movidos a la papelera
-trash.openTrash	Abrir papelera
 trash.replaceKept	“%@” no pudo ir a la papelera, así que no se reemplazó nada.
 trash.subtitle#one	Los elementos se eliminan definitivamente %lld día después de borrarlos.
 trash.subtitle#other	Los elementos se eliminan definitivamente %lld días después de borrarlos.
@@ -1617,3 +1620,7 @@ settings.serverFeatureVersions	Versiones de archivos
 settings.serverFeatureActivity	Registro de actividad
 settings.serverFeatureFolderSizes	Tamaño de carpetas
 settings.serverOlderNote	Este servidor es más antiguo de lo que la app espera.
+excludedPaths.newPath	Añadir una ruta nueva
+common.defaultValue	Predeterminado: %@
+settings.otherAccounts#one	%lld otra cuenta
+settings.otherAccounts#other	%lld otras cuentas

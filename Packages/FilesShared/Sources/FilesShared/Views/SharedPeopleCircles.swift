@@ -39,9 +39,25 @@ struct SharedPeopleCircles: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .combine)
+        } else if badge.hasSingleRecipient {
+            singleRecipient
         } else {
             people
         }
+    }
+
+    private var singleRecipient: some View {
+        HStack(spacing: .space12) {
+            if let person = badge.people.first {
+                AvatarView.person(person.name, size: Constants.circleSize)
+                Text(person.name).type(.body2(.semibold), style: .primaryOnSurface)
+            } else {
+                SharedIconCircle(icon: IconKit.person)
+                Text(L10n.Shared.sharedByUnknown).type(.body2(.semibold), style: .primaryOnSurface)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
     }
 
     private var people: some View {

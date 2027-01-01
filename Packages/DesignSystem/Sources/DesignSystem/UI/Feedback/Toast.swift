@@ -93,7 +93,6 @@ private struct DSToastOverlay: View {
     let extraBottomInset: CGFloat
 
     @State private var owner = UUID()
-    @Environment(\.colorScheme) private var colorScheme
     private let presenter = DSToastPresenter.shared
 
     /// The message, only while it is the one on screen.
@@ -126,7 +125,8 @@ private struct DSToastOverlay: View {
     }
 
     private func toast(_ message: DSToastMessage) -> some View {
-        capsule(message)
+        toastBody(message)
+            .padding(.horizontal, .space16)
             .padding(.bottom, .space16 + extraBottomInset)
             .transition(.move(edge: .bottom).combined(with: .opacity))
             .accessibilityElement(children: message.action == nil ? .combine : .contain)
@@ -140,12 +140,31 @@ private struct DSToastOverlay: View {
             }
     }
 
+    @ViewBuilder
+    private func toastBody(_ message: DSToastMessage) -> some View {
+        switch message.presentation {
+        case .standard: DSToastCapsule(message) { run(message) }
+        case .notice: DSNoticeCard(message, onAction: { run(message) }, onClose: { self.message = nil })
+        }
+    }
+
     private func run(_ message: DSToastMessage) {
         self.message = nil
         message.action?()
     }
+}
 
-    private func capsule(_ message: DSToastMessage) -> some View {
+struct DSToastCapsule: View {
+    let message: DSToastMessage
+    let onAction: () -> Void
+    @Environment(\.colorScheme) private var colorScheme
+
+    init(_ message: DSToastMessage, onAction: @escaping () -> Void = {}) {
+        self.message = message
+        self.onAction = onAction
+    }
+
+    var body: some View {
         HStack(spacing: .space8) {
             if let icon = message.icon {
                 icon
@@ -156,12 +175,17 @@ private struct DSToastOverlay: View {
             } else {
                 DSSpinner()
             }
-            Text(message.text)
-                .type(.body2(.semibold))
-                .accessibilityIdentifier(AccessibilityIdentifiers.Toast.message)
+            VStack(alignment: .leading, spacing: .space2) {
+                Text(message.text)
+                    .type(.body2(.semibold))
+                    .accessibilityIdentifier(AccessibilityIdentifiers.Toast.message)
+                if let detail = message.detail {
+                    Text(detail).type(.body3(.regular), style: .secondary)
+                }
+            }
             if let actionTitle = message.actionTitle, message.action != nil {
                 // The toast has done its job once its button is used: it goes, then the action runs.
-                Button(actionTitle) { run(message) }
+                Button(actionTitle) { onAction() }
                     .buttonStyle(DSPressableButtonStyle())
                     .type(.body3(.bold))
                     .foregroundStyle(Color.accentText)

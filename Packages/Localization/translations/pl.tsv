@@ -87,6 +87,7 @@ browse.actionDelete	Usuń
 browse.actionDuplicate	Duplikuj
 browse.renameTitle	Zmień nazwę
 browse.renameNamePlaceholder	Nazwa
+browse.renameLabel	Nowa nazwa
 browse.actionNewFolder	Utwórz folder
 browse.newFolderTitle	Nowy folder
 browse.newFolderPlaceholder	Nazwa folderu
@@ -216,9 +217,10 @@ uploads.destinationTitle	Prześlij do
 uploads.destinationConfirm	Prześlij tutaj
 uploads.reviewTitleOne	Prześlij 1 plik
 uploads.reviewTitleMany	Prześlij %lld plików
-uploads.reviewSectionFiles	Pliki
+uploads.reviewSameName	Ta sama nazwa
+uploads.reviewSameNameNote	Niektóre pliki mają tę samą nazwę. Zmień nazwę jednego lub go usuń.
 uploads.reviewSectionPath	Ścieżka
-uploads.reviewSectionSize	Całkowity rozmiar
+uploads.reviewTotal	Razem %@
 uploads.reviewChooseFolder	Wybierz folder
 uploads.reviewUploadButton	Prześlij
 uploads.reviewPreparing	Przygotowywanie %lld…
@@ -329,6 +331,7 @@ shared.linkExpires	Wygaśnięcie linku
 shared.tomorrow	Jutro
 shared.inSevenDays	Za 7 dni
 shared.inThirtyDays	Za 30 dni
+shared.inSixtyDays	Za 60 dni
 shared.endsOn	Kończy się %@
 shared.deleteTitle	Usunąć link do udostępniania?
 shared.deleteMessage	Link natychmiast przestaje działać. Sam plik ani folder nie zostaje naruszony.
@@ -354,7 +357,6 @@ createShare.fieldExpires	Wygasa
 createShare.submit	Utwórz link do udostępniania
 createShare.loadingUsers	Wczytywanie użytkowników…
 createShare.noOtherUsers	Brak innych użytkowników do udostępnienia.
-createShare.sharingPrefix	Udostępnianie:
 createShare.createdBanner	Link do udostępniania utworzony pomyślnie!
 createShare.viewInShared	Zobacz w Udostępnionych
 createShare.directLinkMode	Tryb bezpośredniego linku
@@ -665,7 +667,8 @@ login.passwordField	Hasło
 login.submit	Zaloguj się
 login.plaintextWarning	To połączenie nie jest szyfrowane. Twoje hasło i sesja są wysyłane otwartym tekstem przez sieć lokalną.
 error.sessionExpired	Twoja sesja wygasła. Zaloguj się ponownie.
-error.accountsSignedOut	Wylogowano z %@. Zaloguj się ponownie przez Dodaj konto.
+error.accountsSignedOut	Wylogowano z %@.
+error.accountsSignedOutHint	Zaloguj się ponownie przez Dodaj konto.
 error.rateLimited	Zbyt wiele żądań. Spróbuj ponownie za chwilę.
 error.network	Nie można połączyć się z serwerem.
 error.offline	Nie można połączyć się z serwerem. Sprawdź połączenie i spróbuj ponownie.
@@ -968,6 +971,7 @@ browse.actionNewFile	Utwórz plik
 browse.newFileTitle	Nowy plik
 browse.newFileTypeHint	Użyj typu pliku, który edytor potrafi otworzyć, np. .txt, .md lub .js.
 browse.newFilePlaceholder	notes.txt
+browse.newFileLabel	Nazwa pliku
 shareUpload.title	Prześlij do NextExplorer
 shareUpload.itemCount	Pliki do przesłania: %lld
 shareUpload.accountLabel	Konto
@@ -975,6 +979,7 @@ shareUpload.folderLabel	Folder
 shareUpload.folderChoose	Wybierz folder
 shareUpload.upload	Prześlij
 shareUpload.preparing	Przygotowywanie %lld z %lld…
+shareUpload.preparingCount	%lld z %lld
 shareUpload.started	Przesyłanie w tle. Otrzymasz powiadomienie po zakończeniu.
 shareUpload.signedOut	Najpierw zaloguj się w NextExplorer, a potem udostępnij ponownie.
 shareUpload.nothingToUpload	Nie ma tu nic, co NextExplorer mógłby przesłać.
@@ -1022,7 +1027,6 @@ shareUpload.sessionUnreadable	NextExplorer nie mógł odczytać Twojego logowani
 shareUpload.keepOpen	Nie zamykaj tego okna, dopóki przygotowywanie się nie zakończy.
 shareUpload.checking	Sprawdzanie połączenia z %@…
 shareUpload.openApp	Otwórz NextExplorer
-shareUpload.openAppInstructions	Otwórz NextExplorer z ekranu początkowego, a potem udostępnij ponownie.
 shareUpload.certificateRequired	Ten serwer wymaga certyfikatu klienta. Otwórz NextExplorer, dodaj go w Ustawieniach, a potem udostępnij ponownie.
 shareUpload.certificateRejected	Serwer odrzucił Twój certyfikat klienta. Otwórz NextExplorer, wymień go w Ustawieniach, a potem udostępnij ponownie.
 shareUpload.defaultFolderUnavailable	Twój domyślny folder nie jest już dostępny. Wybierz inny folder.
@@ -1403,7 +1407,6 @@ trash.movedToTrash#one	Przeniesione do kosza: %lld
 trash.movedToTrash#few	Przeniesione do kosza: %lld
 trash.movedToTrash#many	Przeniesione do kosza: %lld
 trash.movedToTrash#other	Przeniesione do kosza: %lld
-trash.openTrash	Otwórz kosz
 trash.replaceKept	„%@” nie mógł trafić do kosza, więc nic nie zostało zastąpione.
 trash.subtitle#one	Elementy są trwale usuwane %lld dzień po usunięciu.
 trash.subtitle#few	Elementy są trwale usuwane %lld dni po usunięciu.
@@ -1697,3 +1700,9 @@ settings.serverFeatureVersions	Wersje plików
 settings.serverFeatureActivity	Dziennik aktywności
 settings.serverFeatureFolderSizes	Rozmiary folderów
 settings.serverOlderNote	Ten serwer jest starszy, niż oczekuje aplikacja.
+excludedPaths.newPath	Dodaj nową ścieżkę
+common.defaultValue	Domyślnie: %@
+settings.otherAccounts#one	%lld inne konto
+settings.otherAccounts#few	%lld inne konta
+settings.otherAccounts#many	%lld innych kont
+settings.otherAccounts#other	%lld innego konta

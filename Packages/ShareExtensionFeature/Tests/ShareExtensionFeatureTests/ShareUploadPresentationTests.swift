@@ -67,14 +67,15 @@ extension ShareUploadFeatureTests {
             }
         }
 
-        @Test(arguments: [true, false])
-        func openAppInstructionsShowOnlyWhereTheAppCannotBeOpened(canOpenApp: Bool) {
+        @Test
+        func theProblemNotePutsEachSentenceOnItsOwnLine() {
             for phase in ShareUploadFeature.Phase.previewCases {
-                var state = ShareUploadFeature.State()
-                state.phase = phase
-                state.canOpenApp = canOpenApp
-                let expected = !canOpenApp && (phase == .signedOut || phase == .locked)
-                #expect(state.showsOpenAppInstructions == expected, "instructions of \(phase)")
+                guard let note = phase.problemNoteText else {
+                    #expect(phase.problemMessage == nil, "note of \(phase)")
+                    continue
+                }
+                #expect(!note.contains(". "), "note of \(phase)")
+                #expect(note.replacingOccurrences(of: "\n", with: " ") == phase.problemMessage, "note of \(phase)")
             }
         }
 

@@ -1,6 +1,7 @@
 import AppStorageKeys
 import ComposableArchitecture
 import CoreModels
+import DesignSystem
 import FilesClient
 import FilesSupport
 import FilesTextViewer
@@ -75,7 +76,7 @@ struct TextDocumentBody: View {
                     text: $text,
                     isEditable: isEditing,
                     contentInsets: UIEdgeInsets(
-                        top: contentInsets.top,
+                        top: contentInsets.top + .space8,
                         left: 0,
                         bottom: contentInsets.bottom,
                         right: 0

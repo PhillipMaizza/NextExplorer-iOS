@@ -72,9 +72,7 @@ struct APITokenCreateSheet: View {
             #endif
                 .scrollDismissesKeyboard(.interactively)
                 .toolbar {
-                    ToolbarItem(placement: .cancellationAction) {
-                        Button(L10n.Common.cancel) { store.send(.createCancelled) }
-                    }
+                    DismissToolbarItem(L10n.Common.cancel) { store.send(.createCancelled) }
                 }
         }
         #if os(macOS)

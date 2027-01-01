@@ -49,6 +49,12 @@ public struct DSFieldLabel: View {
     }
 
     public var body: some View {
+        label
+            .padding(.leading, Device.isPhone ? .space4 : .zero)
+    }
+
+    @ViewBuilder
+    private var label: some View {
         if isNativeForm {
             // A native grouped form's header: the app's type, in sentence case.
             Text(text)
@@ -73,9 +79,9 @@ public struct DSFieldSection<Content: View>: View {
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: .space8) {
+        VStack(alignment: .leading, spacing: Device.isPhone ? .space12 : .space8) {
             DSFieldLabel(title)
-            content
+            content.environment(\.hasOuterFieldLabel, true)
             if let error {
                 DSNote(error, kind: .error)
             }
@@ -97,6 +103,7 @@ public struct DSTextField: View {
     private let focus: FocusState<Bool>.Binding?
     @FocusState private var isOwnFocused: Bool
     @Environment(\.fieldSize) private var fieldSize
+    @Environment(\.hasOuterFieldLabel) private var hasOuterLabel
 
     public init(
         _ title: String,
@@ -116,24 +123,47 @@ public struct DSTextField: View {
         self.init(title, text: text, prompt: Text(prompt), isInvalid: isInvalid)
     }
 
+    private var isFocused: Bool { focus?.wrappedValue ?? isOwnFocused }
+
+    private var isPhoneField: Bool { fieldSize == .touch && Device.isPhone }
+
     public var body: some View {
-        field
+        if isPhoneField {
+            VStack(alignment: .leading, spacing: .space8) {
+                if !hasOuterLabel {
+                    Text(title).type(.body3(.semibold), style: .secondary)
+                        .padding(.leading, .space4)
+                        .accessibilityHidden(true)
+                }
+                box(prompt: prompt)
+            }
+        } else {
+            box(prompt: prompt)
+        }
+    }
+
+    private func box(prompt: Text?) -> some View {
+        field(prompt: prompt)
             .textFieldStyle(.plain)
             .labelsHidden()
             .type(.body2(.regular))
             .foregroundStyle(Color.primaryDS)
             .padding(.horizontal, .space12)
-            .regularFieldChrome(isFocused: focus?.wrappedValue ?? isOwnFocused, isInvalid: isInvalid, size: fieldSize)
+            .regularFieldChrome(isFocused: isFocused, isInvalid: isInvalid, size: fieldSize)
     }
 
     @ViewBuilder
-    private var field: some View {
+    private func field(prompt: Text?) -> some View {
         if let focus {
             TextField(title, text: $text, prompt: prompt).focused(focus)
         } else {
             TextField(title, text: $text, prompt: prompt).focused($isOwnFocused)
         }
     }
+}
+
+public extension EnvironmentValues {
+    @Entry var hasOuterFieldLabel = false
 }
 
 #Preview("DSTextField / DSSecureField") {

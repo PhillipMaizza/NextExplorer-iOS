@@ -90,6 +90,8 @@ browse.actionDelete	Slett
 browse.actionDuplicate	Dupliser
 browse.renameTitle	Gi nytt navn
 browse.renameNamePlaceholder	Navn
+browse.renameLabel	Nytt navn
+browse.newFileLabel	Filnavn
 browse.actionNewFolder	Opprett mappe
 browse.newFolderTitle	Ny mappe
 browse.newFolderPlaceholder	Mappenavn
@@ -207,9 +209,10 @@ uploads.destinationTitle	Last opp til
 uploads.destinationConfirm	Last opp hit
 uploads.reviewTitleOne	Last opp 1 fil
 uploads.reviewTitleMany	Last opp %lld filer
-uploads.reviewSectionFiles	Filer
+uploads.reviewSameName	Samme navn
+uploads.reviewSameNameNote	Noen filer har samme navn. Gi en av dem nytt navn eller fjern den.
 uploads.reviewSectionPath	Sti
-uploads.reviewSectionSize	Total størrelse
+uploads.reviewTotal	Totalt %@
 uploads.reviewChooseFolder	Velg en mappe
 uploads.reviewUploadButton	Last opp
 uploads.reviewPreparing	Klargjør %lld…
@@ -308,6 +311,7 @@ shared.linkExpires	Lenken utløper
 shared.tomorrow	I morgen
 shared.inSevenDays	Om 7 dager
 shared.inThirtyDays	Om 30 dager
+shared.inSixtyDays	Om 60 dager
 shared.endsOn	Slutter %@
 shared.deleteTitle	Slette delingslenken?
 shared.deleteMessage	Lenken slutter å virke umiddelbart. Selve filen eller mappen berøres ikke.
@@ -332,7 +336,6 @@ createShare.fieldExpires	Utløper
 createShare.submit	Opprett delingslenke
 createShare.loadingUsers	Laster inn brukere…
 createShare.noOtherUsers	Ingen andre brukere å dele med.
-createShare.sharingPrefix	Deler:
 createShare.createdBanner	Delingslenken ble opprettet!
 createShare.viewInShared	Vis i Delt
 createShare.directLinkMode	Direkte lenkemodus
@@ -838,7 +841,8 @@ login.hidePassword	Skjul passord
 login.submit	Logg inn
 login.plaintextWarning	Denne tilkoblingen er ikke kryptert. Passordet og økten din sendes i klartekst over det lokale nettverket.
 error.sessionExpired	Økten din har utløpt. Logg inn igjen.
-error.accountsSignedOut	Logget ut av %@. Logg inn igjen med Legg til konto.
+error.accountsSignedOut	Logget ut av %@.
+error.accountsSignedOutHint	Logg inn igjen med Legg til konto.
 error.rateLimited	For mange forespørsler. Prøv igjen om litt.
 error.network	Fikk ikke kontakt med serveren.
 error.offline	Får ikke kontakt med serveren. Sjekk tilkoblingen og prøv igjen.
@@ -1176,6 +1180,7 @@ shareUpload.folderLabel	Mappe
 shareUpload.folderChoose	Velg en mappe
 shareUpload.upload	Last opp
 shareUpload.preparing	Klargjør %lld av %lld…
+shareUpload.preparingCount	%lld av %lld
 shareUpload.started	Laster opp i bakgrunnen. Du får et varsel når det er ferdig.
 shareUpload.signedOut	Logg først inn i NextExplorer, og del deretter på nytt.
 shareUpload.nothingToUpload	Det er ingenting her NextExplorer kan laste opp.
@@ -1211,7 +1216,6 @@ shareUpload.sessionUnreadable	NextExplorer kunne ikke lese innloggingen din på 
 shareUpload.keepOpen	Hold denne åpen til klargjøringen er ferdig.
 shareUpload.checking	Sjekker tilkoblingen til %@…
 shareUpload.openApp	Åpne NextExplorer
-shareUpload.openAppInstructions	Åpne NextExplorer fra Hjem-skjermen, og del deretter på nytt.
 shareUpload.certificateRequired	Denne serveren krever et klientsertifikat. Åpne NextExplorer og legg til ett i Innstillinger, og del deretter på nytt.
 shareUpload.certificateRejected	Serveren avviste klientsertifikatet ditt. Åpne NextExplorer og bytt det ut i Innstillinger, og del deretter på nytt.
 shareUpload.defaultFolderUnavailable	Standardmappen din er ikke lenger tilgjengelig. Velg en annen mappe.
@@ -1305,7 +1309,6 @@ trash.keptTooLarge	«%1$@» er %2$@, mer enn de %3$@ volumets papirkurv rommer.
 trash.keptReason	«%1$@»: %2$@
 trash.movedToTrash#one	%lld element flyttet til papirkurven
 trash.movedToTrash#other	%lld elementer flyttet til papirkurven
-trash.openTrash	Åpne papirkurven
 trash.replaceKept	«%@» kunne ikke legges i papirkurven, så ingenting ble erstattet.
 trash.subtitle#one	Elementer slettes permanent %lld dag etter at de ble slettet.
 trash.subtitle#other	Elementer slettes permanent %lld dager etter at de ble slettet.
@@ -1548,3 +1551,7 @@ settings.serverFeatureVersions	Filversjoner
 settings.serverFeatureActivity	Aktivitetslogg
 settings.serverFeatureFolderSizes	Mappestørrelser
 settings.serverOlderNote	Denne serveren er eldre enn appen forventer.
+excludedPaths.newPath	Legg til en ny sti
+common.defaultValue	Standard: %@
+settings.otherAccounts#one	%lld annen konto
+settings.otherAccounts#other	%lld andre kontoer

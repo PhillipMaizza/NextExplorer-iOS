@@ -84,7 +84,7 @@ struct MainTabToasts: ViewModifier {
             }
             .onChange(of: store.signedOutNotice, initial: true) { _, notice in
                 signedOutMessage = notice.map { text in
-                    .failure(text, actionTitle: L10n.MacSettings.addAccount) {
+                    .failure(text, detail: L10n.Error.accountsSignedOutHint, actionTitle: L10n.MacSettings.addAccount) {
                         store.send(.signedOutAddAccountButtonTapped)
                     }
                 }

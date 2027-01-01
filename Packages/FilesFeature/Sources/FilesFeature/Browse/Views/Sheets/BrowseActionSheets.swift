@@ -246,6 +246,7 @@ struct BrowseActionSheets: ViewModifier {
         return NameInputSheet(
             icon: IconKit.rename,
             title: L10n.Browse.renameTitle,
+            label: L10n.Browse.renameLabel,
             placeholder: L10n.Browse.renameNamePlaceholder,
             confirmTitle: L10n.Common.save,
             initialName: displayFileName(
@@ -352,7 +353,7 @@ struct BrowseListSheets: ViewModifier {
         NameInputSheet(
             icon: IconKit.folder,
             title: L10n.Browse.newFolderTitle,
-            placeholder: L10n.Browse.newFolderPlaceholder,
+            label: L10n.Browse.newFolderPlaceholder,
             confirmTitle: L10n.Browse.newFolderConfirm,
             isBusy: store.isPerformingFileAction,
             additionalRule: { [items = store.items] name in
@@ -367,6 +368,7 @@ struct BrowseListSheets: ViewModifier {
         NameInputSheet(
             icon: IconKit.newFile,
             title: L10n.Browse.newFileTitle,
+            label: L10n.Browse.newFileLabel,
             placeholder: L10n.Browse.newFilePlaceholder,
             confirmTitle: L10n.Browse.newFolderConfirm,
             isBusy: store.isPerformingFileAction,

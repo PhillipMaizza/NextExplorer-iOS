@@ -155,6 +155,7 @@ struct LabeledField<Content: View>: View {
                 DSNote(error, kind: .error)
             }
         }
+        .environment(\.hasOuterFieldLabel, true)
     }
 }
 

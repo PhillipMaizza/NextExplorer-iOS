@@ -136,12 +136,8 @@ struct TrashFolderView: View {
                 }
             } contextMenu: {
                 if !store.isSelecting {
-                    Button { store.send(.restoreButtonTapped([entry])) } label: {
-                        Label { Text(L10n.Trash.restore) } icon: { IconKit.restore }
-                    }
-                    Button { store.send(.restoreToButtonTapped([entry])) } label: {
-                        Label { Text(L10n.Trash.restoreTo) } icon: { IconKit.restoreTo }
-                    }
+                    MenuAction(L10n.Trash.restore, IconKit.restore) { store.send(.restoreButtonTapped([entry])) }
+                    MenuAction(L10n.Trash.restoreTo, IconKit.restoreTo) { store.send(.restoreToButtonTapped([entry])) }
                 }
             }
             .disabled(store.restore.isRestoring)
@@ -189,9 +185,7 @@ struct TrashFolderView: View {
                         store.send(.selectModeToggled)
                     }
                     .disabled(store.entries.isEmpty)
-                    Button { store.send(.restoreFolderButtonTapped) } label: {
-                        Label { Text(L10n.Trash.restoreFolder) } icon: { IconKit.restore }
-                    }
+                    MenuAction(L10n.Trash.restoreFolder, IconKit.restore) { store.send(.restoreFolderButtonTapped) }
                 } label: {
                     IconKit.moreOptions
                 }

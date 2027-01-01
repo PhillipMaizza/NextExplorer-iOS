@@ -44,7 +44,7 @@ public extension View {
                     DSSheetHeader(
                         icon: IconKit.plus,
                         title: L10n.Settings.addAccount,
-                        tint: .primaryDS,
+                        tone: .neutral,
                         closeAccessibilityLabel: L10n.Common.close,
                         back: back.map { _ in
                             .init(accessibilityLabel: L10n.Common.back) { phase.wrappedValue = .wentBack }
@@ -92,6 +92,7 @@ public struct AddAccountChoiceCard: View {
                 DSChevron()
             }
             .padding(.horizontal, .space16)
+            .padding(.vertical, .space16)
             .frame(minHeight: Metrics.rowHeight)
             .contentShape(Rectangle())
         }

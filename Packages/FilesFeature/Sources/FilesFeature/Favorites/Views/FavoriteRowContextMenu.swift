@@ -49,7 +49,7 @@ struct FavoriteRowContextMenu: View {
                 RemovableMenuButton(
                     title: L10n.Favorites.actionRemoveFromFavorites,
                     icon: MenuIcon.unfavorite.image,
-                    isRemoval: false
+                    isRemoval: true
                 ) {
                     onRemove()
                 }

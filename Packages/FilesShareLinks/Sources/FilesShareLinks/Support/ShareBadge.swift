@@ -35,6 +35,10 @@ public struct ShareBadge: Equatable, Identifiable, Sendable {
         self.unnamedCount = unnamedCount
         self.expiry = expiry
     }
+
+    public var hasSingleRecipient: Bool {
+        !isAnyone && people.count + unnamedCount == 1
+    }
 }
 
 extension ShareExpiryNotice? {

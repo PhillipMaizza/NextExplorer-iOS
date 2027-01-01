@@ -3,7 +3,7 @@ import Localization
 import SwiftUI
 
 struct ListGuideBullet {
-    let icon: Image
+    let icon: Image?
     let macIcon: Image
     let text: String
 }
@@ -79,12 +79,12 @@ extension ListGuide {
         case .browseRootNoVolumes:
             [
                 ListGuideBullet(
-                    icon: IconKit.folder,
+                    icon: nil,
                     macIcon: IconKit.regularSidebarBrowse,
                     text: L10n.EmptyGuide.browseRootVolumeFolders
                 ),
                 ListGuideBullet(
-                    icon: IconKit.server,
+                    icon: nil,
                     macIcon: IconKit.toolbarRefresh,
                     text: L10n.EmptyGuide.browseRootAddFolder
                 ),

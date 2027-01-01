@@ -30,9 +30,6 @@ struct ServerSettingsPage<Content: View>: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: ServerSettingsMetrics.contentSpacing) {
-                Text(subtitle)
-                    .type(.body3(.regular), style: .secondary)
-
                 if isUnavailable {
                     DSNote(unavailableMessage, kind: .error)
                 } else if let failureMessage {
@@ -42,18 +39,28 @@ struct ServerSettingsPage<Content: View>: View {
                 } else {
                     content
                         .disabled(isBusy)
-
-                    if let errorMessage {
-                        DSNote(errorMessage, kind: .error)
-                    }
                 }
             }
             .padding(.horizontal, ServerSettingsMetrics.horizontalPadding)
             .padding(.vertical, ServerSettingsMetrics.contentSpacing)
         }
+        .safeAreaInset(edge: .bottom) {
+            if !isUnavailable, failureMessage == nil, let errorMessage {
+                DSNote(errorMessage, kind: .error)
+                    .padding(.horizontal, ServerSettingsMetrics.horizontalPadding)
+                    .padding(.vertical, .space8)
+                    .frame(maxWidth: .infinity)
+                    .background(Color.backgroundPrimary)
+            }
+        }
         .backgroundGradient()
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                InfoSheetButton(title: title, message: subtitle)
+            }
+        }
         .overlay {
             if isLoadingFirstTime {
                 DSSpinner()
@@ -286,7 +293,7 @@ struct ExcludedPathsEditor: View {
                     onSelect: onToggle
                 )
                 VStack(spacing: ServerSettingsMetrics.rowSpacing) {
-                    DSTextField(placeholder, text: $newPath)
+                    DSTextField(L10n.ExcludedPaths.newPath, text: $newPath, prompt: Text(placeholder))
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                         .submitLabel(.done)
@@ -313,17 +320,26 @@ struct SettingsNumberField: View {
     let title: String
     var help: String?
     var placeholder: String?
+    var defaultValue: Int?
     @Binding var text: String
     var keyboard: UIKeyboardType = .numberPad
 
     var body: some View {
         VStack(alignment: .leading, spacing: ServerSettingsMetrics.rowSpacing) {
             DSFieldLabel(title)
-            DSTextField(title, text: $text, prompt: placeholder.map { Text($0) })
-                .keyboardType(keyboard)
-                .autocorrectionDisabled()
+            DSTextField(
+                title,
+                text: $text,
+                prompt: (defaultValue.map { String($0) } ?? placeholder).map { Text($0) }
+            )
+            .keyboardType(keyboard)
+            .autocorrectionDisabled()
+            .environment(\.hasOuterFieldLabel, true)
             if let help {
                 Text(help).type(.body3(.regular), style: .tertiary)
+            }
+            if let defaultValue {
+                Text(L10n.Common.defaultValue(String(defaultValue))).type(.body3(.regular), style: .tertiary)
             }
         }
     }

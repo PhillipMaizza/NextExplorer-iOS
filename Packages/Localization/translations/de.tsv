@@ -87,6 +87,7 @@ browse.actionDelete	Löschen
 browse.actionDuplicate	Duplizieren
 browse.renameTitle	Umbenennen
 browse.renameNamePlaceholder	Name
+browse.renameLabel	Neuer Name
 browse.actionNewFolder	Ordner erstellen
 browse.newFolderTitle	Neuer Ordner
 browse.newFolderPlaceholder	Ordnername
@@ -202,9 +203,10 @@ uploads.destinationTitle	Hochladen nach
 uploads.destinationConfirm	Hierher hochladen
 uploads.reviewTitleOne	1 Datei hochladen
 uploads.reviewTitleMany	%lld Dateien hochladen
-uploads.reviewSectionFiles	Dateien
+uploads.reviewSameName	Gleicher Name
+uploads.reviewSameNameNote	Einige Dateien haben denselben Namen. Benenne eine um oder entferne sie.
 uploads.reviewSectionPath	Pfad
-uploads.reviewSectionSize	Gesamtgröße
+uploads.reviewTotal	Gesamt %@
 uploads.reviewChooseFolder	Ordner auswählen
 uploads.reviewUploadButton	Hochladen
 uploads.reviewPreparing	%lld wird vorbereitet…
@@ -303,6 +305,7 @@ shared.linkExpires	Link läuft ab
 shared.tomorrow	Morgen
 shared.inSevenDays	In 7 Tagen
 shared.inThirtyDays	In 30 Tagen
+shared.inSixtyDays	In 60 Tagen
 shared.endsOn	Endet am %@
 shared.deleteTitle	Freigabelink löschen?
 shared.deleteMessage	Der Link funktioniert sofort nicht mehr. Die Datei oder der Ordner selbst wird nicht berührt.
@@ -328,7 +331,6 @@ createShare.fieldExpires	Läuft ab
 createShare.submit	Freigabelink erstellen
 createShare.loadingUsers	Benutzer werden geladen…
 createShare.noOtherUsers	Keine anderen Benutzer zum Teilen.
-createShare.sharingPrefix	Teilen:
 createShare.createdBanner	Freigabelink erfolgreich erstellt!
 createShare.viewInShared	In Geteilt ansehen
 createShare.directLinkMode	Direktlinkmodus
@@ -639,7 +641,8 @@ login.passwordField	Passwort
 login.submit	Anmelden
 login.plaintextWarning	Diese Verbindung ist nicht verschlüsselt. Dein Passwort und deine Sitzung werden im Klartext über das lokale Netzwerk gesendet.
 error.sessionExpired	Deine Sitzung ist abgelaufen. Melde dich erneut an.
-error.accountsSignedOut	Von %@ abgemeldet. Melde dich über „Account hinzufügen“ erneut an.
+error.accountsSignedOut	Von %@ abgemeldet.
+error.accountsSignedOutHint	Melde dich über „Account hinzufügen“ erneut an.
 error.rateLimited	Zu viele Anfragen. Versuche es in Kürze erneut.
 error.network	Server konnte nicht erreicht werden.
 error.offline	Server nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.
@@ -940,6 +943,7 @@ browse.actionNewFile	Datei erstellen
 browse.newFileTitle	Neue Datei
 browse.newFileTypeHint	Verwende einen Dateityp, den der Editor öffnen kann, etwa .txt, .md oder .js.
 browse.newFilePlaceholder	notes.txt
+browse.newFileLabel	Dateiname
 shareUpload.title	In NextExplorer hochladen
 shareUpload.itemCount	Hochzuladende Dateien: %lld
 shareUpload.accountLabel	Konto
@@ -947,6 +951,7 @@ shareUpload.folderLabel	Ordner
 shareUpload.folderChoose	Ordner auswählen
 shareUpload.upload	Hochladen
 shareUpload.preparing	%lld von %lld wird vorbereitet…
+shareUpload.preparingCount	%lld von %lld
 shareUpload.started	Wird im Hintergrund hochgeladen. Du bekommst eine Mitteilung, sobald es fertig ist.
 shareUpload.signedOut	Melde dich zuerst in NextExplorer an und teile dann erneut.
 shareUpload.nothingToUpload	Hier ist nichts, was NextExplorer hochladen kann.
@@ -982,7 +987,6 @@ shareUpload.sessionUnreadable	NextExplorer konnte deine Anmeldung auf diesem Ger
 shareUpload.keepOpen	Lass dieses Fenster geöffnet, bis die Vorbereitung abgeschlossen ist.
 shareUpload.checking	Verbindung zu %@ wird geprüft…
 shareUpload.openApp	NextExplorer öffnen
-shareUpload.openAppInstructions	Öffne NextExplorer auf dem Home-Bildschirm und teile dann erneut.
 shareUpload.certificateRequired	Dieser Server benötigt ein Clientzertifikat. Öffne NextExplorer, füge in den Einstellungen eines hinzu und teile dann erneut.
 shareUpload.certificateRejected	Der Server hat dein Clientzertifikat abgelehnt. Öffne NextExplorer, ersetze es in den Einstellungen und teile dann erneut.
 shareUpload.defaultFolderUnavailable	Dein Standardordner ist nicht mehr verfügbar. Wähle einen anderen Ordner.
@@ -1355,7 +1359,6 @@ trash.keptTooLarge	„%1$@“ ist %2$@ groß, mehr als die %3$@, die der Papierk
 trash.keptReason	„%1$@“: %2$@
 trash.movedToTrash#one	%lld Objekt in den Papierkorb verschoben
 trash.movedToTrash#other	%lld Objekte in den Papierkorb verschoben
-trash.openTrash	Papierkorb öffnen
 trash.replaceKept	„%@“ konnte nicht in den Papierkorb, daher wurde nichts ersetzt.
 trash.subtitle#one	Elemente werden %lld Tag nach dem Löschen endgültig entfernt.
 trash.subtitle#other	Elemente werden %lld Tage nach dem Löschen endgültig entfernt.
@@ -1617,3 +1620,7 @@ settings.serverFeatureVersions	Dateiversionen
 settings.serverFeatureActivity	Aktivitätsprotokoll
 settings.serverFeatureFolderSizes	Ordnergrößen
 settings.serverOlderNote	Dieser Server ist älter, als die App erwartet.
+excludedPaths.newPath	Neuen Pfad hinzufügen
+common.defaultValue	Standard: %@
+settings.otherAccounts#one	%lld weiteres Konto
+settings.otherAccounts#other	%lld weitere Konten

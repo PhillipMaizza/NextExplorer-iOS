@@ -20,7 +20,7 @@
         @ViewBuilder let signOut: () -> SignOut
 
         var body: some View {
-            LoginBandPage {
+            LoginBandPage(surface: .backgroundPrimary) {
                 header
             } content: {
                 ScrollView {
@@ -34,6 +34,7 @@
                         signOut()
                     }
                     .padding(.space24)
+                    .containerRelativeFrame(.vertical, alignment: .center)
                 }
                 .scrollBounceBehavior(.basedOnSize)
                 .safeAreaInset(edge: .bottom, spacing: .zero) {
@@ -92,7 +93,7 @@
 
         private var accountsCard: some View {
             let others = store.otherSwitchableAccounts
-            return LockPhoneCard {
+            return LockPhoneCard(fill: .backgroundSecondary) {
                 if others.count > 1 {
                     LockPhoneStackRow(accounts: Array(others.prefix(Constants.stackedAccounts))) {
                         store.send(.accountListButtonTapped)
@@ -126,7 +127,7 @@
                     DSSheetHeader(
                         icon: IconKit.person,
                         title: L10n.Settings.sectionAccounts,
-                        tint: .primaryDS,
+                        tone: .neutral,
                         closeAccessibilityLabel: L10n.Common.close
                     ) {
                         store.send(.accountListDismissed)
@@ -165,11 +166,12 @@
     }
 
     private struct LockPhoneCard<Rows: View>: View {
+        var fill = Color.regularRow
         @ViewBuilder let rows: () -> Rows
 
         var body: some View {
             VStack(spacing: .zero, content: rows)
-                .regularOutlinedRows(radius: .radiusMedium)
+                .regularOutlinedRows(radius: .radiusMedium, fill: fill)
         }
     }
 
@@ -239,7 +241,7 @@
                         ForEach(accounts) { account in
                             AvatarView.person(account.displayName, size: Constants.stackAvatarSize)
                                 .padding(.space2)
-                                .background(Circle().fill(Color.regularRow))
+                                .background(Circle().fill(Color.backgroundPrimary))
                         }
                     }
                 } trailing: {

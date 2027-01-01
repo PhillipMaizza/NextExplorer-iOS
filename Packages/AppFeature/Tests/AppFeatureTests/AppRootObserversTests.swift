@@ -51,7 +51,19 @@ extension AppSuites {
             #expect(store.state.splashPhase == .covering)
 
             await store.send(.splashExitStarted) { $0.splashPhase = .exiting }
-            await store.send(.splashFinished) { $0.splashPhase = .gone }
+            await store.send(.splashFinished) {
+                $0.splashPhase = .gone
+                $0.$hasSeenSplash.withLock { $0 = true }
+            }
+        }
+
+        @Test("Once the splash has played, the next launch starts without it")
+        func splashIsSkippedAfterTheFirstLaunch() {
+            let state = AppFeature.State()
+            #expect(state.splashPhase == .covering)
+            state.$hasSeenSplash.withLock { $0 = true }
+
+            #expect(AppFeature.State().splashPhase == .gone)
         }
 
         @Test(

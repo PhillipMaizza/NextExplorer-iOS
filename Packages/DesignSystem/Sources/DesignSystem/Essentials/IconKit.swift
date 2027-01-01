@@ -105,7 +105,7 @@ public enum IconKit {
     public static let server = Image(systemName: "macpro.gen3.server")
     public static let listBullet = Image(systemName: "list.bullet")
     public static let squareGrid = Image(systemName: "square.grid.2x2")
-    public static let gridOptions = Image(systemName: "slider.horizontal.below.square.and.square.filled")
+    public static let gridOptions = Image(systemName: "slider.horizontal.3")
     public static let table = Image(systemName: "tablecells")
     public static let openInApp = Image("openInApp", bundle: .module).renderingMode(.template)
     public static let print = Image("print", bundle: .module).renderingMode(.template)

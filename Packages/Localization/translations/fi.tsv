@@ -90,6 +90,8 @@ browse.actionDelete	Poista
 browse.actionDuplicate	Kahdenna
 browse.renameTitle	Nimeä uudelleen
 browse.renameNamePlaceholder	Nimi
+browse.renameLabel	Uusi nimi
+browse.newFileLabel	Tiedoston nimi
 browse.actionNewFolder	Luo kansio
 browse.newFolderTitle	Uusi kansio
 browse.newFolderPlaceholder	Kansion nimi
@@ -207,9 +209,10 @@ uploads.destinationTitle	Lähetä kohteeseen
 uploads.destinationConfirm	Lähetä tänne
 uploads.reviewTitleOne	Lähetä 1 tiedosto
 uploads.reviewTitleMany	Lähetä %lld tiedostoa
-uploads.reviewSectionFiles	Tiedostot
+uploads.reviewSameName	Sama nimi
+uploads.reviewSameNameNote	Joillakin tiedostoilla on sama nimi. Nimeä yksi uudelleen tai poista se.
 uploads.reviewSectionPath	Polku
-uploads.reviewSectionSize	Kokonaiskoko
+uploads.reviewTotal	Yhteensä %@
 uploads.reviewChooseFolder	Valitse kansio
 uploads.reviewUploadButton	Lähetä
 uploads.reviewPreparing	Valmistellaan %lld…
@@ -308,6 +311,7 @@ shared.linkExpires	Linkki vanhenee
 shared.tomorrow	Huomenna
 shared.inSevenDays	7 päivän päästä
 shared.inThirtyDays	30 päivän päästä
+shared.inSixtyDays	60 päivän päästä
 shared.endsOn	Päättyy %@
 shared.deleteTitle	Poistetaanko jakolinkki?
 shared.deleteMessage	Linkki lakkaa toimimasta heti. Itse tiedostoon tai kansioon ei kosketa.
@@ -332,7 +336,6 @@ createShare.fieldExpires	Vanhenee
 createShare.submit	Luo jakolinkki
 createShare.loadingUsers	Ladataan käyttäjiä…
 createShare.noOtherUsers	Ei muita käyttäjiä, joille jakaa.
-createShare.sharingPrefix	Jaetaan:
 createShare.createdBanner	Jakolinkki luotu onnistuneesti!
 createShare.viewInShared	Näytä Jaetuissa
 createShare.directLinkMode	Suoran linkin tila
@@ -838,7 +841,8 @@ login.hidePassword	Piilota salasana
 login.submit	Kirjaudu sisään
 login.plaintextWarning	Tämä yhteys ei ole salattu. Salasanasi ja istuntosi lähetetään selkokielisenä paikallisen verkon kautta.
 error.sessionExpired	Istuntosi on vanhentunut. Kirjaudu uudelleen sisään.
-error.accountsSignedOut	Kirjauduttu ulos tililtä %@. Kirjaudu uudelleen kohdasta Lisää tili.
+error.accountsSignedOut	Kirjauduttu ulos tililtä %@.
+error.accountsSignedOutHint	Kirjaudu uudelleen kohdasta Lisää tili.
 error.rateLimited	Liian monta pyyntöä. Yritä hetken kuluttua uudelleen.
 error.network	Palvelimeen ei saatu yhteyttä.
 error.offline	Palvelimeen ei saada yhteyttä. Tarkista yhteys ja yritä uudelleen.
@@ -1176,6 +1180,7 @@ shareUpload.folderLabel	Kansio
 shareUpload.folderChoose	Valitse kansio
 shareUpload.upload	Lähetä
 shareUpload.preparing	Valmistellaan %lld / %lld…
+shareUpload.preparingCount	%lld / %lld
 shareUpload.started	Lähetetään taustalla. Saat ilmoituksen, kun se on valmis.
 shareUpload.signedOut	Kirjaudu ensin sisään NextExploreriin ja jaa sitten uudelleen.
 shareUpload.nothingToUpload	Täällä ei ole mitään, mitä NextExplorer voisi lähettää.
@@ -1211,7 +1216,6 @@ shareUpload.sessionUnreadable	NextExplorer ei voinut lukea kirjautumistasi täll
 shareUpload.keepOpen	Pidä tämä auki, kunnes valmistelu on valmis.
 shareUpload.checking	Tarkistetaan yhteyttä palvelimeen %@…
 shareUpload.openApp	Avaa NextExplorer
-shareUpload.openAppInstructions	Avaa NextExplorer Koti-valikosta ja jaa sitten uudelleen.
 shareUpload.certificateRequired	Tämä palvelin vaatii asiakasvarmenteen. Avaa NextExplorer ja lisää sellainen Asetuksissa, ja jaa sitten uudelleen.
 shareUpload.certificateRejected	Palvelin hylkäsi asiakasvarmenteesi. Avaa NextExplorer ja korvaa se Asetuksissa, ja jaa sitten uudelleen.
 shareUpload.defaultFolderUnavailable	Oletuskansiosi ei ole enää käytettävissä. Valitse toinen kansio.
@@ -1305,7 +1309,6 @@ trash.keptTooLarge	”%1$@” on %2$@, enemmän kuin taltion roskakoriin mahtuva
 trash.keptReason	”%1$@”: %2$@
 trash.movedToTrash#one	%lld kohde siirretty roskakoriin
 trash.movedToTrash#other	%lld kohdetta siirretty roskakoriin
-trash.openTrash	Avaa roskakori
 trash.replaceKept	”%@” ei voinut siirtyä roskakoriin, joten mitään ei korvattu.
 trash.subtitle#one	Kohteet poistetaan pysyvästi %lld päivä poistamisen jälkeen.
 trash.subtitle#other	Kohteet poistetaan pysyvästi %lld päivää poistamisen jälkeen.
@@ -1548,3 +1551,7 @@ settings.serverFeatureVersions	Tiedostoversiot
 settings.serverFeatureActivity	Toimintaloki
 settings.serverFeatureFolderSizes	Kansioiden koot
 settings.serverOlderNote	Tämä palvelin on vanhempi kuin sovellus odottaa.
+excludedPaths.newPath	Lisää uusi polku
+common.defaultValue	Oletus: %@
+settings.otherAccounts#one	%lld toinen tili
+settings.otherAccounts#other	%lld muuta tiliä

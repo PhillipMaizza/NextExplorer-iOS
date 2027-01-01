@@ -13,7 +13,6 @@ private enum Metrics {
     static let horizontalPadding: CGFloat = .space16
     static let cardCornerRadius: CGFloat = .radiusCard
     static let cardPadding: CGFloat = .space12
-    static let rowIconSize: CGFloat = .iconSmall
 }
 
 /// Self service password change, pushed from the Settings sign out row. Mirrors the web
@@ -28,17 +27,7 @@ public struct ChangePasswordView: View {
     public var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Metrics.groupSpacing) {
-                Card {
-                    HStack(alignment: .top, spacing: .space8) {
-                        IconKit.key
-                            .resizable().scaledToFit()
-                            .foregroundStyle(Color.secondaryDS)
-                            .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)
-                            .padding(.top, .space2)
-                        Text(store.mode.intro)
-                            .type(.body3(.regular), style: .secondary)
-                    }
-                }
+                DSNote(store.mode.intro, kind: .info)
 
                 if let error = store.errorMessage {
                     DSNote(error, kind: .error)

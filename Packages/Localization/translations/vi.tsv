@@ -90,6 +90,8 @@ browse.actionDelete	Xóa
 browse.actionDuplicate	Nhân bản
 browse.renameTitle	Đổi tên
 browse.renameNamePlaceholder	Tên
+browse.renameLabel	Tên mới
+browse.newFileLabel	Tên tệp
 browse.actionNewFolder	Tạo thư mục
 browse.newFolderTitle	Thư mục mới
 browse.newFolderPlaceholder	Tên thư mục
@@ -200,9 +202,10 @@ uploads.destinationTitle	Tải lên vào
 uploads.destinationConfirm	Tải lên đây
 uploads.reviewTitleOne	Tải lên 1 tệp
 uploads.reviewTitleMany	Tải lên %lld tệp
-uploads.reviewSectionFiles	Tệp
+uploads.reviewSameName	Trùng tên
+uploads.reviewSameNameNote	Một số tệp trùng tên. Hãy đổi tên một tệp hoặc xóa đi.
 uploads.reviewSectionPath	Đường dẫn
-uploads.reviewSectionSize	Tổng kích thước
+uploads.reviewTotal	Tổng %@
 uploads.reviewChooseFolder	Chọn một thư mục
 uploads.reviewUploadButton	Tải lên
 uploads.reviewPreparing	Đang chuẩn bị %lld…
@@ -295,6 +298,7 @@ shared.linkExpires	Liên kết hết hạn
 shared.tomorrow	Ngày mai
 shared.inSevenDays	Sau 7 ngày
 shared.inThirtyDays	Sau 30 ngày
+shared.inSixtyDays	Sau 60 ngày
 shared.endsOn	Kết thúc %@
 shared.deleteTitle	Xóa liên kết chia sẻ?
 shared.deleteMessage	Liên kết sẽ ngừng hoạt động ngay lập tức. Bản thân tệp hoặc thư mục không bị ảnh hưởng.
@@ -319,7 +323,6 @@ createShare.fieldExpires	Hết hạn
 createShare.submit	Tạo liên kết chia sẻ
 createShare.loadingUsers	Đang tải người dùng…
 createShare.noOtherUsers	Không còn người dùng nào khác để chia sẻ.
-createShare.sharingPrefix	Đang chia sẻ:
 createShare.createdBanner	Đã tạo liên kết chia sẻ thành công!
 createShare.viewInShared	Xem trong Đã chia sẻ
 createShare.directLinkMode	Chế độ liên kết trực tiếp
@@ -825,7 +828,8 @@ login.hidePassword	Ẩn mật khẩu
 login.submit	Đăng nhập
 login.plaintextWarning	Kết nối này không được mã hóa. Mật khẩu và phiên của bạn được gửi dạng văn bản thuần qua mạng nội bộ.
 error.sessionExpired	Phiên của bạn đã hết hạn. Hãy đăng nhập lại.
-error.accountsSignedOut	Đã đăng xuất khỏi %@. Đăng nhập lại bằng Thêm tài khoản.
+error.accountsSignedOut	Đã đăng xuất khỏi %@.
+error.accountsSignedOutHint	Đăng nhập lại bằng Thêm tài khoản.
 error.rateLimited	Quá nhiều yêu cầu. Hãy thử lại sau ít phút.
 error.network	Không thể kết nối đến máy chủ.
 error.offline	Không thể kết nối tới máy chủ. Hãy kiểm tra kết nối và thử lại.
@@ -1162,6 +1166,7 @@ shareUpload.folderLabel	Thư mục
 shareUpload.folderChoose	Chọn thư mục
 shareUpload.upload	Tải lên
 shareUpload.preparing	Đang chuẩn bị %lld trong %lld…
+shareUpload.preparingCount	%lld trong %lld
 shareUpload.started	Đang tải lên ở nền. Bạn sẽ nhận được thông báo khi xong.
 shareUpload.signedOut	Hãy đăng nhập NextExplorer trước, rồi chia sẻ lại.
 shareUpload.nothingToUpload	Không có gì ở đây để NextExplorer tải lên.
@@ -1191,7 +1196,6 @@ shareUpload.sessionUnreadable	NextExplorer không đọc được thông tin đ�
 shareUpload.keepOpen	Hãy giữ mở cho đến khi chuẩn bị xong.
 shareUpload.checking	Đang kiểm tra kết nối đến %@…
 shareUpload.openApp	Mở NextExplorer
-shareUpload.openAppInstructions	Hãy mở NextExplorer từ Màn hình chính, rồi chia sẻ lại.
 shareUpload.certificateRequired	Máy chủ này cần chứng chỉ máy khách. Hãy mở NextExplorer và thêm một chứng chỉ trong Cài đặt, rồi chia sẻ lại.
 shareUpload.certificateRejected	Máy chủ đã từ chối chứng chỉ máy khách của bạn. Hãy mở NextExplorer và thay chứng chỉ trong Cài đặt, rồi chia sẻ lại.
 shareUpload.defaultFolderUnavailable	Thư mục mặc định của bạn không còn khả dụng. Hãy chọn thư mục khác.
@@ -1281,7 +1285,6 @@ trash.keptTitle	Không thể chuyển vào thùng rác
 trash.keptTooLarge	“%1$@” có dung lượng %2$@, lớn hơn %3$@ mà thùng rác của ổ chứa có thể giữ.
 trash.keptReason	“%1$@”: %2$@
 trash.movedToTrash#other	Đã chuyển %lld mục vào thùng rác
-trash.openTrash	Mở thùng rác
 trash.replaceKept	“%@” không thể vào thùng rác nên không có gì bị thay thế.
 trash.subtitle#other	Các mục bị xóa vĩnh viễn %lld ngày sau khi bị xóa.
 trash.emptyState	Thùng rác trống.
@@ -1510,3 +1513,6 @@ settings.serverFeatureVersions	Phiên bản tệp
 settings.serverFeatureActivity	Nhật ký hoạt động
 settings.serverFeatureFolderSizes	Kích thước thư mục
 settings.serverOlderNote	Máy chủ này cũ hơn mức ứng dụng mong đợi.
+excludedPaths.newPath	Thêm đường dẫn mới
+common.defaultValue	Mặc định: %@
+settings.otherAccounts#other	%lld tài khoản khác

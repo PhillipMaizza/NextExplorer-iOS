@@ -21,6 +21,7 @@ public struct BrowseDelayedSkeleton<Skeleton: View>: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .backgroundGradient()
         .task {
             try? await Task.sleep(for: Metrics.showDelay)
             guard !Task.isCancelled else { return }

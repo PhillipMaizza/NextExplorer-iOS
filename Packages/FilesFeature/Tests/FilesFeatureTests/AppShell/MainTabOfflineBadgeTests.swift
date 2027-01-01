@@ -35,7 +35,7 @@ struct MainTabOfflineBadgeTests: MainTabTestSupport {
         }
         await store.receive(\.transfers.queueActivityChanged)
         await store.receive(\.offlineManage.onAppear)
-        await store.receive(\.offlineManage.usagesLoaded)
+        await store.receive(\.offlineManage.usagesLoaded) { $0.offlineManage.phase = .loaded }
     }
 
     @Test(
@@ -67,7 +67,7 @@ struct MainTabOfflineBadgeTests: MainTabTestSupport {
             $0.hasUnseenOfflineFiles = false
         }
         await store.receive(\.offlineManage.onAppear)
-        await store.receive(\.offlineManage.usagesLoaded)
+        await store.receive(\.offlineManage.usagesLoaded) { $0.offlineManage.phase = .loaded }
     }
 
     @Test("Another section keeps the dot")

@@ -15,8 +15,13 @@ struct SettingsSaveRow: View {
 
     var body: some View {
         HStack(spacing: .space8) {
-            DSButton(saveTitle, style: .primary, isLoading: isSaving, action: onSave)
-                .disabled(!isSaveEnabled)
+            DSSaveButton(
+                saveTitle,
+                isSaving: isSaving,
+                isDirty: isDirty,
+                isEnabled: isSaveEnabled,
+                action: onSave
+            )
             if isDirty {
                 DSButton(discardTitle, style: .secondary, action: onDiscard)
             }

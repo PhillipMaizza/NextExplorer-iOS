@@ -18,17 +18,15 @@
         @FocusState private var isFocused: Bool
 
         var body: some View {
-            DSDynamicHeightSheet {
+            DSDynamicHeightSheet(maxHeightFraction: DSSheetHeight.tallFraction, isResizable: false) {
                 VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
                     DSSheetHeader(
                         icon: IconKit.lock,
                         title: L10n.Browse.archivePasswordTitle,
+                        message: L10n.Browse.archivePasswordMessage,
                         closeAccessibilityLabel: L10n.Common.cancel,
                         onClose: { onCancel() }
                     )
-                    Text(L10n.Browse.archivePasswordMessage)
-                        .type(.body2(.regular), style: .secondary)
-                        .fixedSize(horizontal: false, vertical: true)
                     VStack(alignment: .leading, spacing: Metrics.fieldSpacing) {
                         DSSecureField(
                             L10n.Browse.archivePasswordPlaceholder,

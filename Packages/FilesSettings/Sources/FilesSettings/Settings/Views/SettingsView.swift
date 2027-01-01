@@ -119,21 +119,17 @@ public struct SettingsView: View {
             NavigationStack(path: $store.pages.sending(\.pagesChanged)) {
                 windowChrome(
                     userManagementDestination(
-                        serverDetailsDestination(
-                            apiTokensDestinationView(twoFactorDestinationView(changePasswordDestinationView(
-                                settingsList {
-                                    SettingsAccountsSection(store: store)
-                                    SettingsSecuritySection(store: store)
-                                    SettingsProfileSection(store: store)
-                                    SettingsServerStorageSection(store: store)
-                                    SettingsMenuSection(store: store) { store.send(.pagesChanged(store.pages + [$0])) }
-                                    SettingsSignOutSection(store: store)
-                                }
-                                .navigationDestination(for: SettingsPage.self) { page in
-                                    subpage(page)
-                                }
-                            )))
-                        )
+                        apiTokensDestinationView(twoFactorDestinationView(changePasswordDestinationView(
+                            settingsList {
+                                SettingsAccountsSection(store: store)
+                                SettingsSecuritySection(store: store)
+                                SettingsMenuSection(store: store) { store.send(.pagesChanged(store.pages + [$0])) }
+                                SettingsSignOutSection(store: store)
+                            }
+                            .navigationDestination(for: SettingsPage.self) { page in
+                                subpage(page)
+                            }
+                        )))
                     )
                 )
             }
@@ -224,7 +220,10 @@ public struct SettingsView: View {
         case .folders:
             SettingsSubpage(title: page.title) { FoldersSettingsSection(store: store, filter: filter) }
         case .storage:
-            SettingsSubpage(title: page.title) { StorageSettingsSection(store: store, filter: filter) }
+            SettingsSubpage(title: page.title) {
+                SettingsServerStorageSection(store: store)
+                StorageSettingsSection(store: store, filter: filter)
+            }
         case .offline:
             offlineDestination(SettingsSubpage(title: page.title) {
                 OfflineSettingsSection(store: store, filter: filter)
@@ -233,7 +232,7 @@ public struct SettingsView: View {
             SettingsSubpage(title: page.title) { SettingsServerAdminSection(store: store) }
                 .modifier(SettingsAdminDestinations(store: store))
         case .serverInfo:
-            SettingsSubpage(title: page.title) { SettingsServerInfoSection(store: store) }
+            serverDetailsDestination(SettingsSubpage(title: page.title) { SettingsServerInfoSection(store: store) })
         case .sharedFiles:
             SettingsSubpage(title: page.title) {
                 SettingsUploadDefaultsSection(
@@ -305,7 +304,7 @@ public struct SettingsView: View {
                 clearCacheSheet
             }
             .modifier(TipJarPresentation(store: store, host: .settings))
-            .dsToast(store.admin.savedToast) { store.send(.admin(.savedToastDismissed)) }
+            .dsToast(Device.isPhone ? nil : store.admin.savedToast) { store.send(.admin(.savedToastDismissed)) }
             .modifier(FolderPickerSheets(store: store))
             .sheet(item: $store.scope(
                 state: \.offline.offlineSelection,

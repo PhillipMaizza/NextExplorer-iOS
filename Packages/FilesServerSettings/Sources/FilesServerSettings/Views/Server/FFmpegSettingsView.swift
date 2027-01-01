@@ -45,10 +45,14 @@ public struct FFmpegSettingsView: View {
                     .type(.body3(.regular), style: .tertiary)
             }
 
-            DSButton(L10n.FfmpegSettings.saveButton, style: .primary, isLoading: store.form.isSaving) {
+            DSSaveButton(
+                L10n.FfmpegSettings.saveButton,
+                isSaving: store.form.isSaving,
+                isDirty: store.isDirty,
+                isEnabled: store.isSaveEnabled
+            ) {
                 store.send(.saveButtonTapped)
             }
-            .disabled(!store.isSaveEnabled)
             .padding(.top, .space4)
             .formActionAlignment()
         }
@@ -63,6 +67,7 @@ public struct FFmpegSettingsView: View {
                 .keyboardType(.URL)
                 .onSubmit { store.send(.saveButtonTapped) }
         }
+        .environment(\.hasOuterFieldLabel, true)
     }
 }
 

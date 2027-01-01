@@ -87,6 +87,7 @@ browse.actionDelete	Удалить
 browse.actionDuplicate	Дублировать
 browse.renameTitle	Переименовать
 browse.renameNamePlaceholder	Имя
+browse.renameLabel	Новое имя
 browse.actionNewFolder	Создать папку
 browse.newFolderTitle	Новая папка
 browse.newFolderPlaceholder	Имя папки
@@ -216,9 +217,10 @@ uploads.destinationTitle	Отправить в
 uploads.destinationConfirm	Отправить сюда
 uploads.reviewTitleOne	Отправить 1 файл
 uploads.reviewTitleMany	Отправить файлов: %lld
-uploads.reviewSectionFiles	Файлы
+uploads.reviewSameName	То же имя
+uploads.reviewSameNameNote	У некоторых файлов одинаковые имена. Переименуйте один из них или удалите.
 uploads.reviewSectionPath	Путь
-uploads.reviewSectionSize	Общий размер
+uploads.reviewTotal	Итого %@
 uploads.reviewChooseFolder	Выберите папку
 uploads.reviewUploadButton	Отправить
 uploads.reviewPreparing	Подготовка %lld…
@@ -329,6 +331,7 @@ shared.linkExpires	Срок действия ссылки
 shared.tomorrow	Завтра
 shared.inSevenDays	Через 7 дней
 shared.inThirtyDays	Через 30 дней
+shared.inSixtyDays	Через 60 дней
 shared.endsOn	Заканчивается %@
 shared.deleteTitle	Удалить ссылку доступа?
 shared.deleteMessage	Ссылка сразу перестанет работать. Сам файл или папка не затрагиваются.
@@ -354,7 +357,6 @@ createShare.fieldExpires	Истекает
 createShare.submit	Создать ссылку доступа
 createShare.loadingUsers	Загрузка пользователей…
 createShare.noOtherUsers	Нет других пользователей для предоставления доступа.
-createShare.sharingPrefix	Доступ:
 createShare.createdBanner	Ссылка доступа успешно создана!
 createShare.viewInShared	Показать в Общих
 createShare.directLinkMode	Режим прямой ссылки
@@ -665,7 +667,8 @@ login.passwordField	Пароль
 login.submit	Войти
 login.plaintextWarning	Это соединение не зашифровано. Ваш пароль и сессия передаются в открытом виде по локальной сети.
 error.sessionExpired	Ваша сессия истекла. Войдите снова.
-error.accountsSignedOut	Выполнен выход из %@. Войдите снова через «Добавить аккаунт».
+error.accountsSignedOut	Выполнен выход из %@.
+error.accountsSignedOutHint	Войдите снова через «Добавить аккаунт».
 error.rateLimited	Слишком много запросов. Повторите попытку позже.
 error.network	Не удалось связаться с сервером.
 error.offline	Не удаётся связаться с сервером. Проверьте подключение и повторите попытку.
@@ -968,6 +971,7 @@ browse.actionNewFile	Создать файл
 browse.newFileTitle	Новый файл
 browse.newFileTypeHint	Используйте тип файла, который открывает редактор, например .txt, .md или .js.
 browse.newFilePlaceholder	notes.txt
+browse.newFileLabel	Имя файла
 shareUpload.title	Загрузить в NextExplorer
 shareUpload.itemCount	Файлов к загрузке: %lld
 shareUpload.accountLabel	Аккаунт
@@ -975,6 +979,7 @@ shareUpload.folderLabel	Папка
 shareUpload.folderChoose	Выбрать папку
 shareUpload.upload	Загрузить
 shareUpload.preparing	Подготовка %lld из %lld…
+shareUpload.preparingCount	%lld из %lld
 shareUpload.started	Загрузка в фоне. Вы получите уведомление, когда всё будет готово.
 shareUpload.signedOut	Сначала войдите в NextExplorer, затем поделитесь снова.
 shareUpload.nothingToUpload	Здесь нет ничего, что NextExplorer может загрузить.
@@ -1022,7 +1027,6 @@ shareUpload.sessionUnreadable	NextExplorer не смог прочитать ва
 shareUpload.keepOpen	Не закрывайте это окно, пока подготовка не завершится.
 shareUpload.checking	Проверка соединения с %@…
 shareUpload.openApp	Открыть NextExplorer
-shareUpload.openAppInstructions	Откройте NextExplorer с экрана «Домой», затем поделитесь снова.
 shareUpload.certificateRequired	Этому серверу нужен клиентский сертификат. Откройте NextExplorer, добавьте его в настройках, затем поделитесь снова.
 shareUpload.certificateRejected	Сервер отклонил ваш клиентский сертификат. Откройте NextExplorer, замените его в настройках, затем поделитесь снова.
 shareUpload.defaultFolderUnavailable	Папка по умолчанию больше недоступна. Выберите другую папку.
@@ -1403,7 +1407,6 @@ trash.movedToTrash#one	Перемещено в корзину: %lld
 trash.movedToTrash#few	Перемещено в корзину: %lld
 trash.movedToTrash#many	Перемещено в корзину: %lld
 trash.movedToTrash#other	Перемещено в корзину: %lld
-trash.openTrash	Открыть корзину
 trash.replaceKept	«%@» не удалось переместить в корзину, поэтому ничего не заменено.
 trash.subtitle#one	Элементы удаляются навсегда через %lld день после удаления.
 trash.subtitle#few	Элементы удаляются навсегда через %lld дня после удаления.
@@ -1697,3 +1700,9 @@ settings.serverFeatureVersions	Версии файлов
 settings.serverFeatureActivity	Журнал действий
 settings.serverFeatureFolderSizes	Размеры папок
 settings.serverOlderNote	Этот сервер старше, чем ожидает приложение.
+excludedPaths.newPath	Добавить новый путь
+common.defaultValue	По умолчанию: %@
+settings.otherAccounts#one	%lld другой аккаунт
+settings.otherAccounts#few	%lld других аккаунта
+settings.otherAccounts#many	%lld других аккаунтов
+settings.otherAccounts#other	%lld другого аккаунта

@@ -110,7 +110,7 @@ public struct PreviewDownload: Equatable {
                         }
                         if let onDownload {
                             Button(L10n.Browse.actionDownload, action: onDownload.perform)
-                                .buttonStyle(.regularDS(.outline))
+                                .buttonStyle(.regularDS(.secondary))
                         }
                     }
                     .padding(.top, .space8)

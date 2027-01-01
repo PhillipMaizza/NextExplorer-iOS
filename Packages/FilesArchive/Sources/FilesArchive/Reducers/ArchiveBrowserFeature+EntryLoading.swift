@@ -64,6 +64,16 @@ extension ArchiveBrowserFeature {
             .appendingPathComponent(scratch.lastPathComponent + thumbnailFolder, isDirectory: true)
     }
 
+    func requestText(_ state: State, rendersMarkdown: Bool) -> Effect<Action> {
+        guard let entry = state.entry, case let .loaded(url) = entry.phase else { return .none }
+        return .run { send in
+            let text = Self.text(at: url, rendersMarkdown: rendersMarkdown)
+            guard !Task.isCancelled else { return }
+            await send(.textResponse(path: entry.path, text))
+        }
+        .cancellable(id: CancelID.text, cancelInFlight: true)
+    }
+
     static func text(at fileURL: URL, rendersMarkdown: Bool) -> ArchiveEntryText {
         guard let handle = try? FileHandle(forReadingFrom: fileURL) else { return .failed }
         defer { try? handle.close() }

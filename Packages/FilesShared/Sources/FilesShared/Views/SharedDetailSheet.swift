@@ -44,12 +44,7 @@ struct SharedDetailSheet: View {
                 }
             }
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button { store.send(.detailDismissed) } label: {
-                        IconKit.close.foregroundStyle(Color.primaryDS)
-                    }
-                    .accessibilityLabel(L10n.Common.close)
-                }
+                DismissToolbarItem(L10n.Common.close) { store.send(.detailDismissed) }
             }
             .navigationDestination(for: Share.ID.self) { id in
                 SharedPushedPage(

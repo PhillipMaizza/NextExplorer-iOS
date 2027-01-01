@@ -87,6 +87,7 @@ browse.actionDelete	Radera
 browse.actionDuplicate	Duplicera
 browse.renameTitle	Byt namn
 browse.renameNamePlaceholder	Namn
+browse.renameLabel	Nytt namn
 browse.actionNewFolder	Skapa mapp
 browse.newFolderTitle	Ny mapp
 browse.newFolderPlaceholder	Mappnamn
@@ -202,9 +203,10 @@ uploads.destinationTitle	Ladda upp till
 uploads.destinationConfirm	Ladda upp här
 uploads.reviewTitleOne	Ladda upp 1 fil
 uploads.reviewTitleMany	Ladda upp %lld filer
-uploads.reviewSectionFiles	Filer
+uploads.reviewSameName	Samma namn
+uploads.reviewSameNameNote	Vissa filer har samma namn. Byt namn på en av dem eller ta bort den.
 uploads.reviewSectionPath	Sökväg
-uploads.reviewSectionSize	Total storlek
+uploads.reviewTotal	Totalt %@
 uploads.reviewChooseFolder	Välj en mapp
 uploads.reviewUploadButton	Ladda upp
 uploads.reviewPreparing	Förbereder %lld…
@@ -303,6 +305,7 @@ shared.linkExpires	Länken upphör
 shared.tomorrow	I morgon
 shared.inSevenDays	Om 7 dagar
 shared.inThirtyDays	Om 30 dagar
+shared.inSixtyDays	Om 60 dagar
 shared.endsOn	Upphör %@
 shared.deleteTitle	Radera delningslänk?
 shared.deleteMessage	Länken slutar fungera omedelbart. Själva filen eller mappen påverkas inte.
@@ -328,7 +331,6 @@ createShare.fieldExpires	Upphör
 createShare.submit	Skapa delningslänk
 createShare.loadingUsers	Läser in användare…
 createShare.noOtherUsers	Inga andra användare att dela med.
-createShare.sharingPrefix	Delar:
 createShare.createdBanner	Delningslänk skapades!
 createShare.viewInShared	Visa i Delade
 createShare.directLinkMode	Direktlänksläge
@@ -639,7 +641,8 @@ login.passwordField	Lösenord
 login.submit	Logga in
 login.plaintextWarning	Den här anslutningen är inte krypterad. Ditt lösenord och din session skickas i klartext över det lokala nätverket.
 error.sessionExpired	Din session har gått ut. Logga in igen.
-error.accountsSignedOut	Utloggad från %@. Logga in igen med Lägg till konto.
+error.accountsSignedOut	Utloggad från %@.
+error.accountsSignedOutHint	Logga in igen med Lägg till konto.
 error.rateLimited	För många förfrågningar. Försök igen strax.
 error.network	Det gick inte att nå servern.
 error.offline	Det går inte att nå servern. Kontrollera anslutningen och försök igen.
@@ -940,6 +943,7 @@ browse.actionNewFile	Skapa fil
 browse.newFileTitle	Ny fil
 browse.newFileTypeHint	Använd en filtyp som redigeraren kan öppna, till exempel .txt, .md eller .js.
 browse.newFilePlaceholder	notes.txt
+browse.newFileLabel	Filnamn
 shareUpload.title	Ladda upp till NextExplorer
 shareUpload.itemCount	Filer att ladda upp: %lld
 shareUpload.accountLabel	Konto
@@ -947,6 +951,7 @@ shareUpload.folderLabel	Mapp
 shareUpload.folderChoose	Välj en mapp
 shareUpload.upload	Ladda upp
 shareUpload.preparing	Förbereder %lld av %lld…
+shareUpload.preparingCount	%lld av %lld
 shareUpload.started	Laddar upp i bakgrunden. Du får en notis när det är klart.
 shareUpload.signedOut	Logga in i NextExplorer först och dela sedan igen.
 shareUpload.nothingToUpload	Det finns inget här som NextExplorer kan ladda upp.
@@ -982,7 +987,6 @@ shareUpload.sessionUnreadable	NextExplorer kunde inte läsa din inloggning på d
 shareUpload.keepOpen	Låt det här vara öppet tills förberedelsen är klar.
 shareUpload.checking	Kontrollerar anslutningen till %@…
 shareUpload.openApp	Öppna NextExplorer
-shareUpload.openAppInstructions	Öppna NextExplorer från hemskärmen och dela sedan igen.
 shareUpload.certificateRequired	Den här servern kräver ett klientcertifikat. Öppna NextExplorer, lägg till ett i Inställningar och dela sedan igen.
 shareUpload.certificateRejected	Servern avvisade ditt klientcertifikat. Öppna NextExplorer, byt ut det i Inställningar och dela sedan igen.
 shareUpload.defaultFolderUnavailable	Din standardmapp är inte längre tillgänglig. Välj en annan mapp.
@@ -1355,7 +1359,6 @@ trash.keptTooLarge	”%1$@” är %2$@, mer än de %3$@ som volymens papperskorg
 trash.keptReason	”%1$@”: %2$@
 trash.movedToTrash#one	%lld objekt flyttat till papperskorgen
 trash.movedToTrash#other	%lld objekt flyttade till papperskorgen
-trash.openTrash	Öppna papperskorgen
 trash.replaceKept	”%@” kunde inte flyttas till papperskorgen, så inget ersattes.
 trash.subtitle#one	Objekt tas bort permanent %lld dag efter att de raderats.
 trash.subtitle#other	Objekt tas bort permanent %lld dagar efter att de raderats.
@@ -1617,3 +1620,7 @@ settings.serverFeatureVersions	Filversioner
 settings.serverFeatureActivity	Aktivitetslogg
 settings.serverFeatureFolderSizes	Mappstorlekar
 settings.serverOlderNote	Den här servern är äldre än appen förväntar sig.
+excludedPaths.newPath	Lägg till en ny sökväg
+common.defaultValue	Standard: %@
+settings.otherAccounts#one	%lld annat konto
+settings.otherAccounts#other	%lld andra konton

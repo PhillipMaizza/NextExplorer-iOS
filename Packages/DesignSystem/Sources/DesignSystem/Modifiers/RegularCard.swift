@@ -16,9 +16,9 @@ public extension View {
             )
     }
 
-    func regularOutlinedRows(radius: CGFloat) -> some View {
+    func regularOutlinedRows(radius: CGFloat, fill: Color = .regularRow) -> some View {
         let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
-        return background(shape.fill(Color.regularRow))
+        return background(shape.fill(fill))
             .overlay(shape.strokeBorder(Color.regularLine, lineWidth: .borderWidthHairline))
     }
 

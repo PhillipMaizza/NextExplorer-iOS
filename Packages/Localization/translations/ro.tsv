@@ -87,6 +87,7 @@ browse.actionDelete	Șterge
 browse.actionDuplicate	Duplică
 browse.renameTitle	Redenumește
 browse.renameNamePlaceholder	Nume
+browse.renameLabel	Nume nou
 browse.actionNewFolder	Creează dosar
 browse.newFolderTitle	Dosar nou
 browse.newFolderPlaceholder	Numele dosarului
@@ -209,9 +210,10 @@ uploads.destinationTitle	Încarcă în
 uploads.destinationConfirm	Încarcă aici
 uploads.reviewTitleOne	Încarcă 1 fișier
 uploads.reviewTitleMany	Încarcă %lld fișiere
-uploads.reviewSectionFiles	Fișiere
+uploads.reviewSameName	Același nume
+uploads.reviewSameNameNote	Unele fișiere au același nume. Redenumește unul sau elimină-l.
 uploads.reviewSectionPath	Cale
-uploads.reviewSectionSize	Dimensiune totală
+uploads.reviewTotal	Total %@
 uploads.reviewChooseFolder	Alege un dosar
 uploads.reviewUploadButton	Încarcă
 uploads.reviewPreparing	Se pregătește %lld…
@@ -316,6 +318,7 @@ shared.linkExpires	Expirarea linkului
 shared.tomorrow	Mâine
 shared.inSevenDays	În 7 zile
 shared.inThirtyDays	În 30 de zile
+shared.inSixtyDays	În 60 de zile
 shared.endsOn	Se încheie pe %@
 shared.deleteTitle	Ștergi linkul de partajare?
 shared.deleteMessage	Linkul încetează să funcționeze imediat. Fișierul sau dosarul în sine nu este afectat.
@@ -341,7 +344,6 @@ createShare.fieldExpires	Expiră
 createShare.submit	Creează link de partajare
 createShare.loadingUsers	Se încarcă utilizatorii…
 createShare.noOtherUsers	Niciun alt utilizator cu care să partajezi.
-createShare.sharingPrefix	Se partajează:
 createShare.createdBanner	Link de partajare creat cu succes!
 createShare.viewInShared	Vezi în Partajate
 createShare.directLinkMode	Mod link direct
@@ -652,7 +654,8 @@ login.passwordField	Parolă
 login.submit	Conectează-te
 login.plaintextWarning	Această conexiune nu este criptată. Parola și sesiunea ta sunt trimise în clar prin rețeaua locală.
 error.sessionExpired	Sesiunea ta a expirat. Conectează-te din nou.
-error.accountsSignedOut	Deconectat de la %@. Conectează-te din nou cu Adaugă cont.
+error.accountsSignedOut	Deconectat de la %@.
+error.accountsSignedOutHint	Conectează-te din nou cu Adaugă cont.
 error.rateLimited	Prea multe cereri. Încearcă din nou în scurt timp.
 error.network	Nu s-a putut contacta serverul.
 error.offline	Serverul nu poate fi accesat. Verifică conexiunea și încearcă din nou.
@@ -954,6 +957,7 @@ browse.actionNewFile	Creează fișier
 browse.newFileTitle	Fișier nou
 browse.newFileTypeHint	Folosește un tip de fișier pe care editorul îl poate deschide, cum ar fi .txt, .md sau .js.
 browse.newFilePlaceholder	notes.txt
+browse.newFileLabel	Nume fișier
 shareUpload.title	Încarcă în NextExplorer
 shareUpload.itemCount	Fișiere de încărcat: %lld
 shareUpload.accountLabel	Cont
@@ -961,6 +965,7 @@ shareUpload.folderLabel	Dosar
 shareUpload.folderChoose	Alege un dosar
 shareUpload.upload	Încarcă
 shareUpload.preparing	Se pregătește %lld din %lld…
+shareUpload.preparingCount	%lld din %lld
 shareUpload.started	Se încarcă în fundal. Vei primi o notificare când se termină.
 shareUpload.signedOut	Conectează-te mai întâi în NextExplorer, apoi partajează din nou.
 shareUpload.nothingToUpload	Nu există nimic aici pe care NextExplorer să-l poată încărca.
@@ -1002,7 +1007,6 @@ shareUpload.sessionUnreadable	NextExplorer nu a putut citi autentificarea ta pe 
 shareUpload.keepOpen	Ține această fereastră deschisă până se termină pregătirea.
 shareUpload.checking	Se verifică conexiunea la %@…
 shareUpload.openApp	Deschide NextExplorer
-shareUpload.openAppInstructions	Deschide NextExplorer din ecranul principal, apoi distribuie din nou.
 shareUpload.certificateRequired	Acest server necesită un certificat de client. Deschide NextExplorer, adaugă unul în Setări, apoi distribuie din nou.
 shareUpload.certificateRejected	Serverul a refuzat certificatul tău de client. Deschide NextExplorer, înlocuiește-l în Setări, apoi distribuie din nou.
 shareUpload.defaultFolderUnavailable	Folderul tău implicit nu mai este disponibil. Alege alt folder.
@@ -1379,7 +1383,6 @@ trash.keptReason	„%1$@”: %2$@
 trash.movedToTrash#one	Elemente mutate în coșul de gunoi: %lld
 trash.movedToTrash#few	Elemente mutate în coșul de gunoi: %lld
 trash.movedToTrash#other	Elemente mutate în coșul de gunoi: %lld
-trash.openTrash	Deschide coșul de gunoi
 trash.replaceKept	„%@” nu a putut ajunge în coșul de gunoi, așa că nu s-a înlocuit nimic.
 trash.subtitle#one	Elementele sunt șterse definitiv la %lld zi după ștergere.
 trash.subtitle#few	Elementele sunt șterse definitiv la %lld zile după ștergere.
@@ -1657,3 +1660,8 @@ settings.serverFeatureVersions	Versiuni de fișiere
 settings.serverFeatureActivity	Jurnal de activitate
 settings.serverFeatureFolderSizes	Dimensiunea dosarelor
 settings.serverOlderNote	Acest server este mai vechi decât se așteaptă aplicația.
+excludedPaths.newPath	Adaugă o cale nouă
+common.defaultValue	Implicit: %@
+settings.otherAccounts#one	%lld alt cont
+settings.otherAccounts#few	%lld alte conturi
+settings.otherAccounts#other	%lld de alte conturi

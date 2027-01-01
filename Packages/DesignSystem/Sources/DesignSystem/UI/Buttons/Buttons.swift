@@ -150,38 +150,59 @@ public struct DSButton: View {
 
     public var body: some View {
         Button(action: action) {
-            HStack(spacing: .space8) {
-                if isLoading {
-                    DSSpinner(size: .small, color: style.foregroundColor)
-                } else {
-                    if let icon {
-                        icon.iconFrame(.iconSmall)
-                    }
-                    Text(title)
-                        .multilineTextAlignment(.center)
-                }
-            }
-            .type(.label3)
-            .foregroundStyle(style.foregroundColor)
-            .frame(maxWidth: .infinity)
-            // `minHeight`, not a fixed height: at large Dynamic Type / Bold Text the label grows
-            // taller and the pill grows with it instead of clipping the text.
-            .fixedSize(horizontal: false, vertical: true)
-            .frame(minHeight: size.height)
-            .background(chromeShape.fill(style.backgroundColor))
-            .overlay(
-                chromeShape.stroke(
-                    style.borderColor,
-                    lineWidth: style.borderLineWidth
-                )
-            )
-            .frame(minHeight: .size44)
-            .contentShape(Rectangle())
+            DSButtonLabel(title, icon: icon, style: style, size: size, isLoading: isLoading)
         }
         .buttonStyle(DSPressableButtonStyle())
         .allowsHitTesting(isEnabled && !isLoading)
         .opacity(!isEnabled ? .opacityDim : isLoading ? Constants.loadingOpacity : 1)
         .animation(DSMotion.quickFade, value: isLoading)
+    }
+}
+
+public struct DSButtonLabel: View {
+    private let title: String
+    private let icon: Image?
+    private let style: DSButtonStyle
+    private let size: DSButtonSize
+    private let isLoading: Bool
+
+    public init(
+        _ title: String,
+        icon: Image? = nil,
+        style: DSButtonStyle = .primary,
+        size: DSButtonSize = .medium,
+        isLoading: Bool = false
+    ) {
+        self.title = title
+        self.icon = icon
+        self.style = style
+        self.size = size
+        self.isLoading = isLoading
+    }
+
+    public var body: some View {
+        HStack(spacing: .space8) {
+            if isLoading {
+                DSSpinner(size: .small, color: style.foregroundColor)
+            } else {
+                if let icon {
+                    icon.iconFrame(.iconSmall)
+                }
+                Text(title)
+                    .multilineTextAlignment(.center)
+            }
+        }
+        .type(.label3)
+        .foregroundStyle(style.foregroundColor)
+        .frame(maxWidth: .infinity)
+        // `minHeight`, not a fixed height: at large Dynamic Type / Bold Text the label grows
+        // taller and the pill grows with it instead of clipping the text.
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(minHeight: size.height)
+        .background(chromeShape.fill(style.backgroundColor))
+        .overlay(chromeShape.stroke(style.borderColor, lineWidth: style.borderLineWidth))
+        .frame(minHeight: .size44)
+        .contentShape(Rectangle())
     }
 
     private var chromeShape: some Shape {

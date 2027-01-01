@@ -44,7 +44,7 @@ public struct FileInfoSheet<Footer: View>: View {
     }
 
     public var body: some View {
-        DSDynamicHeightSheet {
+        DSDynamicHeightSheet(maxHeightFraction: DSSheetHeight.tallFraction, isResizable: false) {
             content
         }
     }

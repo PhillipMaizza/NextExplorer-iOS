@@ -146,8 +146,8 @@ struct UploadReviewFeatureTests {
         }
         await store.send(.folderPicker(.presented(.delegate(.confirmed(destination: "Documents/Trips"))))) {
             $0.destination = "Documents/Trips"
-            $0.folderPicker = nil
         }
+        await store.receive(\.folderPicker.dismiss) { $0.folderPicker = nil }
         #expect(store.state.canUpload)
     }
 
@@ -173,7 +173,8 @@ struct UploadReviewFeatureTests {
                 files: [file(TestFile.aPhoto, id: 0, size: 1).pickerItem]
             )
         }
-        await store.send(.folderPicker(.presented(.delegate(.cancelled)))) { $0.folderPicker = nil }
+        await store.send(.folderPicker(.presented(.delegate(.cancelled))))
+        await store.receive(\.folderPicker.dismiss) { $0.folderPicker = nil }
         #expect(store.state.destination == TestFolder.inbox)
     }
 

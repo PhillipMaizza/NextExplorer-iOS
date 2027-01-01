@@ -90,6 +90,8 @@ browse.actionDelete	Sil
 browse.actionDuplicate	Çoğalt
 browse.renameTitle	Yeniden Adlandır
 browse.renameNamePlaceholder	Ad
+browse.renameLabel	Yeni ad
+browse.newFileLabel	Dosya adı
 browse.actionNewFolder	Klasör Oluştur
 browse.newFolderTitle	Yeni Klasör
 browse.newFolderPlaceholder	Klasör adı
@@ -207,9 +209,10 @@ uploads.destinationTitle	Şuraya yükle
 uploads.destinationConfirm	Buraya yükle
 uploads.reviewTitleOne	1 dosya yükle
 uploads.reviewTitleMany	%lld dosya yükle
-uploads.reviewSectionFiles	Dosyalar
+uploads.reviewSameName	Aynı ad
+uploads.reviewSameNameNote	Bazı dosyaların adı aynı. Birinin adını değiştirin veya kaldırın.
 uploads.reviewSectionPath	Yol
-uploads.reviewSectionSize	Toplam boyut
+uploads.reviewTotal	Toplam %@
 uploads.reviewChooseFolder	Bir klasör seçin
 uploads.reviewUploadButton	Yükle
 uploads.reviewPreparing	%lld hazırlanıyor…
@@ -308,6 +311,7 @@ shared.linkExpires	Bağlantı Süresi
 shared.tomorrow	Yarın
 shared.inSevenDays	7 gün içinde
 shared.inThirtyDays	30 gün içinde
+shared.inSixtyDays	60 gün içinde
 shared.endsOn	Bitiş: %@
 shared.deleteTitle	Paylaşım Bağlantısı Silinsin mi?
 shared.deleteMessage	Bağlantı hemen çalışmayı durdurur. Dosya veya klasörün kendisine dokunulmaz.
@@ -332,7 +336,6 @@ createShare.fieldExpires	Son kullanma
 createShare.submit	Paylaşım Bağlantısı Oluştur
 createShare.loadingUsers	Kullanıcılar yükleniyor…
 createShare.noOtherUsers	Paylaşılacak başka kullanıcı yok.
-createShare.sharingPrefix	Paylaşılan:
 createShare.createdBanner	Paylaşım bağlantısı başarıyla oluşturuldu!
 createShare.viewInShared	Paylaşılanlar'da Görüntüle
 createShare.directLinkMode	Doğrudan bağlantı modu
@@ -838,7 +841,8 @@ login.hidePassword	Parolayı Gizle
 login.submit	Oturum Aç
 login.plaintextWarning	Bu bağlantı şifrelenmemiş. Parolanız ve oturumunuz yerel ağ üzerinden düz metin olarak gönderilir.
 error.sessionExpired	Oturumunuzun süresi doldu. Yeniden oturum açın.
-error.accountsSignedOut	%@ oturumu kapatıldı. Hesap Ekle ile yeniden giriş yapın.
+error.accountsSignedOut	%@ oturumu kapatıldı.
+error.accountsSignedOutHint	Hesap Ekle ile yeniden giriş yapın.
 error.rateLimited	Çok fazla istek. Kısa süre sonra tekrar deneyin.
 error.network	Sunucuya ulaşılamadı.
 error.offline	Sunucuya ulaşılamıyor. Bağlantınızı kontrol edip tekrar deneyin.
@@ -1176,6 +1180,7 @@ shareUpload.folderLabel	Klasör
 shareUpload.folderChoose	Klasör Seç
 shareUpload.upload	Yükle
 shareUpload.preparing	%lld / %lld hazırlanıyor…
+shareUpload.preparingCount	%lld / %lld
 shareUpload.started	Arka planda yükleniyor. Bittiğinde bildirim alacaksınız.
 shareUpload.signedOut	Önce NextExplorer'da oturum açın, sonra tekrar paylaşın.
 shareUpload.nothingToUpload	Burada NextExplorer'ın yükleyebileceği bir şey yok.
@@ -1211,7 +1216,6 @@ shareUpload.sessionUnreadable	NextExplorer bu cihazdaki oturumunuzu okuyamadı. 
 shareUpload.keepOpen	Hazırlama bitene kadar bunu açık tutun.
 shareUpload.checking	%@ bağlantısı denetleniyor…
 shareUpload.openApp	NextExplorer'ı Aç
-shareUpload.openAppInstructions	NextExplorer'ı Ana Ekran'dan açın, sonra tekrar paylaşın.
 shareUpload.certificateRequired	Bu sunucu bir istemci sertifikası gerektiriyor. NextExplorer'ı açıp Ayarlar'dan bir tane ekleyin, sonra tekrar paylaşın.
 shareUpload.certificateRejected	Sunucu istemci sertifikanızı reddetti. NextExplorer'ı açıp Ayarlar'dan değiştirin, sonra tekrar paylaşın.
 shareUpload.defaultFolderUnavailable	Varsayılan klasörünüz artık kullanılamıyor. Başka bir klasör seçin.
@@ -1305,7 +1309,6 @@ trash.keptTooLarge	“%1$@” %2$@ boyutunda; biriminin çöp kutusunun alabilec
 trash.keptReason	“%1$@”: %2$@
 trash.movedToTrash#one	%lld öğe çöp kutusuna taşındı
 trash.movedToTrash#other	%lld öğe çöp kutusuna taşındı
-trash.openTrash	Çöp Kutusunu Aç
 trash.replaceKept	“%@” çöp kutusuna gidemedi, bu yüzden hiçbir şey değiştirilmedi.
 trash.subtitle#one	Öğeler silindikten %lld gün sonra kalıcı olarak kaldırılır.
 trash.subtitle#other	Öğeler silindikten %lld gün sonra kalıcı olarak kaldırılır.
@@ -1548,3 +1551,7 @@ settings.serverFeatureVersions	Dosya Sürümleri
 settings.serverFeatureActivity	Etkinlik Günlüğü
 settings.serverFeatureFolderSizes	Klasör Boyutları
 settings.serverOlderNote	Bu sunucu, uygulamanın beklediğinden eski.
+excludedPaths.newPath	Yeni yol ekle
+common.defaultValue	Varsayılan: %@
+settings.otherAccounts#one	%lld diğer hesap
+settings.otherAccounts#other	%lld diğer hesap

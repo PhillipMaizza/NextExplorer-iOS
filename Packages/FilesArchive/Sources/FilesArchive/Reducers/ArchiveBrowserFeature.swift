@@ -97,6 +97,7 @@ public struct ArchiveBrowserFeature {
         case thumbnailLoaded(path: String, ArchiveThumbnail?)
         case textRequested(rendersMarkdown: Bool)
         case textResponse(path: String, ArchiveEntryText)
+        case textRetryButtonTapped(rendersMarkdown: Bool)
         case assetRequested(String)
         case assetResolved(entry: String, relativePath: String, URL?)
         case retryButtonTapped
@@ -208,18 +209,16 @@ public struct ArchiveBrowserFeature {
                 return .none
 
             case let .textRequested(rendersMarkdown):
-                guard let entry = state.entry, case let .loaded(url) = entry.phase else { return .none }
-                return .run { send in
-                    let text = Self.text(at: url, rendersMarkdown: rendersMarkdown)
-                    guard !Task.isCancelled else { return }
-                    await send(.textResponse(path: entry.path, text))
-                }
-                .cancellable(id: CancelID.text, cancelInFlight: true)
+                return requestText(state, rendersMarkdown: rendersMarkdown)
 
             case let .textResponse(path, text):
                 guard state.entry?.path == path else { return .none }
                 state.entry?.text = text
                 return .none
+
+            case let .textRetryButtonTapped(rendersMarkdown):
+                state.entry?.text = .loading
+                return requestText(state, rendersMarkdown: rendersMarkdown)
 
             case let .assetRequested(relativePath):
                 return requestAsset(relativePath, in: state)

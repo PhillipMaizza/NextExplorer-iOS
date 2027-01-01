@@ -14,7 +14,7 @@ struct TrashToolbar: ToolbarContent {
         #if os(iOS)
             if !store.isSelecting, store.isEnabled, let days = store.retentionDays {
                 ToolbarItem(placement: .topBarTrailing) {
-                    TrashRetentionInfoButton(text: L10n.Trash.subtitle(days))
+                    InfoSheetButton(title: L10n.Trash.title, message: L10n.Trash.subtitle(days))
                 }
                 if #available(iOS 26.0, *) {
                     ToolbarSpacer(.fixed, placement: .topBarTrailing)
@@ -52,27 +52,6 @@ struct TrashToolbar: ToolbarContent {
             )
         }
     }
-}
-
-/// The info button beside the menu: how long the trash keeps items, read in a small native menu.
-private struct TrashRetentionInfoButton: View {
-    let text: String
-
-    var body: some View {
-        Menu {
-            Text(text)
-        } label: {
-            IconKit.info
-                .foregroundStyle(Color.primaryDS)
-        }
-        .tint(Color.primaryDS)
-        .accessibilityLabel(text)
-    }
-}
-
-#Preview("Info button") {
-    TrashRetentionInfoButton(text: L10n.Trash.subtitle(30))
-        .padding(.space24)
 }
 
 #if os(iOS)

@@ -103,7 +103,8 @@ struct OfflineManageRow: View {
                 customIcon: favorite.map { FavoriteIcon.symbol(for: $0.icon) },
                 customIconTint: favorite.flatMap { FavoriteColor.resolve($0.color) },
                 isCustomIconFilled: favorite.map { FavoriteIcon.isFilled($0.icon) } ?? false,
-                matchedSource: matchedSource
+                matchedSource: matchedSource,
+                isAvailableOffline: true
             )
         } trailingSwipe: {
             if !isSelecting {
@@ -111,7 +112,7 @@ struct OfflineManageRow: View {
             }
         } contextMenu: {
             if !isSelecting {
-                removeButton
+                RemovableMenuButton(title: L10n.Common.remove, icon: IconKit.delete, isRemoval: true, action: onRemove)
             }
         }
     }

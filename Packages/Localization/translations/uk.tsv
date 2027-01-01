@@ -90,6 +90,8 @@ browse.actionDelete	Видалити
 browse.actionDuplicate	Дублювати
 browse.renameTitle	Перейменувати
 browse.renameNamePlaceholder	Ім’я
+browse.renameLabel	Нове ім’я
+browse.newFileLabel	Назва файлу
 browse.actionNewFolder	Створити папку
 browse.newFolderTitle	Нова папка
 browse.newFolderPlaceholder	Назва папки
@@ -221,9 +223,10 @@ uploads.destinationTitle	Вивантажити до
 uploads.destinationConfirm	Вивантажити сюди
 uploads.reviewTitleOne	Вивантажити 1 файл
 uploads.reviewTitleMany	Вивантажити файли (%lld)
-uploads.reviewSectionFiles	Файли
+uploads.reviewSameName	Те саме ім’я
+uploads.reviewSameNameNote	Деякі файли мають однакові імена. Перейменуйте один із них або видаліть.
 uploads.reviewSectionPath	Шлях
-uploads.reviewSectionSize	Загальний розмір
+uploads.reviewTotal	Разом %@
 uploads.reviewChooseFolder	Виберіть папку
 uploads.reviewUploadButton	Вивантажити
 uploads.reviewPreparing	Підготовка: %lld…
@@ -334,6 +337,7 @@ shared.linkExpires	Термін дії посилання
 shared.tomorrow	Завтра
 shared.inSevenDays	Через 7 днів
 shared.inThirtyDays	Через 30 днів
+shared.inSixtyDays	Через 60 днів
 shared.endsOn	Закінчується %@
 shared.deleteTitle	Видалити посилання для спільного доступу?
 shared.deleteMessage	Посилання одразу перестане працювати. Сам файл чи папка не змінюються.
@@ -358,7 +362,6 @@ createShare.fieldExpires	Спливає
 createShare.submit	Створити посилання для спільного доступу
 createShare.loadingUsers	Завантаження користувачів…
 createShare.noOtherUsers	Немає інших користувачів, з якими можна поділитися.
-createShare.sharingPrefix	Спільний доступ:
 createShare.createdBanner	Посилання для спільного доступу успішно створено!
 createShare.viewInShared	Переглянути в «Спільних»
 createShare.directLinkMode	Режим прямого посилання
@@ -864,7 +867,8 @@ login.hidePassword	Сховати пароль
 login.submit	Увійти
 login.plaintextWarning	Це з’єднання не зашифроване. Ваш пароль і сеанс передаються відкритим текстом локальною мережею.
 error.sessionExpired	Ваш сеанс завершився. Увійдіть знову.
-error.accountsSignedOut	Виконано вихід з %@. Увійдіть знову через «Додати обліковий запис».
+error.accountsSignedOut	Виконано вихід з %@.
+error.accountsSignedOutHint	Увійдіть знову через «Додати обліковий запис».
 error.rateLimited	Забагато запитів. Спробуйте ще раз трохи згодом.
 error.network	Не вдалося зв’язатися із сервером.
 error.offline	Не вдається зв’язатися із сервером. Перевірте підключення й спробуйте ще раз.
@@ -1204,6 +1208,7 @@ shareUpload.folderLabel	Папка
 shareUpload.folderChoose	Виберіть папку
 shareUpload.upload	Вивантажити
 shareUpload.preparing	Підготовка %lld із %lld…
+shareUpload.preparingCount	%lld із %lld
 shareUpload.started	Вивантаження у фоновому режимі. Ви отримаєте сповіщення, коли воно завершиться.
 shareUpload.signedOut	Спершу увійдіть у NextExplorer, потім поділіться знову.
 shareUpload.nothingToUpload	Тут немає нічого, що NextExplorer може вивантажити.
@@ -1251,7 +1256,6 @@ shareUpload.sessionUnreadable	NextExplorer не зміг прочитати ва
 shareUpload.keepOpen	Залишайте це відкритим, доки не завершиться підготовка.
 shareUpload.checking	Перевірка з’єднання з %@…
 shareUpload.openApp	Відкрити NextExplorer
-shareUpload.openAppInstructions	Відкрийте NextExplorer з Початкового екрана, потім поділіться знову.
 shareUpload.certificateRequired	Цьому серверу потрібен клієнтський сертифікат. Відкрийте NextExplorer і додайте його в Налаштуваннях, потім поділіться знову.
 shareUpload.certificateRejected	Сервер відхилив ваш клієнтський сертифікат. Відкрийте NextExplorer і замініть його в Налаштуваннях, потім поділіться знову.
 shareUpload.defaultFolderUnavailable	Ваша типова папка більше недоступна. Виберіть іншу папку.
@@ -1353,7 +1357,6 @@ trash.movedToTrash#one	Переміщено в кошик: %lld
 trash.movedToTrash#few	Переміщено в кошик: %lld
 trash.movedToTrash#many	Переміщено в кошик: %lld
 trash.movedToTrash#other	Переміщено в кошик: %lld
-trash.openTrash	Відкрити кошик
 trash.replaceKept	«%@» не вдалося перемістити в кошик, тому нічого не замінено.
 trash.subtitle#one	Об’єкти видаляються назавжди через стільки днів після видалення: %lld.
 trash.subtitle#few	Об’єкти видаляються назавжди через стільки днів після видалення: %lld.
@@ -1632,3 +1635,9 @@ settings.serverFeatureVersions	Версії файлів
 settings.serverFeatureActivity	Журнал дій
 settings.serverFeatureFolderSizes	Розміри папок
 settings.serverOlderNote	Цей сервер старший, ніж очікує застосунок.
+excludedPaths.newPath	Додати новий шлях
+common.defaultValue	Типово: %@
+settings.otherAccounts#one	%lld інший обліковий запис
+settings.otherAccounts#few	%lld інші облікові записи
+settings.otherAccounts#many	%lld інших облікових записів
+settings.otherAccounts#other	%lld іншого облікового запису

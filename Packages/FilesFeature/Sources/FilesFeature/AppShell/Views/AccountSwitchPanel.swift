@@ -206,7 +206,7 @@ private struct AccountSwitchRow: View {
             }
         } label: {
             HStack(spacing: .space12) {
-                AccountIdentity(account: account, avatarSize: Metrics.rowAvatar)
+                AccountIdentity(account: account, avatarSize: Metrics.rowAvatar, showsAdminChip: true)
                 Spacer(minLength: .zero)
                 ActiveAccountCheck(isShown: account.isActive)
             }

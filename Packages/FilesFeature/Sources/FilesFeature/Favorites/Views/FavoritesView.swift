@@ -64,7 +64,7 @@ struct FavoritesView: FileListModeView {
             loadPhase: overlayLoadPhase,
             emptyIcon: IconKit.star,
             emptyMessage: L10n.Favorites.emptyList,
-            noResultsMessage: L10n.EmptyState.noSearchMatches(store.search.searchQuery),
+            noResultsMessage: store.noResultsMessage,
             pullOffset: pullOffset,
             guide: .favorites,
             onRetry: { store.send(store.isSearching ? .search(.searchRetryButtonTapped) : .refreshButtonTapped) }
@@ -113,7 +113,7 @@ struct FavoritesView: FileListModeView {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .overlay {
-            if isTable {
+            if isTable || !isRegularLayout {
                 stateOverlay
             }
         }
@@ -139,7 +139,7 @@ struct FavoritesView: FileListModeView {
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             VStack(spacing: 0) {
-                if store.isSearchTermTooShort {
+                if store.isSearchTermTooShort, !store.hasNoMatchingFavorites {
                     SearchStatusFooter(message: SearchStatusFooter.tooShortMessage, canShowMore: false, onShowMore: {})
                         .background(Color.backgroundPrimary, ignoresSafeAreaEdges: .bottom)
                         .transition(.opacity)
@@ -162,7 +162,7 @@ struct FavoritesView: FileListModeView {
         // empty/error message is an overlay fed the list's pull to refresh drag so it
         // rubber bands with it. One animation cross fades the whole state change.
         .overlay {
-            if !isTable {
+            if !isTable, isRegularLayout {
                 stateOverlay
             }
         }
@@ -223,7 +223,6 @@ struct FavoritesView: FileListModeView {
                     ToolbarItem(placement: .selectionBar) {
                         SelectionToolbarButton(
                             icon: action?.icon ?? IconKit.availableOffline,
-                            tint: action?.tint,
                             accessibilityLabel: action?.title ?? L10n.Browse.actionAvailableOffline,
                             isDisabled: action == nil
                         ) {
@@ -232,12 +231,12 @@ struct FavoritesView: FileListModeView {
                     }
                     if !isOffline {
                         ToolbarItem(placement: .selectionBar) {
-                            // Filled star, not trash: this only ever unfavorites the selection:
-                            // the underlying folders/files aren't touched, so "delete" iconography
-                            // would overstate what the action does.
+                            // A struck star, not trash: the underlying folders and files stay, so "delete"
+                            // iconography would overstate what the action does.
                             SelectionToolbarButton(
-                                icon: IconKit.starFill,
-                                tint: .accent,
+                                icon: IconKit.unfavorite,
+                                role: .destructive,
+                                tint: .red,
                                 accessibilityLabel: L10n.Favorites.actionRemoveFromFavorites,
                                 isDisabled: store.selectedFavoriteIDs.isEmpty
                             ) {

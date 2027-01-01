@@ -87,6 +87,7 @@ browse.actionDelete	삭제
 browse.actionDuplicate	복제
 browse.renameTitle	이름 변경
 browse.renameNamePlaceholder	이름
+browse.renameLabel	새 이름
 browse.actionNewFolder	폴더 만들기
 browse.newFolderTitle	새 폴더
 browse.newFolderPlaceholder	폴더 이름
@@ -195,9 +196,10 @@ uploads.destinationTitle	업로드할 위치
 uploads.destinationConfirm	여기에 업로드
 uploads.reviewTitleOne	파일 1개 업로드
 uploads.reviewTitleMany	파일 %lld개 업로드
-uploads.reviewSectionFiles	파일
+uploads.reviewSameName	이름 중복
+uploads.reviewSameNameNote	이름이 같은 파일이 있습니다. 하나의 이름을 바꾸거나 제거하세요.
 uploads.reviewSectionPath	경로
-uploads.reviewSectionSize	전체 크기
+uploads.reviewTotal	합계 %@
 uploads.reviewChooseFolder	폴더 선택
 uploads.reviewUploadButton	업로드
 uploads.reviewPreparing	%lld개 준비 중…
@@ -290,6 +292,7 @@ shared.linkExpires	링크 만료
 shared.tomorrow	내일
 shared.inSevenDays	7일 후
 shared.inThirtyDays	30일 후
+shared.inSixtyDays	60일 후
 shared.endsOn	%@ 종료
 shared.deleteTitle	공유 링크를 삭제할까요?
 shared.deleteMessage	링크가 즉시 작동을 멈춥니다. 파일이나 폴더 자체는 영향을 받지 않습니다.
@@ -315,7 +318,6 @@ createShare.fieldExpires	만료
 createShare.submit	공유 링크 만들기
 createShare.loadingUsers	사용자 불러오는 중…
 createShare.noOtherUsers	공유할 다른 사용자가 없습니다.
-createShare.sharingPrefix	공유 중:
 createShare.createdBanner	공유 링크가 성공적으로 생성되었습니다!
 createShare.viewInShared	공유됨에서 보기
 createShare.directLinkMode	직접 링크 모드
@@ -626,7 +628,8 @@ login.passwordField	비밀번호
 login.submit	로그인
 login.plaintextWarning	이 연결은 암호화되지 않았습니다. 비밀번호와 세션이 로컬 네트워크를 통해 평문으로 전송됩니다.
 error.sessionExpired	세션이 만료되었습니다. 다시 로그인하세요.
-error.accountsSignedOut	%@에서 로그아웃되었습니다. 계정 추가로 다시 로그인하세요.
+error.accountsSignedOut	%@에서 로그아웃되었습니다.
+error.accountsSignedOutHint	계정 추가로 다시 로그인하세요.
 error.rateLimited	요청이 너무 많습니다. 잠시 후 다시 시도하세요.
 error.network	서버에 연결할 수 없습니다.
 error.offline	서버에 연결할 수 없습니다. 연결 상태를 확인하고 다시 시도하세요.
@@ -926,6 +929,7 @@ browse.actionNewFile	파일 생성
 browse.newFileTitle	새 파일
 browse.newFileTypeHint	.txt, .md, .js처럼 편집기에서 열 수 있는 파일 형식을 사용하세요.
 browse.newFilePlaceholder	notes.txt
+browse.newFileLabel	파일 이름
 shareUpload.title	NextExplorer에 업로드
 shareUpload.itemCount	업로드할 파일: %lld
 shareUpload.accountLabel	계정
@@ -933,6 +937,7 @@ shareUpload.folderLabel	폴더
 shareUpload.folderChoose	폴더 선택
 shareUpload.upload	업로드
 shareUpload.preparing	%lld/%lld 준비 중…
+shareUpload.preparingCount	%lld/%lld
 shareUpload.started	백그라운드에서 업로드 중입니다. 완료되면 알림을 보내 드립니다.
 shareUpload.signedOut	먼저 NextExplorer에 로그인한 다음 다시 공유하세요.
 shareUpload.nothingToUpload	NextExplorer가 업로드할 수 있는 항목이 없습니다.
@@ -962,7 +967,6 @@ shareUpload.sessionUnreadable	이 기기에서 NextExplorer 로그인 정보를 
 shareUpload.keepOpen	준비가 끝날 때까지 이 화면을 열어 두세요.
 shareUpload.checking	%@ 연결 확인 중…
 shareUpload.openApp	NextExplorer 열기
-shareUpload.openAppInstructions	홈 화면에서 NextExplorer를 연 다음 다시 공유하세요.
 shareUpload.certificateRequired	이 서버에는 클라이언트 인증서가 필요합니다. NextExplorer를 열어 설정에서 추가한 다음 다시 공유하세요.
 shareUpload.certificateRejected	서버가 클라이언트 인증서를 거부했습니다. NextExplorer를 열어 설정에서 교체한 다음 다시 공유하세요.
 shareUpload.defaultFolderUnavailable	기본 폴더를 더 이상 사용할 수 없습니다. 다른 폴더를 선택하세요.
@@ -1331,7 +1335,6 @@ trash.keptTitle	휴지통으로 이동할 수 없음
 trash.keptTooLarge	“%1$@”의 크기는 %2$@로, 볼륨 휴지통이 보관할 수 있는 %3$@보다 큽니다.
 trash.keptReason	“%1$@”: %2$@
 trash.movedToTrash#other	항목 %lld개를 휴지통으로 이동함
-trash.openTrash	휴지통 열기
 trash.replaceKept	“%@”을(를) 휴지통으로 옮길 수 없어 아무것도 대체하지 않았습니다.
 trash.subtitle#other	항목은 삭제 후 %lld일이 지나면 영구 삭제됩니다.
 trash.emptyState	휴지통이 비어 있습니다.
@@ -1577,3 +1580,6 @@ settings.serverFeatureVersions	파일 버전
 settings.serverFeatureActivity	활동 로그
 settings.serverFeatureFolderSizes	폴더 크기
 settings.serverOlderNote	이 서버는 앱이 기대하는 것보다 오래된 버전입니다.
+excludedPaths.newPath	새 경로 추가
+common.defaultValue	기본값: %@
+settings.otherAccounts#other	다른 계정 %lld개

@@ -137,7 +137,7 @@
             NameInputSheet(
                 icon: IconKit.rename,
                 title: L10n.FileInfo.renameTitle,
-                placeholder: L10n.FileInfo.renamePlaceholder,
+                label: L10n.FileInfo.renamePlaceholder,
                 confirmTitle: L10n.Common.save,
                 initialName: store.renameDraft,
                 isBusy: false,

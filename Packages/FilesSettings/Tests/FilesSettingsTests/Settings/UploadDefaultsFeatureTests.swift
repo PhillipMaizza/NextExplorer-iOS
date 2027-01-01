@@ -76,9 +76,9 @@ struct UploadDefaultsFeatureTests {
         await store.send(.chooseFolderButtonTapped) { $0.folderPicker = pickerState(startingAt: SampleName.photos) }
 
         await store.send(.folderPicker(.presented(.delegate(.confirmed(destination: Constants.uploadFolder))))) {
-            $0.folderPicker = nil
             $0.defaults.folderPath = Constants.uploadFolder
         }
+        await store.receive(\.folderPicker.dismiss) { $0.folderPicker = nil }
 
         #expect(saves.value == [Saved(
             accountID: TestAccountID.alice,
@@ -91,7 +91,8 @@ struct UploadDefaultsFeatureTests {
         let store = store(defaults: UploadDefaults(folderPath: SampleName.photos))
         await store.send(.chooseFolderButtonTapped) { $0.folderPicker = pickerState(startingAt: SampleName.photos) }
 
-        await store.send(.folderPicker(.presented(.delegate(.cancelled)))) { $0.folderPicker = nil }
+        await store.send(.folderPicker(.presented(.delegate(.cancelled))))
+        await store.receive(\.folderPicker.dismiss) { $0.folderPicker = nil }
 
         #expect(saves.value.isEmpty)
     }

@@ -10,6 +10,9 @@ private enum Constants {
     static let tileRadius: CGFloat = .radiusSmall
     static let chevronSize: CGFloat = .iconXSmall
     static let fullOpacity: Double = 1.0
+    static let nameLineLimit = 2
+    static let badgeSpacing: CGFloat = .size6
+    static let offlineBadgeOpacity: Double = 0.75
 }
 
 public struct FileRowView: View {
@@ -174,9 +177,12 @@ public struct FileRowView: View {
                 .previewMatchedSource(matchedSource)
 
             VStack(alignment: .leading, spacing: .space2) {
-                Text(displayName)
-                    .type(.body2(.semibold), style: isHidden ? .tertiary : .primaryOnSurface)
-                    .lineLimit(shouldWrapText ? nil : 1)
+                HStack(spacing: Constants.badgeSpacing) {
+                    Text(displayName)
+                        .type(.body2(.semibold), style: isHidden ? .tertiary : .primaryOnSurface)
+                        .lineLimit(shouldWrapText ? nil : Constants.nameLineLimit)
+                    nameBadges
+                }
                 if let subtitle {
                     Text(subtitle)
                         .type(.body3(.regular), style: isHidden ? .tertiary : .secondary)
@@ -194,39 +200,6 @@ public struct FileRowView: View {
             if isOpening {
                 DSSpinner()
                     .controlSize(.small)
-            }
-
-            if isLaunchFolder {
-                IconKit.homeFill
-                    .resizable()
-                    .scaledToFit()
-                    .foregroundStyle(Color.accent)
-                    .frame(width: .iconSmall, height: .iconSmall)
-                    .symbolEffect(.bounce, value: isLaunchFolder)
-                    .transition(.scale.combined(with: .opacity))
-                    .accessibilityLabel(L10n.Settings.rowOpensAtLaunch)
-            }
-
-            if isAvailableOffline {
-                IconKit.downloadFill
-                    .resizable()
-                    .scaledToFit()
-                    .foregroundStyle(Color.tertiaryDS)
-                    .frame(width: .iconSmall, height: .iconSmall)
-                    .symbolEffect(.bounce, value: isAvailableOffline)
-                    .transition(.scale.combined(with: .opacity))
-                    .accessibilityLabel(L10n.Offline.badgeAvailable)
-            }
-
-            if isFavorite {
-                IconKit.starFill
-                    .resizable()
-                    .scaledToFit()
-                    .foregroundStyle(Color.accent)
-                    .frame(width: .iconSmall, height: .iconSmall)
-                    .symbolEffect(.bounce, value: isFavorite)
-                    .transition(.scale.combined(with: .opacity))
-                    .accessibilityLabel(L10n.Favorites.accessibilityBadge)
             }
 
             if isDirectory {
@@ -251,6 +224,43 @@ public struct FileRowView: View {
             DSMotion.pop,
             value: isLaunchFolder
         )
+    }
+
+    @ViewBuilder
+    private var nameBadges: some View {
+        if isLaunchFolder {
+            IconKit.homeFill
+                .resizable()
+                .scaledToFit()
+                .foregroundStyle(Color.accent)
+                .frame(width: .iconXSmall, height: .iconXSmall)
+                .symbolEffect(.bounce, value: isLaunchFolder)
+                .transition(.scale.combined(with: .opacity))
+                .accessibilityLabel(L10n.Settings.rowOpensAtLaunch)
+        }
+
+        if isAvailableOffline {
+            IconKit.downloadFill
+                .resizable()
+                .scaledToFit()
+                .foregroundStyle(Color.tertiaryDS)
+                .opacity(Constants.offlineBadgeOpacity)
+                .frame(width: .iconXSmall, height: .iconXSmall)
+                .symbolEffect(.bounce, value: isAvailableOffline)
+                .transition(.scale.combined(with: .opacity))
+                .accessibilityLabel(L10n.Offline.badgeAvailable)
+        }
+
+        if isFavorite {
+            IconKit.starFill
+                .resizable()
+                .scaledToFit()
+                .foregroundStyle(Color.accent)
+                .frame(width: .iconXSmall, height: .iconXSmall)
+                .symbolEffect(.bounce, value: isFavorite)
+                .transition(.scale.combined(with: .opacity))
+                .accessibilityLabel(L10n.Favorites.accessibilityBadge)
+        }
     }
 
     @ViewBuilder

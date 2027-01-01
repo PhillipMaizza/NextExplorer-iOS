@@ -90,6 +90,8 @@ browse.actionDelete	מחיקה
 browse.actionDuplicate	שכפול
 browse.renameTitle	שינוי שם
 browse.renameNamePlaceholder	שם
+browse.renameLabel	שם חדש
+browse.newFileLabel	שם הקובץ
 browse.actionNewFolder	יצירת תיקייה
 browse.newFolderTitle	תיקייה חדשה
 browse.newFolderPlaceholder	שם התיקייה
@@ -214,9 +216,10 @@ uploads.destinationTitle	העלאה אל
 uploads.destinationConfirm	העלאה לכאן
 uploads.reviewTitleOne	העלאת קובץ אחד
 uploads.reviewTitleMany	העלאת %lld קבצים
-uploads.reviewSectionFiles	קבצים
+uploads.reviewSameName	אותו שם
+uploads.reviewSameNameNote	לכמה קבצים יש אותו שם. שנו שם לאחד מהם או הסירו אותו.
 uploads.reviewSectionPath	נתיב
-uploads.reviewSectionSize	גודל כולל
+uploads.reviewTotal	סה״כ %@
 uploads.reviewChooseFolder	בחירת תיקייה
 uploads.reviewUploadButton	העלאה
 uploads.reviewPreparing	מכין %lld…
@@ -321,6 +324,7 @@ shared.linkExpires	תפוגת הקישור
 shared.tomorrow	מחר
 shared.inSevenDays	בעוד 7 ימים
 shared.inThirtyDays	בעוד 30 ימים
+shared.inSixtyDays	בעוד 60 ימים
 shared.endsOn	מסתיים ב־%@
 shared.deleteTitle	למחוק את קישור השיתוף?
 shared.deleteMessage	הקישור מפסיק לעבוד מיד. הקובץ או התיקייה עצמם לא ייפגעו.
@@ -345,7 +349,6 @@ createShare.fieldExpires	תפוגה
 createShare.submit	יצירת קישור שיתוף
 createShare.loadingUsers	טוען משתמשים…
 createShare.noOtherUsers	אין משתמשים נוספים לשתף איתם.
-createShare.sharingPrefix	משתף:
 createShare.createdBanner	קישור השיתוף נוצר בהצלחה!
 createShare.viewInShared	הצגה ב"משותפים"
 createShare.directLinkMode	מצב קישור ישיר
@@ -851,7 +854,8 @@ login.hidePassword	הסתרת סיסמה
 login.submit	התחברות
 login.plaintextWarning	החיבור הזה אינו מוצפן. הסיסמה והסשן שלכם נשלחים כטקסט גלוי ברשת המקומית.
 error.sessionExpired	תוקף הסשן שלכם פג. התחברו שוב.
-error.accountsSignedOut	בוצעה התנתקות מ־%@. יש להתחבר שוב דרך הוספת חשבון.
+error.accountsSignedOut	בוצעה התנתקות מ־%@.
+error.accountsSignedOutHint	יש להתחבר שוב דרך הוספת חשבון.
 error.rateLimited	יותר מדי בקשות. נסו שוב בעוד רגע.
 error.network	לא ניתן להגיע לשרת.
 error.offline	לא ניתן להגיע לשרת. בדקו את החיבור ונסו שוב.
@@ -1190,6 +1194,7 @@ shareUpload.folderLabel	תיקייה
 shareUpload.folderChoose	בחירת תיקייה
 shareUpload.upload	העלאה
 shareUpload.preparing	מכין %lld מתוך %lld…
+shareUpload.preparingCount	%lld מתוך %lld
 shareUpload.started	מעלה ברקע. תקבלו התראה כשזה יסתיים.
 shareUpload.signedOut	התחברו תחילה ל-NextExplorer, ואז שתפו שוב.
 shareUpload.nothingToUpload	אין כאן דבר ש-NextExplorer יכול להעלות.
@@ -1231,7 +1236,6 @@ shareUpload.sessionUnreadable	NextExplorer לא הצליח לקרוא את הה�
 shareUpload.keepOpen	השאירו את זה פתוח עד שההכנה תסתיים.
 shareUpload.checking	בודק חיבור אל %@…
 shareUpload.openApp	פתיחת NextExplorer
-shareUpload.openAppInstructions	פתחו את NextExplorer ממסך הבית, ואז שתפו שוב.
 shareUpload.certificateRequired	השרת הזה דורש אישור לקוח. פתחו את NextExplorer והוסיפו אחד בהגדרות, ואז שתפו שוב.
 shareUpload.certificateRejected	השרת דחה את אישור הלקוח שלכם. פתחו את NextExplorer והחליפו אותו בהגדרות, ואז שתפו שוב.
 shareUpload.defaultFolderUnavailable	תיקיית ברירת המחדל שלכם אינה זמינה עוד. בחרו תיקייה אחרת.
@@ -1329,7 +1333,6 @@ trash.keptReason	‏„%1$@”: %2$@
 trash.movedToTrash#one	פריטים שהועברו לפח: %lld
 trash.movedToTrash#two	פריטים שהועברו לפח: %lld
 trash.movedToTrash#other	פריטים שהועברו לפח: %lld
-trash.openTrash	פתיחת הפח
 trash.replaceKept	‏„%@” לא יכול היה לעבור לפח, לכן שום דבר לא הוחלף.
 trash.subtitle#one	פריטים נמחקים לצמיתות כעבור ימים מהמחיקה: %lld.
 trash.subtitle#two	פריטים נמחקים לצמיתות כעבור ימים מהמחיקה: %lld.
@@ -1592,3 +1595,8 @@ settings.serverFeatureVersions	גרסאות קבצים
 settings.serverFeatureActivity	יומן פעילות
 settings.serverFeatureFolderSizes	גדלי תיקיות
 settings.serverOlderNote	השרת הזה ישן מכפי שהאפליקציה מצפה.
+excludedPaths.newPath	הוספת נתיב חדש
+common.defaultValue	ברירת מחדל: %@
+settings.otherAccounts#one	%lld חשבון נוסף
+settings.otherAccounts#two	%lld חשבונות נוספים
+settings.otherAccounts#other	%lld חשבונות נוספים

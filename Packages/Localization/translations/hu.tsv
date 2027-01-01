@@ -90,6 +90,8 @@ browse.actionDelete	Törlés
 browse.actionDuplicate	Duplikálás
 browse.renameTitle	Átnevezés
 browse.renameNamePlaceholder	Név
+browse.renameLabel	Új név
+browse.newFileLabel	Fájlnév
 browse.actionNewFolder	Mappa létrehozása
 browse.newFolderTitle	Új mappa
 browse.newFolderPlaceholder	Mappa neve
@@ -207,9 +209,10 @@ uploads.destinationTitle	Feltöltés ide
 uploads.destinationConfirm	Feltöltés ide
 uploads.reviewTitleOne	1 fájl feltöltése
 uploads.reviewTitleMany	%lld fájl feltöltése
-uploads.reviewSectionFiles	Fájlok
+uploads.reviewSameName	Azonos név
+uploads.reviewSameNameNote	Néhány fájlnak azonos a neve. Nevezz át egyet, vagy távolítsd el.
 uploads.reviewSectionPath	Elérési út
-uploads.reviewSectionSize	Teljes méret
+uploads.reviewTotal	Összesen %@
 uploads.reviewChooseFolder	Válasszon mappát
 uploads.reviewUploadButton	Feltöltés
 uploads.reviewPreparing	Előkészítés: %lld…
@@ -308,6 +311,7 @@ shared.linkExpires	Link lejárata
 shared.tomorrow	Holnap
 shared.inSevenDays	7 nap múlva
 shared.inThirtyDays	30 nap múlva
+shared.inSixtyDays	60 nap múlva
 shared.endsOn	Lejár: %@
 shared.deleteTitle	Törli a megosztási hivatkozást?
 shared.deleteMessage	A hivatkozás azonnal megszűnik működni. Magához a fájlhoz vagy mappához nem nyúlunk.
@@ -332,7 +336,6 @@ createShare.fieldExpires	Lejár
 createShare.submit	Megosztási hivatkozás létrehozása
 createShare.loadingUsers	Felhasználók betöltése…
 createShare.noOtherUsers	Nincs több felhasználó, akivel megoszthatna.
-createShare.sharingPrefix	Megosztás:
 createShare.createdBanner	A megosztási hivatkozás sikeresen létrejött!
 createShare.viewInShared	Megtekintés a Megosztottak között
 createShare.directLinkMode	Közvetlen hivatkozás módja
@@ -838,7 +841,8 @@ login.hidePassword	Jelszó elrejtése
 login.submit	Bejelentkezés
 login.plaintextWarning	Ez a kapcsolat nincs titkosítva. A jelszava és a munkamenete egyszerű szövegként kerül elküldésre a helyi hálózaton.
 error.sessionExpired	A munkamenet lejárt. Jelentkezzen be újra.
-error.accountsSignedOut	Kijelentkezve: %@. Jelentkezz be újra a Fiók hozzáadása menüponttal.
+error.accountsSignedOut	Kijelentkezve: %@.
+error.accountsSignedOutHint	Jelentkezz be újra a Fiók hozzáadása menüponttal.
 error.rateLimited	Túl sok kérés. Próbálja újra egy kicsit később.
 error.network	A kiszolgáló nem érhető el.
 error.offline	A szerver nem érhető el. Ellenőrizze a kapcsolatot, és próbálja újra.
@@ -1176,6 +1180,7 @@ shareUpload.folderLabel	Mappa
 shareUpload.folderChoose	Mappa kiválasztása
 shareUpload.upload	Feltöltés
 shareUpload.preparing	Előkészítés: %lld / %lld…
+shareUpload.preparingCount	%lld / %lld
 shareUpload.started	Feltöltés a háttérben. Értesítést kap, amikor kész.
 shareUpload.signedOut	Előbb jelentkezzen be a NextExplorerbe, majd ossza meg újra.
 shareUpload.nothingToUpload	Itt nincs semmi, amit a NextExplorer fel tudna tölteni.
@@ -1211,7 +1216,6 @@ shareUpload.sessionUnreadable	A NextExplorer nem tudta beolvasni a bejelentkezé
 shareUpload.keepOpen	Tartsa nyitva, amíg az előkészítés be nem fejeződik.
 shareUpload.checking	Kapcsolat ellenőrzése: %@…
 shareUpload.openApp	NextExplorer megnyitása
-shareUpload.openAppInstructions	Nyissa meg a NextExplorert a Főképernyőről, majd ossza meg újra.
 shareUpload.certificateRequired	Ehhez a kiszolgálóhoz kliens tanúsítvány szükséges. Nyissa meg a NextExplorert, és adjon hozzá egyet a Beállításokban, majd ossza meg újra.
 shareUpload.certificateRejected	A kiszolgáló elutasította a kliens tanúsítványát. Nyissa meg a NextExplorert, és cserélje le a Beállításokban, majd ossza meg újra.
 shareUpload.defaultFolderUnavailable	Az alapértelmezett mappa már nem érhető el. Válasszon másik mappát.
@@ -1305,7 +1309,6 @@ trash.keptTooLarge	„%1$@” mérete %2$@, több mint a kötet kukájába fér�
 trash.keptReason	„%1$@”: %2$@
 trash.movedToTrash#one	%lld elem a kukába került
 trash.movedToTrash#other	%lld elem a kukába került
-trash.openTrash	Kuka megnyitása
 trash.replaceKept	„%@” nem kerülhetett a kukába, ezért semmi sem lett lecserélve.
 trash.subtitle#one	Az elemek a törlés után %lld nappal véglegesen törlődnek.
 trash.subtitle#other	Az elemek a törlés után %lld nappal véglegesen törlődnek.
@@ -1548,3 +1551,7 @@ settings.serverFeatureVersions	Fájlverziók
 settings.serverFeatureActivity	Tevékenységnapló
 settings.serverFeatureFolderSizes	Mappaméretek
 settings.serverOlderNote	Ez a kiszolgáló régebbi, mint amit az alkalmazás vár.
+excludedPaths.newPath	Új útvonal hozzáadása
+common.defaultValue	Alapértelmezett: %@
+settings.otherAccounts#one	%lld másik fiók
+settings.otherAccounts#other	%lld másik fiók

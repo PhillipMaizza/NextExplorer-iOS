@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import CoreModels
+import FilesSupport
 import Foundation
 
 @Reducer
@@ -44,6 +45,10 @@ public struct BrowseStackFeature {
         Reduce(reduceStack)
             .forEach(\.path, action: \.path) {
                 BrowseFeature()
+            }
+            .ignoringLateActions { state, action in
+                guard case let .path(.element(id, _)) = action else { return false }
+                return state.path[id: id] == nil
             }
     }
 

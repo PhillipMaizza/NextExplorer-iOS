@@ -8,6 +8,7 @@ import Foundation
 /// must round trip through a reducer, belongs in TCA state, not here.
 public enum AppStorageKeys {
     public static let appearanceMode = "appearanceMode"
+    public static let hasSeenSplash = "hasSeenSplash"
     static let legacyAppearanceOverrideSet = "hasSetAppearanceOverride"
     static let legacyPrefersDarkMode = "prefersDarkMode"
 

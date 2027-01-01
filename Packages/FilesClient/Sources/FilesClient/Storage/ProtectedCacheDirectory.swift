@@ -30,9 +30,7 @@ public struct ProtectedCacheDirectory: Sendable {
         let root: URL
         if let base {
             root = base
-        } else if let appSupport = try? fileManager.url(
-            for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true
-        ) {
+        } else if let appSupport = StorageRoot.applicationSupport() {
             root = appSupport
         } else {
             return nil
@@ -46,7 +44,7 @@ public struct ProtectedCacheDirectory: Sendable {
         var resourceValues = URLResourceValues()
         resourceValues.isExcludedFromBackup = true
         try? url.setResourceValues(resourceValues)
-        try? fileManager.setAttributes([.protectionKey: FileProtectionType.completeUnlessOpen], ofItemAtPath: url.path)
+        FileProtection.apply(to: url)
         self.url = url
         self.fileExtension = fileExtension
     }

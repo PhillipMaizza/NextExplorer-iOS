@@ -76,7 +76,7 @@ struct MainTabDeviceSaveTests: MainTabTestSupport {
         await store.receive(\.offline.unpinFinished)
         await store.receive(\.offline.delegate.runChanged)
         await store.receive(\.offlineManage.onAppear)
-        await store.receive(\.offlineManage.usagesLoaded)
+        await store.receive(\.offlineManage.usagesLoaded) { $0.offlineManage.phase = .loaded }
         await store.finish()
         #expect(offline.pinnedRoots().isEmpty)
     }
@@ -90,6 +90,7 @@ struct MainTabDeviceSaveTests: MainTabTestSupport {
         await store.send(.tabSelected(.downloads)) { $0.selectedTab = .downloads }
         await store.receive(\.offlineManage.onAppear)
         await store.receive(\.offlineManage.usagesLoaded) {
+            $0.offlineManage.phase = .loaded
             $0.offlineManage.usages = [
                 OfflinePinnedRootUsage(
                     root: OfflinePinnedRoot(path: TestFolder.docs, isDirectory: true),

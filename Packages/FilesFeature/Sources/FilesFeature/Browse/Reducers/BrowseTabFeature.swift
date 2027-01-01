@@ -354,6 +354,10 @@ public struct BrowseTabFeature {
                 return Self.carryInspector(state, from: old, to: new, isBackAllowed: wasLeftOpen)
             }
         }
+        .ignoringLateActions { state, action in
+            guard case .trash(.presented) = action else { return false }
+            return state.trash == nil
+        }
     }
 }
 

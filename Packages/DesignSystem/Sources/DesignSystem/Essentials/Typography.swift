@@ -42,6 +42,7 @@ public enum Typography {
         case label2
         case label3
         case label4
+        case badge
 
         /// Lazily registers the font on first access. Previews never run `NextExplorerApp.init()`,
         /// and `Font.custom` silently falls back to the system font if Inter isn't registered.
@@ -64,6 +65,7 @@ public enum Typography {
             case .label2: 20
             case .label3: 16
             case .label4: 14
+            case .badge: 10
             }
         }
 
@@ -83,6 +85,7 @@ public enum Typography {
             case .label2: .semibold
             case .label3: .semibold
             case .label4: .semibold
+            case .badge: .heavy
             }
         }
 
@@ -118,7 +121,7 @@ public enum Typography {
             case .label2: .title3
             case .subtitle2, .body1, .body2, .label3: .body
             case .body3, .label4: .subheadline
-            case .caption: .caption
+            case .caption, .badge: .caption
             }
         }
 
@@ -133,7 +136,7 @@ public enum Typography {
                 case .headline4, .subtitle1, .label2: .title3
                 case .subtitle2, .body1, .body2, .label3: .body
                 case .body3, .label4: .callout
-                case .caption: .caption
+                case .caption, .badge: .caption
                 }
             }
 

@@ -6,6 +6,19 @@ import FilesSupport
 import Foundation
 import Localization
 
+struct ReportedFeature: Equatable, Identifiable {
+    enum Kind: CaseIterable {
+        case office, trash, versions, searchIndex
+    }
+
+    let kind: Kind
+    let isOn: Bool
+
+    var id: Kind {
+        kind
+    }
+}
+
 @Reducer
 public struct ServerInfoFeature {
     @ObservableState
@@ -21,6 +34,16 @@ public struct ServerInfoFeature {
 
         var isOfficeEditorAvailable: Bool {
             !(features?.officeExtensions.isEmpty ?? true)
+        }
+
+        var reportedFeatures: [ReportedFeature] {
+            guard let features else { return [] }
+            return [
+                ReportedFeature(kind: .office, isOn: !features.officeExtensions.isEmpty),
+                ReportedFeature(kind: .trash, isOn: features.trash?.isEnabled ?? false),
+                ReportedFeature(kind: .versions, isOn: features.isVersionsEnabled),
+                ReportedFeature(kind: .searchIndex, isOn: features.isSearchIndexEnabled),
+            ]
         }
 
         var serverAddress: String {

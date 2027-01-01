@@ -31,14 +31,8 @@ enum OfflineCache {
     static let interruptedFileName = ".interrupted"
     static let lastSyncFileName = ".lastsync"
 
-    private static func applicationSupport() -> URL? {
-        try? FileManager.default.url(
-            for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true
-        )
-    }
-
     static func root() -> URL? {
-        applicationSupport()?.appendingPathComponent(rootDirectoryName, isDirectory: true)
+        StorageRoot.applicationSupport()?.appendingPathComponent(rootDirectoryName, isDirectory: true)
     }
 
     /// The current account's offline area. Created (and hardened: encrypted at rest, excluded from
@@ -56,9 +50,7 @@ enum OfflineCache {
         var values = URLResourceValues()
         values.isExcludedFromBackup = true
         try? mutable.setResourceValues(values)
-        try? FileManager.default.setAttributes(
-            [.protectionKey: FileProtectionType.completeUnlessOpen], ofItemAtPath: directory.path
-        )
+        FileProtection.apply(to: directory)
         return directory
     }
 

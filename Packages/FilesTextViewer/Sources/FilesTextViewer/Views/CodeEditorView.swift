@@ -97,9 +97,8 @@
             view.editorDelegate = context.coordinator
             view.backgroundColor = .clear
             view.showLineNumbers = true
-            if context.environment.isRegularLayout {
-                view.gutterLeadingPadding = .space12
-            }
+            view.gutterLeadingPadding = .space16
+            view.gutterTrailingPadding = .space16
             view.isEditable = isEditable
             context.coordinator.applyDocument(text: text, kind: kind, to: view)
             return view

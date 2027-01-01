@@ -263,4 +263,17 @@ struct BrowseStackFeatureTests {
         await store.receive(\.refreshAllRequested)
         await receiveRefreshOfTheOnlyScreen(store)
     }
+
+    @Test("A popped folder's last view action reaches no screen")
+    func lateActionAfterPop() async {
+        let docs = screen("Documents", "Documents")
+        let store = makeStore(origin: .offline, screens: [docs])
+        let id = store.state.path.ids[0]
+        await store.send(.goBack) {
+            $0.path.removeAll()
+            $0.forwardStack = [docs]
+        }
+
+        await store.send(.path(.element(id: id, action: .search(.searchOnDeviceInputsChanged))))
+    }
 }

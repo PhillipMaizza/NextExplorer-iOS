@@ -111,6 +111,7 @@ private struct SharedRailButton: View {
         case .anyone:
             glyph(IconKit.web, tint: Color.secondaryDS)
                 .frame(width: innerSize, height: innerSize)
+                .background(Circle().fill(isCompact ? Color.clear : Color.backgroundSecondary))
                 .overlay {
                     Circle().strokeBorder(Color.borderPrimary, lineWidth: .borderWidthHairline)
                 }
@@ -132,7 +133,7 @@ private struct SharedRailButton: View {
 
     private var countBadge: some View {
         Text(verbatim: "\(option.count)")
-            .type(.caption(.bold))
+            .type(.badge)
             .foregroundStyle(Color.primaryInverted)
             .padding(.horizontal, .space4)
             .frame(minWidth: Constants.badgeHeight, minHeight: Constants.badgeHeight)

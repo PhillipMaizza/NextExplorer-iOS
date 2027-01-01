@@ -64,10 +64,11 @@ public struct TrashView: View {
                     ListGuideView(guide: .trash(retentionDays: store.retentionDays))
                 #elseif os(macOS)
                     MacListGuideView(guide: .trash(retentionDays: store.retentionDays))
+                        .padding(.space16)
                 #endif
                 footer
+                    .padding(.horizontal, .space16)
             }
-            .padding(.space16)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         } loaded: {
             list

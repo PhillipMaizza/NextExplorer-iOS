@@ -90,6 +90,8 @@ browse.actionDelete	Διαγραφή
 browse.actionDuplicate	Δημιουργία διπλότυπου
 browse.renameTitle	Μετονομασία
 browse.renameNamePlaceholder	Όνομα
+browse.renameLabel	Νέο όνομα
+browse.newFileLabel	Όνομα αρχείου
 browse.actionNewFolder	Δημιουργία φακέλου
 browse.newFolderTitle	Νέος φάκελος
 browse.newFolderPlaceholder	Όνομα φακέλου
@@ -207,9 +209,10 @@ uploads.destinationTitle	Μεταφόρτωση σε
 uploads.destinationConfirm	Μεταφόρτωση εδώ
 uploads.reviewTitleOne	Μεταφόρτωση 1 αρχείου
 uploads.reviewTitleMany	Μεταφόρτωση %lld αρχείων
-uploads.reviewSectionFiles	Αρχεία
+uploads.reviewSameName	Ίδιο όνομα
+uploads.reviewSameNameNote	Ορισμένα αρχεία έχουν το ίδιο όνομα. Μετονομάστε ή αφαιρέστε ένα.
 uploads.reviewSectionPath	Διαδρομή
-uploads.reviewSectionSize	Συνολικό μέγεθος
+uploads.reviewTotal	Σύνολο %@
 uploads.reviewChooseFolder	Επιλέξτε φάκελο
 uploads.reviewUploadButton	Μεταφόρτωση
 uploads.reviewPreparing	Προετοιμασία %lld…
@@ -308,6 +311,7 @@ shared.linkExpires	Λήξη συνδέσμου
 shared.tomorrow	Αύριο
 shared.inSevenDays	Σε 7 ημέρες
 shared.inThirtyDays	Σε 30 ημέρες
+shared.inSixtyDays	Σε 60 ημέρες
 shared.endsOn	Λήγει %@
 shared.deleteTitle	Διαγραφή συνδέσμου κοινοποίησης;
 shared.deleteMessage	Ο σύνδεσμος σταματά να λειτουργεί αμέσως. Το ίδιο το αρχείο ή ο φάκελος δεν επηρεάζεται.
@@ -332,7 +336,6 @@ createShare.fieldExpires	Λήγει
 createShare.submit	Δημιουργία συνδέσμου κοινοποίησης
 createShare.loadingUsers	Φόρτωση χρηστών…
 createShare.noOtherUsers	Δεν υπάρχουν άλλοι χρήστες για κοινοποίηση.
-createShare.sharingPrefix	Κοινοποίηση σε:
 createShare.createdBanner	Ο σύνδεσμος κοινοποίησης δημιουργήθηκε με επιτυχία!
 createShare.viewInShared	Προβολή στα Κοινόχρηστα
 createShare.directLinkMode	Λειτουργία άμεσου συνδέσμου
@@ -838,7 +841,8 @@ login.hidePassword	Απόκρυψη κωδικού πρόσβασης
 login.submit	Σύνδεση
 login.plaintextWarning	Αυτή η σύνδεση δεν είναι κρυπτογραφημένη. Ο κωδικός πρόσβασης και η συνεδρία σας αποστέλλονται σε απλό κείμενο μέσω του τοπικού δικτύου.
 error.sessionExpired	Η συνεδρία σας έληξε. Συνδεθείτε ξανά.
-error.accountsSignedOut	Έγινε αποσύνδεση από %@. Συνδεθείτε ξανά με Προσθήκη λογαριασμού.
+error.accountsSignedOut	Έγινε αποσύνδεση από %@.
+error.accountsSignedOutHint	Συνδεθείτε ξανά με Προσθήκη λογαριασμού.
 error.rateLimited	Πάρα πολλά αιτήματα. Δοκιμάστε ξανά σε λίγο.
 error.network	Δεν ήταν δυνατή η επικοινωνία με τον διακομιστή.
 error.offline	Ο διακομιστής δεν είναι προσβάσιμος. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.
@@ -1176,6 +1180,7 @@ shareUpload.folderLabel	Φάκελος
 shareUpload.folderChoose	Επιλογή φακέλου
 shareUpload.upload	Μεταφόρτωση
 shareUpload.preparing	Προετοιμασία %lld από %lld…
+shareUpload.preparingCount	%lld από %lld
 shareUpload.started	Μεταφόρτωση στο παρασκήνιο. Θα λάβετε ειδοποίηση όταν ολοκληρωθεί.
 shareUpload.signedOut	Συνδεθείτε πρώτα στο NextExplorer και μετά κοινοποιήστε ξανά.
 shareUpload.nothingToUpload	Δεν υπάρχει εδώ τίποτα που να μπορεί να μεταφορτώσει το NextExplorer.
@@ -1211,7 +1216,6 @@ shareUpload.sessionUnreadable	Το NextExplorer δεν μπόρεσε να δι�
 shareUpload.keepOpen	Κρατήστε το ανοιχτό μέχρι να ολοκληρωθεί η προετοιμασία.
 shareUpload.checking	Έλεγχος σύνδεσης με το %@…
 shareUpload.openApp	Άνοιγμα του NextExplorer
-shareUpload.openAppInstructions	Ανοίξτε το NextExplorer από την Αρχική οθόνη και μετά κοινοποιήστε ξανά.
 shareUpload.certificateRequired	Αυτός ο διακομιστής απαιτεί πιστοποιητικό πελάτη. Ανοίξτε το NextExplorer και προσθέστε ένα στις Ρυθμίσεις και μετά κοινοποιήστε ξανά.
 shareUpload.certificateRejected	Ο διακομιστής απέρριψε το πιστοποιητικό πελάτη σας. Ανοίξτε το NextExplorer και αντικαταστήστε το στις Ρυθμίσεις και μετά κοινοποιήστε ξανά.
 shareUpload.defaultFolderUnavailable	Ο προεπιλεγμένος φάκελός σας δεν είναι πλέον διαθέσιμος. Επιλέξτε άλλον φάκελο.
@@ -1305,7 +1309,6 @@ trash.keptTooLarge	Το «%1$@» είναι %2$@, περισσότερο από 
 trash.keptReason	«%1$@»: %2$@
 trash.movedToTrash#one	%lld στοιχείο μεταφέρθηκε στον κάδο
 trash.movedToTrash#other	%lld στοιχεία μεταφέρθηκαν στον κάδο
-trash.openTrash	Άνοιγμα κάδου
 trash.replaceKept	Το «%@» δεν μπόρεσε να πάει στον κάδο, οπότε δεν αντικαταστάθηκε τίποτα.
 trash.subtitle#one	Τα στοιχεία διαγράφονται οριστικά %lld ημέρα μετά τη διαγραφή τους.
 trash.subtitle#other	Τα στοιχεία διαγράφονται οριστικά %lld ημέρες μετά τη διαγραφή τους.
@@ -1548,3 +1551,7 @@ settings.serverFeatureVersions	Εκδόσεις αρχείων
 settings.serverFeatureActivity	Αρχείο καταγραφής δραστηριότητας
 settings.serverFeatureFolderSizes	Μεγέθη φακέλων
 settings.serverOlderNote	Αυτός ο διακομιστής είναι παλαιότερος από όσο αναμένει η εφαρμογή.
+excludedPaths.newPath	Προσθήκη νέας διαδρομής
+common.defaultValue	Προεπιλογή: %@
+settings.otherAccounts#one	%lld άλλος λογαριασμός
+settings.otherAccounts#other	%lld άλλοι λογαριασμοί

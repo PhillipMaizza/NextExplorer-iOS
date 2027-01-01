@@ -66,7 +66,7 @@ struct BrowseToasts: ViewModifier {
             if canUndo {
                 .success(L10n.Trash.movedToTrash(count), actionTitle: L10n.Menu.undo, id: id, action: undo)
             } else {
-                .success(L10n.Trash.movedToTrash(count), actionTitle: L10n.Trash.openTrash, id: id) {
+                .success(L10n.Trash.movedToTrash(count), actionTitle: L10n.Browse.open, id: id) {
                     store.send(.delegate(.openTrashButtonTapped))
                 }
             }

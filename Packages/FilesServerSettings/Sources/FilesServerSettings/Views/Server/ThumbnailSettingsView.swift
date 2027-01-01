@@ -9,7 +9,7 @@ import SwiftUI
 private enum Metrics {
     static let rowSpacing: CGFloat = .space8
     static let rowIconSpacing: CGFloat = .space12
-    static let rowIconSize: CGFloat = .iconSmall
+    static let rowIconSize: CGFloat = .size20
 }
 
 /// Admin only editor for the server's thumbnail generation config, pushed from the Settings
@@ -24,9 +24,6 @@ public struct ThumbnailSettingsView: View {
     public var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: ServerSettingsMetrics.contentSpacing) {
-                Text(L10n.ThumbnailSettings.subtitle)
-                    .type(.body3(.regular), style: .secondary)
-
                 if store.form.isUnavailable {
                     DSNote(L10n.ThumbnailSettings.unavailable, kind: .error)
                 } else {
@@ -36,10 +33,14 @@ public struct ThumbnailSettingsView: View {
                         DSNote(error, kind: .error)
                     }
 
-                    DSButton(L10n.ThumbnailSettings.saveButton, style: .primary, isLoading: store.form.isSaving) {
+                    DSSaveButton(
+                        L10n.ThumbnailSettings.saveButton,
+                        isSaving: store.form.isSaving,
+                        isDirty: store.isDirty,
+                        isEnabled: store.isSaveEnabled
+                    ) {
                         store.send(.saveButtonTapped)
                     }
-                    .disabled(!store.isSaveEnabled)
                     .padding(.top, .space4)
                     .formActionAlignment()
                 }
@@ -50,6 +51,11 @@ public struct ThumbnailSettingsView: View {
         .backgroundGradient()
         .navigationTitle(L10n.ThumbnailSettings.navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                InfoSheetButton(title: L10n.ThumbnailSettings.navigationTitle, message: L10n.ThumbnailSettings.subtitle)
+            }
+        }
         .overlay {
             if store.form.isLoadingFirstTime {
                 DSSpinner()
@@ -70,7 +76,7 @@ public struct ThumbnailSettingsView: View {
             }
 
             VStack(alignment: .leading, spacing: ServerSettingsMetrics.contentSpacing) {
-                numericSection(
+                numericRow(
                     NumericOption(
                         title: L10n.ThumbnailSettings.quality,
                         footer: L10n.ThumbnailSettings.qualityHelp,
@@ -82,7 +88,7 @@ public struct ThumbnailSettingsView: View {
                     value: store.form.draft.quality,
                     onChange: { store.send(.qualityChanged($0)) }
                 )
-                numericSection(
+                numericRow(
                     NumericOption(
                         title: L10n.ThumbnailSettings.maxDimension,
                         footer: L10n.ThumbnailSettings.maxDimensionHelp,
@@ -94,7 +100,7 @@ public struct ThumbnailSettingsView: View {
                     value: store.form.draft.size,
                     onChange: { store.send(.sizeChanged($0)) }
                 )
-                numericSection(
+                numericRow(
                     NumericOption(
                         title: L10n.ThumbnailSettings.concurrency,
                         footer: L10n.ThumbnailSettings.concurrencyHelp,
@@ -113,8 +119,7 @@ public struct ThumbnailSettingsView: View {
     }
 
     /// One numeric option laid out as a grouped section: a card whose first line holds the icon,
-    /// the option name, the value and the stepper, with the help text on its own line below the
-    /// whole stepper.
+    /// the option name, the value and the stepper, with its help text under the card.
     private struct NumericOption {
         let title: String
         let footer: String
@@ -124,13 +129,13 @@ public struct ThumbnailSettingsView: View {
         let step: Int
     }
 
-    private func numericSection(
+    private func numericRow(
         _ option: NumericOption,
         value: Int,
         onChange: @escaping @MainActor (Int) -> Void
     ) -> some View {
-        Card {
-            VStack(alignment: .leading, spacing: Metrics.rowSpacing) {
+        VStack(alignment: .leading, spacing: Metrics.rowSpacing) {
+            Card {
                 Stepper(
                     value: .forwarding(value, to: onChange),
                     in: option.range,
@@ -149,10 +154,10 @@ public struct ThumbnailSettingsView: View {
                             .rollingNumber(value)
                     }
                 }
-                Text(option.footer)
-                    .type(.body3(.regular), style: .tertiary)
-                    .padding(.leading, Metrics.rowIconSize + Metrics.rowIconSpacing)
             }
+            Text(option.footer)
+                .type(.body3(.regular), style: .secondary)
+                .padding(.horizontal, .space12)
         }
     }
 }

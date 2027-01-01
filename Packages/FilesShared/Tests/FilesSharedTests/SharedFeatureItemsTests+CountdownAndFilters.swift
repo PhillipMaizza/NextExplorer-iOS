@@ -194,6 +194,40 @@ extension SharedFeatureItemsTests {
 }
 
 extension SharedFeatureItemsTests {
+    @Test("Sorting by name orders rows by the name they show, not by the link's label")
+    func theNameSortUsesTheShownName() {
+        let first = byMe("1", path: "Docs/Meeting.md", label: "Zulu")
+        let second = byMe("2", path: "Docs/Vacation", label: "Alpha")
+        let third = byMe("3", path: "Docs/Rent")
+        var current = state(byMe: [first, second, third])
+        current.sortOption = .name
+        current.sortDirection = .ascending
+
+        #expect(current.items(for: .byMe).map(\.name) == ["Meeting.md", "Rent", "Vacation"])
+
+        current.sortDirection = .descending
+        #expect(current.items(for: .byMe).map(\.name) == ["Vacation", "Rent", "Meeting.md"])
+    }
+}
+
+extension SharedFeatureItemsTests {
+    @Test("An item with several links sorts by its nearest expiry in both directions")
+    func theExpirationSortRanksItemsNotLinks() {
+        let nearB = byMe("b1", path: "B", expiresAt: MockDate.date.addingTimeInterval(day))
+        let middleA = byMe("a1", path: "A", expiresAt: MockDate.date.addingTimeInterval(2 * day))
+        let farB = byMe("b2", path: "B", expiresAt: MockDate.date.addingTimeInterval(5 * day))
+        var current = state(byMe: [farB, middleA, nearB])
+        current.sortOption = .expiration
+        current.sortDirection = .ascending
+
+        #expect(current.items(for: .byMe).map(\.name) == ["B", "A"])
+
+        current.sortDirection = .descending
+        #expect(current.items(for: .byMe).map(\.name) == ["A", "B"])
+    }
+}
+
+extension SharedFeatureItemsTests {
     @Test("Typing a search is kept as typed, and cancelling the delete confirmation drops the link it was for")
     func searchAndDeleteCancelAreKept() async {
         let doomed = byMe("a", path: "A")

@@ -120,6 +120,7 @@ public struct SharedView<FolderStack: ViewModifier, Peek: ViewModifier>: View {
                         }
                     }
                     .tabViewStyle(.page(indexDisplayMode: .never))
+                    .ignoresSafeArea(.container, edges: .bottom)
                 }
             #endif
         }

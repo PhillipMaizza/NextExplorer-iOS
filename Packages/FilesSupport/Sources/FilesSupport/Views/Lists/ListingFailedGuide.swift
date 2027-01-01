@@ -129,7 +129,7 @@ public struct ListingFailedGuide: View {
             if isRegularLayout {
                 guide
             } else {
-                EmptyStateView(icon: IconKit.warning, message: message, retry: onRetry)
+                GuideCard { column(isCard: true) }
             }
         #else
             guide
@@ -141,30 +141,37 @@ public struct ListingFailedGuide: View {
     }
 
     private var guide: some View {
-        ScrollOrCentreGuide { column }
+        ScrollOrCentreGuide { column(isCard: false) }
     }
 
-    private var column: some View {
+    private func column(isCard: Bool) -> some View {
         VStack(alignment: .leading, spacing: Metrics.spacing) {
             EmptyGuideTile(icon: variant.icon, size: Metrics.tileSize, tone: variant.tone)
             VStack(alignment: .leading, spacing: Metrics.spacing) {
                 Text(variant.title)
-                    .type(Metrics.titleType, style: .primaryOnSurface)
+                    .type(isCard ? .headline3 : Metrics.titleType, style: .primaryOnSurface)
                 Text(variant.body)
-                    .type(Metrics.bodyType, style: .secondary)
+                    .type(isCard ? .body2(.regular) : Metrics.bodyType, style: .secondary)
                 if variant.hasChecks {
-                    checkList
+                    checkList(isCard: isCard)
                 }
             }
             .accessibilityElement(children: .combine)
-            buttons
-                .padding(.top, .space4)
-            details
+            if isCard {
+                if message.firstMatch(of: Self.statusCodePattern) != nil {
+                    details
+                }
+                buttons(isCard: true)
+            } else {
+                buttons(isCard: false)
+                    .padding(.top, .space4)
+                details
+            }
         }
         .fixedSize(horizontal: false, vertical: true)
-        .frame(maxWidth: Metrics.maxWidth, alignment: .leading)
-        .padding(.horizontal, .space32)
-        .padding(.vertical, .space24)
+        .frame(maxWidth: isCard ? nil : Metrics.maxWidth, alignment: .leading)
+        .padding(.horizontal, isCard ? .zero : .space32)
+        .padding(.vertical, isCard ? .zero : .space24)
         .animation(DSMotion.stateFade, value: network)
     }
 
@@ -184,11 +191,11 @@ public struct ListingFailedGuide: View {
             .background(Color.regularRow, in: RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous))
             .accessibilityElement(children: .combine)
         } else {
-            DSNote(message, kind: .error)
+            DSNote(message, kind: variant == .offline ? .warning : .error)
         }
     }
 
-    private var checkList: some View {
+    private func checkList(isCard: Bool) -> some View {
         Grid(alignment: .leadingFirstTextBaseline, horizontalSpacing: .space8, verticalSpacing: .space4) {
             ForEach(Array(variant.checks(serverHost: serverHost).enumerated()), id: \.offset) { index, check in
                 GridRow {
@@ -197,10 +204,25 @@ public struct ListingFailedGuide: View {
                 }
             }
         }
-        .type(Metrics.bodyType, style: .primaryOnSurface)
+        .type(isCard ? .body2(.regular) : Metrics.bodyType, style: .primaryOnSurface)
     }
 
-    private var buttons: some View {
+    @ViewBuilder
+    private func buttons(isCard: Bool) -> some View {
+        if isCard {
+            HStack(spacing: .space8) {
+                GuideButton(L10n.Common.retry, action: onRetry)
+                if variant.shouldOfferOffline, let showOffline {
+                    GuideButton(L10n.EmptyGuide.openOffline, role: .tertiary) { showOffline() }
+                }
+            }
+            .padding(.top, .space8)
+        } else {
+            regularButtons
+        }
+    }
+
+    private var regularButtons: some View {
         HStack(spacing: .space12) {
             Button(L10n.Common.retry, action: onRetry)
                 .buttonStyle(.regularDS(.primary, size: Metrics.buttonSize))

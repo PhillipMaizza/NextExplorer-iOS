@@ -92,7 +92,14 @@ struct SharedSharePage: View {
             Section {
                 fact(L10n.Shared.metaAccess, share.accessChoice.title)
                 fact(L10n.Common.password, facts.password)
-                fact(facts.expiresTitle, facts.expires, style: facts.expiresStyle)
+                if isByMe, let note = facts.expiredNote {
+                    VStack(alignment: .leading, spacing: 0) {
+                        fact(facts.expiresTitle, facts.expires, style: facts.expiresStyle)
+                        DSNote(note, kind: .error, surface: .text)
+                    }
+                } else {
+                    fact(facts.expiresTitle, facts.expires, style: facts.expiresStyle)
+                }
                 if isByMe {
                     DSMenuPickerRow(selection: $directLinkMode, value: directLinkMode.title) {
                         ForEach(DirectLinkMode.allCases) { Text($0.title).tag($0) }
@@ -101,10 +108,6 @@ struct SharedSharePage: View {
                             .type(.body2(.regular), style: .primaryOnSurface)
                     }
                     .tint(Color.secondaryDS)
-                }
-            } footer: {
-                if isByMe, let note = facts.expiredNote {
-                    DSNote(note, kind: .error)
                 }
             }
 

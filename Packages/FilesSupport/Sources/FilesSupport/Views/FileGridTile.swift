@@ -64,7 +64,7 @@ struct FileGridTile<Picture: View>: View {
     private var well: some View {
         let shape = RoundedRectangle(cornerRadius: Constants.wellRadius, style: .continuous)
         return Rectangle()
-            .fill(colorScheme.cardFill)
+            .fill(colorScheme.gridTileFill)
             .aspectRatio(isRoomy ? Constants.roomyRatio : Constants.squareRatio, contentMode: .fit)
             .overlay {
                 picture()
@@ -80,17 +80,16 @@ struct FileGridTile<Picture: View>: View {
             .clipShape(shape)
             .previewMatchedSource(matchedSource)
             .overlay(alignment: .topTrailing) {
-                if isAvailableOffline {
-                    GridTileMark(icon: IconKit.downloadFill, label: L10n.Offline.badgeAvailable, tint: .tertiaryDS)
-                        .padding(Constants.overlayInset)
+                HStack(spacing: Constants.overlayInset) {
+                    if isAvailableOffline {
+                        GridTileMark(icon: IconKit.downloadFill, label: L10n.Offline.badgeAvailable, tint: .tertiaryDS)
+                    }
+                    if selection != .off {
+                        DSSelectionIndicator(isSelected: selection.isHighlighted, size: Constants.selectionSize)
+                            .background(Circle().fill(Color.backgroundPrimary))
+                    }
                 }
-            }
-            .overlay(alignment: .bottomTrailing) {
-                if selection != .off {
-                    DSSelectionIndicator(isSelected: selection.isHighlighted, size: Constants.selectionSize)
-                        .background(Circle().fill(Color.backgroundPrimary))
-                        .padding(Constants.overlayInset)
-                }
+                .padding(Constants.overlayInset)
             }
             .overlay {
                 shape.strokeBorder(Color.accent, lineWidth: Constants.selectionRingWidth)

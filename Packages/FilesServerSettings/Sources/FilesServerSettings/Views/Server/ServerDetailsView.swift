@@ -43,10 +43,14 @@ public struct ServerDetailsView: View {
                     DSNote(error, kind: .error)
                 }
 
-                DSButton(L10n.ServerDetails.updateButton, style: .primary, isLoading: store.isSaving) {
+                DSSaveButton(
+                    L10n.ServerDetails.updateButton,
+                    isSaving: store.isSaving,
+                    isDirty: store.isDirty,
+                    isEnabled: store.isSaveEnabled
+                ) {
                     store.send(.updateButtonTapped)
                 }
-                .disabled(!store.isSaveEnabled)
                 .padding(.top, .space4)
                 .formActionAlignment()
             }
@@ -97,16 +101,19 @@ public struct ServerDetailsView: View {
             VStack(spacing: Metrics.sectionSpacing) {
                 section(L10n.ServerDetails.nameLabel, error: store.nameError) {
                     DSTextField(
-                        L10n.ServerDetails.namePlaceholder,
-                        text: $store.nameDraft.sending(\.nameChanged)
+                        L10n.ServerDetails.nameLabel,
+                        text: $store.nameDraft.sending(\.nameChanged),
+                        prompt: Text(L10n.ServerDetails.namePlaceholder)
                     )
                     .textInputAutocapitalization(.words)
                     .autocorrectionDisabled()
+                    .environment(\.hasOuterFieldLabel, true)
                     .onSubmit { store.send(.updateButtonTapped) }
                 }
 
                 section(L10n.ServerDetails.urlLabel) {
                     DSTextField(L10n.ServerDetails.urlLabel, text: .constant(store.serverURL.absoluteString))
+                        .environment(\.hasOuterFieldLabel, true)
                         .disabled(true)
                         .opacity(Metrics.disabledFieldOpacity)
                     Text(L10n.ServerDetails.urlFootnote)

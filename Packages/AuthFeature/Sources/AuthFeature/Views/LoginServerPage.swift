@@ -101,7 +101,7 @@ struct LoginServerPage: View {
             isInvalid: errorKind == .error && displayedErrorMessage?.isEmpty == false,
             shakeTrigger: shakeTrigger
         ) {
-            hostTextField
+            hostTextField()
         }
     }
 
@@ -206,7 +206,7 @@ struct LoginServerPage: View {
                 isFullWidth: true,
                 label: \.displayName
             )
-            hostTextField
+            hostTextField()
                 .regularLargeField(isFocused: isHostFocused)
                 .shake(trigger: shakeTrigger)
             message
@@ -236,7 +236,7 @@ struct LoginServerPage: View {
         #endif
     }
 
-    private var hostTextField: some View {
+    private func hostTextField() -> some View {
         TextField(
             text: $store.host,
             prompt: Text(store.scheme.hostPlaceholder).foregroundColor(Color.secondaryText)

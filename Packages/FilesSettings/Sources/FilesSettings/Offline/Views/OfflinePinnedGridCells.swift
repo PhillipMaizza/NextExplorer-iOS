@@ -62,14 +62,13 @@ public struct OfflinePinnedGridCells: View {
                     customIcon: usage.root.isDirectory ? favorite.map { FavoriteIcon.symbol(for: $0.icon) } : nil,
                     customIconTint: favorite.flatMap { FavoriteColor.resolve($0.color) },
                     isCustomIconFilled: favorite.map { FavoriteIcon.isFilled($0.icon) } ?? false,
-                    matchedSource: usage.root.isDirectory ? nil : zoom?.source(for: usage.root.path)
+                    matchedSource: usage.root.isDirectory ? nil : zoom?.source(for: usage.root.path),
+                    isAvailableOffline: true
                 )
             } contextMenu: {
                 if !isSelecting {
-                    Button(role: .destructive) {
+                    RemovableMenuButton(title: L10n.Common.remove, icon: IconKit.delete, isRemoval: true) {
                         onRemove(usage.root.path)
-                    } label: {
-                        Label { Text(L10n.Common.remove) } icon: { IconKit.delete }
                     }
                 }
             }

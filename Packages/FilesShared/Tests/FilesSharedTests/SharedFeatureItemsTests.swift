@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 @testable import FilesShared
 import FilesShareLinks
+import FilesSupport
 import Foundation
 import Localization
 import Testing
@@ -26,7 +27,8 @@ struct SharedFeatureItemsTests {
         expiresAt: Date? = nil,
         downloads: Int = 0,
         openedAt: Date? = nil,
-        age: TimeInterval = 0
+        age: TimeInterval = 0,
+        label: String? = nil
     ) -> Share {
         Share(
             id: id,
@@ -39,6 +41,7 @@ struct SharedFeatureItemsTests {
             sharingType: users == nil ? .anyone : .users,
             hasPassword: false,
             expiresAt: expiresAt,
+            label: label,
             downloadCount: downloads,
             lastAccessedAt: openedAt,
             permittedUserIds: users,
@@ -98,6 +101,31 @@ struct SharedFeatureItemsTests {
         #expect(items[1].location == nil)
         #expect(items[2].isExpired)
         #expect(items[2].badges.first?.expiry == .expired)
+    }
+
+    @Test(arguments: [
+        (SortDirection.descending, ["new.md", "mid.md", "old.md"]),
+        (SortDirection.ascending, ["old.md", "mid.md", "new.md"]),
+    ])
+    func sortingByDateSharedFollowsTheNewestShareInTheDirection(direction: SortDirection, names: [String]) {
+        var shared = state(byMe: [
+            byMe("a", path: "mid.md", age: 20),
+            byMe("b", path: "new.md", age: 30),
+            byMe("c", path: "old.md", age: 10),
+        ])
+        shared.sortOption = .dateShared
+        shared.sortDirection = direction
+
+        #expect(shared.items(for: .byMe).map(\.name) == names)
+    }
+
+    @Test(arguments: [SortDirection.ascending, .descending])
+    func sharesCreatedTogetherFallBackToTheirNameAscending(direction: SortDirection) {
+        var shared = state(byMe: [byMe("a", path: "b.md"), byMe("b", path: "A.md"), byMe("c", path: "c.md")])
+        shared.sortOption = .dateShared
+        shared.sortDirection = direction
+
+        #expect(shared.items(for: .byMe).map(\.name) == ["A.md", "b.md", "c.md"])
     }
 
     @Test

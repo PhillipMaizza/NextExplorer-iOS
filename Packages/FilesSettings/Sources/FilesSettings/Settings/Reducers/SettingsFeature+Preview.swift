@@ -10,6 +10,24 @@ extension SettingsFeature.State {
         )
     }
 
+    static func previewAccounts(count: Int, isExpanded: Bool = false) -> Self {
+        var state = preview
+        let usernames = [SampleName.janeDoe, "Sam Rivers", "Alex Kim"]
+        state.$accounts.withLock {
+            $0 = (0 ..< count).map { index in
+                AccountSummary(
+                    id: "preview-\(index)",
+                    username: usernames[index % usernames.count],
+                    serverURL: state.serverURL,
+                    isActive: index == 0,
+                    isAdmin: index == 0
+                )
+            }
+        }
+        state.account.disclosure = isExpanded ? .expanded : .collapsed
+        return state
+    }
+
     static var previewRequiringSignIn: Self {
         let state = preview
         state.$accounts.withLock {

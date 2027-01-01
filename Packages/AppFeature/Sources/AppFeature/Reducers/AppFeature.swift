@@ -57,12 +57,16 @@ public struct AppFeature {
         /// Every signed-in account, for the Settings switcher. Rebuilt after any account change.
         @Shared(.inMemory(AccountSummary.sharedKey)) var accounts: [AccountSummary] = []
         var splashPhase = SplashPhase.covering
+        @Shared(.appStorage(AppStorageKeys.hasSeenSplash)) var hasSeenSplash = false
         var leftAt: Date?
         var expiredAccountNames: [String] = []
         var returnAccountID: String?
 
         public init(destination: Destination.State = .loading) {
             self.destination = destination
+            if hasSeenSplash {
+                splashPhase = .gone
+            }
         }
 
         mutating func clearAccountSharedState() {
@@ -164,6 +168,10 @@ public struct AppFeature {
             let effect = Scope(state: \State.destination, action: \Action.Cases.destination) {
                 Destination.body
             }
+            .ignoringLateActions { state, action in
+                guard case let .destination(child) = action else { return false }
+                return !state.destination.accepts(child)
+            }
             ._reduce(into: &state, action: action)
             guard let accountID else { return effect }
             return effect.cancellable(id: AccountWork(accountID: accountID))
@@ -202,6 +210,7 @@ public struct AppFeature {
 
             case .splashFinished:
                 state.splashPhase = .gone
+                state.$hasSeenSplash.withLock { $0 = true }
                 return .none
 
             case let .sessionRestoreResponse(credentials, recordedScope):
@@ -377,3 +386,13 @@ public struct AppFeature {
 }
 
 extension AppFeature.Destination.State: Equatable {}
+
+extension AppFeature.Destination.State {
+    func accepts(_ action: AppFeature.Destination.Action) -> Bool {
+        switch action {
+        case .unauthenticated: self.is(\.unauthenticated)
+        case .authenticated: self.is(\.authenticated)
+        case .locked: self.is(\.locked)
+        }
+    }
+}

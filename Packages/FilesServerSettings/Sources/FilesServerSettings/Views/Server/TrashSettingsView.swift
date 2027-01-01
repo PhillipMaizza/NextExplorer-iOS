@@ -44,11 +44,13 @@ public struct TrashSettingsView: View {
                 SettingsNumberField(
                     title: L10n.TrashSettings.retention,
                     help: L10n.TrashSettings.retentionHelp,
+                    defaultValue: TrashSettings().retentionDays,
                     text: $store.trashDraft.retentionText.sending(\.retentionChanged)
                 )
                 SettingsNumberField(
                     title: L10n.TrashSettings.maxPercent,
                     help: L10n.TrashSettings.maxPercentHelp,
+                    defaultValue: TrashSettings().maxPercent,
                     text: $store.trashDraft.maxPercentText.sending(\.maxPercentChanged)
                 )
                 SettingsNumberField(
@@ -79,12 +81,29 @@ public struct TrashSettingsView: View {
                 isOn: $store.versionsDraft.isEnabled.sending(\.versionsEnabledChanged)
             )
             VStack(alignment: .leading, spacing: ServerSettingsMetrics.fieldGroupSpacing) {
-                SettingsNumberField(title: L10n.TrashSettings.keepAllHours, text: $store.versionsDraft.keepAllHoursText)
-                SettingsNumberField(title: L10n.TrashSettings.hourlyDays, text: $store.versionsDraft.hourlyDaysText)
-                SettingsNumberField(title: L10n.TrashSettings.dailyDays, text: $store.versionsDraft.dailyDaysText)
-                SettingsNumberField(title: L10n.TrashSettings.maxPerFile, text: $store.versionsDraft.maxPerFileText)
+                SettingsNumberField(
+                    title: L10n.TrashSettings.keepAllHours,
+                    defaultValue: VersionsSettings().keepAllHours,
+                    text: $store.versionsDraft.keepAllHoursText
+                )
+                SettingsNumberField(
+                    title: L10n.TrashSettings.hourlyDays,
+                    defaultValue: VersionsSettings().hourlyDays,
+                    text: $store.versionsDraft.hourlyDaysText
+                )
+                SettingsNumberField(
+                    title: L10n.TrashSettings.dailyDays,
+                    defaultValue: VersionsSettings().dailyDays,
+                    text: $store.versionsDraft.dailyDaysText
+                )
+                SettingsNumberField(
+                    title: L10n.TrashSettings.maxPerFile,
+                    defaultValue: VersionsSettings().maxPerFile,
+                    text: $store.versionsDraft.maxPerFileText
+                )
                 SettingsNumberField(
                     title: L10n.TrashSettings.checkpointMinutes,
+                    defaultValue: VersionsSettings().sessionCheckpointMinutes,
                     text: $store.versionsDraft.checkpointMinutesText
                 )
             }
@@ -100,10 +119,14 @@ public struct TrashSettingsView: View {
 
     private var saveRow: some View {
         VStack(spacing: ServerSettingsMetrics.rowSpacing) {
-            DSButton(L10n.TrashSettings.saveButton, style: .primary, isLoading: store.isSaving) {
+            DSSaveButton(
+                L10n.TrashSettings.saveButton,
+                isSaving: store.isSaving,
+                isDirty: store.isDirty,
+                isEnabled: store.isSaveEnabled
+            ) {
                 store.send(.saveButtonTapped)
             }
-            .disabled(!store.isSaveEnabled)
             if store.isDirty {
                 DSButton(L10n.TrashSettings.discardButton, style: .secondary) {
                     store.send(.discardButtonTapped)

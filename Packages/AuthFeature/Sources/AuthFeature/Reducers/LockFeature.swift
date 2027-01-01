@@ -37,6 +37,10 @@ public struct LockFeature {
             self.account = account
         }
 
+        var isSignInHandoffReady: Bool {
+            signIn == nil && pendingSignIn != nil
+        }
+
         var shouldUnlockWithSSO: Bool {
             account.authMode == .oidc
         }

@@ -18,28 +18,44 @@ public struct DSToggleRow: View {
         _isOn = isOn
     }
 
+    private var glyph: some View {
+        icon
+            .resizable()
+            .scaledToFit()
+            .foregroundStyle(Color.secondaryDS)
+            .frame(width: .size20, height: .size20)
+    }
+
+    private var texts: some View {
+        VStack(alignment: .leading, spacing: .space2) {
+            Text(title).type(.body2(.regular), style: .primaryOnSurface)
+            if let subtitle {
+                Text(subtitle).type(.body3(.regular), style: .secondary)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var label: some View {
+        if subtitle == nil {
+            Label { texts } icon: { glyph }
+        } else {
+            HStack(alignment: .top, spacing: .space12) {
+                glyph
+                texts
+            }
+        }
+    }
+
     public var body: some View {
         Toggle(isOn: $isOn) {
-            Label {
-                VStack(alignment: .leading, spacing: .space2) {
-                    Text(title).type(.body2(.regular), style: .primaryOnSurface)
-                    if let subtitle {
-                        Text(subtitle).type(.body3(.regular), style: .secondary)
-                    }
-                }
-            } icon: {
-                icon
-                    .resizable()
-                    .scaledToFit()
-                    .foregroundStyle(Color.secondaryDS)
-                    .frame(width: .iconSmall, height: .iconSmall)
-            }
+            label
             #if os(macOS)
-            // Stretch the label so the switch sits at the trailing edge, as on iOS, and let a
-            // click anywhere on it flip the switch: a Mac switch otherwise only takes clicks on
-            // itself.
-            .fullRowHitArea()
-            .onTapGesture { isOn.toggle() }
+                // Stretch the label so the switch sits at the trailing edge, as on iOS, and let a
+                // click anywhere on it flip the switch: a Mac switch otherwise only takes clicks on
+                // itself.
+                .fullRowHitArea()
+                .onTapGesture { isOn.toggle() }
             #endif
         }
         #if os(macOS)

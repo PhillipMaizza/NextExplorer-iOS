@@ -7,7 +7,6 @@ import SwiftUI
 
 private enum Metrics {
     static let ruleSpacing: CGFloat = .space24
-    static let emptyPadding: CGFloat = .space32
 }
 
 /// Admin only editor for the server's path access rules, pushed from the Settings admin
@@ -22,9 +21,6 @@ public struct AccessRulesView: View {
     public var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: ServerSettingsMetrics.contentSpacing) {
-                Text(L10n.AccessRules.subtitle)
-                    .type(.body3(.regular), style: .secondary)
-
                 if store.isUnavailable {
                     DSNote(L10n.AccessRules.unavailable, kind: .error)
                 } else {
@@ -36,20 +32,28 @@ public struct AccessRulesView: View {
                         }
                     }
 
-                    DSButton(L10n.AccessRules.addRule, icon: IconKit.plus, style: .secondary) {
-                        store.send(.addRuleButtonTapped, animation: DSMotion.listDiff)
+                    if !store.drafts.isEmpty {
+                        DSButton(L10n.AccessRules.addRule, icon: IconKit.plus, style: .secondary) {
+                            store.send(.addRuleButtonTapped, animation: DSMotion.listDiff)
+                        }
                     }
 
                     if let error = store.errorMessage ?? store.pathError ?? store.phase.errorMessage {
                         DSNote(error, kind: .error)
                     }
 
-                    DSButton(L10n.AccessRules.saveButton, style: .primary, isLoading: store.isSaving) {
-                        store.send(.saveButtonTapped)
+                    if store.isDirty {
+                        DSSaveButton(
+                            L10n.AccessRules.saveButton,
+                            isSaving: store.isSaving,
+                            isDirty: store.isDirty,
+                            isEnabled: store.isSaveEnabled
+                        ) {
+                            store.send(.saveButtonTapped)
+                        }
+                        .padding(.top, .space4)
+                        .formActionAlignment()
                     }
-                    .disabled(!store.isSaveEnabled)
-                    .padding(.top, .space4)
-                    .formActionAlignment()
                 }
             }
             .padding(.horizontal, ServerSettingsMetrics.horizontalPadding)
@@ -59,6 +63,13 @@ public struct AccessRulesView: View {
         .navigationTitle(L10n.AccessRules.navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
         .scrollDismissesKeyboard(.interactively)
+        .toolbar {
+            if !store.drafts.isEmpty {
+                ToolbarItem(placement: .topBarTrailing) {
+                    InfoSheetButton(title: L10n.AccessRules.navigationTitle, message: L10n.AccessRules.subtitle)
+                }
+            }
+        }
         .overlay {
             if store.isLoadingFirstTime {
                 DSSpinner()
@@ -68,24 +79,29 @@ public struct AccessRulesView: View {
     }
 
     private var emptyState: some View {
-        VStack(spacing: .space8) {
-            Text(L10n.AccessRules.empty).type(.body2(.regular), style: .secondary)
-            Text(L10n.AccessRules.emptyHint).type(.body3(.regular), style: .tertiary)
+        EmptyGuide(title: L10n.AccessRules.empty, isEmbedded: true) {
+            EmptyGuideTile(icon: IconKit.shield)
+        } detail: {
+            GuideBody(L10n.AccessRules.emptyHint)
+            DSNote(L10n.AccessRules.subtitle, kind: .info)
+            GuideButton(L10n.AccessRules.addRule) {
+                store.send(.addRuleButtonTapped, animation: DSMotion.listDiff)
+            }
+            .padding(.top, .space4)
         }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, Metrics.emptyPadding)
-        .background(RoundedRectangle(cornerRadius: .radiusCard).fill(Color.backgroundSecondary))
     }
 
     private func pathField(_ rule: AccessRule) -> some View {
         VStack(alignment: .leading, spacing: .space4) {
             DSFieldLabel(L10n.AccessRules.pathLabel, uppercased: false)
             DSTextField(
-                L10n.AccessRules.pathPlaceholder,
-                text: $store[pathOf: rule.id]
+                L10n.AccessRules.pathLabel,
+                text: $store[pathOf: rule.id],
+                prompt: Text(L10n.AccessRules.pathPlaceholder)
             )
             .textInputAutocapitalization(.never)
             .autocorrectionDisabled()
+            .environment(\.hasOuterFieldLabel, true)
             .onSubmit { store.send(.saveButtonTapped) }
         }
     }

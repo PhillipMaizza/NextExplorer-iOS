@@ -75,21 +75,17 @@ struct BrowseEmptyFolderActions: View {
 
     @ViewBuilder
     private var actions: some View {
-        if hasAnyAction {
+        if hasAnyAction, isCompact {
+            compactGuide
+        } else if hasAnyAction {
             VStack(spacing: .space4) {
                 Text(title)
                     .type(.headline4)
                     .foregroundStyle(Color.primaryDS)
                 Text(L10n.EmptyState.folderEmpty)
                     .type(.body3(.regular), style: .secondary)
-                Group {
-                    if isCompact {
-                        compactActions
-                    } else {
-                        tiles
-                    }
-                }
-                .padding(.top, .space16)
+                tiles
+                    .padding(.top, .space16)
                 if let dropHint {
                     Text(dropHint)
                         .type(.caption(.regular), style: .secondary)
@@ -157,7 +153,7 @@ struct BrowseEmptyFolderActions: View {
     private var dropHint: String? {
         guard store.canUploadHere else { return nil }
         #if os(iOS)
-            return isCompact ? nil : L10n.EmptyState.dropHintFiles
+            return L10n.EmptyState.dropHintFiles
         #else
             return L10n.EmptyState.dropHintFinder
         #endif
@@ -203,21 +199,40 @@ struct BrowseEmptyFolderActions: View {
         }
     }
 
-    private var compactActions: some View {
-        VStack(spacing: .space12) {
+    private var compactGuide: some View {
+        VStack(spacing: .space16) {
+            EmptyGuideTile(icon: IconKit.folderFill, size: .size64)
+            Text(L10n.EmptyState.folderEmpty)
+                .type(.headline3)
+                .foregroundStyle(Color.primaryDS)
             if store.canUploadHere {
                 uploadMenu { EmptyFolderUploadLabel() }
             }
-            DSFlowLayout(horizontalSpacing: .space8, verticalSpacing: .space8, isRowCentered: true) {
-                ForEach(createActions) { action in
-                    Button(action: action.perform) {
-                        EmptyFolderPill(title: action.title, icon: action.icon)
+            if !createActions.isEmpty {
+                VStack(spacing: .zero) {
+                    ForEach(createActions) { action in
+                        DSNavigationRow(
+                            title: action.title,
+                            icon: action.icon,
+                            accessory: .none,
+                            role: .accentIcon,
+                            action: action.perform
+                        )
+                        .disabled(!action.isEnabled)
+                        .opacity(action.isEnabled ? 1 : EmptyFolderMetrics.disabledOpacity)
+                        .padding(.vertical, .space12)
+                        if action.id != createActions.last?.id {
+                            Divider()
+                        }
                     }
-                    .buttonStyle(DSPressableButtonStyle())
-                    .disabled(!action.isEnabled)
                 }
+                .padding(.horizontal, .space16)
+                .dsCard(padding: .zero)
             }
         }
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: maxWidth)
+        .padding(.horizontal, .space16)
     }
 
     private var createActions: [EmptyFolderAction] {

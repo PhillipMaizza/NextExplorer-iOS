@@ -81,6 +81,19 @@ public extension Share {
         }
     }
 
+    internal var expiryDateText: String {
+        expiresAt?.formatted(date: .abbreviated, time: .omitted) ?? L10n.Common.never
+    }
+
+    internal func expiryDetailText(now: Date = .now) -> String? {
+        expiresAt.map {
+            [
+                $0.formatted(date: .omitted, time: .shortened),
+                RelativeDateTimeFormatter().localizedString(for: $0, relativeTo: now),
+            ].formatted(.list(type: .and, width: .narrow))
+        }
+    }
+
     var copyLinkTitle: String {
         isDirectory ? L10n.Shared.copyFolderLink : L10n.Shared.copyFileLink
     }

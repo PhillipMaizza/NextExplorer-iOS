@@ -90,6 +90,8 @@ browse.actionDelete	Hapus
 browse.actionDuplicate	Duplikat
 browse.renameTitle	Ganti Nama
 browse.renameNamePlaceholder	Nama
+browse.renameLabel	Nama baru
+browse.newFileLabel	Nama file
 browse.actionNewFolder	Buat Folder
 browse.newFolderTitle	Folder Baru
 browse.newFolderPlaceholder	Nama folder
@@ -200,9 +202,10 @@ uploads.destinationTitle	Unggah ke
 uploads.destinationConfirm	Unggah di sini
 uploads.reviewTitleOne	Unggah 1 file
 uploads.reviewTitleMany	Unggah %lld file
-uploads.reviewSectionFiles	File
+uploads.reviewSameName	Nama sama
+uploads.reviewSameNameNote	Beberapa berkas memiliki nama yang sama. Ganti nama salah satunya atau hapus.
 uploads.reviewSectionPath	Jalur
-uploads.reviewSectionSize	Ukuran total
+uploads.reviewTotal	Total %@
 uploads.reviewChooseFolder	Pilih folder
 uploads.reviewUploadButton	Unggah
 uploads.reviewPreparing	Menyiapkan %lld…
@@ -295,6 +298,7 @@ shared.linkExpires	Tautan Kedaluwarsa
 shared.tomorrow	Besok
 shared.inSevenDays	Dalam 7 hari
 shared.inThirtyDays	Dalam 30 hari
+shared.inSixtyDays	Dalam 60 hari
 shared.endsOn	Berakhir %@
 shared.deleteTitle	Hapus Tautan Berbagi?
 shared.deleteMessage	Tautan langsung berhenti berfungsi. File atau folder itu sendiri tidak terpengaruh.
@@ -319,7 +323,6 @@ createShare.fieldExpires	Kedaluwarsa
 createShare.submit	Buat Tautan Berbagi
 createShare.loadingUsers	Memuat pengguna…
 createShare.noOtherUsers	Tidak ada pengguna lain untuk diajak berbagi.
-createShare.sharingPrefix	Berbagi:
 createShare.createdBanner	Tautan berbagi berhasil dibuat!
 createShare.viewInShared	Lihat di Dibagikan
 createShare.directLinkMode	Mode tautan langsung
@@ -825,7 +828,8 @@ login.hidePassword	Sembunyikan Kata Sandi
 login.submit	Masuk
 login.plaintextWarning	Koneksi ini tidak terenkripsi. Kata sandi dan sesi Anda dikirim apa adanya melalui jaringan lokal.
 error.sessionExpired	Sesi Anda berakhir. Masuk lagi.
-error.accountsSignedOut	Keluar dari %@. Masuk lagi dengan Tambah Akun.
+error.accountsSignedOut	Keluar dari %@.
+error.accountsSignedOutHint	Masuk lagi dengan Tambah Akun.
 error.rateLimited	Terlalu banyak permintaan. Coba lagi sebentar lagi.
 error.network	Tidak dapat menjangkau server.
 error.offline	Tidak dapat menjangkau server. Periksa koneksi Anda dan coba lagi.
@@ -1162,6 +1166,7 @@ shareUpload.folderLabel	Folder
 shareUpload.folderChoose	Pilih Folder
 shareUpload.upload	Unggah
 shareUpload.preparing	Menyiapkan %lld dari %lld…
+shareUpload.preparingCount	%lld dari %lld
 shareUpload.started	Mengunggah di latar belakang. Anda akan mendapat notifikasi saat selesai.
 shareUpload.signedOut	Masuk ke NextExplorer terlebih dahulu, lalu bagikan lagi.
 shareUpload.nothingToUpload	Tidak ada yang dapat diunggah NextExplorer di sini.
@@ -1191,7 +1196,6 @@ shareUpload.sessionUnreadable	NextExplorer tidak dapat membaca info masuk Anda d
 shareUpload.keepOpen	Biarkan ini terbuka sampai persiapan selesai.
 shareUpload.checking	Memeriksa koneksi ke %@…
 shareUpload.openApp	Buka NextExplorer
-shareUpload.openAppInstructions	Buka NextExplorer dari Layar Utama, lalu bagikan lagi.
 shareUpload.certificateRequired	Server ini memerlukan sertifikat klien. Buka NextExplorer dan tambahkan di Pengaturan, lalu bagikan lagi.
 shareUpload.certificateRejected	Server menolak sertifikat klien Anda. Buka NextExplorer dan gantilah di Pengaturan, lalu bagikan lagi.
 shareUpload.defaultFolderUnavailable	Folder default Anda tidak tersedia lagi. Pilih folder lain.
@@ -1281,7 +1285,6 @@ trash.keptTitle	Tidak Bisa Dipindahkan ke Sampah
 trash.keptTooLarge	“%1$@” berukuran %2$@, lebih dari %3$@ yang dapat ditampung sampah volumenya.
 trash.keptReason	“%1$@”: %2$@
 trash.movedToTrash#other	%lld item dipindahkan ke sampah
-trash.openTrash	Buka Sampah
 trash.replaceKept	“%@” tidak bisa masuk ke sampah, jadi tidak ada yang diganti.
 trash.subtitle#other	Item dihapus permanen %lld hari setelah dihapus.
 trash.emptyState	Sampah kosong.
@@ -1510,3 +1513,6 @@ settings.serverFeatureVersions	Versi File
 settings.serverFeatureActivity	Log Aktivitas
 settings.serverFeatureFolderSizes	Ukuran Folder
 settings.serverOlderNote	Server ini lebih lama daripada yang diharapkan aplikasi.
+excludedPaths.newPath	Tambahkan jalur baru
+common.defaultValue	Bawaan: %@
+settings.otherAccounts#other	%lld akun lain

@@ -58,7 +58,7 @@ public struct DSSecureField: View {
             .accessibilityLabel(revealLabel)
         }
         .padding(.leading, .space12)
-        .padding(.trailing, .space8)
+        .padding(.trailing, .space12)
         .regularFieldChrome(isFocused: isFocused, isInvalid: isInvalid, size: fieldSize)
         .regularAccentCaret(isFocused: isFocused, isRevealed: reveal.isRevealed)
     }

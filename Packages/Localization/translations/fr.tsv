@@ -87,6 +87,7 @@ browse.actionDelete	Supprimer
 browse.actionDuplicate	Dupliquer
 browse.renameTitle	Renommer
 browse.renameNamePlaceholder	Nom
+browse.renameLabel	Nouveau nom
 browse.actionNewFolder	Créer un dossier
 browse.newFolderTitle	Nouveau dossier
 browse.newFolderPlaceholder	Nom du dossier
@@ -202,9 +203,10 @@ uploads.destinationTitle	Envoyer vers
 uploads.destinationConfirm	Envoyer ici
 uploads.reviewTitleOne	Envoyer 1 fichier
 uploads.reviewTitleMany	Envoyer %lld fichiers
-uploads.reviewSectionFiles	Fichiers
+uploads.reviewSameName	Même nom
+uploads.reviewSameNameNote	Certains fichiers portent le même nom. Renommez-en un ou retirez-le.
 uploads.reviewSectionPath	Chemin
-uploads.reviewSectionSize	Taille totale
+uploads.reviewTotal	Total %@
 uploads.reviewChooseFolder	Choisir un dossier
 uploads.reviewUploadButton	Envoyer
 uploads.reviewPreparing	Préparation de %lld…
@@ -303,6 +305,7 @@ shared.linkExpires	Expiration du lien
 shared.tomorrow	Demain
 shared.inSevenDays	Dans 7 jours
 shared.inThirtyDays	Dans 30 jours
+shared.inSixtyDays	Dans 60 jours
 shared.endsOn	Se termine le %@
 shared.deleteTitle	Supprimer le lien de partage ?
 shared.deleteMessage	Le lien cesse de fonctionner immédiatement. Le fichier ou le dossier lui-même n'est pas touché.
@@ -328,7 +331,6 @@ createShare.fieldExpires	Expire le
 createShare.submit	Créer un lien de partage
 createShare.loadingUsers	Chargement des utilisateurs…
 createShare.noOtherUsers	Aucun autre utilisateur avec qui partager.
-createShare.sharingPrefix	Partage :
 createShare.createdBanner	Lien de partage créé avec succès !
 createShare.viewInShared	Voir dans Partagés
 createShare.directLinkMode	Mode de lien direct
@@ -639,7 +641,8 @@ login.passwordField	Mot de passe
 login.submit	Se connecter
 login.plaintextWarning	Cette connexion n'est pas chiffrée. Votre mot de passe et votre session sont envoyés en clair sur le réseau local.
 error.sessionExpired	Votre session a expiré. Reconnectez-vous.
-error.accountsSignedOut	Déconnecté de %@. Reconnectez-vous avec Ajouter un compte.
+error.accountsSignedOut	Déconnecté de %@.
+error.accountsSignedOutHint	Reconnectez-vous avec Ajouter un compte.
 error.rateLimited	Trop de requêtes. Réessayez bientôt.
 error.network	Impossible de joindre le serveur.
 error.offline	Impossible de joindre le serveur. Vérifiez votre connexion et réessayez.
@@ -940,6 +943,7 @@ browse.actionNewFile	Créer un fichier
 browse.newFileTitle	Nouveau fichier
 browse.newFileTypeHint	Utilisez un type de fichier que l’éditeur peut ouvrir, comme .txt, .md ou .js.
 browse.newFilePlaceholder	notes.txt
+browse.newFileLabel	Nom du fichier
 shareUpload.title	Envoyer vers NextExplorer
 shareUpload.itemCount	Fichiers à envoyer : %lld
 shareUpload.accountLabel	Compte
@@ -947,6 +951,7 @@ shareUpload.folderLabel	Dossier
 shareUpload.folderChoose	Choisir un dossier
 shareUpload.upload	Envoyer
 shareUpload.preparing	Préparation de %lld sur %lld…
+shareUpload.preparingCount	%lld sur %lld
 shareUpload.started	Envoi en arrière-plan. Vous recevrez une notification une fois terminé.
 shareUpload.signedOut	Connectez-vous d’abord à NextExplorer, puis partagez à nouveau.
 shareUpload.nothingToUpload	Rien ici ne peut être envoyé par NextExplorer.
@@ -982,7 +987,6 @@ shareUpload.sessionUnreadable	NextExplorer n’a pas pu lire votre connexion sur
 shareUpload.keepOpen	Gardez cette fenêtre ouverte jusqu’à la fin de la préparation.
 shareUpload.checking	Vérification de la connexion à %@…
 shareUpload.openApp	Ouvrir NextExplorer
-shareUpload.openAppInstructions	Ouvrez NextExplorer depuis l’écran d’accueil, puis partagez à nouveau.
 shareUpload.certificateRequired	Ce serveur exige un certificat client. Ouvrez NextExplorer, ajoutez-en un dans les Réglages, puis partagez à nouveau.
 shareUpload.certificateRejected	Le serveur a refusé votre certificat client. Ouvrez NextExplorer, remplacez-le dans les Réglages, puis partagez à nouveau.
 shareUpload.defaultFolderUnavailable	Votre dossier par défaut n’est plus disponible. Choisissez un autre dossier.
@@ -1355,7 +1359,6 @@ trash.keptTooLarge	« %1$@ » fait %2$@, plus que les %3$@ que peut contenir la 
 trash.keptReason	« %1$@ » : %2$@
 trash.movedToTrash#one	%lld élément placé dans la corbeille
 trash.movedToTrash#other	%lld éléments placés dans la corbeille
-trash.openTrash	Ouvrir la corbeille
 trash.replaceKept	« %@ » n’a pas pu aller dans la corbeille, rien n’a donc été remplacé.
 trash.subtitle#one	Les éléments sont supprimés définitivement %lld jour après leur suppression.
 trash.subtitle#other	Les éléments sont supprimés définitivement %lld jours après leur suppression.
@@ -1617,3 +1620,7 @@ settings.serverFeatureVersions	Versions de fichiers
 settings.serverFeatureActivity	Journal d’activité
 settings.serverFeatureFolderSizes	Taille des dossiers
 settings.serverOlderNote	Ce serveur est plus ancien que ce que l'app attend.
+excludedPaths.newPath	Ajouter un nouveau chemin
+common.defaultValue	Par défaut : %@
+settings.otherAccounts#one	%lld autre compte
+settings.otherAccounts#other	%lld autres comptes

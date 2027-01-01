@@ -90,6 +90,8 @@ browse.actionDelete	ลบ
 browse.actionDuplicate	ทำสำเนา
 browse.renameTitle	เปลี่ยนชื่อ
 browse.renameNamePlaceholder	ชื่อ
+browse.renameLabel	ชื่อใหม่
+browse.newFileLabel	ชื่อไฟล์
 browse.actionNewFolder	สร้างโฟลเดอร์
 browse.newFolderTitle	โฟลเดอร์ใหม่
 browse.newFolderPlaceholder	ชื่อโฟลเดอร์
@@ -200,9 +202,10 @@ uploads.destinationTitle	อัปโหลดไปที่
 uploads.destinationConfirm	อัปโหลดที่นี่
 uploads.reviewTitleOne	อัปโหลด 1 ไฟล์
 uploads.reviewTitleMany	อัปโหลด %lld ไฟล์
-uploads.reviewSectionFiles	ไฟล์
+uploads.reviewSameName	ชื่อซ้ำ
+uploads.reviewSameNameNote	บางไฟล์มีชื่อซ้ำกัน เปลี่ยนชื่อไฟล์หนึ่งหรือลบออก
 uploads.reviewSectionPath	พาธ
-uploads.reviewSectionSize	ขนาดรวม
+uploads.reviewTotal	รวม %@
 uploads.reviewChooseFolder	เลือกโฟลเดอร์
 uploads.reviewUploadButton	อัปโหลด
 uploads.reviewPreparing	กำลังเตรียม %lld…
@@ -295,6 +298,7 @@ shared.linkExpires	ลิงก์หมดอายุ
 shared.tomorrow	พรุ่งนี้
 shared.inSevenDays	ใน 7 วัน
 shared.inThirtyDays	ใน 30 วัน
+shared.inSixtyDays	ใน 60 วัน
 shared.endsOn	สิ้นสุด %@
 shared.deleteTitle	ลบลิงก์แชร์หรือไม่
 shared.deleteMessage	ลิงก์จะหยุดทำงานทันที ตัวไฟล์หรือโฟลเดอร์จะไม่ได้รับผลกระทบ
@@ -319,7 +323,6 @@ createShare.fieldExpires	หมดอายุ
 createShare.submit	สร้างลิงก์แชร์
 createShare.loadingUsers	กำลังโหลดผู้ใช้…
 createShare.noOtherUsers	ไม่มีผู้ใช้อื่นให้แชร์ด้วย
-createShare.sharingPrefix	กำลังแชร์:
 createShare.createdBanner	สร้างลิงก์แชร์สำเร็จแล้ว
 createShare.viewInShared	ดูในที่แชร์
 createShare.directLinkMode	โหมดลิงก์โดยตรง
@@ -825,7 +828,8 @@ login.hidePassword	ซ่อนรหัสผ่าน
 login.submit	เข้าสู่ระบบ
 login.plaintextWarning	การเชื่อมต่อนี้ไม่ได้เข้ารหัส รหัสผ่านและเซสชันของคุณจะถูกส่งเป็นข้อความธรรมดาผ่านเครือข่ายภายใน
 error.sessionExpired	เซสชันของคุณหมดอายุ เข้าสู่ระบบอีกครั้ง
-error.accountsSignedOut	ออกจากระบบ %@ แล้ว ลงชื่อเข้าใช้อีกครั้งด้วยเพิ่มบัญชี
+error.accountsSignedOut	ออกจากระบบ %@ แล้ว
+error.accountsSignedOutHint	ลงชื่อเข้าใช้อีกครั้งด้วยเพิ่มบัญชี
 error.rateLimited	คำขอมากเกินไป ลองอีกครั้งในอีกสักครู่
 error.network	ไม่สามารถติดต่อเซิร์ฟเวอร์ได้
 error.offline	ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง
@@ -1162,6 +1166,7 @@ shareUpload.folderLabel	โฟลเดอร์
 shareUpload.folderChoose	เลือกโฟลเดอร์
 shareUpload.upload	อัปโหลด
 shareUpload.preparing	กำลังเตรียม %lld จาก %lld…
+shareUpload.preparingCount	%lld จาก %lld
 shareUpload.started	กำลังอัปโหลดในเบื้องหลัง คุณจะได้รับการแจ้งเตือนเมื่อเสร็จสิ้น
 shareUpload.signedOut	เข้าสู่ระบบ NextExplorer ก่อน แล้วแชร์อีกครั้ง
 shareUpload.nothingToUpload	ไม่มีสิ่งใดที่ NextExplorer อัปโหลดได้ที่นี่
@@ -1191,7 +1196,6 @@ shareUpload.sessionUnreadable	NextExplorer ไม่สามารถอ่า�
 shareUpload.keepOpen	เปิดหน้านี้ไว้จนกว่าการเตรียมจะเสร็จสิ้น
 shareUpload.checking	กำลังตรวจสอบการเชื่อมต่อกับ %@…
 shareUpload.openApp	เปิด NextExplorer
-shareUpload.openAppInstructions	เปิด NextExplorer จากหน้าจอโฮม แล้วแชร์อีกครั้ง
 shareUpload.certificateRequired	เซิร์ฟเวอร์นี้ต้องใช้ใบรับรองไคลเอนต์ เปิด NextExplorer แล้วเพิ่มหนึ่งใบในการตั้งค่า จากนั้นแชร์อีกครั้ง
 shareUpload.certificateRejected	เซิร์ฟเวอร์ปฏิเสธใบรับรองไคลเอนต์ของคุณ เปิด NextExplorer แล้วแทนที่ในการตั้งค่า จากนั้นแชร์อีกครั้ง
 shareUpload.defaultFolderUnavailable	โฟลเดอร์เริ่มต้นของคุณไม่พร้อมใช้งานอีกต่อไป เลือกโฟลเดอร์อื่น
@@ -1281,7 +1285,6 @@ trash.keptTitle	ย้ายไปที่ถังขยะไม่ได้
 trash.keptTooLarge	“%1$@” มีขนาด %2$@ เกิน %3$@ ที่ถังขยะของวอลุ่มรองรับได้
 trash.keptReason	“%1$@”: %2$@
 trash.movedToTrash#other	ย้าย %lld รายการไปที่ถังขยะแล้ว
-trash.openTrash	เปิดถังขยะ
 trash.replaceKept	“%@” ไปถังขยะไม่ได้ จึงไม่ได้แทนที่สิ่งใด
 trash.subtitle#other	รายการจะถูกลบถาวรหลังจากลบไปแล้ว %lld วัน
 trash.emptyState	ถังขยะว่างเปล่า
@@ -1510,3 +1513,6 @@ settings.serverFeatureVersions	เวอร์ชันไฟล์
 settings.serverFeatureActivity	บันทึกกิจกรรม
 settings.serverFeatureFolderSizes	ขนาดโฟลเดอร์
 settings.serverOlderNote	เซิร์ฟเวอร์นี้เก่ากว่าที่แอปคาดไว้
+excludedPaths.newPath	เพิ่มเส้นทางใหม่
+common.defaultValue	ค่าเริ่มต้น: %@
+settings.otherAccounts#other	อีก %lld บัญชี

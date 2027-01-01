@@ -79,7 +79,9 @@ struct LoginCredentialsPage: View {
             }
             if isLocalEnabled {
                 if locked == nil {
-                    labeled(L10n.Login.identifierField) { identifierField }
+                    labeled(L10n.Login.identifierField) {
+                        identifierField
+                    }
                 }
                 labeled(L10n.Login.passwordField) { passwordField }
                 errorNote
@@ -97,16 +99,18 @@ struct LoginCredentialsPage: View {
                 if !isSSOOnly {
                     LoginOrDivider()
                 }
-                LoginSSOButton(
-                    phase: store.oidcPhase,
-                    isSSOOnly: isSSOOnly && screen.isRegular,
-                    buttonRect: $ssoButtonRect,
-                    action: { submit(.singleSignOn) }
-                )
-                if store.certificate.inUse != nil {
-                    Text(L10n.Login.ssoClientCertificateNote)
-                        .type(.body3(.regular), style: .secondary)
-                        .fixedSize(horizontal: false, vertical: true)
+                VStack(alignment: .leading, spacing: .space8) {
+                    LoginSSOButton(
+                        phase: store.oidcPhase,
+                        isSSOOnly: isSSOOnly && screen.isRegular,
+                        buttonRect: $ssoButtonRect,
+                        action: { submit(.singleSignOn) }
+                    )
+                    if store.certificate.inUse != nil {
+                        Text(L10n.Login.ssoClientCertificateNote)
+                            .type(.body3(.regular), style: .secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                 }
             }
             #if os(iOS)
@@ -259,7 +263,9 @@ struct LoginCredentialsPage: View {
                 ZStack(alignment: .leading) {
                     SecureField(
                         text: $store.password,
-                        prompt: Text(Constants.maskedPasswordPlaceholder).foregroundColor(Color.secondaryText)
+                        prompt: screen == .phone
+                            ? nil
+                            : Text(Constants.maskedPasswordPlaceholder).foregroundColor(Color.secondaryText)
                     ) {
                         EmptyView()
                     }
@@ -276,7 +282,9 @@ struct LoginCredentialsPage: View {
 
                     TextField(
                         text: $store.password,
-                        prompt: Text(Constants.maskedPasswordPlaceholder).foregroundColor(Color.secondaryText)
+                        prompt: screen == .phone
+                            ? nil
+                            : Text(Constants.maskedPasswordPlaceholder).foregroundColor(Color.secondaryText)
                     ) {
                         EmptyView()
                     }

@@ -87,6 +87,7 @@ browse.actionDelete	हटाएं
 browse.actionDuplicate	डुप्लिकेट करें
 browse.renameTitle	नाम बदलें
 browse.renameNamePlaceholder	नाम
+browse.renameLabel	नया नाम
 browse.actionNewFolder	फ़ोल्डर बनाएं
 browse.newFolderTitle	नया फ़ोल्डर
 browse.newFolderPlaceholder	फ़ोल्डर का नाम
@@ -202,9 +203,10 @@ uploads.destinationTitle	यहां अपलोड करें
 uploads.destinationConfirm	यहां अपलोड करें
 uploads.reviewTitleOne	1 फ़ाइल अपलोड करें
 uploads.reviewTitleMany	%lld फ़ाइलें अपलोड करें
-uploads.reviewSectionFiles	फ़ाइलें
+uploads.reviewSameName	वही नाम
+uploads.reviewSameNameNote	कुछ फ़ाइलों का नाम एक जैसा है। एक का नाम बदलें या उसे हटाएँ।
 uploads.reviewSectionPath	पथ
-uploads.reviewSectionSize	कुल आकार
+uploads.reviewTotal	कुल %@
 uploads.reviewChooseFolder	एक फ़ोल्डर चुनें
 uploads.reviewUploadButton	अपलोड करें
 uploads.reviewPreparing	%lld तैयार हो रहा है…
@@ -303,6 +305,7 @@ shared.linkExpires	लिंक की समाप्ति
 shared.tomorrow	कल
 shared.inSevenDays	7 दिनों में
 shared.inThirtyDays	30 दिनों में
+shared.inSixtyDays	60 दिनों में
 shared.endsOn	%@ को समाप्त
 shared.deleteTitle	साझा लिंक हटाएं?
 shared.deleteMessage	लिंक तुरंत काम करना बंद कर देता है। फ़ाइल या फ़ोल्डर स्वयं प्रभावित नहीं होता।
@@ -328,7 +331,6 @@ createShare.fieldExpires	समाप्त होता है
 createShare.submit	साझा लिंक बनाएं
 createShare.loadingUsers	उपयोगकर्ता लोड हो रहे हैं…
 createShare.noOtherUsers	साझा करने के लिए कोई अन्य उपयोगकर्ता नहीं।
-createShare.sharingPrefix	साझा किया जा रहा है:
 createShare.createdBanner	साझा लिंक सफलतापूर्वक बनाया गया!
 createShare.viewInShared	साझा में देखें
 createShare.directLinkMode	सीधा लिंक मोड
@@ -639,7 +641,8 @@ login.passwordField	पासवर्ड
 login.submit	साइन इन करें
 login.plaintextWarning	यह कनेक्शन एन्क्रिप्टेड नहीं है। आपका पासवर्ड और सत्र स्थानीय नेटवर्क पर सादे रूप में भेजे जाते हैं।
 error.sessionExpired	आपका सत्र समाप्त हो गया। फिर से साइन इन करें।
-error.accountsSignedOut	%@ से साइन आउट हो गया। खाता जोड़ें से फिर से साइन इन करें।
+error.accountsSignedOut	%@ से साइन आउट हो गया।
+error.accountsSignedOutHint	खाता जोड़ें से फिर से साइन इन करें।
 error.rateLimited	बहुत अधिक अनुरोध। थोड़ी देर में पुनः प्रयास करें।
 error.network	सर्वर तक नहीं पहुंच सके।
 error.offline	सर्वर तक नहीं पहुंच सके। अपना कनेक्शन जांचें और पुनः प्रयास करें।
@@ -940,6 +943,7 @@ browse.actionNewFile	फ़ाइल बनाएँ
 browse.newFileTitle	नई फ़ाइल
 browse.newFileTypeHint	ऐसा फ़ाइल प्रकार इस्तेमाल करें जिसे एडिटर खोल सके, जैसे .txt, .md या .js।
 browse.newFilePlaceholder	notes.txt
+browse.newFileLabel	फ़ाइल का नाम
 shareUpload.title	NextExplorer पर अपलोड करें
 shareUpload.itemCount	अपलोड करने के लिए फ़ाइलें: %lld
 shareUpload.accountLabel	खाता
@@ -947,6 +951,7 @@ shareUpload.folderLabel	फ़ोल्डर
 shareUpload.folderChoose	फ़ोल्डर चुनें
 shareUpload.upload	अपलोड करें
 shareUpload.preparing	%lld/%lld तैयार हो रही है…
+shareUpload.preparingCount	%lld/%lld
 shareUpload.started	बैकग्राउंड में अपलोड हो रहा है। पूरा होने पर आपको सूचना मिलेगी।
 shareUpload.signedOut	पहले NextExplorer में साइन इन करें, फिर दोबारा शेयर करें।
 shareUpload.nothingToUpload	यहाँ ऐसा कुछ नहीं है जिसे NextExplorer अपलोड कर सके।
@@ -982,7 +987,6 @@ shareUpload.sessionUnreadable	NextExplorer इस डिवाइस पर आ�
 shareUpload.keepOpen	तैयारी पूरी होने तक इसे खुला रखें।
 shareUpload.checking	%@ से कनेक्शन जाँचा जा रहा है…
 shareUpload.openApp	NextExplorer खोलें
-shareUpload.openAppInstructions	होम स्क्रीन से NextExplorer खोलें, फिर दोबारा साझा करें।
 shareUpload.certificateRequired	इस सर्वर को क्लाइंट सर्टिफ़िकेट चाहिए। NextExplorer खोलें, सेटिंग्स में एक जोड़ें, फिर दोबारा साझा करें।
 shareUpload.certificateRejected	सर्वर ने आपका क्लाइंट सर्टिफ़िकेट अस्वीकार कर दिया। NextExplorer खोलें, सेटिंग्स में उसे बदलें, फिर दोबारा साझा करें।
 shareUpload.defaultFolderUnavailable	आपका डिफ़ॉल्ट फ़ोल्डर अब उपलब्ध नहीं है। कोई दूसरा फ़ोल्डर चुनें।
@@ -1355,7 +1359,6 @@ trash.keptTooLarge	“%1$@” %2$@ का है, जो इसके वॉल�
 trash.keptReason	“%1$@”: %2$@
 trash.movedToTrash#one	%lld आइटम रीसायकल बिन में भेजा गया
 trash.movedToTrash#other	%lld आइटम रीसायकल बिन में भेजे गए
-trash.openTrash	रीसायकल बिन खोलें
 trash.replaceKept	“%@” रीसायकल बिन में नहीं जा सका, इसलिए कुछ भी बदला नहीं गया।
 trash.subtitle#one	आइटम हटाए जाने के %lld दिन बाद स्थायी रूप से हटा दिए जाते हैं।
 trash.subtitle#other	आइटम हटाए जाने के %lld दिन बाद स्थायी रूप से हटा दिए जाते हैं।
@@ -1617,3 +1620,7 @@ settings.serverFeatureVersions	फ़ाइल संस्करण
 settings.serverFeatureActivity	गतिविधि लॉग
 settings.serverFeatureFolderSizes	फ़ोल्डर आकार
 settings.serverOlderNote	यह सर्वर ऐप की अपेक्षा से पुराना है।
+excludedPaths.newPath	नया पथ जोड़ें
+common.defaultValue	डिफ़ॉल्ट: %@
+settings.otherAccounts#one	%lld अन्य खाता
+settings.otherAccounts#other	%lld अन्य खाते

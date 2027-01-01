@@ -70,14 +70,14 @@ struct FolderGridTile<Icon: View>: View {
                 )
                 if let sizeText {
                     Text(sizeText)
-                        .type(.caption(.regular), style: .secondary)
+                        .type(size.isDense ? .badge : .caption(.regular), style: .secondary)
                         .lineLimit(1)
                 }
             }
         }
         .padding(size.isDense ? Constants.densePadding : Constants.padding)
         .frame(maxWidth: .infinity, minHeight: minimumHeight, alignment: .topLeading)
-        .background(colorScheme.cardFill, in: shape)
+        .background(colorScheme.gridTileFill, in: shape)
         .overlay(alignment: .topTrailing) {
             HStack(spacing: Constants.trailingSpacing) {
                 if isLaunchFolder {

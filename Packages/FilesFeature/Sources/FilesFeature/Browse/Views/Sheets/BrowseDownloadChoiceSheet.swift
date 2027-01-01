@@ -41,7 +41,6 @@
                     DSSheetHeader(
                         icon: IconKit.download,
                         title: L10n.Browse.downloadAsTitle(count),
-                        tint: .primaryDS,
                         closeAccessibilityLabel: L10n.Common.cancel,
                         onClose: onCancel
                     )

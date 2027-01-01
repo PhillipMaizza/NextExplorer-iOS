@@ -83,10 +83,6 @@ extension ShareUploadFeature.State {
         confirmControl != .upload || canUpload
     }
 
-    var showsOpenAppInstructions: Bool {
-        !canOpenApp && (phase == .signedOut || phase == .locked)
-    }
-
     var showsPreparationProgress: Bool {
         phase == .preparing || phase == .handingOff
     }

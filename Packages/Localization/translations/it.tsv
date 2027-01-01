@@ -87,6 +87,7 @@ browse.actionDelete	Elimina
 browse.actionDuplicate	Duplica
 browse.renameTitle	Rinomina
 browse.renameNamePlaceholder	Nome
+browse.renameLabel	Nuovo nome
 browse.actionNewFolder	Crea cartella
 browse.newFolderTitle	Nuova cartella
 browse.newFolderPlaceholder	Nome della cartella
@@ -202,9 +203,10 @@ uploads.destinationTitle	Carica in
 uploads.destinationConfirm	Carica qui
 uploads.reviewTitleOne	Carica 1 file
 uploads.reviewTitleMany	Carica %lld file
-uploads.reviewSectionFiles	File
+uploads.reviewSameName	Stesso nome
+uploads.reviewSameNameNote	Alcuni file hanno lo stesso nome. Rinominane uno o rimuovilo.
 uploads.reviewSectionPath	Percorso
-uploads.reviewSectionSize	Dimensione totale
+uploads.reviewTotal	Totale %@
 uploads.reviewChooseFolder	Scegli una cartella
 uploads.reviewUploadButton	Carica
 uploads.reviewPreparing	Preparazione di %lld…
@@ -303,6 +305,7 @@ shared.linkExpires	Scadenza link
 shared.tomorrow	Domani
 shared.inSevenDays	Tra 7 giorni
 shared.inThirtyDays	Tra 30 giorni
+shared.inSixtyDays	Tra 60 giorni
 shared.endsOn	Termina il %@
 shared.deleteTitle	Eliminare il link di condivisione?
 shared.deleteMessage	Il link smette di funzionare immediatamente. Il file o la cartella non viene toccato.
@@ -328,7 +331,6 @@ createShare.fieldExpires	Scade
 createShare.submit	Crea link di condivisione
 createShare.loadingUsers	Caricamento utenti…
 createShare.noOtherUsers	Nessun altro utente con cui condividere.
-createShare.sharingPrefix	Condivisione:
 createShare.createdBanner	Link di condivisione creato correttamente!
 createShare.viewInShared	Vedi in Condivisi
 createShare.directLinkMode	Modalità link diretto
@@ -638,7 +640,8 @@ login.passwordField	Password
 login.submit	Accedi
 login.plaintextWarning	Questa connessione non è cifrata. La tua password e la tua sessione vengono inviate in chiaro sulla rete locale.
 error.sessionExpired	La tua sessione è scaduta. Accedi di nuovo.
-error.accountsSignedOut	Disconnesso da %@. Accedi di nuovo con Aggiungi account.
+error.accountsSignedOut	Disconnesso da %@.
+error.accountsSignedOutHint	Accedi di nuovo con Aggiungi account.
 error.rateLimited	Troppe richieste. Riprova tra poco.
 error.network	Impossibile raggiungere il server.
 error.offline	Impossibile raggiungere il server. Controlla la connessione e riprova.
@@ -940,6 +943,7 @@ browse.actionNewFile	Crea file
 browse.newFileTitle	Nuovo file
 browse.newFileTypeHint	Usa un tipo di file che l’editor può aprire, come .txt, .md o .js.
 browse.newFilePlaceholder	notes.txt
+browse.newFileLabel	Nome file
 shareUpload.title	Carica su NextExplorer
 shareUpload.itemCount	File da caricare: %lld
 shareUpload.accountLabel	Account
@@ -947,6 +951,7 @@ shareUpload.folderLabel	Cartella
 shareUpload.folderChoose	Scegli una cartella
 shareUpload.upload	Carica
 shareUpload.preparing	Preparazione di %lld di %lld…
+shareUpload.preparingCount	%lld di %lld
 shareUpload.started	Caricamento in background. Riceverai una notifica al termine.
 shareUpload.signedOut	Accedi prima a NextExplorer, poi condividi di nuovo.
 shareUpload.nothingToUpload	Qui non c’è niente che NextExplorer possa caricare.
@@ -982,7 +987,6 @@ shareUpload.sessionUnreadable	NextExplorer non è riuscito a leggere il tuo acce
 shareUpload.keepOpen	Tieni aperta questa schermata finché la preparazione non è terminata.
 shareUpload.checking	Verifica della connessione a %@…
 shareUpload.openApp	Apri NextExplorer
-shareUpload.openAppInstructions	Apri NextExplorer dalla schermata Home, poi condividi di nuovo.
 shareUpload.certificateRequired	Questo server richiede un certificato client. Apri NextExplorer, aggiungine uno in Impostazioni, poi condividi di nuovo.
 shareUpload.certificateRejected	Il server ha rifiutato il tuo certificato client. Apri NextExplorer, sostituiscilo in Impostazioni, poi condividi di nuovo.
 shareUpload.defaultFolderUnavailable	La tua cartella predefinita non è più disponibile. Scegli un'altra cartella.
@@ -1355,7 +1359,6 @@ trash.keptTooLarge	“%1$@” occupa %2$@, più dei %3$@ che il cestino del suo 
 trash.keptReason	“%1$@”: %2$@
 trash.movedToTrash#one	%lld elemento spostato nel cestino
 trash.movedToTrash#other	%lld elementi spostati nel cestino
-trash.openTrash	Apri cestino
 trash.replaceKept	“%@” non è potuto andare nel cestino, quindi non è stato sostituito nulla.
 trash.subtitle#one	Gli elementi vengono eliminati definitivamente %lld giorno dopo la cancellazione.
 trash.subtitle#other	Gli elementi vengono eliminati definitivamente %lld giorni dopo la cancellazione.
@@ -1617,3 +1620,7 @@ settings.serverFeatureVersions	Versioni dei file
 settings.serverFeatureActivity	Registro attività
 settings.serverFeatureFolderSizes	Dimensioni cartelle
 settings.serverOlderNote	Questo server è più vecchio di quanto l'app si aspetti.
+excludedPaths.newPath	Aggiungi un nuovo percorso
+common.defaultValue	Predefinito: %@
+settings.otherAccounts#one	%lld altro account
+settings.otherAccounts#other	%lld altri account

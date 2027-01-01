@@ -87,6 +87,7 @@ browse.actionDelete	حذف
 browse.actionDuplicate	تكرار
 browse.renameTitle	إعادة تسمية
 browse.renameNamePlaceholder	الاسم
+browse.renameLabel	اسم جديد
 browse.actionNewFolder	إنشاء مجلد
 browse.newFolderTitle	مجلد جديد
 browse.newFolderPlaceholder	اسم المجلد
@@ -230,9 +231,10 @@ uploads.destinationTitle	الرفع إلى
 uploads.destinationConfirm	الرفع إلى هنا
 uploads.reviewTitleOne	رفع ملف واحد
 uploads.reviewTitleMany	رفع %lld ملف
-uploads.reviewSectionFiles	الملفات
+uploads.reviewSameName	الاسم نفسه
+uploads.reviewSameNameNote	بعض الملفات تحمل الاسم نفسه. أعد تسمية أحدها أو احذفه.
 uploads.reviewSectionPath	المسار
-uploads.reviewSectionSize	الحجم الإجمالي
+uploads.reviewTotal	الإجمالي %@
 uploads.reviewChooseFolder	اختر مجلدًا
 uploads.reviewUploadButton	رفع
 uploads.reviewPreparing	جارٍ تحضير %lld…
@@ -289,6 +291,7 @@ shared.linkExpires	انتهاء الرابط
 shared.tomorrow	غدًا
 shared.inSevenDays	خلال 7 أيام
 shared.inThirtyDays	خلال 30 يومًا
+shared.inSixtyDays	خلال 60 يومًا
 shared.endsOn	ينتهي في %@
 shared.deleteTitle	حذف رابط المشاركة؟
 shared.deleteMessage	يتوقف الرابط عن العمل فورًا. لا يتأثر الملف أو المجلد نفسه.
@@ -380,7 +383,6 @@ createShare.fieldExpires	ينتهي في
 createShare.submit	إنشاء رابط مشاركة
 createShare.loadingUsers	جارٍ تحميل المستخدمين…
 createShare.noOtherUsers	لا يوجد مستخدمون آخرون للمشاركة معهم.
-createShare.sharingPrefix	مشاركة:
 createShare.createdBanner	تم إنشاء رابط المشاركة بنجاح!
 createShare.viewInShared	عرض في المشتركة
 createShare.directLinkMode	وضع الرابط المباشر
@@ -691,7 +693,8 @@ login.passwordField	كلمة السر
 login.submit	تسجيل الدخول
 login.plaintextWarning	هذا الاتصال غير مشفّر. تُرسل كلمة سرك وجلستك كنص عادي عبر الشبكة المحلية.
 error.sessionExpired	انتهت صلاحية جلستك. سجّل الدخول مرة أخرى.
-error.accountsSignedOut	تم تسجيل الخروج من %@. سجّل الدخول مجددًا عبر إضافة حساب.
+error.accountsSignedOut	تم تسجيل الخروج من %@.
+error.accountsSignedOutHint	سجّل الدخول مجددًا عبر إضافة حساب.
 error.rateLimited	طلبات كثيرة جدًا. أعد المحاولة قريبًا.
 error.network	تعذّر الوصول إلى الخادم.
 error.offline	تعذّر الوصول إلى الخادم. تحقق من اتصالك وأعد المحاولة.
@@ -996,6 +999,7 @@ browse.actionNewFile	إنشاء ملف
 browse.newFileTitle	ملف جديد
 browse.newFileTypeHint	استخدم نوع ملف يمكن للمحرر فتحه، مثل .txt أو .md أو .js.
 browse.newFilePlaceholder	notes.txt
+browse.newFileLabel	اسم الملف
 shareUpload.title	الرفع إلى NextExplorer
 shareUpload.itemCount	الملفات المراد رفعها: %lld
 shareUpload.accountLabel	الحساب
@@ -1003,6 +1007,7 @@ shareUpload.folderLabel	المجلد
 shareUpload.folderChoose	اختيار مجلد
 shareUpload.upload	رفع
 shareUpload.preparing	جارٍ تجهيز %lld من %lld…
+shareUpload.preparingCount	%lld من %lld
 shareUpload.started	جارٍ الرفع في الخلفية. سيصلك إشعار عند الانتهاء.
 shareUpload.signedOut	سجّل الدخول إلى NextExplorer أولًا، ثم شارك مرة أخرى.
 shareUpload.nothingToUpload	لا يوجد هنا ما يمكن لـ NextExplorer رفعه.
@@ -1062,7 +1067,6 @@ shareUpload.sessionUnreadable	تعذّر على NextExplorer قراءة تسجي
 shareUpload.keepOpen	أبقِ هذه النافذة مفتوحة حتى ينتهي التحضير.
 shareUpload.checking	جارٍ التحقق من الاتصال بـ %@…
 shareUpload.openApp	فتح NextExplorer
-shareUpload.openAppInstructions	افتح NextExplorer من الشاشة الرئيسية ثم شارك مرة أخرى.
 shareUpload.certificateRequired	يحتاج هذا الخادم إلى شهادة عميل. افتح NextExplorer وأضف واحدة في الإعدادات ثم شارك مرة أخرى.
 shareUpload.certificateRejected	رفض الخادم شهادة العميل الخاصة بك. افتح NextExplorer واستبدلها في الإعدادات ثم شارك مرة أخرى.
 shareUpload.defaultFolderUnavailable	لم يعد مجلدك الافتراضي متاحًا. اختر مجلدًا آخر.
@@ -1451,7 +1455,6 @@ trash.movedToTrash#two	عناصر نُقلت إلى سلة المحذوفات: %
 trash.movedToTrash#few	عناصر نُقلت إلى سلة المحذوفات: %lld
 trash.movedToTrash#many	عناصر نُقلت إلى سلة المحذوفات: %lld
 trash.movedToTrash#other	عناصر نُقلت إلى سلة المحذوفات: %lld
-trash.openTrash	فتح سلة المحذوفات
 trash.replaceKept	تعذّر نقل «%@» إلى سلة المحذوفات، لذا لم يُستبدل شيء.
 trash.subtitle#zero	تُحذف العناصر نهائيًا بعد حذفها بعدد من الأيام: %lld.
 trash.subtitle#one	تُحذف العناصر نهائيًا بعد حذفها بعدد من الأيام: %lld.
@@ -1777,3 +1780,11 @@ settings.serverFeatureVersions	إصدارات الملفات
 settings.serverFeatureActivity	سجل النشاط
 settings.serverFeatureFolderSizes	أحجام المجلدات
 settings.serverOlderNote	هذا الخادم أقدم مما يتوقعه التطبيق.
+excludedPaths.newPath	إضافة مسار جديد
+common.defaultValue	الافتراضي: %@
+settings.otherAccounts#zero	%lld حساب آخر
+settings.otherAccounts#one	%lld حساب آخر
+settings.otherAccounts#two	%lld حسابان آخران
+settings.otherAccounts#few	%lld حسابات أخرى
+settings.otherAccounts#many	%lld حسابًا آخر
+settings.otherAccounts#other	%lld حساب آخر

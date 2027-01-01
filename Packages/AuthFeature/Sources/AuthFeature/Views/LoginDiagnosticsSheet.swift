@@ -19,6 +19,7 @@ struct LoginDiagnosticsButton: View {
                 L10n.Login.troubleTitle,
                 subtitle: L10n.Login.diagnosticsButton,
                 icon: IconKit.document,
+                style: .outlined,
                 action: onTap
             )
         } else {

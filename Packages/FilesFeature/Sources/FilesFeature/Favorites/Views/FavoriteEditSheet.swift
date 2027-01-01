@@ -39,48 +39,73 @@ struct FavoriteEditSheet: View {
     private var phoneBody: some View {
         DSDynamicHeightSheet(maxHeightFraction: Metrics.maxHeightFraction) {
             VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
-                DSSheetHeader(
-                    icon: FavoriteIcon.symbol(for: store.iconDraft),
-                    title: L10n.Favorites.editTitle,
-                    closeAccessibilityLabel: L10n.Common.close,
-                    onClose: onClose
-                )
-                .environment(\.symbolVariants, store.iconVariant)
-
-                if let error = store.errorMessage {
-                    DSNote(error, kind: .error)
-                }
-
-                DSFieldSection(L10n.Favorites.editNameLabel, error: store.nameErrorText) {
-                    DSTextField(store.favorite.folderName, text: $store.nameDraft.sending(\.nameChanged))
-                        .textInputAutocapitalization(.words)
-                        .autocorrectionDisabled()
-                        .submitLabel(.done)
-                }
-
-                DSFieldSection(L10n.Favorites.editColorLabel) { colorRow }
-
-                DSFieldSection(L10n.Favorites.editIconLabel) {
-                    VStack(alignment: .leading, spacing: .space12) {
-                        DSSegmentedControl(
-                            options: FavoriteEditFeature.IconStyle.allCases,
-                            selection: $store.iconStyleDraft.sending(\.iconStyleSelected),
-                            label: \.title
-                        )
-                        iconGrid
-                    }
+                switch store.page {
+                case .form: formPage
+                case .iconPicker: iconPickerPage
                 }
             }
             .padding(.horizontal, Metrics.horizontalPadding)
             .padding(.vertical, Metrics.verticalPadding)
-        } footer: {
-            DSSheetFooter {
-                DSButton(L10n.Favorites.editSave, style: .primary, isLoading: store.isSaving) {
-                    store.send(.saveButtonTapped)
-                }
-                .disabled(!store.isSaveEnabled)
-            }
+            .animation(DSMotion.quickFade, value: store.page)
         }
+    }
+
+    @ViewBuilder
+    private var formPage: some View {
+        DSSheetHeader(
+            icon: FavoriteIcon.symbol(for: store.iconDraft),
+            title: L10n.Favorites.editTitle,
+            closeAccessibilityLabel: L10n.Common.close,
+            onClose: onClose
+        )
+        .environment(\.symbolVariants, store.iconVariant)
+
+        if let error = store.errorMessage {
+            DSNote(error, kind: .error)
+        }
+
+        DSFieldSection(L10n.Favorites.editNameLabel, error: store.nameErrorText) {
+            DSTextField(store.favorite.folderName, text: $store.nameDraft.sending(\.nameChanged))
+                .textInputAutocapitalization(.words)
+                .autocorrectionDisabled()
+                .submitLabel(.done)
+        }
+
+        DSFieldSection(L10n.Favorites.editColorLabel) { colorRow }
+
+        DSFieldSection(L10n.Favorites.editIconLabel) {
+            DSNavigationRow(
+                title: store.iconStyleDraft.title,
+                icon: FavoriteIcon.symbol(for: store.iconDraft)
+            ) {
+                store.send(.iconPickerOpened)
+            }
+            .environment(\.symbolVariants, store.iconVariant)
+            .dsCard()
+        }
+
+        DSButton(L10n.Favorites.editSave, style: .primary, isLoading: store.isSaving) {
+            store.send(.saveButtonTapped)
+        }
+        .disabled(!store.isSaveEnabled)
+    }
+
+    @ViewBuilder
+    private var iconPickerPage: some View {
+        DSSheetHeader(
+            icon: FavoriteIcon.symbol(for: store.iconDraft),
+            title: L10n.Favorites.editIconLabel,
+            closeAccessibilityLabel: L10n.Common.close,
+            back: .init(accessibilityLabel: L10n.Common.back) { store.send(.iconPickerClosed) },
+            onClose: onClose
+        )
+
+        DSSegmentedControl(
+            options: FavoriteEditFeature.IconStyle.allCases,
+            selection: $store.iconStyleDraft.sending(\.iconStyleSelected),
+            label: \.title
+        )
+        iconGrid
     }
 
     private var colorRow: some View {
@@ -115,13 +140,11 @@ struct FavoriteEditSheet: View {
         action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
-            RoundedRectangle(cornerRadius: .radiusSmall)
+            // Selection is an inset `primaryDS` border: one colour that reads against every fill in both appearances.
+            Circle()
                 .fill(fill)
-                // Selection is an inset `primaryInverted` border on the swatch itself: one
-                // colour that reads against every fill in both appearances, matching the icon
-                // grid's selected cell. Idle swatches keep the faint hairline.
                 .overlay(
-                    RoundedRectangle(cornerRadius: .radiusSmall)
+                    Circle()
                         .strokeBorder(
                             isSelected ? Color.primaryDS : Color.borderPrimary.opacity(.opacityDim),
                             lineWidth: isSelected ? Metrics.selectionLineWidth : Metrics.swatchIdleBorderWidth
@@ -218,3 +241,5 @@ func favoriteEditPreview(
         $0.errorMessage = "Couldn't reach the server. Check your connection and try again."
     }
 }
+
+#Preview("Icon picker") { favoriteEditPreview { $0.page = .iconPicker } }
