@@ -34,7 +34,7 @@ public struct DialogHeading: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: Metrics.messageSpacing) {
-            Text(title).type(.headline4)
+            Text(title).type(.headline4).accessibilityAddTraits(.isHeader)
             if let message {
                 Text(message)
                     .type(.body2(.regular), style: .secondary)
@@ -140,6 +140,7 @@ public struct FormSheet<Content: View, Below: View>: View {
                 confirmTitle: confirmTitle,
                 isConfirmEnabled: isConfirmEnabled,
                 isWorking: phase.isWorking,
+                isCancelEnabled: !phase.isWorking,
                 cancelTitle: cancelTitle,
                 secondaryTitle: secondaryTitle,
                 onSecondary: onSecondary,
@@ -162,6 +163,7 @@ public struct FormSheet<Content: View, Below: View>: View {
         .fittedSheetHeight()
         .regularSheetSurface()
         .presentationSizing(.fitted)
+        .interactiveDismissDisabled(phase.isWorking)
     }
 }
 

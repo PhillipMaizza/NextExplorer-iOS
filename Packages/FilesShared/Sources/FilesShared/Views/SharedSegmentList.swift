@@ -129,6 +129,7 @@ struct SharedSegmentList: View {
                 )
                 .redacted(reason: .placeholder)
                 .allowsHitTesting(false)
+                .accessibilityHidden(true)
                 .listRowInsets(EdgeInsets())
                 .listRowBackground(Color.backgroundSecondary)
                 .listRowSeparator(.hidden)

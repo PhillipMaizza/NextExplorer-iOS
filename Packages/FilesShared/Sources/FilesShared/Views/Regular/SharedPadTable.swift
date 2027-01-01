@@ -44,6 +44,7 @@
                 sortedColumn: sortedColumn,
                 sortIndicator: SortIndicator(isAscending: sortOrder.first?.order != .reverse),
                 onSort: sort,
+                inspectedID: store.detail.map { .item($0.id) },
                 sections: Self.sections(model.sections(of: rows)),
                 header: model.isLoading ? .placeholder : .titles,
                 onOpen: { store.send(.detailOpened(segment, $0.item.id)) }

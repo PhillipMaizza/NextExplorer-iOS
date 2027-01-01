@@ -159,14 +159,15 @@ public struct UploadReviewView<Preview: View, Rename: View>: View {
     @ViewBuilder
     private var filesSection: some View {
         if !store.isEmpty {
-            VStack(alignment: .leading, spacing: .zero) {
+            let duplicates = store.duplicateFileIDs
+            LazyVStack(alignment: .leading, spacing: .zero) {
                 ForEach(Array(store.files.enumerated()), id: \.element.id) { index, file in
                     if index > 0 {
                         rowDivider
                     }
                     UploadFileRow(
                         file: file,
-                        isDuplicate: store.duplicateFileIDs.contains(file.id),
+                        isDuplicate: duplicates.contains(file.id),
                         onPreview: { store.send(.previewChanged(file.id)) },
                         onRename: { store.send(.renameChanged(file)) },
                         onRemove: { store.send(.removeFileButtonTapped(id: file.id), animation: DSMotion.listDiff) }

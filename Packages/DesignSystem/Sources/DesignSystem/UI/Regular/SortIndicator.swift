@@ -1,3 +1,4 @@
+import Localization
 import SwiftUI
 
 public enum SortIndicator: Hashable, Sendable, CaseIterable {
@@ -7,6 +8,14 @@ public enum SortIndicator: Hashable, Sendable, CaseIterable {
 
     public init(isAscending: Bool) {
         self = isAscending ? .ascending : .descending
+    }
+
+    public var accessibilityValue: String {
+        switch self {
+        case .none: ""
+        case .ascending: L10n.Sort.ascending
+        case .descending: L10n.Sort.descending
+        }
     }
 
     var isSorted: Bool {
