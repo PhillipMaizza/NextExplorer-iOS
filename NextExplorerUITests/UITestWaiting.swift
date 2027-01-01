@@ -97,6 +97,7 @@ extension XCUIElement {
     func clearAndType(_ text: String) {
         tap()
         coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
+        waitToAppear()
         if let existing = value as? String, !existing.isEmpty {
             let deletes = String(repeating: XCUIKeyboardKey.delete.rawValue, count: existing.count)
             typeText(deletes)

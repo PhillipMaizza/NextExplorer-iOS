@@ -52,6 +52,7 @@
             XCTAssertTrue(scrollTo(browse.row(Fixture.nextFile), in: app))
             openMenu({ browse.row(Fixture.nextFile).longPress() }, until: browse.shareAction)
             browse.shareAction.tap()
+            XCTAssertTrue(browse.renameAction.waitToVanish(), "The menu closes before its dialog is used")
             XCTAssertTrue(browse.createShareSubmit.waitToAppear(), "Share should present the create link sheet")
             browse.createShareSubmit.tap()
             let viewInShared = app.labeledButton(L10n.CreateShare.viewInShared)
