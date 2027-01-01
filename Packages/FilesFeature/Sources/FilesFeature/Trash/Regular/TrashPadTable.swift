@@ -13,9 +13,9 @@
         @Dependency(\.date) private var date
         @Dependency(\.calendar) private var calendar
 
-        private var columns: [RegularTableColumn<TrashColumn>] {
-            let fit = TrashColumn.fit(width: width)
-            return TrashColumn.displayOrder
+        private var columns: [RegularTableColumn<TrashSortOption>] {
+            let fit = TrashSortOption.fit(width: width)
+            return TrashSortOption.displayOrder
                 .filter { $0 == .name || fit.shows($0) }
                 .map { RegularTableColumn(
                     id: $0,
@@ -29,7 +29,7 @@
             RegularTable(
                 items: store.displayedItems,
                 columns: columns,
-                sortedColumn: TrashColumn(store.sortOption),
+                sortedColumn: store.sortOption,
                 sortIndicator: SortIndicator(isAscending: store.sortDirection == .ascending),
                 onSort: sort,
                 selectedIDs: store.isSelecting ? store.selectedIDs : nil,
@@ -53,7 +53,7 @@
             .disabled(store.isBusy)
         }
 
-        private static func width(of column: TrashColumn) -> RegularTableWidth {
+        private static func width(of column: TrashSortOption) -> RegularTableWidth {
             switch column {
             case .name: .flexible(min: Metrics.nameColumnMinWidth)
             case .location: .flexible(min: Metrics.locationColumnMinWidth)
@@ -64,8 +64,7 @@
             }
         }
 
-        private func sort(by column: TrashColumn) {
-            let option = column.sortOption
+        private func sort(by option: TrashSortOption) {
             let direction = store.sortDirection.afterTapping(option, current: store.sortOption)
             if option != store.sortOption {
                 store.send(.sortOptionChanged(option))

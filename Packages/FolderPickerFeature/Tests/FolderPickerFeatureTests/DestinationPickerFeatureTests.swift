@@ -126,7 +126,7 @@ struct DestinationPickerFeatureTests: DestinationPickerTestHelpers {
     func breadcrumbJumpTrimsTheBackTrailToThatFolder() async {
         var state = DestinationPickerFeature.State(serverURL: serverURL, uploadStartingAt: "")
         state.directoryPath = "A/B/C"
-        state.navigationHistory = ["", "A", "A/B"]
+        state.navigationHistory = ["", "A", TestPath.nestedLetters]
 
         let store = TestStore(initialState: state) {
             DestinationPickerFeature()

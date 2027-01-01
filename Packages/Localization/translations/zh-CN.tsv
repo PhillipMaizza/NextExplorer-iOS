@@ -618,6 +618,8 @@ previewToolbar.delete	删除
 previewToolbar.share	共享
 previewToolbar.rename	重命名
 login.serverQuestion	您的 NextExplorer 实例在哪里？
+login.otherServerQuestion	另一台服务器在哪里？
+login.checkingServer	正在检查服务器
 login.testConnection	测试连接
 login.emailField	电子邮件
 login.passwordField	密码
@@ -682,6 +684,14 @@ login.showPassword	显示密码
 login.hidePassword	隐藏密码
 browse.breadcrumbHint	打开此文件夹
 login.serverInfoAccessibility	关于连接到服务器
+login.serverInfoQuestion	你有服务器吗？
+login.serverInfoIntro	NextExplorer 连接到你自己的服务器，由你或你认识的人运行。
+login.serverInfoNeedAddress	网址
+login.serverInfoNeedAddressDetail	例如 files.example.com
+login.serverInfoNeedAccount	你的账户
+login.serverInfoNeedAccountDetail	用户名或邮箱和密码，或单点登录
+login.serverInfoNeedCertificate	证书文件
+login.serverInfoNeedCertificateDetail	仅当对方说服务器需要时
 login.serverInfoTitle	什么是服务器？
 login.serverInfoBody	NextExplorer 连接到你自己的 NextExplorer 服务器。管理员负责运行服务器、创建账户并与你分享其网址。输入该网址即可登录。\n\n还没有服务器？安装指南将教你如何自行搭建。
 login.serverInfoGuide	打开安装指南
@@ -1404,13 +1414,10 @@ login.stepLogIn	登录
 login.stepCode	验证码
 login.serverAddressLabel	服务器地址
 login.serverSubtitle	你在浏览器中打开 NextExplorer 的地址。
-login.stepProgress	%1$lld/%2$lld
-login.welcomeBack	欢迎回来
+login.welcomeBack	欢迎回来！
 login.codeTitle	输入验证码
 login.addClientCertificateHint	仅在服务器要求时
 login.troubleTitle	登录遇到问题？
-login.lostPhoneTitle	手机丢了？
-login.lostPhoneMessage	使用你保存的任一恢复码。
 login.schemeHttpsDetail	已加密，推荐
 login.schemeHttpDetail	未加密，仅限本地网络
 login.schemeAccessibility	连接类型
@@ -1440,6 +1447,7 @@ lock.subtitle	请重新登录以打开你的文件。
 lock.signIn	登录
 lock.otherAccount	这是另一个账户。请以 %@ 身份登录以解锁，或退出登录。
 lock.status	已锁定
+lock.selectOrAddAccount	选择或添加账户
 lockedSettings.note	%@ 已锁定。重新登录后，账户和服务器设置会恢复。
 lockedSettings.showLockScreen	显示锁定屏幕
 lockedSettings.accountFooter	此账户已锁定，会话已结束。请在锁定屏幕重新登录，以查看其设置和服务器设置。

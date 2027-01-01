@@ -3,10 +3,6 @@ import DesignSystem
 import Localization
 import SwiftUI
 
-enum FavoriteColumnMetrics {
-    static let locationColumnMinWidth: CGFloat = 200
-}
-
 enum FavoriteColumn: Hashable {
     case name, location
 
@@ -17,7 +13,7 @@ enum FavoriteColumn: Hashable {
             width: width,
             nameWidth: BrowseTableMetrics.nameColumnMinWidth,
             spacing: RegularTableMetrics.columnSpacing,
-            byPriority: [(.location, FavoriteColumnMetrics.locationColumnMinWidth)]
+            byPriority: [(.location, BrowseTableMetrics.listLocationColumnMinWidth)]
         )
     }
 

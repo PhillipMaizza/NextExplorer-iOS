@@ -23,4 +23,23 @@ public enum TransferQueue: String, Equatable, Sendable, Identifiable {
         case .downloads: L10n.DownloadQueue.cancelAll
         }
     }
+
+    func finishedToast(
+        _ title: String,
+        clear: @escaping () -> Void,
+        retry: @escaping () -> Void
+    ) -> DSToastMessage {
+        .transfer(
+            title,
+            id: rawValue,
+            icon: icon,
+            transfer: .init(
+                .init(fraction: nil, fileName: nil, timeLeft: nil, hasFailures: true),
+                phase: .finished,
+                cancelTitle: L10n.Common.clear,
+                cancel: clear
+            ),
+            action: (L10n.Common.retry, retry)
+        )
+    }
 }

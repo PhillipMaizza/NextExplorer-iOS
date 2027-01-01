@@ -51,33 +51,26 @@ extension BrowseFeature {
         }
     }
 
+    func sendAfterSettle(_ state: State, _ action: Action) -> Effect<Action> {
+        let clock = clock
+        return .run { send in
+            try await clock.sleep(for: Constants.previewActionSettleDelay)
+            await send(action)
+        }
+        .cancellable(id: state.cancelID(.previewDeferredAction), cancelInFlight: true)
+    }
+
     func reducePreviewShortcuts(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case .openDownloadsFromPreview:
-            let clock = clock
-            return .merge(
-                .send(.previewDismissed),
-                .run { send in
-                    try await clock.sleep(for: Constants.previewActionSettleDelay)
-                    await send(.delegate(.openDownloadsTapped))
-                }
-                .cancellable(id: state.cancelID(.previewDeferredAction), cancelInFlight: true)
-            )
+            return .merge(.send(.previewDismissed), sendAfterSettle(state, .delegate(.openDownloadsTapped)))
 
         case let .shareTargetChanged(item):
             state.shareTarget = item
             return .none
 
         case .goToSharedTabFromPreview:
-            let clock = clock
-            return .merge(
-                .send(.previewDismissed),
-                .run { send in
-                    try await clock.sleep(for: Constants.previewActionSettleDelay)
-                    await send(.delegate(.goToSharedTab))
-                }
-                .cancellable(id: state.cancelID(.previewDeferredAction), cancelInFlight: true)
-            )
+            return .merge(.send(.previewDismissed), sendAfterSettle(state, .delegate(.goToSharedTab)))
 
         default:
             return reduceRenameResponse(&state, action)

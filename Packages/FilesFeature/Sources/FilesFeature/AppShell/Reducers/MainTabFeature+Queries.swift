@@ -54,14 +54,7 @@ extension MainTabFeature.State {
     }
 
     var canGoUp: Bool {
-        switch selectedTab {
-        case .browse: browse.trash == nil && browse.canGoBack
-        case .favorites: favorites.canGoBack
-        case .trash: trash.folder != nil
-        case .shared: sharedBrowse.canGoBack
-        case .downloads: downloads.canGoBack
-        case .settings: false
-        }
+        selectedTab == .browse ? browse.trash == nil && browse.canGoBack : canGoBack
     }
 
     var isInspectorOpen: Bool {

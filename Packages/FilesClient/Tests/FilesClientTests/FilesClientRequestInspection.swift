@@ -1,6 +1,7 @@
 import Foundation
 import NetworkClient
 import Testing
+import TestUtils
 
 /// Reads back what `StubURLProtocol` last saw, so a route test states its method, path and body in one place.
 extension FilesClientLiveHarness {

@@ -43,6 +43,7 @@ struct ActiveAccountCheck: View {
         if isShown {
             IconKit.checkmark
                 .iconFrame(.iconXSmall)
+                .bold()
                 .foregroundStyle(Color.accentText)
                 .accessibilityHidden(true)
         }

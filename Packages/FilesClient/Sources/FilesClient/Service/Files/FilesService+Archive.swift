@@ -18,22 +18,7 @@ extension FilesService {
             path: APIPath.archiveEntry,
             items: [(QueryKey.path, archive.id), (QueryKey.entry, entryPath)]
         )
-        let downloadedURL: URL
-        let response: HTTPURLResponse
-        do {
-            (downloadedURL, response) = try await networkClient.downloadWithProgress(
-                Self.makeRequest(url: url, method: .get)
-            ) { _ in }
-        } catch {
-            throw Self.mapTransportError(error)
-        }
-        do {
-            try Self.validate(response)
-        } catch {
-            try? FileManager.default.removeItem(at: downloadedURL)
-            throw error
-        }
-        return downloadedURL
+        return try await validatedDownload(Self.makeRequest(url: url, method: .get)) { _ in }
     }
 
     func extractArchiveEntries(serverURL: URL, archive: FileItem, entryPaths: [String]) async throws -> [FileItem] {

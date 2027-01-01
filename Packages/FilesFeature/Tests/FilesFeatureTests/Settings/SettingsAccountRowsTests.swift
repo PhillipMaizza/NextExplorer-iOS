@@ -37,7 +37,7 @@ struct SettingsAccountRowsTests {
 
     @Test
     func theActiveRowShowsTheCurrentEmailAndOthersKeepTheirOwn() throws {
-        let otherServerURL = try #require(URL(string: "https://\(TestHost.serverWithPort)"))
+        let otherServerURL = try #require(URL(string: TestHost.serverWithPortURLString))
         let state = state()
         state.$accounts.withLock {
             $0 = [

@@ -119,11 +119,7 @@ extension BrowseFeature {
             return .none
 
         case let .searchCategoryToggled(category):
-            if state.selectedSearchCategories.contains(category) {
-                state.selectedSearchCategories.remove(category)
-            } else {
-                state.selectedSearchCategories.insert(category)
-            }
+            state.selectedSearchCategories.formSymmetricDifference([category])
             return .none
 
         case .searchFilterCleared:
@@ -131,11 +127,7 @@ extension BrowseFeature {
             return .none
 
         case let .folderCategoryToggled(category):
-            if state.selectedFolderCategories.contains(category) {
-                state.selectedFolderCategories.remove(category)
-            } else {
-                state.selectedFolderCategories.insert(category)
-            }
+            state.selectedFolderCategories.formSymmetricDifference([category])
             // A pick the filter hides is dropped, so a bulk action never reaches a file off screen.
             state.selectedItemIDs.formIntersection(state.displayedItems.ids)
             return .none

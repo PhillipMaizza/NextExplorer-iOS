@@ -10,12 +10,20 @@ public struct LockFeature {
         case addAccount
     }
 
+    public enum AccountList: Equatable, Sendable {
+        case closed
+        case open
+        case closingToAdd
+        case leftForAdd
+    }
+
     @ObservableState
     public struct State: Equatable {
         public var account: AccountSummary
         public var ssoPhase: SSOPhase = .idle
         public var problem: Problem?
         public var hovered: Hovered?
+        public var accountList = AccountList.closed
         public var signOut: ConfirmPhase = .idle
         @Presents public var signIn: LoginFormFeature.State?
         @SharedReader(.inMemory(AccountSummary.sharedKey)) public var accounts: [AccountSummary] = []
@@ -80,6 +88,10 @@ public struct LockFeature {
         case signOutFailed
         case switchFailed
         case accountTapped(String)
+        case accountListTapped
+        case accountListAddTapped
+        case addAccountRowTapped
+        case accountListDismissed
         case hoverChanged(Hovered?)
         case addAccountTapped(on: URL?)
         case delegate(Delegate)
@@ -194,7 +206,25 @@ public struct LockFeature {
                 state.hovered = hovered
                 return .none
 
+            case .accountListTapped:
+                guard !state.isBusy else { return .none }
+                state.accountList = .open
+                return .none
+
+            case .accountListAddTapped:
+                state.accountList = .closingToAdd
+                return .none
+
+            case .accountListDismissed:
+                state.accountList = state.accountList == .closingToAdd ? .leftForAdd : .closed
+                return .none
+
+            case .addAccountRowTapped:
+                state.accountList = .closed
+                return .none
+
             case let .accountTapped(accountID):
+                state.accountList = .closed
                 guard accountID != state.account.id, !state.isBusy else { return .none }
                 return .send(.delegate(.switchAccount(accountID)))
 
@@ -211,12 +241,16 @@ public struct LockFeature {
         guard !state.isBusy else { return .none }
         state.problem = nil
         state.signInHost = host
-        state.signIn = LoginFormFeature.State(
+        var signIn = LoginFormFeature.State(
             knownServer: state.account.serverURL,
             identifier: [state.account.email, state.account.username]
                 .compactMap(\.self)
                 .first { !$0.isEmpty } ?? ""
         )
+        if host == .sheet {
+            signIn.currentPage = .credentials
+        }
+        state.signIn = signIn
         return .send(.signIn(.presented(.testConnectionButtonTapped)))
     }
 }

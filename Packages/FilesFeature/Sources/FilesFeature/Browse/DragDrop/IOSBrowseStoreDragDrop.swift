@@ -37,7 +37,7 @@
 
         func body(content: Content) -> some View {
             content
-                .modifier(IOSFolderBackgroundDrop(
+                .modifier(IOSFolderDrop(
                     destination: store.directoryPath,
                     isEnabled: !store.isSelecting,
                     canMove: store.canMoveHere,

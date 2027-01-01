@@ -2,6 +2,7 @@ import CoreModels
 import Foundation
 @testable import ShareUploads
 import TestUtils
+import UniformTypeIdentifiers
 import UserNotifications
 
 enum TestClock {
@@ -242,4 +243,33 @@ struct StartedBatch {
     var id: String
     var directory: URL
     var manifest: Manifest
+}
+
+func livePhotoProvider(still: URL, movie: URL) -> NSItemProvider {
+    let provider = NSItemProvider()
+    provider.registerFileRepresentation(
+        forTypeIdentifier: UTType.heic.identifier,
+        fileOptions: [],
+        visibility: .all
+    ) { completion in
+        completion(still, false, nil)
+        return nil
+    }
+    provider
+        .registerDataRepresentation(
+            forTypeIdentifier: UTType.livePhoto.identifier,
+            visibility: .all
+        ) { completion in
+            completion(Data(), nil)
+            return nil
+        }
+    provider.registerFileRepresentation(
+        forTypeIdentifier: UTType.quickTimeMovie.identifier,
+        fileOptions: [],
+        visibility: .all
+    ) { completion in
+        completion(movie, false, nil)
+        return nil
+    }
+    return provider
 }

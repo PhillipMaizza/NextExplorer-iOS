@@ -24,8 +24,10 @@
                 guard context.coordinator.observation == nil,
                       let table = MacTableRowScroller.table(near: view) else { return }
                 context.coordinator.observation = table.observe(\.headerView, options: [.initial, .new]) { table, _ in
-                    guard let current = table.headerView, !(current is FlatHeaderView) else { return }
-                    table.headerView = FlatHeaderView(frame: current.frame)
+                    MainActor.assumeIsolated {
+                        guard let current = table.headerView, !(current is FlatHeaderView) else { return }
+                        table.headerView = FlatHeaderView(frame: current.frame)
+                    }
                 }
             }
         }

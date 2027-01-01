@@ -1,11 +1,10 @@
+import DesignSystem
 import Foundation
 import Localization
 
 /// The "412 MB of 1.6 GB · 2 min left" line under a running download. Without a total (a folder
 /// zip streamed on the fly) it is just the byte count; the estimate appears once a rate settles.
 enum DownloadProgressText {
-    static let separator = " · "
-
     static func detail(for job: DownloadQueueFeature.DownloadJob, locale: Locale) -> String? {
         guard job.status == .downloading, job.receivedBytes > 0 || job.expectedBytes != nil else { return nil }
         let received = bytes(job.receivedBytes, locale: locale)
@@ -14,7 +13,7 @@ enum DownloadProgressText {
         if let seconds = job.estimatedSecondsRemaining {
             parts.append(L10n.DownloadQueue.timeLeft(duration(seconds, locale: locale)))
         }
-        return parts.joined(separator: separator)
+        return parts.joined(separator: InspectorMetrics.separator)
     }
 
     static func timeLeft(_ seconds: Double?, locale: Locale) -> String? {

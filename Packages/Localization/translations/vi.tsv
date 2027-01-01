@@ -803,7 +803,17 @@ previewToolbar.delete	Xóa
 previewToolbar.share	Chia sẻ
 previewToolbar.rename	Đổi tên
 login.serverQuestion	Phiên bản NextExplorer của bạn ở đâu?
+login.otherServerQuestion	Máy chủ kia ở đâu?
+login.checkingServer	Đang kiểm tra máy chủ
 login.serverInfoAccessibility	Về việc kết nối với máy chủ
+login.serverInfoQuestion	Bạn có máy chủ chưa?
+login.serverInfoIntro	NextExplorer kết nối với máy chủ của riêng bạn, do bạn hoặc người quen vận hành.
+login.serverInfoNeedAddress	Địa chỉ web
+login.serverInfoNeedAddressDetail	Ví dụ files.example.com
+login.serverInfoNeedAccount	Tài khoản của bạn
+login.serverInfoNeedAccountDetail	Tên người dùng hoặc email và mật khẩu, hoặc SSO
+login.serverInfoNeedCertificate	Tệp chứng chỉ
+login.serverInfoNeedCertificateDetail	Chỉ khi họ bảo máy chủ cần có
 login.serverInfoTitle	Máy chủ là gì?
 login.serverInfoBody	NextExplorer kết nối với máy chủ NextExplorer của chính bạn. Quản trị viên vận hành máy chủ, tạo tài khoản và chia sẻ địa chỉ web của máy chủ với bạn. Hãy nhập địa chỉ đó để đăng nhập.\n\nChưa có máy chủ? Hướng dẫn thiết lập chỉ cách tự lưu trữ một máy chủ.
 login.serverInfoGuide	Mở hướng dẫn thiết lập
@@ -1337,13 +1347,10 @@ login.stepLogIn	Đăng nhập
 login.stepCode	Mã
 login.serverAddressLabel	Địa chỉ máy chủ
 login.serverSubtitle	Địa chỉ bạn dùng để mở NextExplorer trong trình duyệt.
-login.stepProgress	%1$lld/%2$lld
-login.welcomeBack	Chào mừng trở lại
+login.welcomeBack	Chào mừng trở lại!
 login.codeTitle	Nhập mã
 login.addClientCertificateHint	Chỉ khi máy chủ yêu cầu
 login.troubleTitle	Gặp sự cố khi đăng nhập?
-login.lostPhoneTitle	Mất điện thoại?
-login.lostPhoneMessage	Dùng một trong các mã khôi phục bạn đã lưu.
 login.schemeHttpsDetail	Mã hóa, nên dùng
 login.schemeHttpDetail	Không mã hóa, chỉ mạng cục bộ
 login.schemeAccessibility	Loại kết nối
@@ -1373,6 +1380,7 @@ lock.subtitle	Đăng nhập lại để mở tệp của bạn.
 lock.signIn	Đăng nhập
 lock.otherAccount	Đó là tài khoản khác. Đăng nhập bằng %@ để mở khóa, hoặc đăng xuất.
 lock.status	Đã khóa
+lock.selectOrAddAccount	Chọn hoặc thêm tài khoản
 lockedSettings.note	%@ đang bị khóa. Cài đặt tài khoản và máy chủ sẽ trở lại sau khi bạn đăng nhập lại.
 lockedSettings.showLockScreen	Hiện màn hình khóa
 lockedSettings.accountFooter	Tài khoản này đang bị khóa và phiên đã kết thúc. Đăng nhập lại từ màn hình khóa để xem cài đặt của tài khoản và máy chủ.

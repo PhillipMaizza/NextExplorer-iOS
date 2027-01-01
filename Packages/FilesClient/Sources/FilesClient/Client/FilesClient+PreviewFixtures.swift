@@ -5,12 +5,13 @@ public extension User {
     static let previewManagedUsers: [User] = [
         User(
             id: "u1", username: "admin", email: "admin@example.com", displayName: "Site Admin",
-            roles: [UserRole.admin], isEmailVerified: true, createdAt: Date(timeIntervalSinceNow: -86_400 * 90),
+            roles: [UserRole.admin], isEmailVerified: true,
+            createdAt: Date(timeIntervalSinceNow: -TimeInterval.day * 90),
             updatedAt: Date(), authMethods: [AuthMethod(method: SignInMethod.localPasswordType)]
         ),
         User(
             id: "u2", username: "jamie", email: "jamie@example.com", displayName: "Jamie Rivera",
-            roles: [], isEmailVerified: true, createdAt: Date(timeIntervalSinceNow: -86_400 * 30),
+            roles: [], isEmailVerified: true, createdAt: Date(timeIntervalSinceNow: -TimeInterval.day * 30),
             updatedAt: Date(), authMethods: [
                 AuthMethod(method: SignInMethod.localPasswordType),
                 AuthMethod(method: "oidc", provider: "Authentik"),
@@ -18,7 +19,7 @@ public extension User {
         ),
         User(
             id: "u3", username: "sam", email: "sam@example.com", displayName: "Sam Okafor",
-            roles: [], isEmailVerified: false, createdAt: Date(timeIntervalSinceNow: -86_400 * 5),
+            roles: [], isEmailVerified: false, createdAt: Date(timeIntervalSinceNow: -TimeInterval.day * 5),
             updatedAt: Date(), authMethods: [AuthMethod(method: "oidc", provider: "Google")]
         ),
     ]
@@ -72,11 +73,11 @@ public extension Share {
                 sourcePath: path, sourceSpace: "personal", isDirectory: folder,
                 accessMode: readWrite ? .readwrite : .readonly,
                 sharingType: users == nil ? .anyone : .users, hasPassword: password,
-                expiresAt: days.map { now.addingTimeInterval($0 * 86_400) }, label: label,
+                expiresAt: days.map { now.addingTimeInterval($0 * TimeInterval.day) }, label: label,
                 downloadCount: downloads ?? id.count * 3,
-                lastAccessedAt: openedHoursAgo.map { now.addingTimeInterval(-$0 * 3600) },
+                lastAccessedAt: openedHoursAgo.map { now.addingTimeInterval(-$0 * TimeInterval.hour) },
                 permittedUserIds: users,
-                createdAt: now.addingTimeInterval(-ageDays * 86_400), updatedAt: now
+                createdAt: now.addingTimeInterval(-ageDays * TimeInterval.day), updatedAt: now
             )
         }
         return [
@@ -227,8 +228,8 @@ public extension Share {
             Share(
                 id: id, shareToken: "tok\(id)", ownerId: owner, sourceName: name, isDirectory: folder,
                 accessMode: readWrite ? .readwrite : .readonly, sharingType: .users, hasPassword: password,
-                expiresAt: days.map { now.addingTimeInterval($0 * 86_400) }, label: label, downloadCount: 0,
-                lastAccessedAt: nil, createdAt: now.addingTimeInterval(-ageDays * 86_400), updatedAt: now
+                expiresAt: days.map { now.addingTimeInterval($0 * TimeInterval.day) }, label: label, downloadCount: 0,
+                lastAccessedAt: nil, createdAt: now.addingTimeInterval(-ageDays * TimeInterval.day), updatedAt: now
             )
         }
         return [
@@ -341,22 +342,21 @@ public extension Share {
 
 extension FileVersionHistory {
     static var previewHistory: FileVersionHistory {
-        let hour: TimeInterval = 3600
-        return FileVersionHistory(
+        FileVersionHistory(
             isEnabled: true,
             versions: [
                 FileVersion(
                     id: "v2",
                     size: 18_400,
-                    modifiedAt: Date().addingTimeInterval(-hour * 3),
-                    capturedAt: Date().addingTimeInterval(-hour * 2),
+                    modifiedAt: Date().addingTimeInterval(-TimeInterval.hour * 3),
+                    capturedAt: Date().addingTimeInterval(-TimeInterval.hour * 2),
                     author: .init(label: "phillip")
                 ),
                 FileVersion(
                     id: "v1",
                     size: 16_100,
-                    modifiedAt: Date().addingTimeInterval(-hour * 50),
-                    capturedAt: Date().addingTimeInterval(-hour * 49),
+                    modifiedAt: Date().addingTimeInterval(-TimeInterval.hour * 50),
+                    capturedAt: Date().addingTimeInterval(-TimeInterval.hour * 49),
                     author: .init(label: "phillip"),
                     label: "Before edits",
                     isPinned: true

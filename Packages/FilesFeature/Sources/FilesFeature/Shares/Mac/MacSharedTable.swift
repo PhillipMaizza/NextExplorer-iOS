@@ -74,8 +74,6 @@
                 }
                 // The placeholder rows carry made up names; VoiceOver skips them.
                 .accessibilityHidden(isLoading)
-                .focused($isFocused)
-                .focusEffectDisabled()
                 .focusedWhenOnTop($isFocused)
                 .onDeleteCommand {
                     if let share = ownShare(for: selection, in: rows) {

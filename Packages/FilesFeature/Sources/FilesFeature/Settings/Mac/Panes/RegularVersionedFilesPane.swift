@@ -152,7 +152,7 @@ struct RegularVersionedFileDetail: View {
                 }
             } else {
                 FormRow {
-                    RegularSpinner()
+                    DSSpinner(size: .small)
                 } control: {
                     EmptyView()
                 }

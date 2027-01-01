@@ -231,7 +231,7 @@ struct InspectorVersionsSection: View {
             parts.append(author)
         }
         parts.append(FileSizeFormat.string(version.size))
-        return parts.joined(separator: " \u{00B7} ")
+        return parts.joined(separator: InspectorMetrics.separator)
     }
 }
 

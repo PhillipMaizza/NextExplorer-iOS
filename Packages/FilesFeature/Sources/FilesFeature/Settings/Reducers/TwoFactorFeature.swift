@@ -4,12 +4,6 @@ import FilesClient
 import FolderPickerFeature
 import Foundation
 
-private enum Constants {
-    /// The length of an authenticator app code, which the boxes and the auto confirm follow.
-    static let codeLength = 6
-    static let asciiDigits: Set<Character> = Set("0123456789")
-}
-
 /// The signed in account turning a second factor on or off, mirroring the web client's two factor
 /// settings. Turning it on draws a secret (`POST /api/auth/totp/start`), shows it as a QR code and a
 /// key, and only switches on once a code from the authenticator app proves it holds the same
@@ -56,10 +50,6 @@ public struct TwoFactorFeature {
         public init(serverURL: URL, phase: Phase = .loading) {
             self.serverURL = serverURL
             self.phase = phase
-        }
-
-        public static var codeLength: Int {
-            Constants.codeLength
         }
 
         var isPasswordPromptConfirmEnabled: Bool {
@@ -136,15 +126,17 @@ public struct TwoFactorFeature {
                 return .none
 
             case let .codeChanged(text):
-                state.code = String(text.filter { Constants.asciiDigits.contains($0) }.prefix(Constants.codeLength))
-                guard state.code.count == Constants.codeLength, !state.isWorking, case .enrolling = state.phase else {
+                state.code = CredentialRules.authenticatorCode(text)
+                guard state.code.count == CredentialRules.authenticatorCodeLength, !state.isWorking,
+                      case .enrolling = state.phase
+                else {
                     return .none
                 }
                 return .send(.confirmTapped)
 
             case .confirmTapped:
                 guard case .enrolling = state.phase,
-                      state.code.count == Constants.codeLength,
+                      state.code.count == CredentialRules.authenticatorCodeLength,
                       !state.isWorking
                 else {
                     return .none

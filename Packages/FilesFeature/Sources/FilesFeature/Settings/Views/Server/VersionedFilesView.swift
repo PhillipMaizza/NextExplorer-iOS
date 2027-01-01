@@ -121,7 +121,7 @@ struct VersionedFilesView: View {
                         )
                         Text(L10n.VersionedFiles.rowSummary(file.versions, TrashSettingsView.bytes(file.bytes)))
                             .type(.body3(.regular), style: .tertiary)
-                        if let newest = Self.date(file.newest) {
+                        if let newest = TrashSettingsView.date(file.newest) {
                             Text(L10n.VersionedFiles.newest(newest)).type(.body3(.regular), style: .tertiary)
                         }
                     }
@@ -206,11 +206,7 @@ struct VersionedFilesView: View {
     // MARK: Words
 
     private func versionTitle(_ version: FileVersion) -> String {
-        "\(version.modifiedAt.formatted(date: .abbreviated, time: .shortened)) · \(TrashSettingsView.bytes(Int(version.size)))"
-    }
-
-    private static func date(_ iso: String?) -> String? {
-        iso.flatMap(ServerTimestamp.date(from:))?.formatted(date: .abbreviated, time: .shortened)
+        "\(version.modifiedAt.formatted(date: .abbreviated, time: .shortened))\(InspectorMetrics.separator)\(TrashSettingsView.bytes(Int(version.size)))"
     }
 }
 

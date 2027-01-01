@@ -79,7 +79,7 @@ extension FilesClientLiveTests {
             try stub(
                 statusCode: 200,
                 body: FilesClientFixture.itemMutationNdjsonCompressDone.data(),
-                headers: [HTTPHeaderField.contentType: "application/x-ndjson; charset=utf-8"]
+                headers: [HTTPHeaderField.contentType: TestMIME.ndjsonUTF8]
             )
             let item = FileItem(
                 name: SampleName.documents,
@@ -100,7 +100,7 @@ extension FilesClientLiveTests {
             try stub(
                 statusCode: 200,
                 body: FilesClientFixture.itemMutationNdjsonCompressError.data(),
-                headers: [HTTPHeaderField.contentType: "application/x-ndjson"]
+                headers: [HTTPHeaderField.contentType: TestMIME.ndjson]
             )
             let item = FileItem(
                 name: SampleName.documents,
@@ -119,7 +119,7 @@ extension FilesClientLiveTests {
             try stub(
                 statusCode: 200,
                 body: FilesClientFixture.itemMutationNdjsonExtractHereDone.data(),
-                headers: [HTTPHeaderField.contentType: "application/x-ndjson"]
+                headers: [HTTPHeaderField.contentType: TestMIME.ndjson]
             )
             StubURLProtocol.capturedRequest = nil
             let archive = FileItem(
@@ -143,7 +143,7 @@ extension FilesClientLiveTests {
             try stub(
                 statusCode: 200,
                 body: FilesClientFixture.itemMutationNdjsonExtractDone.data(),
-                headers: [HTTPHeaderField.contentType: "application/x-ndjson"]
+                headers: [HTTPHeaderField.contentType: TestMIME.ndjson]
             )
             let archive = FileItem(
                 name: "photos.zip",

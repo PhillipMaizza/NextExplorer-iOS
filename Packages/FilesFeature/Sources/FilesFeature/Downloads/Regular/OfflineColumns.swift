@@ -5,10 +5,6 @@ import FilesClient
 import Localization
 import SwiftUI
 
-enum OfflineColumnMetrics {
-    static let locationColumnMinWidth: CGFloat = 200
-}
-
 enum OfflineTableRow: Identifiable, Equatable {
     case pinned(OfflinePinnedRootUsage)
     case saved(LocalDownload)
@@ -83,7 +79,7 @@ enum OfflineColumn: Hashable {
             spacing: RegularTableMetrics.columnSpacing,
             byPriority: [
                 (.size, BrowseTableMetrics.sizeColumnWidth),
-                (.location, OfflineColumnMetrics.locationColumnMinWidth),
+                (.location, BrowseTableMetrics.listLocationColumnMinWidth),
             ]
         )
     }

@@ -217,7 +217,6 @@ public struct DSAnimatedButton<Content: View, Phase: Equatable>: View {
     private let isCollapsed: Bool
     private let style: DSButtonStyle
     private let size: DSButtonSize
-    private let isHitEnabled: Bool
     private let action: () -> Void
     private let content: Content
 
@@ -226,7 +225,6 @@ public struct DSAnimatedButton<Content: View, Phase: Equatable>: View {
         isCollapsed: Bool,
         style: DSButtonStyle = .primary,
         size: DSButtonSize = .medium,
-        isHitEnabled: Bool = true,
         action: @escaping () -> Void,
         @ViewBuilder content: () -> Content
     ) {
@@ -234,7 +232,6 @@ public struct DSAnimatedButton<Content: View, Phase: Equatable>: View {
         self.isCollapsed = isCollapsed
         self.style = style
         self.size = size
-        self.isHitEnabled = isHitEnabled
         self.action = action
         self.content = content()
     }
@@ -251,7 +248,7 @@ public struct DSAnimatedButton<Content: View, Phase: Equatable>: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(DSPressableButtonStyle())
-            .allowsHitTesting(isHitEnabled && isEnabled)
+            .allowsHitTesting(!isCollapsed && isEnabled)
             .opacity(isEnabled ? 1 : .opacityDim)
             .animation(DSMotion.quickFade, value: isEnabled)
             .modifier(

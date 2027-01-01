@@ -15,7 +15,7 @@ struct RegularUserDetailForm: View {
     let user: User
 
     private var tabs: [UserManagementFeature.DetailTab] {
-        UserManagementFeature.DetailTab.allCases.filter { $0 != .volumes || store.isUserVolumesEnabled }
+        UserManagementFeature.DetailTab.allCases.filter { $0 != .volumes || store.isUserVolumesEnabled == true }
     }
 
     var body: some View {
@@ -108,7 +108,7 @@ struct RegularUserDetailForm: View {
             )
         } control: {
             if store.isUpdatingRoles {
-                RegularSpinner()
+                DSSpinner(size: .small)
             } else if !user.isAdmin {
                 Button(L10n.UserDetail.roleGrantAdmin) { store.send(.grantAdminTapped) }
                     .buttonStyle(.regularDS(.secondary, size: .small))
@@ -204,7 +204,7 @@ struct RegularUserDetailForm: View {
             FormGroup(L10n.UserDetail.sectionAssignedVolumes) {
                 if store.volumesPhase == .loading {
                     FormRow {
-                        RegularSpinner()
+                        DSSpinner(size: .small)
                     } control: {
                         EmptyView()
                     }

@@ -10,7 +10,16 @@ struct PreviewFallback: Equatable {
 
 extension EnvironmentValues {
     @Entry var previewFallback: PreviewFallback?
-    @Entry var previewDownload: (() -> Void)?
+    @Entry var previewDownload: PreviewDownload?
+}
+
+struct PreviewDownload: Equatable {
+    let id: FileItem.ID
+    let perform: () -> Void
+
+    static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.id == rhs.id
+    }
 }
 
 #if os(iOS)
@@ -33,7 +42,7 @@ extension EnvironmentValues {
         private var facts: String {
             [item.previewTypeText, item.size > .zero ? FileSizeFormat.string(item.size) : nil]
                 .compactMap(\.self)
-                .joined(separator: " · ")
+                .joined(separator: InspectorMetrics.separator)
         }
 
         private var hasThumbnail: Bool {
@@ -82,7 +91,7 @@ extension EnvironmentValues {
                                 .buttonStyle(.regularDS(.primary))
                         }
                         if let onDownload {
-                            Button(L10n.Browse.actionDownload, action: onDownload)
+                            Button(L10n.Browse.actionDownload, action: onDownload.perform)
                                 .buttonStyle(.regularDS(.outline))
                         }
                     }
@@ -113,7 +122,7 @@ extension EnvironmentValues {
             message: L10n.Gallery.loadFailed,
             onRetry: {}
         )
-        .environment(\.previewDownload) {}
+        .environment(\.previewDownload, PreviewDownload(id: "", perform: {}))
     }
 
     #Preview("Image failed, no retry") {

@@ -17,22 +17,10 @@ struct MainTabSidebar: View {
         @Environment(\.openSettings) private var openSettings
     #endif
 
-    struct SectionItem {
-        let tab: MainTabFeature.Tab
-        let title: String
-        let icon: Image
-
-        init(_ tab: MainTabFeature.Tab) {
-            self.tab = tab
-            title = tab.title
-            icon = tab.icon(isSelected: false)
-        }
-    }
-
     /// The sections this server offers: Trash only where the server has a trash.
-    static func sectionItems(showsTrash: Bool) -> [SectionItem] {
+    static func sections(showsTrash: Bool) -> [MainTabFeature.Tab] {
         let tabs: [MainTabFeature.Tab] = [.browse, .favorites, .shared, .downloads]
-        return (showsTrash ? tabs + [.trash] : tabs).map(SectionItem.init)
+        return showsTrash ? tabs + [.trash] : tabs
     }
 
     var body: some View {

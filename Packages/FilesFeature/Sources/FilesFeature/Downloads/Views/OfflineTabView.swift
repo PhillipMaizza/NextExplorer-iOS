@@ -93,9 +93,9 @@ struct OfflineTabView: FileListModeView {
                 PinnedTitleSearchHeader(
                     title: L10n.Tab.offline,
                     selectionTitle: store.isSelecting ? L10n.Common.selectedCount(store.selectedCount) : nil,
-                    subtitle: isTable && !listPhase.showsFootnote ? nil : L10n.Offline.footnote,
+                    subtitle: isTable && !listPhase.showsChrome ? nil : L10n.Offline.footnote,
                     searchText: $store.searchQuery.sending(\.searchQueryChanged),
-                    shouldShowSearchField: listPhase.showsSearchField,
+                    shouldShowSearchField: listPhase.showsChrome,
                     shouldFadeIntoContent: !isTable,
                     inspector: store.inspectorToggle
                 )

@@ -50,7 +50,7 @@ struct RegularTwoFactorSheet: View {
     private var content: some View {
         switch store.phase {
         case .loading:
-            RegularSpinner().frame(maxWidth: .infinity)
+            DSSpinner(size: .small).frame(maxWidth: .infinity)
         case let .failed(message):
             DSNote(message, kind: .error)
         case .off:
@@ -111,7 +111,7 @@ struct RegularTwoFactorSheet: View {
         case .enrolling:
             DialogButtons(
                 confirmTitle: L10n.TwoFactor.confirmButton,
-                isConfirmEnabled: store.code.count == TwoFactorFeature.State.codeLength,
+                isConfirmEnabled: store.code.count == CredentialRules.authenticatorCodeLength,
                 isWorking: store.isWorking,
                 onCancel: { store.send(.cancelSetupTapped) }
             ) { store.send(.confirmTapped) }
@@ -171,7 +171,7 @@ struct RegularTwoFactorSheet: View {
             DSCodeBoxes(
                 code: $store.code.sending(\.codeChanged),
                 isFocused: $isCodeFocused,
-                length: TwoFactorFeature.State.codeLength,
+                length: CredentialRules.authenticatorCodeLength,
                 isInvalid: store.errorMessage != nil,
                 accessibilityLabel: L10n.TwoFactor.codeAccessibilityLabel,
                 accessibilityIdentifier: AccessibilityIdentifiers.Settings.twoFactorCodeField,
@@ -216,7 +216,7 @@ struct RegularTwoFactorSheet: View {
         HStack(spacing: .space8) {
             Spacer()
             if store.isWorking {
-                RegularSpinner()
+                DSSpinner(size: .small)
             }
             Button(L10n.Common.cancel) { store.send(.passwordPromptCancelled) }
                 .buttonStyle(.regularDS(.secondary, size: FormSheetMetrics.buttonSize))

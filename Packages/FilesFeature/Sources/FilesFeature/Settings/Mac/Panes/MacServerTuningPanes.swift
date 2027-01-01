@@ -120,7 +120,7 @@ struct RegularSearchIndexSettingsPane: View {
                     RegularSwitchRow(
                         L10n.SearchIndexSettings.running,
                         help: L10n.SearchIndexSettings.runningHelp,
-                        isOn: Binding(get: { store.isEnabled }, set: { store.send(.choiceChanged($0)) })
+                        isOn: Binding(get: { store.choice }, set: { store.send(.choiceChanged($0)) })
                     )
                     .disabled(store.isChoiceLocked)
                 }
@@ -139,7 +139,7 @@ struct RegularSearchIndexSettingsPane: View {
                 checkedPaths: store.draftPaths,
                 newPath: $store.newPath.sending(\.newPathChanged),
                 isAddEnabled: store.isAddEnabled,
-                isEnabled: store.isEnabled,
+                isEnabled: store.choice,
                 onAdd: { store.send(.addPathTapped, animation: DSMotion.listDiff) },
                 onToggle: { store.send(.pathToggled($0), animation: DSMotion.stateFade) }
             )
@@ -162,7 +162,7 @@ struct RegularFolderSizeSettingsPane: View {
         DSSegmentedControl(
             L10n.FolderSizeSettings.running,
             options: FolderSizeMode.allCases,
-            selection: Binding(get: { store.mode }, set: { store.send(.choiceChanged($0)) }),
+            selection: Binding(get: { store.choice }, set: { store.send(.choiceChanged($0)) }),
             isFullWidth: isFullWidth
         ) { $0.title }
             .disabled(store.isChoiceLocked)
@@ -209,7 +209,7 @@ struct RegularFolderSizeSettingsPane: View {
                 checkedPaths: store.draftPaths,
                 newPath: $store.newPath.sending(\.newPathChanged),
                 isAddEnabled: store.isAddEnabled,
-                isEnabled: store.mode != .off,
+                isEnabled: store.choice != .off,
                 onAdd: { store.send(.addPathTapped, animation: DSMotion.listDiff) },
                 onToggle: { store.send(.pathToggled($0), animation: DSMotion.stateFade) }
             )

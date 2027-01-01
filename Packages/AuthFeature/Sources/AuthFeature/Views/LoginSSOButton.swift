@@ -19,7 +19,6 @@ struct LoginSSOButton: View {
             isCollapsed: isCollapsed,
             style: phase.buttonStyle(isSSOOnly: isSSOOnly),
             size: .medium,
-            isHitEnabled: !isCollapsed,
             action: action
         ) {
             ZStack {

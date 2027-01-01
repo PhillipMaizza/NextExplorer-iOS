@@ -29,9 +29,9 @@ struct UserManagementAccountTests: UserManagementTestSupport {
 
         await store.send(.editDisplayNameChanged("  Renamed  ")) { $0.editDisplayName = "  Renamed  " }
         await store.send(.editEmailChanged(" new@example.com ")) { $0.editEmail = " new@example.com " }
-        await store.send(.saveProfileTapped) { $0.isSavingProfile = true }
+        await store.send(.saveProfileTapped) { $0.running.insert(.savingProfile) }
         await store.receive(\.profileResponse.success) {
-            $0.isSavingProfile = false
+            $0.running.remove(.savingProfile)
             $0.users[id: "2"] = User(
                 id: "2",
                 username: TestUser.user2,
@@ -62,9 +62,9 @@ struct UserManagementAccountTests: UserManagementTestSupport {
         })
 
         await store.send(.editEmailChanged("dupe@example.com")) { $0.editEmail = "dupe@example.com" }
-        await store.send(.saveProfileTapped) { $0.isSavingProfile = true }
+        await store.send(.saveProfileTapped) { $0.running.insert(.savingProfile) }
         await store.receive(\.profileResponse.failure) {
-            $0.isSavingProfile = false
+            $0.running.remove(.savingProfile)
             $0.detailErrorMessage = TestFailure.emailInUse
         }
         #expect(store.state.editEmail == "dupe@example.com")
@@ -146,10 +146,10 @@ struct UserManagementAccountTests: UserManagementTestSupport {
         #expect(calls.value.isEmpty)
         await store.send(.grantAdminConfirmed) {
             $0.userToGrantAdmin = nil
-            $0.isUpdatingRoles = true
+            $0.running.insert(.updatingRoles)
         }
         await store.receive(\.rolesResponse.success) {
-            $0.isUpdatingRoles = false
+            $0.running.remove(.updatingRoles)
             $0.users[id: "2"] = promoted
             $0.toast = L10n.UserManagement.toastAdminGranted
         }
@@ -170,10 +170,10 @@ struct UserManagementAccountTests: UserManagementTestSupport {
         await store.send(.grantAdminTapped) { $0.userToGrantAdmin = editor }
         await store.send(.grantAdminConfirmed) {
             $0.userToGrantAdmin = nil
-            $0.isUpdatingRoles = true
+            $0.running.insert(.updatingRoles)
         }
         await store.receive(\.rolesResponse.success) {
-            $0.isUpdatingRoles = false
+            $0.running.remove(.updatingRoles)
             $0.users[id: "2"] = promoted
             $0.toast = L10n.UserManagement.toastAdminGranted
         }
@@ -205,7 +205,7 @@ struct UserManagementAccountTests: UserManagementTestSupport {
     @Test
     func grantingAdminIsIgnoredWhileARoleUpdateIsRunning() async {
         var state = loadedState([makeUser(id: "2")], detail: "2")
-        state.isUpdatingRoles = true
+        state.running.insert(.updatingRoles)
         let store = makeStore(state)
 
         await store.send(.grantAdminTapped)
@@ -222,10 +222,10 @@ struct UserManagementAccountTests: UserManagementTestSupport {
         await store.send(.grantAdminTapped) { $0.userToGrantAdmin = user }
         await store.send(.grantAdminConfirmed) {
             $0.userToGrantAdmin = nil
-            $0.isUpdatingRoles = true
+            $0.running.insert(.updatingRoles)
         }
         await store.receive(\.rolesResponse.failure) {
-            $0.isUpdatingRoles = false
+            $0.running.remove(.updatingRoles)
             $0.detailErrorMessage = TestFailure.adminRequired
         }
     }

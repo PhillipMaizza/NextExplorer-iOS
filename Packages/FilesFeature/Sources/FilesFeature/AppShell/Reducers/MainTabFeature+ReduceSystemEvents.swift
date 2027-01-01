@@ -180,11 +180,6 @@ extension MainTabFeature {
             state.recentFolders = []
             return .none
 
-        case .browse, .sharedBrowse, .favorites, .shared, .downloads, .settings, .trash, .uploads,
-             .downloadQueue, .offline, .offlineManage, .delegate,
-             .deviceExportFinished, .deviceShareFinished:
-            return .none
-
         default:
             return .none
         }

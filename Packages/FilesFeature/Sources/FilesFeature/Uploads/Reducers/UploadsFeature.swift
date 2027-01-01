@@ -239,22 +239,17 @@ public struct UploadsFeature {
     private func upload(_ job: UploadJob, serverURL: URL) -> Effect<Action> {
         let filesClient = filesClient
         return .run { send in await BackgroundActivity.whileTransferring(name: Self.activityName) {
-            let (progress, continuation) = AsyncStream<Double>.makeStream()
             // Throttle the callbacks (URLSession fires many) so each one does not force a full
             // state diff or view update.
             let lastReported = LockIsolated(0.0)
-
-            let result = await withTaskGroup(
-                of: Void.self, returning: Result<Bool, FilesClientError>?.self
-            ) { group in
-                group.addTask {
-                    for await fraction in progress {
-                        await send(.progress(id: job.id, fraction))
-                    }
-                }
-                let result: Result<Bool, FilesClientError>?
-                do {
-                    result = try await apiResult {
+            let result: Result<Bool, FilesClientError>
+            do {
+                result = try await withProgressActions(
+                    send: send,
+                    bufferingPolicy: .unbounded,
+                    action: { .progress(id: job.id, $0) }
+                ) { report in
+                    try await apiResult {
                         try await filesClient
                             .uploadFile(serverURL, job.fileURL, job.fileName, job.destination) { fraction in
                                 let shouldForward = lastReported.withValue { last -> Bool in
@@ -263,20 +258,16 @@ public struct UploadsFeature {
                                     return true
                                 }
                                 if shouldForward {
-                                    continuation.yield(fraction)
+                                    report(fraction)
                                 }
                             }
                         return true
                     }
-                } catch {
-                    // Cancelled (`apiResult` rethrows cancellation): send no response.
-                    result = nil
                 }
-                continuation.finish()
-                await group.waitForAll()
-                return result
+            } catch {
+                // Cancelled (`apiResult` rethrows cancellation): send no response.
+                return
             }
-            guard let result else { return }
             await send(.uploadResponse(id: job.id, result))
         } }
         .cancellable(id: CancelID.job(job.id))

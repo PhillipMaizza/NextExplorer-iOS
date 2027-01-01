@@ -110,7 +110,10 @@
         static func installTrashZoneMocks(into client: inout FilesClient, now: Date) {
             typealias Zone = Fixture.TrashZoneName
             let gib = TrashSettings.bytesPerGiB
-            let pass = TrashPass(at: ServerTimestamp.string(from: now.addingTimeInterval(-2 * 3600)), purged: 3)
+            let pass = TrashPass(
+                at: ServerTimestamp.string(from: now.addingTimeInterval(-2 * TimeInterval.hour)),
+                purged: 3
+            )
             let zones = Zone.allCases.map { zone in trashZone(zone, pass: pass) }
             let personal = TrashZone(
                 id: "zone-personal-\(Fixture.ManagedUser.jamie)",

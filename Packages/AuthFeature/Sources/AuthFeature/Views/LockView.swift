@@ -22,18 +22,22 @@ public struct LockView: View {
                 if horizontalSizeClass == .regular {
                     MacLockView(store: store) { actions }
                 } else {
-                    LockPhoneView(store: store) { actions }
-                        .sheet(
-                            item: $store.scope(state: \.signIn, action: \.signIn),
-                            onDismiss: { store.send(.signInSheetDismissed) },
-                            content: signInSheet
-                        )
+                    LockPhoneView(store: store) {
+                        unlockButton
+                    } signOut: {
+                        signOutButton
+                    }
+                    .sheet(
+                        item: $store.scope(state: \.signIn, action: \.signIn),
+                        onDismiss: { store.send(.signInSheetDismissed) },
+                        content: signInSheet
+                    )
                 }
             #endif
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(AccessibilityIdentifiers.Lock.screen)
-        .dsAlert(isPresented: Binding(get: { store.signOut != .idle }, set: { _ in })) {
+        .dsAlert(isPresented: Binding(get: { isSignOutAlertShown }, set: { _ in })) {
             DSAlertSheet(
                 icon: .signOut,
                 title: L10n.Settings.signOutAlertTitle,
@@ -52,6 +56,13 @@ public struct LockView: View {
 
     private var actions: some View {
         VStack(spacing: .space8) {
+            unlockButton
+            signOutButton
+        }
+    }
+
+    private var unlockButton: some View {
+        Group {
             if store.shouldUnlockWithSSO {
                 DSButton(
                     L10n.Login.ssoButton,
@@ -62,19 +73,34 @@ public struct LockView: View {
                 ) {
                     store.send(.ssoButtonTapped)
                 }
-                .accessibilityIdentifier(AccessibilityIdentifiers.Lock.unlockButton)
             } else {
                 DSButton(L10n.Lock.signIn, style: .primary, size: Self.unlockButtonSize) {
                     store.send(.signInButtonTapped)
                 }
-                .accessibilityIdentifier(AccessibilityIdentifiers.Lock.unlockButton)
             }
-            DSButton(L10n.Settings.signOutButton, style: .ghost) {
-                store.send(.signOutButtonTapped)
-            }
-            .accessibilityIdentifier(AccessibilityIdentifiers.Lock.signOutButton)
         }
+        .accessibilityIdentifier(AccessibilityIdentifiers.Lock.unlockButton)
         .disabled(store.isBusy)
+    }
+
+    private var signOutButton: some View {
+        DSButton(L10n.Settings.signOutButton, style: .ghost, isLoading: showsSignOutSpinner) {
+            store.send(.signOutButtonTapped)
+        }
+        .accessibilityIdentifier(AccessibilityIdentifiers.Lock.signOutButton)
+        .disabled(store.isBusy)
+    }
+
+    private var isSignOutAlertShown: Bool {
+        !showsSignOutSpinner && store.signOut != .idle
+    }
+
+    private var showsSignOutSpinner: Bool {
+        #if os(macOS)
+            false
+        #else
+            horizontalSizeClass != .regular && store.signOut.isRunning
+        #endif
     }
 
     private static var unlockButtonSize: DSButtonSize {

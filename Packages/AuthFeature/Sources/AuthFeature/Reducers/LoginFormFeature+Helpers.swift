@@ -10,8 +10,9 @@ import NetworkClient
 extension LoginFormFeature {
     func lookUpCertificateInUse(_ state: State) -> Effect<Action> {
         guard let origin = Self.origin(scheme: state.scheme, host: state.host) else { return .none }
-        return .run { [client = clientCertificateClient] send in
-            if let summary = await client.summary(origin) {
+        return .run { [client = clientCertificateClient, shown = state.certificateInUse] send in
+            let summary = await client.summary(origin)
+            if summary != shown {
                 await send(.certificateInUseLoaded(summary))
             }
         }

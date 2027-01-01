@@ -75,7 +75,12 @@ extension FilesClientLiveTests {
                 case .browseAdminDirectories: _ = try await client.browseAdminDirectories(serverURL, nil)
                 case .serverFeatures: _ = try await client.serverFeatures(serverURL)
                 case .fetchPermissions: _ = try await client.fetchPermissions(serverURL, TestFolder.docs)
-                case .changePermissions: try await client.changePermissions(serverURL, TestFolder.docs, "644", false)
+                case .changePermissions: try await client.changePermissions(
+                        serverURL,
+                        TestFolder.docs,
+                        TestMode.standardFile,
+                        false
+                    )
                 case .changeOwnership: try await client.changeOwnership(serverURL, TestFolder.docs, nil, nil)
                 case .createShareLink: _ = try await client.createShareLink(
                         serverURL,

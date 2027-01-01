@@ -20,8 +20,7 @@ extension ShareUploadFeatureTests {
             await store.receive(\.defaultFolderChecked) {
                 $0.phase = .ready
                 $0.destination = ""
-                $0.shouldUploadWithoutAsking = false
-                $0.notice = .defaultFolderUnavailable
+                $0.entry = .defaultFolderUnavailable
                 $0.folderPicker = .init(serverURL: credentials.serverBaseURL, uploadStartingAt: "")
             }
         }
@@ -105,7 +104,7 @@ extension ShareUploadFeatureTests {
             )
             await startAutomatic(store, folder: Constants.readOnlyFolder)
             await folderGone(store)
-            #expect(store.state.notice == .defaultFolderUnavailable)
+            #expect(store.state.entry == .defaultFolderUnavailable)
             #expect(store.state.folderPicker != nil)
         }
 
@@ -121,7 +120,7 @@ extension ShareUploadFeatureTests {
             await store.send(.folderPicker(.presented(.delegate(.confirmed(destination: TestFolder.docs))))) {
                 $0.destination = TestFolder.docs
                 $0.folderPicker = nil
-                $0.notice = nil
+                $0.entry = .ask
             }
             #expect(store.state.canUpload)
         }

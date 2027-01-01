@@ -1,3 +1,4 @@
+import Dependencies
 import Foundation
 @testable import NetworkClient
 import Testing
@@ -27,7 +28,7 @@ struct UploadProgressDelegateTests {
 
     @Test("the reported fraction is clamped to 0...1 and nothing is reported without a known total", arguments: cases)
     private func reportsClampedFraction(_ testCase: Case) {
-        let reports = LockIsolatedBox<[Double]>([])
+        let reports = LockIsolated<[Double]>([])
         let delegate = UploadProgressDelegate { fraction in
             reports.withValue { $0.append(fraction) }
         }

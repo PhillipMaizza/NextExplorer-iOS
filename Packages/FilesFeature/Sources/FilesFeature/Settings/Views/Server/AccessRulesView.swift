@@ -5,8 +5,6 @@ import Localization
 import SwiftUI
 
 private enum Metrics {
-    static let contentSpacing: CGFloat = ServerSettingsMetrics.contentSpacing
-    static let horizontalPadding: CGFloat = .space16
     static let ruleSpacing: CGFloat = .space24
     static let emptyPadding: CGFloat = .space32
 }
@@ -18,7 +16,7 @@ struct AccessRulesView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
+            VStack(alignment: .leading, spacing: ServerSettingsMetrics.contentSpacing) {
                 Text(L10n.AccessRules.subtitle)
                     .type(.body3(.regular), style: .secondary)
 
@@ -49,8 +47,8 @@ struct AccessRulesView: View {
                     .formActionAlignment()
                 }
             }
-            .padding(.horizontal, Metrics.horizontalPadding)
-            .padding(.vertical, Metrics.contentSpacing)
+            .padding(.horizontal, ServerSettingsMetrics.horizontalPadding)
+            .padding(.vertical, ServerSettingsMetrics.contentSpacing)
         }
         .backgroundGradient()
         .navigationTitle(L10n.AccessRules.navigationTitle)

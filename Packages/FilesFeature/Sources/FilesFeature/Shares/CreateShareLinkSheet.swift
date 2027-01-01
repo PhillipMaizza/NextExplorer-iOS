@@ -18,7 +18,6 @@ private enum Constants {
     static let fieldHorizontalPadding: CGFloat = .space12
     static let copyButtonWidth: CGFloat = .size48
     static let copyIconSize: CGFloat = .iconSmall
-    static let maxHeightFraction: CGFloat = 0.9
     /// Password / expiration fields fade in and out under their toggle. Opacity only: a
     /// height interpolating transition (`.move`/`.scale`) makes the capped `DSDynamicHeightSheet`
     /// remeasure and repropose its detent every frame, which reads as lag.
@@ -50,7 +49,7 @@ struct CreateShareLinkSheet: View {
     }
 
     private var phoneBody: some View {
-        DSDynamicHeightSheet(maxHeightFraction: Constants.maxHeightFraction) {
+        DSDynamicHeightSheet(maxHeightFraction: DSSheetHeight.tallFraction) {
             VStack(alignment: .leading, spacing: Constants.contentSpacing) {
                 DSSheetHeader(
                     icon: IconKit.link,

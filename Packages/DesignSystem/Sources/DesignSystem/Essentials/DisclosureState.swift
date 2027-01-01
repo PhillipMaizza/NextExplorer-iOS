@@ -20,10 +20,6 @@ public enum DisclosureState: Hashable {
         self = toggled
     }
 
-    public var disclosureChevron: Image {
-        isExpanded ? IconKit.chevronDown : IconKit.chevronRight
-    }
-
     public var accessibilityTraits: AccessibilityTraits {
         isExpanded ? .isSelected : []
     }

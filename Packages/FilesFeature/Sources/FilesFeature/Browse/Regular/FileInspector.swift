@@ -74,7 +74,7 @@ struct FileInspector<More: View>: View {
                 } else if let metadata {
                     loadedSections(metadata, proxy)
                 } else {
-                    RegularSpinner().frame(maxWidth: .infinity)
+                    DSSpinner(size: .small).frame(maxWidth: .infinity)
                 }
             }
             .padding(InspectorMetrics.padding)
@@ -143,7 +143,8 @@ struct FileInspector<More: View>: View {
 
     private var duration: String? {
         metadata?.video?.duration.map { seconds in
-            Duration.seconds(seconds).formatted(.time(pattern: seconds >= 3600 ? .hourMinuteSecond : .minuteSecond))
+            let isOverAnHour = seconds >= TimeInterval.hour
+            return Duration.seconds(seconds).formatted(.time(pattern: isOverAnHour ? .hourMinuteSecond : .minuteSecond))
         }
     }
 

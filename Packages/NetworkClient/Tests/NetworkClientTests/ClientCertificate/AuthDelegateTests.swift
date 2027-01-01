@@ -1,3 +1,4 @@
+import Dependencies
 import Foundation
 import Keychain
 @testable import NetworkClient
@@ -7,7 +8,7 @@ import TestUtils
 @Suite("URLSessionAuthDelegate")
 struct AuthDelegateTests {
     private struct RecordingEvaluator: ServerTrustEvaluating {
-        let calls: LockIsolatedBox<Int>
+        let calls: LockIsolated<Int>
 
         func evaluate(_: URLAuthenticationChallenge) async -> (URLSession.AuthChallengeDisposition, URLCredential?) {
             calls.withValue { $0 += 1 }
@@ -15,7 +16,7 @@ struct AuthDelegateTests {
         }
     }
 
-    private func makeDelegate(store: ClientIdentityStore, calls: LockIsolatedBox<Int>) -> URLSessionAuthDelegate {
+    private func makeDelegate(store: ClientIdentityStore, calls: LockIsolated<Int>) -> URLSessionAuthDelegate {
         URLSessionAuthDelegate(
             trustEvaluator: RecordingEvaluator(calls: calls),
             certificates: ClientCertificateChallengeHandler(store: store)
@@ -31,7 +32,7 @@ struct AuthDelegateTests {
     func handSetCookieNeverFollowsARedirect() async throws {
         let session = URLSession(configuration: .ephemeral)
         defer { session.invalidateAndCancel() }
-        let delegate = makeDelegate(store: ClientIdentityStore(keychain: .inMemory()), calls: LockIsolatedBox(0))
+        let delegate = makeDelegate(store: ClientIdentityStore(keychain: .inMemory()), calls: LockIsolated(0))
         var handSet = URLRequest(url: TestHost.serverURL)
         handSet.httpShouldHandleCookies = false
         handSet.setValue(Constants.cookieHeader, forHTTPHeaderField: HTTPHeaderField.cookie)
@@ -77,7 +78,7 @@ struct AuthDelegateTests {
     func serverTrustGoesToEvaluator() async {
         let (session, task) = makeSessionAndTask()
         defer { session.invalidateAndCancel() }
-        let calls = LockIsolatedBox(0)
+        let calls = LockIsolated(0)
         let delegate = makeDelegate(store: ClientIdentityStore(keychain: .inMemory()), calls: calls)
         let challenge = ClientCertificateChallengeFixture.make(
             host: TestHost.server,
@@ -106,7 +107,7 @@ struct AuthDelegateTests {
         )
         let (session, task) = makeSessionAndTask()
         defer { session.invalidateAndCancel() }
-        let calls = LockIsolatedBox(0)
+        let calls = LockIsolated(0)
         let delegate = makeDelegate(store: store, calls: calls)
         let challenge = ClientCertificateChallengeFixture.make(host: TestHost.server, port: 443)
 
@@ -124,7 +125,7 @@ struct AuthDelegateTests {
     func missingIdentityGetsDefaultHandling() async {
         let (session, _) = makeSessionAndTask()
         defer { session.invalidateAndCancel() }
-        let calls = LockIsolatedBox(0)
+        let calls = LockIsolated(0)
         let delegate = makeDelegate(store: ClientIdentityStore(keychain: .inMemory()), calls: calls)
         let challenge = ClientCertificateChallengeFixture.make(host: TestHost.server, port: 443)
 

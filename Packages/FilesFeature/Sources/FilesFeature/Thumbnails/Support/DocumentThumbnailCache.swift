@@ -56,10 +56,6 @@ extension DocumentThumbnailCache {
 }
 
 extension DocumentThumbnailCache {
-    private static func hexDigest(of string: String) -> String {
-        string.sha256Hex()
-    }
-
     static var defaultRenderCacheDirectory: URL? {
         guard let cachesDirectory = try? FileManager.default.url(
             for: .cachesDirectory, in: .userDomainMask, appropriateFor: nil, create: true
@@ -71,7 +67,7 @@ extension DocumentThumbnailCache {
 
     static func renderCacheFileURL(in directory: URL, for key: String) -> URL {
         directory
-            .appendingPathComponent(CacheAccountScope.scopedFileName(hexDigest(of: key)))
+            .appendingPathComponent(CacheAccountScope.scopedFileName(key.sha256Hex()))
             .appendingPathExtension(Constants.renderCacheFileExtension)
     }
 

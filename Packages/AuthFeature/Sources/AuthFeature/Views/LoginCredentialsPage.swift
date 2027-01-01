@@ -45,6 +45,8 @@ struct LoginCredentialsPage: View {
     var presentation = LoginPresentation.firstLaunch
 
     @FocusState private var focusedField: Field?
+    @Environment(\.screen) private var screen
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         LoginPageScroll(isEmbedded: locked != nil || dialogCancel != nil, horizontalSizeClass: horizontalSizeClass) {
@@ -70,6 +72,20 @@ struct LoginCredentialsPage: View {
                     }
                 }
             #endif
+            #if os(iOS)
+                if !screen.usesPadDesign, store.connectionPhase == .testing {
+                    HStack(spacing: .space12) {
+                        DSSpinner(size: .small, color: .secondaryText)
+                        Text(L10n.Login.checkingServer)
+                            .type(.body2(.regular), style: .secondary)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .accessibilityElement(children: .combine)
+                }
+            #endif
+            if store.authStatus == nil {
+                errorNote
+            }
             if isLocalEnabled {
                 if locked == nil {
                     labeled(L10n.Login.identifierField) { identifierField }
@@ -92,7 +108,7 @@ struct LoginCredentialsPage: View {
                 }
                 LoginSSOButton(
                     phase: store.oidcPhase,
-                    isSSOOnly: isSSOOnly,
+                    isSSOOnly: isSSOOnly && screen.isRegular,
                     buttonRect: $ssoButtonRect,
                     action: { submit(.ssoButtonTapped) }
                 )
@@ -115,7 +131,7 @@ struct LoginCredentialsPage: View {
                 DialogButtons(
                     confirmTitle: isLocalEnabled ? L10n.Login.submit : nil,
                     isConfirmEnabled: isSubmitLocalEnabled,
-                    isWorking: store.submitPhase == .submitting,
+                    isWorking: store.submitPhase == .submitting || store.submitPhase == .codeRequired,
                     confirmIdentifier: AccessibilityIdentifiers.Login.submitButton,
                     onCancel: dialogCancel,
                     onConfirm: { submit(.continueButtonTapped) }
@@ -154,15 +170,16 @@ struct LoginCredentialsPage: View {
     @ViewBuilder
     private var standardHeading: some View {
         #if os(iOS)
-            if horizontalSizeClass == .compact {
-                if !presentation.isAddAccount {
+            if screen.usesPadDesign {
+                serverHeading
+            } else if presentation.isLock {
+                HStack {
                     Text(L10n.Login.welcomeBack)
                         .type(.headline2)
                         .accessibilityAddTraits(.isHeader)
+                    Spacer(minLength: .zero)
+                    DSCloseButton { dismiss() }
                 }
-                LoginServerCard(branding: store.branding, host: store.host, serverURL: serverURL)
-            } else {
-                serverHeading
             }
         #else
             serverHeading
@@ -200,6 +217,10 @@ struct LoginCredentialsPage: View {
         }
     }
 
+    private var fieldType: Typography.TextType {
+        screen.isRegular ? .body1(.regular) : .body2(.regular)
+    }
+
     private var isLocalEnabled: Bool {
         store.authStatus?.isLocalEnabled == true
     }
@@ -222,7 +243,7 @@ struct LoginCredentialsPage: View {
                 EmptyView()
             }
             .textFieldStyle(.plain)
-            .type(.body1(.regular))
+            .type(fieldType)
             .tint(Color.accent)
             .textContentType(.username)
             .autocorrectionDisabled()
@@ -285,7 +306,7 @@ struct LoginCredentialsPage: View {
                     .textContentType(store.passwordReveal.isRevealed ? .password : nil)
                 }
                 .textFieldStyle(.plain)
-                .type(.body1(.regular))
+                .type(fieldType)
                 .tint(Color.accent)
                 .autocorrectionDisabled()
                 .textInputAutocapitalization(.never)
@@ -323,31 +344,6 @@ struct LoginCredentialsPage: View {
         }
     }
 
-    private var continueButton: some View {
-        let phase = store.submitPhase
-        let isCollapsed = phase != .idle
-        return DSAnimatedButton(
-            phase: phase,
-            isCollapsed: isCollapsed,
-            // `.primary` (accent) through success too, so the circle `AppView` grows out of
-            // the collapsed button reads as the same object flooding the screen.
-            style: phase.buttonStyle,
-            size: .medium,
-            isHitEnabled: !isCollapsed,
-            action: { submit(.continueButtonTapped) }
-        ) {
-            LoginPhaseGlyph(glyph: phase.glyph, idleTitle: L10n.Login.submit, successColor: .onAccent)
-        }
-        .disabled(!isSubmitLocalEnabled && phase == .idle)
-        .accessibilityIdentifier(AccessibilityIdentifiers.Login.submitButton)
-        .onGeometryChange(for: CGRect.self, of: { $0.frame(in: .named(LoginCoordinateSpace.root)) }) { newFrame in
-            if newFrame != .zero {
-                submitButtonRect = newFrame
-            }
-        }
-        .animation(DSMotion.quickFade, value: isSubmitLocalEnabled)
-    }
-
     private var isSSOOnly: Bool {
         !isLocalEnabled
     }
@@ -362,5 +358,35 @@ struct LoginCredentialsPage: View {
         let wasFocused = focusedField != nil
         focusedField = nil
         LoginKeyboard.send(action, to: store, afterDismissing: wasFocused)
+    }
+}
+
+extension LoginCredentialsPage {
+    private var continueButton: some View {
+        let phase = store.currentPage == .secondFactor ? .codeRequired : store.submitPhase
+        let isCollapsed = phase != .idle
+        return DSAnimatedButton(
+            phase: phase,
+            isCollapsed: isCollapsed,
+            // `.primary` (accent) through success too, so the circle `AppView` grows out of
+            // the collapsed button reads as the same object flooding the screen.
+            style: phase.buttonStyle,
+            size: .medium,
+            action: { submit(.continueButtonTapped) }
+        ) {
+            LoginPhaseGlyph(
+                glyph: phase.glyph,
+                idleTitle: L10n.Login.submit,
+                successColor: phase == .codeRequired ? .white : .onAccent
+            )
+        }
+        .disabled(!isSubmitLocalEnabled && phase == .idle)
+        .accessibilityIdentifier(AccessibilityIdentifiers.Login.submitButton)
+        .onGeometryChange(for: CGRect.self, of: { $0.frame(in: .named(LoginCoordinateSpace.root)) }) { newFrame in
+            if newFrame != .zero {
+                submitButtonRect = newFrame
+            }
+        }
+        .animation(DSMotion.quickFade, value: isSubmitLocalEnabled)
     }
 }

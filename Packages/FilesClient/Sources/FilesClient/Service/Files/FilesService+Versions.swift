@@ -65,13 +65,15 @@ extension FilesService {
     /// `POST /api/versions/:id/copy` with `{ path, destination }`: a new file in `destination`,
     /// named after the version. Returns the new file's path.
     func copyVersion(serverURL: URL, path: String, versionID: String, destination: String) async throws -> String {
-        var request = Self.makeRequest(
+        let request = try Self.jsonRequest(
             url: Self.versionURL(serverURL, versionID, VersionRoute.copy),
             method: .post,
-            isMutation: true
+            isMutation: true,
+            body: VersionCopyBody(
+                path: path,
+                destination: destination
+            )
         )
-        request.setJSONContentType()
-        request.httpBody = try Self.encode(VersionCopyBody(path: path, destination: destination))
         return try await sendReportingMessage(request, decoding: VersionCopyResponse.self).path
     }
 
@@ -124,13 +126,12 @@ extension FilesService {
     private func sendVersionWrite(
         _ serverURL: URL, _ versionID: String, _ action: String?, method: HTTPMethod, body: some Encodable
     ) async throws {
-        var request = Self.makeRequest(
+        let request = try Self.jsonRequest(
             url: Self.versionURL(serverURL, versionID, action),
             method: method,
-            isMutation: true
+            isMutation: true,
+            body: body
         )
-        request.setJSONContentType()
-        request.httpBody = try Self.encode(body)
         let (data, response) = try await performSend(request)
         try Self.validateReportingMessage(data, response)
     }

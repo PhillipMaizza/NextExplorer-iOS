@@ -84,7 +84,7 @@
         @State private var text: String?
 
         private var isText: Bool {
-            PreviewKind(item) == .text && item.size <= MacPeekContent.Kind.maxTextBytes
+            PreviewKind(item) == .text && item.size <= PreviewKind.maxTextBytes
         }
 
         var body: some View {

@@ -44,16 +44,6 @@ public struct ThumbnailCache: Sendable {
 }
 
 extension ThumbnailCache: DependencyKey {
-    /// Hard ceiling on a single thumbnail response. `thumbnailURL` can fall back to
-    /// `GET /api/preview?path=...`, i.e. a full size original, and a hostile or misconfigured
-    /// server can point it anywhere, so an uncapped buffer here is an OOM vector per grid cell.
-    /// Matches NetworkClient's own in memory response cap.
-    private static let maxResponseBytes = 32 * ByteSize.mebibyte
-
-    private static func hexDigest(of string: String) -> String {
-        string.sha256Hex()
-    }
-
     private static func previewCacheSubdirectory(_ name: String) throws -> URL {
         let cachesDirectory = try FileManager.default.url(
             for: .cachesDirectory,
@@ -67,18 +57,18 @@ extension ThumbnailCache: DependencyKey {
 
     private static func cacheFileURL(for url: URL) throws -> URL {
         try previewCacheSubdirectory(CacheLayout.thumbnailsDirectoryName)
-            .appendingPathComponent(CacheAccountScope.scopedFileName(hexDigest(of: url.absoluteString)))
+            .appendingPathComponent(CacheAccountScope.scopedFileName(url.absoluteString.sha256Hex()))
     }
 
     private static func resolutionRecordURL(for path: String) throws -> URL {
         try previewCacheSubdirectory(CacheLayout.thumbnailURLsDirectoryName)
-            .appendingPathComponent(CacheAccountScope.scopedFileName(hexDigest(of: path)))
+            .appendingPathComponent(CacheAccountScope.scopedFileName(path.sha256Hex()))
     }
 
     private static let resolutionRecordSeparator = "\u{0}"
     /// How long "this file has no thumbnail" is believed. Older releases wrote that verdict for a
     /// thumbnail the server had only not made yet, so it is checked again after this.
-    static let emptyRecordLifetime: TimeInterval = 3600
+    static let emptyRecordLifetime: TimeInterval = .hour
 
     public static var liveValue: ThumbnailCache {
         @Dependency(\.networkClient) var networkClient
@@ -102,7 +92,10 @@ extension ThumbnailCache: DependencyKey {
             throw URLError(.badServerResponse)
         }
         let downloadedSize = (try? downloadedURL.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0
-        guard downloadedSize <= maxResponseBytes else {
+        // Hard ceiling on a single thumbnail response. `thumbnailURL` can fall back to
+        // `GET /api/preview?path=...`, i.e. a full size original, and a hostile or misconfigured
+        // server can point it anywhere, so an uncapped buffer here is an OOM vector per grid cell.
+        guard downloadedSize <= NetworkClient.defaultMaxInMemoryResponseBytes else {
             throw URLError(.dataLengthExceedsMaximum)
         }
         try FileManager.default.createDirectory(

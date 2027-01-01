@@ -177,13 +177,9 @@ public enum Typography {
     public enum TextStyle {
         /// Primary text on a plain surface (the app background or a card).
         case primaryOnSurface
-        /// Primary text on a filled accent surface (a filled button), inverted for contrast.
-        case primaryOnAccent
         case secondary
         case tertiary
-        case disabled
         case inverted
-        case invertedSecondary
         case success
         case link
         case error
@@ -193,12 +189,9 @@ public enum Typography {
         public var color: Color {
             switch self {
             case .primaryOnSurface: .primaryDS
-            case .primaryOnAccent: .primaryInverted
             case .secondary: .secondaryText
             case .tertiary: .tertiaryText
-            case .disabled: .disabledText
             case .inverted: .primaryInverted
-            case .invertedSecondary: .secondaryInverted
             case .success: .positiveText
             case .link: .accentText
             case .error: .negativeText
@@ -249,7 +242,6 @@ private extension Typography.TextStyle {
         switch self {
         case .secondary: .regularChromeSecondary
         case .tertiary: .regularChromeTertiary
-        case .disabled: .regularChromeDisabled
         default: color
         }
     }

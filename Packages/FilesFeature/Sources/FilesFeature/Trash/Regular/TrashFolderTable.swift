@@ -124,8 +124,6 @@ struct TrashFolderTable: View {
             .backgroundGradient()
             .measuredTableWidth($width)
             .clipped()
-            .focused($isFocused)
-            .focusEffectDisabled()
             .focusedWhenOnTop($isFocused)
             .disabled(store.restore.isRestoring)
             .onChange(of: store.entries) { _, entries in

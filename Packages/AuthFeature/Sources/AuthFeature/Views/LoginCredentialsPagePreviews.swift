@@ -30,6 +30,7 @@ private func credentialsPreview(
         ssoButtonRect: .constant(.zero),
         presentation: presentation
     )
+    .environment(\.screen, presentation.isAddAccount ? .padPortrait : .phone)
 }
 
 #Preview("Password") {

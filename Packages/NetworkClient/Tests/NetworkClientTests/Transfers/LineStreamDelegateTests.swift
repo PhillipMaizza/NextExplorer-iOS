@@ -1,3 +1,4 @@
+import Dependencies
 import Foundation
 @testable import NetworkClient
 import Testing
@@ -13,8 +14,8 @@ struct LineStreamDelegateTests {
     private let session = URLSession(configuration: .ephemeral)
 
     private func delegate(
-        lines: LockIsolatedBox<[String]>,
-        result: LockIsolatedBox<Result<Data, Error>?>
+        lines: LockIsolated<[String]>,
+        result: LockIsolated<Result<Data, Error>?>
     ) -> LineStreamDelegate {
         LineStreamDelegate(
             maxBytes: Constants.maxBytes,
@@ -25,8 +26,8 @@ struct LineStreamDelegateTests {
 
     @Test("A line split across two chunks is reported once, whole, and the body is kept")
     func joinsSplitLines() throws {
-        let lines = LockIsolatedBox<[String]>([])
-        let result = LockIsolatedBox<Result<Data, Error>?>(nil)
+        let lines = LockIsolated<[String]>([])
+        let result = LockIsolated<Result<Data, Error>?>(nil)
         let delegate = delegate(lines: lines, result: result)
         let task = session.dataTask(with: Constants.url)
 
@@ -41,8 +42,8 @@ struct LineStreamDelegateTests {
 
     @Test("A body over the cap stops reading and ends as too large")
     func stopsAtTheCap() {
-        let lines = LockIsolatedBox<[String]>([])
-        let result = LockIsolatedBox<Result<Data, Error>?>(nil)
+        let lines = LockIsolated<[String]>([])
+        let result = LockIsolated<Result<Data, Error>?>(nil)
         let delegate = delegate(lines: lines, result: result)
         let task = session.dataTask(with: Constants.url)
 

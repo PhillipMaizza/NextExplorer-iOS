@@ -175,8 +175,6 @@
             .measuredTableWidth($width)
             // The table's scroll view otherwise draws its header material up under the pinned title.
             .clipped()
-            .focused($isFocused)
-            .focusEffectDisabled()
             .focusedWhenOnTop($isFocused)
             .onChange(of: isPeeking) { _, isOpen in
                 isFocused = !isOpen
@@ -194,12 +192,12 @@
             // keys before `onKeyPress` sees them; live only while the table has focus.
             .openShortcut(isEnabled: isFocused) {
                 if selection.count == 1 {
-                    keyboardActions.open()
+                    keyboardActions.open?()
                 }
             }
             .onDeleteCommand {
                 if renamingItemID == nil {
-                    keyboardActions.delete()
+                    keyboardActions.delete?()
                 }
             }
             // While a name is being edited in place its field has focus inside the table, so the
@@ -207,8 +205,8 @@
             .focusedValue(\.browseKeyboardActions, renamingItemID == nil ? keyboardActions : nil)
             .focusedSceneValue(
                 \.duplicateBrowseSelection,
-                renamingItemID == nil && !selection.isEmpty && keyboardActions.canDuplicate
-                    ? FocusedMenuAction(perform: keyboardActions.duplicate)
+                renamingItemID == nil && !selection.isEmpty
+                    ? keyboardActions.duplicate.map { FocusedMenuAction(perform: $0) }
                     : nil
             )
         }
@@ -267,7 +265,7 @@
             FileItem(
                 name: SampleName.reportPDF,
                 path: "",
-                dateModified: Date().addingTimeInterval(-86_400),
+                dateModified: Date().addingTimeInterval(-TimeInterval.day),
                 size: 182_000,
                 kind: "pdf"
             ),

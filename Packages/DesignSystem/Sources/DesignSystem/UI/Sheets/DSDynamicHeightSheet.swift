@@ -5,6 +5,10 @@ import SwiftUI
     import AppKit
 #endif
 
+public enum DSSheetHeight {
+    public static let tallFraction: CGFloat = 0.9
+}
+
 /// Wraps `content` in a `ScrollView` and self measures it to drive `presentationDetents`:
 /// measuring and feeding a height into
 /// `presentationDetents` *after* a sheet is already presented doesn't reliably resize it, so
@@ -30,6 +34,7 @@ public struct DSDynamicHeightSheet<Content: View, Footer: View>: View {
     }
 
     private let maxHeightFraction: CGFloat?
+    private let dragIndicator: Visibility?
     private let content: Content
     private let footer: Footer
     @State private var contentHeight: CGFloat = 0
@@ -42,10 +47,12 @@ public struct DSDynamicHeightSheet<Content: View, Footer: View>: View {
 
     public init(
         maxHeightFraction: CGFloat? = nil,
+        dragIndicator: Visibility? = nil,
         @ViewBuilder content: () -> Content,
         @ViewBuilder footer: () -> Footer
     ) {
         self.maxHeightFraction = maxHeightFraction
+        self.dragIndicator = dragIndicator
         self.content = content()
         self.footer = footer()
     }
@@ -148,7 +155,7 @@ public struct DSDynamicHeightSheet<Content: View, Footer: View>: View {
             .background(Color.backgroundPrimary)
         #endif
             .presentationDetents(detents)
-            .presentationDragIndicator(maxHeightFraction == nil ? .hidden : .visible)
+            .presentationDragIndicator(dragIndicator ?? (maxHeightFraction == nil ? .hidden : .visible))
     }
 
     /// Fixed mode locks `contentHeight` on the first non zero reading and ignores every later
@@ -167,8 +174,13 @@ public struct DSDynamicHeightSheet<Content: View, Footer: View>: View {
 }
 
 public extension DSDynamicHeightSheet where Footer == EmptyView {
-    init(maxHeightFraction: CGFloat? = nil, @ViewBuilder content: () -> Content) {
-        self.init(maxHeightFraction: maxHeightFraction, content: content, footer: { EmptyView() })
+    init(maxHeightFraction: CGFloat? = nil, dragIndicator: Visibility? = nil, @ViewBuilder content: () -> Content) {
+        self.init(
+            maxHeightFraction: maxHeightFraction,
+            dragIndicator: dragIndicator,
+            content: content,
+            footer: { EmptyView() }
+        )
     }
 }
 

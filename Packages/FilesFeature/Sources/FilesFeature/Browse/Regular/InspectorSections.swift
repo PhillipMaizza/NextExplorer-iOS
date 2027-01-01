@@ -91,7 +91,7 @@ struct InspectorSharingSection: View {
                     : expiresAt.formatted(date: .abbreviated, time: .omitted)
             )
         }
-        return parts.joined(separator: " \u{00B7} ")
+        return parts.joined(separator: InspectorMetrics.separator)
     }
 }
 
@@ -174,7 +174,7 @@ struct InspectorPermissionsSection: View {
     }
 
     private var modeText: String {
-        "\(FilePermissions.symbolicString(from: permissions.grid)) \u{00B7} \(permissions.octalString)"
+        "\(FilePermissions.symbolicString(from: permissions.grid))\(InspectorMetrics.separator)\(permissions.octalString)"
     }
 
     private func mark(_ isAllowed: Bool) -> some View {

@@ -157,7 +157,7 @@ extension FilesService {
             return existing
         }
         guard OfflineCache.slot(for: item, create: true, scope: scope) != nil else {
-            throw FilesClientError.decoding("Could not open the offline store.")
+            throw FilesClientError.decoding(OfflineCache.openFailureMessage)
         }
         let url = serverURL.appendingPathComponent(APIPath.download)
         let request = try Self.jsonRequest(url: url, method: .post, body: DownloadRawFileBody(path: item.id))
@@ -195,7 +195,7 @@ extension FilesService {
     ) async throws -> URL {
         if !item.isDirectory, let offline = OfflineCache.localURL(for: item, scope: activeScope()) {
             let copy = FileManager.default.temporaryDirectory
-                .appendingPathComponent("\(NetworkClient.downloadTemporaryFilePrefix)\(UUID().uuidString)")
+                .appendingPathComponent(NetworkClient.temporaryDownloadName())
             do {
                 try FileManager.default.copyItem(at: offline, to: copy)
             } catch {
@@ -232,7 +232,13 @@ extension FilesService {
     ) async throws -> URL {
         let url = serverURL.appendingPathComponent(APIPath.download)
         let request = try Self.jsonRequest(url: url, method: .post, body: body)
+        return try await validatedDownload(request, onProgress: onProgress)
+    }
 
+    func validatedDownload(
+        _ request: URLRequest,
+        onProgress: @Sendable @escaping (TransferProgress) -> Void
+    ) async throws -> URL {
         let downloadedURL: URL
         let response: HTTPURLResponse
         do {

@@ -31,8 +31,9 @@ extension LoginFormFeature {
             state.code = String(text.prefix(LoginFormConstants.maxRecoveryCodeLength))
             return .none
         case .authenticator:
-            state.code = String(text.filter { Self.asciiDigits.contains($0) }.prefix(Self.authenticatorCodeLength))
-            guard state.code.count == Self.authenticatorCodeLength, state.submitPhase == .idle else { return .none }
+            state.code = CredentialRules.authenticatorCode(text)
+            guard state.code.count == CredentialRules.authenticatorCodeLength,
+                  state.submitPhase == .idle else { return .none }
             return .send(.codeSubmitButtonTapped)
         }
     }
@@ -70,6 +71,7 @@ extension LoginFormFeature {
 
     func passwordSubmitted(_ state: inout State) -> Effect<Action> {
         guard state.submitPhase != .success,
+              state.submitPhase != .codeRequired,
               state.authStatus?.isLocalEnabled == true,
               let url = Self.normalizedURL(scheme: state.scheme, host: state.host)
         else {

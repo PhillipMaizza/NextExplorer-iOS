@@ -14,13 +14,7 @@ extension FilesService {
         let asked = Array(paths.prefix(Self.folderSizeBatchLimit))
         guard !asked.isEmpty else { return [:] }
         let url = serverURL.appendingPathComponent(APIPath.folderSize).appendingPathComponent(APIPath.Component.batch)
-        var request = Self.makeRequest(url: url, method: .post)
-        request.setJSONContentType()
-        do {
-            request.httpBody = try JSONEncoder().encode(FolderSizeBatchBody(paths: asked))
-        } catch {
-            throw FilesClientError.decoding(error.localizedDescription)
-        }
+        let request = try Self.jsonRequest(url: url, method: .post, body: FolderSizeBatchBody(paths: asked))
         let results = try await send(request, decoding: FolderSizeBatchEnvelope.self).results
         return Dictionary(zip(asked, results), uniquingKeysWith: { first, _ in first })
     }

@@ -17,8 +17,7 @@ struct LocalAuthService: Sendable {
         let request = try Self.makeRequest(serverURL: serverURL, path: AuthPath.status, method: .get)
         let (data, response) = try await performSend(request)
         try Self.validate(response, unauthorizedError: .sessionExpired)
-        var status: AuthStatus
-        status = try Self.decode(AuthStatus.self, data)
+        var status = try Self.decode(AuthStatus.self, data)
         status.isRedirectedToHTTPS = Self.isRedirectedToHTTPS(requested: serverURL, answered: response.url)
         if status.isRedirectedToHTTPS {
             status.redirectedPort = Self.answeredPort(response.url)
@@ -28,9 +27,7 @@ struct LocalAuthService: Sendable {
 
     func branding(serverURL: URL) async throws -> Branding {
         let request = try Self.makeRequest(serverURL: serverURL, path: AuthPath.branding, method: .get)
-        let (data, response) = try await performSend(request)
-        try Self.validate(response, unauthorizedError: .sessionExpired)
-        return try Self.decode(Branding.self, data)
+        return try await send(request, decoding: Branding.self)
     }
 
     private static func decode<T: Decodable>(_: T.Type, _ data: Data) throws -> T {
@@ -49,12 +46,10 @@ struct LocalAuthService: Sendable {
         }
     }
 
-    private static let defaultHTTPSPort = 443
-
     /// The port to keep when the server answered from https: the one it answered on, or `nil` for
     /// the default, so a redirect from `http://host:8080` to `https://host` does not keep `:8080`.
     static func answeredPort(_ answered: URL?) -> Int? {
-        guard let port = answered?.port, port != defaultHTTPSPort else { return nil }
+        guard let port = answered?.port, port != DefaultPort.https else { return nil }
         return port
     }
 
@@ -99,12 +94,7 @@ struct LocalAuthService: Sendable {
             throw errorCode == Self.invalidTOTPCode ? AuthClientError.invalidCode : AuthClientError.secondFactorExpired
         }
         try Self.validate(response, unauthorizedError: .secondFactorExpired)
-        let envelope: UserEnvelope
-        do {
-            envelope = try JSONDecoder().decode(UserEnvelope.self, from: data)
-        } catch {
-            throw AuthClientError.decoding(error.localizedDescription)
-        }
+        let envelope = try Self.decode(UserEnvelope.self, data)
         guard let user = envelope.user else {
             throw AuthClientError.decoding("code response had no user")
         }
@@ -139,12 +129,7 @@ struct LocalAuthService: Sendable {
         Self.prepareSignIn(&request, sending: [])
         let (data, response) = try await performSend(request)
         try Self.validate(response, unauthorizedError: unauthorizedError)
-        let envelope: UserEnvelope
-        do {
-            envelope = try JSONDecoder().decode(UserEnvelope.self, from: data)
-        } catch {
-            throw AuthClientError.decoding(error.localizedDescription)
-        }
+        let envelope = try Self.decode(UserEnvelope.self, data)
         return (envelope, Self.sessionCookies(in: response, for: serverURL))
     }
 

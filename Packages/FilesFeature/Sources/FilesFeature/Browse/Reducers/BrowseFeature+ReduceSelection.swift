@@ -19,11 +19,7 @@ extension BrowseFeature {
             return .none
 
         case let .itemSelectionToggled(id):
-            if state.selectedItemIDs.contains(id) {
-                state.selectedItemIDs.remove(id)
-            } else {
-                state.selectedItemIDs.insert(id)
-            }
+            state.selectedItemIDs.formSymmetricDifference([id])
             return .none
 
         case let .selectionSwept(ids):

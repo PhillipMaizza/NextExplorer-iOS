@@ -4,10 +4,6 @@
     import Localization
     import SwiftUI
 
-    private enum Metrics {
-        static let locationColumnMinWidth: CGFloat = 200
-    }
-
     /// Browse search results as a Mac table, like the folder it searches: the name with the
     /// matched line under it, and where the hit lives. Double click or Return opens it. Results kept
     /// on this device head the table under "On device", the rest follow under "Remote".
@@ -50,7 +46,7 @@
                         .truncationMode(.head)
                         .foregroundStyle(.secondary)
                 }
-                .width(min: Metrics.locationColumnMinWidth)
+                .width(min: BrowseTableMetrics.listLocationColumnMinWidth)
             } rows: {
                 if !lanes.isEmpty {
                     ForEach(lanes.filter(\.isShown)) { lane in

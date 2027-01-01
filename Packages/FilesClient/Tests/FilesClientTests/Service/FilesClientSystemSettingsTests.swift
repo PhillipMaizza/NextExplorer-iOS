@@ -58,7 +58,7 @@ extension FilesClientLiveTests {
             try stub(statusCode: 200, body: FilesClientFixture.activityLogEnabledEmpty.string())
 
             _ = try await makeClient().fetchActivity(
-                serverURL, ActivityFilter(action: "file.delete", outcome: .refused, query: " a+b&c "),
+                serverURL, ActivityFilter(action: TestActivity.fileDelete, outcome: .refused, query: " a+b&c "),
                 "2026-11-11T07:10:00.000Z"
             )
 
@@ -72,7 +72,7 @@ extension FilesClientLiveTests {
                         $0.value ?? ""
                     ) }
                 )
-            #expect(items["action"] == "file.delete")
+            #expect(items["action"] == TestActivity.fileDelete)
             #expect(items["outcome"] == "refused")
             #expect(items["q"] == "a+b&c")
             #expect(items["before"] == "2026-11-11T07:10:00.000Z")

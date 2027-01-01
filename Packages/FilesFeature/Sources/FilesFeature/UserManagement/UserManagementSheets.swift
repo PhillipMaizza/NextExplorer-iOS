@@ -7,7 +7,6 @@ import SwiftUI
 private enum Metrics {
     static let sheetContentSpacing: CGFloat = .space24
     static let sheetHorizontalPadding: CGFloat = .space24
-    static let sheetMaxHeightFraction: CGFloat = 0.9
 }
 
 // MARK: Create User sheet
@@ -17,7 +16,7 @@ struct CreateUserSheet: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        DSDynamicHeightSheet(maxHeightFraction: Metrics.sheetMaxHeightFraction) {
+        DSDynamicHeightSheet(maxHeightFraction: DSSheetHeight.tallFraction) {
             VStack(alignment: .leading, spacing: Metrics.sheetContentSpacing) {
                 DSSheetHeader(
                     icon: IconKit.people,
@@ -102,7 +101,7 @@ struct SetPasswordSheet: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        DSDynamicHeightSheet(maxHeightFraction: Metrics.sheetMaxHeightFraction) {
+        DSDynamicHeightSheet(maxHeightFraction: DSSheetHeight.tallFraction) {
             VStack(alignment: .leading, spacing: Metrics.sheetContentSpacing) {
                 DSSheetHeader(
                     icon: IconKit.key,

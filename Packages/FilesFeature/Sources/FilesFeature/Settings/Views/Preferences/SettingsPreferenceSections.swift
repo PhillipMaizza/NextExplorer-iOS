@@ -5,10 +5,6 @@ import DesignSystem
 import Localization
 import SwiftUI
 
-private enum Constants {
-    static let rowIconSize: CGFloat = .iconSmall
-}
-
 /// View local settings search: hides individual preference rows, and whole sections once none
 /// of their rows match. Empty query shows everything and rereveals the contextual sections.
 struct SettingsSearchFilter {
@@ -174,7 +170,7 @@ struct DisplaySettingsSection: View {
                                 .resizable()
                                 .scaledToFit()
                                 .foregroundStyle(Color.secondaryDS)
-                                .frame(width: Constants.rowIconSize, height: Constants.rowIconSize)
+                                .frame(width: .iconSmall, height: .iconSmall)
                         }
                     }
                     .tint(Color.secondaryDS)
@@ -200,7 +196,7 @@ struct DisplaySettingsSection: View {
                                 .resizable()
                                 .scaledToFit()
                                 .foregroundStyle(Color.secondaryDS)
-                                .frame(width: Constants.rowIconSize, height: Constants.rowIconSize)
+                                .frame(width: .iconSmall, height: .iconSmall)
                         }
                     }
                     .tint(Color.secondaryDS)
@@ -332,7 +328,7 @@ struct LegalSettingsSection: View {
                     .resizable()
                     .scaledToFit()
                     .foregroundStyle(Color.secondaryDS)
-                    .frame(width: Constants.rowIconSize, height: Constants.rowIconSize)
+                    .frame(width: .iconSmall, height: .iconSmall)
             }
             .fullRowHitArea()
         }

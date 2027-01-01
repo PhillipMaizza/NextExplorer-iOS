@@ -16,7 +16,6 @@
             case wholeFile
             case summary
 
-            static let maxTextBytes: Int64 = .init(2 * ByteSize.mebibyte)
             static let byteLimit: Int64 = .init(100 * ByteSize.mebibyte)
 
             init(_ item: FileItem, isSavedOffline: Bool) {
@@ -35,7 +34,7 @@
                 switch PreviewKind(item) {
                 case .image: return .image
                 case .media: return .media
-                case .text where item.size <= maxTextBytes: return .text
+                case .text where item.size <= PreviewKind.maxTextBytes: return .text
                 case .document: return .document
                 case .archive, .unsupported: return .summary
                 default: return .wholeFile
@@ -83,23 +82,7 @@
                     playback = .playing
                 }
             case .text:
-                GalleryFetchedPage(
-                    isNear: true,
-                    failureMessage: L10n.TextPreview.loadFailed,
-                    fetch: { [filesClient, serverURL, path = item.id] in
-                        try await filesClient.fetchTextContent(serverURL, path)
-                    },
-                    content: { text in
-                        TextDocumentBody(
-                            item: item,
-                            serverURL: serverURL,
-                            kind: item.kind,
-                            content: text,
-                            text: .constant(text)
-                        )
-                        .padding(.space16)
-                    }
-                )
+                RemoteTextPreview(item: item, serverURL: serverURL, inset: .space16)
             case .document:
                 GalleryFetchedPage(
                     isNear: true,

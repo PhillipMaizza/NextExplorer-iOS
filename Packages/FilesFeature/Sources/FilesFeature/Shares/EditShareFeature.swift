@@ -106,7 +106,7 @@ public struct EditShareFeature {
         Reduce { state, action in
             switch action {
             case .task:
-                return loadUsersIfNeeded(&state)
+                return state.loadUsersIfNeeded(filesClient, as: Action.shareableUsersResponse)
 
             case let .labelChanged(label):
                 state.label = label
@@ -115,7 +115,6 @@ public struct EditShareFeature {
             case let .accessChoiceChanged(choice):
                 state.permissions = choice.applied(to: state.permissions, from: state.accessChoice)
                 state.accessChoice = choice
-                state.errorMessage = nil
                 state.errorMessage = nil
                 return .none
 
@@ -126,7 +125,7 @@ public struct EditShareFeature {
             case let .targetChanged(target):
                 state.target = target
                 state.errorMessage = nil
-                return loadUsersIfNeeded(&state)
+                return state.loadUsersIfNeeded(filesClient, as: Action.shareableUsersResponse)
 
             case let .shareableUsersResponse(result):
                 state.apply(shareableUsers: result)
@@ -241,19 +240,6 @@ public struct EditShareFeature {
             case .delegate:
                 return .none
             }
-        }
-    }
-
-    /// Specific users needs the list of people to pick from; it loads once per page.
-    private func loadUsersIfNeeded(_ state: inout State) -> Effect<Action> {
-        guard state.target == .users, state.usersPhase.shouldLoadOnAppear else { return .none }
-        state.usersPhase = .loading
-        let serverURL = state.serverURL
-        let filesClient = filesClient
-        return .run { send in
-            try await send(.shareableUsersResponse(apiResult {
-                try await filesClient.shareableUsers(serverURL)
-            }))
         }
     }
 

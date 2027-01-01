@@ -1,6 +1,5 @@
 #if os(macOS)
     import AppStorageKeys
-    import Localization
     import SwiftUI
 
     public extension View {
@@ -16,13 +15,8 @@
         @AppStorage(AppStorageKeys.appLanguage) private var appLanguage = ""
 
         func body(content: Content) -> some View {
-            let language = appLanguage.isEmpty ? nil : appLanguage
             content
-                .environment(\.locale, language.map(Locale.init(identifier:)) ?? .autoupdatingCurrent)
-                .environment(
-                    \.layoutDirection,
-                    LocalizationOverride.usesRightToLeftLayout(selectedLanguage: language) ? .rightToLeft : .leftToRight
-                )
+                .languageEnvironment(appLanguage.isEmpty ? nil : appLanguage)
                 .id(appLanguage)
         }
     }

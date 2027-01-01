@@ -18,6 +18,7 @@ public enum IconKit {
     public static let back = Image(systemName: "chevron.backward")
     public static let envelope = Image(systemName: "envelope")
     public static let lock = Image("lock", bundle: .module).renderingMode(.template)
+    public static let lockOpen = Image("lockOpen", bundle: .module).renderingMode(.template)
     public static let eye = Image("eye", bundle: .module).renderingMode(.template)
     public static let eyeSlash = Image("eyeSlash", bundle: .module).renderingMode(.template)
     public static let person = Image(systemName: "person")

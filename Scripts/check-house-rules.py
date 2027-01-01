@@ -11,6 +11,8 @@ or an oversized file grows, so older code is never blocked; it is fixed when tou
   loading flags         a stored isLoading or hasLoaded; model a DataPhase
   negated platform      #if !os(...); name the platform
   byte streaming        URLSession bytes; download the file instead
+  repeated literal      seconds per hour or day, the middle dot separator or a numeric status check
+                        written again beside the constant that already names it
   raw right click       .rightClick() in a Mac UI test outside MacUITestCase; go through
                         openContextMenu, which scrolls the row in and reads the panel by its identifier
   bool name             a stored Bool not named as a question (is, has, should, can, did...); a server
@@ -20,6 +22,7 @@ or an oversized file grows, so older code is never blocked; it is fixed when tou
                         a reducer state, model or class counts its stored vars. Inputs (let, bindings,
                         environment, storage, focus), Codable wire models and the CoreModels and client
                         packages do not count
+                        (--base also scans the whole tree: only the types in INDEPENDENT_FLAGS pass)
   view size             a view file over 400 lines, newly or growing
   test size             a test file over 600 lines, newly or growing
   missing preview       a new file declaring a View without a #Preview
@@ -83,8 +86,24 @@ INPUT_WRAPPERS = re.compile(r"@(Binding|Environment|AppStorage|SceneStorage|Focu
 VIEW_LIKE = re.compile(r":[^{]*\b(View|ViewModifier|\w*Style|Layout|Shape|\w*Representable|App|Scene)\b")
 WIRE_MODEL = re.compile(r"\b(Codable|Decodable|Encodable)\b")
 DATA_PACKAGES = ("Packages/CoreModels/", "Packages/FilesClient/", "Packages/AuthClient/", "Packages/NetworkClient/")
+# Types whose flags are independent of each other, so no enum fits. (file name, type): why.
+INDEPENDENT_FLAGS = {
+    ("FileItemActions.swift", "FileItemActions"): "one capability per menu action",
+    ("SelectionActionsMenu.swift", "Availability"): "one capability per menu action",
+    ("VLCPlaybackController.swift", "VLCPlaybackController"): "scrubbing happens while playing or paused",
+    ("CodeEditorView.swift", "Coordinator"): "a reentrancy guard and a first layout latch",
+    ("CreateShareLinkFeature.swift", "State"): "form toggles, and an input beside its answer",
+    ("TrashFeature.swift", "State"): "a server setting and the select mode",
+    ("UserManagementFeature.swift", "CreateUserState"): "a form field and its submission",
+}
 NEGATED_PLATFORM = re.compile(r"#(if|elseif)\s+!os\(")
 ITEM_REBUILD = re.compile(r"\bsupportsThumbnail:\s*\w+\.supportsThumbnail\b")
+# Values that already have one home, and the file that is that home.
+SHARED_LITERALS = (
+    (re.compile(r"(?<![\w.])(86_?400|3_?600)(?![\w.])|\b60 \* 60\b"), "TimeInterval.hour or .day", "Support/ByteSize.swift"),
+    (re.compile(r'"[^"]*(\u00b7|\\u\{00B7\})[^"]*"'), "InspectorMetrics.separator", "UI/Regular/InspectorKit.swift"),
+    (re.compile(r"\bstatusCode\s*[=!]=\s*\d{3}\b"), "an HTTPStatus case", "HTTPStatus.swift"),
+)
 BYTE_STREAM = re.compile(r"URLSession\.bytes|\.bytes\((for|from):")
 RIGHT_CLICK = re.compile(r"\.rightClick\(\)")
 MAC_UI_HELPERS = "NextExplorerUITests/MacUITestCase.swift"
@@ -190,6 +209,9 @@ def check_lines(path, lines, content, denylist):
                 findings.append(f"{where}: literal equal to a DS token, use the token: {text.strip()}")
             if SYMBOL_LITERAL.search(code) and not in_preview and not path.endswith(ICON_CATALOG):
                 findings.append(f"{where}: symbol name literal, add it to IconKit: {text.strip()}")
+            for pattern, home, owner in SHARED_LITERALS:
+                if pattern.search(code) and not in_preview and not path.endswith(owner):
+                    findings.append(f"{where}: repeated literal, use {home}: {text.strip()}")
             if ITEM_REBUILD.search(code):
                 findings.append(f"{where}: FileItem rebuilt field by field drops fields, use changing(...)")
             if LOADING_FLAG.search(code) and "{" not in code:
@@ -267,6 +289,26 @@ def check_flag_clusters(path, lines, content):
                     f"{path}:{number}: {type_name} holds {len(bools)} stored Bools ({names}); "
                     "model the states as one enum (a state machine)"
                 )
+    return findings
+
+
+def check_all_flags(sources):
+    """Every flag cluster in `sources` ({path: content}), not only changed ones, and every allowance no
+    cluster uses any more."""
+    findings, used = [], set()
+    for path, content in sorted(sources.items()):
+        if not is_source(path) or path.startswith(DATA_PACKAGES) or "/Playground/" in path:
+            continue
+        for type_name, bools in stored_bools(content).items():
+            if len(bools) < 2:
+                continue
+            key = (path.rsplit("/", 1)[-1], type_name)
+            if key in INDEPENDENT_FLAGS:
+                used.add(key)
+            else:
+                names = ", ".join(name for _, name in bools)
+                findings.append(f"{path}:{bools[1][0]}: {type_name} holds {names}; model the states as one enum")
+    findings += [f"{name}: {kind} no longer needs its flag allowance" for name, kind in INDEPENDENT_FLAGS if (name, kind) not in used]
     return findings
 
 
@@ -494,6 +536,8 @@ def main():
             return 0
         findings, changed = check_change([f"{base}...HEAD"], lambda p: f"{base}:{p}", lambda p: f"HEAD:{p}", denylist)
         findings += check_localization(changed, "HEAD")
+        swift = git("ls-files", "*.swift").split()
+        findings += check_all_flags({path: blob(f"HEAD:{path}") or "" for path in swift})
         findings += check_comments(changed, "HEAD")
         for sha in git("rev-list", "--no-merges", f"{base}..HEAD").split():
             for finding in check_commit_message(git("log", "-1", "--format=%B", sha), denylist):

@@ -57,8 +57,8 @@ struct TipJarFeatureTests {
         } withDependencies: {
             $0.storeKitTipClient.purchase = { _ in .success }
         }
-        await store.send(.tipTapped(TipProductID.coffee)) { $0.purchasingID = TipProductID.coffee }
-        await store.receive(\.purchaseResponse) { $0.purchasingID = nil }
+        await store.send(.tipTapped(TipProductID.coffee)) { $0.purchase = .purchasing(TipProductID.coffee) }
+        await store.receive(\.purchaseResponse) { $0.purchase = .idle }
         await store.receive(\.delegate)
     }
 
@@ -71,8 +71,8 @@ struct TipJarFeatureTests {
         } withDependencies: {
             $0.storeKitTipClient.purchase = { _ in .userCancelled }
         }
-        await store.send(.tipTapped(TipProductID.cake)) { $0.purchasingID = TipProductID.cake }
-        await store.receive(\.purchaseResponse) { $0.purchasingID = nil }
+        await store.send(.tipTapped(TipProductID.cake)) { $0.purchase = .purchasing(TipProductID.cake) }
+        await store.receive(\.purchaseResponse) { $0.purchase = .idle }
     }
 
     @Test("tip failure: surfaces the localized error and clears the spinner")
@@ -84,10 +84,9 @@ struct TipJarFeatureTests {
         } withDependencies: {
             $0.storeKitTipClient.purchase = { _ in throw TipError.unverified }
         }
-        await store.send(.tipTapped(TipProductID.generous)) { $0.purchasingID = TipProductID.generous }
+        await store.send(.tipTapped(TipProductID.generous)) { $0.purchase = .purchasing(TipProductID.generous) }
         await store.receive(\.purchaseFailed) {
-            $0.purchasingID = nil
-            $0.errorMessage = L10n.TipJar.errorPurchase
+            $0.purchase = .failed(L10n.TipJar.errorPurchase)
         }
     }
 
@@ -100,10 +99,9 @@ struct TipJarFeatureTests {
         } withDependencies: {
             $0.storeKitTipClient.purchase = { _ in .pending }
         }
-        await store.send(.tipTapped(TipProductID.coffee)) { $0.purchasingID = TipProductID.coffee }
+        await store.send(.tipTapped(TipProductID.coffee)) { $0.purchase = .purchasing(TipProductID.coffee) }
         await store.receive(\.purchaseResponse) {
-            $0.purchasingID = nil
-            $0.noticeMessage = L10n.TipJar.pending
+            $0.purchase = .pending
         }
     }
 
@@ -111,7 +109,7 @@ struct TipJarFeatureTests {
     func singleInFlight() async {
         let store = TestStore(
             initialState: TipJarFeature.State(
-                productsPhase: .loaded, products: sample, purchasingID: TipProductID.coffee
+                productsPhase: .loaded, products: sample, purchase: .purchasing(TipProductID.coffee)
             )
         ) {
             TipJarFeature()

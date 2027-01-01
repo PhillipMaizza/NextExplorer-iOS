@@ -15,6 +15,9 @@ public struct ThumbnailSettings: Equatable, Sendable, Decodable {
     public static let sizeRange = 64 ... 1024
     public static let qualityRange = 1 ... 100
     public static let concurrencyRange = 1 ... 50
+    public static let sizeStep = 8
+    public static let qualityStep = 5
+    public static let concurrencyStep = 1
 
     public init(isEnabled: Bool = true, size: Int = 200, quality: Int = 70, concurrency: Int = 10) {
         self.isEnabled = isEnabled

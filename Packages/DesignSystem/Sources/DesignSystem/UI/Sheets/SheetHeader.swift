@@ -9,8 +9,7 @@ private enum Constants {
 /// optional `.headline3` title underneath in the primary text color; only the icon takes `tint`.
 ///
 /// Place it as the first child of the sheet's content stack; the stack's own spacing then
-/// separates the header from the first field. Full screen covers over media use
-/// `DSCloseButton` (frosted) instead: this is for opaque card sheets only.
+/// separates the header from the first field.
 ///
 /// `closeAccessibilityLabel` defaults to the English "Close"; localized call sites pass
 /// their own `L10n` string so DesignSystem stays free of an app copy dependency.
@@ -55,7 +54,11 @@ public struct DSSheetHeader: View {
         VStack(alignment: .leading, spacing: .space16) {
             HStack(spacing: .space8) {
                 if let back {
-                    circleButton(IconKit.back, label: back.accessibilityLabel, action: back.action)
+                    DSCloseButton(
+                        icon: IconKit.back,
+                        accessibilityLabel: back.accessibilityLabel,
+                        action: back.action
+                    )
                 } else if let leading {
                     leading
                 } else {
@@ -68,7 +71,7 @@ public struct DSSheetHeader: View {
 
                 Spacer(minLength: .space8)
 
-                DSCloseButton(style: .sheet, accessibilityLabel: closeAccessibilityLabel, action: onClose)
+                DSCloseButton(accessibilityLabel: closeAccessibilityLabel, action: onClose)
             }
 
             if let title {
@@ -78,21 +81,6 @@ public struct DSSheetHeader: View {
                     .lineLimit(Constants.titleLineLimit)
             }
         }
-    }
-
-    private func circleButton(_ glyph: Image, label: String, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            glyph
-                .resizable()
-                .scaledToFit()
-                .foregroundStyle(Color.primaryDS)
-                .frame(width: .iconXSmall, height: .iconXSmall)
-                .padding(.space8)
-                .background(Circle().fill(Color.backgroundSecondary))
-                .dsMinimumHitTarget()
-        }
-        .buttonStyle(DSPressableButtonStyle())
-        .accessibilityLabel(label)
     }
 }
 

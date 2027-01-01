@@ -212,77 +212,54 @@ public struct MainTabView: View {
         #endif
     }
 
+    private func label(_ tab: MainTabFeature.Tab) -> some View {
+        MainTabBarLabel(tab: tab, isSelected: store.selectedTab == tab, shouldShowTitle: shouldShowTabLabels)
+    }
+
     private var tabs: some View {
         TabView(selection: Binding(
             get: { store.phoneTab },
             set: { store.send(.tabSelected($0)) }
         )) {
             Tab(value: MainTabFeature.Tab.browse) {
-                BrowseTabView(store: store.scope(state: \.browse, action: \.browse))
+                MainTabSection(store: store, tab: .browse)
             } label: {
-                MainTabBarLabel(
-                    tab: .browse,
-                    isSelected: store.selectedTab == .browse,
-                    shouldShowTitle: shouldShowTabLabels
-                )
+                label(.browse)
             }
 
             Tab(value: MainTabFeature.Tab.favorites) {
                 if visitedTabs.contains(.favorites) {
-                    FavoritesView(store: store.scope(state: \.favorites, action: \.favorites))
+                    MainTabSection(store: store, tab: .favorites)
                 }
             } label: {
-                MainTabBarLabel(
-                    tab: .favorites,
-                    isSelected: store.selectedTab == .favorites,
-                    shouldShowTitle: shouldShowTabLabels
-                )
+                label(.favorites)
             }
 
             Tab(value: MainTabFeature.Tab.shared) {
                 if visitedTabs.contains(.shared) {
-                    SharedView(
-                        store: store.scope(state: \.shared, action: \.shared),
-                        folders: store.scope(state: \.sharedBrowse, action: \.sharedBrowse)
-                    )
+                    MainTabSection(store: store, tab: .shared)
                 }
             } label: {
-                MainTabBarLabel(
-                    tab: .shared,
-                    isSelected: store.selectedTab == .shared,
-                    shouldShowTitle: shouldShowTabLabels
-                )
+                label(.shared)
             }
 
             Tab(value: MainTabFeature.Tab.downloads) {
                 if visitedTabs.contains(.downloads) {
-                    OfflineTabView(
-                        store: store.scope(state: \.downloads, action: \.downloads),
-                        offlineStore: store.scope(state: \.offlineManage, action: \.offlineManage),
-                        favorites: store.favorites.favorites
-                    )
+                    MainTabSection(store: store, tab: .downloads)
                 }
             } label: {
-                MainTabBarLabel(
-                    tab: .downloads,
-                    isSelected: store.selectedTab == .downloads,
-                    shouldShowTitle: shouldShowTabLabels
-                )
-                .accessibilityValue(store.hasUnseenOfflineFiles ? L10n.Offline.newFilesBadge : "")
+                label(.downloads)
+                    .accessibilityValue(store.hasUnseenOfflineFiles ? L10n.Offline.newFilesBadge : "")
             }
             // An empty badge is the tab bar's dot: new files were kept since Offline was last opened.
             .badge(store.hasUnseenOfflineFiles ? Text(verbatim: "") : nil)
 
             Tab(value: MainTabFeature.Tab.settings) {
                 if visitedTabs.contains(.settings) {
-                    SettingsView(store: store.scope(state: \.settings, action: \.settings))
+                    MainTabSection(store: store, tab: .settings)
                 }
             } label: {
-                MainTabBarLabel(
-                    tab: .settings,
-                    isSelected: store.selectedTab == .settings,
-                    shouldShowTitle: shouldShowTabLabels
-                )
+                label(.settings)
             }
         }
         .tint(Color.accent)

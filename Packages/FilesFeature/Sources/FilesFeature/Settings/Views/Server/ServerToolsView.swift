@@ -50,7 +50,7 @@ extension ServerCapability {
         if !missingFormats.isEmpty {
             parts.append(L10n.ServerTools.missingFormats(missingFormats.joined(separator: ", ")))
         }
-        return parts.isEmpty ? nil : parts.joined(separator: " · ")
+        return parts.isEmpty ? nil : parts.joined(separator: InspectorMetrics.separator)
     }
 }
 

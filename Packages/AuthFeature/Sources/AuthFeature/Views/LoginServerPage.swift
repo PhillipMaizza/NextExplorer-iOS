@@ -1,3 +1,4 @@
+import ClientCertificateFeature
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
@@ -28,6 +29,7 @@ struct LoginServerPage: View {
     var presentation = LoginPresentation.firstLaunch
 
     @FocusState private var isHostFocused: Bool
+    @Environment(\.screen) private var screen
     /// Only floors the centered content's `minHeight`.
     @State private var serverScrollHeight: CGFloat = 0
 
@@ -47,7 +49,7 @@ struct LoginServerPage: View {
                 }
                 .onGeometryChange(for: CGFloat.self, of: \.size.height) { serverScrollHeight = $0 }
                 .scrollDismissesKeyboard(.immediately)
-                .background { LoginPageSurface() }
+                .background(Color.regularCard)
             }
         }
         .animation(DSMotion.stateFade, value: store.host.isEmpty)
@@ -57,7 +59,7 @@ struct LoginServerPage: View {
     private func dialog(onCancel: @escaping () -> Void) -> some View {
         VStack(alignment: .leading, spacing: FormSheetMetrics.spacing) {
             DialogHeading(title: L10n.Settings.addAccount, message: L10n.Login.serverSubtitle)
-            addressField
+            addressField()
             if store.scheme == .http {
                 DSNote(L10n.Login.plaintextWarning, kind: .warning)
                     .transition(.opacity)
@@ -87,9 +89,10 @@ struct LoginServerPage: View {
         .closesSchemeMenuOnTap(presented.isPresenting(.schemeMenu))
     }
 
-    private var addressField: some View {
+    private func addressField(showInfo: (() -> Void)? = nil) -> some View {
         LoginServerAddressField(
             store: store,
+            showInfo: showInfo,
             menuPlacement: presentation.dialogCancel(horizontalSizeClass) == nil ? .belowField : .popover,
             isSchemeMenuOpen: presented.isPresenting(.schemeMenu),
             isFocused: isHostFocused,
@@ -138,57 +141,50 @@ struct LoginServerPage: View {
     #if os(iOS)
         private var phoneContent: some View {
             VStack(alignment: .leading, spacing: .space16) {
-                VStack(alignment: .leading, spacing: .space8) {
-                    if !presentation.isAddAccount {
-                        Text(L10n.Login.serverQuestion)
-                            .type(.headline2)
-                            .accessibilityAddTraits(.isHeader)
-                    }
-                    Text(L10n.Login.serverSubtitle)
-                        .type(.body2(.regular), style: .secondary)
+                addressField { store.send(.presentedChanged(.serverInfo)) }
+                message
+                if store.certificatePrompt != nil {
+                    certificate
                 }
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.bottom, .space8)
-                addressField
+                testConnectionButton
+                    .disabled(store.host.isEmpty)
+                if store.certificatePrompt == nil, store.connectionPhase == .idle || store.connectionPhase == .failure {
+                    phoneCertificateRow
+                }
                 if store.scheme == .http {
                     DSNote(L10n.Login.plaintextWarning, kind: .warning)
                         .transition(.opacity)
                 }
-                message
-                certificate
-                testConnectionButton
-                    .hiddenWhileEmpty(store.host.isEmpty && !presentation.isAddAccount, scale: 1)
-                    .disabled(store.host.isEmpty)
-                inlineCertificate
                 Spacer(minLength: .space24)
-                serverInfoButton
-                    .frame(maxWidth: .infinity)
             }
             .padding(.horizontal, Constants.horizontalPadding)
             .padding(.top, .space24)
             .padding(.bottom, .space16)
             .animation(DSMotion.stateFade, value: canAddCertificate)
+            .animation(DSMotion.stateFade, value: store.connectionPhase)
             .animation(DSMotion.stateFade, value: store.scheme)
             .closesSchemeMenuOnTap(presented.isPresenting(.schemeMenu))
         }
 
-        private var serverInfoButton: some View {
-            Button {
-                store.send(.presentedChanged(.serverInfo))
-            } label: {
-                Label {
-                    Text(L10n.Login.serverInfoTitle).type(.body2(.semibold))
-                } icon: {
-                    IconKit.help
+        @ViewBuilder
+        private var phoneCertificateRow: some View {
+            if let summary = store.certificateInUse {
+                VStack(alignment: .leading, spacing: .space8) {
+                    DSLinkRow(
+                        L10n.Login.usingClientCertificate(summary.subject),
+                        subtitle: L10n.Login.changeClientCertificate,
+                        icon: IconKit.shield,
+                        style: .outlined
+                    ) {
+                        isHostFocused = false
+                        store.send(.changeClientCertificateTapped)
+                    }
+                    ClientCertificateExpiryWarning(summary: summary)
                 }
-                .foregroundStyle(Color.secondaryText)
-                .padding(.horizontal, .space16)
-                .frame(minHeight: .size44)
-                .dsGlass(isInteractive: true, in: Capsule())
-                .contentShape(Capsule())
+                .transition(.opacity)
+            } else {
+                inlineCertificate
             }
-            .buttonStyle(DSPressableButtonStyle())
-            .accessibilityHint(L10n.Login.serverInfoAccessibility)
         }
     #endif
 
@@ -225,7 +221,7 @@ struct LoginServerPage: View {
         #if os(macOS)
             false
         #else
-            horizontalSizeClass != .regular
+            !screen.usesPadDesign
         #endif
     }
 
@@ -304,7 +300,6 @@ struct LoginServerPage: View {
             isCollapsed: isCollapsed,
             style: store.connectionPhase.buttonStyle,
             size: .medium,
-            isHitEnabled: !isCollapsed,
             action: submitTestConnection
         ) {
             testConnectionButtonLabel

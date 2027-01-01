@@ -83,7 +83,7 @@ public struct ClientCertificateFeature {
         }
 
         public var serverName: String {
-            origin.port == 443 ? origin.host : "\(origin.host):\(origin.port)"
+            origin.port == DefaultPort.https ? origin.host : "\(origin.host):\(origin.port)"
         }
 
         public var installedSummary: ClientCertificateSummary? {

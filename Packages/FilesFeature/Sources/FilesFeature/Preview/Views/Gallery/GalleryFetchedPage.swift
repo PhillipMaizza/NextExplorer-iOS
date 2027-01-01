@@ -1,3 +1,5 @@
+import CoreModels
+import Dependencies
 import DesignSystem
 import FilesClient
 import FolderPickerFeature
@@ -76,6 +78,35 @@ struct GalleryFetchedPage<Value: Equatable & Sendable, Content: View>: View {
 
 private enum PreviewFetchError: Error {
     case unreachable
+}
+
+struct RemoteTextPreview: View {
+    let item: FileItem
+    let serverURL: URL
+    var isNear = true
+    let inset: CGFloat
+
+    @Dependency(\.filesClient) private var filesClient
+
+    var body: some View {
+        GalleryFetchedPage(
+            isNear: isNear,
+            failureMessage: L10n.TextPreview.loadFailed,
+            fetch: { [filesClient, serverURL, path = item.id] in
+                try await filesClient.fetchTextContent(serverURL, path)
+            },
+            content: { text in
+                TextDocumentBody(
+                    item: item,
+                    serverURL: serverURL,
+                    kind: item.kind,
+                    content: text,
+                    text: .constant(text)
+                )
+                .padding(inset)
+            }
+        )
+    }
 }
 
 #Preview("Loaded") {

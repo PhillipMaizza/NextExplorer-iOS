@@ -97,7 +97,7 @@
         private static func width(of column: OfflineColumn) -> RegularTableWidth {
             switch column {
             case .name: .flexible(min: BrowseTableMetrics.nameColumnMinWidth)
-            case .location: .flexible(min: OfflineColumnMetrics.locationColumnMinWidth)
+            case .location: .flexible(min: BrowseTableMetrics.listLocationColumnMinWidth)
             case .size: .fixed(BrowseTableMetrics.sizeColumnWidth)
             }
         }

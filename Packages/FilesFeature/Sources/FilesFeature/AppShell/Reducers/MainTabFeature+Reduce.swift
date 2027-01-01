@@ -223,8 +223,6 @@ extension MainTabFeature {
                     )
                     return .none
                 }
-            #endif
-            #if os(macOS)
                 state.downloadToast = summary.savedCount == 1
                     ? L10n.DownloadQueue.savedOne
                     : L10n.DownloadQueue.savedMany(summary.savedCount)

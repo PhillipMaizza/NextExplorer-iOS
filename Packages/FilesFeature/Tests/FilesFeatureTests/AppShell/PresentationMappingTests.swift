@@ -70,8 +70,7 @@ struct PresentationMappingTests {
         (.noResults, true),
     ])
     func listPhaseShowsFootnoteExceptWhenEmpty(phase: ListPhase, expected: Bool) {
-        #expect(phase.showsFootnote == expected)
-        #expect(phase.showsSearchField == expected)
+        #expect(phase.showsChrome == expected)
     }
 
     @Test(arguments: [

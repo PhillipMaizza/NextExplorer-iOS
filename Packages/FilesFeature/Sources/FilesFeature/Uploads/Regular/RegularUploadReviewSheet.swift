@@ -17,8 +17,6 @@ private enum Metrics {
 
 struct RegularUploadReviewSheet: View {
     let store: StoreOf<UploadReviewFeature>
-    let title: String
-    let isServerConnectionInsecure: Bool
     let onAddFiles: () -> Void
 
     private var filesStack: AnyView? {
@@ -27,7 +25,7 @@ struct RegularUploadReviewSheet: View {
 
     var body: some View {
         FormSheet(
-            title: title,
+            title: store.title,
             titleAccessory: filesStack,
             confirmTitle: L10n.Uploads.reviewUploadButton,
             isConfirmEnabled: store.canUpload,
@@ -41,7 +39,7 @@ struct RegularUploadReviewSheet: View {
             destinationCard
             filesBox
         } below: {
-            if isServerConnectionInsecure {
+            if store.isServerConnectionInsecure {
                 hint(L10n.Uploads.reviewInsecureNetworkNotice)
             }
             if store.skippedCount > 0 {
@@ -130,11 +128,7 @@ struct RegularUploadReviewSheet: View {
 
     private func fileRow(_ file: PickedFile) -> some View {
         HStack(spacing: .space8) {
-            ItemTile(
-                kind: (file.fileName as NSString).pathExtension.lowercased(),
-                isDirectory: false,
-                size: Metrics.tileSize
-            )
+            ItemTile(name: file.fileName, isDirectory: false, size: Metrics.tileSize)
             Text(file.fileName)
                 .type(.body2(.regular))
                 .lineLimit(1)
@@ -161,11 +155,9 @@ struct RegularUploadReviewSheet: View {
 }
 
 @MainActor
-private func uploadReviewPreview(_ state: UploadReviewFeature.State, isInsecure: Bool = false) -> some View {
+private func uploadReviewPreview(_ state: UploadReviewFeature.State) -> some View {
     RegularUploadReviewSheet(
         store: Store(initialState: state) { UploadReviewFeature() },
-        title: "Upload 3 files",
-        isServerConnectionInsecure: isInsecure,
         onAddFiles: {}
     )
 }
@@ -206,5 +198,5 @@ private func uploadReviewPreview(_ state: UploadReviewFeature.State, isInsecure:
             size: 1_200
         )],
         startingDestination: SampleName.documents
-    ), isInsecure: true)
+    ))
 }

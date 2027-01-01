@@ -17,11 +17,6 @@ public struct ServerDetailsFeature {
     /// The server rejects a logo over 2 MB; the client enforces the same before uploading.
     static let maxLogoBytes = 2 * ByteSize.mebibyte
 
-    /// Semantic name field error; the view maps it to `L10n`.
-    public enum NameError: Equatable, Sendable {
-        case empty
-    }
-
     @ObservableState
     public struct State: Equatable {
         public let serverURL: URL
@@ -50,8 +45,8 @@ public struct ServerDetailsFeature {
 
         /// Shown under the field once it's been cleared: the draft starts as the current
         /// name, so an empty value is always a deliberate edit, not "not filled in yet".
-        var nameError: NameError? {
-            trimmedName.isEmpty ? .empty : nil
+        var nameError: String? {
+            trimmedName.isEmpty ? L10n.ServerDetails.nameErrorEmpty : nil
         }
 
         var isDirty: Bool {

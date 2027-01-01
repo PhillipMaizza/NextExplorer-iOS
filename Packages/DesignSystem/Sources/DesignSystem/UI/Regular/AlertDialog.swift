@@ -7,6 +7,10 @@ private enum Constants {
 }
 
 public struct AlertDialog<Accessory: View>: View {
+    public enum ConfirmState: Sendable {
+        case ready, disabled, loading
+    }
+
     let icon: DSAlertIcon
     let title: String
     let message: String?
@@ -14,8 +18,7 @@ public struct AlertDialog<Accessory: View>: View {
     let cancelTitle: String
     let neutralTitle: String?
     let isDestructive: Bool
-    let isConfirmLoading: Bool
-    let isConfirmDisabled: Bool
+    let confirmState: ConfirmState
     let accessory: Accessory
     let onConfirm: () -> Void
     let onNeutral: (() -> Void)?
@@ -36,8 +39,7 @@ public struct AlertDialog<Accessory: View>: View {
         cancelTitle: String = L10n.Common.cancel,
         neutralTitle: String? = nil,
         isDestructive: Bool = true,
-        isConfirmLoading: Bool = false,
-        isConfirmDisabled: Bool = false,
+        confirmState: ConfirmState = .ready,
         onConfirm: @escaping () -> Void,
         onNeutral: (() -> Void)? = nil,
         onCancel: @escaping () -> Void,
@@ -50,8 +52,7 @@ public struct AlertDialog<Accessory: View>: View {
         self.cancelTitle = cancelTitle
         self.neutralTitle = neutralTitle
         self.isDestructive = isDestructive
-        self.isConfirmLoading = isConfirmLoading
-        self.isConfirmDisabled = isConfirmDisabled
+        self.confirmState = confirmState
         self.accessory = accessory()
         self.onConfirm = onConfirm
         self.onNeutral = onNeutral
@@ -85,8 +86,8 @@ public struct AlertDialog<Accessory: View>: View {
             VStack(spacing: .space8) {
                 Button(action: onConfirm) {
                     ZStack {
-                        Text(confirmTitle).opacity(isConfirmLoading ? 0 : 1)
-                        if isConfirmLoading {
+                        Text(confirmTitle).opacity(confirmState == .loading ? 0 : 1)
+                        if confirmState == .loading {
                             DSSpinner(size: .small, color: isDestructive ? .white : .black)
                         }
                     }
@@ -94,7 +95,7 @@ public struct AlertDialog<Accessory: View>: View {
                 }
                 .buttonStyle(.regularDS(isDestructive ? .failure : .primary, size: .small))
                 .keyboardShortcut(isDestructive ? nil : .defaultAction)
-                .disabled(isConfirmDisabled)
+                .disabled(confirmState == .disabled)
                 .accessibilityIdentifier(AccessibilityIdentifiers.Alert.confirm)
                 if let neutralTitle, let onNeutral {
                     button(neutralTitle, style: role.neutralStyle, action: onNeutral)
@@ -106,7 +107,7 @@ public struct AlertDialog<Accessory: View>: View {
                 )
                 .keyboardShortcut(.cancelAction)
             }
-            .disabled(isConfirmLoading)
+            .disabled(confirmState == .loading)
             .padding(.top, .space8)
         }
         .multilineTextAlignment(.center)
@@ -143,7 +144,7 @@ public extension AlertDialog where Accessory == EmptyView {
         cancelTitle: String = L10n.Common.cancel,
         neutralTitle: String? = nil,
         isDestructive: Bool = true,
-        isConfirmLoading: Bool = false,
+        confirmState: ConfirmState = .ready,
         onConfirm: @escaping () -> Void,
         onNeutral: (() -> Void)? = nil,
         onCancel: @escaping () -> Void
@@ -156,7 +157,7 @@ public extension AlertDialog where Accessory == EmptyView {
             cancelTitle: cancelTitle,
             neutralTitle: neutralTitle,
             isDestructive: isDestructive,
-            isConfirmLoading: isConfirmLoading,
+            confirmState: confirmState,
             onConfirm: onConfirm,
             onNeutral: onNeutral,
             onCancel: onCancel,
@@ -197,7 +198,7 @@ public extension AlertDialog where Accessory == EmptyView {
         title: "Empty the Trash?",
         message: "Everything in the trash is deleted for good.",
         confirmTitle: "Empty Trash",
-        isConfirmLoading: true,
+        confirmState: .loading,
         onConfirm: {},
         onCancel: {}
     )

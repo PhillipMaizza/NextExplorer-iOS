@@ -35,7 +35,7 @@ extension PreviewCacheStore: DependencyKey {
         ) else {
             return nil
         }
-        return cachesDirectory.appendingPathComponent("PreviewCache", isDirectory: true)
+        return cachesDirectory.appendingPathComponent(CacheLayout.previewCacheName, isDirectory: true)
     }
 
     public static let liveValue = PreviewCacheStore(

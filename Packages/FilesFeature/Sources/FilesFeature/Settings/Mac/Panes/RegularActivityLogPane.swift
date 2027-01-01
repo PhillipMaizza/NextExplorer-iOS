@@ -165,7 +165,7 @@ private struct RegularRefreshButton: View {
                 case .idle:
                     EmptyView()
                 case .running:
-                    RegularSpinner()
+                    DSSpinner(size: .small)
                 case .done:
                     IconKit.checkmark
                         .iconFrame(.iconXSmall)

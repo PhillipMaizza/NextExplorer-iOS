@@ -160,6 +160,16 @@ extension OfflineDownloadsFeature {
         }
     }
 
+    private func finish(_ state: inout State, _ phase: OfflineDownloadProgress.Phase) -> Effect<Action> {
+        offlineFileStore.pinned(to: state.scope).setInterrupted(false)
+        state.pendingPinPaths = []
+        state.$progress.withLock {
+            $0.phase = phase
+            $0.currentName = ""
+        }
+        return .none
+    }
+
     func reduceProgressedAndCompleted(_ state: inout State, _ action: Action) -> Effect<Action> {
         let offlineFileStore = offlineFileStore.pinned(to: state.scope)
         switch action {
@@ -171,22 +181,10 @@ extension OfflineDownloadsFeature {
             return .none
 
         case .completed:
-            offlineFileStore.setInterrupted(false)
-            state.pendingPinPaths = []
-            state.$progress.withLock {
-                $0.phase = .completed
-                $0.currentName = ""
-            }
-            return .none
+            return finish(&state, .completed)
 
         case .waitingForNetwork:
-            offlineFileStore.setInterrupted(false)
-            state.pendingPinPaths = []
-            state.$progress.withLock {
-                $0.phase = .waitingForNetwork
-                $0.currentName = ""
-            }
-            return .none
+            return finish(&state, .waitingForNetwork)
 
         case let .failed(message):
             offlineFileStore.setInterrupted(false)

@@ -34,7 +34,6 @@ extension UserManagementFeature {
             return .none
 
         case let .featuresResponse(features):
-            state.featuresPhase = .loaded
             state.isUserVolumesEnabled = features.isUserVolumesEnabled
             return .none
 
@@ -74,7 +73,7 @@ extension UserManagementFeature {
             state.volumesPhase = .idle
             seedProfileForm(&state, from: user)
             var effects: [Effect<Action>] = []
-            if !state.featuresPhase.hasLoaded {
+            if state.isUserVolumesEnabled == nil {
                 let serverURL = state.serverURL
                 let filesClient = filesClient
                 effects.append(.run { send in
@@ -83,7 +82,7 @@ extension UserManagementFeature {
                     }
                 })
             }
-            if state.isUserVolumesEnabled {
+            if state.isUserVolumesEnabled == true {
                 effects.append(loadVolumes(&state, userID: id))
             }
             return .merge(effects)
@@ -98,11 +97,11 @@ extension UserManagementFeature {
         case .detailDismissed:
             state.detailUserID = nil
             state.detailErrorMessage = nil
-            state.isSavingProfile = false
-            state.isUpdatingRoles = false
+            state.running.remove(.savingProfile)
+            state.running.remove(.updatingRoles)
             state.userToGrantAdmin = nil
             state.securityResetToConfirm = nil
-            state.isResettingSecurity = false
+            state.running.remove(.resettingSecurity)
             state.volumeSheet?.isSubmitting = false
             if state.volumesPhase == .loading {
                 state.volumesPhase = .idle
@@ -120,7 +119,7 @@ extension UserManagementFeature {
 
         case let .detailTabChanged(tab):
             state.detailTab = tab
-            if tab == .volumes, state.isUserVolumesEnabled, state.volumesPhase.shouldLoadOnAppear,
+            if tab == .volumes, state.isUserVolumesEnabled == true, state.volumesPhase.shouldLoadOnAppear,
                let id = state.detailUserID
             {
                 return loadVolumes(&state, userID: id)
@@ -158,7 +157,7 @@ extension UserManagementFeature {
 
         case .saveProfileTapped:
             guard let id = state.detailUserID, state.isProfileSaveEnabled else { return .none }
-            state.isSavingProfile = true
+            state.running.insert(.savingProfile)
             state.detailErrorMessage = nil
             let request = UpdateUserRequest(
                 email: state.editEmail.trimmed,
@@ -182,14 +181,14 @@ extension UserManagementFeature {
     func reduceProfileResponse(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .profileResponse(.success(user)):
-            state.isSavingProfile = false
+            state.running.remove(.savingProfile)
             state.users[id: user.id] = user.withListFields(from: state.users[id: user.id])
             seedProfileForm(&state, from: user)
             state.toast = L10n.UserManagement.toastProfileUpdated
             return .none
 
         case let .profileResponse(.failure(error)):
-            state.isSavingProfile = false
+            state.running.remove(.savingProfile)
             state.detailErrorMessage = error.userMessage
             return .none
 
@@ -206,7 +205,7 @@ extension UserManagementFeature {
             guard let user = state.userToGrantAdmin else { return .none }
             state.userToGrantAdmin = nil
             guard !user.isAdmin, !state.isUpdatingRoles else { return .none }
-            state.isUpdatingRoles = true
+            state.running.insert(.updatingRoles)
             state.detailErrorMessage = nil
             let request = UpdateUserRequest(roles: (Set(user.roles).union([UserRole.admin])).sorted())
             let serverURL = state.serverURL

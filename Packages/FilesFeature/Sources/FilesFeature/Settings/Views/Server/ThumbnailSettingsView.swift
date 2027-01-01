@@ -5,14 +5,9 @@ import Localization
 import SwiftUI
 
 private enum Metrics {
-    static let contentSpacing: CGFloat = ServerSettingsMetrics.contentSpacing
-    static let horizontalPadding: CGFloat = .space16
     static let rowSpacing: CGFloat = .space8
     static let rowIconSpacing: CGFloat = .space12
     static let rowIconSize: CGFloat = .iconSmall
-    static let sizeStep = 8
-    static let qualityStep = 5
-    static let concurrencyStep = 1
 }
 
 /// Admin only editor for the server's thumbnail generation config, pushed from the Settings
@@ -22,7 +17,7 @@ struct ThumbnailSettingsView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
+            VStack(alignment: .leading, spacing: ServerSettingsMetrics.contentSpacing) {
                 Text(L10n.ThumbnailSettings.subtitle)
                     .type(.body3(.regular), style: .secondary)
 
@@ -43,8 +38,8 @@ struct ThumbnailSettingsView: View {
                     .formActionAlignment()
                 }
             }
-            .padding(.horizontal, Metrics.horizontalPadding)
-            .padding(.vertical, Metrics.contentSpacing)
+            .padding(.horizontal, ServerSettingsMetrics.horizontalPadding)
+            .padding(.vertical, ServerSettingsMetrics.contentSpacing)
         }
         .backgroundGradient()
         .navigationTitle(L10n.ThumbnailSettings.navigationTitle)
@@ -58,7 +53,7 @@ struct ThumbnailSettingsView: View {
     }
 
     private var formCard: some View {
-        VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
+        VStack(alignment: .leading, spacing: ServerSettingsMetrics.contentSpacing) {
             Card {
                 DSToggleRow(
                     title: L10n.ThumbnailSettings.enable,
@@ -68,7 +63,7 @@ struct ThumbnailSettingsView: View {
                 )
             }
 
-            VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
+            VStack(alignment: .leading, spacing: ServerSettingsMetrics.contentSpacing) {
                 numericSection(
                     NumericOption(
                         title: L10n.ThumbnailSettings.quality,
@@ -76,7 +71,7 @@ struct ThumbnailSettingsView: View {
                         icon: IconKit.sparkle,
                         unit: nil,
                         range: ThumbnailSettings.qualityRange,
-                        step: Metrics.qualityStep
+                        step: ThumbnailSettings.qualityStep
                     ),
                     value: store.draft.quality,
                     onChange: { store.send(.qualityChanged($0)) }
@@ -88,7 +83,7 @@ struct ThumbnailSettingsView: View {
                         icon: IconKit.resize,
                         unit: "px",
                         range: ThumbnailSettings.sizeRange,
-                        step: Metrics.sizeStep
+                        step: ThumbnailSettings.sizeStep
                     ),
                     value: store.draft.size,
                     onChange: { store.send(.sizeChanged($0)) }
@@ -100,7 +95,7 @@ struct ThumbnailSettingsView: View {
                         icon: IconKit.speed,
                         unit: nil,
                         range: ThumbnailSettings.concurrencyRange,
-                        step: Metrics.concurrencyStep
+                        step: ThumbnailSettings.concurrencyStep
                     ),
                     value: store.draft.concurrency,
                     onChange: { store.send(.concurrencyChanged($0)) }

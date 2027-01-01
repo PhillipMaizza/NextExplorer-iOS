@@ -62,6 +62,7 @@ public struct LoginFormFeature {
         case stepSelected(Page)
         case continueButtonTapped
         case secondFactorRequested
+        case advanceToSecondFactor
         case secondFactorBackButtonTapped
         case codeSubmitButtonTapped
         case submitSucceeded(User, URL)
@@ -71,7 +72,7 @@ public struct LoginFormFeature {
         case accountAlreadyAdded(String)
         case clientCertificateButtonTapped
         case changeClientCertificateTapped
-        case certificateInUseLoaded(ClientCertificateSummary)
+        case certificateInUseLoaded(ClientCertificateSummary?)
         case clientCertificate(PresentationAction<ClientCertificateFeature.Action>)
         case delegate(Delegate)
 
@@ -86,10 +87,6 @@ public struct LoginFormFeature {
     @Dependency(\.clientCertificateClient) var clientCertificateClient
 
     public init() {}
-
-    /// The length of an authenticator app code, which the six boxes and the auto submit follow.
-    static let authenticatorCodeLength = 6
-    static let asciiDigits: Set<Character> = Set("0123456789")
 
     var now: Date {
         logDate()
@@ -225,6 +222,15 @@ public struct LoginFormFeature {
 
             case .secondFactorRequested:
                 state.logError("sign in", .secondFactorRequired, at: now)
+                state.submitPhase = .codeRequired
+                let clock = clock
+                return .run { send in
+                    try await clock.sleep(for: LoginFormConstants.successDisplayDuration)
+                    await send(.advanceToSecondFactor)
+                }
+                .cancellable(id: CancelID.successAdvance, cancelInFlight: true)
+
+            case .advanceToSecondFactor:
                 state.submitPhase = .idle
                 state.code = ""
                 state.codeMode = .authenticator

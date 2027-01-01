@@ -48,53 +48,18 @@
         }
     }
 
-    /// A folder row or cell that takes rows (moved inside) and files (uploaded into it), and
-    /// outlines itself while a drop that it would take hovers over it.
-    struct IOSFolderDropTarget: ViewModifier {
-        let folder: FileItem
-        let isEnabled: Bool
-        let canMove: Bool
-        let canUpload: Bool
-        let onDrop: ([BrowseDrop]) -> Bool
-
-        @State private var isTargeted = false
-        @Environment(\.iosActiveDrag) private var activeDrag
-
-        private func canAccept() -> Bool {
-            BrowseDropAcceptance.canAccept(
-                destination: folder.id,
-                isFolder: folder.isDirectory,
-                draggedRows: activeDrag?.rows.value ?? [],
-                canMove: canMove,
-                canUpload: canUpload
-            )
-        }
-
-        func body(content: Content) -> some View {
-            if isEnabled, folder.isDirectory, canMove || canUpload {
-                content
-                    .dropDestination(for: BrowseDrop.self) { drops, _ in
-                        activeDrag?.rows.setValue([])
-                        return onDrop(drops)
-                    } isTargeted: { isTargeted = $0 && canAccept() }
-                    .overlay {
-                        if isTargeted {
-                            DropOutline(cornerRadius: .radiusSmall, width: Metrics.folderOutlineWidth, inset: 0)
-                        }
-                    }
-            } else {
-                content
-            }
-        }
-    }
-
-    /// The folder on screen takes files from the Files app and Photos, and rows dragged in from
-    /// another window.
-    struct IOSFolderBackgroundDrop: ViewModifier {
+    /// A folder row or cell that takes rows (moved inside) and files (uploaded into it), or the
+    /// folder on screen, which takes files from the Files app and Photos and rows dragged in from
+    /// another window. Outlines itself while a drop that it would take hovers over it.
+    struct IOSFolderDrop: ViewModifier {
         let destination: String
+        var isFolder = true
         let isEnabled: Bool
         let canMove: Bool
         let canUpload: Bool
+        var outline = DropOutline(
+            cornerRadius: .radiusLarge, width: Metrics.dropOutlineWidth, inset: Metrics.dropOutlineInset
+        )
         let onDrop: ([BrowseDrop]) -> Bool
 
         @State private var isTargeted = false
@@ -103,7 +68,7 @@
         private func canAccept() -> Bool {
             BrowseDropAcceptance.canAccept(
                 destination: destination,
-                isFolder: true,
+                isFolder: isFolder,
                 draggedRows: activeDrag?.rows.value ?? [],
                 canMove: canMove,
                 canUpload: canUpload
@@ -111,7 +76,7 @@
         }
 
         func body(content: Content) -> some View {
-            if isEnabled, canMove || canUpload {
+            if isEnabled, isFolder, canMove || canUpload {
                 content
                     .dropDestination(for: BrowseDrop.self) { drops, _ in
                         activeDrag?.rows.setValue([])
@@ -119,11 +84,7 @@
                     } isTargeted: { isTargeted = $0 && canAccept() }
                     .overlay {
                         if isTargeted {
-                            DropOutline(
-                                cornerRadius: .radiusLarge,
-                                width: Metrics.dropOutlineWidth,
-                                inset: Metrics.dropOutlineInset
-                            )
+                            outline
                         }
                     }
             } else {
@@ -169,8 +130,11 @@
 
         func body(content: Content) -> some View {
             draggable(content)
-                .modifier(IOSFolderDropTarget(
-                    folder: item, isEnabled: canDropHere, canMove: canMove, canUpload: canUpload, onDrop: onDrop
+                .modifier(IOSFolderDrop(
+                    destination: item.id, isFolder: item.isDirectory, isEnabled: canDropHere, canMove: canMove,
+                    canUpload: canUpload,
+                    outline: DropOutline(cornerRadius: .radiusSmall, width: Metrics.folderOutlineWidth, inset: 0),
+                    onDrop: onDrop
                 ))
         }
     }
@@ -217,7 +181,7 @@
             previewRow(PreviewFixture.folder, canMove: true, canUpload: true)
             previewRow(PreviewFixture.file, canMove: true, canUpload: true)
         }
-        .modifier(IOSFolderBackgroundDrop(
+        .modifier(IOSFolderDrop(
             destination: "Docs",
             isEnabled: true,
             canMove: true,
@@ -230,7 +194,7 @@
         List {
             previewRow(PreviewFixture.folder, canMove: false, canUpload: false)
         }
-        .modifier(IOSFolderBackgroundDrop(
+        .modifier(IOSFolderDrop(
             destination: "Docs",
             isEnabled: true,
             canMove: false,

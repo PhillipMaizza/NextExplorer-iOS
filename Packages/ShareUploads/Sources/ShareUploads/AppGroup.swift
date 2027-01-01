@@ -14,10 +14,7 @@ public enum AppGroup {
     /// callers then use the process's own storage.
     public static let identifier: String? = {
         #if os(macOS)
-            guard
-                let prefix = Bundle.main.object(forInfoDictionaryKey: "AppIdentifierPrefix") as? String,
-                !prefix.isEmpty, !prefix.hasPrefix("$(")
-            else { return nil }
+            guard let prefix = AppIdentity.appIdentifierPrefix else { return nil }
             let group = prefix + AppIdentity.bundleIdentifier
             // The Mac hands out a container path whether or not the process may use it.
             return isEntitled(to: group) ? group : nil

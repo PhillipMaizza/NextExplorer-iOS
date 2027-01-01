@@ -631,6 +631,8 @@ previewToolbar.delete	Supprimer
 previewToolbar.share	Partager
 previewToolbar.rename	Renommer
 login.serverQuestion	Où se trouve votre instance de NextExplorer ?
+login.otherServerQuestion	Où se trouve l'autre serveur ?
+login.checkingServer	Vérification du serveur
 login.testConnection	Tester la connexion
 login.emailField	E-mail
 login.passwordField	Mot de passe
@@ -695,6 +697,14 @@ login.showPassword	Afficher le mot de passe
 login.hidePassword	Masquer le mot de passe
 browse.breadcrumbHint	Ouvre ce dossier
 login.serverInfoAccessibility	À propos de la connexion à un serveur
+login.serverInfoQuestion	Avez-vous un serveur ?
+login.serverInfoIntro	NextExplorer se connecte à votre propre serveur, géré par vous ou par une personne de votre entourage.
+login.serverInfoNeedAddress	L'adresse web
+login.serverInfoNeedAddressDetail	Par exemple files.example.com
+login.serverInfoNeedAccount	Votre compte
+login.serverInfoNeedAccountDetail	Nom d'utilisateur ou e-mail et mot de passe, ou SSO
+login.serverInfoNeedCertificate	Un fichier de certificat
+login.serverInfoNeedCertificateDetail	Seulement si on vous dit que le serveur en exige un
 login.serverInfoTitle	Qu'est-ce qu'un serveur ?
 login.serverInfoBody	NextExplorer se connecte à votre propre serveur NextExplorer. Un administrateur gère le serveur, crée les comptes et vous communique son adresse web. Saisissez cette adresse pour vous connecter.\n\nPas encore de serveur ? Le guide d'installation vous explique comment en héberger un.
 login.serverInfoGuide	Ouvrir le guide d'installation
@@ -1442,13 +1452,10 @@ login.stepLogIn	Se connecter
 login.stepCode	Code
 login.serverAddressLabel	Adresse du serveur
 login.serverSubtitle	L’adresse à laquelle vous ouvrez NextExplorer dans un navigateur.
-login.stepProgress	%1$lld sur %2$lld
-login.welcomeBack	Bon retour
+login.welcomeBack	Bon retour !
 login.codeTitle	Saisissez votre code
 login.addClientCertificateHint	Seulement si votre serveur le demande
 login.troubleTitle	Un problème pour vous connecter ?
-login.lostPhoneTitle	Téléphone perdu ?
-login.lostPhoneMessage	Utilisez l’un des codes de récupération que vous avez enregistrés.
 login.schemeHttpsDetail	Chiffré, recommandé
 login.schemeHttpDetail	Non chiffré, réseaux locaux uniquement
 login.schemeAccessibility	Type de connexion
@@ -1480,6 +1487,7 @@ lock.subtitle	Reconnectez-vous pour ouvrir vos fichiers.
 lock.signIn	Se connecter
 lock.otherAccount	C’est un autre compte. Connectez-vous en tant que %@ pour déverrouiller, ou déconnectez-vous.
 lock.status	Verrouillé
+lock.selectOrAddAccount	Choisir ou ajouter un compte
 lockedSettings.note	%@ est verrouillé. Les réglages du compte et du serveur reviennent après une nouvelle connexion.
 lockedSettings.showLockScreen	Afficher l’écran de verrouillage
 lockedSettings.accountFooter	Ce compte est verrouillé et sa session est terminée. Reconnectez-vous depuis l’écran de verrouillage pour voir ses réglages et ceux du serveur.

@@ -58,7 +58,7 @@
         private static func width(of column: FavoriteColumn) -> RegularTableWidth {
             switch column {
             case .name: .flexible(min: BrowseTableMetrics.nameColumnMinWidth)
-            case .location: .flexible(min: FavoriteColumnMetrics.locationColumnMinWidth)
+            case .location: .flexible(min: BrowseTableMetrics.listLocationColumnMinWidth)
             }
         }
 
@@ -82,11 +82,7 @@
     @MainActor
     private func padPreview(width: CGFloat) -> some View {
         FavoritesPadTable(
-            store: Store(
-                initialState: FavoritesFeature.State(
-                    serverURL: SampleServer.url
-                )
-            ) { FavoritesFeature() },
+            store: FavoritePreviewData.store(),
             favorites: FavoritePreviewData.favorites
         )
         .frame(width: width, height: 400)

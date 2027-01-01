@@ -20,8 +20,7 @@
                 message: L10n.Browse.archivePasswordMessage,
                 confirmTitle: L10n.Browse.actionExtract,
                 isDestructive: false,
-                isConfirmLoading: isBusy,
-                isConfirmDisabled: password.isEmpty,
+                confirmState: isBusy ? .loading : password.isEmpty ? .disabled : .ready,
                 onConfirm: submit,
                 onCancel: { store.send(.archivePasswordCancelled) },
                 accessory: {

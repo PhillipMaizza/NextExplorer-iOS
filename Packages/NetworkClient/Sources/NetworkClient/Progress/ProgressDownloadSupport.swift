@@ -4,24 +4,31 @@ import Foundation
 /// it, so cancelling the Swift task cancels the URLSession task. Handles the race where
 /// cancellation arrives before the task is even created.
 final class DownloadTaskHolder: @unchecked Sendable {
+    private enum State {
+        case idle, running(URLSessionTask), cancelled
+    }
+
     private let lock = NSLock()
-    private var task: URLSessionTask?
-    private var cancelled = false
+    private var state = State.idle
 
     /// Stores the started task, or returns `false` if cancellation already arrived (the caller then
     /// cancels the task immediately instead of resuming it).
     func store(_ task: URLSessionTask) -> Bool {
         lock.withLock {
-            guard !cancelled else { return false }
-            self.task = task
+            if case .cancelled = state {
+                return false
+            }
+            state = .running(task)
             return true
         }
     }
 
     func cancel() {
         lock.withLock {
-            cancelled = true
-            task?.cancel()
+            if case let .running(task) = state {
+                task.cancel()
+            }
+            state = .cancelled
         }
     }
 }

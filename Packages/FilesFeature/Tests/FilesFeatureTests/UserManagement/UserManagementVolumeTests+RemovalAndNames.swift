@@ -96,3 +96,21 @@ extension UserManagementVolumeTests {
         await store.receive(\.removeVolumeResponse) { $0.removingVolumeIDs = [] }
     }
 }
+
+extension UserManagementVolumeTests {
+    @Test
+    func aFolderListingThatFailsKeepsTheSheetAndSaysSo() async {
+        var state = loadedState([makeUser(id: "2")], detail: "2")
+        state.volumeSheet = UserManagementFeature.VolumeSheetState(userID: "2")
+        let store = TestStore(initialState: state) {
+            UserManagementFeature()
+        } withDependencies: {
+            $0.filesClient.browseAdminDirectories = { _, _ in throw FilesClientError.offline }
+        }
+
+        await store.send(.volumeBrowseRequested(nil)) { $0.volumeSheet?.browsePhase = .loading }
+        await store.receive(\.volumeBrowseFailed) {
+            $0.volumeSheet?.browsePhase = .failed(FilesClientError.offline.userMessage)
+        }
+    }
+}

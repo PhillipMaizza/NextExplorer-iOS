@@ -9,7 +9,6 @@ import Localization
 extension FavoritesFeature {
     func favoriteSearch(_ state: inout State, isDebounced: Bool = true) -> Effect<Action> {
         let term = SearchTerm(state.searchQuery)
-        let query = term.text
         guard term.isSearchable else {
             state.fileSearchResults = nil
             state.selectedSearchCategories = []

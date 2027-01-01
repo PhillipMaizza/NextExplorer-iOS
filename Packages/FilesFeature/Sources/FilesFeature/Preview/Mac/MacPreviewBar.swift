@@ -62,7 +62,7 @@
             opacity(isWorking ? .zero : 1)
                 .overlay {
                     if isWorking {
-                        RegularSpinner()
+                        DSSpinner(size: .small)
                     }
                 }
         }

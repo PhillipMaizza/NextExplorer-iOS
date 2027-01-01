@@ -37,6 +37,9 @@ public struct HTTPStatus: RawRepresentable, Hashable, Sendable {
     public static let locked = HTTPStatus(rawValue: 423)
     public static let tooManyRequests = HTTPStatus(rawValue: 429)
     public static let internalServerError = HTTPStatus(rawValue: 500)
+    public static let badGateway = HTTPStatus(rawValue: 502)
+    public static let serviceUnavailable = HTTPStatus(rawValue: 503)
+    public static let gatewayTimeout = HTTPStatus(rawValue: 504)
     public static let insufficientStorage = HTTPStatus(rawValue: 507)
 
     public static let success = 200 ..< 300
@@ -59,6 +62,11 @@ public func ~= (status: HTTPStatus, code: Int) -> Bool {
 
 public func ~= (status: HTTPStatus, code: Int?) -> Bool {
     code == status.rawValue
+}
+
+public enum DefaultPort {
+    public static let http = 80
+    public static let https = 443
 }
 
 /// Header field names, so a typo in `"Content-Type"` can't slip past the compiler.

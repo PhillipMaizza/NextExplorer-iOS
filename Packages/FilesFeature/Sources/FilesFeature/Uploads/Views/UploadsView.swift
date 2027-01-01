@@ -30,7 +30,7 @@ struct UploadsView: View {
                 onUploadMore: onUploadMore,
                 onRetryFailed: { store.send(.retryAllFailedTapped, animation: DSMotion.listDiff) },
                 onClear: { store.send(.clearCompletedTapped, animation: DSMotion.listDiff) },
-                onMinimize: minimize,
+                isMinimizable: store.isActive,
                 onClose: close
             )
         #else
@@ -101,11 +101,6 @@ struct UploadsView: View {
 
     private func clear() {
         store.send(.clearFinishedTapped, animation: DSMotion.listDiff)
-    }
-
-    private var minimize: (() -> Void)? {
-        guard store.isActive else { return nil }
-        return close
     }
 }
 

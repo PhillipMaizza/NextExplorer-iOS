@@ -120,7 +120,7 @@ struct BrowseTabFeatureTests {
 
     @Test("Navigating to a path replaces the entire stack with that folder, and keeps it when already open")
     func navigatingToANonEmptyPathReplacesTheEntirePathStack() async {
-        let store = makeStore(makeState(pushing: ["A", "A/B"]))
+        let store = makeStore(makeState(pushing: ["A", TestPath.nestedLetters]))
 
         await store.send(.navigateToDirectory(path: SampleName.photos, title: SampleName.photos)) {
             $0.path = StackState([screen(SampleName.photos)])
@@ -130,7 +130,7 @@ struct BrowseTabFeatureTests {
 
     @Test("Navigating to a folder already open lower in the stack pops back to it, loaded as it was")
     func navigatingToAnOpenParentPopsToIt() async {
-        var state = makeState(pushing: ["A", "A/B"])
+        var state = makeState(pushing: ["A", TestPath.nestedLetters])
         state.path[id: state.path.ids[0]]?.phase = .loaded
         let store = makeStore(state)
 

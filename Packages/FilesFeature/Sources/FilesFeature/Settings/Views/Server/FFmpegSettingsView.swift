@@ -15,7 +15,7 @@ struct FFmpegSettingsView: View {
             title: L10n.FfmpegSettings.navigationTitle,
             subtitle: L10n.FfmpegSettings.subtitle,
             unavailableMessage: L10n.FfmpegSettings.unavailable,
-            form: store.withState { $0 },
+            form: store.state,
             onAppear: { store.send(.onAppear) }
         ) {
             Card {

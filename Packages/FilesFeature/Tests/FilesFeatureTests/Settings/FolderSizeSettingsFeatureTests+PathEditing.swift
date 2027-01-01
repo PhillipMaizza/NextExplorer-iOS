@@ -28,7 +28,7 @@ extension FolderSizeSettingsFeatureTests {
         }
         await store.receive(.delegate(.saved))
 
-        #expect(store.state.mode == .full)
+        #expect(store.state.choice == .full)
     }
 
     @Test

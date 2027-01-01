@@ -1,5 +1,6 @@
 import CoreModels
 import Foundation
+import NetworkClient
 @testable import ShareUploads
 import Testing
 import TestUtils
@@ -101,9 +102,10 @@ struct ShareUploadsTests {
         #expect(envelope.contains(TestPath.photos2026))
         #expect(envelope.contains(Constants.numberedPhoto))
         #expect(envelope.contains(Constants.photoBytes))
-        #expect(staged.request.url?.absoluteString == "\(TestHost.serverURLString)/api/upload")
-        #expect(staged.request.httpMethod == "POST")
-        #expect(staged.request.value(forHTTPHeaderField: ShareUploadsTestValue.cookieHeader) == nil)
+        let request = try #require(staged.request)
+        #expect(request.url?.absoluteString == "\(TestHost.serverURLString)/api/upload")
+        #expect(request.httpMethod == HTTPMethod.post.rawValue)
+        #expect(request.value(forHTTPHeaderField: ShareUploadsTestValue.cookieHeader) == nil)
         #expect(batch.count == 1)
 
         uploader.discard(batch)

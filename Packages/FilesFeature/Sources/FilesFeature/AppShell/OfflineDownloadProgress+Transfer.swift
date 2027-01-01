@@ -28,6 +28,7 @@ extension OfflineDownloadProgress {
             : L10n.Offline.preparing
     }
 
+    /// `nil` while the run prepares, so the bar shows an indeterminate progress.
     var barProgress: Double? {
         phase == .downloading ? fractionComplete : nil
     }

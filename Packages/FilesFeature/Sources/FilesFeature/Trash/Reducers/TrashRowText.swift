@@ -5,9 +5,6 @@ import Localization
 
 /// The words a trash row shows beside the name, shared by the list, the Mac table and VoiceOver.
 enum TrashRowText {
-    static let separator = " · "
-    private static let secondsPerDay: Double = 86400
-
     /// Where it was deleted from: the personal folder or a volume, and the folder inside it.
     static func location(_ item: TrashItem) -> String {
         guard let location = item.location else { return L10n.Trash.locationUnknown }
@@ -48,7 +45,7 @@ enum TrashRowText {
     static func timeLeft(_ item: TrashItem, now: Date, calendar: Calendar) -> String? {
         guard let days = item.daysUntilRemoval(now: now, calendar: calendar) else { return nil }
         guard days > 0 else { return L10n.Trash.removedToday }
-        return Duration.seconds(Double(days) * secondsPerDay)
+        return Duration.seconds(Double(days) * .day)
             .formatted(.units(allowed: [.days], width: .wide).locale(LocalizationOverride.locale))
     }
 
@@ -66,7 +63,7 @@ enum TrashRowText {
         if item.shareCount > 0 {
             parts.append(L10n.Trash.sharesBadge)
         }
-        return parts.joined(separator: separator) + "\n" + location(item)
+        return parts.joined(separator: InspectorMetrics.separator) + "\n" + location(item)
     }
 
     /// The extension a row's file icon is chosen by.

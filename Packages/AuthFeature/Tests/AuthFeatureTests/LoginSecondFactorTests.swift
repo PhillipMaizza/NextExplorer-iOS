@@ -28,7 +28,9 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
 
         await store.send(.continueButtonTapped) { $0.submitPhase = .submitting }
         await clock.advance(by: .seconds(0.25))
-        await store.receive(\.secondFactorRequested) {
+        await store.receive(\.secondFactorRequested) { $0.submitPhase = .codeRequired }
+        await clock.advance(by: .seconds(0.5))
+        await store.receive(\.advanceToSecondFactor) {
             $0.submitPhase = .idle
             $0.currentPage = .secondFactor
         }

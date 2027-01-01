@@ -31,7 +31,10 @@ public extension BrowseFeature {
         static let maxPrefetchedFavorites = 40
         /// Gateway and proxy answers (bad gateway, unavailable, gateway timeout, and Cloudflare's
         /// origin timeout) that say nothing about whether a slow mutation finished on the server.
-        static let ambiguousMutationStatuses: Set<Int> = [502, 503, 504, 524]
+        static let cloudflareTimeoutStatus = 524
+        static let ambiguousMutationStatuses = Set(
+            [HTTPStatus.badGateway, .serviceUnavailable, .gatewayTimeout].map(\.rawValue) + [cloudflareTimeoutStatus]
+        )
         /// The status a replace reports when the trash kept what it was replacing (a conflict).
         static let replaceRefusedStatus = 409
     }

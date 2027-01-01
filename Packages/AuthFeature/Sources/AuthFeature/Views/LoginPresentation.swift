@@ -13,6 +13,14 @@ public enum LoginPresentation {
         }
     }
 
+    var isLock: Bool {
+        if case .lock = self {
+            true
+        } else {
+            false
+        }
+    }
+
     var isAddAccount: Bool {
         onClose != nil
     }

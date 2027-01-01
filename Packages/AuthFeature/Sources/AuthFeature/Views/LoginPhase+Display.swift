@@ -3,7 +3,11 @@ import Localization
 
 extension LoginFormFeature.SubmitPhase {
     var buttonStyle: DSButtonStyle {
-        self == .failure ? .failure : .primary
+        switch self {
+        case .idle, .submitting, .success: .primary
+        case .codeRequired: .success
+        case .failure: .failure
+        }
     }
 }
 

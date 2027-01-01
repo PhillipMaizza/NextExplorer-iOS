@@ -158,10 +158,10 @@ extension FilesClientLiveTests {
             try stub(
                 statusCode: 200,
                 body: browseResultJSON,
-                headers: [HTTPHeaderField.contentType: MIMEType.json, HTTPHeaderField.etag: "\"v1\""]
+                headers: [HTTPHeaderField.contentType: MIMEType.json, HTTPHeaderField.etag: TestETag.quotedFirst]
             )
             _ = try await client.browse(serverURL, TestPath.docsLowercase)
-            #expect(store.read(serverURL: serverURL, path: TestPath.docsLowercase)?.etag == "\"v1\"")
+            #expect(store.read(serverURL: serverURL, path: TestPath.docsLowercase)?.etag == TestETag.quotedFirst)
 
             StubURLProtocol.capturedRequest = nil
             try stub(
@@ -170,7 +170,8 @@ extension FilesClientLiveTests {
                 headers: [HTTPHeaderField.contentType: MIMEType.json, HTTPHeaderField.etag: "\"v2\""]
             )
             _ = try await client.browse(serverURL, TestPath.docsLowercase)
-            #expect(StubURLProtocol.capturedRequest?.value(forHTTPHeaderField: HTTPHeaderField.ifNoneMatch) == "\"v1\"")
+            #expect(StubURLProtocol.capturedRequest?.value(forHTTPHeaderField: HTTPHeaderField.ifNoneMatch) == TestETag
+                .quotedFirst)
             #expect(store.read(serverURL: serverURL, path: TestPath.docsLowercase)?.etag == "\"v2\"")
         }
 
@@ -199,7 +200,7 @@ extension FilesClientLiveTests {
                     path: TestPath.docsLowercase,
                     shareInfo: BrowseResult.ShareInfo(label: "Team", sourceFolderName: TestFolder.docs)
                 ),
-                etag: "\"v1\"",
+                etag: TestETag.quotedFirst,
                 fetchedAt: MockDate.date
             )
 
@@ -208,7 +209,7 @@ extension FilesClientLiveTests {
                 directoryCacheStore: store,
                 now: { MockDate.date.addingTimeInterval(500) }
             )
-            stub(statusCode: 304, body: Data(), headers: [HTTPHeaderField.etag: "\"v1\""])
+            stub(statusCode: 304, body: Data(), headers: [HTTPHeaderField.etag: TestETag.quotedFirst])
 
             let result = try await client.browse(serverURL, TestPath.docsLowercase)
             #expect(result.items.map(\.name) == ["Saved"])
@@ -216,7 +217,7 @@ extension FilesClientLiveTests {
             // The 304 refreshes the entry's timestamp so a prefetch freshness check sees it as current.
             #expect(store.read(serverURL: serverURL, path: TestPath.docsLowercase)?.fetchedAt == MockDate.date
                 .addingTimeInterval(500))
-            #expect(store.read(serverURL: serverURL, path: TestPath.docsLowercase)?.etag == "\"v1\"")
+            #expect(store.read(serverURL: serverURL, path: TestPath.docsLowercase)?.etag == TestETag.quotedFirst)
         }
 
         @Test

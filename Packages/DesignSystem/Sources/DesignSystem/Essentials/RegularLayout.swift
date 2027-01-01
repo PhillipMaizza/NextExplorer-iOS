@@ -41,11 +41,21 @@ public enum ScreenClass: Equatable, Sendable {
 }
 
 public enum Device {
+    #if os(iOS)
+        @MainActor
+        private static func readsPhoneIdiom() -> Bool {
+            UIDevice.current.userInterfaceIdiom == .phone
+        }
+    #endif
+
     public static var isPhone: Bool {
         #if os(iOS)
-            UIDevice.current.userInterfaceIdiom == .phone
+            if Thread.isMainThread {
+                return MainActor.assumeIsolated(readsPhoneIdiom)
+            }
+            return DispatchQueue.main.sync(execute: readsPhoneIdiom)
         #else
-            false
+            return false
         #endif
     }
 }

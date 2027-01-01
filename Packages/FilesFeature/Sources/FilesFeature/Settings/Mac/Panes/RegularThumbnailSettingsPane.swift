@@ -5,9 +5,6 @@ import Localization
 import SwiftUI
 
 private enum Metrics {
-    static let sizeStep = 8
-    static let qualityStep = 5
-    static let concurrencyStep = 1
     static let qualityRowHeight: CGFloat = .size64
     static let qualityValueWidth: CGFloat = .size32
 }
@@ -20,7 +17,7 @@ struct RegularThumbnailSettingsPane: View {
             if store.isUnavailable {
                 DSNote(L10n.ThumbnailSettings.unavailable, kind: .info)
             } else if store.phase == .loading, store.loaded == nil {
-                RegularSpinner()
+                DSSpinner(size: .small)
                     .frame(maxWidth: .infinity)
             } else {
                 settingsGroup
@@ -52,7 +49,7 @@ struct RegularThumbnailSettingsPane: View {
                             label: L10n.ThumbnailSettings.quality,
                             value: store.draft.quality,
                             range: ThumbnailSettings.qualityRange,
-                            step: Metrics.qualityStep
+                            step: ThumbnailSettings.qualityStep
                         ) {
                             store.send(.qualityChanged($0))
                         }
@@ -68,14 +65,14 @@ struct RegularThumbnailSettingsPane: View {
                     help: L10n.ThumbnailSettings.maxDimensionHelp,
                     value: store.draft.size,
                     range: ThumbnailSettings.sizeRange,
-                    step: Metrics.sizeStep
+                    step: ThumbnailSettings.sizeStep
                 ) { store.send(.sizeChanged($0)) }
                 RegularStepperRow(
                     L10n.ThumbnailSettings.concurrency,
                     help: L10n.ThumbnailSettings.concurrencyHelp,
                     value: store.draft.concurrency,
                     range: ThumbnailSettings.concurrencyRange,
-                    step: Metrics.concurrencyStep
+                    step: ThumbnailSettings.concurrencyStep
                 ) { store.send(.concurrencyChanged($0)) }
             }
             .disabled(!store.draft.isEnabled)

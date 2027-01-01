@@ -4,7 +4,7 @@ import SwiftUI
 
 /// Explains what a "server" is on the first login screen and points newcomers at the setup
 /// guide, so someone who opened the app without a NextExplorer instance isn't stuck staring at
-/// an address field. Presented from the `(i)` button beside the "Where's your instance" title.
+/// an address field.
 struct ServerInfoSheet: View {
     let onClose: () -> Void
     @Environment(\.openURL) private var openURL
@@ -13,10 +13,26 @@ struct ServerInfoSheet: View {
     #endif
 
     private enum Constants {
-        static let maxHeightFraction: CGFloat = 0.8
+        static let peek: CGFloat = .space32
         static let macWidth: CGFloat = 600
         static let setupGuide = URL(string: "https://explorer.nxz.ai/quick-launch/overview.html")
+        static let shownThreshold = 0.9
     }
+
+    private enum InfoBox: CaseIterable {
+        case signIn
+        case setUp
+
+        var title: String {
+            switch self {
+            case .signIn: L10n.Login.serverInfoAdminTitle
+            case .setUp: L10n.Login.serverInfoSetupTitle
+            }
+        }
+    }
+
+    @State private var shownBox = InfoBox.signIn
+    @State private var scroll = ScrollPosition(idType: InfoBox.self)
 
     var body: some View {
         #if os(macOS)
@@ -102,40 +118,118 @@ struct ServerInfoSheet: View {
 
     #if os(iOS)
         private var iosBody: some View {
-            DSDynamicHeightSheet(maxHeightFraction: Constants.maxHeightFraction) {
-                VStack(alignment: .leading, spacing: .space24) {
-                    DSSheetHeader(
-                        icon: IconKit.info,
-                        title: L10n.Login.serverInfoTitle,
-                        tint: .primaryDS,
-                        closeAccessibilityLabel: L10n.Common.close,
-                        onClose: onClose
-                    )
-                    Text(L10n.Login.serverInfoBody)
-                        .type(.body1(.regular), style: .secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                }
-                .padding(.horizontal, .space24)
-                .padding(.vertical, .space24)
-            } footer: {
-                DSSheetFooter {
-                    HStack(spacing: .space12) {
-                        guideButton
-                        closeButton
+            DSDynamicHeightSheet(maxHeightFraction: DSSheetHeight.tallFraction, dragIndicator: .hidden) {
+                VStack(alignment: .leading, spacing: .space16) {
+                    VStack(alignment: .leading, spacing: .space16) {
+                        HStack(alignment: .top) {
+                            EmptyGuideTile(icon: IconKit.serverRack, size: .size36)
+                            Spacer(minLength: .zero)
+                            DSCloseButton(action: onClose)
+                        }
+                        Text(L10n.Login.serverInfoQuestion)
+                            .type(.headline3)
+                            .accessibilityAddTraits(.isHeader)
+                        Text(L10n.Login.serverInfoIntro)
+                            .type(.body2(.regular), style: .secondary)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
+                    .padding(.horizontal, .space24)
+                    paths
+                    pageDots
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.vertical, .space24)
             }
         }
-    #endif
 
-    #if os(iOS)
-        private var closeButton: some View {
-            DSButton(L10n.Common.close, style: .outline, action: onClose)
+        private var paths: some View {
+            ScrollView(.horizontal) {
+                HStack(spacing: .space12) {
+                    box(icon: IconKit.key, title: L10n.Login.serverInfoAdminTitle) {
+                        need(IconKit.globe, L10n.Login.serverInfoNeedAddress, L10n.Login.serverInfoNeedAddressDetail)
+                        need(IconKit.person, L10n.Login.serverInfoNeedAccount, L10n.Login.serverInfoNeedAccountDetail)
+                        need(
+                            IconKit.shield,
+                            L10n.Login.serverInfoNeedCertificate,
+                            L10n.Login.serverInfoNeedCertificateDetail
+                        )
+                        Spacer(minLength: .zero)
+                        DSButton(L10n.Login.serverInfoBack, style: .primary, action: onClose)
+                    }
+                    .id(InfoBox.signIn)
+                    box(icon: IconKit.serverRack, title: L10n.Login.serverInfoSetupTitle) {
+                        if let setup = paragraphs.dropFirst().first {
+                            Text(setup)
+                                .type(.body2(.regular), style: .secondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        Spacer(minLength: .zero)
+                        DSButton(L10n.Login.serverInfoGuide, style: .outline, action: openGuide)
+                    }
+                    .id(InfoBox.setUp)
+                }
+                .scrollTargetLayout()
+                .fixedSize(horizontal: false, vertical: true)
+            }
+            .contentMargins(.horizontal, .space24, for: .scrollContent)
+            .scrollTargetBehavior(.viewAligned)
+            .scrollIndicators(.hidden)
+            .scrollPosition($scroll)
+            .onScrollTargetVisibilityChange(idType: InfoBox.self, threshold: Constants.shownThreshold) { visible in
+                shownBox = visible.first ?? shownBox
+            }
         }
 
-        private var guideButton: some View {
-            DSButton(L10n.Login.serverInfoGuide, style: .primary, action: openGuide)
+        private var pageDots: some View {
+            HStack(spacing: .zero) {
+                ForEach(InfoBox.allCases, id: \.self) { box in
+                    Button {
+                        withAnimation(DSMotion.pageTransition) { scroll.scrollTo(id: box) }
+                    } label: {
+                        Circle()
+                            .fill(box == shownBox ? Color.accent : Color.tertiaryText)
+                            .frame(width: .space8, height: .space8)
+                            .padding(.horizontal, .space4)
+                            .padding(.vertical, .space16)
+                            .contentShape(Rectangle())
+                            .padding(.vertical, -.space16)
+                    }
+                    .buttonStyle(DSPressableButtonStyle())
+                    .accessibilityLabel(box.title)
+                    .accessibilityAddTraits(box == shownBox ? .isSelected : [])
+                }
+            }
+            .frame(maxWidth: .infinity)
+            .animation(DSMotion.quickFade, value: shownBox)
+        }
+
+        private func box(icon: Image, title: String, @ViewBuilder content: () -> some View) -> some View {
+            VStack(alignment: .leading, spacing: .space12) {
+                EmptyGuideTile(icon: icon, size: .size36)
+                Text(title)
+                    .type(.body1(.semibold))
+                    .accessibilityAddTraits(.isHeader)
+                content()
+            }
+            .padding(.space16)
+            .frame(maxHeight: .infinity, alignment: .top)
+            .containerRelativeFrame(.horizontal, alignment: .leading) { width, _ in width - Constants.peek }
+            .regularOutlinedRows(radius: .radiusLarge)
+        }
+
+        private func need(_ icon: Image, _ title: String, _ detail: String) -> some View {
+            HStack(spacing: .space12) {
+                icon
+                    .iconFrame(.iconSmall)
+                    .foregroundStyle(Color.accentText)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: .space2) {
+                    Text(title).type(.body2(.regular))
+                    Text(detail).type(.body3(.regular), style: .secondary)
+                }
+                .fixedSize(horizontal: false, vertical: true)
+            }
+            .accessibilityElement(children: .combine)
         }
     #endif
 }

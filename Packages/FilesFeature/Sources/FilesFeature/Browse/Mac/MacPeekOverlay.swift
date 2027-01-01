@@ -1,6 +1,7 @@
 #if os(macOS)
     import ComposableArchitecture
     import CoreModels
+    import DesignSystem
     import Localization
     import SwiftUI
 
@@ -123,7 +124,7 @@
         private func subtitle(_ item: FileItem) -> String {
             let kind = item.isDirectory ? L10n.FileInfo.navigationTitleFolder : item.previewTypeText
             return ([kind] + [size(item).map(FileSizeFormat.string)].compactMap(\.self))
-                .joined(separator: MacPeekMetrics.separator)
+                .joined(separator: InspectorMetrics.separator)
         }
 
         private func position(_ item: FileItem) -> String {

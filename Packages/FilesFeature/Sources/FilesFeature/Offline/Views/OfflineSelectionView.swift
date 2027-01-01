@@ -8,13 +8,6 @@ private enum Constants {
     static let rowIconSize: CGFloat = .iconMedium
     static let chevronSize: CGFloat = .iconSmall
     static let selectionSize: CGFloat = .iconMedium
-
-    @MainActor static let byteFormatter: ByteCountFormatter = {
-        let formatter = ByteCountFormatter()
-        formatter.countStyle = .file
-        formatter.allowsNonnumericFormatting = false
-        return formatter
-    }()
 }
 
 /// Multi select browser for choosing what to keep available offline. Drills the same tree as
@@ -129,7 +122,7 @@ struct OfflineSelectionView: View {
     }
 
     private var estimateText: String {
-        let size = Constants.byteFormatter.string(fromByteCount: store.estimatedBytes)
+        let size = FileSizeFormat.string(store.estimatedBytes)
         return store.isEstimating ? "\(size)…" : size
     }
 }
@@ -145,7 +138,6 @@ private struct OfflineSelectionRow: View {
     let onToggle: () -> Void
     let onDrill: () -> Void
 
-    private static let byteFormatter = Constants.byteFormatter
     private static let alreadyOfflineOpacity: Double = .opacityHalf
 
     var body: some View {
@@ -181,7 +173,7 @@ private struct OfflineSelectionRow: View {
                     .type(.body2(.regular), style: .primaryOnSurface)
                     .lineLimit(1)
                 if !item.isDirectory {
-                    Text(Self.byteFormatter.string(fromByteCount: item.size))
+                    Text(FileSizeFormat.string(item.size))
                         .type(.body3(.regular), style: .secondary)
                 }
             }

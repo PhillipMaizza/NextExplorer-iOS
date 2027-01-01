@@ -14,7 +14,7 @@ struct UserDetailView: View {
     @Bindable var store: StoreOf<UserManagementFeature>
 
     private var tabs: [UserManagementFeature.DetailTab] {
-        store.isUserVolumesEnabled ? UserManagementFeature.DetailTab.allCases : [.profile, .security]
+        store.isUserVolumesEnabled == true ? UserManagementFeature.DetailTab.allCases : [.profile, .security]
     }
 
     var body: some View {
@@ -56,15 +56,7 @@ struct UserDetailView: View {
             VolumeAssignSheet(store: store)
         }
         .dsAlert(isPresented: removeVolumeAlertPresented) {
-            DSAlertSheet(
-                icon: .drive,
-                title: L10n.UserDetail.removeVolumeTitle,
-                message: store.volumeToRemove.map { L10n.UserDetail.removeVolumeMessage($0.label) },
-                confirmTitle: L10n.Common.remove,
-                role: .destructive,
-                onConfirm: { store.send(.removeVolumeConfirmed) },
-                onDismiss: { store.send(.removeVolumeCancelled) }
-            )
+            removeVolumeAlert(store: store)
         }
         .dsAlert(isPresented: grantAdminAlertPresented) {
             DSAlertSheet(
@@ -81,15 +73,7 @@ struct UserDetailView: View {
             securityResetAlert(store: store)
         }
         .dsAlert(isPresented: deleteAlertPresented) {
-            DSAlertSheet(
-                icon: .delete,
-                title: L10n.UserDetail.removeUserTitle,
-                message: store.userToDelete.map { L10n.UserDetail.removeUserMessage($0.displayLabel) },
-                confirmTitle: L10n.Common.remove,
-                role: .destructive,
-                onConfirm: { store.send(.deleteUserConfirmed) },
-                onDismiss: { store.send(.deleteUserCancelled) }
-            )
+            removeUserAlert(store: store)
         }
     }
 

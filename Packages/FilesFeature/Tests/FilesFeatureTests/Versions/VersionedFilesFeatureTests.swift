@@ -80,9 +80,9 @@ struct VersionedFilesFeatureTests: VersionedFilesTestSupport {
     func aLaterFailureKeepsThePage() async {
         let store = makeStore(loadedState(files: [file("f1")]), page: { _, _ in throw FilesClientError.offline })
 
-        await store.send(.searchSubmitted) { $0.isReloading = true }
+        await store.send(.searchSubmitted) { $0.running.insert(.reloading) }
         await store.receive(.pageResponse(.failure(.offline))) {
-            $0.isReloading = false
+            $0.running.remove(.reloading)
             $0.listError = L10n.Error.offline
         }
         #expect(store.state.files.map(\.id) == ["f1"])
@@ -97,9 +97,9 @@ struct VersionedFilesFeatureTests: VersionedFilesTestSupport {
         let page = VersionedFilesPage(files: [file("f1")], total: 1)
         let store = makeStore(state, page: { _, _ in page })
 
-        await store.send(.searchSubmitted) { $0.isReloading = true }
+        await store.send(.searchSubmitted) { $0.running.insert(.reloading) }
         await store.receive(.pageResponse(.success(page))) {
-            $0.isReloading = false
+            $0.running.remove(.reloading)
             $0.page = page
             $0.details = ["f1": detail]
             $0.selection = ["f1": [TestETag.first]]
@@ -131,7 +131,7 @@ struct VersionedFilesFeatureTests: VersionedFilesTestSupport {
             $0.filter = testCase.expected
             $0.offset = 0
             $0.expanded = []
-            $0.isReloading = true
+            $0.running.insert(.reloading)
         }
         await receivePage(store, page)
         #expect(pageCalls.value == [VersionedFilesPageCall(filter: testCase.expected, offset: 0, limit: 25)])
@@ -143,7 +143,7 @@ struct VersionedFilesFeatureTests: VersionedFilesTestSupport {
         let store = makeStore(loadedState(), page: { _, _ in page })
 
         await store.send(.queryChanged(TestValue.report)) { $0.filter.query = TestValue.report }
-        await store.send(.searchSubmitted) { $0.isReloading = true }
+        await store.send(.searchSubmitted) { $0.running.insert(.reloading) }
         await receivePage(store, page)
         #expect(pageCalls.value == [VersionedFilesPageCall(
             filter: VersionedFilesFilter(query: TestValue.report),
@@ -163,17 +163,17 @@ struct VersionedFilesFeatureTests: VersionedFilesTestSupport {
 
         await store.send(.nextPageTapped) {
             $0.offset = 25
-            $0.isReloading = true
+            $0.running.insert(.reloading)
         }
         await receivePage(store, VersionedFilesPage(files: files, total: 60, offset: 25))
         await store.send(.nextPageTapped) {
             $0.offset = 50
-            $0.isReloading = true
+            $0.running.insert(.reloading)
         }
         await receivePage(store, VersionedFilesPage(files: files, total: 60, offset: 50))
         await store.send(.previousPageTapped) {
             $0.offset = 25
-            $0.isReloading = true
+            $0.running.insert(.reloading)
         }
         await receivePage(store, VersionedFilesPage(files: files, total: 60, offset: 25))
 
@@ -200,7 +200,7 @@ struct VersionedFilesFeatureTests: VersionedFilesTestSupport {
         await store.send(.nextPageTapped) {
             $0.offset = 25
             $0.expanded = []
-            $0.isReloading = true
+            $0.running.insert(.reloading)
         }
         await receivePage(store, page)
     }

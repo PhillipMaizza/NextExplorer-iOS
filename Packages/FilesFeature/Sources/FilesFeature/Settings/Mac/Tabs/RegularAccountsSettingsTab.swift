@@ -181,6 +181,6 @@ private struct RegularAccountRow: View {
             ),
         ]
     }
-    return RegularAccountsSettingsTab(store: Store(initialState: .macPreview) { SettingsFeature() })
+    return RegularAccountsSettingsTab(store: Store(initialState: .preview) { SettingsFeature() })
         .previewCanvas(.settingsWindow)
 }

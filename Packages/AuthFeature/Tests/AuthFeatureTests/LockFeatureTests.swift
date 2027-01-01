@@ -92,6 +92,7 @@ struct LockFeatureTests {
                 identifier: TestAccount.email
             )
             login.browserSession = .ephemeral
+            login.currentPage = .credentials
             $0.signIn = login
         }
         await store.receive(\.signIn.presented.testConnectionButtonTapped) {
@@ -122,6 +123,7 @@ struct LockFeatureTests {
                 identifier: TestAccount.username
             )
             login.browserSession = .ephemeral
+            login.currentPage = .credentials
             $0.signIn = login
         }
         await store.receive(\.signIn.presented.testConnectionButtonTapped) {
@@ -261,5 +263,17 @@ struct LockFeatureTests {
 
         #expect(state.switchableAccounts.isEmpty)
         #expect(state.listedAccounts == [state.account])
+    }
+
+    @Test("The account list opens, hands Add Account on as it closes, and closes on a pick")
+    func accountList() async {
+        let store = makeStore(lockState(.local))
+
+        await store.send(.accountListTapped) { $0.accountList = .open }
+        await store.send(.accountListAddTapped) { $0.accountList = .closingToAdd }
+        await store.send(.accountListDismissed) { $0.accountList = .leftForAdd }
+        await store.send(.addAccountRowTapped) { $0.accountList = .closed }
+        await store.send(.accountListTapped) { $0.accountList = .open }
+        await store.send(.accountTapped(store.state.account.id)) { $0.accountList = .closed }
     }
 }

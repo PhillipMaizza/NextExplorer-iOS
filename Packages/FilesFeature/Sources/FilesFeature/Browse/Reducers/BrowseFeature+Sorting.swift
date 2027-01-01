@@ -56,7 +56,7 @@ extension BrowseFeature {
         }
     }
 
-    static func sortedAlphabetically<T: DirectoryFirstSortable>(_ items: [T]) -> [T] {
+    static func sortedAlphabetically(_ items: [FileItem]) -> [FileItem] {
         items.sorted { lhs, rhs in
             guard lhs.isDirectory == rhs.isDirectory else { return lhs.isDirectory }
             return lhs.name.localizedCaseInsensitiveCompare(rhs.name) == .orderedAscending

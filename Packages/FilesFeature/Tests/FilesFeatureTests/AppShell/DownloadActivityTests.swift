@@ -4,6 +4,7 @@
     import Foundation
     import Localization
     import Testing
+    import TestUtils
 
     @Suite(.isolatedDependencies)
     @MainActor
@@ -11,7 +12,7 @@
         private func activity(_ configure: (inout OfflineDownloadProgress) -> Void) -> DownloadActivity {
             let state = makeState { $0.$offlineProgress.withLock(configure) }
             let store = Store(initialState: state) { MainTabFeature() }
-            return DownloadActivity(store: store, locale: Locale(identifier: "en_US"))
+            return DownloadActivity(store: store, locale: MockDate.english)
         }
 
         @Test("A downloading offline run is one active row with its file count")

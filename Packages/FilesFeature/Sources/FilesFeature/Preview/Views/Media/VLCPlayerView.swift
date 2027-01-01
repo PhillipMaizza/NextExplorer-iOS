@@ -83,7 +83,7 @@ struct VLCPlayerView: View {
                 .onTapGesture { toggleControls() }
                 .ignoresSafeArea()
 
-            if controller.hasError || stage.isBlockedByClientCertificate {
+            if controller.status == .failed || stage.isBlockedByClientCertificate {
                 VStack(spacing: .space12) {
                     IconKit.warning
                         .iconFrame(.size44)

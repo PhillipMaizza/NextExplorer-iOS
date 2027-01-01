@@ -15,6 +15,15 @@
     /// An installed app Launch Services says can open a file type.
     /// Toolbar menu on every Mac preview: open in the default app, pick another app, or read the
     /// raw text.
+    @MainActor
+    private func appItems(_ apps: [MacOpenWithApp], open: @escaping (MacOpenWithApp) -> Void) -> some View {
+        ForEach(apps) { app in
+            Button { open(app) } label: {
+                Label { Text(app.name) } icon: { app.icon }
+            }
+        }
+    }
+
     struct MacOpenWithMenu: View {
         @State private var model: MacOpenWithModel
 
@@ -32,11 +41,7 @@
                 }
                 if let all = apps?.all, !all.isEmpty {
                     Menu(L10n.OpenWith.openWith) {
-                        ForEach(all) { app in
-                            Button { model.open(with: app) } label: {
-                                Label { Text(app.name) } icon: { app.icon }
-                            }
-                        }
+                        appItems(all) { model.open(with: $0) }
                     }
                 }
                 Divider()
@@ -83,11 +88,7 @@
             }
             if !apps.all.isEmpty {
                 MacSubmenu {
-                    ForEach(apps.all) { app in
-                        Button { model().open(with: app) } label: {
-                            Label { Text(app.name) } icon: { app.icon }
-                        }
-                    }
+                    appItems(apps.all) { model().open(with: $0) }
                 } label: {
                     Label { Text(L10n.OpenWith.openWith) } icon: { MenuIcon.openWith.image }
                 }
@@ -127,12 +128,12 @@
                         } label: {
                             openLabel(preferred)
                         } items: {
-                            appItems(others)
+                            appItems(others) { model.open(with: $0) }
                         }
                     }
                 } else if !others.isEmpty {
                     PopupMenu(L10n.OpenWith.openWith, valueLabel: L10n.OpenWith.openWith) {
-                        appItems(others)
+                        appItems(others) { model.open(with: $0) }
                     }
                 } else if apps != nil, !model.canViewAsText, let download {
                     Button(L10n.Common.download, action: download.perform)
@@ -142,7 +143,7 @@
             .disabled(model.isWorking)
             .overlay(alignment: .trailing) {
                 if model.isWorking {
-                    RegularSpinner().offset(x: Metrics.workingIndicatorOffset)
+                    DSSpinner(size: .small).offset(x: Metrics.workingIndicatorOffset)
                 }
             }
             .modifier(MacOpenWithPresentation(model: model))
@@ -150,14 +151,6 @@
 
         private func openLabel(_ app: MacOpenWithApp) -> some View {
             Label { Text(L10n.OpenWith.openIn(app.name)) } icon: { app.icon }
-        }
-
-        private func appItems(_ apps: [MacOpenWithApp]) -> some View {
-            ForEach(apps) { app in
-                Button { model.open(with: app) } label: {
-                    Label { Text(app.name) } icon: { app.icon }
-                }
-            }
         }
     }
 

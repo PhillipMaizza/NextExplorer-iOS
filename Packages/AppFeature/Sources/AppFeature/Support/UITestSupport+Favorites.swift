@@ -3,7 +3,6 @@
     import CoreModels
     import FilesClient
     import Foundation
-    import NetworkClient
 
     extension UITestSupport {
         /// The signed in account's favorites, kept in memory for one app launch so adding, removing,
@@ -101,7 +100,7 @@
         ) throws -> Favorite {
             try withValue { list in
                 guard let index = list.firstIndex(where: { $0.id == id }) else {
-                    throw FilesClientError.server(statusCode: HTTPStatus.notFound.rawValue)
+                    throw UITestSupport.notFound
                 }
                 let old = list[index]
                 list[index] = Favorite(

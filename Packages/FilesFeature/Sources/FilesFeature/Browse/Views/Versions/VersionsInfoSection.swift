@@ -7,7 +7,6 @@
 
     private enum Metrics {
         static let shownVersions = 2
-        static let fadedOpacity: Double = .opacityHalf
         static let rowSpacing: CGFloat = .space12
     }
 
@@ -36,7 +35,7 @@
                                     subtitle: version.rowSubtitle,
                                     badge: version.keptBadge
                                 )
-                                .opacity(index < Metrics.shownVersions ? 1 : Metrics.fadedOpacity)
+                                .opacity(index < Metrics.shownVersions ? 1 : .opacityHalf)
                             }
                             Button(L10n.Browse.actionShowAllVersions, action: onShowAll)
                                 .type(.body3(.semibold), style: .link)

@@ -36,7 +36,7 @@ struct RegularAdminPane<Content: View>: View {
                 case .failed:
                     DSNote(failureMessage ?? "", kind: .error, actionTitle: L10n.Common.retry, action: onAppear)
                 case .loading:
-                    RegularSpinner()
+                    DSSpinner(size: .small)
                         .frame(maxWidth: .infinity)
                 case .loaded:
                     content()

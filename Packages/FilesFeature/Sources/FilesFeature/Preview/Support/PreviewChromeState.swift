@@ -29,6 +29,14 @@ public struct GalleryChrome: Equatable, Sendable {
     enum Controls: Equatable, Sendable {
         case shown
         case hidden
+
+        var isHidden: Bool {
+            self == .hidden
+        }
+
+        var toggled: Controls {
+            isHidden ? .shown : .hidden
+        }
     }
 
     var controls = Controls.shown
@@ -108,7 +116,7 @@ extension BrowseFeature {
                 state.gallery.playingItemID = item.id
             }
         case .controlsToggled:
-            state.gallery.controls = state.gallery.controls == .shown ? .hidden : .shown
+            state.gallery.controls = state.gallery.controls.toggled
         case .controlsRevealed:
             state.gallery.controls = .shown
         case let .playTapped(id):

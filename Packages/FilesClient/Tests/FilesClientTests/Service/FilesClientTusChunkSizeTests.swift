@@ -145,7 +145,7 @@ extension FilesClientLiveTests {
                 )
             ) { _ in }
 
-            let offsets = StubURLProtocol.requests.filter { $0.httpMethod == "PATCH" }
+            let offsets = StubURLProtocol.requests.filter { $0.httpMethod == HTTPMethod.patch.rawValue }
                 .map { $0.value(forHTTPHeaderField: TusUpload.Header.uploadOffset) }
             #expect(offsets == ["0", "0", String(UploadMode.largeFileBytes)])
         }

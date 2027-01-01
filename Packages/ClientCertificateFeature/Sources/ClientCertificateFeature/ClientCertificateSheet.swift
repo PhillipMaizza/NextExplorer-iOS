@@ -10,11 +10,11 @@ private enum Metrics {
     static let horizontalPadding: CGFloat = .space24
     static let verticalPadding: CGFloat = .space24
     static let footerSpacing: CGFloat = .space12
-    static let maxHeightFraction: CGFloat = 0.9
+    static let passwordPlaceholder = "••••••"
 }
 
 /// Installs, replaces or removes the client certificate for one server. A native form sheet on
-/// the Mac and iPad, a design system card sheet on iPhone.
+/// the Mac and iPad, a sheet as tall as its content on iPhone.
 public struct ClientCertificateSheet: View {
     @Bindable var store: StoreOf<ClientCertificateFeature>
     #if os(iOS)
@@ -67,15 +67,29 @@ public struct ClientCertificateSheet: View {
     }
 
     private var phoneBody: some View {
-        DSDynamicHeightSheet(maxHeightFraction: Metrics.maxHeightFraction) {
-            VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
-                DSSheetHeader(
-                    icon: IconKit.accessRules,
-                    title: L10n.ClientCertificate.title,
-                    closeAccessibilityLabel: L10n.Common.close,
-                    onClose: { store.send(.closeTapped) }
-                )
+        DSDynamicHeightSheet(maxHeightFraction: DSSheetHeight.tallFraction, dragIndicator: .hidden) {
+            phoneForm
+        } footer: {
+            DSSheetFooter {
+                VStack(spacing: Metrics.footerSpacing) {
+                    footerButtons
+                }
+            }
+        }
+    }
 
+    private var phoneForm: some View {
+        VStack(spacing: .zero) {
+            ZStack {
+                Text(L10n.ClientCertificate.title)
+                    .type(.body1(.semibold))
+                    .accessibilityAddTraits(.isHeader)
+                DSCloseButton { store.send(.closeTapped) }
+                    .frame(maxWidth: .infinity, alignment: .trailing)
+            }
+            .padding(.horizontal, .space16)
+            .padding(.top, .space16)
+            VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
                 Text(L10n.ClientCertificate.intro)
                     .type(.body3(.regular), style: .secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -115,7 +129,7 @@ public struct ClientCertificateSheet: View {
                         DSSecureField(
                             L10n.ClientCertificate.passwordLabel,
                             text: $store.passphrase.sending(\.passphraseChanged),
-                            prompt: Text(L10n.ClientCertificate.passwordPrompt)
+                            prompt: Text(verbatim: Metrics.passwordPlaceholder)
                         )
                         .submitLabel(.done)
                         .onSubmit { store.send(.installTapped) }
@@ -124,12 +138,6 @@ public struct ClientCertificateSheet: View {
             }
             .padding(.horizontal, Metrics.horizontalPadding)
             .padding(.vertical, Metrics.verticalPadding)
-        } footer: {
-            DSSheetFooter {
-                VStack(spacing: Metrics.footerSpacing) {
-                    footerButtons
-                }
-            }
         }
     }
 
@@ -147,13 +155,13 @@ public struct ClientCertificateSheet: View {
         } else {
             DSButton(
                 store.installedSummary == nil ? L10n.ClientCertificate.chooseFile : L10n.ClientCertificate.replace,
-                style: .primary
+                style: store.installedSummary == nil ? .primary : .tertiary
             ) {
                 store.send(.chooseFileTapped)
             }
             .disabled(store.status == .loading)
             if store.installedSummary != nil {
-                DSButton(L10n.ClientCertificate.remove, style: .failure) {
+                DSButton(L10n.ClientCertificate.remove, style: .destructiveOutline) {
                     store.send(.removeTapped)
                 }
             }

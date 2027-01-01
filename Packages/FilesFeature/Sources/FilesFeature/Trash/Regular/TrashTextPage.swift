@@ -68,7 +68,7 @@ struct TrashTextPage: View {
         if case let .loaded(_, text) = state {
             parts.append(FileSizeFormat.string(Int64(text.content.utf8.count)))
         }
-        return parts.isEmpty ? nil : parts.joined(separator: TrashRowText.separator)
+        return parts.isEmpty ? nil : parts.joined(separator: InspectorMetrics.separator)
     }
 
     private var header: some View {

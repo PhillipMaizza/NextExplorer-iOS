@@ -43,6 +43,7 @@ public extension LoginFormFeature {
         case idle
         case submitting
         case success
+        case codeRequired
         case failure
     }
 
@@ -189,7 +190,9 @@ public extension LoginFormFeature {
             branding = nil
             clearError()
             certificatePrompt = nil
-            certificateInUse = nil
+            if LoginFormFeature.origin(scheme: scheme, host: host) == nil {
+                certificateInUse = nil
+            }
         }
 
         mutating func clearSubmitError() {

@@ -644,6 +644,8 @@ previewToolbar.delete	Șterge
 previewToolbar.share	Partajează
 previewToolbar.rename	Redenumește
 login.serverQuestion	Unde se află instanța ta NextExplorer?
+login.otherServerQuestion	Unde este celălalt server?
+login.checkingServer	Se verifică serverul
 login.testConnection	Testează conexiunea
 login.emailField	E-mail
 login.passwordField	Parolă
@@ -708,6 +710,14 @@ login.showPassword	Afișează parola
 login.hidePassword	Ascunde parola
 browse.breadcrumbHint	Deschide acest folder
 login.serverInfoAccessibility	Despre conectarea la un server
+login.serverInfoQuestion	Aveți un server?
+login.serverInfoIntro	NextExplorer se conectează la propriul server, administrat de dvs. sau de cineva cunoscut.
+login.serverInfoNeedAddress	Adresa web
+login.serverInfoNeedAddressDetail	De exemplu files.example.com
+login.serverInfoNeedAccount	Contul dvs.
+login.serverInfoNeedAccountDetail	Nume de utilizator sau e-mail și parolă, ori SSO
+login.serverInfoNeedCertificate	Un fișier de certificat
+login.serverInfoNeedCertificateDetail	Doar dacă vi se spune că serverul îl cere
 login.serverInfoTitle	Ce este un server?
 login.serverInfoBody	NextExplorer se conectează la propriul tău server NextExplorer. Un administrator gestionează serverul, creează conturile și îți comunică adresa web. Introdu acea adresă pentru a te conecta.\n\nÎncă nu ai un server? Ghidul de configurare îți arată cum să găzduiești unul.
 login.serverInfoGuide	Deschide ghidul de configurare
@@ -1480,13 +1490,10 @@ login.stepLogIn	Conectează-te
 login.stepCode	Cod
 login.serverAddressLabel	Adresa serverului
 login.serverSubtitle	Adresa la care deschizi NextExplorer în browser.
-login.stepProgress	%1$lld din %2$lld
-login.welcomeBack	Bine ai revenit
+login.welcomeBack	Bine ai revenit!
 login.codeTitle	Introdu codul
 login.addClientCertificateHint	Doar dacă serverul îl cere
 login.troubleTitle	Probleme la conectare?
-login.lostPhoneTitle	Ți-ai pierdut telefonul?
-login.lostPhoneMessage	Folosește unul dintre codurile de recuperare salvate.
 login.schemeHttpsDetail	Criptat, recomandat
 login.schemeHttpDetail	Necriptat, doar rețele locale
 login.schemeAccessibility	Tip de conexiune
@@ -1520,6 +1527,7 @@ lock.subtitle	Autentifică-te din nou ca să îți deschizi fișierele.
 lock.signIn	Autentificare
 lock.otherAccount	Acesta este alt cont. Autentifică-te ca %@ pentru a debloca sau deconectează-te.
 lock.status	Blocat
+lock.selectOrAddAccount	Alegeți sau adăugați un cont
 lockedSettings.note	%@ este blocat. Setările contului și ale serverului revin după ce te conectezi din nou.
 lockedSettings.showLockScreen	Arată ecranul de blocare
 lockedSettings.accountFooter	Acest cont este blocat și sesiunea sa s-a încheiat. Conectează-te din nou din ecranul de blocare pentru a vedea setările sale și ale serverului.

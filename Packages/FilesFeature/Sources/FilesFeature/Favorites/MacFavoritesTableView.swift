@@ -36,7 +36,7 @@
                 .width(min: BrowseTableMetrics.nameColumnMinWidth)
                 if showsLocation {
                     TableColumn(L10n.FileInfo.rowLocation, value: \.path) { cell(.location, $0) }
-                        .width(min: FavoriteColumnMetrics.locationColumnMinWidth)
+                        .width(min: BrowseTableMetrics.listLocationColumnMinWidth)
                 }
             } rows: {
                 ForEach(displayed) { favorite in
@@ -66,8 +66,6 @@
             .measuredTableWidth($width)
             // The table's scroll view otherwise draws its header material up under the pinned title.
             .clipped()
-            .focused($isFocused)
-            .focusEffectDisabled()
             .focusedWhenOnTop($isFocused)
             .onKeyPress(.return) {
                 guard selection.count == 1, let favorite = favorite(for: selection.first) else { return .ignored }
@@ -145,11 +143,7 @@
 
     #Preview("Favorites table") {
         MacFavoritesTableView(
-            store: Store(
-                initialState: FavoritesFeature.State(
-                    serverURL: SampleServer.url
-                )
-            ) { FavoritesFeature() },
+            store: FavoritePreviewData.store(),
             favorites: FavoritePreviewData.favorites
         )
         .previewCanvas(.table)

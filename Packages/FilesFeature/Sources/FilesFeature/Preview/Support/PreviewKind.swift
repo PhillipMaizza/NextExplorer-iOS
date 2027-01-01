@@ -16,6 +16,8 @@ enum PreviewKind: Equatable {
     /// Plain text or code from the editor endpoint.
     case text
 
+    static let maxTextBytes: Int64 = .init(2 * ByteSize.mebibyte)
+
     init(_ item: FileItem) {
         if item.isUnsupportedForPreview {
             self = .unsupported

@@ -14,7 +14,6 @@ private enum Constants {
     static let cardCornerRadius: CGFloat = .radiusCard
     static let cardPadding: CGFloat = .space12
     static let checkboxSize: CGFloat = .iconSmall
-    static let maxHeightFraction: CGFloat = 0.9
 }
 
 /// The "Permissions" sheet: `GET /api/permissions/*` to view, `POST /api/permissions/chmod`
@@ -34,7 +33,7 @@ struct PermissionsSheet: View {
     }
 
     private var phoneBody: some View {
-        DSDynamicHeightSheet(maxHeightFraction: Constants.maxHeightFraction) {
+        DSDynamicHeightSheet(maxHeightFraction: DSSheetHeight.tallFraction) {
             VStack(alignment: .leading, spacing: Constants.contentSpacing) {
                 DSSheetHeader(
                     icon: IconKit.lock,

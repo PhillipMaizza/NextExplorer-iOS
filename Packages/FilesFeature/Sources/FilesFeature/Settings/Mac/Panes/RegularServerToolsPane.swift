@@ -24,10 +24,6 @@ struct RegularServerToolsPane: View {
     }
 }
 
-private enum Metrics {
-    static let rowMinHeight: CGFloat = .size64
-}
-
 private struct RegularServerToolRow: View {
     let tool: ServerCapability
 
@@ -50,7 +46,7 @@ private struct RegularServerToolRow: View {
         }
         .padding(.horizontal, .space16)
         .padding(.vertical, .space8)
-        .frame(minHeight: Metrics.rowMinHeight)
+        .frame(minHeight: .size64)
         .accessibilityElement(children: .combine)
     }
 }

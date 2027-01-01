@@ -40,7 +40,7 @@ public struct DeferredUploads: Sendable {
         static let payload = "payload"
         static let metaFile = "meta.json"
         static let partialPrefix = "."
-        static let partialAge: TimeInterval = 60 * 60
+        static let partialAge: TimeInterval = .hour
         /// A kept file that never uploaded (a destination that is gone, a refused account) is dropped after this.
         static let retention: TimeInterval = 7 * TimeInterval.day
     }

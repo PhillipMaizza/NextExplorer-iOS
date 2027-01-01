@@ -30,11 +30,11 @@ struct TipJarDialog: View {
                     .type(.body2(.regular), style: .secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            if let error = store.errorMessage {
+            if case let .failed(error) = store.purchase {
                 DSNote(error, kind: .error)
             }
-            if let notice = store.noticeMessage {
-                DSNote(notice, kind: .info)
+            if store.purchase == .pending {
+                DSNote(L10n.TipJar.pending, kind: .info)
             }
             tiers
             DialogButtons(
@@ -56,11 +56,12 @@ struct TipJarDialog: View {
     private var tiers: some View {
         switch store.productsPhase {
         case .idle, .loading:
-            RegularSpinner()
+            DSSpinner(size: .small)
                 .frame(maxWidth: .infinity)
                 .regularMinHeight(points: ControlHeight.formRow.points(ofRows: TipProductID.all.count))
         case let .failed(message, _):
-            TipLoadFailure(message: message) { store.send(.task) }
+            DSNote(message, kind: .error, actionTitle: L10n.Common.retry) { store.send(.task) }
+                .accessibilityElement(children: .contain)
         case .loaded:
             FormGroup {
                 ForEach(store.products) { tierRow($0) }
@@ -89,7 +90,7 @@ struct TipJarDialog: View {
             .padding(.vertical, .space8)
         } control: {
             if store.purchasingID == product.id {
-                RegularSpinner()
+                DSSpinner(size: .small)
             } else {
                 Button(product.displayPrice) { store.send(.tipTapped(product.id)) }
                     .buttonStyle(.regularDS(.primary, size: .small))
@@ -97,16 +98,6 @@ struct TipJarDialog: View {
                     .accessibilityLabel(L10n.Common.pair(product.displayName, product.displayPrice))
             }
         }
-    }
-}
-
-private struct TipLoadFailure: View {
-    let message: String
-    let onRetry: () -> Void
-
-    var body: some View {
-        DSNote(message, kind: .error, actionTitle: L10n.Common.retry, action: onRetry)
-            .accessibilityElement(children: .contain)
     }
 }
 
@@ -138,7 +129,7 @@ private func macTipJarPreview(_ mutate: (inout TipJarFeature.State) -> Void) -> 
     macTipJarPreview {
         $0.productsPhase = .loaded
         $0.products = PreviewTips.products
-        $0.purchasingID = TipProductID.cake
+        $0.purchase = .purchasing(TipProductID.cake)
     }
 }
 
@@ -146,7 +137,7 @@ private func macTipJarPreview(_ mutate: (inout TipJarFeature.State) -> Void) -> 
     macTipJarPreview {
         $0.productsPhase = .loaded
         $0.products = PreviewTips.products
-        $0.errorMessage = "Purchase failed. Please try again."
+        $0.purchase = .failed("Purchase failed. Please try again.")
     }
 }
 

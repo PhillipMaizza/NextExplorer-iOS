@@ -49,14 +49,6 @@ public struct AppView: View {
         appLanguage.isEmpty ? nil : appLanguage
     }
 
-    private var appLocale: Locale {
-        selectedLanguage.map(Locale.init(identifier:)) ?? .autoupdatingCurrent
-    }
-
-    private var layoutDirection: LayoutDirection {
-        LocalizationOverride.usesRightToLeftLayout(selectedLanguage: selectedLanguage) ? .rightToLeft : .leftToRight
-    }
-
     /// A gentle zoom and fade used when the whole content is swapped out from under the user: an
     /// account switch (the authenticated tree remounts for the new account) and a language change
     /// (the tree remounts so every string reresolves). New content scales up as the old fades,
@@ -109,8 +101,7 @@ public struct AppView: View {
         #if os(macOS)
             .macTipJarSheet($store.scope(state: \.tipJar, action: \.tipJar))
         #endif
-            .environment(\.locale, appLocale)
-            .environment(\.layoutDirection, layoutDirection)
+            .languageEnvironment(selectedLanguage)
             .onChange(of: appLanguage, initial: true) { _, _ in
                 LocalizationOverride.apply(selectedLanguage)
             }
@@ -185,7 +176,8 @@ public struct AppView: View {
                        action: \.destination.authenticated
                    )
                 {
-                    AuthenticatedView(store: scopedStore)
+                    MainTabView(store: scopedStore.scope(state: \.mainTab, action: \.mainTab))
+                        .id(scopedStore.accountID)
                         // Keying on the active account too means switching accounts remounts the
                         // authenticated tree, so the swap cross fades instead of updating in place.
                         // A plain quick fade (not the zoom reveal): the switch should feel light.
@@ -218,6 +210,16 @@ public struct AppView: View {
         .id(appLanguage)
         .transition(contentSwapTransition)
         .animation(contentSwapAnimation, value: appLanguage)
+    }
+}
+
+extension View {
+    func languageEnvironment(_ language: String?) -> some View {
+        environment(\.locale, language.map(Locale.init(identifier:)) ?? .autoupdatingCurrent)
+            .environment(
+                \.layoutDirection,
+                LocalizationOverride.usesRightToLeftLayout(selectedLanguage: language) ? .rightToLeft : .leftToRight
+            )
     }
 }
 

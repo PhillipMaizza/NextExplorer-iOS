@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import FilesClient
+@testable import FilesFeature
 import Foundation
 import Synchronization
 import Testing
@@ -98,5 +99,31 @@ final class NumberedCalls: Sendable {
 
     func release(_ number: Int) {
         releases[number].open()
+    }
+}
+
+extension BrowseTestSupport {
+    static let choiceFile = FileItem(
+        name: TestFile.aText,
+        path: TestFolder.docs,
+        dateModified: MockDate.date,
+        size: 1,
+        kind: TestKind.text
+    )
+    static let choiceFolder = FileItem(
+        name: SampleName.photos,
+        path: TestFolder.docs,
+        dateModified: MockDate.date,
+        size: 0,
+        kind: FileItem.directoryKind
+    )
+
+    static func selectingState(_ items: [FileItem]) -> BrowseFeature.State {
+        var state = BrowseFeature.State(serverURL: serverURL, directoryPath: TestFolder.docs, title: TestFolder.docs)
+        state.access = fullAccess
+        state.items = IdentifiedArray(uniqueElements: items)
+        state.isSelecting = true
+        state.selectedItemIDs = Set(items.map(\.id))
+        return state
     }
 }

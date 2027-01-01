@@ -1,3 +1,4 @@
+import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import SwiftUI
@@ -16,6 +17,15 @@ struct FavoriteTile: View {
 }
 
 enum FavoritePreviewData {
+    @MainActor
+    static func store(dependencies: ((inout DependencyValues) -> Void)? = nil) -> StoreOf<FavoritesFeature> {
+        Store(
+            initialState: FavoritesFeature.State(serverURL: SampleServer.url),
+            reducer: { FavoritesFeature() },
+            withDependencies: dependencies
+        )
+    }
+
     static let favorites = [
         Favorite(
             id: "1",

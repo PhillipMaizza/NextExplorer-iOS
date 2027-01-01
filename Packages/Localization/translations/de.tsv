@@ -631,6 +631,8 @@ previewToolbar.delete	Löschen
 previewToolbar.share	Teilen
 previewToolbar.rename	Umbenennen
 login.serverQuestion	Wo befindet sich deine NextExplorer-Instanz?
+login.otherServerQuestion	Wo ist der andere Server?
+login.checkingServer	Server wird geprüft
 login.testConnection	Verbindung testen
 login.emailField	E-Mail
 login.passwordField	Passwort
@@ -695,6 +697,14 @@ login.showPassword	Passwort anzeigen
 login.hidePassword	Passwort verbergen
 browse.breadcrumbHint	Öffnet diesen Ordner
 login.serverInfoAccessibility	Über die Verbindung zu einem Server
+login.serverInfoQuestion	Haben Sie einen Server?
+login.serverInfoIntro	NextExplorer verbindet sich mit Ihrem eigenen Server, den Sie oder jemand, den Sie kennen, betreibt.
+login.serverInfoNeedAddress	Die Webadresse
+login.serverInfoNeedAddressDetail	Zum Beispiel files.example.com
+login.serverInfoNeedAccount	Ihr Konto
+login.serverInfoNeedAccountDetail	Benutzername oder E-Mail und Passwort, oder SSO
+login.serverInfoNeedCertificate	Eine Zertifikatsdatei
+login.serverInfoNeedCertificateDetail	Nur wenn man Ihnen sagt, dass der Server eine braucht
 login.serverInfoTitle	Was ist ein Server?
 login.serverInfoBody	NextExplorer verbindet sich mit deinem eigenen NextExplorer-Server. Ein Administrator betreibt den Server, erstellt Konten und teilt dir seine Webadresse mit. Gib diese Adresse ein, um dich anzumelden.\n\nNoch kein Server? Die Einrichtungsanleitung zeigt dir, wie du einen selbst hostest.
 login.serverInfoGuide	Einrichtungsanleitung öffnen
@@ -1442,13 +1452,10 @@ login.stepLogIn	Anmelden
 login.stepCode	Code
 login.serverAddressLabel	Serveradresse
 login.serverSubtitle	Die Adresse, unter der du NextExplorer im Browser öffnest.
-login.stepProgress	%1$lld von %2$lld
-login.welcomeBack	Willkommen zurück
+login.welcomeBack	Willkommen zurück!
 login.codeTitle	Code eingeben
 login.addClientCertificateHint	Nur wenn dein Server danach fragt
 login.troubleTitle	Probleme beim Anmelden?
-login.lostPhoneTitle	Telefon verloren?
-login.lostPhoneMessage	Verwende einen deiner gespeicherten Wiederherstellungscodes.
 login.schemeHttpsDetail	Verschlüsselt, empfohlen
 login.schemeHttpDetail	Unverschlüsselt, nur lokale Netzwerke
 login.schemeAccessibility	Verbindungsart
@@ -1480,6 +1487,7 @@ lock.subtitle	Melde dich erneut an, um deine Dateien zu öffnen.
 lock.signIn	Anmelden
 lock.otherAccount	Das ist ein anderes Konto. Melde dich als %@ an, um zu entsperren, oder melde dich ab.
 lock.status	Gesperrt
+lock.selectOrAddAccount	Account wählen oder hinzufügen
 lockedSettings.note	%@ ist gesperrt. Konto- und Servereinstellungen sind wieder da, sobald du dich erneut anmeldest.
 lockedSettings.showLockScreen	Sperrbildschirm zeigen
 lockedSettings.accountFooter	Dieses Konto ist gesperrt und seine Sitzung ist beendet. Melde dich auf dem Sperrbildschirm erneut an, um seine Einstellungen und die des Servers zu sehen.

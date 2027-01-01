@@ -19,7 +19,7 @@ struct FilePermissionsTests {
         // 33261 = 0o100755 (regular file, rwxr-xr-x)
         let perms = make(mode: 33261)
         #expect(perms.permissionBits == 0o755)
-        #expect(perms.octalString == "755")
+        #expect(perms.octalString == TestMode.standardDirectory)
     }
 
     @Test

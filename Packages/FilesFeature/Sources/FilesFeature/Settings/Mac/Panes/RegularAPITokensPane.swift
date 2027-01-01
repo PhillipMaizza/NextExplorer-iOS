@@ -20,7 +20,7 @@ struct RegularAPITokensPane: View {
         FormPage {
             switch store.phase {
             case .loading:
-                RegularSpinner()
+                DSSpinner(size: .small)
                     .frame(maxWidth: .infinity)
             case let .failed(message):
                 DSNote(message, kind: .error, actionTitle: L10n.Common.retry) { store.send(.retryTapped) }

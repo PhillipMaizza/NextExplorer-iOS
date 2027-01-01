@@ -52,13 +52,16 @@ extension EnvironmentValues {
 
     extension View {
         func focusedWhenOnTop(_ isFocused: FocusState<Bool>.Binding) -> some View {
-            modifier(FocusWhenOnTop(isFocused: isFocused))
+            focused(isFocused)
+                .focusEffectDisabled()
+                .modifier(FocusWhenOnTop(isFocused: isFocused))
         }
     }
 #else
     extension View {
-        func focusedWhenOnTop(_: FocusState<Bool>.Binding) -> some View {
-            self
+        func focusedWhenOnTop(_ isFocused: FocusState<Bool>.Binding) -> some View {
+            focused(isFocused)
+                .focusEffectDisabled()
         }
     }
 #endif

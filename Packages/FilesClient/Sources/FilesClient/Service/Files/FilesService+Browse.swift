@@ -20,12 +20,7 @@ extension FilesService {
             return .notModified(etag: etag)
         }
         try Self.validate(response)
-        do {
-            let result = try Self.makeDecoder().decode(BrowseResult.self, from: data)
-            return .modified(result, etag: etag)
-        } catch {
-            throw FilesClientError.decoding(error.localizedDescription)
-        }
+        return try .modified(Self.decode(BrowseResult.self, from: data), etag: etag)
     }
 
     func search(serverURL: URL, path: String, query: String, limit: Int?) async throws -> SearchPage {

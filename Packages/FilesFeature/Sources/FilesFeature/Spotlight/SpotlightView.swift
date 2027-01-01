@@ -257,7 +257,7 @@
         private var subtitle: String {
             [searchResultLocation(result), searchResultRowLabel(result)]
                 .compactMap(\.self)
-                .joined(separator: " \u{00B7} ")
+                .joined(separator: InspectorMetrics.separator)
         }
 
         var body: some View {

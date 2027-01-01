@@ -3,9 +3,10 @@ import CoreModels
 import Foundation
 
 enum TextSnippet {
+    /// How much of the file is looked at; a thumbnail shows a few lines, so the rest is never read.
+    static let sampleBytes = 4096
+
     private enum Constants {
-        /// How much of the file is looked at; a thumbnail shows a few lines, so the rest is never read.
-        static let sampleBytes = 4096
         static let maxLines = 12
         static let maxColumns = 40
         /// Tabs are drawn as this many spaces, so indentation stays narrow.
@@ -33,11 +34,11 @@ enum TextSnippet {
     /// The first lines of `data`, or `nil` when the bytes are not text (a NUL byte, mostly undecodable) or hold
     /// nothing visible.
     static func make(from data: Data) -> String? {
-        let sample = data.prefix(Constants.sampleBytes)
+        let sample = data.prefix(sampleBytes)
         guard !sample.contains(0) else { return nil }
         var characters = Array(String(decoding: sample, as: UTF8.self))
         // The sample may end inside a character, which decodes to a replacement character.
-        if data.count > Constants.sampleBytes, characters.last == Constants.replacementCharacter {
+        if data.count > sampleBytes, characters.last == Constants.replacementCharacter {
             characters.removeLast()
         }
         let broken = characters.count { $0 == Constants.replacementCharacter }

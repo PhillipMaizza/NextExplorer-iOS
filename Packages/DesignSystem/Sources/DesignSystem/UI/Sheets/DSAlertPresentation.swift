@@ -30,7 +30,7 @@ private struct DSAlertModifier: ViewModifier {
             cancelTitle: sheet.dismissTitle,
             neutralTitle: sheet.neutralTitle,
             isDestructive: sheet.role == .destructive,
-            isConfirmLoading: sheet.isConfirmLoading,
+            confirmState: sheet.isConfirmLoading ? .loading : .ready,
             onConfirm: { closing(after: sheet.onConfirm) },
             onNeutral: sheet.onNeutral.map { action in { closing(after: action) } },
             onCancel: { closing(after: sheet.onDismiss) }

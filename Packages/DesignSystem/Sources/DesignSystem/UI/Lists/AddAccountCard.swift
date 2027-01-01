@@ -10,12 +10,14 @@ public enum AddAccountCardPhase: Equatable {
     case hidden
     case shown
     case picked(URL?)
+    case wentBack
 }
 
 public extension View {
     func addAccountCard(
         _ phase: Binding<AddAccountCardPhase>,
         servers: [AccountServer],
+        back: (() -> Void)? = nil,
         add: @escaping (URL?) -> Void
     ) -> some View {
         dsSheet(
@@ -30,17 +32,22 @@ public extension View {
             onDismiss: {
                 if case let .picked(serverURL) = phase.wrappedValue {
                     add(serverURL)
+                } else if phase.wrappedValue == .wentBack {
+                    back?()
                 }
                 phase.wrappedValue = .hidden
             }
         ) {
-            DSDynamicHeightSheet {
+            DSDynamicHeightSheet(maxHeightFraction: DSSheetHeight.tallFraction, dragIndicator: .hidden) {
                 VStack(spacing: .space16) {
                     DSSheetHeader(
                         icon: IconKit.plus,
                         title: L10n.Settings.addAccount,
                         tint: .primaryDS,
-                        closeAccessibilityLabel: L10n.Common.close
+                        closeAccessibilityLabel: L10n.Common.close,
+                        back: back.map { _ in
+                            .init(accessibilityLabel: L10n.Common.back) { phase.wrappedValue = .wentBack }
+                        }
                     ) {
                         phase.wrappedValue = .hidden
                     }
@@ -81,10 +88,7 @@ public struct AddAccountChoiceCard: View {
             HStack(spacing: .space12) {
                 AddAccountChoiceLabel(choice: choice, tileSize: .size36)
                 Spacer(minLength: .zero)
-                IconKit.chevronRight
-                    .iconFrame(.iconXSmall)
-                    .foregroundStyle(Color.secondaryDS)
-                    .accessibilityHidden(true)
+                DSChevron()
             }
             .padding(.horizontal, .space16)
             .frame(minHeight: Metrics.rowHeight)

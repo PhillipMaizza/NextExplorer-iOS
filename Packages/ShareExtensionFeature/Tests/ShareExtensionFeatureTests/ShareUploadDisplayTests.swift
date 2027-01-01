@@ -81,7 +81,7 @@ struct ShareUploadDisplayTests {
         func defaultFolderNotice() {
             var state = makeState(phase: .ready)
             #expect(state.macNotice == nil)
-            state.notice = .defaultFolderUnavailable
+            state.entry = .defaultFolderUnavailable
             #expect(state.macNotice == .problem(L10n.ShareUpload.defaultFolderUnavailable))
         }
     #endif

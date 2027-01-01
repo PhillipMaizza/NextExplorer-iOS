@@ -29,6 +29,7 @@ public enum TestFile {
 }
 
 public enum TestPath {
+    public static let nestedLetters = "A/B"
     public static let root = ""
     public static let filesDocuments = "Files/Documents"
     public static let docsLowercase = "docs"
@@ -50,4 +51,9 @@ public enum TestPath {
     public static let personalSpace = "personal"
     public static let receivedShare = "share/CEDGWfwhCZ"
     public static let otherReceivedShare = "share/Other"
+}
+
+public enum TestMode {
+    public static let standardFile = "644"
+    public static let standardDirectory = "755"
 }

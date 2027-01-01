@@ -148,7 +148,7 @@
             }
             guard store.path.isEmpty else { return L10n.FileInfo.navigationTitleFolder }
             return [store.archive.kind.uppercased(), FileSizeFormat.string(store.archive.size)]
-                .joined(separator: MacPeekMetrics.separator)
+                .joined(separator: InspectorMetrics.separator)
         }
 
         private func goBack() {
@@ -172,7 +172,7 @@
             guard !entry.isDirectory else { return L10n.FileInfo.navigationTitleFolder }
             return ([entry.fileItem.previewTypeText, entry.size.map(FileSizeFormat.string), position]
                 .compactMap(\.self))
-                .joined(separator: MacPeekMetrics.separator)
+                .joined(separator: InspectorMetrics.separator)
         }
     }
 

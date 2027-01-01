@@ -46,7 +46,7 @@ extension ShareUploadFeatureTests {
             await store.receive(\.sessionLoaded) {
                 $0.credentials = .preview
                 $0.destination = SampleName.photos
-                $0.shouldUploadWithoutAsking = true
+                $0.entry = .direct
                 $0.phase = .checking
             }
             await store.receive(\.connectionChecked) { $0.phase = phase }

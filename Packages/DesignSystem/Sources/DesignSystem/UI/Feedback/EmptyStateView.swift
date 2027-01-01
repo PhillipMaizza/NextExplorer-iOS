@@ -91,7 +91,7 @@ public struct EmptyStateView: View {
         }
     }
 
-    static func headlineAndDetail(_ message: String) -> (headline: String, detail: String?) {
+    nonisolated static func headlineAndDetail(_ message: String) -> (headline: String, detail: String?) {
         guard let end = message.range(of: ". ") else { return (message, nil) }
         let detail = message[end.upperBound...].trimmingCharacters(in: .whitespaces)
         return (String(message[..<end.lowerBound]) + ".", detail.isEmpty ? nil : detail)

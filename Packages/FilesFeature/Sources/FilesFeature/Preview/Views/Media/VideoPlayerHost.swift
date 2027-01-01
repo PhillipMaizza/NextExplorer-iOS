@@ -31,7 +31,6 @@ struct VideoPlayerHost: View {
 
     @State private var currentURL: URL
     @State private var shouldUseVLCFallback: Bool
-    @State private var hasUsedOfflineFallback = false
 
     init(
         item: FileItem,
@@ -104,8 +103,7 @@ struct VideoPlayerHost: View {
     private func handlePlaybackFailure() {
         // A failed stream with a pinned copy in hand means we're offline: play the local copy rather
         // than dead ending. Otherwise it's a decode issue, so retry the same URL through libvlc.
-        if let offlineFallbackURL, !hasUsedOfflineFallback, currentURL != offlineFallbackURL {
-            hasUsedOfflineFallback = true
+        if let offlineFallbackURL, currentURL != offlineFallbackURL {
             currentURL = offlineFallbackURL
             shouldUseVLCFallback = !shouldPreferNative
         } else {

@@ -21,6 +21,7 @@ enum OfflineCache {
     static let rootDirectoryName = "OfflineFiles"
     static let slotsDirectoryName = "slots"
     static let manifestFileName = "manifest.json"
+    static let openFailureMessage = "Could not open the offline store."
     static let metaSidecarName = ".meta"
     /// Records the original item path in each slot so the store can map an opaque hashed slot back to
     /// its file, for per-root sizing, per-root removal and orphan reconciliation without a network walk.
@@ -121,7 +122,7 @@ enum OfflineCache {
     /// behind.
     static func store(downloadedURL: URL, item: FileItem, scope: String = CacheAccountScope.current) throws -> URL {
         guard let slot = slot(for: item, create: true, scope: scope) else {
-            throw FilesClientError.decoding("Could not open the offline store.")
+            throw FilesClientError.decoding(openFailureMessage)
         }
         try FileManager.default.createDirectory(at: slot.directory, withIntermediateDirectories: true)
         let pathURL = slot.directory.appendingPathComponent(pathSidecarName)

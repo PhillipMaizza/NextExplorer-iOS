@@ -816,7 +816,17 @@ previewToolbar.delete	Slett
 previewToolbar.share	Del
 previewToolbar.rename	Gi nytt navn
 login.serverQuestion	Hvor er NextExplorer-instansen din?
+login.otherServerQuestion	Hvor er den andre serveren?
+login.checkingServer	Sjekker serveren
 login.serverInfoAccessibility	Om tilkobling til en server
+login.serverInfoQuestion	Har du en server?
+login.serverInfoIntro	NextExplorer kobler til din egen server, drevet av deg eller noen du kjenner.
+login.serverInfoNeedAddress	Nettadressen
+login.serverInfoNeedAddressDetail	Som files.example.com
+login.serverInfoNeedAccount	Kontoen din
+login.serverInfoNeedAccountDetail	Brukernavn eller e-post og passord, eller SSO
+login.serverInfoNeedCertificate	En sertifikatfil
+login.serverInfoNeedCertificateDetail	Bare hvis de sier at serveren krever det
 login.serverInfoTitle	Hva er en server?
 login.serverInfoBody	NextExplorer kobler til din egen NextExplorer-server. En administrator driver serveren, oppretter kontoer og deler nettadressen med deg. Skriv inn adressen for å logge inn.\n\nHar du ingen server ennå? Oppsettveiledningen viser hvordan du setter opp en.
 login.serverInfoGuide	Åpne oppsettveiledningen
@@ -1373,13 +1383,10 @@ login.stepLogIn	Logg inn
 login.stepCode	Kode
 login.serverAddressLabel	Serveradresse
 login.serverSubtitle	Adressen du åpner NextExplorer på i en nettleser.
-login.stepProgress	%1$lld av %2$lld
-login.welcomeBack	Velkommen tilbake
+login.welcomeBack	Velkommen tilbake!
 login.codeTitle	Skriv inn koden
 login.addClientCertificateHint	Bare hvis serveren ber om et
 login.troubleTitle	Problemer med å logge på?
-login.lostPhoneTitle	Mistet telefonen?
-login.lostPhoneMessage	Bruk en av gjenopprettingskodene du lagret.
 login.schemeHttpsDetail	Kryptert, anbefales
 login.schemeHttpDetail	Ikke kryptert, bare lokale nettverk
 login.schemeAccessibility	Tilkoblingstype
@@ -1411,6 +1418,7 @@ lock.subtitle	Logg på igjen for å åpne filene dine.
 lock.signIn	Logg på
 lock.otherAccount	Det er en annen konto. Logg på som %@ for å låse opp, eller logg av.
 lock.status	Låst
+lock.selectOrAddAccount	Velg eller legg til konto
 lockedSettings.note	%@ er låst. Konto- og serverinnstillinger kommer tilbake når du logger på igjen.
 lockedSettings.showLockScreen	Vis låseskjerm
 lockedSettings.accountFooter	Denne kontoen er låst, og økten er avsluttet. Logg på igjen fra låseskjermen for å se innstillingene og serverens.

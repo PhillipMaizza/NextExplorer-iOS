@@ -631,6 +631,8 @@ previewToolbar.delete	Radera
 previewToolbar.share	Dela
 previewToolbar.rename	Byt namn
 login.serverQuestion	Var finns din NextExplorer-instans?
+login.otherServerQuestion	Var finns den andra servern?
+login.checkingServer	Kontrollerar servern
 login.testConnection	Testa anslutningen
 login.emailField	E-post
 login.passwordField	Lösenord
@@ -695,6 +697,14 @@ login.showPassword	Visa lösenord
 login.hidePassword	Dölj lösenord
 browse.breadcrumbHint	Öppnar den här mappen
 login.serverInfoAccessibility	Om att ansluta till en server
+login.serverInfoQuestion	Har du en server?
+login.serverInfoIntro	NextExplorer ansluter till din egen server, som drivs av dig eller någon du känner.
+login.serverInfoNeedAddress	Webbadressen
+login.serverInfoNeedAddressDetail	Till exempel files.example.com
+login.serverInfoNeedAccount	Ditt konto
+login.serverInfoNeedAccountDetail	Användarnamn eller e-post och lösenord, eller SSO
+login.serverInfoNeedCertificate	En certifikatfil
+login.serverInfoNeedCertificateDetail	Bara om de säger att servern kräver det
 login.serverInfoTitle	Vad är en server?
 login.serverInfoBody	NextExplorer ansluter till din egen NextExplorer-server. En administratör sköter servern, skapar konton och delar dess webbadress med dig. Ange den adressen för att logga in.\n\nIngen server ännu? Installationsguiden visar hur du är värd för en själv.
 login.serverInfoGuide	Öppna installationsguiden
@@ -1442,13 +1452,10 @@ login.stepLogIn	Logga in
 login.stepCode	Kod
 login.serverAddressLabel	Serveradress
 login.serverSubtitle	Adressen du öppnar NextExplorer på i en webbläsare.
-login.stepProgress	%1$lld av %2$lld
-login.welcomeBack	Välkommen tillbaka
+login.welcomeBack	Välkommen tillbaka!
 login.codeTitle	Ange din kod
 login.addClientCertificateHint	Bara om servern ber om ett
 login.troubleTitle	Problem att logga in?
-login.lostPhoneTitle	Tappat bort telefonen?
-login.lostPhoneMessage	Använd en av återställningskoderna du sparade.
 login.schemeHttpsDetail	Krypterad, rekommenderas
 login.schemeHttpDetail	Okrypterad, bara lokala nätverk
 login.schemeAccessibility	Anslutningstyp
@@ -1480,6 +1487,7 @@ lock.subtitle	Logga in igen för att öppna dina filer.
 lock.signIn	Logga in
 lock.otherAccount	Det är ett annat konto. Logga in som %@ för att låsa upp, eller logga ut.
 lock.status	Låst
+lock.selectOrAddAccount	Välj eller lägg till konto
 lockedSettings.note	%@ är låst. Konto- och serverinställningar kommer tillbaka när du loggar in igen.
 lockedSettings.showLockScreen	Visa låsskärm
 lockedSettings.accountFooter	Det här kontot är låst och dess session har avslutats. Logga in igen från låsskärmen för att se dess inställningar och serverns.

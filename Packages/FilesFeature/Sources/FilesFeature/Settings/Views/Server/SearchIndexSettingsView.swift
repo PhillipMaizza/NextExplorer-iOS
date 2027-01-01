@@ -15,7 +15,7 @@ struct SearchIndexSettingsView: View {
             title: L10n.SearchIndexSettings.navigationTitle,
             subtitle: L10n.SearchIndexSettings.subtitle,
             unavailableMessage: L10n.SearchIndexSettings.unavailable,
-            form: store.withState { $0 },
+            form: store.state,
             onAppear: { store.send(.onAppear) }
         ) {
             Card {
@@ -23,7 +23,7 @@ struct SearchIndexSettingsView: View {
                     title: L10n.SearchIndexSettings.running,
                     subtitle: L10n.SearchIndexSettings.runningHelp,
                     icon: IconKit.search,
-                    isOn: Binding(get: { store.isEnabled }, set: { store.send(.choiceChanged($0)) })
+                    isOn: Binding(get: { store.choice }, set: { store.send(.choiceChanged($0)) })
                 )
                 .disabled(store.isChoiceLocked)
                 if let lockedBy = store.lockedBy {
@@ -32,7 +32,7 @@ struct SearchIndexSettingsView: View {
                 }
             }
 
-            if store.loaded != nil, !store.isEnabled {
+            if store.loaded != nil, !store.choice {
                 FeatureOffNotice(setting: "SEARCH_INDEX=true", isSwitchable: store.lockedBy == nil)
             }
 
@@ -46,7 +46,7 @@ struct SearchIndexSettingsView: View {
                 displayedPaths: store.displayedPaths,
                 checkedPaths: store.draftPaths,
                 newPath: $store.newPath.sending(\.newPathChanged),
-                isEnabled: store.isEnabled,
+                isEnabled: store.choice,
                 onAdd: { store.send(.addPathTapped) },
                 onToggle: { store.send(.pathToggled($0)) }
             )

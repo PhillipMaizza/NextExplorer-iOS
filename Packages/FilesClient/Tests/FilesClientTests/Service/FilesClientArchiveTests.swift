@@ -85,7 +85,7 @@ extension FilesClientLiveTests {
             try stub(
                 statusCode: 200,
                 body: FilesClientFixture.archiveExtractDone.data(),
-                headers: [HTTPHeaderField.contentType: "application/x-ndjson; charset=utf-8"]
+                headers: [HTTPHeaderField.contentType: TestMIME.ndjsonUTF8]
             )
             StubURLProtocol.capturedRequest = nil
 

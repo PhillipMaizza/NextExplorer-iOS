@@ -194,7 +194,7 @@ struct DestinationPickerSheet: View {
     private var boxContent: some View {
         if store.showsSearchResults {
             if store.searchPhase == .loading, store.searchResults.isEmpty {
-                RegularSpinner()
+                DSSpinner(size: .small)
                     .frame(maxHeight: .infinity)
                     .regularDialogReveal()
             } else if let errorMessage = store.searchPhase.errorMessage {
@@ -208,7 +208,7 @@ struct DestinationPickerSheet: View {
                     .regularDialogReveal()
             }
         } else if store.phase == .loading, store.folders.isEmpty {
-            RegularSpinner()
+            DSSpinner(size: .small)
                 .frame(maxHeight: .infinity)
                 .regularDialogReveal()
         } else if let errorMessage = store.phase.errorMessage {

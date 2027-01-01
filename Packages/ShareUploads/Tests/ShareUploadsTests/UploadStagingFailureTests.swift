@@ -1,4 +1,5 @@
 import CoreModels
+import Dependencies
 import Foundation
 @testable import ShareUploads
 import Testing
@@ -108,35 +109,6 @@ struct UploadStagingFailureTests {
         #expect(ShareUploadError.isOutOfSpace(NSError(domain: NSPOSIXErrorDomain, code: Int(ENOSPC))))
     }
 
-    private func livePhotoProvider(still: URL, movie: URL) -> NSItemProvider {
-        let provider = NSItemProvider()
-        provider.registerFileRepresentation(
-            forTypeIdentifier: UTType.heic.identifier,
-            fileOptions: [],
-            visibility: .all
-        ) { completion in
-            completion(still, false, nil)
-            return nil
-        }
-        provider
-            .registerDataRepresentation(
-                forTypeIdentifier: UTType.livePhoto.identifier,
-                visibility: .all
-            ) { completion in
-                completion(Data(), nil)
-                return nil
-            }
-        provider.registerFileRepresentation(
-            forTypeIdentifier: UTType.quickTimeMovie.identifier,
-            fileOptions: [],
-            visibility: .all
-        ) { completion in
-            completion(movie, false, nil)
-            return nil
-        }
-        return provider
-    }
-
     @Test("A Live Photo whose movie cannot be staged takes the already staged still back out")
     func livePhotoMovieFailureDeletesTheStill() async throws {
         let root = try temporaryDirectory()
@@ -178,10 +150,10 @@ struct UploadStagingFailureTests {
         let first = try source(in: root, name: Constants.firstBinary)
         let second = try source(in: root, name: Constants.secondBinary)
         let finished = DispatchSemaphore(value: 0)
-        let staged = LockedValue<UploadBatch.StagedFile?>(nil)
+        let staged = LockIsolated<UploadBatch.StagedFile?>(nil)
         let started = batch
         DispatchQueue.global().async {
-            staged.set(try? started.envelope(for: first, fileName: Constants.firstBinary))
+            staged.setValue(try? started.envelope(for: first, fileName: Constants.firstBinary))
             finished.signal()
         }
         #expect(writing.wait(timeout: .now() + Constants.waitSeconds) == .success)
@@ -200,11 +172,11 @@ struct UploadStagingFailureTests {
     func ledgerIsExactUnderContention() {
         let ledger = SpaceLedger()
         let available = DiskSpace.reservedBytes + Constants.slotBytes * Int64(Constants.reservedSlots)
-        let granted = LockedValue(0)
+        let granted = LockIsolated(0)
 
         DispatchQueue.concurrentPerform(iterations: Constants.concurrentReservations) { _ in
             if ledger.reserve(Constants.slotBytes, available: available) {
-                granted.update { $0 += 1 }
+                granted.withValue { $0 += 1 }
             }
         }
 
@@ -311,26 +283,5 @@ struct UploadStagingFailureTests {
             try await task.value
         }
         #expect(envelopes(of: batch).isEmpty)
-    }
-}
-
-final class LockedValue<Value>: @unchecked Sendable {
-    private let lock = NSLock()
-    private var stored: Value
-
-    init(_ value: Value) {
-        stored = value
-    }
-
-    var value: Value {
-        lock.withLock { stored }
-    }
-
-    func set(_ value: Value) {
-        lock.withLock { stored = value }
-    }
-
-    func update(_ change: (inout Value) -> Void) {
-        lock.withLock { change(&stored) }
     }
 }

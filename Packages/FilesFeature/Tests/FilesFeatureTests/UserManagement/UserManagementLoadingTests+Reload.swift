@@ -30,7 +30,6 @@ extension UserManagementLoadingTests {
         await store.receive(\.usersResponse.success)
         gate.open()
         await store.receive(\.featuresResponse) {
-            $0.featuresPhase = .loaded
             $0.isUserVolumesEnabled = true
         }
     }

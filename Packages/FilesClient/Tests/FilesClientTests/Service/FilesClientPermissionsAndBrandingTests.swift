@@ -29,7 +29,7 @@ extension FilesClientLiveTests {
 
             try expectRequest(.get, "/api/permissions/Docs/n.txt")
             #expect(permissions.path == TestPath.docsAText)
-            #expect(permissions.octalString == "644")
+            #expect(permissions.octalString == TestMode.standardFile)
             #expect(permissions.owner == Constants.ownerName)
             #expect(permissions.group == Constants.groupName)
             #expect(permissions.uid == 501)
@@ -68,8 +68,8 @@ extension FilesClientLiveTests {
         }
 
         nonisolated static let chmodCases = [
-            ChmodCase(mode: "644", isRecursive: false),
-            ChmodCase(mode: "755", isRecursive: true),
+            ChmodCase(mode: TestMode.standardFile, isRecursive: false),
+            ChmodCase(mode: TestMode.standardDirectory, isRecursive: true),
             ChmodCase(mode: "000", isRecursive: false),
         ]
 
@@ -87,7 +87,7 @@ extension FilesClientLiveTests {
         func changePermissionsGetsTheLongMutationBudget() async throws {
             prepareEmpty(statusCode: 200)
 
-            try await makeClient().changePermissions(serverURL, TestFolder.docs, "755", true)
+            try await makeClient().changePermissions(serverURL, TestFolder.docs, TestMode.standardDirectory, true)
 
             let timeout = try #require(StubURLProtocol.capturedRequest?.timeoutInterval)
             #expect(timeout > Constants.defaultRequestTimeout)

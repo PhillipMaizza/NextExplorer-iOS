@@ -39,22 +39,13 @@
     ///                                 simulator ignores `XCUIDevice` rotation; only foldables (and
     ///                                 media viewers) allow landscape, so elsewhere it is a no op.
     public enum UITestSupport {
-        public static let mockFlag = UITestEnvironment.mockKey
-        public static let authKey = UITestLaunchKey.auth.rawValue
-        public static let scenarioKey = UITestLaunchKey.scenario.rawValue
-        public static let disableAnimationsFlag = UITestEnvironment.disableAnimationsKey
-        public static let animationSpeedKey = UITestLaunchKey.animationSpeed.rawValue
-        public static let orientationKey = UITestLaunchKey.orientation.rawValue
-        public static let legacyDownloadsKey = UITestLaunchKey.legacyDownloads.rawValue
-        public static let searchOfflineKey = UITestLaunchKey.searchOffline.rawValue
-        public static let offlineLaunchKey = UITestLaunchKey.offlineLaunch.rawValue
         static let pinnedFileName = UITestFixture.File.notes.name
         public static let legacyDownloadName = "legacy-report.pdf"
 
         public static let shouldDisableAnimations: Bool = {
             let environment = ProcessInfo.processInfo.environment
-            return environment[mockFlag] == UITestLaunchKey.on && environment[disableAnimationsFlag] == UITestLaunchKey
-                .on
+            return environment[UITestEnvironment.mockKey] == UITestLaunchKey.on
+                && environment[UITestEnvironment.disableAnimationsKey] == UITestLaunchKey.on
         }()
 
         /// Drops a transaction's animation when the launch asks for no animations. Nonisolated: SwiftUI
@@ -155,8 +146,8 @@
         public static func applyAnimationSpeedIfNeeded(
             from environment: [String: String] = ProcessInfo.processInfo.environment
         ) {
-            guard environment[mockFlag] == UITestLaunchKey.on,
-                  let raw = environment[animationSpeedKey],
+            guard environment[UITestEnvironment.mockKey] == UITestLaunchKey.on,
+                  let raw = environment[UITestLaunchKey.animationSpeed.rawValue],
                   let speed = Float(raw), speed > 0 else { return }
             // Called from the app's `onAppear` (via `DispatchQueue.main.async`) and the UI test
             // setup, both on the main thread; assert that so the main actor only UIKit access is
@@ -184,8 +175,8 @@
             from environment: [String: String] = ProcessInfo.processInfo.environment
         ) {
             #if os(iOS)
-                guard environment[mockFlag] == UITestLaunchKey.on,
-                      environment[orientationKey] == UITestLaunchKey.landscape else { return }
+                guard environment[UITestEnvironment.mockKey] == UITestLaunchKey.on,
+                      environment[UITestLaunchKey.orientation.rawValue] == UITestLaunchKey.landscape else { return }
                 DispatchQueue.main.asyncAfter(deadline: .now() + orientationDelay) {
                     MainActor.assumeIsolated {
                         ActiveWindowScene.current?
@@ -255,13 +246,14 @@
             )
         }
 
-        static func authClient(_ auth: Auth, expiry: MockSessionExpiry = MockSessionExpiry()) -> AuthClient {
+        static func authClient(_ auth: Auth, expiry: LockIsolated<Bool> = LockIsolated(false)) -> AuthClient {
             var client = AuthClient.previewValue
             // A stateful account set so the multiserver switcher behaves for real in UI tests:
             // adding a server appends a row, switching/removing update the active account.
-            let sessions = MockSessionStore(seed: auth == .loggedOut ? [] : [credentials()])
+            let seed = auth == .loggedOut ? [] : [credentials()]
+            let sessions = LockIsolated(StoredSessions(sessions: seed, activeID: seed.first?.accountID))
             client.me = { _ in
-                if expiry.isRejected {
+                if expiry.value {
                     throw AuthClientError.sessionExpired
                 }
                 return user
@@ -273,20 +265,20 @@
             case .loggedOut:
                 client.restoreSession = { nil }
             case .loggedIn:
-                client.restoreSession = { sessions.active() }
+                client.restoreSession = { sessions.value.active }
             case .expired:
-                client.restoreSession = { sessions.active() }
+                client.restoreSession = { sessions.value.active }
                 client.me = { _ in throw AuthClientError.sessionExpired }
             case .locked:
-                if let id = sessions.activeID() {
-                    sessions.setRequireSignIn(RequireSignIn(), id: id)
+                if let id = sessions.value.activeID {
+                    sessions.withValue { $0.setRequireSignIn(RequireSignIn(), id: id) }
                 }
-                client.restoreSession = { sessions.active() }
+                client.restoreSession = { sessions.value.active }
             }
             return client
         }
 
-        private static func installLoginMocks(into client: inout AuthClient, sessions: MockSessionStore) {
+        private static func installLoginMocks(into client: inout AuthClient, sessions: LockIsolated<StoredSessions>) {
             client.login = { serverURL, identifier, _ in
                 if identifier == secondFactorIdentifier {
                     throw AuthClientError.secondFactorRequired
@@ -294,40 +286,60 @@
                 if identifier == rejectedIdentifier {
                     throw AuthClientError.invalidCredentials
                 }
-                sessions.upsert(credentials(serverURL: serverURL, username: identifier))
+                sessions.withValue { $0.upsert(credentials(serverURL: serverURL, username: identifier)) }
                 return identifier == user.username ? user : User(id: identifier, username: identifier, email: nil)
             }
             client.loginTOTP = { serverURL, code in
                 guard code == validCode || code == validRecoveryCode else {
                     throw AuthClientError.invalidCode
                 }
-                sessions.upsert(credentials(serverURL: serverURL, username: secondFactorIdentifier))
+                sessions.withValue { $0.upsert(credentials(serverURL: serverURL, username: secondFactorIdentifier)) }
                 return user
             }
             client.loginOIDC = { serverURL, _ in
-                sessions.upsert(credentials(serverURL: serverURL, username: user.username))
+                sessions.withValue { $0.upsert(credentials(serverURL: serverURL, username: user.username)) }
                 return user
             }
         }
 
-        private static func installSessionListMocks(into client: inout AuthClient, sessions: MockSessionStore) {
-            client.listSessions = { sessions.all() }
-            client.listSessionsOrThrow = { sessions.all() }
-            client.activeAccountID = { sessions.activeID() }
-            client.switchAccount = { id in sessions.setActive(id) }
-            client.removeAccount = { id in sessions.remove(id) }
-            client.clearActiveSession = { sessions.clearActive() }
-            client.clearAllSessions = { sessions.clearAll() }
-            client.lockSessions = { shouldLock in sessions.lock(where: shouldLock) }
-            client.setRequireSignIn = { id, requireSignIn in sessions.setRequireSignIn(requireSignIn, id: id) }
-            client.setProfile = { id, displayName, isAdmin in sessions.setProfile(
-                displayName: displayName,
-                isAdmin: isAdmin,
-                id: id
-            ) }
+        private static func installSessionListMocks(
+            into client: inout AuthClient,
+            sessions: LockIsolated<StoredSessions>
+        ) {
+            client.listSessions = { sessions.value.sessions }
+            client.listSessionsOrThrow = { sessions.value.sessions }
+            client.activeAccountID = { sessions.value.activeID }
+            client.switchAccount = { id in
+                sessions.withValue { stored -> SessionCredentials? in
+                    guard stored.session(id: id) != nil else { return nil }
+                    stored.activeID = id
+                    return stored.active
+                }
+            }
+            client.removeAccount = { id in
+                sessions.withValue { stored -> SessionCredentials? in
+                    stored.remove(id: id)
+                    return stored.active
+                }
+            }
+            client.clearActiveSession = {
+                sessions.withValue { stored -> SessionCredentials? in
+                    guard let active = stored.active else { return nil }
+                    stored.remove(id: active.accountID)
+                    return stored.active
+                }
+            }
+            client.clearAllSessions = { sessions.setValue(StoredSessions()) }
+            client.lockSessions = { shouldLock in sessions.withValue { $0.lock(where: shouldLock) } }
+            client.setRequireSignIn = { id, requireSignIn in
+                sessions.withValue { $0.setRequireSignIn(requireSignIn, id: id) }
+            }
+            client.setProfile = { id, displayName, isAdmin in
+                sessions.withValue { $0.setProfile(displayName: displayName, isAdmin: isAdmin, id: id) }
+            }
         }
 
-        static func filesClient(_ scenario: Scenario, expiry: MockSessionExpiry = MockSessionExpiry()) -> FilesClient {
+        static func filesClient(_ scenario: Scenario, expiry: LockIsolated<Bool> = LockIsolated(false)) -> FilesClient {
             var client = FilesClient.previewValue
             switch scenario {
             case .normal, .gallery, .slowOperations:
@@ -338,7 +350,7 @@
                 fail([.browse, .search], in: &client)
             case .sessionExpired:
                 client.browse = { _, _ in
-                    expiry.reject()
+                    expiry.setValue(true)
                     throw FilesClientError.sessionExpired
                 }
             }
@@ -347,6 +359,7 @@
 
         /// The message every injected network failure carries.
         static let injectedFailure = "UITest injected failure"
+        static let notFound = FilesClientError.server(statusCode: HTTPStatus.notFound.rawValue)
         static let trashRetentionDays = 30
 
         static let fullAccess = FileAccess(

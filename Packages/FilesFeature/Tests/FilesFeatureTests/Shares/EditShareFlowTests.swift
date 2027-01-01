@@ -21,7 +21,7 @@ struct EditShareFlowTests {
 
     private var utcCalendar: Calendar {
         var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = TimeZone(identifier: "UTC")!
+        calendar.timeZone = MockDate.utc
         return calendar
     }
 

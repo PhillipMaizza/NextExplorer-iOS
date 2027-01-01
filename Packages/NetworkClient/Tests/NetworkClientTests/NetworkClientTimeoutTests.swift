@@ -54,8 +54,8 @@ extension NetworkClientLiveTests {
         await #expect(throws: NetworkError.offline) {
             _ = try await client.send(URLRequest(url: requestURL, method: .post))
         }
-        #expect(StubURLProtocol.lastRequest?.timeoutInterval == URLRequest(url: requestURL).timeoutInterval)
-        #expect(StubURLProtocol.lastRequest.map { !NetworkClient.isMutation($0) } == true)
+        #expect(StubURLProtocol.capturedRequest?.timeoutInterval == URLRequest(url: requestURL).timeoutInterval)
+        #expect(StubURLProtocol.capturedRequest.map { !NetworkClient.isMutation($0) } == true)
     }
 
     @Test
@@ -66,7 +66,7 @@ extension NetworkClientLiveTests {
         await #expect(throws: NetworkError.timedOut) {
             _ = try await client.send(NetworkClient.markingAsMutation(URLRequest(url: requestURL, method: .post)))
         }
-        #expect(StubURLProtocol.lastRequest?.timeoutInterval == NetworkClient.mutationRequestTimeout)
+        #expect(StubURLProtocol.capturedRequest?.timeoutInterval == NetworkClient.mutationRequestTimeout)
     }
 
     @Test
@@ -97,7 +97,7 @@ extension NetworkClientLiveTests {
         await #expect(throws: NetworkError.timedOut) {
             _ = try await client.upload(URLRequest(url: requestURL, method: .post), body) { _ in }
         }
-        #expect(StubURLProtocol.lastRequest?.timeoutInterval == NetworkClient.mutationRequestTimeout)
+        #expect(StubURLProtocol.capturedRequest?.timeoutInterval == NetworkClient.mutationRequestTimeout)
     }
 }
 

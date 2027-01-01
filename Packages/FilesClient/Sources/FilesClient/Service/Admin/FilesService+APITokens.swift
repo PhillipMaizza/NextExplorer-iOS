@@ -21,21 +21,19 @@ extension FilesService {
         password: String?
     ) async throws -> IssuedAPIToken {
         let url = serverURL.appendingPathComponent(APIPath.apiTokens)
-        var request = Self.makeRequest(url: url, method: .post)
-        request.setJSONContentType()
-        request.httpBody = try Self.encode(NewAPITokenBody(
+        let request = try Self.jsonRequest(url: url, method: .post, body: NewAPITokenBody(
             name: name,
             scope: scope,
             expiresInDays: expiresInDays,
             password: password
         ))
-        return try await decodeAccountResponse(sendAccountRequest(request), as: IssuedAPIToken.self)
+        return try await Self.decode(IssuedAPIToken.self, from: sendAccountRequest(request))
     }
 
     func renameAPIToken(serverURL: URL, id: String, name: String) async throws -> APIToken {
         let url = serverURL.appendingPathComponent(APIPath.apiTokens).appendingPathComponent(id)
         let request = try Self.jsonRequest(url: url, method: .patch, body: NameBody(name: name))
-        return try await decodeAccountResponse(sendAccountRequest(request), as: APITokenEnvelope.self).token
+        return try await Self.decode(APITokenEnvelope.self, from: sendAccountRequest(request)).token
     }
 
     func revokeAPIToken(serverURL: URL, id: String) async throws {

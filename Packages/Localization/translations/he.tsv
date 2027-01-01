@@ -829,7 +829,17 @@ previewToolbar.delete	מחיקה
 previewToolbar.share	שיתוף
 previewToolbar.rename	שינוי שם
 login.serverQuestion	איפה נמצא מופע ה-NextExplorer שלכם?
+login.otherServerQuestion	היכן השרת האחר?
+login.checkingServer	בודק את השרת
 login.serverInfoAccessibility	על חיבור לשרת
+login.serverInfoQuestion	יש לך שרת?
+login.serverInfoIntro	NextExplorer מתחבר לשרת משלך, שמופעל על ידך או על ידי מישהו שאתה מכיר.
+login.serverInfoNeedAddress	כתובת האינטרנט
+login.serverInfoNeedAddressDetail	כמו files.example.com
+login.serverInfoNeedAccount	החשבון שלך
+login.serverInfoNeedAccountDetail	שם משתמש או דוא״ל וסיסמה, או כניסה אחודה
+login.serverInfoNeedCertificate	קובץ אישור
+login.serverInfoNeedCertificateDetail	רק אם אומרים לך שהשרת דורש זאת
 login.serverInfoTitle	מהו שרת?
 login.serverInfoBody	NextExplorer מתחבר לשרת ה-NextExplorer שלכם. מנהל מערכת מפעיל את השרת, יוצר חשבונות ומשתף איתכם את כתובת האינטרנט שלו. הזינו את הכתובת הזו כדי להתחבר.\n\nעדיין אין לכם שרת? מדריך ההגדרה מראה איך לארח אחד.
 login.serverInfoGuide	פתיחת מדריך ההגדרה
@@ -1415,13 +1425,10 @@ login.stepLogIn	התחברות
 login.stepCode	קוד
 login.serverAddressLabel	כתובת השרת
 login.serverSubtitle	הכתובת שבה אתם פותחים את NextExplorer בדפדפן.
-login.stepProgress	%1$lld מתוך %2$lld
-login.welcomeBack	ברוכים השבים
+login.welcomeBack	ברוכים השבים!
 login.codeTitle	הזינו את הקוד
 login.addClientCertificateHint	רק אם השרת מבקש
 login.troubleTitle	בעיה בהתחברות?
-login.lostPhoneTitle	איבדתם את הטלפון?
-login.lostPhoneMessage	השתמשו באחד מקודי השחזור ששמרתם.
 login.schemeHttpsDetail	מוצפן, מומלץ
 login.schemeHttpDetail	לא מוצפן, רשתות מקומיות בלבד
 login.schemeAccessibility	סוג חיבור
@@ -1455,6 +1462,7 @@ lock.subtitle	התחבר שוב כדי לפתוח את הקבצים שלך.
 lock.signIn	התחברות
 lock.otherAccount	זה חשבון אחר. התחבר בתור %@ כדי לבטל את הנעילה, או התנתק.
 lock.status	נעול
+lock.selectOrAddAccount	בחירה או הוספה של חשבון
 lockedSettings.note	%@ נעול. הגדרות החשבון והשרת יחזרו אחרי שתתחבר שוב.
 lockedSettings.showLockScreen	הצג מסך נעילה
 lockedSettings.accountFooter	החשבון הזה נעול וההפעלה שלו הסתיימה. התחבר שוב ממסך הנעילה כדי לראות את ההגדרות שלו ושל השרת.

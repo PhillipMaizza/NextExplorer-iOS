@@ -47,8 +47,11 @@ public struct ShareUploadFeature {
         case certificateRejected
     }
 
-    /// Something to tell the user next to the folder they are about to choose.
-    public enum Notice: Equatable, Sendable {
+    public enum Entry: Equatable, Sendable {
+        case ask
+        /// Settings' "Upload Without Asking" for this account: uploads once the connection checks out.
+        case direct
+        /// Something to tell the user next to the folder they are about to choose.
         case defaultFolderUnavailable
     }
 
@@ -64,13 +67,11 @@ public struct ShareUploadFeature {
         /// How many of them are too big to send from here and wait for the app.
         public var deferredCount = 0
         public var failures: [ItemFailure] = []
-        public var notice: Notice?
         public var credentials: SessionCredentials?
         public var accounts: [SessionCredentials] = []
         /// `""` until a folder is chosen: the server refuses uploads to the root.
         public var destination = ""
-        /// Settings' "Upload Without Asking" for this account: uploads once the connection checks out.
-        public var shouldUploadWithoutAsking = false
+        public var entry = Entry.ask
         public var names: [EditableItemName] = []
         @Presents public var folderPicker: DestinationPickerFeature.State?
 
@@ -144,9 +145,8 @@ public struct ShareUploadFeature {
                 let defaults = uploadDefaults.load(accountID)
                 state.credentials = credentials
                 state.destination = defaults.folderPath ?? ""
-                state.notice = nil
                 // Picking an account is a choice in itself: it never uploads on its own.
-                state.shouldUploadWithoutAsking = false
+                state.entry = .ask
                 guard !credentials.isLocked else {
                     state.phase = .locked
                     return .cancel(id: CancelID.folder)
@@ -165,7 +165,7 @@ public struct ShareUploadFeature {
                 }
                 state.credentials = credentials
                 state.destination = defaults.folderPath ?? ""
-                state.shouldUploadWithoutAsking = defaults.directFolder != nil
+                state.entry = defaults.directFolder != nil ? .direct : .ask
                 guard !credentials.isLocked else {
                     state.phase = .locked
                     return announce(L10n.ShareUpload.locked)
@@ -181,7 +181,7 @@ public struct ShareUploadFeature {
                 guard state.phase == .checking, state.credentials?.accountID == accountID else { return .none }
                 switch check {
                 case .usable:
-                    guard state.shouldUploadWithoutAsking, let credentials = state.credentials else {
+                    guard state.entry == .direct, let credentials = state.credentials else {
                         state.phase = .ready
                         return .none
                     }
@@ -205,8 +205,7 @@ public struct ShareUploadFeature {
                 case .unavailable:
                     state.phase = .ready
                     state.destination = ""
-                    state.shouldUploadWithoutAsking = false
-                    state.notice = .defaultFolderUnavailable
+                    state.entry = .defaultFolderUnavailable
                     guard let credentials = state.credentials else { return .none }
                     state.folderPicker = DestinationPickerFeature.State(
                         serverURL: credentials.serverBaseURL,
@@ -233,7 +232,9 @@ public struct ShareUploadFeature {
 
             case let .folderPicker(.presented(.delegate(.confirmed(destination)))):
                 state.destination = destination
-                state.notice = nil
+                if state.entry == .defaultFolderUnavailable {
+                    state.entry = .ask
+                }
                 state.folderPicker = nil
                 return .none
 
@@ -246,7 +247,9 @@ public struct ShareUploadFeature {
 
             case .uploadTapped:
                 guard state.canUpload, let credentials = state.credentials else { return .none }
-                state.notice = nil
+                if state.entry == .defaultFolderUnavailable {
+                    state.entry = .ask
+                }
                 return prepare(&state, credentials: credentials, indexes: nil)
 
             case let .progressed(progress):

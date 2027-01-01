@@ -64,7 +64,7 @@ struct ShareUploadStatus: View {
             case .ready:
                 Text(L10n.ShareUpload.itemCount(store.itemCount)).type(.body2(.regular), style: .secondary)
                 livePhotoNote
-                if store.notice == .defaultFolderUnavailable {
+                if store.entry == .defaultFolderUnavailable {
                     DSNote(L10n.ShareUpload.defaultFolderUnavailable, kind: .warning)
                 }
             case .preparing, .handingOff:
@@ -184,7 +184,7 @@ extension ShareUploadFeature.State {
 }
 
 #Preview("Status, default folder gone") {
-    ShareUploadStatus(store: .preview(.ready, notice: .defaultFolderUnavailable))
+    ShareUploadStatus(store: .preview(.ready, entry: .defaultFolderUnavailable))
         .padding(.space24)
 }
 

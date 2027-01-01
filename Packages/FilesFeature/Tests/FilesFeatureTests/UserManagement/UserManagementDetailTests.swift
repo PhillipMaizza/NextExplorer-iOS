@@ -44,7 +44,7 @@ struct UserManagementDetailTests: UserManagementTestSupport {
     @Test
     func openingDetailRetriesAFailedFeatureFlagLoad() async {
         var state = loadedState([makeUser(id: "2")])
-        state.featuresPhase = .idle
+        state.isUserVolumesEnabled = nil
         let store = makeStore(state, features: { ServerFeatures(isUserVolumesEnabled: true) })
 
         await store.send(.userTapped("2")) {
@@ -54,7 +54,6 @@ struct UserManagementDetailTests: UserManagementTestSupport {
             $0.editEmail = TestUser.user2Email
         }
         await store.receive(\.featuresResponse) {
-            $0.featuresPhase = .loaded
             $0.isUserVolumesEnabled = true
         }
         #expect(featureCalls.value == 1)
@@ -166,10 +165,10 @@ struct UserManagementDetailTests: UserManagementTestSupport {
         })
 
         await store.send(.editDisplayNameChanged(TestValue.renamed)) { $0.editDisplayName = TestValue.renamed }
-        await store.send(.saveProfileTapped) { $0.isSavingProfile = true }
+        await store.send(.saveProfileTapped) { $0.running.insert(.savingProfile) }
         await store.send(.detailDismissed) {
             $0.detailUserID = nil
-            $0.isSavingProfile = false
+            $0.running.remove(.savingProfile)
         }
         await store.finish()
         #expect(store.state.toast == nil)

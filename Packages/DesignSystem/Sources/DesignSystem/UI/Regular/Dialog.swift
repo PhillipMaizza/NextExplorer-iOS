@@ -342,14 +342,6 @@ public extension DialogButtons where Leading == EmptyView {
     }
 }
 
-public struct RegularSpinner: View {
-    public init() {}
-
-    public var body: some View {
-        DSSpinner(size: .small)
-    }
-}
-
 #Preview("Buttons") {
     VStack(spacing: .space16) {
         DialogButtons(confirmTitle: "Move", onCancel: {}, onConfirm: {})
@@ -360,11 +352,6 @@ public struct RegularSpinner: View {
     }
     .padding(.space16)
     .previewCanvasWidth(.sheet)
-}
-
-#Preview("Spinner") {
-    RegularSpinner()
-        .padding(.space16)
 }
 
 #Preview("Form sheet") {

@@ -24,20 +24,12 @@ public extension Color {
     static let regularCardShadow = Color.black.opacity(ChromeConstants.hairlineShadowOpacity)
 }
 
-private enum Constants {
-    static let disabledTextOpacity: Double = 0.6
-}
-
-enum DSOpacity {
-    static let disabled: Double = 0.4
-}
-
 struct DisabledDim: ViewModifier {
     @Environment(\.isEnabled) private var isEnabled
 
     func body(content: Content) -> some View {
         content
-            .opacity(isEnabled ? 1 : DSOpacity.disabled)
+            .opacity(isEnabled ? 1 : Double.opacityDim)
             .animation(DSMotion.stateFade, value: isEnabled)
     }
 }
@@ -62,7 +54,7 @@ public extension Color {
     static let regularTagBlue = Color("RegularTagBlue", bundle: .module)
     static let regularTagBlueFill = Color("RegularTagBlueFill", bundle: .module)
     static let regularChromeTertiary = Color("RegularChromeTertiary", bundle: .module)
-    static let regularChromeDisabled = Color.regularChromeSecondary.opacity(Constants.disabledTextOpacity)
+    static let regularChromeDisabled = Color.regularChromeSecondary.opacity(.opacityMuted)
     #if os(macOS)
         static let regularFocusRing = Color(nsColor: .keyboardFocusIndicatorColor)
     #else

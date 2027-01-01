@@ -88,7 +88,7 @@ public final class ClientCertificateChallengeHandler: @unchecked Sendable {
     /// naming the certificate problem. Only that page counts, so a genuine 400 from the server
     /// behind the proxy is never mistaken for a certificate refusal.
     func certificateError(status: Int, bodyPrefix: @autoclosure () -> Data, url: URL?) -> NetworkError? {
-        guard status == 400 else { return nil }
+        guard status == HTTPStatus.badRequest else { return nil }
         let text = String(decoding: bodyPrefix().prefix(Self.proxyPageScanBytes), as: UTF8.self).lowercased()
         if text.contains("no required ssl certificate was sent") {
             return .clientCertificateRequired

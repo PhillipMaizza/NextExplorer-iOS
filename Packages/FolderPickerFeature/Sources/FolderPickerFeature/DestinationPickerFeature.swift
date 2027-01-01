@@ -162,7 +162,7 @@ public struct DestinationPickerFeature {
                 state.locations = locations
                 return .none
 
-            case let .locationTapped(path):
+            case let .locationTapped(path), let .recentTapped(path):
                 guard path != state.directoryPath else { return .none }
                 return drill(&state, into: path)
 
@@ -214,10 +214,6 @@ public struct DestinationPickerFeature {
             case let .newFolderResponse(.failure(error)):
                 state.newFolder?.phase = .failed(error.userMessage)
                 return .none
-
-            case let .recentTapped(path):
-                guard path != state.directoryPath else { return .none }
-                return drill(&state, into: path)
 
             case let .breadcrumbTapped(path):
                 guard path != state.directoryPath else { return .none }

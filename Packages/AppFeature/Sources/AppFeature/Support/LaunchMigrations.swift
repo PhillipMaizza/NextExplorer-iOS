@@ -1,7 +1,7 @@
 import AppStorageKeys
-import AuthClient
 import FilesClient
 import Foundation
+import Keychain
 
 /// Work the app does once at launch, before any screen reads stored data.
 public enum LaunchMigrations {
@@ -13,10 +13,10 @@ public enum LaunchMigrations {
         var finish: @Sendable () -> Void
 
         static let live = Steps(
-            begin: { KeychainMigration.begin() },
-            sharedGroup: { KeychainMigration.sharedGroup() },
-            legacyMac: { KeychainMigration.legacyMac() },
-            finish: { KeychainMigration.finish() }
+            begin: { KeychainMigrationGate.shared.begin() },
+            sharedGroup: { KeychainClient.migrateToSharedGroupIfNeeded() },
+            legacyMac: { KeychainClient.migrateLegacyMacItemsIfNeeded() },
+            finish: { KeychainMigrationGate.shared.finish() }
         )
     }
 

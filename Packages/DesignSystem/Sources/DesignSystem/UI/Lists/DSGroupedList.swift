@@ -2,10 +2,6 @@ import CoreModels
 import SwiftUI
 
 #if os(macOS)
-    private enum Metrics {
-        static let hoverOpacity: Double = 0.06
-    }
-
     /// macOS has no inset grouped list style, and a grouped `Form` caps itself at a narrow
     /// readable width. So the Mac draws the grouped look itself: each `Section` becomes a full
     /// width rounded card with dividers between rows, laid out lazily so large folders stay
@@ -100,7 +96,7 @@ import SwiftUI
         func body(content: Content) -> some View {
             if isEnabled {
                 content
-                    .background(Color.primaryDS.opacity(isHovering ? Metrics.hoverOpacity : 0))
+                    .background(Color.primaryDS.opacity(isHovering ? .opacityHover : 0))
                     .onHover { isHovering = $0 }
             } else {
                 content

@@ -24,13 +24,15 @@ extension FilesService {
 
     func saveFolderSort(serverURL: URL, path: String, sort: FolderSort) async throws -> FolderSort? {
         let url = serverURL.appendingPathComponent(APIPath.settings)
-        var request = Self.makeRequest(url: url, method: .patch)
-        request.setJSONContentType()
         let key = FolderSort.folderKey(path)
-        request.httpBody = try Self.encode(PatchFolderSortBody(user: .init(folderSort: .init(
-            path: key,
-            sort: .init(by: sort.field, order: sort.order)
-        ))))
+        let request = try Self.jsonRequest(
+            url: url,
+            method: .patch,
+            body: PatchFolderSortBody(user: .init(folderSort: .init(
+                path: key,
+                sort: .init(by: sort.field, order: sort.order)
+            )))
+        )
         let envelope = try await send(request, decoding: SettingsEnvelope.self)
         return envelope.user?.folderSort(for: key)
     }
@@ -47,19 +49,13 @@ extension FilesService {
     /// each field and echoes `getSettingsForUser`, out of which `thumbnails` is read.
     func updateThumbnailSettings(serverURL: URL, settings: ThumbnailSettings) async throws -> ThumbnailSettings {
         let url = serverURL.appendingPathComponent(APIPath.settings)
-        var request = Self.makeRequest(url: url, method: .patch)
-        request.setJSONContentType()
-        do {
-            let body = PatchThumbnailsBody(thumbnails: .init(
-                isEnabled: settings.isEnabled,
-                size: settings.size,
-                quality: settings.quality,
-                concurrency: settings.concurrency
-            ))
-            request.httpBody = try JSONEncoder().encode(body)
-        } catch {
-            throw FilesClientError.decoding(error.localizedDescription)
-        }
+        let body = PatchThumbnailsBody(thumbnails: .init(
+            isEnabled: settings.isEnabled,
+            size: settings.size,
+            quality: settings.quality,
+            concurrency: settings.concurrency
+        ))
+        let request = try Self.jsonRequest(url: url, method: .patch, body: body)
         let echoed = try await sendReportingMessage(request, decoding: SystemSettings.self)
         guard let thumbnails = echoed.thumbnails else {
             throw FilesClientError.decoding("Settings response carried no thumbnails.")
@@ -70,13 +66,7 @@ extension FilesService {
     /// `PATCH /api/settings` with just the sections of the patch; the echo is the merged settings.
     func updateSystemSettings(serverURL: URL, patch: SystemSettingsPatch) async throws -> SystemSettings {
         let url = serverURL.appendingPathComponent(APIPath.settings)
-        var request = Self.makeRequest(url: url, method: .patch)
-        request.setJSONContentType()
-        do {
-            request.httpBody = try JSONEncoder().encode(patch)
-        } catch {
-            throw FilesClientError.decoding(error.localizedDescription)
-        }
+        let request = try Self.jsonRequest(url: url, method: .patch, body: patch)
         return try await sendReportingMessage(request, decoding: SystemSettings.self)
     }
 
@@ -84,14 +74,8 @@ extension FilesService {
     /// stored rules. The echo's `access.rules` is the server normalised result.
     func updateAccessRules(serverURL: URL, rules: [AccessRule]) async throws -> [AccessRule] {
         let url = serverURL.appendingPathComponent(APIPath.settings)
-        var request = Self.makeRequest(url: url, method: .patch)
-        request.setJSONContentType()
-        do {
-            let body = PatchAccessBody(access: .init(rules: rules))
-            request.httpBody = try JSONEncoder().encode(body)
-        } catch {
-            throw FilesClientError.decoding(error.localizedDescription)
-        }
+        let body = PatchAccessBody(access: .init(rules: rules))
+        let request = try Self.jsonRequest(url: url, method: .patch, body: body)
         let echoed = try await sendReportingMessage(request, decoding: SystemSettings.self)
         return echoed.accessRules
     }
@@ -108,14 +92,8 @@ extension FilesService {
     /// and echoes back `getSettingsForUser`, out of which the `branding` object is read.
     func updateBranding(serverURL: URL, appName: String, appLogoUrl: String) async throws -> Branding {
         let url = serverURL.appendingPathComponent(APIPath.settings)
-        var request = Self.makeRequest(url: url, method: .patch)
-        request.setJSONContentType()
-        do {
-            let body = PatchBrandingBody(branding: .init(appName: appName, appLogoUrl: appLogoUrl))
-            request.httpBody = try JSONEncoder().encode(body)
-        } catch {
-            throw FilesClientError.decoding(error.localizedDescription)
-        }
+        let body = PatchBrandingBody(branding: .init(appName: appName, appLogoUrl: appLogoUrl))
+        let request = try Self.jsonRequest(url: url, method: .patch, body: body)
         let envelope = try await sendReportingMessage(request, decoding: SettingsEnvelope.self)
         guard let branding = envelope.branding else {
             throw FilesClientError.decoding("Settings response carried no branding.")

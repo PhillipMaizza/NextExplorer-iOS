@@ -53,14 +53,13 @@ extension AppFeature {
             let locked = await (try? authClient.lockSessions { due.contains($0.accountID) }) ?? []
             await send(.accountsLocked(locked))
         }
-        guard let current = state.currentAccountID, due.contains(current),
-              var account = state.accounts.first(where: { $0.id == current })
+        guard var account = state.accounts.first(where: { $0.id == state.currentAccountID && due.contains($0.id) })
         else {
             return lockDue
         }
         account.isLocked = true
         return .concatenate(
-            stopOfflineWork(leaving: current),
+            stopOfflineWork(leaving: account.id),
             .send(.lockShown(account)),
             lockDue
         )
@@ -88,9 +87,7 @@ extension AppFeature {
         state.pendingAddedAccount = nil
         state.didAuthenticateFromLogin = false
         thumbnailCache.clearMemory()
-        withAnimation(DSMotion.contentReveal) {
-            state.destination = .locked(LockFeature.State(account: account))
-        }
+        state.show(.locked(LockFeature.State(account: account)))
     }
 
     private func finishLocking(_ locked: [SessionCredentials]) -> Effect<Action> {
@@ -166,18 +163,12 @@ extension AppFeature {
             serverURL: serverURL,
             userID: user.id
         )
-        let unlocked = AuthenticatedFeature.State(
-            serverURL: serverURL,
-            user: user,
-            launchFolder: launchFolders.load(accountID)
-        )
+        let unlocked = authenticatedDestination(serverURL: serverURL, user: user, accountID: accountID)
         if isFlooded {
             state.didAuthenticateFromLogin = true
-            state.destination = .authenticated(unlocked)
+            state.destination = unlocked
         } else {
-            withAnimation(DSMotion.contentReveal) {
-                state.destination = .authenticated(unlocked)
-            }
+            state.show(unlocked)
         }
         return .merge(refreshAccounts, recordOwner, finishAccountWipes)
     }

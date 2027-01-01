@@ -85,7 +85,7 @@ public struct UserManagementFeature {
     public struct PasswordSheetState: Equatable, Sendable {
         public var userID: String
         public var userLabel: String
-        public var hasExistingPassword: Bool
+        public let hasExistingPassword: Bool
         public var password = ""
         public var isSubmitting = false
         public var errorMessage: String?
@@ -111,6 +111,7 @@ public struct UserManagementFeature {
         public var isSubmitting = false
         public var errorMessage: String?
         public var browsePhase: DataPhase = .idle
+        public var listing: AdminDirectoryListing?
         var otherVolumes: [UserVolume] = []
 
         var isEditing: Bool {
@@ -136,6 +137,10 @@ public struct UserManagementFeature {
         }
     }
 
+    public enum Operation: Sendable {
+        case savingProfile, updatingRoles, resettingSecurity
+    }
+
     @ObservableState
     public struct State: Equatable {
         public let serverURL: URL
@@ -147,25 +152,35 @@ public struct UserManagementFeature {
         public var sortOption: SortOption = .type
         public var sortDirection: BrowseFeature.SortDirection = .ascending
         public var sortSheet: SortSheetPhase = .hidden
-        public var isUserVolumesEnabled = false
         /// `GET /api/features`, loaded once it has answered. The flag load is best effort and
         /// shouldn't block the user list, so a failed one is retried once when a detail screen opens.
-        public var featuresPhase: DataPhase = .idle
+        public var isUserVolumesEnabled: Bool?
 
         public var detailUserID: User.ID?
         public var detailTab: DetailTab = .profile
         public var detailErrorMessage: String?
 
+        /// Independent writes that can overlap.
+        public var running: Set<Operation> = []
+
         // Profile form, seeded from the selected user each time detail opens.
         public var editDisplayName = ""
         public var editUsername = ""
         public var editEmail = ""
-        public var isSavingProfile = false
-        public var isUpdatingRoles = false
+        public var isSavingProfile: Bool {
+            running.contains(.savingProfile)
+        }
+
+        public var isUpdatingRoles: Bool {
+            running.contains(.updatingRoles)
+        }
+
         /// Pending two factor or passkey reset confirmation for the detail user. Both drop a
         /// sign in protection, so they ask first; releasing a lock does not.
         public var securityResetToConfirm: UserSecurityReset?
-        public var isResettingSecurity = false
+        public var isResettingSecurity: Bool {
+            running.contains(.resettingSecurity)
+        }
 
         /// Whether the two factor or passkey confirmation is on screen; a lock release never asks.
         var isConfirmingSecurityReset: Bool {
@@ -226,7 +241,7 @@ public struct UserManagementFeature {
                     let cmp = (lhs.email ?? "").localizedCaseInsensitiveCompare(rhs.email ?? "")
                     return cmp == .orderedSame ? lhs.id < rhs.id : cmp == .orderedAscending
                 case .type, .name:
-                    let cmp = sortName(lhs).localizedCaseInsensitiveCompare(sortName(rhs))
+                    let cmp = lhs.displayLabel.localizedCaseInsensitiveCompare(rhs.displayLabel)
                     return cmp == .orderedSame ? lhs.id < rhs.id : cmp == .orderedAscending
                 }
             }
@@ -333,7 +348,9 @@ public struct UserManagementFeature {
         case addVolumeTapped
         case editVolumeTapped(UserVolume)
         case volumeSheetDismissed
-        case volumeBrowsePhaseChanged(DataPhase)
+        case volumeBrowseRequested(String?)
+        case volumeBrowseLoaded(AdminDirectoryListing)
+        case volumeBrowseFailed(String)
         case volumeLabelChanged(String)
         case volumePathSelected(String)
         case volumeAccessModeChanged(ShareAccessMode)
@@ -354,10 +371,4 @@ public struct UserManagementFeature {
     public var body: some ReducerOf<Self> {
         Reduce(reduceUsers)
     }
-}
-
-/// The name the list sorts and groups by: the display name if the server has one, else the
-/// username, which is always present.
-private func sortName(_ user: User) -> String {
-    user.displayLabel
 }

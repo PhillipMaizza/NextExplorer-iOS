@@ -1,3 +1,4 @@
+import Dependencies
 import Foundation
 import UniformTypeIdentifiers
 
@@ -150,12 +151,7 @@ public enum SharedItemLoader {
                     loading.finish(Result {
                         let name = stillName.map { pairedMovieName(stillName: $0, movieType: type) }
                             ?? renamed(fileName(fileURL: url, suggestedName: suggestedName, type: type), to: base)
-                        let file = try batch.envelope(for: url, fileName: name)
-                        guard loading.isActive, batch.isOnDisk else {
-                            file.removeEnvelope()
-                            throw CancellationError()
-                        }
-                        return file
+                        return try writeEnvelope(for: url, fileName: name, in: batch) { loading.isActive }
                     })
                 }
                 loading.attach(progress, onFraction: onFraction)
@@ -196,11 +192,11 @@ public enum SharedItemLoader {
     /// Writes the envelope unless the staging was cancelled or the batch discarded, and takes it
     /// back out when the cancellation or the discard lands while it was being written.
     private static func writeEnvelope(
-        for url: URL, fileName: String, in batch: UploadBatch, flag: CancelFlag
+        for url: URL, fileName: String, in batch: UploadBatch, isWanted: () -> Bool
     ) throws -> UploadBatch.StagedFile {
-        try flag.throwIfCancelled()
+        guard isWanted() else { throw CancellationError() }
         let file = try batch.envelope(for: url, fileName: fileName)
-        if flag.isCancelled || !batch.isOnDisk {
+        guard isWanted(), batch.isOnDisk else {
             file.removeEnvelope()
             throw CancellationError()
         }
@@ -228,42 +224,22 @@ public enum SharedItemLoader {
         }
         guard !isDirectory.boolValue else { throw ShareUploadError.isFolder }
         try Task.checkCancellation()
-        let flag = CancelFlag()
+        // A coordinated read runs on a queue where the task's own cancellation can't be seen.
+        let isCancelled = LockIsolated(false)
         let file: UploadBatch.StagedFile = try await withTaskCancellationHandler {
             try await withCheckedThrowingContinuation { continuation in
                 DispatchQueue.global(qos: .userInitiated).async {
                     continuation.resume(with: Result {
-                        try flag.throwIfCancelled()
+                        guard !isCancelled.value else { throw CancellationError() }
                         return try access.read(url) { readURL in
-                            try writeEnvelope(for: readURL, fileName: fileName, in: batch, flag: flag)
+                            try writeEnvelope(for: readURL, fileName: fileName, in: batch) { !isCancelled.value }
                         }
                     })
                 }
             }
         } onCancel: {
-            flag.cancel()
+            isCancelled.setValue(true)
         }
         return try discardingIfCancelled(file)
-    }
-}
-
-/// A coordinated read or a provider callback runs on a queue where the task's own cancellation
-/// can't be seen: the cancellation handler sets this instead.
-private final class CancelFlag: @unchecked Sendable {
-    private let lock = NSLock()
-    private var cancelled = false
-
-    var isCancelled: Bool {
-        lock.withLock { cancelled }
-    }
-
-    func cancel() {
-        lock.withLock { cancelled = true }
-    }
-
-    func throwIfCancelled() throws {
-        if isCancelled {
-            throw CancellationError()
-        }
     }
 }

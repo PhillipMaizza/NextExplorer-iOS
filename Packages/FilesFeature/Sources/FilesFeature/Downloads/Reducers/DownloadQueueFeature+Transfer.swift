@@ -173,7 +173,7 @@ extension DownloadQueueFeature {
 
     static func temporaryCopy(of kept: URL) -> URL? {
         let copy = FileManager.default.temporaryDirectory
-            .appendingPathComponent("\(NetworkClient.downloadTemporaryFilePrefix)\(UUID().uuidString)")
+            .appendingPathComponent(NetworkClient.temporaryDownloadName())
             .appendingPathExtension(kept.pathExtension)
         do {
             try FileManager.default.copyItem(at: kept, to: copy)

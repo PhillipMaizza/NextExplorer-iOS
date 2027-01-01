@@ -240,7 +240,7 @@ extension FilesClientLiveTests {
                     )
                 ) { _ in }
             }
-            #expect(StubURLProtocol.requests.filter { $0.httpMethod == "PATCH" }.count == 4)
+            #expect(StubURLProtocol.requests.filter { $0.httpMethod == HTTPMethod.patch.rawValue }.count == 4)
 
             StubURLProtocol.requests = []
             StubURLProtocol.methodStubs["PATCH \(uploadPath)"] = tusStub(507)

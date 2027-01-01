@@ -28,7 +28,7 @@ struct PermissionsDialog: View {
             onConfirm: { store.send(.saveTapped) }
         ) {
             if store.phase == .loading, store.permissions == nil {
-                RegularSpinner().frame(maxWidth: .infinity)
+                DSSpinner(size: .small).frame(maxWidth: .infinity)
             } else if store.permissions == nil, store.phase.errorMessage != nil {
                 EmptyView()
             } else {

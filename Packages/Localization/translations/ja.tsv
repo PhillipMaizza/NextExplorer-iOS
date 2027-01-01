@@ -618,6 +618,8 @@ previewToolbar.delete	削除
 previewToolbar.share	共有
 previewToolbar.rename	名称変更
 login.serverQuestion	NextExplorer インスタンスはどこにありますか？
+login.otherServerQuestion	別のサーバーはどこですか？
+login.checkingServer	サーバーを確認中
 login.testConnection	接続をテスト
 login.emailField	メール
 login.passwordField	パスワード
@@ -682,6 +684,14 @@ login.showPassword	パスワードを表示
 login.hidePassword	パスワードを非表示
 browse.breadcrumbHint	このフォルダを開く
 login.serverInfoAccessibility	サーバーへの接続について
+login.serverInfoQuestion	サーバーはありますか？
+login.serverInfoIntro	NextExplorer は、ご自身か知り合いが運用するサーバーに接続します。
+login.serverInfoNeedAddress	ウェブアドレス
+login.serverInfoNeedAddressDetail	例: files.example.com
+login.serverInfoNeedAccount	アカウント
+login.serverInfoNeedAccountDetail	ユーザー名またはメールとパスワード、または SSO
+login.serverInfoNeedCertificate	証明書ファイル
+login.serverInfoNeedCertificateDetail	サーバーに必要だと言われた場合のみ
 login.serverInfoTitle	サーバーとは？
 login.serverInfoBody	NextExplorer はあなた自身の NextExplorer サーバーに接続します。管理者がサーバーを運用し、アカウントを作成して、その Web アドレスを共有します。そのアドレスを入力してサインインしてください。\n\nまだサーバーがありませんか？セットアップガイドが自分でホストする方法を説明します。
 login.serverInfoGuide	セットアップガイドを開く
@@ -1404,13 +1414,10 @@ login.stepLogIn	ログイン
 login.stepCode	コード
 login.serverAddressLabel	サーバのアドレス
 login.serverSubtitle	ブラウザで NextExplorer を開くときのアドレスです。
-login.stepProgress	%1$lld/%2$lld
-login.welcomeBack	おかえりなさい
+login.welcomeBack	おかえりなさい！
 login.codeTitle	コードを入力
 login.addClientCertificateHint	サーバから求められた場合のみ
 login.troubleTitle	サインインできませんか？
-login.lostPhoneTitle	電話をなくしましたか？
-login.lostPhoneMessage	保存したリカバリコードのいずれかを使ってください。
 login.schemeHttpsDetail	暗号化、推奨
 login.schemeHttpDetail	暗号化なし、ローカルネットワークのみ
 login.schemeAccessibility	接続の種類
@@ -1440,6 +1447,7 @@ lock.subtitle	ファイルを開くにはもう一度サインインしてくだ
 lock.signIn	サインイン
 lock.otherAccount	別のアカウントです。ロックを解除するには %@ としてサインインするか、サインアウトしてください。
 lock.status	ロック中
+lock.selectOrAddAccount	アカウントを選択または追加
 lockedSettings.note	%@ はロック中です。もう一度サインインすると、アカウントとサーバの設定が戻ります。
 lockedSettings.showLockScreen	ロック画面を表示
 lockedSettings.accountFooter	このアカウントはロック中で、セッションは終了しています。設定とサーバの設定を見るには、ロック画面からもう一度サインインしてください。

@@ -121,13 +121,12 @@ struct MainTabToasts: ViewModifier {
             #if os(iOS)
                 guard isRegularLayout else { return nil }
             #endif
-            let titles = TransferStatusBars(store: store)
             switch queue {
             case .uploads:
                 guard store.transferSheet != .uploads else { return nil }
                 guard store.uploads.isActive else { return finishedUploads }
                 return .transfer(
-                    titles.uploadBarTitle,
+                    store.uploads.barTitle,
                     id: queue.rawValue,
                     icon: queue.icon,
                     transfer: .init(
@@ -159,20 +158,10 @@ struct MainTabToasts: ViewModifier {
             #if os(iOS)
                 let count = store.uploads.failedCount
                 guard count > 0 else { return nil }
-                return .transfer(
-                    count == 1 ? L10n.Uploads.barFailedOne : L10n.Uploads.barFailedMany(count),
-                    id: TransferQueue.uploads.rawValue,
-                    icon: TransferQueue.uploads.icon,
-                    transfer: .init(
-                        .init(fraction: nil, fileName: nil, timeLeft: nil, hasFailures: true),
-                        phase: .finished,
-                        cancelTitle: L10n.Common.clear,
-                        cancel: { store.send(.uploads(.clearFinishedTapped), animation: DSMotion.stateFade) }
-                    ),
-                    action: (
-                        L10n.Common.retry,
-                        { store.send(.uploads(.retryAllFailedTapped), animation: DSMotion.stateFade) }
-                    )
+                return TransferQueue.uploads.finishedToast(
+                    TransferFailureText.uploads(count),
+                    clear: { store.send(.uploads(.clearFinishedTapped), animation: DSMotion.stateFade) },
+                    retry: { store.send(.uploads(.retryAllFailedTapped), animation: DSMotion.stateFade) }
                 )
             #else
                 return nil

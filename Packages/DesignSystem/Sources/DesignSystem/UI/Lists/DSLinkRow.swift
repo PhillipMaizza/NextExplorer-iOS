@@ -39,12 +39,7 @@ public struct DSLinkRow: View {
                 }
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                IconKit.chevronRight
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: .iconXSmall, height: .iconXSmall)
-                    .foregroundStyle(Color.tertiaryText)
-                    .accessibilityHidden(true)
+                DSChevron(color: .tertiaryText)
             }
             .foregroundStyle(Color.primaryDS)
             .padding(.horizontal, .space12)

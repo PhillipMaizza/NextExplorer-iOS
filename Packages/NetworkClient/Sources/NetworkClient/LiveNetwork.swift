@@ -85,7 +85,7 @@ struct LiveNetwork: Sendable {
             throw error
         }
         let stableURL = FileManager.default.temporaryDirectory
-            .appendingPathComponent("\(NetworkClient.downloadTemporaryFilePrefix)\(UUID().uuidString)")
+            .appendingPathComponent(NetworkClient.temporaryDownloadName())
         do {
             try FileManager.default.moveItem(at: temporaryURL, to: stableURL)
         } catch {

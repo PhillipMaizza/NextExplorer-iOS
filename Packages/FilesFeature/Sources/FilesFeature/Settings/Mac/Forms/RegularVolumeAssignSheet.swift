@@ -14,10 +14,7 @@ private enum Metrics {
 /// volume a folder browser on the server (click to choose, double click to open).
 struct RegularVolumeAssignSheet: View {
     let store: StoreOf<UserManagementFeature>
-    @Dependency(\.filesClient) private var filesClient
 
-    @State private var listing: AdminDirectoryListing?
-    @State private var browsePhase: DataPhase = .idle
     /// The folder being listed; `nil` is the server's volume root. A `.task(id:)` key, so
     /// opening folders quickly cancels the listing before the next.
     @State private var browsePath: String?
@@ -65,9 +62,12 @@ struct RegularVolumeAssignSheet: View {
             }
         }
         .task(id: BrowseRequest(path: browsePath, attempt: browseAttempt)) {
-            guard store.volumeSheet?.isEditing == false else { return }
-            await loadDirectories(path: browsePath)
+            await store.send(.volumeBrowseRequested(browsePath)).finish()
         }
+    }
+
+    private var listing: AdminDirectoryListing? {
+        store.volumeSheet?.listing
     }
 
     private var browserHeader: some View {
@@ -111,7 +111,7 @@ struct RegularVolumeAssignSheet: View {
                             Hairline()
                         #endif
                     }
-                    if let browseError = browsePhase.errorMessage {
+                    if let browseError = store.volumeSheet?.browsePhase.errorMessage {
                         DSNote(
                             browseError,
                             kind: .error,
@@ -127,8 +127,8 @@ struct RegularVolumeAssignSheet: View {
             }
             .frame(height: Metrics.browserHeight)
             .overlay {
-                if browsePhase == .loading, listing == nil {
-                    RegularSpinner()
+                if store.volumeSheet?.browsePhase == .loading, listing == nil {
+                    DSSpinner(size: .small)
                         .regularDialogReveal()
                 }
             }
@@ -157,20 +157,6 @@ struct RegularVolumeAssignSheet: View {
                 onSelect: { store.send(.volumePathSelected(directory.path)) },
                 open: (L10n.UserDetail.directoryPickerOpen(directory.name), { browsePath = directory.path })
             )
-    }
-
-    private func loadDirectories(path: String?) async {
-        browsePhase = .loading
-        do {
-            let next = try await filesClient.browseAdminDirectories(store.serverURL, path)
-            guard !Task.isCancelled else { return }
-            listing = next
-            browsePhase = .loaded
-        } catch {
-            guard !Task.isCancelled else { return }
-            let message = (error as? FilesClientError)?.userMessage
-            browsePhase = .failed(message ?? L10n.UserDetail.directoryPickerFailed)
-        }
     }
 }
 

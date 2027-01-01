@@ -10,6 +10,7 @@ enum LoginSchemeMenuPlacement {
 
 struct LoginServerAddressField<HostField: View>: View {
     let store: StoreOf<LoginFormFeature>
+    var showInfo: (() -> Void)?
     var menuPlacement = LoginSchemeMenuPlacement.belowField
     @Binding var isSchemeMenuOpen: Bool
     let isFocused: Bool
@@ -20,8 +21,7 @@ struct LoginServerAddressField<HostField: View>: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: .space8) {
-            DSFieldLabel(L10n.Login.serverAddressLabel, uppercased: false)
-                .accessibilityHidden(true)
+            fieldLabel
             DSFieldContainer(
                 label: L10n.Login.serverAddressLabel,
                 shakeTrigger: shakeTrigger,
@@ -50,6 +50,28 @@ struct LoginServerAddressField<HostField: View>: View {
             if focused {
                 isSchemeMenuOpen = false
             }
+        }
+    }
+
+    @ViewBuilder
+    private var fieldLabel: some View {
+        let label = DSFieldLabel(L10n.Login.serverAddressLabel, uppercased: false)
+        if let showInfo {
+            Button(action: showInfo) {
+                HStack(spacing: .space4) {
+                    label
+                    IconKit.help
+                        .iconFrame(.iconXSmall)
+                        .foregroundStyle(Color.secondaryText)
+                }
+                .dsMinimumHitTarget()
+            }
+            .buttonStyle(DSPressableButtonStyle())
+            .accessibilityLabel(L10n.Login.serverInfoTitle)
+            .accessibilityHint(L10n.Login.serverInfoAccessibility)
+        } else {
+            label
+                .accessibilityHidden(true)
         }
     }
 

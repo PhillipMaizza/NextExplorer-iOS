@@ -100,9 +100,8 @@ public struct UploadBatch: Sendable {
         let fileName: String
         /// The folder holding the file itself for a deferred one.
         let envelopeURL: URL
-        let request: URLRequest
-        /// Kept whole for the app to upload in pieces, not sent by the background session.
-        let isDeferred: Bool
+        /// `nil`: kept whole for the app to upload in pieces, not sent by the background session.
+        let request: URLRequest?
 
         /// Takes the envelope back out, for a file whose staging was cancelled after it was written.
         public func removeEnvelope() {
@@ -110,7 +109,7 @@ public struct UploadBatch: Sendable {
         }
 
         var contentType: String {
-            request.value(forHTTPHeaderField: HTTPHeaderField.contentType) ?? ""
+            request?.value(forHTTPHeaderField: HTTPHeaderField.contentType) ?? ""
         }
     }
 
@@ -178,7 +177,7 @@ public struct UploadBatch: Sendable {
                 credentials.accountID,
                 now()
             )
-            return StagedFile(fileName: fileName, envelopeURL: envelopeURL, request: request, isDeferred: false)
+            return StagedFile(fileName: fileName, envelopeURL: envelopeURL, request: request)
         } catch {
             try? FileManager.default.removeItem(at: envelopeURL)
             throw ShareUploadError.isOutOfSpace(error) ? ShareUploadError.insufficientSpace : error
@@ -190,17 +189,14 @@ public struct UploadBatch: Sendable {
             let folder = try store.stage(
                 copying: fileURL, fileName: fileName, accountID: credentials.accountID, destination: destination
             )
-            return StagedFile(
-                fileName: fileName, envelopeURL: folder, request: URLRequest(url: credentials.serverBaseURL),
-                isDeferred: true
-            )
+            return StagedFile(fileName: fileName, envelopeURL: folder, request: nil)
         } catch {
             throw ShareUploadError.isOutOfSpace(error) ? ShareUploadError.insufficientSpace : error
         }
     }
 
     public mutating func add(_ file: StagedFile) {
-        if file.isDeferred {
+        if file.request == nil {
             deferredFolders.append(file.envelopeURL)
         } else {
             staged.append(file)

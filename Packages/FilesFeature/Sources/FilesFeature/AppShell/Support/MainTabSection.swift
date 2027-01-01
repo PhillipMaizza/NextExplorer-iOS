@@ -4,9 +4,10 @@ import SwiftUI
 
 struct MainTabSection: View {
     let store: StoreOf<MainTabFeature>
+    let tab: MainTabFeature.Tab
 
     var body: some View {
-        switch store.selectedTab {
+        switch tab {
         case .browse:
             BrowseTabView(store: store.scope(state: \.browse, action: \.browse))
         case .favorites:
@@ -36,6 +37,7 @@ struct MainTabSection: View {
             MainTabFeature()
         } withDependencies: {
             $0.filesClient = .previewValue
-        }
+        },
+        tab: .browse
     )
 }

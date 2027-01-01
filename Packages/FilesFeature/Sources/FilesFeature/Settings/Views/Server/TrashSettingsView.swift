@@ -15,7 +15,7 @@ struct TrashSettingsView: View {
             title: L10n.TrashSettings.navigationTitle,
             subtitle: L10n.TrashSettings.subtitle,
             unavailableMessage: L10n.TrashSettings.unavailable,
-            form: store.withState { $0 },
+            form: store.state,
             onAppear: { store.send(.onAppear) }
         ) {
             trashCard
@@ -247,7 +247,7 @@ struct TrashSettingsView: View {
         ByteCountFormatter.string(fromByteCount: Int64(count), countStyle: .file)
     }
 
-    private static func date(_ iso: String?) -> String? {
+    static func date(_ iso: String?) -> String? {
         iso.flatMap(ServerTimestamp.date(from:))?.formatted(date: .abbreviated, time: .shortened)
     }
 }

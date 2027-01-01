@@ -803,7 +803,17 @@ previewToolbar.delete	ลบ
 previewToolbar.share	แชร์
 previewToolbar.rename	เปลี่ยนชื่อ
 login.serverQuestion	อินสแตนซ์ NextExplorer ของคุณอยู่ที่ไหน
+login.otherServerQuestion	อีกเซิร์ฟเวอร์อยู่ที่ไหน
+login.checkingServer	กำลังตรวจสอบเซิร์ฟเวอร์
 login.serverInfoAccessibility	เกี่ยวกับการเชื่อมต่อกับเซิร์ฟเวอร์
+login.serverInfoQuestion	คุณมีเซิร์ฟเวอร์ไหม
+login.serverInfoIntro	NextExplorer เชื่อมต่อกับเซิร์ฟเวอร์ของคุณเอง ที่คุณหรือคนรู้จักเป็นผู้ดูแล
+login.serverInfoNeedAddress	ที่อยู่เว็บ
+login.serverInfoNeedAddressDetail	เช่น files.example.com
+login.serverInfoNeedAccount	บัญชีของคุณ
+login.serverInfoNeedAccountDetail	ชื่อผู้ใช้หรืออีเมลและรหัสผ่าน หรือ SSO
+login.serverInfoNeedCertificate	ไฟล์ใบรับรอง
+login.serverInfoNeedCertificateDetail	เฉพาะเมื่อได้รับแจ้งว่าเซิร์ฟเวอร์ต้องใช้
 login.serverInfoTitle	เซิร์ฟเวอร์คืออะไร
 login.serverInfoBody	NextExplorer เชื่อมต่อกับเซิร์ฟเวอร์ NextExplorer ของคุณเอง ผู้ดูแลระบบเป็นผู้เรียกใช้เซิร์ฟเวอร์ สร้างบัญชี และแชร์ที่อยู่เว็บของเซิร์ฟเวอร์ให้คุณ ป้อนที่อยู่นั้นเพื่อเข้าสู่ระบบ\n\nยังไม่มีเซิร์ฟเวอร์ใช่ไหม คู่มือการตั้งค่าจะแสดงวิธีโฮสต์เซิร์ฟเวอร์
 login.serverInfoGuide	เปิดคู่มือการตั้งค่า
@@ -1337,13 +1347,10 @@ login.stepLogIn	เข้าสู่ระบบ
 login.stepCode	รหัส
 login.serverAddressLabel	ที่อยู่เซิร์ฟเวอร์
 login.serverSubtitle	ที่อยู่ที่คุณใช้เปิด NextExplorer ในเบราว์เซอร์
-login.stepProgress	%1$lld จาก %2$lld
-login.welcomeBack	ยินดีต้อนรับกลับ
+login.welcomeBack	ยินดีต้อนรับกลับ!
 login.codeTitle	ป้อนรหัส
 login.addClientCertificateHint	เฉพาะเมื่อเซิร์ฟเวอร์ขอ
 login.troubleTitle	เข้าสู่ระบบไม่ได้ใช่ไหม
-login.lostPhoneTitle	โทรศัพท์หาย?
-login.lostPhoneMessage	ใช้รหัสกู้คืนที่คุณบันทึกไว้หนึ่งรหัส
 login.schemeHttpsDetail	เข้ารหัส แนะนำ
 login.schemeHttpDetail	ไม่เข้ารหัส เฉพาะเครือข่ายภายใน
 login.schemeAccessibility	ประเภทการเชื่อมต่อ
@@ -1373,6 +1380,7 @@ lock.subtitle	ลงชื่อเข้าใช้อีกครั้งเ
 lock.signIn	ลงชื่อเข้าใช้
 lock.otherAccount	นี่เป็นบัญชีอื่น ลงชื่อเข้าใช้เป็น %@ เพื่อปลดล็อก หรือออกจากระบบ
 lock.status	ล็อกอยู่
+lock.selectOrAddAccount	เลือกหรือเพิ่มบัญชี
 lockedSettings.note	%@ ถูกล็อกอยู่ การตั้งค่าบัญชีและเซิร์ฟเวอร์จะกลับมาหลังจากคุณลงชื่อเข้าใช้อีกครั้ง
 lockedSettings.showLockScreen	แสดงหน้าจอล็อก
 lockedSettings.accountFooter	บัญชีนี้ถูกล็อกและเซสชันสิ้นสุดแล้ว ลงชื่อเข้าใช้อีกครั้งจากหน้าจอล็อกเพื่อดูการตั้งค่าของบัญชีและของเซิร์ฟเวอร์

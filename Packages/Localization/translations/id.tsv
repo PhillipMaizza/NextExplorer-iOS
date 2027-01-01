@@ -803,7 +803,17 @@ previewToolbar.delete	Hapus
 previewToolbar.share	Bagikan
 previewToolbar.rename	Ganti Nama
 login.serverQuestion	Di mana instans NextExplorer Anda?
+login.otherServerQuestion	Di mana server lainnya?
+login.checkingServer	Memeriksa server
 login.serverInfoAccessibility	Tentang menghubungkan ke server
+login.serverInfoQuestion	Punya server?
+login.serverInfoIntro	NextExplorer terhubung ke server Anda sendiri, yang dijalankan oleh Anda atau orang yang Anda kenal.
+login.serverInfoNeedAddress	Alamat web
+login.serverInfoNeedAddressDetail	Seperti files.example.com
+login.serverInfoNeedAccount	Akun Anda
+login.serverInfoNeedAccountDetail	Nama pengguna atau email dan kata sandi, atau SSO
+login.serverInfoNeedCertificate	File sertifikat
+login.serverInfoNeedCertificateDetail	Hanya jika mereka bilang server memerlukannya
 login.serverInfoTitle	Apa itu server?
 login.serverInfoBody	NextExplorer terhubung ke server NextExplorer milik Anda sendiri. Administrator menjalankan server, membuat akun, dan membagikan alamat webnya kepada Anda. Masukkan alamat itu untuk masuk.\n\nBelum punya server? Panduan penyiapan menunjukkan cara menghostingnya.
 login.serverInfoGuide	Buka panduan penyiapan
@@ -1337,13 +1347,10 @@ login.stepLogIn	Masuk
 login.stepCode	Kode
 login.serverAddressLabel	Alamat server
 login.serverSubtitle	Alamat yang kamu buka untuk NextExplorer di browser.
-login.stepProgress	%1$lld dari %2$lld
-login.welcomeBack	Selamat datang kembali
+login.welcomeBack	Selamat datang kembali!
 login.codeTitle	Masukkan kode
 login.addClientCertificateHint	Hanya jika server memintanya
 login.troubleTitle	Kesulitan masuk?
-login.lostPhoneTitle	Ponsel hilang?
-login.lostPhoneMessage	Gunakan salah satu kode pemulihan yang kamu simpan.
 login.schemeHttpsDetail	Terenkripsi, disarankan
 login.schemeHttpDetail	Tidak terenkripsi, hanya jaringan lokal
 login.schemeAccessibility	Jenis koneksi
@@ -1373,6 +1380,7 @@ lock.subtitle	Masuk lagi untuk membuka file Anda.
 lock.signIn	Masuk
 lock.otherAccount	Itu akun lain. Masuk sebagai %@ untuk membuka kunci, atau keluar.
 lock.status	Terkunci
+lock.selectOrAddAccount	Pilih atau Tambah Akun
 lockedSettings.note	%@ terkunci. Pengaturan akun dan server kembali setelah Anda masuk lagi.
 lockedSettings.showLockScreen	Tampilkan Layar Kunci
 lockedSettings.accountFooter	Akun ini terkunci dan sesinya telah berakhir. Masuk lagi dari layar kunci untuk melihat pengaturannya dan pengaturan server.

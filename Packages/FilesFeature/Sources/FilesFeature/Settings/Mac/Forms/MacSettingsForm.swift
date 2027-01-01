@@ -2,10 +2,6 @@ import DesignSystem
 import Localization
 import SwiftUI
 
-private enum Metrics {
-    static let rowSpacing: CGFloat = .space8
-}
-
 struct RegularPaneSaveButton: View {
     let title: String
     let isSaving: Bool
@@ -13,9 +9,9 @@ struct RegularPaneSaveButton: View {
     let action: () -> Void
 
     var body: some View {
-        HStack(spacing: Metrics.rowSpacing) {
+        HStack(spacing: .space8) {
             if isSaving {
-                RegularSpinner()
+                DSSpinner(size: .small)
             }
             Button(title, action: action)
                 .buttonStyle(.regularDS(.primary))
