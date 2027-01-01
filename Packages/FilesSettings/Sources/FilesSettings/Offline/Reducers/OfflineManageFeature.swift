@@ -17,8 +17,10 @@ public struct OfflineManageFeature {
         public init() {}
 
         var totalBytes: Int64? {
-            let measured = usages.compactMap(\.sizeBytes)
-            return measured.count == usages.count ? measured.reduce(0, +) : nil
+            let roots = usages.map(\.root)
+            let separate = usages.filter { roots.coveringRoot(of: $0.root.path) == nil }
+            let measured = separate.compactMap(\.sizeBytes)
+            return measured.count == separate.count ? measured.reduce(0, +) : nil
         }
 
         public var isEmpty: Bool {
