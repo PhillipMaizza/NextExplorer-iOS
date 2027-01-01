@@ -133,6 +133,7 @@ public final class BackgroundUploader: NSObject, @unchecked Sendable {
     func start(_ batch: UploadBatch) throws {
         // A batch of only big files has nothing for the system to send: the app takes them over.
         guard !batch.staged.isEmpty else {
+            try batch.deferredFolders.forEach(DeferredUploads.commit)
             batch.directory.removeQuietly()
             postDeferredNotice(for: batch)
             return
@@ -147,6 +148,7 @@ public final class BackgroundUploader: NSObject, @unchecked Sendable {
             startedAt: now()
         )
         try manifest.save(in: batch.directory)
+        try batch.deferredFolders.forEach(DeferredUploads.commit)
         submit(
             Array(batch.staged.indices),
             of: manifest,
@@ -202,9 +204,7 @@ public final class BackgroundUploader: NSObject, @unchecked Sendable {
     /// Drops a batch that was never started (the user cancelled while files were being read).
     public func discard(_ batch: UploadBatch) {
         batch.discardSeeds()
-        for folder in batch.deferredFolders {
-            folder.removeQuietly()
-        }
+        batch.deferredFolders.forEach(DeferredUploads.remove)
         batch.directory.removeQuietly()
     }
 

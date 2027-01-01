@@ -26,7 +26,7 @@ public struct DeferredUpload: Equatable, Sendable {
 /// big file is copied here untouched and the app, which already uploads in pieces, finishes it.
 ///
 /// Each file is its own folder (`<id>/payload` plus `<id>/meta.json`) written under a dot name and
-/// renamed when complete, so a reader never sees a half written one.
+/// renamed when its share starts, so the app never sends a file the user has not confirmed.
 struct DeferredUploads: Sendable {
     /// Just under the 100 MB a Cloudflare tunnel accepts, so anything over it goes in pieces.
     static let thresholdBytes: Int64 = .init(90 * ByteSize.mebibyte)
@@ -85,22 +85,35 @@ struct DeferredUploads: Sendable {
         DeferredUploads(root: $0.appendingPathComponent(Constants.folderName, isDirectory: true))
     }
 
-    /// Copies `fileURL` in and returns the folder that now holds it.
+    /// Copies `fileURL` in and returns the folder that now holds it, hidden from the app until `commit`.
     func stage(copying fileURL: URL, fileName: String, accountID: String, destination: String) throws -> URL {
         let id = UUID().uuidString
         let partial = root.appendingPathComponent(Constants.partialPrefix + id, isDirectory: true)
-        let folder = root.appendingPathComponent(id, isDirectory: true)
         try FileManager.default.createDirectory(at: partial, withIntermediateDirectories: true)
         do {
             try FileManager.default.copyItem(at: fileURL, to: partial.appendingPathComponent(Constants.payload))
             let meta = Meta(accountID: accountID, fileName: fileName, destination: destination)
             try JSONEncoder().encode(meta).write(to: partial.appendingPathComponent(Constants.metaFile))
-            try FileManager.default.moveItem(at: partial, to: folder)
         } catch {
             partial.removeQuietly()
             throw error
         }
-        return folder
+        return partial
+    }
+
+    static func commit(_ partial: URL) throws {
+        try FileManager.default.moveItem(at: partial, to: committed(partial))
+    }
+
+    static func remove(_ partial: URL) {
+        partial.removeQuietly()
+        committed(partial).removeQuietly()
+    }
+
+    private static func committed(_ partial: URL) -> URL {
+        partial.deletingLastPathComponent().appendingPathComponent(
+            String(partial.lastPathComponent.dropFirst(Constants.partialPrefix.count)), isDirectory: true
+        )
     }
 
     /// `accountID`'s waiting files, where they are: the app uploads them in place, so one that was
@@ -112,6 +125,7 @@ struct DeferredUploads: Sendable {
     ) -> [DeferredUpload] {
         var found: [DeferredUpload] = []
         var expired: [String] = []
+        removeAbandonedPartials(olderThan: .day, now: now)
         for folder in folders() {
             guard
                 let data = try? Data(contentsOf: folder.appendingPathComponent(Constants.metaFile)),
@@ -147,20 +161,25 @@ struct DeferredUploads: Sendable {
     /// Signing out: deletes the files of every account not in `accountIDs`, and any half written
     /// folder an hour old (a younger one may still be filling in the extension).
     func discard(keepingAccounts accountIDs: Set<String>, now: Date = Date()) {
+        removeAbandonedPartials(olderThan: Constants.partialAge, now: now)
         for name in FileManager.default.names(in: root) {
+            guard !name.hasPrefix(Constants.partialPrefix) else { continue }
             let folder = root.appendingPathComponent(name, isDirectory: true)
-            if name.hasPrefix(Constants.partialPrefix) {
-                if let touched = folder.modifiedAt, now.timeIntervalSince(touched) > Constants.partialAge {
-                    folder.removeQuietly()
-                }
-                continue
-            }
             let data = try? Data(contentsOf: folder.appendingPathComponent(Constants.metaFile))
             let meta = data.flatMap { try? JSONDecoder().decode(Meta.self, from: $0) }
             if let meta, accountIDs.contains(meta.accountID) {
                 continue
             }
             folder.removeQuietly()
+        }
+    }
+
+    private func removeAbandonedPartials(olderThan age: TimeInterval, now: Date) {
+        for name in FileManager.default.names(in: root) where name.hasPrefix(Constants.partialPrefix) {
+            let folder = root.appendingPathComponent(name, isDirectory: true)
+            if let touched = folder.modifiedAt, now.timeIntervalSince(touched) > age {
+                folder.removeQuietly()
+            }
         }
     }
 
