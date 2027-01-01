@@ -134,7 +134,7 @@
                     .resizable()
                     .scaledToFit()
                     .bold()
-                    .frame(width: .iconXSmall, height: .iconXSmall)
+                    .frame(width: .size12, height: .size12)
                     .foregroundStyle(Color.primaryDS)
                     .frame(width: .size36, height: .size36)
                     .background(Color.regularCard, in: Circle())

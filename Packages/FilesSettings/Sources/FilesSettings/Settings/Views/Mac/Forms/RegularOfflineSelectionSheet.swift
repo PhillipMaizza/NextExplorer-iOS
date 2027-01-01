@@ -149,7 +149,7 @@ struct RegularOfflineSelectionSheet: View {
                 .regularDialogReveal()
         } else if store.items.isEmpty, store.phase == .loaded {
             Text(L10n.Offline.selectionEmpty)
-                .foregroundStyle(Color.regularChromeSecondary)
+                .foregroundStyle(Color.secondaryDS)
                 .regularDialogReveal()
         }
     }
@@ -158,7 +158,7 @@ struct RegularOfflineSelectionSheet: View {
         HStack(spacing: .space4) {
             Text(L10n.Offline.selectionEstimate)
                 .type(.body3(.regular))
-                .foregroundStyle(Color.regularChromeSecondary)
+                .foregroundStyle(Color.secondaryDS)
             Text(estimateText)
                 .type(.body3(.semibold))
                 .foregroundStyle(Color.regularChromeText)

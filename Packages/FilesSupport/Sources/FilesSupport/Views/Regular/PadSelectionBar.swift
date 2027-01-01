@@ -3,7 +3,7 @@
     import SwiftUI
 
     private enum Metrics {
-        static let icon: CGFloat = .iconMedium
+        static let icon: CGFloat = .size24
         static let shadowRadius: CGFloat = .space16
     }
 

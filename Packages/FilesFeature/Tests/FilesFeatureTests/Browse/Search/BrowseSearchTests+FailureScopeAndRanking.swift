@@ -207,6 +207,25 @@ extension BrowseSearchTests {
         #expect(!store.state.canShowMoreSearchResults)
     }
 
+    @Test("The short term hint shows over results only: with none, the no matches guide says it")
+    func theShortTermHintNeedsResults() {
+        var state = BrowseFixtures.loadedState(items: [BrowseFixtures.folder(SampleName.photos)])
+        state.search.searchQuery = "P"
+        state.search.searchResults = []
+        #expect(!state.isTooShortHintOverResults)
+
+        state.search.searchResults = [SearchResultItem(
+            name: SampleName.photos,
+            path: "",
+            kind: SearchResultItem.fileKind,
+            isNameMatch: true
+        )]
+        #expect(state.isTooShortHintOverResults)
+
+        state.search.searchQuery = SampleName.photos
+        #expect(!state.isTooShortHintOverResults)
+    }
+
     @Test("A one character term is flagged as too short to search, an empty one is not")
     func aTermTooShortForTheServerIsFlagged() {
         var state = BrowseFixtures.state()

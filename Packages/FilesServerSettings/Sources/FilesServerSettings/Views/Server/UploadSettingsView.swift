@@ -51,7 +51,7 @@ public struct UploadSettingsView: View {
                         .type(.body3(.regular), style: .tertiary)
                 }
             }
-            .settingsDimmed(!store.form.draft.isChunkedEnabled)
+            .dsDimmed(!store.form.draft.isChunkedEnabled)
             .disabled(!store.form.draft.isChunkedEnabled)
 
             Card {

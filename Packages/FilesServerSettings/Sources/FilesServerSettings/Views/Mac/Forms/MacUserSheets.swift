@@ -66,7 +66,7 @@ struct RegularCreateUserSheet: View {
                         IconKit.shield
                             .resizable()
                             .scaledToFit()
-                            .frame(width: .iconSmall, height: .iconSmall)
+                            .frame(width: .size16, height: .size16)
                     }
                 }
                 .toggleStyle(.regularSwitch)

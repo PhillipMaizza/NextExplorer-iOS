@@ -45,7 +45,7 @@ struct SelectionActionsMenu: View {
     let onAction: (SelectionAction) -> Void
 
     private enum Constants {
-        static let iconSize: CGFloat = .iconMedium
+        static let iconSize: CGFloat = .size24
     }
 
     var body: some View {

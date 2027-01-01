@@ -182,7 +182,7 @@ struct RegularVersionedFileDetail: View {
             .toggleStyle(.regularCheckbox)
         } control: {
             Text(version.sizeLine)
-                .foregroundStyle(Color.regularChromeSecondary)
+                .foregroundStyle(Color.secondaryDS)
                 .monospacedDigit()
         }
     }

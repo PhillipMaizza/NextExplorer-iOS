@@ -85,7 +85,7 @@ struct TipJarDialog: View {
                     }
                     Text(Self.note(for: product.id))
                         .type(.body3(.regular))
-                        .foregroundStyle(Color.regularChromeSecondary)
+                        .foregroundStyle(Color.secondaryDS)
                 }
             }
             .padding(.vertical, .space8)

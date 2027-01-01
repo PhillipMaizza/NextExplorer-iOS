@@ -61,7 +61,7 @@ struct LoginCredentialsPage: View {
             #if os(iOS)
                 if !screen.usesPadDesign, store.connectionPhase == .testing {
                     HStack(spacing: .space12) {
-                        DSSpinner(size: .small, color: .secondaryText)
+                        DSSpinner(size: .small, color: .secondaryDS)
                         Text(L10n.Login.checkingServer)
                             .type(.body2(.regular), style: .secondary)
                     }
@@ -308,7 +308,7 @@ struct LoginCredentialsPage: View {
                         .resizable()
                         .scaledToFit()
                         .frame(width: .size20, height: .size20)
-                        .foregroundStyle(Color.secondaryText)
+                        .foregroundStyle(Color.secondaryDS)
                         .frame(minWidth: .size44, minHeight: .size44)
                         .contentShape(Rectangle())
                 }

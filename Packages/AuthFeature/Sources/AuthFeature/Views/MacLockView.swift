@@ -5,8 +5,8 @@ import Localization
 import SwiftUI
 
 private enum Constants {
-    static let lockMarkSize: CGFloat = .iconXSmall
-    static let chipIconSize: CGFloat = .iconXSmall
+    static let lockMarkSize: CGFloat = .size12
+    static let chipIconSize: CGFloat = .size12
     static let accountAvatarSize: CGFloat = .size32
     static let accountRowHeight: CGFloat = .size48
     static let lockBadgeSize: CGFloat = .size24
@@ -159,7 +159,7 @@ struct MacLockView<Actions: View>: View {
         VStack(alignment: .leading, spacing: .space4) {
             Text(L10n.Settings.sectionAccounts)
                 .type(.caption(.semibold))
-                .foregroundStyle(Color.regularChromeSecondary)
+                .foregroundStyle(Color.secondaryDS)
                 .padding(.horizontal, .space12)
                 .padding(.bottom, .space4)
                 .accessibilityAddTraits(.isHeader)
@@ -222,7 +222,7 @@ private struct MacLockAccountRow: View {
                         .lineLimit(1)
                     Text(account.serverHost)
                         .type(.caption(.regular))
-                        .foregroundStyle(Color.regularChromeSecondary)
+                        .foregroundStyle(Color.secondaryDS)
                         .lineLimit(1)
                         .truncationMode(.middle)
                 }
@@ -266,10 +266,10 @@ private struct MacLockAddAccountLabel: View {
     var body: some View {
         HStack(spacing: .space12) {
             IconKit.plus
-                .iconFrame(.iconXSmall)
-                .foregroundStyle(Color.regularChromeSecondary)
+                .iconFrame(.size12)
+                .foregroundStyle(Color.secondaryDS)
                 .frame(width: Constants.accountAvatarSize, height: Constants.accountAvatarSize)
-                .background(Circle().strokeBorder(Color.regularChromeSecondary, style: .addAccountRing))
+                .background(Circle().strokeBorder(Color.secondaryDS, style: .addAccountRing))
                 .accessibilityHidden(true)
             Text(L10n.Settings.addAccount)
                 .type(.body2(.regular))

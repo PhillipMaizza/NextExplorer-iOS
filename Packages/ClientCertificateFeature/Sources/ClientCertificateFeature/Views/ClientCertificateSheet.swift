@@ -12,7 +12,7 @@ private enum Metrics {
     static let topPadding: CGFloat = .space24
     static let bottomPadding: CGFloat = .space24
     static let footerSpacing: CGFloat = .space12
-    static let passwordFieldID = "password"
+    static let formID = "form"
 }
 
 /// Installs, replaces or removes the client certificate for one server. A native form sheet on
@@ -73,8 +73,16 @@ public struct ClientCertificateSheet: View {
         DSDynamicHeightSheet(maxHeightFraction: DSSheetHeight.tallFraction, dragIndicator: .hidden) {
             ScrollViewReader { proxy in
                 phoneForm
+                    .id(Metrics.formID)
                     .onChange(of: store.failure) { showPasswordField(proxy) }
                     .onChange(of: store.pendingFile?.name) { showPasswordField(proxy) }
+                #if os(iOS)
+                    .onReceive(
+                        NotificationCenter.default.publisher(for: UIResponder.keyboardDidShowNotification)
+                    ) { _ in
+                        scrollToEnd(proxy)
+                    }
+                #endif
             }
         } header: {
             DSSheetHeader(
@@ -99,8 +107,12 @@ public struct ClientCertificateSheet: View {
 
     private func showPasswordField(_ proxy: ScrollViewProxy) {
         guard store.pendingFile != nil else { return }
-        isPasswordFocused = store.failure?.isDeadFile != true
-        withAnimation(DSMotion.stateFade) { proxy.scrollTo(Metrics.passwordFieldID) }
+        isPasswordFocused = store.failure == nil || store.failure == .wrongPassword
+        scrollToEnd(proxy)
+    }
+
+    private func scrollToEnd(_ proxy: ScrollViewProxy) {
+        withAnimation(DSMotion.stateFade) { proxy.scrollTo(Metrics.formID, anchor: .bottom) }
     }
 
     private var phoneForm: some View {
@@ -142,7 +154,6 @@ public struct ClientCertificateSheet: View {
                         .submitLabel(.go)
                         .onSubmit { store.send(.installButtonTapped) }
                     }
-                    .id(Metrics.passwordFieldID)
                 }
             }
         }

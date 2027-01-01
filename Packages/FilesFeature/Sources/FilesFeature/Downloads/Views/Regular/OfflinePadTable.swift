@@ -17,6 +17,7 @@
         let onPreview: (LocalDownload) -> Void
         var zoom: PreviewZoomContext?
 
+        @Environment(\.deviceNetwork) private var network
         @State private var width = CGFloat.infinity
 
         private var columns: [RegularTableColumn<OfflineColumn>] {
@@ -52,11 +53,20 @@
                     matchedSource: matchedSource(for: row)
                 )
             } menu: { row in
+                if let root = row.pinned?.root, !root.isDirectory {
+                    MenuAction(L10n.Common.share, MenuIcon.systemShare.image) {
+                        store.send(.shareButtonTapped(pinnedPaths: [root.path], saved: []))
+                    }
+                }
                 Button { store.send(.tableSelectionChanged([row.id])) } label: {
                     Label { Text(L10n.Browse.actionGetInfo) } icon: { MenuIcon.getInfo.image }
                 }
                 switch row {
                 case let .pinned(usage):
+                    MenuAction(L10n.Browse.showInEnclosingFolder, MenuIcon.openLocation.image) {
+                        store.send(.enclosingFolderButtonTapped(usage.root))
+                    }
+                    .disabled(network == .disconnected)
                     if !usage.root.isDirectory {
                         Button { store.send(.pinnedRename(.renameButtonTapped(usage.root))) } label: {
                             Label { Text(L10n.Browse.actionRename) } icon: { MenuIcon.rename.image }
@@ -68,13 +78,15 @@
                             onToggle: { store.send(.pinnedLaunchFolderToggleButtonTapped(usage.root)) }
                         )
                     }
-                    removeButton(usage)
+                    Button(role: .destructive) { remove(usage) } label: { removeLabel }
+                        .tint(Color.red)
                 case let .saved(download): store.contextMenu(for: download)
                 }
             } swipeActions: { row in
                 switch row {
                 case let .pinned(usage):
-                    removeButton(usage)
+                    Button { remove(usage) } label: { removeLabel }
+                        .tint(.negative)
                 case let .saved(download):
                     Button { store.send(.savedFile(.deleteButtonTapped(download))) } label: {
                         Label { Text(L10n.Common.delete) } icon: { IconKit.delete }
@@ -98,13 +110,12 @@
             }
         }
 
-        private func removeButton(_ usage: OfflinePinnedRootUsage) -> some View {
-            Button {
-                offlineStore.send(.removeButtonTapped(path: usage.root.path), animation: DSMotion.listDiff)
-            } label: {
-                Label { Text(L10n.Common.remove) } icon: { IconKit.delete }
-            }
-            .tint(.negative)
+        private var removeLabel: some View {
+            Label { Text(L10n.Common.remove) } icon: { IconKit.delete }
+        }
+
+        private func remove(_ usage: OfflinePinnedRootUsage) {
+            offlineStore.send(.removeButtonTapped(path: usage.root.path), animation: DSMotion.listDiff)
         }
 
         private static func width(of column: OfflineColumn) -> RegularTableWidth {

@@ -18,7 +18,7 @@ public extension View {
         func body(content: Content) -> some View {
             content
                 .padding(.horizontal, isRegularLayout ? PaneInset.section : .zero)
-                .background(isRegularLayout ? Color.regularCard : .clear)
+                .background((isRegularLayout ? Color.regularCard : .clear).ignoresSafeArea())
         }
     }
 #endif

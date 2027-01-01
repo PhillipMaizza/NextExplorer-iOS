@@ -22,6 +22,6 @@ public enum SortIndicator: Hashable, Sendable, CaseIterable {
     }
 
     var foreground: Color {
-        isSorted ? .regularChromeText : .regularChromeSecondary
+        isSorted ? .regularChromeText : .secondaryDS
     }
 }

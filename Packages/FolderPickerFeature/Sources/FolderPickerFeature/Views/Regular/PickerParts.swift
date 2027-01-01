@@ -123,7 +123,7 @@ public struct PickerPathBar: View {
         HStack(spacing: .space8) {
             Button { onCrumb("") } label: {
                 IconKit.home
-                    .foregroundStyle(crumbs.isEmpty ? Color.regularChromeText : Color.regularChromeSecondary)
+                    .foregroundStyle(crumbs.isEmpty ? Color.regularChromeText : Color.secondaryDS)
             }
             .buttonStyle(.plain)
             .disabled(crumbs.isEmpty)
@@ -132,7 +132,7 @@ public struct PickerPathBar: View {
                 IconKit.chevronRight
                     .imageScale(.small)
                     .fontWeight(.black)
-                    .foregroundStyle(Color.regularChromeSecondary)
+                    .foregroundStyle(Color.secondaryDS)
                     .accessibilityHidden(true)
                 if index == crumbs.count - 1 {
                     Text(crumb.title)
@@ -233,7 +233,7 @@ public struct PickerRow: View {
             } else {
                 IconKit.document
                     .iconFrame(tileSize)
-                    .foregroundStyle(Color.regularChromeSecondary)
+                    .foregroundStyle(Color.secondaryDS)
                     .accessibilityHidden(true)
             }
             Text(name)

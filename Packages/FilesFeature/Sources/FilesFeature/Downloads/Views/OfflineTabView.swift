@@ -19,6 +19,14 @@ enum OfflineTabSkeleton {
             subtitle: "\(SkeletonEntry.text(size))\(InspectorMetrics.separator)\(SkeletonEntry.text(location))"
         )
     }
+
+    static let gridFolders = [9, 6].map { name in
+        SkeletonEntry(name: SkeletonEntry.text(name), isDirectory: true, subtitle: SkeletonEntry.text(4))
+    }
+
+    static let gridFiles = [8, 6, 9, 5, 7, 8, 6, 9, 7].map { name in
+        SkeletonEntry(name: SkeletonEntry.text(name), subtitle: SkeletonEntry.text(4))
+    }
 }
 
 #if os(macOS)

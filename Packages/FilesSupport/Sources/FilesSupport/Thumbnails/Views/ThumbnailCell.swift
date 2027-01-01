@@ -76,7 +76,7 @@ struct ThumbnailCell: View {
         fallbackIcon: IconKit.document,
         iconTint: .secondaryDS
     )
-    .frame(width: .iconMedium, height: .iconMedium)
+    .frame(width: .size24, height: .size24)
     .padding(.space16)
 }
 
@@ -87,6 +87,6 @@ struct ThumbnailCell: View {
         fallbackIcon: IconKit.document,
         iconTint: .secondaryDS
     )
-    .frame(width: .iconMedium, height: .iconMedium)
+    .frame(width: .size24, height: .size24)
     .padding(.space16)
 }

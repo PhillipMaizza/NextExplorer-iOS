@@ -5,8 +5,8 @@
     import SwiftUI
 
     private enum Metrics {
-        static let iconSize: CGFloat = .iconLarge
-        static let lockSize: CGFloat = .iconMedium
+        static let iconSize: CGFloat = .size40
+        static let lockSize: CGFloat = .size24
         static let tileAspect: CGFloat = 1
         static let captionInset: CGFloat = .space4
     }

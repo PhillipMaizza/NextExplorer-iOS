@@ -211,7 +211,7 @@ struct MacLoginFooterLink: View {
         #if os(macOS)
             .regularChromeText
         #else
-            isEnabled ? .regularChromeText : .regularChromeSecondary
+            isEnabled ? .regularChromeText : .secondaryDS
         #endif
     }
 }

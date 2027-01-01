@@ -11,11 +11,11 @@ extension LoginStepState {
     }
 
     var titleColor: Color {
-        self == .upcoming ? .regularChromeSecondary : .regularChromeText
+        self == .upcoming ? .secondaryDS : .regularChromeText
     }
 
     var numberColor: Color {
-        self == .current ? .onAccent : .regularChromeSecondary
+        self == .current ? .onAccent : .secondaryDS
     }
 
     var isSelected: Bool {

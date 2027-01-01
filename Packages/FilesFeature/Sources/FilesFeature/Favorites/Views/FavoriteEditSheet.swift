@@ -11,7 +11,7 @@ private enum Metrics {
     static let horizontalPadding: CGFloat = .space24
     static let verticalPadding: CGFloat = .space24
     static let iconCell: CGFloat = .size56
-    static let iconGlyph: CGFloat = .iconMedium
+    static let iconGlyph: CGFloat = .size24
     static let iconColumnMin: CGFloat = .size56
     static let swatch: CGFloat = .size32
     static let selectionLineWidth: CGFloat = .borderWidthStrong

@@ -82,6 +82,7 @@ public enum DesignSystemFonts {
             let accent = UIColor(Color.accent)
             for state in [tabItemAppearance.normal, tabItemAppearance.selected] {
                 state.badgeBackgroundColor = accent
+                state.badgeTextAttributes = [.foregroundColor: UIColor(Color.onAccent)]
             }
             let tabBarAppearance = UITabBarAppearance()
             tabBarAppearance.stackedLayoutAppearance = tabItemAppearance

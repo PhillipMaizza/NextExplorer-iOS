@@ -130,6 +130,10 @@ public struct FavoritesFeature {
             isSearching && search.searchPhase == .loading
         }
 
+        var isTooShortHintOverResults: Bool {
+            isSearchTermTooShort && !hasNoMatchingFavorites
+        }
+
         var hasNoMatchingFavorites: Bool {
             isSearchTermTooShort && displayedFavorites.isEmpty
         }

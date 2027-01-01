@@ -78,7 +78,7 @@ public struct DSChip: View {
                 icon
                     .resizable()
                     .scaledToFit()
-                    .regularSquare(.iconXSmall)
+                    .regularSquare(.size12)
                     .accessibilityHidden(true)
             }
             Text(text)

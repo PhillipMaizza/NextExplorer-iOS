@@ -9,9 +9,9 @@ private enum Metrics {
     static let gridColumnWidth: CGFloat = .size72
     static let numericWidth: CGFloat = 84
     #if os(iOS)
-        static let rowIcon: CGFloat = .iconSmall
+        static let rowIcon: CGFloat = .size16
     #else
-        static let rowIcon: CGFloat = .iconXSmall
+        static let rowIcon: CGFloat = .size12
     #endif
 }
 

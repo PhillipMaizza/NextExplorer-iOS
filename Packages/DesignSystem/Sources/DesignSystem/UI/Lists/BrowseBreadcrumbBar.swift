@@ -212,7 +212,7 @@ public struct BrowseBreadcrumbBar: View {
                         .resizable()
                         .scaledToFit()
                         .foregroundStyle(Color.accent)
-                        .frame(width: .iconXSmall, height: .iconXSmall)
+                        .frame(width: .size12, height: .size12)
                 }
                 Text(title)
                     .type(.body3(trait), style: style)

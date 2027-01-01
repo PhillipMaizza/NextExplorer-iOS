@@ -159,7 +159,7 @@ struct BrowseSearchFooter: View {
     private static func message(_ store: StoreOf<BrowseFeature>, isRegular: Bool) -> String? {
         SearchStatusFooter.message(
             failure: failure(store, isRegular: isRegular),
-            isTooShort: store.isSearchTermTooShort,
+            isTooShort: store.isSearchTermTooShort && !SearchStatusFooter.isTooShortNoteInHeader(isRegular: isRegular),
             shortfall: store.isSearchingMyFilesAndVolumes && store.searchShortfall != .stoppedEarly
                 ? nil
                 : store.searchShortfall

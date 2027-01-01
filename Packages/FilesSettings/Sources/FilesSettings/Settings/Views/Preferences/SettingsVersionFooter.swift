@@ -5,7 +5,7 @@ import SwiftUI
 
 private enum Constants {
     static let footerTopPadding: CGFloat = .space8
-    static let versionLogoSize: CGFloat = .iconMedium
+    static let versionLogoSize: CGFloat = .size24
     static let versionLogoSpacing: CGFloat = .zero
 }
 
@@ -18,7 +18,7 @@ struct SettingsVersionFooter: View {
     /// accented so it reads as the tappable part; the lead in stays regular weight.
     private var tipPrompt: Text {
         Text(L10n.Settings.creditsLikeApp + " ").fontWeight(.regular)
-            + Text(L10n.Settings.creditsBuyCoffee).fontWeight(.bold).foregroundColor(.accent)
+            + Text(L10n.Settings.creditsBuyCoffee).fontWeight(.bold).foregroundColor(.accentText)
     }
 
     var body: some View {

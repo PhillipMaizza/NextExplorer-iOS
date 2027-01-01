@@ -13,7 +13,7 @@ private enum Constants {
     static let sectionSpacing: CGFloat = .space8
     static let horizontalPadding: CGFloat = .space24
     static let verticalPadding: CGFloat = .space24
-    static let copyIconSize: CGFloat = .iconSmall
+    static let copyIconSize: CGFloat = .size16
 }
 
 /// The "Create Share Link" sheet: mirrors the web client's `ShareDialog.vue`, in the app's
@@ -51,6 +51,7 @@ public struct CreateShareLinkSheet: View {
                         .padding(.vertical, Constants.verticalPadding)
                     CreateShareForm(store: store)
                         .disabled(store.isCreating)
+                        .dsDimmed(store.isCreating)
                     footerButtons
                 }
                 .background(Color.backgroundPrimary)

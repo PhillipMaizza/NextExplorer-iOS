@@ -15,9 +15,9 @@ public extension Image {
 
 #Preview("Icon frames") {
     HStack(spacing: .space16) {
-        IconKit.delete.iconFrame(.iconXSmall)
-        IconKit.delete.iconFrame(.iconSmall)
-        IconKit.delete.iconFrame(.iconMedium)
+        IconKit.delete.iconFrame(.size12)
+        IconKit.delete.iconFrame(.size16)
+        IconKit.delete.iconFrame(.size24)
     }
     .padding(.space16)
 }

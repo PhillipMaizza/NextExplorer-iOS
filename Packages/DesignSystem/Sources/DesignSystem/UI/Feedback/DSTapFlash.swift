@@ -42,11 +42,12 @@ private struct TapFlash: ViewModifier {
 /// `dsTapFlashHighlight` on only the part that should light up.
 private struct TapFlashSource: ViewModifier {
     let isEnabled: Bool
+    let isHighlighted: Bool
     @State private var isFlashing = false
 
     func body(content: Content) -> some View {
         content
-            .environment(\.isTapFlashing, isEnabled && isFlashing)
+            .environment(\.isTapFlashing, isHighlighted || (isEnabled && isFlashing))
             .modifier(TapFlash(isFlashing: $isFlashing))
     }
 }
@@ -73,9 +74,9 @@ public extension View {
     /// Catches the tap for a flash but leaves drawing it to the content (iOS). Apply to the button,
     /// not inside its label: a tap gesture inside a label takes the tap from the button. Off while
     /// `isEnabled` is false, such as in select mode, where the selection itself answers the tap.
-    func dsTapFlashSource(isEnabled: Bool = true) -> some View {
+    func dsTapFlashSource(isEnabled: Bool = true, isHighlighted: Bool = false) -> some View {
         #if os(iOS)
-            modifier(TapFlashSource(isEnabled: isEnabled))
+            modifier(TapFlashSource(isEnabled: isEnabled, isHighlighted: isHighlighted))
         #else
             self
         #endif
@@ -91,10 +92,12 @@ public extension View {
 /// the row's background rather than an overlay on its content, because a list gives the content
 /// an inset and the flash should fill the cell. Takes the place of `.listRowBackground`.
 public struct DSFlashingListRow<Content: View>: View {
+    private let isHighlighted: Bool
     private let content: Content
     @State private var isFlashing = false
 
-    public init(@ViewBuilder content: () -> Content) {
+    public init(isHighlighted: Bool = false, @ViewBuilder content: () -> Content) {
+        self.isHighlighted = isHighlighted
         self.content = content()
     }
 
@@ -105,7 +108,7 @@ public struct DSFlashingListRow<Content: View>: View {
                 .listRowBackground(
                     ZStack {
                         Color.backgroundSecondary
-                        Color.accent.opacity(.opacityWash).opacity(isFlashing ? 1 : 0)
+                        Color.accent.opacity(.opacityWash).opacity(isFlashing || isHighlighted ? 1 : 0)
                     }
                 )
         #else
@@ -126,7 +129,7 @@ public struct DSFlashingListRow<Content: View>: View {
                 .dsTapFlashSource()
             List {
                 DSFlashingListRow { Text(SampleName.documents) }
-                DSFlashingListRow { Text(SampleName.photos) }
+                DSFlashingListRow(isHighlighted: true) { Text(SampleName.photos) }
             }
         }
         .padding(.space16)

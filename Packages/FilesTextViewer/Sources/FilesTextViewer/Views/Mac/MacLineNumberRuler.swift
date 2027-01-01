@@ -68,7 +68,7 @@
             )
             let attributes: [NSAttributedString.Key: Any] = [
                 .font: numberFont,
-                .foregroundColor: NSColor(Color.secondaryText),
+                .foregroundColor: NSColor(Color.secondaryDS),
             ]
             let inset = textView.textContainerOrigin
             let top = convert(NSPoint.zero, from: textView).y + inset.y

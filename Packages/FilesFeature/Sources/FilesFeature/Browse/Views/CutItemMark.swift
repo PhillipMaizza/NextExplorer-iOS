@@ -27,7 +27,7 @@ extension View {
 private struct CutGlyph: View {
     var body: some View {
         IconKit.cut
-            .iconFrame(.iconSmall)
+            .iconFrame(.size16)
             .foregroundStyle(Color.secondaryDS)
             .accessibilityLabel(L10n.Browse.actionCut)
     }

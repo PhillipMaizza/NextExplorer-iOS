@@ -52,7 +52,7 @@ struct ExcludedPathsEditor: View {
                 }
             }
         }
-        .settingsDimmed(!isEnabled)
+        .dsDimmed(!isEnabled)
         .disabled(!isEnabled)
     }
 

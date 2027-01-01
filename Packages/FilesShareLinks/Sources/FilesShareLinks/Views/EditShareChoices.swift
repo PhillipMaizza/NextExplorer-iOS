@@ -9,8 +9,8 @@
         static let tileContentSpacing: CGFloat = .space4
         static let selectedFillOpacity: Double = .opacityWash
         static let indicatorSize: CGFloat = .size20
-        static let glyphHeight: CGFloat = .iconSmall
-        static let glyphColumn: CGFloat = .iconMedium
+        static let glyphHeight: CGFloat = .size16
+        static let glyphColumn: CGFloat = .size24
         static let rowSpacing: CGFloat = .space16
         static let textIndent: CGFloat = glyphColumn + rowSpacing
         /// The list's own side inset, so glyphs line up with the lock and the People row below.
@@ -78,7 +78,7 @@
                         .resizable()
                         .scaledToFit()
                         .frame(width: Constants.glyphColumn, height: Constants.glyphHeight)
-                        .foregroundStyle(Color.tertiaryDS)
+                        .foregroundStyle(Color.tertiaryText)
                     VStack(alignment: .leading, spacing: .space2) {
                         Text(title).type(.body2(.semibold), style: .primaryOnSurface)
                         Text(hint).type(.body3(.regular), style: .secondary)
@@ -135,7 +135,7 @@
                             .resizable()
                             .scaledToFit()
                             .frame(width: Constants.glyphColumn, height: Constants.glyphHeight)
-                            .foregroundStyle(isSelected ? Color.accentText : Color.tertiaryDS)
+                            .foregroundStyle(isSelected ? Color.accentText : Color.tertiaryText)
                         Spacer(minLength: .space8)
                         EditShareCheck(isSelected: isSelected)
                     }

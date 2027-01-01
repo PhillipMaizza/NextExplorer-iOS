@@ -12,7 +12,7 @@ extension ShareAccessMode {
 
     var badgeTint: Color {
         switch self {
-        case .readonly: .attention
+        case .readonly: .accentText
         case .readwrite: .positive
         }
     }

@@ -24,7 +24,7 @@ public struct ShareAnyoneRow: View {
     public var body: some View {
         HStack(spacing: .space12) {
             IconKit.web
-                .iconFrame(.iconSmall)
+                .iconFrame(.size16)
                 .foregroundStyle(Metrics.anyoneTint)
                 .frame(width: Metrics.anyoneIconSize, height: Metrics.anyoneIconSize)
                 .background(
@@ -184,7 +184,7 @@ public struct InspectorPermissionRow: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: ActionMenuMetrics.iconSize, height: ActionMenuMetrics.iconSize)
-                .foregroundStyle(Color.regularChromeSecondary)
+                .foregroundStyle(Color.secondaryDS)
                 .accessibilityHidden(true)
             Text(item.title)
                 .type(.body3(.regular), style: .secondary)

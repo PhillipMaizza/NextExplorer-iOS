@@ -122,7 +122,7 @@ struct LoginDiagnosticsSheet: View {
                             .foregroundStyle(entry.isProblem ? Color.negative : Color.regularChromeText)
                             .frame(maxWidth: .infinity, alignment: .leading)
                         Text(entry.timestamp, format: .dateTime.hour().minute().second())
-                            .foregroundStyle(Color.regularChromeSecondary)
+                            .foregroundStyle(Color.secondaryDS)
                     }
                 }
             }

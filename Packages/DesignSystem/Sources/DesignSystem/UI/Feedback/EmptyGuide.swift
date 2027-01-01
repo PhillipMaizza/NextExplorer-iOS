@@ -215,9 +215,9 @@ public struct EmptyGuideBullet: View {
 private extension View {
     var guideBulletSquare: some View {
         #if os(macOS)
-            regularSquare(.iconSmall)
+            regularSquare(.size16)
         #elseif os(iOS)
-            frame(width: .iconSmall, height: .iconSmall)
+            frame(width: .size16, height: .size16)
         #endif
     }
 }

@@ -14,7 +14,7 @@ private enum Constants {
     static let verticalPadding: CGFloat = .space24
     static let cardCornerRadius: CGFloat = .radiusCard
     static let cardPadding: CGFloat = .space12
-    static let checkboxSize: CGFloat = .iconSmall
+    static let checkboxSize: CGFloat = .size16
 }
 
 /// The "Permissions" sheet: `GET /api/permissions/*` to view, `POST /api/permissions/chmod`

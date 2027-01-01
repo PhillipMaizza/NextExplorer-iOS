@@ -7,7 +7,7 @@ import SwiftUI
 
 private enum Constants {
     static let rowIconSize: CGFloat = .size32
-    static let chevronSize: CGFloat = .iconSmall
+    static let chevronSize: CGFloat = .size16
     /// Uneven placeholder widths, so the redacted rows do not line up as one flat column.
     static let skeletonNames = [7, 12, 5, 10, 8, 14].map { String(repeating: "M", count: $0) }
 }
@@ -73,7 +73,7 @@ public struct DestinationPickerView: View {
                     if store.canCreateFolder {
                         ToolbarItem(placement: .topBarTrailing) {
                             Button { store.send(.newFolderButtonTapped) } label: {
-                                toolbarIcon(IconKit.newFolder, color: Color.primaryDS, size: .iconMedium)
+                                toolbarIcon(IconKit.newFolder, color: Color.primaryDS, size: .size24)
                             }
                             .accessibilityLabel(L10n.Browse.actionNewFolder)
                         }
@@ -233,7 +233,7 @@ public struct DestinationPickerView: View {
                     }
                 }
                 Spacer()
-                toolbarIcon(IconKit.chevronRight, color: Color.secondaryDS)
+                DSChevron()
             }
             .contentShape(Rectangle())
         }

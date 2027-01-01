@@ -13,7 +13,6 @@ private enum Constants {
     static let badgeReach: CGFloat = .size4
     static let rowLeadingInset: CGFloat = .size20
     static let expandedRowPadding: CGFloat = .space12
-    static let countBadgeSize: CGFloat = .size16
     static let badgeTextScale: CGFloat = 0.7
     static let stackRing: CGFloat = .size2
     static let rowSpacing: CGFloat = .space12
@@ -137,7 +136,7 @@ struct AddAccountRow: View {
         Button(action: action) {
             HStack(spacing: Constants.rowSpacing) {
                 IconKit.plus
-                    .iconFrame(.iconSmall)
+                    .iconFrame(.size16)
                     .foregroundStyle(Color.accentText)
                     .frame(width: Constants.avatarSize)
                     .accessibilityHidden(true)
@@ -156,24 +155,17 @@ struct AccountBadgeView: View {
     let badge: AccountBadge
     let isShown: Bool
 
-    private var width: CGFloat {
-        switch badge {
-        case .account: Constants.badgeSize
-        case .others: Constants.countBadgeSize
-        }
-    }
-
     var body: some View {
         Group {
             switch badge {
             case let .account(account):
-                AvatarView.person(account.displayName, size: width)
+                AvatarView.person(account.displayName, size: Constants.badgeSize)
                     .overlay(Circle().stroke(Color.backgroundSecondary, lineWidth: Constants.stackRing))
             case let .others(count):
                 Text(L10n.Settings.moreAccountsBadge(count))
                     .type(.caption(.bold), style: .custom(Color.backgroundPrimary))
                     .scaleEffect(Constants.badgeTextScale)
-                    .frame(width: width, height: width)
+                    .frame(minWidth: Constants.badgeSize, minHeight: Constants.badgeSize)
                     .background {
                         Capsule().fill(Color.backgroundSecondary)
                         Capsule().fill(Color.primaryDS)
@@ -184,7 +176,7 @@ struct AccountBadgeView: View {
         .scaleEffect(isShown ? 1 : .zero)
         .opacity(isShown ? 1 : 0)
         .animation(DSMotion.listDiff, value: isShown)
-        .offset(x: Constants.avatarSize - width + Constants.badgeReach)
+        .offset(x: Constants.avatarSize - Constants.badgeSize + Constants.badgeReach)
     }
 }
 

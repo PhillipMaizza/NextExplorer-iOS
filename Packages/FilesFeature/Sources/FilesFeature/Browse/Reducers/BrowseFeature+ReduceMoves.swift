@@ -125,7 +125,7 @@ extension BrowseFeature {
             guard let reveal = state.reveal, reveal.itemID == id, let item = state.items[id: id] else { return .none }
             state.reveal = nil
             state.scrollTargetID = id
-            guard case .open = reveal else { return .send(.tableSelectionChanged([id])) }
+            guard case .open = reveal else { return highlight(&state, id) }
             // Its folder first, then the file itself, as a double click on its row would.
             return .concatenate(.send(.tableSelectionChanged([id])), .send(.rowButtonTapped(item)))
 
@@ -134,10 +134,30 @@ extension BrowseFeature {
         }
     }
 
+    func highlight(_ state: inout State, _ id: FileItem.ID) -> Effect<Action> {
+        state.highlightedItemID = id
+        if state.displayedItems[id: id] == nil {
+            state.selectedFolderCategories = []
+        }
+        return .merge(
+            state.isSearching ? clearingSearch(state) : .none,
+            .send(.tableSelectionChanged([id])),
+            .run { [clock] send in
+                try await clock.sleep(for: Constants.revealHighlightDuration)
+                await send(.revealHighlightEnded, animation: DSMotion.fadeOut)
+            }
+            .cancellable(id: CancelID.revealHighlight, cancelInFlight: true)
+        )
+    }
+
     func reduceUndoRedo(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case .scrollTargetShown:
             state.scrollTargetID = nil
+            return .none
+
+        case .revealHighlightEnded:
+            state.highlightedItemID = nil
             return .none
 
         case .cutSelectionButtonTapped:

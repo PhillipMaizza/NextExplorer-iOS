@@ -67,7 +67,7 @@
         return HStack(spacing: .space24) {
             LockAccountAvatar(account: locked)
             LockAccountAvatar(account: unlocked)
-            LockBadge(size: .size32, iconSize: .iconXSmall)
+            LockBadge(size: .size32, iconSize: .size12)
         }
         .padding(.space24)
         .background(Color.regularCard)

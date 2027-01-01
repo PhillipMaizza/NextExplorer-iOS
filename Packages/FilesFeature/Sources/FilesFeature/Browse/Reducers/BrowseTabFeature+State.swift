@@ -43,4 +43,9 @@ extension BrowseTabFeature.State {
             isOpen: visibleFolder.isInspectorOpen
         )
     }
+
+    mutating func reveal(_ reveal: BrowseReveal) {
+        guard !BrowseNavigation.reveal(reveal, on: &path) else { return }
+        root.reveal = reveal
+    }
 }

@@ -93,7 +93,7 @@ struct ServerInfoSheet: View {
     ) -> some View {
         VStack(alignment: .leading, spacing: .space12) {
             icon
-                .iconFrame(.iconMedium)
+                .iconFrame(.size24)
                 .foregroundStyle(Color.accent)
                 .accessibilityHidden(true)
             Text(title).type(.body1(.semibold))
@@ -223,7 +223,7 @@ struct ServerInfoSheet: View {
         private func need(_ icon: Image, _ title: String, _ detail: String) -> some View {
             HStack(spacing: .space12) {
                 icon
-                    .iconFrame(.iconSmall)
+                    .iconFrame(.size16)
                     .foregroundStyle(Color.accentText)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: .space2) {

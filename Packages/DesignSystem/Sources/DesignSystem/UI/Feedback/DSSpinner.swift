@@ -74,10 +74,10 @@ public struct DSSpinner: View {
 extension DSSpinner.Size {
     var diameter: CGFloat {
         switch self {
-        case .tiny: .iconXSmall
-        case .small: .iconSmall
+        case .tiny: .size12
+        case .small: .size16
         case .regular: .size20
-        case .large: .iconLarge
+        case .large: .size40
         }
     }
 

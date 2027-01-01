@@ -18,7 +18,7 @@ private enum Metrics {
     static let horizontalPadding: CGFloat = .space16
     static let logoSize: CGFloat = .size96
     static let logoBadgeSize: CGFloat = .size32
-    static let logoBadgeIcon: CGFloat = .iconXSmall
+    static let logoBadgeIcon: CGFloat = .size12
     static let logoBadgeBorder: CGFloat = .borderWidthFocused
 }
 

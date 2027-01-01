@@ -8,6 +8,7 @@ import UniformTypeIdentifiers
 
 private enum Constants {
     static let valueLines = 2
+    static let factColumns = 2
     static let cardSpacing: CGFloat = .space12
     static let cardPadding: CGFloat = .space16
     static let cardVerticalPadding: CGFloat = .space16
@@ -47,7 +48,7 @@ struct FileInfoDetails: View {
             switch layout {
             case .facts:
                 facts
-                if metadata.directory == nil {
+                if metadata.directory == nil, !isLocationInGrid {
                     card { row(L10n.FileInfo.rowLocation, location) }
                 }
             case .phone:
@@ -194,14 +195,25 @@ struct FileInfoDetails: View {
     }
 
     private var facts: some View {
-        LazyVGrid(
-            columns: Array(repeating: GridItem(.flexible(), spacing: Constants.cardSpacing), count: 2),
-            spacing: Constants.cardSpacing
-        ) {
-            fact(L10n.FileInfo.rowKind, kindTitle(for: metadata))
-            fact(sizeOrLocation.0, sizeOrLocation.1)
-            ForEach(metadata.knownDates, id: \.title) { fact($0.title, formatted($0.date)) }
+        let values = factValues
+        return Grid(horizontalSpacing: Constants.cardSpacing, verticalSpacing: Constants.cardSpacing) {
+            ForEach(Array(stride(from: 0, to: values.count, by: Constants.factColumns)), id: \.self) { start in
+                GridRow {
+                    ForEach(values[start...].prefix(Constants.factColumns), id: \.0) { fact($0.0, $0.1) }
+                }
+            }
         }
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private var factValues: [(String, String)] {
+        [(L10n.FileInfo.rowKind, kindTitle(for: metadata)), sizeOrLocation]
+            + metadata.knownDates.map { ($0.title, formatted($0.date)) }
+            + (isLocationInGrid ? [(L10n.FileInfo.rowLocation, location)] : [])
+    }
+
+    private var isLocationInGrid: Bool {
+        metadata.directory == nil && !metadata.knownDates.count.isMultiple(of: 2)
     }
 
     private func fact(_ label: String, _ value: String) -> some View {
@@ -210,9 +222,10 @@ struct FileInfoDetails: View {
                 .type(.body3(.regular), style: .secondary)
             Text(value)
                 .type(.body2(.semibold), style: .primaryOnSurface)
-                .lineLimit(1)
+                .lineLimit(Constants.valueLines)
+                .truncationMode(.middle)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .padding(Constants.cardPadding)
         .background(Color.backgroundSecondary, in: RoundedRectangle(cornerRadius: .radiusCard))
     }
@@ -306,6 +319,18 @@ struct FileInfoDetails: View {
         ))
         .padding()
     }
+}
+
+#Preview("Location in the grid") {
+    FileInfoDetails(metadata: FileMetadata(
+        path: "Projects/Website/Assets/Images/Header/budget.xlsx",
+        name: "budget.xlsx",
+        kind: "xlsx",
+        size: 2_400_000,
+        dateModified: Date(),
+        dateCreated: FileItem.unknownDate
+    ))
+    .padding()
 }
 
 #Preview("Folder with disk usage") {

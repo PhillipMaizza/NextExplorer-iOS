@@ -2,10 +2,7 @@ import SwiftUI
 
 private enum Constants {
     static let maxInitials = 2
-    /// Tinted avatars below this diameter lay out their caption at this size, then scale down
-    /// as a whole, so every name in a row shrinks by the same amount.
-    static let compactDiameter: CGFloat = 32
-    static let largeLayoutDiameter: CGFloat = 120
+    static let layoutDiameter: CGFloat = 120
     /// Lets two letters shrink to fit the smallest avatars (the 20 pt sharer avatar on a Shared row).
     static let minimumTextScale: CGFloat = 0.4
     static let textInsetFraction: CGFloat = 0.2
@@ -72,8 +69,6 @@ public struct AvatarView: View {
     }
 }
 
-/// Text centered in an avatar sized circle. Small circles render it at the compact diameter and
-/// scale the result, so the same font reads at the same size across avatars and counters.
 public struct AvatarLabel: View {
     let text: String
     let size: CGFloat
@@ -85,30 +80,15 @@ public struct AvatarLabel: View {
         self.color = color
     }
 
-    private var layoutSize: CGFloat {
-        guard size < .size64 else { return Constants.largeLayoutDiameter }
-        return max(size, Constants.compactDiameter)
-    }
-
-    private var textType: Typography.TextType {
-        guard size < .size64 else { return .headline1 }
-        guard size < Constants.compactDiameter else { return .body3(.bold) }
-        #if os(macOS)
-            return .body3(.bold)
-        #else
-            return .caption(.bold)
-        #endif
-    }
-
     public var body: some View {
         Text(text)
-            .type(textType)
+            .type(.headline1)
             .foregroundStyle(color)
             .lineLimit(1)
             .minimumScaleFactor(Constants.minimumTextScale)
-            .padding(.horizontal, layoutSize * Constants.textInsetFraction)
-            .frame(width: layoutSize, height: layoutSize)
-            .scaleEffect(size / layoutSize)
+            .padding(.horizontal, Constants.layoutDiameter * Constants.textInsetFraction)
+            .frame(width: Constants.layoutDiameter, height: Constants.layoutDiameter)
+            .scaleEffect(size / Constants.layoutDiameter)
             .frame(width: size, height: size)
     }
 }
@@ -117,16 +97,16 @@ public struct AvatarLabel: View {
     AvatarView(
         displayName: "Jane Doe",
         imageURL: nil,
-        size: .iconLarge
+        size: .size40
     )
     .colorScheme(.dark)
     AvatarView(
         displayName: "Jane Doe",
         imageURL: nil,
-        size: .iconLarge
+        size: .size40
     )
     .colorScheme(.light)
-    AvatarView.person("Lea Sato", size: .iconMedium)
+    AvatarView.person("Lea Sato", size: .size24)
     AvatarView.person("Lea Sato", size: .size72)
     AvatarView.person("Lea Sato", size: .size96)
 }

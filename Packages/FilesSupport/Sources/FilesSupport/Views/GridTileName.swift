@@ -19,7 +19,7 @@ struct GridTileMark: View {
         GridTileMark(
             icon: IconKit.downloadFill,
             label: L10n.Offline.badgeAvailable,
-            tint: .tertiaryDS,
+            tint: .tertiaryText,
             size: .size12,
             opacity: .opacityHalf
         )
@@ -40,10 +40,7 @@ struct GridTileMark: View {
 
 extension GridTileSelection {
     func nameStyle(isHidden: Bool) -> Typography.TextStyle {
-        if isHighlighted {
-            return .link
-        }
-        return isHidden ? .tertiary : .primaryOnSurface
+        isHidden ? .tertiary : .primaryOnSurface
     }
 }
 

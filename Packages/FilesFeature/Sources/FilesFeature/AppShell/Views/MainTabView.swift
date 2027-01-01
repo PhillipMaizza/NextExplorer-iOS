@@ -260,7 +260,7 @@ public struct MainTabView: View {
                 label(.settings)
             }
         }
-        .tint(Color.accent)
+        .tint(Color.primaryDS)
         .environment(\.deviceNetwork, store.session.network)
         .environment(\.showBrowse, browseOpener)
         .environment(\.showOffline, offlineOpener)

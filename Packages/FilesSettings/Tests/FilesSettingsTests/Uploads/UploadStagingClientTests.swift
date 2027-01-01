@@ -1,5 +1,6 @@
 import CoreModels
 @testable import FilesSettings
+import FilesSupport
 import Foundation
 import Testing
 import TestUtils
@@ -51,5 +52,18 @@ struct UploadStagingClientTests {
 
         #expect(picked?.fileName == url.lastPathComponent)
         #expect(picked?.size == 128)
+    }
+
+    @Test
+    func filesKeepTheOrderTheyWerePickedInWhateverFinishesFirst() {
+        func file(_ name: String) -> PickedFile {
+            PickedFile(fileURL: URL(filePath: "/\(name)"), fileName: name, size: 1)
+        }
+        var order = PickOrder()
+
+        #expect(order.ready(after: [file("c1"), file("c2")], at: 2).isEmpty)
+        #expect(order.ready(after: [file("a")], at: 0).map(\.fileName) == ["a"])
+        #expect(order.ready(after: [], at: 1).map(\.fileName) == ["c1", "c2"])
+        #expect(order.ready(after: [file("d")], at: 3).map(\.fileName) == ["d"])
     }
 }

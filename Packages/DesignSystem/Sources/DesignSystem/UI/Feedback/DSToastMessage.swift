@@ -20,7 +20,7 @@ public struct DSToastMessage: Equatable, Identifiable {
     let presentation: Presentation
 
     enum Kind {
-        case warning, success, failure, progress, transfer
+        case warning, success, failure, briefFailure, progress, transfer
     }
 
     var isPersistent: Bool {
@@ -30,7 +30,7 @@ public struct DSToastMessage: Equatable, Identifiable {
     var dismissDelay: Duration? {
         switch kind {
         case .progress, .transfer, .failure: nil
-        case .success, .warning: hasAction ? Self.actionDelay : Self.confirmationDelay
+        case .success, .warning, .briefFailure: hasAction ? Self.actionDelay : Self.confirmationDelay
         }
     }
 
@@ -71,14 +71,18 @@ public struct DSToastMessage: Equatable, Identifiable {
     }
 
     var cardTint: Color {
-        tint == .attention || tint == .accentText ? .accent : tint
+        tint == .accentText || tint == .accentText ? .accent : tint
     }
 
     var phoneIcon: Image? {
         switch kind {
-        case .warning, .failure: IconKit.error
-        case .success, .progress, .transfer: icon
+        case .failure, .briefFailure: IconKit.error
+        case .success, .warning, .progress, .transfer: icon
         }
+    }
+
+    var hasSeveralLines: Bool {
+        transfer != nil || (detail != nil && hasAction) || detail?.contains(where: \.isNewline) == true
     }
 
     var isSuccess: Bool {
@@ -130,7 +134,7 @@ public struct DSToastMessage: Equatable, Identifiable {
         detail: String? = nil,
         id: String = UUID().uuidString
     ) -> DSToastMessage {
-        DSToastMessage(.warning, id: id, icon: IconKit.errorFill, text: text, detail: detail, tint: .negativeText)
+        DSToastMessage(.briefFailure, id: id, icon: IconKit.errorFill, text: text, detail: detail, tint: .negativeText)
     }
 
     /// A persistent progress toast: no auto dismiss timer at all, since there's no fixed
@@ -139,7 +143,7 @@ public struct DSToastMessage: Equatable, Identifiable {
     public static func progress(_ text: String) -> DSToastMessage {
         // Keyed by its text, not a fresh id: callers rebuild it from state on every render, and a new
         // id each time would restart the presenter swap forever. With no timer, reuse is harmless.
-        DSToastMessage(.progress, id: progressIDPrefix + text, icon: nil, text: text, tint: .tertiaryDS)
+        DSToastMessage(.progress, id: progressIDPrefix + text, icon: nil, text: text, tint: .tertiaryText)
     }
 
     public static func downloading(
@@ -153,7 +157,7 @@ public struct DSToastMessage: Equatable, Identifiable {
             id: id,
             icon: IconKit.download,
             text: text,
-            tint: .tertiaryDS,
+            tint: .tertiaryText,
             actionTitle: actionTitle,
             action: action
         )

@@ -109,7 +109,7 @@ public struct ToggleOption<Detail: View>: View {
             .resizable()
             .scaledToFit()
             .frame(width: Metrics.optionIcon, height: Metrics.optionIcon)
-            .foregroundStyle(Color.regularChromeSecondary)
+            .foregroundStyle(Color.secondaryDS)
             .accessibilityHidden(true)
     }
 

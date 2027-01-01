@@ -85,6 +85,13 @@ private let browsePreviewEmptyAccess = FileAccess(
     browsePreview(mutateState: { $0.items = IdentifiedArray(uniqueElements: browsePreviewItems) })
 }
 
+#Preview("Browse: shown from its enclosing folder") {
+    browsePreview(mutateState: {
+        $0.items = IdentifiedArray(uniqueElements: browsePreviewItems)
+        $0.highlightedItemID = browsePreviewItems[1].id
+    })
+}
+
 #Preview("Browse: loading") {
     browsePreview(mutateState: { $0.phase = .loading })
 }

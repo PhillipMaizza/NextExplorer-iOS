@@ -47,7 +47,7 @@ struct UploadFileRow: View {
             if isDuplicate {
                 Button(action: onRename) {
                     IconKit.rename
-                        .iconFrame(.iconXSmall)
+                        .iconFrame(.size12)
                         .foregroundStyle(Color.primaryDS)
                         .regularSquare(.size24)
                         .background(Color.buttonFill, in: Circle())

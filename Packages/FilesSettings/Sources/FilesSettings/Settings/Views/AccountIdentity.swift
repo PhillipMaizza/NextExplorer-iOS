@@ -7,7 +7,7 @@ import SwiftUI
 private enum Metrics {
     static let hostMinimumScale: CGFloat = 0.75
     static let fullScale: CGFloat = 1
-    static let addGlyph: CGFloat = .iconXSmall
+    static let addGlyph: CGFloat = .size12
 }
 
 public struct AccountIdentity: View {
@@ -64,7 +64,7 @@ public struct AccountIdentity: View {
             DSChip.admin()
         } else {
             IconKit.shield
-                .iconFrame(.iconXSmall)
+                .iconFrame(.size12)
                 .foregroundStyle(Color.accentText)
                 .regularSquare(.size20)
                 .background(Color.accent.opacity(.opacityWash), in: Circle())
@@ -83,7 +83,7 @@ public struct ActiveAccountCheck: View {
     public var body: some View {
         if isShown {
             IconKit.checkmark
-                .iconFrame(.iconXSmall)
+                .iconFrame(.size12)
                 .bold()
                 .foregroundStyle(Color.accentText)
                 .accessibilityHidden(true)
@@ -100,7 +100,7 @@ public struct AddAccountRing: View {
 
     public var body: some View {
         Circle()
-            .strokeBorder(Color.regularChromeTertiary, style: .addAccountRing)
+            .strokeBorder(Color.tertiaryText, style: .addAccountRing)
             .frame(width: size, height: size)
             .overlay {
                 IconKit.plus

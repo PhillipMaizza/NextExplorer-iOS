@@ -20,7 +20,7 @@ struct LoginServerLogo: View {
                 } else if let branding {
                     Text(String(branding.appName.prefix(1)).uppercased())
                         .type(monogramType)
-                        .foregroundStyle(Color.secondaryText)
+                        .foregroundStyle(Color.secondaryDS)
                 } else {
                     IconKit.logo
                         .resizable()

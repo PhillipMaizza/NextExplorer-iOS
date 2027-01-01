@@ -67,7 +67,6 @@ public struct MonthCalendar: View {
                 .dsMinimumHitTarget()
         }
         .buttonStyle(DSPressableButtonStyle())
-        .regularDisabledDim()
     }
 
     private func cell(_ day: Date) -> some View {
@@ -83,7 +82,7 @@ public struct MonthCalendar: View {
                 .foregroundStyle(
                     isSelected
                         ? Color.onAccent
-                        : isInMonth && isAllowed ? Color.primaryDS : Color.tertiaryDS
+                        : isInMonth && isAllowed ? Color.primaryDS : Color.regularChromeDisabled
                 )
                 .frame(maxWidth: .infinity, minHeight: .size32)
                 .background(

@@ -176,13 +176,13 @@ public enum Typography {
         public var color: Color {
             switch self {
             case .primaryOnSurface: .primaryDS
-            case .secondary: .secondaryText
+            case .secondary: .secondaryDS
             case .tertiary: .tertiaryText
             case .inverted: .primaryInverted
             case .success: .positiveText
             case .link: .accentText
             case .error: .negativeText
-            case .warning: .attention
+            case .warning: .accentText
             case let .custom(color): color
             }
         }
@@ -227,8 +227,8 @@ private struct DSTextStyleModifier: ViewModifier {
 private extension Typography.TextStyle {
     var regularColor: Color {
         switch self {
-        case .secondary: .regularChromeSecondary
-        case .tertiary: .regularChromeTertiary
+        case .secondary: .secondaryDS
+        case .tertiary: .tertiaryText
         default: color
         }
     }

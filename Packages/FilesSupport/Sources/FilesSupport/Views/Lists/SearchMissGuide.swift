@@ -5,6 +5,7 @@ import SwiftUI
 public struct SearchMissGuide: View {
     private let message: String
     private let onClear: (() -> Void)?
+    @Environment(\.isRegularLayout) private var isRegularLayout
 
     public init(message: String, onClear: (() -> Void)? = nil) {
         self.message = message
@@ -19,6 +20,7 @@ public struct SearchMissGuide: View {
             GuideBody(parts.detail ?? L10n.EmptyGuide.searchNoMatchesAnywhereTip)
             if let onClear {
                 GuideButton(L10n.EmptyGuide.clearSearch, role: .secondary, action: onClear)
+                    .padding(.top, isRegularLayout ? .space12 : .zero)
             }
         }
     }

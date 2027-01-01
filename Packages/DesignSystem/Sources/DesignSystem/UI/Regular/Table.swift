@@ -55,7 +55,7 @@ public struct DSTableColumnTitle: View {
     public var body: some View {
         Text(title)
             .type(.body3(.semibold))
-            .foregroundStyle(Color.regularChromeSecondary)
+            .foregroundStyle(Color.secondaryDS)
     }
 }
 

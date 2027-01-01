@@ -16,8 +16,8 @@ enum UserDetailMetrics {
     static let dangerFillOpacity: Double = .opacityTint
     static let dangerBorderOpacity = 0.3
     static let horizontalPadding: CGFloat = .space16
-    static let rowIconSize: CGFloat = .iconSmall
-    static let lockedInfoIconSize: CGFloat = .iconXSmall
+    static let rowIconSize: CGFloat = .size16
+    static let lockedInfoIconSize: CGFloat = .size12
     static let volumeSheetSpacing: CGFloat = .space24
     static let badgeHorizontalPadding: CGFloat = .space8
     static let badgeVerticalPadding: CGFloat = .space2
@@ -52,7 +52,6 @@ struct Card<Accessory: View, Content: View>: View {
                 HStack {
                     DSFieldLabel(title)
                     accessory
-                    Spacer(minLength: .zero)
                 }
             }
             VStack(alignment: .leading, spacing: Metrics.cardSpacing) {

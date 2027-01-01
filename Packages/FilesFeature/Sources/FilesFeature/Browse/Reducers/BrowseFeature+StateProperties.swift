@@ -24,6 +24,7 @@ public extension BrowseFeature {
         public var items: IdentifiedArrayOf<FileItem> = []
         var reveal: BrowseReveal?
         var scrollTargetID: FileItem.ID?
+        var highlightedItemID: FileItem.ID?
         var favoritePaths: Set<String> = []
         var listingFacts: ListingFacts = []
         var offline: BrowseOfflineFeature.State

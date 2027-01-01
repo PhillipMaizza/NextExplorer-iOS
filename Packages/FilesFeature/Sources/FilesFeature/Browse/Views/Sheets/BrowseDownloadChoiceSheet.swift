@@ -10,7 +10,7 @@
         static let rowSpacing: CGFloat = .space12
         static let rowVerticalPadding: CGFloat = .space16
         static let padding: CGFloat = .space24
-        static let radioSize: CGFloat = .iconSmall
+        static let radioSize: CGFloat = .size16
     }
 
     private enum SaveTarget: CaseIterable, Hashable {

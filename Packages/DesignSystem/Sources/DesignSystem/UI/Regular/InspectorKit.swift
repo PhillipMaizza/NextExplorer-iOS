@@ -92,7 +92,7 @@ public struct InspectorRow: View {
                 .fixedSize()
             Spacer(minLength: .space8)
             if let icon {
-                icon.iconFrame(.iconSmall).foregroundStyle(Color.accent).accessibilityHidden(true)
+                icon.iconFrame(.size16).foregroundStyle(Color.accent).accessibilityHidden(true)
             }
             Text(value)
                 .type(.body3(.regular))
@@ -233,18 +233,27 @@ public struct InspectorQuickActions<More: View>: View {
         }
     }
 
+    private var tileTitleFont: Typography.TextType {
+        #if os(macOS)
+            .caption(.semibold)
+        #else
+            .body3(.semibold)
+        #endif
+    }
+
     private func tile(icon: Image, title: String, isOn: Bool) -> some View {
         VStack(spacing: .space8) {
             icon
                 .resizable()
                 .scaledToFit()
-                .regularSquare(.iconSmall)
+                .regularSquare(.size16)
                 .foregroundStyle(isOn ? Color.accent : Color.primaryDS)
             Text(title)
-                .type(.body3(.semibold))
+                .type(tileTitleFont)
                 .multilineTextAlignment(.center)
                 .lineLimit(1)
                 .minimumScaleFactor(InspectorMetrics.tileTitleMinScale)
+                .padding(.horizontal, .space2)
         }
         .frame(maxWidth: .infinity)
         .regularMinHeight(points: InspectorMetrics.tileHeight)

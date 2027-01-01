@@ -30,6 +30,7 @@
             nonmutating set { selectionBinding.wrappedValue = newValue }
         }
 
+        @Environment(\.deviceNetwork) private var network
         @FocusState private var isFocused: Bool
         @State private var isPeeking = false
         @State private var width: CGFloat = .zero
@@ -96,11 +97,17 @@
                         }
                     }
                 }
-                if selected.count == 1, let root = selected.first?.pinned?.root, root.isDirectory {
-                    LaunchFolderMenuButton(
-                        toggle: LaunchFolderToggle(isLaunchFolder: store.launchFolder == root.path),
-                        onToggle: { store.send(.pinnedLaunchFolderToggleButtonTapped(root)) }
-                    )
+                if selected.count == 1, let root = selected.first?.pinned?.root {
+                    MenuAction(L10n.Browse.showInEnclosingFolder, MenuIcon.openLocation.image) {
+                        store.send(.enclosingFolderButtonTapped(root))
+                    }
+                    .disabled(network == .disconnected)
+                    if root.isDirectory {
+                        LaunchFolderMenuButton(
+                            toggle: LaunchFolderToggle(isLaunchFolder: store.launchFolder == root.path),
+                            onToggle: { store.send(.pinnedLaunchFolderToggleButtonTapped(root)) }
+                        )
+                    }
                 }
                 Button(role: .destructive) { remove(ids) } label: {
                     Label { Text(L10n.Common.remove) } icon: { MenuIcon.delete.image }

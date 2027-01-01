@@ -44,6 +44,7 @@ public struct BrowseTabFeature {
         /// A search hit: opens the folder (or the one holding the file, then selects and opens it) on top
         /// of the folders already open, so Back returns to the previous one.
         case navigateToItem(folder: String, title: String, revealing: String?)
+        case itemRevealRequested(folder: String, title: String, itemID: FileItem.ID)
         case goToPath(String)
         /// Refetches the root folder and every pushed subfolder currently on the live
         /// navigation stack: sent when the app becomes active again after being backgrounded.
@@ -183,7 +184,8 @@ public struct BrowseTabFeature {
                 return .send(.directoryOpenRequested(path: path, title: title))
 
             case let .root(.delegate(.revealInFolder(path, title, itemID))),
-                 let .path(.element(id: _, action: .delegate(.revealInFolder(path, title, itemID)))):
+                 let .path(.element(id: _, action: .delegate(.revealInFolder(path, title, itemID)))),
+                 let .itemRevealRequested(path, title, itemID):
                 state.forwardStack = []
                 BrowseNavigation.push(to: path, title: title, serverURL: state.root.serverURL, stack: &state.path)
                 state.reveal(.select(itemID))
@@ -391,10 +393,5 @@ private extension BrowseTabFeature.State {
     mutating func jump(to path: String, title: String) {
         inspectorLeftOpenPaths = []
         jump(to: path, title: title, serverURL: root.serverURL)
-    }
-
-    mutating func reveal(_ reveal: BrowseReveal) {
-        guard !BrowseNavigation.reveal(reveal, on: &path) else { return }
-        root.reveal = reveal
     }
 }

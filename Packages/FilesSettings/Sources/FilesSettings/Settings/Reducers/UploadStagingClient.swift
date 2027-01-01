@@ -108,14 +108,29 @@ public struct UploadStagingClient: Sendable {
     }
 }
 
+struct PickOrder {
+    private var waiting: [Int: [PickedFile]] = [:]
+    private var next = 0
+
+    mutating func ready(after files: [PickedFile], at index: Int) -> [PickedFile] {
+        waiting[index] = files
+        var ready: [PickedFile] = []
+        while let files = waiting.removeValue(forKey: next) {
+            ready += files
+            next += 1
+        }
+        return ready
+    }
+}
+
 extension UploadStagingClient: DependencyKey {
     public static let liveValue = UploadStagingClient(
         stageDocuments: { urls in
             AsyncStream { continuation in
                 let task = Task {
                     let directory = UploadStagingLocation.directory
-                    await withTaskGroup(of: [PickedFile].self) { group in
-                        for url in urls {
+                    await withTaskGroup(of: (index: Int, files: [PickedFile]).self) { group in
+                        for (index, url) in urls.enumerated() {
                             group.addTask {
                                 let didAccess = url.startAccessingSecurityScopedResource()
                                 defer {
@@ -124,11 +139,12 @@ extension UploadStagingClient: DependencyKey {
                                     }
                                 }
                                 defer { DroppedFileStaging.discardCopy(at: url) }
-                                return UploadStagingLocation.stage(url, into: directory)
+                                return (index, UploadStagingLocation.stage(url, into: directory))
                             }
                         }
-                        for await files in group {
-                            for file in files {
+                        var pickOrder = PickOrder()
+                        for await staged in group {
+                            for file in pickOrder.ready(after: staged.files, at: staged.index) {
                                 continuation.yield(file)
                             }
                         }
@@ -147,26 +163,30 @@ extension UploadStagingClient: DependencyKey {
                     // Cap how many are in flight at once so picking a large batch of ProRAW /
                     // HEIC shots doesn't hold all of them resident and trip a memory kill.
                     let maxConcurrent = 3
-                    await withTaskGroup(of: PickedFile?.self) { group in
+                    await withTaskGroup(of: (index: Int, files: [PickedFile]).self) { group in
                         func addTask(index: Int) {
                             let item = items[index]
                             group.addTask {
-                                guard let data = try? await item.loadTransferable(type: Data.self) else { return nil }
+                                guard let data = try? await item.loadTransferable(type: Data.self) else { return (
+                                    index,
+                                    []
+                                ) }
                                 let ext = item.supportedContentTypes.first?.preferredFilenameExtension ?? "dat"
                                 let name = "IMG_\(stamp)_\(index + 1).\(ext)"
                                 let temp = directory.appendingPathComponent("\(UUID().uuidString)-\(name)")
-                                guard (try? data.write(to: temp)) != nil else { return nil }
-                                return PickedFile(fileURL: temp, fileName: name, size: Int64(data.count))
+                                guard (try? data.write(to: temp)) != nil else { return (index, []) }
+                                return (index, [PickedFile(fileURL: temp, fileName: name, size: Int64(data.count))])
                             }
                         }
 
+                        var pickOrder = PickOrder()
                         var nextIndex = 0
                         while nextIndex < min(maxConcurrent, items.count) {
                             addTask(index: nextIndex)
                             nextIndex += 1
                         }
-                        for await file in group {
-                            if let file {
+                        for await staged in group {
+                            for file in pickOrder.ready(after: staged.files, at: staged.index) {
                                 continuation.yield(file)
                             }
                             if nextIndex < items.count {

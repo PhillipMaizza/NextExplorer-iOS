@@ -9,7 +9,7 @@ private enum Constants {
     static let avatarOverlap: CGFloat = -.size4
     static let avatarRing: CGFloat = .size2
     static let maxAvatars = 2
-    static let globeSize: CGFloat = .iconXSmall
+    static let globeSize: CGFloat = .size12
 }
 
 /// Who an item's shares reach: its public link as a globe circle, live first, then each people

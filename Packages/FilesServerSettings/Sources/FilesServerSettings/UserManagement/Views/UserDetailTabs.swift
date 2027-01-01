@@ -73,7 +73,7 @@ struct ProfileTabView: View {
                     HStack(alignment: .firstTextBaseline, spacing: .space4) {
                         IconKit.info
                             .resizable().scaledToFit()
-                            .foregroundStyle(Color.tertiaryDS)
+                            .foregroundStyle(Color.tertiaryText)
                             .frame(width: Metrics.lockedInfoIconSize, height: Metrics.lockedInfoIconSize)
                         Text(L10n.UserDetail.roleAdminLocked)
                             .type(.body3(.regular), style: .secondary)
@@ -193,7 +193,7 @@ struct SecurityTabView: View {
                     HStack(spacing: .space8) {
                         IconKit.web
                             .resizable().scaledToFit()
-                            .foregroundStyle(Color.tertiaryDS)
+                            .foregroundStyle(Color.tertiaryText)
                             .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)
                             .accessibilityHidden(true)
                         Text(L10n.UserDetail.ssoNone).type(.body3(.regular), style: .secondary)
@@ -233,12 +233,6 @@ struct VolumesTabView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
             Card(L10n.UserDetail.sectionAssignedVolumes) {
-                InfoSheetButton(
-                    title: L10n.UserDetail.sectionAssignedVolumes,
-                    message: L10n.UserDetail.volumesFootnote,
-                    placement: .label
-                )
-            } content: {
                 if store.phase == .loading {
                     DSSpinner().frame(maxWidth: .infinity, alignment: .center).padding(.vertical, .space8)
                 } else if let message = store.phase.errorMessage, store.volumes.isEmpty {
@@ -251,11 +245,14 @@ struct VolumesTabView: View {
                         action: { store.send(.load) }
                     )
                 } else if store.volumes.isEmpty {
-                    VStack(spacing: .space4) {
-                        Text(L10n.UserDetail.volumesNone).type(.body3(.regular), style: .secondary)
-                        Text(L10n.UserDetail.volumesNoneSubtitle).type(.caption(.regular), style: .tertiary)
+                    HStack(alignment: .top, spacing: .space12) {
+                        FolderTile(size: .size32, glyph: IconKit.drive, tint: .secondaryDS)
+                        VStack(alignment: .leading, spacing: .space2) {
+                            Text(L10n.UserDetail.volumesNone).type(.body2(.semibold), style: .primaryOnSurface)
+                            Text(L10n.UserDetail.volumesNoneSubtitle).type(.body3(.regular), style: .secondary)
+                        }
                     }
-                    .frame(maxWidth: .infinity)
+                    .accessibilityElement(children: .combine)
                     .padding(.vertical, .space8)
                 } else {
                     ForEach(store.volumes) { volume in
@@ -296,7 +293,7 @@ struct VolumesTabView: View {
                 .tint(Color.red)
             } label: {
                 IconKit.ellipsis
-                    .iconFrame(.iconXSmall)
+                    .iconFrame(.size12)
                     .foregroundStyle(Color.primaryDS)
                     .frame(width: .size24, height: .size24)
                     .background(Color.buttonFill, in: Circle())
@@ -328,6 +325,13 @@ struct VolumesTabView: View {
         $0.volumes.volumes = IdentifiedArray(uniqueElements: UserVolume.previewVolumes(userID: "u2"))
         $0.volumes.phase = .loaded
     }
+    ScrollView {
+        VolumesTabView(store: Store(initialState: state.volumes) { UserVolumesFeature() })
+    }
+}
+
+#Preview("Tabs: no volumes") {
+    let state = previewDetailState(userID: "u2", tab: .volumes) { $0.volumes.phase = .loaded }
     ScrollView {
         VolumesTabView(store: Store(initialState: state.volumes) { UserVolumesFeature() })
     }

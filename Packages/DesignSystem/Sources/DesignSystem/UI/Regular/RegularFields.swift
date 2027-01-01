@@ -53,7 +53,7 @@ public struct DSSecureField: View {
                 reveal.icon
                     .resizable()
                     .scaledToFit()
-                    .foregroundStyle(Color.regularChromeSecondary)
+                    .foregroundStyle(Color.secondaryDS)
                     .regularSquare(.size20)
             }
             .buttonStyle(.borderless)

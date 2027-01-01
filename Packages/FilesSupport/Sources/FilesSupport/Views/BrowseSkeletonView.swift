@@ -89,7 +89,7 @@ public struct BrowseSkeletonView: View {
                                         IconKit.folderFill
                                             .resizable()
                                             .scaledToFit()
-                                            .foregroundStyle(Color.tertiaryDS)
+                                            .foregroundStyle(Color.tertiaryText)
                                     }
                                 )
                             }

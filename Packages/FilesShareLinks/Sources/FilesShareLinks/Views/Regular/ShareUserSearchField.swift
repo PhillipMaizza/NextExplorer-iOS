@@ -4,7 +4,7 @@ import Localization
 import SwiftUI
 
 private enum Metrics {
-    static let searchIcon: CGFloat = .iconXSmall
+    static let searchIcon: CGFloat = .size12
 }
 
 struct ShareUserSearchField: View {
@@ -17,7 +17,7 @@ struct ShareUserSearchField: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: Metrics.searchIcon, height: Metrics.searchIcon)
-                .foregroundStyle(Color.regularChromeSecondary)
+                .foregroundStyle(Color.secondaryDS)
                 .accessibilityHidden(true)
             TextField(
                 L10n.CreateShare.addPeople,

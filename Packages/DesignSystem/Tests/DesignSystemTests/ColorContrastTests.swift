@@ -42,13 +42,16 @@ struct ColorContrastTests {
     }
 
     @Test(
-        "coloured labels stay readable on the secondary button's fill, on a card and on the page",
-        arguments: [Color.regularCard, .backgroundPrimary],
-        [Color.negativeText, .accentText]
+        "coloured labels stay readable on the secondary button's fill, on every surface",
+        arguments: [ColorScheme.light, .dark].flatMap { scheme in
+            [Color.regularCard, .backgroundPrimary, .backgroundSecondary, .sheetBackground, .regularRaisedSurface]
+                .map { Page(scheme: scheme, surface: $0) }
+        },
+        [Color.negativeText, .positiveText, .accentText]
     )
-    func colouredLabelsOnButtonFill(surface: Color, label: Color) {
-        let fill = composited(.buttonFill, over: surface, in: .light)
-        #expect(contrast(label, on: fill, in: .light) >= Self.textMinimum)
+    private func colouredLabelsOnButtonFill(page: Page, label: Color) {
+        let fill = composited(.buttonFill, over: page.surface, in: page.scheme)
+        #expect(contrast(label, on: fill, in: page.scheme) >= Self.textMinimum)
     }
 
     @Test(

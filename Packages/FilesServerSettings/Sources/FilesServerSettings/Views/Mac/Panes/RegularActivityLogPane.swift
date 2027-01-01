@@ -107,14 +107,16 @@ public struct RegularActivityLogPane: View {
     }
 
     private var eventsTable: some View {
-        VStack(alignment: .leading, spacing: .zero) {
+        VStack(alignment: .leading, spacing: .space16) {
             if store.events.isEmpty, store.phase == .loaded {
                 DSTableEmptyLine(
                     store.submittedFilter == ActivityFilter() ? L10n.ActivityLog.none : L10n.ActivityLog.noMatches
                 )
             } else {
-                ForEach(Array(store.events.enumerated()), id: \.element.id) { index, event in
-                    RegularActivityEventRow(event: event, isShaded: index.isMultiple(of: 2))
+                ForEach(store.eventDays) { day in
+                    FormGroup(day.title) {
+                        ForEach(day.events) { RegularActivityEventRow(event: $0) }
+                    }
                 }
                 if store.canLoadMore {
                     Button { store.send(.loadMoreButtonTapped) } label: {
@@ -151,7 +153,7 @@ private struct RegularRefreshButton: View {
                     DSSpinner(size: .small)
                 case .done:
                     IconKit.checkmark
-                        .iconFrame(.iconXSmall)
+                        .iconFrame(.size12)
                         .bold()
                 }
             }
@@ -175,7 +177,6 @@ private struct RegularRefreshButton: View {
 
 private struct RegularActivityEventRow: View {
     let event: ActivityEvent
-    let isShaded: Bool
 
     private var summary: String {
         ServerSettingsMetrics.joined([ActivityActionLabel.title(for: event.action), event.target].compactMap { $0 })
@@ -201,7 +202,7 @@ private struct RegularActivityEventRow: View {
 
     var body: some View {
         HStack(spacing: DSTableMetrics.columnSpacing) {
-            Text(event.timeColumnLine)
+            Text(event.timeLine ?? "")
                 .type(.body2(.regular), style: .secondary)
                 .frame(width: Metrics.timeWidth, alignment: .leading)
             Text(event.actor ?? "")
@@ -219,8 +220,8 @@ private struct RegularActivityEventRow: View {
                 .frame(width: Metrics.outcomeWidth, alignment: .trailing)
         }
         .lineLimit(1)
+        .padding(.horizontal, .space16)
         .frame(minHeight: Metrics.rowMinHeight)
-        .regularTableRow(isShaded: isShaded)
         .accessibilityElement(children: .combine)
     }
 }

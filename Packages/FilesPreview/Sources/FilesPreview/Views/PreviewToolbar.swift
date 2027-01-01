@@ -335,7 +335,7 @@ private struct PreviewChrome: ViewModifier {
                 IconKit.chevronDown
                     .resizable()
                     .scaledToFit()
-                    .frame(width: .iconXSmall, height: .iconXSmall)
+                    .frame(width: .size12, height: .size12)
                     .foregroundStyle(Color.secondaryDS)
                     .accessibilityHidden(true)
             }

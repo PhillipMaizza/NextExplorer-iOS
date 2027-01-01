@@ -62,7 +62,7 @@ struct SupportSettingsSection: View {
                             .resizable()
                             .scaledToFit()
                             .foregroundStyle(Color.secondaryDS)
-                            .frame(width: .iconXSmall, height: .iconXSmall)
+                            .frame(width: .size12, height: .size12)
                     }
                 }
             } icon: {

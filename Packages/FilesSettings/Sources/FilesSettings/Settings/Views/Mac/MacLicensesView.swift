@@ -55,7 +55,7 @@
                         .lineLimit(1)
                     Text(license.licenseName)
                         .type(.body3(.regular))
-                        .foregroundStyle(Color.regularChromeSecondary)
+                        .foregroundStyle(Color.secondaryDS)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.vertical, .space4)
@@ -76,7 +76,7 @@
                     Text(license.text)
                         .type(.body3(.regular))
                         .monospaced()
-                        .foregroundStyle(Color.regularChromeSecondary)
+                        .foregroundStyle(Color.secondaryDS)
                         .textSelection(.enabled)
                         .fixedSize()
                         .padding(.space16)

@@ -78,11 +78,19 @@ struct OfflineCell: View {
         case .name:
             HStack(spacing: .space8) {
                 icon
-                FileNameText(name: row.sortName, isDirectory: row.pinned?.root.isDirectory == true)
-                if row.pinned != nil {
-                    TableBadge(image: IconKit.downloadFill, label: L10n.Offline.badgeAvailable, tint: .tertiaryDS)
-                    if let title = OfflineSyncState(phase: phase).title {
-                        Text(title).type(.body3(.regular)).foregroundStyle(.secondary)
+                VStack(alignment: .leading, spacing: .space2) {
+                    HStack(spacing: .space8) {
+                        FileNameText(name: row.sortName, isDirectory: row.pinned?.root.isDirectory == true)
+                        if row.pinned != nil {
+                            TableBadge(
+                                image: IconKit.downloadFill,
+                                label: L10n.Offline.badgeAvailable,
+                                tint: .tertiaryText
+                            )
+                        }
+                    }
+                    if row.pinned != nil, let title = OfflineSyncState(phase: phase).title {
+                        Text(title).type(.caption(.regular)).foregroundStyle(.secondary)
                     }
                 }
             }

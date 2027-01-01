@@ -24,7 +24,7 @@ public struct InfoButton: View {
                 .resizable()
                 .scaledToFit()
                 .regularSquare(Constants.iconSize)
-                .foregroundStyle(Color.regularChromeSecondary)
+                .foregroundStyle(Color.secondaryDS)
                 .padding(.space2)
                 .contentShape(Rectangle())
                 .dsMinimumHitTarget()
@@ -32,7 +32,21 @@ public struct InfoButton: View {
         .buttonStyle(DSPressableButtonStyle())
         .accessibilityLabel(L10n.Common.moreInfo)
         .help(text)
-        .dsPopover(isPresented: $isPresented, arrowEdge: .bottom) {
+        .infoPopover(isPresented: $isPresented, text: text)
+    }
+
+    private var text: String {
+        lines.joined(separator: "\n\n")
+    }
+}
+
+public extension View {
+    func infoPopover(
+        isPresented: Binding<Bool>,
+        attachmentAnchor: PopoverAttachmentAnchor = .rect(.bounds),
+        text: String
+    ) -> some View {
+        dsPopover(isPresented: isPresented, attachmentAnchor: attachmentAnchor, arrowEdge: .bottom) {
             Text(text)
                 .type(.body3(.regular))
                 .fixedSize(horizontal: false, vertical: true)
@@ -40,9 +54,30 @@ public struct InfoButton: View {
                 .padding(.space12)
         }
     }
+}
 
-    private var text: String {
-        lines.joined(separator: "\n\n")
+public struct DSHelpLabel: View {
+    private let title: String
+    private let help: String
+    @State private var isPresented = false
+
+    public init(_ title: String, help: String) {
+        self.title = title
+        self.help = help
+    }
+
+    public var body: some View {
+        Button { isPresented = true } label: {
+            HStack(spacing: .space4) {
+                DSFieldLabel(title)
+                IconKit.help
+                    .iconFrame(.size12)
+                    .foregroundStyle(Color.secondaryDS)
+                    .infoPopover(isPresented: $isPresented, attachmentAnchor: .point(.leading), text: help)
+            }
+        }
+        .buttonStyle(DSPressableButtonStyle())
+        .accessibilityHint(help)
     }
 }
 
@@ -61,6 +96,13 @@ public struct InfoLabel: View {
             InfoButton(lines: info)
         }
     }
+}
+
+#Preview("Help label") {
+    DSHelpLabel("Password", help: "Enter your password to create a token.")
+        .padding()
+        .previewCanvas(.control)
+        .background(Color.regularCard)
 }
 
 #Preview("Info button") {

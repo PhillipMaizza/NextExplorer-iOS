@@ -44,7 +44,7 @@ public struct DSMenuPickerRow<Selection: Hashable, Options: View, RowLabel: View
                             .resizable()
                             .scaledToFit()
                             .fontWeight(.semibold)
-                            .frame(width: .iconXSmall, height: .iconXSmall)
+                            .frame(width: .size12, height: .size12)
                             .foregroundStyle(Color.secondaryDS)
                     }
                 }

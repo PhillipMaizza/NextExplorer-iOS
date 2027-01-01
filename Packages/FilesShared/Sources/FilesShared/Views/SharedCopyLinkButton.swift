@@ -7,8 +7,8 @@ import SwiftUI
 private enum Constants {
     static let height: CGFloat = .size48
     static let menuWidth: CGFloat = .size56
-    static let iconSize: CGFloat = .iconSmall
-    static let chevronSize: CGFloat = .iconXSmall
+    static let iconSize: CGFloat = .size16
+    static let chevronSize: CGFloat = .size12
     static let dividerHeight: CGFloat = .size20
     static let dividerOpacity: Double = .opacityHalf
 }

@@ -45,7 +45,7 @@
                         .scaledToFit()
                         .bold()
                         .frame(width: .size12, height: .size12)
-                        .foregroundStyle(isOpen ? Color.accentText : Color.secondaryText)
+                        .foregroundStyle(isOpen ? Color.accentText : Color.secondaryDS)
                         .rotationEffect(isOpen ? Constants.openChevronRotation : .zero)
                     Rectangle()
                         .fill(Color.regularLine)
@@ -91,8 +91,8 @@
 
         private func icon(of scheme: LoginFormFeature.URLScheme) -> some View {
             scheme.icon
-                .foregroundStyle(Color.secondaryText)
-                .frame(width: .iconSmall)
+                .foregroundStyle(Color.secondaryDS)
+                .frame(width: .size16)
                 .accessibilityHidden(true)
         }
 

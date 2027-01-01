@@ -12,7 +12,9 @@ extension BrowseFeature {
         case search, searchVolumes, searchSavedItems, bulkDelete, transfer, deleteImpact, load,
              info, infoPermissions, sharedLinks,
              previewDeferredAction, folderSizes
-        case prefetchChildren, prefetchFavorites, offlineAvailability, searchOnDevice, arrivalRecheck, newFileExtensions
+        case prefetchChildren, prefetchFavorites, offlineAvailability, searchOnDevice, arrivalRecheck,
+             newFileExtensions,
+             revealHighlight
         case favorite(String)
         case folderSort(String)
     }

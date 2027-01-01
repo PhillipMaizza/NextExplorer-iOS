@@ -10,7 +10,7 @@
     import SwiftUI
 
     private enum Constants {
-        static let backIconSize: CGFloat = .iconSmall
+        static let backIconSize: CGFloat = .size16
     }
 
     private struct ArchiveEntryPreview: Identifiable, Equatable {
@@ -136,7 +136,7 @@
 
         @ToolbarContentBuilder
         private var toolbar: some ToolbarContent {
-            ToolbarItem(placement: .topBarLeading) {
+            ToolbarItem(placement: store.path.isEmpty ? .topBarLeading : .topBarTrailing) {
                 Button { onDismiss() } label: {
                     IconKit.close.foregroundStyle(Color.primaryDS)
                 }
@@ -219,7 +219,7 @@
         ) -> some View {
             Button { store.send(.fileOpened(entry)) } label: { label() }
                 .buttonStyle(DSPressableButtonStyle())
-                .disabled(store.entry?.phase == .loading)
+                .allowsHitTesting(store.entry?.phase != .loading)
         }
     }
 

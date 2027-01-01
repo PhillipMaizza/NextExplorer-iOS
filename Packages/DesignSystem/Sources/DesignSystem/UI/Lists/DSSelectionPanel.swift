@@ -2,7 +2,7 @@
     import SwiftUI
 
     private enum Metrics {
-        static let icon: CGFloat = .iconMedium
+        static let icon: CGFloat = .size24
         static let itemWidth: CGFloat = .size72
         static let titleLines = 2
         static let dividerHeight: CGFloat = .size40
@@ -213,8 +213,7 @@
         }
 
         private var color: Color {
-            guard action.isEnabled else { return .tertiaryDS }
-            return action.role == .destructive ? .negative : .primaryDS
+            action.role == .destructive ? .negative : .primaryDS
         }
     }
 

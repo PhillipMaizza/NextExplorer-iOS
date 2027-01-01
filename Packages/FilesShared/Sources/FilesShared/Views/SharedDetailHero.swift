@@ -43,7 +43,7 @@ struct SharedDetailHero: View {
         .overlay(alignment: .bottomTrailing) {
             if isExpired {
                 IconKit.error
-                    .iconFrame(.iconSmall)
+                    .iconFrame(.size16)
                     .foregroundStyle(Color.negative)
                     .padding(.space4)
                     .background(Circle().fill(Color.backgroundPrimary))

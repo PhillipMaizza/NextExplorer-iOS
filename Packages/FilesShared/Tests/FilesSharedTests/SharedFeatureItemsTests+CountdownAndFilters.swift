@@ -135,6 +135,26 @@ extension SharedFeatureItemsTests {
         #expect(byDownloads?.map { $0.share?.id } == ["b", "a"])
     }
 
+    @Test("Expired links get their own section, each section keeping the table's order")
+    func expiredLinksAreTheirOwnSection() {
+        let past = Date.distantPast
+        let model = SharedTableModel(state: state(byMe: [
+            byMe("a", path: TestFolder.zeta),
+            byMe("b", path: TestFolder.reports, expiresAt: past),
+            byMe("c", path: TestFolder.alpha),
+            byMe("d", path: TestFolder.docs, expiresAt: past),
+        ]), segment: .byMe)
+        let rows = model.rows(
+            placeholders: [],
+            sortOrder: SharedTableColumns.Column.defaultSortOrder(isByMe: true)
+        )
+
+        let sections = model.sections(of: rows)
+
+        #expect(sections.active.map(\.name) == [TestFolder.alpha, TestFolder.zeta])
+        #expect(sections.expired.map(\.name) == [TestFolder.docs, TestFolder.reports])
+    }
+
     @Test("The Shared table opens By me by name and With me newest first, and a header sorts by its column")
     func sharedTableSortsByItsColumns() {
         typealias Column = SharedTableColumns.Column

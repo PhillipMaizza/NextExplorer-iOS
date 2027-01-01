@@ -96,6 +96,7 @@ struct BrowseListContent<Menu: View>: View {
             .backgroundGradient(bottomEdge: .faded)
             .safeAreaPadding(.bottom, bottomClearance)
             .scrollGalleryPageIntoView(proxy, id: scrollTargetID)
+            .scrollHighlightIntoView(proxy, id: store.highlightedItemID)
         }
     }
 }
@@ -159,6 +160,7 @@ struct BrowseGridContent<Menu: View>: View {
                 )
                 if store.isSearching, BrowseSearchFooter.isShown(store, isRegular: isRegularLayout) {
                     BrowseSearchFooter(store: store, isRegular: isRegularLayout)
+                        .padding(.horizontal, isRegularLayout ? .space8 : .zero)
                 }
                 BrowsePasteTarget(store: store, shouldKeepClipboard: shouldKeepClipboard)
             }
@@ -173,6 +175,7 @@ struct BrowseGridContent<Menu: View>: View {
             .safeAreaPadding(.bottom, bottomClearance)
             .dismissKeyboardOnTap()
             .scrollGalleryPageIntoView(proxy, id: scrollTargetID)
+            .scrollHighlightIntoView(proxy, id: store.highlightedItemID)
         }
     }
 

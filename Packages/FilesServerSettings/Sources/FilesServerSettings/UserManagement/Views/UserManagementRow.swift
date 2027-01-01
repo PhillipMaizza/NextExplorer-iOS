@@ -46,7 +46,7 @@ struct UserRow: View {
 struct AdminTag: View {
     var body: some View {
         IconKit.shield
-            .iconFrame(.iconXSmall)
+            .iconFrame(.size12)
             .foregroundStyle(Color.accentText)
             .padding(.space4)
             .background(Circle().fill(Color.accent.opacity(.opacityWash)))

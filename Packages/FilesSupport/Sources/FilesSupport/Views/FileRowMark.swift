@@ -17,7 +17,7 @@ struct FileRowMarkView: View {
                 .accessibilityLabel(L10n.Trash.deletedBy(name))
         case .shareLink:
             IconKit.link
-                .iconFrame(.iconXSmall)
+                .iconFrame(.size12)
                 .foregroundStyle(Color.secondaryDS)
                 .frame(width: .size24, height: .size24)
                 .background(Circle().fill(Color.backgroundPrimary))

@@ -14,8 +14,7 @@ private enum Constants {
     /// Pulls the second avatar back over the first so the pair overlaps.
     static let pairAvatarOffset: CGFloat = -.size4
     static let copySize: CGFloat = .size40
-    static let copyGlyphSize: CGFloat = .iconSmall
-    static let copyFillOpacity: Double = 0.2
+    static let copyGlyphSize: CGFloat = .size16
 }
 
 /// The item sheet's root when the item has two or more shares: one row per share, oldest first.
@@ -37,6 +36,7 @@ struct SharedShareList: View {
                             onCopy: { onCopied(share.copyShareLink(serverURL: store.serverURL)) }
                         )
                     }
+                    .navigationLinkIndicatorVisibility(.hidden)
                     .disabled(store.deletingIDs.contains(share.id))
                 }
             } header: {
@@ -88,15 +88,16 @@ private struct SharedShareListRow: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             Button(action: onCopy) {
-                IconKit.link
+                IconKit.copy
                     .resizable().scaledToFit()
-                    .foregroundStyle(Color.accent)
+                    .foregroundStyle(Color.accentText)
                     .frame(width: Constants.copyGlyphSize, height: Constants.copyGlyphSize)
                     .frame(width: Constants.copySize, height: Constants.copySize)
-                    .background(Circle().fill(Color.accent.opacity(Constants.copyFillOpacity)))
+                    .background(Circle().fill(Color.accent.opacity(.opacityWash)))
             }
             .buttonStyle(.borderless)
             .accessibilityLabel(L10n.Shared.copyShareLink)
+            DSChevron()
         }
         .padding(.vertical, .space4)
     }

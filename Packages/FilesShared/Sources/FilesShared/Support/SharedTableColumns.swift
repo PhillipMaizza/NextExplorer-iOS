@@ -8,15 +8,17 @@ enum SharedTableMetrics {
     #if os(macOS)
         static let nameColumnMinWidth = BrowseTableMetrics.nameColumnMinWidth
         static let dateColumnWidth: CGFloat = 120
+        static let audienceColumnWidth: CGFloat = .size96
+        static let downloadsColumnWidth: CGFloat = .size96
         static let columnSpacing = DSTableMetrics.columnSpacing
     #else
         static let nameColumnMinWidth: CGFloat = 240
         static let dateColumnWidth: CGFloat = 150
+        static let audienceColumnWidth: CGFloat = .size112
+        static let downloadsColumnWidth: CGFloat = .size112
         static let columnSpacing = RegularTableMetrics.columnSpacing
     #endif
-    static let audienceColumnWidth: CGFloat = .size96
     static let sharerColumnWidth: CGFloat = 180
-    static let downloadsColumnWidth: CGFloat = .size96
 }
 
 struct SharedTableColumns: Equatable {

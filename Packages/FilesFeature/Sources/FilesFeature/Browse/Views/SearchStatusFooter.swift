@@ -18,6 +18,10 @@ struct SearchStatusFooter: View {
     /// Set when the search could not answer: asks again.
     var onRetry: (() -> Void)?
 
+    #if os(iOS)
+        @Environment(\.isRegularLayout) private var isRegularLayout
+    #endif
+
     var body: some View {
         #if os(macOS)
             HStack(spacing: .space8) {
@@ -54,7 +58,11 @@ struct SearchStatusFooter: View {
                         action: onRetry
                     )
                 } else if let message {
-                    DSNote(message, kind: .info)
+                    if isRegularLayout {
+                        HuggingNote(message: message)
+                    } else {
+                        DSNote(message, kind: .info)
+                    }
                 }
                 if canShowMore {
                     GuideButton(L10n.Browse.searchShowMore, role: .secondary, action: onShowMore)
@@ -63,7 +71,8 @@ struct SearchStatusFooter: View {
                     searchEverywhereCard(action: onSearchEverywhere)
                 }
             }
-            .padding(.horizontal, .space16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, isRegularLayout ? .space8 : .space16)
             .padding(.vertical, .space12)
         #endif
     }
@@ -107,9 +116,43 @@ struct SearchStatusFooter: View {
         return shortfall?.message
     }
 
+    static func isTooShortNoteInHeader(isRegular: Bool) -> Bool {
+        #if os(iOS)
+            isRegular
+        #else
+            false
+        #endif
+    }
+
     static var tooShortMessage: String {
         SearchHint.tooShort
     }
+}
+
+struct HuggingNote: View {
+    let message: String
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            DSNote(message, kind: .info).fixedSize()
+            DSNote(message, kind: .info)
+        }
+    }
+}
+
+struct SearchTooShortHeaderNote: View {
+    var body: some View {
+        HuggingNote(message: SearchStatusFooter.tooShortMessage)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, PaneInset.sectionHeader)
+            .padding(.bottom, .space12)
+            .transition(.opacity)
+    }
+}
+
+#Preview("Too short, under the chips") {
+    SearchTooShortHeaderNote()
+        .previewCanvasWidth(.sheet)
 }
 
 #Preview("Too short") {

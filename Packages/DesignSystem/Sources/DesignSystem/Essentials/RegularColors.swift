@@ -12,7 +12,6 @@ public extension Color {
     static let regularSelection = Color("RegularSelection", bundle: .module)
     static let regularRow = Color("RegularRow", bundle: .module)
     static let regularChromeText = Color("RegularChromeText", bundle: .module)
-    static let regularChromeSecondary = Color("RegularChromeSecondary", bundle: .module)
     static let regularChromeButton = Color.regularChromeText.opacity(ChromeConstants.chromeButtonOpacity)
     static let regularChromeHover = Color.regularChromeText.opacity(ChromeConstants.chromeHoverOpacity)
     static let regularMenuHover = Color.regularChromeText.opacity(ChromeConstants.menuHoverOpacity)
@@ -24,30 +23,13 @@ public extension Color {
     static let regularCardShadow = Color.black.opacity(ChromeConstants.hairlineShadowOpacity)
 }
 
-struct DisabledDim: ViewModifier {
-    @Environment(\.isEnabled) private var isEnabled
-
-    func body(content: Content) -> some View {
-        content
-            .opacity(isEnabled ? 1 : Double.opacityDim)
-            .animation(DSMotion.stateFade, value: isEnabled)
-    }
-}
-
-public extension View {
-    func regularDisabledDim() -> some View {
-        modifier(DisabledDim())
-    }
-}
-
 public extension Color {
     static let regularTagGray = Color("RegularTagGray", bundle: .module)
     static let regularTagGrayFill = Color("RegularTagGrayFill", bundle: .module)
     static let regularButtonRaised = Color("RegularButtonRaised", bundle: .module)
     static let regularRaisedSurface = Color("RegularRaisedSurface", bundle: .module)
     static let regularTagBlue = Color("RegularTagBlue", bundle: .module)
-    static let regularChromeTertiary = Color("RegularChromeTertiary", bundle: .module)
-    static let regularChromeDisabled = Color.regularChromeSecondary.opacity(.opacityMuted)
+    static let regularChromeDisabled = Color.secondaryDS.opacity(.opacityMuted)
     #if os(macOS)
         static let regularFocusRing = Color(nsColor: .keyboardFocusIndicatorColor)
     #else

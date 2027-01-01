@@ -39,7 +39,7 @@ struct RegularAppearanceSettingsTab<Notice: View>: View {
                 FormRows {
                     languageRow(L10n.Language.systemDefault, code: "") {
                         IconKit.web.iconFrame(ActionMenuMetrics.iconSize)
-                            .foregroundStyle(Color.regularChromeSecondary)
+                            .foregroundStyle(Color.secondaryDS)
                     }
                     ForEach(LocalizationOverride.supportedLanguages, id: \.self) { code in
                         languageRow(LocalizationOverride.displayName(for: code), code: code) {

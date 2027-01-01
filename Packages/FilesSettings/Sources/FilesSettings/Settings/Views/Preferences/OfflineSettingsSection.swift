@@ -47,7 +47,7 @@ struct OfflineSettingsSection: View {
                             store.send(.offline(.offlineDownloadButtonTapped))
                         }
                         .disabled(progress.isActive)
-                        .settingsDimmed(progress.isActive)
+                        .dsDimmed(progress.isActive)
                         if progress.phase == .waitingForNetwork {
                             OfflineWaitingNote(
                                 onResync: store

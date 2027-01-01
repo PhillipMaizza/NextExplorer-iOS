@@ -54,8 +54,8 @@
                                 .scaledToFill()
                         } else if entry.isEncrypted {
                             IconKit.lock
-                                .iconFrame(.iconMedium)
-                                .foregroundStyle(Color.secondaryText)
+                                .iconFrame(.size24)
+                                .foregroundStyle(Color.secondaryDS)
                         } else {
                             ItemTile(kind: entry.kind, isDirectory: entry.isDirectory, size: MacPeekMetrics.iconSize)
                         }

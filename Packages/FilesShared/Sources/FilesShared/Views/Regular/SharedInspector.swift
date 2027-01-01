@@ -156,7 +156,7 @@ struct SharedInspector: View {
         if isByMe, let share, let url = URL(string: share.shareLink(serverURL: store.serverURL)) {
             ShareLink(item: url) {
                 IconKit.share
-                    .iconFrame(.iconSmall)
+                    .iconFrame(.size16)
                     .foregroundStyle(Color.primaryDS)
                     .frame(width: Metrics.shareButtonSize, height: Metrics.shareButtonSize)
                     .background(Circle().fill(Color.regularRow))
@@ -175,7 +175,7 @@ struct SharedInspector: View {
                     Button { onSelectShare(share.id) } label: {
                         HStack(spacing: .space12) {
                             share.audienceIcon
-                                .foregroundStyle(Color.regularChromeSecondary)
+                                .foregroundStyle(Color.secondaryDS)
                                 .frame(width: Metrics.audienceIconWidth)
                                 .accessibilityHidden(true)
                             VStack(alignment: .leading, spacing: .space2) {

@@ -171,7 +171,7 @@ private struct APITokenRow: View {
                 IconKit.key
                     .resizable()
                     .scaledToFit()
-                    .regularSquare(.iconSmall)
+                    .regularSquare(.size16)
                     .foregroundStyle(Color.accentText)
                     .frame(width: .size36, height: .size36)
                     .background(

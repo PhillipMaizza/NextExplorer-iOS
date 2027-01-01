@@ -159,7 +159,7 @@ import FilesSupport
                             .lineLimit(1)
                         Text(L10n.Lock.status)
                             .type(.body3(.regular))
-                            .foregroundStyle(Color.regularChromeSecondary)
+                            .foregroundStyle(Color.secondaryDS)
                     }
                     Spacer(minLength: .zero)
                 }

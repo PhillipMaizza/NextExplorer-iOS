@@ -28,10 +28,9 @@ public enum DSButtonStyle: CaseIterable, Hashable, Sendable {
     func labelColor(isEnabled: Bool = true, isDestructive: Bool = false, tone: ButtonTone = .neutral) -> Color {
         switch self {
         case .primary: isEnabled ? .onAccent : .unavailableText
-        case .success: isEnabled ? .white : .positiveText
-        case .failure: isEnabled ? .white : .negativeText
+        case .success, .failure: isEnabled ? .white : .tertiaryText
         case .secondary, .ghost, .tertiary:
-            isEnabled ? quietLabelColor(isDestructive: isDestructive, tone: tone) : .regularChromeTertiary
+            isEnabled ? quietLabelColor(isDestructive: isDestructive, tone: tone) : .tertiaryText
         }
     }
 
@@ -141,6 +140,12 @@ public struct DSPressableButtonStyle: ButtonStyle {
     public init() {}
 
     public func makeBody(configuration: Configuration) -> some View {
+        configuration.label.pressScale(configuration.isPressed).regularDisabledDim()
+    }
+}
+
+private struct AnimatedLabelButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
         configuration.label.pressScale(configuration.isPressed)
     }
 }
@@ -231,7 +236,7 @@ public struct DSButtonLabel: View {
 
     public var body: some View {
         HStack(spacing: .space8) {
-            icon.iconFrame(.iconSmall)
+            icon.iconFrame(.size16)
             Text(title)
         }
     }
@@ -309,7 +314,7 @@ public struct DSAnimatedButton<Content: View, Phase: Equatable>: View {
                     // the pill was visually a button but not actually tappable.
                     .contentShape(Rectangle())
             }
-            .buttonStyle(DSPressableButtonStyle())
+            .buttonStyle(AnimatedLabelButtonStyle())
             .allowsHitTesting(!isCollapsed && isEnabled)
             .animation(DSMotion.quickFade, value: isEnabled)
             .modifier(

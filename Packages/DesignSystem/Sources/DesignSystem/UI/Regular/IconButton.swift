@@ -22,8 +22,8 @@ public struct DSIconButton: View {
 
         var glyph: CGFloat {
             switch self {
-            case .regular: .iconSmall
-            case .compact: .iconXSmall
+            case .regular: .size16
+            case .compact: .size12
             case .tiny: Metrics.tinyGlyph
             }
         }

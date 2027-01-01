@@ -17,6 +17,6 @@ public struct ThumbnailLoadingPlaceholder: View {
 
 #Preview {
     ThumbnailLoadingPlaceholder()
-        .frame(width: .iconLarge, height: .iconLarge)
+        .frame(width: .size40, height: .size40)
         .clipShape(RoundedRectangle(cornerRadius: .radiusSmall))
 }

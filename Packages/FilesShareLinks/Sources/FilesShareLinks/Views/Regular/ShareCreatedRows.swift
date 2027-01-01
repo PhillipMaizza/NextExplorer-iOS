@@ -15,8 +15,8 @@ private struct RowBubble: View {
 
     var body: some View {
         icon
-            .iconFrame(.iconSmall)
-            .foregroundStyle(Color.regularChromeSecondary)
+            .iconFrame(.size16)
+            .foregroundStyle(Color.secondaryDS)
             .frame(width: Metrics.bubble, height: Metrics.bubble)
             .background(Circle().fill(Color.regularSegment))
             .accessibilityHidden(true)
@@ -136,7 +136,7 @@ struct ShareDirectLinkRow: View {
                 }
                 HStack(alignment: .center, spacing: .space4) {
                     IconKit.info
-                        .iconFrame(.iconXSmall)
+                        .iconFrame(.size12)
                         .accessibilityHidden(true)
                     Text(choice.detail)
                         .fixedSize(horizontal: false, vertical: true)

@@ -52,7 +52,10 @@ struct BrowseGridCells<Menu: View>: View {
                 #endif
             }
             .buttonStyle(DSPressableButtonStyle())
-            .dsTapFlashSource(isEnabled: !store.isSelecting)
+            .dsTapFlashSource(
+                isEnabled: !store.isSelecting,
+                isHighlighted: store.highlightedItemID == item.id
+            )
             .contextMenu {
                 if !store.isSelecting {
                     menu(item)
@@ -102,7 +105,7 @@ struct BrowseFolderRows<Menu: View>: View {
         let firstItemID = items.first?.id
         let lastItemID = items.last?.id
         ForEach(items) { item in
-            DSFlashingListRow {
+            DSFlashingListRow(isHighlighted: store.highlightedItemID == item.id) {
                 Button {
                     if store.isSelecting {
                         store.send(.itemSelectionToggled(item.id))

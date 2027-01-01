@@ -133,7 +133,7 @@ public struct RegularTrashSettingsPane: View {
             FormGroup(L10n.TrashSettings.zonesHeader, info: [L10n.TrashSettings.zonesSubtitle]) {
                 if store.zones.isEmpty, store.zonesPhase == .loaded {
                     FormRow {
-                        Text(L10n.TrashSettings.zonesEmpty).foregroundStyle(Color.regularChromeSecondary)
+                        Text(L10n.TrashSettings.zonesEmpty).foregroundStyle(Color.secondaryDS)
                     } control: {
                         EmptyView()
                     }

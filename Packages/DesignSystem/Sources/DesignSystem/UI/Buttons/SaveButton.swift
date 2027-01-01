@@ -48,7 +48,7 @@ public struct DSSaveButton: View {
                 .overlay {
                     if phase == .saved {
                         IconKit.checkmark
-                            .iconFrame(.iconSmall)
+                            .iconFrame(.size16)
                             .bold()
                             .transition(.opacity)
                     }

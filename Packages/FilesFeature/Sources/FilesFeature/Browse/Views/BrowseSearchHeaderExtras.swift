@@ -36,6 +36,9 @@ struct BrowseSearchHeaderExtras: View {
                 }
                 .transition(.opacity)
             }
+            if isRegularLayout, store.isTooShortHintOverResults {
+                SearchTooShortHeaderNote()
+            }
             if isRegularLayout, store.isSearchFailedBannerShown {
                 FailureBanner(title: L10n.EmptyGuide.searchFailedBanner, inset: PaneInset.sectionHeader) {
                     store.send(.search(.searchRetryButtonTapped))

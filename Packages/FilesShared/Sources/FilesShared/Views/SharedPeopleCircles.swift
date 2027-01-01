@@ -10,7 +10,7 @@ private enum Constants {
     static let rowSpacing: CGFloat = .space12
     /// Past this many people the rest wait behind the Show More circle.
     static let collapsedLimit = 10
-    static let toggleGlyphSize: CGFloat = .iconSmall
+    static let toggleGlyphSize: CGFloat = .size16
     static let toggleFillOpacity: Double = 0.2
 }
 

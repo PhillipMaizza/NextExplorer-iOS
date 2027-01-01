@@ -10,7 +10,7 @@ public enum ActionMenuMetrics {
         static let width: CGFloat = 280
         static let padding: CGFloat = .space8
         static let rowSpacing: CGFloat = .space12
-        static let rowIconSize: CGFloat = .iconSmall
+        static let rowIconSize: CGFloat = .size16
         static let rowHeight: CGFloat = .size44
         static let dividerSpacing: CGFloat = .space4
     #else
@@ -110,7 +110,7 @@ public struct ActionMenuRow: View {
                     .resizable()
                     .scaledToFit()
                     .regularSquare(Metrics.chevronSize)
-                    .foregroundStyle(Color.regularChromeSecondary)
+                    .foregroundStyle(Color.secondaryDS)
                     .opacity(isEnabled ? 1 : .opacityMuted)
             }
         }

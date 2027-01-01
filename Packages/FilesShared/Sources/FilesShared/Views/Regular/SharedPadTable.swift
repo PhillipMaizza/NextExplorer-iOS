@@ -12,6 +12,7 @@
     struct SharedPadTable: View {
         let store: StoreOf<SharedFeature>
         let segment: SharedFeature.Segment
+        private static let segmentID = "active"
         @State private var sortOrder: [KeyPathComparator<SharedTableRow>]
         @State private var width = CGFloat.infinity
         @AppStorage(AppStorageKeys.dateDisplayFormat) private var dateFormatRaw = DateDisplayFormat.system.rawValue
@@ -31,14 +32,16 @@
             let model = SharedTableModel(state: store.state, segment: segment)
             let dateFormat = DateDisplayFormat(rawValue: dateFormatRaw) ?? .system
             let placeholders = model.isLoading ? SharedSegmentList.placeholderItems : []
+            let rows = model.rows(placeholders: placeholders, sortOrder: sortOrder)
             RegularTable(
-                items: model.rows(placeholders: placeholders, sortOrder: sortOrder),
+                items: rows,
                 columns: SharedTableColumns(width: width, isByMe: model.isByMe).visible.map {
                     RegularTableColumn(id: $0, title: $0.title, width: Self.width(of: $0), isSortable: true)
                 },
                 sortedColumn: sortedColumn,
                 sortIndicator: SortIndicator(isAscending: sortOrder.first?.order != .reverse),
                 onSort: sort,
+                sections: Self.sections(model.sections(of: rows)),
                 onOpen: { store.send(.detailOpened(segment, $0.item.id)) }
             ) { column, row in
                 SharedTableCell(
@@ -57,6 +60,23 @@
             .allowsHitTesting(!model.isLoading)
             .accessibilityHidden(model.isLoading)
             .sharedListStates(store: store, model: model, segment: segment)
+        }
+
+        private static func sections(
+            _ rows: (active: [SharedTableRow], expired: [SharedTableRow])
+        ) -> [RegularTableSection<SharedTableRow>]? {
+            guard !rows.expired.isEmpty else { return nil }
+            let expired = RegularTableSection(
+                id: L10n.Shared.sectionExpired,
+                items: rows.expired,
+                header: AnyView(
+                    DSFieldLabel(L10n.Shared.sectionExpired)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .accessibilityAddTraits(.isHeader)
+                )
+            )
+            guard !rows.active.isEmpty else { return [expired] }
+            return [RegularTableSection(id: segmentID, items: rows.active, header: AnyView(EmptyView())), expired]
         }
 
         private static func width(of column: SharedTableColumns.Column) -> RegularTableWidth {

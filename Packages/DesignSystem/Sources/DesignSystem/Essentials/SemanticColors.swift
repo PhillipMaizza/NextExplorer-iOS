@@ -12,14 +12,9 @@ public extension Color {
     /// Text, icons and spinners on an `accent` fill, which stays light in both appearances.
     static let onAccent = Color.black
     static let primaryDS = Color("TextPrimary", bundle: .module)
-    static let secondaryDS = Color.regularChromeSecondary
-    /// Tertiary text, dimmer than `secondaryDS`, no asset of its own so it stays a
-    /// derived tone rather than a third hand tuned light/dark pair to maintain.
-    static let tertiaryDS = Color.secondaryDS.opacity(.opacityMuted)
-    static let secondaryText = Color.regularChromeSecondary
-    static let tertiaryText = Color.regularChromeTertiary
+    static let secondaryDS = Color("RegularChromeSecondary", bundle: .module)
+    static let tertiaryText = Color("RegularChromeTertiary", bundle: .module)
     static let positive = Color("Success", bundle: .module)
-    static let attention = Color.accentText
     static let negative = Color("Danger", bundle: .module)
     static let positiveFill = Color("SuccessFill", bundle: .module)
     static let negativeFill = Color("DangerFill", bundle: .module)

@@ -23,7 +23,7 @@ public struct TableBadge: View {
 #Preview("Badges") {
     HStack {
         TableBadge(image: IconKit.homeFill, label: L10n.Settings.rowOpensAtLaunch)
-        TableBadge(image: IconKit.downloadFill, label: L10n.Offline.badgeAvailable, tint: .tertiaryDS)
+        TableBadge(image: IconKit.downloadFill, label: L10n.Offline.badgeAvailable, tint: .tertiaryText)
         TableBadge(image: IconKit.starFill, label: L10n.Favorites.accessibilityBadge)
     }
     .padding()

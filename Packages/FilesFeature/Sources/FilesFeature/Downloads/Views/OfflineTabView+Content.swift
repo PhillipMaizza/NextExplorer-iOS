@@ -72,9 +72,12 @@ extension OfflineTabView {
         ScrollView {
             VStack(alignment: .leading, spacing: FileGridMetrics.sectionSpacing) {
                 if listPhase == .loading {
-                    FileGrid {
-                        if loadingStage == .due {
-                            SkeletonGridCells(entries: OfflineTabSkeleton.entries)
+                    if loadingStage == .due {
+                        FileGrid(.folders) {
+                            SkeletonGridCells(entries: OfflineTabSkeleton.gridFolders)
+                        }
+                        FileGrid {
+                            SkeletonGridCells(entries: OfflineTabSkeleton.gridFiles)
                         }
                     }
                 } else {
@@ -122,6 +125,7 @@ extension OfflineTabView {
                 ? { store.send(.shareButtonTapped(pinnedPaths: [$0.path], saved: [])) }
                 : nil,
             onInfo: { store.send(.info(.infoButtonTapped($0))) },
+            onShowInFolder: { store.send(.enclosingFolderButtonTapped($0)) },
             onRename: { store.send(.pinnedRename(.renameButtonTapped($0))) },
             launchFolder: pinnedLaunchFolder,
             onRemove: { offlineStore.send(.removeButtonTapped(path: $0), animation: DSMotion.listDiff) }

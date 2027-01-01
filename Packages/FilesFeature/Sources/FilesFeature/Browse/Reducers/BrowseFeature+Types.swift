@@ -23,6 +23,7 @@ public extension BrowseFeature {
         /// cover finishes dismissing first and the effect: a row sliding out, a tab switch:
         /// plays on the list the user is now looking at, not mid transition.
         static let previewActionSettleDelay: Duration = .milliseconds(350)
+        static let revealHighlightDuration: Duration = .milliseconds(1500)
         static let inspectorFollowDelay = InspectorMetrics.followDelay
         /// Most folders warmed into the offline cache per prefetch pass, so opening a folder with
         /// hundreds of subfolders doesn't fan out hundreds of listings.

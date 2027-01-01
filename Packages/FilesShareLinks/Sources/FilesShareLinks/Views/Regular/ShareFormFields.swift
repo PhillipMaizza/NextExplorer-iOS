@@ -87,7 +87,7 @@ struct ShareFormFields<Link: View>: View {
             DSSecureField(L10n.Common.password, text: password, prompt: Text(passwordPrompt))
         }
         .disabled(!isAvailable)
-        .opacity(isAvailable ? 1 : .opacityHalf)
+        .dsDimmed(!isAvailable)
     }
 }
 

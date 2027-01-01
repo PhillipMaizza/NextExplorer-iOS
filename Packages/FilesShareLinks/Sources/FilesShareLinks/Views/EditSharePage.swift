@@ -10,7 +10,6 @@
 
     private enum Constants {
         static let expiryAnchor = "expiry"
-        static let savingOpacity: Double = .opacityHalf
     }
 
     /// Edit for one share, pushed inside the detail sheet on top of its share page. Save is the
@@ -46,7 +45,7 @@
                 }
                 .sharedSheetList()
                 .disabled(store.isSaving)
-                .opacity(store.isSaving ? Constants.savingOpacity : 1)
+                .dsDimmed(store.isSaving)
                 .onAppear {
                     if store.isExpired {
                         proxy.scrollTo(Constants.expiryAnchor, anchor: .top)

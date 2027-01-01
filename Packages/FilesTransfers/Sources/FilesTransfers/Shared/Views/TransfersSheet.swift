@@ -97,7 +97,13 @@
                             },
                             destination: job.destination
                         ),
-                        subtitle: job.size.map { DownloadProgressText.bytes($0, locale: locale) }
+                        subtitle: job.size.map { DownloadProgressText.bytes($0, locale: locale) },
+                        file: PickedFile(
+                            id: job.id,
+                            fileURL: job.fileURL,
+                            fileName: job.fileName,
+                            size: job.size ?? .zero
+                        )
                     )
                 },
                 emptyMessage: L10n.Uploads.emptyList,

@@ -46,6 +46,10 @@ struct SharedTableModel {
             .sorted(using: sortOrder)
     }
 
+    func sections(of rows: [SharedTableRow]) -> (active: [SharedTableRow], expired: [SharedTableRow]) {
+        (rows.filter { !$0.item.isExpired }, rows.filter(\.item.isExpired))
+    }
+
     func isExpired(_ row: SharedTableRow) -> Bool {
         row.child.map(state.isExpired) ?? row.item.isExpired
     }

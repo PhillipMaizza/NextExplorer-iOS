@@ -45,7 +45,7 @@ struct FavoriteCell: View {
                 FavoriteTile(favorite: favorite)
                 Text(favorite.displayName).lineLimit(1).truncationMode(.middle)
                 if isOffline {
-                    TableBadge(image: IconKit.downloadFill, label: L10n.Offline.badgeAvailable, tint: .tertiaryDS)
+                    TableBadge(image: IconKit.downloadFill, label: L10n.Offline.badgeAvailable, tint: .tertiaryText)
                 }
             }
         case .location:

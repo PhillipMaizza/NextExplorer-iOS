@@ -19,7 +19,7 @@ struct LoginLinkButton: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: .space8) {
-                icon?.iconFrame(.iconXSmall).foregroundStyle(iconColor)
+                icon?.iconFrame(.size12).foregroundStyle(iconColor)
                 Text(title)
             }
             .type(.body2(.semibold), style: style)
