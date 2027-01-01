@@ -18,7 +18,6 @@ struct UploadStagingFailureTests {
         static let concurrentReservations = 64
         static let reservedSlots = 5
         static let slotBytes: Int64 = 1000
-        static let waitSeconds: TimeInterval = 10
     }
 
     private func temporaryDirectory() throws -> URL {
@@ -136,31 +135,20 @@ struct UploadStagingFailureTests {
         let root = try temporaryDirectory()
         defer { try? FileManager.default.removeItem(at: root) }
         var batch = try makeBatch(in: root, capacity: DiskSpace.reservedBytes + Constants.spareBytes)
-        let writing = DispatchSemaphore(value: 0)
-        let release = DispatchSemaphore(value: 0)
-        let write = batch.writeEnvelope
-        batch.writeEnvelope = { serverURL, fileURL, name, destination, envelopeURL in
-            writing.signal()
-            release.wait()
-            return try write(serverURL, fileURL, name, destination, envelopeURL)
-        }
         let first = try source(in: root, name: Constants.firstBinary)
         let second = try source(in: root, name: Constants.secondBinary)
-        let finished = DispatchSemaphore(value: 0)
-        let staged = LockIsolated<UploadBatch.StagedFile?>(nil)
-        let started = batch
-        DispatchQueue.global().async {
-            staged.setValue(try? started.envelope(for: first, fileName: Constants.firstBinary))
-            finished.signal()
+        let sameBatch = batch
+        let stagedMeanwhile = LockIsolated<Result<UploadBatch.StagedFile, any Error>?>(nil)
+        batch.writeEnvelope = { serverURL, fileURL, name, destination, envelopeURL in
+            stagedMeanwhile.setValue(Result { try sameBatch.envelope(for: second, fileName: Constants.secondBinary) })
+            return try sameBatch.writeEnvelope(serverURL, fileURL, name, destination, envelopeURL)
         }
-        #expect(writing.wait(timeout: .now() + Constants.waitSeconds) == .success)
+
+        _ = try batch.envelope(for: first, fileName: Constants.firstBinary)
 
         #expect(throws: ShareUploadError.insufficientSpace) {
-            try batch.envelope(for: second, fileName: Constants.secondBinary)
+            try stagedMeanwhile.value?.get()
         }
-        release.signal()
-        #expect(finished.wait(timeout: .now() + Constants.waitSeconds) == .success)
-        #expect(staged.value != nil, "the first file went through")
         #expect(batch.ledger.inFlight == 0, "everything is given back once written")
         #expect(envelopes(of: batch).count == 1)
     }

@@ -110,6 +110,7 @@ struct TextDocumentBody: View {
                 ),
                 onTap: onTap
             )
+            .gesture(TapGesture(), including: onTap == nil ? .subviews : .all)
         #endif
     }
 

@@ -44,7 +44,7 @@
 
             open(L10n.Settings.rowAccessRules, on: admin, in: settings)
             for rule in UITestFixture.AccessRulePath.allCases {
-                XCTAssertTrue(scrollTo(app.textFields.showingPart(rule.rawValue), in: app), "\(rule) is listed")
+                XCTAssertTrue(scrollTo(app.buttons.showingPart(rule.rawValue), in: app), "\(rule) is listed")
             }
         }
 

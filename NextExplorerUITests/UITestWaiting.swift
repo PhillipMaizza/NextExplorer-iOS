@@ -13,6 +13,7 @@ enum UITestTimeout {
     static let menuWidthShare: CGFloat = 0.8
 }
 
+@MainActor
 func savedCopyNote(in app: XCUIApplication) -> XCUIElement {
     let fixedPart = L10n.Browse.offlineBannerDetail("").trimmingCharacters(in: .whitespaces)
     return app.staticTexts
@@ -20,11 +21,13 @@ func savedCopyNote(in app: XCUIApplication) -> XCUIElement {
         .firstMatch
 }
 
+@MainActor
 func waitUntil(_ predicate: NSPredicate, on object: Any, timeout: TimeInterval = UITestTimeout.standard) -> Bool {
     XCTWaiter()
         .wait(for: [XCTNSPredicateExpectation(predicate: predicate, object: object)], timeout: timeout) == .completed
 }
 
+@MainActor
 extension XCUIElement {
     @discardableResult
     func waitToAppear(
@@ -98,14 +101,27 @@ extension XCUIElement {
             let deletes = String(repeating: XCUIKeyboardKey.delete.rawValue, count: existing.count)
             typeText(deletes)
         }
-        typeText(text)
+        guard !text.isEmpty else { return }
+        #if os(macOS)
+            paste(text)
+        #else
+            typeText(text)
+        #endif
     }
 }
 
 #if os(macOS)
+    import AppKit
+
     extension XCUIElement {
         func tap() {
             click()
+        }
+
+        func paste(_ text: String) {
+            NSPasteboard.general.clearContents()
+            NSPasteboard.general.setString(text, forType: .string)
+            typeKey(MacUITestCase.Constants.pasteKey, modifierFlags: .command)
         }
     }
 

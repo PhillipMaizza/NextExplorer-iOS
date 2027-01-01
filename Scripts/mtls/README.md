@@ -8,7 +8,7 @@ Nothing here is a secret: every key is generated locally into `out/`, which is g
 ```bash
 Scripts/mtls/certs.sh            # first time
 Scripts/mtls/certs.sh --force    # regenerate
-EXTRA_IPS="192.168.1.187" Scripts/mtls/certs.sh --force   # also cover another host
+EXTRA_IPS="192.168.1.50" Scripts/mtls/certs.sh --force   # also cover another host
 ```
 
 `out/` then holds:
@@ -33,9 +33,8 @@ HOST=0.0.0.0 node Scripts/mtls/proxy.mjs   # reachable from a phone on the LAN t
 
 It listens on this Mac only by default, so nobody else on the network reaches the demo through it.
 
-Homelab: `https://192.168.1.187:3662` is a Caddy gateway (`client_auth require_and_verify`) in
-front of the demo instance, LAN only. Its certificates live in `/srv/nextexplorer-mtls/certs`
-on the Docker VM and come from this script with `EXTRA_IPS="192.168.1.187"`.
+A gateway on another machine, such as Caddy with `client_auth require_and_verify`, works too: generate
+its certificates with that machine's address in `EXTRA_IPS`.
 
 ## 3. Trust the CA
 
@@ -52,8 +51,8 @@ Certificate Trust Settings.
 
 ## 4. Sign in
 
-1. Enter `https://localhost:8443` (simulator) or `https://192.168.1.187:3662` (homelab).
-2. Test Connection fails with "This server asks for a client certificate" and offers Add Certificate.
+1. Enter `https://localhost:8443` (simulator) or the address of your own gateway.
+2. Test connection fails with "This server asks for a client certificate" and offers Add certificate.
 3. Pick `client.p12` (drop it into the Files app first on the simulator), enter `nextexplorer`.
 4. The connection test reruns on its own and continues to sign in.
 

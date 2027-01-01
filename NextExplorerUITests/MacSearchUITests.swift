@@ -1,5 +1,6 @@
 #if os(macOS)
     import CoreModels
+    import Localization
     import XCTest
 
     /// The top bar search field (⌘F), the search panel (⌘K), and the toolbar refresh.
@@ -57,9 +58,10 @@
             app.typeKey(Constants.spotlightKey, modifierFlags: .command)
             app.typeText(Fixture.fileSearchTerm)
 
-            // The root copy, by the end of its row's label ("TXT, notes.txt, /"): the mocked tree also
+            // The root copy, by its row's label ("notes.txt, Browse"): the mocked tree also
             // has one in Documents, listed first as it sits in the folder on screen.
-            let hit = app.buttons.matching(NSPredicate(format: "label ENDSWITH %@", "\(Fixture.file), /")).firstMatch
+            let hit = app.buttons.matching(NSPredicate(format: "label == %@", "\(Fixture.file), \(L10n.Tab.browse)"))
+                .firstMatch
             XCTAssertTrue(hit.waitToAppear(), "The file should be among the results")
             hit.click()
             XCTAssertTrue(panelField(in: app).waitToVanish(), "Choosing a result should close the panel")

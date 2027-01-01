@@ -2,10 +2,36 @@ import CoreModels
 import Localization
 import XCTest
 
+extension XCUIApplication {
+    var hittableSearchField: XCUIElement {
+        let fields = textFields.matching(identifier: AccessibilityIdentifiers.Search.field)
+        return fields.allElementsBoundByIndex.first { $0.isHittable } ?? fields.firstMatch
+    }
+}
+
+@MainActor
 struct BrowseScreen {
     let app: XCUIApplication
     func folderNavigationBar(_ name: String) -> XCUIElement {
-        app.navigationBars[name].firstMatch
+        UITestDevice.isPad ? app.staticTexts[name] : app.navigationBars[name].firstMatch
+    }
+
+    func listedRow(_ name: String) -> XCUIElement {
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "\(name), ")).firstMatch
+    }
+
+    var backButton: XCUIElement {
+        UITestDevice.isPad ? app.buttons["BackButton"] : app.navigationBars.buttons.firstMatch
+    }
+
+    var searchButton: XCUIElement {
+        app.labeledButton(L10n.Common.search)
+    }
+
+    func revealSearchField() {
+        if UITestDevice.isPad, !searchField.exists {
+            searchButton.tap()
+        }
     }
 
     var searchField: XCUIElement {
@@ -22,7 +48,7 @@ struct BrowseScreen {
     }
 
     var noVolumesMessage: XCUIElement {
-        app.staticTexts[L10n.EmptyGuide.browseRootNoVolumesTitle]
+        app.guideTitle(L10n.EmptyGuide.browseRootNoVolumesTitle)
     }
 
     var retryButton: XCUIElement {
@@ -46,7 +72,9 @@ struct BrowseScreen {
     }
 
     var newFolderMenuItem: XCUIElement {
-        app.labeledButton(L10n.Browse.actionNewFolder)
+        UITestDevice.isPad
+            ? app.collectionViews.buttons.labeled(L10n.Browse.actionNewFolder)
+            : app.labeledButton(L10n.Browse.actionNewFolder)
     }
 
     var newFolderNameField: XCUIElement {
@@ -58,7 +86,24 @@ struct BrowseScreen {
     }
 
     var moreMenu: XCUIElement {
-        app.buttons[AccessibilityIdentifiers.Browse.moreMenu]
+        let matches = app.buttons.matching(identifier: AccessibilityIdentifiers.Browse.moreMenu)
+        return matches.allElementsBoundByIndex.first { $0.isHittable } ?? matches.firstMatch
+    }
+
+    var gridSettingsMenuItem: XCUIElement {
+        app.labeledButton(L10n.Grid.settingsButton)
+    }
+
+    var showDetailsMenuItem: XCUIElement {
+        app.labeledButton(L10n.EmptyGuide.showDetails)
+    }
+
+    var hideDetailsButton: XCUIElement {
+        app.labeledButton(L10n.Menu.hideInspector)
+    }
+
+    var showThumbnailsSwitch: XCUIElement {
+        app.switches[L10n.Settings.toggleShowThumbnails].firstMatch
     }
 
     var trashButton: XCUIElement {
@@ -74,11 +119,19 @@ struct BrowseScreen {
     }
 
     var cancelButton: XCUIElement {
-        app.labeledButton(L10n.Common.cancel)
+        app.labeledButton(UITestDevice.isPad ? L10n.Common.done : L10n.Common.cancel)
     }
 
     var pasteMenuItem: XCUIElement {
         app.labeledButton(L10n.Browse.actionPaste)
+    }
+
+    var pasteHereButton: XCUIElement {
+        app.labeledButton(L10n.Browse.actionPasteHere)
+    }
+
+    var versionsAction: XCUIElement {
+        app.labeledButton(L10n.Browse.actionVersions)
     }
 
     var renameAction: XCUIElement {
@@ -101,23 +154,27 @@ struct BrowseScreen {
         app.labeledButton(L10n.Browse.transferConflictKeepBoth)
     }
 
-    var copyProgressPill: XCUIElement {
-        app.labeledButton(L10n.Browse.progressCopying)
+    func copyProgressPill(_ name: String) -> XCUIElement {
+        progressPill(L10n.Browse.progressCopyingNamed(name))
     }
 
     var deleteProgressPill: XCUIElement {
-        app.labeledButton(L10n.Browse.progressDeleting)
+        progressPill(L10n.Browse.progressDeleting)
+    }
+
+    private func progressPill(_ title: String) -> XCUIElement {
+        app.staticTexts.labeled(title)
+    }
+
+    var progressCancelButton: XCUIElement {
+        app.buttons[AccessibilityIdentifiers.Toast.cancel]
     }
 
     var availableOfflineAction: XCUIElement {
-        app.labeledButton(L10n.Browse.actionAvailableOffline)
+        app.labeledButton(L10n.Browse.actionKeepOffline)
     }
 
     var saveToDeviceAction: XCUIElement {
-        app.labeledButton(L10n.Browse.actionSaveToDevice)
-    }
-
-    var downloadAction: XCUIElement {
         app.labeledButton(L10n.Browse.actionDownload)
     }
 
@@ -125,20 +182,16 @@ struct BrowseScreen {
         app.labeledButton(L10n.Browse.actionRemoveFromOffline)
     }
 
-    var selectionActionsMenu: XCUIElement {
-        app.buttons.matching(NSPredicate(format: "label == %@", L10n.Common.more)).element(boundBy: 0)
-    }
-
     var offlineSelectionButton: XCUIElement {
-        app.buttons[L10n.Browse.actionAvailableOffline].firstMatch
+        app.buttons[L10n.Browse.actionKeepOffline].firstMatch
     }
 
     var removeOfflineConfirmButton: XCUIElement {
-        app.labeledButton(L10n.Offline.removeConfirm)
+        app.labeledButton(L10n.Browse.actionRemoveFromOffline)
     }
 
     var renameNameField: XCUIElement {
-        app.textFields[L10n.Browse.renameNamePlaceholder]
+        app.textFields[L10n.Browse.renameLabel]
     }
 
     var renameConfirm: XCUIElement {
@@ -158,7 +211,9 @@ struct BrowseScreen {
     }
 
     var separatorNameError: XCUIElement {
-        app.staticTexts[L10n.Browse.nameErrorSeparators]
+        UITestDevice.isPad
+            ? app.staticTexts.containing(L10n.Browse.nameErrorSeparators)
+            : app.staticTexts[L10n.Browse.nameErrorSeparators]
     }
 
     var addToFavoritesAction: XCUIElement {
@@ -177,6 +232,10 @@ struct BrowseScreen {
         app.staticTexts.matching(NSPredicate(format: "label ==[c] %@", title)).firstMatch
     }
 
+    var listViewToggle: XCUIElement {
+        app.labeledButton(L10n.Select.listView)
+    }
+
     var gridViewToggle: XCUIElement {
         app.labeledButton(L10n.Select.gridView)
     }
@@ -185,16 +244,12 @@ struct BrowseScreen {
         app.labeledButton(L10n.Common.sort)
     }
 
-    var sortSheetTitle: XCUIElement {
-        app.staticTexts[L10n.Sort.sheetTitle]
+    var nameColumnHeader: XCUIElement {
+        app.labeledButton(L10n.Sort.name)
     }
 
     var sortDescendingOption: XCUIElement {
         app.buttons.containing(L10n.Sort.descending)
-    }
-
-    var sortSheetClose: XCUIElement {
-        app.labeledButton(L10n.Common.close)
     }
 
     var syncCompletedToast: XCUIElement {

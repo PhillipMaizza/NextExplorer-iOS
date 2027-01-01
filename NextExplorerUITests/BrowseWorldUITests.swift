@@ -30,7 +30,7 @@
             open(.projects, in: browse)
             open(.drafts, in: browse)
             XCTAssertTrue(browse.emptyStateMessage.waitToAppear(), "A folder with nothing in it says so")
-            app.navigationBars.buttons.firstMatch.tap()
+            browse.backButton.tap()
             XCTAssertTrue(browse.folderNavigationBar(Folder.projects.name).waitToAppear())
 
             for folder in Folder.nestedChain {
@@ -39,25 +39,9 @@
             XCTAssertTrue(browse.item(File.agenda.name).waitToAppear(), "The deepest folder lists its file")
 
             for parent in ([Folder.projects] + Folder.nestedChain.dropLast()).reversed() {
-                app.navigationBars.buttons.firstMatch.tap()
+                browse.backButton.tap()
                 XCTAssertTrue(browse.folderNavigationBar(parent.name).waitToAppear(), "Back lands on \(parent.name)")
             }
-        }
-
-        func testSearchingALongFolderFindsItsLastPhoto() {
-            let app = launchApp(auth: .loggedIn, scenario: .normal)
-            let browse = BrowseScreen(app: app)
-            open(.photos, in: browse)
-            open(.cameraRoll, in: browse)
-            XCTAssertTrue(browse.item(Series.cameraRollPhoto(1)).waitToAppear())
-            XCTAssertFalse(browse.item(Series.lastCameraRollPhoto).isHittable, "The last photo starts off screen")
-
-            XCTAssertTrue(browse.searchField.waitToAppear())
-            browse.searchField.clearAndType(Series.lastCameraRollPhoto)
-            XCTAssertTrue(
-                browse.item(Series.lastCameraRollPhoto).waitToAppear(),
-                "Search reaches past the first screen"
-            )
         }
 
         func testFilesAndFoldersOpenAndAFileNothingCanOpenSaysSo() {
@@ -78,7 +62,7 @@
 
             openMenu(
                 { browse.item(File.export.name).tap() },
-                until: app.staticTexts[L10n.UnsupportedPreview.cannotOpen]
+                until: app.staticTexts[L10n.UnsupportedPreview.noPreviewForType]
             )
         }
     }

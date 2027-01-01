@@ -13,6 +13,7 @@
         }
 
         private func search(_ browse: BrowseScreen) {
+            browse.revealSearchField()
             XCTAssertTrue(browse.searchField.waitToAppear())
             browse.searchField.clearAndType(Fixture.fileSearchTerm)
         }
@@ -27,7 +28,7 @@
             let browse = BrowseScreen(app: app)
             XCTAssertTrue(browse.item(Fixture.file).waitToAppear())
             search(browse)
-            XCTAssertTrue(browse.item(Fixture.searchHit).waitToAppear())
+            XCTAssertTrue(scrollTo(browse.item(Fixture.searchHit), in: app))
             XCTAssertFalse(browse.sectionHeader(L10n.Search.onDevice).exists, "One plain list when nothing is kept")
             XCTAssertFalse(browse.sectionHeader(L10n.Search.remote).exists)
             clearSearch(browse)
@@ -37,21 +38,19 @@
             XCTAssertTrue(browse.sectionHeader(L10n.Search.onDevice).waitToAppear(), "Kept files get their own heading")
             XCTAssertTrue(browse.sectionHeader(L10n.Search.remote).exists, "The others are under Remote")
             XCTAssertTrue(browse.item(Fixture.file).exists, "The pinned file is listed")
-            XCTAssertTrue(browse.item(Fixture.searchHit).waitToAppear(), "Server hits are listed too")
-            // The remote search also finds the other notes.txt in Documents; the kept one heads the list.
             XCTAssertLessThan(
                 browse.item(Fixture.file).firstMatch.frame.minY,
-                browse.item(Fixture.searchHit).frame.minY,
+                browse.sectionHeader(L10n.Search.remote).frame.minY,
                 "What is on the device comes first"
             )
+            XCTAssertTrue(scrollTo(browse.item(Fixture.searchHit), in: app), "Server hits are listed too")
             clearSearch(browse)
 
-            openMenu({ browse.moreMenu.tap() }, until: browse.gridViewToggle)
-            browse.gridViewToggle.tap()
+            openGridView(in: browse)
             search(browse)
             XCTAssertTrue(browse.sectionHeader(L10n.Search.onDevice).waitToAppear(), "The grid has the heading too")
             XCTAssertTrue(browse.sectionHeader(L10n.Search.remote).exists)
-            XCTAssertTrue(browse.item(Fixture.searchHit).waitToAppear())
+            XCTAssertTrue(scrollTo(browse.item(Fixture.searchHit), in: app))
         }
 
         func testOfflineAPinnedFileIsStillFoundAndOpens() {
@@ -60,10 +59,7 @@
             pinFile(browse)
             search(browse)
 
-            XCTAssertTrue(
-                browse.sectionHeader(L10n.Search.onDevice).waitToAppear(),
-                "Without a connection the kept file is still found, as on the device"
-            )
+            expectFoundOnDevice(in: browse)
             XCTAssertTrue(browse.item(Fixture.file).exists)
             XCTAssertFalse(browse.item(Fixture.searchHit).exists, "Nothing the server alone knows is invented")
 

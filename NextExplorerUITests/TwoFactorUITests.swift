@@ -1,4 +1,5 @@
 #if os(iOS)
+    import CoreModels
     import Localization
     import XCTest
 
@@ -68,14 +69,14 @@
             XCTAssertTrue(screen.passwordField.waitToAppear(), "Turning off should ask for the password")
             screen.passwordField.tap()
             screen.passwordField.typeText(UITestCase.Fixture.wrongPassword)
-            screen.passwordConfirmButton.tap()
+            screen.turnOffButton.tap()
             XCTAssertTrue(
                 screen.wrongPasswordMessage.waitToAppear(),
                 "A wrong password should show the server's message"
             )
             XCTAssertFalse(screen.offTitle.exists, "A wrong password must leave it on")
             screen.passwordField.clearAndType(UITestCase.Fixture.accountPassword)
-            screen.passwordConfirmButton.tap()
+            screen.turnOffButton.tap()
             XCTAssertTrue(screen.offTitle.waitToAppear(), "The right password should turn it off")
         }
     }

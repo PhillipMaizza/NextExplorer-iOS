@@ -28,7 +28,7 @@
             code.click()
             code.typeText(Fixture.validCode)
             XCTAssertTrue(
-                text(L10n.TwoFactor.recoveryTitle, in: app).waitToAppear(),
+                app.staticTexts.showingPart(L10n.TwoFactor.recoveryTitle).waitToAppear(),
                 "The right code shows recovery codes"
             )
             app.labeledButton(L10n.TwoFactor.recoveryDoneButton).click()
@@ -48,7 +48,7 @@
             XCTAssertTrue(name.waitToAppear(), "New Token opens the form")
             name.click()
             name.typeText(Self.tokenName)
-            let password = app.secureTextFields[L10n.ApiTokens.fieldPassword].firstMatch
+            let password = app.secureTextFields[L10n.Common.password].firstMatch
             password.click()
             password.typeText(Fixture.accountPassword)
             app.labeledButton(L10n.ApiTokens.createSubmit).click()
@@ -80,7 +80,7 @@
             let email = sheet.textFields[L10n.UserManagement.createEmailField].firstMatch
             XCTAssertTrue(email.waitToAppear(), "Create User opens the form")
             email.click()
-            email.typeText(NewUser.email)
+            email.paste(NewUser.email)
             let username = sheet.textFields[L10n.UserManagement.createUsernameField].firstMatch
             username.click()
             username.typeText(NewUser.username)

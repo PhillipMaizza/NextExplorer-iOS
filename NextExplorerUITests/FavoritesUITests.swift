@@ -22,15 +22,32 @@
 
             let browse = BrowseScreen(app: app)
             selectTab(TabBar(app: app).browse, until: browse.item(Fixture.folderAlt))
-            openMenu({ browse.row(Fixture.folderAlt).longPress() }, until: browse.addToFavoritesAction)
+            openMoreActions(of: browse.row(Fixture.folderAlt), in: app, until: browse.addToFavoritesAction)
             browse.addToFavoritesAction.tap()
             selectTab(TabBar(app: app).favorites, until: favorites.item(Fixture.folderAlt))
             XCTAssertTrue(favorites.item(Fixture.folderAlt).exists, "A folder starred in Browse joins Favorites")
 
             let label = UITestFixture.FavoriteLabel.teamLibrary.rawValue
-            openMenu({ favorites.row(label).longPress() }, until: favorites.removeAction)
+            openMenu({ favorites.item(label).longPress() }, until: favorites.removeAction)
             favorites.removeAction.tap()
             XCTAssertTrue(favorites.item(label).waitToVanish(), "A removed favorite leaves the list")
+        }
+
+        func testSearchKeepsTheCursorWhileResultsComeIn() {
+            let app = launchApp(auth: .loggedIn, scenario: .normal)
+            let browse = BrowseScreen(app: app)
+            let favorites = FavoritesScreen(app: app)
+            selectTab(TabBar(app: app).favorites, until: favorites.item(Fixture.folder))
+            browse.revealSearchField()
+            let field = app.hittableSearchField
+            XCTAssertTrue(field.waitToAppear())
+            field.tap()
+
+            let query = Fixture.searchQuery
+            field.typeText(String(query.prefix(2)))
+            XCTAssertTrue(favorites.item(Fixture.searchHit).waitToAppear())
+            app.typeText(String(query.dropFirst(2)))
+            XCTAssertEqual(field.value as? String, query, "The field keeps the cursor when the results appear")
         }
     }
 #endif

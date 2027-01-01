@@ -20,7 +20,7 @@
         }
 
         private func contextMenuOffers(_ title: String, in app: XCUIApplication) -> Bool {
-            contextMenuItems(title, in: app).matching(NSPredicate(format: "enabled == true")).count > 0
+            contextMenuItems(title, in: app).matching(NSPredicate(format: "enabled == true")).firstMatch.exists
         }
 
         // MARK: Browse
@@ -55,7 +55,7 @@
 
         func testAnEmptyBrowseAreaSaysSo() {
             let app = launchApp(empty: [.browse])
-            XCTAssertTrue(text(L10n.EmptyGuide.browseRootNoVolumesTitle, in: app).waitToAppear())
+            XCTAssertTrue(heading(L10n.EmptyGuide.browseRootNoVolumesTitle, in: app).waitToAppear())
         }
 
         func testABrowseAreaThatFailsSaysSo() {

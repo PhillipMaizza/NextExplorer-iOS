@@ -2,6 +2,7 @@ import CoreModels
 import Localization
 import XCTest
 
+@MainActor
 struct FavoritesScreen {
     let app: XCUIApplication
     var removeAction: XCUIElement {
@@ -11,13 +12,9 @@ struct FavoritesScreen {
     func item(_ name: String) -> XCUIElement {
         app.staticTexts[name]
     }
-
-    /// The long pressable row, whose label bundles the name with its details.
-    func row(_ name: String) -> XCUIElement {
-        app.buttons.containing(name)
-    }
 }
 
+@MainActor
 struct SharedScreen {
     let app: XCUIApplication
     var withMeSegment: XCUIElement {
@@ -60,7 +57,11 @@ struct SharedScreen {
     }
 
     var closeSheetButton: XCUIElement {
-        app.buttons[L10n.Common.close].firstMatch
+        app.buttons.matching(NSPredicate(
+            format: "label == %@ AND identifier != %@",
+            L10n.Common.close,
+            AccessibilityIdentifiers.Toast.close
+        )).firstMatch
     }
 
     /// A pushed share page offers Back; Close sits on the sheet's first page.
@@ -103,12 +104,12 @@ struct SharedScreen {
         app.labeledButton(title)
     }
 
-    var discardTitle: XCUIElement {
-        app.staticTexts[L10n.EditShare.discardTitle]
+    var saveChangesTitle: XCUIElement {
+        app.staticTexts[L10n.Dialog.saveChangesTitle]
     }
 
-    var keepEditingButton: XCUIElement {
-        app.labeledButton(L10n.EditShare.keepEditing)
+    var cancelButton: XCUIElement {
+        app.labeledButton(L10n.Common.cancel)
     }
 
     var savedToast: XCUIElement {
@@ -123,10 +124,11 @@ struct SharedScreen {
 }
 
 /// The Offline tab: pinned files and folders, plus files an earlier version saved into the app.
+@MainActor
 struct OfflineTabScreen {
     let app: XCUIApplication
     var emptyMessage: XCUIElement {
-        app.staticTexts[L10n.EmptyGuide.offlineTitleDevice]
+        app.guideTitle(L10n.EmptyGuide.offlineTitleDevice)
     }
 
     var savedEarlierHeader: XCUIElement {
@@ -143,22 +145,28 @@ struct OfflineTabScreen {
         app.navigationBars.buttons.firstMatch
     }
 
-    var deleteAction: XCUIElement {
-        app.labeledButton(L10n.Common.delete)
+    var alertConfirmButton: XCUIElement {
+        app.buttons[AccessibilityIdentifiers.Alert.confirm].firstMatch
     }
 
-    /// Only the delete confirmation shows this: the menu item and the confirm button share the
-    /// "Delete" label, so waiting on that label passes while the menu is still closing.
-    var deleteConfirmMessage: XCUIElement {
-        app.staticTexts[L10n.Downloads.deleteSingleMessage].firstMatch
+    /// Only the confirmation shows this: the menu item and the confirm button share the
+    /// "Remove from offline" label, so waiting on that label passes while the menu is still closing.
+    var removeConfirmMessage: XCUIElement {
+        app.staticTexts[L10n.Offline.removeItemMessage].firstMatch
     }
 
     var removeAction: XCUIElement {
-        app.labeledButton(L10n.Common.remove)
+        app.labeledButton(UITestDevice.isPad ? L10n.Common.remove : L10n.Browse.actionRemoveFromOffline)
+    }
+
+    func savedFileSwipeAction(_ name: String) -> XCUIElement {
+        app.labeledButton(
+            UITestDevice.isPad ? L10n.Browse.actionRemoveFromOffline : L10n.Downloads.removeNamed(name)
+        )
     }
 
     var removeConfirmButton: XCUIElement {
-        app.labeledButton(L10n.Offline.removeConfirm)
+        app.labeledButton(L10n.Browse.actionRemoveFromOffline)
     }
 
     var removeFromOfflineSelectionButton: XCUIElement {
@@ -166,6 +174,7 @@ struct OfflineTabScreen {
     }
 }
 
+@MainActor
 struct TextPreviewScreen {
     let app: XCUIApplication
     var editButton: XCUIElement {

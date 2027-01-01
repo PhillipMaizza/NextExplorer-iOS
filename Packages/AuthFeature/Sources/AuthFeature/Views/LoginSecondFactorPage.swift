@@ -274,7 +274,7 @@ struct LoginSecondFactorPage: View {
 
 #if DEBUG
     private enum PreviewConstants {
-        static let host = "192.168.1.187:3663"
+        static let host = "192.168.1.50:3663"
         static let sampleCode = "123456"
         static let sampleRecoveryCode = SampleSecret.recoveryCode
     }

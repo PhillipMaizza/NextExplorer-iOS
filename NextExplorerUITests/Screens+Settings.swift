@@ -2,6 +2,7 @@ import CoreModels
 import Localization
 import XCTest
 
+@MainActor
 struct TwoFactorScreen {
     let app: XCUIApplication
 
@@ -10,7 +11,7 @@ struct TwoFactorScreen {
     }
 
     var offTitle: XCUIElement {
-        app.staticTexts[L10n.TwoFactor.offTitle]
+        app.staticTexts[L10n.TwoFactor.addStepTitle]
     }
 
     var onTitle: XCUIElement {
@@ -64,6 +65,7 @@ struct TwoFactorScreen {
 }
 
 /// The API Tokens screen, reached from the active account's section in Settings.
+@MainActor
 struct APITokensScreen {
     let app: XCUIApplication
 
@@ -84,7 +86,7 @@ struct APITokensScreen {
     }
 
     var passwordField: XCUIElement {
-        app.secureTextFields[L10n.ApiTokens.fieldPassword].firstMatch
+        app.secureTextFields[UITestDevice.isPad ? L10n.Common.password : L10n.ApiTokens.fieldPassword].firstMatch
     }
 
     var createButton: XCUIElement {
@@ -96,11 +98,17 @@ struct APITokensScreen {
     }
 
     var copyButton: XCUIElement {
-        app.buttons[L10n.ApiTokens.copyToken].firstMatch
+        app.buttons.matching(NSPredicate(
+            format: "label IN %@",
+            [L10n.ApiTokens.copyToken, L10n.Common.copy]
+        )).firstMatch
     }
 
     var issuedDoneButton: XCUIElement {
-        app.buttons[L10n.ApiTokens.issuedDone].firstMatch
+        app.buttons.matching(NSPredicate(
+            format: "label IN %@",
+            [L10n.ApiTokens.issuedDone, L10n.Common.done]
+        )).firstMatch
     }
 
     func token(named name: String) -> XCUIElement {
@@ -121,11 +129,11 @@ struct APITokensScreen {
 
     var renameField: XCUIElement {
         let alertField = app.alerts.textFields.firstMatch
-        return alertField.exists ? alertField : nameField
+        return alertField.exists ? alertField : app.textFields[L10n.ApiTokens.fieldName].firstMatch
     }
 
     var renameSaveButton: XCUIElement {
-        app.buttons[L10n.ApiTokens.renameSave].firstMatch
+        app.buttons[UITestDevice.isPad ? L10n.ApiTokens.renameSave : L10n.Common.save].firstMatch
     }
 
     var revokeConfirmButton: XCUIElement {
@@ -137,6 +145,7 @@ struct APITokensScreen {
     }
 }
 
+@MainActor
 struct SettingsScreen {
     let app: XCUIApplication
 
@@ -162,6 +171,7 @@ struct SettingsScreen {
                 [
                     AccessibilityIdentifiers.Settings.page(.general),
                     AccessibilityIdentifiers.Settings.activeAccount,
+                    AccessibilityIdentifiers.Settings.accountsDisclosure,
                     AccessibilityIdentifiers.Settings.categoryList,
                 ]
             ))
@@ -190,12 +200,12 @@ struct SettingsScreen {
         app.buttons[L10n.Settings.sectionAccounts].exists
     }
 
-    /// Brings the account list on screen: the sidebar's account popover on iPad, the Switch card
-    /// from the account row in Settings on iPhone.
+    /// Brings the account list on screen: the sidebar's account popover on iPad, the open Accounts
+    /// cell in Settings on iPhone.
     func openAccounts() {
         let opener = keepsAccountsInSidebar
             ? app.buttons[L10n.Settings.sectionAccounts].firstMatch
-            : app.buttons[L10n.Settings.switchAccountButton].firstMatch
+            : app.buttons[AccessibilityIdentifiers.Settings.accountsDisclosure].firstMatch
         opener.tap()
         _ = addAccountRow.waitToAppear()
     }
@@ -203,8 +213,14 @@ struct SettingsScreen {
     func revealSignOut() {
         if keepsAccountsInSidebar {
             openAccounts()
+            return
+        }
+        for _ in 0 ..< Self.maxScrolls where !signOutButton.isHittable {
+            app.swipeUp()
         }
     }
+
+    private static let maxScrolls = 6
 
     /// Brings the security rows on screen: the Accounts category on iPad; iPhone lists them in Settings.
     func openSecurity() {
@@ -244,10 +260,8 @@ struct SettingsScreen {
         app.staticTexts[L10n.ThumbnailSettings.navigationTitle]
     }
 
-    /// The version footer's "buy me a coffee" button, matched on the coffee substring since the
-    /// label is a two part attributed string.
     var tipButton: XCUIElement {
-        app.buttons.containing(L10n.Settings.creditsBuyCoffee)
+        app.buttons.containing(L10n.TipJar.title)
     }
 
     var tipJarTitle: XCUIElement {
@@ -259,6 +273,7 @@ struct SettingsScreen {
     }
 }
 
+@MainActor
 struct OfflineSelectionScreen {
     let app: XCUIApplication
 
@@ -271,7 +286,7 @@ struct OfflineSelectionScreen {
     }
 
     var downloadButton: XCUIElement {
-        app.buttons[L10n.Offline.selectionDownload].firstMatch
+        app.buttons[UITestDevice.isPad ? L10n.Browse.actionKeepOffline : L10n.Offline.selectionDownload].firstMatch
     }
 
     var closeButton: XCUIElement {
@@ -280,6 +295,7 @@ struct OfflineSelectionScreen {
 }
 
 /// The admin pages under Settings: people, activity, versioned files and access rules.
+@MainActor
 struct AdminScreen {
     let app: XCUIApplication
 

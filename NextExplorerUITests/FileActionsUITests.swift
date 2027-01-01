@@ -1,4 +1,6 @@
 #if os(iOS)
+    import CoreModels
+    import Localization
     import XCTest
 
     /// Critical path: the row context menu and its actions (rename, share, delete), driven against
@@ -11,16 +13,22 @@
 
             // Only folders can be favorited; Photos is not a favorite in the fixture.
             XCTAssertTrue(browse.item(Fixture.folderAlt).waitToAppear())
-            openMenu({ browse.row(Fixture.folderAlt).longPress() }, until: browse.addToFavoritesAction)
+            openMoreActions(of: browse.row(Fixture.folderAlt), in: app, until: browse.addToFavoritesAction)
             browse.addToFavoritesAction.tap()
-            openMenu({ browse.row(Fixture.folderAlt).longPress() }, until: browse.removeFromFavoritesAction)
+            openMoreActions(of: browse.row(Fixture.folderAlt), in: app, until: browse.removeFromFavoritesAction)
             XCTAssertTrue(browse.removeFromFavoritesAction.exists, "Favoriting should flip the menu to Remove")
             browse.removeFromFavoritesAction.tap()
             XCTAssertTrue(browse.removeFromFavoritesAction.waitToVanish())
 
             openFolder(Fixture.folder, in: browse)
             XCTAssertTrue(scrollTo(browse.row(Fixture.file), in: app))
-            openMenu({ browse.row(Fixture.file).longPress() }, until: browse.compressAction)
+            openMenu({ browse.row(Fixture.file).longPress() }, until: browse.deleteAction)
+            if !UITestDevice.isPad {
+                XCTAssertTrue(browse.deleteAction.isHittable, "Delete is in view without scrolling the menu")
+                XCTAssertFalse(browse.compressAction.exists, "Compress waits under More")
+                app.labeledButton(L10n.Common.more).tap()
+                XCTAssertTrue(browse.compressAction.waitToAppear())
+            }
             browse.compressAction.tap()
             XCTAssertTrue(browse.item(zip).waitToAppear(), "Compressing should add a .zip to the listing")
 
@@ -37,10 +45,22 @@
             browse.renameConfirm.tap()
             XCTAssertTrue(browse.renameNameField.waitToVanish(), "A successful rename should dismiss the sheet")
 
+            createShareLink(app, browse)
+        }
+
+        private func createShareLink(_ app: XCUIApplication, _ browse: BrowseScreen) {
             XCTAssertTrue(scrollTo(browse.row(Fixture.nextFile), in: app))
             openMenu({ browse.row(Fixture.nextFile).longPress() }, until: browse.shareAction)
             browse.shareAction.tap()
+            XCTAssertTrue(browse.renameAction.waitToVanish(), "The menu closes before its dialog is used")
             XCTAssertTrue(browse.createShareSubmit.waitToAppear(), "Share should present the create link sheet")
+            browse.createShareSubmit.tap()
+            let viewInShared = app.labeledButton(L10n.CreateShare.viewInShared)
+            XCTAssertTrue(viewInShared.waitToAppear(), "Creating the link offers to show it in Shared")
+            viewInShared.tap()
+            let shared = SharedScreen(app: app)
+            XCTAssertTrue(shared.filter("all").waitToAppear(), "View in Shared opens the Shared tab")
+            XCTAssertTrue(shared.item(Fixture.nextFile).waitToAppear(), "The new link is listed in Shared")
         }
     }
 #endif

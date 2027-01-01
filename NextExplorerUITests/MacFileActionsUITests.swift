@@ -10,7 +10,7 @@
             openDocuments(in: app)
 
             app.menuBars.menuBarItems[Constants.fileMenu].click()
-            app.menuItems[L10n.Browse.actionNewFolder].click()
+            app.menuItems[L10n.Menu.newFolder].click()
             let nameField = app.textFields[L10n.Browse.newFolderPlaceholder]
             XCTAssertTrue(nameField.waitToAppear(), "Create Folder should present the name sheet")
             nameField.clearAndType(Constants.newFolderName)
@@ -55,7 +55,7 @@
 
         private func writeANewFile(in app: XCUIApplication) {
             app.menuBars.menuBarItems[Constants.fileMenu].click()
-            app.menuItems[L10n.Browse.actionNewFile].click()
+            app.menuItems[L10n.Menu.newFile].click()
             let fileNameField = app.textFields[L10n.Browse.newFilePlaceholder]
             XCTAssertTrue(fileNameField.waitToAppear(), "New File should present the name sheet")
             fileNameField.clearAndType(Constants.newFileName)

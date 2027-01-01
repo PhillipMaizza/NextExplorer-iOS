@@ -17,7 +17,7 @@ struct AccountSummaryTests {
     private static let hostCases = [
         HostCase(url: TestHost.serverURLString, expected: TestHost.server),
         HostCase(url: TestHost.serverWithPortURLString, expected: TestHost.serverWithPort),
-        HostCase(url: "http://192.168.1.187:3660", expected: "192.168.1.187:3660"),
+        HostCase(url: "http://192.168.1.50:3660", expected: "192.168.1.50:3660"),
         HostCase(url: "\(TestHost.serverURLString)/nextexplorer", expected: TestHost.server),
     ]
 

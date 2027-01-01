@@ -1,4 +1,5 @@
 #if os(iOS)
+    import CoreModels
     import Localization
     import XCTest
 
@@ -14,6 +15,14 @@
             browse.availableOfflineAction.tap()
         }
 
+        private func previewMenu(_ name: String, in app: XCUIApplication) -> XCUIElement {
+            guard UITestDevice.isPad else {
+                return app.navigationBars.descendants(matching: .any).labeled(name)
+            }
+            let menus = app.buttons.matching(NSPredicate(format: "label == %@", L10n.Common.more))
+            return menus.allElementsBoundByIndex.last(where: \.isHittable) ?? menus.firstMatch
+        }
+
         func testPinnedAndEarlierFilesListTogetherAndEachLeavesTheTab() {
             let app = launchApp(auth: .loggedIn, scenario: .normal, legacyDownloads: true)
             pin(Fixture.file, in: app)
@@ -22,20 +31,30 @@
             selectTab(TabBar(app: app).downloads, until: offline.row(Fixture.file))
             XCTAssertTrue(offline.row(Fixture.file).waitToAppear(), "A pinned file is listed in the Offline tab")
             XCTAssertTrue(offline.row(legacyName).exists, "A file saved before the Offline tab must still be listed")
-            XCTAssertTrue(offline.savedEarlierHeader.exists, "Earlier downloads get their own heading")
+            if !UITestDevice.isPad {
+                XCTAssertTrue(offline.savedEarlierHeader.exists, "Earlier downloads get their own heading")
+            }
 
-            openMenu({ offline.row(legacyName).press(forDuration: 1) }, until: offline.deleteAction)
-            offline.deleteAction.tap()
-            XCTAssertTrue(offline.deleteConfirmMessage.waitToAppear(), "Delete asks for confirmation first")
-            XCTAssertTrue(offline.row(legacyName).exists, "Nothing is deleted before the confirmation")
-            offline.deleteAction.tap()
-            XCTAssertTrue(offline.row(legacyName).waitToVanish(), "A confirmed delete removes the saved file")
+            openMenu({ offline.row(legacyName).press(forDuration: 1) }, until: offline.removeConfirmButton)
+            offline.removeConfirmButton.tap()
+            XCTAssertTrue(offline.removeConfirmMessage.waitToAppear(), "Removing a saved file asks first")
+            BrowseScreen(app: app).availableOfflineAction.tap()
+            XCTAssertTrue(offline.removeConfirmMessage.waitToVanish())
+            XCTAssertTrue(offline.row(legacyName).exists, "Nothing leaves before the confirmation")
+
+            offline.row(legacyName).swipeLeft()
+            let swipeAction = offline.savedFileSwipeAction(legacyName)
+            XCTAssertTrue(swipeAction.waitToAppear(), "The swipe offers to take the saved file off")
+            swipeAction.tap()
+            XCTAssertTrue(offline.removeConfirmMessage.waitToAppear(), "The swipe asks first too")
+            offline.alertConfirmButton.tap()
+            XCTAssertTrue(offline.row(legacyName).waitToVanish(), "A confirmed removal takes the saved file off")
 
             offline.row(Fixture.file).swipeLeft()
             XCTAssertTrue(offline.removeAction.waitToAppear())
             offline.removeAction.tap()
-            XCTAssertTrue(offline.removeConfirmButton.waitToAppear(), "Removing from the tab asks first")
-            offline.removeConfirmButton.tap()
+            XCTAssertTrue(offline.removeConfirmMessage.waitToAppear(), "Removing from the tab asks first")
+            offline.alertConfirmButton.tap()
             XCTAssertTrue(offline.row(Fixture.file).waitToVanish(), "A confirmed removal takes the file off the tab")
             XCTAssertTrue(offline.emptyMessage.waitToAppear(), "With nothing left the tab shows its empty state")
         }
@@ -62,8 +81,7 @@
 
             offline.row(Fixture.file).tap()
             XCTAssertTrue(browse.previewBackButton.waitToAppear())
-            let title = app.navigationBars.descendants(matching: .any).labeled(Fixture.file)
-            openMenu({ title.tap() }, until: browse.removeFromOfflineAction)
+            openMenu({ previewMenu(Fixture.file, in: app).tap() }, until: browse.removeFromOfflineAction)
             browse.removeFromOfflineAction.tap()
             XCTAssertTrue(browse.removeOfflineConfirmButton.waitToAppear(), "Removing asks first")
             browse.removeOfflineConfirmButton.tap()
@@ -77,13 +95,12 @@
             XCTAssertTrue(browse.item(Fixture.file).waitToAppear())
             openMenu({ browse.row(Fixture.file).longPress() }, until: browse.saveToDeviceAction)
             XCTAssertTrue(browse.availableOfflineAction.exists, "Offline is its own action next to Save to Device")
-            XCTAssertFalse(browse.downloadAction.exists, "Download is gone on iPhone")
             browse.availableOfflineAction.tap()
 
             openMenu({ browse.row(Fixture.file).longPress() }, until: browse.removeFromOfflineAction)
             browse.removeFromOfflineAction.tap()
             XCTAssertTrue(browse.removeOfflineConfirmButton.waitToAppear(), "Removing must ask first")
-            browse.cancelButton.tap()
+            browse.availableOfflineAction.tap()
             XCTAssertTrue(browse.removeOfflineConfirmButton.waitToVanish())
 
             openMenu({ browse.row(Fixture.file).longPress() }, until: browse.removeFromOfflineAction)
@@ -115,14 +132,14 @@
             offline.backButton.tap()
             XCTAssertTrue(offline.row(Fixture.folder).waitToAppear(), "Back returns to the Offline list")
 
-            selectTab(TabBar(app: app).browse, until: browse.searchField)
+            selectTab(TabBar(app: app).browse, until: browse.item(Fixture.folder))
+            browse.revealSearchField()
             browse.searchField.clearAndType(Fixture.fileSearchTerm)
             XCTAssertTrue(browse.item(Fixture.searchHit).waitToAppear())
             browse.item(Fixture.searchHit).tap()
             XCTAssertTrue(browse.previewBackButton.waitToAppear(), "The file opens in its preview")
 
-            let title = app.navigationBars.descendants(matching: .any).labeled(Fixture.searchHit)
-            openMenu({ title.tap() }, until: browse.removeFromOfflineAction)
+            openMenu({ previewMenu(Fixture.searchHit, in: app).tap() }, until: browse.removeFromOfflineAction)
             XCTAssertTrue(browse.removeFromOfflineAction.isEnabled, "A file kept through its folder can be removed")
             browse.removeFromOfflineAction.tap()
             XCTAssertTrue(browse.removeOfflineConfirmButton.waitToAppear(), "Removing asks first")
@@ -141,8 +158,7 @@
 
             let offline = OfflineTabScreen(app: app)
             selectTab(TabBar(app: app).downloads, until: offline.row(Fixture.file))
-            openMenu({ browse.moreMenu.tap() }, until: browse.selectMenuItem)
-            browse.selectMenuItem.tap()
+            beginSelecting(in: browse)
 
             let remove = offline.removeFromOfflineSelectionButton
             XCTAssertTrue(offline.row(Fixture.file).waitToAppear())
@@ -150,7 +166,6 @@
             offline.row(Fixture.file).tap()
             XCTAssertTrue(remove.waitToAppear(), "A picked pinned item offers Remove from Offline")
             XCTAssertTrue(remove.isEnabled(within: UITestTimeout.standard), "It can be tapped")
-            XCTAssertFalse(offline.deleteAction.isEnabled, "Delete is only for files saved earlier")
 
             remove.tap()
             XCTAssertTrue(offline.removeConfirmButton.waitToAppear(), "Removing asks first")

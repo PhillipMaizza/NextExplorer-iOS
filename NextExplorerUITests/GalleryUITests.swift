@@ -22,12 +22,14 @@
             /// The first line of what a text file reads back (mirrors `UITestSupport.galleryNotesText`).
             static let notesText = "Gallery notes"
             static let renamedDocument = "summary.pdf"
+            static let typedText = "Changed "
             static let everyFile = [archive, video, unsupported, text, document, image]
             static let saveTitles = [
                 L10n.PreviewToolbar.savePhoto,
                 L10n.PreviewToolbar.saveVideo,
-                L10n.PreviewToolbar.saveToDevice,
+                L10n.Browse.actionDownload,
             ]
+            static let padToolbarActions = saveTitles + [L10n.PreviewToolbar.share, L10n.Browse.actionGetInfo]
         }
 
         func testSwipesThroughEveryKindOfFile() {
@@ -40,7 +42,7 @@
 
             swipeToPage(Fixture.unsupported, in: app)
             XCTAssertTrue(
-                app.staticTexts[L10n.UnsupportedPreview.cannotOpen].waitToAppear(),
+                app.staticTexts[L10n.UnsupportedPreview.noPreviewForType].waitToAppear(),
                 "A file with no viewer says so on its page"
             )
 
@@ -88,10 +90,39 @@
             XCTAssertTrue(browse.item(Fixture.document).waitToAppear(), "Close goes back to the folder")
         }
 
+        func testSwipingDownKeepsUnsavedText() {
+            let app = openGallery(at: Fixture.text)
+            app.labeledButton(L10n.Common.edit).tap()
+            let text = app.textViews.firstMatch
+            XCTAssertTrue(text.waitToAppear())
+            text.tap()
+            text.typeText(Fixture.typedText)
+
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.09))
+                .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.9)))
+
+            XCTAssertTrue(app.labeledButton(L10n.Common.save).waitToAppear(), "The editor stays open")
+            app.labeledButton(L10n.Common.close).tap()
+            XCTAssertTrue(
+                app.labeledButton(L10n.TextPreview.dontSave).waitToAppear(),
+                "Close asks about the unsaved text"
+            )
+        }
+
         func testOpenedVideoPlayerFillsItsPage() {
             let app = openGallery(at: Fixture.video)
             let player = app.otherElements[AccessibilityIdentifiers.Media.player].firstMatch
             XCTAssertTrue(player.waitToAppear(), "The opened video has a player on its page")
+            XCTAssertEqual(player.frame.midX, app.frame.midX, accuracy: 1, "The page on screen is the tapped file's")
+            defer { XCUIDevice.shared.orientation = .portrait }
+            XCUIDevice.shared.orientation = .landscapeLeft
+            let turned = expectation(
+                for: NSPredicate { _, _ in
+                    app.frame.width > app.frame.height && abs(player.frame.midX - app.frame.midX) <= 1
+                },
+                evaluatedWith: nil
+            )
+            wait(for: [turned], timeout: 10)
             XCTAssertEqual(
                 player.frame.width,
                 app.windows.firstMatch.frame.width,
@@ -118,27 +149,32 @@
                     swipeToPage(name, in: app)
                 }
                 let save = saveTitle(for: name)
-                openMenu({ title(name, in: app).tap() }, until: app.labeledButton(save))
-                for label in [
+                let actions = [
+                    save,
                     L10n.Browse.actionGetInfo,
                     L10n.PreviewToolbar.rename,
-                    L10n.Browse.actionMove,
+                    L10n.Browse.actionMoveToFolder,
                     L10n.Browse.actionCopy,
                     L10n.PreviewToolbar.createShareLink,
                     L10n.PreviewToolbar.share,
-                    L10n.Browse.actionAvailableOffline,
+                    L10n.Browse.actionKeepOffline,
                     L10n.PreviewToolbar.delete,
-                ] {
+                ]
+                for label in actions.filter(isInToolbar) {
+                    XCTAssertTrue(app.labeledButton(label).isHittable, "\(name)'s toolbar offers \(label)")
+                }
+                openActions(of: name, in: app, until: app.labeledButton(L10n.PreviewToolbar.rename))
+                for label in actions where !isInToolbar(label) {
                     XCTAssertTrue(
                         revealMenuItem(app.labeledButton(label), in: app),
                         "\(name)'s title menu offers \(label)"
                     )
                 }
                 for other in Fixture.saveTitles where other != save {
-                    XCTAssertFalse(app.labeledButton(other).exists, "\(name) only offers \(save), not \(other)")
+                    XCTAssertFalse(app.labeledButton(other).isHittable, "\(name) only offers \(save), not \(other)")
                 }
                 keepScreenshot(of: "\(name) title menu", in: app)
-                dismissMenu(showing: save, in: app)
+                dismissMenu(showing: L10n.PreviewToolbar.rename, in: app)
             }
         }
 
@@ -157,22 +193,23 @@
         func testOfflineSheetsAndConfirmationsOpenOverTheGallery() {
             let app = openGallery(at: Fixture.document)
             let browse = BrowseScreen(app: app)
-            choose(L10n.Browse.actionAvailableOffline, from: Fixture.document, in: app)
+            choose(L10n.Browse.actionKeepOffline, from: Fixture.document, in: app)
             // The mocked download finishes at once, so the menu offers the removal next time.
-            openMenu({ title(Fixture.document, in: app).tap() }, until: browse.removeFromOfflineAction)
+            openActions(of: Fixture.document, in: app, until: browse.removeFromOfflineAction)
             XCTAssertFalse(browse.availableOfflineAction.exists, "A pinned file no longer offers Available Offline")
             keepScreenshot(of: "offline on", in: app)
             browse.removeFromOfflineAction.tap()
             XCTAssertTrue(browse.removeOfflineConfirmButton.waitToAppear(), "Removing asks first")
             browse.removeOfflineConfirmButton.tap()
             XCTAssertTrue(browse.removeOfflineConfirmButton.waitToVanish())
-            openMenu({ title(Fixture.document, in: app).tap() }, until: browse.availableOfflineAction)
+            openActions(of: Fixture.document, in: app, until: browse.availableOfflineAction)
             XCTAssertFalse(browse.removeFromOfflineAction.exists, "A removed file offers Available Offline again")
-            dismissMenu(showing: L10n.Browse.actionAvailableOffline, in: app)
+            dismissMenu(showing: L10n.Browse.actionKeepOffline, in: app)
 
             choose(L10n.Browse.actionGetInfo, from: Fixture.document, in: app)
             XCTAssertTrue(
-                app.staticTexts[L10n.FileInfo.rowDateModified].waitToAppear(),
+                app.staticTexts[UITestDevice.isPad ? L10n.FileInfo.rowModified : L10n.FileInfo.rowDateModified]
+                    .waitToAppear(),
                 "Get Info shows the file's details over the gallery"
             )
             keepScreenshot(of: "get info", in: app)
@@ -182,7 +219,7 @@
 
             choose(L10n.Browse.actionCopy, from: Fixture.document, in: app)
             XCTAssertTrue(
-                app.staticTexts[L10n.Browse.clipboardCopiedOne(Fixture.document)].waitToAppear(),
+                app.staticTexts[L10n.Browse.clipboardReadyOne(Fixture.document)].waitToAppear(),
                 "Copy says the file is ready to paste, over the gallery"
             )
             XCTAssertTrue(title(Fixture.document, in: app).exists, "Copy keeps the gallery on the same file")
@@ -209,7 +246,7 @@
             let app = openGallery(at: Fixture.text)
             let browse = BrowseScreen(app: app)
 
-            choose(L10n.Browse.actionMove, from: Fixture.text, in: app)
+            choose(L10n.Browse.actionMoveToFolder, from: Fixture.text, in: app)
             XCTAssertTrue(
                 app.labeledButton(L10n.Browse.destinationPickerConfirmMove).waitToAppear(),
                 "Move opens the folder picker over the gallery"
@@ -247,14 +284,29 @@
             )
             XCTAssertTrue(browse.previewBackButton.exists, "The gallery stays open")
         }
+    }
 
-        private func choose(_ action: String, from name: String, in app: XCUIApplication) {
+    private extension GalleryUITests {
+        func choose(_ action: String, from name: String, in app: XCUIApplication) {
             let item = app.labeledButton(action)
-            openMenu({ title(name, in: app).tap() }, until: item)
+            if !isInToolbar(action) {
+                openActions(of: name, in: app, until: item)
+            }
             item.tap()
         }
 
-        private func save(_ name: String, in app: XCUIApplication) {
+        func isInToolbar(_ action: String) -> Bool {
+            UITestDevice.isPad && Fixture.padToolbarActions.contains(action)
+        }
+
+        func openActions(of name: String, in app: XCUIApplication, until item: XCUIElement) {
+            let trigger = UITestDevice.isPad
+                ? app.navigationBars.buttons.labeled(L10n.Common.more)
+                : title(name, in: app)
+            openMenu({ trigger.tap() }, until: item)
+        }
+
+        func save(_ name: String, in app: XCUIApplication) {
             choose(saveTitle(for: name), from: name, in: app)
             XCTAssertTrue(
                 app.staticTexts[L10n.DownloadQueue.barTitleOne(name)].waitToAppear(),
@@ -263,7 +315,7 @@
             XCTAssertTrue(title(name, in: app).exists, "Saving keeps the gallery on \(name)")
         }
 
-        private func toggleBars(on name: String, in app: XCUIApplication) {
+        func toggleBars(on name: String, in app: XCUIApplication) {
             let close = BrowseScreen(app: app).previewBackButton
             XCTAssertTrue(close.waitToAppear(), "\(name) shows its bars")
             app.tap()
@@ -275,7 +327,7 @@
 
         /// Closes the open title menu with a tap below it. The tap can also reach the page and hide
         /// its bars, so they come back before the walk goes on.
-        private func dismissMenu(showing item: String, in app: XCUIApplication) {
+        func dismissMenu(showing item: String, in app: XCUIApplication) {
             app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.92)).tap()
             XCTAssertTrue(app.labeledButton(item).waitToVanish(), "The title menu closes")
             if !BrowseScreen(app: app).previewBackButton.appears(within: UITestTimeout.short) {
@@ -284,15 +336,15 @@
         }
 
         /// A photo saves to Photos, a video to Photos as a video, anything else to the device.
-        private func saveTitle(for name: String) -> String {
+        func saveTitle(for name: String) -> String {
             switch name {
             case Fixture.image, Fixture.sunset: L10n.PreviewToolbar.savePhoto
             case Fixture.video: L10n.PreviewToolbar.saveVideo
-            default: L10n.PreviewToolbar.saveToDevice
+            default: L10n.Browse.actionDownload
             }
         }
 
-        private func openGallery(at name: String) -> XCUIApplication {
+        func openGallery(at name: String) -> XCUIApplication {
             let app = launchApp(auth: .loggedIn, scenario: .gallery)
             let browse = BrowseScreen(app: app)
             openFolder(Fixture.galleryFolder, in: browse)
@@ -303,11 +355,11 @@
         }
 
         /// The gallery's title, which names the file on screen (a button, since it opens a menu).
-        private func title(_ name: String, in app: XCUIApplication) -> XCUIElement {
+        func title(_ name: String, in app: XCUIApplication) -> XCUIElement {
             app.navigationBars.descendants(matching: .any).labeled(name)
         }
 
-        private func swipeToPage(
+        func swipeToPage(
             _ name: String,
             in app: XCUIApplication,
             backwards: Bool = false,
@@ -331,7 +383,7 @@
             keepScreenshot(of: name, in: app)
         }
 
-        private func keepScreenshot(of name: String, in app: XCUIApplication) {
+        func keepScreenshot(of name: String, in app: XCUIApplication) {
             let attachment = XCTAttachment(screenshot: app.screenshot())
             attachment.name = name
             attachment.lifetime = .keepAlways

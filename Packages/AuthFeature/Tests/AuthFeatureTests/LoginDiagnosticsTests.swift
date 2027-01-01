@@ -86,7 +86,7 @@ struct LoginDiagnosticsTests {
 
     @Test("a server address is described by scheme and port only")
     func serverDescription() throws {
-        let custom = try #require(URL(string: "http://192.168.1.187:3663"))
+        let custom = try #require(URL(string: "http://192.168.1.50:3663"))
         let standard = try #require(URL(string: TestHost.serverURLString))
         #expect(LoginDiagnostics.describe(server: custom) == "http, port 3663")
         #expect(LoginDiagnostics.describe(server: standard) == "https, default port")

@@ -7,8 +7,6 @@ import SampleData
 import SwiftUI
 
 private enum Constants {
-    /// Two toggles closer than this are the same tap heard twice.
-    static let toggleDebounce: TimeInterval = 0.5
     /// How many pages either side of the current one keep their content (a decoded bitmap, a
     /// Quick Look document, a text view). A page style `TabView` materializes every child, so
     /// without this a folder of hundreds of files would hold one per page and jetsam. Pages
@@ -44,9 +42,6 @@ public struct FileGalleryView: View {
     @State private var pages: [FileItem]
     /// The safe area's frame in the window: its distance from the window's edges is the bars' space.
     @State private var safeFrame = CGRect.zero
-    /// When the bars last toggled: a page whose own view forwards its taps can be heard by the
-    /// pager too, and one tap must toggle once.
-    @State private var lastToggle = Date.distantPast
 
     public init(
         items: [FileItem],
@@ -300,9 +295,6 @@ public struct FileGalleryView: View {
     }
 
     private func toggleControls() {
-        let now = Date()
-        guard now.timeIntervalSince(lastToggle) > Constants.toggleDebounce else { return }
-        lastToggle = now
         withAnimation(DSMotion.galleryFade) { send(.controlsToggled) }
     }
 

@@ -65,7 +65,7 @@
             original.click()
             openAccountPanel(in: app, until: original)
             XCTAssertTrue(
-                original.wait(for: \.isSelected, toEqual: true, timeout: UITestTimeout.standard),
+                waitUntil(NSPredicate(format: "isSelected == true"), on: original),
                 "Clicking the first account switches back to it"
             )
         }

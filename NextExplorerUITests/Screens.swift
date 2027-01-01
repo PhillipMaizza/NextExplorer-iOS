@@ -5,6 +5,7 @@ import XCTest
 // Screen objects: one place per screen for element locators, so a changed identifier or string
 // is fixed once. Every property is a live query (recomputed on access), never a cached element.
 
+@MainActor
 extension XCUIApplication {
     /// A button matched by its visible label rather than identifier. Menu and context menu items
     /// carry icon derived identifiers (e.g. "checkmark.circle"), so the `app.buttons["Label"]`
@@ -12,10 +13,19 @@ extension XCUIApplication {
     func labeledButton(_ label: String) -> XCUIElement {
         buttons.labeled(label)
     }
+
+    func guideTitle(_ title: String) -> XCUIElement {
+        descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", title)).firstMatch
+    }
+
+    var widenSearchButton: XCUIElement {
+        buttons.matching(NSPredicate(format: "label BEGINSWITH %@", L10n.Browse.searchEverywhereTitle)).firstMatch
+    }
 }
 
 /// Text based matches, so a test never spells out an `NSPredicate` for the common cases. The
 /// subscript (`query["x"]`) matches identifiers, which many controls and menu items lack.
+@MainActor
 extension XCUIElementQuery {
     func labeled(_ text: String) -> XCUIElement {
         matching(NSPredicate(format: "label == %@", text)).firstMatch
@@ -44,6 +54,7 @@ extension XCUIElementQuery {
     }
 }
 
+@MainActor
 struct TabBar {
     let app: XCUIApplication
     var browse: XCUIElement {

@@ -5,6 +5,7 @@ import XCTest
 /// Base class for the critical path UI tests. Launches the app against the fully mocked,
 /// backend free dependency graph wired in `AppFeature.prepareUITestDependencies`, driven
 /// entirely through the launch environment so no network, keychain or disk state is touched.
+@MainActor
 class UITestCase: XCTestCase {
     /// Names the mock backend serves; the browse and search names come from `UITestFixture`,
     /// which the mock app reads too.
@@ -44,40 +45,27 @@ class UITestCase: XCTestCase {
         static let otherServerHost = UITestFixture.Host.other.rawValue
     }
 
-    enum Auth: String {
-        case loggedOut
-        case loggedIn
-        case expired
-        case locked
-    }
-
-    enum Scenario: String {
-        case normal
-        case empty
-        case error
-        case sessionExpired
-        case gallery
-        case slowOperations
-    }
+    typealias Auth = UITestFixture.Auth
+    typealias Scenario = UITestFixture.Scenario
 
     #if os(macOS)
         private var restoreKeyboardLayout: (() -> Void)?
     #endif
 
-    override func setUp() {
-        super.setUp()
+    override func setUp() async throws {
+        try await super.setUp()
         continueAfterFailure = false
         #if os(macOS)
             restoreKeyboardLayout = KeyboardLayout.useUS()
         #endif
     }
 
-    override func tearDown() {
+    override func tearDown() async throws {
         #if os(macOS)
             restoreKeyboardLayout?()
             restoreKeyboardLayout = nil
         #endif
-        super.tearDown()
+        try await super.tearDown()
     }
 
     /// Taps a tab bar tab, waiting until a sentinel element on that tab appears. Tab switching in
@@ -115,7 +103,7 @@ class UITestCase: XCTestCase {
     /// is not re-resolved mid tap (an element coordinate can come back infinite under load).
     func tapCenter(
         of element: XCUIElement,
-        in app: XCUIApplication = XCUIApplication(),
+        in app: XCUIApplication? = nil,
         file: StaticString = #filePath,
         line: UInt = #line
     ) {
@@ -131,10 +119,20 @@ class UITestCase: XCTestCase {
             XCTFail("\(element) has no on screen frame to tap", file: file, line: line)
             return
         }
-        app.coordinate(withNormalizedOffset: .zero)
+        (app ?? XCUIApplication()).coordinate(withNormalizedOffset: .zero)
             .withOffset(CGVector(dx: frame.midX, dy: frame.midY))
             .tap()
     }
+
+    #if os(iOS)
+        func openMoreActions(of row: XCUIElement, in app: XCUIApplication, until sentinel: XCUIElement) {
+            guard !UITestDevice.isPad else { return openMenu({ row.longPress() }, until: sentinel) }
+            let more = app.labeledButton(L10n.Common.more)
+            openMenu({ row.longPress() }, until: more)
+            more.tap()
+            XCTAssertTrue(sentinel.waitToAppear())
+        }
+    #endif
 
     /// Runs a gesture that should open a menu (a long press or a menu button tap), then waits for
     /// a sentinel item in that menu. XCUITest occasionally drops the gesture, so it retries once.
@@ -201,7 +199,17 @@ class UITestCase: XCTestCase {
 
         func openFolder(_ name: String, in browse: BrowseScreen) {
             XCTAssertTrue(browse.item(name).waitToAppear())
-            openMenu({ browse.item(name).tap() }, until: browse.folderNavigationBar(name))
+            guard UITestDevice.isPad else {
+                openMenu({ browse.item(name).tap() }, until: browse.folderNavigationBar(name))
+                return
+            }
+            for _ in 0 ..< 2 {
+                browse.item(name).tap()
+                if browse.listedRow(name).waitToVanish(UITestTimeout.standard) {
+                    return
+                }
+            }
+            XCTFail("Folder \(name) did not open")
         }
 
         @discardableResult
@@ -278,9 +286,11 @@ class UITestCase: XCTestCase {
         legacyDownloads: Bool = false,
         searchOffline: Bool = false,
         offlineLaunch: Bool = false,
+        noConnection: Bool = false,
         failing: Set<UITestArea> = [],
         failure: UITestFailure = .network,
-        empty: Set<UITestArea> = []
+        empty: Set<UITestArea> = [],
+        arguments: [String] = []
     ) -> XCUIApplication {
         let app = XCUIApplication()
         if !failing.isEmpty {
@@ -290,14 +300,14 @@ class UITestCase: XCTestCase {
         if !empty.isEmpty {
             app.launchEnvironment[UITestLaunchKey.emptyAreas.rawValue] = UITestArea.launchValue(empty)
         }
-        if legacyDownloads {
-            app.launchEnvironment[UITestLaunchKey.legacyDownloads.rawValue] = UITestLaunchKey.on
-        }
-        if searchOffline {
-            app.launchEnvironment[UITestLaunchKey.searchOffline.rawValue] = UITestLaunchKey.on
-        }
-        if offlineLaunch {
-            app.launchEnvironment[UITestLaunchKey.offlineLaunch.rawValue] = UITestLaunchKey.on
+        let switches: [(UITestLaunchKey, Bool)] = [
+            (.legacyDownloads, legacyDownloads),
+            (.searchOffline, searchOffline),
+            (.offlineLaunch, offlineLaunch),
+            (.noConnection, noConnection),
+        ]
+        for (key, isOn) in switches where isOn {
+            app.launchEnvironment[key.rawValue] = UITestLaunchKey.on
         }
         app.launchEnvironment[UITestLaunchKey.mock.rawValue] = UITestLaunchKey.on
         app.launchEnvironment[UITestLaunchKey.auth.rawValue] = auth.rawValue
@@ -315,7 +325,7 @@ class UITestCase: XCTestCase {
             app.launchEnvironment[UITestLaunchKey.orientation.rawValue] = UITestLaunchKey.landscape
         }
         // Force English so localized visible text the tests match on is deterministic.
-        app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"] + arguments
         app.launch()
         #if os(macOS)
             // On a CI runner the launched app is not always frontmost, and an inactive app closes a

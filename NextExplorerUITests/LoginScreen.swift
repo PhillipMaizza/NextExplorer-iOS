@@ -2,6 +2,7 @@ import CoreModels
 import Localization
 import XCTest
 
+@MainActor
 struct LoginScreen {
     let app: XCUIApplication
     var hostField: XCUIElement {
@@ -56,7 +57,7 @@ struct LoginScreen {
         declineSavePassword()
     }
 
-    private func declineSavePassword() {
+    func declineSavePassword() {
         #if os(iOS)
             let notNow = app.descendants(matching: .any)
                 .matching(NSPredicate(format: "elementType IN %@", [
