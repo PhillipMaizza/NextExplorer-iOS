@@ -25,7 +25,9 @@ struct ShareUploadNameFields: View {
                 )
             }
         }
+        #if os(macOS)
         .onSubmit { store.send(.uploadButtonTapped) }
+        #endif
     }
 }
 

@@ -22,30 +22,35 @@ struct BrowseShareLinkSheet: View {
 }
 
 struct ItemShareLinkSheet: View {
-    let serverURL: URL
-    let item: FileItem
-    let now: Date
-    var isWritable = false
-    var shouldCheckWritability = true
-    let onViewShares: () -> Void
+    @State private var store: StoreOf<CreateShareLinkFeature>
+    private let onViewShares: () -> Void
+
+    init(
+        serverURL: URL,
+        item: FileItem,
+        now: Date,
+        isWritable: Bool = false,
+        shouldCheckWritability: Bool = true,
+        onViewShares: @escaping () -> Void
+    ) {
+        _store = State(initialValue: Store(
+            initialState: CreateShareLinkFeature.State(
+                serverURL: serverURL,
+                itemName: item.name,
+                itemPath: item.path,
+                isDirectory: item.isDirectory,
+                isWritable: isWritable,
+                shouldCheckWritability: shouldCheckWritability,
+                now: now
+            )
+        ) {
+            CreateShareLinkFeature()
+        })
+        self.onViewShares = onViewShares
+    }
 
     var body: some View {
-        CreateShareLinkSheet(
-            store: Store(
-                initialState: CreateShareLinkFeature.State(
-                    serverURL: serverURL,
-                    itemName: item.name,
-                    itemPath: item.path,
-                    isDirectory: item.isDirectory,
-                    isWritable: isWritable,
-                    shouldCheckWritability: shouldCheckWritability,
-                    now: now
-                )
-            ) {
-                CreateShareLinkFeature()
-            },
-            onViewShares: onViewShares
-        )
+        CreateShareLinkSheet(store: store, onViewShares: onViewShares)
     }
 }
 

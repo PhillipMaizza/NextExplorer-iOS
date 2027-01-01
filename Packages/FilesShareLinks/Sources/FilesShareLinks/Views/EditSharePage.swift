@@ -117,7 +117,6 @@
                     prompt: Text(verbatim: store.share.displayName).foregroundStyle(Color.tertiaryText)
                 )
                 .autocorrectionDisabled()
-                .onSubmit { store.send(.saveButtonTapped) }
                 .submitLabel(.done)
                 .accessibilityIdentifier(AccessibilityIdentifiers.Shared.editLabel)
             }
@@ -180,7 +179,6 @@
                         )
                         .environment(\.hasOuterFieldLabel, true)
                         .textContentType(.newPassword)
-                        .onSubmit { store.send(.saveButtonTapped) }
                         if store.share.hasPassword {
                             DSNote(L10n.EditShare.passwordKeepHint, kind: .info)
                         }
