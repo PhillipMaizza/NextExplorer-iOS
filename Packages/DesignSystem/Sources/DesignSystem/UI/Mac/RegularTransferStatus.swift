@@ -24,23 +24,43 @@ struct RegularTransferStatus: View {
     var body: some View {
         VStack(alignment: .leading, spacing: .space8) {
             if let fileName {
-                HStack(alignment: .firstTextBaseline, spacing: .space12) {
+                HStack(alignment: .lastTextBaseline, spacing: .space12) {
                     Text(fileName)
                         .type(.body3(.regular))
                         .foregroundStyle(Color.secondaryDS)
                         .lineLimit(2)
                         .truncationMode(.middle)
                     Spacer(minLength: .zero)
-                    if showsLabel, timeLeft != nil || fraction != nil {
-                        RegularTransferProgressLabel(timeLeft: timeLeft, fraction: fraction)
+                    if showsLabel, let fraction {
+                        RegularTransferPercent(fraction: fraction)
                     }
                 }
             }
             RegularProgressBar(value: fraction, tint: tint)
+            if fileName != nil, showsLabel, let timeLeft {
+                Text(timeLeft)
+                    .type(.caption(.regular), style: .secondary)
+                    .lineLimit(1)
+                    .frame(maxWidth: .infinity, alignment: .trailing)
+            }
             if fileName == nil, showsLabel, timeLeft != nil || fraction != nil {
                 RegularTransferProgressLabel(timeLeft: timeLeft, fraction: fraction)
             }
         }
+    }
+}
+
+struct RegularTransferPercent: View {
+    let fraction: Double
+
+    var body: some View {
+        let percent = fraction.formatted(.percent.precision(.fractionLength(0)))
+        Text(percent)
+            .type(.body3(.semibold))
+            .monospacedDigit()
+            .rollingNumber(percent)
+            .foregroundStyle(Color.primaryDS)
+            .fixedSize()
     }
 }
 

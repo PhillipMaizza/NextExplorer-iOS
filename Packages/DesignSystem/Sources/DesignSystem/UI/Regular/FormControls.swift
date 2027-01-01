@@ -59,7 +59,7 @@ extension EnvironmentValues {
 
 public extension View {
     func regularFieldChrome(isFocused: Bool, isInvalid: Bool = false, size: FieldSize = .regular) -> some View {
-        let isPhoneField = size == .touch && Device.isPhone
+        let isPhoneField = size == .touch
         let shape = isPhoneField ? Constants.phoneShape : Constants.shape
         let ring = isInvalid ? Color.negative : Color.accentText
         return tint(Color.accent)
@@ -69,7 +69,7 @@ public extension View {
             .background(
                 shape
                     .stroke(
-                        (isInvalid ? Color.negative : Color.accent).opacity(Constants.focusHaloOpacity),
+                        ring.opacity(Constants.focusHaloOpacity),
                         lineWidth: Constants.focusHaloWidth
                     )
                     .opacity(isFocused && !isInvalid ? 1 : 0)

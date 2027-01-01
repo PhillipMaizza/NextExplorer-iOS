@@ -78,8 +78,7 @@ extension UserVolumesFeature {
         var label = ""
         var selectedPath = ""
         var accessMode: ShareAccessMode = .readwrite
-        var isSubmitting = false
-        var errorMessage: String?
+        var phase = DataPhase.idle
         var browsePhase: DataPhase = .idle
         var browsePath: String?
         var listing: AdminDirectoryListing?
@@ -87,6 +86,14 @@ extension UserVolumesFeature {
 
         var isEditing: Bool {
             editingVolumeID != nil
+        }
+
+        var isSubmitting: Bool {
+            phase == .loading
+        }
+
+        var errorMessage: String? {
+            phase.errorMessage
         }
 
         var isSubmitEnabled: Bool {

@@ -100,7 +100,7 @@
                         showsLabel: !isPercentInActions(transfer)
                     )
                     .padding(.top, .space12)
-                    .padding(.bottom, .space4)
+                    .padding(.bottom, .space12)
                     actions
                 }
             }
@@ -115,18 +115,19 @@
                     if let transfer = message.transfer {
                         Button(transfer.cancelTitle, action: transfer.cancel)
                             .buttonStyle(.regularDS(.outline, size: .small))
+                            .accessibilityIdentifier(AccessibilityIdentifiers.Toast.cancel)
+                    }
+                    if message.transfer == nil, let actionTitle = message.actionTitle, message.action != nil {
+                        Button(actionTitle, action: onAction)
+                            .buttonStyle(.regularDS(.primary, size: .small))
                     }
                     Spacer(minLength: .zero)
                     if let transfer = runningTransfer, isPercentInActions(transfer) {
                         RegularTransferProgressLabel(timeLeft: transfer.timeLeft, fraction: transfer.fraction)
                     }
-                    if let actionTitle = message.actionTitle, message.action != nil {
+                    if message.transfer != nil, let actionTitle = message.actionTitle, message.action != nil {
                         Button(actionTitle, action: onAction)
-                            .buttonStyle(
-                                message.transfer == nil
-                                    ? .regularDS(.primary, size: .small)
-                                    : .regularDS(.outline, size: .small, tone: .accent)
-                            )
+                            .buttonStyle(.regularDS(.outline, size: .small, tone: .accent))
                     }
                 }
                 .padding(.top, .space16)

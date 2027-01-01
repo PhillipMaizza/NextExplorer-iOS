@@ -6,6 +6,7 @@ public struct TransferQueueRow: Identifiable {
         case running(progress: Double?, detail: String?)
         case done(String)
         case failed(String)
+        case blocked(String)
     }
 
     public let id: UUID

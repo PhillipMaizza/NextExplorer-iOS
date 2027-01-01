@@ -77,14 +77,19 @@ struct MainTabToasts: ViewModifier {
                 }
             }, extraBottomInset: extraBottomInset)
             .onChange(of: store.saveFailedNotice, initial: true) { _, notice in
-                saveFailedMessage = notice.map { DSToastMessage(icon: IconKit.errorFill, text: $0) }
+                saveFailedMessage = notice.map { .notice($0, reason: nil, style: .failure) }
             }
             .onChange(of: store.transfers.downloadToast, initial: true) { _, message in
                 downloadMessage = message.map(downloadToastMessage)
             }
             .onChange(of: store.signedOutNotice, initial: true) { _, notice in
                 signedOutMessage = notice.map { text in
-                    .failure(text, detail: L10n.Error.accountsSignedOutHint, actionTitle: L10n.MacSettings.addAccount) {
+                    .notice(
+                        text,
+                        reason: L10n.Error.accountsSignedOutHint,
+                        style: .warning,
+                        actionTitle: L10n.MacSettings.addAccount
+                    ) {
                         store.send(.signedOutAddAccountButtonTapped)
                     }
                 }

@@ -30,13 +30,33 @@ struct SharedByMeRefreshTests {
 
         await store.send(.byMeRefreshRequested) {
             $0.segment = .byMe
-            $0.phases = [.byMe: .loading]
+            $0.phases = [.byMe: .loaded]
             $0.requestedShareFileIDs = []
         }
         await store.receive(\.sharesResponse) {
             $0.phases[.byMe] = .loaded
             $0.dataSources[.byMe] = .live
             $0.byMe = [share]
+        }
+        await store.receive(\.usersResponse)
+    }
+
+    @Test("A pull to refresh over a loaded, empty segment keeps its empty guide up instead of the skeleton")
+    func refreshKeepsALoadedEmptySegmentLoaded() async {
+        var state = SharedFeature.State(serverURL: TestHost.serverURL)
+        state.phases = [.byMe: .loaded, .withMe: .loaded]
+        let store = TestStore(initialState: state) {
+            SharedFeature()
+        } withDependencies: {
+            $0.filesClient.mySharedLinks = { _ in [] }
+            $0.filesClient.shareableUsers = { _ in [] }
+        }
+
+        await store.send(.refreshRequested) {
+            $0.phases = [.byMe: .loaded]
+        }
+        await store.receive(\.sharesResponse) {
+            $0.dataSources[.byMe] = .live
         }
         await store.receive(\.usersResponse)
     }

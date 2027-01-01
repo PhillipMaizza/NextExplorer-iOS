@@ -63,6 +63,7 @@ struct CreateUserSheet: View {
                         icon: IconKit.shield,
                         isOn: $store.isNewUserAdmin
                     )
+                    .dsCard()
                 }
             }
             .padding(.horizontal, Metrics.sheetHorizontalPadding)
@@ -165,7 +166,7 @@ private func sheetPreview(
         var sheet = UserManagementFeature.CreateUserState()
         sheet.email = "jane@"
         sheet.username = "jane"
-        sheet.errorMessage = L10n.UserManagement.errorEmailInvalid
+        sheet.phase = .failed(L10n.UserManagement.errorEmailInvalid)
         $0.createSheet = sheet
     }
 }

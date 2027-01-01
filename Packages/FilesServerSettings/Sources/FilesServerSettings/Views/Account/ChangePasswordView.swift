@@ -33,7 +33,7 @@ public struct ChangePasswordView: View {
                     DSNote(error, kind: .error)
                 }
                 if store.hasSucceeded {
-                    successBanner(L10n.ChangePassword.success)
+                    DSNote(L10n.ChangePassword.success, kind: .success)
                 }
 
                 if store.mode == .change {
@@ -98,17 +98,6 @@ public struct ChangePasswordView: View {
 
     private var confirmErrorText: String? {
         store.confirmError?.message
-    }
-
-    private func successBanner(_ text: String) -> some View {
-        Text(text)
-            .type(.body3(.regular), style: .success)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(Metrics.cardPadding)
-            .background(
-                RoundedRectangle(cornerRadius: Metrics.cardCornerRadius)
-                    .fill(Color.positive.opacity(.opacityFaint))
-            )
     }
 }
 

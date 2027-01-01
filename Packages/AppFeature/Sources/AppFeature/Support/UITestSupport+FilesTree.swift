@@ -55,8 +55,8 @@
                     try await Task.sleep(for: uploadStepDelay)
                     onProgress(Double(step) / Double(uploadSteps))
                 }
-                let size = (try? fileURL.resourceValues(forKeys: [.fileSizeKey]))?.fileSize ?? .zero
-                store.addFile(named: fileName, size: Int64(size), in: destination)
+                let size = fileURL.fileByteCount ?? .zero
+                store.addFile(named: fileName, size: size, in: destination)
             }
             client.deleteItems = { _, items, permanent, onProgress in
                 guard scenario == .slowOperations else { return store.delete(items, permanent: permanent) }

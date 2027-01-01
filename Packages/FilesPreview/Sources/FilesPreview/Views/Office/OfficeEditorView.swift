@@ -57,7 +57,14 @@ public struct OfficeEditorView: View {
                 OfficeWebView(launch: launch) { store.send(.editor($0)) }
                     .ignoresSafeArea(edges: .bottom)
             } else if let message = store.phase.errorMessage {
-                PreviewErrorView(message: message) { store.send(.retryButtonTapped) }
+                EmptyGuide(title: L10n.Common.loadFailedTitle, isEmbedded: true) {
+                    EmptyGuideTile(icon: IconKit.warning, tone: .negative)
+                } detail: {
+                    GuideBody(message)
+                    GuideButton(L10n.Common.retry) { store.send(.retryButtonTapped) }
+                        .padding(.top, .space4)
+                }
+                .padding(.horizontal, .space16)
             } else {
                 DSSpinner()
             }

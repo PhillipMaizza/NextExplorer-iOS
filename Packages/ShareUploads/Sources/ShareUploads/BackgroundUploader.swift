@@ -130,7 +130,7 @@ public final class BackgroundUploader: NSObject, @unchecked Sendable {
     func start(_ batch: UploadBatch) throws {
         // A batch of only big files has nothing for the system to send: the app takes them over.
         guard !batch.staged.isEmpty else {
-            try? FileManager.default.removeItem(at: batch.directory)
+            batch.directory.removeQuietly()
             postDeferredNotice(for: batch)
             return
         }
@@ -200,9 +200,9 @@ public final class BackgroundUploader: NSObject, @unchecked Sendable {
     public func discard(_ batch: UploadBatch) {
         batch.discardSeeds()
         for folder in batch.deferredFolders {
-            try? FileManager.default.removeItem(at: folder)
+            folder.removeQuietly()
         }
-        try? FileManager.default.removeItem(at: batch.directory)
+        batch.directory.removeQuietly()
     }
 
     func session(for identifier: String) -> URLSession {

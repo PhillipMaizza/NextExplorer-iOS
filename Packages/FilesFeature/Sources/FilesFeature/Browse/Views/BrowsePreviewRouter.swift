@@ -217,6 +217,7 @@ struct BrowsePreviewRouter: View {
             load: store.textLoad,
             onSave: { store.send(.preview(.textSaveButtonTapped($0))) },
             onRetry: { store.send(.preview(.textContentRetryButtonTapped)) },
+            onDownload: store.state.actions(for: item).canDownload ? { store.send(.downloadButtonTapped(item)) } : nil,
             // Opened from the gallery's Edit, closing goes back to the gallery on this file.
             onDismiss: { store.send(store.isPreviewEditing ? .preview(.previewEditorClosed) : .previewDismissed) },
             state: store.textPreview,
@@ -231,6 +232,7 @@ struct BrowsePreviewRouter: View {
                 message: L10n.TextPreview.conflictMessage,
                 confirmTitle: L10n.TextPreview.conflictOverwrite,
                 neutralTitle: L10n.TextPreview.conflictReload,
+                neutralStyle: .accentOutline,
                 role: .destructive,
                 onConfirm: { store.send(.preview(.textSaveOverwriteButtonTapped)) },
                 onNeutral: { store.send(.preview(.textSaveReloadButtonTapped)) },

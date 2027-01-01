@@ -96,7 +96,7 @@ extension BrowseFeature.State {
         case .document:
             return previewFileURL != nil || previewErrorMessage != nil
         case .text:
-            return textContent != nil || textEditorErrorMessage != nil
+            return textContent != nil || textPhase.errorMessage != nil || textSaveError != nil
         }
     }
 

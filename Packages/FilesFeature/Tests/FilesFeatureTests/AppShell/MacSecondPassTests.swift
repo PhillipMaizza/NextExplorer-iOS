@@ -234,8 +234,7 @@ import TestUtils
 
         @Test("An Open With copy takes the file's own name, is locked, and leaves the source alone")
         func openWithCopiesAreLockedAndLeaveTheSourceAlone() async throws {
-            let folder = FileManager.default.temporaryDirectory.appendingPathComponent(TestID.name(), isDirectory: true)
-            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            let folder = try temporaryFolder()
             defer { try? FileManager.default.removeItem(at: folder) }
             let source = folder.appendingPathComponent("hash-named-blob")
             try Data(TestValue.hello.utf8).write(to: source)

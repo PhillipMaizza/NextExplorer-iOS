@@ -296,4 +296,27 @@ struct MainTabShellTests: MainTabTestSupport {
         }
         #expect(folder.path == "/Docs")
     }
+
+    @Test("The transfer ring follows running and failed transfers and opens on the running queue")
+    func transferRingFollowsTheQueues() {
+        func upload(_ status: TransferJobStatus, progress: Double) -> UploadsFeature.UploadJob {
+            UploadsFeature.UploadJob(
+                id: UUID(0), fileURL: URL(fileURLWithPath: TestPath.tmpAText), fileName: TestFile.aText,
+                destination: TestFolder.inbox, progress: progress, status: status
+            )
+        }
+        let idle = makeState()
+        #expect(!idle.isTransferRingVisible)
+
+        let running = makeState { $0.uploads.jobs = [upload(.running, progress: 0.5)] }
+        #expect(running.isTransferRingVisible)
+        #expect(running.transferRingProgress == 0.5)
+        #expect(!running.hasTransferFailures)
+        #expect(running.transferSheetEntry == .uploads)
+
+        let failed = makeState { $0.uploads.jobs = [upload(.failed("x"), progress: 0)] }
+        #expect(failed.isTransferRingVisible)
+        #expect(failed.hasTransferFailures)
+        #expect(failed.transferSheetEntry == .uploads)
+    }
 }

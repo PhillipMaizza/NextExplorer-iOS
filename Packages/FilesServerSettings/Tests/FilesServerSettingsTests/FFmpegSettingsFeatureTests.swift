@@ -20,7 +20,8 @@ struct FFmpegSettingsFeatureTests {
     private func store(
         state: FFmpegSettingsFeature.State? = nil,
         settings: @escaping @Sendable () throws -> SystemSettings = { SystemSettings(ffmpeg: FFmpegSettings()) },
-        update: @escaping @Sendable (SystemSettingsPatch) throws -> SystemSettings = { _ in SystemSettings() }
+        update: @escaping @Sendable (SystemSettingsPatch) throws -> SystemSettings = { _ in SystemSettings() },
+        tools: [ServerCapability] = []
     ) -> Store {
         let fetchedURLs = fetchedURLs
         let patches = patches
@@ -31,6 +32,7 @@ struct FFmpegSettingsFeatureTests {
                 fetchedURLs.withValue { $0.append(url) }
                 return try settings()
             }
+            $0.filesClient.fetchCapabilities = { _ in tools }
             $0.filesClient.updateSystemSettings = { _, patch in
                 patches.withValue { $0.append(patch) }
                 return try update(patch)
@@ -59,9 +61,42 @@ struct FFmpegSettingsFeatureTests {
             $0.form.loaded = ffmpeg
             $0.form.draft = ffmpeg
         }
+        await store.receive(\.capabilitiesResponse.success)
 
         #expect(!store.state.isDirty)
         #expect(fetchedURLs.value == [serverURL])
+    }
+
+    @Test
+    func theDetectedVersionComesFromTheServerCapabilities() async {
+        let tools = [
+            ServerCapability(name: "ffmpeg", isAvailable: true, version: "7.1"),
+            ServerCapability(name: "ffprobe", isAvailable: false, version: "6.0"),
+        ]
+        let store = store(tools: tools)
+
+        await store.send(.onAppear) { $0.form.phase = .loading }
+        await store.receive(\.loadResponse.success) {
+            $0.form.phase = .loaded
+            $0.form.loaded = FFmpegSettings()
+        }
+        await store.receive(\.capabilitiesResponse.success) { $0.tools = tools }
+
+        #expect(store.state.detectedVersion(of: "ffmpeg") == "7.1")
+        #expect(store.state.detectedVersion(of: "ffprobe") == nil)
+    }
+
+    @Test(arguments: [
+        (SettingsFormPhase.loaded, true),
+        (.saving, true),
+        (.unavailable, false),
+        (.failed(L10n.Error.offline), false),
+    ])
+    func theFormShowsOnlyWhenTheServerAnswered(phase: SettingsFormPhase, showsForm: Bool) {
+        var state = FFmpegSettingsFeature.State(serverURL: serverURL)
+        state.form.phase = phase
+
+        #expect(state.form.showsForm == showsForm)
     }
 
     @Test
@@ -72,6 +107,7 @@ struct FFmpegSettingsFeatureTests {
         await store.receive(\.loadResponse.success) {
             $0.form.phase = .unavailable
         }
+        await store.receive(\.capabilitiesResponse.success)
     }
 
     @Test
@@ -80,6 +116,7 @@ struct FFmpegSettingsFeatureTests {
 
         await store.send(.onAppear) { $0.form.phase = .loading }
         await store.receive(\.loadResponse.failure) { $0.form.phase = .failed(L10n.Error.offline) }
+        await store.receive(\.capabilitiesResponse.success)
     }
 
     @Test
@@ -91,6 +128,7 @@ struct FFmpegSettingsFeatureTests {
 
         await store.send(.onAppear)
         await store.receive(\.loadResponse.failure) { $0.form.errorMessage = L10n.Error.timedOut }
+        await store.receive(\.capabilitiesResponse.success)
     }
 
     @Test
@@ -103,6 +141,7 @@ struct FFmpegSettingsFeatureTests {
         await store.receive(\.loadResponse.success) {
             $0.form.loaded = FFmpegSettings(ffprobePath: "/server")
         }
+        await store.receive(\.capabilitiesResponse.success)
 
         #expect(store.state.form.draft == FFmpegSettings(ffmpegPath: "/typed"))
     }

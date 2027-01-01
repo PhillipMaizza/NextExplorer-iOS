@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import FilesClient
+import FilesSupport
 import Foundation
 import Localization
 
@@ -15,6 +16,19 @@ public extension UploadsFeature.State {
         guard !jobs.isEmpty else { return nil }
         let inFlight = jobs.filter { $0.status == .running }.map(\.progress).reduce(0, +)
         return (Double(completedCount) + inFlight) / Double(jobs.count)
+    }
+
+    func queueLine(locale: Locale) -> String? {
+        let sizes = jobs.map { job -> (received: Int64, total: Int64) in
+            let total = job.size ?? 0
+            return (job.status == .completed ? total : Int64(Double(total) * job.progress), total)
+        }
+        return DownloadProgressText.queueLine(
+            received: sizes.reduce(0) { $0 + $1.received },
+            total: sizes.reduce(0) { $0 + $1.total },
+            secondsLeft: estimatedSecondsRemaining,
+            locale: locale
+        )
     }
 
     var estimatedSecondsRemaining: Double? {

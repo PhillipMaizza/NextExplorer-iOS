@@ -58,4 +58,14 @@ struct DownloadQueueLabelsTests {
         let failing = state([job(.failed("x"), id: 1), job(.completed, id: 2)]).queueSummary(locale: locale)
         #expect(failing.failure == TransferFailureText.downloads(1))
     }
+
+    @Test("The queue line adds up bytes over every job and stays empty until a size is known")
+    func queueLineSumsBytes() {
+        #expect(state([]).queueLine(locale: locale) == nil)
+        let line = state([job(.completed, id: 1), job(.queued, id: 2)]).queueLine(locale: locale)
+        #expect(line == L10n.DownloadQueue.bytesOf(
+            DownloadProgressText.bytes(2_000_000, locale: locale),
+            DownloadProgressText.bytes(4_000_000, locale: locale)
+        ))
+    }
 }

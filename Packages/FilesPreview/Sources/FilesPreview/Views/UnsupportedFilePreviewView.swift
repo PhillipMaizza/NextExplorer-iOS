@@ -57,7 +57,12 @@ public struct UnsupportedFilePreviewView: View {
         #if os(macOS)
             MacNoPreviewPage(item: item, source: systemShare)
         #else
-            FileSummaryView(item: item, message: L10n.UnsupportedPreview.cannotOpen)
+            FileSummaryView(
+                item: item,
+                message: L10n.UnsupportedPreview.cannotOpen,
+                messageKind: .error,
+                messageAction: onDownload.map { (L10n.UnsupportedPreview.downloadInstead, $0) }
+            )
         #endif
     }
 }

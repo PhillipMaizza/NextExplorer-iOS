@@ -37,6 +37,6 @@ struct MainTabSessionStartTests: MainTabTestSupport {
         await store.receive(\.settings.preferences.preferencesResponse.success) {
             $0.settings.filePreferences.preferencesPhase = .loaded
         }
-        #expect(!store.state.isOfflineBarVisible)
+        #expect(!store.state.isOfflineFailureVisible)
     }
 }

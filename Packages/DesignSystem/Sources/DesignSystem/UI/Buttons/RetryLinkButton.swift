@@ -14,7 +14,7 @@ public struct RetryLinkButton: View {
     public var body: some View {
         Button(action: action) {
             Text(L10n.Common.retry)
-                .type(.label3, style: .link)
+                .type(.body3(.semibold), style: .link)
                 .padding(.top, .space8)
         }
         .buttonStyle(DSPressableButtonStyle())

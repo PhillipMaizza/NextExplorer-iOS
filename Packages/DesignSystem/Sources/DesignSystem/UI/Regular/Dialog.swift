@@ -58,7 +58,7 @@ public struct FormSheet<Content: View, Below: View>: View {
     var destructiveTitle: String?
     var onDestructive: () -> Void = {}
     var width: CGFloat = Metrics.width
-    var layout = FormSheetLayout.columns
+    var layout = FormSheetLayout.platformDefault
     let onCancel: () -> Void
     let onConfirm: () -> Void
     @ViewBuilder let content: () -> Content
@@ -80,7 +80,7 @@ public struct FormSheet<Content: View, Below: View>: View {
         destructiveTitle: String? = nil,
         onDestructive: @escaping () -> Void = {},
         width: CGFloat = FormSheetMetrics.width,
-        layout: FormSheetLayout = .columns,
+        layout: FormSheetLayout = .platformDefault,
         onCancel: @escaping () -> Void,
         onConfirm: @escaping () -> Void,
         @ViewBuilder content: @escaping () -> Content,
@@ -174,7 +174,7 @@ public extension FormSheet where Below == EmptyView {
         destructiveTitle: String? = nil,
         onDestructive: @escaping () -> Void = {},
         width: CGFloat = FormSheetMetrics.width,
-        layout: FormSheetLayout = .columns,
+        layout: FormSheetLayout = .platformDefault,
         onCancel: @escaping () -> Void,
         onConfirm: @escaping () -> Void,
         @ViewBuilder content: @escaping () -> Content

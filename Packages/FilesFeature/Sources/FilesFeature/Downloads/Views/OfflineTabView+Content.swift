@@ -47,6 +47,8 @@ extension OfflineTabView {
                         selectedPaths: store.selectedPinnedPaths,
                         zoom: zoom,
                         onOpen: pinnedTapped,
+                        onRename: renamePinned,
+                        launchFolder: pinnedLaunchFolder,
                         onRemove: removePinned
                     )
                 }
@@ -98,8 +100,22 @@ extension OfflineTabView {
             selectedPaths: store.selectedPinnedPaths,
             zoom: zoom,
             onOpen: pinnedTapped,
+            onRename: renamePinned,
+            launchFolder: pinnedLaunchFolder,
             onRemove: removePinned
         )
+    }
+
+    func pinnedLaunchFolder(_ root: OfflinePinnedRoot) -> LaunchFolderOption? {
+        guard root.isDirectory else { return nil }
+        return LaunchFolderOption(
+            isLaunchFolder: store.launchFolder == root.path,
+            onToggle: { store.send(.pinnedLaunchFolderToggleButtonTapped(root)) }
+        )
+    }
+
+    func renamePinned(_ root: OfflinePinnedRoot) {
+        store.send(.pinnedRename(.renameButtonTapped(root)))
     }
 
     func removePinned(path: String) {

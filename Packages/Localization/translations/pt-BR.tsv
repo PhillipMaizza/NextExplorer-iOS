@@ -202,6 +202,7 @@ downloads.errorMissing	Não foi possível encontrar esse arquivo.
 downloads.errorGeneric	Não foi possível concluir essa ação.
 unsupportedPreview.genericType	Arquivo
 unsupportedPreview.cannotOpen	Esta app não consegue abrir este tipo de arquivo.
+unsupportedPreview.downloadInstead	Baixar em vez disso
 unsupportedPreview.noPreview	Sem pré-visualização para arquivos %@
 uploads.navigationTitle	Envios
 uploads.menuTitle	Enviar
@@ -274,7 +275,7 @@ shared.metaDownloads	Downloads
 shared.metaReceived	Recebido
 shared.expiredFooter	Este link parou de funcionar em %@. Defina uma nova data para reativá-lo.
 shared.controlsShare	%@ controla este compartilhamento.
-shared.listFooter	Toque em um compartilhamento para ver tudo sobre ele. O botão de link copia sem abrir.
+shared.listFooter	Toque em um compartilhamento para ver tudo sobre ele.\nO botão de link copia sem abrir.
 shared.publicLink	Link público
 shared.people	Pessoas
 shared.canEdit	pode editar
@@ -407,12 +408,13 @@ uploadSettings.saveButton	Salvar as alterações
 ffmpegSettings.navigationTitle	FFmpeg
 ffmpegSettings.subtitle	Escolha os executáveis do FFmpeg e do FFprobe usados nas miniaturas e nos metadados de mídia.
 ffmpegSettings.containerPathHelp	Informe caminhos absolutos visíveis dentro do contêiner do aplicativo. Para usar binários do host, monte-os no contêiner primeiro.
-ffmpegSettings.ffmpegPath	Caminho do executável do FFmpeg
-ffmpegSettings.ffprobePath	Caminho do executável do FFprobe
+ffmpegSettings.ffmpegPath	Caminho do executável
+ffmpegSettings.ffprobePath	Caminho do executável
 ffmpegSettings.invalid	Os dois caminhos devem ser caminhos absolutos do contêiner e começar com /.
 ffmpegSettings.defaultHelp	Deixe um caminho vazio para usar FFMPEG_PATH ou FFPROBE_PATH do ambiente e, depois, o executável incluído. As alterações valem imediatamente.
 ffmpegSettings.unavailable	As configurações do FFmpeg só estão disponíveis para administradores.
 ffmpegSettings.saveButton	Salvar as alterações
+ffmpegSettings.detected	Detectado %@
 searchIndexSettings.navigationTitle	Índice de busca
 searchIndexSettings.subtitle	Exclua caminhos da indexação de conteúdo.
 searchIndexSettings.running	Manter um índice de busca
@@ -705,7 +707,6 @@ permissions.sectionMode	Modo
 permissions.numericLabel	Numérico
 permissions.applyToEnclosed	Aplicar aos itens contidos
 permissions.applyPermissions	Aplicar permissões
-permissions.sectionOwnership	Propriedade
 permissions.fieldOwner	Proprietário
 permissions.fieldGroup	Grupo
 permissions.ownershipNote	Alterar a propriedade normalmente requer privilégios de root ou de administrador no servidor.
@@ -1222,6 +1223,8 @@ apiTokens.expiryNever	Nunca
 apiTokens.expiryYear	Em 1 ano
 apiTokens.fieldAccess	Acesso
 apiTokens.fieldExpiry	Expira
+apiTokens.fieldLastUsed	Último uso
+apiTokens.fieldCreated	Criado
 apiTokens.fieldName	Nome
 apiTokens.fieldPassword	Sua senha
 apiTokens.formTitle	Novo token de API
@@ -1249,6 +1252,7 @@ apiTokens.revokeMessage	Tudo o que usa “%@” vai parar de funcionar imediatam
 apiTokens.revokeTitle	Revogar token?
 apiTokens.scopeRead	Somente leitura
 apiTokens.scopeWrite	Leitura e gravação
+apiTokens.scopeWriteWarning	Um token de leitura e gravação pode criar, alterar e excluir arquivos com o seu acesso. Mantenha-o em segredo.
 changePassword.addIntro	Esta conta entra com login único (SSO) e ainda não tem senha. Adicione uma para também entrar com seu e-mail ou nome de usuário.
 changePassword.addNavigationTitle	Adicionar senha
 changePassword.addSubmitButton	Adicionar senha
@@ -1459,6 +1463,8 @@ login.schemeHttpDetail	Sem criptografia, só redes locais
 login.schemeAccessibility	Tipo de conexão
 login.continueButton	Continuar
 apiTokens.badgeExpired	Expirado
+apiTokens.badgeExpiresSoon	Expira em breve
+apiTokens.badgeActive	Ativo
 common.decrease	Diminuir
 common.increase	Aumentar
 common.moreInfo	Mais informações
@@ -1594,6 +1600,9 @@ macSettings.anotherServer	Outro servidor
 macSettings.anotherServerDetail	Digite o endereço de um servidor
 login.errorAccountAlreadyAdded	Você já está conectado como %@. Mude para essa conta.
 common.saveFailed	Não foi possível salvar. Tente novamente.
+common.saveFailedTitle	Não foi possível salvar
+common.loadFailedTitle	Não foi possível carregar
+common.unavailableTitle	Permissão negada
 dialog.keepFiles	Manter arquivos
 dialog.staySignedIn	Continuar conectado
 error.serverCertificateNotTrusted	O certificado deste servidor não é confiável. Saia e entre novamente para revisá-lo.
@@ -1619,3 +1628,18 @@ excludedPaths.newPath	Adicionar um novo caminho
 common.defaultValue	Padrão: %@
 settings.otherAccounts#one	%lld outra conta
 settings.otherAccounts#other	%lld outras contas
+browse.searchEverywhereTitle	Não está aqui?
+browse.searchEverywhereSubtitle	Buscar “%@” em todas as pastas
+transfers.title	Transferências
+transfers.downloads	Downloads
+transfers.retryAllFailed	Tentar novamente todas as falhas
+textPreview.saveFailedTitle	Não foi possível salvar
+textPreview.saveFailedMessage	Suas alterações ainda estão aqui.
+browse.launchFolderChangeTitle	Alterar a pasta inicial?
+browse.launchFolderChangeMessage	A pasta inicial é %@. Ela passará a ser %@.
+browse.launchFolderChangeConfirm	Alterar pasta inicial
+browse.launchFolderChangeKeep	Manter a antiga
+browse.launchFolderInfoTitle	Pasta inicial
+browse.launchFolderInfoMessage	Esta pasta abre ao iniciar o app. Para alterá-la, escolha Abrir ao iniciar no menu Mais de outra pasta.
+settings.toggleShowExtensionWhenRenaming	Mostrar extensão ao renomear
+settings.toggleShowExtensionWhenRenamingInfo	Os campos de renomear escondem a extensão do arquivo, como .pdf, e a repõem ao salvar, para que renomear não mude o tipo do arquivo por engano. Ative para ver e editar a extensão.

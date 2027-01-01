@@ -40,7 +40,13 @@ extension BrowseContentView {
                                 shareNames: store.receivedShareNames,
                                 onOpen: { store.send(.searchResultButtonTapped($0)) },
                                 onInspect: { store.send(.searchResultInspected($0)) },
-                                onShowInFolder: { store.send(.searchResultEnclosingFolderButtonTapped($0)) }
+                                onShowInFolder: { store.send(.searchResultEnclosingFolderButtonTapped($0)) },
+                                launchFolder: { result in
+                                    LaunchFolderOption(
+                                        isLaunchFolder: store.launchFolder == result.id,
+                                        onToggle: { store.send(.launchFolderToggled(result.actionItem)) }
+                                    )
+                                }
                             ) {
                                 if BrowseSearchFooter.isShown(store, isRegular: true) {
                                     BrowseSearchFooter(store: store, isRegular: true)
@@ -114,7 +120,14 @@ extension BrowseContentView {
                 searchText: $store.searchQuery.sending(\.search.searchQueryChanged),
                 shouldFadeIntoContent: viewMode != .table,
                 isSearchPending: store.isSearchPending,
-                inspector: store.inspectorToggle
+                inspector: store.inspectorToggle,
+                titleBadge: store.isLaunchFolderOpen
+                    ? TitleBadge(
+                        icon: IconKit.homeFill,
+                        label: L10n.Browse.launchFolderInfoTitle,
+                        onTap: { store.send(.launchFolderBadgeTapped) }
+                    )
+                    : nil
             ) {
                 BrowseSearchHeaderExtras(store: store)
             }
@@ -128,6 +141,7 @@ extension BrowseContentView {
                 uploads: uploadPicker,
                 isGrid: viewModeRaw == BrowseViewMode.grid.rawValue
             ))
+            .transferRingToolbar()
             .toolbar {
                 BrowseCompactToolbar(
                     store: store,

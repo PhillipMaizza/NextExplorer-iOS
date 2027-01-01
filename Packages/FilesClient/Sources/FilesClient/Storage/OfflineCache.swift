@@ -41,17 +41,7 @@ enum OfflineCache {
         guard let rootURL = root() else { return nil }
         let directory = rootURL.appendingPathComponent(scope.sha256Hex(), isDirectory: true)
         guard create else { return directory }
-        do {
-            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        } catch {
-            return nil
-        }
-        var mutable = directory
-        var values = URLResourceValues()
-        values.isExcludedFromBackup = true
-        try? mutable.setResourceValues(values)
-        FileProtection.apply(to: directory)
-        return directory
+        return FileProtection.createHardenedDirectory(at: directory) ? directory : nil
     }
 
     private static func slotDirectory(
@@ -134,7 +124,7 @@ enum OfflineCache {
             // A new slot without its files could never be listed, sized or removed; an earlier copy
             // stays, so a failed refresh never costs the file already kept.
             if !hadCopy {
-                try? FileManager.default.removeItem(at: slot.directory)
+                slot.directory.removeQuietly()
             }
             throw error
         }
@@ -202,7 +192,7 @@ enum OfflineCache {
     static func removeAll() {
         OfflineManifestState.shared.remove(scope: nil) {
             guard let rootURL = root(), FileManager.default.fileExists(atPath: rootURL.path) else { return }
-            try? FileManager.default.removeItem(at: rootURL)
+            rootURL.removeQuietly()
         }
     }
 
@@ -212,7 +202,7 @@ enum OfflineCache {
         OfflineManifestState.shared.remove(scope: scope) {
             guard let directory = scopeDirectory(create: false, scope: scope),
                   FileManager.default.fileExists(atPath: directory.path) else { return }
-            try? FileManager.default.removeItem(at: directory)
+            directory.removeQuietly()
         }
     }
 
@@ -237,7 +227,7 @@ enum OfflineCache {
             )) ?? []
             let size = contents
                 .filter { $0.lastPathComponent != metaSidecarName && $0.lastPathComponent != pathSidecarName }
-                .reduce(Int64(0)) { $0 + Int64((try? $1.resourceValues(forKeys: [.fileSizeKey]))?.fileSize ?? 0) }
+                .reduce(Int64(0)) { $0 + ($1.fileByteCount ?? 0) }
             entries.append((path, size))
         }
         return entries
@@ -278,7 +268,7 @@ enum OfflineCache {
                 from: $0
             ) }
             guard let directory, roots.keeps(directory.path) else {
-                try? FileManager.default.removeItem(at: file)
+                file.removeQuietly()
                 continue
             }
         }
@@ -298,7 +288,7 @@ enum OfflineCache {
 
     private static func removeSlot(forPath path: String) {
         guard let directory = slotDirectory(forPath: path, create: false) else { return }
-        try? FileManager.default.removeItem(at: directory)
+        directory.removeQuietly()
     }
 
     /// Takes one path off the device: unpins it, or leaves it out of the pinned folder keeping it,
@@ -329,9 +319,9 @@ enum OfflineCache {
     /// Size of the pinned copy for `path` regardless of freshness, or nil when none is stored.
     static func localFileSize(forPath path: String) -> Int64? {
         guard let url = localURL(forPath: path),
-              let size = try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize
+              let size = url.fileByteCount
         else { return nil }
-        return Int64(size)
+        return size
     }
 
     /// Prunes the slots no pinned root covers any more (orphans of an unpinned root). A pinned file

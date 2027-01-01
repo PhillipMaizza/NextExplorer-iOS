@@ -165,6 +165,7 @@ public struct SharedView<FolderStack: ViewModifier, Peek: ViewModifier>: View {
             }
             .animation(DSMotion.stateFade, value: store.dataSources[store.segment])
             .prefersToolbarItemsInVerticalBar()
+            .transferRingToolbar()
         #if os(iOS)
             .toolbar {
                 if !isRegularLayout {

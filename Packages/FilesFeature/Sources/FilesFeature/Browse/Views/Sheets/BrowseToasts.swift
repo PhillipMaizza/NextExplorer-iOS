@@ -11,15 +11,24 @@ struct BrowseToasts: ViewModifier {
     let isInPreview: Bool
     let extraBottomInset: CGFloat
 
+    private var placement: DSToastPlacement {
+        isInPreview ? .screen : .host
+    }
+
     private var isFrontmost: Bool {
         (store.previewItem != nil) == isInPreview
     }
 
     func body(content: Content) -> some View {
         content
-            .dsToast(messageBinding, extraBottomInset: extraBottomInset)
-            .dsToast(progressBinding, extraBottomInset: extraBottomInset)
-            .modifier(BrowseOperationProgress(store: store, bottomInset: extraBottomInset, isEnabled: isFrontmost))
+            .dsToast(messageBinding, extraBottomInset: extraBottomInset, placement: placement)
+            .dsToast(progressBinding, extraBottomInset: extraBottomInset, placement: placement)
+            .modifier(BrowseOperationProgress(
+                store: store,
+                bottomInset: extraBottomInset,
+                isEnabled: isFrontmost,
+                placement: placement
+            ))
     }
 
     private var messageBinding: Binding<DSToastMessage?> {
@@ -33,14 +42,11 @@ struct BrowseToasts: ViewModifier {
         )
     }
 
-    /// Read only from the store's perspective: `fileActionProgressMessage` clears itself once
-    /// the extract or compress effect resolves, so there is nothing for the view to write back:
-    /// the toast has no auto dismiss timer to fire early either (`DSToastMessage.progress`
-    /// sets `isPersistent`), so the setter is genuinely never called in practice.
+    /// The extract or compress card: the X only hides it, the work keeps running until its effect resolves.
     private var progressBinding: Binding<DSToastMessage?> {
-        Binding(
-            get: { isFrontmost ? store.fileActionProgressMessage.map(DSToastMessage.progress) : nil },
-            set: { _ in }
+        .presented(
+            isFrontmost ? store.shownFileActionProgressMessage.map(DSToastMessage.progress) : nil,
+            onDismiss: { store.send(.archive(.progressCardCloseButtonTapped)) }
         )
     }
 

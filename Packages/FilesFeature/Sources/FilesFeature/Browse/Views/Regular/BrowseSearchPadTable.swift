@@ -18,6 +18,7 @@
         let onOpen: (SearchResultItem) -> Void
         let onInspect: (SearchResultItem) -> Void
         let onShowInFolder: (SearchResultItem) -> Void
+        let launchFolder: (SearchResultItem) -> LaunchFolderOption
         @ViewBuilder let footer: () -> Footer
 
         private enum Column: Hashable {
@@ -70,6 +71,7 @@
                     onOpen: { onOpen(result) },
                     onInfo: { onInspect(result) },
                     onShowInFolder: { onShowInFolder(result) },
+                    launchFolder: launchFolder(result),
                     fileActions: { EmptyView() }
                 )
             } swipeActions: { _ in
@@ -151,7 +153,8 @@
             shareNames: state.receivedShareNames,
             onOpen: { _ in },
             onInspect: { _ in },
-            onShowInFolder: { _ in }
+            onShowInFolder: { _ in },
+            launchFolder: { _ in LaunchFolderOption(isLaunchFolder: false, onToggle: {}) }
         ) { EmptyView() }
             .frame(width: 900, height: 500)
             .background(Color.regularCard)
@@ -181,7 +184,8 @@
             shareNames: state.receivedShareNames,
             onOpen: { _ in },
             onInspect: { _ in },
-            onShowInFolder: { _ in }
+            onShowInFolder: { _ in },
+            launchFolder: { _ in LaunchFolderOption(isLaunchFolder: false, onToggle: {}) }
         ) { EmptyView() }
             .frame(width: 620, height: 500)
             .background(Color.regularCard)

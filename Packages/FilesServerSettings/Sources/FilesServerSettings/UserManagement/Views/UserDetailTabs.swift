@@ -225,6 +225,15 @@ struct VolumesTabView: View {
             Card(L10n.UserDetail.sectionAssignedVolumes) {
                 if store.phase == .loading {
                     DSSpinner().frame(maxWidth: .infinity, alignment: .center).padding(.vertical, .space8)
+                } else if let message = store.phase.errorMessage, store.volumes.isEmpty {
+                    DSNote(
+                        message,
+                        kind: .error,
+                        title: L10n.Common.loadFailedTitle,
+                        actionTitle: L10n.Common.retry,
+                        actionStyle: .link,
+                        action: { store.send(.load) }
+                    )
                 } else if store.volumes.isEmpty {
                     VStack(spacing: .space4) {
                         Text(L10n.UserDetail.volumesNone).type(.body3(.regular), style: .secondary)
@@ -242,12 +251,6 @@ struct VolumesTabView: View {
                 }
                 .padding(.top, .space4)
             }
-
-            Text(L10n.UserDetail.volumesFootnote)
-                .type(.body3(.regular), style: .secondary)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(Metrics.cardPadding)
-                .background(RoundedRectangle(cornerRadius: Metrics.cardCornerRadius).fill(Color.accent.opacity(0.08)))
         }
     }
 

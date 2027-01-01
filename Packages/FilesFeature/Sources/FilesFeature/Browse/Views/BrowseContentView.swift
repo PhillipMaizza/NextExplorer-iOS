@@ -27,6 +27,7 @@ struct BrowseContentView: View {
     /// Observed only to refresh the offline badges when a download completes.
     @AppStorage(AppStorageKeys.browseViewMode) var viewModeRaw = BrowseViewMode.list.rawValue
     @AppStorage(AppStorageKeys.keepClipboardAfterCopy) var shouldKeepClipboardPreference = false
+    @AppStorage(AppStorageKeys.showExtensionWhenRenaming) var shouldShowExtensionWhenRenaming = false
     /// Counts finished pulls to refresh, only as a `.hapticFeedback` trigger.
     @State var refreshCount = 0
     @State var photosSelection: [PhotosPickerItem] = []
@@ -96,13 +97,18 @@ struct BrowseContentView: View {
             .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.bottom } action: { bottomSafeInset = $0 }
             .dsSheet(item: $store.scope(state: \.uploads.uploadReview, action: \.uploads.uploadReview)) { reviewStore in
                 UploadReviewView(store: reviewStore, preview: PickedFilePreview.init) { file, onConfirm, onCancel in
-                    NameInputSheet(
+                    let naming = RenameNaming(
+                        name: file.fileName,
+                        isDirectory: false,
+                        showsExtension: shouldShowExtensionWhenRenaming
+                    )
+                    return NameInputSheet(
                         icon: IconKit.rename,
                         title: L10n.Browse.renameTitle,
                         label: L10n.Browse.renameLabel,
                         placeholder: L10n.Browse.renameNamePlaceholder,
                         confirmTitle: L10n.Common.save,
-                        initialName: file.fileName,
+                        initialName: naming.initialName,
                         isBusy: false,
                         additionalRule: { [files = reviewStore.files] name in
                             FileNameValidation.takenMessage(
@@ -111,7 +117,7 @@ struct BrowseContentView: View {
                                 except: file.pickerItem.id
                             )
                         },
-                        onConfirm: onConfirm,
+                        onConfirm: { onConfirm(naming.saved($0)) },
                         onCancel: onCancel
                     )
                 }

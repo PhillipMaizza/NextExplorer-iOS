@@ -90,7 +90,8 @@ public struct PreviewCoverFeature {
             state.host = nil
             return .send(.delegate(.removed))
 
-        case .openFolder, .openPath, .revealInFolder, .favoritesChanged, .uploadRequested,
+        case .openFolder, .openPath, .revealInFolder, .favoritesChanged, .launchFolderToggleRequested,
+             .launchFolderInfoRequested, .uploadRequested,
              .directoryContentsChanged, .openDownloadsButtonTapped, .openTrashButtonTapped, .keptFolderEmptied,
              .contentsChanged, .listingAnswered:
             return .none

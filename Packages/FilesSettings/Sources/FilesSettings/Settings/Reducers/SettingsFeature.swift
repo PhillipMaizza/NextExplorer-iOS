@@ -53,6 +53,7 @@ public struct SettingsFeature {
         public enum Prompt: Equatable, Sendable {
             case discardChanges
             case licenses
+            case renameExtensionInfo
         }
 
         @Shared(.appStorage(AppStorageKeys.macSettingsPane)) var macCategory = SettingsCategory.appearance
@@ -129,6 +130,7 @@ public struct SettingsFeature {
         case selectionDiscardCancelled
         case discardPromptRequested
         case licensesButtonTapped
+        case renameExtensionInfoButtonTapped
         case promptDismissed(State.Prompt)
         case macWindowAppeared
         case macWindowDisappeared

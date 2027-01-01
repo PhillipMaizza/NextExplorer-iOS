@@ -27,6 +27,7 @@ let package = Package(
         .package(path: "../Localization"),
         .package(path: "../NetworkClient"),
         .package(path: "../ShareUploads"),
+        .package(path: "../ShareExtensionFeature"),
         .package(url: "https://github.com/pointfreeco/swift-composable-architecture", from: "1.17.0"),
     ],
     targets: [
@@ -50,6 +51,7 @@ let package = Package(
                 "Localization",
                 "NetworkClient",
                 "ShareUploads",
+                .product(name: "ShareExtensionFeature", package: "ShareExtensionFeature"),
                 .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
             ],
             swiftSettings: [.swiftLanguageMode(.v6)]
@@ -57,6 +59,7 @@ let package = Package(
         .testTarget(
             name: "AppFeatureTests",
             dependencies: [
+                .product(name: "ShareExtensionFeature", package: "ShareExtensionFeature"),
                 "TipJarFeature",
                 "FilesSupport",
                 "TestUtils",

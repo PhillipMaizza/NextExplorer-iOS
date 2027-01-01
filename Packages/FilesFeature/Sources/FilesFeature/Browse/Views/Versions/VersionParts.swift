@@ -24,10 +24,10 @@
                         .lineLimit(1)
                     if let badge {
                         Text(badge)
-                            .type(.caption(.semibold), style: .secondary)
+                            .type(.caption(.semibold), style: .link)
                             .padding(.horizontal, Metrics.badgeHorizontalPadding)
                             .padding(.vertical, Metrics.badgeVerticalPadding)
-                            .background(Capsule().fill(Color.secondaryDS.opacity(.opacityWash)))
+                            .background(Capsule().fill(Color.accent.opacity(.opacityWash)))
                     }
                 }
                 Text(subtitle)

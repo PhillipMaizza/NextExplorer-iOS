@@ -7,6 +7,9 @@ common.decrease	Decrease
 common.increase	Increase
 common.save	Save
 common.saveFailed	Couldn't save. Try again.
+common.saveFailedTitle	Couldn't save
+common.loadFailedTitle	Couldn't load
+common.unavailableTitle	Permission denied
 common.edit	Edit
 common.create	Create
 common.retry	Try Again
@@ -236,6 +239,7 @@ downloads.errorGeneric	Couldn't complete that action.
 # ---- unsupported file preview ----
 unsupportedPreview.genericType	File
 unsupportedPreview.cannotOpen	This app can't open this type of file.
+unsupportedPreview.downloadInstead	Download it instead
 unsupportedPreview.noPreview	No preview for %@ files
 
 # ---- uploads ----
@@ -355,7 +359,7 @@ shared.metaDownloads	Downloads
 shared.metaReceived	Received
 shared.expiredFooter	This link stopped working on %@. Set a new date to bring it back.
 shared.controlsShare	%@ controls this share.
-shared.listFooter	Tap a share for everything about it. The link button copies without opening.
+shared.listFooter	Tap a share for everything about it.\nThe link button copies without opening.
 shared.publicLink	Public link
 shared.people	People
 shared.canEdit	can edit
@@ -462,14 +466,16 @@ uploadSettings.saveButton	Save Changes
 ffmpegSettings.navigationTitle	FFmpeg
 ffmpegSettings.subtitle	Choose the FFmpeg and FFprobe executables used for media previews and metadata.
 ffmpegSettings.containerPathHelp	Enter absolute paths visible inside the application container. To use host binaries, bind-mount them into the container first.
-ffmpegSettings.ffmpegPath	FFmpeg Executable Path
-ffmpegSettings.ffprobePath	FFprobe Executable Path
+ffmpegSettings.ffmpegPath	Executable path
+ffmpegSettings.ffprobePath	Executable path
 ffmpegSettings.ffmpegPlaceholder	/usr/local/bin/ffmpeg
 ffmpegSettings.ffprobePlaceholder	/usr/local/bin/ffprobe
 ffmpegSettings.invalid	Both paths must be absolute container paths beginning with /.
 ffmpegSettings.defaultHelp	Leave a path empty to use FFMPEG_PATH or FFPROBE_PATH from the environment, then the bundled executable. Changes apply immediately.
 ffmpegSettings.unavailable	FFmpeg settings are only available to administrators.
 ffmpegSettings.saveButton	Save Changes
+ffmpegSettings.ffprobeTitle	FFprobe
+ffmpegSettings.detected	Detected %@
 
 # ---- admin: search index ----
 searchIndexSettings.navigationTitle	Search Index
@@ -700,6 +706,8 @@ settings.toggleOpenInOnlyOfficeFooter	When off, documents, spreadsheets and pres
 settings.toggleHaptics	Haptics
 settings.toggleShowThumbnails	Show Thumbnails
 settings.toggleShowExtensions	Show Filename Extensions
+settings.toggleShowExtensionWhenRenaming	Show Extension When Renaming
+settings.toggleShowExtensionWhenRenamingInfo	Rename fields hide the file extension, such as .pdf, and put it back when you save, so a rename can't change a file's type by accident. Turn this on to see and edit the extension.
 settings.toggleShowTabLabels	Show Tab Labels
 settings.toggleKeepClipboard	Keep Items After Paste
 settings.toggleKeepClipboardSubtitle	Copied items stay ready to paste into another folder. Moved items always clear.
@@ -821,7 +829,6 @@ permissions.sectionMode	Mode
 permissions.numericLabel	Numeric
 permissions.applyToEnclosed	Apply to enclosed items
 permissions.applyPermissions	Apply Permissions
-permissions.sectionOwnership	Ownership
 permissions.fieldOwner	Owner
 permissions.fieldGroup	Group
 permissions.ownershipNote	Changing ownership usually needs root or admin privileges on the server.
@@ -1098,12 +1105,15 @@ twoFactor.manageButton	Manage
 apiTokens.navigationTitle	API Tokens
 apiTokens.intro	API tokens let scripts and other tools use your account without your password. A token only does what its access allows, and you can revoke it at any time.
 apiTokens.badgeExpired	Expired
+apiTokens.badgeExpiresSoon	Expires soon
+apiTokens.badgeActive	Active
 apiTokens.emptyTitle	No API tokens
 apiTokens.emptyMessage	Create one to let a script use your account.
 apiTokens.newButton	New Token
 apiTokens.limitReached	You have reached the limit of %lld tokens. Revoke one to create another.
 apiTokens.scopeRead	Read only
 apiTokens.scopeWrite	Read and write
+apiTokens.scopeWriteWarning	A read and write token can create, change and delete files with your access. Keep it secret.
 apiTokens.created	Created %@
 apiTokens.lastUsed	Last used %@
 apiTokens.lastUsedFrom	Last used %1$@ from %2$@
@@ -1119,6 +1129,8 @@ apiTokens.fieldName	Name
 apiTokens.namePlaceholder	For example, backup script
 apiTokens.fieldAccess	Access
 apiTokens.fieldExpiry	Expires
+apiTokens.fieldLastUsed	Last used
+apiTokens.fieldCreated	Created
 apiTokens.expiry30	In 30 days
 apiTokens.expiry90	In 90 days
 apiTokens.expiryYear	In 1 year
@@ -1735,6 +1747,12 @@ browse.actionOpenAtLaunch	Open at Launch
 browse.actionStopOpeningAtLaunch	Stop Opening at Launch
 browse.launchFolderSet	%@ opens at launch
 browse.launchFolderMissing	%@ is gone, so the nearest folder above it opened.
+browse.launchFolderInfoTitle	Home Folder
+browse.launchFolderInfoMessage	This folder opens when you launch the app. To change it, choose Open at Launch in the more menu of another folder.
+browse.launchFolderChangeTitle	Change the home folder?
+browse.launchFolderChangeMessage	The home folder is set to %@. It will be set to %@.
+browse.launchFolderChangeConfirm	Change Home Folder
+browse.launchFolderChangeKeep	Keep the Old One
 settings.rowOpensAtLaunch	Opens at Launch
 settings.launchFolderTopLevel	Top Level
 settings.launchFolderClear	Clear
@@ -1753,3 +1771,10 @@ fileInfo.quickShowInFolder	Show in Folder
 # Dialog buttons: each names what it does
 dialog.keepFiles	Keep files
 dialog.staySignedIn	Stay signed in
+browse.searchEverywhereTitle	Not here?
+browse.searchEverywhereSubtitle	Search all folders for “%@”
+transfers.title	Transfers
+transfers.downloads	Downloads
+transfers.retryAllFailed	Retry all failed
+textPreview.saveFailedTitle	Couldn't save
+textPreview.saveFailedMessage	Your changes are still here.

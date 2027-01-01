@@ -11,18 +11,26 @@ struct SearchResultMenu: View {
     let result: SearchResultItem
     let onOpen: () -> Void
     let onShowInFolder: () -> Void
+    var launchFolder: LaunchFolderOption?
 
     var body: some View {
         MenuAction(L10n.Browse.open, result.outlineIcon, action: onOpen)
-        SearchResultLocationMenu(result: result, onShowInFolder: onShowInFolder)
+        SearchResultLocationMenu(result: result, onShowInFolder: onShowInFolder, launchFolder: launchFolder)
     }
 }
 
 struct SearchResultLocationMenu: View {
     let result: SearchResultItem
     let onShowInFolder: () -> Void
+    var launchFolder: LaunchFolderOption?
 
     var body: some View {
+        if result.isDirectory, let launchFolder {
+            LaunchFolderMenuButton(
+                toggle: LaunchFolderToggle(isLaunchFolder: launchFolder.isLaunchFolder),
+                onToggle: launchFolder.onToggle
+            )
+        }
         MenuAction(L10n.Browse.showInEnclosingFolder, IconKit.folder, action: onShowInFolder)
         MenuAction(L10n.Menu.copyPath, IconKit.copy) { PlatformPasteboard.copy(result.id) }
     }
@@ -34,6 +42,7 @@ struct MacSearchHitMenu<FileActions: View>: View {
     let onOpen: () -> Void
     let onInfo: () -> Void
     let onShowInFolder: () -> Void
+    var launchFolder: LaunchFolderOption?
     @ViewBuilder let fileActions: () -> FileActions
 
     var body: some View {
@@ -44,7 +53,7 @@ struct MacSearchHitMenu<FileActions: View>: View {
             MenuAction(L10n.Browse.actionGetInfo, IconKit.info, action: onInfo)
         }
         Section {
-            SearchResultLocationMenu(result: result, onShowInFolder: onShowInFolder)
+            SearchResultLocationMenu(result: result, onShowInFolder: onShowInFolder, launchFolder: launchFolder)
         }
     }
 }

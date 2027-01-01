@@ -72,7 +72,7 @@ struct UserVolumesFeatureTests {
         }
         await store.send(.binding(.set(\.volumeLabel, "Media"))) { $0.sheet?.label = "Media" }
         await store.send(.binding(.set(\.volumeAccessMode, .readonly))) { $0.sheet?.accessMode = .readonly }
-        await store.send(.volumeSubmitButtonTapped) { $0.sheet?.isSubmitting = true }
+        await store.send(.volumeSubmitButtonTapped) { $0.sheet?.phase = .loading }
         await store.receive(\.volumeResponse.success) {
             $0.sheet = nil
             $0.volumes = [projects, media]
@@ -117,7 +117,7 @@ struct UserVolumesFeatureTests {
         }
         await store.send(.binding(.set(\.volumeLabel, "Work"))) { $0.sheet?.label = "Work" }
         await store.send(.binding(.set(\.volumeAccessMode, .readonly))) { $0.sheet?.accessMode = .readonly }
-        await store.send(.volumeSubmitButtonTapped) { $0.sheet?.isSubmitting = true }
+        await store.send(.volumeSubmitButtonTapped) { $0.sheet?.phase = .loading }
         await store.receive(\.volumeResponse.success) {
             $0.sheet = nil
             $0.volumes = [renamed]
@@ -136,10 +136,9 @@ struct UserVolumesFeatureTests {
             $0.sheet?.selectedPath = "/srv/a"
             $0.sheet?.label = "a"
         }
-        await store.send(.volumeSubmitButtonTapped) { $0.sheet?.isSubmitting = true }
+        await store.send(.volumeSubmitButtonTapped) { $0.sheet?.phase = .loading }
         await store.receive(\.volumeResponse.failure) {
-            $0.sheet?.isSubmitting = false
-            $0.sheet?.errorMessage = failure.userMessage
+            $0.sheet?.phase = .failed(failure.userMessage)
         }
     }
 

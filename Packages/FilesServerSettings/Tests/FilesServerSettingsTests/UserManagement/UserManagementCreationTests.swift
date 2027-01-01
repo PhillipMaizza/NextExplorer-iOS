@@ -48,7 +48,7 @@ struct UserManagementCreationTests: UserManagementTestSupport {
         await store.send(.binding(.set(\.createUsername, "  newbie  "))) { $0.createSheet?.username = "  newbie  " }
         await store.send(.binding(.set(\.createPassword, "secret1"))) { $0.createSheet?.password = "secret1" }
         await store.send(.binding(.set(\.isNewUserAdmin, true))) { $0.createSheet?.isAdmin = true }
-        await store.send(.createSubmitButtonTapped) { $0.createSheet?.isSubmitting = true }
+        await store.send(.createSubmitButtonTapped) { $0.createSheet?.phase = .loading }
         await store.receive(\.createResponse.success) {
             $0.createSheet = nil
             $0.users.append(created)
@@ -78,7 +78,7 @@ struct UserManagementCreationTests: UserManagementTestSupport {
             await store.send(.binding(.set(\.createUsername, username))) { $0.createSheet?.username = username }
         }
         await store.send(.binding(.set(\.createPassword, "secret1"))) { $0.createSheet?.password = "secret1" }
-        await store.send(.createSubmitButtonTapped) { $0.createSheet?.isSubmitting = true }
+        await store.send(.createSubmitButtonTapped) { $0.createSheet?.phase = .loading }
         await store.receive(\.createResponse.success) {
             $0.createSheet = nil
             $0.users.append(created)
@@ -168,7 +168,7 @@ struct UserManagementCreationTests: UserManagementTestSupport {
         let sheet = UserManagementFeature.CreateUserState(
             email: "x@y.z",
             password: TestAccount.totpCode,
-            isSubmitting: true
+            phase: .loading
         )
 
         #expect(!sheet.isSubmitEnabled)
@@ -192,10 +192,9 @@ struct UserManagementCreationTests: UserManagementTestSupport {
             throw FilesClientError.serverMessage(statusCode: 409, message: TestFailure.emailInUse)
         })
 
-        await store.send(.createSubmitButtonTapped) { $0.createSheet?.isSubmitting = true }
+        await store.send(.createSubmitButtonTapped) { $0.createSheet?.phase = .loading }
         await store.receive(\.createResponse.failure) {
-            $0.createSheet?.isSubmitting = false
-            $0.createSheet?.errorMessage = TestFailure.emailInUse
+            $0.createSheet?.phase = .failed(TestFailure.emailInUse)
         }
         #expect(store.state.users.isEmpty)
     }
@@ -211,7 +210,7 @@ struct UserManagementCreationTests: UserManagementTestSupport {
             $0.passwordSheet = .init(userID: "2", userLabel: TestUser.user2Name, hasExistingPassword: false)
         }
         await store.send(.binding(.set(\.newPassword, "secret1"))) { $0.passwordSheet?.password = "secret1" }
-        await store.send(.passwordSubmitButtonTapped) { $0.passwordSheet?.isSubmitting = true }
+        await store.send(.passwordSubmitButtonTapped) { $0.passwordSheet?.phase = .loading }
         await store.receive(\.passwordResponse.success) {
             $0.passwordSheet = nil
             $0.toast = DSToastNotice(L10n.UserManagement.toastPasswordUpdated, serial: 1)
@@ -238,10 +237,9 @@ struct UserManagementCreationTests: UserManagementTestSupport {
             $0.passwordSheet = .init(userID: "2", userLabel: TestUser.user2Name, hasExistingPassword: true)
         }
         await store.send(.binding(.set(\.newPassword, "secret1"))) { $0.passwordSheet?.password = "secret1" }
-        await store.send(.passwordSubmitButtonTapped) { $0.passwordSheet?.isSubmitting = true }
+        await store.send(.passwordSubmitButtonTapped) { $0.passwordSheet?.phase = .loading }
         await store.receive(\.passwordResponse.failure) {
-            $0.passwordSheet?.isSubmitting = false
-            $0.passwordSheet?.errorMessage = "Password must be at least 6 characters long."
+            $0.passwordSheet?.phase = .failed("Password must be at least 6 characters long.")
         }
         #expect(store.state.passwordSheet?.password == "secret1")
     }

@@ -38,6 +38,7 @@ struct PreviewErrorView: View {
             message,
             kind: .error,
             actionTitle: onRetry == nil ? nil : L10n.Common.retry,
+            actionStyle: .link,
             action: { onRetry?() }
         )
         .frame(maxWidth: .infinity, maxHeight: .infinity)

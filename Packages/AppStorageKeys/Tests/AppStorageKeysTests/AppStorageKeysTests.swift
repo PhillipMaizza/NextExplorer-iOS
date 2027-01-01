@@ -18,6 +18,7 @@ struct AppStorageKeysTests {
         #expect(AppStorageKeys.openOfficeInEditor == "openOfficeInEditor")
         #expect(AppStorageKeys.hapticsEnabled == "hapticsEnabled")
         #expect(AppStorageKeys.showFilenameExtensions == "showFilenameExtensions")
+        #expect(AppStorageKeys.showExtensionWhenRenaming == "showExtensionWhenRenaming")
         #expect(AppStorageKeys.keepClipboardAfterCopy == "keepClipboardAfterCopy")
         #expect(AppStorageKeys.browseViewMode == "browseViewMode")
         #expect(AppStorageKeys.favoritesViewMode == "favoritesViewMode")
@@ -63,7 +64,8 @@ struct AppStorageKeysTests {
     private static let accountLevelKeys = [
         AppStorageKeys.browseViewMode, AppStorageKeys.favoritesViewMode, AppStorageKeys.downloadsViewMode,
         AppStorageKeys.defaultSortOption, AppStorageKeys.defaultSortDirection, AppStorageKeys.thumbnailSize,
-        AppStorageKeys.showFilenameExtensions, AppStorageKeys.showTabLabels, AppStorageKeys.renderHTMLPages,
+        AppStorageKeys.showFilenameExtensions, AppStorageKeys.showExtensionWhenRenaming, AppStorageKeys.showTabLabels,
+        AppStorageKeys.renderHTMLPages,
         AppStorageKeys.renderMarkdownPages, AppStorageKeys.openOfficeInEditor, AppStorageKeys.keepClipboardAfterCopy,
         AppStorageKeys.preferOfflineMedia, AppStorageKeys.dateDisplayFormat, AppStorageKeys.includeTimeInDates,
     ]

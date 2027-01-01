@@ -19,8 +19,7 @@ struct UploadStagingClientTests {
 
     @Test
     func sweepStaleDeletesOldStagedFilesButKeepsRecentOnes() throws {
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(TestID.name())
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let directory = try temporaryFolder()
         defer { try? FileManager.default.removeItem(at: directory) }
         let old = directory.appendingPathComponent(SampleName.notesText)
         let fresh = directory.appendingPathComponent(SampleName.reportPDF)

@@ -94,8 +94,8 @@ struct VolumeAssignSheet: View {
                     store.send(.volumeBrowseRequested(parent))
                 } label: {
                     IconKit.levelUp.resizable().scaledToFit()
-                        .foregroundStyle(Color.accent)
-                        .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)
+                        .foregroundStyle(Color.accentText)
+                        .frame(width: .size12, height: .size12)
                 }
                 .buttonStyle(DSPressableButtonStyle())
                 .accessibilityLabel(L10n.UserDetail.directoryPickerGoUp)
@@ -105,6 +105,7 @@ struct VolumeAssignSheet: View {
 
     private func directoryRows(_ listing: AdminDirectoryListing, selectedPath: String) -> some View {
         ForEach(listing.directories) { directory in
+            Divider()
             HStack(spacing: .space8) {
                 Button {
                     store.send(.volumePathSelected(directory.path))
@@ -118,7 +119,7 @@ struct VolumeAssignSheet: View {
                 } label: {
                     IconKit.chevronRight.resizable().scaledToFit()
                         .foregroundStyle(Color.tertiaryDS)
-                        .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)
+                        .frame(width: .size12, height: .size12)
                 }
                 .buttonStyle(DSPressableButtonStyle())
                 .accessibilityLabel(L10n.UserDetail.directoryPickerOpen(directory.name))
@@ -126,26 +127,40 @@ struct VolumeAssignSheet: View {
         }
     }
 
+    @ViewBuilder
     private func directoryBrowser(selectedPath: String) -> some View {
+        if sheet?.listing == nil, sheet?.browsePhase != .loading, let browseError = sheet?.browsePhase.errorMessage {
+            DSNote(browseError, kind: .error)
+        } else {
+            directoryCard(selectedPath: selectedPath)
+        }
+    }
+
+    private func directoryCard(selectedPath: String) -> some View {
         VStack(alignment: .leading, spacing: .space8) {
             if let listing = sheet?.listing {
                 listingHeader(listing)
                 Button {
                     store.send(.volumePathSelected(listing.current))
                 } label: {
-                    rowLabel(
-                        L10n.UserDetail.directoryPickerUseThis,
-                        isSelected: selectedPath == listing.current,
-                        icon: IconKit.checkmark
-                    )
+                    let isSelected = selectedPath == listing.current
+                    HStack(spacing: .space8) {
+                        Text(L10n.UserDetail.directoryPickerUseThis)
+                            .type(.body3(.regular), style: isSelected ? .link : .primaryOnSurface)
+                            .lineLimit(1)
+                        Spacer(minLength: .space8)
+                        IconKit.checkmark.resizable().scaledToFit()
+                            .foregroundStyle(isSelected ? Color.accent : Color.secondaryDS)
+                            .frame(width: .size12, height: .size12)
+                    }
+                    .padding(.vertical, .space12)
+                    .contentShape(Rectangle())
                 }
                 .buttonStyle(DSPressableButtonStyle())
 
                 directoryRows(listing, selectedPath: selectedPath)
             } else if sheet?.browsePhase == .loading {
                 DSSpinner().frame(maxWidth: .infinity).padding(.vertical, .space8)
-            } else if let browseError = sheet?.browsePhase.errorMessage {
-                DSNote(browseError, kind: .error)
             }
         }
         .padding(Metrics.cardPadding)
@@ -161,7 +176,7 @@ struct VolumeAssignSheet: View {
                 .type(.body3(.regular), style: isSelected ? .link : .primaryOnSurface)
                 .lineLimit(1)
         }
-        .padding(.vertical, .space4)
+        .padding(.vertical, .space12)
         .contentShape(Rectangle())
     }
 }

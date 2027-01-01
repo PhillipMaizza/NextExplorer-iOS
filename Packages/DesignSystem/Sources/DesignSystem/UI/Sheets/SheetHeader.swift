@@ -1,9 +1,5 @@
 import SwiftUI
 
-private enum Constants {
-    static let titleLineLimit = 2
-}
-
 /// The header every presented card sheet shares, modeled on the upload review sheet: a
 /// leading icon in the empty state's rounded tile and a trailing circular close button on one row, with an
 /// optional `.headline3` title and `message` underneath in the primary text color; only the tile takes `tone`.
@@ -16,6 +12,7 @@ private enum Constants {
 public struct DSSheetHeader: View {
     private let icon: Image
     private let title: String?
+    private let titleLineLimit: Int?
     private let message: String?
     private let tone: EmptyGuideTile.Tone
     private let closeAccessibilityLabel: String
@@ -36,6 +33,7 @@ public struct DSSheetHeader: View {
     public init(
         icon: Image,
         title: String? = nil,
+        titleLineLimit: Int? = 2,
         message: String? = nil,
         tone: EmptyGuideTile.Tone = .accent,
         closeAccessibilityLabel: String = "Close",
@@ -47,6 +45,7 @@ public struct DSSheetHeader: View {
         self.leading = leading
         self.icon = icon
         self.title = title
+        self.titleLineLimit = titleLineLimit
         self.message = message
         self.tone = tone
         self.closeAccessibilityLabel = closeAccessibilityLabel
@@ -78,7 +77,7 @@ public struct DSSheetHeader: View {
                     Text(title)
                         .type(.headline3)
                         .foregroundStyle(Color.primaryDS)
-                        .lineLimit(Constants.titleLineLimit)
+                        .lineLimit(titleLineLimit)
                     if let message {
                         Text(message)
                             .type(.body2(.regular), style: .secondary)

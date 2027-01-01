@@ -23,6 +23,7 @@ public enum DSButtonStyle: CaseIterable, Hashable, Sendable {
     /// distinct, high contrast brand element in both light and dark mode, rather than
     /// flipping to whichever color currently contrasts with the background.
     case inverted
+    case accentOutline
     case destructiveOutline
     case destructiveText
 
@@ -35,7 +36,7 @@ public enum DSButtonStyle: CaseIterable, Hashable, Sendable {
             #else
                 .backgroundSecondary
             #endif
-        case .tertiary, .ghost, .outline, .destructiveOutline, .destructiveText: .clear
+        case .tertiary, .ghost, .outline, .accentOutline, .destructiveOutline, .destructiveText: .clear
         case .success: .positive
         case .failure: .negative
         case .inverted: Color(white: Constants.invertedFillWhite)
@@ -50,7 +51,7 @@ public enum DSButtonStyle: CaseIterable, Hashable, Sendable {
         case .success, .failure, .inverted: .white
         case .secondary, .outline: .primaryDS
         case .ghost: .secondaryDS
-        case .tertiary: .accentText
+        case .tertiary, .accentOutline: .accentText
         case .destructiveOutline, .destructiveText: .negativeText
         }
     }
@@ -61,6 +62,7 @@ public enum DSButtonStyle: CaseIterable, Hashable, Sendable {
         #if os(iOS)
             case .secondary: Self.hairline
         #endif
+        case .accentOutline: .accent
         case .destructiveOutline: Color.negative.opacity(Constants.destructiveBorderOpacity)
         default: .clear
         }
@@ -68,9 +70,9 @@ public enum DSButtonStyle: CaseIterable, Hashable, Sendable {
 
     private static var outlined: Set<DSButtonStyle> {
         #if os(iOS)
-            [.secondary, .outline, .destructiveOutline]
+            [.secondary, .outline, .accentOutline, .destructiveOutline]
         #else
-            [.outline, .destructiveOutline]
+            [.outline, .accentOutline, .destructiveOutline]
         #endif
     }
 
@@ -183,7 +185,7 @@ public struct DSButtonLabel: View {
     public var body: some View {
         HStack(spacing: .space8) {
             if isLoading {
-                DSSpinner(size: .small, color: style.foregroundColor)
+                DSSpinner(size: .small, color: style == .ghost ? .accentText : style.foregroundColor)
             } else {
                 if let icon {
                     icon.iconFrame(.iconSmall)

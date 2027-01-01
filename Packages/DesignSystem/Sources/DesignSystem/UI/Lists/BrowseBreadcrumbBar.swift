@@ -5,6 +5,7 @@ import SwiftUI
 
 private enum Constants {
     static let fullOpacity: Double = 1.0
+    static let chevronSize: CGFloat = .space8
     // Room inside the capsule on both ends, so the current folder never sits against its edge.
 }
 
@@ -193,7 +194,7 @@ public struct BrowseBreadcrumbBar: View {
             .resizable()
             .scaledToFit()
             .foregroundStyle(Color.secondaryDS)
-            .frame(width: .iconXSmall, height: .iconXSmall)
+            .frame(width: Constants.chevronSize, height: Constants.chevronSize)
     }
 
     private func segment(title: String, path: String, icon: Image?) -> some View {

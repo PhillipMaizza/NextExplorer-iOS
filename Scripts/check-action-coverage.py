@@ -49,7 +49,7 @@ def main() -> int:
         tests[path.relative_to(ROOT).parts[1]] += path.read_text(errors="ignore") + "\n"
 
     missing = []
-    for path in tracked("Packages/*/Sources/*/Reducers/*.swift") + tracked("Packages/*/Sources/*/*/Reducers/*.swift"):
+    for path in tracked("Packages/*/Sources/*/Reducers/*.swift"):
         text = path.read_text(errors="ignore")
         feature = re.search(r"struct (\w+Feature)\b", text)
         if not feature:
@@ -63,8 +63,9 @@ def main() -> int:
 
     known = set(json.loads(BASELINE.read_text())) if BASELINE.exists() else set()
     if "--update-baseline" in sys.argv:
-        BASELINE.write_text(json.dumps(sorted(set(missing) & known if BASELINE.exists() else missing), indent=2) + "\n")
-        print(f"baseline now {len(set(missing) & known if known else missing)} cases")
+        kept = sorted(set(missing) & known if BASELINE.exists() else missing)
+        BASELINE.write_text(json.dumps(kept, indent=2) + "\n")
+        print(f"baseline now {len(kept)} cases")
         return 0
 
     new = [m for m in missing if m not in known]

@@ -9,13 +9,8 @@ import SwiftUI
 
 private enum Constants {
     static let buttonHiddenScale: CGFloat = 0.9
-    #if os(macOS)
-        static let spacing: CGFloat = .space24
-        static let horizontalPadding: CGFloat = .space24
-    #else
-        static let spacing: CGFloat = .space24
-        static let horizontalPadding: CGFloat = .space24
-    #endif
+    static let spacing: CGFloat = .space24
+    static let horizontalPadding: CGFloat = .space24
 }
 
 /// The sign in form's first page: the server's address, its scheme, a client certificate when

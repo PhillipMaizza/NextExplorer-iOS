@@ -116,3 +116,25 @@ private enum DSSheetSurfaceTint {
         DSFrostedTint(Rectangle(), tint: .black, tintOpacity: 0.3, fallbackOpacity: 0.3)
     }
 }
+
+private struct DSRaisedSurfaceModifier<S: InsettableShape>: ViewModifier {
+    let tint: Color
+    let shape: S
+    @Environment(\.colorScheme) private var colorScheme
+
+    func body(content: Content) -> some View {
+        content.background {
+            shape.fill(Color.regularRaisedSurface)
+                .overlay(shape.fill(tint.opacity(.opacityFaint)))
+                .overlay(shape.strokeBorder(tint.opacity(.opacityHalf), lineWidth: .borderWidthHairline))
+                .compositingGroup()
+                .elevation(.level4, alpha: colorScheme == .dark ? Elevation.defaultAlpha : 0)
+        }
+    }
+}
+
+public extension View {
+    func dsRaisedSurface(tint: Color, in shape: some InsettableShape) -> some View {
+        modifier(DSRaisedSurfaceModifier(tint: tint, shape: shape))
+    }
+}

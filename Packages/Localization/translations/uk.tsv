@@ -211,6 +211,7 @@ downloads.errorMissing	Цей файл більше не вдалося знай
 downloads.errorGeneric	Не вдалося виконати цю дію.
 unsupportedPreview.genericType	Файл
 unsupportedPreview.cannotOpen	Цей застосунок не може відкрити файл такого типу.
+unsupportedPreview.downloadInstead	Завантажити натомість
 unsupportedPreview.noPreview	Немає попереднього перегляду для файлів %@
 uploads.navigationTitle	Вивантаження
 uploads.menuTitle	Вивантажити
@@ -289,7 +290,7 @@ shared.metaDownloads	Завантаження
 shared.metaReceived	Отримано
 shared.expiredFooter	Це посилання перестало працювати %@. Задайте нову дату, щоб повернути його.
 shared.controlsShare	%@ керує цим доступом.
-shared.listFooter	Торкніться посилання, щоб побачити все про нього. Кнопка посилання копіює без відкриття.
+shared.listFooter	Торкніться посилання, щоб побачити все про нього.\nКнопка посилання копіює без відкриття.
 shared.publicLink	Публічне посилання
 shared.people	Люди
 shared.canEdit	може редагувати
@@ -425,12 +426,13 @@ uploadSettings.unavailable	Налаштування вивантаження д�
 uploadSettings.saveButton	Зберегти зміни
 ffmpegSettings.subtitle	Виберіть виконувані файли FFmpeg і FFprobe, що використовуються для попереднього перегляду й метаданих медіа.
 ffmpegSettings.containerPathHelp	Вкажіть абсолютні шляхи, видимі всередині контейнера застосунку. Щоб використати бінарні файли хоста, спершу змонтуйте їх у контейнер.
-ffmpegSettings.ffmpegPath	Шлях до виконуваного файлу FFmpeg
-ffmpegSettings.ffprobePath	Шлях до виконуваного файлу FFprobe
+ffmpegSettings.ffmpegPath	Шлях до виконуваного файлу
+ffmpegSettings.ffprobePath	Шлях до виконуваного файлу
 ffmpegSettings.invalid	Обидва шляхи мають бути абсолютними шляхами в контейнері, що починаються з /.
 ffmpegSettings.defaultHelp	Залиште шлях порожнім, щоб використати FFMPEG_PATH або FFPROBE_PATH із середовища, а потім вбудований виконуваний файл. Зміни застосовуються одразу.
 ffmpegSettings.unavailable	Налаштування FFmpeg доступні лише адміністраторам.
 ffmpegSettings.saveButton	Зберегти зміни
+ffmpegSettings.detected	Виявлено: %@
 searchIndexSettings.navigationTitle	Пошуковий індекс
 searchIndexSettings.subtitle	Виключіть шляхи з індексації вмісту.
 searchIndexSettings.running	Вести пошуковий індекс
@@ -719,7 +721,6 @@ permissions.sectionMode	Режим
 permissions.numericLabel	Числовий
 permissions.applyToEnclosed	Застосувати до вкладених елементів
 permissions.applyPermissions	Застосувати дозволи
-permissions.sectionOwnership	Власність
 permissions.fieldOwner	Власник
 permissions.fieldGroup	Група
 permissions.ownershipNote	Для зміни власника зазвичай потрібні права root або адміністратора на сервері.
@@ -923,6 +924,7 @@ apiTokens.newButton	Новий токен
 apiTokens.limitReached	Ви досягли ліміту токенів: %lld. Відкличте один, щоб створити інший.
 apiTokens.scopeRead	Лише читання
 apiTokens.scopeWrite	Читання й запис
+apiTokens.scopeWriteWarning	Токен для читання й запису може створювати, змінювати й видаляти файли з вашими правами. Тримайте його в таємниці.
 apiTokens.created	Створено: %@
 apiTokens.lastUsed	Останнє використання: %@
 apiTokens.lastUsedFrom	Останнє використання: %1$@ з %2$@
@@ -938,6 +940,8 @@ apiTokens.fieldName	Назва
 apiTokens.namePlaceholder	Наприклад, скрипт резервного копіювання
 apiTokens.fieldAccess	Доступ
 apiTokens.fieldExpiry	Спливає
+apiTokens.fieldLastUsed	Останнє використання
+apiTokens.fieldCreated	Створено
 apiTokens.expiry30	Через 30 днів
 apiTokens.expiry90	Через 90 днів
 apiTokens.expiryYear	Через 1 рік
@@ -1475,6 +1479,8 @@ login.schemeHttpDetail	Без шифрування, лише локальні м
 login.schemeAccessibility	Тип підключення
 login.continueButton	Продовжити
 apiTokens.badgeExpired	Сплив
+apiTokens.badgeExpiresSoon	Незабаром спливає
+apiTokens.badgeActive	Активний
 common.decrease	Зменшити
 common.increase	Збільшити
 common.moreInfo	Докладніше
@@ -1614,6 +1620,9 @@ macSettings.anotherServer	Інший сервер
 macSettings.anotherServerDetail	Введіть адресу сервера
 login.errorAccountAlreadyAdded	Ви вже ввійшли як %@. Перейдіть до цього облікового запису.
 common.saveFailed	Не вдалося зберегти. Спробуйте ще раз.
+common.saveFailedTitle	Не вдалося зберегти
+common.loadFailedTitle	Не вдалося завантажити
+common.unavailableTitle	Доступ заборонено
 dialog.keepFiles	Залишити файли
 dialog.staySignedIn	Залишитися в акаунті
 error.serverCertificateNotTrusted	Сертифікат цього сервера не є довіреним. Вийдіть і увійдіть знову, щоб перевірити його.
@@ -1641,3 +1650,18 @@ settings.otherAccounts#one	%lld інший обліковий запис
 settings.otherAccounts#few	%lld інші облікові записи
 settings.otherAccounts#many	%lld інших облікових записів
 settings.otherAccounts#other	%lld іншого облікового запису
+browse.searchEverywhereTitle	Немає тут?
+browse.searchEverywhereSubtitle	Шукати «%@» у всіх папках
+transfers.title	Передачі
+transfers.downloads	Завантаження
+transfers.retryAllFailed	Повторити всі невдалі
+textPreview.saveFailedTitle	Не вдалося зберегти
+textPreview.saveFailedMessage	Ваші зміни все ще тут.
+browse.launchFolderChangeTitle	Змінити домашню папку?
+browse.launchFolderChangeMessage	Домашня папка: %@. Буде встановлено: %@.
+browse.launchFolderChangeConfirm	Змінити домашню папку
+browse.launchFolderChangeKeep	Залишити попередню
+browse.launchFolderInfoTitle	Домашня папка
+browse.launchFolderInfoMessage	Ця папка відкривається під час запуску застосунку. Щоб змінити її, виберіть «Відкривати під час запуску» в меню «Ще» іншої папки.
+settings.toggleShowExtensionWhenRenaming	Показувати розширення під час перейменування
+settings.toggleShowExtensionWhenRenamingInfo	Поля перейменування приховують розширення файлу, наприклад .pdf, і повертають його під час збереження, щоб перейменування випадково не змінило тип файлу. Увімкніть, щоб бачити й редагувати розширення.

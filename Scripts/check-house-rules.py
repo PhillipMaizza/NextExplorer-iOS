@@ -114,7 +114,6 @@ INDEPENDENT_FLAGS = {
     ("TrashFeature.swift", "State"): "a server setting and the select mode",
     ("OfflineTabFeature.swift", "State"): "the sort sheet and the select mode",
     ("CreateShareLinkFeature.swift", "State"): "form toggles, and an input beside its answer",
-    ("UserManagementFeature.swift", "CreateUserState"): "a form field and its submission",
 }
 NEGATED_PLATFORM = re.compile(r"#(if|elseif)\s+!os\(")
 ITEM_REBUILD = re.compile(r"\bsupportsThumbnail:\s*\w+\.supportsThumbnail\b")
@@ -162,7 +161,7 @@ GENERATED_L10N = (
 
 
 def git(*args, check=True):
-    result = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
+    result = subprocess.run(["git", "-c", "core.quotePath=false", *args], cwd=ROOT, capture_output=True, text=True)
     if check and result.returncode != 0:
         raise SystemExit(f"git {' '.join(args)} failed: {result.stderr.strip()}")
     return result.stdout
@@ -181,7 +180,7 @@ def parse_diff(diff):
     added, path, line = {}, None, 0
     for raw in diff.splitlines():
         if raw.startswith("+++ "):
-            path = raw[6:] if raw.startswith("+++ b/") else None
+            path = raw[6:].rstrip("\t") if raw.startswith("+++ b/") else None
             if path is not None:
                 added.setdefault(path, [])
         elif raw.startswith("@@"):
@@ -425,6 +424,7 @@ def check_new_file(path, new):
 
 
 def check_commit_message(message, denylist):
+    message = message.split("# ------------------------ >8 ------------------------")[0]
     lines = [line for line in message.splitlines() if not line.startswith("#")]
     while lines and not lines[-1].strip():
         lines.pop()
@@ -623,7 +623,7 @@ def main():
             return 0
         findings, changed = check_change([f"{base}...HEAD"], lambda p: f"{base}:{p}", lambda p: f"HEAD:{p}", denylist)
         findings += check_localization(changed, "HEAD")
-        swift = git("ls-files", "*.swift").split()
+        swift = git("ls-files", "*.swift").splitlines()
         sources = {path: blob(f"HEAD:{path}") or "" for path in swift}
         findings += check_all_flags(sources)
         findings += check_view_baseline(sources)

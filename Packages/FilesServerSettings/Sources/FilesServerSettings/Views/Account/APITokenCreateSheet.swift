@@ -34,6 +34,9 @@ struct APITokenCreateSheet: View {
                     LabeledField(L10n.ApiTokens.fieldAccess, uppercased: false) {
                         DSSegmentedControl(options: APIToken.Scope.allCases, selection: $store.createScope) { $0.title }
                     }
+                    if store.createScope == .write {
+                        DSNote(L10n.ApiTokens.scopeWriteWarning, kind: .warning)
+                    }
                     LabeledField(L10n.ApiTokens.fieldExpiry, uppercased: false) {
                         ChoiceRowList(
                             items: APITokensFeature.Expiry.allCases,
@@ -47,11 +50,12 @@ struct APITokenCreateSheet: View {
                         LabeledField(L10n.ApiTokens.fieldPassword, uppercased: false) {
                             DSSecureField(
                                 L10n.ApiTokens.fieldPassword,
-                                text: $store.createPassword
+                                text: $store.createPassword,
+                                prompt: Text(verbatim: "******")
                             )
                             .textContentType(.password)
                         }
-                        Text(L10n.ApiTokens.passwordHint).type(.body3(.regular), style: .secondary)
+                        DSNote(L10n.ApiTokens.passwordHint, kind: .info)
                     }
                     if let message = store.errorMessage {
                         DSNote(message, kind: .error)
@@ -81,17 +85,7 @@ struct APITokenCreateSheet: View {
     }
 
     private var noPasswordWarning: some View {
-        Card {
-            HStack(alignment: .top, spacing: .space8) {
-                IconKit.warning
-                    .resizable().scaledToFit()
-                    .foregroundStyle(Color.attention)
-                    .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)
-                    .padding(.top, .space2)
-                    .accessibilityHidden(true)
-                Text(L10n.ApiTokens.noPasswordWarning).type(.body3(.regular), style: .secondary)
-            }
-        }
+        DSNote(L10n.ApiTokens.noPasswordWarning, kind: .warning)
     }
 }
 

@@ -8,6 +8,7 @@ public enum Elevation: CaseIterable {
     case level1
     /// Cards, sticky bars, menus.
     case level4
+    case level8
     /// Bottom sheets, pickers, dialogs.
     case level16
 
@@ -21,6 +22,7 @@ public enum Elevation: CaseIterable {
         case .level0: ShadowLayer(y: 0, blur: 0)
         case .level1: ShadowLayer(y: 0, blur: 2)
         case .level4: ShadowLayer(y: 0, blur: 2)
+        case .level8: ShadowLayer(y: 4, blur: 12)
         case .level16: ShadowLayer(y: 8, blur: 24)
         }
     }
@@ -30,6 +32,7 @@ public enum Elevation: CaseIterable {
         case .level0: ShadowLayer(y: 0, blur: 0)
         case .level1: ShadowLayer(y: 1, blur: 1)
         case .level4: ShadowLayer(y: 4, blur: 6)
+        case .level8: ShadowLayer(y: 10, blur: 20)
         case .level16: ShadowLayer(y: 16, blur: 32)
         }
     }

@@ -82,7 +82,7 @@ struct SharedSharePage: View {
 
             if let badge {
                 Section {
-                    SharedPeopleCircles(badge: badge)
+                    SharedPeopleCircles(badge: badge, subtitle: isByMe ? nil : L10n.Shared.controlsShare(sharerName))
                         .padding(.vertical, .space4)
                 } header: {
                     DSFieldLabel(segment.peopleTitle)
@@ -96,6 +96,7 @@ struct SharedSharePage: View {
                     VStack(alignment: .leading, spacing: 0) {
                         fact(facts.expiresTitle, facts.expires, style: facts.expiresStyle)
                         DSNote(note, kind: .error, surface: .text)
+                            .padding(.top, .space8)
                     }
                 } else {
                     fact(facts.expiresTitle, facts.expires, style: facts.expiresStyle)
@@ -117,10 +118,6 @@ struct SharedSharePage: View {
                 if isByMe {
                     fact(L10n.Shared.metaLastOpened, facts.lastOpened)
                     fact(L10n.Shared.metaDownloads, facts.downloads)
-                }
-            } footer: {
-                if !isByMe {
-                    Text(L10n.Shared.controlsShare(sharerName)).type(.body3(.regular), style: .secondary)
                 }
             }
 

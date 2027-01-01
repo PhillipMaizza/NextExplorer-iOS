@@ -9,6 +9,7 @@ human-edited source. This writes:
 Run from anywhere: `python3 Scripts/gen-l10n.py`
 """
 import json, re, sys, pathlib
+from collections import Counter
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PKG = ROOT / "Packages" / "Localization"
@@ -43,7 +44,7 @@ def _parse_tsv(path):
             raise SystemExit(f"{path.name}: bad line: {raw!r}")
         entries.append((key, value))
     keys = [k for k, _ in entries]
-    dupes = {k for k in keys if keys.count(k) > 1}
+    dupes = {k for k, n in Counter(keys).items() if n > 1}
     if dupes:
         raise SystemExit(f"{path.name}: duplicate keys: {sorted(dupes)}")
     return entries

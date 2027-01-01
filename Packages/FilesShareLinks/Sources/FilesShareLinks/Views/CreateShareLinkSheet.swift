@@ -13,17 +13,7 @@ private enum Constants {
     static let sectionSpacing: CGFloat = .space8
     static let horizontalPadding: CGFloat = .space24
     static let verticalPadding: CGFloat = .space24
-    static let cardCornerRadius: CGFloat = .radiusCard
-    static let cardPadding: CGFloat = .space12
     static let copyIconSize: CGFloat = .iconSmall
-    /// Password / expiration fields fade in and out under their toggle. Opacity only: a
-    /// height interpolating transition (`.move`/`.scale`) makes the capped `DSDynamicHeightSheet`
-    /// remeasure and repropose its detent every frame, which reads as lag.
-    static var fieldReveal: AnyTransition {
-        .opacity
-    }
-
-    static let fieldRevealAnimation: Animation = DSMotion.stateFade
 }
 
 /// The "Create Share Link" sheet: mirrors the web client's `ShareDialog.vue`, in the app's
@@ -51,20 +41,43 @@ public struct CreateShareLinkSheet: View {
         }
     }
 
+    @ViewBuilder
     private var phoneBody: some View {
+        #if os(iOS)
+            if store.createdShare == nil {
+                VStack(spacing: 0) {
+                    sheetHeader
+                        .padding(.horizontal, Constants.horizontalPadding)
+                        .padding(.vertical, Constants.verticalPadding)
+                    CreateShareForm(store: store)
+                    footerButtons
+                }
+                .background(Color.backgroundPrimary)
+                .presentationBackground(Color.backgroundPrimary)
+                .presentationDetents([.fraction(DSSheetHeight.tallFraction)])
+                .task { store.send(.onAppear) }
+            } else {
+                createdSheet
+            }
+        #else
+            createdSheet
+        #endif
+    }
+
+    private var sheetHeader: some View {
+        DSSheetHeader(
+            icon: IconKit.link,
+            title: store.createdShare != nil ? L10n.CreateShare.titleCreated : L10n.CreateShare.title,
+            closeAccessibilityLabel: L10n.Common.close,
+            onClose: { dismiss() }
+        )
+    }
+
+    private var createdSheet: some View {
         DSDynamicHeightSheet(maxHeightFraction: DSSheetHeight.tallFraction) {
             VStack(alignment: .leading, spacing: Constants.contentSpacing) {
-                DSSheetHeader(
-                    icon: IconKit.link,
-                    title: store.createdShare != nil ? L10n.CreateShare.titleCreated : L10n.CreateShare.title,
-                    closeAccessibilityLabel: L10n.Common.close,
-                    onClose: { dismiss() }
-                )
-                if store.createdShare != nil {
-                    createdContent
-                } else {
-                    formContent
-                }
+                sheetHeader
+                createdContent
             }
             .padding(.horizontal, Constants.horizontalPadding)
             .padding(.vertical, Constants.verticalPadding)
@@ -98,102 +111,6 @@ public struct CreateShareLinkSheet: View {
                 }
             }
         }
-        .background(.regularMaterial)
-    }
-
-    // MARK: Form
-
-    private var formContent: some View {
-        VStack(alignment: .leading, spacing: Constants.contentSpacing) {
-            if let errorMessage = store.errorMessage ?? store.usersPhase.errorMessage {
-                DSNote(errorMessage, kind: .error)
-            }
-
-            section(L10n.FileInfo.sectionSharing) { sourceCard }
-
-            section(L10n.CreateShare.sectionLabel) {
-                DSTextField(
-                    L10n.CreateShare.sectionLabel,
-                    text: $store.label.sending(\.labelChanged),
-                    prompt: Text(verbatim: store.itemName)
-                )
-                .autocorrectionDisabled()
-                .onSubmit { store.send(.createButtonTapped) }
-            }
-
-            #if os(iOS)
-                section(L10n.CreateShare.peopleCan) {
-                    ShareAccessOptions(
-                        isDirectory: store.isDirectory,
-                        isWritable: store.isWritable,
-                        choice: $store.accessChoice.sending(\.accessChoiceChanged),
-                        permissions: $store.permissions.sending(\.permissionsChanged)
-                    )
-                }
-            #endif
-
-            section(L10n.CreateShare.sectionWhoCanAccess) {
-                DSSegmentedControl(
-                    options: ShareTarget.allCases,
-                    selection: $store.target.sending(\.targetChanged),
-                    label: { $0.title }
-                )
-                if store.target == .users {
-                    ShareUserPicker(store: store)
-                }
-            }
-            #if os(iOS)
-                ShareVersionsToggles(permissions: $store.permissions.sending(\.permissionsChanged))
-            #endif
-
-            if store.target == .anyone {
-                DSToggleRow(
-                    title: L10n.CreateShare.togglePasswordProtect,
-                    icon: IconKit.lock,
-                    isOn: $store.isPasswordEnabled.sending(\.passwordEnabledChanged)
-                )
-            }
-            if store.target == .anyone, store.isPasswordEnabled {
-                DSSecureField(
-                    L10n.Common.password,
-                    text: $store.password.sending(\.passwordChanged),
-                    prompt: Text(L10n.Common.password)
-                )
-                .onSubmit { store.send(.createButtonTapped) }
-                .transition(Constants.fieldReveal)
-            }
-
-            DSToggleRow(
-                title: L10n.CreateShare.toggleSetExpiration,
-                icon: IconKit.calendar,
-                isOn: $store.isExpiryEnabled.sending(\.expiryEnabledChanged)
-            )
-            if store.isExpiryEnabled {
-                DatePicker(
-                    L10n.CreateShare.fieldExpires,
-                    selection: $store.expiresAt.sending(\.expiresAtChanged),
-                    in: Date()...,
-                    displayedComponents: [.date, .hourAndMinute]
-                )
-                .datePickerStyle(.compact)
-                .tint(Color.accent)
-                .transition(Constants.fieldReveal)
-            }
-        }
-        .animation(Constants.fieldRevealAnimation, value: store.accessChoice)
-        .animation(Constants.fieldRevealAnimation, value: store.isPasswordEnabled)
-        .animation(Constants.fieldRevealAnimation, value: store.isExpiryEnabled)
-    }
-
-    private var sourceCard: some View {
-        VStack(alignment: .leading, spacing: .space2) {
-            Text(store.itemName).type(.body2(.bold), style: .primaryOnSurface).lineLimit(1)
-            Text(PersonalSpace.trail(store.sourcePath)).type(.caption(.regular), style: .tertiary).lineLimit(1)
-                .truncationMode(.middle)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(Constants.cardPadding)
-        .background(RoundedRectangle(cornerRadius: Constants.cardCornerRadius).fill(Color.backgroundSecondary))
     }
 
     // MARK: Created
@@ -202,20 +119,7 @@ public struct CreateShareLinkSheet: View {
     private var createdContent: some View {
         if let created = store.createdShare {
             VStack(alignment: .leading, spacing: Constants.contentSpacing) {
-                HStack(spacing: .space8) {
-                    IconKit.checkmark
-                        .resizable()
-                        .scaledToFit()
-                        .foregroundStyle(Color.positive)
-                        .frame(width: Constants.copyIconSize, height: Constants.copyIconSize)
-                    Text(L10n.CreateShare.createdBanner).type(.body2(.semibold), style: .success)
-                    Spacer(minLength: 0)
-                }
-                .padding(Constants.cardPadding)
-                .background(
-                    RoundedRectangle(cornerRadius: Constants.cardCornerRadius)
-                        .fill(Color.positive.opacity(.opacityFaint))
-                )
+                DSNote(L10n.CreateShare.createdBanner, kind: .success)
 
                 section(L10n.CreateShare.sectionShareLink) {
                     linkField(value: store.shareLinkText, field: .shareLink)
@@ -300,7 +204,7 @@ public struct CreateShareLinkSheet: View {
     }
 
     private func linkField(value: String, field: CopiedField) -> some View {
-        CreatedLinkField(value: value, isCopied: store.copied == field) {
+        DSCopyField(value: value, isCopied: store.copied == field) {
             store.send(.copyButtonTapped(field), animation: DSMotion.quickFade)
         }
     }

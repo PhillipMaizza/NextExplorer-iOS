@@ -12,14 +12,27 @@ struct GridTileMark: View {
     let icon: Image
     let label: String
     var tint = Color.accent
+    var size = Constants.glyphSize
+    var opacity = 1.0
+
+    static var offline: GridTileMark {
+        GridTileMark(
+            icon: IconKit.downloadFill,
+            label: L10n.Offline.badgeAvailable,
+            tint: .tertiaryDS,
+            size: .size12,
+            opacity: .opacityHalf
+        )
+    }
 
     var body: some View {
         icon
             .resizable()
             .scaledToFit()
             .foregroundStyle(tint)
-            .frame(width: Constants.glyphSize, height: Constants.glyphSize)
+            .frame(width: size, height: size)
             .elevation(.level1)
+            .opacity(opacity)
             .transition(.scale.combined(with: .opacity))
             .accessibilityLabel(label)
     }
@@ -40,6 +53,7 @@ struct GridTileName: View {
     let type: Typography.TextType
     let style: Typography.TextStyle
     let isFavorite: Bool
+    var isAvailableOffline = false
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: Constants.nameSpacing) {
@@ -56,6 +70,9 @@ struct GridTileName: View {
                     .frame(width: Constants.starSize, height: Constants.starSize)
                     .transition(.scale.combined(with: .opacity))
                     .accessibilityLabel(L10n.Favorites.accessibilityBadge)
+            }
+            if isAvailableOffline {
+                GridTileMark.offline
             }
         }
         .animation(DSMotion.pop, value: isFavorite)
@@ -79,7 +96,7 @@ struct GridTileName: View {
 }
 
 #Preview("Offline mark, dark") {
-    GridTileMark(icon: IconKit.downloadFill, label: L10n.Offline.badgeAvailable, tint: .tertiaryDS)
+    GridTileMark.offline
         .padding(.space16)
         .background(Color.backgroundPrimary)
         .preferredColorScheme(.dark)

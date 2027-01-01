@@ -24,7 +24,7 @@ public struct DSSelectionIndicator: View {
         (isSelected ? IconKit.checkmarkCircleFill : IconKit.radioUnselected)
             .resizable()
             .scaledToFit()
-            .foregroundStyle(isSelected ? Color.accentText : Color.secondaryDS)
+            .foregroundStyle(isSelected ? Color.accent : Color.secondaryDS)
             .frame(width: size, height: size)
             .symbolEffect(.bounce, options: .speed(Constants.bounceSpeed), value: isSelected)
             .transition(.scale.combined(with: .opacity))

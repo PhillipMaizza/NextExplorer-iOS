@@ -42,32 +42,40 @@ struct BrowseLaunchFolderTests {
         }
     }
 
-    @Test("Open at Launch picks the folder for this account; choosing it again stops it")
-    func toggles() async {
+    private var otherFolder: FileItem {
+        FileItem(name: SampleName.media, path: "", dateModified: MockDate.date, size: 0, kind: FileItem.directoryKind)
+    }
+
+    @Test("Picking a folder as the home folder is handed up, where every folder menu shares one answer")
+    func handsTheToggleUp() async {
         let store = makeStore()
+        await store.send(.launchFolderToggled(folder))
+        await store.receive(.delegate(.launchFolderToggleRequested(path: folder.id)))
+    }
 
-        await store.send(.launchFolderToggled(folder)) {
-            $0.$launchFolder.withLock { $0 = folder.id }
-            $0.launchFolderNotice = L10n.Browse.launchFolderSet(SampleName.photos)
-            $0.toast.raise(.success(L10n.Browse.launchFolderSet(SampleName.photos)))
-        }
-        #expect(launchFolders.load(Constants.account) == folder.id)
+    @Test("The home mark in the title asks for its explanation")
+    func asksForTheHomeMarkExplanation() async {
+        let store = makeStore()
+        await store.send(.launchFolderBadgeTapped)
+        await store.receive(.delegate(.launchFolderInfoRequested))
+    }
 
-        await store.send(.launchFolderToggled(folder)) {
-            $0.$launchFolder.withLock { $0 = nil }
-            $0.launchFolderNotice = nil
-        }
-        #expect(launchFolders.load(Constants.account) == nil)
+    @Test("Only the folder that is the home folder shows the mark")
+    func marksOnlyTheHomeFolder() {
+        let store = makeStore()
+        #expect(!store.state.isLaunchFolderOpen)
+
+        store.state.$launchFolder.withLock { $0 = folder.id }
+        #expect(!store.state.isLaunchFolderOpen)
+
+        store.state.$launchFolder.withLock { $0 = otherFolder.id }
+        #expect(store.state.isLaunchFolderOpen)
     }
 
     @Test("Renaming the launch folder keeps it as the launch folder")
     func followsARename() async {
         let store = makeStore()
-        await store.send(.launchFolderToggled(folder)) {
-            $0.$launchFolder.withLock { $0 = folder.id }
-            $0.launchFolderNotice = L10n.Browse.launchFolderSet(SampleName.photos)
-            $0.toast.raise(.success(L10n.Browse.launchFolderSet(SampleName.photos)))
-        }
+        store.state.$launchFolder.withLock { $0 = folder.id }
         let renamed = BrowseFixtures.folder(Constants.renamedPhotos, in: SampleName.media)
 
         await store.send(.renameResponse(.success(BrowseFeature.RenameResult(
@@ -106,11 +114,7 @@ struct BrowseLaunchFolderTests {
     @Test("Moving a folder above the launch folder carries it along")
     func followsAMove() async {
         let store = makeStore()
-        await store.send(.launchFolderToggled(folder)) {
-            $0.$launchFolder.withLock { $0 = folder.id }
-            $0.launchFolderNotice = L10n.Browse.launchFolderSet(SampleName.photos)
-            $0.toast.raise(.success(L10n.Browse.launchFolderSet(SampleName.photos)))
-        }
+        store.state.$launchFolder.withLock { $0 = folder.id }
         let outcome = BrowseFeature.TransferOutcome(
             result: TransferResult(
                 destination: TestFolder.archive,

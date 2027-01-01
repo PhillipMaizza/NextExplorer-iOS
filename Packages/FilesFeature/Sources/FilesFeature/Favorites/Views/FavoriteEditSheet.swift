@@ -15,6 +15,7 @@ private enum Metrics {
     static let iconColumnMin: CGFloat = .size56
     static let swatch: CGFloat = .size32
     static let selectionLineWidth: CGFloat = .borderWidthStrong
+    static let selectionGap: CGFloat = .space4 + .space2
     static let swatchIdleBorderWidth: CGFloat = 1
     static let maxHeightFraction: CGFloat = 0.85
 }
@@ -140,17 +141,22 @@ struct FavoriteEditSheet: View {
         action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
-            // Selection is an inset `primaryDS` border: one colour that reads against every fill in both appearances.
-            Circle()
-                .fill(fill)
-                .overlay(
+            ZStack {
+                if isSelected {
+                    Circle().strokeBorder(fill, lineWidth: Metrics.selectionLineWidth)
+                    Circle().fill(fill).padding(Metrics.selectionGap)
+                } else {
                     Circle()
-                        .strokeBorder(
-                            isSelected ? Color.primaryDS : Color.borderPrimary.opacity(.opacityDim),
-                            lineWidth: isSelected ? Metrics.selectionLineWidth : Metrics.swatchIdleBorderWidth
+                        .fill(fill)
+                        .overlay(
+                            Circle().strokeBorder(
+                                Color.borderPrimary.opacity(.opacityDim),
+                                lineWidth: Metrics.swatchIdleBorderWidth
+                            )
                         )
-                )
-                .frame(width: Metrics.swatch, height: Metrics.swatch)
+                }
+            }
+            .frame(width: Metrics.swatch, height: Metrics.swatch)
         }
         .buttonStyle(DSPressableButtonStyle())
     }
@@ -238,7 +244,7 @@ func favoriteEditPreview(
 
 #Preview("Save error") {
     favoriteEditPreview {
-        $0.errorMessage = "Couldn't reach the server. Check your connection and try again."
+        $0.phase = .failed("Couldn't reach the server. Check your connection and try again.")
     }
 }
 

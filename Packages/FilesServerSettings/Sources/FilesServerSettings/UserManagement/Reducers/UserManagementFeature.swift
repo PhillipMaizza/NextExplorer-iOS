@@ -30,8 +30,7 @@ public struct UserManagementFeature {
         var username = ""
         var password = ""
         var isAdmin = false
-        var isSubmitting = false
-        var errorMessage: String?
+        var phase = DataPhase.idle
         var takenUsernames: Set<String> = []
         var passwordEmails: Set<String> = []
 
@@ -66,6 +65,14 @@ public struct UserManagementFeature {
             )
         }
 
+        var isSubmitting: Bool {
+            phase == .loading
+        }
+
+        var errorMessage: String? {
+            phase.errorMessage
+        }
+
         var isSubmitEnabled: Bool {
             CredentialRules.isEmailShaped(email)
                 && CredentialRules.isPasswordLongEnough(password)
@@ -80,13 +87,20 @@ public struct UserManagementFeature {
         var userLabel: String
         let hasExistingPassword: Bool
         var password = ""
-        var isSubmitting = false
-        var errorMessage: String?
+        var phase = DataPhase.idle
 
         var passwordError: String? {
             password.isEmpty || CredentialRules.isPasswordLongEnough(password)
                 ? nil
                 : L10n.UserManagement.errorPasswordTooShort(CredentialRules.minimumPasswordLength)
+        }
+
+        var isSubmitting: Bool {
+            phase == .loading
+        }
+
+        var errorMessage: String? {
+            phase.errorMessage
         }
 
         var isSubmitEnabled: Bool {

@@ -36,6 +36,10 @@ public struct VersionedFilesFeature {
         var offset = 0
         var phase: DataPhase = .idle
         var running: Set<Operation> = []
+        var isNoAccess: Bool {
+            if case .failed(_, .noAccess) = phase { true } else { false }
+        }
+
         var isReloading: Bool {
             running.contains(.reloading)
         }
@@ -174,7 +178,7 @@ public struct VersionedFilesFeature {
                 if state.phase.hasLoaded {
                     state.listError = error.userMessage
                 } else {
-                    state.phase = .failed(error.userMessage)
+                    state.phase = .failed(error.userMessage, reason: error.loadFailure)
                 }
                 return .none
 

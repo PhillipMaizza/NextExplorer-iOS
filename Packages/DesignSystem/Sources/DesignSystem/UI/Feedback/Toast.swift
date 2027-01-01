@@ -1,17 +1,6 @@
 import CoreModels
 import SwiftUI
 
-private enum Constants {
-    static let borderOpacity: Double = 0.25
-    // How much of the surface color sits over the frosted glass: enough to keep the text legible,
-    // little enough to let the glass through. Solid on the Mac, whose windows are already frosted.
-    #if os(macOS)
-        static let tintOpacity: Double = 1
-    #else
-        static let tintOpacity: Double = 0.78
-    #endif
-}
-
 /// One toast on screen at a time, app wide. Every `dsToast` registers its message here; the
 /// newest shows, and a new one waits for the current one to animate out first. A message still
 /// set underneath (e.g. a persistent progress toast) comes back once the newer one clears.
@@ -21,29 +10,152 @@ final class DSToastPresenter {
     static let shared = DSToastPresenter()
 
     private(set) var visibleID: String?
-    @ObservationIgnored private var requests: [(owner: UUID, id: String)] = []
+    private(set) var visibleMessage: DSToastMessage?
+    private(set) var topOwner: UUID?
+    private(set) var visibleOwner: UUID?
+    private(set) var visiblePlacement = DSToastPlacement.screen
+    private(set) var visibleInset: CGFloat = 0
+    private(set) var host = Host.absent
+    private(set) var touch = Touch.free
+    @ObservationIgnored private var requests: [Request] = []
+    @ObservationIgnored private var appeared: [UUID] = []
     @ObservationIgnored private(set) var swapTask: Task<Void, Never>?
+    @ObservationIgnored private var dismissTask: Task<Void, Never>?
 
-    func set(_ message: DSToastMessage?, owner: UUID) {
+    enum Host {
+        case absent, mounted
+    }
+
+    enum Touch {
+        case free, held
+    }
+
+    struct Request {
+        let owner: UUID
+        let message: DSToastMessage
+        let placement: DSToastPlacement
+        let inset: CGFloat
+        let dismiss: () -> Void
+    }
+
+    func set(
+        _ message: DSToastMessage?,
+        owner: UUID,
+        placement: DSToastPlacement = .screen,
+        inset: CGFloat = 0,
+        dismiss: @escaping () -> Void = {}
+    ) {
         requests.removeAll { $0.owner == owner }
         if let message {
-            requests.append((owner, message.id))
+            requests.append(Request(
+                owner: owner,
+                message: message,
+                placement: placement,
+                inset: inset,
+                dismiss: dismiss
+            ))
         }
-        let target = requests.last?.id
-        guard target != visibleID else { return }
-        swapTask?.cancel()
-        guard visibleID != nil else {
-            visibleID = target
+        let target = requests.last?.message
+        guard target?.id != visibleID else {
+            visibleMessage = target
+            visibleInset = requests.last?.inset ?? 0
             return
         }
-        visibleID = nil
+        swapTask?.cancel()
+        guard visibleID != nil else {
+            show(target)
+            return
+        }
+        show(nil)
         guard target != nil else { return }
         swapTask = Task { [weak self] in
             try? await DSMotion.waitForStep(.seconds(DSMotion.toastDuration))
             guard !Task.isCancelled, let self else { return }
-            visibleID = requests.last?.id
+            show(requests.last?.message)
         }
     }
+
+    func dismissVisible() {
+        guard let request = requests.last else { return }
+        request.dismiss()
+        set(nil, owner: request.owner)
+    }
+
+    func hostAppeared() {
+        host = .mounted
+    }
+
+    func hostDisappeared() {
+        host = .absent
+    }
+
+    var isDrawnByHost: Bool {
+        host == .mounted && visiblePlacement == .host
+    }
+
+    var isHeld: Bool {
+        touch == .held
+    }
+
+    func hold(_ isHeld: Bool) {
+        touch = isHeld ? .held : .free
+        restartDismissTimer()
+    }
+
+    func didAppear(_ owner: UUID) {
+        appeared.removeAll { $0 == owner }
+        appeared.append(owner)
+        topOwner = appeared.last
+    }
+
+    func didDisappear(_ owner: UUID) {
+        appeared.removeAll { $0 == owner }
+        topOwner = appeared.last
+    }
+
+    func forget(_ owner: UUID) {
+        didDisappear(owner)
+        set(nil, owner: owner)
+    }
+
+    private func show(_ message: DSToastMessage?) {
+        visibleID = message?.id
+        visibleMessage = message
+        let request = message.flatMap { shown in requests.last { $0.message.id == shown.id } }
+        visibleOwner = request?.owner
+        visiblePlacement = request?.placement ?? .screen
+        visibleInset = request?.inset ?? 0
+        touch = .free
+        restartDismissTimer()
+    }
+
+    private func restartDismissTimer() {
+        dismissTask?.cancel()
+        dismissTask = nil
+        guard let message = visibleMessage, let delay = message.dismissDelay, !isHeld,
+              !(UITestEnvironment.isActive && message.action != nil) else { return }
+        dismissTask = Task { [weak self] in
+            try? await Task.sleep(for: delay)
+            guard !Task.isCancelled, let self else { return }
+            dismissVisible()
+        }
+    }
+}
+
+private final class DSToastOwner {
+    let id = UUID()
+
+    deinit {
+        let id = id
+        Task { @MainActor in DSToastPresenter.shared.forget(id) }
+    }
+}
+
+/// Where a toast is drawn. `screen`: by the screen that raised it. `host`: once, by the `dsToastHost` above
+/// the navigation stacks, so it keeps its place while folders are pushed and popped.
+public enum DSToastPlacement: Sendable {
+    case screen
+    case host
 }
 
 public struct DSToastNotice: Equatable, Sendable {
@@ -66,6 +178,7 @@ private struct DSToastModifier: ViewModifier {
     /// (e.g. a breadcrumb bar) at the bottom via `safeAreaInset`, which this overlay would
     /// otherwise sit on top of rather than above.
     var extraBottomInset: CGFloat = 0
+    var placement = DSToastPlacement.screen
     #if os(iOS)
         @Environment(\.isRegularLayout) private var isRegularLayout
     #endif
@@ -80,25 +193,27 @@ private struct DSToastModifier: ViewModifier {
                 if isRegularLayout {
                     DSNotificationHost(message: $message, extraBottomInset: extraBottomInset)
                 } else {
-                    DSToastOverlay(message: $message, extraBottomInset: extraBottomInset)
+                    DSToastOverlay(message: $message, extraBottomInset: extraBottomInset, placement: placement)
                 }
             }
         #endif
     }
 }
 
-/// A `View`, not modifier code, so the body reliably tracks `DSToastPresenter`.
 private struct DSToastOverlay: View {
     @Binding var message: DSToastMessage?
     let extraBottomInset: CGFloat
+    let placement: DSToastPlacement
 
-    @State private var owner = UUID()
+    @State private var owner = DSToastOwner()
     private let presenter = DSToastPresenter.shared
 
-    /// The message, only while it is the one on screen.
-    private var visibleMessage: DSToastMessage? {
-        guard let message, message.id == presenter.visibleID else { return nil }
-        return message
+    private var isTop: Bool {
+        presenter.topOwner == owner.id
+    }
+
+    private var isDrawingHere: Bool {
+        isTop && !presenter.isDrawnByHost
     }
 
     var body: some View {
@@ -106,111 +221,97 @@ private struct DSToastOverlay: View {
             // Keeps the overlay alive (and its lifecycle hooks firing) while nothing shows.
             Color.clear
                 .allowsHitTesting(false)
-            if let message = visibleMessage {
-                toast(message)
+            if isDrawingHere, let message = presenter.visibleMessage {
+                DSToastCardView(message: message, extraBottomInset: extraBottomInset)
             }
         }
-        .animation(DSMotion.toast, value: visibleMessage)
-        .onAppear { presenter.set(message, owner: owner) }
-        .onChange(of: message) { _, newValue in presenter.set(newValue, owner: owner) }
-        .onDisappear { presenter.set(nil, owner: owner) }
-        // Persistent progress toasts (e.g. "Extracting\u{2026}") aren't outcomes: only the
-        // auto dismissing failure and success styles buzz, each with its own notification kind.
-        .hapticFeedback(.error, trigger: visibleMessage?.id) { _, newValue in
-            newValue != nil && visibleMessage?.isPersistent == false && visibleMessage?.isSuccess == false
+        .animation(DSMotion.toast, value: presenter.visibleID)
+        .onAppear {
+            presenter.didAppear(owner.id)
+            register(message)
         }
-        .hapticFeedback(.success, trigger: visibleMessage?.id) { _, newValue in
-            newValue != nil && visibleMessage?.isSuccess == true
+        .onChange(of: message) { _, newValue in register(newValue) }
+        .onChange(of: extraBottomInset) { register(message) }
+        .onDisappear { presenter.didDisappear(owner.id) }
+        .task(id: presenter.visibleID) {
+            guard isDrawingHere, let message = presenter.visibleMessage else { return }
+            AccessibilityNotification.Announcement(message.text).post()
         }
-    }
-
-    private func toast(_ message: DSToastMessage) -> some View {
-        toastBody(message)
-            .padding(.horizontal, .space16)
-            .padding(.bottom, .space16 + extraBottomInset)
-            .transition(.move(edge: .bottom).combined(with: .opacity))
-            .accessibilityElement(children: message.action == nil ? .combine : .contain)
-            .accessibilityAddTraits(message.action == nil ? .isStaticText : [])
-            .task(id: message.id) {
-                AccessibilityNotification.Announcement(message.text).post()
-                guard !message.isPersistent, !(UITestEnvironment.isActive && message.action != nil) else { return }
-                try? await Task.sleep(for: DSToastMessage.autoDismissDelay)
-                guard !Task.isCancelled else { return }
-                self.message = nil
-            }
-    }
-
-    @ViewBuilder
-    private func toastBody(_ message: DSToastMessage) -> some View {
-        switch message.presentation {
-        case .standard: DSToastCapsule(message) { run(message) }
-        case .notice: DSNoticeCard(message, onAction: { run(message) }, onClose: { self.message = nil })
+        .hapticFeedback(.error, trigger: presenter.visibleID) { _, newValue in
+            newValue != nil && isDrawingHere && presenter.visibleMessage?.isPersistent == false
+                && presenter.visibleMessage?.isSuccess == false
+        }
+        .hapticFeedback(.success, trigger: presenter.visibleID) { _, newValue in
+            newValue != nil && isDrawingHere && presenter.visibleMessage?.isSuccess == true
         }
     }
 
-    private func run(_ message: DSToastMessage) {
-        self.message = nil
-        message.action?()
+    private func register(_ message: DSToastMessage?) {
+        presenter.set(
+            message,
+            owner: owner.id,
+            placement: placement,
+            inset: extraBottomInset,
+            dismiss: { self.message = nil }
+        )
     }
 }
 
-struct DSToastCapsule: View {
-    let message: DSToastMessage
-    let onAction: () -> Void
-    @Environment(\.colorScheme) private var colorScheme
-
-    init(_ message: DSToastMessage, onAction: @escaping () -> Void = {}) {
-        self.message = message
-        self.onAction = onAction
-    }
+/// Draws the toasts that asked for the host, above the navigation stacks and everything they push: a card
+/// stays where it is while folders slide in and out, and only the card itself takes touches.
+private struct DSToastHostOverlay: View {
+    let clearance: CGFloat
+    private let presenter = DSToastPresenter.shared
 
     var body: some View {
-        HStack(spacing: .space8) {
-            if let icon = message.icon {
-                icon
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: .iconSmall, height: .iconSmall)
-                    .foregroundStyle(message.tint)
-            } else {
-                DSSpinner()
-            }
-            VStack(alignment: .leading, spacing: .space2) {
-                Text(message.text)
-                    .type(.body2(.semibold))
-                    .accessibilityIdentifier(AccessibilityIdentifiers.Toast.message)
-                if let detail = message.detail {
-                    Text(detail).type(.body3(.regular), style: .secondary)
-                }
-            }
-            if let actionTitle = message.actionTitle, message.action != nil {
-                // The toast has done its job once its button is used: it goes, then the action runs.
-                Button(actionTitle) { onAction() }
-                    .buttonStyle(DSPressableButtonStyle())
-                    .type(.body3(.bold))
-                    .foregroundStyle(Color.accentText)
-                    .textCase(.uppercase)
-                    .padding(.horizontal, .space12)
-                    .padding(.vertical, .space4)
-                    .background(Capsule().fill(Color.accent.opacity(.opacityFaint)))
+        ZStack(alignment: .bottom) {
+            Color.clear
+                .allowsHitTesting(false)
+            if presenter.isDrawnByHost, let message = presenter.visibleMessage {
+                DSToastCardView(message: message, extraBottomInset: clearance + presenter.visibleInset)
             }
         }
-        .foregroundStyle(Color.primaryDS)
+        .animation(DSMotion.toast, value: presenter.visibleID)
+        .onAppear { presenter.hostAppeared() }
+        .onDisappear { presenter.hostDisappeared() }
+        .task(id: presenter.visibleID) {
+            guard presenter.isDrawnByHost, let message = presenter.visibleMessage else { return }
+            AccessibilityNotification.Announcement(message.text).post()
+        }
+        .hapticFeedback(.error, trigger: presenter.visibleID) { _, newValue in
+            newValue != nil && presenter.isDrawnByHost && presenter.visibleMessage?.isPersistent == false
+                && presenter.visibleMessage?.isSuccess == false
+        }
+        .hapticFeedback(.success, trigger: presenter.visibleID) { _, newValue in
+            newValue != nil && presenter.isDrawnByHost && presenter.visibleMessage?.isSuccess == true
+        }
+    }
+}
+
+private struct DSToastCardView: View {
+    let message: DSToastMessage
+    let extraBottomInset: CGFloat
+    private let presenter = DSToastPresenter.shared
+
+    var body: some View {
+        DSNoticeCard(
+            message,
+            onAction: {
+                presenter.dismissVisible()
+                message.action?()
+            },
+            onClose: { presenter.dismissVisible() }
+        )
         .padding(.horizontal, .space16)
-        .padding(.vertical, .space12)
-        .background {
-            DSFrostedTint(Capsule(), tint: .backgroundSecondary, tintOpacity: Constants.tintOpacity)
-                .overlay {
-                    Capsule().stroke(
-                        Color.borderPrimary.opacity(
-                            colorScheme == .dark ? .opacityFaint : Constants.borderOpacity
-                        ),
-                        lineWidth: .borderWidthHairline
-                    )
-                }
-                .compositingGroup()
-                .elevation(.level4)
-        }
+        .padding(.bottom, .space16 + extraBottomInset)
+        .transition(.move(edge: .bottom).combined(with: .opacity))
+        .accessibilityElement(children: message.action == nil ? .combine : .contain)
+        .accessibilityAddTraits(message.action == nil ? .isStaticText : [])
+        .simultaneousGesture(
+            DragGesture(minimumDistance: 0)
+                .onChanged { _ in presenter.hold(true) }
+                .onEnded { _ in presenter.hold(false) }
+        )
     }
 }
 
@@ -219,8 +320,18 @@ public extension View {
     /// few seconds. Set `message` to `nil` yourself to dismiss early. `extraBottomInset` lifts
     /// the toast above any of the screen's own bottom chrome (e.g. a breadcrumb bar) that a
     /// plain overlay wouldn't otherwise know to clear.
-    func dsToast(_ message: Binding<DSToastMessage?>, extraBottomInset: CGFloat = 0) -> some View {
-        modifier(DSToastModifier(message: message, extraBottomInset: extraBottomInset))
+    func dsToast(
+        _ message: Binding<DSToastMessage?>,
+        extraBottomInset: CGFloat = 0,
+        placement: DSToastPlacement = .screen
+    ) -> some View {
+        modifier(DSToastModifier(message: message, extraBottomInset: extraBottomInset, placement: placement))
+    }
+
+    /// Draws the toasts raised with `placement: .host`. Apply it once, above the navigation stacks;
+    /// `clearance` lifts the card above chrome that sits over them, such as the tab bar.
+    func dsToastHost(clearance: CGFloat = 0) -> some View {
+        overlay(alignment: .bottom) { DSToastHostOverlay(clearance: clearance) }
     }
 
     func dsToast(

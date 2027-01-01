@@ -41,7 +41,9 @@ extension SharedFeature {
         } else {
             paint = .none
         }
-        state.phases[segment] = .loading
+        if state.phases[segment] != .loaded {
+            state.phases[segment] = .loading
+        }
         return .merge(paint, fetch(state, segment: segment))
     }
 
@@ -70,7 +72,9 @@ extension SharedFeature {
     }
 
     func refresh(_ state: inout State) -> Effect<Action> {
+        let current = state.phases[state.segment]
         state.phases.removeAll()
+        state.phases[state.segment] = current == .loaded ? .loaded : nil
         state.requestedShareFileIDs.removeAll()
         return .concatenate(load(&state, segment: state.segment), loadUsers(state))
     }

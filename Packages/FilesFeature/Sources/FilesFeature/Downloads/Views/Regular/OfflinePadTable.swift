@@ -55,7 +55,19 @@
                     Label { Text(L10n.Browse.actionGetInfo) } icon: { MenuIcon.getInfo.image }
                 }
                 switch row {
-                case let .pinned(usage): removeButton(usage)
+                case let .pinned(usage):
+                    if !usage.root.isDirectory {
+                        Button { store.send(.pinnedRename(.renameButtonTapped(usage.root))) } label: {
+                            Label { Text(L10n.Browse.actionRename) } icon: { MenuIcon.rename.image }
+                        }
+                    }
+                    if usage.root.isDirectory {
+                        LaunchFolderMenuButton(
+                            toggle: LaunchFolderToggle(isLaunchFolder: store.launchFolder == usage.root.path),
+                            onToggle: { store.send(.pinnedLaunchFolderToggleButtonTapped(usage.root)) }
+                        )
+                    }
+                    removeButton(usage)
                 case let .saved(download): store.contextMenu(for: download)
                 }
             } swipeActions: { row in

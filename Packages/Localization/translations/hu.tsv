@@ -197,6 +197,7 @@ downloads.errorMissing	A fájlt már nem sikerült megtalálni.
 downloads.errorGeneric	A műveletet nem sikerült befejezni.
 unsupportedPreview.genericType	Fájl
 unsupportedPreview.cannotOpen	Ez az alkalmazás nem tudja megnyitni ezt a fájltípust.
+unsupportedPreview.downloadInstead	Inkább letöltés
 unsupportedPreview.noPreview	A(z) %@ fájlokhoz nincs előnézet
 uploads.navigationTitle	Feltöltések
 uploads.menuTitle	Feltöltés
@@ -269,7 +270,7 @@ shared.metaDownloads	Letöltések
 shared.metaReceived	Fogadva
 shared.expiredFooter	Ez a link %@ óta nem működik. Állíts be új dátumot a visszaállításhoz.
 shared.controlsShare	%@ kezeli ezt a megosztást.
-shared.listFooter	Koppints egy megosztásra a részletekért. A link gomb megnyitás nélkül másol.
+shared.listFooter	Koppints egy megosztásra a részletekért.\nA link gomb megnyitás nélkül másol.
 shared.publicLink	Nyilvános link
 shared.people	Személyek
 shared.canEdit	szerkesztheti
@@ -399,12 +400,13 @@ uploadSettings.unavailable	A feltöltési beállítások csak rendszergazdák sz
 uploadSettings.saveButton	Módosítások mentése
 ffmpegSettings.subtitle	Válassza ki az előnézetekhez és a médiametaadatokhoz használt FFmpeg és FFprobe futtatható fájlokat.
 ffmpegSettings.containerPathHelp	Adjon meg abszolút elérési utakat, amelyek az alkalmazás konténerében láthatók. A gazdagép bináris fájljainak használatához előbb csatolja azokat a konténerhez.
-ffmpegSettings.ffmpegPath	Az FFmpeg futtatható fájl elérési útja
-ffmpegSettings.ffprobePath	Az FFprobe futtatható fájl elérési útja
+ffmpegSettings.ffmpegPath	Futtatható fájl elérési útja
+ffmpegSettings.ffprobePath	Futtatható fájl elérési útja
 ffmpegSettings.invalid	Mindkét elérési útnak abszolút konténerútnak kell lennie, amely /-jellel kezdődik.
 ffmpegSettings.defaultHelp	Hagyjon üresen egy elérési utat, hogy a környezet FFMPEG_PATH vagy FFPROBE_PATH értékét, majd a mellékelt futtatható fájlt használja. A módosítások azonnal érvénybe lépnek.
 ffmpegSettings.unavailable	Az FFmpeg-beállítások csak rendszergazdák számára érhetők el.
 ffmpegSettings.saveButton	Módosítások mentése
+ffmpegSettings.detected	Észlelve: %@
 searchIndexSettings.navigationTitle	Keresési index
 searchIndexSettings.subtitle	Elérési utak kizárása a tartalom indexeléséből.
 searchIndexSettings.running	Keresési index fenntartása
@@ -693,7 +695,6 @@ permissions.sectionMode	Mód
 permissions.numericLabel	Numerikus
 permissions.applyToEnclosed	Alkalmazás a benne lévő elemekre
 permissions.applyPermissions	Engedélyek alkalmazása
-permissions.sectionOwnership	Tulajdonjog
 permissions.fieldOwner	Tulajdonos
 permissions.fieldGroup	Csoport
 permissions.ownershipNote	A tulajdonjog módosításához általában root vagy rendszergazdai jogosultság kell a kiszolgálón.
@@ -897,6 +898,7 @@ apiTokens.newButton	Új token
 apiTokens.limitReached	Elérte a(z) %lld tokenes korlátot. Vonjon vissza egyet egy újabb létrehozásához.
 apiTokens.scopeRead	Csak olvasható
 apiTokens.scopeWrite	Olvasás és írás
+apiTokens.scopeWriteWarning	Az olvasási és írási token a hozzáférésseddel fájlokat hozhat létre, módosíthat és törölhet. Tartsd titokban.
 apiTokens.created	Létrehozva: %@
 apiTokens.lastUsed	Utoljára használva: %@
 apiTokens.lastUsedFrom	Utoljára használva: %1$@, innen: %2$@
@@ -912,6 +914,8 @@ apiTokens.fieldName	Név
 apiTokens.namePlaceholder	Például biztonsági mentési szkript
 apiTokens.fieldAccess	Hozzáférés
 apiTokens.fieldExpiry	Lejár
+apiTokens.fieldLastUsed	Utoljára használva
+apiTokens.fieldCreated	Létrehozva
 apiTokens.expiry30	30 nap múlva
 apiTokens.expiry90	90 nap múlva
 apiTokens.expiryYear	1 év múlva
@@ -1395,6 +1399,8 @@ login.schemeHttpDetail	Titkosítatlan, csak helyi hálózat
 login.schemeAccessibility	Kapcsolat típusa
 login.continueButton	Tovább
 apiTokens.badgeExpired	Lejárt
+apiTokens.badgeExpiresSoon	Hamarosan lejár
+apiTokens.badgeActive	Aktív
 common.decrease	Csökkentés
 common.increase	Növelés
 common.moreInfo	További információ
@@ -1530,6 +1536,9 @@ macSettings.anotherServer	Másik szerver
 macSettings.anotherServerDetail	Adjon meg egy szervercímet
 login.errorAccountAlreadyAdded	Már be van jelentkezve mint %@. Váltson inkább arra a fiókra.
 common.saveFailed	Nem sikerült menteni. Próbáld újra.
+common.saveFailedTitle	Nem sikerült menteni
+common.loadFailedTitle	Nem sikerült betölteni
+common.unavailableTitle	Hozzáférés megtagadva
 dialog.keepFiles	Fájlok megtartása
 dialog.staySignedIn	Maradok bejelentkezve
 error.serverCertificateNotTrusted	A kiszolgáló tanúsítványa nem megbízható. Jelentkezz ki, majd jelentkezz be újra az áttekintéséhez.
@@ -1555,3 +1564,18 @@ excludedPaths.newPath	Új útvonal hozzáadása
 common.defaultValue	Alapértelmezett: %@
 settings.otherAccounts#one	%lld másik fiók
 settings.otherAccounts#other	%lld másik fiók
+browse.searchEverywhereTitle	Nincs itt?
+browse.searchEverywhereSubtitle	„%@” keresése az összes mappában
+transfers.title	Átvitelek
+transfers.downloads	Letöltések
+transfers.retryAllFailed	Az összes sikertelen újrapróbálása
+textPreview.saveFailedTitle	Nem sikerült menteni
+textPreview.saveFailedMessage	A módosításaid még itt vannak.
+browse.launchFolderChangeTitle	Megváltoztatja a kezdőmappát?
+browse.launchFolderChangeMessage	A kezdőmappa: %@. Az új kezdőmappa: %@.
+browse.launchFolderChangeConfirm	Kezdőmappa módosítása
+browse.launchFolderChangeKeep	A régi megtartása
+browse.launchFolderInfoTitle	Kezdőmappa
+browse.launchFolderInfoMessage	Ez a mappa az alkalmazás indításakor nyílik meg. Módosításhoz válassza egy másik mappa Továbbiak menüjében az Megnyitás indításkor lehetőséget.
+settings.toggleShowExtensionWhenRenaming	Kiterjesztés megjelenítése átnevezéskor
+settings.toggleShowExtensionWhenRenamingInfo	Az átnevezési mezők elrejtik a fájlkiterjesztést, például a .pdf-et, és mentéskor visszateszik, így az átnevezés nem módosítja véletlenül a fájl típusát. Kapcsolja be a kiterjesztés megjelenítéséhez és szerkesztéséhez.

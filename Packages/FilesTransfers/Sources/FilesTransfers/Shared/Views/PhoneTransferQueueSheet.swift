@@ -11,17 +11,22 @@
         static let rowSpacing: CGFloat = .space12
         static let textSpacing: CGFloat = .space4
         static let controlSize: CGFloat = .iconSmall
-        static let progressWidth: CGFloat = 96
     }
 
     struct PhoneTransferQueueSheet: View {
-        let title: String
+        let selected: TransferQueue
+        let summary: String?
         let rows: [TransferQueueRow]
         let emptyIcon: Image
         let emptyMessage: String
         let emptyTitle: String
         let emptyHint: String
         let canClear: Bool
+        let cancelAllTitle: String
+        let canRetryFailed: Bool
+        let onSelect: (TransferQueue) -> Void
+        let onCancelAll: () -> Void
+        let onRetryFailed: () -> Void
         let onCancel: (UUID) -> Void
         let onRetry: (UUID) -> Void
         let onClear: () -> Void
@@ -32,28 +37,58 @@
             if isRegularLayout {
                 stack.presentationBackground(Color.regularCard)
             } else {
-                stack
+                stack.presentationBackground(Color.backgroundPrimary)
             }
         }
 
         private var stack: some View {
             NavigationStack {
-                content
-                    .navigationTitle(title)
-                    .navigationBarTitleDisplayMode(.inline)
-                    .toolbar {
-                        ToolbarItem(placement: .topBarLeading) {
-                            Button(action: onClose) {
-                                IconKit.close.foregroundStyle(Color.primaryDS)
-                            }
-                            .accessibilityLabel(L10n.Common.close)
+                VStack(spacing: .space12) {
+                    DSSegmentedControl(
+                        L10n.Transfers.title,
+                        options: TransferQueue.allCases,
+                        selection: selected,
+                        isFullWidth: true,
+                        onSelect: onSelect
+                    ) { $0 == .uploads ? L10n.Uploads.navigationTitle : L10n.Transfers.downloads }
+                        .padding(.horizontal, .space16)
+                    content
+                }
+                .safeAreaInset(edge: .bottom) { bulkButtons }
+                .navigationTitle(L10n.Transfers.title)
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button(action: onClose) {
+                            IconKit.close.foregroundStyle(Color.primaryDS)
                         }
-                        ToolbarItem(placement: .topBarTrailing) {
-                            Button(L10n.Uploads.clear, action: onClear)
-                                .tint(Color.primaryDS)
-                                .disabled(!canClear)
-                        }
+                        .accessibilityLabel(L10n.Common.close)
                     }
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button(L10n.Uploads.clear, action: onClear)
+                            .tint(Color.primaryDS)
+                            .disabled(!canClear)
+                    }
+                }
+            }
+        }
+
+        @ViewBuilder
+        private var bulkButtons: some View {
+            let hasRunning = rows.contains { $0.status.isPending }
+            if hasRunning || canRetryFailed {
+                VStack(spacing: .space8) {
+                    if canRetryFailed {
+                        DSButton(L10n.Transfers.retryAllFailed, style: .primary, action: onRetryFailed)
+                    }
+                    if hasRunning {
+                        DSButton(cancelAllTitle, style: .destructiveText, action: onCancelAll)
+                    }
+                }
+                .padding(.horizontal, .space16)
+                .padding(.vertical, .space8)
+                .frame(maxWidth: .infinity)
+                .background(isRegularLayout ? Color.regularCard : Color.backgroundPrimary)
             }
         }
 
@@ -67,10 +102,20 @@
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
             } else {
-                DSGroupedList(rows) { row($0) }
-                    .listStyle(.insetGrouped)
-                    .scrollContentBackground(.hidden)
-                    .background(isRegularLayout ? Color.regularCard : Color.backgroundPrimary)
+                DSGroupedList {
+                    Section {
+                        ForEach(rows) { row($0) }
+                    } footer: {
+                        if let summary {
+                            Text(summary)
+                                .type(.body3(.regular), style: .secondary)
+                                .monospacedDigit()
+                        }
+                    }
+                }
+                .listStyle(.insetGrouped)
+                .scrollContentBackground(.hidden)
+                .background(isRegularLayout ? Color.regularCard : Color.backgroundPrimary)
             }
         }
 
@@ -109,19 +154,21 @@
         }
 
         private func textStyle(_ status: TransferQueueRow.Status) -> Typography.TextStyle {
-            if case .failed = status {
-                .error
-            } else {
-                .secondary
+            switch status {
+            case .failed: .error
+            case .blocked: .link
+            case .waiting, .running, .done: .secondary
             }
         }
 
         @ViewBuilder
         private func subtitle(_ status: TransferQueueRow.Status) -> some View {
             switch status {
-            case .waiting, .done, .failed:
+            case .waiting, .done, .failed, .blocked:
                 if let text = status.captionText {
-                    Text(text).type(.body3(.regular), style: textStyle(status)).lineLimit(1)
+                    Text(text)
+                        .type(.body3(.regular), style: textStyle(status))
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             case let .running(progress, detail):
                 VStack(alignment: .leading, spacing: Constants.textSpacing) {
@@ -132,8 +179,7 @@
                             IndeterminateProgressBar()
                         }
                     }
-                    .frame(width: isRegularLayout ? nil : Constants.progressWidth)
-                    .padding(.top, isRegularLayout ? .space8 : .zero)
+                    .padding(.top, .space8)
                     if let detail {
                         Text(detail)
                             .type(.body3(.regular), style: .secondary)
@@ -179,13 +225,19 @@
     @MainActor
     private func queuePreview(_ rows: [TransferQueueRow]) -> some View {
         PhoneTransferQueueSheet(
-            title: L10n.Uploads.navigationTitle,
+            selected: .uploads,
+            summary: "1,2 MB of 5,4 GB" + InspectorMetrics.separator + "3h 57m left",
             rows: rows,
             emptyIcon: IconKit.upload,
             emptyMessage: L10n.Uploads.emptyList,
             emptyTitle: L10n.Uploads.emptyTitle,
             emptyHint: L10n.Uploads.emptyHint,
             canClear: !rows.isEmpty,
+            cancelAllTitle: L10n.Uploads.cancelAll,
+            canRetryFailed: true,
+            onSelect: { _ in },
+            onCancelAll: {},
+            onRetryFailed: {},
             onCancel: { _ in },
             onRetry: { _ in },
             onClear: {},

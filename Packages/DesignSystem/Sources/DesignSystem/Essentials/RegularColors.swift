@@ -67,11 +67,19 @@ public extension ColorScheme {
         self == .light ? .regularChromeButton : .backgroundSecondary
     }
 
-    var gridTileFill: Color {
+    func surfaceFill(isRegular: Bool) -> Color {
+        isRegular ? cardFill : .backgroundSecondary
+    }
+
+    func gridTileFill(isRegular: Bool) -> Color {
         #if os(macOS)
             cardFill
         #else
-            self == .light ? .backgroundSecondary : Color.primaryDS.opacity(.opacityFaint)
+            if self == .light {
+                surfaceFill(isRegular: isRegular)
+            } else {
+                Color.primaryDS.opacity(.opacitySelection)
+            }
         #endif
     }
 }

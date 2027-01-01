@@ -42,6 +42,7 @@ public struct PinnedTitleSearchHeader<Accessory: View>: View {
     /// already on screen still says a newer answer is coming.
     var isSearchPending: Bool = false
     var inspector: InspectorToggle?
+    var titleBadge: TitleBadge?
     /// Rendered below the search field, e.g. a search scope segmented control plus type filter
     /// chips while searching.
     @ViewBuilder var accessory: () -> Accessory
@@ -59,6 +60,7 @@ public struct PinnedTitleSearchHeader<Accessory: View>: View {
         shouldFadeIntoContent: Bool = true,
         isSearchPending: Bool = false,
         inspector: InspectorToggle? = nil,
+        titleBadge: TitleBadge? = nil,
         @ViewBuilder accessory: @escaping () -> Accessory
     ) {
         self.title = title
@@ -73,6 +75,7 @@ public struct PinnedTitleSearchHeader<Accessory: View>: View {
         self.shouldFadeIntoContent = shouldFadeIntoContent
         self.isSearchPending = isSearchPending
         self.inspector = inspector
+        self.titleBadge = titleBadge
         self.accessory = accessory
     }
 
@@ -140,18 +143,23 @@ public struct PinnedTitleSearchHeader<Accessory: View>: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: .space12) {
-            Text(shownTitle)
-                .type(.headline2, style: .primaryOnSurface)
-                .contentTransition(.numericText())
-                .animation(DSMotion.selectModeStep, value: shownTitle)
-                .lineLimit(1)
-            #if os(iOS)
-                .popoverTip(shouldShowSlideTip ? SlideToSelectTip() : nil, arrowEdge: .top)
-                .tipImageStyle(Color.accent)
-            #endif
-                .truncationMode(.tail)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .accessibilityAddTraits(.isHeader)
+            HStack(alignment: .lastTextBaseline, spacing: .space8) {
+                Text(shownTitle)
+                    .type(.headline2, style: .primaryOnSurface)
+                    .contentTransition(.numericText())
+                    .animation(DSMotion.selectModeStep, value: shownTitle)
+                    .lineLimit(1)
+                #if os(iOS)
+                    .popoverTip(shouldShowSlideTip ? SlideToSelectTip() : nil, arrowEdge: .top)
+                    .tipImageStyle(Color.accent)
+                #endif
+                    .truncationMode(.tail)
+                    .accessibilityAddTraits(.isHeader)
+                if let titleBadge, selectionTitle == nil {
+                    TitleBadgeButton(badge: titleBadge)
+                }
+                Spacer(minLength: 0)
+            }
 
             if shouldShowSearchField {
                 searchField
@@ -192,7 +200,7 @@ public struct PinnedTitleSearchHeader<Accessory: View>: View {
                 .accessibilityHidden(true)
                 .overlay {
                     if isSearchPending {
-                        DSSpinner(size: .small)
+                        DSSpinner(size: .tiny)
                     }
                 }
             TextField(

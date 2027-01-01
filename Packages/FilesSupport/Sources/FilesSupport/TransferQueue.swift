@@ -2,7 +2,7 @@ import DesignSystem
 import Localization
 import SwiftUI
 
-public enum TransferQueue: String, Equatable, Sendable, Identifiable {
+public enum TransferQueue: String, CaseIterable, Equatable, Sendable, Identifiable {
     public var id: String {
         rawValue
     }

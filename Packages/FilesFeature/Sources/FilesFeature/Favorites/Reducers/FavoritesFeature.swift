@@ -34,6 +34,7 @@ public struct FavoritesFeature {
         /// under one (so a downloaded subfolder favorite is flagged too). Drives the download
         /// badge on the row, mirroring `BrowseFeature.offlineItemIDs`.
         var offlineFavoriteIDs: Set<Favorite.ID> = []
+        @Shared(.inMemory(LaunchFolder.sharedKey)) var launchFolder: String?
         /// The favorites whose folder is itself pinned, the only ones the toggle can unpin.
         var offlinePinnedFavoriteIDs: Set<Favorite.ID> = []
         var offlineRemoval: OfflineRemovalRequest?
@@ -196,6 +197,7 @@ public struct FavoritesFeature {
         case offlineRunPhaseChanged(OfflineDownloadProgress.Phase)
         case offlineAvailabilityComputed(all: Set<Favorite.ID>, pinned: Set<Favorite.ID>)
         case offlineToggleButtonTapped(Favorite)
+        case launchFolderToggleButtonTapped(path: String)
         /// Pins the selected favorites' folders, or, when they all are offline, asks to unpin them.
         case bulkOfflineButtonTapped
         case offlineRemovalConfirmed
@@ -244,6 +246,8 @@ public struct FavoritesFeature {
         public enum Delegate: Equatable, Sendable {
             case openTrashButtonTapped
             case favoritesChanged
+            case launchFolderToggleRequested(path: String)
+            case launchFolderInfoRequested
             case openDownloadsButtonTapped
             case goToSharedTab
             case uploadRequested([PendingUpload])

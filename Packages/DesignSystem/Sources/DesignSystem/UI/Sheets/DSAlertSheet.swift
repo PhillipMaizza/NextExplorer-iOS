@@ -53,8 +53,10 @@ public struct DSAlertSheet: View {
     let confirmTitle: String
     let dismissTitle: String
     let neutralTitle: String?
+    let neutralStyle: DSButtonStyle?
     let role: Role
     let isConfirmLoading: Bool
+    let isDismissedByTappingOutside: Bool
     private let closeAccessibilityLabel: String
     let onConfirm: () -> Void
     let onNeutral: (() -> Void)?
@@ -68,8 +70,10 @@ public struct DSAlertSheet: View {
         confirmTitle: String,
         dismissTitle: String = L10n.Common.cancel,
         neutralTitle: String? = nil,
+        neutralStyle: DSButtonStyle? = nil,
         role: Role = .standard,
         isConfirmLoading: Bool = false,
+        isDismissedByTappingOutside: Bool = false,
         closeAccessibilityLabel: String = L10n.Common.close,
         onConfirm: @escaping () -> Void,
         onNeutral: (() -> Void)? = nil,
@@ -81,8 +85,10 @@ public struct DSAlertSheet: View {
         self.confirmTitle = confirmTitle
         self.dismissTitle = dismissTitle
         self.neutralTitle = neutralTitle
+        self.neutralStyle = neutralStyle
         self.role = role
         self.isConfirmLoading = isConfirmLoading
+        self.isDismissedByTappingOutside = isDismissedByTappingOutside
         self.closeAccessibilityLabel = closeAccessibilityLabel
         self.onConfirm = onConfirm
         self.onNeutral = onNeutral
@@ -106,7 +112,8 @@ public struct DSAlertSheet: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, .space24)
-            .padding(.vertical, .space24)
+            .padding(.top, .space24)
+            .padding(.bottom, .space8)
         } footer: {
             DSSheetFooter {
                 VStack(spacing: .space12) {
@@ -115,7 +122,7 @@ public struct DSAlertSheet: View {
                         // As a system alert: Return takes the safe default, never a destructive action.
                         .keyboardShortcut(role.confirmShortcut)
                     if let neutralTitle, let onNeutral {
-                        DSButton(neutralTitle, style: role.neutralStyle, action: onNeutral)
+                        DSButton(neutralTitle, style: neutralStyle ?? role.neutralStyle, action: onNeutral)
                             .disabled(isConfirmLoading)
                     }
                     DSButton(dismissTitle, style: .ghost, action: onDismiss)
@@ -124,7 +131,7 @@ public struct DSAlertSheet: View {
                 }
             }
         }
-        .interactiveDismissDisabled()
+        .interactiveDismissDisabled(!isDismissedByTappingOutside)
         .task { isPromptFocused = true }
     }
 

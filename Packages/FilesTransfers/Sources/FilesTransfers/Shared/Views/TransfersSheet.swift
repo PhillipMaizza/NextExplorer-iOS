@@ -1,0 +1,131 @@
+#if os(iOS)
+    import ComposableArchitecture
+    import DesignSystem
+    import FilesSupport
+    import Localization
+    import SampleData
+    import SwiftUI
+
+    public struct TransfersSheet: View {
+        let uploads: StoreOf<UploadsFeature>
+        let downloads: StoreOf<DownloadQueueFeature>
+        let selected: TransferQueue
+        let onSelect: (TransferQueue) -> Void
+        let close: () -> Void
+        @Environment(\.locale) private var locale
+
+        public init(
+            uploads: StoreOf<UploadsFeature>,
+            downloads: StoreOf<DownloadQueueFeature>,
+            selected: TransferQueue,
+            onSelect: @escaping (TransferQueue) -> Void,
+            close: @escaping () -> Void
+        ) {
+            self.uploads = uploads
+            self.downloads = downloads
+            self.selected = selected
+            self.onSelect = onSelect
+            self.close = close
+        }
+
+        public var body: some View {
+            switch selected {
+            case .uploads: sheet(uploadsQueue)
+            case .downloads: sheet(downloadsQueue)
+            }
+        }
+
+        private func sheet(_ queue: Queue) -> some View {
+            PhoneTransferQueueSheet(
+                selected: selected,
+                summary: queue.summary,
+                rows: queue.rows,
+                emptyIcon: selected.icon,
+                emptyMessage: queue.emptyMessage,
+                emptyTitle: queue.emptyTitle,
+                emptyHint: queue.emptyHint,
+                canClear: queue.canClear,
+                cancelAllTitle: selected.cancelTitle,
+                canRetryFailed: queue.canRetryFailed,
+                onSelect: onSelect,
+                onCancelAll: queue.cancelAll,
+                onRetryFailed: queue.retryFailed,
+                onCancel: queue.cancel,
+                onRetry: queue.retry,
+                onClear: queue.clear,
+                onClose: close
+            )
+        }
+
+        private var uploadsQueue: Queue {
+            Queue(
+                summary: uploads.state.queueLine(locale: locale),
+                rows: uploads.state.jobs.map { job in
+                    TransferQueueRow(
+                        id: job.id,
+                        name: job.fileName,
+                        status: job.status.queueStatus(
+                            progress: job.progress,
+                            timeLeft: nil,
+                            destination: job.destination
+                        )
+                    )
+                },
+                emptyMessage: L10n.Uploads.emptyList,
+                emptyTitle: L10n.Uploads.emptyTitle,
+                emptyHint: L10n.Uploads.emptyHint,
+                canClear: uploads.hasClearableJobs,
+                canRetryFailed: uploads.failedCount > 0,
+                cancelAll: { uploads.send(.cancelAllButtonTapped, animation: DSMotion.listDiff) },
+                retryFailed: { uploads.send(.retryAllFailedButtonTapped, animation: DSMotion.listDiff) },
+                cancel: { uploads.send(.cancelJobButtonTapped(id: $0), animation: DSMotion.listDiff) },
+                retry: { uploads.send(.retryButtonTapped(id: $0), animation: DSMotion.listDiff) },
+                clear: { uploads.send(.clearFinishedButtonTapped, animation: DSMotion.listDiff) }
+            )
+        }
+
+        private var downloadsQueue: Queue {
+            Queue(
+                summary: downloads.state.queueLine(locale: locale),
+                rows: downloads.state.queueRows(locale: locale),
+                emptyMessage: L10n.DownloadQueue.emptyList,
+                emptyTitle: L10n.DownloadQueue.emptyTitle,
+                emptyHint: L10n.DownloadQueue.emptyHint,
+                canClear: downloads.hasClearableJobs,
+                canRetryFailed: downloads.failedCount > 0,
+                cancelAll: { downloads.send(.cancelAllButtonTapped, animation: DSMotion.listDiff) },
+                retryFailed: { downloads.send(.retryAllFailedButtonTapped, animation: DSMotion.listDiff) },
+                cancel: { downloads.send(.cancelJobButtonTapped(id: $0), animation: DSMotion.listDiff) },
+                retry: { downloads.send(.retryButtonTapped(id: $0), animation: DSMotion.listDiff) },
+                clear: { downloads.send(.clearFinishedButtonTapped, animation: DSMotion.listDiff) }
+            )
+        }
+    }
+
+    private struct Queue {
+        let summary: String?
+        let rows: [TransferQueueRow]
+        let emptyMessage: String
+        let emptyTitle: String
+        let emptyHint: String
+        let canClear: Bool
+        let canRetryFailed: Bool
+        let cancelAll: () -> Void
+        let retryFailed: () -> Void
+        let cancel: (UUID) -> Void
+        let retry: (UUID) -> Void
+        let clear: () -> Void
+    }
+
+    #Preview {
+        TransfersSheet(
+            uploads: Store(initialState: UploadsFeature.State(serverURL: SampleServer.exampleURL)) { UploadsFeature() },
+            downloads: Store(initialState: DownloadQueueFeature.State(serverURL: SampleServer.exampleURL)) {
+                DownloadQueueFeature()
+            },
+            selected: .uploads,
+            onSelect: { _ in },
+            close: {}
+        )
+    }
+#endif

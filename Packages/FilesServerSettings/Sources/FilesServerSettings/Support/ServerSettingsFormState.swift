@@ -16,6 +16,10 @@ public extension ServerSettingsFormState {
         phase.isUnavailable
     }
 
+    var showsForm: Bool {
+        !isUnavailable && phase.errorMessage == nil
+    }
+
     var isLoadingFirstTime: Bool {
         phase == .loading && !hasLoaded && !isUnavailable
     }
@@ -27,6 +31,8 @@ extension ServerSettingsPage {
         subtitle: String,
         unavailableMessage: String,
         form: some ServerSettingsFormState,
+        showsErrorInInfo: Bool = false,
+        onRetry: (() -> Void)? = nil,
         onAppear: @escaping () -> Void,
         @ViewBuilder content: () -> Content
     ) {
@@ -37,8 +43,10 @@ extension ServerSettingsPage {
             isUnavailable: form.isUnavailable,
             failureMessage: form.phase.errorMessage,
             errorMessage: form.errorMessage,
+            showsErrorInInfo: showsErrorInInfo,
             isLoadingFirstTime: form.isLoadingFirstTime,
             isBusy: form.isSaving,
+            onRetry: onRetry,
             onAppear: onAppear,
             content: content
         )

@@ -36,7 +36,7 @@ public struct CopyField: View {
                     .resizable()
                     .scaledToFit()
                     .regularSquare(.iconSmall)
-                    .foregroundStyle(Color.primaryDS)
+                    .foregroundStyle(Color.accent)
                     .regularSquare(.size24)
                     .contentShape(Rectangle())
             }

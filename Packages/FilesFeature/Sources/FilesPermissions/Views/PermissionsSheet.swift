@@ -126,7 +126,6 @@ package struct PermissionsSheet: View {
                 if store.item.isDirectory {
                     DSToggleRow(
                         title: L10n.Permissions.applyToEnclosed,
-                        icon: IconKit.folderFill,
                         isOn: $store.recursive.sending(\.recursiveChanged)
                     )
                 }
@@ -178,8 +177,6 @@ package struct PermissionsSheet: View {
 
     private var ownershipSection: some View {
         VStack(alignment: .leading, spacing: Constants.sectionSpacing) {
-            DSFieldLabel(L10n.Permissions.sectionOwnership)
-
             VStack(alignment: .leading, spacing: .space4) {
                 DSFieldLabel(L10n.Permissions.fieldOwner, uppercased: false)
                 DSTextField(

@@ -19,7 +19,7 @@ struct BrowseActionSheets: ViewModifier {
     @Binding var shareTarget: FileItem?
     /// From the folder picker appearing until its sheet has fully closed.
     @Binding var isDestinationPickerOnScreen: Bool
-    @AppStorage(AppStorageKeys.showFilenameExtensions) private var shouldShowFilenameExtensions = true
+    @AppStorage(AppStorageKeys.showExtensionWhenRenaming) private var shouldShowExtensionWhenRenaming = false
     @Environment(\.isRegularLayout) private var isRegularLayout
     private var isFrontmost: Bool {
         (store.previewItem != nil) == isInPreview
@@ -238,10 +238,10 @@ struct BrowseActionSheets: ViewModifier {
     }
 
     private func renameSheet(_ item: FileItem) -> some View {
-        let hidden = hiddenFileExtension(
-            item.name,
+        let naming = RenameNaming(
+            name: item.name,
             isDirectory: item.isDirectory,
-            showExtension: shouldShowFilenameExtensions
+            showsExtension: shouldShowExtensionWhenRenaming
         )
         return NameInputSheet(
             icon: IconKit.rename,
@@ -249,16 +249,12 @@ struct BrowseActionSheets: ViewModifier {
             label: L10n.Browse.renameLabel,
             placeholder: L10n.Browse.renameNamePlaceholder,
             confirmTitle: L10n.Common.save,
-            initialName: displayFileName(
-                item.name,
-                isDirectory: item.isDirectory,
-                showExtension: shouldShowFilenameExtensions
-            ),
+            initialName: naming.initialName,
             isBusy: store.isPerformingFileAction,
             additionalRule: { [items = store.items] name in
-                FileNameValidation.takenMessage(name + hidden, in: items, except: item.id)
+                FileNameValidation.takenMessage(naming.saved(name), in: items, except: item.id)
             },
-            onConfirm: { store.send(.renameConfirmed($0 + hidden)) },
+            onConfirm: { store.send(.renameConfirmed(naming.saved($0))) },
             onCancel: { store.send(.renameCancelled) }
         )
     }

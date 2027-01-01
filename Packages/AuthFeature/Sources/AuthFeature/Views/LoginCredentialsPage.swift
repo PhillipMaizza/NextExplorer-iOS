@@ -6,19 +6,16 @@ import Localization
 import SwiftUI
 
 private enum Constants {
+    static let identifierPrompt = "user@domain.com"
+    static let maskedPasswordPlaceholder = "••••••••"
+    static let topPadding: CGFloat = .space32
     #if os(macOS)
-        static let identifierPrompt = "user@domain.com"
-        static let maskedPasswordPlaceholder = "••••••••"
         static let spacing: CGFloat = .space16
         static let horizontalPadding: CGFloat = .space16
-        static let topPadding: CGFloat = .space32
         static let bottomPadding: CGFloat = .zero
     #else
         static let spacing: CGFloat = .space24
-        static let identifierPrompt = "user@domain.com"
-        static let maskedPasswordPlaceholder = "••••••••"
         static let horizontalPadding: CGFloat = .space24
-        static let topPadding: CGFloat = .space32
         static let bottomPadding: CGFloat = .space24
     #endif
 }

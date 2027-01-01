@@ -116,7 +116,7 @@ def extends_isolated_suites(text, isolated):
 
 def count_in(text, isolated=frozenset()):
     counts = count_patterns(text, PATTERNS)
-    lines = text.count("\n") + 1
+    lines = len(text.splitlines())
     if lines > MAX_LINES:
         counts[TOO_LONG] = lines - MAX_LINES
     if (

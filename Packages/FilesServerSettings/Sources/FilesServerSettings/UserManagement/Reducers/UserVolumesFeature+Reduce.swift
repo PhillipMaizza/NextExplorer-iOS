@@ -107,8 +107,7 @@ extension UserVolumesFeature {
         switch action {
         case .volumeSubmitButtonTapped:
             guard let sheet = state.sheet, sheet.isSubmitEnabled else { return .none }
-            state.sheet?.isSubmitting = true
-            state.sheet?.errorMessage = nil
+            state.sheet?.phase = .loading
             let serverURL = state.serverURL
             let filesClient = filesClient
             let userID = sheet.userID
@@ -139,8 +138,7 @@ extension UserVolumesFeature {
 
         case let .volumeResponse(.failure(error)):
             guard state.sheet?.isSubmitting == true else { return .none }
-            state.sheet?.isSubmitting = false
-            state.sheet?.errorMessage = error.userMessage
+            state.sheet?.phase = .failed(error.userMessage)
             return .none
 
         default:

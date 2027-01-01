@@ -55,6 +55,7 @@ public enum AccessibilityIdentifiers {
     public enum Toast {
         public static let message = "toast.message"
         public static let close = "toast.close"
+        public static let cancel = "toast.cancel"
     }
 
     public enum Offline {

@@ -54,6 +54,7 @@ public struct FileInfoSheet<Footer: View>: View {
             DSSheetHeader(
                 icon: item.typeIcon,
                 title: item.name,
+                titleLineLimit: nil,
                 closeAccessibilityLabel: L10n.Common.close,
                 onClose: onDismiss
             )

@@ -34,6 +34,7 @@ public struct UserManagementView: View {
         .scrollContentBackground(.hidden)
         .backgroundGradient()
         .dismissKeyboardOnTap()
+        .overlay { overlay }
         .safeAreaInset(edge: .top, spacing: 0) {
             PinnedTitleSearchHeader(
                 title: L10n.UserManagement.navigationTitle,
@@ -73,7 +74,6 @@ public struct UserManagementView: View {
                 .accessibilityLabel(L10n.UserManagement.createUser)
             }
         }
-        .overlay { overlay }
         .refreshable { await store.send(.refreshRequested).finish() }
         .navigationDestination(item: $store.scope(state: \.detail, action: \.detail)) { detailStore in
             UserDetailView(hasVolumesTab: store.isUserVolumesEnabled == true, store: detailStore)

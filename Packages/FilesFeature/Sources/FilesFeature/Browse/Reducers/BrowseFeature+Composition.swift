@@ -66,9 +66,6 @@ extension BrowseFeature {
                 raising { _ in message.map(BrowseToastSlot.Kind.success) }
             }
         #endif
-            .onChange(of: \.launchFolderNotice) { _, message in
-                raising { _ in message.map(BrowseToastSlot.Kind.success) }
-            }
             .onChange(of: \.transfer.transferErrorMessage) { _, message in
                 raising { _ in message.map(BrowseToastSlot.Kind.transferFailed) }
             }

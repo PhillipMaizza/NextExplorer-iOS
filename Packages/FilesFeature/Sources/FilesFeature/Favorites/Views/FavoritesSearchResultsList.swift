@@ -50,7 +50,11 @@ struct FavoritesSearchResultsList: View {
                             SearchResultMenu(
                                 result: result,
                                 onOpen: { store.send(.searchResultButtonTapped(result)) },
-                                onShowInFolder: { store.send(.searchResultEnclosingFolderButtonTapped(result)) }
+                                onShowInFolder: { store.send(.searchResultEnclosingFolderButtonTapped(result)) },
+                                launchFolder: LaunchFolderOption(
+                                    isLaunchFolder: store.launchFolder == result.id,
+                                    onToggle: { store.send(.launchFolderToggleButtonTapped(path: result.id)) }
+                                )
                             )
                         }
                     )
@@ -114,7 +118,11 @@ struct FavoritesSearchResultsList: View {
                     SearchResultMenu(
                         result: result,
                         onOpen: { store.send(.searchResultButtonTapped(result)) },
-                        onShowInFolder: { store.send(.searchResultEnclosingFolderButtonTapped(result)) }
+                        onShowInFolder: { store.send(.searchResultEnclosingFolderButtonTapped(result)) },
+                        launchFolder: LaunchFolderOption(
+                            isLaunchFolder: store.launchFolder == result.id,
+                            onToggle: { store.send(.launchFolderToggleButtonTapped(path: result.id)) }
+                        )
                     )
                 }
                 .listRowSeparator(result.id == firstID ? .hidden : .visible, edges: .top)

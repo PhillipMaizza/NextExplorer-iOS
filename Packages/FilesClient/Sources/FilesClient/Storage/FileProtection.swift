@@ -18,4 +18,18 @@ public enum FileProtection {
     public static func apply(to url: URL) {
         apply(to: [url])
     }
+
+    static func createHardenedDirectory(at directory: URL, fileManager: FileManager = .default) -> Bool {
+        do {
+            try fileManager.createDirectory(at: directory, withIntermediateDirectories: true)
+        } catch {
+            return false
+        }
+        var mutable = directory
+        var values = URLResourceValues()
+        values.isExcludedFromBackup = true
+        try? mutable.setResourceValues(values)
+        apply(to: directory)
+        return true
+    }
 }

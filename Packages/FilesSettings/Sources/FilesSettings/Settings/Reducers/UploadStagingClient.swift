@@ -56,7 +56,7 @@ public enum UploadStagingLocation {
                 let modified = (try? url.resourceValues(forKeys: [.contentModificationDateKey]))?
                     .contentModificationDate
                 if let modified, modified < cutoff {
-                    try? FileManager.default.removeItem(at: url)
+                    url.removeQuietly()
                 }
             }
         }
@@ -64,9 +64,9 @@ public enum UploadStagingLocation {
 
     private static func copy(_ source: URL, named name: String, into directory: URL) -> PickedFile? {
         let temp = directory.appendingPathComponent("\(UUID().uuidString)-\(source.lastPathComponent)")
-        try? FileManager.default.removeItem(at: temp)
+        temp.removeQuietly()
         guard (try? FileManager.default.copyItem(at: source, to: temp)) != nil else { return nil }
-        let size = Int64((try? temp.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0)
+        let size = temp.fileByteCount ?? 0
         return PickedFile(fileURL: temp, fileName: name, size: size)
     }
 }
@@ -181,12 +181,12 @@ extension UploadStagingClient: DependencyKey {
             }
         },
         stageCameraCapture: { url in
-            let size = Int64((try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0)
+            let size = url.fileByteCount ?? 0
             return PickedFile(fileURL: url, fileName: url.lastPathComponent, size: size)
         },
         discard: { urls in
             for url in urls {
-                try? FileManager.default.removeItem(at: url)
+                url.removeQuietly()
             }
         },
         sweepStale: {

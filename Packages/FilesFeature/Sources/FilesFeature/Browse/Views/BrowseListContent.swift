@@ -73,6 +73,7 @@ struct BrowseListContent<Menu: View>: View {
                 }
                 if store.isSearching, BrowseSearchFooter.isShown(store, isRegular: isRegularLayout) {
                     BrowseSearchFooter(store: store, isRegular: isRegularLayout)
+                        .padding(.horizontal, -.space16)
                         .listRowInsets(EdgeInsets())
                         .listRowBackground(Color.clear)
                         .listRowSeparator(.hidden)

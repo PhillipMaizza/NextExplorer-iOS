@@ -18,34 +18,38 @@ public extension View {
 
 private struct ShimmerModifier: ViewModifier {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var phase: CGFloat = -1
 
     func body(content: Content) -> some View {
         content
             .opacity(.opacityDim)
             .overlay {
                 if !reduceMotion {
-                    GeometryReader { proxy in
-                        let bandWidth = proxy.size.width * Constants.bandWidthFraction
-                        LinearGradient(
-                            colors: [.clear, .white.opacity(Constants.shineOpacity), .clear],
-                            startPoint: .leading,
-                            endPoint: .trailing
-                        )
-                        .frame(width: bandWidth)
-                        // Only the sweep is animated: `withAnimation` around the whole view also
-                        // animated its first layout, sliding skeletons in from the top left.
-                        .animation(DSMotion.loop(duration: Constants.sweepDuration)) {
-                            $0.offset(x: phase * (proxy.size.width + bandWidth))
+                    TimelineView(.animation) { context in
+                        GeometryReader { proxy in
+                            let bandWidth = proxy.size.width * Constants.bandWidthFraction
+                            LinearGradient(
+                                colors: [.clear, .white.opacity(Constants.shineOpacity), .clear],
+                                startPoint: .leading,
+                                endPoint: .trailing
+                            )
+                            .frame(width: bandWidth)
+                            .offset(x: Self.phase(at: context.date) * (proxy.size.width + bandWidth))
+                            .frame(width: proxy.size.width, height: proxy.size.height, alignment: .leading)
                         }
-                        .frame(width: proxy.size.width, height: proxy.size.height, alignment: .leading)
                     }
                     .mask(content)
                     .blendMode(.plusLighter)
                     .allowsHitTesting(false)
                 }
             }
-            .onAppear { phase = 1 }
+    }
+
+    /// -1 to 1 once per sweep, eased like the ease in out it replaces.
+    private static func phase(at date: Date) -> CGFloat {
+        let progress = date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: Constants.sweepDuration)
+            / Constants.sweepDuration
+        let eased = progress * progress * (3 - 2 * progress)
+        return CGFloat(eased * 2 - 1)
     }
 }
 

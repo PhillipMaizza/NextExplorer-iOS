@@ -38,12 +38,12 @@ struct FavoriteEditFeatureTests {
     @Test
     func fieldChangesFlipDirtyAndClearErrors() async {
         var initial = FavoriteEditFeature.State(serverURL: serverURL, favorite: favorite())
-        initial.errorMessage = TestValue.stale
+        initial.phase = .failed(TestValue.stale)
         let store = TestStore(initialState: initial) { FavoriteEditFeature() }
 
         await store.send(.nameChanged(TestFolder.projects)) {
             $0.nameDraft = TestFolder.projects
-            $0.errorMessage = nil
+            $0.phase = .idle
         }
         #expect(store.state.isDirty)
 
@@ -109,8 +109,8 @@ struct FavoriteEditFeatureTests {
             }
         }
 
-        await store.send(.saveButtonTapped) { $0.isSaving = true }
-        await store.receive(\.saveResponse.success) { $0.isSaving = false }
+        await store.send(.saveButtonTapped) { $0.phase = .loading }
+        await store.receive(\.saveResponse.success) { $0.phase = .idle }
         await store.receive(\.delegate)
     }
 
@@ -128,8 +128,8 @@ struct FavoriteEditFeatureTests {
             }
         }
 
-        await store.send(.saveButtonTapped) { $0.isSaving = true }
-        await store.receive(\.saveResponse.success) { $0.isSaving = false }
+        await store.send(.saveButtonTapped) { $0.phase = .loading }
+        await store.receive(\.saveResponse.success) { $0.phase = .idle }
         await store.receive(\.delegate)
     }
 
@@ -156,10 +156,10 @@ struct FavoriteEditFeatureTests {
             $0.filesClient.updateFavorite = { _, _, _, _, _ in throw FilesClientError.server(statusCode: 404) }
         }
 
-        await store.send(.saveButtonTapped) { $0.isSaving = true }
+        await store.send(.saveButtonTapped) { $0.phase = .loading }
         await store.receive(\.saveResponse.failure) {
-            $0.isSaving = false
-            $0.errorMessage = FilesClientError.server(statusCode: 404).userMessage
+            $0.phase = .idle
+            $0.phase = .failed(FilesClientError.server(statusCode: 404).userMessage)
         }
     }
 }

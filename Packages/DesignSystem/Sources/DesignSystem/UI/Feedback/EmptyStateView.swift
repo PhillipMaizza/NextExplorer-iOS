@@ -21,18 +21,34 @@ public struct EmptyStateView: View {
     let icon: Image
     let message: String
     var note: GuideNote?
+    var isEmbedded: Bool
     var retry: (() -> Void)?
 
-    public init(icon: Image, message: String, note: GuideNote? = nil, retry: (() -> Void)? = nil) {
+    public init(
+        icon: Image,
+        message: String,
+        note: GuideNote? = nil,
+        isEmbedded: Bool = false,
+        retry: (() -> Void)? = nil
+    ) {
         self.icon = icon
         self.message = message
         self.note = note
+        self.isEmbedded = isEmbedded
         self.retry = retry
+    }
+
+    private var isCard: Bool {
+        #if os(iOS)
+            isEmbedded
+        #else
+            false
+        #endif
     }
 
     public var body: some View {
         let parts = Self.headlineAndDetail(message)
-        EmptyGuide(title: parts.headline) {
+        EmptyGuide(title: parts.headline, isEmbedded: isCard) {
             EmptyGuideTile(icon: icon, tone: retry == nil ? .accent : .negative)
         } detail: {
             if let detail = parts.detail {
@@ -46,7 +62,11 @@ public struct EmptyStateView: View {
                     .padding(.top, .space4)
             }
         }
+        .frame(maxWidth: isCard ? Self.embeddedWidth : nil)
+        .padding(.horizontal, isCard ? .space16 : 0)
     }
+
+    private static let embeddedWidth: CGFloat = 420
 
     nonisolated static func headlineAndDetail(_ message: String) -> (headline: String, detail: String?) {
         guard let end = message.range(of: ". ") else { return (message, nil) }

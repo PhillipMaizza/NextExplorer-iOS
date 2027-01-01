@@ -1,6 +1,7 @@
 import CoreModels
 import Foundation
 import NetworkClient
+import NXTFoundation
 
 extension FilesService {
     private struct CacheSlot {
@@ -201,7 +202,7 @@ extension FilesService {
             } catch {
                 throw FilesClientError.decoding(error.localizedDescription)
             }
-            let size = (try? copy.resourceValues(forKeys: [.fileSizeKey]).fileSize).map(Int64.init) ?? 0
+            let size = copy.fileByteCount ?? 0
             onProgress(TransferProgress(receivedBytes: size, expectedBytes: size))
             return copy
         }
@@ -249,7 +250,7 @@ extension FilesService {
         do {
             try Self.validate(response)
         } catch {
-            try? FileManager.default.removeItem(at: downloadedURL)
+            downloadedURL.removeQuietly()
             throw error
         }
         return downloadedURL
@@ -284,7 +285,7 @@ extension FilesService {
 
             do {
                 try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-                try? FileManager.default.removeItem(at: fileURL)
+                fileURL.removeQuietly()
                 try FileManager.default.moveItem(at: downloadedURL, to: fileURL)
                 try Self.cacheMetaValue(for: item).write(to: metaURL, atomically: true, encoding: .utf8)
                 Self.applyCacheProtection(to: fileURL)

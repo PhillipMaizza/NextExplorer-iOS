@@ -22,17 +22,8 @@ struct APITokensPresentations: ViewModifier {
             })) { issued in
                 APITokenIssuedSheet(issued: issued) { store.send(.issuedDismissed) }
             }
-            .alert(
-                L10n.ApiTokens.renameTitle,
-                isPresented: .shown(store.rename != nil, onDismiss: { store.send(.renameCancelled) })
-            ) {
-                TextField(
-                    L10n.ApiTokens.fieldName,
-                    text: $store.renameName
-                )
-                Button(L10n.ApiTokens.renameSave) { store.send(.renameSubmitted) }
-                    .disabled(!store.isRenameEnabled)
-                Button(L10n.Common.cancel, role: .cancel) { store.send(.renameCancelled) }
+            .dsSheet(isPresented: .shown(store.rename != nil, onDismiss: { store.send(.renameCancelled) })) {
+                APITokenRenameSheet(store: store)
             }
             .dsAlert(isPresented: .shown(store.tokenPendingRevoke != nil)) {
                 revokeSheet
@@ -61,6 +52,22 @@ extension View {
 extension APIToken {
     func isExpired(now: Date) -> Bool {
         APITokenDates.isExpired(expiresAt, now: now)
+    }
+
+    func status(now: Date) -> APITokenDates.Status {
+        APITokenDates.status(expiresAt, now: now)
+    }
+
+    var expiresValue: String {
+        expiresAt.flatMap { APITokenDates.display($0) } ?? L10n.ApiTokens.expiryNever
+    }
+
+    var createdValue: String {
+        APITokenDates.display(createdAt) ?? ""
+    }
+
+    var lastUsedValue: String {
+        lastUsedAt.flatMap { APITokenDates.display($0) } ?? L10n.ApiTokens.expiryNever
     }
 
     func expiryLine(now: Date) -> String {
@@ -95,18 +102,10 @@ private struct APITokenIssuedSheet: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: Metrics.sectionSpacing) {
                     Text(L10n.ApiTokens.issuedIntro).type(.body3(.regular), style: .secondary)
-                    Card {
-                        Text(issued.secret)
-                            .type(.body2(.regular), style: .primaryOnSurface)
-                            .monospaced()
-                            .textSelection(.enabled)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                    }
-                    DSButton(isCopied ? L10n.ApiTokens.copiedToken : L10n.ApiTokens.copyToken, style: .secondary) {
+                    DSCopyField(value: issued.secret, isCopied: isCopied) {
                         PlatformPasteboard.copySecret(issued.secret)
                         isCopied = true
                     }
-                    .formActionAlignment()
                     DSButton(L10n.ApiTokens.issuedDone, style: .primary, action: onDone)
                         .formActionAlignment()
                 }

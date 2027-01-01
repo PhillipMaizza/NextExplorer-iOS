@@ -92,13 +92,13 @@ struct MainTabOfflineTabTests: MainTabTestSupport {
                 $0.transfers.downloadToast = nil
             }
             await store.receive(\.transfers.delegate.showDownloads) { $0.selectedTab = .downloads }
-            await store.receive(\.offlineManage.onAppear)
             await store.receive(\.downloads.refreshButtonTapped) {
                 $0.downloads.phase = .loading
             }
             await store.receive(\.downloads.downloadsResponse.success) {
                 $0.downloads.phase = .loaded
             }
+            await store.receive(\.offlineManage.onAppear)
             await store.receive(\.offlineManage.usagesLoaded) { $0.offlineManage.phase = .loaded }
         }
 
@@ -145,5 +145,7 @@ struct MainTabOfflineTabTests: MainTabTestSupport {
         await store.receive(\.downloads.downloadsResponse.success) {
             $0.downloads.phase = .loaded
         }
+        await store.receive(\.offlineManage.onAppear)
+        await store.receive(\.offlineManage.usagesLoaded) { $0.offlineManage.phase = .loaded }
     }
 }

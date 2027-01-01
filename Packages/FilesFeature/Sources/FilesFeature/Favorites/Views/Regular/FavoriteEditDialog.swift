@@ -13,13 +13,13 @@ private enum Metrics {
     static let iconGlyph: CGFloat = .size20
     static let selectedOpacity: Double = .opacityWash
     static let selectedRing: CGFloat = 1.5
-    static let swatch: CGFloat = .size24
-    static let swatchRing: CGFloat = .size2
+    static let swatch: CGFloat = .size32
+    static let swatchRing: CGFloat = .borderWidthStrong
+    static let swatchGap: CGFloat = .space4 + .space2
 }
 
 private enum SelectionID {
     case icon
-    case color
 }
 
 struct FavoriteEditDialog: View {
@@ -156,17 +156,16 @@ struct FavoriteEditDialog: View {
 
     private func swatch(_ color: Color, isSelected: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Circle()
-                .fill(color)
-                .frame(width: Metrics.swatch, height: Metrics.swatch)
-                .padding(Metrics.swatchRing + .space2)
-                .overlay {
-                    if isSelected {
-                        Circle()
-                            .strokeBorder(Color.primaryDS, lineWidth: Metrics.swatchRing)
-                            .matchedGeometryEffect(id: SelectionID.color, in: selection)
-                    }
+            ZStack {
+                if isSelected {
+                    Circle().strokeBorder(color, lineWidth: Metrics.swatchRing)
+                    Circle().fill(color).padding(Metrics.swatchGap)
+                } else {
+                    Circle().fill(color)
                 }
+            }
+            .frame(width: Metrics.swatch, height: Metrics.swatch)
+            .contentShape(Circle())
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? .isSelected : [])

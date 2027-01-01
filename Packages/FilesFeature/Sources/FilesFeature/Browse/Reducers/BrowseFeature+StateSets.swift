@@ -136,6 +136,10 @@ public extension BrowseFeature.State {
         archive.fileActionProgressMessage
     }
 
+    var shownFileActionProgressMessage: String? {
+        archive.fileActionProgressMessage == archive.closedProgressMessage ? nil : archive.fileActionProgressMessage
+    }
+
     var bulkDeleteProgress: Double? {
         delete.bulkDeleteProgress
     }

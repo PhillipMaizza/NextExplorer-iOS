@@ -16,7 +16,6 @@ struct BrowseOfflineFooter: View {
                 L10n.Browse.offlineBannerDetail(OfflineRelativeTime.string(from: fetchedAt)),
                 kind: .warning
             )
-            .padding(.horizontal, .space16)
             .padding(.top, .space12)
             if isListRow {
                 notice
@@ -24,7 +23,7 @@ struct BrowseOfflineFooter: View {
                     .listRowBackground(Color.clear)
                     .listRowSeparator(.hidden)
             } else {
-                notice
+                notice.padding(.horizontal, .space16)
             }
         }
     }

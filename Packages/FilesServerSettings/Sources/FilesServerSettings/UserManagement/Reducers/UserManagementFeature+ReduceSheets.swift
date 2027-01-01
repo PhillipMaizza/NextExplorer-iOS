@@ -11,7 +11,10 @@ extension UserManagementFeature {
         switch action {
         case .createUserButtonTapped:
             state.createSheet = CreateUserState(
-                takenUsernames: Set(state.users.map { CredentialRules.usernameKey($0.username) }).subtracting([""]),
+                takenUsernames: Set(
+                    state.users.map { CredentialRules.usernameKey($0.username) }
+                        .filter { !$0.isEmpty }
+                ),
                 passwordEmails: Set(
                     state.users.filter(\.hasLocalPassword)
                         .compactMap { $0.email.map(CredentialRules.emailKey) }
@@ -32,8 +35,7 @@ extension UserManagementFeature {
         switch action {
         case .createSubmitButtonTapped:
             guard let sheet = state.createSheet, sheet.isSubmitEnabled else { return .none }
-            state.createSheet?.isSubmitting = true
-            state.createSheet?.errorMessage = nil
+            state.createSheet?.phase = .loading
             let request = sheet.request
             let serverURL = state.serverURL
             let filesClient = filesClient
@@ -64,8 +66,7 @@ extension UserManagementFeature {
             return .merge(effects)
 
         case let .createResponse(.failure(error)):
-            state.createSheet?.isSubmitting = false
-            state.createSheet?.errorMessage = error.userMessage
+            state.createSheet?.phase = .failed(error.userMessage)
             return .none
 
         default:
@@ -81,8 +82,7 @@ extension UserManagementFeature {
 
         case .passwordSubmitButtonTapped:
             guard let sheet = state.passwordSheet, sheet.isSubmitEnabled else { return .none }
-            state.passwordSheet?.isSubmitting = true
-            state.passwordSheet?.errorMessage = nil
+            state.passwordSheet?.phase = .loading
             let serverURL = state.serverURL
             let filesClient = filesClient
             let userID = sheet.userID
@@ -101,8 +101,7 @@ extension UserManagementFeature {
             return reloadUsers(&state)
 
         case let .passwordResponse(.failure(error)):
-            state.passwordSheet?.isSubmitting = false
-            state.passwordSheet?.errorMessage = error.userMessage
+            state.passwordSheet?.phase = .failed(error.userMessage)
             return .none
 
         default:

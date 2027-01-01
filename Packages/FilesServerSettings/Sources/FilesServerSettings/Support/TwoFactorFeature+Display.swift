@@ -17,6 +17,13 @@ extension TwoFactorFeature.PasswordAction {
         }
     }
 
+    var noteKind: DSNote.Kind {
+        switch self {
+        case .newRecoveryCodes: .info
+        case .turnOff: .warning
+        }
+    }
+
     var confirmStyle: DSButtonStyle {
         switch self {
         case .newRecoveryCodes: .primary

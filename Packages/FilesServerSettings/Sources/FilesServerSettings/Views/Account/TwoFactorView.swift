@@ -12,8 +12,10 @@ private enum Metrics {
     static let qrSize: CGFloat = 200
     static let qrPadding: CGFloat = .space12
     static let qrCornerRadius: CGFloat = .radiusCard
-    static let rowIconSize: CGFloat = .size20
     static let codeColumns = 2
+    static let lowRecoveryCodes = 2
+    static let codeSpacing: CGFloat = .space16
+    static let passwordPlaceholder = "••••••"
 }
 
 /// Turn two factor authentication on or off for the signed in account, mirroring the web
@@ -34,8 +36,13 @@ public struct TwoFactorView: View {
                 case .loading:
                     DSSpinner().frame(maxWidth: .infinity)
                 case let .failed(message):
-                    DSNote(message, kind: .error)
-                    RetryLinkButton { store.send(.retryButtonTapped) }
+                    EmptyGuide(title: L10n.TwoFactor.navigationTitle, isEmbedded: true) {
+                        EmptyGuideTile(icon: IconKit.warning, tone: .negative)
+                    } detail: {
+                        GuideBody(message)
+                        GuideButton(L10n.Common.retry) { store.send(.retryButtonTapped) }
+                            .padding(.top, .space4)
+                    }
                 case .off:
                     offSection
                 case let .on(recoveryCodesLeft):
@@ -74,7 +81,11 @@ public struct TwoFactorView: View {
 
     private func onSection(recoveryCodesLeft: Int) -> some View {
         VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
-            intro(L10n.TwoFactor.onTitle, L10n.TwoFactor.recoveryCodesLeft(recoveryCodesLeft))
+            DSNote(
+                L10n.TwoFactor.recoveryCodesLeft(recoveryCodesLeft),
+                kind: recoveryCodesLeft <= Metrics.lowRecoveryCodes ? .warning : .success,
+                title: L10n.TwoFactor.onTitle
+            )
             errorCard
             if let prompt = store.passwordPrompt {
                 passwordPrompt(prompt)
@@ -97,16 +108,7 @@ public struct TwoFactorView: View {
             QRCodeView(png: store.qrCodePNG, accessibilityLabel: L10n.TwoFactor.qrAccessibilityLabel)
                 .frame(maxWidth: .infinity)
             LabeledField(L10n.TwoFactor.keyLabel, uppercased: false) {
-                HStack {
-                    Text(setup.secret)
-                        .type(.body2(.regular), style: .primaryOnSurface)
-                        .textSelection(.enabled)
-                    Spacer()
-                    Button { PlatformPasteboard.copySecret(setup.secret) } label: {
-                        IconKit.copy.iconFrame(.iconSmall).accessibilityLabel(L10n.TwoFactor.copyKeyAccessibilityLabel)
-                    }
-                    .buttonStyle(.plain)
-                }
+                DSCopyField(value: setup.secret, isCopied: false) { PlatformPasteboard.copySecret(setup.secret) }
             }
             DSCodeBoxes(
                 code: $store.code.sending(\.codeChanged),
@@ -133,11 +135,11 @@ public struct TwoFactorView: View {
     private func recoveryCodesSection(_ codes: [String]) -> some View {
         let text = codes.joined(separator: "\n")
         return VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
-            intro(L10n.TwoFactor.recoveryTitle, L10n.TwoFactor.recoveryIntro)
+            DSNote(L10n.TwoFactor.recoveryIntro, kind: .info, title: L10n.TwoFactor.recoveryTitle)
             Card {
                 LazyVGrid(
                     columns: Array(repeating: GridItem(.flexible(), alignment: .leading), count: Metrics.codeColumns),
-                    spacing: .space8
+                    spacing: Metrics.codeSpacing
                 ) {
                     ForEach(codes, id: \.self) { code in
                         Text(code)
@@ -147,12 +149,14 @@ public struct TwoFactorView: View {
                     }
                 }
             }
-            DSButton(L10n.TwoFactor.copyCodesButton, style: .secondary) {
-                PlatformPasteboard.copySecret(text)
-            }
-            .formActionAlignment()
-            ShareLink(item: text) {
-                Text(L10n.TwoFactor.shareCodesButton).type(.label3, style: .link)
+            HStack(spacing: .space12) {
+                ShareLink(item: text) {
+                    DSButtonLabel(L10n.TwoFactor.shareCodesButton, style: .outline)
+                }
+                .buttonStyle(.plain)
+                DSButton(L10n.TwoFactor.copyCodesButton, style: .outline) {
+                    PlatformPasteboard.copySecret(text)
+                }
             }
             DSButton(L10n.TwoFactor.recoveryDoneButton, style: .primary) {
                 store.send(.recoveryCodesDoneButtonTapped)
@@ -163,12 +167,12 @@ public struct TwoFactorView: View {
 
     private func passwordPrompt(_ prompt: TwoFactorFeature.PasswordPrompt) -> some View {
         VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
-            Text(prompt.action.message)
-                .type(.body3(.regular), style: .secondary)
+            DSNote(prompt.action.message, kind: prompt.action.noteKind)
             LabeledField(L10n.TwoFactor.passwordField, uppercased: false) {
                 DSSecureField(
                     L10n.TwoFactor.passwordField,
-                    text: $store.promptPassword
+                    text: $store.promptPassword,
+                    prompt: Text(verbatim: Metrics.passwordPlaceholder)
                 )
                 .textContentType(.password)
                 .onSubmit { store.send(.passwordPromptConfirmed) }
@@ -195,22 +199,6 @@ public struct TwoFactorView: View {
     private var errorCard: some View {
         if let message = store.errorMessage {
             DSNote(message, kind: .error)
-        }
-    }
-
-    private func intro(_ title: String, _ message: String) -> some View {
-        Card {
-            HStack(alignment: .top, spacing: .space8) {
-                IconKit.shield
-                    .resizable().scaledToFit()
-                    .foregroundStyle(Color.secondaryDS)
-                    .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)
-                    .padding(.top, .space2)
-                VStack(alignment: .leading, spacing: .space4) {
-                    Text(title).type(.body2(.semibold), style: .primaryOnSurface)
-                    Text(message).type(.body3(.regular), style: .secondary)
-                }
-            }
         }
     }
 }

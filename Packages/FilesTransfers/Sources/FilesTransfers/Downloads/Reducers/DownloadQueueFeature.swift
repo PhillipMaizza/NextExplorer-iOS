@@ -125,7 +125,11 @@ public struct DownloadQueueFeature {
                     #endif
                     saved = .send(.delegate(.itemSaved))
                 case let .failure(error):
-                    state.jobs[id: id]?.status = .failed(Self.message(for: error))
+                    state.jobs[id: id]?.status = if case let .forbidden(message) = error {
+                        .blocked(message ?? error.userMessage)
+                    } else {
+                        .failed(Self.message(for: error))
+                    }
                 }
                 if state.jobs.contains(where: { $0.status == .queued }) {
                     return .merge(saved, .send(.startNextIfIdle))

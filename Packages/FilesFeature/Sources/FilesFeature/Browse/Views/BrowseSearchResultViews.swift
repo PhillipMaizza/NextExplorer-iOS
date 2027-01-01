@@ -55,7 +55,11 @@ struct BrowseSearchResultActions: View {
         SearchResultMenu(
             result: result,
             onOpen: { store.send(.searchResultButtonTapped(result)) },
-            onShowInFolder: { store.send(.searchResultEnclosingFolderButtonTapped(result)) }
+            onShowInFolder: { store.send(.searchResultEnclosingFolderButtonTapped(result)) },
+            launchFolder: LaunchFolderOption(
+                isLaunchFolder: store.launchFolder == result.id,
+                onToggle: { store.send(.launchFolderToggled(result.actionItem)) }
+            )
         )
     }
 }
@@ -116,6 +120,7 @@ struct BrowseSearchFooter: View {
             onSearchEverywhere: Self.canOfferWiderSearch(store, isRegular: isRegular)
                 ? { store.send(.search(.searchScopeChanged(.everywhere))) }
                 : nil,
+            searchQuery: store.searchQuery,
             onRetry: Self.failure(store, isRegular: isRegular) == nil
                 ? nil
                 : { store.send(.search(.searchRetryButtonTapped)) }

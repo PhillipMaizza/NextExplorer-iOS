@@ -5,6 +5,7 @@ public enum InspectorMetrics {
     public static let width: CGFloat = 340
     public static let separator = " \u{00B7} "
     public static let gap: CGFloat = .space12
+    static let tileTitleMinScale: CGFloat = 0.7
     public static let padding: CGFloat = .space24
     public static let sectionSpacing: CGFloat = .space24
     public static let rowHeight: CGFloat = ControlHeight.xLarge.points
@@ -224,7 +225,8 @@ public struct InspectorQuickActions<More: View>: View {
             Text(title)
                 .type(.body3(.semibold))
                 .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
+                .lineLimit(1)
+                .minimumScaleFactor(InspectorMetrics.tileTitleMinScale)
         }
         .frame(maxWidth: .infinity)
         .regularMinHeight(points: InspectorMetrics.tileHeight)

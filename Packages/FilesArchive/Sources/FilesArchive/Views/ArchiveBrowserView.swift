@@ -38,6 +38,7 @@
 
         @State private var store: StoreOf<ArchiveBrowserFeature>
         @State private var toastMessage: DSToastMessage?
+        @Environment(\.isRegularLayout) private var isRegularLayout
 
         private var item: FileItem {
             store.archive
@@ -157,8 +158,11 @@
         @ViewBuilder
         private var content: some View {
             if let failure = store.phase.errorMessage {
-                EmptyStateView(icon: IconKit.warning, message: failure) { store.send(.retryButtonTapped) }
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                EmptyStateView(icon: IconKit.warning, message: failure, isEmbedded: isRegularLayout) {
+                    store.send(.retryButtonTapped)
+                }
+                .padding(.horizontal, .space16)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if store.phase != .loaded {
                 DSSpinner()
                     .frame(maxWidth: .infinity, maxHeight: .infinity)

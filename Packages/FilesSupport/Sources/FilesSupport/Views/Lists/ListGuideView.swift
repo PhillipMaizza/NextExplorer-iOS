@@ -89,6 +89,7 @@
             }
             if !isRegularLayout, let touchAction = guide.touchAction {
                 GuideMenuSlice(lit: touchAction)
+                    .padding(.top, .space16)
                 if let showBrowse {
                     GuideButton(L10n.EmptyGuide.goToBrowse) { showBrowse() }
                         .padding(.top, .space16)

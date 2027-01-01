@@ -14,6 +14,7 @@ struct SearchStatusFooter: View {
     let onShowMore: () -> Void
     /// Set when the search is inside a folder and can be widened to everywhere.
     var onSearchEverywhere: (() -> Void)?
+    var searchQuery = ""
     /// Set when the search could not answer: asks again.
     var onRetry: (() -> Void)?
 
@@ -43,32 +44,61 @@ struct SearchStatusFooter: View {
             .padding(.horizontal, .space12)
             .padding(.vertical, .space8)
         #else
-            VStack(alignment: .leading, spacing: .space8) {
-                if let message {
-                    Text(message)
-                        .type(.body3(.regular), style: .secondary)
-                        .frame(maxWidth: .infinity, alignment: .leading)
+            VStack(alignment: .leading, spacing: .space12) {
+                if let onRetry, let message {
+                    DSNote(
+                        message,
+                        kind: .error,
+                        actionTitle: L10n.Common.retry,
+                        actionStyle: .link,
+                        action: onRetry
+                    )
+                } else if let message {
+                    DSNote(message, kind: .info)
                 }
                 if canShowMore {
-                    Button(L10n.Browse.searchShowMore, action: onShowMore)
-                        .type(.body3(.semibold), style: .link)
-                        .buttonStyle(.borderless)
+                    GuideButton(L10n.Browse.searchShowMore, role: .secondary, action: onShowMore)
                 }
-                if let onSearchEverywhere {
-                    Button(L10n.Browse.searchEverywhere, action: onSearchEverywhere)
-                        .type(.body3(.semibold), style: .link)
-                        .buttonStyle(.borderless)
-                }
-                if let onRetry {
-                    Button(L10n.Common.retry, action: onRetry)
-                        .type(.body3(.semibold), style: .link)
-                        .buttonStyle(.borderless)
+                if onRetry == nil, let onSearchEverywhere {
+                    searchEverywhereCard(action: onSearchEverywhere)
                 }
             }
             .padding(.horizontal, .space16)
             .padding(.vertical, .space12)
         #endif
     }
+
+    #if os(iOS)
+        private func searchEverywhereCard(action: @escaping () -> Void) -> some View {
+            Button(action: action) {
+                HStack(spacing: .space12) {
+                    IconKit.search
+                        .foregroundStyle(Color.accentText)
+                    VStack(alignment: .leading, spacing: .space2) {
+                        Text(L10n.Browse.searchEverywhereTitle)
+                            .type(.body2(.semibold), style: .primaryOnSurface)
+                        Text(L10n.Browse.searchEverywhereSubtitle(searchQuery))
+                            .type(.body3(.regular), style: .primaryOnSurface)
+                            .lineLimit(2)
+                    }
+                    Spacer(minLength: .space8)
+                    IconKit.chevronRight
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: .iconXSmall, height: .iconXSmall)
+                        .foregroundStyle(Color.secondaryText)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, .space16)
+                .padding(.vertical, .space12)
+                .background(
+                    Color.accent.opacity(0.14),
+                    in: RoundedRectangle(cornerRadius: .radiusCard, style: .continuous)
+                )
+            }
+            .buttonStyle(DSPressableButtonStyle())
+        }
+    #endif
 
     /// The footer's text for the search on screen, `nil` when the answer is the whole truth. A
     /// failure comes first: the results above it are not this term's full answer.

@@ -12,12 +12,18 @@ struct RegularFilesSettingsTab: View {
     @AppStorage(AppStorageKeys.renderHTMLPages) private var shouldRenderHTMLPages = false
     @AppStorage(AppStorageKeys.renderMarkdownPages) private var shouldRenderMarkdownPages = false
     @AppStorage(AppStorageKeys.showFilenameExtensions) private var shouldShowFilenameExtensions = true
+    @AppStorage(AppStorageKeys.showExtensionWhenRenaming) private var shouldShowExtensionWhenRenaming = false
     @AppStorage(AppStorageKeys.openOfficeInEditor) private var shouldOpenOfficeInEditor = true
 
     var body: some View {
         FormPage {
             FormGroup(L10n.Settings.groupFileLists) {
                 RegularSwitchRow(L10n.Settings.toggleShowExtensions, isOn: $shouldShowFilenameExtensions)
+                RegularSwitchRow(
+                    L10n.Settings.toggleShowExtensionWhenRenaming,
+                    help: L10n.Settings.toggleShowExtensionWhenRenamingInfo,
+                    isOn: $shouldShowExtensionWhenRenaming
+                )
                 if let showHiddenFiles {
                     RegularSwitchRow(L10n.Settings.toggleShowHiddenFiles, isOn: showHiddenFiles)
                 }

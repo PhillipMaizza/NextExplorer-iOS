@@ -211,8 +211,9 @@ struct SettingsServerInfoSection: View {
         if !info.missingFeatures.isEmpty {
             Section {
                 DSNote(L10n.Settings.serverOlderNote, kind: .warning)
+                    .listRowInsets(EdgeInsets())
             }
-            .listRowBackground(Color.backgroundSecondary)
+            .listRowBackground(Color.clear)
         }
         Section {
             DSNavigationRow(

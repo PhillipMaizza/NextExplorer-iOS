@@ -58,21 +58,6 @@ struct EmptyFolderTile: View {
     }
 }
 
-struct EmptyFolderUploadLabel: View {
-    var body: some View {
-        HStack(spacing: .space8) {
-            IconKit.upload.iconFrame(.iconSmall)
-            Text(L10n.Uploads.menuTitle)
-        }
-        .type(.label3)
-        .foregroundStyle(Color.onAccent)
-        .padding(.horizontal, .space24)
-        .frame(maxWidth: .infinity, minHeight: .size48)
-        .background(RoundedRectangle(cornerRadius: .radiusControl).fill(Color.accent))
-        .contentShape(RoundedRectangle(cornerRadius: .radiusControl))
-    }
-}
-
 enum EmptyFolderMetrics {
     static let compactMaxWidth: CGFloat = 360
     static let padMaxWidth: CGFloat = 560
@@ -87,7 +72,6 @@ enum EmptyFolderMetrics {
 #Preview("Empty folder parts") {
     VStack(spacing: .space16) {
         EmptyFolderTile(title: "Create Folder", icon: IconKit.newFolder, shortcut: "⇧⌘N")
-        EmptyFolderUploadLabel()
     }
     .padding(.space24)
 }

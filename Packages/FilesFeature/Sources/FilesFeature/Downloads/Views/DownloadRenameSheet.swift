@@ -1,3 +1,4 @@
+import AppStorageKeys
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
@@ -9,21 +10,56 @@ import SwiftUI
 
 private struct DownloadRenameSheet: ViewModifier {
     let store: StoreOf<OfflineTabFeature>
+    @AppStorage(AppStorageKeys.showExtensionWhenRenaming) private var shouldShowExtensionWhenRenaming = false
 
     func body(content: Content) -> some View {
         @Bindable var saved = store.scope(state: \.savedFile, action: \.savedFile)
         return content
             .dsSheet(item: $saved.renameItem) { item in
-                NameInputSheet(
+                let naming = RenameNaming(
+                    name: item.fileName,
+                    isDirectory: false,
+                    showsExtension: shouldShowExtensionWhenRenaming
+                )
+                return NameInputSheet(
                     icon: IconKit.rename,
                     title: L10n.Browse.renameTitle,
                     label: L10n.Browse.renameLabel,
                     placeholder: L10n.Browse.renameNamePlaceholder,
                     confirmTitle: L10n.Common.save,
-                    initialName: item.fileName,
+                    initialName: naming.initialName,
                     isBusy: false,
-                    onConfirm: { saved.send(.renameConfirmed($0)) },
+                    onConfirm: { saved.send(.renameConfirmed(naming.saved($0))) },
                     onCancel: { saved.send(.renameCancelled) }
+                )
+            }
+    }
+}
+
+private struct PinnedRenameSheet: ViewModifier {
+    let store: StoreOf<OfflineTabFeature>
+    @AppStorage(AppStorageKeys.showExtensionWhenRenaming) private var shouldShowExtensionWhenRenaming = false
+
+    func body(content: Content) -> some View {
+        @Bindable var rename = store.scope(state: \.pinnedRename, action: \.pinnedRename)
+        return content
+            .dsSheet(item: $rename.target) { root in
+                let name = (root.path as NSString).lastPathComponent
+                let naming = RenameNaming(
+                    name: name,
+                    isDirectory: root.isDirectory,
+                    showsExtension: shouldShowExtensionWhenRenaming
+                )
+                return NameInputSheet(
+                    icon: IconKit.rename,
+                    title: L10n.Browse.renameTitle,
+                    label: L10n.Browse.renameLabel,
+                    placeholder: L10n.Browse.renameNamePlaceholder,
+                    confirmTitle: L10n.Common.save,
+                    initialName: naming.initialName,
+                    isBusy: rename.phase == .loading,
+                    onConfirm: { rename.send(.renameConfirmed(naming.saved($0))) },
+                    onCancel: { rename.send(.renameCancelled) }
                 )
             }
     }
@@ -68,6 +104,7 @@ extension View {
 
     func downloadSavedFileSheets(store: StoreOf<OfflineTabFeature>, zoom: PreviewZoomContext) -> some View {
         downloadRenameSheet(store: store)
+            .modifier(PinnedRenameSheet(store: store))
             .modifier(OfflinePreviewHostCover(store: store, zoom: zoom))
             .modifier(SavedFilePreviewCover(store: store.scope(state: \.savedFile, action: \.savedFile), zoom: zoom))
     }

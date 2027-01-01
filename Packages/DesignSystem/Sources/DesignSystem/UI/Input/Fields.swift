@@ -125,7 +125,7 @@ public struct DSTextField: View {
 
     private var isFocused: Bool { focus?.wrappedValue ?? isOwnFocused }
 
-    private var isPhoneField: Bool { fieldSize == .touch && Device.isPhone }
+    private var isPhoneField: Bool { fieldSize == .touch }
 
     public var body: some View {
         if isPhoneField {
@@ -146,6 +146,9 @@ public struct DSTextField: View {
         field(prompt: prompt)
             .textFieldStyle(.plain)
             .labelsHidden()
+        #if os(iOS)
+            .accessibilityLabel(title)
+        #endif
             .type(.body2(.regular))
             .foregroundStyle(Color.primaryDS)
             .padding(.horizontal, .space12)

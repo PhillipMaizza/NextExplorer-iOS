@@ -185,6 +185,7 @@ downloads.errorMissing	そのファイルは見つからなくなりました。
 downloads.errorGeneric	その操作を完了できませんでした。
 unsupportedPreview.genericType	ファイル
 unsupportedPreview.cannotOpen	このAppはこの種類のファイルを開けません。
+unsupportedPreview.downloadInstead	代わりにダウンロード
 uploads.navigationTitle	アップロード
 uploads.menuTitle	アップロード
 uploads.actionUploadFromFiles	「ファイル」からアップロード
@@ -253,7 +254,7 @@ shared.metaDownloads	ダウンロード数
 shared.metaReceived	受信日
 shared.expiredFooter	このリンクは%@に無効になりました。新しい日付を設定すると再び使えます。
 shared.controlsShare	この共有は%@が管理しています。
-shared.listFooter	共有をタップすると詳細を表示します。リンクボタンは開かずにコピーします。
+shared.listFooter	共有をタップすると詳細を表示します。\nリンクボタンは開かずにコピーします。
 shared.publicLink	公開リンク
 shared.people	ユーザー
 shared.canEdit	編集可
@@ -478,7 +479,6 @@ permissions.sectionMode	モード
 permissions.numericLabel	数値
 permissions.applyToEnclosed	内包する項目に適用
 permissions.applyPermissions	アクセス権を適用
-permissions.sectionOwnership	所有権
 permissions.fieldOwner	所有者
 permissions.fieldGroup	グループ
 permissions.ownershipNote	所有権の変更には通常、サーバー上の root または管理者権限が必要です。
@@ -1009,12 +1009,13 @@ uploadSettings.saveButton	変更を保存
 ffmpegSettings.navigationTitle	FFmpeg
 ffmpegSettings.subtitle	メディアのプレビューとメタデータに使うFFmpegとFFprobeの実行ファイルを選びます。
 ffmpegSettings.containerPathHelp	アプリケーションのコンテナ内から見える絶対パスを入力してください。ホストのバイナリを使うには、先にコンテナへマウントしてください。
-ffmpegSettings.ffmpegPath	FFmpeg実行ファイルのパス
-ffmpegSettings.ffprobePath	FFprobe実行ファイルのパス
+ffmpegSettings.ffmpegPath	実行ファイルのパス
+ffmpegSettings.ffprobePath	実行ファイルのパス
 ffmpegSettings.invalid	どちらのパスも / で始まるコンテナ内の絶対パスにしてください。
 ffmpegSettings.defaultHelp	パスを空にすると、環境のFFMPEG_PATHまたはFFPROBE_PATH、次に同梱の実行ファイルを使います。変更はすぐに反映されます。
 ffmpegSettings.unavailable	FFmpeg設定は管理者のみ利用できます。
 ffmpegSettings.saveButton	変更を保存
+ffmpegSettings.detected	%@ を検出
 searchIndexSettings.navigationTitle	検索インデックス
 searchIndexSettings.subtitle	コンテンツのインデックス作成から除外するパスを指定します。
 searchIndexSettings.running	検索インデックスを保持する
@@ -1207,6 +1208,8 @@ apiTokens.expiryNever	なし
 apiTokens.expiryYear	1 年後
 apiTokens.fieldAccess	アクセス
 apiTokens.fieldExpiry	有効期限
+apiTokens.fieldLastUsed	最終使用
+apiTokens.fieldCreated	作成日
 apiTokens.fieldName	名前
 apiTokens.fieldPassword	あなたのパスワード
 apiTokens.formTitle	新規 API トークン
@@ -1234,6 +1237,7 @@ apiTokens.revokeMessage	「%@」を使っているものはすべてすぐに動
 apiTokens.revokeTitle	トークンを失効させますか？
 apiTokens.scopeRead	読み取り専用
 apiTokens.scopeWrite	読み取りと書き込み
+apiTokens.scopeWriteWarning	読み取りと書き込みのトークンは、あなたの権限でファイルを作成、変更、削除できます。秘密にしてください。
 changePassword.addIntro	このアカウントはシングルサインオンでサインインしており、まだパスワードがありません。パスワードを追加すると、メールアドレスまたはユーザ名でもサインインできます。
 changePassword.addNavigationTitle	パスワードを追加
 changePassword.addSubmitButton	パスワードを追加
@@ -1426,6 +1430,8 @@ login.schemeHttpDetail	暗号化なし、ローカルネットワークのみ
 login.schemeAccessibility	接続の種類
 login.continueButton	続ける
 apiTokens.badgeExpired	期限切れ
+apiTokens.badgeExpiresSoon	まもなく期限切れ
+apiTokens.badgeActive	有効
 common.decrease	減らす
 common.increase	増やす
 common.moreInfo	詳細情報
@@ -1559,6 +1565,9 @@ macSettings.anotherServer	ほかのサーバ
 macSettings.anotherServerDetail	サーバのアドレスを入力
 login.errorAccountAlreadyAdded	すでに %@ としてサインインしています。そのアカウントに切り替えてください。
 common.saveFailed	保存できませんでした。もう一度お試しください。
+common.saveFailedTitle	保存できませんでした
+common.loadFailedTitle	読み込めませんでした
+common.unavailableTitle	権限がありません
 dialog.keepFiles	ファイルを残す
 dialog.staySignedIn	サインインしたままにする
 error.serverCertificateNotTrusted	このサーバーの証明書は信頼されていません。確認するには、サインアウトしてからもう一度サインインしてください。
@@ -1583,3 +1592,18 @@ settings.serverOlderNote	このサーバーは、アプリが想定している�
 excludedPaths.newPath	新しいパスを追加
 common.defaultValue	デフォルト: %@
 settings.otherAccounts#other	他の%lld件のアカウント
+browse.searchEverywhereTitle	見つかりませんか?
+browse.searchEverywhereSubtitle	すべてのフォルダで「%@」を検索
+transfers.title	転送
+transfers.downloads	ダウンロード
+transfers.retryAllFailed	失敗した項目をすべて再試行
+textPreview.saveFailedTitle	保存できませんでした
+textPreview.saveFailedMessage	変更内容はまだここに残っています。
+browse.launchFolderChangeTitle	ホームフォルダを変更しますか？
+browse.launchFolderChangeMessage	ホームフォルダは %@ です。%@ に変更されます。
+browse.launchFolderChangeConfirm	ホームフォルダを変更
+browse.launchFolderChangeKeep	今のままにする
+browse.launchFolderInfoTitle	ホームフォルダ
+browse.launchFolderInfoMessage	このフォルダはアプリの起動時に開きます。変更するには、別のフォルダの「その他」メニューで「起動時に開く」を選びます。
+settings.toggleShowExtensionWhenRenaming	名前変更時に拡張子を表示
+settings.toggleShowExtensionWhenRenamingInfo	名前の変更欄では .pdf などのファイル拡張子を隠し、保存時に元に戻すため、名前の変更でファイルの種類が誤って変わることはありません。拡張子を表示して編集するにはオンにします。

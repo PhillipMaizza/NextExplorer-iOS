@@ -124,6 +124,7 @@ public struct FileGalleryView: View {
                             barInsets: barInsets,
                             onPlay: { send(.playButtonTapped(item.id)) },
                             onOpen: { send(.itemOpened(item)) },
+                            onDownload: actions.onDownload.map { download in { download(item) } },
                             onToggleBars: toggleControls
                         )
                         .containerRelativeFrame([.horizontal, .vertical])

@@ -80,6 +80,7 @@ struct TrashTextSheet: View {
                         text: .constant(text.content),
                         isEditable: false
                     )
+                    .padding(.top, .space16)
                 case .loading, .closed:
                     DSSpinner()
                         .frame(maxWidth: .infinity, maxHeight: .infinity)

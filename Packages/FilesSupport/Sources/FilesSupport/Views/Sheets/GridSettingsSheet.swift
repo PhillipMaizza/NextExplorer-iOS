@@ -65,14 +65,21 @@
                 .padding(.horizontal, Constants.horizontalPadding)
                 .padding(.vertical, Constants.verticalPadding)
             }
+            .background(Color.backgroundPrimary.ignoresSafeArea())
         }
     }
 
     struct GridSizeTiles: View {
         @AppStorage(AppStorageKeys.thumbnailSize) private var thumbnailSizeRaw = ThumbnailSize.medium.rawValue
+        @Environment(\.isRegularLayout) private var isRegularLayout
+        @Environment(\.colorScheme) private var colorScheme
 
         /// Biggest first, as the tiles read from roomy to dense.
         private static let sizes: [ThumbnailSize] = [.large, .medium, .small]
+
+        private var idleFill: Color {
+            colorScheme.surfaceFill(isRegular: isRegularLayout)
+        }
 
         private var selectedSize: ThumbnailSize {
             ThumbnailSize(rawValue: thumbnailSizeRaw) ?? .medium
@@ -103,7 +110,7 @@
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(Constants.cardPadding)
                 .background(
-                    isSelected ? Color.accent.opacity(Constants.selectedFillOpacity) : Color.backgroundSecondary,
+                    isSelected ? Color.accent.opacity(Constants.selectedFillOpacity) : idleFill,
                     in: shape
                 )
                 .overlay {

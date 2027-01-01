@@ -1,5 +1,6 @@
 import FilesSupport
 import Foundation
+import NXTFoundation
 
 enum HTMLPageStaging {
     static func writePage(
@@ -35,7 +36,7 @@ enum HTMLPageStaging {
             at: destinationURL.deletingLastPathComponent(),
             withIntermediateDirectories: true
         )
-        try? FileManager.default.removeItem(at: destinationURL)
+        destinationURL.removeQuietly()
         try? FileManager.default.copyItem(at: sourceURL, to: destinationURL)
     }
 

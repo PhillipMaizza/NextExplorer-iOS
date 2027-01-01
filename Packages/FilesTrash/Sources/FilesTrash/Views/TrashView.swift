@@ -59,17 +59,27 @@ public struct TrashView: View {
             searchMiss: store.searchMiss,
             onRetry: { store.send(.retryButtonTapped) }
         ) {
-            VStack(spacing: .space24) {
+            VStack(spacing: .space12) {
                 #if os(iOS)
                     ListGuideView(guide: .trash(retentionDays: store.retentionDays))
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxHeight: .infinity)
+                        .overlay(alignment: .top) {
+                            footer
+                                .padding(.horizontal, .space16)
+                        }
                 #elseif os(macOS)
                     MacListGuideView(guide: .trash(retentionDays: store.retentionDays))
                         .padding(.space16)
+                    footer
+                        .padding(.horizontal, .space16)
                 #endif
-                footer
-                    .padding(.horizontal, .space16)
             }
+            #if os(iOS)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            #else
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            #endif
         } loaded: {
             list
                 .dragToSelect(

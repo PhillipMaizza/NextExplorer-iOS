@@ -157,7 +157,7 @@ extension UserManagementVolumeTests {
             }
         await store
             .send(.detail(.presented(.volumes(.volumeSubmitButtonTapped)))) {
-                $0.detail?.volumes.sheet?.isSubmitting = true
+                $0.detail?.volumes.sheet?.phase = .loading
             }
         await store.receive(\.detail.presented.volumes.volumeResponse.success) {
             $0.detail?.volumes.sheet = nil

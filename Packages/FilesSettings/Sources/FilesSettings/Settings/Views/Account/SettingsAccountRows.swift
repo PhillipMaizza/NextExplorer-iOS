@@ -130,10 +130,7 @@ struct OtherAccountRow: View {
             .accessibilityValue(account.adminBadgeValue)
             Spacer(minLength: .zero)
             Button(L10n.Settings.switchAccountButton, action: onSwitch)
-                .type(.body3(.semibold), style: .primaryOnSurface)
-                .padding(.horizontal, .space16)
-                .padding(.vertical, .space8)
-                .overlay(Capsule().stroke(Color.secondaryDS, lineWidth: .borderWidthHairline))
+                .type(.body3(.semibold), style: .link)
                 .buttonStyle(.plain)
         }
         .contentShape(Rectangle())

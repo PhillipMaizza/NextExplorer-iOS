@@ -12,7 +12,7 @@ private enum Constants {
     static let fullOpacity: Double = 1.0
     static let nameLineLimit = 2
     static let badgeSpacing: CGFloat = .size6
-    static let offlineBadgeOpacity: Double = 0.75
+    static let offlineBadgeOpacity: Double = .opacityHalf
 }
 
 public struct FileRowView: View {
@@ -187,6 +187,7 @@ public struct FileRowView: View {
                     Text(subtitle)
                         .type(.body3(.regular), style: isHidden ? .tertiary : .secondary)
                         .lineLimit(shouldWrapText ? nil : 1)
+                        .lineSpacing(shouldWrapText ? .space4 : 0)
                 }
                 if let lineLabel {
                     Text(lineLabel)

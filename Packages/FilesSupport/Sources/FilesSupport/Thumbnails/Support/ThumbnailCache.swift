@@ -108,7 +108,7 @@ extension ThumbnailCache: DependencyKey {
             at: fileURL.deletingLastPathComponent(),
             withIntermediateDirectories: true
         )
-        try? FileManager.default.removeItem(at: fileURL)
+        fileURL.removeQuietly()
         try FileManager.default.moveItem(at: downloadedURL, to: fileURL)
         CacheTrimSchedule.shared.recordWriteAndTrimIfDue()
         return try Data(contentsOf: fileURL)

@@ -158,7 +158,7 @@ public struct ImageGalleryPage: View {
             case let .failed(message):
                 failure(message)
             case .loading:
-                EmptyView()
+                DSSpinner()
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)

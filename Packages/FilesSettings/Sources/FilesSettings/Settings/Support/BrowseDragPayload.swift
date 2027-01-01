@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import FilesClient
 import Foundation
+import NXTFoundation
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -217,7 +218,7 @@ public enum DroppedFileStaging {
         let root = directory(in: temporaryDirectory).standardizedFileURL.path
         let folder = url.deletingLastPathComponent().standardizedFileURL
         guard folder.path.hasPrefix(root + pathSeparator) else { return }
-        try? FileManager.default.removeItem(at: folder)
+        folder.removeQuietly()
     }
 }
 

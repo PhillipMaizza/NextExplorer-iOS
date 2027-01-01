@@ -17,11 +17,18 @@ struct BrowseTabTrashTests {
         BrowseFeature.State(serverURL: serverURL, directoryPath: path, title: (path as NSString).lastPathComponent)
     }
 
-    @Test("Open Trash from a pushed folder returns to the root and pushes the trash; the Mac opens its sidebar section")
+    @Test(
+        "Open Trash from a pushed folder pops the stack first and pushes the trash after it settled; the Mac opens its sidebar section"
+    )
     func openTrashFromAFolder() async {
+        let clock = TestClock()
         var state = BrowseTabFeature.State(serverURL: serverURL)
         state.path.append(screen("A"))
-        let store = TestStore(initialState: state) { BrowseTabFeature() }
+        let store = TestStore(initialState: state) {
+            BrowseTabFeature()
+        } withDependencies: {
+            $0.continuousClock = clock
+        }
 
         await store.send(.path(.element(id: 0, action: .delegate(.openTrashButtonTapped))))
         #if os(macOS)
@@ -30,10 +37,25 @@ struct BrowseTabTrashTests {
         #else
             await store.receive(\.openTrash) {
                 $0.path = StackState()
+            }
+            await clock.advance(by: .milliseconds(349))
+            await clock.advance(by: .milliseconds(1))
+            await store.receive(\.trashPushed) {
                 $0.trash = TrashFeature.State(serverURL: serverURL)
             }
         #endif
     }
+
+    #if os(iOS)
+        @Test("Open Trash from the root pushes the trash at once: nothing to pop")
+        func openTrashFromTheRoot() async {
+            let store = TestStore(initialState: BrowseTabFeature.State(serverURL: serverURL)) { BrowseTabFeature() }
+
+            await store.send(.openTrash) {
+                $0.trash = TrashFeature.State(serverURL: serverURL)
+            }
+        }
+    #endif
 
     @Test("Open Original Location closes the trash and opens the folder")
     func openLocationLeavesTheTrash() async {

@@ -22,6 +22,7 @@ private enum Constants {
     static let selectionRingWidth: CGFloat = .borderWidthStrong
     static let fullOpacity: Double = 1
     static let previewWidth: CGFloat = 180
+    static let denseTextScale: CGFloat = 0.8
 }
 
 /// A folder in the grid: a roomy filled card with its glyph top leading, then the name and size,
@@ -38,6 +39,7 @@ struct FolderGridTile<Icon: View>: View {
     @ViewBuilder let icon: () -> Icon
     @Environment(\.gridTileSelection) private var selection
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.isRegularLayout) private var isRegularLayout
     @AppStorage(AppStorageKeys.thumbnailSize) private var thumbnailSizeRaw = ThumbnailSize.medium.rawValue
 
     private var size: ThumbnailSize {
@@ -66,25 +68,24 @@ struct FolderGridTile<Icon: View>: View {
                     name: name,
                     type: size.isDense ? .body3(.semibold) : .body2(.semibold),
                     style: selection.nameStyle(isHidden: isHidden),
-                    isFavorite: isFavorite
+                    isFavorite: isFavorite,
+                    isAvailableOffline: isAvailableOffline
                 )
                 if let sizeText {
                     Text(sizeText)
-                        .type(size.isDense ? .badge : .caption(.regular), style: .secondary)
+                        .type(.caption(.regular), style: .secondary)
                         .lineLimit(1)
+                        .minimumScaleFactor(size.isDense ? Constants.denseTextScale : 1)
                 }
             }
         }
         .padding(size.isDense ? Constants.densePadding : Constants.padding)
         .frame(maxWidth: .infinity, minHeight: minimumHeight, alignment: .topLeading)
-        .background(colorScheme.gridTileFill, in: shape)
+        .background(colorScheme.gridTileFill(isRegular: isRegularLayout), in: shape)
         .overlay(alignment: .topTrailing) {
             HStack(spacing: Constants.trailingSpacing) {
                 if isLaunchFolder {
                     GridTileMark(icon: IconKit.homeFill, label: L10n.Settings.rowOpensAtLaunch)
-                }
-                if isAvailableOffline {
-                    GridTileMark(icon: IconKit.downloadFill, label: L10n.Offline.badgeAvailable, tint: .tertiaryDS)
                 }
                 if isOpening {
                     DSSpinner()

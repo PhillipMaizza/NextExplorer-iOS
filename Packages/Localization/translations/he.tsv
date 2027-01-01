@@ -204,6 +204,7 @@ downloads.errorMissing	לא ניתן היה למצוא את הקובץ הזה י
 downloads.errorGeneric	לא ניתן היה להשלים את הפעולה.
 unsupportedPreview.genericType	קובץ
 unsupportedPreview.cannotOpen	האפליקציה הזו לא יכולה לפתוח סוג קובץ זה.
+unsupportedPreview.downloadInstead	הורד במקום זאת
 unsupportedPreview.noPreview	אין תצוגה מקדימה לקובצי %@
 uploads.navigationTitle	העלאות
 uploads.menuTitle	העלאה
@@ -279,7 +280,7 @@ shared.metaDownloads	הורדות
 shared.metaReceived	התקבל
 shared.expiredFooter	הקישור הזה הפסיק לעבוד ב %@. הגדירו תאריך חדש כדי להחזיר אותו.
 shared.controlsShare	%@ שולט בשיתוף הזה.
-shared.listFooter	הקישו על שיתוף כדי לראות הכול עליו. כפתור הקישור מעתיק בלי לפתוח.
+shared.listFooter	הקישו על שיתוף כדי לראות הכול עליו.\nכפתור הקישור מעתיק בלי לפתוח.
 shared.publicLink	קישור ציבורי
 shared.people	אנשים
 shared.canEdit	יכול לערוך
@@ -412,12 +413,13 @@ uploadSettings.unavailable	הגדרות ההעלאה זמינות למנהלי �
 uploadSettings.saveButton	שמירת שינויים
 ffmpegSettings.subtitle	בחרו את קובצי ההרצה FFmpeg ו-FFprobe המשמשים לתצוגות מקדימות ולמטא-נתונים של מדיה.
 ffmpegSettings.containerPathHelp	הזינו נתיבים מוחלטים הנראים בתוך קונטיינר היישום. כדי להשתמש בקבצים בינאריים של המארח, חברו אותם תחילה לקונטיינר.
-ffmpegSettings.ffmpegPath	נתיב קובץ ההרצה של FFmpeg
-ffmpegSettings.ffprobePath	נתיב קובץ ההרצה של FFprobe
+ffmpegSettings.ffmpegPath	נתיב קובץ ההרצה
+ffmpegSettings.ffprobePath	נתיב קובץ ההרצה
 ffmpegSettings.invalid	שני הנתיבים חייבים להיות נתיבים מוחלטים בקונטיינר המתחילים ב-/.
 ffmpegSettings.defaultHelp	השאירו נתיב ריק כדי להשתמש ב-FFMPEG_PATH או ב-FFPROBE_PATH מהסביבה, ואז בקובץ ההרצה המצורף. שינויים חלים מיד.
 ffmpegSettings.unavailable	הגדרות FFmpeg זמינות למנהלי מערכת בלבד.
 ffmpegSettings.saveButton	שמירת שינויים
+ffmpegSettings.detected	זוהה %@
 searchIndexSettings.navigationTitle	אינדקס חיפוש
 searchIndexSettings.subtitle	החרגת נתיבים מאינדוקס התוכן.
 searchIndexSettings.running	שמירה על אינדקס חיפוש
@@ -706,7 +708,6 @@ permissions.sectionMode	מצב
 permissions.numericLabel	מספרי
 permissions.applyToEnclosed	החלה על פריטים בתוכה
 permissions.applyPermissions	החלת הרשאות
-permissions.sectionOwnership	בעלות
 permissions.fieldOwner	בעלים
 permissions.fieldGroup	קבוצה
 permissions.ownershipNote	שינוי בעלות דורש בדרך כלל הרשאות root או מנהל מערכת בשרת.
@@ -910,6 +911,7 @@ apiTokens.newButton	אסימון חדש
 apiTokens.limitReached	הגעתם למגבלה של %lld אסימונים. בטלו אחד כדי ליצור אחר.
 apiTokens.scopeRead	קריאה בלבד
 apiTokens.scopeWrite	קריאה וכתיבה
+apiTokens.scopeWriteWarning	אסימון קריאה וכתיבה יכול ליצור, לשנות ולמחוק קבצים עם ההרשאות שלך. שמור אותו בסוד.
 apiTokens.created	נוצר %@
 apiTokens.lastUsed	שימוש אחרון %@
 apiTokens.lastUsedFrom	שימוש אחרון %1$@ מ-%2$@
@@ -925,6 +927,8 @@ apiTokens.fieldName	שם
 apiTokens.namePlaceholder	לדוגמה, סקריפט גיבוי
 apiTokens.fieldAccess	גישה
 apiTokens.fieldExpiry	תפוגה
+apiTokens.fieldLastUsed	שימוש אחרון
+apiTokens.fieldCreated	נוצר
 apiTokens.expiry30	בעוד 30 יום
 apiTokens.expiry90	בעוד 90 יום
 apiTokens.expiryYear	בעוד שנה
@@ -1437,6 +1441,8 @@ login.schemeHttpDetail	לא מוצפן, רשתות מקומיות בלבד
 login.schemeAccessibility	סוג חיבור
 login.continueButton	המשך
 apiTokens.badgeExpired	פג תוקף
+apiTokens.badgeExpiresSoon	יפוג בקרוב
+apiTokens.badgeActive	פעיל
 common.decrease	הקטנה
 common.increase	הגדלה
 common.moreInfo	מידע נוסף
@@ -1574,6 +1580,9 @@ macSettings.anotherServer	שרת אחר
 macSettings.anotherServerDetail	יש להזין כתובת שרת
 login.errorAccountAlreadyAdded	כבר התחברת בתור %@. עבור לחשבון הזה במקום.
 common.saveFailed	השמירה נכשלה. נסו שוב.
+common.saveFailedTitle	לא ניתן לשמור
+common.loadFailedTitle	לא ניתן לטעון
+common.unavailableTitle	ההרשאה נדחתה
 dialog.keepFiles	השאר את הקבצים
 dialog.staySignedIn	הישאר מחובר
 error.serverCertificateNotTrusted	האישור של שרת זה אינו מהימן. התנתק והתחבר שוב כדי לבדוק אותו.
@@ -1600,3 +1609,18 @@ common.defaultValue	ברירת מחדל: %@
 settings.otherAccounts#one	%lld חשבון נוסף
 settings.otherAccounts#two	%lld חשבונות נוספים
 settings.otherAccounts#other	%lld חשבונות נוספים
+browse.searchEverywhereTitle	לא כאן?
+browse.searchEverywhereSubtitle	חפש את “%@” בכל התיקיות
+transfers.title	העברות
+transfers.downloads	הורדות
+transfers.retryAllFailed	נסה שוב את כל הכושלות
+textPreview.saveFailedTitle	השמירה נכשלה
+textPreview.saveFailedMessage	השינויים שלך עדיין כאן.
+browse.launchFolderChangeTitle	לשנות את תיקיית הבית?
+browse.launchFolderChangeMessage	תיקיית הבית היא %@. היא תוגדר ל־%@.
+browse.launchFolderChangeConfirm	שנה תיקיית בית
+browse.launchFolderChangeKeep	השאר את הישנה
+browse.launchFolderInfoTitle	תיקיית בית
+browse.launchFolderInfoMessage	תיקייה זו נפתחת עם הפעלת האפליקציה. כדי לשנות, בחרו פתח בהפעלה בתפריט עוד של תיקייה אחרת.
+settings.toggleShowExtensionWhenRenaming	הצג סיומת בעת שינוי שם
+settings.toggleShowExtensionWhenRenamingInfo	שדות שינוי השם מסתירים את סיומת הקובץ, כמו .pdf, ומחזירים אותה בשמירה, כך ששינוי שם לא ישנה בטעות את סוג הקובץ. הפעילו כדי לראות ולערוך את הסיומת.

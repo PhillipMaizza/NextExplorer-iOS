@@ -1,6 +1,7 @@
 import CoreModels
 import Foundation
 import NetworkClient
+import NXTFoundation
 
 /// The file history endpoints, `backend/src/routes/versions.js`. Every route names the file
 /// by its path (in the query for reads, in the body for writes) and the version by its id.
@@ -55,7 +56,7 @@ extension FilesService {
         defer { try? FileManager.default.removeItem(at: downloadedURL) }
         try Self.validate(response)
         do {
-            try? FileManager.default.removeItem(at: destination)
+            destination.removeQuietly()
             try FileManager.default.moveItem(at: downloadedURL, to: destination)
         } catch {
             throw FilesClientError.decoding(error.localizedDescription)

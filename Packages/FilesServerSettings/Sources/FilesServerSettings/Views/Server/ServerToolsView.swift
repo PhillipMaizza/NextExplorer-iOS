@@ -17,6 +17,14 @@ extension ServerCapability {
             case .installed, .notUsed: .secondary
             }
         }
+
+        var tone: DSChip.Tone {
+            switch self {
+            case .missing: .red
+            case .installed: .green
+            case .notUsed: .gray
+            }
+        }
     }
 
     var status: Status {
@@ -41,10 +49,18 @@ extension ServerCapability {
         status.textStyle
     }
 
+    var installedVersion: String? {
+        isAvailable ? version : nil
+    }
+
     var detail: String? {
+        detail(includingVersion: true)
+    }
+
+    func detail(includingVersion: Bool) -> String? {
         var parts: [String] = []
-        if isAvailable, let version {
-            parts.append(version)
+        if let installedVersion {
+            if includingVersion { parts.append(installedVersion) }
         } else if status == .missing, let installPackage {
             parts.append(L10n.ServerTools.package(installPackage))
         }
@@ -63,24 +79,32 @@ public struct ServerToolsView: View {
     }
 
     public var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: ServerSettingsMetrics.contentSpacing) {
-                if let message = store.phase.errorMessage {
-                    DSNote(message, kind: .error)
-                    DSButton(L10n.Common.retry, icon: IconKit.retry, style: .secondary) { store.send(.onAppear) }
-                        .formActionAlignment()
-                } else if store.phase == .loaded {
-                    Card {
-                        VStack(alignment: .leading, spacing: .space16) {
-                            ForEach(store.tools) { tool in
-                                ServerToolRow(tool: tool)
+        FirstLoadGate(isLoading: store.phase == .loading) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: ServerSettingsMetrics.contentSpacing) {
+                    if let message = store.phase.errorMessage {
+                        EmptyGuide(title: L10n.Common.loadFailedTitle, isEmbedded: true) {
+                            EmptyGuideTile(icon: IconKit.warning, tone: .negative)
+                        } detail: {
+                            GuideBody(message)
+                            GuideButton(L10n.Common.retry) { store.send(.onAppear) }
+                                .padding(.top, .space12)
+                        }
+                    } else if store.phase == .loaded {
+                        Card {
+                            VStack(alignment: .leading, spacing: .space12) {
+                                ForEach(store.tools) { tool in
+                                    if tool.id != store.tools.first?.id { Divider() }
+                                    ServerToolRow(tool: tool)
+                                }
                             }
                         }
                     }
                 }
+                .frame(maxWidth: .infinity)
+                .padding(.horizontal, ServerSettingsMetrics.horizontalPadding)
+                .padding(.vertical, ServerSettingsMetrics.contentSpacing)
             }
-            .padding(.horizontal, ServerSettingsMetrics.horizontalPadding)
-            .padding(.vertical, ServerSettingsMetrics.contentSpacing)
         }
         .backgroundGradient()
         .navigationTitle(L10n.ServerTools.navigationTitle)
@@ -88,11 +112,6 @@ public struct ServerToolsView: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 InfoSheetButton(title: L10n.ServerTools.navigationTitle, message: L10n.ServerTools.subtitle)
-            }
-        }
-        .overlay {
-            if store.phase == .loading {
-                DSSpinner()
             }
         }
         .onAppear { store.send(.onAppear) }
@@ -103,17 +122,22 @@ private struct ServerToolRow: View {
     let tool: ServerCapability
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: .space12) {
+        HStack(alignment: .center, spacing: .space12) {
             VStack(alignment: .leading, spacing: .space4) {
-                Text(tool.name).type(.body2(.semibold), style: .primaryOnSurface)
-                if let detail = tool.detail {
+                HStack(spacing: .space8) {
+                    Text(tool.name).type(.body2(.semibold), style: .primaryOnSurface)
+                    if let version = tool.installedVersion {
+                        DSChip(text: version, tone: .gray)
+                    }
+                }
+                if let detail = tool.detail(includingVersion: false) {
                     Text(detail).type(.body3(.regular), style: .secondary)
                 }
             }
             Spacer(minLength: .space8)
-            Text(tool.statusTitle)
-                .type(.body3(.semibold), style: tool.statusStyle)
+            DSChip(text: tool.statusTitle, tone: tool.status.tone)
         }
+        .padding(.vertical, .space8)
         .accessibilityElement(children: .combine)
     }
 }

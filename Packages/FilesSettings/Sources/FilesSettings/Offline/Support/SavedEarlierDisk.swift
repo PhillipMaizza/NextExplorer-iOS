@@ -1,6 +1,7 @@
 import CoreModels
 import FilesClient
 import Foundation
+import NXTFoundation
 
 /// The disk behind `LegacyDownloadStore`: `privateRoot/<scope>/` per account, plus a small map of
 /// which account owns which scope. `sharedRoots` are the folders older versions saved into.
@@ -135,7 +136,7 @@ struct SavedEarlierDisk: Sendable {
             var owners = readOwners()
             guard let scope = owners.removeValue(forKey: accountID) else { return }
             if let folder = folder(for: scope) {
-                try? FileManager.default.removeItem(at: folder)
+                folder.removeQuietly()
             }
             writeOwners(owners)
         }
@@ -143,7 +144,7 @@ struct SavedEarlierDisk: Sendable {
 
     func removeAll() {
         Self.ownersLock.withLock {
-            try? FileManager.default.removeItem(at: privateRoot)
+            privateRoot.removeQuietly()
         }
     }
 

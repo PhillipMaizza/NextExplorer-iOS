@@ -149,7 +149,7 @@ struct FileInfoDetails: View {
     private func stackedPair(_ first: (String, String), _ second: (String, String)) -> some View {
         InfoColumnsLayout(firstShare: Constants.firstColumnShare, spacing: Constants.cardPadding) {
             stackedValue(first.0, first.1)
-            Divider()
+            Color.secondaryDS.opacity(.opacityFaint).frame(width: .borderWidthHairline)
             stackedValue(second.0, second.1)
         }
     }

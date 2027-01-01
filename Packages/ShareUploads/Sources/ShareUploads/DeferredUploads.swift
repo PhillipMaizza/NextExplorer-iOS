@@ -91,7 +91,7 @@ struct DeferredUploads: Sendable {
             try JSONEncoder().encode(meta).write(to: partial.appendingPathComponent(Constants.metaFile))
             try FileManager.default.moveItem(at: partial, to: folder)
         } catch {
-            try? FileManager.default.removeItem(at: partial)
+            partial.removeQuietly()
             throw error
         }
         return folder
@@ -113,7 +113,7 @@ struct DeferredUploads: Sendable {
             let stagedAt = folder.appendingPathComponent(Constants.metaFile).modifiedAt
             let isExpired = stagedAt.map { now.timeIntervalSince($0) > Constants.retention } ?? false
             guard !isExpired, FileManager.default.fileExists(atPath: payload.path) else {
-                try? FileManager.default.removeItem(at: folder)
+                folder.removeQuietly()
                 continue
             }
             // App Group contents are untrusted: a name can never reach outside the destination folder.
@@ -132,7 +132,7 @@ struct DeferredUploads: Sendable {
             let folder = root.appendingPathComponent(name, isDirectory: true)
             if name.hasPrefix(Constants.partialPrefix) {
                 if let touched = folder.modifiedAt, now.timeIntervalSince(touched) > Constants.partialAge {
-                    try? FileManager.default.removeItem(at: folder)
+                    folder.removeQuietly()
                 }
                 continue
             }
@@ -141,7 +141,7 @@ struct DeferredUploads: Sendable {
             if let meta, accountIDs.contains(meta.accountID) {
                 continue
             }
-            try? FileManager.default.removeItem(at: folder)
+            folder.removeQuietly()
         }
     }
 

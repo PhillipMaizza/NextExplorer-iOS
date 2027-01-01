@@ -66,7 +66,6 @@ extension SharedDetailTests {
         }
 
         await store.send(.refreshRequested) {
-            $0.phases[.byMe] = .loading
             $0.requestedShareFileIDs = []
         }
         await store.receive(\.sharesResponse) {

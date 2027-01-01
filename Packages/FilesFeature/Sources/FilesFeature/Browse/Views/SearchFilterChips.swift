@@ -12,6 +12,8 @@ private enum Constants {
 }
 
 struct SearchFilterChips: View {
+    @Environment(\.isRegularLayout) private var isRegularLayout
+    @Environment(\.colorScheme) private var colorScheme
     let availableCategories: [FileCategory]
     let selectedCategories: Set<FileCategory>
     let onToggle: (FileCategory) -> Void
@@ -57,7 +59,11 @@ struct SearchFilterChips: View {
                 // A filled pill: the picked chip in the text colour, the rest on the surface.
                 .background(
                     Capsule()
-                        .fill(isSelected ? Color.primaryDS : Color.backgroundSecondary)
+                        .fill(
+                            isSelected
+                                ? Color.primaryDS
+                                : colorScheme.surfaceFill(isRegular: isRegularLayout)
+                        )
                 )
                 .contentShape(Capsule())
         }

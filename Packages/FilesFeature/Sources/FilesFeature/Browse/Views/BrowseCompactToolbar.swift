@@ -18,8 +18,15 @@
 
         @Environment(\.isRegularLayout) private var isRegularLayout
 
+        private var launchFolderItem: FileItem? {
+            store.directoryPath.isEmpty || store.shouldShowDeviceContent ? nil : store.state.folderItem(now: .now)
+        }
+
         private var menuItems: MoreMenuItems {
             var items: MoreMenuItems = store.clipboard != nil && !store.directoryPath.isEmpty ? .clipboard : []
+            if launchFolderItem != nil {
+                items.insert(.launchFolder)
+            }
             guard !store.items.isEmpty else { return items }
             items.insert(.viewMode)
             if viewMode != .table {
@@ -50,6 +57,14 @@
                         toggleViewMode: onToggleViewMode,
                         trash: showsTrash ? { store.send(.trashButtonTapped) } : nil
                     ),
+                    extraMenuItems: {
+                        if let folder = launchFolderItem {
+                            LaunchFolderMenuButton(
+                                toggle: LaunchFolderToggle(isLaunchFolder: store.launchFolder == folder.id),
+                                onToggle: { store.send(.launchFolderToggled(folder)) }
+                            )
+                        }
+                    },
                     clipboardMenu: {
                         if store.isClipboardMenuShown {
                             BrowseClipboardMenu(

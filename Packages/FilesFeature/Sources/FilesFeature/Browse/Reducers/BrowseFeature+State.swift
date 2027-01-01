@@ -138,13 +138,12 @@ extension BrowseFeature.State {
         textPhase == .loading
     }
 
-    var textEditorErrorMessage: String? {
-        textPhase.errorMessage ?? textSaveError
-    }
-
     var textLoad: TextLoadState {
-        if let message = textEditorErrorMessage {
+        if let message = textPhase.errorMessage {
             return .failed(message)
+        }
+        if let message = textSaveError {
+            return .saveFailed(message)
         }
         if isLoadingTextContent {
             return .loading

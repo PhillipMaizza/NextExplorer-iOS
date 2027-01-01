@@ -173,7 +173,7 @@ import CoreModels
             }
             await receiveStart(store, id: 0)
             await store.receive(\.downloadResponse) {
-                $0.jobs[id: UUID(0)]?.status = .failed(L10n.DownloadQueue.photosAccessDenied)
+                $0.jobs[id: UUID(0)]?.status = .blocked(L10n.DownloadQueue.photosAccessDenied)
             }
             await store.receive(.delegate(.queueFinished(Summary(savedCount: 0, failedCount: 1))))
 

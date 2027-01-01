@@ -58,6 +58,7 @@
                 MainTabSidebar(store: store)
                     .environment(\.isSidebarRail, isRail)
                     .environment(\.sidebarToggle, sidebarToggle)
+                    .padding(.trailing, .space16)
                     .frame(width: isRail ? SidebarRail.width : SidebarWidth.ideal)
                     .overlay(alignment: .topTrailing) {
                         if !isRail {

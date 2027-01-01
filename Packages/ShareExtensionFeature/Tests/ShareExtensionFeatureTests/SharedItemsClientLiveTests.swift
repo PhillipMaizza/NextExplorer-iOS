@@ -15,8 +15,7 @@ struct SharedItemsClientLiveTests {
     private let credentials = SessionCredentials.preview
 
     private func temporaryFile(named name: String, contents: String = "contents") throws -> URL {
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(TestID.name(), isDirectory: true)
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let directory = try temporaryFolder()
         let url = directory.appendingPathComponent(name)
         try Data(contents.utf8).write(to: url)
         return url
@@ -264,8 +263,7 @@ struct SharedItemsClientLiveTests {
 
     @Test("a folder shared next to a file is named as a folder and the file still stages")
     func aFolderIsReportedNotSkipped() async throws {
-        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(TestID.name(), isDirectory: true)
-        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let folder = try temporaryFolder()
         let folderProvider = NSItemProvider()
         folderProvider.suggestedName = Constants.holidayFolder
         folderProvider.registerItem(forTypeIdentifier: UTType.fileURL.identifier) { completion, _, _ in

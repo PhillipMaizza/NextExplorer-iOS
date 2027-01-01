@@ -121,6 +121,7 @@ struct OfflineTabView: FileListModeView {
                     pinnedPaths: displayedPinned.map(\.root.path),
                     isGrid: viewModeRaw == FileListViewMode.grid.rawValue
                 ))
+                .transferRingToolbar()
                 .toolbar {
                     if !isRegularLayout {
                         OfflineCompactToolbar(

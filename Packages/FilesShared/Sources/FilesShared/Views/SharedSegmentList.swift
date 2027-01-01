@@ -85,9 +85,6 @@ struct SharedSegmentList: View {
         }
         .scrollPullOffset($pullOffset)
         .dismissKeyboardOnTap()
-        .syncRefreshFeedback(errorMessage: phase.errorMessage, shouldSignalErrorHaptic: false) {
-            await store.send(.refreshRequested).finish()
-        }
         .overlay {
             ListStateOverlay(
                 phase: listPhase,
@@ -99,7 +96,11 @@ struct SharedSegmentList: View {
                 guide: segment.guide,
                 onRetry: { store.send(.refreshRequested) }
             )
+            .padding(.top, showsRail ? railHeight : 0)
             .animation(DSMotion.contentReveal, value: listPhase)
+        }
+        .syncRefreshFeedback(errorMessage: phase.errorMessage, shouldSignalErrorHaptic: false) {
+            await store.send(.refreshRequested).finish()
         }
     }
 

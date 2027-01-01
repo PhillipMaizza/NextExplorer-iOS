@@ -199,6 +199,7 @@ downloads.errorMissing	Acest fișier nu a mai putut fi găsit.
 downloads.errorGeneric	Nu s-a putut finaliza acea acțiune.
 unsupportedPreview.genericType	Fișier
 unsupportedPreview.cannotOpen	Această aplicație nu poate deschide acest tip de fișier.
+unsupportedPreview.downloadInstead	Descarcă în schimb
 uploads.navigationTitle	Încărcări
 uploads.menuTitle	Încarcă
 uploads.actionUploadFromFiles	Încarcă din Fișiere
@@ -273,7 +274,7 @@ shared.metaDownloads	Descărcări
 shared.metaReceived	Primit
 shared.expiredFooter	Acest link nu mai funcționează din %@. Setează o dată nouă pentru a-l readuce.
 shared.controlsShare	%@ controlează această partajare.
-shared.listFooter	Atinge o partajare pentru toate detaliile. Butonul de link copiază fără să deschidă.
+shared.listFooter	Atinge o partajare pentru toate detaliile.\nButonul de link copiază fără să deschidă.
 shared.publicLink	Link public
 shared.people	Persoane
 shared.canEdit	poate edita
@@ -504,7 +505,6 @@ permissions.sectionMode	Mod
 permissions.numericLabel	Numeric
 permissions.applyToEnclosed	Aplică la elementele conținute
 permissions.applyPermissions	Aplică permisiunile
-permissions.sectionOwnership	Proprietate
 permissions.fieldOwner	Proprietar
 permissions.fieldGroup	Grup
 permissions.ownershipNote	Schimbarea proprietății necesită de obicei privilegii de root sau administrator pe server.
@@ -1049,12 +1049,13 @@ uploadSettings.saveButton	Salvează modificările
 ffmpegSettings.navigationTitle	FFmpeg
 ffmpegSettings.subtitle	Alegeți executabilele FFmpeg și FFprobe folosite pentru previzualizările și metadatele media.
 ffmpegSettings.containerPathHelp	Introduceți căi absolute, vizibile în interiorul containerului aplicației. Pentru a folosi binarele gazdei, montați-le mai întâi în container.
-ffmpegSettings.ffmpegPath	Calea executabilului FFmpeg
-ffmpegSettings.ffprobePath	Calea executabilului FFprobe
+ffmpegSettings.ffmpegPath	Calea executabilului
+ffmpegSettings.ffprobePath	Calea executabilului
 ffmpegSettings.invalid	Ambele căi trebuie să fie căi absolute din container și să înceapă cu /.
 ffmpegSettings.defaultHelp	Lăsați o cale goală pentru a folosi FFMPEG_PATH sau FFPROBE_PATH din mediu, apoi executabilul inclus. Modificările se aplică imediat.
 ffmpegSettings.unavailable	Setările FFmpeg sunt disponibile doar administratorilor.
 ffmpegSettings.saveButton	Salvează modificările
+ffmpegSettings.detected	Detectat %@
 searchIndexSettings.navigationTitle	Index de căutare
 searchIndexSettings.subtitle	Excludeți căi din indexarea conținutului.
 searchIndexSettings.running	Păstrează un index de căutare
@@ -1247,6 +1248,8 @@ apiTokens.expiryNever	Niciodată
 apiTokens.expiryYear	Într-un an
 apiTokens.fieldAccess	Acces
 apiTokens.fieldExpiry	Expiră
+apiTokens.fieldLastUsed	Ultima utilizare
+apiTokens.fieldCreated	Creat
 apiTokens.fieldName	Nume
 apiTokens.fieldPassword	Parola ta
 apiTokens.formTitle	Token API nou
@@ -1274,6 +1277,7 @@ apiTokens.revokeMessage	Tot ce folosește „%@” va înceta să funcționeze i
 apiTokens.revokeTitle	Revoci tokenul?
 apiTokens.scopeRead	Doar citire
 apiTokens.scopeWrite	Citire și scriere
+apiTokens.scopeWriteWarning	Un token de citire și scriere poate crea, modifica și șterge fișiere cu accesul tău. Păstrează-l secret.
 changePassword.addIntro	Acest cont se conectează prin autentificare unică și nu are încă o parolă. Adaugă-o pentru a te conecta și cu adresa de e-mail sau cu numele de utilizator.
 changePassword.addNavigationTitle	Adaugă parola
 changePassword.addSubmitButton	Adaugă parola
@@ -1502,6 +1506,8 @@ login.schemeHttpDetail	Necriptat, doar rețele locale
 login.schemeAccessibility	Tip de conexiune
 login.continueButton	Continuă
 apiTokens.badgeExpired	Expirat
+apiTokens.badgeExpiresSoon	Expiră curând
+apiTokens.badgeActive	Activ
 common.decrease	Micșorează
 common.increase	Mărește
 common.moreInfo	Mai multe informații
@@ -1639,6 +1645,9 @@ macSettings.anotherServer	Alt server
 macSettings.anotherServerDetail	Introdu adresa unui server
 login.errorAccountAlreadyAdded	Ești deja conectat ca %@. Comută la acel cont.
 common.saveFailed	Nu s-a putut salva. Încearcă din nou.
+common.saveFailedTitle	Nu s-a putut salva
+common.loadFailedTitle	Nu s-a putut încărca
+common.unavailableTitle	Permisiune refuzată
 dialog.keepFiles	Păstrează fișierele
 dialog.staySignedIn	Rămâi conectat
 error.serverCertificateNotTrusted	Certificatul acestui server nu este de încredere. Deconectează-te și conectează-te din nou pentru a-l verifica.
@@ -1665,3 +1674,18 @@ common.defaultValue	Implicit: %@
 settings.otherAccounts#one	%lld alt cont
 settings.otherAccounts#few	%lld alte conturi
 settings.otherAccounts#other	%lld de alte conturi
+browse.searchEverywhereTitle	Nu e aici?
+browse.searchEverywhereSubtitle	Caută „%@” în toate dosarele
+transfers.title	Transferuri
+transfers.downloads	Descărcări
+transfers.retryAllFailed	Reîncearcă toate cele eșuate
+textPreview.saveFailedTitle	Nu s-a putut salva
+textPreview.saveFailedMessage	Modificările tale sunt încă aici.
+browse.launchFolderChangeTitle	Schimbi dosarul de pornire?
+browse.launchFolderChangeMessage	Dosarul de pornire este %@. Va deveni %@.
+browse.launchFolderChangeConfirm	Schimbă dosarul de pornire
+browse.launchFolderChangeKeep	Păstrează-l pe cel vechi
+browse.launchFolderInfoTitle	Dosar de pornire
+browse.launchFolderInfoMessage	Acest dosar se deschide la pornirea aplicației. Pentru a-l schimba, alege Deschide la pornire din meniul Mai multe al altui dosar.
+settings.toggleShowExtensionWhenRenaming	Afișează extensia la redenumire
+settings.toggleShowExtensionWhenRenamingInfo	Câmpurile de redenumire ascund extensia fișierului, cum ar fi .pdf, și o pun la loc la salvare, astfel încât redenumirea să nu schimbe din greșeală tipul fișierului. Activează pentru a vedea și edita extensia.

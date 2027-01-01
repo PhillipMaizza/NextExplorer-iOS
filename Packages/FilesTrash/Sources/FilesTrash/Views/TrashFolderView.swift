@@ -188,6 +188,7 @@ struct TrashFolderView: View {
                     MenuAction(L10n.Trash.restoreFolder, IconKit.restore) { store.send(.restoreFolderButtonTapped) }
                 } label: {
                     IconKit.moreOptions
+                        .foregroundStyle(Color.primaryDS)
                 }
                 .accessibilityLabel(L10n.Common.edit)
                 .disabled(store.restore.isRestoring)

@@ -50,6 +50,7 @@ public struct OfflineTabFeature {
         }
 
         var savedFile = SavedFileActionsFeature.State()
+        var pinnedRename: PinnedRenameFeature.State
         var isSortSheetPresented = false
         var searchQuery = ""
         var sortOption: SortOption = .name
@@ -66,6 +67,7 @@ public struct OfflineTabFeature {
         @Shared(.inMemory(DownloadAccountScope.sharedKey)) var downloadScope = ""
         /// The Thumbnails setting, so pinned files draw theirs like Browse does.
         @Shared(.inMemory(UserPreferences.sharedKey)) var preferences = UserPreferences()
+        @Shared(.inMemory(LaunchFolder.sharedKey)) var launchFolder: String?
 
         /// Where pinned folders open: the tab browses them like Browse does. Nil only in tests and
         /// previews that never open one.
@@ -78,6 +80,7 @@ public struct OfflineTabFeature {
 
         init(serverURL: URL? = nil) {
             self.serverURL = serverURL
+            pinnedRename = PinnedRenameFeature.State(serverURL: serverURL)
             stack = BrowseStackFeature.State(serverURL: serverURL, origin: .offline)
             @Dependency(\.cacheScope) var cacheScopeSource
             cacheScope = cacheScopeSource.current()
@@ -94,6 +97,7 @@ public struct OfflineTabFeature {
         case allDownloadsRemoved
         case downloadsResponse(Result<[LocalDownload], FilesClientError>)
         case savedFile(SavedFileActionsFeature.Action)
+        case pinnedRename(PinnedRenameFeature.Action)
         case searchQueryChanged(String)
         case sortChanged(SortOption, SortDirection)
         case sortHeaderButtonTapped(SortOption)
@@ -121,6 +125,7 @@ public struct OfflineTabFeature {
         case bulkDeleteConfirmed
         case bulkDeleteResponse([LocalDownload.ID])
         case pinnedItemButtonTapped(OfflinePinnedRoot)
+        case pinnedLaunchFolderToggleButtonTapped(OfflinePinnedRoot)
         case openFolderButtonTapped(path: String)
         /// A pinned file row was tapped: it opens from its kept copy, with or without a connection.
         case pinnedFileButtonTapped(path: String)
@@ -136,6 +141,8 @@ public struct OfflineTabFeature {
             case downloadRequested([FileItem])
             case saveRequested([DownloadSaveRequest])
             case favoritesChanged
+            case launchFolderToggleRequested(path: String)
+            case launchFolderInfoRequested
             case goToSharedTab
         }
     }
@@ -151,6 +158,7 @@ public struct OfflineTabFeature {
     public var body: some ReducerOf<Self> {
         BindingReducer()
         Scope(state: \.savedFile, action: \.savedFile) { SavedFileActionsFeature() }
+        Scope(state: \.pinnedRename, action: \.pinnedRename) { PinnedRenameFeature() }
         Scope(state: \.previewCover, action: \.previewCover) { PreviewCoverFeature() }
         Scope(state: \.stack, action: \.stack) { BrowseStackFeature() }
         Reduce(reduceOfflineTab)

@@ -70,7 +70,6 @@ public extension BrowseFeature {
         var awaitedArrivalIDs: Set<FileItem.ID> = []
         var arrivalChecksLeft = 0
         var clipboardStagedMessage: String?
-        var launchFolderNotice: String?
         @Shared(.inMemory(LaunchFolder.sharedKey)) var launchFolder: String?
         var renameSheetItem: FileItem?
         var newItem: BrowseNewItemFeature.State

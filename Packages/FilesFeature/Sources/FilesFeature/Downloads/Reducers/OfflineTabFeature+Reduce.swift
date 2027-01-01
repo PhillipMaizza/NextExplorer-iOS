@@ -78,6 +78,19 @@ extension OfflineTabFeature {
         case .savedFile:
             return .none
 
+        case let .pinnedRename(.delegate(.renamed(from, renamed))):
+            return .merge(
+                .send(.delegate(.offlineUnpinRequested(path: from))),
+                .send(.delegate(.offlinePinRequested([renamed])))
+            )
+
+        case let .pinnedRename(.delegate(.failed(message))):
+            state.actionErrorMessage = message
+            return .none
+
+        case .pinnedRename:
+            return .none
+
         default:
             return reduceSelectModeToggledAndTableSelectionChanged(&state, action)
         }
@@ -185,6 +198,9 @@ extension OfflineTabFeature {
 
     func reduceOpenFolderTappedAndPinnedFileTapped(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
+        case let .pinnedLaunchFolderToggleButtonTapped(root):
+            return .send(.delegate(.launchFolderToggleRequested(path: root.path)))
+
         case let .openFolderButtonTapped(path):
             let name = (path as NSString).lastPathComponent
             return .send(.stack(.folderJumped(path: path, title: name.isEmpty ? path : name)))
@@ -268,6 +284,12 @@ extension OfflineTabFeature {
 
         case .stack(.delegate(.browse(.favoritesChanged))):
             .send(.delegate(.favoritesChanged))
+
+        case let .stack(.delegate(.browse(.launchFolderToggleRequested(path)))):
+            .send(.delegate(.launchFolderToggleRequested(path: path)))
+
+        case .stack(.delegate(.browse(.launchFolderInfoRequested))):
+            .send(.delegate(.launchFolderInfoRequested))
 
         case .stack(.delegate(.browse(.goToSharedTab))):
             .send(.delegate(.goToSharedTab))

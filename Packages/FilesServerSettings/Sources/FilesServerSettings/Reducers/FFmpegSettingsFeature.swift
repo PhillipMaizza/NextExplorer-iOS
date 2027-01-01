@@ -12,6 +12,7 @@ public struct FFmpegSettingsFeature {
     public struct State: Equatable {
         let serverURL: URL
         public var form = SettingsForm(draft: FFmpegSettings())
+        var tools: [ServerCapability] = []
 
         init(serverURL: URL) {
             self.serverURL = serverURL
@@ -39,6 +40,18 @@ public struct FFmpegSettingsFeature {
             )
         }
 
+        func detectedVersion(of tool: String) -> String? {
+            tools.first { $0.name.lowercased() == tool && $0.isAvailable }?.version
+        }
+
+        var detectedFFmpegVersion: String? {
+            detectedVersion(of: "ffmpeg")
+        }
+
+        var detectedFFprobeVersion: String? {
+            detectedVersion(of: "ffprobe")
+        }
+
         var isValid: Bool {
             trimmedDraft.isValid
         }
@@ -51,6 +64,7 @@ public struct FFmpegSettingsFeature {
     public enum Action: Equatable, Sendable {
         case onAppear
         case loadResponse(Result<SystemSettings, FilesClientError>)
+        case capabilitiesResponse(Result<[ServerCapability], FilesClientError>)
         case ffmpegPathChanged(String)
         case ffprobePathChanged(String)
         case saveButtonTapped
@@ -74,11 +88,20 @@ public struct FFmpegSettingsFeature {
             case .onAppear:
                 guard !state.form.isSaving else { return .none }
                 state.form.begin()
-                return .loadSettings(
-                    filesClient,
-                    serverURL: state.serverURL,
-                    cancelID: CancelID.load,
-                    response: { .loadResponse($0) }
+                let serverURL = state.serverURL
+                let filesClient = filesClient
+                return .concatenate(
+                    .loadSettings(
+                        filesClient,
+                        serverURL: serverURL,
+                        cancelID: CancelID.load,
+                        response: { .loadResponse($0) }
+                    ),
+                    .run { send in
+                        try await send(.capabilitiesResponse(apiResult {
+                            try await filesClient.fetchCapabilities(serverURL)
+                        }))
+                    }
                 )
 
             case .loadResponse(.success) where state.form.isSaving:
@@ -90,6 +113,13 @@ public struct FFmpegSettingsFeature {
 
             case let .loadResponse(.failure(error)):
                 state.form.loadFailed(error.userMessage)
+                return .none
+
+            case let .capabilitiesResponse(.success(tools)):
+                state.tools = tools
+                return .none
+
+            case .capabilitiesResponse(.failure):
                 return .none
 
             case let .ffmpegPathChanged(path):

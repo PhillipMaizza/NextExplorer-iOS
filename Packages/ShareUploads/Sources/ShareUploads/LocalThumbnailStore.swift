@@ -128,7 +128,7 @@ extension LocalThumbnailStore {
                 guard let url = fileURL(scope: scope, path: path), let data = try? Data(contentsOf: url),
                       let entry = try? JSONDecoder().decode(Entry.self, from: data) else { return nil }
                 guard entry.matches(size: size, modified: modified, now: now()) else {
-                    try? FileManager.default.removeItem(at: url)
+                    url.removeQuietly()
                     return nil
                 }
                 return entry.jpeg
@@ -138,7 +138,7 @@ extension LocalThumbnailStore {
         func remove(scope: String, path: String) {
             lock.withLock {
                 guard let url = fileURL(scope: scope, path: path) else { return }
-                try? FileManager.default.removeItem(at: url)
+                url.removeQuietly()
             }
         }
 

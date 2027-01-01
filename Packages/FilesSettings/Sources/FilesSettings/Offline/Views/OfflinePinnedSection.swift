@@ -6,8 +6,12 @@ import FilesSupport
 import Localization
 import SwiftUI
 
+private enum Constants {
+    static let listHeaderInset: CGFloat = .space16
+}
+
 /// The Offline tab's block of pinned items: one row per pinned file or folder with its size and a
-/// swipe to remove. Live progress is the pill above the tab bar.
+/// swipe to remove. Live progress is the toolbar ring.
 public struct OfflinePinnedSection: View {
     /// What to list, already filtered and ordered by the tab.
     let usages: [OfflinePinnedRootUsage]
@@ -21,6 +25,8 @@ public struct OfflinePinnedSection: View {
     /// The tab's preview zoom, so a kept file grows from its row when opened.
     var zoom: PreviewZoomContext?
     var onOpen: (OfflinePinnedRoot) -> Void = { _ in }
+    var onRename: ((OfflinePinnedRoot) -> Void)?
+    var launchFolder: (OfflinePinnedRoot) -> LaunchFolderOption? = { _ in nil }
     var onRemove: (String) -> Void = { _ in }
 
     public init(
@@ -33,6 +39,8 @@ public struct OfflinePinnedSection: View {
         selectedPaths: Set<String> = [],
         zoom: PreviewZoomContext? = nil,
         onOpen: @escaping (OfflinePinnedRoot) -> Void = { _ in },
+        onRename: ((OfflinePinnedRoot) -> Void)? = nil,
+        launchFolder: @escaping (OfflinePinnedRoot) -> LaunchFolderOption? = { _ in nil },
         onRemove: @escaping (String) -> Void = { _ in }
     ) {
         self.usages = usages
@@ -44,15 +52,13 @@ public struct OfflinePinnedSection: View {
         self.selectedPaths = selectedPaths
         self.zoom = zoom
         self.onOpen = onOpen
+        self.onRename = onRename
+        self.launchFolder = launchFolder
         self.onRemove = onRemove
     }
 
     public var body: some View {
         Section {
-            if phase == .waitingForNetwork {
-                Text(L10n.Offline.waitingForNetwork)
-                    .type(.body3(.regular), style: .secondary)
-            }
             ForEach(Array(usages.enumerated()), id: \.element.id) { index, usage in
                 OfflineManageRow(
                     usage: usage,
@@ -65,10 +71,18 @@ public struct OfflinePinnedSection: View {
                     shouldShowThumbnails: shouldShowThumbnails,
                     isSelecting: isSelecting,
                     isSelected: selectedPaths.contains(usage.root.path),
-                    matchedSource: usage.root.isDirectory ? nil : zoom?.source(for: usage.root.path)
+                    matchedSource: usage.root.isDirectory ? nil : zoom?.source(for: usage.root.path),
+                    onRename: onRename.map { rename in { rename(usage.root) } },
+                    launchFolder: launchFolder(usage.root)
                 ) {
                     onRemove(usage.root.path)
                 }
+            }
+        } header: {
+            if phase == .waitingForNetwork {
+                DSNote(L10n.Offline.waitingForNetwork, kind: .info)
+                    .textCase(nil)
+                    .padding(.horizontal, -Constants.listHeaderInset)
             }
         }
     }

@@ -20,6 +20,7 @@ private enum Constants {
 /// name has not resolved shows as Someone. Past ten, an accent circle shows everyone or folds back.
 struct SharedPeopleCircles: View {
     let badge: ShareBadge
+    var subtitle: String?
 
     @State private var disclosure = DisclosureState.collapsed
 
@@ -50,7 +51,12 @@ struct SharedPeopleCircles: View {
         HStack(spacing: .space12) {
             if let person = badge.people.first {
                 AvatarView.person(person.name, size: Constants.circleSize)
-                Text(person.name).type(.body2(.semibold), style: .primaryOnSurface)
+                VStack(alignment: .leading, spacing: .space2) {
+                    Text(person.name).type(.body2(.semibold), style: .primaryOnSurface)
+                    if let subtitle {
+                        Text(subtitle).type(.body3(.regular), style: .secondary)
+                    }
+                }
             } else {
                 SharedIconCircle(icon: IconKit.person)
                 Text(L10n.Shared.sharedByUnknown).type(.body2(.semibold), style: .primaryOnSurface)

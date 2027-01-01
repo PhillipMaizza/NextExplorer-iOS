@@ -206,6 +206,7 @@ downloads.errorMissing	Этот файл больше не найден.
 downloads.errorGeneric	Не удалось выполнить это действие.
 unsupportedPreview.genericType	Файл
 unsupportedPreview.cannotOpen	Это приложение не может открыть файл такого типа.
+unsupportedPreview.downloadInstead	Скачать вместо этого
 uploads.navigationTitle	Отправки
 uploads.menuTitle	Отправить
 uploads.actionUploadFromFiles	Отправить из «Файлов»
@@ -283,7 +284,7 @@ shared.metaDownloads	Загрузки
 shared.metaReceived	Получено
 shared.expiredFooter	Эта ссылка перестала работать %@. Задайте новую дату, чтобы вернуть её.
 shared.controlsShare	%@ управляет этим доступом.
-shared.listFooter	Коснитесь ссылки, чтобы увидеть всё о ней. Кнопка ссылки копирует, не открывая.
+shared.listFooter	Коснитесь ссылки, чтобы увидеть всё о ней.\nКнопка ссылки копирует, не открывая.
 shared.publicLink	Публичная ссылка
 shared.people	Люди
 shared.canEdit	может редактировать
@@ -517,7 +518,6 @@ permissions.sectionMode	Режим
 permissions.numericLabel	Числовой
 permissions.applyToEnclosed	Применить к вложенным объектам
 permissions.applyPermissions	Применить права
-permissions.sectionOwnership	Владение
 permissions.fieldOwner	Владелец
 permissions.fieldGroup	Группа
 permissions.ownershipNote	Изменение владельца обычно требует прав root или администратора на сервере.
@@ -1069,12 +1069,13 @@ uploadSettings.saveButton	Сохранить изменения
 ffmpegSettings.navigationTitle	FFmpeg
 ffmpegSettings.subtitle	Выберите исполняемые файлы FFmpeg и FFprobe для предпросмотра и метаданных медиафайлов.
 ffmpegSettings.containerPathHelp	Укажите абсолютные пути, видимые внутри контейнера приложения. Чтобы использовать файлы хоста, сначала смонтируйте их в контейнер.
-ffmpegSettings.ffmpegPath	Путь к исполняемому файлу FFmpeg
-ffmpegSettings.ffprobePath	Путь к исполняемому файлу FFprobe
+ffmpegSettings.ffmpegPath	Путь к исполняемому файлу
+ffmpegSettings.ffprobePath	Путь к исполняемому файлу
 ffmpegSettings.invalid	Оба пути должны быть абсолютными путями контейнера и начинаться с /.
 ffmpegSettings.defaultHelp	Оставьте путь пустым, чтобы использовать FFMPEG_PATH или FFPROBE_PATH из окружения, а затем встроенный файл. Изменения применяются сразу.
 ffmpegSettings.unavailable	Настройки FFmpeg доступны только администраторам.
 ffmpegSettings.saveButton	Сохранить изменения
+ffmpegSettings.detected	Обнаружено: %@
 searchIndexSettings.navigationTitle	Поисковый индекс
 searchIndexSettings.subtitle	Исключить пути из индексации содержимого.
 searchIndexSettings.running	Вести поисковый индекс
@@ -1267,6 +1268,8 @@ apiTokens.expiryNever	Никогда
 apiTokens.expiryYear	Через 1 год
 apiTokens.fieldAccess	Доступ
 apiTokens.fieldExpiry	Срок действия
+apiTokens.fieldLastUsed	Последнее использование
+apiTokens.fieldCreated	Создан
 apiTokens.fieldName	Имя
 apiTokens.fieldPassword	Ваш пароль
 apiTokens.formTitle	Новый API-токен
@@ -1294,6 +1297,7 @@ apiTokens.revokeMessage	Всё, что использует «%@», сразу �
 apiTokens.revokeTitle	Отозвать токен?
 apiTokens.scopeRead	Только чтение
 apiTokens.scopeWrite	Чтение и запись
+apiTokens.scopeWriteWarning	Токен для чтения и записи может создавать, изменять и удалять файлы с вашими правами. Храните его в секрете.
 changePassword.addIntro	Эта учётная запись входит через единый вход и пока не имеет пароля. Добавьте его, чтобы также входить с помощью адреса эл. почты или имени пользователя.
 changePassword.addNavigationTitle	Добавить пароль
 changePassword.addSubmitButton	Добавить пароль
@@ -1540,6 +1544,8 @@ login.schemeHttpDetail	Без шифрования, только локальн�
 login.schemeAccessibility	Тип подключения
 login.continueButton	Продолжить
 apiTokens.badgeExpired	Истёк
+apiTokens.badgeExpiresSoon	Скоро истекает
+apiTokens.badgeActive	Активен
 common.decrease	Уменьшить
 common.increase	Увеличить
 common.moreInfo	Подробнее
@@ -1679,6 +1685,9 @@ macSettings.anotherServer	Другой сервер
 macSettings.anotherServerDetail	Введите адрес сервера
 login.errorAccountAlreadyAdded	Вы уже вошли как %@. Переключитесь на этот аккаунт.
 common.saveFailed	Не удалось сохранить. Попробуйте ещё раз.
+common.saveFailedTitle	Не удалось сохранить
+common.loadFailedTitle	Не удалось загрузить
+common.unavailableTitle	Доступ запрещён
 dialog.keepFiles	Оставить файлы
 dialog.staySignedIn	Остаться в аккаунте
 error.serverCertificateNotTrusted	Сертификат этого сервера не является доверенным. Выйдите и войдите снова, чтобы проверить его.
@@ -1706,3 +1715,18 @@ settings.otherAccounts#one	%lld другой аккаунт
 settings.otherAccounts#few	%lld других аккаунта
 settings.otherAccounts#many	%lld других аккаунтов
 settings.otherAccounts#other	%lld другого аккаунта
+browse.searchEverywhereTitle	Нет здесь?
+browse.searchEverywhereSubtitle	Искать «%@» во всех папках
+transfers.title	Передачи
+transfers.downloads	Загрузки
+transfers.retryAllFailed	Повторить все неудачные
+textPreview.saveFailedTitle	Не удалось сохранить
+textPreview.saveFailedMessage	Ваши изменения всё ещё здесь.
+browse.launchFolderChangeTitle	Изменить домашнюю папку?
+browse.launchFolderChangeMessage	Домашняя папка: %@. Будет установлена: %@.
+browse.launchFolderChangeConfirm	Изменить домашнюю папку
+browse.launchFolderChangeKeep	Оставить прежнюю
+browse.launchFolderInfoTitle	Домашняя папка
+browse.launchFolderInfoMessage	Эта папка открывается при запуске приложения. Чтобы изменить её, выберите «Открывать при запуске» в меню «Ещё» другой папки.
+settings.toggleShowExtensionWhenRenaming	Показывать расширение при переименовании
+settings.toggleShowExtensionWhenRenamingInfo	Поля переименования скрывают расширение файла, например .pdf, и возвращают его при сохранении, чтобы переименование случайно не изменило тип файла. Включите, чтобы видеть и редактировать расширение.

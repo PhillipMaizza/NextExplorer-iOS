@@ -64,6 +64,8 @@ struct OfflineManageRow: View {
     var isSelected = false
     /// Where the row's file grows into its preview from, on the Offline tab.
     var matchedSource: PreviewMatchedSource?
+    var onRename: (() -> Void)?
+    var launchFolder: LaunchFolderOption?
     let onRemove: () -> Void
 
     private var subtitle: String {
@@ -112,6 +114,22 @@ struct OfflineManageRow: View {
             }
         } contextMenu: {
             if !isSelecting {
+                if let onRename {
+                    RemovableMenuButton(
+                        title: L10n.Browse.actionRename,
+                        icon: IconKit.rename,
+                        isRemoval: false,
+                        action: onRename
+                    )
+                }
+                if let launchFolder {
+                    RemovableMenuButton(
+                        title: LaunchFolderToggle(isLaunchFolder: launchFolder.isLaunchFolder).title,
+                        icon: LaunchFolderToggle(isLaunchFolder: launchFolder.isLaunchFolder).icon,
+                        isRemoval: false,
+                        action: launchFolder.onToggle
+                    )
+                }
                 RemovableMenuButton(title: L10n.Common.remove, icon: IconKit.delete, isRemoval: true, action: onRemove)
             }
         }

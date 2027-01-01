@@ -221,6 +221,10 @@ extension BrowseFeature.State {
         }
     }
 
+    var isLaunchFolderOpen: Bool {
+        launchFolder != nil && launchFolder == folderItem(now: .now)?.id
+    }
+
     func folderItem(now: Date) -> FileItem? {
         let parts = directoryPath.split(separator: "/").map(String.init)
         guard let name = parts.last else { return nil }

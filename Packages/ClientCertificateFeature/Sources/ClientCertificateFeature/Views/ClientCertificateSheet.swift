@@ -93,7 +93,7 @@ public struct ClientCertificateSheet: View {
                 .type(.body3(.regular), style: .secondary)
                 .fixedSize(horizontal: false, vertical: true)
 
-            if let failure = store.failure, store.pendingFile == nil || failure != .wrongPassword {
+            if let failure = store.failure {
                 DSNote(failure.message, kind: .error)
             }
 
@@ -121,10 +121,7 @@ public struct ClientCertificateSheet: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .dsCard()
                 }
-                DSFieldSection(
-                    L10n.ClientCertificate.passwordLabel,
-                    error: store.failure?.passwordFieldError
-                ) {
+                DSFieldSection(L10n.ClientCertificate.passwordLabel) {
                     DSSecureField(
                         L10n.ClientCertificate.passwordLabel,
                         text: $store.passphrase.sending(\.passphraseChanged),

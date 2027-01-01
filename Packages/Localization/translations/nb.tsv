@@ -197,6 +197,7 @@ downloads.errorMissing	Fant ikke filen lenger.
 downloads.errorGeneric	Kunne ikke fullføre handlingen.
 unsupportedPreview.genericType	Fil
 unsupportedPreview.cannotOpen	Denne appen kan ikke åpne denne filtypen.
+unsupportedPreview.downloadInstead	Last ned i stedet
 unsupportedPreview.noPreview	Ingen forhåndsvisning av %@-filer
 uploads.navigationTitle	Opplastinger
 uploads.menuTitle	Last opp
@@ -269,7 +270,7 @@ shared.metaDownloads	Nedlastinger
 shared.metaReceived	Mottatt
 shared.expiredFooter	Denne lenken sluttet å virke %@. Angi en ny dato for å få den tilbake.
 shared.controlsShare	%@ styrer denne delingen.
-shared.listFooter	Trykk på en deling for å se alt om den. Lenkeknappen kopierer uten å åpne.
+shared.listFooter	Trykk på en deling for å se alt om den.\nLenkeknappen kopierer uten å åpne.
 shared.publicLink	Offentlig lenke
 shared.people	Personer
 shared.canEdit	kan redigere
@@ -399,12 +400,13 @@ uploadSettings.unavailable	Innstillinger for opplasting er bare tilgjengelige fo
 uploadSettings.saveButton	Lagre endringer
 ffmpegSettings.subtitle	Velg de kjørbare filene for FFmpeg og FFprobe som brukes til forhåndsvisninger og metadata for medier.
 ffmpegSettings.containerPathHelp	Skriv inn absolutte stier som er synlige inne i programmets container. For å bruke vertens kjørbare filer må du først montere dem i containeren.
-ffmpegSettings.ffmpegPath	Sti til FFmpeg-programmet
-ffmpegSettings.ffprobePath	Sti til FFprobe-programmet
+ffmpegSettings.ffmpegPath	Sti til kjørbar fil
+ffmpegSettings.ffprobePath	Sti til kjørbar fil
 ffmpegSettings.invalid	Begge stiene må være absolutte containerstier som begynner med /.
 ffmpegSettings.defaultHelp	La en sti stå tom for å bruke FFMPEG_PATH eller FFPROBE_PATH fra miljøet, og deretter den medfølgende kjørbare filen. Endringer gjelder umiddelbart.
 ffmpegSettings.unavailable	Innstillinger for FFmpeg er bare tilgjengelige for administratorer.
 ffmpegSettings.saveButton	Lagre endringer
+ffmpegSettings.detected	Oppdaget %@
 searchIndexSettings.navigationTitle	Søkeindeks
 searchIndexSettings.subtitle	Utelat stier fra indeksering av innhold.
 searchIndexSettings.running	Hold en søkeindeks ved like
@@ -693,7 +695,6 @@ permissions.sectionMode	Modus
 permissions.numericLabel	Numerisk
 permissions.applyToEnclosed	Bruk på elementer innenfor
 permissions.applyPermissions	Bruk tillatelser
-permissions.sectionOwnership	Eierskap
 permissions.fieldOwner	Eier
 permissions.fieldGroup	Gruppe
 permissions.ownershipNote	Å endre eierskap krever vanligvis root- eller administratorrettigheter på serveren.
@@ -897,6 +898,7 @@ apiTokens.newButton	Nytt token
 apiTokens.limitReached	Du har nådd grensen på %lld tokens. Trekk tilbake ett for å opprette et nytt.
 apiTokens.scopeRead	Skrivebeskyttet
 apiTokens.scopeWrite	Lese og skrive
+apiTokens.scopeWriteWarning	Et token med lese- og skrivetilgang kan opprette, endre og slette filer med din tilgang. Hold det hemmelig.
 apiTokens.created	Opprettet %@
 apiTokens.lastUsed	Sist brukt %@
 apiTokens.lastUsedFrom	Sist brukt %1$@ fra %2$@
@@ -912,6 +914,8 @@ apiTokens.fieldName	Navn
 apiTokens.namePlaceholder	For eksempel sikkerhetskopieringsskript
 apiTokens.fieldAccess	Tilgang
 apiTokens.fieldExpiry	Utløper
+apiTokens.fieldLastUsed	Sist brukt
+apiTokens.fieldCreated	Opprettet
 apiTokens.expiry30	Om 30 dager
 apiTokens.expiry90	Om 90 dager
 apiTokens.expiryYear	Om 1 år
@@ -1395,6 +1399,8 @@ login.schemeHttpDetail	Ikke kryptert, bare lokale nettverk
 login.schemeAccessibility	Tilkoblingstype
 login.continueButton	Fortsett
 apiTokens.badgeExpired	Utløpt
+apiTokens.badgeExpiresSoon	Utløper snart
+apiTokens.badgeActive	Aktiv
 common.decrease	Reduser
 common.increase	Øk
 common.moreInfo	Mer informasjon
@@ -1530,6 +1536,9 @@ macSettings.anotherServer	En annen server
 macSettings.anotherServerDetail	Skriv inn en serveradresse
 login.errorAccountAlreadyAdded	Du er allerede logget på som %@. Bytt til den kontoen i stedet.
 common.saveFailed	Kunne ikke lagre. Prøv igjen.
+common.saveFailedTitle	Kunne ikke lagre
+common.loadFailedTitle	Kunne ikke laste
+common.unavailableTitle	Tilgang nektet
 dialog.keepFiles	Behold filer
 dialog.staySignedIn	Forbli pålogget
 error.serverCertificateNotTrusted	Serverens sertifikat er ikke klarert. Logg ut og inn igjen for å gå gjennom det.
@@ -1555,3 +1564,18 @@ excludedPaths.newPath	Legg til en ny sti
 common.defaultValue	Standard: %@
 settings.otherAccounts#one	%lld annen konto
 settings.otherAccounts#other	%lld andre kontoer
+browse.searchEverywhereTitle	Ikke her?
+browse.searchEverywhereSubtitle	Søk etter «%@» i alle mapper
+transfers.title	Overføringer
+transfers.downloads	Nedlastinger
+transfers.retryAllFailed	Prøv alle mislykkede på nytt
+textPreview.saveFailedTitle	Kunne ikke lagre
+textPreview.saveFailedMessage	Endringene dine er fortsatt her.
+browse.launchFolderChangeTitle	Endre hjemmemappen?
+browse.launchFolderChangeMessage	Hjemmemappen er %@. Den settes til %@.
+browse.launchFolderChangeConfirm	Endre hjemmemappe
+browse.launchFolderChangeKeep	Behold den gamle
+browse.launchFolderInfoTitle	Hjemmemappe
+browse.launchFolderInfoMessage	Denne mappen åpnes når du starter appen. Du endrer den ved å velge Åpne ved start i Mer-menyen til en annen mappe.
+settings.toggleShowExtensionWhenRenaming	Vis filendelse ved navnendring
+settings.toggleShowExtensionWhenRenamingInfo	Feltene for navnendring skjuler filendelsen, for eksempel .pdf, og setter den på igjen ved lagring, slik at et nytt navn ikke endrer filtypen ved en feil. Slå på for å se og redigere endelsen.

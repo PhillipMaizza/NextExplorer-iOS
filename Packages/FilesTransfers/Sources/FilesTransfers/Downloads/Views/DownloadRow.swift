@@ -58,7 +58,8 @@ public struct DownloadListRow: View {
                 isDirectory: false,
                 subtitle: FileSizeFormat.string(download.size),
                 kind: (download.fileName as NSString).pathExtension,
-                matchedSource: zoom.source(for: download.id)
+                matchedSource: zoom.source(for: download.id),
+                shouldWrapText: true
             )
         } trailingSwipe: {
             if !isSelecting {

@@ -8,27 +8,28 @@ extension BrowseFeature {
     func reduceLaunchFolder(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .launchFolderToggled(item):
-            let path = state.launchFolder == item.id ? nil : item.id
-            state.launchFolderNotice = path.map { L10n.Browse.launchFolderSet(LaunchFolder.name(of: $0)) }
-            return LaunchFolder.save(path, to: state.$launchFolder, accountID: state.cacheScope, client: launchFolders)
+            .send(.delegate(.launchFolderToggleRequested(path: item.id)))
+
+        case .launchFolderBadgeTapped:
+            .send(.delegate(.launchFolderInfoRequested))
 
         case let .renameResponse(.success(result)) where result.renamed.isDirectory:
-            return followLaunchFolder(&state, moves: [(result.originalID, result.renamed.id)])
+            followLaunchFolder(&state, moves: [(result.originalID, result.renamed.id)])
 
         case let .transfer(.delegate(.transferred(outcome, _))) where outcome.operation == .move:
-            return followLaunchFolder(
+            followLaunchFolder(
                 &state,
                 moves: outcome.result.items.filter { !$0.isSkipped }.map { ($0.from, $0.to) }
             )
 
         case let .undoResponse(.success(entry)):
-            return followLaunchFolder(&state, moves: Self.launchFolderMoves(of: entry).map { ($0.to, $0.from) })
+            followLaunchFolder(&state, moves: Self.launchFolderMoves(of: entry).map { ($0.to, $0.from) })
 
         case let .redoResponse(.success(entry)):
-            return followLaunchFolder(&state, moves: Self.launchFolderMoves(of: entry))
+            followLaunchFolder(&state, moves: Self.launchFolderMoves(of: entry))
 
         default:
-            return .none
+            .none
         }
     }
 

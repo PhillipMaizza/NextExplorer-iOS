@@ -51,6 +51,7 @@
                             title: L10n.Browse.downloadOneArchive,
                             subtitle: archiveName
                         )
+                        Divider()
                         radioRow(
                             .separateFiles,
                             icon: IconKit.document,

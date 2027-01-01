@@ -51,6 +51,16 @@ struct UserDetailView: View {
         .backgroundGradient()
         .navigationTitle(store.user.displayLabel)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            if store.tab == .volumes {
+                ToolbarItem(placement: .topBarTrailing) {
+                    InfoSheetButton(
+                        title: L10n.UserDetail.sectionAssignedVolumes,
+                        message: L10n.UserDetail.volumesFootnote
+                    )
+                }
+            }
+        }
         .dsSheet(isPresented: volumeSheetPresented) {
             VolumeAssignSheet(store: store.scope(state: \.volumes, action: \.volumes))
         }
@@ -63,7 +73,7 @@ struct UserDetailView: View {
                 title: L10n.UserDetail.grantAdminTitle,
                 message: store.userToGrantAdmin.map { L10n.UserDetail.grantAdminMessage($0.displayLabel) },
                 confirmTitle: L10n.UserDetail.roleGrantAdmin,
-                role: .destructive,
+                role: .standard,
                 onConfirm: { store.send(.grantAdminConfirmed) },
                 onDismiss: { store.send(.grantAdminCancelled) }
             )

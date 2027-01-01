@@ -11,7 +11,6 @@ private enum Metrics {
     #else
         static let width: CGFloat = 350
     #endif
-    static let shortcutColumns = Array(repeating: GridItem(.flexible(), spacing: .space8), count: 2)
     static let offOpacity: Double = .opacityHalf
     static let endsDate = Date.FormatStyle.dateTime.weekday(.abbreviated).month(.abbreviated).day().year()
     #if os(iOS)
@@ -104,13 +103,16 @@ public struct ShareExpiryPopover: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
             .toggleStyle(.regularSwitch)
-            LazyVGrid(columns: Metrics.shortcutColumns, spacing: .space8) {
-                ForEach(ExpiryShortcut.allCases, id: \.self) { shortcut in
-                    Button(shortcut.title) { store.send(.expiryDaysButtonTapped(shortcut.rawValue)) }
-                        .buttonStyle(.regularDS(.secondary, size: Metrics.buttonSize))
-                        .frame(maxWidth: .infinity)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: .space8) {
+                    ForEach(ExpiryShortcut.allCases, id: \.self) { shortcut in
+                        Button(shortcut.title) { store.send(.expiryDaysButtonTapped(shortcut.rawValue)) }
+                            .buttonStyle(.regularDS(.secondary, size: Metrics.buttonSize))
+                            .fixedSize()
+                    }
                 }
             }
+            .scrollClipDisabled()
             MonthCalendar(selection: $store.expiresAt.sending(\.expiresAtChanged), minimum: earliestDay)
                 .opacity(store.isExpiryEnabled ? 1 : Metrics.offOpacity)
             Text(footer)

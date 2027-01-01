@@ -208,6 +208,10 @@
                 DSNote(message, kind: .error, surface: .text)
                     .lineLimit(2)
                     .help(message)
+            case let .blocked(message):
+                DSNote(message, kind: .info, surface: .text)
+                    .lineLimit(2)
+                    .help(message)
             case .waiting, .done:
                 EmptyView()
             }
