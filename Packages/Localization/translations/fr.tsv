@@ -28,7 +28,7 @@ sort.name	Nom
 sort.size	Taille
 sort.kind	Type
 sort.dateModified	Date de modification
-sort.dateAdded	Date d'ajout
+sort.dateAdded	Date d’ajout
 sort.dateShared	Date de partage
 sort.expiration	Expiration
 sort.ascending	Croissant
@@ -69,7 +69,8 @@ browse.actionExtract	Extraire
 browse.actionExtractHere	Extraire ici
 browse.actionVersions	Versions
 browse.actionShowAllVersions	Afficher toutes les versions
-browse.downloadAsTitle	Télécharger %lld éléments en tant que
+browse.downloadAsTitle#one	Télécharger %lld élément au format
+browse.downloadAsTitle#other	Télécharger %lld éléments au format
 browse.downloadOneArchive	Une archive
 browse.downloadSeparateFiles	Fichiers séparés
 browse.downloadSeparateFilesHint	Chaque dossier arrive dans son propre ZIP.
@@ -90,20 +91,22 @@ browse.newFolderPlaceholder	Nom du dossier
 browse.newFolderConfirm	Créer
 browse.deleteConfirmTitle	Supprimer ?
 browse.deleteConfirmOne	Supprimer « %@ » ?
-browse.deleteConfirmMany	Supprimer %lld éléments ?
+browse.deleteConfirmMany#one	Supprimer %lld élément ?
+browse.deleteConfirmMany#other	Supprimer %lld éléments ?
 browse.deleteMessage	Cette action est irréversible.
 browse.deleteLinkedSharesOne	Cela supprime aussi 1 lien de partage pointant ici.
-browse.deleteLinkedSharesMany	Cela supprime aussi %lld liens de partage pointant ici.
+browse.deleteLinkedSharesMany#one	Cela supprime aussi %lld lien de partage pointant ici.
+browse.deleteLinkedSharesMany#other	Cela supprime aussi %lld liens de partage pointant ici.
 browse.searchNoMatchesInFolder	Aucun résultat pour « %@ »
-browse.searchEverywhere	Rechercher partout
+browse.searchEverywhere	Rechercher dans tous les dossiers
 browse.searchFailed	Recherche impossible. Vérifiez votre connexion et réessayez.
 browse.progressExtracting	Extraction…
 browse.archivePasswordTitle	Mot de passe requis
-browse.archivePasswordMessage	Cette archive est protégée. Saisissez son mot de passe pour l'extraire.
-browse.archivePasswordPlaceholder	Mot de passe de l'archive
+browse.archivePasswordMessage	Cette archive est protégée. Saisissez son mot de passe pour l’extraire.
+browse.archivePasswordPlaceholder	Mot de passe de l’archive
 browse.archivePasswordInvalid	Mot de passe incorrect ou archive endommagée.
 browse.progressCompressing	Compression…
-browse.offlineBannerDetail	Affichage d'une copie enregistrée du %@
+browse.offlineBannerDetail	Affichage d’une copie enregistrée du %@
 browse.actionCopy	Copier
 browse.actionCopyPath	Copier le chemin
 browse.destinationPickerMoveTitle	Déplacer vers
@@ -129,7 +132,8 @@ browse.destinationPickerNoRights	Vous ne pouvez pas ajouter ces éléments ici
 browse.destinationPickerChooseFolder	Choisissez un dossier
 browse.actionMove	Déplacer
 browse.actionPaste	Coller
-browse.actionPasteCount	Coller %lld éléments
+browse.actionPasteCount#one	Coller %lld élément
+browse.actionPasteCount#other	Coller %lld éléments
 browse.actionPasteHere	Coller ici
 browse.readyToPaste	Prêt à coller
 browse.readyToMove	Prêt à déplacer
@@ -146,7 +150,8 @@ browse.transferConflictTitle	Remplacer les éléments ?
 browse.transferConflictTitleOne	Remplacer « %@ » ?
 browse.transferConflictMessageOne	« %@ » existe déjà dans ce dossier.
 browse.transferConflictMessageNamed	Il existe déjà dans ce dossier.
-browse.transferConflictMessageMany	%lld éléments existent déjà dans ce dossier.
+browse.transferConflictMessageMany#one	%lld élément existe déjà dans ce dossier.
+browse.transferConflictMessageMany#other	%lld éléments existent déjà dans ce dossier.
 browse.transferConflictReplace	Remplacer
 browse.transferConflictKeepBoth	Conserver les deux
 browse.actionOpenInBrowser	Ouvrir dans le navigateur
@@ -169,59 +174,63 @@ favorites.editColorGreen	Vert
 favorites.editColorBlue	Bleu
 favorites.editColorPurple	Violet
 favorites.editSave	Enregistrer
-favorites.reorderFailed	Impossible d'enregistrer le nouvel ordre.
+favorites.reorderFailed	Impossible d’enregistrer le nouvel ordre.
 favorites.removeConfirm#one	Retirer %lld favori ?
 favorites.removeConfirm#other	Retirer %lld favoris ?
 favorites.removeMessage	Cela les retire uniquement des favoris.
 downloads.errorMissing	Ce fichier est introuvable.
-downloads.errorGeneric	Impossible d'effectuer cette action.
+downloads.errorGeneric	Impossible d’effectuer cette action.
 downloads.shareNamed	Partager %@
 downloads.removeNamed	Retirer %@ du mode hors ligne
 unsupportedPreview.genericType	Fichier
 unsupportedPreview.cannotOpen	Cette app ne peut pas ouvrir ce type de fichier.
 unsupportedPreview.downloadInstead	Télécharger à la place
-uploads.navigationTitle	Envois
-uploads.menuTitle	Envoyer
-uploads.actionUploadFromFiles	Envoyer depuis Fichiers
-uploads.actionUploadFromPhotos	Envoyer depuis Photos
+uploads.navigationTitle	Importations
+uploads.menuTitle	Importer
+uploads.actionUploadFromFiles	Importer depuis Fichiers
+uploads.actionUploadFromPhotos	Importer depuis Photos
 uploads.actionTakePhoto	Prendre une photo ou une vidéo
-uploads.cameraDeniedTitle	Accès à l'appareil photo requis
-uploads.cameraDeniedMessage	Autorisez l'accès à l'appareil photo dans Réglages pour prendre une photo ou une vidéo.
-uploads.destinationTitle	Envoyer vers
-uploads.destinationConfirm	Envoyer ici
+uploads.cameraDeniedTitle	Accès à l’appareil photo requis
+uploads.cameraDeniedMessage	Autorisez l’accès à l’appareil photo dans Réglages pour prendre une photo ou une vidéo.
+uploads.destinationTitle	Importer dans
+uploads.destinationConfirm	Importer ici
 uploads.reviewPickFolderHint	Choisissez un dossier où importer ces fichiers.
 uploads.destinationRootNotice	Impossible d’importer des fichiers dans le dossier racine. Ouvrez un dossier pour y importer des fichiers.
-uploads.reviewTitleOne	Envoyer 1 fichier
-uploads.reviewTitleMany	Envoyer %lld fichiers
+uploads.reviewTitleOne	Importer 1 fichier
+uploads.reviewTitleMany#one	Importer %lld fichier
+uploads.reviewTitleMany#other	Importer %lld fichiers
 uploads.reviewSameName	Même nom
 uploads.reviewSameNameNote	Certains fichiers portent le même nom. Renommez-en un ou retirez-le.
 uploads.reviewSectionPath	Dossier
 uploads.reviewTotal	Total %@
 uploads.reviewChooseFolder	Choisir un dossier
-uploads.reviewUploadButton	Envoyer
+uploads.reviewUploadButton	Importer
 uploads.reviewPreparing	Préparation de %lld…
-uploads.reviewAddMore	Ajouter d'autres fichiers
+uploads.reviewAddMore	Ajouter d’autres fichiers
 uploads.reviewPreviewFile	Aperçu de %@
-uploads.reviewInsecureNetworkNotice	Connecté en http. Si ce serveur n'est que sur votre réseau domestique, les envois ne fonctionneront pas hors de ce réseau.
+uploads.reviewInsecureNetworkNotice	Connecté en http. Si ce serveur n’est que sur votre réseau domestique, les importations ne fonctionneront pas hors de ce réseau.
 uploads.stagingFailed	Impossible de lire ces fichiers.
-uploads.stagingSkipped#one	%lld élément n'a pas pu être préparé et a été ignoré.
-uploads.stagingSkipped#other	%lld éléments n'ont pas pu être préparés et ont été ignorés.
-uploads.discardTitle	Abandonner l'envoi ?
-uploads.discardMessage	Les fichiers que vous avez ajoutés ne seront pas envoyés.
+uploads.stagingSkipped#one	%lld élément n’a pas pu être préparé et a été ignoré.
+uploads.stagingSkipped#other	%lld éléments n’ont pas pu être préparés et ont été ignorés.
+uploads.discardTitle	Abandonner l’importation ?
+uploads.discardMessage	Les fichiers que vous avez ajoutés ne seront pas importés.
 uploads.discardConfirm	Abandonner
 uploads.statusWaiting	En attente
-uploads.barTitleOne	Envoi de %@
-uploads.barTitleMany	Envoi de %lld fichiers
-uploads.barFailedOne	1 envoi a échoué
-uploads.barFailedMany	%lld envois ont échoué
-uploads.complete	Envoi terminé
-uploads.completeMany	%lld fichiers envoyés
-uploads.failedGeneric	Impossible d'envoyer ce fichier.
+uploads.barTitleOne	Importation de %@
+uploads.barTitleMany#one	Importation de %lld fichier
+uploads.barTitleMany#other	Importation de %lld fichiers
+uploads.barFailedOne	1 importation a échoué
+uploads.barFailedMany#one	%lld importation a échoué
+uploads.barFailedMany#other	%lld importations ont échoué
+uploads.complete	Importation terminée
+uploads.completeMany#one	%lld fichier importé
+uploads.completeMany#other	%lld fichiers importés
+uploads.failedGeneric	Impossible d’importer ce fichier.
 uploads.clear	Effacer
-uploads.emptyList	Aucun envoi pour l'instant.
-uploads.emptyTitle	Aucun import pour l’instant
+uploads.emptyList	Aucune importation pour l’instant.
+uploads.emptyTitle	Aucune importation pour l’instant
 uploads.emptyHint	Les fichiers que vous importez apparaissent ici avec leur progression.
-uploads.cancelAll	Annuler tous les envois
+uploads.cancelAll	Annuler toutes les importations
 shared.navigationTitle	Partagés
 shared.segmentByMe	Par moi
 shared.segmentWithMe	Avec moi
@@ -243,7 +252,7 @@ shared.copyFileLink	Copier le lien du fichier
 shared.moreLinks	Plus de liens
 shared.setNewDate	Choisir une nouvelle date
 shared.noAccountNeeded	Aucun compte requis pour l’ouvrir
-shared.metaExpires	Expire le
+shared.metaExpires	Expiration
 shared.metaExpired	Expiré
 shared.metaLabel	Libellé
 shared.metaShared	Partagé
@@ -258,6 +267,7 @@ shared.canEdit	peut modifier
 shared.viewOnly	lecture seule
 shared.statusPassword	mot de passe
 shared.neverExpires	n’expire jamais
+shared.neverOpened	Pas encore
 shared.expiresUntil	jusqu’au %@
 shared.fromSharer	De %@
 shared.statusStep	%1$@ · %2$@
@@ -271,7 +281,7 @@ shared.showMore	Afficher plus
 shared.showLess	Afficher moins
 shared.badgeExpired	expiré
 shared.emptyByMe	Partagez un fichier ou un dossier pour voir son lien ici.
-shared.emptyWithMe	Les liens que d'autres partagent avec vous apparaissent ici.
+shared.emptyWithMe	Les liens que d’autres partagent avec vous apparaissent ici.
 shared.noSearchMatches	Aucun lien de partage ne correspond à « %@ ».
 shared.noSearchMatchesFiltered	Rien ici ne correspond à « %@ ». Choisissez Tout pour chercher dans tous les liens.
 shared.searchPrompt	Rechercher des liens de partage
@@ -295,13 +305,13 @@ shared.inSevenDays	Dans 7 jours
 shared.inThirtyDays	Dans 30 jours
 shared.inSixtyDays	Dans 60 jours
 shared.endsOn	Se termine le %@
-shared.deleteMessage	Le lien cesse de fonctionner immédiatement. Le fichier ou le dossier lui-même n'est pas touché.
-shared.sharedByUnknown	Quelqu'un
+shared.deleteMessage	Le lien cesse de fonctionner immédiatement. Le fichier ou le dossier lui-même n’est pas touché.
+shared.sharedByUnknown	Quelqu’un
 shared.metaAccess	Accès
 shared.metaSharedBy	Partagé par
 shared.metaSharedWith	Partagé avec
-shared.anyoneWithLink	Toute personne disposant du lien
-shared.actionShareLink	Partager le lien
+shared.anyoneWithLink	Toute personne ayant le lien
+shared.actionShareLink	Lien de partage
 shared.moreRecipients	+%lld
 shared.copiedShareLink	Lien de partage copié
 shared.copiedFolderZip	Lien ZIP du dossier copié
@@ -318,11 +328,11 @@ createShare.sectionWhoCanAccess	Qui peut accéder
 createShare.addPeople	Ajouter des personnes
 createShare.sectionShareLink	Lien de partage
 createShare.togglePasswordProtect	Protéger par mot de passe
-createShare.fieldExpires	Expire le
+createShare.fieldExpires	Expiration
 createShare.submit	Créer un lien de partage
 createShare.loadingUsers	Chargement des utilisateurs…
 createShare.noOtherUsers	Aucun autre utilisateur avec qui partager.
-createShare.createdBanner	Lien de partage créé avec succès !
+createShare.createdBanner	Lien de partage créé
 createShare.viewInShared	Voir dans Partagés
 createShare.directLinkMode	S’ouvre comme
 createShare.directFolderLink	Lien ZIP direct du dossier
@@ -330,9 +340,9 @@ createShare.directFileLink	Lien direct du fichier
 createShare.summaryAccess	Accès
 createShare.summarySharedWith	Partagé avec
 createShare.summaryPasswordProtected	Protégé
-createShare.summaryExpires	Expire le
+createShare.summaryExpires	Expiration
 createShare.summarySpecificPeople	Personnes spécifiques
-createShare.errorPastExpiration	Choisissez une date d'expiration future.
+createShare.errorPastExpiration	Choisissez une date d’expiration future.
 createShare.peopleCan	Les personnes peuvent
 createShare.accessViewOnly	Voir uniquement
 createShare.accessViewOnlyHint	Ouvrir et lire. Aucun téléchargement.
@@ -354,29 +364,29 @@ editShare.save	Enregistrer
 editShare.passwordKeepHint	Laissez vide pour conserver le mot de passe actuel
 editShare.saved	Modifications enregistrées
 editShare.custom	Personnalisé
-editShare.neverFooter	Le lien fonctionne jusqu'à ce que vous le supprimiez.
+editShare.neverFooter	Le lien fonctionne jusqu’à ce que vous le supprimiez.
 editShare.usersHint	Seulement les personnes choisies, après connexion.
 editShare.discardTitle	Abandonner les modifications ?
 editShare.discard	Abandonner
 editShare.keepEditing	Continuer
 thumbnailSettings.navigationTitle	Miniatures
-thumbnailSettings.subtitle	Contrôlez la façon dont le serveur génère les miniatures d'image pour tous les clients.
+thumbnailSettings.subtitle	Contrôlez la façon dont le serveur génère les miniatures d’image pour tous les clients.
 thumbnailSettings.enable	Générer des miniatures
 thumbnailSettings.enableHelp	Désactivez pour servir partout les images complètes.
 thumbnailSettings.quality	Qualité
-thumbnailSettings.qualityHelp	Plus élevée : meilleur rendu, plus d'espace utilisé.
+thumbnailSettings.qualityHelp	Plus élevée : meilleur rendu, plus d’espace utilisé.
 thumbnailSettings.maxDimension	Dimension maximale
-thumbnailSettings.maxDimensionHelp	Bord le plus long d'une miniature générée, en pixels.
+thumbnailSettings.maxDimensionHelp	Bord le plus long d’une miniature générée, en pixels.
 thumbnailSettings.concurrency	Miniatures simultanées
 thumbnailSettings.concurrencyHelp	Nombre de miniatures que le serveur génère à la fois.
 thumbnailSettings.unavailable	Les réglages de miniatures sont réservés aux administrateurs.
 thumbnailSettings.saveButton	Enregistrer
-accessRules.navigationTitle	Règles d'accès aux dossiers
+accessRules.navigationTitle	Règles d’accès aux dossiers
 accessRules.subtitle	Une règle change ce que l’on peut faire dans un dossier. Lecture seule empêche les modifications. Masqué retire le dossier des listes.
 accessRules.addRule	Ajouter une règle
 accessRules.errorPath	« %@ » n’est pas le chemin d’un dossier situé dans un volume.
-accessRules.empty	Aucune règle d'accès configurée
-accessRules.emptyHint	Ajoutez une règle pour remplacer l'accès à un chemin.
+accessRules.empty	Aucune règle d’accès pour l’instant
+accessRules.emptyHint	Ajoutez une règle pour remplacer l’accès à un chemin.
 accessRules.pathLabel	Chemin
 accessRules.pathPlaceholder	Documents/Rapports
 accessRules.recursive	Appliquer aux sous-dossiers
@@ -390,12 +400,12 @@ accessRules.onlyThisFolder	Ce dossier uniquement
 accessRules.withSubfolders	Avec les sous-dossiers
 accessRules.removeRule	Supprimer la règle
 accessRules.newRule	Nouvelle règle
-accessRules.unavailable	Les règles d'accès sont réservées aux administrateurs.
+accessRules.unavailable	Les règles d’accès sont réservées aux administrateurs.
 accessRules.saveButton	Enregistrer
 accessRules.editRule	Modifier la règle
 settings.changesSaved	Modifications enregistrées
 settings.rowThumbnails	Miniatures
-settings.rowAccessRules	Règles d'accès aux dossiers
+settings.rowAccessRules	Règles d’accès aux dossiers
 settings.navigationTitle	Réglages
 settings.appVersion	v. %1$@ (b. %2$@)
 settings.sectionGeneral	Général
@@ -418,7 +428,7 @@ settings.toggleHaptics	Retour haptique
 settings.toggleShowThumbnails	Afficher les miniatures
 settings.toggleShowExtensions	Afficher les extensions de fichier
 settings.toggleKeepClipboard	Conserver les éléments après le collage
-settings.toggleKeepClipboardSubtitle	Les éléments copiés restent prêts à coller dans un autre dossier. Les éléments déplacés sont toujours effacés.
+settings.toggleKeepClipboardSubtitle	Les éléments copiés restent prêts à coller dans un autre dossier. Les éléments déplacés sont toujours retirés du presse-papiers.
 settings.rowDateFormat	Format de date
 settings.rowLanguage	Langue
 settings.rowThumbnailSize	Taille de la grille
@@ -426,13 +436,13 @@ settings.rowRemoveAllDownloads	Supprimer les téléchargements
 settings.rowClearCache	Vider le cache
 settings.rowOpenSourceLicenses	Licences open source
 settings.rowPrivacyPolicy	Politique de confidentialité
-settings.rowTermsOfUse	Conditions d'utilisation
+settings.rowTermsOfUse	Conditions d’utilisation
 settings.rowUserManagement	Gestion des utilisateurs
-settings.rowChangePassword	Changer le mot de passe
+settings.rowChangePassword	Modifier le mot de passe
 settings.rowServer	Serveur
 settings.rowBranding	Nom et logo
 settings.storageFootnote	Ces réglages ne concernent que cet appareil. Rien n’est supprimé sur le serveur.
-settings.storageFootnoteMac	Vider le cache n'affecte que ce Mac ; rien n'est modifié sur le serveur.
+settings.storageFootnoteMac	Vider le cache n’affecte que ce Mac ; rien n’est modifié sur le serveur.
 settings.removeAllDownloadsTitle	Supprimer les téléchargements ?
 settings.removeAllDownloadsConfirm	Tout supprimer
 settings.removeAllDownloadsMessage	Les téléchargements conservés dans l’app sur cet appareil seront supprimés. Les fichiers hors ligne restent, et tout reste sur le serveur.
@@ -445,8 +455,8 @@ settings.signOutButton	Se déconnecter
 settings.switchAccountButton	Changer
 settings.signingOut	Déconnexion…
 settings.dateFormatNavigationTitle	Format de date
-settings.dateFormatShowTime	Afficher l'heure
-serverDetails.changeLogo	Changer l'icône
+settings.dateFormatShowTime	Afficher l’heure
+serverDetails.changeLogo	Changer l’icône
 serverDetails.takePhoto	Prendre une photo
 serverDetails.chooseFromGallery	Choisir dans Photos
 serverDetails.nameLabel	Nom du serveur
@@ -456,8 +466,8 @@ serverDetails.urlLabel	Adresse du serveur
 serverDetails.urlFootnote	Pour utiliser une autre adresse, ajoutez-la comme nouveau compte.
 serverDetails.updateButton	Enregistrer
 serverDetails.logoErrorTooLarge	Cette image est trop grande. Choisissez-en une de moins de 2 Mo.
-serverDetails.cameraDeniedTitle	Accès à l'appareil photo désactivé
-serverDetails.cameraDeniedMessage	Activez l'accès à l'appareil photo dans Réglages pour prendre une photo.
+serverDetails.cameraDeniedTitle	Accès à l’appareil photo désactivé
+serverDetails.cameraDeniedMessage	Activez l’accès à l’appareil photo dans Réglages pour prendre une photo.
 serverDetails.nameHelp	Affiché en haut de l’app web et sur la page de connexion. Tout le monde voit le changement.
 licenses.navigationTitle	Licences open source
 fileInfo.navigationTitleFolder	Dossier
@@ -504,15 +514,15 @@ permissions.scopeEveryone	Tout le monde
 archive.emptyFolder	Ce dossier est vide
 archive.emptyArchive	Cette archive est vide
 archive.unreadable	Cette archive est vide ou illisible.
-archive.openFailed	Impossible d'ouvrir ce fichier.
-archive.openArchiveFailed	Impossible d'ouvrir cette archive.
+archive.openFailed	Impossible d’ouvrir ce fichier.
+archive.openArchiveFailed	Impossible d’ouvrir cette archive.
 archive.entryTooLarge	Cet élément est trop volumineux pour être ouvert.
 archive.passwordProtected	Cette archive est protégée par un mot de passe.
-archive.tooManyEntries	Cette archive contient trop d'éléments pour être ouverte.
+archive.tooManyEntries	Cette archive contient trop d’éléments pour être ouverte.
 archive.entryEncrypted	Ce fichier est chiffré et ne peut pas être prévisualisé.
 archive.emptyArchiveHint	Elle ne contient rien à ouvrir ou à extraire.
 gallery.loadFailed	Impossible de charger cette image.
-gallery.passwordProtected	Ce document est protégé par un mot de passe
+gallery.passwordProtected	Ce document est protégé. Saisissez son mot de passe pour l’ouvrir.
 gallery.passwordInvalid	Mot de passe incorrect.
 gallery.loadFailedTitle	Impossible de charger %@
 gallery.decodeFailed	Le fichier est peut-être endommagé ou dans un format que ce Mac ne sait pas lire.
@@ -523,7 +533,7 @@ userManagement.navigationTitle	Gestion des utilisateurs
 userManagement.searchPrompt	Rechercher des utilisateurs
 userManagement.createUser	Créer un utilisateur
 userManagement.badgeAdmin	Admin
-userManagement.emptyList	Aucun utilisateur pour l'instant
+userManagement.emptyList	Aucun utilisateur pour l’instant
 userManagement.clearSearch	Effacer la recherche
 userManagement.noSearchMatches	Aucun utilisateur ne correspond à « %@ »
 userManagement.sortType	Rôle
@@ -534,8 +544,8 @@ userManagement.tabSecurity	Sécurité
 userManagement.tabVolumes	Volumes
 userManagement.createNavigationTitle	Créer un utilisateur
 userManagement.createEmailField	E-mail
-userManagement.createUsernameField	Nom d'utilisateur (facultatif)
-userManagement.createUsernamePlaceholder	Dérivé de l'e-mail
+userManagement.createUsernameField	Nom d’utilisateur (facultatif)
+userManagement.createUsernamePlaceholder	Dérivé de l’e-mail
 userManagement.createPasswordPlaceholder	Au moins %lld caractères
 userManagement.createGrantAdminToggle	Nommer administrateur
 userManagement.createGrantAdminSubtitle	Contrôle total des fichiers, des partages et des utilisateurs. Un administrateur ne peut pas être rétrogradé depuis l’app.
@@ -552,32 +562,32 @@ userManagement.toastAdminGranted	Désormais administrateur
 userManagement.toastUserRemoved	Utilisateur supprimé
 userManagement.toastUnlocked	Compte déverrouillé
 userManagement.toastTwoFactorReset	Authentification à deux facteurs réinitialisée
-userManagement.toastPasskeysRemoved	Passkeys supprimées
+userManagement.toastPasskeysRemoved	Clés d’accès supprimées
 userManagement.toastUserCreated	Utilisateur créé
 userManagement.toastPasswordUpdated	Mot de passe mis à jour
 userManagement.toastVolumeSaved	Volume enregistré
 userManagement.toastVolumeRemoved	Volume supprimé
-userManagement.errorEmailRequired	L'e-mail est requis.
+userManagement.errorEmailRequired	L’e-mail est requis.
 userManagement.errorEmailInvalid	Saisissez une adresse e-mail valide.
-userManagement.errorUsernameRequired	Le nom d'utilisateur est requis.
+userManagement.errorUsernameRequired	Le nom d’utilisateur est requis.
 userManagement.errorUsernameTaken	Ce nom d’utilisateur est déjà utilisé.
 userManagement.errorEmailTaken	Cette adresse e-mail est déjà utilisée.
 userManagement.errorPasswordTooShort	Utilisez au moins %lld caractères.
 userManagement.emptyListHint	Créez un utilisateur pour donner à quelqu’un l’accès à ce serveur.
-userDetail.sectionGeneralInfo	Informations générales
+userDetail.sectionGeneralInfo	Général
 userDetail.sectionRoles	Rôles et autorisations
 userDetail.sectionLocalPassword	Mot de passe local
 userDetail.sectionSSO	Authentification unique
 userDetail.sectionAssignedVolumes	Volumes attribués
 userDetail.profileDisplayNameField	Nom affiché
 userDetail.profileDisplayNamePlaceholder	Nom affiché
-userDetail.profileUsernameField	Nom d'utilisateur
-userDetail.profileUsernamePlaceholder	Nom d'utilisateur
+userDetail.profileUsernameField	Nom d’utilisateur
+userDetail.profileUsernamePlaceholder	Nom d’utilisateur
 userDetail.profileEmailField	E-mail
 userDetail.profileSave	Enregistrer
 userDetail.roleAdmin	Administrateur
 userDetail.roleAdminSubtitle	Contrôle total sur les fichiers, partages et utilisateurs.
-userDetail.roleAdminLocked	Les administrateurs ne peuvent pas être rétrogradés depuis l'app.
+userDetail.roleAdminLocked	Les administrateurs ne peuvent pas être rétrogradés depuis l’app.
 userDetail.roleMember	Membre
 userDetail.roleMemberSubtitle	Peut utiliser les fichiers auxquels il a accès.
 userDetail.roleGrantAdmin	Nommer administrateur
@@ -589,8 +599,8 @@ userDetail.ssoNone	Aucun fournisseur d’authentification unique associé.
 userDetail.ssoBadge	SSO
 userDetail.ssoLinked	Lié
 userDetail.dangerZoneTitle	Zone sensible
-userDetail.dangerZoneSubtitle	Supprimer un utilisateur révoque immédiatement son accès. Les fichiers qu'il possède sur le serveur ne sont pas supprimés.
-userDetail.dangerZoneRemoveUser	Supprimer l'utilisateur
+userDetail.dangerZoneSubtitle	Supprimer un utilisateur révoque immédiatement son accès. Les fichiers qu’il possède sur le serveur ne sont pas supprimés.
+userDetail.dangerZoneRemoveUser	Supprimer l’utilisateur
 userDetail.volumesNone	Aucun volume attribué
 userDetail.volumesNoneSubtitle	Sans volume, cet utilisateur ne voit que les dossiers partagés du serveur.
 userDetail.volumesAssign	Attribuer un volume
@@ -602,27 +612,27 @@ userDetail.volumeEditAccessibility	Modifier %@
 userDetail.volumeRemoveAccessibility	Retirer %@
 userDetail.removeVolumeTitle	Retirer le volume ?
 userDetail.removeVolumeMessage	%@ n’est plus attribué à cet utilisateur. Le dossier lui-même n’est pas modifié.
-userDetail.removeUserTitle	Supprimer l'utilisateur ?
-userDetail.removeUserMessage	%@ perd immédiatement l'accès. Ses fichiers sur le serveur ne sont pas supprimés.
+userDetail.removeUserTitle	Supprimer l’utilisateur ?
+userDetail.removeUserMessage	%@ perd immédiatement l’accès. Ses fichiers sur le serveur ne sont pas supprimés.
 userDetail.sectionAccountRecovery	Récupération du compte
 userDetail.lockTitle	Verrouillage de connexion
-userDetail.lockedUntil	Verrouillé après trop d'échecs de connexion jusqu'à %@.
+userDetail.lockedUntil	Verrouillé jusqu’à %@ après trop d’échecs de connexion.
 userDetail.lockRelease	Déverrouiller
 userDetail.twoFactorTitle	Authentification à deux facteurs
-userDetail.twoFactorOn	Activée. Réinitialisez-la si l'utilisateur a perdu son appareil et ses codes de récupération.
+userDetail.twoFactorOn	Activée. Réinitialisez-la si l’utilisateur a perdu son appareil et ses codes de récupération.
 userDetail.twoFactorReset	Réinitialiser les deux facteurs
-userDetail.passkeysTitle	Passkeys
-userDetail.passkeysSubtitle	Supprime toutes les passkeys. L’utilisateur pourra en ajouter une après s’être connecté autrement.
-userDetail.passkeysRemove	Supprimer les passkeys
+userDetail.passkeysTitle	Clés d’accès
+userDetail.passkeysSubtitle	Supprime toutes les clés d’accès. L’utilisateur pourra en ajouter une après s’être connecté autrement.
+userDetail.passkeysRemove	Supprimer les clés d’accès
 userDetail.resetTwoFactorTitle	Réinitialiser l’authentification à deux facteurs ?
-userDetail.resetTwoFactorMessage	%@ pourra se connecter sans seconde étape jusqu'à sa nouvelle configuration.
-userDetail.resetPasskeysTitle	Supprimer les passkeys ?
-userDetail.resetPasskeysMessage	Toutes les passkeys de %@ seront supprimées. La connexion se fera par mot de passe ou authentification unique.
+userDetail.resetTwoFactorMessage	%@ pourra se connecter sans seconde étape jusqu’à sa nouvelle configuration.
+userDetail.resetPasskeysTitle	Supprimer les clés d’accès ?
+userDetail.resetPasskeysMessage	Toutes les clés d’accès de %@ seront supprimées. La connexion se fera par mot de passe ou authentification unique.
 userDetail.grantAdminTitle	Nommer administrateur ?
 userDetail.grantAdminMessage	%@ deviendra administrateur avec un contrôle total sur les fichiers, les partages et les utilisateurs. Un administrateur ne peut pas être rétrogradé depuis l’app.
 userDetail.volumeSheetLabelField	Libellé
 userDetail.volumeSheetLabelPlaceholder	Libellé du volume
-userDetail.volumeSheetAccessMode	Mode d'accès
+userDetail.volumeSheetAccessMode	Mode d’accès
 userDetail.volumeSheetDirectory	Dossier
 userDetail.volumeSheetSaveNew	Attribuer un volume
 userDetail.volumeSheetTitleEdit	Modifier le volume
@@ -642,7 +652,7 @@ previewToolbar.delete	Supprimer
 previewToolbar.share	Partager
 previewToolbar.rename	Renommer
 login.serverQuestion	Quelle est l’adresse de votre serveur ?
-login.otherServerQuestion	Où se trouve l'autre serveur ?
+login.otherServerQuestion	Où se trouve l’autre serveur ?
 login.checkingServer	Vérification du serveur
 login.testConnection	Tester la connexion
 login.passwordField	Mot de passe
@@ -655,9 +665,9 @@ error.network	Impossible de joindre le serveur.
 error.offline	Serveur injoignable. Vérifiez votre connexion et réessayez.
 error.decoding	Réponse inattendue du serveur.
 error.server	Erreur du serveur (%lld).
-error.forbidden	Vous n'avez pas l'autorisation de faire cela.
-changePassword.navigationTitle	Changer le mot de passe
-changePassword.intro	Changez le mot de passe que vous utilisez pour vous connecter avec votre adresse e-mail. Vous resterez connecté sur cet appareil.
+error.forbidden	Vous n’avez pas l’autorisation de faire cela.
+changePassword.navigationTitle	Modifier le mot de passe
+changePassword.intro	Modifiez le mot de passe que vous utilisez pour vous connecter avec votre adresse e-mail. Vous resterez connecté sur cet appareil.
 changePassword.fieldCurrentPassword	Mot de passe actuel
 changePassword.fieldNewPasswordLabel	Nouveau mot de passe
 changePassword.fieldConfirmPasswordLabel	Confirmer le nouveau mot de passe
@@ -668,20 +678,21 @@ changePassword.errorMinLength	Utilisez au moins %lld caractères.
 changePassword.errorMismatch	Les mots de passe ne correspondent pas.
 login.portHint	Ajoutez un port, par exemple :3000. Beaucoup de serveurs personnels n’utilisent pas le port standard.
 login.errorInvalidServer	Saisissez une adresse de serveur valide.
-login.errorInvalidCredentials	Nom d'utilisateur ou mot de passe incorrect.
+login.errorInvalidCredentials	Nom d’utilisateur ou mot de passe incorrect.
 login.errorSessionExpired	Votre session a expiré. Veuillez vous reconnecter.
 login.errorIncomplete	La connexion n’a pas abouti. Veuillez réessayer.
-login.errorUnreachable	Impossible de joindre ce serveur. Vérifiez l'adresse et réessayez.
+login.errorUnreachable	Impossible de joindre ce serveur. Vérifiez l’adresse et réessayez.
 login.errorUnexpectedResponse	Ce n’est pas un serveur NextExplorer. Vérifiez l’adresse.
 login.errorAccountNameInUse	Une autre personne avec le même nom d’utilisateur est déjà connectée à ce serveur. Déconnectez d’abord ce compte.
-login.errorKeychain	Impossible d'enregistrer votre session sur cet appareil.
+login.errorKeychain	Impossible d’enregistrer votre session sur cet appareil.
 login.errorRateLimited	Trop de tentatives. Patientez quelques minutes et réessayez.
 login.errorServer	Le serveur a rencontré un problème (erreur %lld). Réessayez plus tard.
 browse.nameErrorReserved	Le serveur utilise ce nom. Choisissez-en un autre.
 browse.nameErrorSeparators	Un nom ne peut pas contenir / ou \.
 browse.searchTooShort	Saisissez au moins %lld caractères pour rechercher dans les sous-dossiers.
-browse.searchStoppedEarly	La recherche s'est arrêtée à sa limite de temps. Voici les résultats trouvés jusqu'ici.
-browse.searchFirstOnly	Affichage des %lld premiers résultats.
+browse.searchStoppedEarly	La recherche s’est arrêtée à sa limite de temps. Voici les résultats trouvés jusqu’ici.
+browse.searchFirstOnly#one	Affichage de %lld résultat.
+browse.searchFirstOnly#other	Affichage des %lld premiers résultats.
 browse.searchShowMore	Afficher plus
 browse.searchMatchedByName	Nom
 browse.searchInFolder	Dans %@
@@ -699,7 +710,7 @@ filter.archives	Archives
 filter.other	Autre
 language.navigationTitle	Langue
 language.systemDefault	Réglage du système
-language.systemDefaultSubtitle	Suivre la langue de l'appareil
+language.systemDefaultSubtitle	Suivre la langue de l’appareil
 common.copy	Copier
 common.copied	Copié
 favorites.accessibilityBadge	Favori
@@ -713,23 +724,23 @@ browse.breadcrumbHint	Ouvre ce dossier
 login.serverInfoAccessibility	À propos de la connexion à un serveur
 login.serverInfoQuestion	Avez-vous un serveur ?
 login.serverInfoIntro	NextExplorer se connecte à votre propre serveur, géré par vous ou par une personne de votre entourage.
-login.serverInfoNeedAddress	L'adresse web
+login.serverInfoNeedAddress	L’adresse web
 login.serverInfoNeedAddressDetail	Par exemple files.example.com
 login.serverInfoNeedAccount	Votre compte
-login.serverInfoNeedAccountDetail	Nom d'utilisateur ou e-mail et mot de passe, ou SSO
+login.serverInfoNeedAccountDetail	Nom d’utilisateur ou e-mail et mot de passe, ou SSO
 login.serverInfoNeedCertificate	Un fichier de certificat
 login.serverInfoNeedCertificateDetail	Seulement si on vous dit que le serveur en exige un
-login.serverInfoTitle	Qu'est-ce qu'un serveur ?
-login.serverInfoBody	NextExplorer se connecte à votre propre serveur NextExplorer. Un administrateur gère le serveur, crée les comptes et vous communique son adresse web. Saisissez cette adresse pour vous connecter.\n\nPas encore de serveur ? Le guide d'installation vous explique comment en héberger un.
-login.serverInfoGuide	Ouvrir le guide d'installation
+login.serverInfoTitle	Qu’est-ce qu’un serveur ?
+login.serverInfoBody	NextExplorer se connecte à votre propre serveur NextExplorer. Un administrateur gère le serveur, crée les comptes et vous communique son adresse web. Saisissez cette adresse pour vous connecter.\n\nPas encore de serveur ? Le guide d’installation vous explique comment en héberger un.
+login.serverInfoGuide	Ouvrir le guide d’installation
 login.serverInfoSetupTitle	Installer le mien
 login.serverInfoAdminTitle	Quelqu’un l’a installé pour moi
 login.serverInfoAdminBody	Demandez-lui l’adresse web du serveur et votre compte, puis saisissez-les ici.
 login.serverInfoBack	Retour à la connexion
 login.ssoButton	Se connecter avec le SSO
 login.ssoOnlyNote	Ce serveur utilise l’authentification unique. Vous vous connectez avec le compte de votre organisation dans une fenêtre sécurisée.
-login.errorSso	L'authentification unique n'a pas abouti. Veuillez réessayer.
-settings.toggleShowTabLabels	Afficher les libellés d'onglets
+login.errorSso	L’authentification unique n’a pas abouti. Veuillez réessayer.
+settings.toggleShowTabLabels	Afficher les libellés d’onglets
 login.orDivider	ou
 login.errorNoAuthMethods	Aucune méthode de connexion n’est activée sur ce serveur. Demandez à son administrateur d’en activer une.
 # Credits + tip jar
@@ -764,8 +775,8 @@ settings.badgeActive	Actif
 
 # ---- offline ----
 offline.sectionTitle	Hors ligne
-offline.settingsRow	Télécharger des fichiers pour une utilisation hors ligne
-offline.footnote	Les fichiers téléchargés s'ouvrent même sans connexion.
+offline.settingsRow	Garder des fichiers hors ligne
+offline.footnote	Les fichiers téléchargés s’ouvrent même sans connexion.
 offline.available	%@ disponibles hors ligne
 offline.removeRow	Supprimer les fichiers hors ligne
 offline.removeConfirmTitle	Supprimer les fichiers hors ligne ?
@@ -773,10 +784,10 @@ offline.removeConfirmMessage	Cela supprime les fichiers enregistrés pour une ut
 offline.preparing	Préparation…
 offline.downloadingName	Téléchargement de %@
 offline.progressCount	%lld sur %lld fichiers
-offline.downloadFailed	Le téléchargement hors ligne n'a pas pu être effectué.
-offline.selectionTitle	Télécharger pour hors ligne
+offline.downloadFailed	Le téléchargement hors ligne n’a pas pu être effectué.
+offline.selectionTitle	Garder hors ligne
 offline.selectionEmpty	Ce dossier est vide
-offline.selectionLoadFailed	Ce dossier n'a pas pu être chargé.
+offline.selectionLoadFailed	Ce dossier n’a pas pu être chargé.
 offline.selectionEstimate	Téléchargement estimé
 offline.selectionDownload	Télécharger
 offline.selectionInsufficientSpace	Espace libre insuffisant sur cet appareil
@@ -784,11 +795,11 @@ offline.resyncRow	Mettre à jour les fichiers hors ligne
 offline.badgeAvailable	Disponible hors ligne
 offline.manageRow	Gérer les fichiers hors ligne
 offline.manageTitle	Fichiers hors ligne
-offline.manageEmpty	Rien n'est téléchargé pour une utilisation hors ligne.
+offline.manageEmpty	Rien n’est téléchargé pour une utilisation hors ligne.
 offline.manageEmptyTitle	Rien de téléchargé pour l’instant
 offline.preferOfflineToggle	Lire les copies téléchargées
-offline.preferOfflineSubtitle	Utiliser une vidéo téléchargée au lieu de la diffuser lorsqu'elle est disponible.
-offline.tunnelSpeedNote	Accéder à votre serveur via un tunnel distant peut ralentir les téléchargements. Pour les gros fichiers, connectez-vous au même réseau et utilisez l'adresse locale de votre serveur.
+offline.preferOfflineSubtitle	Utiliser une vidéo téléchargée au lieu de la diffuser lorsqu’elle est disponible.
+offline.tunnelSpeedNote	Accéder à votre serveur via un tunnel distant peut ralentir les téléchargements. Pour les gros fichiers, connectez-vous au même réseau et utilisez l’adresse locale de votre serveur.
 menu.about	À propos de NextExplorer
 menu.rateApp	Noter NextExplorer
 menu.support	Assistance NextExplorer
@@ -805,7 +816,8 @@ openWith.failed	Impossible d’ouvrir ce fichier.
 browse.showInFinder	Afficher dans le Finder
 browse.actionCut	Couper
 browse.clipboardCutOne	%@ prêt à être déplacé
-browse.clipboardCutMany	%lld éléments prêts à être déplacés
+browse.clipboardCutMany#one	%lld élément prêt à être déplacé
+browse.clipboardCutMany#other	%lld éléments prêts à être déplacés
 menu.enclosingFolder	Dossier parent
 common.more	Plus
 openWith.print	Imprimer
@@ -828,16 +840,20 @@ downloadQueue.emptyHint	Les fichiers que vous téléchargez apparaissent ici ave
 downloadQueue.statusSaved	Enregistré
 downloadQueue.cancelAll	Annuler tous les téléchargements
 downloadQueue.barFailedOne	1 téléchargement a échoué
-downloadQueue.barFailedMany	%lld téléchargements ont échoué
+downloadQueue.barFailedMany#one	%lld téléchargement a échoué
+downloadQueue.barFailedMany#other	%lld téléchargements ont échoué
 downloadQueue.barTitleOne	Téléchargement de %@
-downloadQueue.barTitleMany	Téléchargement de %lld éléments
+downloadQueue.barTitleMany#one	Téléchargement de %lld élément
+downloadQueue.barTitleMany#other	Téléchargement de %lld éléments
 downloadQueue.savedOne	Enregistré dans Téléchargements
-downloadQueue.savedMany	%lld éléments enregistrés dans Téléchargements
+downloadQueue.savedMany#one	%lld élément enregistré dans Téléchargements
+downloadQueue.savedMany#other	%lld éléments enregistrés dans Téléchargements
 downloadQueue.bytesOf	%1$@ sur %2$@
 downloadQueue.timeLeft	%@ restantes
 browse.sectionPersonal	Personnel
 browse.downloadSavedTo	Enregistré dans %@
-browse.downloadSavedAllTo	%1$lld éléments enregistrés dans %2$@
+browse.downloadSavedAllTo#one	%1$lld élément enregistré dans %2$@
+browse.downloadSavedAllTo#other	%1$lld éléments enregistrés dans %2$@
 macSettings.addAccount	Ajouter un compte
 macSettings.accountSettings	Réglages du compte
 macSettings.switchAccountHeader	Changer de compte
@@ -856,14 +872,14 @@ macSettings.support	Aide et assistance
 macSettings.permission	Autorisation
 menu.go	Aller
 menu.showAll	Tout afficher
-uploads.notifyDone	Envois terminés
-uploads.notifyBody#one	%lld fichier envoyé
-uploads.notifyBody#other	%lld fichiers envoyés
-uploads.summary	%1$lld sur %2$lld envoyés
-uploads.uploadMore	Envoyer d’autres fichiers
+uploads.notifyDone	Importations terminées
+uploads.notifyBody#one	%lld fichier importé
+uploads.notifyBody#other	%lld fichiers importés
+uploads.summary	%1$lld sur %2$lld importés
+uploads.uploadMore	Importer d’autres fichiers
 uploads.reviewReady	%1$lld sur %2$lld prêts
-uploads.uploadedTo	Envoyé vers %@
-uploads.reviewNothing	Rien à envoyer
+uploads.uploadedTo	Importé dans %@
+uploads.reviewNothing	Rien à importer
 downloadQueue.notifyDone	Téléchargements terminés
 fileInfo.rowSoftware	Logiciel
 fileInfo.sectionVersions	Versions
@@ -913,7 +929,7 @@ media.pause	Pause
 media.position	Position de lecture
 media.positionValue	%1$@ sur %2$@
 menu.quitTransfersTitle	Quitter NextExplorer ?
-menu.quitTransfersMessage	Des envois ou des téléchargements sont encore en cours. Quitter maintenant les interrompra.
+menu.quitTransfersMessage	Des importations ou des téléchargements sont encore en cours. Quitter maintenant les interrompra.
 menu.quitTransfersConfirm	Quitter
 textPreview.unsavedMessage	Vos modifications seront perdues si vous ne les enregistrez pas.
 textPreview.dontSave	Ne pas enregistrer
@@ -964,41 +980,41 @@ browse.actionNewFile	Créer un fichier
 browse.newFileTypeHint	Utilisez un type de fichier que l’éditeur peut ouvrir, comme .txt, .md ou .js.
 browse.newFilePlaceholder	notes.txt
 browse.newFileLabel	Nom du fichier
-shareUpload.title	Envoyer vers NextExplorer
+shareUpload.title	Importer dans NextExplorer
 shareUpload.accountLabel	Compte
 shareUpload.folderLabel	Dossier
 shareUpload.folderChoose	Choisir un dossier
-shareUpload.upload	Envoyer
+shareUpload.upload	Importer
 shareUpload.preparing	Préparation de %lld sur %lld…
 shareUpload.preparingCount	%lld sur %lld
-shareUpload.started	Envoi en arrière-plan. Vous recevrez une notification une fois terminé.
+shareUpload.started	Importation en arrière-plan. Vous recevrez une notification quand ce sera terminé.
 shareUpload.signedOut	Connectez-vous d’abord à NextExplorer, puis partagez à nouveau.
-shareUpload.nothingToUpload	Rien ici ne peut être envoyé par NextExplorer.
-shareUpload.failed	Les fichiers n’ont pas pu être préparés pour l’envoi.
-shareUpload.notificationDoneTitle	Envoi terminé
-shareUpload.notificationFailedTitle	Certains fichiers n’ont pas été envoyés
-shareUpload.notificationDoneBody#one	%lld fichier envoyé dans « %@ ».
-shareUpload.notificationDoneBody#other	%lld fichiers envoyés dans « %@ ».
-shareUpload.notificationAllFailedTitle	Échec de l’envoi
-shareUpload.failureUnauthorized#one	%lld fichier n’a pas été envoyé. Connectez-vous, puis réessayez.
-shareUpload.failureUnauthorized#other	%lld fichiers n’ont pas été envoyés. Connectez-vous, puis réessayez.
-shareUpload.failureForbidden#one	%lld fichier n’a pas été envoyé. Vous n’avez pas l’autorisation d’ajouter des fichiers à ce dossier.
-shareUpload.failureForbidden#other	%lld fichiers n’ont pas été envoyés. Vous n’avez pas l’autorisation d’ajouter des fichiers à ce dossier.
-shareUpload.failureServerFull#one	%lld fichier n’a pas été envoyé. Le serveur n’a plus d’espace de stockage.
-shareUpload.failureServerFull#other	%lld fichiers n’ont pas été envoyés. Le serveur n’a plus d’espace de stockage.
-shareUpload.failureNetwork#one	%lld fichier n’a pas été envoyé. La connexion a échoué. Réessayez une fois en ligne.
-shareUpload.failureNetwork#other	%lld fichiers n’ont pas été envoyés. La connexion a échoué. Réessayez une fois en ligne.
-shareUpload.failureOther#one	%lld fichier n’a pas pu être envoyé.
-shareUpload.failureOther#other	%lld fichiers n’ont pas pu être envoyés.
-shareUpload.notificationHiddenPreview	Ouvrez NextExplorer pour voir le résultat de votre envoi.
+shareUpload.nothingToUpload	Rien ici ne peut être importé par NextExplorer.
+shareUpload.failed	Les fichiers n’ont pas pu être préparés pour l’importation.
+shareUpload.notificationDoneTitle	Importation terminée
+shareUpload.notificationFailedTitle	Certains fichiers n’ont pas été importés
+shareUpload.notificationDoneBody#one	%lld fichier importé dans « %@ ».
+shareUpload.notificationDoneBody#other	%lld fichiers importés dans « %@ ».
+shareUpload.notificationAllFailedTitle	Échec de l’importation
+shareUpload.failureUnauthorized#one	%lld fichier n’a pas été importé. Connectez-vous, puis réessayez.
+shareUpload.failureUnauthorized#other	%lld fichiers n’ont pas été importés. Connectez-vous, puis réessayez.
+shareUpload.failureForbidden#one	%lld fichier n’a pas été importé. Vous n’avez pas l’autorisation d’ajouter des fichiers à ce dossier.
+shareUpload.failureForbidden#other	%lld fichiers n’ont pas été importés. Vous n’avez pas l’autorisation d’ajouter des fichiers à ce dossier.
+shareUpload.failureServerFull#one	%lld fichier n’a pas été importé. Le serveur n’a plus d’espace de stockage.
+shareUpload.failureServerFull#other	%lld fichiers n’ont pas été importés. Le serveur n’a plus d’espace de stockage.
+shareUpload.failureNetwork#one	%lld fichier n’a pas été importé. La connexion a échoué. Réessayez une fois en ligne.
+shareUpload.failureNetwork#other	%lld fichiers n’ont pas été importés. La connexion a échoué. Réessayez une fois en ligne.
+shareUpload.failureOther#one	%lld fichier n’a pas pu être importé.
+shareUpload.failureOther#other	%lld fichiers n’ont pas pu être importés.
+shareUpload.notificationHiddenPreview	Ouvrez NextExplorer pour voir le résultat de votre importation.
 shareUpload.retryFailedTitle	Nouvelle tentative impossible
 shareUpload.retryFailedBody	Ouvrez NextExplorer et partagez de nouveau les fichiers.
-shareUpload.insufficientSpace	Il n’y a pas assez d’espace libre sur cet appareil pour préparer ces fichiers à l’envoi.
+shareUpload.insufficientSpace	Il n’y a pas assez d’espace libre sur cet appareil pour préparer ces fichiers à l’importation.
 settings.uploadDefaultsRow	Partage vers NextExplorer
 settings.uploadDefaultsFolder	Dossier par défaut
 settings.uploadDefaultsFolderNone	Demander à chaque fois
-settings.uploadDefaultsWithoutAsking	Envoyer sans demander
-settings.uploadDefaultsFooter	Les photos et fichiers que vous partagez avec NextExplorer depuis d’autres apps commencent dans ce dossier. Avec Envoyer sans demander, ils y sont envoyés directement.
+settings.uploadDefaultsWithoutAsking	Importer sans demander
+settings.uploadDefaultsFooter	Les photos et fichiers que vous partagez avec NextExplorer depuis d’autres apps commencent dans ce dossier. Avec Importer sans demander, ils y sont importés directement.
 settings.uploadDefaultsClear	Demander à chaque fois
 common.change	Modifier
 common.add	Ajouter
@@ -1011,7 +1027,7 @@ shareUpload.certificateRejected	Le serveur a refusé votre certificat client. Ou
 shareUpload.defaultFolderUnavailable	Votre dossier par défaut n’est plus disponible. Choisissez un autre dossier.
 shareUpload.failedItemsHeader	Ces fichiers n’ont pas pu être préparés :
 shareUpload.failedItemLine	%1$@ : %2$@
-shareUpload.uploadReady	Envoyer les fichiers prêts
+shareUpload.uploadReady	Importer les fichiers prêts
 shareUpload.fallbackItemName	Fichier %lld
 shareUpload.causeCannotRead	Il n’a pas pu être lu.
 shareUpload.causeNotEnoughSpace	Il n’y a pas assez d’espace libre sur cet appareil.
@@ -1026,39 +1042,39 @@ textPreview.conflictOverwrite	Garder ma version
 textPreview.conflictReload	Abandonner mes modifications et recharger
 offline.waitingForNetwork	Sera téléchargé au retour de la connexion
 browse.bulkFavoriteFailed	Impossible de modifier %1$lld favoris sur %2$lld
-shareUpload.livePhotoNote	Les Live Photos sont envoyées avec leur vidéo animée.
+shareUpload.livePhotoNote	Les Live Photos sont importées avec leur vidéo animée.
 shareUpload.retrySignInBody	Connectez-vous à NextExplorer, puis touchez Réessayer.
 shareUpload.causeFolder	Les dossiers ne peuvent pas être partagés. Partagez plutôt les fichiers qu’ils contiennent.
 shareUpload.accountSummary	%1$@ · %2$@
 shareUpload.notificationMoreNames	%lld de plus
 unsupportedPreview.noPreview	Aucun aperçu pour les fichiers %@
 unsupportedPreview.noPreviewForType	Aucun aperçu pour ce type
-uploadSettings.navigationTitle	Envois
-uploadSettings.subtitle	Configurez le transport utilisé pour envoyer les fichiers vers le serveur.
-uploadSettings.chunkedEnable	Envoyer les gros fichiers en plusieurs parties
-uploadSettings.chunkedEnableHelp	Les gros envois partent en plusieurs requêtes plus petites (TUS).
+uploadSettings.navigationTitle	Importations
+uploadSettings.subtitle	Configurez la façon dont les fichiers sont importés sur le serveur.
+uploadSettings.chunkedEnable	Importer les gros fichiers en plusieurs parties
+uploadSettings.chunkedEnableHelp	Les grosses importations partent en plusieurs requêtes plus petites (TUS).
 uploadSettings.chunkSize	Taille des parties
 uploadSettings.chunkSizeHelp	La taille maximale d’une partie. Restez sous la limite de votre proxy. Des parties plus petites donnent une progression plus régulière.
 uploadSettings.chunkSizeValue	%lld Mo
 uploadSettings.autoFallback	Passer aux parties si nécessaire
-uploadSettings.autoFallbackHelp	Si un proxy devant le serveur refuse un fichier à cause de sa taille, l’app le renvoie en plusieurs parties.
-uploadSettings.unavailable	Les réglages d’envoi sont réservés aux administrateurs.
+uploadSettings.autoFallbackHelp	Si un proxy devant le serveur refuse un fichier à cause de sa taille, l’app le réimporte en plusieurs parties.
+uploadSettings.unavailable	Les réglages d’importation sont réservés aux administrateurs.
 uploadSettings.saveButton	Enregistrer
 ffmpegSettings.navigationTitle	FFmpeg
 ffmpegSettings.subtitle	Choisissez les exécutables FFmpeg et FFprobe utilisés pour les aperçus et les métadonnées des médias.
-ffmpegSettings.containerPathHelp	Indiquez des chemins absolus visibles à l'intérieur du conteneur de l'application. Pour utiliser les binaires de l'hôte, montez-les d'abord dans le conteneur.
+ffmpegSettings.containerPathHelp	Indiquez des chemins absolus visibles à l’intérieur du conteneur de l’application. Pour utiliser les binaires de l’hôte, montez-les d’abord dans le conteneur.
 ffmpegSettings.ffmpegPath	Chemin de l’exécutable
 ffmpegSettings.ffprobePath	Chemin de l’exécutable
 ffmpegSettings.invalid	Les deux chemins doivent être des chemins absolus du conteneur, commençant par /.
-ffmpegSettings.defaultHelp	Laissez un chemin vide pour utiliser FFMPEG_PATH ou FFPROBE_PATH de l'environnement, puis l'exécutable fourni. Les changements s'appliquent immédiatement.
+ffmpegSettings.defaultHelp	Laissez un chemin vide pour utiliser FFMPEG_PATH ou FFPROBE_PATH de l’environnement, puis l’exécutable fourni. Les changements s’appliquent immédiatement.
 ffmpegSettings.unavailable	Les réglages FFmpeg sont réservés aux administrateurs.
 ffmpegSettings.saveButton	Enregistrer
 ffmpegSettings.detected	Détecté : %@
 searchIndexSettings.navigationTitle	Index de recherche
-searchIndexSettings.subtitle	Exclure des chemins de l'indexation du contenu.
+searchIndexSettings.subtitle	Exclure des chemins de l’indexation du contenu.
 searchIndexSettings.running	Tenir un index de recherche
-searchIndexSettings.runningHelp	Lit les documents du volume en arrière-plan, pour qu'une recherche dans leur contenu réponde aussitôt.
-searchIndexSettings.locked	Défini par %@ dans l'environnement : c'est là que cela se décide, pas ici.
+searchIndexSettings.runningHelp	Lit les documents du volume en arrière-plan, pour qu’une recherche dans leur contenu réponde aussitôt.
+searchIndexSettings.locked	Défini par %@ dans l’environnement : c’est là que cela se décide, pas ici.
 searchIndexSettings.environment	Défini par le serveur
 searchIndexSettings.additional	Ajoutés par vous
 searchIndexSettings.none	Aucun chemin configuré
@@ -1069,11 +1085,11 @@ searchIndexSettings.discardButton	Abandonner
 folderSizeSettings.navigationTitle	Taille des dossiers
 folderSizeSettings.subtitle	Exclure des chemins du calcul et de l’indexation des tailles.
 folderSizeSettings.running	Mesurer la taille des dossiers
-folderSizeSettings.runningHelp	Mesure les dossiers en arrière-plan, pour que leur taille s'affiche dans la liste.
+folderSizeSettings.runningHelp	Mesure les dossiers en arrière-plan, pour que leur taille s’affiche dans la liste.
 folderSizeSettings.modeOff	Désactivé
 folderSizeSettings.modeShallow	Leurs propres fichiers seulement
-folderSizeSettings.modeFull	Tout ce qu'ils contiennent
-folderSizeSettings.locked	Défini par %@ dans l'environnement : c'est là que cela se décide, pas ici.
+folderSizeSettings.modeFull	Tout ce qu’ils contiennent
+folderSizeSettings.locked	Défini par %@ dans l’environnement : c’est là que cela se décide, pas ici.
 folderSizeSettings.environment	Défini par le serveur
 folderSizeSettings.additional	Ajoutés par vous
 folderSizeSettings.none	Aucun chemin configuré
@@ -1085,7 +1101,7 @@ folderSizeSettings.discardButton	Abandonner
 activityLog.navigationTitle	Journal d’activité
 activityLog.subtitle	Qui a fait quoi, quand, et depuis où. Désactivé tant que vous ne le demandez pas.
 activityLog.enabled	Consigner l’activité
-activityLog.enabledHelp	Connexions, téléchargements, envois, suppressions, restaurations, liens de partage et modifications de compte sont consignés tant que c’est actif. Rien de ce qui précède l’activation n’y figure.
+activityLog.enabledHelp	Connexions, téléchargements, importations, suppressions, restaurations, liens de partage et modifications de compte sont consignés tant que c’est actif. Rien de ce qui précède l’activation n’y figure.
 activityLog.recordingOn	Enregistrement activé
 activityLog.recordingOff	Enregistrement désactivé
 activityLog.keptFor	Conservation : %@
@@ -1111,8 +1127,8 @@ activityLog.more	Afficher plus
 activityLog.refusedSuffix	Refusé
 activityLog.fromAddress	Depuis %@
 activityLog.unavailable	Le journal d’activité est réservé aux administrateurs.
-activityLog.action.signIn	Se connecter
-activityLog.action.signOut	Se déconnecter
+activityLog.action.signIn	Connexion
+activityLog.action.signOut	Déconnexion
 activityLog.action.accountPassword	Mot de passe modifié
 activityLog.action.accountTwoFactor	Authentification à deux facteurs modifiée
 activityLog.action.accountPasskey	Clé d’accès modifiée
@@ -1123,9 +1139,9 @@ activityLog.action.adminActivityClear	Journal vidé
 activityLog.action.shareCreate	Lien de partage créé
 activityLog.action.shareDelete	Lien de partage supprimé
 activityLog.action.shareDownload	Téléchargé par un lien
-activityLog.action.shareUpload	Déposé par un lien
+activityLog.action.shareUpload	Importé par un lien
 activityLog.action.fileDownload	Téléchargé
-activityLog.action.fileUpload	Envoyé
+activityLog.action.fileUpload	Importé
 activityLog.action.fileDelete	Mettre à la corbeille
 activityLog.action.fileRestore	Restauré
 activityLog.action.filePurge	Supprimé définitivement
@@ -1134,34 +1150,34 @@ trashSettings.navigationTitle	Règles de la corbeille et des versions
 trashSettings.subtitle	Les éléments supprimés et les versions antérieures des fichiers sont conservés dans un espace réservé sur leur propre volume, puis supprimés à la fin de leur rétention ou lorsque cet espace est nécessaire.
 trashSettings.trashHeader	Corbeille
 trashSettings.enabled	Envoyer les éléments supprimés à la corbeille
-trashSettings.enabledHelp	Désactivée, la suppression efface définitivement. Les éléments déjà dans la corbeille expirent toujours.
+trashSettings.enabledHelp	Si elle est désactivée, les éléments sont supprimés définitivement. Ceux qui sont déjà dans la corbeille expirent toujours.
 trashSettings.retention	Rétention
 trashSettings.retentionHelp	De 1 à 3650 jours.
 trashSettings.maxPercent	Part de chaque volume
 trashSettings.maxPercentHelp	Le maximum que la corbeille peut occuper sur un volume, de 1 à 90 %.
 trashSettings.maxSize	Taille maximale par volume
-trashSettings.maxSizeHelp	Facultatif. La plus petite des deux limites s'applique.
+trashSettings.maxSizeHelp	Facultatif. La plus petite des deux limites s’applique.
 trashSettings.maxSizeNone	Aucune limite
 trashSettings.trashInvalid	Vérifiez les valeurs : rétention de 1 à 3650 jours, part de 1 à 90 %, une taille positive ou aucune.
 trashSettings.versionsHeader	Versions de fichiers
-trashSettings.versionsSubtitle	Chaque enregistrement garde ce qu'il remplace, sans le copier, dans le même espace réservé que la corbeille. Les versions anciennes sont espacées avec le temps.
+trashSettings.versionsSubtitle	Chaque enregistrement garde ce qu’il remplace, sans le copier, dans le même espace réservé que la corbeille. Les versions anciennes sont espacées avec le temps.
 trashSettings.versionsEnabled	Garder les versions antérieures des fichiers
-trashSettings.versionsEnabledHelp	Indépendant de la corbeille. Désactivé, les enregistrements ne gardent plus rien ; les versions existantes restent jusqu'à leur expiration ou leur suppression.
+trashSettings.versionsEnabledHelp	Indépendant de la corbeille. Désactivé, les enregistrements ne gardent plus rien ; les versions existantes restent jusqu’à leur expiration ou leur suppression.
 trashSettings.keepAllHours	Garder toutes les versions
 trashSettings.hourlyDays	Puis une par heure
 trashSettings.dailyDays	Puis une par jour
-trashSettings.maxPerFile	Versions par fichier au plus
-trashSettings.maxPerFileSummary	Versions par fichier au plus : %lld
+trashSettings.maxPerFile	Versions max. par fichier
+trashSettings.maxPerFileSummary	Versions max. par fichier : %lld
 trashSettings.checkpointMinutes	Temps entre les versions dans Office
-trashSettings.tiersHelp	Au-delà de ces paliers, une version par semaine est gardée. Une session d'édition bureautique laisse une version, plus un point d'étape au plus à cette fréquence. Les versions épinglées échappent à l'espacement et à la limite par fichier.
-trashSettings.versionsInvalid	Vérifiez les valeurs : 1 à 720 heures, 1 à 365 jours par heure, 1 à 3650 jours par jour, 1 à 1000 versions par fichier, un point d'étape de 1 à 1440 minutes.
-trashSettings.sharedSpace	Les versions et la corbeille partagent l'espace réservé de chaque volume. Quand il manque, les versions anciennes partent d'abord, puis les éléments de la corbeille, puis la dernière version de chaque fichier, et les versions épinglées en dernier.
+trashSettings.tiersHelp	Au-delà de ces paliers, une version par semaine est gardée. Une session d’édition bureautique laisse une version, plus un point d’étape au plus à cette fréquence. Les versions épinglées échappent à l’espacement et à la limite par fichier.
+trashSettings.versionsInvalid	Vérifiez les valeurs : 1 à 720 heures, versions horaires pendant 1 à 365 jours, quotidiennes pendant 1 à 3650 jours, 1 à 1000 versions par fichier, un point d’étape de 1 à 1440 minutes.
+trashSettings.sharedSpace	Les versions et la corbeille partagent l’espace réservé de chaque volume. Quand il manque, les versions anciennes partent d’abord, puis les éléments de la corbeille, puis la dernière version de chaque fichier, et les versions épinglées en dernier.
 trashSettings.saveButton	Enregistrer
 trashSettings.discardButton	Abandonner
 trashSettings.unavailable	Les réglages de la corbeille et des versions sont réservés aux administrateurs.
 trashSettings.zonesHeader	Corbeille par volume
 trashSettings.zonesSubtitle	Chaque volume garde sa corbeille dans un dossier caché .nextexplorer à sa racine : supprimer ne copie jamais rien.
-trashSettings.zonesEmpty	Rien n'a encore été supprimé vers une corbeille.
+trashSettings.zonesEmpty	Rien n’a encore été supprimé vers une corbeille.
 trashSettings.zoneKindPersonal	Dossier personnel de %@
 trashSettings.zoneKindUserVolume	Volume attribué %@
 trashSettings.available	Disponible
@@ -1174,22 +1190,22 @@ trashSettings.lastPass	Dernier entretien : %@
 trashSettings.lastPassPurged	%1$@ · supprimés : %2$lld
 trashSettings.never	pas encore
 trashSettings.verify	Vérifier
-trashSettings.runMaintenance	Lancer l'entretien maintenant
+trashSettings.runMaintenance	Lancer l’entretien maintenant
 trashSettings.verifyOk	La corbeille de chaque volume est cohérente.
 trashSettings.verifyIssues	Problèmes détectés : %lld
 trashSettings.zoneProblems	Problèmes : %lld
 trashSettings.journalHeader	Historique
-trashSettings.eventEvicted	« %@ » supprimé avant la fin de sa rétention pour libérer de l'espace
+trashSettings.eventEvicted	« %@ » supprimé avant la fin de sa rétention pour libérer de l’espace
 trashSettings.eventAdopted	« %@ » récupéré après une interruption
 trashSettings.eventLost	Le contenu de « %@ » avait disparu
-trashSettings.eventFailed	« %@ » n'a pas pu être supprimé
-trashSettings.eventBreaker	Trop d'éléments manquants d'un coup : rien n'a été modifié
-trashSettings.eventForgotten	« %@ » oublié par un administrateur
-trashSettings.eventVersionEvicted	Une version de « %@ » supprimée pour libérer de l'espace
-trashSettings.eventVersionFailed	Une version n'a pas pu être supprimée
-trashSettings.eventVersionLost	Le contenu d'une version était introuvable
-trashSettings.eventVersionTooLarge	« %@ » dépasse tout l'espace : ce qu'il remplaçait n'a pas été gardé
-trashSettings.eventVersionsBreaker	Trop de versions introuvables d'un coup : rien n'a été modifié
+trashSettings.eventFailed	« %@ » n’a pas pu être supprimé
+trashSettings.eventBreaker	Trop d’éléments manquants d’un coup : rien n’a été modifié
+trashSettings.eventForgotten	« %@ » retiré des enregistrements par un administrateur
+trashSettings.eventVersionEvicted	Une version de « %@ » supprimée pour libérer de l’espace
+trashSettings.eventVersionFailed	Une version n’a pas pu être supprimée
+trashSettings.eventVersionLost	Le contenu d’une version était introuvable
+trashSettings.eventVersionTooLarge	« %@ » dépasse tout l’espace : ce qu’il remplaçait n’a pas été gardé
+trashSettings.eventVersionsBreaker	Trop de versions introuvables d’un coup : rien n’a été modifié
 versionedFiles.navigationTitle	Versions conservées
 versionedFiles.subtitle	Chaque fichier qui a un historique, où qu’il soit. Cette liste montre les chemins de tous les espaces, dossiers personnels compris, elle est donc réservée aux administrateurs.
 versionedFiles.summary	Fichiers : %1$lld · Versions : %2$lld · %3$@
@@ -1231,8 +1247,8 @@ apiTokens.copiedToken	Copié
 apiTokens.copyToken	Copier le jeton
 apiTokens.createSubmit	Créer le jeton
 apiTokens.created	Créé le %@
-apiTokens.emptyMessage	Créez-en un pour permettre à un script d'utiliser votre compte.
-apiTokens.emptyTitle	Aucun jeton d'API
+apiTokens.emptyMessage	Créez-en un pour permettre à un script d’utiliser votre compte.
+apiTokens.emptyTitle	Aucun jeton d’API
 apiTokens.expired	Expiré le %@
 apiTokens.expires	Expire le %@
 apiTokens.expiry30	Dans 30 jours
@@ -1241,16 +1257,16 @@ apiTokens.expiryNever	Jamais
 apiTokens.expiryYear	Dans 1 an
 apiTokens.lengthYear	1 an
 apiTokens.fieldAccess	Accès
-apiTokens.fieldExpiry	Expire
+apiTokens.fieldExpiry	Expiration
 apiTokens.fieldLastUsed	Dernière utilisation
 apiTokens.fieldCreated	Créé
 apiTokens.fieldStatus	État
 apiTokens.fieldName	Nom
 apiTokens.fieldPassword	Votre mot de passe
-apiTokens.formTitle	Nouveau jeton d'API
-apiTokens.intro	Les jetons d'API permettent à des scripts et à d'autres outils d'utiliser votre compte sans votre mot de passe. Un jeton ne peut faire que ce que son accès autorise, et vous pouvez le révoquer à tout moment.
-apiTokens.issuedDone	Je l'ai copié
-apiTokens.issuedIntro	Il n'est affiché qu'une seule fois. Conservez-le en lieu sûr. Si vous le perdez, révoquez-le et créez-en un nouveau.
+apiTokens.formTitle	Nouveau jeton d’API
+apiTokens.intro	Les jetons d’API permettent à des scripts et à d’autres outils d’utiliser votre compte sans votre mot de passe. Un jeton ne peut faire que ce que son accès autorise, et vous pouvez le révoquer à tout moment.
+apiTokens.issuedDone	Je l’ai copié
+apiTokens.issuedIntro	Il n’est affiché qu’une seule fois. Conservez-le en lieu sûr. Si vous le perdez, révoquez-le et créez-en un nouveau.
 apiTokens.issuedTitle	Copiez votre jeton
 apiTokens.lastUsed	Dernière utilisation : %@
 apiTokens.lastUsedFrom	Dernière utilisation : %1$@ depuis %2$@
@@ -1258,8 +1274,8 @@ apiTokens.limitReached	Vous avez atteint la limite de %lld jetons. Révoquez-en 
 apiTokens.menuAccessibilityLabel	Actions pour %@
 apiTokens.namePlaceholder	Par exemple, script de sauvegarde
 apiTokens.nameTooLong	Utilisez %lld caractères au maximum.
-apiTokens.navigationTitle	Jetons d'API
-apiTokens.neverExpires	N'expire jamais
+apiTokens.navigationTitle	Jetons d’API
+apiTokens.neverExpires	N’expire jamais
 apiTokens.neverUsed	Jamais utilisé
 apiTokens.newButton	Nouveau jeton
 apiTokens.passwordHint	Saisissez votre mot de passe pour créer un jeton.
@@ -1274,7 +1290,7 @@ apiTokens.revokeTitle	Révoquer le jeton ?
 apiTokens.scopeRead	Lecture seule
 apiTokens.scopeWrite	Lecture et écriture
 apiTokens.scopeWriteWarning	Un jeton en lecture et écriture peut créer, modifier et supprimer des fichiers avec votre accès. Gardez-le secret.
-changePassword.addIntro	Ce compte se connecte avec l'authentification unique et n'a pas encore de mot de passe. Ajoutez-en un pour vous connecter aussi avec votre adresse e-mail ou votre nom d'utilisateur.
+changePassword.addIntro	Ce compte se connecte avec l’authentification unique et n’a pas encore de mot de passe. Ajoutez-en un pour vous connecter aussi avec votre adresse e-mail ou votre nom d’utilisateur.
 changePassword.addNavigationTitle	Ajouter un mot de passe
 changePassword.addSubmitButton	Ajouter un mot de passe
 changePassword.wrongCurrent	Le mot de passe actuel est incorrect.
@@ -1282,10 +1298,10 @@ ffmpegSettings.ffmpegPlaceholder	/usr/local/bin/ffmpeg
 ffmpegSettings.ffprobePlaceholder	/usr/local/bin/ffprobe
 ffmpegSettings.ffprobeTitle	FFprobe
 login.codeField	Code
-login.codeIntroAuthenticator	Ce compte demande une seconde étape. Saisissez le code à 6 chiffres de votre app d'authentification.
-login.codeIntroRecovery	Saisissez l'un de vos codes de récupération. Chacun ne fonctionne qu'une seule fois.
+login.codeIntroAuthenticator	Ce compte demande une seconde étape. Saisissez le code à 6 chiffres de votre app d’authentification.
+login.codeIntroRecovery	Saisissez l’un de vos codes de récupération. Chacun ne fonctionne qu’une seule fois.
 login.codeSubmit	Vérifier
-login.codeUseAuthenticator	Utiliser plutôt le code de l'app d'authentification
+login.codeUseAuthenticator	Utiliser plutôt le code de l’app d’authentification
 login.codeUseRecovery	Utiliser plutôt un code de récupération
 login.diagnosticsButton	Partager le journal de connexion
 login.diagnosticsIntro	Ce journal montre la réponse du serveur à chaque étape, pour comprendre pourquoi la connexion échoue. Il ne contient jamais votre mot de passe, l’adresse saisie ni votre nom d’utilisateur. Envoyez-le à l’administrateur de votre serveur ou au développeur.
@@ -1300,7 +1316,7 @@ trashSettings.items	Éléments
 trashSettings.lastCleanUp	Dernier nettoyage
 trashSettings.zoneMismatch	La corbeille de ce volume ne correspond pas à ses enregistrements. Le prochain nettoyage corrigera cela.
 trashSettings.maxSizeInvalid	Saisissez une taille supérieure à 0 ou laissez le champ vide.
-twoFactor.codeAccessibilityLabel	Code d'authentification
+twoFactor.codeAccessibilityLabel	Code d’authentification
 twoFactor.confirmButton	Vérifier et activer
 twoFactor.copyCodesButton	Copier les codes
 twoFactor.copyKeyAccessibilityLabel	Copier la clé de configuration
@@ -1313,17 +1329,17 @@ twoFactor.stepEnterCode	Saisissez le code affiché
 twoFactor.keyLabel	Clé de configuration
 twoFactor.manageButton	Gérer
 twoFactor.navigationTitle	Authentification à deux facteurs
-twoFactor.newCodesButton	Obtenir de nouveaux codes de récupération
-twoFactor.offIntro	Ajoutez une seconde étape à la connexion. Après votre mot de passe, vous saisirez un code issu d'une app d'authentification.
-twoFactor.onTitle	L'authentification à deux facteurs est activée
+twoFactor.newCodesButton	Nouveaux codes de récupération
+twoFactor.offIntro	Après votre mot de passe, vous saisirez un code issu d’une app d’authentification.
+twoFactor.onTitle	L’authentification à deux facteurs est activée
 twoFactor.passwordConfirmButton	Obtenir de nouveaux codes
 twoFactor.passwordField	Mot de passe
 twoFactor.passwordNewCodesIntro	Saisissez votre mot de passe pour remplacer vos codes de récupération. Les anciens cessent de fonctionner.
-twoFactor.passwordTurnOffIntro	Saisissez votre mot de passe pour désactiver l'authentification à deux facteurs.
-twoFactor.qrAccessibilityLabel	Code QR pour votre app d'authentification
+twoFactor.passwordTurnOffIntro	Saisissez votre mot de passe pour désactiver l’authentification à deux facteurs.
+twoFactor.qrAccessibilityLabel	QR code pour votre app d’authentification
 twoFactor.recoveryCodesLeft	Codes de récupération restants : %lld
 twoFactor.recoveryDoneButton	Je les ai enregistrés
-twoFactor.recoveryIntro	Chaque code ne fonctionne qu'une fois si vous perdez votre app d'authentification. Ils ne seront plus affichés, conservez-les donc en lieu sûr.
+twoFactor.recoveryIntro	Chaque code ne fonctionne qu’une fois si vous perdez votre app d’authentification. Ils ne seront plus affichés, conservez-les donc en lieu sûr.
 twoFactor.recoveryTitle	Enregistrez vos codes de récupération
 twoFactor.shareCodesButton	Partager les codes
 twoFactor.turnOffButton	Désactiver
@@ -1337,7 +1353,7 @@ twoFactor.addStepTitle	Ajouter une deuxième étape
 twoFactor.lowCodesHint	Obtenez de nouveaux codes avant d’en manquer.
 browse.actionKeepOffline	Garder hors ligne
 downloadQueue.savedToPhotos	Enregistré dans Photos
-downloadQueue.savedToDevice	Enregistré sur votre appareil
+downloadQueue.savedToDevice	Téléchargé
 downloadQueue.photosAccessDenied	Autorisez l’accès à Photos dans Réglages pour enregistrer des images et des vidéos.
 downloadQueue.photosSaveFailed	Impossible d’ajouter ceci à Photos.
 downloadQueue.failedGeneric	Impossible de télécharger ce fichier.
@@ -1345,7 +1361,7 @@ downloadQueue.summary	%1$lld sur %2$lld enregistrés
 tab.offline	Hors ligne
 offline.sectionSavedEarlier	Enregistrés précédemment
 offline.newFilesBadge	Nouveaux fichiers disponibles hors ligne
-search.onDevice	Sur l'appareil
+search.onDevice	Sur l’appareil
 search.remote	À distance
 search.inOtherFolders	Dans d’autres dossiers
 search.volumes	Volumes
@@ -1353,12 +1369,13 @@ search.nothingInThisFolder	Rien dans ce dossier ne s’appelle ou ne contient «
 search.showAllEverywhere	Afficher tous les résultats partout
 search.fromAllFolders	Résultats de tous les dossiers
 search.onlyFolder	Seulement %@
-offline.tabEmpty	Rien n’est encore disponible hors connexion. Choisissez « Garder hors ligne » sur un fichier ou un dossier.
+offline.tabEmpty	Rien n’est encore disponible hors ligne. Choisissez « Garder hors ligne » sur un fichier ou un dossier.
 offline.removeItemTitle	Retirer « %@ » de cet appareil ?
-offline.removeItemsTitle	Retirer %lld éléments de cet appareil ?
-offline.removeItemMessage	Cela supprime les fichiers enregistrés pour une utilisation hors ligne sur cet appareil. Vos fichiers sur le serveur ne sont pas affectés.
+offline.removeItemsTitle#one	Retirer %lld élément de cet appareil ?
+offline.removeItemsTitle#other	Retirer %lld éléments de cet appareil ?
+offline.removeItemMessage	La copie sur cet appareil est supprimée. Vos fichiers sur le serveur ne sont pas affectés.
 offline.shareNotKept	Ces fichiers ne sont pas encore sur cet appareil.
-browse.actionRemoveFromOffline	Retirer du hors connexion
+browse.actionRemoveFromOffline	Retirer du mode hors ligne
 offline.rowUpdating	Mise à jour…
 offline.rowWaitingForNetwork	En attente du réseau
 offline.rowUpdateFailed	Échec de la mise à jour
@@ -1373,7 +1390,7 @@ offline.added	Ajouté %@
 offline.chooseFiles	Choisir des fichiers
 shareUpload.nameLabel	Nom du fichier
 shareUpload.namesLabel	Noms des fichiers
-shareUpload.nameHint	Le nom sous lequel le fichier est envoyé. L’extension reste la même.
+shareUpload.nameHint	Le nom sous lequel le fichier est importé. L’extension reste la même.
 spotlight.placeholder	Rechercher des fichiers et des dossiers
 spotlight.hintMove	Naviguer
 spotlight.hintOpen	Ouvrir
@@ -1402,7 +1419,7 @@ trash.replaceKept	Rien n’a été remplacé, car « %@ » n’a pas pu être pl
 trash.subtitle#one	Les éléments restent jusqu’à %lld jour après leur suppression, moins si la corbeille manque de place.
 trash.subtitle#other	Les éléments restent jusqu’à %lld jours après leur suppression, moins si la corbeille manque de place.
 trash.emptyState	La corbeille est vide.
-trash.disabledNotice	La corbeille est désactivée : supprimer efface définitivement. Ce qui s'y trouve encore peut être restauré.
+trash.disabledNotice	La corbeille est désactivée : supprimer efface définitivement. Ce qui s’y trouve encore peut être restauré.
 trash.unavailable	Volume indisponible
 trash.removedToday	Supprimé aujourd’hui
 trash.timeLeft	Reste %@
@@ -1419,7 +1436,7 @@ trash.restoreTo	Restaurer dans un dossier
 trash.restoreToTitle	Restaurer vers
 trash.restoreHere	Restaurer ici
 trash.restoreFolder	Restaurer tout le dossier
-trash.openLocation	Ouvrir l'emplacement d'origine
+trash.openLocation	Ouvrir l’emplacement d’origine
 trash.emptyTrash	Vider la corbeille
 trash.confirmDeleteNamed	« %@ » sera supprimé pour de bon. Cette action est irréversible.
 trash.confirmDeleteUnavailable	Le volume de « %@ » n’est pas disponible. L’élément quitte la corbeille, mais le fichier reste sur ce volume et réapparaîtra ici si le volume revient.
@@ -1430,22 +1447,22 @@ trash.confirmEmptyTitle	Vider la corbeille ?
 trash.restored#one	%lld élément restauré
 trash.restored#other	%lld éléments restaurés
 trash.renamed	« %1$@ » a été restauré sous le nom « %2$@ » : son nom était pris.
-trash.notRestored#one	%lld élément n'a pas pu être restauré
-trash.notRestored#other	%lld éléments n'ont pas pu être restaurés
+trash.notRestored#one	%lld élément n’a pas pu être restauré
+trash.notRestored#other	%lld éléments n’ont pas pu être restaurés
 trash.deletedPermanently#one	%lld élément supprimé définitivement
 trash.deletedPermanently#other	%lld éléments supprimés définitivement
-trash.notDeleted#one	%lld élément n'a pas pu être supprimé
-trash.notDeleted#other	%lld éléments n'ont pas pu être supprimés
+trash.notDeleted#one	%lld élément n’a pas pu être supprimé
+trash.notDeleted#other	%lld éléments n’ont pas pu être supprimés
 trash.emptied#one	Corbeille vidée : %lld élément supprimé
 trash.emptied#other	Corbeille vidée : %lld éléments supprimés
-trash.leftBehind#one	%lld élément n'a pas pu être supprimé et y est toujours.
-trash.leftBehind#other	%lld éléments n'ont pas pu être supprimés et y sont toujours.
+trash.leftBehind#one	%lld élément n’a pas pu être supprimé et y est toujours.
+trash.leftBehind#other	%lld éléments n’ont pas pu être supprimés et y sont toujours.
 trash.failureForbidden	Vous n’avez plus accès à son dossier. Restaurez-le dans un autre.
 trash.failureBlocked	Un fichier porte maintenant le nom de son dossier. Restaurez-le ailleurs.
 trash.failureUnavailable	Son volume n’est pas disponible.
 trash.failureBusy	Il est en cours de restauration ou de suppression. Réessayez dans un instant.
 trash.failureLost	Le fichier est introuvable sur le serveur.
-trash.failureNotFound	Il n'est plus dans la corbeille.
+trash.failureNotFound	Il n’est plus dans la corbeille.
 trash.failureDestinationForbidden	Vous ne pouvez pas créer d’éléments dans ce dossier.
 trash.failureInvalidDestination	Vous ne pouvez pas restaurer dans ce dossier. Choisissez-en un autre.
 trash.failureCancelled	La restauration s’est arrêtée avant de l’atteindre.
@@ -1461,11 +1478,11 @@ trash.sharesRestored#one	%lld lien de partage rétabli
 trash.sharesRestored#other	%lld liens de partage rétablis
 trash.sharesDropped#one	%lld lien de partage supprimé
 trash.sharesDropped#other	%lld liens de partage supprimés
-trash.loadFailed	La corbeille n'a pas pu être chargée.
-trash.folderLoadFailed	Ce dossier n'a pas pu être ouvert.
+trash.loadFailed	La corbeille n’a pas pu être chargée.
+trash.folderLoadFailed	Ce dossier n’a pas pu être ouvert.
 trash.folderEmpty	Ce dossier est vide
 trash.restoring	Restauration…
-trash.columnOriginalLocation	Emplacement d'origine
+trash.columnOriginalLocation	Emplacement d’origine
 trash.columnDeletedBy	Supprimé par
 trash.columnDeletedOn	Supprimé le
 trash.columnRemoved	Suppression
@@ -1505,11 +1522,11 @@ serverTools.notUsed	Non utilisé
 serverTools.package	Paquet : %@
 serverTools.missingFormats	Ne peut pas ouvrir : %@
 shareUpload.deferredTitle	Fichiers volumineux en attente
-shareUpload.deferredBody#one	Ouvrez NextExplorer pour envoyer %lld fichier volumineux.
-shareUpload.deferredBody#other	Ouvrez NextExplorer pour envoyer %lld fichiers volumineux.
-shareUpload.failureTooLarge#one	%lld fichier n'a pas été envoyé. La connexion à votre serveur refuse les fichiers de cette taille. Partagez-les de nouveau et NextExplorer les enverra par morceaux.
-shareUpload.failureTooLarge#other	%lld fichiers n'ont pas été envoyés. La connexion à votre serveur refuse les fichiers de cette taille. Partagez-les de nouveau et NextExplorer les enverra par morceaux.
-shareUpload.startedDeferred	Enregistré pour NextExplorer. Ouvrez l'app pour envoyer vos gros fichiers.
+shareUpload.deferredBody#one	Ouvrez NextExplorer pour importer %lld fichier volumineux.
+shareUpload.deferredBody#other	Ouvrez NextExplorer pour importer %lld fichiers volumineux.
+shareUpload.failureTooLarge#one	%lld fichier n’a pas été importé. La connexion à votre serveur refuse les fichiers de cette taille. Partagez-le de nouveau et NextExplorer l’importera par morceaux.
+shareUpload.failureTooLarge#other	%lld fichiers n’ont pas été importés. La connexion à votre serveur refuse les fichiers de cette taille. Partagez-les de nouveau et NextExplorer les importera par morceaux.
+shareUpload.startedDeferred	Enregistré pour NextExplorer. Ouvrez l’app pour importer vos gros fichiers.
 menu.goToFolderPlaceholder	Documents/Rapports
 menu.toggleSidebar	Afficher ou masquer la barre latérale
 menu.hideInspector	Masquer l’inspecteur
@@ -1584,8 +1601,8 @@ requireSignIn.keepOfflineFiles	Garder les fichiers hors ligne
 requireSignIn.keepOfflineFilesFooter	Si désactivé, le verrouillage supprime aussi de cet appareil les fichiers hors ligne et les dossiers en cache de ce compte.
 shareUpload.locked	NextExplorer est verrouillé. Ouvrez l’app, reconnectez-vous, puis partagez à nouveau.
 shareUpload.readyCount	%1$lld fichiers sur %2$lld prêts
-shareUpload.unreachable	Impossible de joindre %@. L’envoi commencera quand le serveur répondra.
-shareUpload.startedTitle	L’envoi a commencé
+shareUpload.unreachable	Impossible de joindre %@. L’importation commencera quand le serveur répondra.
+shareUpload.startedTitle	L’importation a commencé
 requireSignIn.navigationTitle	Exiger la connexion
 requireSignIn.toggle	Exiger la connexion
 
@@ -1597,21 +1614,21 @@ emptyGuide.favoritesTitleCard	Choisissez vos dossiers favoris
 emptyGuide.favoritesBody	Faites un clic droit sur un dossier dans Explorer et choisissez « %1$@ ».\nIl apparaît ici, et « %2$@ » lui donne un nom, une couleur et une icône.
 emptyGuide.favoritesBodyTouch	Touchez longuement un dossier dans Explorer et choisissez « %1$@ ».\nIl apparaît ici, et « %2$@ » lui donne un nom, une couleur et une icône.
 emptyGuide.sharedTitle	Partager avec un lien
-emptyGuide.sharedTitleCard	Rien de partagé pour l'instant
-emptyGuide.sharedBody	Faites un clic droit sur un fichier ou un dossier dans Explorer et choisissez « %@ ».\nSon lien apparaît ici, avec qui peut l’ouvrir et jusqu’à quand.
-emptyGuide.sharedBodyTouch	Touchez longuement un fichier ou un dossier dans Explorer et choisissez « %@ ».\nSon lien apparaît ici, avec qui peut l’ouvrir et jusqu’à quand.
+emptyGuide.sharedTitleCard	Rien de partagé pour l’instant
+emptyGuide.sharedBody	Faites un clic droit sur un fichier ou un dossier dans Explorer et choisissez « %@ ».\nSon lien apparaît ici et indique qui peut l’ouvrir et jusqu’à quand.
+emptyGuide.sharedBodyTouch	Touchez longuement un fichier ou un dossier dans Explorer et choisissez « %@ ».\nSon lien apparaît ici et indique qui peut l’ouvrir et jusqu’à quand.
 emptyGuide.sharedBodyCard	Dans Explorer, touchez longuement un fichier ou un dossier et choisissez Créer un lien de partage.
 emptyGuide.sharedWithMeTitle	Rien n’a encore été partagé avec vous
 emptyGuide.offlineTitle	Garder des fichiers sur ce Mac
 emptyGuide.offlineTitleDevice	Garder des fichiers sur cet appareil
-emptyGuide.offlineBody	Faites un clic droit sur un fichier ou un dossier dans Explorer et choisissez « %@ ».\nLes dossiers récupèrent les nouveaux fichiers à chaque synchronisation de l’app.\n\nLes fichiers téléchargés s'ouvrent même sans connexion.
-emptyGuide.offlineBodyTouch	Touchez longuement un fichier ou un dossier dans Explorer et choisissez « %@ ».\nLes dossiers récupèrent les nouveaux fichiers à chaque synchronisation de l’app.\n\nLes fichiers téléchargés s'ouvrent même sans connexion.
-emptyGuide.accessRulesReadOnly	%@ permet d'ouvrir un dossier sans modifier son contenu.
+emptyGuide.offlineBody	Faites un clic droit sur un fichier ou un dossier dans Explorer et choisissez « %@ ».\nLes dossiers récupèrent les nouveaux fichiers à chaque synchronisation de l’app.\n\nLes fichiers téléchargés s’ouvrent même sans connexion.
+emptyGuide.offlineBodyTouch	Touchez longuement un fichier ou un dossier dans Explorer et choisissez « %@ ».\nLes dossiers récupèrent les nouveaux fichiers à chaque synchronisation de l’app.\n\nLes fichiers téléchargés s’ouvrent même sans connexion.
+emptyGuide.accessRulesReadOnly	%@ permet d’ouvrir un dossier sans modifier son contenu.
 emptyGuide.accessRulesHidden	%@ retire un dossier de toutes les listes et recherches.
 emptyGuide.readOnlyTitle	Ce dossier est en lecture seule
-emptyGuide.readOnlyOpen	Les fichiers ajoutés ici s'afficheront pour que vous puissiez les ouvrir et les télécharger.
-emptyGuide.readOnlyOpenOnly	Les fichiers ajoutés ici s'afficheront pour que vous puissiez les ouvrir.
-emptyGuide.readOnlyLocked	L'envoi, les nouveaux dossiers, le renommage et la suppression sont désactivés pour vous ici.
+emptyGuide.readOnlyOpen	Les fichiers ajoutés ici s’afficheront pour que vous puissiez les ouvrir et les télécharger.
+emptyGuide.readOnlyOpenOnly	Les fichiers ajoutés ici s’afficheront pour que vous puissiez les ouvrir.
+emptyGuide.readOnlyLocked	L’importation, les nouveaux dossiers, le renommage et la suppression sont désactivés pour vous ici.
 emptyGuide.openAccessRules	Ouvrir %@
 settings.groupTheme	Thème
 settings.sectionFiles	Fichiers
@@ -1620,8 +1637,8 @@ settings.groupPreviews	Aperçus
 emptyGuide.trashTitle	La corbeille est vide
 emptyGuide.trashRestore	Restaurer remet un élément à sa place, ou dans le dossier de votre choix.
 emptyGuide.trashShareLinks	Les liens de partage cessent de fonctionner tant que leur fichier est ici.\nUne restauration peut les rétablir.
-emptyGuide.browseDropTitle	Déposez des fichiers ici pour les envoyer
-emptyGuide.browseRootUnassignedTitle	Aucun volume attribué
+emptyGuide.browseDropTitle	Déposez des fichiers ici pour les importer
+emptyGuide.browseRootUnassignedTitle	Aucun volume pour l’instant
 emptyGuide.browseRootUnassignedBody	Un administrateur vous attribue des volumes.\nLes liens partagés avec vous se trouvent dans Partagés.
 emptyGuide.goToShared	Aller à Partagés
 emptyGuide.browseRootNoVolumesTitle	Le serveur n’a aucun volume
@@ -1681,7 +1698,7 @@ emptyGuide.listFailedNetwork	Le Wi-Fi ou un autre réseau est activé
 emptyGuide.listFailedVPN	Le VPN est connecté, si le serveur en a besoin
 emptyGuide.listFailedServer	Le serveur fonctionne à l’adresse %@
 emptyGuide.listFailedStep	%lld.
-emptyGuide.openOffline	Ouvrir Hors ligne
+emptyGuide.openOffline	Ouvrir les fichiers hors ligne
 emptyGuide.listFailedOfflineTitle	Vous êtes hors ligne
 emptyGuide.listFailedServerBody	Il est peut-être occupé ou en cours de redémarrage, réessayer fonctionne généralement.
 emptyGuide.listFailedNoAccessTitle	Vous n’avez pas accès
@@ -1729,7 +1746,7 @@ dialog.keepToken	Garder le jeton
 dialog.stayHere	Rester ici
 dialog.keepDownloads	Garder les téléchargements
 dialog.keepCache	Garder le cache
-dialog.dontTrust	Ne pas faire confiance
+dialog.dontTrust	Ne pas approuver
 dialog.stayOnAccount	Rester sur ce compte
 dialog.keepLink	Garder le lien
 dialog.keepFavorites	Garder les favoris
@@ -1759,7 +1776,7 @@ login.forgotPasswordHint	Oublié ? L’administrateur de votre serveur peut en d
 login.lostCodesHint	Codes perdus ? Demandez à l’administrateur de votre serveur de réinitialiser l’authentification à deux facteurs.
 login.recoveryTitle	Saisir un code de récupération
 login.diagnosticsEmpty	Aucune tentative de connexion
-settings.serverNeeds	nécessite %@
+settings.serverNeeds	Nécessite %@
 settings.serverVersionRow	Version du serveur
 settings.serverAddressRow	Adresse
 settings.serverNotAvailableHeader	Indisponible sur ce serveur
@@ -1773,18 +1790,20 @@ excludedPaths.newPath	Ajouter un nouveau chemin
 common.defaultValue	Par défaut : %@
 common.expanded	Développé
 common.collapsed	Réduit
-common.emailPlaceholder	nom@exemple.com
+common.emailPlaceholder	nom@example.com
 browse.searchEverywhereTitle	Pas ici ?
 browse.searchEverywhereSubtitle	Rechercher « %@ » dans tous les dossiers
 transfers.title	Transferts
 transfers.keepGoing	Continuer
 transfers.downloads	Téléchargements
 transfers.retryAllFailed	Réessayer tous les échecs
-transfers.cancelUploadsQuestion	Annuler tous les envois ?
+transfers.cancelUploadsQuestion	Annuler toutes les importations ?
 transfers.cancelDownloadsQuestion	Annuler tous les téléchargements ?
 transfers.cancelAllMessage	Les fichiers terminés sont conservés.
-transfers.uploadProblems	%lld problèmes bloquent vos envois
-transfers.downloadProblems	%lld problèmes bloquent vos téléchargements
+transfers.uploadProblems#one	%lld problème bloque vos importations
+transfers.uploadProblems#other	%lld problèmes bloquent vos importations
+transfers.downloadProblems#one	%lld problème bloque vos téléchargements
+transfers.downloadProblems#other	%lld problèmes bloquent vos téléchargements
 transfers.reviewCertificate	Vérifier le certificat
 textPreview.saveFailedMessage	Vos modifications sont toujours là.
 textPreview.conflictMessageNoVersions	Si vous gardez votre version, les modifications du serveur sont perdues. Ou abandonnez les vôtres et chargez le fichier du serveur.
@@ -1831,9 +1850,9 @@ settings.uploadDefaultsNeedsFolder	Choisissez d’abord un dossier par défaut.
 settings.groupApp	App
 settings.groupAdministration	Administration
 settings.signOutNamedTitle	Déconnecter %@ ?
-settings.maxUploadSize	Taille maximale d’envoi
+settings.maxUploadSize	Taille maximale d’importation
 settings.maxUploadSizeHelp	Par fichier, en Mo. 0 signifie sans limite.
-uploads.overLimit	Il dépasse votre taille maximale d’envoi.
+uploads.overLimit	Il dépasse votre taille maximale d’importation.
 browse.clipboardReadyOne	%@ est prêt à être collé
 browse.clipboardReadyMany#one	%lld élément prêt à être collé
 browse.clipboardReadyMany#other	%lld éléments prêts à être collés

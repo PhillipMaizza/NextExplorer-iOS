@@ -48,7 +48,7 @@ accessMode.readwrite	Lese og skrive
 shareTarget.anyone	Alle med lenken
 shareTarget.users	Bestemte personer
 directLinkMode.auto	Auto
-directLinkMode.inline	Forhåndsvis
+directLinkMode.inline	Forhåndsvisning
 directLinkMode.raw	Vanlig fil
 directLinkMode.download	Last ned
 thumbnailSize.small	Liten
@@ -71,7 +71,8 @@ browse.actionExtract	Pakk ut
 browse.actionExtractHere	Pakk ut her
 browse.actionVersions	Versjoner
 browse.actionShowAllVersions	Vis alle versjoner
-browse.downloadAsTitle	Last ned %lld elementer som
+browse.downloadAsTitle#one	Last ned %lld element som
+browse.downloadAsTitle#other	Last ned %lld elementer som
 browse.downloadOneArchive	Ett arkiv
 browse.downloadSeparateFiles	Separate filer
 browse.downloadSeparateFilesHint	Hver mappe kommer som sin egen ZIP.
@@ -95,12 +96,14 @@ browse.actionNewFile	Opprett fil
 browse.newFileTypeHint	Bruk en filtype som redigeringsprogrammet kan åpne, for eksempel .txt, .md eller .js.
 browse.deleteConfirmTitle	Slette?
 browse.deleteConfirmOne	Slette «%@»?
-browse.deleteConfirmMany	Slette %lld elementer?
+browse.deleteConfirmMany#one	Slette %lld element?
+browse.deleteConfirmMany#other	Slette %lld elementer?
 browse.deleteMessage	Dette kan ikke angres.
 browse.deleteLinkedSharesOne	Dette fjerner også 1 delingslenke som peker hit.
-browse.deleteLinkedSharesMany	Dette fjerner også %lld delingslenker som peker hit.
+browse.deleteLinkedSharesMany#one	Dette fjerner også %lld delingslenke som peker hit.
+browse.deleteLinkedSharesMany#other	Dette fjerner også %lld delingslenker som peker hit.
 browse.searchNoMatchesInFolder	Ingen treff for «%@»
-browse.searchEverywhere	Søk overalt
+browse.searchEverywhere	Søk i alle mapper
 browse.searchFailed	Kunne ikke søke. Sjekk tilkoblingen og prøv igjen.
 browse.progressExtracting	Pakker ut…
 browse.archivePasswordTitle	Passord kreves
@@ -132,7 +135,8 @@ browse.destinationPickerNoRights	Du kan ikke legge til disse elementene her
 browse.destinationPickerChooseFolder	Velg en mappe
 browse.actionMove	Flytt
 browse.actionPaste	Lim inn
-browse.actionPasteCount	Lim inn %lld elementer
+browse.actionPasteCount#one	Lim inn %lld element
+browse.actionPasteCount#other	Lim inn %lld elementer
 browse.actionPasteHere	Lim inn her
 browse.readyToPaste	Klar til å lime inn
 browse.readyToMove	Klar til å flytte
@@ -148,7 +152,8 @@ browse.transferConflictTitle	Erstatte elementer?
 browse.transferConflictTitleOne	Erstatte «%@»?
 browse.transferConflictMessageOne	«%@» finnes allerede i denne mappen.
 browse.transferConflictMessageNamed	Det finnes allerede i denne mappen.
-browse.transferConflictMessageMany	%lld elementer finnes allerede i denne mappen.
+browse.transferConflictMessageMany#one	%lld element finnes allerede i denne mappen.
+browse.transferConflictMessageMany#other	%lld elementer finnes allerede i denne mappen.
 browse.transferConflictReplace	Erstatt
 browse.transferConflictKeepBoth	Behold begge
 browse.actionOpenInBrowser	Åpne i nettleser
@@ -201,7 +206,8 @@ uploads.destinationConfirm	Last opp hit
 uploads.reviewPickFolderHint	Velg en mappe å laste opp filene til.
 uploads.destinationRootNotice	Filer kan ikke lastes opp til rotmappen. Åpne en mappe å laste opp til.
 uploads.reviewTitleOne	Last opp 1 fil
-uploads.reviewTitleMany	Last opp %lld filer
+uploads.reviewTitleMany#one	Last opp %lld fil
+uploads.reviewTitleMany#other	Last opp %lld filer
 uploads.reviewSameName	Samme navn
 uploads.reviewSameNameNote	Noen filer har samme navn. Gi en av dem nytt navn eller fjern den.
 uploads.reviewSectionPath	Mappe
@@ -220,11 +226,14 @@ uploads.discardMessage	Filene du la til, blir ikke lastet opp.
 uploads.discardConfirm	Forkast
 uploads.statusWaiting	Venter
 uploads.barTitleOne	Laster opp %@
-uploads.barTitleMany	Laster opp %lld filer
+uploads.barTitleMany#one	Laster opp %lld fil
+uploads.barTitleMany#other	Laster opp %lld filer
 uploads.barFailedOne	1 opplasting mislyktes
-uploads.barFailedMany	%lld opplastinger mislyktes
+uploads.barFailedMany#one	%lld opplasting mislyktes
+uploads.barFailedMany#other	%lld opplastinger mislyktes
 uploads.complete	Opplastingen er fullført
-uploads.completeMany	%lld filer lastet opp
+uploads.completeMany#one	%lld fil lastet opp
+uploads.completeMany#other	%lld filer lastet opp
 uploads.failedGeneric	Kunne ikke laste opp denne filen.
 uploads.clear	Tøm
 uploads.emptyList	Ingen opplastinger ennå.
@@ -267,6 +276,7 @@ shared.canEdit	kan redigere
 shared.viewOnly	kun visning
 shared.statusPassword	passord
 shared.neverExpires	utløper aldri
+shared.neverOpened	Ikke ennå
 shared.expiresUntil	til %@
 shared.fromSharer	Fra %@
 shared.statusStep	%1$@ · %2$@
@@ -331,7 +341,7 @@ createShare.fieldExpires	Utløper
 createShare.submit	Opprett delingslenke
 createShare.loadingUsers	Laster inn brukere…
 createShare.noOtherUsers	Ingen andre brukere å dele med.
-createShare.createdBanner	Delingslenken ble opprettet!
+createShare.createdBanner	Delingslenke opprettet
 createShare.viewInShared	Vis i Delt
 createShare.directLinkMode	Åpnes som
 createShare.directFolderLink	Direkte ZIP-lenke til mappe
@@ -344,7 +354,7 @@ createShare.summarySpecificPeople	Bestemte personer
 createShare.errorPastExpiration	Velg en utløpsdato i fremtiden.
 createShare.peopleCan	Personer kan
 createShare.accessViewOnly	Bare se
-createShare.accessViewOnlyHint	Åpne og les. Ingen nedlastinger.
+createShare.accessViewOnlyHint	Åpne og lese. Ingen nedlastinger.
 createShare.accessCanDownload	Laste ned
 createShare.accessCanDownloadHint	Åpne og laste ned.
 createShare.accessCanEdit	Redigere
@@ -459,10 +469,10 @@ activityLog.more	Vis mer
 activityLog.refusedSuffix	Avvist
 activityLog.fromAddress	Fra %@
 activityLog.unavailable	Aktivitetsloggen er bare tilgjengelig for administratorer.
-activityLog.action.signIn	Logg inn
-activityLog.action.signOut	Logg ut
+activityLog.action.signIn	Innlogging
+activityLog.action.signOut	Utlogging
 activityLog.action.accountPassword	Passord endret
-activityLog.action.accountTwoFactor	Totrinnsbekreftelse endret
+activityLog.action.accountTwoFactor	Tofaktorautentisering endret
 activityLog.action.accountPasskey	Tilgangsnøkkel endret
 activityLog.action.accountToken	API-token endret
 activityLog.action.adminUser	Konto endret
@@ -502,7 +512,7 @@ trashSettings.maxPerFile	Maks. antall versjoner per fil
 trashSettings.maxPerFileSummary	Maks. antall versjoner per fil: %lld
 trashSettings.checkpointMinutes	Tid mellom versjoner i Office
 trashSettings.tiersHelp	Etter disse trinnene beholdes én versjon per uke. En redigeringsøkt i Office etterlater én versjon, pluss et sjekkpunkt høyst så ofte. Festede versjoner unngår uttynningen og grensen per fil.
-trashSettings.versionsInvalid	Sjekk verdiene: 1 til 720 timer, 1 til 365 dager per time, 1 til 3650 dager per dag, 1 til 1000 versjoner per fil, et sjekkpunkt fra 1 til 1440 minutter.
+trashSettings.versionsInvalid	Sjekk verdiene: 1 til 720 timer, timeversjoner i 1 til 365 dager, dagsversjoner i 1 til 3650 dager, 1 til 1000 versjoner per fil, et sjekkpunkt fra 1 til 1440 minutter.
 trashSettings.sharedSpace	Versjoner og papirkurven deler hvert volums reserverte plass. Når den blir knapp, går eldre versjoner først, deretter elementer i papirkurven, deretter hver fils siste versjon, og festede versjoner til slutt.
 trashSettings.saveButton	Lagre endringer
 trashSettings.discardButton	Forkast
@@ -521,7 +531,7 @@ trashSettings.noBudget	ingen grense
 trashSettings.lastPass	Siste vedlikehold: %@
 trashSettings.lastPassPurged	%1$@ · fjernet: %2$lld
 trashSettings.never	ikke ennå
-trashSettings.verify	Bekreft
+trashSettings.verify	Kontroller
 trashSettings.runMaintenance	Kjør vedlikehold nå
 trashSettings.verifyOk	Papirkurven til hvert volum er konsistent.
 trashSettings.verifyIssues	Problemer funnet: %lld
@@ -532,7 +542,7 @@ trashSettings.eventAdopted	«%@» ble gjenopprettet etter et avbrudd
 trashSettings.eventLost	«%@» manglet innhold
 trashSettings.eventFailed	Kunne ikke fjerne «%@»
 trashSettings.eventBreaker	For mange elementer mangler samtidig: ingenting ble endret
-trashSettings.eventForgotten	«%@» ble glemt av en administrator
+trashSettings.eventForgotten	En administrator fjernet «%@» fra oversikten
 trashSettings.eventVersionEvicted	En versjon av «%@» ble fjernet for å frigjøre plass
 trashSettings.eventVersionFailed	Kunne ikke fjerne en versjon
 trashSettings.eventVersionLost	En versjon manglet innhold
@@ -570,8 +580,8 @@ versionedFiles.pageRange	%1$lld til %2$lld av %3$lld
 accessRules.navigationTitle	Tilgangsregler for mapper
 accessRules.subtitle	En regel endrer hva folk kan gjøre i én mappe. Skrivebeskyttet stopper endringer. Skjult fjerner mappen fra listene deres.
 accessRules.addRule	Legg til regel
-accessRules.errorPath	«%@» er ikke banen til en mappe i et volum.
-accessRules.empty	Ingen tilgangsregler er konfigurert
+accessRules.errorPath	«%@» er ikke stien til en mappe i et volum.
+accessRules.empty	Ingen tilgangsregler ennå
 accessRules.emptyHint	Legg til en regel for å overstyre tilgangen til en sti.
 accessRules.pathLabel	Sti
 accessRules.pathPlaceholder	Documents/Reports
@@ -612,16 +622,16 @@ settings.toggleOpenInOnlyOffice	Rediger Office-filer i ONLYOFFICE
 settings.toggleOpenInOnlyOfficeFooter	Når den er av, åpnes dokumenter, regneark og presentasjoner i forhåndsvisningen.
 settings.toggleHaptics	Haptikk
 settings.toggleShowThumbnails	Vis miniatyrbilder
-settings.toggleShowExtensions	Vis filtyper
+settings.toggleShowExtensions	Vis filendelser
 settings.toggleShowTabLabels	Vis fanenavn
 settings.toggleKeepClipboard	Behold elementer etter innliming
-settings.toggleKeepClipboardSubtitle	Kopierte elementer blir stående klare til å limes inn i en annen mappe. Flyttede elementer tømmes alltid.
+settings.toggleKeepClipboardSubtitle	Kopierte elementer blir stående klare til å limes inn i en annen mappe. Flyttede elementer fjernes alltid fra utklippstavlen.
 settings.rowDateFormat	Datoformat
 settings.rowLanguage	Språk
 settings.rowThumbnailSize	Rutenettstørrelse
 settings.rowRemoveAllDownloads	Fjern alle nedlastinger
 settings.rowClearCache	Tøm hurtigbuffer
-settings.rowOpenSourceLicenses	Åpen kildekode-lisenser
+settings.rowOpenSourceLicenses	Lisenser for åpen kildekode
 settings.rowPrivacyPolicy	Personvernerklæring
 settings.rowTermsOfUse	Bruksvilkår
 settings.rowUserManagement	Brukeradministrasjon
@@ -668,8 +678,8 @@ serverDetails.updateButton	Lagre endringer
 serverDetails.logoErrorTooLarge	Det bildet er for stort. Velg et under 2 MB.
 serverDetails.cameraDeniedTitle	Kameratilgang er av
 serverDetails.cameraDeniedMessage	Slå på kameratilgang i Innstillinger for å ta et bilde.
-serverDetails.nameHelp	Vises øverst i nettappen og på påloggingssiden. Alle ser endringen.
-licenses.navigationTitle	Åpen kildekode-lisenser
+serverDetails.nameHelp	Vises øverst i nettappen og på innloggingssiden. Alle ser endringen.
+licenses.navigationTitle	Lisenser for åpen kildekode
 fileInfo.navigationTitleFolder	Mappe
 fileInfo.rowKind	Art
 fileInfo.rowSize	Størrelse
@@ -709,7 +719,7 @@ permissions.rightRead	Lese
 permissions.rightWrite	Skrive
 permissions.rightExecute	Kjøre
 permissions.rightOpen	Åpne
-permissions.rightRun	Kjør
+permissions.rightRun	Kjøre
 permissions.scopeEveryone	Alle
 archive.emptyFolder	Denne mappen er tom
 archive.emptyArchive	Dette arkivet er tomt
@@ -722,7 +732,7 @@ archive.tooManyEntries	Dette arkivet inneholder for mange elementer til å åpne
 archive.entryEncrypted	Denne filen er kryptert og kan ikke forhåndsvises.
 archive.emptyArchiveHint	Det er ingenting i det å åpne eller pakke ut.
 gallery.loadFailed	Kunne ikke laste dette bildet.
-gallery.passwordProtected	Dette dokumentet er passordbeskyttet
+gallery.passwordProtected	Dette dokumentet er beskyttet. Skriv inn passordet for å åpne det.
 gallery.passwordInvalid	Feil passord.
 gallery.loadFailedTitle	Kunne ikke laste inn %@
 gallery.decodeFailed	Filen kan være skadet eller i et format denne Macen ikke kan lese.
@@ -763,7 +773,7 @@ userManagement.toastProfileUpdated	Profil oppdatert
 userManagement.toastAdminGranted	Er nå administrator
 userManagement.toastUserRemoved	Bruker fjernet
 userManagement.toastUnlocked	Kontoen er låst opp
-userManagement.toastTwoFactorReset	Totrinnsbekreftelse tilbakestilt
+userManagement.toastTwoFactorReset	Tofaktorautentisering tilbakestilt
 userManagement.toastPasskeysRemoved	Tilgangsnøkler er fjernet
 userManagement.toastUserCreated	Bruker opprettet
 userManagement.toastPasswordUpdated	Passord oppdatert
@@ -776,7 +786,7 @@ userManagement.errorUsernameTaken	Dette brukernavnet er allerede i bruk.
 userManagement.errorEmailTaken	Denne e-postadressen er allerede i bruk.
 userManagement.errorPasswordTooShort	Bruk minst %lld tegn.
 userManagement.emptyListHint	Opprett en bruker for å gi noen tilgang til denne serveren.
-userDetail.sectionGeneralInfo	Generell informasjon
+userDetail.sectionGeneralInfo	Generelt
 userDetail.sectionRoles	Roller og tillatelser
 userDetail.sectionLocalPassword	Lokalt passord
 userDetail.sectionSSO	Single sign-on
@@ -789,7 +799,7 @@ userDetail.profileEmailField	E-post
 userDetail.profileSave	Lagre endringer
 userDetail.roleAdmin	Administrator
 userDetail.roleAdminSubtitle	Full kontroll over filer, delinger og brukere.
-userDetail.roleAdminLocked	Administratorer kan ikke nedgraderes fra appen.
+userDetail.roleAdminLocked	Administratorer kan ikke degraderes fra appen.
 userDetail.roleMember	Medlem
 userDetail.roleMemberSubtitle	Kan bruke filene vedkommende har tilgang til.
 userDetail.roleGrantAdmin	Gjør til administrator
@@ -817,21 +827,21 @@ userDetail.removeVolumeMessage	%@ er ikke lenger tildelt denne brukeren. Selve m
 userDetail.removeUserTitle	Fjerne brukeren?
 userDetail.removeUserMessage	%@ mister tilgangen umiddelbart. Filene på serveren slettes ikke.
 userDetail.sectionAccountRecovery	Kontogjenoppretting
-userDetail.lockTitle	Påloggingslås
-userDetail.lockedUntil	Låst etter for mange mislykkede påloggingsforsøk til %@.
+userDetail.lockTitle	Innloggingslås
+userDetail.lockedUntil	Låst etter for mange mislykkede innloggingsforsøk til %@.
 userDetail.lockRelease	Lås opp
 userDetail.twoFactorTitle	Tofaktorautentisering
 userDetail.twoFactorOn	På. Nullstill den hvis brukeren har mistet enheten og gjenopprettingskodene.
-userDetail.twoFactorReset	Tilbakestill totrinnsbekreftelse
+userDetail.twoFactorReset	Tilbakestill tofaktorautentisering
 userDetail.passkeysTitle	Tilgangsnøkler
 userDetail.passkeysSubtitle	Fjerner alle tilgangsnøkler. Brukeren kan legge til en ny etter å ha logget inn på en annen måte.
 userDetail.passkeysRemove	Fjern tilgangsnøkler
-userDetail.resetTwoFactorTitle	Tilbakestille totrinnsbekreftelse?
-userDetail.resetTwoFactorMessage	%@ kan logge på uten et ekstra trinn til det settes opp igjen.
+userDetail.resetTwoFactorTitle	Tilbakestille tofaktorautentisering?
+userDetail.resetTwoFactorMessage	%@ kan logge inn uten et ekstra trinn til det settes opp igjen.
 userDetail.resetPasskeysTitle	Fjerne tilgangsnøkler?
 userDetail.resetPasskeysMessage	Alle tilgangsnøklene til %@ fjernes. Innlogging skjer med passord eller single sign-on.
 userDetail.grantAdminTitle	Gjøre til administrator?
-userDetail.grantAdminMessage	%@ blir administrator med full kontroll over filer, delinger og brukere. Administratorer kan ikke nedgraderes fra appen.
+userDetail.grantAdminMessage	%@ blir administrator med full kontroll over filer, delinger og brukere. Administratorer kan ikke degraderes fra appen.
 userDetail.volumeSheetLabelField	Etikett
 userDetail.volumeSheetLabelPlaceholder	Volumetikett
 userDetail.volumeSheetAccessMode	Tilgangsmodus
@@ -871,7 +881,7 @@ login.serverInfoGuide	Åpne oppsettveiledningen
 login.serverInfoSetupTitle	Sette opp min egen
 login.serverInfoAdminTitle	Noen har satt den opp for meg
 login.serverInfoAdminBody	Be om serverens nettadresse og kontoen din, og skriv dem inn her.
-login.serverInfoBack	Tilbake til pålogging
+login.serverInfoBack	Tilbake til innlogging
 login.testConnection	Test tilkoblingen
 login.identifierField	Navn eller e-post
 login.passwordField	Passord
@@ -904,7 +914,7 @@ changePassword.errorMinLength	Bruk minst %lld tegn.
 changePassword.errorMismatch	Passordene er ikke like.
 changePassword.wrongCurrent	Det nåværende passordet er feil.
 twoFactor.navigationTitle	Tofaktorautentisering
-twoFactor.offIntro	Legg til et ekstra trinn ved innlogging. Etter passordet skriver du inn en kode fra en autentiseringsapp.
+twoFactor.offIntro	Etter passordet skriver du inn en kode fra en autentiseringsapp.
 twoFactor.turnOnButton	Slå på
 twoFactor.stepAddKey	Legg til nøkkelen i appen din
 twoFactor.openAppButton	Åpne i autentiseringsappen
@@ -992,11 +1002,11 @@ login.errorSessionExpired	Økten din har utløpt. Logg inn igjen.
 login.errorIncomplete	Innloggingen ble ikke fullført. Prøv igjen.
 login.errorUnreachable	Fikk ikke kontakt med serveren. Sjekk adressen og prøv igjen.
 login.errorUnexpectedResponse	Det er ikke en NextExplorer-server. Kontroller adressen.
-login.errorAccountNameInUse	En annen person med samme brukernavn er allerede logget på denne serveren. Logg ut den kontoen først.
+login.errorAccountNameInUse	En annen person med samme brukernavn er allerede logget inn på denne serveren. Logg ut den kontoen først.
 login.errorKeychain	Kunne ikke lagre økten din på denne enheten.
 login.errorRateLimited	For mange forsøk. Vent noen minutter og prøv igjen.
 login.ssoButton	Logg inn med SSO
-login.ssoOnlyNote	Denne serveren bruker enkel pålogging. Du logger inn med organisasjonskontoen din i et sikkert vindu.
+login.ssoOnlyNote	Denne serveren bruker single sign-on. Du logger inn med organisasjonskontoen din i et sikkert vindu.
 login.orDivider	eller
 login.errorSso	Single sign-on ble ikke fullført. Prøv igjen.
 login.errorNoAuthMethods	Ingen innloggingsmetoder er slått på for denne serveren. Be administratoren om å slå på en.
@@ -1017,7 +1027,8 @@ browse.nameErrorReserved	Serveren bruker det navnet. Velg et annet.
 browse.nameErrorSeparators	Et navn kan ikke inneholde / eller \.
 browse.searchTooShort	Skriv minst %lld tegn for å søke i undermapper.
 browse.searchStoppedEarly	Søket stoppet ved tidsgrensen. Dette er resultatene som er funnet så langt.
-browse.searchFirstOnly	Viser de første %lld resultatene.
+browse.searchFirstOnly#one	Viser %lld resultat.
+browse.searchFirstOnly#other	Viser de første %lld resultatene.
 browse.searchShowMore	Vis mer
 browse.searchMatchedByName	Navn
 browse.searchInFolder	I %@
@@ -1048,12 +1059,12 @@ tipJar.thanksTitle	Takk!
 tipJar.thanksMessage	Du hjelper til med å holde NextExplorer gratis for alle.
 tipJar.supporter	Støttespiller
 tipJar.supporterHint	Merket vises nå ved siden av versjonen i Innstillinger.
-tipJar.explanation	NextExplorer er gratis og har åpen kildekode. Hvis den er nyttig for deg, bidrar et lite tips til å holde den i gang. Takk!
+tipJar.explanation	NextExplorer er gratis og har åpen kildekode. Hvis den er nyttig for deg, bidrar litt tips til å holde den i gang. Takk!
 tipJar.errorLoad	Kunne ikke laste tipsalternativene. Prøv igjen.
 tipJar.errorPurchase	Kjøpet gikk ikke gjennom. Prøv igjen.
 tipJar.pending	Venter på godkjenning. Du blir belastet når det er godkjent.
 offline.sectionTitle	Frakoblet
-offline.settingsRow	Last ned filer for frakoblet bruk
+offline.settingsRow	Behold filer frakoblet
 offline.footnote	Nedlastede filer kan åpnes selv uten tilkobling.
 offline.available	%@ tilgjengelig frakoblet
 offline.removeRow	Fjern frakoblede filer
@@ -1063,7 +1074,7 @@ offline.preparing	Klargjør…
 offline.downloadingName	Laster ned %@
 offline.progressCount	%lld av %lld filer
 offline.downloadFailed	Kunne ikke fullføre nedlastingen for frakoblet bruk.
-offline.selectionTitle	Last ned for frakoblet bruk
+offline.selectionTitle	Ha tilgjengelig frakoblet
 offline.selectionEmpty	Denne mappen er tom
 offline.selectionLoadFailed	Kunne ikke laste denne mappen.
 offline.selectionEstimate	Beregnet nedlasting
@@ -1088,7 +1099,8 @@ settings.rowRateApp	Vurder NextExplorer
 settings.rowSupport	Hjelp og støtte
 menu.refresh	Oppdater
 browse.downloadSavedTo	Lagret i %@
-browse.downloadSavedAllTo	Lagret %1$lld elementer i %2$@
+browse.downloadSavedAllTo#one	Lagret %1$lld element i %2$@
+browse.downloadSavedAllTo#other	Lagret %1$lld elementer i %2$@
 openWith.openIn	Åpne i %@
 openWith.openWith	Åpne med
 openWith.viewAsText	Vis som tekst
@@ -1097,12 +1109,13 @@ browse.showInFinder	Vis i Finder
 browse.showInEnclosingFolder	Vis i overordnet mappe
 browse.actionCut	Klipp ut
 browse.clipboardCutOne	%@ er klar til å flyttes
-browse.clipboardCutMany	%lld elementer er klare til å flyttes
+browse.clipboardCutMany#one	%lld element er klart til å flyttes
+browse.clipboardCutMany#other	%lld elementer er klare til å flyttes
 menu.enclosingFolder	Overordnet mappe
 common.more	Mer
 openWith.print	Skriv ut
 select.slideTipTitle	Sveip for å velge
-select.slideTipMessage	Sveip en finger sidelengs over objekter for å velge flere samtidig.
+select.slideTipMessage	Sveip en finger sidelengs over elementer for å velge flere samtidig.
 select.selectItems	Velg elementer
 settings.rowAppearance	Utseende
 appearance.system	System
@@ -1120,11 +1133,14 @@ downloadQueue.emptyHint	Filer du laster ned, vises her med fremdrift.
 downloadQueue.statusSaved	Lagret
 downloadQueue.cancelAll	Avbryt alle nedlastinger
 downloadQueue.barFailedOne	1 nedlasting mislyktes
-downloadQueue.barFailedMany	%lld nedlastinger mislyktes
+downloadQueue.barFailedMany#one	%lld nedlasting mislyktes
+downloadQueue.barFailedMany#other	%lld nedlastinger mislyktes
 downloadQueue.barTitleOne	Laster ned %@
-downloadQueue.barTitleMany	Laster ned %lld elementer
+downloadQueue.barTitleMany#one	Laster ned %lld element
+downloadQueue.barTitleMany#other	Laster ned %lld elementer
 downloadQueue.savedOne	Lagret i Nedlastinger
-downloadQueue.savedMany	%lld elementer lagret i Nedlastinger
+downloadQueue.savedMany#one	%lld element lagret i Nedlastinger
+downloadQueue.savedMany#other	%lld elementer lagret i Nedlastinger
 downloadQueue.bytesOf	%1$@ av %2$@
 downloadQueue.timeLeft	%@ igjen
 browse.sectionPersonal	Personlig
@@ -1325,20 +1341,20 @@ serverSettings.featureOffUseSwitch	Slå den på med bryteren ovenfor.
 serverSettings.featureOffHowTo	For å slå den på må du angi %@ og starte containeren på nytt.
 trashSettings.environmentNote	Standardverdiene kommer fra TRASH_ENABLED, TRASH_RETENTION_DAYS, TRASH_MAX_PERCENT og TRASH_MAX_SIZE.
 trashSettings.versionsEnvironmentNote	Standardverdiene kommer fra VERSIONS_ENABLED, VERSIONS_KEEP_ALL_HOURS, VERSIONS_HOURLY_DAYS, VERSIONS_DAILY_DAYS, VERSIONS_MAX_PER_FILE og VERSIONS_SESSION_CHECKPOINT_MINUTES.
-trashSettings.items	Objekter
+trashSettings.items	Elementer
 trashSettings.lastCleanUp	Siste opprydding
 trashSettings.zoneMismatch	Papirkurven på dette volumet stemmer ikke med oversikten. Neste opprydding retter dette.
 trashSettings.maxSizeInvalid	Skriv inn en størrelse over 0, eller la feltet stå tomt.
 versionedFiles.refresh	Oppdater
-browse.actionKeepOffline	Behold frakoblet
-downloadQueue.savedToPhotos	Arkivert i Bilder
-downloadQueue.savedToDevice	Arkivert på enheten din
-downloadQueue.photosAccessDenied	Gi tilgang til Bilder i Innstillinger for å arkivere bilder og videoer.
+browse.actionKeepOffline	Ha tilgjengelig frakoblet
+downloadQueue.savedToPhotos	Lagret i Bilder
+downloadQueue.savedToDevice	Lagret på enheten din
+downloadQueue.photosAccessDenied	Gi tilgang til Bilder i Innstillinger for å lagre bilder og videoer.
 downloadQueue.photosSaveFailed	Kunne ikke legge dette til i Bilder.
 downloadQueue.failedGeneric	Kunne ikke laste ned denne filen.
 downloadQueue.summary	%1$lld av %2$lld lagret
 tab.offline	Frakoblet
-offline.sectionSavedEarlier	Arkivert tidligere
+offline.sectionSavedEarlier	Lagret tidligere
 offline.newFilesBadge	Nye filer tilgjengelig frakoblet
 search.onDevice	På enheten
 search.remote	Eksternt
@@ -1348,18 +1364,19 @@ search.nothingInThisFolder	Ingenting i denne mappen heter eller inneholder «%@�
 search.showAllEverywhere	Vis alle resultater overalt
 search.fromAllFolders	Resultater fra alle mapper
 search.onlyFolder	Bare %@
-offline.tabEmpty	Ingenting er tilgjengelig uten nett ennå. Velg «Behold frakoblet» på en fil eller mappe.
+offline.tabEmpty	Ingenting er tilgjengelig frakoblet ennå. Velg «Ha tilgjengelig frakoblet» på en fil eller mappe.
 offline.removeItemTitle	Fjerne «%@» fra denne enheten?
-offline.removeItemsTitle	Fjerne %lld objekter fra denne enheten?
-offline.removeItemMessage	Dette sletter filene som er lagret for frakoblet bruk på denne enheten. Filene dine på serveren påvirkes ikke.
+offline.removeItemsTitle#one	Fjerne %lld element fra denne enheten?
+offline.removeItemsTitle#other	Fjerne %lld elementer fra denne enheten?
+offline.removeItemMessage	Kopien på denne enheten slettes. Filene dine på serveren påvirkes ikke.
 offline.shareNotKept	Disse filene er ikke på denne enheten ennå.
-browse.actionRemoveFromOffline	Fjern fra uten nett
+browse.actionRemoveFromOffline	Fjern fra Frakoblet
 offline.rowUpdating	Oppdaterer…
 offline.rowWaitingForNetwork	Venter på nettverk
 offline.rowUpdateFailed	Kunne ikke oppdatere
 pdfPreview.pageIndicator	%1$lld av %2$lld
-previewToolbar.savePhoto	Arkiver bilde
-previewToolbar.saveVideo	Arkiver video
+previewToolbar.savePhoto	Lagre bilde
+previewToolbar.saveVideo	Lagre video
 previewToolbar.shareFailed	Kunne ikke dele filen
 offline.removeEmptiesFolderMessage	Ingenting annet i «%@» blir værende på denne enheten, så mappen fjernes også fra Frakoblet. Filene dine på serveren påvirkes ikke.
 offline.renameOnServerHint	Dette gir også filen nytt navn på serveren.
@@ -1370,7 +1387,7 @@ shareUpload.nameLabel	Filnavn
 shareUpload.namesLabel	Filnavn
 shareUpload.nameHint	Navnet filen lastes opp med. Filtypen forblir den samme.
 spotlight.placeholder	Søk i filer og mapper
-spotlight.hintMove	Flytt
+spotlight.hintMove	Naviger
 spotlight.hintOpen	Åpne
 trash.title	Papirkurv
 trash.searchPrompt	Søk i papirkurven
@@ -1458,7 +1475,7 @@ trash.sharesDropped#one	%lld delingslenke slettet
 trash.sharesDropped#other	%lld delingslenker slettet
 trash.loadFailed	Papirkurven kunne ikke lastes inn.
 trash.folderLoadFailed	Mappen kunne ikke åpnes.
-trash.folderEmpty	Mappen er tom
+trash.folderEmpty	Denne mappen er tom
 trash.restoring	Gjenoppretter…
 trash.columnOriginalLocation	Opprinnelig plassering
 trash.columnDeletedBy	Slettet av
@@ -1497,7 +1514,7 @@ login.serverAddressLabel	Serveradresse
 login.serverSubtitle	Adressen du åpner NextExplorer på i en nettleser.
 login.codeTitle	Skriv inn koden
 login.addClientCertificateHint	Bare hvis serveren ber om et
-login.troubleTitle	Problemer med å logge på?
+login.troubleTitle	Problemer med å logge inn?
 login.schemeHttpsDetail	Kryptert, anbefales
 login.schemeHttpDetail	Ikke kryptert, bare lokale nettverk
 login.schemeAccessibility	Tilkoblingstype
@@ -1513,7 +1530,7 @@ common.retryFailed	Prøv mislykkede filer igjen
 common.filters	Filtre
 common.resetFilters	Tilbakestill filtre
 common.clearFinished	Fjern fullførte
-versionedFiles.pathHeader	Bane
+versionedFiles.pathHeader	Sti
 versionedFiles.versionsHeader	Versjoner
 versionedFiles.versionCount#one	%lld versjon
 versionedFiles.versionCount#other	%lld versjoner
@@ -1521,7 +1538,7 @@ versionedFiles.confirmDeleteCount#one	Slette %lld versjon?
 versionedFiles.confirmDeleteCount#other	Slette %lld versjoner?
 versionedFiles.filtersTitle	Sorter og filtrer
 fileInfo.sectionSelected	Valgt
-fileInfo.selectionFootnote	Deling, versjoner og tillatelser vises når ett objekt er valgt.
+fileInfo.selectionFootnote	Deling, versjoner og tillatelser vises når ett element er valgt.
 fileInfo.moreSelected	%lld til
 fileInfo.dateRange	%1$@ – %2$@
 browse.folderCount#one	%lld mappe
@@ -1529,22 +1546,22 @@ browse.folderCount#other	%lld mapper
 browse.fileCount#one	%lld fil
 browse.fileCount#other	%lld filer
 browse.contentSummary	%1$@, %2$@
-settings.rowDefaultSort	Standard sortering
+settings.rowDefaultSort	Standardsortering
 settings.rowSortOrder	Rekkefølge
-settings.defaultSortFooter	Nye mapper bruker denne rekkefølgen.\nHvis du sorterer en mappe selv, beholder den rekkefølgen din på alle enheter som er logget på denne serveren.
+settings.defaultSortFooter	Nye mapper bruker denne rekkefølgen.\nHvis du sorterer en mappe selv, beholder den rekkefølgen din på alle enheter som er logget inn på denne serveren.
 settings.sectionSecurity	Sikkerhet
-settings.rowRequireSignIn	Krev pålogging
+settings.rowRequireSignIn	Krev innlogging
 lock.title	NextExplorer er låst
-lock.subtitle	Logg på igjen for å åpne filene dine.
-lock.signIn	Logg på
-lock.otherAccount	Det er en annen konto. Logg på som %@ for å låse opp, eller logg av.
+lock.subtitle	Logg inn igjen for å åpne filene dine.
+lock.signIn	Logg inn
+lock.otherAccount	Det er en annen konto. Logg inn som %@ for å låse opp, eller logg ut.
 lock.status	Låst
 lock.selectOrAddAccount	Velg eller legg til konto
 lock.errorUnreachable	Kunne ikke nå %@. Kontroller tilkoblingen og prøv igjen.
-lockedSettings.note	%@ er låst. Konto- og serverinnstillinger kommer tilbake når du logger på igjen.
+lockedSettings.note	%@ er låst. Konto- og serverinnstillinger kommer tilbake når du logger inn igjen.
 lockedSettings.showLockScreen	Vis låseskjerm
-lockedSettings.accountFooter	Denne kontoen er låst, og økten er avsluttet. Logg på igjen fra låseskjermen for å se innstillingene og serverens.
-requireSignIn.footer	Når appen låses, logger du på serveren din for å åpne den igjen.
+lockedSettings.accountFooter	Denne kontoen er låst, og økten er avsluttet. Logg inn igjen fra låseskjermen for å se innstillingene og serverens.
+requireSignIn.footer	Når appen låses, logger du inn på serveren din for å åpne den igjen.
 requireSignIn.sectionLock	Lås når du forlater appen
 requireSignIn.appStart	Bare når appen starter på nytt
 requireSignIn.immediately	Umiddelbart
@@ -1553,7 +1570,7 @@ requireSignIn.oneMinute	Etter 1 minutt
 requireSignIn.fiveMinutes	Etter 5 minutter
 requireSignIn.keepOfflineFiles	Behold frakoblede filer
 requireSignIn.keepOfflineFilesFooter	Når dette er av, fjerner låsing også denne kontoens frakoblede filer og hurtigbufrede mapper fra denne enheten.
-shareUpload.locked	NextExplorer er låst. Åpne appen, logg på igjen og del på nytt.
+shareUpload.locked	NextExplorer er låst. Åpne appen, logg inn igjen og del på nytt.
 shareUpload.deferredTitle	Store filer venter
 shareUpload.deferredBody#one	Åpne NextExplorer for å laste opp %lld stor fil.
 shareUpload.deferredBody#other	Åpne NextExplorer for å laste opp %lld store filer.
@@ -1565,8 +1582,8 @@ shareUpload.accountSummary	%1$@ · %2$@
 shareUpload.readyCount	%1$lld av %2$lld filer klare
 shareUpload.unreachable	Kunne ikke nå %@. Opplastingen starter når serveren svarer.
 shareUpload.startedTitle	Opplastingen har startet
-requireSignIn.navigationTitle	Krev pålogging
-requireSignIn.toggle	Krev pålogging
+requireSignIn.navigationTitle	Krev innlogging
+requireSignIn.toggle	Krev innlogging
 
 # Mac empty state guides.
 emptyGuide.goToBrowse	Gå til Utforsk
@@ -1590,17 +1607,17 @@ emptyGuide.accessRulesHidden	%@ fjerner en mappe fra alle lister og søk.
 emptyGuide.readOnlyTitle	Denne mappen er skrivebeskyttet
 emptyGuide.readOnlyOpen	Filer som legges her, kan du åpne og laste ned.
 emptyGuide.readOnlyOpenOnly	Filer som legges her, kan du åpne.
-emptyGuide.readOnlyLocked	Opplasting, nye mapper, nytt navn og sletting er slått av for deg her.
+emptyGuide.readOnlyLocked	Opplasting, nye mapper, navnendring og sletting er slått av for deg her.
 emptyGuide.openAccessRules	Åpne %@
 settings.groupTheme	Tema
 settings.sectionFiles	Filer
 settings.groupFileLists	Fillister
 settings.groupPreviews	Forhåndsvisninger
 emptyGuide.trashTitle	Papirkurven er tom
-emptyGuide.trashRestore	Gjenopprett legger et objekt tilbake der det var, eller i en mappe du velger.
+emptyGuide.trashRestore	Gjenopprett legger et element tilbake der det var, eller i en mappe du velger.
 emptyGuide.trashShareLinks	Delingslenker slutter å virke mens filen ligger her.\nEn gjenoppretting kan hente dem tilbake.
 emptyGuide.browseDropTitle	Slipp filer her for å laste opp
-emptyGuide.browseRootUnassignedTitle	Ingen volumer er tildelt
+emptyGuide.browseRootUnassignedTitle	Ingen volumer ennå
 emptyGuide.browseRootUnassignedBody	En administrator tildeler deg volumer.\nLenker som andre deler med deg, finner du i Delt.
 emptyGuide.goToShared	Gå til Delt
 emptyGuide.browseRootNoVolumesTitle	Serveren har ingen volumer
@@ -1665,7 +1682,7 @@ emptyGuide.listFailedNetwork	Wi-Fi eller et annet nettverk er på
 emptyGuide.listFailedVPN	VPN er tilkoblet, hvis serveren trenger det
 emptyGuide.listFailedServer	Serveren kjører på %@
 emptyGuide.listFailedStep	%lld.
-emptyGuide.openOffline	Åpne Offline
+emptyGuide.openOffline	Åpne Frakoblet
 emptyGuide.listFailedOfflineTitle	Du er frakoblet
 emptyGuide.listFailedServerBody	Den kan være opptatt eller holde på å starte på nytt, så et nytt forsøk fungerer som regel.
 emptyGuide.listFailedNoAccessTitle	Du har ikke tilgang
@@ -1689,13 +1706,13 @@ emptyGuide.listFailedCertificateTitle	Sjekk klientsertifikatet ditt
 macSettings.addAccountOnHeader	Legg til en konto på
 macSettings.anotherServer	En annen server
 macSettings.anotherServerDetail	Skriv inn en serveradresse
-login.errorAccountAlreadyAdded	Du er allerede logget på som %@. Bytt til den kontoen i stedet.
+login.errorAccountAlreadyAdded	Du er allerede logget inn som %@. Bytt til den kontoen i stedet.
 common.saveFailed	Kunne ikke lagre. Prøv igjen.
 common.saveFailedTitle	Kunne ikke lagre
 common.loadFailedTitle	Kunne ikke laste
 common.unavailableTitle	Bare for administratorer
 dialog.keepFiles	Behold filer
-dialog.staySignedIn	Forbli pålogget
+dialog.staySignedIn	Forbli innlogget
 dialog.saveChangesTitle	Lagre endringene dine?
 dialog.dontRestore	Ikke gjenopprett
 dialog.keepInTrash	Behold i papirkurven
@@ -1712,7 +1729,7 @@ dialog.keepLog	Behold loggen
 dialog.keepToken	Behold token
 dialog.stayHere	Bli her
 dialog.keepDownloads	Behold nedlastinger
-dialog.keepCache	Behold buffer
+dialog.keepCache	Behold hurtigbuffer
 dialog.dontTrust	Ikke stol på
 dialog.stayOnAccount	Bli på denne kontoen
 dialog.keepLink	Behold lenke
@@ -1740,10 +1757,10 @@ login.trustCertificateMessage	«%1$@» viser et sertifikat som enheten din ikke 
 login.trustCertificateButton	Klarer og fortsett
 login.sessionEndedNotice	Økten din er avsluttet, så de frakoblede filene på denne enheten ble fjernet.\nFilene dine på serveren er trygge.
 login.forgotPasswordHint	Glemt det? Administratoren av serveren kan angi et nytt.
-login.lostCodesHint	Mistet kodene? Be administratoren av serveren om å tilbakestille totrinnsbekreftelsen.
+login.lostCodesHint	Mistet kodene? Be administratoren av serveren om å tilbakestille tofaktorautentiseringen.
 login.recoveryTitle	Skriv inn en gjenopprettingskode
 login.diagnosticsEmpty	Ingen innloggingsforsøk ennå
-settings.serverNeeds	krever %@
+settings.serverNeeds	Krever %@
 settings.serverVersionRow	Serverversjon
 settings.serverAddressRow	Adresse
 settings.serverNotAvailableHeader	Ikke tilgjengelig på denne serveren
@@ -1758,7 +1775,7 @@ common.defaultValue	Standard: %@
 common.pair	%1$@, %2$@
 common.expanded	Utvidet
 common.collapsed	Skjult
-common.emailPlaceholder	navn@eksempel.com
+common.emailPlaceholder	navn@example.com
 browse.searchEverywhereTitle	Ikke her?
 browse.searchEverywhereSubtitle	Søk etter «%@» i alle mapper
 transfers.title	Overføringer
@@ -1768,8 +1785,10 @@ transfers.retryAllFailed	Prøv alle mislykkede igjen
 transfers.cancelUploadsQuestion	Avbryte alle opplastinger?
 transfers.cancelDownloadsQuestion	Avbryte alle nedlastinger?
 transfers.cancelAllMessage	Ferdige filer beholdes.
-transfers.uploadProblems	%lld problemer stopper opplastingene
-transfers.downloadProblems	%lld problemer stopper nedlastingene
+transfers.uploadProblems#one	%lld problem stopper opplastingene
+transfers.uploadProblems#other	%lld problemer stopper opplastingene
+transfers.downloadProblems#one	%lld problem stopper nedlastingene
+transfers.downloadProblems#other	%lld problemer stopper nedlastingene
 transfers.reviewCertificate	Se gjennom sertifikat
 textPreview.saveFailedMessage	Endringene dine er fortsatt her.
 textPreview.conflictMessageNoVersions	Hvis du beholder din versjon, går endringene på serveren tapt. Eller forkast endringene dine og last inn filen fra serveren.
@@ -1796,7 +1815,7 @@ settings.toggleShowExtensionWhenRenaming	Vis filendelse ved navnendring
 settings.toggleShowExtensionWhenRenamingInfo	Feltene for navnendring skjuler filendelsen, for eksempel .pdf, og setter den på igjen ved lagring, slik at et nytt navn ikke endrer filtypen ved en feil. Slå på for å se og redigere endelsen.
 settings.toggleShowExtensionWhenRenamingHint	Når dette er av, kan ikke en omdøping endre filtypen ved et uhell.
 settings.serverFeaturesHeader	Funksjoner
-settings.storageFootnoteDevice	Tømming av bufferen påvirker bare denne enheten; ingenting på serveren endres.
+settings.storageFootnoteDevice	Tømming av hurtigbufferen påvirker bare denne enheten; ingenting på serveren endres.
 settings.sectionPasting	Innliming
 settings.moreAccountsBadge	+%lld
 settings.switchAccountTitle	Bytte konto?
@@ -1841,7 +1860,7 @@ browse.transferCopiedTo#other	%1$lld elementer kopiert til %2$@
 shared.statOpened	Åpnet
 createShare.passwordNeedsLink	Bare for lenker som alle kan åpne
 uploadSettings.chunkedEnablePlain	Store filer sendes i deler. Nyttig bak en proxy som begrenser filstørrelsen.
-ffmpegSettings.serverPathHelp	Skriv inn banene slik serveren ser dem, fra den første /. Kjører serveren i Docker, må programmet også ligge i containeren.
+ffmpegSettings.serverPathHelp	Skriv inn stiene slik serveren ser dem, fra den første /. Kjører serveren i Docker, må programmet også ligge i containeren.
 searchIndexSettings.purpose	Søk i dokumenter, og velg mapper som skal hoppes over.
 folderSizeSettings.purpose	Vis hvor store mapper er, og velg mapper som skal hoppes over.
 activityLog.clearButton	Tøm
@@ -1850,7 +1869,7 @@ trashSettings.tiersPlain	Deretter beholdes én versjon per uke. Når du redigere
 settings.sectionSorting	Sortering
 login.helpShort	Hjelp
 login.logShort	Logg
-lock.reason	Låst av «Krev pålogging». Logg inn igjen for å åpne filene dine.
+lock.reason	Låst av «Krev innlogging». Logg inn igjen for å åpne filene dine.
 browse.searchHitInText	I tekst
 browse.searchHitInBoth	I navn og tekst
 browse.searchHitLine	linje %lld
@@ -1863,7 +1882,7 @@ trash.deletedForGoodIn#other	Slettes for godt om %lld dager
 trash.restoreItems#one	Gjenopprett %lld element
 trash.restoreItems#other	Gjenopprett %lld elementer
 serverTools.cannotOpenFormats	Kan ikke åpne %@-filer
-serverTools.purposeFfmpeg	Lager miniatyrer og forhåndsvisninger av videoer.
+serverTools.purposeFfmpeg	Lager miniatyrbilder og forhåndsvisninger av videoer.
 serverTools.purposeFfprobe	Leser lengde, størrelse og format på videoer og musikk.
 serverTools.purposeRipgrep	Søker etter ord i filer.
 serverTools.purposeRsync	Kopierer og flytter store mapper.

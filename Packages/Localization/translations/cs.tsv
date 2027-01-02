@@ -71,7 +71,10 @@ browse.actionExtract	Rozbalit
 browse.actionExtractHere	Rozbalit sem
 browse.actionVersions	Verze
 browse.actionShowAllVersions	Zobrazit všechny verze
-browse.downloadAsTitle	Stáhnout položky (%lld) jako
+browse.downloadAsTitle#one	Stáhnout %lld položku jako
+browse.downloadAsTitle#few	Stáhnout %lld položky jako
+browse.downloadAsTitle#many	Stáhnout %lld položky jako
+browse.downloadAsTitle#other	Stáhnout %lld položek jako
 browse.downloadOneArchive	Jeden archiv
 browse.downloadSeparateFiles	Samostatné soubory
 browse.downloadSeparateFilesHint	Každá složka přijde jako vlastní ZIP.
@@ -95,12 +98,18 @@ browse.actionNewFile	Vytvořit soubor
 browse.newFileTypeHint	Použijte typ souboru, který editor otevře, například .txt, .md nebo .js.
 browse.deleteConfirmTitle	Smazat?
 browse.deleteConfirmOne	Smazat „%@“?
-browse.deleteConfirmMany	Smazat položky (%lld)?
+browse.deleteConfirmMany#one	Smazat %lld položku?
+browse.deleteConfirmMany#few	Smazat %lld položky?
+browse.deleteConfirmMany#many	Smazat %lld položky?
+browse.deleteConfirmMany#other	Smazat %lld položek?
 browse.deleteMessage	Tuto akci nelze vrátit zpět.
 browse.deleteLinkedSharesOne	Tím se odebere také 1 odkaz ke sdílení, který sem vede.
-browse.deleteLinkedSharesMany	Tím se odeberou také odkazy ke sdílení, které sem vedou (%lld).
+browse.deleteLinkedSharesMany#one	Tím se odebere také %lld odkaz ke sdílení, který sem vede.
+browse.deleteLinkedSharesMany#few	Tím se odeberou také %lld odkazy ke sdílení, které sem vedou.
+browse.deleteLinkedSharesMany#many	Tím se odebere také %lld odkazu ke sdílení, které sem vedou.
+browse.deleteLinkedSharesMany#other	Tím se odebere také %lld odkazů ke sdílení, které sem vedou.
 browse.searchNoMatchesInFolder	Žádné shody pro „%@“
-browse.searchEverywhere	Hledat všude
+browse.searchEverywhere	Hledat ve všech složkách
 browse.searchFailed	Hledání se nezdařilo. Zkontrolujte připojení a zkuste to znovu.
 browse.progressExtracting	Rozbalování…
 browse.archivePasswordTitle	Vyžadováno heslo
@@ -136,7 +145,10 @@ browse.destinationPickerNoRights	Sem tyto položky přidat nemůžete
 browse.destinationPickerChooseFolder	Vyberte složku
 browse.actionMove	Přesunout
 browse.actionPaste	Vložit
-browse.actionPasteCount	Vložit položky (%lld)
+browse.actionPasteCount#one	Vložit %lld položku
+browse.actionPasteCount#few	Vložit %lld položky
+browse.actionPasteCount#many	Vložit %lld položky
+browse.actionPasteCount#other	Vložit %lld položek
 browse.actionPasteHere	Vložit sem
 browse.readyToPaste	Připraveno ke vložení
 browse.readyToMove	Připraveno k přesunu
@@ -156,7 +168,10 @@ browse.transferConflictTitle	Nahradit položky?
 browse.transferConflictTitleOne	Nahradit „%@“?
 browse.transferConflictMessageOne	„%@“ v této složce již existuje.
 browse.transferConflictMessageNamed	V této složce už existuje.
-browse.transferConflictMessageMany	Položky, které již v této složce existují: %lld.
+browse.transferConflictMessageMany#one	V této složce už je %lld položka se stejným názvem.
+browse.transferConflictMessageMany#few	V této složce už jsou %lld položky se stejným názvem.
+browse.transferConflictMessageMany#many	V této složce už je %lld položky se stejným názvem.
+browse.transferConflictMessageMany#other	V této složce už je %lld položek se stejným názvem.
 browse.transferConflictReplace	Nahradit
 browse.transferConflictKeepBoth	Ponechat obě
 browse.actionOpenInBrowser	Otevřít v prohlížeči
@@ -211,7 +226,10 @@ uploads.cameraDeniedMessage	Povolte v Nastavení přístup k fotoaparátu, abyst
 uploads.destinationTitle	Nahrát do
 uploads.destinationConfirm	Nahrát sem
 uploads.reviewTitleOne	Nahrát 1 soubor
-uploads.reviewTitleMany	Nahrát soubory (%lld)
+uploads.reviewTitleMany#one	Nahrát %lld soubor
+uploads.reviewTitleMany#few	Nahrát %lld soubory
+uploads.reviewTitleMany#many	Nahrát %lld souboru
+uploads.reviewTitleMany#other	Nahrát %lld souborů
 uploads.reviewSameName	Stejný název
 uploads.reviewSameNameNote	Některé soubory mají stejný název. Přejmenujte jeden nebo ho odeberte.
 uploads.reviewSectionPath	Složka
@@ -232,11 +250,20 @@ uploads.discardMessage	Přidané soubory nebudou nahrány.
 uploads.discardConfirm	Zahodit
 uploads.statusWaiting	Čeká
 uploads.barTitleOne	Nahrávání: %@
-uploads.barTitleMany	Nahrávání souborů: %lld
+uploads.barTitleMany#one	Nahrává se %lld soubor
+uploads.barTitleMany#few	Nahrávají se %lld soubory
+uploads.barTitleMany#many	Nahrává se %lld souboru
+uploads.barTitleMany#other	Nahrává se %lld souborů
 uploads.barFailedOne	1 nahrávání se nezdařilo
-uploads.barFailedMany	Nezdařená nahrávání: %lld
+uploads.barFailedMany#one	%lld nahrávání se nezdařilo
+uploads.barFailedMany#few	%lld nahrávání se nezdařila
+uploads.barFailedMany#many	%lld nahrávání se nezdařilo
+uploads.barFailedMany#other	%lld nahrávání se nezdařilo
 uploads.complete	Nahrávání dokončeno
-uploads.completeMany	Nahráno souborů: %lld
+uploads.completeMany#one	Nahrán %lld soubor
+uploads.completeMany#few	Nahrány %lld soubory
+uploads.completeMany#many	Nahráno %lld souboru
+uploads.completeMany#other	Nahráno %lld souborů
 uploads.failedGeneric	Tento soubor se nepodařilo nahrát.
 uploads.clear	Vymazat
 uploads.emptyList	Zatím žádná nahrávání.
@@ -281,6 +308,7 @@ shared.canEdit	může upravovat
 shared.viewOnly	jen zobrazení
 shared.statusPassword	heslo
 shared.neverExpires	nikdy nevyprší
+shared.neverOpened	Zatím ne
 shared.expiresUntil	do %@
 shared.fromSharer	Od %@
 shared.statusStep	%1$@ · %2$@
@@ -353,9 +381,9 @@ createShare.fieldExpires	Vyprší
 createShare.submit	Vytvořit odkaz ke sdílení
 createShare.loadingUsers	Načítání uživatelů…
 createShare.noOtherUsers	Nejsou další uživatelé, se kterými lze sdílet.
-createShare.createdBanner	Odkaz ke sdílení byl úspěšně vytvořen!
+createShare.createdBanner	Odkaz ke sdílení vytvořen
 createShare.viewInShared	Zobrazit ve Sdílených
-createShare.directLinkMode	Otevřít jako
+createShare.directLinkMode	Otevírá se jako
 createShare.directFolderLink	Přímý odkaz na ZIP složky
 createShare.directFileLink	Přímý odkaz na soubor
 createShare.summaryAccess	Přístup
@@ -466,7 +494,7 @@ activityLog.off	Protokol je vypnutý, takže se nic nezaznamenává.
 activityLog.none	Zatím nic nezaznamenáno
 activityLog.noMatches	Těmto filtrům nic neodpovídá.
 activityLog.filterAction	Aktivita
-activityLog.anyAction	Jakákoli aktivita
+activityLog.anyAction	Libovolná aktivita
 activityLog.filterOutcome	Výsledek
 activityLog.anyOutcome	Libovolný výsledek
 activityLog.outcomeOk	Úspěšné
@@ -481,8 +509,8 @@ activityLog.more	Zobrazit další
 activityLog.refusedSuffix	Odmítnuto
 activityLog.fromAddress	Z adresy %@
 activityLog.unavailable	Protokol aktivity je dostupný pouze správcům.
-activityLog.action.signIn	Přihlásit se
-activityLog.action.signOut	Odhlásit se
+activityLog.action.signIn	Přihlášení
+activityLog.action.signOut	Odhlášení
 activityLog.action.accountPassword	Heslo změněno
 activityLog.action.accountTwoFactor	Dvoufázové ověření změněno
 activityLog.action.accountPasskey	Přístupový klíč změněn
@@ -504,7 +532,7 @@ trashSettings.navigationTitle	Pravidla koše a verzí
 trashSettings.subtitle	Smazané položky a dřívější verze souborů se uchovávají ve vyhrazeném místě na vlastním svazku a odstraňují se po uplynutí doby uchování nebo když je toto místo potřeba.
 trashSettings.trashHeader	Koš
 trashSettings.enabled	Posílat smazané položky do koše
-trashSettings.enabledHelp	Když je vypnuto, smazání položky odstraní trvale. Položky, které už v koši jsou, stále vyprší.
+trashSettings.enabledHelp	Když je vypnuto, smazání položky odstraní trvale. Položky, které už v koši jsou, se po uplynutí doby uchování stejně odstraní.
 trashSettings.retention	Doba uchování
 trashSettings.retentionHelp	Od 1 do 3650 dnů.
 trashSettings.maxPercent	Podíl každého svazku
@@ -523,9 +551,9 @@ trashSettings.dailyDays	Poté jednu za den
 trashSettings.maxPerFile	Nejvýše verzí na soubor
 trashSettings.maxPerFileSummary	Nejvýše verzí na soubor: %lld
 trashSettings.checkpointMinutes	Doba mezi verzemi v Office
-trashSettings.tiersHelp	Po těchto stupních se uchovává jedna verze týdně. Editační relace v Office zanechá jednu verzi a kontrolní bod nejvýše takto často. Připnuté verze se neprořeďují a nepočítají se do limitu na soubor.
-trashSettings.versionsInvalid	Zkontrolujte hodnoty: 1 až 720 hodin, 1 až 365 dnů na hodinu, 1 až 3650 dnů na den, 1 až 1000 verzí na soubor, kontrolní bod od 1 do 1440 minut.
-trashSettings.sharedSpace	Verze a koš sdílejí vyhrazené místo každého svazku. Když ho dochází, odcházejí nejdřív starší verze, pak položky koše, pak poslední verze každého souboru a nakonec připnuté verze.
+trashSettings.tiersHelp	Po těchto stupních se uchovává jedna verze týdně. Editační relace v Office zanechá jednu verzi a kontrolní bod nejvýše takto často. Uchované verze se neprořeďují a nepočítají se do limitu na soubor.
+trashSettings.versionsInvalid	Zkontrolujte hodnoty: 1 až 720 hodin, hodinové verze 1 až 365 dnů, denní verze 1 až 3650 dnů, 1 až 1000 verzí na soubor, kontrolní bod od 1 do 1440 minut.
+trashSettings.sharedSpace	Verze a koš sdílejí vyhrazené místo každého svazku. Když ho dochází, odcházejí nejdřív starší verze, pak položky koše, pak poslední verze každého souboru a nakonec uchované verze.
 trashSettings.saveButton	Uložit změny
 trashSettings.discardButton	Zahodit
 trashSettings.unavailable	Nastavení koše a verzí je dostupné pouze správcům.
@@ -554,7 +582,7 @@ trashSettings.eventAdopted	„%@“ bylo obnoveno po přerušení
 trashSettings.eventLost	U „%@“ chyběl obsah
 trashSettings.eventFailed	„%@“ se nepodařilo odebrat
 trashSettings.eventBreaker	Najednou chybí příliš mnoho položek: nic se nezměnilo
-trashSettings.eventForgotten	„%@“ byl správcem zapomenut
+trashSettings.eventForgotten	Správce odebral „%@“ ze záznamů
 trashSettings.eventVersionEvicted	Verze „%@“ byla odebrána, aby se uvolnilo místo
 trashSettings.eventVersionFailed	Verzi se nepodařilo odebrat
 trashSettings.eventVersionLost	U verze chyběl obsah
@@ -590,17 +618,17 @@ versionedFiles.previous	Předchozí
 versionedFiles.next	Další
 versionedFiles.pageRange	%1$lld až %2$lld z %3$lld
 accessRules.navigationTitle	Pravidla přístupu ke složkám
-accessRules.subtitle	Pravidlo mění, co lze v jedné složce dělat. Jen pro čtení brání změnám. Skrytá odebere složku ze seznamů.
+accessRules.subtitle	Pravidlo mění, co lidé mohou v jedné složce dělat. „Pouze pro čtení“ brání změnám. „Skrytá“ odebere složku z jejich seznamů.
 accessRules.addRule	Přidat pravidlo
 accessRules.errorPath	„%@“ není cesta ke složce uvnitř svazku.
-accessRules.empty	Nejsou nastavena žádná pravidla přístupu
-accessRules.emptyHint	Přidejte pravidlo, které přepíše přístup k cestě.
+accessRules.empty	Zatím žádná pravidla přístupu
+accessRules.emptyHint	Přidejte pravidlo, které změní přístup k určité cestě.
 accessRules.pathLabel	Cesta
 accessRules.pathPlaceholder	Documents/Reports
 accessRules.recursive	Použít na podsložky
 accessRules.permissionReadWrite	Čtení a zápis
 accessRules.permissionReadOnly	Pouze pro čtení
-accessRules.permissionHidden	Skryté
+accessRules.permissionHidden	Skrytá
 accessRules.remove	Odebrat
 accessRules.removeMessage	Pro „%@“ bude znovu platit obvyklý přístup.
 accessRules.removeTitle	Odstranit toto pravidlo?
@@ -636,11 +664,11 @@ settings.toggleShowThumbnails	Zobrazit miniatury
 settings.toggleShowExtensions	Zobrazit přípony souborů
 settings.toggleShowTabLabels	Zobrazit popisky karet
 settings.toggleKeepClipboard	Ponechat položky po vložení
-settings.toggleKeepClipboardSubtitle	Zkopírované položky zůstanou připravené k vložení do jiné složky. Přesunuté položky se vždy vymažou.
+settings.toggleKeepClipboardSubtitle	Zkopírované položky zůstanou připravené k vložení do jiné složky. Vyjmuté položky se ze schránky vždy odeberou.
 settings.rowDateFormat	Formát data
 settings.rowLanguage	Jazyk
 settings.rowThumbnailSize	Velikost mřížky
-settings.rowRemoveAllDownloads	Odebrat všechna stažení
+settings.rowRemoveAllDownloads	Odebrat všechny stažené soubory
 settings.rowClearCache	Vymazat mezipaměť
 settings.rowOpenSourceLicenses	Licence open source
 settings.rowPrivacyPolicy	Zásady ochrany osobních údajů
@@ -652,7 +680,7 @@ settings.rowServer	Server
 settings.rowBranding	Název a logo
 settings.storageFootnote	Týká se jen tohoto zařízení. Na serveru se nic nesmaže.
 settings.storageFootnoteMac	Vymazání mezipaměti se týká jen tohoto Macu; na serveru se nic nemění.
-settings.removeAllDownloadsTitle	Odebrat všechna stažení?
+settings.removeAllDownloadsTitle	Odebrat všechny stažené soubory?
 settings.removeAllDownloadsConfirm	Odebrat vše
 settings.removeAllDownloadsMessage	Smaže stažené soubory uložené v aplikaci na tomto zařízení. Offline soubory zůstanou a na serveru zůstane vše.
 settings.clearCacheTitle	Vymazat mezipaměť?
@@ -730,8 +758,8 @@ permissions.scopeOthers	Ostatní
 permissions.rightRead	Čtení
 permissions.rightWrite	Zápis
 permissions.rightExecute	Spuštění
-permissions.rightOpen	Otevřít
-permissions.rightRun	Spustit
+permissions.rightOpen	Otevření
+permissions.rightRun	Spuštění
 permissions.scopeEveryone	Všichni
 archive.emptyFolder	Tato složka je prázdná
 archive.emptyArchive	Tento archiv je prázdný
@@ -744,7 +772,7 @@ archive.tooManyEntries	Tento archiv obsahuje příliš mnoho položek na otevře
 archive.entryEncrypted	Tento soubor je zašifrovaný a nelze jej zobrazit.
 archive.emptyArchiveHint	Není v něm nic k otevření ani rozbalení.
 gallery.loadFailed	Tento obrázek se nepodařilo načíst.
-gallery.passwordProtected	Tento dokument je chráněný heslem
+gallery.passwordProtected	Tento dokument je chráněný. Otevřete ho zadáním hesla.
 gallery.passwordInvalid	Nesprávné heslo.
 gallery.loadFailedTitle	%@ se nepodařilo načíst
 gallery.decodeFailed	Soubor může být poškozený nebo ve formátu, který tento Mac neumí přečíst.
@@ -761,7 +789,7 @@ userManagement.emptyList	Zatím žádní uživatelé
 userManagement.clearSearch	Vymazat hledání
 userManagement.noSearchMatches	Žádní uživatelé neodpovídají „%@“
 userManagement.sortType	Role
-userManagement.sortName	Název
+userManagement.sortName	Jméno
 userManagement.sortEmail	E-mail
 userManagement.tabProfile	Profil
 userManagement.tabSecurity	Zabezpečení
@@ -840,10 +868,10 @@ userDetail.removeUserTitle	Odebrat uživatele?
 userDetail.removeUserMessage	%@ okamžitě ztrácí přístup. Jeho soubory na serveru se nemažou.
 userDetail.sectionAccountRecovery	Obnovení účtu
 userDetail.lockTitle	Zámek přihlášení
-userDetail.lockedUntil	Uzamčeno po příliš mnoha neúspěšných pokusech o přihlášení do %@.
+userDetail.lockedUntil	Uzamčeno do %@ po příliš mnoha neúspěšných pokusech o přihlášení.
 userDetail.lockRelease	Odemknout
 userDetail.twoFactorTitle	Dvoufázové ověření
-userDetail.twoFactorOn	Zapnuto. Resetujte ho, pokud uživatel ztratil zařízení i obnovovací kódy.
+userDetail.twoFactorOn	Zapnuto. Resetujte ho, pokud uživatel ztratil zařízení i záložní kódy.
 userDetail.twoFactorReset	Resetovat dvoufázové ověření
 userDetail.passkeysTitle	Přístupové klíče
 userDetail.passkeysSubtitle	Odebere všechny přístupové klíče. Uživatel může přidat nový, až se přihlásí jiným způsobem.
@@ -926,7 +954,7 @@ changePassword.errorMinLength	Použijte alespoň znaků: %lld.
 changePassword.errorMismatch	Hesla se neshodují.
 changePassword.wrongCurrent	Aktuální heslo není správné.
 twoFactor.navigationTitle	Dvoufázové ověření
-twoFactor.offIntro	Přidejte při přihlášení druhý krok. Po zadání hesla zadáte kód z ověřovací aplikace.
+twoFactor.offIntro	Po zadání hesla zadáte kód z ověřovací aplikace.
 twoFactor.turnOnButton	Zapnout
 twoFactor.stepAddKey	Přidejte klíč do aplikace
 twoFactor.openAppButton	Otevřít v ověřovací aplikaci
@@ -953,10 +981,10 @@ twoFactor.passwordTurnOffIntro	Zadejte heslo, abyste vypnuli dvoufázové ověř
 twoFactor.passwordField	Heslo
 twoFactor.passwordConfirmButton	Získat nové kódy
 twoFactor.manageButton	Spravovat
-twoFactor.lowCodes#one	Zbývá už jen %lld kód pro obnovení
-twoFactor.lowCodes#few	Zbývají už jen %lld kódy pro obnovení
-twoFactor.lowCodes#many	Zbývá už jen %lld kódu pro obnovení
-twoFactor.lowCodes#other	Zbývá už jen %lld kódů pro obnovení
+twoFactor.lowCodes#one	Zbývá už jen %lld záložní kód
+twoFactor.lowCodes#few	Zbývají už jen %lld záložní kódy
+twoFactor.lowCodes#many	Zbývá už jen %lld záložního kódu
+twoFactor.lowCodes#other	Zbývá už jen %lld záložních kódů
 twoFactor.leaveCodesTitle	Odejít bez uložení kódů?
 twoFactor.leaveCodesMessage	Znovu se nezobrazí. Pokud ztratíte ověřovací aplikaci, bez nich se nepřihlásíte.
 twoFactor.leaveCodesConfirm	Odejít
@@ -1041,7 +1069,10 @@ browse.nameErrorReserved	Tento název používá server. Zvolte jiný.
 browse.nameErrorSeparators	Název nesmí obsahovat / ani \.
 browse.searchTooShort	Pro hledání v podsložkách zadejte alespoň znaků: %lld.
 browse.searchStoppedEarly	Hledání se zastavilo na časovém limitu. Toto jsou dosud nalezené výsledky.
-browse.searchFirstOnly	Zobrazují se první výsledky: %lld.
+browse.searchFirstOnly#one	Zobrazuje se první %lld výsledek.
+browse.searchFirstOnly#few	Zobrazují se první %lld výsledky.
+browse.searchFirstOnly#many	Zobrazuje se prvních %lld výsledku.
+browse.searchFirstOnly#other	Zobrazuje se prvních %lld výsledků.
 browse.searchShowMore	Zobrazit další
 browse.searchMatchedByName	Název
 browse.searchInFolder	Ve složce %@
@@ -1077,7 +1108,7 @@ tipJar.errorLoad	Možnosti spropitného se nepodařilo načíst. Zkuste to pros�
 tipJar.errorPurchase	Nákup se nezdařil. Zkuste to prosím znovu.
 tipJar.pending	Čeká se na schválení. Platba proběhne po schválení.
 offline.sectionTitle	Offline
-offline.settingsRow	Stáhnout soubory pro offline použití
+offline.settingsRow	Ponechat soubory offline
 offline.footnote	Stažené soubory se otevřou i bez připojení.
 offline.available	Offline dostupné: %@
 offline.removeRow	Odebrat offline soubory
@@ -1087,7 +1118,7 @@ offline.preparing	Příprava…
 offline.downloadingName	Stahování: %@
 offline.progressCount	%lld z %lld souborů
 offline.downloadFailed	Offline stahování se nepodařilo dokončit.
-offline.selectionTitle	Stáhnout pro offline
+offline.selectionTitle	Ponechat offline
 offline.selectionEmpty	Tato složka je prázdná
 offline.selectionLoadFailed	Tuto složku se nepodařilo načíst.
 offline.selectionEstimate	Odhadovaná velikost stažení
@@ -1105,14 +1136,17 @@ offline.tunnelSpeedNote	Připojení k serveru přes vzdálený tunel může stah
 menu.about	O aplikaci NextExplorer
 menu.rateApp	Ohodnotit NextExplorer
 menu.support	Podpora NextExploreru
-menu.redo	Znovu
-menu.undo	Zpět
+menu.redo	Opakovat
+menu.undo	Vrátit zpět
 settings.sectionSupport	Podpora
 settings.rowRateApp	Ohodnotit NextExplorer
 settings.rowSupport	Nápověda a podpora
 menu.refresh	Obnovit
 browse.downloadSavedTo	Uloženo do: %@
-browse.downloadSavedAllTo	Uloženo položek: %1$lld do: %2$@
+browse.downloadSavedAllTo#one	%1$lld položka uložena do: %2$@
+browse.downloadSavedAllTo#few	%1$lld položky uloženy do: %2$@
+browse.downloadSavedAllTo#many	%1$lld položky uloženo do: %2$@
+browse.downloadSavedAllTo#other	%1$lld položek uloženo do: %2$@
 openWith.openIn	Otevřít v %@
 openWith.openWith	Otevřít v aplikaci
 openWith.viewAsText	Zobrazit jako text
@@ -1120,8 +1154,11 @@ openWith.failed	Tento soubor se nepodařilo otevřít.
 browse.showInFinder	Zobrazit ve Finderu
 browse.showInEnclosingFolder	Zobrazit v nadřazené složce
 browse.actionCut	Vyjmout
-browse.clipboardCutOne	%@ je připraveno k přesunu
-browse.clipboardCutMany	Položky připravené k přesunu: %lld
+browse.clipboardCutOne	Připraveno k přesunu: %@
+browse.clipboardCutMany#one	%lld položka připravená k přesunu
+browse.clipboardCutMany#few	%lld položky připravené k přesunu
+browse.clipboardCutMany#many	%lld položky připraveno k přesunu
+browse.clipboardCutMany#other	%lld položek připravených k přesunu
 menu.enclosingFolder	Nadřazená složka
 common.more	Více
 openWith.print	Tisk
@@ -1144,11 +1181,20 @@ downloadQueue.emptyHint	Soubory, které stahujete, se zde zobrazují s průběhe
 downloadQueue.statusSaved	Uloženo
 downloadQueue.cancelAll	Zrušit všechna stahování
 downloadQueue.barFailedOne	1 stahování se nezdařilo
-downloadQueue.barFailedMany	Nezdařená stahování: %lld
+downloadQueue.barFailedMany#one	%lld stahování se nezdařilo
+downloadQueue.barFailedMany#few	%lld stahování se nezdařila
+downloadQueue.barFailedMany#many	%lld stahování se nezdařilo
+downloadQueue.barFailedMany#other	%lld stahování se nezdařilo
 downloadQueue.barTitleOne	Stahování: %@
-downloadQueue.barTitleMany	Stahování položek: %lld
+downloadQueue.barTitleMany#one	Stahuje se %lld položka
+downloadQueue.barTitleMany#few	Stahují se %lld položky
+downloadQueue.barTitleMany#many	Stahuje se %lld položky
+downloadQueue.barTitleMany#other	Stahuje se %lld položek
 downloadQueue.savedOne	Uloženo do Stažených
-downloadQueue.savedMany	Položky uložené do Stažených: %lld
+downloadQueue.savedMany#one	%lld položka uložena do složky Stažené
+downloadQueue.savedMany#few	%lld položky uloženy do složky Stažené
+downloadQueue.savedMany#many	%lld položky uloženo do složky Stažené
+downloadQueue.savedMany#other	%lld položek uloženo do složky Stažené
 downloadQueue.bytesOf	%1$@ z %2$@
 downloadQueue.timeLeft	Zbývá: %@
 browse.sectionPersonal	Osobní
@@ -1205,9 +1251,9 @@ fileInfo.versionSaveCopy	Uložit jako kopii
 fileInfo.versionRename	Přejmenovat
 fileInfo.renameTitle	Přejmenovat verzi
 fileInfo.renamePlaceholder	Název verze
-fileInfo.versionPin	Ponechat tuto verzi
-fileInfo.versionUnpin	Přestat ponechávat tuto verzi
-fileInfo.versionKept	Ponechána
+fileInfo.versionPin	Uchovat tuto verzi
+fileInfo.versionUnpin	Tuto verzi už neuchovávat
+fileInfo.versionKept	Uchovaná
 fileInfo.versionRestored	Obnovena dřívější verze souboru %@.
 fileInfo.versionReplace	Nahradit jiný soubor
 fileInfo.replaceTitle	Nahradit tento soubor?
@@ -1328,7 +1374,7 @@ settings.uploadDefaultsRow	Sdílení do NextExploreru
 settings.uploadDefaultsFolder	Výchozí složka
 settings.uploadDefaultsFolderNone	Vždy se zeptat
 settings.uploadDefaultsWithoutAsking	Nahrát bez ptaní
-settings.uploadDefaultsFooter	Fotky a soubory, které sdílíte do NextExploreru z jiných aplikací, začínají v této složce. Když je zapnuto Nahrát bez ptaní, nahrají se přímo sem.
+settings.uploadDefaultsFooter	Fotky a soubory, které sdílíte do NextExploreru z jiných aplikací, začínají v této složce. Když je zapnuto „Nahrát bez ptaní“, nahrají se přímo sem.
 settings.uploadDefaultsClear	Vždy se zeptat
 common.change	Změnit
 common.add	Přidat
@@ -1373,7 +1419,7 @@ trashSettings.maxSizeInvalid	Zadejte velikost větší než 0, nebo pole nechte 
 versionedFiles.refresh	Obnovit
 browse.actionKeepOffline	Ponechat offline
 downloadQueue.savedToPhotos	Uloženo do Fotek
-downloadQueue.savedToDevice	Uloženo do zařízení
+downloadQueue.savedToDevice	Staženo
 downloadQueue.photosAccessDenied	Povolte v Nastavení přístup k Fotkám, abyste mohli ukládat obrázky a videa.
 downloadQueue.photosSaveFailed	Nepodařilo se přidat do Fotek.
 downloadQueue.failedGeneric	Tento soubor se nepodařilo stáhnout.
@@ -1391,8 +1437,11 @@ search.fromAllFolders	Výsledky ze všech složek
 search.onlyFolder	Jen %@
 offline.tabEmpty	Zatím není nic dostupné offline. U souboru nebo složky zvolte „Ponechat offline“.
 offline.removeItemTitle	Odebrat „%@“ z tohoto zařízení?
-offline.removeItemsTitle	Odebrat z tohoto zařízení %lld položek?
-offline.removeItemMessage	Tím se smažou soubory uložené pro offline použití na tomto zařízení. Vaše soubory na serveru se nezmění.
+offline.removeItemsTitle#one	Odebrat z tohoto zařízení %lld položku?
+offline.removeItemsTitle#few	Odebrat z tohoto zařízení %lld položky?
+offline.removeItemsTitle#many	Odebrat z tohoto zařízení %lld položky?
+offline.removeItemsTitle#other	Odebrat z tohoto zařízení %lld položek?
+offline.removeItemMessage	Kopie v tomto zařízení se smaže. Vaše soubory na serveru se nezmění.
 offline.shareNotKept	Tyto soubory zatím nejsou v tomto zařízení.
 browse.actionRemoveFromOffline	Odebrat z offline
 offline.rowUpdating	Aktualizace…
@@ -1429,10 +1478,10 @@ trash.reasonZoneRoot	Celý svazek nelze přesunout do jeho vlastního koše.
 trash.reasonZoneUnwritable	Do koše jeho svazku nelze zapisovat.
 trash.reasonNoZone	Není na místě, které má koš.
 trash.reasonUnknown	Server neuvedl důvod.
-trash.deleteLinkedShares#one	Obsah má sdílené odkazy (počet: %lld). Dokud je obsah v koši, nefungují, a při obnovení je lze vrátit.
-trash.deleteLinkedShares#few	Obsah má sdílené odkazy (počet: %lld). Dokud je obsah v koši, nefungují, a při obnovení je lze vrátit.
-trash.deleteLinkedShares#many	Obsah má sdílené odkazy (počet: %lld). Dokud je obsah v koši, nefungují, a při obnovení je lze vrátit.
-trash.deleteLinkedShares#other	Obsah má sdílené odkazy (počet: %lld). Dokud je obsah v koši, nefungují, a při obnovení je lze vrátit.
+trash.deleteLinkedShares#one	Obsah má %lld odkaz ke sdílení. Dokud je obsah v koši, odkaz nefunguje a při obnovení ho lze vrátit.
+trash.deleteLinkedShares#few	Obsah má odkazy ke sdílení (počet: %lld). Dokud je obsah v koši, nefungují, a při obnovení je lze vrátit.
+trash.deleteLinkedShares#many	Obsah má odkazy ke sdílení (počet: %lld). Dokud je obsah v koši, nefungují, a při obnovení je lze vrátit.
+trash.deleteLinkedShares#other	Obsah má odkazy ke sdílení (počet: %lld). Dokud je obsah v koši, nefungují, a při obnovení je lze vrátit.
 trash.keptTitle	Nelze přesunout do koše
 trash.keptTooLarge	„%1$@“ má %2$@, víc než %3$@, které pojme koš jeho svazku.
 trash.keptReason	„%1$@“ je stále ve své složce. %2$@
@@ -1454,7 +1503,7 @@ trash.lastDay	Poslední den
 trash.locationPersonal	Osobní složka
 trash.locationUnknown	Neznámé umístění
 trash.deletedByYou	Vy
-trash.deletedByShareLink	Sdílený odkaz
+trash.deletedByShareLink	Odkaz ke sdílení
 trash.deletedByUnknown	Neznámý
 trash.deletedBy	Smazal(a): %@
 trash.deletedThroughShareLink	Smazáno přes odkaz ke sdílení
@@ -1510,24 +1559,24 @@ trash.failureCancelled	Obnovení se zastavilo dřív, než se k němu dostalo.
 trash.failureUnknown	Server položku nedokázal obnovit. Zkuste to znovu.
 trash.sharesBadge	Mělo odkazy ke sdílení
 trash.sharesChooseTitle	Obnovit i odkazy ke sdílení?
-trash.sharesChooseMessage#one	K obnovovanému obsahu patřily sdílené odkazy (počet: %lld). Od smazání nefungují.
-trash.sharesChooseMessage#few	K obnovovanému obsahu patřily sdílené odkazy (počet: %lld). Od smazání nefungují.
-trash.sharesChooseMessage#many	K obnovovanému obsahu patřily sdílené odkazy (počet: %lld). Od smazání nefungují.
-trash.sharesChooseMessage#other	K obnovovanému obsahu patřily sdílené odkazy (počet: %lld). Od smazání nefungují.
+trash.sharesChooseMessage#one	K obnovovanému obsahu patřil %lld odkaz ke sdílení. Od smazání nefunguje.
+trash.sharesChooseMessage#few	K obnovovanému obsahu patřily odkazy ke sdílení (počet: %lld). Od smazání nefungují.
+trash.sharesChooseMessage#many	K obnovovanému obsahu patřily odkazy ke sdílení (počet: %lld). Od smazání nefungují.
+trash.sharesChooseMessage#other	K obnovovanému obsahu patřily odkazy ke sdílení (počet: %lld). Od smazání nefungují.
 trash.sharesChooseElsewhere	Po vrácení budou odkazovat na nové umístění.
 trash.sharesKeep	Obnovit s odkazy
 trash.sharesDrop	Smazat odkazy
-trash.sharesRestored#one	Vrácené sdílené odkazy: %lld
-trash.sharesRestored#few	Vrácené sdílené odkazy: %lld
-trash.sharesRestored#many	Vrácené sdílené odkazy: %lld
-trash.sharesRestored#other	Vrácené sdílené odkazy: %lld
-trash.sharesDropped#one	Smazané sdílené odkazy: %lld
-trash.sharesDropped#few	Smazané sdílené odkazy: %lld
-trash.sharesDropped#many	Smazané sdílené odkazy: %lld
-trash.sharesDropped#other	Smazané sdílené odkazy: %lld
+trash.sharesRestored#one	Vrácen %lld odkaz ke sdílení
+trash.sharesRestored#few	Vrácené odkazy ke sdílení: %lld
+trash.sharesRestored#many	Vrácené odkazy ke sdílení: %lld
+trash.sharesRestored#other	Vrácené odkazy ke sdílení: %lld
+trash.sharesDropped#one	Smazán %lld odkaz ke sdílení
+trash.sharesDropped#few	Smazané odkazy ke sdílení: %lld
+trash.sharesDropped#many	Smazané odkazy ke sdílení: %lld
+trash.sharesDropped#other	Smazané odkazy ke sdílení: %lld
 trash.loadFailed	Koš se nepodařilo načíst.
 trash.folderLoadFailed	Složku se nepodařilo otevřít.
-trash.folderEmpty	Složka je prázdná
+trash.folderEmpty	Tato složka je prázdná
 trash.restoring	Obnovování…
 trash.columnOriginalLocation	Původní umístění
 trash.columnDeletedBy	Smazal(a)
@@ -1569,7 +1618,7 @@ shareUpload.deferredBody#one	Otevřete NextExplorer a nahrajte %lld velký soubo
 shareUpload.deferredBody#other	Otevřete NextExplorer a nahrajte %lld velkých souborů.
 shareUpload.deferredBody#few	Otevřete NextExplorer a nahrajte %lld velké soubory.
 shareUpload.deferredBody#many	Otevřete NextExplorer a nahrajte %lld velkého souboru.
-shareUpload.failureTooLarge#one	%lld soubor se nenahrál. Připojení k serveru takto velké soubory odmítá. Sdílejte je znovu a NextExplorer je odešle po částech.
+shareUpload.failureTooLarge#one	%lld soubor se nenahrál. Připojení k serveru takto velké soubory odmítá. Sdílejte ho znovu a NextExplorer ho odešle po částech.
 shareUpload.failureTooLarge#other	%lld souborů se nenahrálo. Připojení k serveru takto velké soubory odmítá. Sdílejte je znovu a NextExplorer je odešle po částech.
 shareUpload.failureTooLarge#few	%lld soubory se nenahrály. Připojení k serveru takto velké soubory odmítá. Sdílejte je znovu a NextExplorer je odešle po částech.
 shareUpload.failureTooLarge#many	%lld souboru se nenahrálo. Připojení k serveru takto velké soubory odmítá. Sdílejte je znovu a NextExplorer je odešle po částech.
@@ -1596,8 +1645,8 @@ common.valueRange	%1$@ až %2$@
 common.moreInfo	Další informace
 common.retryFailed	Zkusit neúspěšné soubory znovu
 common.filters	Filtry
-common.resetFilters	Obnovit filtry
-common.clearFinished	Vymazat dokončené
+common.resetFilters	Zrušit filtry
+common.clearFinished	Odebrat dokončené
 versionedFiles.pathHeader	Cesta
 versionedFiles.versionsHeader	Verze
 versionedFiles.versionCount#one	%lld verze
@@ -1686,10 +1735,10 @@ settings.sectionFiles	Soubory
 settings.groupFileLists	Seznamy souborů
 settings.groupPreviews	Náhledy
 emptyGuide.trashTitle	Koš je prázdný
-emptyGuide.trashRestore	Obnovit vrátí položku tam, kde byla, nebo do vybrané složky.
-emptyGuide.trashShareLinks	Odkazy na sdílení nefungují, dokud je soubor tady.\nObnovení je může vrátit.
+emptyGuide.trashRestore	„Obnovit“ vrátí položku tam, kde byla, nebo do vybrané složky.
+emptyGuide.trashShareLinks	Odkazy ke sdílení nefungují, dokud je soubor tady.\nObnovení je může vrátit.
 emptyGuide.browseDropTitle	Přetáhněte sem soubory k nahrání
-emptyGuide.browseRootUnassignedTitle	Nejsou přiřazeny žádné svazky
+emptyGuide.browseRootUnassignedTitle	Zatím žádné svazky
 emptyGuide.browseRootUnassignedBody	Svazky vám přiřazuje správce.\nOdkazy, které s vámi sdílejí ostatní, najdete v části Sdílené.
 emptyGuide.goToShared	Přejít do sekce Sdílené
 emptyGuide.browseRootNoVolumesTitle	Server nemá žádné svazky
@@ -1717,7 +1766,7 @@ settings.rowOpensAtLaunch	Otevře se při spuštění
 settings.launchFolderTopLevel	Nejvyšší úroveň
 settings.launchFolderClear	Odebrat složku při spuštění
 settings.launchFolderFooter	Podržte prst na libovolné složce, zvolte Více a potom Otevřít při spuštění, nebo klepněte na složku výše. Jen pro %@ na tomto serveru.
-settings.launchFolderFooterMac	Klikněte pravým tlačítkem na složku a zvolte Otevřít při spuštění, nebo klikněte na Vybrat
+settings.launchFolderFooterMac	Klikněte pravým tlačítkem na složku a zvolte Otevřít při spuštění, nebo klikněte na Vybrat, abyste ji změnili.
 settings.launchFolderFooterTouch	Podržte prst na složce a zvolte Otevřít při spuštění, nebo klepněte na Vybrat, abyste ji změnili.
 settings.launchFolderAccount	Pro %@ na tomto serveru
 media.playbackSpeed	Rychlost přehrávání
@@ -1739,7 +1788,7 @@ browse.searchInspectorTitle	Není vybrán žádný výsledek
 browse.searchInspectorTip	Vyberte výsledek a uvidíte, kde je a v čem se shoduje.
 fileInfo.rowMatched	Shoda
 fileInfo.rowLine	Řádek
-fileInfo.quickShowInFolder	Ukázat ve složce
+fileInfo.quickShowInFolder	Zobrazit ve složce
 fileInfo.versionDeleteFailed	Verzi „%@“ se nepodařilo smazat
 fileInfo.versionsNoneHint	Až se tento soubor znovu uloží, objeví se zde nahrazená verze.
 fileInfo.sectionPhoto	Podrobnosti o fotce
@@ -1748,13 +1797,13 @@ fileInfo.kindDocument	Dokument Word
 fileInfo.kindSpreadsheet	Tabulka Excel
 fileInfo.kindPresentation	Prezentace PowerPoint
 fileInfo.kindText	Text
-emptyGuide.listFailedTitle	Server se nepodařilo zastihnout
+emptyGuide.listFailedTitle	Server není dostupný
 emptyGuide.listFailedChecks	Zkontrolujte tyto body a zkuste to znovu:
 emptyGuide.listFailedNetwork	Wi-Fi nebo jiná síť je zapnutá
 emptyGuide.listFailedVPN	VPN je připojená, pokud ji server vyžaduje
 emptyGuide.listFailedServer	Server běží na adrese %@
 emptyGuide.listFailedStep	%lld.
-emptyGuide.openOffline	Otevřít offline
+emptyGuide.openOffline	Otevřít sekci Offline
 emptyGuide.listFailedOfflineTitle	Jste offline
 emptyGuide.listFailedServerBody	Může být zaneprázdněný nebo se restartuje, takže další pokus obvykle pomůže.
 emptyGuide.listFailedNoAccessTitle	Nemáte přístup
@@ -1784,7 +1833,7 @@ common.saveFailedTitle	Nelze uložit
 common.loadFailedTitle	Nepodařilo se načíst
 common.unavailableTitle	Jen pro správce
 dialog.keepFiles	Ponechat soubory
-dialog.staySignedIn	Zůstat přihlášen
+dialog.staySignedIn	Neodhlašovat
 dialog.saveChangesTitle	Uložit změny?
 dialog.dontRestore	Neobnovovat
 dialog.keepInTrash	Ponechat v koši
@@ -1821,7 +1870,7 @@ error.undoFailed	Vrácení zpět se nezdařilo
 error.redoFailed	Opakování akce se nezdařilo
 error.archiveFailed	Komprimace nebo rozbalení se nezdařilo
 error.restoreFailed	Obnovení se nezdařilo
-error.emptyTrashFailed	Koš se nepodařilo vyprázdnit
+error.emptyTrashFailed	Koš se nepodařilo vysypat
 login.errorServerCertificateNotTrusted	Certifikát tohoto serveru není důvěryhodný.
 login.errorServerCertificateChanged	Certifikát tohoto serveru se od chvíle, kdy jste mu začali důvěřovat, změnil. Pokud jste to nečekali, nepokračujte.
 login.trustCertificateTitle	Důvěřovat tomuto serveru?
@@ -1830,9 +1879,9 @@ login.trustCertificateButton	Důvěřovat a pokračovat
 login.sessionEndedNotice	Vaše relace skončila, proto byly offline soubory z tohoto zařízení odebrány.\nVaše soubory na serveru jsou v bezpečí.
 login.forgotPasswordHint	Zapomněli jste ho? Správce serveru může nastavit nové.
 login.lostCodesHint	Ztratili jste kódy? Požádejte správce serveru o resetování dvoufázového ověření.
-login.recoveryTitle	Zadejte kód pro obnovení
+login.recoveryTitle	Zadejte záložní kód
 login.diagnosticsEmpty	Zatím žádné pokusy o přihlášení
-settings.serverNeeds	vyžaduje %@
+settings.serverNeeds	Vyžaduje %@
 settings.serverVersionRow	Verze serveru
 settings.serverAddressRow	Adresa
 settings.serverNotAvailableHeader	Na tomto serveru není k dispozici
@@ -1847,7 +1896,7 @@ common.defaultValue	Výchozí: %@
 common.pair	%1$@, %2$@
 common.expanded	Rozbaleno
 common.collapsed	Sbaleno
-common.emailPlaceholder	jmeno@priklad.com
+common.emailPlaceholder	jmeno@example.com
 settings.appVersion	v. %1$@ (b. %2$@)
 browse.searchEverywhereTitle	Není to tady?
 browse.searchEverywhereSubtitle	Hledat „%@“ ve všech složkách
@@ -1858,8 +1907,14 @@ transfers.retryAllFailed	Zkusit všechny neúspěšné znovu
 transfers.cancelUploadsQuestion	Zrušit všechna nahrávání?
 transfers.cancelDownloadsQuestion	Zrušit všechna stahování?
 transfers.cancelAllMessage	Dokončené soubory zůstanou.
-transfers.uploadProblems	Problémy s nahráváním: %lld
-transfers.downloadProblems	Problémy se stahováním: %lld
+transfers.uploadProblems#one	%lld problém s nahráváním
+transfers.uploadProblems#few	%lld problémy s nahráváním
+transfers.uploadProblems#many	%lld problému s nahráváním
+transfers.uploadProblems#other	%lld problémů s nahráváním
+transfers.downloadProblems#one	%lld problém se stahováním
+transfers.downloadProblems#few	%lld problémy se stahováním
+transfers.downloadProblems#many	%lld problému se stahováním
+transfers.downloadProblems#other	%lld problémů se stahováním
 transfers.reviewCertificate	Zkontrolovat certifikát
 textPreview.saveFailedMessage	Vaše změny tu stále jsou.
 textPreview.conflictMessageNoVersions	Pokud si ponecháte svou verzi, změny na serveru se ztratí. Nebo zahoďte své úpravy a načtěte soubor ze serveru.
@@ -1872,7 +1927,7 @@ browse.launchFolderInfoMessage	Tato složka se otevře při spuštění aplikace
 browse.actionMoveToFolder	Přesunout do složky
 browse.destinationPickerMoveNamed	Přesunout „%@“
 browse.destinationPickerCopyNamed	Kopírovat „%@“
-browse.pasteOpenFolder	Otevřete složku, do které chcete vložit
+browse.pasteOpenFolder	Otevřete cílovou složku
 browse.pasteAlreadyHere	V této složce už je
 browse.openFolderAtLaunch	Otevřít tuto složku při spuštění
 browse.archivePasswordMessageNamed	Zadejte heslo k „%@“, aby šlo soubor rozbalit.
@@ -1890,7 +1945,7 @@ settings.storageFootnoteDevice	Vymazání mezipaměti ovlivní jen toto zaříze
 settings.sectionPasting	Vkládání
 settings.moreAccountsBadge	+%lld
 settings.switchAccountTitle	Přepnout účet?
-settings.switchAccountMessage	Přepnout na %1$@ na %2$@?
+settings.switchAccountMessage	Přepnout na účet %1$@ (%2$@)?
 settings.serverOlderNote	Aktualizujte server na verzi %@ nebo novější, abyste mohli používat všechny funkce.
 settings.switchAccount	Přepnout účet
 settings.uploadDefaultsNeedsFolder	Nejdříve vyberte výchozí složku.
@@ -1912,7 +1967,7 @@ serverCertificate.header	Připojení
 serverCertificate.title	Certifikát serveru
 serverCertificate.check	Zkontrolovat
 serverCertificate.trusted	Důvěryhodný
-serverCertificate.unreachable	Server se nepodařilo zastihnout
+serverCertificate.unreachable	Server není dostupný
 serverCertificate.notSaved	Vaši volbu se na tomto zařízení nepodařilo uložit
 serverCertificate.changedTitle	Certifikát tohoto serveru se změnil
 serverCertificate.changedMessage	„%1$@“ předkládá jiný certifikát než ten, kterému důvěřujete. Někdo může spojení odposlouchávat. Důvěřujte mu, jen pokud víte, že byl vyměněn, a tento otisk odpovídá vašemu serveru:\n\n%2$@

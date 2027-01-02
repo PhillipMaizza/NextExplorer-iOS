@@ -6,7 +6,7 @@ activityLog.clearMessage
 apiTokens.revokeConfirm
 apiTokens.revokeMessage
 apiTokens.revokeTitle
-browse.deleteConfirmMany
+browse.deleteConfirmMany#other
 browse.deleteConfirmOne
 browse.deleteConfirmTitle
 browse.deleteMessage

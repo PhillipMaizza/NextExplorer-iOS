@@ -84,7 +84,7 @@ extension APIToken {
     }
 
     var lastUsedValue: String {
-        lastUsedAt.flatMap { APITokenDates.display($0) } ?? L10n.ApiTokens.expiryNever
+        lastUsedAt.flatMap { APITokenDates.display($0) } ?? L10n.ApiTokens.neverUsed
     }
 
     func expiryLine(now: Date) -> String {
