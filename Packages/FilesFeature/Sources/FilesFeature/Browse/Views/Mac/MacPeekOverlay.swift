@@ -19,7 +19,7 @@
             return content
                 .modifier(MacItemPeek(
                     item: item,
-                    items: store.displayedItems.elements,
+                    items: { store.displayedItems.elements },
                     isPeeking: $isPeeking,
                     serverURL: store.serverURL,
                     shouldShowThumbnails: store.preferences.shouldShowThumbnails,
@@ -41,7 +41,7 @@
 
     struct MacItemPeek<More: View>: ViewModifier {
         let item: FileItem?
-        let items: [FileItem]
+        let items: () -> [FileItem]
         @Binding var isPeeking: Bool
         let serverURL: URL?
         let shouldShowThumbnails: Bool
@@ -84,11 +84,12 @@
                 host?.hide(owner: ObjectIdentifier(owner))
                 return
             }
+            let items = items()
             host?.show(
                 MacPeekCard(
                     item: item,
                     subtitle: subtitle(item),
-                    position: position(item),
+                    position: position(item, in: items),
                     serverURL: serverURL,
                     isSavedOffline: isSavedOffline(item),
                     shouldShowThumbnails: shouldShowThumbnails,
@@ -100,7 +101,7 @@
                         }
                     },
                     onShare: onShare.map { share in { share(item) } },
-                    onStep: { step(from: item, by: $0) },
+                    onStep: { step(from: item, by: $0, in: items) },
                     onClose: { isPeeking = false },
                     showsMore: showsMore,
                     more: { more(item) }
@@ -113,7 +114,7 @@
             ) { isPeeking = false }
         }
 
-        private func step(from item: FileItem, by offset: Int) {
+        private func step(from item: FileItem, by offset: Int, in items: [FileItem]) {
             guard let index = items.firstIndex(where: { $0.id == item.id }),
                   items.indices.contains(index + offset) else { return }
             onSelect(items[index + offset])
@@ -125,7 +126,7 @@
                 .joined(separator: InspectorMetrics.separator)
         }
 
-        private func position(_ item: FileItem) -> String {
+        private func position(_ item: FileItem, in items: [FileItem]) -> String {
             let index = items.firstIndex { $0.id == item.id } ?? .zero
             return L10n.PdfPreview.pageIndicator(index + 1, items.count)
         }

@@ -23,7 +23,7 @@ struct SharedTabView: View {
                 #if os(macOS)
                     MacItemPeek(
                         item: request.item,
-                        items: request.items,
+                        items: { request.items },
                         isPeeking: request.isPeeking,
                         serverURL: request.serverURL,
                         shouldShowThumbnails: true,

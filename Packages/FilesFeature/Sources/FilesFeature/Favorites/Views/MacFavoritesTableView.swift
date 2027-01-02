@@ -78,7 +78,7 @@
             .onDeleteCommand(perform: removeSelection)
             .modifier(MacItemPeek(
                 item: favorite(for: selection.first).map { $0.fileItem(modified: FileItem.unknownDate) },
-                items: displayed.map { $0.fileItem(modified: FileItem.unknownDate) },
+                items: { displayed.map { $0.fileItem(modified: FileItem.unknownDate) } },
                 isPeeking: $isPeeking,
                 serverURL: store.serverURL,
                 shouldShowThumbnails: store.preferences.shouldShowThumbnails,
