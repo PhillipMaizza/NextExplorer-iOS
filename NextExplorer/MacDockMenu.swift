@@ -56,6 +56,9 @@ import CoreModels
         private func openRecentFolder(_ sender: NSMenuItem) {
             guard let path = sender.representedObject as? String,
                   case .authenticated = NextExplorerApp.store.destination else { return }
+            if !NSApp.windows.contains(where: { $0.canBecomeMain && ($0.isVisible || $0.isMiniaturized) }) {
+                NSWorkspace.shared.open(Bundle.main.bundleURL)
+            }
             NSApp.activate()
             NextExplorerApp.store.send(.destination(.authenticated(.mainTab(.goToFolderRequested(path)))))
         }

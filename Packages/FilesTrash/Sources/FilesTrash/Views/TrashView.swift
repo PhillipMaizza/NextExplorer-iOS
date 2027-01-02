@@ -169,7 +169,7 @@ public struct TrashView: View {
             isSelected: store.selectedIDs.contains(item.id),
             isFirst: isFirst,
             isLast: isLast,
-            onTap: { store.send(store.state.opensDetails(item) ? .detailsButtonTapped(item) : .itemButtonTapped(item)) }
+            onTap: { store.send(store.state.tapAction(item)) }
         ) {
             FileRowView(
                 name: item.name,

@@ -68,6 +68,24 @@ extension FilesClientLiveTests {
             #expect(OfflineCache.localURL(for: item, scope: startScope) == nil)
         }
 
+        @Test("Cancelling a direct upload while its copy is made stays a cancel, not a failure")
+        func aCancelledDirectUploadIsNotAFailure() async throws {
+            let source = try makeTempFile(TestFile.aText, contents: TestValue.payload)
+            defer { try? FileManager.default.removeItem(at: source) }
+            let service = FilesService(
+                networkClient: .live(protocolClasses: [StubURLProtocol.self]),
+                activeScope: { TestID.name() }
+            )
+            let task = Task {
+                withUnsafeCurrentTask { $0?.cancel() }
+                try await service.uploadDirect(
+                    serverURL: serverURL, fileURL: source, fileName: TestFile.aText,
+                    destination: TestFolder.docs, onProgress: { _ in }
+                )
+            }
+            await #expect(throws: CancellationError.self) { try await task.value }
+        }
+
         @Test("A download that lands after its account was wiped puts nothing back on the device")
         func anOfflineDownloadFinishingAfterAWipeStoresNothing() async {
             stub(statusCode: 200, body: Data(TestValue.payload.utf8))

@@ -47,10 +47,11 @@ extension FilesService {
         let slot = previewCacheSlot(for: item, scope: scope)
         guard FileManager.default.fileExists(atPath: slot.fileURL.path),
               let cachedMeta = try? String(contentsOf: slot.metaURL, encoding: .utf8),
-              cachedMeta == Self.cacheMetaValue(for: item)
+              cachedMeta == item.cacheSignature
         else {
             return nil
         }
+        Self.markUsed(slot)
         return slot.fileURL
     }
 
@@ -121,8 +122,9 @@ extension FilesService {
 
         if FileManager.default.fileExists(atPath: slot.fileURL.path),
            let cachedMeta = try? String(contentsOf: slot.metaURL, encoding: .utf8),
-           cachedMeta == Self.cacheMetaValue(for: item)
+           cachedMeta == item.cacheSignature
         {
+            Self.markUsed(slot)
             return slot.fileURL
         }
 
@@ -290,10 +292,10 @@ extension FilesService {
                 try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
                 fileURL.removeQuietly()
                 try FileManager.default.moveItem(at: downloadedURL, to: fileURL)
-                try Self.cacheMetaValue(for: item).write(to: metaURL, atomically: true, encoding: .utf8)
+                try item.cacheSignature.write(to: metaURL, atomically: true, encoding: .utf8)
                 Self.applyCacheProtection(to: fileURL)
                 Self.applyCacheProtection(to: metaURL)
-                Self.evictPreviewCacheIfNeeded(protecting: directory)
+                Task.detached(priority: .utility) { Self.evictPreviewCacheIfNeeded(protecting: directory) }
                 return fileURL
             } catch {
                 throw FilesClientError.decoding(error.localizedDescription)
@@ -301,14 +303,14 @@ extension FilesService {
         }
     }
 
+    private static func markUsed(_ slot: CacheSlot) {
+        try? FileManager.default.setAttributes([.modificationDate: Date()], ofItemAtPath: slot.metaURL.path)
+    }
+
     /// Cached file bytes and directory listings are sensitive (they are the user's files).
     /// `.completeUnlessOpen` keeps them encrypted at rest while still allowing an in flight
     /// preview/download that opened the file before the device locked to finish.
     private static func applyCacheProtection(to url: URL) {
         FileProtection.apply(to: url)
-    }
-
-    private static func cacheMetaValue(for item: FileItem) -> String {
-        "\(item.dateModified.timeIntervalSince1970)|\(item.size)"
     }
 }

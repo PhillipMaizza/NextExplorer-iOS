@@ -33,6 +33,7 @@ public struct BrowseStackFeature {
         case refreshAllRequested
         case refreshRequested(path: String)
         case offlineAvailabilityRequested
+        case favoritesRemoved(paths: [String])
         case delegate(Delegate)
 
         @CasePathable
@@ -92,10 +93,11 @@ public struct BrowseStackFeature {
         case .offlineAvailabilityRequested:
             return state.broadcast(.offlineAvailabilityRequested)
 
-        case let .path(.popFrom(id)):
-            if !state.origin.isKeptOffline {
-                state.recordPop(from: id)
-            }
+        case let .favoritesRemoved(paths):
+            return state.broadcast(.favoritesRemoved(paths: paths))
+
+        case let .path(.popFrom(id)) where !state.origin.isKeptOffline:
+            state.recordPop(from: id)
             return .none
 
         case let .path(.element(id: id, action: .delegate(delegate))):

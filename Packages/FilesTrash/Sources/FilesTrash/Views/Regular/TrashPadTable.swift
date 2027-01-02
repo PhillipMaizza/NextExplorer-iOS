@@ -35,7 +35,7 @@
                 sortIndicator: SortIndicator(isAscending: store.sortDirection == .ascending),
                 onSort: sort,
                 selectedIDs: store.isSelecting ? store.selectedIDs : nil,
-                onOpen: { store.send(.itemButtonTapped($0)) }
+                onOpen: { store.send(store.state.tapAction($0)) }
             ) { column, item in
                 TrashCell(column: column, item: item, now: store.now, calendar: store.calendar)
             } menu: { item in

@@ -238,6 +238,26 @@ extension FilesClientLiveTests {
             #expect(!fileURL.pathComponents.contains(".."))
         }
 
+        @Test("Opening a cached file again makes it the newest, so the trim drops files nobody opens first")
+        func aCacheHitCountsAsUse() async throws {
+            stub(statusCode: 200, body: Data(TestValue.payload.utf8))
+            let item = FileItem(
+                name: TestFile.photo, path: TestID.name(), dateModified: MockDate.date, size: 0, kind: TestKind.jpeg
+            )
+            let client = makeClient()
+            let fileURL = try await client.downloadRawFile(serverURL, item)
+            let folder = fileURL.deletingLastPathComponent()
+            defer { try? FileManager.default.removeItem(at: folder) }
+            let meta = folder.appendingPathComponent(OfflineCache.metaSidecarName)
+            try FileManager.default.setAttributes([.modificationDate: MockDate.date], ofItemAtPath: meta.path)
+
+            _ = try await client.downloadRawFile(serverURL, item)
+
+            let attributes = try FileManager.default.attributesOfItem(atPath: meta.path)
+            let used = try #require(attributes[.modificationDate] as? Date)
+            #expect(used.timeIntervalSince(MockDate.date) > .hour)
+        }
+
         @Test
         func evictionNeverDeletesTheSlotItWasAskedToProtect() throws {
             let item = FileItem(

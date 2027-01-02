@@ -94,6 +94,7 @@ private struct SharedShareListRow: View {
                     .frame(width: Constants.copyGlyphSize, height: Constants.copyGlyphSize)
                     .frame(width: Constants.copySize, height: Constants.copySize)
                     .background(Circle().fill(Color.accent.opacity(.opacityWash)))
+                    .dsMinimumHitTarget()
             }
             .buttonStyle(.borderless)
             .accessibilityLabel(L10n.Shared.copyShareLink)

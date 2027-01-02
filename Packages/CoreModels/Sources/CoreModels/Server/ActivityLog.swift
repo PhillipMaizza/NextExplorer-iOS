@@ -35,6 +35,8 @@ public struct ActivityEvent: Equatable, Sendable, Decodable, Identifiable {
     public let id: String
     /// The server's ISO 8601 timestamp, kept as sent because it is also the paging cursor.
     let at: String
+    /// The moment as a `Date`, or `nil` when the server sent something unparseable.
+    public let date: Date?
     public let action: String
     public let outcome: ActivityOutcome
     public let actor: String?
@@ -54,6 +56,7 @@ public struct ActivityEvent: Equatable, Sendable, Decodable, Identifiable {
     ) {
         self.id = id
         self.at = at
+        date = ServerTimestamp.date(from: at)
         self.action = action
         self.outcome = outcome
         self.actor = actor
@@ -70,6 +73,7 @@ public struct ActivityEvent: Equatable, Sendable, Decodable, Identifiable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         id = try container.stringOrInt(.id)
         at = try container.decode(String.self, forKey: .at)
+        date = ServerTimestamp.date(from: at)
         action = try container.decode(String.self, forKey: .action)
         let rawOutcome = try container.decodeIfPresent(String.self, forKey: .outcome)
         outcome = rawOutcome.flatMap(ActivityOutcome.init(rawValue:)) ?? .ok
@@ -82,11 +86,6 @@ public struct ActivityEvent: Equatable, Sendable, Decodable, Identifiable {
     private static func nonEmpty(_ value: String?) -> String? {
         guard let value, !value.isEmpty else { return nil }
         return value
-    }
-
-    /// The moment as a `Date`, or `nil` when the server sent something unparseable.
-    public var date: Date? {
-        ServerTimestamp.date(from: at)
     }
 }
 

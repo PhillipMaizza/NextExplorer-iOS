@@ -42,15 +42,18 @@ struct VLCPlaybackControls<Artwork: View>: View {
             Spacer()
 
             HStack(spacing: .space12) {
-                Text(controller.elapsedText)
-                    .type(.caption(.regular))
-                    .monospacedDigit()
+                Group {
+                    Text(controller.elapsedText)
+                        .type(.caption(.regular))
+                        .monospacedDigit()
 
-                VLCScrubBar(controller: controller)
+                    VLCScrubBar(controller: controller)
 
-                Text(controller.remainingText)
-                    .type(.caption(.regular))
-                    .monospacedDigit()
+                    Text(controller.remainingText)
+                        .type(.caption(.regular))
+                        .monospacedDigit()
+                }
+                .environment(\.layoutDirection, .leftToRight)
 
                 VLCTrackMenu(
                     audioTracks: controller.audioTracks,

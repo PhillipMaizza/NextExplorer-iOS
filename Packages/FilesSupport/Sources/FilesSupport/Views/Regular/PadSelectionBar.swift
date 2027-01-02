@@ -6,6 +6,10 @@
         static let icon: CGFloat = .size24
     }
 
+    private extension EnvironmentValues {
+        @Entry var showsSelectionBarTitles = true
+    }
+
     public struct PadSelectionBar<Content: View>: View {
         @ViewBuilder let content: Content
 
@@ -14,8 +18,10 @@
         }
 
         public var body: some View {
-            HStack(spacing: .space8) {
-                content
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: .space8) { content }
+                HStack(spacing: .space8) { content }
+                    .environment(\.showsSelectionBarTitles, false)
             }
             .padding(.space12)
             .background(
@@ -64,6 +70,7 @@
         let title: String
         let icon: Image
         var isDestructive = false
+        @Environment(\.showsSelectionBarTitles) private var showsTitles
 
         public var body: some View {
             VStack(spacing: .space8) {
@@ -71,15 +78,19 @@
                     .resizable()
                     .scaledToFit()
                     .frame(width: Metrics.icon, height: Metrics.icon)
-                Text(title)
-                    .type(.body2(.regular))
-                    .lineLimit(1)
-                    .fixedSize()
+                if showsTitles {
+                    Text(title)
+                        .type(.body2(.regular))
+                        .lineLimit(1)
+                        .fixedSize()
+                }
             }
             .foregroundStyle(isDestructive ? Color.negative : Color.regularChromeText)
             .padding(.horizontal, .space8)
             .frame(minWidth: PadSelectionBarItem.width)
             .contentShape(Rectangle())
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(title)
         }
     }
 

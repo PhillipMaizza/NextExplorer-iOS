@@ -22,8 +22,6 @@ struct AppStorageKeysTests {
         #expect(AppStorageKeys.showExtensionWhenRenaming == "showExtensionWhenRenaming")
         #expect(AppStorageKeys.keepClipboardAfterCopy == "keepClipboardAfterCopy")
         #expect(AppStorageKeys.browseViewMode == "browseViewMode")
-        #expect(AppStorageKeys.favoritesViewMode == "favoritesViewMode")
-        #expect(AppStorageKeys.downloadsViewMode == "downloadsViewMode")
         #expect(AppStorageKeys.showTabLabels == "showTabLabels")
         #expect(AppStorageKeys.preferOfflineMedia == "preferOfflineMedia")
         #expect(AppStorageKeys.appLanguage == "appLanguage")
@@ -59,7 +57,7 @@ struct AppStorageKeysTests {
     }
 
     private static let accountLevelKeys = [
-        AppStorageKeys.browseViewMode, AppStorageKeys.favoritesViewMode, AppStorageKeys.downloadsViewMode,
+        AppStorageKeys.browseViewMode,
         AppStorageKeys.defaultSortOption, AppStorageKeys.defaultSortDirection, AppStorageKeys.thumbnailSize,
         AppStorageKeys.showFilenameExtensions, AppStorageKeys.showExtensionWhenRenaming, AppStorageKeys.showTabLabels,
         AppStorageKeys.renderHTMLPages,

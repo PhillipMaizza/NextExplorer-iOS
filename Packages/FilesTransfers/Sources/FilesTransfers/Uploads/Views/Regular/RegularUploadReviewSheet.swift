@@ -90,6 +90,7 @@ struct RegularUploadReviewSheet: View {
 
     private var filesBox: some View {
         let rows = store.files.count + (store.isPreparing ? 1 : 0)
+        let duplicates = store.duplicateFileIDs
         return VStack(spacing: .zero) {
             ScrollView {
                 LazyVStack(spacing: .zero) {
@@ -97,7 +98,7 @@ struct RegularUploadReviewSheet: View {
                         if index > 0 {
                             Divider().padding(.horizontal, .space12)
                         }
-                        fileRow(file)
+                        fileRow(file, isDuplicate: duplicates.contains(file.id))
                     }
                     if store.isPreparing {
                         if !store.files.isEmpty {
@@ -135,9 +136,8 @@ struct RegularUploadReviewSheet: View {
         .regularInsetBackground(RoundedRectangle(cornerRadius: .radiusControl, style: .continuous))
     }
 
-    private func fileRow(_ file: PickedFile) -> some View {
-        let isDuplicate = store.duplicateFileIDs.contains(file.id)
-        return HStack(spacing: .space8) {
+    private func fileRow(_ file: PickedFile, isDuplicate: Bool) -> some View {
+        HStack(spacing: .space8) {
             PickedFilePicture(file: file, size: Metrics.tileSize) { _ in
                 ItemTile(name: file.fileName, isDirectory: false, size: Metrics.tileSize)
             }

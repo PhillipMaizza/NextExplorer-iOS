@@ -37,6 +37,10 @@ extension TrashFeature.State {
         !selectedIDs.isEmpty && selectedIDs.count == unsortedMatches.count
     }
 
+    func tapAction(_ item: TrashItem) -> TrashFeature.Action {
+        opensDetails(item) ? .detailsButtonTapped(item) : .itemButtonTapped(item)
+    }
+
     func opensDetails(_ item: TrashItem) -> Bool {
         !isSelecting && !(item.isAvailable && (item.isDirectory || TrashTextPreview.canOpen(name: item.name)))
     }
