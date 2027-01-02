@@ -45,24 +45,23 @@ public struct ThumbnailCache: Sendable {
 }
 
 extension ThumbnailCache: DependencyKey {
-    private static func previewCacheSubdirectory(_ name: String) throws -> URL {
-        let cachesDirectory = try FileManager.default.url(
+    private static func previewCacheDirectory() throws -> URL {
+        try FileManager.default.url(
             for: .cachesDirectory,
             in: .userDomainMask,
             appropriateFor: nil,
             create: true
         )
-        return cachesDirectory.appendingPathComponent(CacheLayout.previewCacheName, isDirectory: true)
-            .appendingPathComponent(name, isDirectory: true)
+        .appendingPathComponent(CacheLayout.previewCacheName, isDirectory: true)
     }
 
-    private static func cacheFileURL(for url: URL) throws -> URL {
-        try previewCacheSubdirectory(CacheLayout.thumbnailsDirectoryName)
+    private static func cacheFileURL(for url: URL, in directory: URL) -> URL {
+        directory.appendingPathComponent(CacheLayout.thumbnailsDirectoryName, isDirectory: true)
             .appendingPathComponent(CacheAccountScope.scopedFileName(url.absoluteString.sha256Hex()))
     }
 
-    private static func resolutionRecordURL(for path: String) throws -> URL {
-        try previewCacheSubdirectory(CacheLayout.thumbnailURLsDirectoryName)
+    private static func resolutionRecordURL(for path: String, in directory: URL) -> URL {
+        directory.appendingPathComponent(CacheLayout.thumbnailURLsDirectoryName, isDirectory: true)
             .appendingPathComponent(CacheAccountScope.scopedFileName(path.sha256Hex()))
     }
 
@@ -116,9 +115,10 @@ extension ThumbnailCache: DependencyKey {
     private static func resolution(
         _ path: String,
         signature: String,
+        in directory: URL?,
         resolve: () async throws -> URL?
     ) async throws -> URL? {
-        let recordURL = try? resolutionRecordURL(for: path)
+        let recordURL = directory.map { resolutionRecordURL(for: path, in: $0) }
         if let recordURL,
            let record = try? String(contentsOf: recordURL, encoding: .utf8)
         {
@@ -150,17 +150,18 @@ extension ThumbnailCache: DependencyKey {
 
     static func live(
         networkClient: NetworkClient,
-        downloads: PreviewDownloadCoordinator<Data> = .init(whenAbandoned: .cancels)
+        downloads: PreviewDownloadCoordinator<Data> = .init(whenAbandoned: .cancels),
+        directory: @escaping @Sendable () throws -> URL = { try previewCacheDirectory() }
     ) -> ThumbnailCache {
         ThumbnailCache(
             data: { url in
-                let fileURL = try cacheFileURL(for: url)
+                let fileURL = try cacheFileURL(for: url, in: directory())
                 return try await downloads.run(forFileAt: fileURL) {
                     try await load(url, into: fileURL, networkClient: networkClient)
                 }
             },
             resolvedURL: { path, signature, resolve in
-                try await resolution(path, signature: signature, resolve: resolve)
+                try await resolution(path, signature: signature, in: try? directory(), resolve: resolve)
             },
             clearMemory: { ThumbnailMemoryCache.removeAll() }
         )

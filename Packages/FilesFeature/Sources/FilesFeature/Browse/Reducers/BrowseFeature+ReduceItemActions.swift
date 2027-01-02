@@ -26,7 +26,8 @@ extension BrowseFeature {
             guard item.isDirectory, state.hasLoadedFavorites else { return .none }
             return toggleFavorite(&state, item: item)
 
-        case let .favoriteToggleResponse(.success(result)):
+        case let .favoriteToggleResponse(.success(result), path):
+            state.togglingFavoritePaths.remove(path)
             if result.isFavorite {
                 state.favoritePaths.insert(result.path)
             } else {
@@ -34,7 +35,8 @@ extension BrowseFeature {
             }
             return .send(.delegate(.tab(.favoritesChanged)))
 
-        case let .favoriteToggleResponse(.failure(error)):
+        case let .favoriteToggleResponse(.failure(error), path):
+            state.togglingFavoritePaths.remove(path)
             state.fileActionErrorMessage = error.message(titled: L10n.Error.favoriteFailed)
             return .none
 

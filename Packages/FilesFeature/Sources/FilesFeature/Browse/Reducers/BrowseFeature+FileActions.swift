@@ -10,6 +10,7 @@ extension BrowseFeature {
     func toggleFavorite(_ state: inout State, item: FileItem) -> Effect<Action> {
         let serverURL = state.serverURL
         let path = item.id
+        guard state.togglingFavoritePaths.insert(path).inserted else { return .none }
         let isCurrentlyFavorite = state.favoritePaths.contains(path)
         let filesClient = filesClient
         return .run { send in
@@ -20,11 +21,8 @@ extension BrowseFeature {
                     _ = try await filesClient.addFavorite(serverURL, path)
                 }
                 return FavoriteToggleResult(path: path, isFavorite: !isCurrentlyFavorite)
-            }))
+            }, of: path))
         }
-        // A second tap on the same star before the first resolves supersedes it, so a rapid
-        // double tap can never fire two competing add/remove requests for one path.
-        .cancellable(id: state.cancelID(.favorite(path)), cancelInFlight: true)
     }
 
     func confirmRename(_ state: inout State, newName: String) -> Effect<Action> {

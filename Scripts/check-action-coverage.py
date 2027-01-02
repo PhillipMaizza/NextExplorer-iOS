@@ -22,7 +22,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BASELINE = ROOT / "Scripts" / "action-coverage-baseline.json"
 LAW_EXEMPT = ROOT / "Scripts" / "law-exempt.json"
-LAW = r"\b(?:Change|Reload|StaleAnswer)Law<(\w+)(?:<\w+>)?>\(\s*\\\.((?:\w+\.)*)(\w+)"
+CHILD = r"\bcase (\w+)\((?:PresentationAction<)?(\w+)\.Action\b"
+LAW = r"\b(?:Change|Reload|StaleAnswer)Law<(\w+)(?:<\w+>)?>\(\s*\\\.(?:\w+\.)*?(?:(\w+)\.)?(\w+)\b(?!\.)"
 
 
 def action_cases(text: str) -> list[str]:
@@ -59,10 +60,27 @@ def names_failure(case: str, tests: str) -> bool:
     return re.search(r"\b" + case + r"\b(?:\.failure\b|\([^{};]*?\.failure\b)", tests) is not None
 
 
-def has_law(feature: str, case: str, tests: str) -> bool:
+def answering_cases(text: str) -> list[str]:
+    """The fallible cases, and those named after a failure that carry its message."""
+    failed = [
+        case for case in action_cases(text)
+        if case.endswith("Failed") and re.search(r"^\s*case " + case + r"\(", text, re.M)
+    ]
+    return fallible_cases(text) + failed
+
+
+def children(text: str) -> dict[str, set[str]]:
+    """The features each child action name leads to."""
+    found: dict[str, set[str]] = {}
+    for name, feature in re.findall(CHILD, text):
+        found.setdefault(name, set()).add(feature)
+    return found
+
+
+def has_law(feature: str, case: str, tests: str, parts: dict[str, set[str]]) -> bool:
     return any(
-        answer == case and (parents or owner == feature)
-        for owner, parents, answer in re.findall(LAW, tests)
+        answer == case and (feature in parts.get(child, ()) if child else owner == feature)
+        for owner, child, answer in re.findall(LAW, tests)
     )
 
 
@@ -86,6 +104,9 @@ def main() -> int:
         tests[path.relative_to(ROOT).parts[1]] += path.read_text(errors="ignore") + "\n"
 
     everywhere = list(tests.values())
+    parts = children("\n".join(
+        path.read_text(errors="ignore") for path in tracked("Packages/*/Sources/*/Reducers/*.swift")
+    ))
     missing = []
     lawless = set()
     for path in tracked("Packages/*/Sources/*/Reducers/*.swift"):
@@ -98,9 +119,10 @@ def main() -> int:
         for case in action_cases(text):
             if not re.search(r"[.\\]" + case + r"\b", body):
                 missing.append(f"{feature.group(1)}.{case}")
-        for case in fallible_cases(text):
-            if not has_law(feature.group(1), case, body):
+        for case in answering_cases(text):
+            if not has_law(feature.group(1), case, body, parts):
                 lawless.add(f"{feature.group(1)}.{case}")
+        for case in fallible_cases(text):
             if not names_failure(case, body or "\n".join(everywhere)):
                 missing.append(f"{feature.group(1)}.{case}.failure")
     missing = sorted(set(missing))

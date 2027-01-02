@@ -199,10 +199,7 @@ import TestUtils
         }
     }
 
-    /// `MacOpenWithCopy.make` writes under the shared `Library/Caches/PreviewCache`, which
-    /// `PreviewCacheStoreTests` wipes, so these tests join the same serialized gate. Inside the suite the two
-    /// tests touch separate folders, so they need no ordering of their own.
-    @Suite(.isolatedDependencies, SerializedPreviewCacheAccess())
+    @Suite(.isolatedDependencies)
     struct MacOpenWithCopyTests {
         @Test("Open With copies older than a day are removed, newer ones stay")
         func openWithCopiesOlderThanADayAreRemoved() throws {

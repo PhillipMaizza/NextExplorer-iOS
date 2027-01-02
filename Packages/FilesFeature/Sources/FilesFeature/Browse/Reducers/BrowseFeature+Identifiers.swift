@@ -14,7 +14,6 @@ extension BrowseFeature {
         case prefetchChildren, prefetchFavorites, offlineAvailability, searchOnDevice, arrivalRecheck,
              newFileExtensions,
              revealHighlight
-        case favorite(String)
         case folderSort(String)
     }
 }

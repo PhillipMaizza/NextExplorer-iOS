@@ -22,6 +22,8 @@ struct BrowseLawTests {
         state.access = BrowseTestSupport.fullAccess
         state.items = [file, folder, zip]
         state.phase = .loaded
+        state.hasLoadedFavorites = true
+        state.folderSizing.folderSizeMode = .full
         return state
     }
 
@@ -83,6 +85,24 @@ struct BrowseLawTests {
             values.filesClient.compressItems = { _, _ in
                 try await held()
                 return zip
+            }
+        },
+        ChangeLaw<BrowseFeature>(
+            \.favoriteToggleResponse, state: browse(), path: [.favoriteToggleButtonTapped(folder)]
+        ) { values, held in
+            values.filesClient.addFavorite = { _, path in
+                try await held()
+                return BrowseFixtures.favorite(path)
+            }
+        },
+        ChangeLaw<BrowseFeature>(
+            \.folderSizes.folderSizeRefreshResponse,
+            state: browse(),
+            path: [.folderSizeRefreshButtonTapped(folder.id)]
+        ) { values, held in
+            values.filesClient.refreshFolderSize = { _, _ in
+                try await held()
+                throw LawError.refused
             }
         },
     ]

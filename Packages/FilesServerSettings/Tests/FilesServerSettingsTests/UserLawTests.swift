@@ -208,4 +208,21 @@ struct UserLawTests {
     func userListReload(_ law: ReloadLaw<UserManagementFeature>) async {
         await law.check(UserManagementFeature(), failure: LawError.refused)
     }
+
+    @Test(arguments: [
+        ReloadLaw<UserVolumesFeature>(
+            \.volumeBrowseFailed,
+            state: volumes { $0.sheet = .init(userID: alice.id) },
+            load: .volumeBrowseRequested(nil),
+            retry: .volumeBrowseRetryButtonTapped
+        ) { values, held in
+            values.filesClient.browseAdminDirectories = { _, _ in
+                try await held()
+                throw LawError.refused
+            }
+        },
+    ])
+    func volumeFolders(_ law: ReloadLaw<UserVolumesFeature>) async {
+        await law.check(UserVolumesFeature(), failure: LawError.refused)
+    }
 }

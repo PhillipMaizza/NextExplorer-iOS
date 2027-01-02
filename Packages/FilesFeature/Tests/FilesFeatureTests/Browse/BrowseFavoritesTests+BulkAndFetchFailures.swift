@@ -82,8 +82,11 @@ extension BrowseFavoritesTests {
         }
 
         await reload(store)
-        await store.send(.favoriteToggleButtonTapped(vacation))
-        await store.receive(\.favoriteToggleResponse.success) {
+        await store.send(.favoriteToggleButtonTapped(vacation)) {
+            $0.togglingFavoritePaths = [TestFolder.vacation]
+        }
+        await store.receive(\.favoriteToggleResponse) {
+            $0.togglingFavoritePaths = []
             $0.favoritePaths = []
         }
         await store.receive(.delegate(.tab(.favoritesChanged)))

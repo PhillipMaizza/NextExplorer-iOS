@@ -73,4 +73,18 @@ struct VersionLawTests {
     private nonisolated static func holdDelete(_ client: inout FilesClient, _ held: HeldCall) {
         client.deleteVersions = { _, _, _ in try await held() }
     }
+
+    @Test(arguments: [
+        ReloadLaw<VersionsFeature>(
+            \.textFailed, state: versions(), load: .viewTextButtonTapped(version)
+        ) { values, held in
+            values.filesClient.versionText = { _, _, _ in
+                try await held()
+                throw LawError.refused
+            }
+        },
+    ])
+    func readingText(_ law: ReloadLaw<VersionsFeature>) async {
+        await law.check(VersionsFeature(), failure: LawError.refused)
+    }
 }
