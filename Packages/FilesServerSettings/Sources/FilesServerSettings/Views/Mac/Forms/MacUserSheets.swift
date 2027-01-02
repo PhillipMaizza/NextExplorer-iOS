@@ -18,6 +18,7 @@ struct RegularCreateUserSheet: View {
             isConfirmEnabled: sheet?.isSubmitEnabled ?? false,
             phase: FormSheetPhase(isWorking: sheet?.isSubmitting ?? false),
             errorMessage: sheet?.errorMessage,
+            isCancelEnabled: sheet?.isSubmitting != true,
             onCancel: { store.send(.createSheetDismissed) },
             onConfirm: { store.send(.createSubmitButtonTapped) }
         ) {
@@ -76,6 +77,7 @@ struct RegularCreateUserSheet: View {
                 .toggleStyle(.regularSwitch)
             }
         }
+        .interactiveDismissDisabled(sheet?.isDirty == true || sheet?.isSubmitting == true)
     }
 }
 
@@ -98,6 +100,7 @@ struct RegularSetPasswordSheet: View {
             isConfirmEnabled: sheet?.isSubmitEnabled ?? false,
             phase: FormSheetPhase(isWorking: sheet?.isSubmitting ?? false),
             errorMessage: sheet?.errorMessage,
+            isCancelEnabled: sheet?.isSubmitting != true,
             onCancel: { store.send(.passwordSheetDismissed) },
             onConfirm: { store.send(.passwordSubmitButtonTapped) }
         ) {
@@ -111,6 +114,7 @@ struct RegularSetPasswordSheet: View {
                 .textContentType(.newPassword)
             }
         }
+        .interactiveDismissDisabled(sheet?.password.isEmpty == false || sheet?.isSubmitting == true)
     }
 }
 
@@ -165,6 +169,7 @@ public struct RegularChangePasswordSheet: View {
                 .textContentType(.newPassword)
             }
         }
+        .interactiveDismissDisabled(store.isDirty || store.isSubmitting)
     }
 
     private var newPasswordError: String? {

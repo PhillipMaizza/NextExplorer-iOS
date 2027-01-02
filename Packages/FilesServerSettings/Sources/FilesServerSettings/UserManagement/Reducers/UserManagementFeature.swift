@@ -212,6 +212,10 @@ public struct UserManagementFeature {
             }
         }
 
+        var refreshError: String? {
+            users.isEmpty ? nil : phase.errorMessage
+        }
+
         var isSearchWithoutResults: Bool {
             !searchQuery.trimmed.isEmpty && !users.isEmpty && displayedUsers.isEmpty
         }

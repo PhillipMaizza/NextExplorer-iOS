@@ -101,6 +101,7 @@ extension VersionedFilesTestSupport {
         await store.receive(.pageResponse(.success(page))) {
             $0.running.remove(.reloading)
             $0.page = page
+            $0.offset = page.offset
         }
     }
 }

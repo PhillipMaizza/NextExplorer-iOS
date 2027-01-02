@@ -79,6 +79,10 @@ public struct ChangePasswordFeature {
             return nil
         }
 
+        var isDirty: Bool {
+            [currentPassword, newPassword, confirmPassword].contains { !$0.isEmpty }
+        }
+
         var currentPasswordError: String? {
             phase.currentPasswordError
         }

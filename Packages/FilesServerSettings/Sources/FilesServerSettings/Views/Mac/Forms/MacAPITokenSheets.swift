@@ -63,6 +63,7 @@ struct RegularAPITokenCreateSheet: View {
                 }
             }
         }
+        .interactiveDismissDisabled(store.isCreateDirty || store.isWorking)
         .task { isNameFocused = true }
     }
 }

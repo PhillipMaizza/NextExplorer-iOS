@@ -124,7 +124,7 @@ public struct VersionedFilesFeature {
 
     init() {}
 
-    private func loadPage(_ state: inout State) -> Effect<Action> {
+    private func loadPage(_ state: inout State, at requestedOffset: Int? = nil) -> Effect<Action> {
         if state.phase == .loaded {
             state.running.insert(.reloading)
         } else {
@@ -133,7 +133,7 @@ public struct VersionedFilesFeature {
         state.listFailure = nil
         let serverURL = state.serverURL
         let filter = state.submittedFilter
-        let offset = state.offset
+        let offset = requestedOffset ?? state.offset
         let filesClient = filesClient
         return .api(
             cancelID: CancelID.page,
@@ -188,6 +188,7 @@ public struct VersionedFilesFeature {
                 state.phase = .loaded
                 state.running.remove(.reloading)
                 state.page = page
+                state.offset = page.offset
                 let shownIDs = Set(page.files.map(\.id))
                 state.details = state.details.filter { shownIDs.contains($0.key) }
                 state.selection = state.selection.filter { shownIDs.contains($0.key) }
@@ -238,15 +239,13 @@ public struct VersionedFilesFeature {
 
             case .previousPageButtonTapped:
                 guard let page = state.page, page.hasPrevious else { return .none }
-                state.offset = max(0, page.offset - VersionedFilesPage.defaultPageSize)
                 state.expanded = []
-                return loadPage(&state)
+                return loadPage(&state, at: max(0, page.offset - VersionedFilesPage.defaultPageSize))
 
             case .nextPageButtonTapped:
                 guard let page = state.page, page.hasNext else { return .none }
-                state.offset = page.offset + VersionedFilesPage.defaultPageSize
                 state.expanded = []
-                return loadPage(&state)
+                return loadPage(&state, at: page.offset + VersionedFilesPage.defaultPageSize)
 
             case let .fileToggled(fileID):
                 if state.expanded.contains(fileID) {

@@ -20,9 +20,12 @@ struct ServerInfoFeatureTests {
     }
 
     private func makeStore(
-        configure: @escaping (inout DependencyValues) -> Void = { _ in }
+        configure: @escaping (inout DependencyValues) -> Void = { _ in },
+        state change: (inout ServerInfoFeature.State) -> Void = { _ in }
     ) -> TestStoreOf<ServerInfoFeature> {
-        TestStore(initialState: makeState()) {
+        var state = makeState()
+        change(&state)
+        return TestStore(initialState: state) {
             ServerInfoFeature()
         } withDependencies: {
             configure(&$0)
@@ -130,13 +133,13 @@ struct ServerInfoFeatureTests {
         }
         await store.receive(\.volumesResponse) {
             $0.serverUsage = [
-                SettingsFeature.VolumeUsage(volume: media, usage: nil),
-                SettingsFeature.VolumeUsage(volume: home, usage: nil),
+                SettingsFeature.VolumeUsage(volume: media),
+                SettingsFeature.VolumeUsage(volume: home),
             ]
         }
-        await store.receive(\.serverUsageResponse) { $0.serverUsage[id: "media"]?.usage = mediaUsage }
+        await store.receive(\.serverUsageResponse) { $0.serverUsage[id: "media"]?.answer = .measured(mediaUsage) }
         homeGate.open()
-        await store.receive(\.serverUsageResponse) { $0.serverUsage[id: "home"]?.usage = homeUsage }
+        await store.receive(\.serverUsageResponse) { $0.serverUsage[id: "home"]?.answer = .measured(homeUsage) }
     }
 
     @Test
@@ -147,9 +150,9 @@ struct ServerInfoFeatureTests {
         }
 
         await store.send(.volumesResponse([media])) {
-            $0.serverUsage = [SettingsFeature.VolumeUsage(volume: media, usage: nil)]
+            $0.serverUsage = [SettingsFeature.VolumeUsage(volume: media)]
         }
-        await store.receive(\.serverUsageResponse)
+        await store.receive(\.serverUsageResponse) { $0.serverUsage[id: "media"]?.answer = .failed }
     }
 
     @Test
@@ -166,19 +169,15 @@ struct ServerInfoFeatureTests {
 
         await store.send(.volumesResponse([media, home])) {
             $0.serverUsage = [
-                SettingsFeature.VolumeUsage(volume: media, usage: nil),
-                SettingsFeature.VolumeUsage(volume: home, usage: nil),
+                SettingsFeature.VolumeUsage(volume: media),
+                SettingsFeature.VolumeUsage(volume: home),
             ]
         }
         await store.receive(\.serverUsageResponse) {
-            $0.serverUsage[id: "media"]?.usage = StorageUsage(path: "media", size: 1, free: 2, total: 3)
+            $0.serverUsage[id: "media"]?.answer = .measured(StorageUsage(path: "media", size: 1, free: 2, total: 3))
         }
-        await store.send(.volumesResponse([media])) {
-            $0.serverUsage = [SettingsFeature.VolumeUsage(volume: media, usage: nil)]
-        }
-        await store.receive(\.serverUsageResponse) {
-            $0.serverUsage[id: "media"]?.usage = StorageUsage(path: "media", size: 1, free: 2, total: 3)
-        }
+        await store.send(.volumesResponse([media])) { $0.serverUsage.remove(id: "home") }
+        await store.receive(\.serverUsageResponse)
         homeGate.open()
         await store.receive(\.serverUsageResponse)
         #expect(store.state.serverUsage.ids == ["media"])
@@ -191,9 +190,22 @@ struct ServerInfoFeatureTests {
         }
 
         await store.send(.volumesResponse([media, media])) {
-            $0.serverUsage = [SettingsFeature.VolumeUsage(volume: media, usage: nil)]
+            $0.serverUsage = [SettingsFeature.VolumeUsage(volume: media)]
         }
+        await store.receive(\.serverUsageResponse) { $0.serverUsage[id: "media"]?.answer = .failed }
         await store.receive(\.serverUsageResponse)
+    }
+
+    @Test("A bar already measured stays when a later read fails")
+    func aFailedReadKeepsTheBar() async {
+        let usage = StorageUsage(path: "media", size: 1, free: 2, total: 3)
+        let store = makeStore {
+            $0.filesClient.fetchUsage = { _, _ in throw FilesClientError.offline }
+        } state: {
+            $0.serverUsage = [SettingsFeature.VolumeUsage(volume: media, answer: .measured(usage))]
+        }
+
+        await store.send(.volumesResponse([media]))
         await store.receive(\.serverUsageResponse)
     }
 
@@ -215,9 +227,9 @@ struct ServerInfoFeatureTests {
         await store.send(.serverFeaturesResponse(features))
         gate.open()
         await store.receive(\.volumesResponse) {
-            $0.serverUsage = [SettingsFeature.VolumeUsage(volume: media, usage: nil)]
+            $0.serverUsage = [SettingsFeature.VolumeUsage(volume: media)]
         }
-        await store.receive(\.serverUsageResponse)
+        await store.receive(\.serverUsageResponse) { $0.serverUsage[id: "media"]?.answer = .failed }
         #expect(reads.value == 2)
     }
 

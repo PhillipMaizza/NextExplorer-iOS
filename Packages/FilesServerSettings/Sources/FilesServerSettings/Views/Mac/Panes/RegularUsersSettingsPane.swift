@@ -112,19 +112,6 @@ private struct UserManagementDialogs: ViewModifier {
 private struct UserDetailDialogs: ViewModifier {
     let store: StoreOf<UserDetailFeature>
 
-    private var grantAdminSheet: DSAlertSheet {
-        DSAlertSheet(
-            icon: .shield,
-            title: L10n.UserDetail.grantAdminTitle,
-            message: store.confirmation?.grantAdmin.map { L10n.UserDetail.grantAdminMessage($0.displayLabel) },
-            confirmTitle: L10n.UserDetail.roleGrantAdmin,
-            dismissTitle: L10n.Dialog.keepAsMember,
-            role: .standard,
-            onConfirm: { store.send(.grantAdminConfirmed) },
-            onDismiss: { store.send(.grantAdminCancelled) }
-        )
-    }
-
     func body(content: Content) -> some View {
         content
             .sheet(isPresented: .shown(
@@ -137,7 +124,7 @@ private struct UserDetailDialogs: ViewModifier {
                 removeVolumeAlert(store: store.scope(state: \.volumes, action: \.volumes))
             }
             .dsAlert(isPresented: .shown(store.confirmation?.grantAdmin != nil)) {
-                grantAdminSheet
+                grantAdminAlert(store: store)
             }
             .dsAlert(isPresented: .shown(store.isConfirmingSecurityReset)) {
                 securityResetAlert(store: store)

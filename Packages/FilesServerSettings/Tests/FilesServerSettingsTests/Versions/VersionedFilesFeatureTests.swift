@@ -187,17 +187,14 @@ struct VersionedFilesFeatureTests: VersionedFilesTestSupport {
         })
 
         await store.send(.nextPageButtonTapped) {
-            $0.offset = 25
             $0.running.insert(.reloading)
         }
         await receivePage(store, VersionedFilesPage(files: files, total: 60, offset: 25))
         await store.send(.nextPageButtonTapped) {
-            $0.offset = 50
             $0.running.insert(.reloading)
         }
         await receivePage(store, VersionedFilesPage(files: files, total: 60, offset: 50))
         await store.send(.previousPageButtonTapped) {
-            $0.offset = 25
             $0.running.insert(.reloading)
         }
         await receivePage(store, VersionedFilesPage(files: files, total: 60, offset: 25))
@@ -223,7 +220,6 @@ struct VersionedFilesFeatureTests: VersionedFilesTestSupport {
         let store = makeStore(state, page: { _, _ in page })
 
         await store.send(.nextPageButtonTapped) {
-            $0.offset = 25
             $0.expanded = []
             $0.running.insert(.reloading)
         }
@@ -277,7 +273,6 @@ struct VersionedFilesFeatureTests: VersionedFilesTestSupport {
 
         for _ in 0 ..< 2 {
             await store.send(.nextPageButtonTapped) {
-                $0.offset = 25
                 $0.running.insert(.reloading)
                 $0.listFailure = nil
             }
@@ -286,7 +281,15 @@ struct VersionedFilesFeatureTests: VersionedFilesTestSupport {
                 $0.listFailure = .loading(L10n.Error.offline)
             }
         }
-        #expect(pageCalls.value.map(\.offset) == [25, 25])
+        await store.send(.refreshButtonTapped) {
+            $0.running.insert(.reloading)
+            $0.listFailure = nil
+        }
+        await store.receive(\.pageResponse.failure) {
+            $0.running = []
+            $0.listFailure = .loading(L10n.Error.offline)
+        }
+        #expect(pageCalls.value.map(\.offset) == [25, 25, 0])
     }
 
     @Test("A search typed but not submitted is not used by the next page")
@@ -297,7 +300,6 @@ struct VersionedFilesFeatureTests: VersionedFilesTestSupport {
 
         await store.send(.queryChanged(TestSearch.term)) { $0.filter.query = TestSearch.term }
         await store.send(.nextPageButtonTapped) {
-            $0.offset = 25
             $0.running.insert(.reloading)
         }
         await receivePage(store, page)

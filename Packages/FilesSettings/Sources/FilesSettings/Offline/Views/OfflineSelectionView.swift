@@ -160,7 +160,7 @@ struct OfflineSelectionView: View {
 
     private var estimateText: String {
         let size = FileSizeFormat.string(store.estimatedBytes)
-        return store.isEstimating ? "\(size)…" : size
+        return store.isEstimating ? L10n.ellipsized(size) : size
     }
 }
 
@@ -181,6 +181,7 @@ private struct OfflineSelectionRow: View {
         HStack(spacing: .space12) {
             Button(action: onToggle) {
                 DSSelectionIndicator(isSelected: isSelected || isAlreadyOffline, size: Constants.selectionSize)
+                    .dsMinimumHitTarget()
             }
             .buttonStyle(.plain)
             .disabled(isAlreadyOffline)

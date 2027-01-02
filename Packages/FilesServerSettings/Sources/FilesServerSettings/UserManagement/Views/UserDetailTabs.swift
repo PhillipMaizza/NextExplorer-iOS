@@ -49,6 +49,7 @@ struct ProfileTabView: View {
                     .onSubmit { store.send(.saveProfileButtonTapped) }
                 }
             }
+            .disabled(store.isSavingProfile)
 
             Card(L10n.UserDetail.sectionRoles) {
                 HStack(alignment: .top, spacing: .space8) {

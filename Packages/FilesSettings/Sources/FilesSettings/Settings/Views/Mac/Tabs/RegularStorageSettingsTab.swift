@@ -92,8 +92,10 @@ struct RegularStorageSettingsTab: View {
                     .type(Metrics.usageType)
                     .monospacedDigit()
                 DSUsageBar(fraction: usage.fraction)
-            } else if row.usage == nil {
+            } else if row.answer == .waiting {
                 DSSpinner(size: .small)
+            } else if row.answer == .failed {
+                Text(L10n.Common.loadFailedTitle).type(.body3(.regular), style: .secondary)
             }
         }
     }

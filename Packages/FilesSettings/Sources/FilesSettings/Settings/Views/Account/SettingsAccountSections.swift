@@ -307,8 +307,10 @@ struct SettingsServerStorageSection: View {
                             Spacer()
                             if let usage = row.usage, usage.isMeaningful {
                                 Text(usage.usedCaption).type(.body3(.regular), style: .secondary)
-                            } else if row.usage == nil {
+                            } else if row.answer == .waiting {
                                 DSSpinner(size: .small)
+                            } else if row.answer == .failed {
+                                Text(L10n.Common.loadFailedTitle).type(.body3(.regular), style: .secondary)
                             }
                         }
                         if let usage = row.usage, usage.isMeaningful {

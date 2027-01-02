@@ -24,7 +24,13 @@ struct SettingsSaveBar: View {
     var body: some View {
         VStack(spacing: .space8) {
             if let errorMessage {
-                DSNote(errorMessage, kind: .error, title: L10n.Common.saveFailedTitle)
+                DSNote(
+                    errorMessage,
+                    kind: .error,
+                    title: isDirty
+                        ? L10n.Common.saveFailedTitle
+                        : L10n.Common.loadFailedTitle
+                )
             }
             buttons
         }

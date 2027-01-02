@@ -17,6 +17,11 @@ struct RegularUserDetailTools: View {
     var body: some View {
         switch store.tab {
         case .profile:
+            if store.isProfileDirty {
+                Button(L10n.TrashSettings.discardButton) { store.send(.discardProfileButtonTapped) }
+                    .buttonStyle(.ds(.secondary))
+                    .disabled(store.isSavingProfile)
+            }
             RegularPaneSaveButton(
                 title: L10n.UserDetail.profileSave,
                 isSaving: store.isSavingProfile,
@@ -81,7 +86,7 @@ struct RegularUserDetailForm: View {
             FormGroup(L10n.UserDetail.sectionGeneralInfo) {
                 profileFieldRows
             }
-            profileNotes
+            .disabled(store.isSavingProfile)
             #if os(macOS)
                 RegularUserDetailTools(store: store)
                     .frame(maxWidth: .infinity, alignment: .trailing)
@@ -108,12 +113,14 @@ struct RegularUserDetailForm: View {
         profileField(
             L10n.UserDetail.profileUsernameField,
             prompt: L10n.UserDetail.profileUsernamePlaceholder,
-            text: $store.editUsername
+            text: $store.editUsername,
+            error: store.profileUsernameError
         )
         profileField(
             L10n.UserDetail.profileEmailField,
             prompt: L10n.Common.emailPlaceholder,
             text: $store.editEmail,
+            error: store.profileEmailError,
             keyboard: .emailAddress
         )
     }
@@ -277,25 +284,16 @@ struct RegularUserDetailForm: View {
         .frame(minHeight: Metrics.tallRowHeight)
     }
 
-    @ViewBuilder
-    private var profileNotes: some View {
-        if store.isProfileDirty, let error = store.profileUsernameError {
-            DSNote(error, kind: .error)
-        }
-        if store.isProfileDirty, let error = store.profileEmailError {
-            DSNote(error, kind: .error)
-        }
-    }
-
     private func profileField(
         _ title: String,
         prompt: String,
         text: Binding<String>,
+        error: String? = nil,
         keyboard: UIKeyboardType = .default,
         capitalization: TextInputAutocapitalization = .never
     ) -> some View {
         FormRow(title) {
-            DSTextField(title, text: text, prompt: prompt)
+            DSTextField(title, text: text, prompt: prompt, error: store.isProfileDirty ? error : nil)
                 .keyboardType(keyboard)
                 .textInputAutocapitalization(capitalization)
                 .autocorrectionDisabled()

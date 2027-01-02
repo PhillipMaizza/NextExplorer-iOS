@@ -121,6 +121,20 @@ func removeVolumeAlert(store: StoreOf<UserVolumesFeature>) -> DSAlertSheet {
 }
 
 @MainActor
+func grantAdminAlert(store: StoreOf<UserDetailFeature>) -> DSAlertSheet {
+    DSAlertSheet(
+        icon: .shield,
+        title: L10n.UserDetail.grantAdminTitle,
+        message: store.confirmation?.grantAdmin.map { L10n.UserDetail.grantAdminMessage($0.displayLabel) },
+        confirmTitle: L10n.UserDetail.roleGrantAdmin,
+        dismissTitle: L10n.Dialog.keepAsMember,
+        role: .standard,
+        onConfirm: { store.send(.grantAdminConfirmed) },
+        onDismiss: { store.send(.grantAdminCancelled) }
+    )
+}
+
+@MainActor
 func removeUserAlert(store: StoreOf<UserDetailFeature>) -> DSAlertSheet {
     DSAlertSheet(
         icon: .delete,
