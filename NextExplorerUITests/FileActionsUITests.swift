@@ -71,6 +71,28 @@
             )
         }
 
+        func testTheShareFormKeepsItsLabelAndDoneOnlyClosesTheKeyboard() throws {
+            try XCTSkipIf(UITestDevice.isPad, "The iPad dialog has no Done key")
+            let app = launchApp(auth: .loggedIn, scenario: .normal)
+            let browse = BrowseScreen(app: app)
+            openFolder(Fixture.folder, in: browse)
+            XCTAssertTrue(scrollTo(browse.row(Fixture.file), in: app))
+            openMenu({ browse.row(Fixture.file).longPress() }, until: browse.shareAction)
+            browse.shareAction.tap()
+            XCTAssertTrue(browse.createShareSubmit.waitToAppear())
+
+            let label = app.textFields[L10n.CreateShare.sectionLabel]
+            label.tap()
+            label.typeText("Trip\n")
+            XCTAssertTrue(app.keyboards.firstMatch.waitToVanish())
+            XCTAssertTrue(browse.createShareSubmit.exists, "Done creates no link")
+
+            XCUIDevice.shared.press(.home)
+            app.activate()
+            XCTAssertTrue(browse.createShareSubmit.waitToAppear())
+            XCTAssertEqual(label.value as? String, "\(Fixture.file)Trip", "Coming back keeps what was typed")
+        }
+
         private func createShareLink(_ app: XCUIApplication, _ browse: BrowseScreen) {
             XCTAssertTrue(scrollTo(browse.row(Fixture.nextFile), in: app))
             openMenu({ browse.row(Fixture.nextFile).longPress() }, until: browse.shareAction)

@@ -33,6 +33,7 @@ extension OfflineSelectionFeatureTests {
             $0.navigationHistory = []
             $0.directoryPath = ""
             $0.phase = .loading
+            $0.items = []
         }
         await store.receive(\.itemsResponse.success) {
             $0.phase = .loaded

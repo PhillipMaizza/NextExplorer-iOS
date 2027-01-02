@@ -99,6 +99,21 @@ struct OfflineManageFeatureTests {
         await store.send(.offlineRunPhaseChanged(phase))
     }
 
+    @Test("A file kept inside a folder that is kept too counts once, unless the folder leaves it out", arguments: [
+        ([], 100),
+        (["\(TestFolder.docs)/\(TestFile.aText)"], 130),
+    ] as [([String], Int64)])
+    func aPinInsideAPinnedFolderCountsOnce(excluded: [String], total: Int64) {
+        var state = OfflineManageFeature.State()
+        let folder = OfflinePinnedRoot(path: TestFolder.docs, isDirectory: true, excludedPaths: excluded)
+        let file = OfflinePinnedRoot(path: "\(TestFolder.docs)/\(TestFile.aText)", isDirectory: false)
+        state.usages = [
+            OfflinePinnedRootUsage(root: folder, sizeBytes: 100),
+            OfflinePinnedRootUsage(root: file, sizeBytes: 30),
+        ]
+        #expect(state.totalBytes == total)
+    }
+
     @Test
     func onAppearWithNothingPinnedLeavesTheListEmpty() async {
         let store = TestStore(initialState: OfflineManageFeature.State()) {

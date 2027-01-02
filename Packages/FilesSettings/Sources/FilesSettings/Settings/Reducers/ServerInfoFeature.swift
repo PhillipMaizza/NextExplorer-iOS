@@ -150,9 +150,20 @@ public struct ServerInfoFeature {
             }
             .cancellable(id: CancelID.serverUsage, cancelInFlight: true)
 
+        default:
+            return reduceVolumeUsage(&state, action)
+        }
+    }
+
+    private func reduceVolumeUsage(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
         case let .volumesResponse(volumes):
-            state.serverUsage = IdentifiedArrayOf.firstWins(volumes.map {
-                SettingsFeature.VolumeUsage(volume: $0, usage: nil)
+            let known = state.serverUsage
+            state.serverUsage = IdentifiedArrayOf.firstWins(volumes.map { volume in
+                SettingsFeature.VolumeUsage(
+                    volume: volume,
+                    answer: known[id: volume.path]?.usage.map { .measured($0) } ?? .waiting
+                )
             })
             let serverURL = state.serverURL
             let filesClient = filesClient
@@ -167,10 +178,16 @@ public struct ServerInfoFeature {
             .cancellable(id: CancelID.volumeUsage, cancelInFlight: false)
 
         case let .serverUsageResponse(path, .success(usage)):
-            state.serverUsage[id: path]?.usage = usage
+            state.serverUsage[id: path]?.answer = .measured(usage)
             return .none
 
-        case .serverUsageResponse(_, .failure), .certificate:
+        case let .serverUsageResponse(path, .failure):
+            if state.serverUsage[id: path]?.usage == nil {
+                state.serverUsage[id: path]?.answer = .failed
+            }
+            return .none
+
+        default:
             return .none
         }
     }

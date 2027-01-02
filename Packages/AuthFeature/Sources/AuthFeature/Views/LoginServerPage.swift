@@ -236,6 +236,7 @@ struct LoginServerPage: View {
         .keyboardType(.URL)
         .submitLabel(.go)
         .onSubmit(submitTestConnection)
+        .accessibilityLabel(L10n.Login.serverAddressLabel)
         .accessibilityIdentifier(AccessibilityIdentifiers.Login.hostField)
         .focused($isHostFocused)
         .onAppear {
@@ -254,6 +255,7 @@ struct LoginServerPage: View {
     private var message: some View {
         if let errorMessage = displayedErrorMessage, !errorMessage.isEmpty {
             DSNote(errorMessage, kind: errorKind)
+                .announcesError(errorKind == .error ? nil : errorMessage)
                 .transition(.opacity)
         } else if store.showsMissingPortHint {
             DSNote(L10n.Login.portHint, kind: .info)

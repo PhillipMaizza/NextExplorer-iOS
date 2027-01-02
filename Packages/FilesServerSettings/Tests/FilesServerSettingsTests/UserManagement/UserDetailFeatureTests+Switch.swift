@@ -85,4 +85,38 @@ extension UserDetailFeatureTests {
         await store.send(.failureDismissed) { $0.failure = nil }
         #expect(store.state.actionFailure == nil)
     }
+
+    @Test("A delete that fails after another user was opened names the user it was about")
+    func aLateDeleteFailureNamesItsOwnUser() async {
+        let failure = failure
+        let gate = AsyncGate()
+        let store = makeStore(makeState()) {
+            $0.deleteUser = { _, _ in
+                try await gate.wait()
+                throw failure
+            }
+        }
+
+        await store.send(.deleteUserButtonTapped(user)) { $0.confirmation = .delete(user) }
+        await store.send(.deleteUserConfirmed) {
+            $0.confirmation = nil
+            $0.running = [.removingUser]
+        }
+        await store.send(.switchedTo(other, otherUsers: [user], isOwnAccount: false)) {
+            $0.user = other
+            $0.otherUsers = [user]
+            $0.running = []
+            $0.volumes.userID = other.id
+            $0.seedProfileForm()
+        }
+        gate.open()
+        await store.receive(\.deleteUserResponse) {
+            $0.failure = .init(
+                operation: .removingUser,
+                message: failure.userMessage,
+                subject: user.displayLabel
+            )
+        }
+        #expect(store.state.failure.map(store.state.title) == L10n.UserDetail.failedRemoveUser(user.displayLabel))
+    }
 }

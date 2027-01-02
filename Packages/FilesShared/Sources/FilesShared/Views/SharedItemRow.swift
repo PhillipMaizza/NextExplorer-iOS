@@ -93,21 +93,37 @@ struct SharedItemRow: View {
             Text(L10n.Shared.metaExpired)
                 .type(.caption(.semibold), style: .error)
         } else {
-            HStack(spacing: .zero) {
-                if let daysLeft {
-                    Text(L10n.Shared.daysLeft(daysLeft))
-                        .type(.caption(.semibold), style: .warning)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: .zero) {
+                    daysLeftText
+                    if daysLeft != nil, expiredCount > 0 {
+                        Text(verbatim: InspectorMetrics.separator)
+                            .type(.caption(.regular), style: .secondary)
+                    }
+                    linksExpiredText
                 }
-                if daysLeft != nil, expiredCount > 0 {
-                    Text(verbatim: InspectorMetrics.separator)
-                        .type(.caption(.regular), style: .secondary)
-                }
-                if expiredCount > 0 {
-                    Text(L10n.Shared.linksExpired(expiredCount))
-                        .type(.caption(.semibold), style: .error)
+                .fixedSize()
+                VStack(alignment: .leading, spacing: .zero) {
+                    daysLeftText
+                    linksExpiredText
                 }
             }
-            .fixedSize()
+        }
+    }
+
+    @ViewBuilder
+    private var daysLeftText: some View {
+        if let daysLeft {
+            Text(L10n.Shared.daysLeft(daysLeft))
+                .type(.caption(.semibold), style: .warning)
+        }
+    }
+
+    @ViewBuilder
+    private var linksExpiredText: some View {
+        if expiredCount > 0 {
+            Text(L10n.Shared.linksExpired(expiredCount))
+                .type(.caption(.semibold), style: .error)
         }
     }
 

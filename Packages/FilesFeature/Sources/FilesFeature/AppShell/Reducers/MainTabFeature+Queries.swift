@@ -44,6 +44,25 @@ extension MainTabFeature.State {
         if uploads.isActive || (!downloadQueue.isActive && uploads.failedCount > 0) { .uploads } else { .downloads }
     }
 
+    enum TransferMessage: Equatable {
+        case running
+        case failed
+    }
+
+    func transferMessage(_ queue: TransferQueue, isRegularLayout: Bool) -> TransferMessage? {
+        guard transfers.transferSheet != queue else { return nil }
+        let isRunning = switch queue {
+        case .uploads: uploads.isActive
+        case .downloads: downloadQueue.isActive || offlineProgress.isActive
+        }
+        let hasFailed = switch queue {
+        case .uploads: uploads.failedCount > 0
+        case .downloads: downloadQueue.failedCount > 0 || isOfflineFailureVisible
+        }
+        guard !isRunning else { return isRegularLayout ? .running : nil }
+        return hasFailed ? .failed : nil
+    }
+
     var showsDownloadActivity: Bool {
         if downloadQueue.isBarVisible {
             return true

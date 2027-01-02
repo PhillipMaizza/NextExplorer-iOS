@@ -78,6 +78,7 @@ extension StoreKitTipClient: DependencyKey {
                 // Consumable: nothing to unlock, so finish right away, verified or not, so an
                 // unverified transaction is not redelivered on every launch.
                 guard await TipTransactionSettler.settle(verification) else { throw TipError.unverified }
+                TipTransactionSettler.markSupporter(productID: id, isRevoked: false)
                 return .success
             case .userCancelled:
                 return .userCancelled

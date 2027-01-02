@@ -38,8 +38,9 @@ struct ProfileTabView: View {
                 }
                 LabeledField(L10n.UserDetail.profileEmailField) {
                     DSTextField(
-                        L10n.Common.emailPlaceholder,
+                        L10n.UserDetail.profileEmailField,
                         text: $store.editEmail,
+                        prompt: L10n.Common.emailPlaceholder,
                         error: store.isProfileDirty ? store.profileEmailError : nil
                     )
                     .keyboardType(.emailAddress)
@@ -48,6 +49,7 @@ struct ProfileTabView: View {
                     .onSubmit { store.send(.saveProfileButtonTapped) }
                 }
             }
+            .disabled(store.isSavingProfile)
 
             Card(L10n.UserDetail.sectionRoles) {
                 HStack(alignment: .top, spacing: .space8) {

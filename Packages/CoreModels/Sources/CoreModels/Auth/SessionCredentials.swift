@@ -91,6 +91,16 @@ public struct SessionCredentials: Codable, Equatable, Sendable {
         return username == nil || username == user.username
     }
 
+    public var storedUser: User {
+        User(
+            id: "",
+            username: username ?? "",
+            email: email,
+            displayName: displayName,
+            roles: isAdmin ? [UserRole.admin] : []
+        )
+    }
+
     public var locked: SessionCredentials {
         var copy = self
         copy.cookieValue = ""

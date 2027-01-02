@@ -34,7 +34,7 @@ public struct DialogHeading: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: Metrics.messageSpacing) {
-            Text(title).type(.headline4)
+            Text(title).type(.headline4).accessibilityAddTraits(.isHeader)
             if let message {
                 Text(message)
                     .type(.body2(.regular), style: .secondary)
@@ -58,6 +58,7 @@ public struct FormSheet<Content: View, Below: View>: View {
     var onRetry: (() -> Void)?
     /// `nil` hides Cancel, for a sheet whose only way out is its confirm button.
     var cancelTitle: String? = L10n.Common.cancel
+    var isCancelEnabled = true
     /// An extra button left of Cancel, such as "View in Shared".
     var secondaryTitle: String?
     var onSecondary: () -> Void = {}
@@ -70,6 +71,7 @@ public struct FormSheet<Content: View, Below: View>: View {
     let onConfirm: () -> Void
     @ViewBuilder let content: () -> Content
     @ViewBuilder let below: () -> Below
+    @Environment(\.askBeforeClosing) private var askBeforeClosing
 
     public init(
         title: String,
@@ -81,6 +83,7 @@ public struct FormSheet<Content: View, Below: View>: View {
         errorMessage: String? = nil,
         onRetry: (() -> Void)? = nil,
         cancelTitle: String? = L10n.Common.cancel,
+        isCancelEnabled: Bool = true,
         secondaryTitle: String? = nil,
         onSecondary: @escaping () -> Void = {},
         footnote: String? = nil,
@@ -102,6 +105,7 @@ public struct FormSheet<Content: View, Below: View>: View {
         self.errorMessage = errorMessage
         self.onRetry = onRetry
         self.cancelTitle = cancelTitle
+        self.isCancelEnabled = isCancelEnabled
         self.secondaryTitle = secondaryTitle
         self.onSecondary = onSecondary
         self.footnote = footnote
@@ -140,10 +144,11 @@ public struct FormSheet<Content: View, Below: View>: View {
                 confirmTitle: confirmTitle,
                 isConfirmEnabled: isConfirmEnabled,
                 isWorking: phase.isWorking,
+                isCancelEnabled: isCancelEnabled,
                 cancelTitle: cancelTitle,
                 secondaryTitle: secondaryTitle,
                 onSecondary: onSecondary,
-                onCancel: onCancel,
+                onCancel: cancel,
                 onConfirm: onConfirm
             ) {
                 if let destructiveTitle {
@@ -158,10 +163,23 @@ public struct FormSheet<Content: View, Below: View>: View {
             }
         }
         .dialogPadding()
-        .frame(width: width)
-        .fittedSheetHeight()
-        .regularSheetSurface()
-        .presentationSizing(.fitted)
+        #if os(iOS)
+            .frame(idealWidth: width, maxWidth: width)
+        #else
+            .frame(width: width)
+        #endif
+            .fittedSheetHeight()
+            .regularSheetSurface()
+            .presentationSizing(.fitted)
+            .interactiveDismissDisabled(!isCancelEnabled || askBeforeClosing != nil)
+    }
+
+    private func cancel() {
+        if let askBeforeClosing {
+            askBeforeClosing.ask(onCancel)
+        } else {
+            onCancel()
+        }
     }
 }
 
@@ -175,6 +193,7 @@ public extension FormSheet where Below == EmptyView {
         errorMessage: String? = nil,
         onRetry: (() -> Void)? = nil,
         cancelTitle: String? = L10n.Common.cancel,
+        isCancelEnabled: Bool = true,
         secondaryTitle: String? = nil,
         onSecondary: @escaping () -> Void = {},
         footnote: String? = nil,
@@ -195,6 +214,7 @@ public extension FormSheet where Below == EmptyView {
             errorMessage: errorMessage,
             onRetry: onRetry,
             cancelTitle: cancelTitle,
+            isCancelEnabled: isCancelEnabled,
             secondaryTitle: secondaryTitle,
             onSecondary: onSecondary,
             footnote: footnote,
@@ -231,142 +251,6 @@ private struct DialogPop: ViewModifier {
     func body(content: Content) -> some View {
         content.transition(reduceMotion ? .opacity : .scale.combined(with: .opacity))
     }
-}
-
-/// The trailing buttons of a Mac dialog: an optional spinner and extra button, Cancel (Esc)
-/// and the confirm button (Return), with any leading content such as a size estimate.
-public struct DialogButtons<Leading: View>: View {
-    /// `nil` hides the confirm button, for a state with nothing left to confirm.
-    let confirmTitle: String?
-    var isConfirmEnabled = true
-    var isWorking = false
-    var isCancelEnabled = true
-    var confirmIdentifier = ""
-    /// `nil` hides Cancel, for a dialog whose only way out is its confirm button.
-    var cancelTitle: String? = L10n.Common.cancel
-    var secondaryTitle: String?
-    var isSecondaryEnabled = true
-    var onSecondary: () -> Void = {}
-    let onCancel: () -> Void
-    let onConfirm: () -> Void
-    @ViewBuilder var leading: () -> Leading
-
-    public init(
-        confirmTitle: String?,
-        isConfirmEnabled: Bool = true,
-        isWorking: Bool = false,
-        isCancelEnabled: Bool = true,
-        confirmIdentifier: String = "",
-        cancelTitle: String? = L10n.Common.cancel,
-        secondaryTitle: String? = nil,
-        isSecondaryEnabled: Bool = true,
-        onSecondary: @escaping () -> Void = {},
-        onCancel: @escaping () -> Void,
-        onConfirm: @escaping () -> Void,
-        @ViewBuilder leading: @escaping () -> Leading
-    ) {
-        self.confirmTitle = confirmTitle
-        self.isConfirmEnabled = isConfirmEnabled
-        self.isWorking = isWorking
-        self.isCancelEnabled = isCancelEnabled
-        self.confirmIdentifier = confirmIdentifier
-        self.cancelTitle = cancelTitle
-        self.secondaryTitle = secondaryTitle
-        self.isSecondaryEnabled = isSecondaryEnabled
-        self.onSecondary = onSecondary
-        self.onCancel = onCancel
-        self.onConfirm = onConfirm
-        self.leading = leading
-    }
-
-    public var body: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: .space8) {
-                leading()
-                Spacer()
-                secondaryButton(width: .fitting)
-                cancelButton(width: .fitting)
-                confirmButton(width: .fitting)
-            }
-            VStack(spacing: .space8) {
-                leading()
-                confirmButton(width: .full)
-                secondaryButton(width: .full)
-                cancelButton(width: .full)
-            }
-        }
-        .padding(.top, Metrics.buttonsTop)
-    }
-
-    @ViewBuilder
-    private func secondaryButton(width: DSButtonWidth) -> some View {
-        if let secondaryTitle {
-            Button(secondaryTitle, action: onSecondary)
-                .buttonStyle(.ds(.secondary, size: Metrics.buttonSize, width: width))
-                .disabled(!isSecondaryEnabled)
-        }
-    }
-
-    @ViewBuilder
-    private func cancelButton(width: DSButtonWidth) -> some View {
-        if let cancelTitle {
-            Button(cancelTitle, action: onCancel)
-                .buttonStyle(.ds(.secondary, size: Metrics.buttonSize, width: width))
-                .keyboardShortcut(.cancelAction)
-                .disabled(!isCancelEnabled)
-        }
-    }
-
-    @ViewBuilder
-    private func confirmButton(width: DSButtonWidth) -> some View {
-        if let confirmTitle {
-            Button(confirmTitle, action: onConfirm)
-                .buttonStyle(.ds(.primary, size: Metrics.buttonSize, width: width, isLoading: isWorking))
-                .keyboardShortcut(.defaultAction)
-                .disabled(!isConfirmEnabled || isWorking)
-                .accessibilityIdentifier(confirmIdentifier)
-        }
-    }
-}
-
-public extension DialogButtons where Leading == EmptyView {
-    init(
-        confirmTitle: String?,
-        isConfirmEnabled: Bool = true,
-        isWorking: Bool = false,
-        isCancelEnabled: Bool = true,
-        confirmIdentifier: String = "",
-        cancelTitle: String? = L10n.Common.cancel,
-        secondaryTitle: String? = nil,
-        onSecondary: @escaping () -> Void = {},
-        onCancel: @escaping () -> Void,
-        onConfirm: @escaping () -> Void
-    ) {
-        self.init(
-            confirmTitle: confirmTitle,
-            isConfirmEnabled: isConfirmEnabled,
-            isWorking: isWorking,
-            isCancelEnabled: isCancelEnabled,
-            confirmIdentifier: confirmIdentifier,
-            cancelTitle: cancelTitle,
-            secondaryTitle: secondaryTitle,
-            onSecondary: onSecondary,
-            onCancel: onCancel,
-            onConfirm: onConfirm
-        ) { EmptyView() }
-    }
-}
-
-#Preview("Buttons") {
-    VStack(spacing: .space16) {
-        DialogButtons(confirmTitle: "Move", onCancel: {}, onConfirm: {})
-        DialogButtons(confirmTitle: "Save", isWorking: true, onCancel: {}, onConfirm: {})
-        DialogButtons(confirmTitle: "Download", isConfirmEnabled: false, onCancel: {}, onConfirm: {}) {
-            Text(verbatim: "Estimated size: 45 MB").monospacedDigit()
-        }
-    }
-    .padding(.space16)
-    .previewCanvasWidth(.sheet)
 }
 
 #Preview("Form sheet") {

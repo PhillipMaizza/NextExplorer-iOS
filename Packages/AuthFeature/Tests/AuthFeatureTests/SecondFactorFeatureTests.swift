@@ -266,4 +266,10 @@ struct SecondFactorFeatureTests {
         await clock.advance(by: .seconds(0.4))
         await store.receive(.focusDelayElapsed)
     }
+
+    @Test("The mode cannot change while a code is being checked")
+    func theModeStaysWhileChecking() async {
+        let store = store(state(code: SampleSecret.recoveryCode, phase: .submitting))
+        await store.send(.toggleCodeModeButtonTapped)
+    }
 }

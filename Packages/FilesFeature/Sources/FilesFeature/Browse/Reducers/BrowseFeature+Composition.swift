@@ -42,7 +42,7 @@ extension BrowseFeature {
             state.archiveBrowser = id == nil
                 ? nil
                 : state.previewItem.map { ArchiveBrowserFeature.State(archive: $0, serverURL: state.serverURL) }
-            return closing.map { ArchiveBrowserFeature.release($0.source) } ?? .none
+            return closing.map { ArchiveBrowserFeature.release($0) } ?? .none
         }
     }
 

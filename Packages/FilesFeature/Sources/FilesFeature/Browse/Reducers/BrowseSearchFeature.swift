@@ -16,6 +16,7 @@ public struct BrowseSearchFeature {
         var searchResults: IdentifiedArrayOf<SearchResultItem>?
         var searchPhase: DataPhase = .idle
         var searchAnsweredTerm: String?
+        var searchAnsweredScope = BrowseFeature.SearchScope.thisFolder
         var searchSavedItems: [String: FileItem]?
         var searchOnDeviceIDs: Set<String> = []
         var selectedSearchCategories: Set<FileCategory> = []
@@ -236,6 +237,7 @@ public struct BrowseSearchFeature {
             state.elsewhereResults = []
             state.searchResults = IdentifiedArrayOf.firstWins(page.items)
             state.searchAnsweredTerm = term
+            state.searchAnsweredScope = state.searchScope
             state.searchShortfall = SearchShortfall(page)
             // Drop any selected category the new results no longer contain, so the filter
             // can't strand the list on an empty set the sheet doesn't even offer.
@@ -254,7 +256,9 @@ public struct BrowseSearchFeature {
             let readSaved = loadSavedSearchItemsIfNeeded(state)
             // This term's own answer (a failed refresh or Show more) stays; an earlier term's
             // gives way to this term's instant matches.
-            guard state.searchAnsweredTerm != term else { return readSaved }
+            guard state.searchAnsweredTerm != term || state.searchAnsweredScope != state.searchScope else {
+                return readSaved
+            }
             state.searchResults = Self.instantMatches(state, query: term)
             state.searchAnsweredTerm = nil
             state.searchShortfall = nil
@@ -349,6 +353,10 @@ extension BrowseSearchFeature.State {
         return shouldShowHiddenFiles
             ? searchResults.elements
             : searchResults.filter { !isHiddenFileName($0.name) }.elements
+    }
+
+    func visibleElsewhereResults(showingHidden shouldShowHiddenFiles: Bool) -> [SearchResultItem] {
+        shouldShowHiddenFiles ? elsewhereResults : elsewhereResults.filter { !isHiddenFileName($0.name) }
     }
 
     func visibleVolumeResults(showingHidden shouldShowHiddenFiles: Bool) -> [SearchResultItem] {

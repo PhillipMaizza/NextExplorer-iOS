@@ -20,8 +20,8 @@ public struct SpotlightFeature {
         var phase: DataPhase = .idle
         var results: IdentifiedArrayOf<SearchResultItem> = []
         var onDeviceIDs: Set<String> = []
-        /// The highlighted hit; `nil` until an arrow key moves there, when Return opens the first.
-        var activeIndex: Int?
+        /// `nil` until an arrow key or the pointer moves there, when Return opens the first.
+        var highlight: Highlight?
         var limit = FilesClient.searchLimitSteps[0]
         var shortfall: SearchShortfall?
         let serverURL: URL
@@ -30,6 +30,17 @@ public struct SpotlightFeature {
         let basePath: String
         /// Read for the Show Thumbnails setting, so image, video and audio hits show their picture.
         @Shared(.inMemory(UserPreferences.sharedKey)) var preferences = UserPreferences()
+
+        enum Highlight: Equatable {
+            case keyboard(Int)
+            case pointer(Int)
+
+            var index: Int {
+                switch self {
+                case let .keyboard(index), let .pointer(index): index
+                }
+            }
+        }
 
         public init(serverURL: URL, basePath: String) {
             self.serverURL = serverURL
@@ -43,7 +54,7 @@ public struct SpotlightFeature {
         mutating func clearResults() {
             results = []
             shortfall = nil
-            activeIndex = nil
+            highlight = nil
         }
 
         var canShowMore: Bool {
@@ -85,7 +96,12 @@ public struct SpotlightFeature {
         }
 
         var returnIndex: Int? {
-            activeIndex ?? (isShowingEarlierAnswer ? nil : 0)
+            highlight?.index ?? (isShowingEarlierAnswer ? nil : 0)
+        }
+
+        var keyboardTarget: SearchResultItem? {
+            guard case let .keyboard(index) = highlight else { return nil }
+            return displayed[safe: index]
         }
 
         private var isShowingEarlierAnswer: Bool {
@@ -136,7 +152,7 @@ public struct SpotlightFeature {
                 let isNewTerm = SearchTerm(query) != SearchTerm(state.query)
                 state.query = query
                 guard isNewTerm || state.phase.errorMessage != nil else { return .none }
-                state.activeIndex = nil
+                state.highlight = nil
                 if isNewTerm {
                     state.limit = FilesClient.searchLimitSteps[0]
                 }
@@ -155,7 +171,7 @@ public struct SpotlightFeature {
             case let .searchResponse(.success(page), _):
                 state.results = IdentifiedArrayOf.firstWins(page.items)
                 state.shortfall = SearchShortfall(page)
-                state.activeIndex = nil
+                state.highlight = nil
                 state.phase = .loaded
                 return findOnDevice(&state)
 
@@ -166,7 +182,7 @@ public struct SpotlightFeature {
 
             case let .savedMatchesLoaded(matches):
                 state.results = IdentifiedArrayOf.firstWins(matches)
-                state.activeIndex = nil
+                state.highlight = nil
                 state.phase = .loaded
                 return findOnDevice(&state)
 
@@ -190,14 +206,18 @@ public struct SpotlightFeature {
                 let count = state.displayed.count
                 guard count > 0 else { return .none }
                 switch direction {
-                case .down: state.activeIndex = ((state.activeIndex ?? 0) + 1) % count
-                case .up: state.activeIndex = ((state.activeIndex ?? 0) - 1 + count) % count
+                case .down: state.highlight = .keyboard(((state.highlight?.index ?? 0) + 1) % count)
+                case .up: state.highlight = .keyboard(((state.highlight?.index ?? 0) - 1 + count) % count)
                 }
                 return .none
 
             case let .highlighted(index):
-                state.activeIndex = index
+                state.highlight = index.map { .pointer($0) }
                 return .none
+
+            case .submitted where state.phase.errorMessage != nil && SearchTerm(state.query).isSearchable:
+                state.phase = .loading
+                return search(state, isDebounced: false)
 
             case .submitted:
                 guard let target = state.returnTarget else { return .none }

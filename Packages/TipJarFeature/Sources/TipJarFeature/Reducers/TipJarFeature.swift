@@ -3,6 +3,7 @@ import ComposableArchitecture
 import CoreModels
 import Foundation
 import Localization
+import StoreKit
 
 /// "Support the project": loads three consumable tiers from StoreKit, buys the picked one, then
 /// says thank you and marks this device as a supporter. Purely a gift: nothing is unlocked, so a consumable is
@@ -27,6 +28,7 @@ public struct TipJarFeature {
         var purchase: Purchase
         var selectedID = TipProductID.featured
         @Shared(.appStorage(AppStorageKeys.isSupporter)) var isSupporter = false
+        @Shared(.settledTips) var settledTips
 
         var selectedProduct: TipProduct? {
             products.first { $0.id == selectedID } ?? products.first
@@ -56,7 +58,10 @@ public struct TipJarFeature {
         case giveButtonTapped
         case purchaseResponse(TipPurchaseOutcome)
         case purchaseFailed(String)
+        case pendingTipSettled
     }
+
+    private enum CancelID { case pending }
 
     @Dependency(\.storeKitTipClient) var client
 
@@ -70,9 +75,9 @@ public struct TipJarFeature {
                 state.productsPhase = .loading
                 let client = client
                 return .run { send in
-                    do {
-                        try await send(.productsResponse(client.products()))
-                    } catch {
+                    if let products = try? await client.products(), !products.isEmpty {
+                        await send(.productsResponse(products))
+                    } else {
                         await send(.productsFailed(L10n.TipJar.errorLoad))
                     }
                 }
@@ -95,23 +100,34 @@ public struct TipJarFeature {
                 guard state.purchasingID == nil, let id = state.selectedProduct?.id else { return .none }
                 state.purchase = .purchasing(id)
                 let client = client
-                return .run { send in
+                return .concatenate(.cancel(id: CancelID.pending), .run { send in
                     do {
                         try await send(.purchaseResponse(client.purchase(id)))
+                    } catch StoreKitError.userCancelled {
+                        await send(.purchaseResponse(.userCancelled))
                     } catch {
                         await send(.purchaseFailed(L10n.TipJar.errorPurchase))
                     }
-                }
+                })
 
             case let .purchaseResponse(outcome):
                 switch outcome {
                 case .success:
                     state.purchase = .thanked
                     state.$isSupporter.withLock { $0 = true }
-                case .pending: state.purchase = .pending
+                case .pending:
+                    state.purchase = .pending
+                    return .publisher { [settled = state.$settledTips] in
+                        settled.publisher.dropFirst().map { _ in .pendingTipSettled }
+                    }
+                    .cancellable(id: CancelID.pending, cancelInFlight: true)
                 case .userCancelled: state.purchase = .idle
                 }
                 return .none
+
+            case .pendingTipSettled:
+                state.purchase = .thanked
+                return .cancel(id: CancelID.pending)
 
             case let .purchaseFailed(message):
                 state.purchase = .failed(message)

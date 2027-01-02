@@ -9,7 +9,7 @@ struct SharedFilterStrip: View {
     var body: some View {
         if store.state.isLoadingFirstPeople(for: segment) {
             strip { SharedPeopleRailSkeleton(isCompact: true) }
-        } else if store.state.phase(for: segment).hasLoaded, store.state.isFilterRowVisible(for: segment) {
+        } else if store.state.isFilterRowVisible(for: segment) {
             strip {
                 SharedPeopleRail(
                     options: store.state.filterOptions(for: segment),

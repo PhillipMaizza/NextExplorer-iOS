@@ -13,6 +13,7 @@ struct ShareUserSearch: View {
     let usersPhase: DataPhase
     var visibleRows = ShareUserListMetrics.visibleRows
     var shouldFocusSearch = false
+    let onRetry: () -> Void
     let onToggleUser: (User.ID) -> Void
 
     var body: some View {
@@ -21,6 +22,8 @@ struct ShareUserSearch: View {
                 DSSpinner(size: .small)
                 Text(L10n.CreateShare.loadingUsers).type(.body3(.regular), style: .secondary)
             }
+        } else if let message = usersPhase.errorMessage {
+            DSFieldError(message: message, onRetry: onRetry)
         } else if users.isEmpty {
             Text(L10n.CreateShare.noOtherUsers).type(.body3(.regular), style: .secondary)
         } else {
@@ -44,13 +47,13 @@ struct ShareUserSearch: View {
 }
 
 #Preview("Loading") {
-    ShareUserSearch(users: [], selectedUserIDs: [], usersPhase: .loading, onToggleUser: { _ in })
+    ShareUserSearch(users: [], selectedUserIDs: [], usersPhase: .loading, onRetry: {}, onToggleUser: { _ in })
         .padding(InspectorMetrics.padding)
         .frame(width: InspectorMetrics.width)
 }
 
 #Preview("No other users") {
-    ShareUserSearch(users: [], selectedUserIDs: [], usersPhase: .loaded, onToggleUser: { _ in })
+    ShareUserSearch(users: [], selectedUserIDs: [], usersPhase: .loaded, onRetry: {}, onToggleUser: { _ in })
         .padding(InspectorMetrics.padding)
         .frame(width: InspectorMetrics.width)
 }
@@ -60,6 +63,7 @@ struct ShareUserSearch: View {
         users: Share.previewShareableUsers,
         selectedUserIDs: [Share.previewShareableUsers[0].id],
         usersPhase: .loaded,
+        onRetry: {},
         onToggleUser: { _ in }
     )
     .padding(InspectorMetrics.padding)

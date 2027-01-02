@@ -46,7 +46,6 @@
                     prompt: Text(verbatim: store.itemName).foregroundStyle(Color.tertiaryText)
                 )
                 .autocorrectionDisabled()
-                .onSubmit { store.send(.createButtonTapped) }
                 .submitLabel(.done)
             }
         }
@@ -109,7 +108,6 @@
                     )
                     .environment(\.hasOuterFieldLabel, true)
                     .textContentType(.newPassword)
-                    .onSubmit { store.send(.createButtonTapped) }
                 }
             } header: {
                 DSFieldLabel(L10n.Common.password).listTitleEdge()

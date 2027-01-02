@@ -5,6 +5,17 @@ import Testing
 struct ValueRangeTests {
     private let range = ValueRange(bounds: 64 ... 2048, step: 8)
 
+    @Test("A typed number counts at once when it is in range, and waits for the rest of it when it is not", arguments: [
+        ("", nil as Int?),
+        ("9", nil),
+        ("10", 10),
+        ("200", 200),
+        ("201", nil),
+    ])
+    func typingInRange(typed: String, accepted: Int?) {
+        #expect(ValueRange(bounds: 10 ... 200, step: 5).accepted(typed) == accepted)
+    }
+
     @Test("values clamp into the bounds", arguments: [(0, 64), (64, 64), (500, 500), (9999, 2048)])
     func clamps(input: Int, expected: Int) {
         #expect(range.clamped(input) == expected)

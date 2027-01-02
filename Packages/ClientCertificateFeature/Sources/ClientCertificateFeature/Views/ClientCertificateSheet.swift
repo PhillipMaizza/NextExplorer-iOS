@@ -103,7 +103,7 @@ public struct ClientCertificateSheet: View {
                 }
             }
         }
-        .dsDiscardGuard(isDirty: store.isDirty, canSave: store.canInstall && store.failure?.isDeadFile != true) {
+        .dsDiscardGuard(isDirty: store.isDirty && !store.isImporting, canSave: store.canInstall) {
             store.send(.installButtonTapped)
         }
     }
@@ -146,7 +146,7 @@ public struct ClientCertificateSheet: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .dsCard()
                 .accessibilityElement(children: .combine)
-                if store.failure?.isDeadFile != true {
+                if !store.isFileDead {
                     DSFieldSection(L10n.ClientCertificate.passwordLabel) {
                         DSSecureField(
                             L10n.ClientCertificate.passwordLabel,
@@ -167,7 +167,7 @@ public struct ClientCertificateSheet: View {
 
     @ViewBuilder
     private var footerButtons: some View {
-        if store.failure?.isDeadFile == true {
+        if store.isFileDead, store.pendingFile != nil || store.installedSummary == nil {
             Button(L10n.ClientCertificate.chooseAnother) {
                 store.send(.chooseFileButtonTapped)
             }

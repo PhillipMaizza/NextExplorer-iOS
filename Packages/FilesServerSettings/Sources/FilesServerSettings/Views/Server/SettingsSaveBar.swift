@@ -24,7 +24,13 @@ struct SettingsSaveBar: View {
     var body: some View {
         VStack(spacing: .space8) {
             if let errorMessage {
-                DSNote(errorMessage, kind: .error, title: L10n.Common.saveFailedTitle)
+                DSNote(
+                    errorMessage,
+                    kind: .error,
+                    title: isDirty
+                        ? L10n.Common.saveFailedTitle
+                        : L10n.Common.loadFailedTitle
+                )
             }
             buttons
         }
@@ -63,8 +69,67 @@ extension View {
                 bar.liftsToasts()
             }
         }
+        #if os(iOS)
+        .modifier(UnsavedPageGuard(bar: bar))
+        #endif
     }
 }
+
+#if os(iOS)
+    private struct UnsavedPageGuard: ViewModifier {
+        enum Step {
+            case staying
+            case asking
+            case saving
+        }
+
+        let bar: SettingsSaveBar
+        @State private var step = Step.staying
+        @Environment(\.dismiss) private var dismiss
+
+        func body(content: Content) -> some View {
+            content
+                .navigationBarBackButtonHidden(bar.isDirty)
+                .toolbar {
+                    if bar.isDirty {
+                        ToolbarItem(placement: .topBarLeading) {
+                            Button { step = .asking } label: {
+                                IconKit.back.foregroundStyle(Color.primaryDS)
+                            }
+                            .accessibilityLabel(L10n.Common.back)
+                        }
+                    }
+                }
+                .background {
+                    if bar.isDirty {
+                        SwipeBackEnabler(canGoBack: { false }, onBlocked: { step = .asking })
+                    }
+                }
+                .dsAlert(isShown: step == .asking) {
+                    .unsavedChanges(
+                        canSave: bar.isSaveEnabled,
+                        onSave: {
+                            step = .saving
+                            bar.onSave()
+                        },
+                        onDiscard: {
+                            step = .staying
+                            bar.onDiscard()
+                            dismiss()
+                        },
+                        onCancel: { step = .staying }
+                    )
+                }
+                .onChange(of: bar.isSaving) { _, isSaving in
+                    guard !isSaving, step == .saving else { return }
+                    step = .staying
+                    if !bar.isDirty {
+                        dismiss()
+                    }
+                }
+        }
+    }
+#endif
 
 #Preview("Unsaved changes") {
     Color.backgroundPrimary.settingsSaveBar(SettingsSaveBar(

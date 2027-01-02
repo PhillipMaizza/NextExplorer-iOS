@@ -95,18 +95,20 @@ extension FavoritesFeature {
 
         case .bulkRemoveButtonTapped:
             guard !state.selectedFavoriteIDs.isEmpty else { return .none }
-            state.bulkRemovePhase = .confirming
+            state.bulkRemovePhase.ask()
             return .none
 
         case .bulkRemoveCancelled:
-            state.bulkRemovePhase = .idle
+            state.bulkRemovePhase.cancel()
             return .none
 
         case .bulkRemoveConfirmed:
+            guard !state.bulkRemovePhase.isRunning else { return .none }
             state.actionErrorMessage = nil
             return confirmBulkRemove(&state)
 
         case let .bulkRemoveResponse(removedPaths, attempted):
+            state.bulkRemovePhase = .idle
             let failed = state.favorites.filter {
                 state.selectedFavoriteIDs.contains($0.id) && !removedPaths.contains($0.path)
             }
@@ -119,8 +121,7 @@ extension FavoritesFeature {
             state.isSelecting = false
             state.selectedFavoriteIDs = []
             syncCache(state)
-            guard let infoID = state.inspector.infoItem?.id, removedPaths.contains(infoID) else { return search }
-            return .merge(search, .send(.inspector(.infoDismissed)))
+            return .merge(search, announceRemoval(of: removedPaths, in: state))
 
         default:
             return reduceStackDelegates(&state, action)

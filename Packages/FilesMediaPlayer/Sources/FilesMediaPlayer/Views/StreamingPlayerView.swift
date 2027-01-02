@@ -86,14 +86,7 @@ public struct StreamingPlayerView<Poster: View, Chrome: View>: View {
             .onReceive(player.publisher(for: \.timeControlStatus)) { status in
                 timeControlStatus = status
             }
-            .onReceive(player.publisher(for: \.status)) { status in
-                if status == .failed {
-                    reportFailureOnce()
-                }
-            }
-            .onReceive(NotificationCenter.default.publisher(for: .AVPlayerItemFailedToPlayToEndTime)) { _ in
-                reportFailureOnce()
-            }
+            .onReceive(player.playbackFailures) { reportFailureOnce() }
             .onAppear {
                 // Only video gets free rotation; an audio only stream stays locked to portrait.
                 if isVideo, !isEmbedded {

@@ -41,6 +41,15 @@ struct UploadRequestTests {
         return try Data(contentsOf: envelopeURL)
     }
 
+    @Test("Cancelling an upload stops copying the file into its envelope")
+    func aCancelledUploadStopsCopying() async {
+        let task = Task {
+            withUnsafeCurrentTask { $0?.cancel() }
+            return try envelope(fileName: TestFile.aText, destination: TestFolder.docs)
+        }
+        await #expect(throws: CancellationError.self) { try await task.value }
+    }
+
     private func parse(_ data: Data) throws -> Parts {
         let text = try #require(String(data: data, encoding: .isoLatin1))
         let delimiter = "--\(boundary)"

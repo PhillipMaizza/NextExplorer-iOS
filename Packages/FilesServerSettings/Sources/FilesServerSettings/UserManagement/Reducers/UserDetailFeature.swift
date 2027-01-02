@@ -10,7 +10,7 @@ public struct UserDetailFeature {
     enum CancelID: Hashable {
         case saveProfile
         case grantRole
-        case deleteUser
+        case deleteUser(User.ID)
         case securityReset
     }
 
@@ -21,6 +21,7 @@ public struct UserDetailFeature {
     struct Failure: Equatable, Sendable {
         let operation: Operation
         let message: String
+        var subject: String?
     }
 
     public enum DetailTab: String, Hashable, Sendable, CaseIterable {
@@ -87,7 +88,7 @@ public struct UserDetailFeature {
             case .savingProfile: L10n.Common.saveFailedTitle
             case .updatingRoles: L10n.UserDetail.failedGrantAdmin(user.displayLabel)
             case .resettingSecurity: L10n.UserDetail.failedRecovery
-            case .removingUser: L10n.UserDetail.failedRemoveUser(user.displayLabel)
+            case .removingUser: L10n.UserDetail.failedRemoveUser(failure.subject ?? user.displayLabel)
             case .removingVolume: L10n.UserDetail.failedVolume
             }
         }

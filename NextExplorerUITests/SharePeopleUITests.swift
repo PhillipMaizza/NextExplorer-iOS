@@ -62,6 +62,29 @@
             XCTAssertTrue(field.waitToVanish())
         }
 
+        func testAStartedShareLinkIsNeverDroppedWithoutAsking() throws {
+            try XCTSkipUnless(UITestDevice.isPad, "The dialog is the iPad's")
+            let app = launchApp(auth: .loggedIn, scenario: .normal)
+            let browse = BrowseScreen(app: app)
+            openFolder(Fixture.folder, in: browse)
+            XCTAssertTrue(scrollTo(browse.row(Fixture.nextFile), in: app))
+            openMenu({ browse.row(Fixture.nextFile).longPress() }, until: browse.shareAction)
+            browse.shareAction.tap()
+            XCTAssertTrue(browse.createShareSubmit.waitToAppear())
+            let label = app.textFields[L10n.CreateShare.sectionLabel]
+            label.tap()
+            label.typeText("Trip")
+
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.02, dy: 0.5)).tap()
+            XCTAssertTrue(browse.createShareSubmit.exists, "A tap outside keeps the dialog")
+
+            app.labeledButton(L10n.Common.cancel).tap()
+            let question = app.staticTexts[L10n.Dialog.saveChangesTitle]
+            XCTAssertTrue(question.waitToAppear())
+            app.labeledButton(L10n.TextPreview.dontSave).tap()
+            XCTAssertTrue(browse.createShareSubmit.waitToVanish())
+        }
+
         private func expectAboveTheKeyboard(_ element: XCUIElement, in app: XCUIApplication) {
             XCTAssertTrue(element.exists)
             guard app.keyboards.firstMatch.exists else { return }

@@ -18,6 +18,7 @@ public struct UserManagementView: View {
 
     public var body: some View {
         DSGroupedList {
+            refreshNote
             Section {
                 if store.phase == .loading, store.users.isEmpty {
                     ForEach(ServerSettingsPlaceholder.users) { user in
@@ -82,6 +83,17 @@ public struct UserManagementView: View {
             SetPasswordSheet(store: store)
         }
         .task { store.send(.onAppear) }
+    }
+
+    @ViewBuilder
+    private var refreshNote: some View {
+        if let error = store.refreshError {
+            Section {
+                DSNote(error, kind: .error, actionTitle: L10n.Common.retry) { store.send(.refreshRequested) }
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets())
+            }
+        }
     }
 
     @ViewBuilder

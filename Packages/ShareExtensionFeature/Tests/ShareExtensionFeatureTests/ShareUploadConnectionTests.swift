@@ -134,7 +134,6 @@ extension ShareUploadFeatureTests {
                 $0.authClient.loadSession = { .preview }
                 $0.authClient.listSessions = { [.preview] }
                 $0.authClient.me = { _ in throw AuthClientError.network(TestFailure.offline) }
-                $0.filesClient.browse = { _, _ in throw FilesClientError.offline }
                 $0.uploadDefaults = .inMemory([SessionCredentials.preview.accountID: UploadDefaults(
                     folderPath: SampleName.photos,
                     shouldUploadWithoutAsking: true
@@ -142,7 +141,6 @@ extension ShareUploadFeatureTests {
                 $0.continuousClock = ImmediateClock()
             }
             await startAutomatic(store, count: 1, connection: .unreachable)
-            await store.receive(\.defaultFolderChecked) { $0.phase = .ready }
             await store.receive(\.uploadButtonTapped) {
                 $0.phase = .preparing
                 $0.preparingTotal = 1

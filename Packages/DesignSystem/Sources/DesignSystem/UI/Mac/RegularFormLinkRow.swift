@@ -69,6 +69,7 @@ public struct RegularFormLinkRow: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(title)
+        .accessibilityAddTraits(destination == .external ? .isLink : [])
     }
 }
 

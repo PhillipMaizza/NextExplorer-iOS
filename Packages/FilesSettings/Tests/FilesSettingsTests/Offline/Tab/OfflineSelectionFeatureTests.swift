@@ -72,11 +72,11 @@ struct OfflineSelectionFeatureTests {
             $0.navigationHistory = [""]
             $0.directoryPath = docs.id
             $0.phase = .loading
+            $0.items = []
             $0.searchQuery = ""
         }
         await store.receive(\.itemsResponse.success) {
             $0.phase = .loaded
-            $0.items = []
         }
     }
 

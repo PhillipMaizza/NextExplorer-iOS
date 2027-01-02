@@ -159,7 +159,7 @@
             defer { ts_query_cursor_delete(cursor) }
             ts_query_cursor_exec(cursor, query, ts_tree_root_node(tree))
 
-            return captureSpans(cursor: cursor, query: query)
+            return captureSpans(cursor: cursor, query: query, text: utf16)
         }
 
         private static func parse(_ utf16: [UInt16], parser: OpaquePointer) -> OpaquePointer? {
@@ -175,11 +175,15 @@
             }
         }
 
-        private static func captureSpans(cursor: OpaquePointer, query: OpaquePointer) -> [MacSyntaxSpan] {
+        private static func captureSpans(
+            cursor: OpaquePointer, query: OpaquePointer, text: [UInt16]
+        ) -> [MacSyntaxSpan] {
+            var predicates = MacSyntaxPredicates(query: query, text: text)
             var spans: [MacSyntaxSpan] = []
             var match = TSQueryMatch()
             var captureIndex: UInt32 = 0
             while ts_query_cursor_next_capture(cursor, &match, &captureIndex) {
+                guard predicates.accept(match) else { continue }
                 let capture = match.captures[Int(captureIndex)]
                 var nameLength: UInt32 = 0
                 guard let namePointer = ts_query_capture_name_for_id(query, capture.index, &nameLength)

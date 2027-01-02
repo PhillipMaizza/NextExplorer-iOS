@@ -186,7 +186,7 @@ struct LiveAuth: Sendable {
             do {
                 try await localAuthService.logout(serverURL: credentials.serverBaseURL, credentials: credentials)
             } catch {
-                if (error as? AuthClientError)?.isUnreachable == true {
+                if (error as? AuthClientError)?.mayHaveMissedTheServer == true {
                     unreachable.append(credentials)
                 }
             }

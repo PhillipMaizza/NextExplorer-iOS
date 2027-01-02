@@ -98,7 +98,8 @@ public struct DSCodeBoxes: View {
             .type(.headline3)
             .lineLimit(1)
             .minimumScaleFactor(Constants.digitMinScale)
-            .frame(width: .size48, height: .size56)
+            .frame(maxWidth: .size48)
+            .frame(height: .size56)
             .fieldSurface(state, in: shape)
             .accessibilityHidden(true)
     }

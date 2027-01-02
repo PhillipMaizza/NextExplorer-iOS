@@ -25,8 +25,8 @@ public struct RegularVersionedFilesPane: View {
                 RegularVersionedFilesSearch(store: store)
             #endif
             RegularVersionedFilesTable(store: store)
-            if let error = store.listError {
-                DSNote(error, kind: .error)
+            if let failure = store.listFailure {
+                DSNote(failure.message, kind: .error)
             }
             pager
         }

@@ -150,7 +150,7 @@ public struct TrashView: View {
         .listStyle(.insetGrouped)
         .contentMargins(.top, .space4, for: .scrollContent)
         .scrollContentBackground(.hidden)
-        .animation(DSMotion.listDiff, value: items)
+        .animation(DSMotion.listChange, value: items)
     }
 
     /// That the trash is off, under the list: deletes no longer come here. How long items stay is
@@ -169,7 +169,7 @@ public struct TrashView: View {
             isSelected: store.selectedIDs.contains(item.id),
             isFirst: isFirst,
             isLast: isLast,
-            onTap: { store.send(store.state.opensDetails(item) ? .detailsButtonTapped(item) : .itemButtonTapped(item)) }
+            onTap: { store.send(store.state.tapAction(item)) }
         ) {
             FileRowView(
                 name: item.name,

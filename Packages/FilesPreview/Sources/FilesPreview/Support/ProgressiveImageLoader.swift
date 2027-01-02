@@ -22,6 +22,7 @@ enum ProgressiveImageLoader {
         static let requestTimeout: TimeInterval = 30
         /// New bytes to accumulate before decoding another progressively sharper frame.
         static let emitThreshold = 96 * 1024
+        static let maxFrames = 8
         /// Hard ceiling on the accumulated response, matching `NetworkClient`'s in memory cap.
         static let maxResponseBytes = 32 * ByteSize.mebibyte
     }
@@ -29,8 +30,12 @@ enum ProgressiveImageLoader {
     /// Emits successively sharper frames for `url`, then finishes. Finishing with no frames means the
     /// request failed (or was cancelled); the caller keeps its low quality placeholder and, if it was
     /// a real failure, surfaces its error state.
-    static func frames(url: URL, cookies: [HTTPCookie], maxPixelDimension: CGFloat) -> AsyncStream<PlatformImage> {
-        AsyncStream { continuation in
+    static func frames(
+        url: URL,
+        cookies: [HTTPCookie],
+        maxPixelDimension: CGFloat
+    ) -> AsyncThrowingStream<PlatformImage, any Error> {
+        AsyncThrowingStream(bufferingPolicy: .bufferingNewest(1)) { continuation in
             let delegate = Delegate(maxPixelDimension: maxPixelDimension, continuation: continuation)
             let configuration = URLSessionConfiguration.ephemeral
             // Bound a stalled request: `AsyncStream.next()` isn't cancellation aware, so a page
@@ -58,15 +63,16 @@ enum ProgressiveImageLoader {
     /// never touched concurrently.
     private final class Delegate: NSObject, URLSessionDataDelegate, @unchecked Sendable {
         private let maxPixelDimension: CGFloat
-        private let continuation: AsyncStream<PlatformImage>.Continuation
+        private let continuation: AsyncThrowingStream<PlatformImage, any Error>.Continuation
         private let source = CGImageSourceCreateIncremental(nil)
         private var buffer = Data()
         /// New bytes since the last decode, throttled so a big file doesn't decode a thumbnail on
         /// every small chunk.
         private var bytesSinceLastEmit = 0
         private var hasFailed = false
+        private var emitThreshold = Constants.emitThreshold
 
-        init(maxPixelDimension: CGFloat, continuation: AsyncStream<PlatformImage>.Continuation) {
+        init(maxPixelDimension: CGFloat, continuation: AsyncThrowingStream<PlatformImage, any Error>.Continuation) {
             self.maxPixelDimension = maxPixelDimension
             self.continuation = continuation
         }
@@ -80,6 +86,7 @@ enum ProgressiveImageLoader {
                 completionHandler(.cancel)
                 return
             }
+            emitThreshold = max(Constants.emitThreshold, Int(response.expectedContentLength) / Constants.maxFrames)
             completionHandler(.allow)
         }
 
@@ -87,12 +94,12 @@ enum ProgressiveImageLoader {
             buffer.append(data)
             guard buffer.count <= Constants.maxResponseBytes else {
                 hasFailed = true
-                continuation.finish()
+                continuation.finish(throwing: URLError(.dataLengthExceedsMaximum))
                 return
             }
             CGImageSourceUpdateData(source, buffer as CFData, false)
             bytesSinceLastEmit += data.count
-            if bytesSinceLastEmit >= Constants.emitThreshold {
+            if bytesSinceLastEmit >= emitThreshold {
                 bytesSinceLastEmit = 0
                 emitThumbnail()
             }
@@ -115,7 +122,7 @@ enum ProgressiveImageLoader {
 
         func urlSession(_: URLSession, task _: URLSessionTask, didCompleteWithError error: (any Error)?) {
             if error != nil || hasFailed {
-                continuation.finish()
+                continuation.finish(throwing: error ?? URLError(.badServerResponse))
                 return
             }
             CGImageSourceUpdateData(source, buffer as CFData, true)

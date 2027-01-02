@@ -26,10 +26,8 @@ struct PreviewZoomKeys: ViewModifier {
         content
             .environment(\.previewZoomController, isEnabled ? controller : nil)
             .focusedSceneValue(\.previewZoom, isEnabled ? PreviewZoomActions { controller.zoom($0) } : nil)
-        #if os(macOS)
             .accessibilityZoomAction { action in
                 controller.zoom(action.direction == .zoomIn ? .zoomIn : .zoomOut)
             }
-        #endif
     }
 }

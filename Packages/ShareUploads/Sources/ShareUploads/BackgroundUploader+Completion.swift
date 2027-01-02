@@ -27,7 +27,7 @@ extension BackgroundUploader {
             )
         }
         let results = Manifest.record(index: index, result: result, in: directory)
-        if result == .success {
+        if result == .success || result == .failure(.tooLarge) {
             removeEnvelope(directory.appendingPathComponent(manifest.envelopes[index]))
         }
         if isCorrection {

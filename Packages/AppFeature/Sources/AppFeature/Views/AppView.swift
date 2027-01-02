@@ -166,7 +166,6 @@ public struct AppView: View {
                    )
                 {
                     MainTabView(store: scopedStore.scope(state: \.mainTab, action: \.mainTab))
-                        .id(scopedStore.accountID)
                         // Keying on the active account too means switching accounts remounts the
                         // authenticated tree, so the swap cross fades instead of updating in place.
                         // A plain quick fade (not the zoom reveal): the switch should feel light.

@@ -83,8 +83,12 @@ extension BackgroundUploader {
             case .wait:
                 continue
             case .expire:
+                let results = Manifest.results(in: directory)
+                let lost = manifest.fileNames.indices.filter { results[$0]?.cause != nil }
+                    .map { manifest.fileNames[$0] }
                 directory.removeQuietly()
                 notifications.remove([id])
+                UploadNotifier.postExpired(names: lost, using: notifications)
             case .finish:
                 finishBatch(id: id, manifest: manifest)
             case .report:

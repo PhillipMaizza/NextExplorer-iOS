@@ -19,8 +19,8 @@ enum AudioArtwork {
     static func image(
         url: URL, fileExtension: String, maxPixel: CGFloat, scope: String = CacheAccountScope.current
     ) async -> PlatformImage? {
-        let key = ThumbnailMemoryCache.key(for: url, scope: scope)
-        if let cached = ThumbnailMemoryCache.image(for: url, scope: scope) {
+        let key = ThumbnailMemoryCache.key(for: url, maxPixel: maxPixel, scope: scope)
+        if let cached = ThumbnailMemoryCache.image(for: url, maxPixel: maxPixel, scope: scope) {
             return cached
         }
         if ThumbnailMisses.contains(key) {
@@ -39,7 +39,7 @@ enum AudioArtwork {
             ThumbnailMisses.insert(key)
             return nil
         }
-        ThumbnailMemoryCache.remember(image, for: url, scope: scope)
+        ThumbnailMemoryCache.remember(image, for: url, maxPixel: maxPixel, scope: scope)
         return image
     }
 

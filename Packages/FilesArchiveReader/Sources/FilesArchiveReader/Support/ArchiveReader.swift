@@ -11,6 +11,15 @@ public struct ArchiveEntry: Sendable {
     public let isDirectory: Bool
     public let size: UInt64
     public let dateModified: Date?
+    public let isEncrypted: Bool
+
+    public init(path: String, isDirectory: Bool, size: UInt64, dateModified: Date?, isEncrypted: Bool = false) {
+        self.path = path
+        self.isDirectory = isDirectory
+        self.size = size
+        self.dateModified = dateModified
+        self.isEncrypted = isEncrypted
+    }
 }
 
 public enum ArchiveReaderError: Error {
@@ -62,7 +71,8 @@ public final class ArchiveSource: @unchecked Sendable {
                         path: entry.fileName,
                         isDirectory: entry.directory,
                         size: entry.uncompressedSize,
-                        dateModified: entry.modified
+                        dateModified: entry.modified,
+                        isEncrypted: entry.encrypted
                     )
                 }
             }

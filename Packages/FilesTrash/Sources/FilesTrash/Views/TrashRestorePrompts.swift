@@ -33,11 +33,11 @@ struct TrashRestorePrompts: ViewModifier {
         guard let notice else { return }
         switch notice.kind {
         case .failure: toast = .notice(notice.title, reason: notice.reason, style: .failure)
-        case .undoable:
+        case .undoable, .undoablePartial:
             toast = .notice(
                 notice.title,
                 reason: notice.reason,
-                style: .success,
+                style: notice.kind == .undoable ? .success : .warning,
                 actionTitle: L10n.Menu.undo
             ) { store.send(.undoButtonTapped) }
         case .success: toast = .notice(notice.title, reason: notice.reason, style: .success)

@@ -139,8 +139,10 @@ extension AppFeature {
         for credentials in locked where credentials.requireSignIn?.shouldKeepOfflineFiles == false {
             accountCacheWipe.wipeLocked(credentials.accountID)
         }
-        for credentials in locked {
-            await authClient.endSession(credentials)
+        await withTaskGroup { group in
+            for credentials in locked {
+                group.addTask { await authClient.endSession(credentials) }
+            }
         }
     }
 

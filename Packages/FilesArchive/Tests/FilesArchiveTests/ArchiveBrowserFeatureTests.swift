@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 @testable import FilesArchive
+import FilesArchiveReader
 import FilesClient
 import Foundation
 import Localization
@@ -104,6 +105,34 @@ struct ArchiveBrowserFeatureTests {
             $0.levels[""] = root
             $0.phase = .loaded
         }
+    }
+
+    @Test("The arrow keys walk the grid without leaving it and Return opens the marked item")
+    func theKeyboardWalksTheGrid() async {
+        var state = ArchiveBrowserFeature.State(archive: archive, serverURL: TestHost.serverURL)
+        state.levels = ["": root]
+        state.phase = .loaded
+        let store = TestStore(initialState: state) { ArchiveBrowserFeature() }
+
+        await store.send(.highlightOpened)
+        await store.send(.highlightMoved(by: 1)) { $0.highlightedPath = photos.path }
+        await store.send(.highlightMoved(by: 10)) { $0.highlightedPath = locked.path }
+        await store.send(.highlightOpened)
+        await store.receive(\.fileOpened) {
+            $0.entry = .init(path: locked.path, phase: .failed(L10n.Archive.entryEncrypted))
+        }
+    }
+
+    @Test("A password protected file read on the device is marked like one the server lists", arguments: [true, false])
+    func localEntriesKeepTheirLock(isEncrypted: Bool) {
+        let entry = ArchiveEntry(
+            path: SampleName.reportPDF,
+            isDirectory: false,
+            size: 640,
+            dateModified: nil,
+            isEncrypted: isEncrypted
+        )
+        #expect(ArchiveReaderClient.level(of: [entry], inside: "").entries.map(\.isEncrypted) == [isEncrypted])
     }
 
     @Test("A folder lists once, and a crumb back to the top shows the level already listed")

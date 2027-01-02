@@ -230,6 +230,10 @@ extension BrowseFeature {
             }
             return .send(.delegate(.openTrashButtonTapped))
 
+        case let .favoritesRemoved(paths):
+            state.favoritePaths.subtract(paths)
+            return .none
+
         case let .favoritesResponse(favorites):
             state.favoritePaths = Set(favorites.map(\.path))
             state.hasLoadedFavorites = true

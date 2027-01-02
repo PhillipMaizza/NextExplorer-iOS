@@ -107,7 +107,7 @@ public struct VersionedFilesPage: Equatable, Sendable, Decodable {
     public let totalBytes: Int
     public let totalVersions: Int
     let limit: Int
-    let offset: Int
+    public let offset: Int
     public var zones: [VersionedZone]
 
     public init(

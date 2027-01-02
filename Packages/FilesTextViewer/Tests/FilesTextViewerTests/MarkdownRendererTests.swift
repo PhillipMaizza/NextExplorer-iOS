@@ -5,7 +5,7 @@ struct MarkdownRendererTests {
     @Test func wrapsOutputInADocumentWithAUTF8Charset() {
         let html = MarkdownRenderer.html(from: "# Title")
         #expect(html.contains("<meta charset=\"utf-8\">"))
-        #expect(html.contains("<h1>Title</h1>"))
+        #expect(html.contains("<h1 id=\"title\">Title</h1>"))
     }
 
     @Test func namesTheAppFontFirstWithoutAnyRemoteFontFetch() {
@@ -27,6 +27,20 @@ struct MarkdownRendererTests {
         let html = MarkdownRenderer.html(from: "Docker VM — Stacks")
         #expect(html.contains("Docker VM — Stacks"))
         #expect(!html.contains("â€"))
+    }
+
+    @Test("Task lists, list numbers and heading links keep what the file says", arguments: [
+        ("- [x] done", "<li class=\"task\"><input type=\"checkbox\" disabled checked>"),
+        ("- [ ] todo", "<li class=\"task\"><input type=\"checkbox\" disabled>"),
+        ("- plain", "<li><p>plain</p>"),
+        ("5. five\n6. six", "<ol start=\"5\">"),
+        ("1. one", "<ol>"),
+        ("## Set up & Run!", "<h2 id=\"set-up--run\">"),
+        ("## Übersicht", "<h2 id=\"übersicht\">"),
+        ("# Notes\n# Notes", "<h1 id=\"notes-1\">"),
+    ])
+    func keepsTheContent(markdown: String, html: String) {
+        #expect(MarkdownRenderer.html(from: markdown).contains(html))
     }
 
     @Test func rendersTableCellsAsTextNotALazySequenceDump() {

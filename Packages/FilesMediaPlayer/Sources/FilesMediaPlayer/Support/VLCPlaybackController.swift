@@ -21,7 +21,11 @@ struct VLCTrackChoice: Equatable, Identifiable {
 @Observable
 @MainActor
 final class VLCPlaybackController: NSObject, VLCMediaPlayerDelegate {
-    let player = VLCMediaPlayer()
+    @ObservationIgnored private(set) lazy var player: VLCMediaPlayer = {
+        let player = VLCMediaPlayer()
+        player.delegate = self
+        return player
+    }()
 
     enum Status {
         case buffering
@@ -47,11 +51,6 @@ final class VLCPlaybackController: NSObject, VLCMediaPlayerDelegate {
     /// While the user drags the scrubber, ignore incoming time updates so the thumb doesn't
     /// fight the drag.
     @ObservationIgnored private var isScrubbing = false
-
-    override init() {
-        super.init()
-        player.delegate = self
-    }
 
     /// Point the player at the media and start playback. Remote URLs get the session cookie and a
     /// network cache so seeking/buffering behaves; local files (archive entries) need neither.
@@ -121,6 +120,9 @@ final class VLCPlaybackController: NSObject, VLCMediaPlayerDelegate {
         if player.isPlaying {
             player.pause()
         } else {
+            if player.state == .ended {
+                player.stop()
+            }
             player.play()
         }
     }

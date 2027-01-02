@@ -7,6 +7,11 @@ extension TrashFeatureTests {
     func details() async {
         let store = store(loadedState([report]))
 
+        #expect(store.state.tapAction(photos) == .itemButtonTapped(photos))
+        #expect(
+            store.state.tapAction(report) == .detailsButtonTapped(report),
+            "a file with no preview shows its details"
+        )
         await store.send(.detailsButtonTapped(report)) { $0.details = report }
         await store.send(.detailsDismissed) { $0.details = nil }
         await store.send(.openedItemActionTapped(.restore))

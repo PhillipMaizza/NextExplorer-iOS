@@ -136,7 +136,7 @@ struct FavoritesInfoTests: FavoritesTestSupport {
             $0.isSelecting = false
             $0.selectedFavoriteIDs = []
         }
-        await receiveSearchPaths(store, [remaining])
+        await receiveRemoval(store, of: [SampleName.documents], leaving: [remaining])
         await store.receive(\.inspector.infoDismissed) {
             $0.inspector.infoItem = nil
             $0.inspector.infoPhase = .idle
@@ -189,6 +189,7 @@ struct FavoritesInfoTests: FavoritesTestSupport {
             $0.favorites.remove(id: favorite.id)
         }
         await store.receive(\.search.favoritesChanged) { $0.search.favoritePaths = [SampleName.photos] }
+        await store.receive(.delegate(.tab(.favoritesRemoved(paths: [SampleName.documents]))))
         await store.receive(\.inspector.infoDismissed) {
             $0.inspector.infoItem = nil
             $0.inspector.infoMetadata = nil

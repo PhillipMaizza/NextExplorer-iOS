@@ -60,6 +60,7 @@ public struct CreateShareLinkSheet: View {
                             users: Array(store.shareableUsers),
                             selectedUserIDs: store.selectedUserIDs,
                             usersPhase: store.usersPhase,
+                            onRetry: { store.send(.targetChanged(.users)) },
                             onToggleUser: { store.send(.userToggled($0)) }
                         )
                     }

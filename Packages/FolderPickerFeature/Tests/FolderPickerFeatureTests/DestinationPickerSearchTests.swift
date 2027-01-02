@@ -220,6 +220,25 @@ struct DestinationPickerSearchTests: DestinationPickerTestHelpers {
         }
     }
 
+    @Test("Retry after a failed search asks for the same term again, and leaves the folders alone")
+    func retryAsksForTheSameTerm() async {
+        var state = DestinationPickerFeature.State(serverURL: TestHost.serverURL, items: [])
+        state.phase = .loaded
+        state.searchQuery = PickerConstants.searchTerm
+        state.searchPhase = .failed(L10n.Browse.searchFailed)
+        let store = TestStore(initialState: state) {
+            DestinationPickerFeature()
+        } withDependencies: {
+            $0.filesClient.search = { _, _, term, _ in
+                #expect(term == PickerConstants.searchTerm)
+                return SearchPage(items: [])
+            }
+        }
+
+        await store.send(.retryButtonTapped) { $0.searchPhase = .loading }
+        await store.receive(\.searchResultsResponse) { $0.searchPhase = .loaded }
+    }
+
     @Test("An earlier term's answer landing late is dropped and the typed term is asked at once")
     func anEarlierTermsLateAnswerIsDroppedAndTheTypedTermAskedAgain() async {
         let clock = TestClock()
@@ -236,5 +255,29 @@ struct DestinationPickerSearchTests: DestinationPickerTestHelpers {
             $0.searchResults = [summerFolderResult(path: SampleName.media)]
         }
         #expect(queries.value == [PickerConstants.longerSearchTerm], "asked without waiting out the debounce")
+    }
+
+    @Test("A folder search asks for the widest answer, since files fill it too")
+    func aFolderSearchAsksForTheWidestAnswer() async {
+        let limits = LockIsolated<[Int?]>([])
+        var state = DestinationPickerFeature.State(
+            serverURL: serverURL,
+            items: [file(TestFile.aText, path: TestFolder.inbox)]
+        )
+        state.phase = .loaded
+        let store = TestStore(initialState: state) { DestinationPickerFeature() } withDependencies: {
+            $0.continuousClock = ImmediateClock()
+            $0.filesClient.search = { _, _, _, limit in
+                limits.withValue { $0.append(limit) }
+                return []
+            }
+        }
+
+        await store.send(.searchQueryChanged(TestSearch.term)) {
+            $0.searchQuery = TestSearch.term
+            $0.searchPhase = .loading
+        }
+        await store.receive(\.searchResultsResponse) { $0.searchPhase = .loaded }
+        #expect(limits.value == [500])
     }
 }

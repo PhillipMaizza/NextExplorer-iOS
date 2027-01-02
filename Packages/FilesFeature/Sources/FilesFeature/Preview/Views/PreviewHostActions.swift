@@ -16,20 +16,12 @@ struct PreviewHostActions: ViewModifier {
     let onViewShares: () -> Void
 
     private func shareLinkSheet(for item: FileItem) -> some View {
-        CreateShareLinkSheet(
-            store: Store(
-                initialState: CreateShareLinkFeature.State(
-                    serverURL: host.serverURL,
-                    itemName: item.name,
-                    itemPath: item.path,
-                    isDirectory: item.isDirectory,
-                    isWritable: host.state.isWritable(item),
-                    shouldCheckWritability: item.isDirectory || item.path != host.state.directoryPath,
-                    now: date.now
-                )
-            ) {
-                CreateShareLinkFeature()
-            },
+        ItemShareLinkSheet(
+            serverURL: host.serverURL,
+            item: item,
+            now: date.now,
+            isWritable: host.state.isWritable(item),
+            shouldCheckWritability: item.isDirectory || item.path != host.state.directoryPath,
             onViewShares: onViewShares
         )
     }

@@ -110,12 +110,14 @@ struct MainTabToasts: ViewModifier {
 
         private func transferMessage(_ queue: TransferQueue) -> DSToastMessage? {
             #if os(iOS)
-                guard isRegularLayout else { return nil }
+                let isRegularLayout = isRegularLayout
+            #else
+                let isRegularLayout = true
             #endif
+            guard let message = store.state.transferMessage(queue, isRegularLayout: isRegularLayout) else { return nil }
             switch queue {
             case .uploads:
-                guard store.transfers.transferSheet != .uploads else { return nil }
-                guard store.uploads.isActive else { return finishedUploads }
+                guard message == .running else { return finishedUploads }
                 return .transfer(
                     store.uploads.barTitle,
                     id: queue.rawValue,
@@ -135,9 +137,8 @@ struct MainTabToasts: ViewModifier {
                     action: (L10n.Menu.showAll, { store.send(.transfers(.transferToastShowAllButtonTapped(.uploads))) })
                 )
             case .downloads:
-                guard store.showsDownloadActivity else { return nil }
                 let activity = DownloadActivity(store: store, locale: locale)
-                return activity.notification() ?? finishedDownloads(activity)
+                return message == .running ? activity.notification() : finishedDownloads(activity)
             }
         }
 

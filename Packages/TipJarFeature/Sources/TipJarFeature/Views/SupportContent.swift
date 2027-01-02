@@ -20,6 +20,7 @@ struct SupportContent: View {
                 DSNote(L10n.TipJar.pending, kind: .info)
             }
             amounts
+                .announcesError(store.purchase == .pending ? L10n.TipJar.pending : nil)
             SupportWays(reportURL: reportURL)
         }
     }

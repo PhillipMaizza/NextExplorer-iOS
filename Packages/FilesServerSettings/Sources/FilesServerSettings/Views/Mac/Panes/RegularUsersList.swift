@@ -36,6 +36,7 @@ struct RegularUsersList: View {
                     list { userRows(ServerSettingsPlaceholder.users) }
                         .skeletonPage()
                 case .users:
+                    refreshNote.padding(.horizontal, .space12)
                     list { userRows(store.displayedUsers) }
                 case .noMatches:
                     noMatchesGuide
@@ -57,6 +58,13 @@ struct RegularUsersList: View {
             sortMenu
         }
         .padding(.space12)
+    }
+
+    @ViewBuilder
+    private var refreshNote: some View {
+        if let error = store.refreshError {
+            DSNote(error, kind: .error, actionTitle: L10n.Common.retry) { store.send(.refreshRequested) }
+        }
     }
 
     private func list(@ViewBuilder rows: () -> some View) -> some View {
@@ -120,6 +128,7 @@ struct RegularUsersList: View {
             case .empty:
                 DSTableEmptyLine(L10n.UserManagement.emptyList)
             case .users:
+                refreshNote.padding([.horizontal, .bottom], .space4)
                 userRows(store.displayedUsers)
             }
         }

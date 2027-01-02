@@ -37,20 +37,24 @@ struct VLCPlaybackControls<Artwork: View>: View {
                         seconds: VLCPlaybackConstants.seekStepSeconds
                     )
                 }
+                .environment(\.layoutDirection, .leftToRight)
             }
 
             Spacer()
 
             HStack(spacing: .space12) {
-                Text(controller.elapsedText)
-                    .type(.caption(.regular))
-                    .monospacedDigit()
+                Group {
+                    Text(controller.elapsedText)
+                        .type(.caption(.regular))
+                        .monospacedDigit()
 
-                VLCScrubBar(controller: controller)
+                    VLCScrubBar(controller: controller)
 
-                Text(controller.remainingText)
-                    .type(.caption(.regular))
-                    .monospacedDigit()
+                    Text(controller.remainingText)
+                        .type(.caption(.regular))
+                        .monospacedDigit()
+                }
+                .environment(\.layoutDirection, .leftToRight)
 
                 VLCTrackMenu(
                     audioTracks: controller.audioTracks,
@@ -61,8 +65,11 @@ struct VLCPlaybackControls<Artwork: View>: View {
                     onSelectSubtitle: controller.selectSubtitle
                 )
 
-                PlaybackSpeedMenu(speed: $controller.speed)
-                    .frame(minWidth: .size44, minHeight: .size44)
+                PlaybackSpeedMenu(speed: $controller.speed) { speed in
+                    PlaybackSpeedGlyph(speed: speed)
+                        .frame(minWidth: .size44, minHeight: .size44)
+                        .contentShape(Rectangle())
+                }
             }
             .foregroundStyle(.white)
             .padding(.leading, .space16)
@@ -74,25 +81,22 @@ struct VLCPlaybackControls<Artwork: View>: View {
         }
     }
 
-    @ViewBuilder
     private var playButton: some View {
-        if controller.status == .buffering {
-            DSSpinner()
-                .tint(Color.white)
-                .frame(width: .size64, height: .size64)
-                .allowsHitTesting(false)
-        } else {
-            Button {
-                controller.togglePlayPause()
-            } label: {
-                controller.playPauseIcon
-                    .font(.system(size: .size24, weight: .bold))
-                    .frame(width: .size64, height: .size64)
-                    .glassCircle()
+        Button {
+            controller.togglePlayPause()
+        } label: {
+            Group {
+                if controller.status == .buffering {
+                    DSSpinner().tint(Color.white)
+                } else {
+                    controller.playPauseIcon.font(.system(size: .size24, weight: .bold))
+                }
             }
-            .buttonStyle(.plain)
-            .accessibilityLabelWithTooltip(controller.playPauseLabel)
+            .frame(width: .size64, height: .size64)
+            .glassCircle()
         }
+        .buttonStyle(.plain)
+        .accessibilityLabelWithTooltip(controller.playPauseLabel)
     }
 
     private func skipButton(_ icon: Image, label: String, seconds: Double) -> some View {
@@ -123,6 +127,7 @@ private extension View {
 /// the finger.
 private struct VLCScrubBar: View {
     let controller: VLCPlaybackController
+    @GestureState private var isDragging = false
 
     private let trackHeight: CGFloat = 3
     private let thumbSize: CGFloat = .size12
@@ -151,12 +156,12 @@ private struct VLCScrubBar: View {
             .contentShape(Rectangle())
             .gesture(
                 DragGesture(minimumDistance: 0)
+                    .updating($isDragging) { _, isDragging, _ in isDragging = true }
                     .onChanged { value in
-                        controller.setScrubbing(true)
                         controller.scrub(to: Float(min(max(value.location.x / width, 0), 1)))
                     }
-                    .onEnded { _ in controller.setScrubbing(false) }
             )
+            .onChange(of: isDragging) { _, isDragging in controller.setScrubbing(isDragging) }
         }
         .frame(height: hitHeight)
         .environment(\.layoutDirection, .leftToRight)

@@ -115,9 +115,7 @@ extension UserDetailFeature {
             guard let user = state.confirmation?.delete else { return .none }
             state.confirmation = nil
             state.running.insert(.removingUser)
-            let serverURL = state.serverURL
-            let filesClient = filesClient
-            return .run { send in
+            return .run { [serverURL = state.serverURL, filesClient] send in
                 try await send(
                     .deleteUserResponse(user.id, apiResult {
                         try await filesClient.deleteUser(serverURL, user.id)
@@ -126,15 +124,19 @@ extension UserDetailFeature {
                     animation: DSMotion.listDiff
                 )
             }
-            .cancellable(id: CancelID.deleteUser, cancelInFlight: true)
+            .cancellable(id: CancelID.deleteUser(user.id), cancelInFlight: true)
 
         case let .deleteUserResponse(id, .success):
             state.running.remove(.removingUser)
             return .run { send in await send(.delegate(.deleted(id)), animation: DSMotion.listDiff) }
 
-        case let .deleteUserResponse(_, .failure(error)):
+        case let .deleteUserResponse(id, .failure(error)):
             state.running.remove(.removingUser)
-            state.failure = Failure(operation: .removingUser, message: error.userMessage)
+            state.failure = Failure(
+                operation: .removingUser,
+                message: error.userMessage,
+                subject: state.otherUsers.first { $0.id == id }?.displayLabel
+            )
             return .none
 
         case .setPasswordButtonTapped:

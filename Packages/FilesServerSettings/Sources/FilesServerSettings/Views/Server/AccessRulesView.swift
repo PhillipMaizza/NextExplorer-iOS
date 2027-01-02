@@ -37,7 +37,11 @@ public struct AccessRulesView: View {
                     }
 
                     if let error = store.errorMessage ?? store.phase.errorMessage {
-                        DSNote(error, kind: .error, title: L10n.Common.saveFailedTitle)
+                        DSNote(
+                            error,
+                            kind: .error,
+                            title: store.isDirty ? L10n.Common.saveFailedTitle : L10n.Common.loadFailedTitle
+                        )
                     }
                 }
             }

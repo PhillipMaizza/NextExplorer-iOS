@@ -209,6 +209,7 @@ public struct FileRowView: View {
                         .type(.body2(.semibold), style: .primaryOnSurface)
                         .lineLimit(shouldWrapText ? nil : Constants.nameLineLimit)
                         .truncationMode(.middle)
+                        .accessibilityValue(isDirectory ? L10n.FileInfo.navigationTitleFolder : "")
                     FileRowBadges(
                         isLaunchFolder: isLaunchFolder,
                         isFavorite: isFavorite

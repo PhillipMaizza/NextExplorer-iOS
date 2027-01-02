@@ -28,15 +28,17 @@ import FilesSupportTestSupport
         }
 
         @Test(
-            "Closing the peek drops the archive browser and releases a local copy only",
+            "Closing the peek drops the archive browser and its unpacked files, and releases a local copy only",
             arguments: [(ArchiveBrowserFeature.Source.server, 0), (.local(URL(fileURLWithPath: "/tmp/a.zip")), 1)]
         )
         func closingReleases(source: ArchiveBrowserFeature.Source, releases: Int) async {
             let released = LockIsolated(0)
+            let removed = LockIsolated<[URL]>([])
             var browser = ArchiveBrowserFeature.State(archive: bundle, serverURL: BrowseTestSupport.serverURL)
             browser.source = source
             let store = BrowseFixtures.store(peeking(browser)) {
                 $0.archiveReader.release = { _ in released.withValue { $0 += 1 } }
+                $0.sessionScratchStore.remove = { url in removed.withValue { $0.append(url) } }
             }
 
             await store.send(.previewDismissed)
@@ -48,6 +50,7 @@ import FilesSupportTestSupport
             await store.receive(.delegate(.previewClosed))
             await store.finish()
             #expect(released.value == releases)
+            #expect(removed.value == [ArchiveBrowserFeature.scratchDirectory(for: bundle)])
         }
 
         @Test(

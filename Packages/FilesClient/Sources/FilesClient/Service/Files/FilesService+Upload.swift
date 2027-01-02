@@ -63,6 +63,8 @@ extension FilesService {
                 serverURL: serverURL, fileURL: fileURL, fileName: fileName,
                 destination: destination, envelopeURL: envelopeURL
             )
+        } catch let cancellation as CancellationError {
+            throw cancellation
         } catch {
             throw FilesClientError.decoding(error.localizedDescription)
         }

@@ -251,7 +251,7 @@ private struct DSToastOverlay: View {
         .onDisappear { presenter.didDisappear(owner.id) }
         .task(id: presenter.visibleID) {
             guard isDrawingHere, let message = presenter.visibleMessage else { return }
-            AccessibilityNotification.Announcement(message.text).post()
+            AccessibilityNotification.Announcement(message.announcement).post()
         }
         .hapticFeedback(.error, trigger: presenter.visibleID) { _, newValue in
             newValue != nil && isDrawingHere && presenter.visibleMessage?.isPersistent == false
@@ -296,7 +296,7 @@ private struct DSToastHostOverlay: View {
         .onDisappear { presenter.hostDisappeared(owner.id) }
         .task(id: presenter.visibleID) {
             guard presenter.isDrawnByHost, let message = presenter.visibleMessage else { return }
-            AccessibilityNotification.Announcement(message.text).post()
+            AccessibilityNotification.Announcement(message.announcement).post()
         }
         .hapticFeedback(.error, trigger: presenter.visibleID) { _, newValue in
             newValue != nil && presenter.isDrawnByHost && presenter.visibleMessage?.isPersistent == false

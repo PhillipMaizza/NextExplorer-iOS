@@ -20,6 +20,7 @@ struct EmptyStateHeadlineTests {
             SplitCase(message: "Couldn't open this archive.", headline: "Couldn't open this archive", detail: nil),
             SplitCase(message: "One. Two. Three.", headline: "One", detail: "Two. Three."),
             SplitCase(message: "No trailing space.", headline: "No trailing space", detail: nil),
+            SplitCase(message: "削除済みの項目はありません。ここに表示されます。", headline: "削除済みの項目はありません", detail: "ここに表示されます。"),
             SplitCase(message: "", headline: "", detail: nil),
         ]
     )

@@ -45,6 +45,7 @@ extension ArchiveReaderClient: DependencyKey {
                     name: first,
                     isDirectory: false,
                     size: Int64(entry.size),
+                    isEncrypted: entry.isEncrypted,
                     dateModified: entry.dateModified
                 ))
             } else if folders[first] == nil {
@@ -73,6 +74,7 @@ private actor ArchiveSourceCache {
     }
 
     func extract(_ fileURL: URL, kind: String, entryPath: String, to destination: URL) throws {
+        try Task.checkCancellation()
         let source = try open(fileURL, kind: kind).source
         try FileManager.default.createDirectory(
             at: destination.deletingLastPathComponent(),

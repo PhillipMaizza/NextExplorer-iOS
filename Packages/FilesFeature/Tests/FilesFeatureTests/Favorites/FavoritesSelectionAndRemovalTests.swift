@@ -37,7 +37,7 @@ struct FavoritesSelectionAndRemovalTests: FavoritesTestSupport {
             $0.removingIDs = []
             $0.favorites = []
         }
-        await receiveSearchPaths(store, [])
+        await receiveRemoval(store, of: [favorite.path], leaving: [])
 
         #expect(completions.value == 1)
     }
@@ -179,14 +179,15 @@ struct FavoritesSelectionAndRemovalTests: FavoritesTestSupport {
             $0.bulkRemovePhase = .confirming
         }
         await store.send(.bulkRemoveConfirmed) {
-            $0.bulkRemovePhase = .idle
+            $0.bulkRemovePhase = .running
         }
         await store.receive(\.bulkRemoveResponse) {
+            $0.bulkRemovePhase = .idle
             $0.favorites = []
             $0.isSelecting = false
             $0.selectedFavoriteIDs = []
         }
-        await receiveSearchPaths(store, [])
+        await receiveRemoval(store, of: [a.path, b.path], leaving: [])
     }
 
     @Test

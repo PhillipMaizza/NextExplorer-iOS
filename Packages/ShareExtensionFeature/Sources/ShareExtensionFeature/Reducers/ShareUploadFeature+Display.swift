@@ -37,10 +37,14 @@ extension ShareUploadFeature.State {
         case .ready: L10n.Browse.fileCount(itemCount)
         case .checking: L10n.ShareUpload.checking(serverName)
         case .preparing, .handingOff: L10n.ShareUpload.preparing(preparingStep, preparingTotal)
-        case .partiallyPrepared: L10n.ShareUpload.readyCount(stagedCount, preparingTotal)
+        case .partiallyPrepared: readyText
         case .loading, .started, .signedOut, .locked, .sessionUnreadable, .nothingToUpload, .failed,
              .certificateRequired, .certificateRejected, .serverRefused: nil
         }
+    }
+
+    var readyText: String {
+        L10n.ShareUpload.readyCount(itemCount - failures.count, itemCount)
     }
 
     var unreachableMessage: String? {

@@ -23,7 +23,7 @@
             XCTAssertTrue(showAll.waitToAppear(), "Versions opens its submenu")
             let newest = contextMenuPanels(in: app)
                 .containing(NSPredicate(format: "label == %@", L10n.Browse.actionShowAllVersions))
-                .staticTexts.element(boundBy: 0)
+                .buttons.element(boundBy: 0)
             XCTAssertTrue(newest.waitToAppear(), "The submenu lists the file's versions")
             newest.hover()
             let restore = contextMenuItem(L10n.FileInfo.versionRestore, in: app)

@@ -18,6 +18,7 @@
             let anchor: NSPoint
             let flipX: CGFloat
             let keys: MacContextMenuKeys
+            let submenuDirection: LayoutDirection
         }
 
         private var levels: [Level] = []
@@ -112,7 +113,13 @@
             panel.level = .popUpMenu
             panel.appearance = window?.effectiveAppearance
             panel.contentView = host
-            let level = Level(panel: panel, anchor: anchor, flipX: flipX, keys: keys)
+            let level = Level(
+                panel: panel,
+                anchor: anchor,
+                flipX: flipX,
+                keys: keys,
+                submenuDirection: environment.layoutDirection
+            )
             levels.append(level)
             host.onResize = { [weak self, weak panel] in
                 guard let self, let level = levels.first(where: { $0.panel === panel }) else { return }
@@ -128,14 +135,32 @@
             let size = level.panel.contentView?.fittingSize ?? .zero
             let bounds = window?.screen?.visibleFrame ?? .infinite
             let isSubmenu = level.panel !== levels.first?.panel
-            var origin = NSPoint(x: level.anchor.x, y: level.anchor.y - size.height)
-            if origin.y < bounds.minY {
-                origin.y = isSubmenu ? bounds.minY : level.anchor.y
-            }
-            if origin.x + size.width > bounds.maxX {
-                origin.x = level.flipX - size.width
-            }
+            let origin = Self.origin(
+                of: size,
+                anchor: level.anchor,
+                flipX: level.flipX,
+                in: bounds,
+                direction: isSubmenu ? level.submenuDirection : nil
+            )
             level.panel.setFrame(NSRect(origin: origin, size: size), display: true)
+        }
+
+        static func origin(
+            of size: NSSize,
+            anchor: NSPoint,
+            flipX: CGFloat,
+            in bounds: NSRect,
+            direction: LayoutDirection?
+        ) -> NSPoint {
+            var origin = NSPoint(x: anchor.x, y: anchor.y - size.height)
+            if origin.y < bounds.minY {
+                origin.y = direction == nil ? max(bounds.minY, min(anchor.y, bounds.maxY - size.height)) : bounds.minY
+            }
+            let before = flipX - size.width
+            if direction == .rightToLeft ? before >= bounds.minX : origin.x + size.width > bounds.maxX {
+                origin.x = before
+            }
+            return origin
         }
 
         private func isPanel(_ windowNumber: Int) -> Bool {
@@ -202,6 +227,7 @@
             }
             let active = levels.lastIndex { $0.keys.highlighted != nil } ?? 0
             let keys = levels[active].keys
+            let isMirrored = levels[active].submenuDirection == .rightToLeft
             switch key {
             case .escape:
                 close()
@@ -209,11 +235,11 @@
                 keys.move(by: 1)
             case .up:
                 keys.move(by: -1)
-            case .left:
+            case isMirrored ? .right : .left:
                 closeSubmenus(from: active)
-            case .right, .return, .enter, .space:
+            default:
                 let opensSubmenu = keys.isSubmenuHighlighted
-                guard opensSubmenu || key != .right else { break }
+                guard opensSubmenu || (key != .right && key != .left) else { break }
                 keys.activate()
                 if opensSubmenu, levels.indices.contains(active + 1) {
                     levels[active + 1].keys.highlightFirstRow()

@@ -157,8 +157,8 @@ extension FavoritesFeature {
             let removedPath = state.favorites[id: id]?.path
             state.favorites.remove(id: id)
             syncCache(state)
-            guard let removedPath, removedPath == state.inspector.infoItem?.id else { return favoritesChanged(state) }
-            return .merge(favoritesChanged(state), .send(.inspector(.infoDismissed)))
+            guard let removedPath else { return favoritesChanged(state) }
+            return .merge(favoritesChanged(state), announceRemoval(of: [removedPath], in: state))
 
         case let .removeResponse(id, .failure(error)):
             state.removingIDs.remove(id)

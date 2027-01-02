@@ -131,7 +131,7 @@ struct ActivityLogFeatureTests {
     func aFailedSettingsReadShowsTheMessage() async {
         let store = makeStore(loadedState())
 
-        await store.send(.settingsResponse(.failure(.offline))) { $0.settingsError = L10n.Error.offline }
+        await store.send(.settingsResponse(.failure(.offline))) { $0.listError = L10n.Error.offline }
     }
 
     @Test

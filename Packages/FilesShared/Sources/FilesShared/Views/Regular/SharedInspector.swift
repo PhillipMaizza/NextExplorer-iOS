@@ -161,6 +161,7 @@ struct SharedInspector: View {
                     .frame(width: Metrics.shareButtonSize, height: Metrics.shareButtonSize)
                     .background(Circle().fill(Color.regularRow))
                     .contentShape(Circle())
+                    .dsMinimumHitTarget()
             }
             .buttonStyle(.plain)
             .accessibilityLabelWithTooltip(L10n.Common.share)

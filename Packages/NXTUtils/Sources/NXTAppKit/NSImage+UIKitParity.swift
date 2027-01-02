@@ -17,9 +17,19 @@
                 .representation(using: .jpeg, properties: [.compressionFactor: compressionQuality])
         }
 
-        /// AppKit decodes lazily per draw; resolving the bitmap once here front loads that cost.
+        /// AppKit decodes lazily per draw; drawing the bitmap once here front loads that cost.
         func preparingForDisplay() -> NSImage? {
-            cgImage.map { NSImage(cgImage: $0) }
+            guard let cgImage, let context = CGContext(
+                data: nil,
+                width: cgImage.width,
+                height: cgImage.height,
+                bitsPerComponent: 8,
+                bytesPerRow: 0,
+                space: CGColorSpaceCreateDeviceRGB(),
+                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+            ) else { return nil }
+            context.draw(cgImage, in: CGRect(x: 0, y: 0, width: cgImage.width, height: cgImage.height))
+            return context.makeImage().map { NSImage(cgImage: $0) }
         }
     }
 #endif

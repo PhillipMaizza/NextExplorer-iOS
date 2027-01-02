@@ -122,6 +122,7 @@ public enum UploadRequest {
         // survives that, the Share Extension's much smaller budget does not.
         var hasMore = true
         while hasMore {
+            try Task.checkCancellation()
             hasMore = try autoreleasepool {
                 guard let chunk = try input.read(upToCount: Constants.chunkSizeBytes), !chunk.isEmpty else {
                     return false

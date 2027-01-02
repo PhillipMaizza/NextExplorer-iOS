@@ -12,7 +12,7 @@ public enum MarkdownRenderer {
         <style>\(documentCSS)</style>
         </head>
         <body>
-        \(render(Document(parsing: markdown)))
+        \(numberingRepeatedHeadings(render(Document(parsing: markdown))))
         </body>
         </html>
         """
@@ -30,6 +30,9 @@ public enum MarkdownRenderer {
       font-family: "\(DesignSystemFonts.familyName)", -apple-system, system-ui, sans-serif;
       font-size: 17px; line-height: 1.5; margin: 16px; overflow-wrap: break-word;
     }
+    @supports (-webkit-touch-callout: none) {
+      body { font: -apple-system-body; font-family: "\(DesignSystemFonts.familyName)", -apple-system; line-height: 1.5; }
+    }
     pre { overflow-x: auto; padding: 12px; background: rgba(127,127,127,0.15); border-radius: 6px; }
     code { font-family: ui-monospace, monospace; }
     pre code { background: none; }
@@ -37,12 +40,14 @@ public enum MarkdownRenderer {
     th, td { border: 1px solid rgba(127,127,127,0.4); padding: 6px 10px; text-align: left; }
     blockquote { margin: 0; padding-left: 12px; border-left: 3px solid rgba(127,127,127,0.4); }
     img { max-width: 100%; height: auto; }
+    li.task { list-style: none; margin-left: -1.4em; }
+    li.task > p { display: inline; }
     """
 
     private static func render(_ markup: Markup) -> String {
         switch markup {
         case let node as Paragraph: return "<p>\(renderChildren(node))</p>\n"
-        case let node as Heading: return "<h\(node.level)>\(renderChildren(node))</h\(node.level)>\n"
+        case let node as Heading: return "<h\(node.level) id=\"\(slug(node.plainText))\">\(renderChildren(node))</h\(node.level)>\n"
         case let node as Text: return escaped(node.string)
         case let node as Emphasis: return "<em>\(renderChildren(node))</em>"
         case let node as Strong: return "<strong>\(renderChildren(node))</strong>"
@@ -63,8 +68,10 @@ public enum MarkdownRenderer {
         case is SoftBreak: return "\n"
         case is ThematicBreak: return "<hr>\n"
         case let node as UnorderedList: return "<ul>\n\(renderChildren(node))</ul>\n"
-        case let node as OrderedList: return "<ol>\n\(renderChildren(node))</ol>\n"
-        case let node as ListItem: return "<li>\(renderChildren(node))</li>\n"
+        case let node as OrderedList:
+            let start = node.startIndex == 1 ? "" : " start=\"\(node.startIndex)\""
+            return "<ol\(start)>\n\(renderChildren(node))</ol>\n"
+        case let node as ListItem: return listItem(node)
         case let node as Table: return "<table>\n\(renderChildren(node))</table>\n"
         case let node as Table.Head:
             let cells = Array(node.cells).map { "<th>\(render($0))</th>" }.joined()
@@ -76,6 +83,33 @@ public enum MarkdownRenderer {
         case let node as HTMLBlock: return sanitizedHTML(node.rawHTML)
         case let node as InlineHTML: return sanitizedHTML(node.rawHTML)
         default: return renderChildren(markup)
+        }
+    }
+
+    private static func listItem(_ node: ListItem) -> String {
+        guard let checkbox = node.checkbox else { return "<li>\(renderChildren(node))</li>\n" }
+        let state = checkbox == .checked ? " checked" : ""
+        return "<li class=\"task\"><input type=\"checkbox\" disabled\(state)>\(renderChildren(node))</li>\n"
+    }
+
+    private static func slug(_ title: String) -> String {
+        String(title.lowercased().compactMap { character in
+            if character == " " {
+                "-"
+            } else if character.isLetter || character.isNumber || character == "-" || character == "_" {
+                character
+            } else {
+                nil
+            }
+        })
+    }
+
+    private static func numberingRepeatedHeadings(_ html: String) -> String {
+        var seen: [Substring: Int] = [:]
+        return html.replacing(/(<h[1-6] id=")([^"]*)/) { match in
+            let count = seen[match.output.2, default: 0]
+            seen[match.output.2] = count + 1
+            return count == 0 ? String(match.output.0) : "\(match.output.1)\(match.output.2)-\(count)"
         }
     }
 

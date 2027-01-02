@@ -254,4 +254,4 @@ Questions, a bug, or a feature idea? Open an issue on this repo, or reach out th
 
 ## License
 
-Released under the [MIT License](LICENSE). Copyright © 2026 Phillip Maizza.
+Released under the [MIT License](LICENSE). Copyright © 2026-2027 Phillip Maizza.

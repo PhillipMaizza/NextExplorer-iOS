@@ -28,10 +28,10 @@ import CoreModels
         private(set) var renderer: Surface?
         private(set) var isPaused = false
         @ObservationIgnored private var timers: [String: Task<Void, Never>] = [:]
-        @ObservationIgnored private let dismissDelay: Duration
+        @ObservationIgnored private let wait: @Sendable (Duration) async throws -> Void
 
-        init(dismissDelay: Duration = DSToastMessage.autoDismissDelay) {
-            self.dismissDelay = dismissDelay
+        init(wait: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) }) {
+            self.wait = wait
         }
 
         func update(
@@ -54,7 +54,7 @@ import CoreModels
             let entry = Entry(owner: owner, surface: surface, message: new, clear: clear)
             entries.append(entry)
             renderer = surface
-            AccessibilityNotification.Announcement(new.text).post()
+            AccessibilityNotification.Announcement(new.announcement).post()
             schedule(entry)
             trim()
         }
@@ -93,13 +93,13 @@ import CoreModels
 
         private func schedule(_ entry: Entry) {
             let message = entry.message
-            guard !isPaused, !message.isPersistent,
+            guard !isPaused, let delay = message.dismissDelay,
                   message.action == nil || !(UITestEnvironment.isActive || AssistiveReading.isRunning) else { return }
             let id = entry.id
-            let delay = dismissDelay
+            let wait = wait
             timers[id]?.cancel()
             timers[id] = Task { [weak self] in
-                try? await Task.sleep(for: delay)
+                try? await wait(delay)
                 guard !Task.isCancelled else { return }
                 self?.dismiss(id)
             }

@@ -171,6 +171,8 @@ struct DestinationPickerFeatureTests: DestinationPickerTestHelpers {
         await store.receive(\.foldersResponse.failure) {
             $0.phase = .failed(L10n.Browse.destinationPickerLoadFailed)
         }
+        await store.receive(\.recentsResponse)
+        await store.receive(\.locationsResponse)
     }
 
     @Test

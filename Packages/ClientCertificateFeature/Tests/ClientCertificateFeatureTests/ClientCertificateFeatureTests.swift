@@ -339,4 +339,22 @@ extension ClientCertificateFeatureTests {
 
         await store.send(.fileLoaded(isReadable ? file : nil))
     }
+
+    @Test("A file that can never install offers no Install; an unreadable second pick keeps the first", arguments: [
+        (ClientCertificateFeature.Failure.invalidFile, false),
+        (.noIdentity, false),
+        (.unreadable, true),
+        (.wrongPassword, true),
+        (.storage, true),
+    ])
+    func onlyAFileThatCanInstallOffersIt(failure: ClientCertificateFeature.Failure, canInstall: Bool) {
+        let state = ClientCertificateFeature.State(
+            origin: origin,
+            status: .empty,
+            pendingFile: .init(name: TestValue.report, data: Data()),
+            importPhase: .failed(failure)
+        )
+        #expect(state.canInstall == canInstall)
+        #expect(state.isFileDead == !canInstall)
+    }
 }

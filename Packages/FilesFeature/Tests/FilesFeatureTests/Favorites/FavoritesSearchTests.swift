@@ -140,6 +140,7 @@ struct FavoritesSearchTests: FavoritesTestSupport {
         }
         await receiveSearchPaths(store, [work])
         await store.receive(\.search.searchRetryButtonTapped) { $0.search.searchPhase = .loading }
+        await store.receive(.delegate(.tab(.favoritesRemoved(paths: [vacation.path]))))
         await store.receive(\.search.fileSearchResponse) {
             $0.search.fileSearchResults = []
             $0.search.searchPhase = .loaded

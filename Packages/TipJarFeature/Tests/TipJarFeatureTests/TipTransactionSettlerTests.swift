@@ -11,10 +11,12 @@ struct TipTransactionSettlerTests {
 
     private final class FakeTransaction: TipSettleable {
         let productID: String
+        let revocationDate: Date?
         private let finishCount = LockIsolated(0)
 
-        init(productID: String) {
+        init(productID: String, revocationDate: Date? = nil) {
             self.productID = productID
+            self.revocationDate = revocationDate
         }
 
         var finishes: Int {
@@ -88,5 +90,16 @@ struct TipTransactionSettlerTests {
 
         @Shared(.appStorage(AppStorageKeys.isSupporter)) var isSupporter = false
         #expect(isSupporter == expected)
+    }
+
+    @Test("a refund that arrives later does not make a supporter, and is still finished")
+    func aRefundDoesNotMarkTheSupporter() async {
+        let refunded = FakeTransaction(productID: TipProductID.small, revocationDate: MockDate.date)
+
+        await TipTransactionSettler.settleIfTip(refunded, verificationError: nil)
+
+        @Shared(.appStorage(AppStorageKeys.isSupporter)) var isSupporter = false
+        #expect(!isSupporter)
+        #expect(refunded.finishes == 1)
     }
 }

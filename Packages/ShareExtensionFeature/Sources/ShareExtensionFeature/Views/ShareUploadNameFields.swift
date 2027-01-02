@@ -16,7 +16,7 @@ struct ShareUploadNameFields: View {
     let store: StoreOf<ShareUploadFeature>
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Metrics.rowSpacing) {
+        LazyVStack(alignment: .leading, spacing: Metrics.rowSpacing) {
             ForEach(Array(store.names.enumerated()), id: \.offset) { index, name in
                 ShareUploadNameField(
                     name: name,
@@ -25,7 +25,9 @@ struct ShareUploadNameFields: View {
                 )
             }
         }
+        #if os(macOS)
         .onSubmit { store.send(.uploadButtonTapped) }
+        #endif
     }
 }
 
@@ -36,6 +38,13 @@ private struct ShareUploadNameField: View {
 
     private var text: Binding<String> {
         .forwarding(name.text, to: onChange)
+    }
+
+    private var spokenLabel: String {
+        let fileExtension = name.original.fileExtension
+        return fileExtension.isEmpty
+            ? L10n.ShareUpload.nameLabel
+            : L10n.Common.pair(L10n.ShareUpload.nameLabel, fileExtension.uppercased())
     }
 
     var body: some View {
@@ -66,12 +75,14 @@ private struct ShareUploadNameField: View {
             )
             .textFieldStyle(.roundedBorder)
             .autocorrectionDisabled()
+            .accessibilityLabel(spokenLabel)
             .accessibilityHint(L10n.ShareUpload.nameHint)
         #else
             DSTextField(L10n.ShareUpload.nameLabel, text: text, prompt: Text(name.original.base))
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .submitLabel(.done)
+                .accessibilityLabel(spokenLabel)
                 .accessibilityHint(L10n.ShareUpload.nameHint)
                 .environment(\.hasOuterFieldLabel, true)
         #endif

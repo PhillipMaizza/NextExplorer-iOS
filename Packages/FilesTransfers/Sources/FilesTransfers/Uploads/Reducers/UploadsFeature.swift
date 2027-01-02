@@ -283,10 +283,11 @@ public struct UploadsFeature {
     private func upload(_ job: UploadJob, serverURL: URL) -> Effect<Action> {
         let filesClient = filesClient
         let uploadStaging = uploadStaging
+        let date = date
         return .run { send in await BackgroundActivity.whileTransferring(name: Self.activityName) {
             // Throttle the callbacks (URLSession fires many) so each one does not force a full
             // state diff or view update.
-            let lastReported = LockIsolated(0.0)
+            let lastReported = LockIsolated(ReportedProgress(at: date.now))
             let result: Result<Bool, FilesClientError>
             do {
                 result = try await withProgressActions(
@@ -302,12 +303,7 @@ public struct UploadsFeature {
                                 job.upload.fileName,
                                 job.upload.destination
                             ) { fraction in
-                                let shouldForward = lastReported.withValue { last -> Bool in
-                                    guard fraction >= 1 || fraction - last >= 0.02 else { return false }
-                                    last = fraction
-                                    return true
-                                }
-                                if shouldForward {
+                                if lastReported.withValue({ $0.advance(to: fraction, at: date.now) }) {
                                     report(fraction)
                                 }
                             }
@@ -365,5 +361,21 @@ private extension UploadsFeature.State {
             lastDestination: completed.last?.upload.destination,
             changedPaths: Set(completed.map(\.upload.destination))
         )
+    }
+}
+
+private struct ReportedProgress {
+    private static let step = 0.02
+    private static let interval: TimeInterval = 30
+
+    var fraction = 0.0
+    var at: Date
+
+    mutating func advance(to newFraction: Double, at now: Date) -> Bool {
+        let isStep = newFraction >= 1 || newFraction - fraction >= Self.step
+        guard isStep || now.timeIntervalSince(at) >= Self.interval else { return false }
+        fraction = newFraction
+        at = now
+        return true
     }
 }

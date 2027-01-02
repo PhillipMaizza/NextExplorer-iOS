@@ -24,8 +24,20 @@ public enum ArchiveEntryText: Equatable, Sendable {
     case failed
 }
 
+extension ArchiveBrowserFeature.State {
+    mutating func keep(_ thumbnail: ArchiveThumbnail, at path: String) {
+        if thumbnails.updateValue(thumbnail, forKey: path) == nil {
+            thumbnailOrder.append(path)
+        }
+        if thumbnailOrder.count > ArchiveBrowserFeature.maxThumbnails {
+            thumbnails[thumbnailOrder.removeFirst()] = nil
+        }
+    }
+}
+
 extension ArchiveBrowserFeature {
     static let maxThumbnailEntryBytes: Int64 = 20_000_000
+    static let maxThumbnails = 200
     static let maxThumbnailPixel: CGFloat = 480
     static let maxTextPreviewBytes = 5 * ByteSize.mebibyte
     private static let thumbnailFolder = "Thumbnails"

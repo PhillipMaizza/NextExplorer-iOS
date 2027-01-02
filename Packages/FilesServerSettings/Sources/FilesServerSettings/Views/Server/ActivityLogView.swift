@@ -52,6 +52,7 @@ public struct ActivityLogView: View {
             isUnavailable: store.isUnavailable,
             failureMessage: store.phase.errorMessage,
             errorMessage: store.bannerError,
+            errorTitle: store.settingsError == nil ? L10n.Common.loadFailedTitle : L10n.Common.saveFailedTitle,
             isLoadingFirstTime: store.phase == .loading && store.events.isEmpty,
             isBusy: store.isSavingSettings,
             onRefresh: { store.send(.refreshButtonTapped) },

@@ -63,8 +63,10 @@ public struct OfflineSelectionFeature {
         /// Total bytes the current selection would download: each selected folder's recursive size
         /// (0 until its size lands) plus each selected file's own size.
         var estimatedBytes: Int64 {
-            selection.values.reduce(Int64(0)) { total, item in
-                item.isDirectory ? total + (folderSizes[item.id] ?? 0) : total + item.size
+            let folders = selection.values.filter(\.isDirectory).map { $0.id + "/" }
+            return selection.values.reduce(Int64(0)) { total, item in
+                guard !folders.contains(where: item.id.hasPrefix) else { return total }
+                return item.isDirectory ? total + (folderSizes[item.id] ?? 0) : total + item.size
             }
         }
 
@@ -236,6 +238,7 @@ public struct OfflineSelectionFeature {
 
     private func load(_ state: inout State) -> Effect<Action> {
         state.phase = .loading
+        state.items = []
         state.searchQuery = ""
         let serverURL = state.serverURL
         let directoryPath = state.directoryPath

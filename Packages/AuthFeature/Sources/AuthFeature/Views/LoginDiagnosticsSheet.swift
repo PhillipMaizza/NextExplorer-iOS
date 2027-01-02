@@ -44,6 +44,8 @@ struct LoginDiagnosticsSheet: View {
 
     private enum Constants {
         static let macWidth: CGFloat = 440
+        static let visibleEntries = 10
+        static let consoleHeight: CGFloat = 320
     }
 
     #if os(iOS)
@@ -70,7 +72,12 @@ struct LoginDiagnosticsSheet: View {
                 DSCloseButton(action: onClose)
                     .keyboardShortcut(.cancelAction)
             }
-            console
+            if entries.count > Constants.visibleEntries {
+                ScrollView { console }
+                    .frame(height: Constants.consoleHeight)
+            } else {
+                console
+            }
             Text(L10n.Login.diagnosticsIntro)
                 .type(.body2(.regular), style: .secondary)
                 .fixedSize(horizontal: false, vertical: true)

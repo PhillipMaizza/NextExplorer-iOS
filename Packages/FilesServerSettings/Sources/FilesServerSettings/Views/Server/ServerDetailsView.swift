@@ -28,6 +28,7 @@ public struct ServerDetailsView: View {
     public var body: some View {
         ScrollView {
             detailsCard
+                .disabled(store.isSaving)
                 .padding(.horizontal, Metrics.horizontalPadding)
                 .padding(.top, ServerLogoPicker.edgeOverlap + Metrics.contentSpacing)
                 .padding(.bottom, Metrics.contentSpacing)

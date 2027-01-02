@@ -68,6 +68,47 @@ extension FilesClientLiveTests {
             #expect(OfflineCache.localURL(for: item, scope: startScope) == nil)
         }
 
+        @Test("Cancelling a direct upload while its copy is made stays a cancel, not a failure")
+        func aCancelledDirectUploadIsNotAFailure() async throws {
+            let source = try makeTempFile(TestFile.aText, contents: TestValue.payload)
+            defer { try? FileManager.default.removeItem(at: source) }
+            let service = FilesService(
+                networkClient: .live(protocolClasses: [StubURLProtocol.self]),
+                activeScope: { TestID.name() }
+            )
+            let task = Task {
+                withUnsafeCurrentTask { $0?.cancel() }
+                try await service.uploadDirect(
+                    serverURL: serverURL, fileURL: source, fileName: TestFile.aText,
+                    destination: TestFolder.docs, onProgress: { _ in }
+                )
+            }
+            await #expect(throws: CancellationError.self) { try await task.value }
+        }
+
+        @Test("A download that lands after its account was wiped puts nothing back on the device")
+        func anOfflineDownloadFinishingAfterAWipeStoresNothing() async {
+            stub(statusCode: 200, body: Data(TestValue.payload.utf8))
+            let scope = TestID.name()
+            StubURLProtocol.onRequest = { CacheAccountScope.markWiped(scope) }
+            defer { StubURLProtocol.onRequest = nil }
+            let service = FilesService(
+                networkClient: .live(protocolClasses: [StubURLProtocol.self]),
+                activeScope: { scope }
+            )
+            let item = FileItem(
+                name: TestFile.aText, path: TestFolder.docs,
+                dateModified: MockDate.date, size: 7, kind: TestKind.text
+            )
+            defer { OfflineFileStore.liveValue.removeAccount(scope) }
+
+            await #expect(throws: CancellationError.self) {
+                _ = try await service.offlineDownloadFile(serverURL: serverURL, item: item)
+            }
+
+            #expect(OfflineCache.localURL(for: item, scope: scope) == nil)
+        }
+
         @Test
         func downloadRawFileLowPrioritySharesTheCacheSlotWithDownloadRawFile() async throws {
             stub(statusCode: 200, body: Data("raw file bytes".utf8))

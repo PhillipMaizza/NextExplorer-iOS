@@ -37,8 +37,6 @@ public enum AppStorageKeys {
 
     /// Per tab list/grid choice; the value is that tab's own `…ViewMode.rawValue`.
     public static let browseViewMode = "browseViewMode"
-    static let favoritesViewMode = "favoritesViewMode"
-    static let downloadsViewMode = "downloadsViewMode"
 
     public static let macSidebarCompact = "macSidebarCompact"
     public static let macSidebarWidth = "macSidebarWidth"
@@ -52,7 +50,7 @@ public enum AppStorageKeys {
     /// Device level chrome the user sets for themselves, not per account (appearance, language,
     /// haptics), is deliberately left untouched.
     static let sessionScopedKeys: [String] = [
-        browseViewMode, favoritesViewMode, downloadsViewMode,
+        browseViewMode,
         defaultSortOption, defaultSortDirection,
         thumbnailSize, showFilenameExtensions, showExtensionWhenRenaming, showTabLabels,
         renderHTMLPages, renderMarkdownPages, openOfficeInEditor,

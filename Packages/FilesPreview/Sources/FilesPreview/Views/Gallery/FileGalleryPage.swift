@@ -84,7 +84,7 @@
                 preloaded: preload.fileURL(for: item),
                 failureMessage: L10n.EmptyState.loadFailed,
                 fetch: { try await filesClient.previewDocument(serverURL, item) },
-                content: { PDFGalleryPage(fileURL: $0, contentInsets: barInsets) }
+                content: { PDFGalleryPage(fileURL: $0, contentInsets: barInsets).id($0) }
             )
         }
 

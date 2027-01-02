@@ -57,6 +57,9 @@
             .onChange(of: focusKey) { focusedKey = focusKey }
             .onKeyPress(.leftArrow) { step(-1) }
             .onKeyPress(.rightArrow) { step(1) }
+            .onKeyPress(.upArrow) { moveHighlight(by: -MacPeekMetrics.columns) }
+            .onKeyPress(.downArrow) { moveHighlight(by: MacPeekMetrics.columns) }
+            .onKeyPress(.return) { openHighlight() }
             .onExitCommand(perform: onClose)
             .focusedSceneValue(
                 \.archiveFolderBack,
@@ -116,7 +119,7 @@
         @ViewBuilder
         private var content: some View {
             if let message = store.phase.errorMessage {
-                unreadable(message)
+                unreadable(message, retry: { store.send(.retryButtonTapped) })
             } else if store.phase != .loaded {
                 DSSpinner()
             } else if let entry = store.entry, let openedFile {
@@ -127,6 +130,7 @@
                     text: entry.text,
                     loadText: { await store.send(.textRequested(rendersMarkdown: false)).finish() },
                     openWith: openWith,
+                    onRetry: openedFile.isEncrypted ? nil : { store.send(.retryButtonTapped) },
                     onStep: { store.send(.stepped($0)) },
                     onPick: { store.send(.fileOpened($0)) }
                 )
@@ -141,16 +145,23 @@
                 ArchivePeekGrid(
                     entries: store.entries,
                     thumbnails: store.thumbnails,
+                    highlightedPath: store.highlightedPath,
                     loadThumbnail: { await store.send(.thumbnailRequested($0)).finish() },
                     onOpen: { store.send(.fileOpened($0)) }
                 )
             }
         }
 
-        private func unreadable(_ message: String) -> some View {
+        private func unreadable(_ message: String, retry: (() -> Void)? = nil) -> some View {
             FileSummaryView(item: store.archive, message: message) {
-                openWith(store.source)
-                    .fixedSize()
+                HStack(spacing: .space8) {
+                    if let retry {
+                        Button(L10n.Common.retry, action: retry)
+                            .buttonStyle(.ds(.primary))
+                    }
+                    openWith(store.source)
+                }
+                .fixedSize()
             }
         }
 
@@ -196,8 +207,20 @@
         }
 
         private func step(_ offset: Int) -> KeyPress.Result {
-            guard store.entry != nil else { return .ignored }
+            guard store.entry != nil else { return moveHighlight(by: offset) }
             store.send(.stepped(offset))
+            return .handled
+        }
+
+        private func moveHighlight(by offset: Int) -> KeyPress.Result {
+            guard store.entry == nil, !store.entries.isEmpty else { return .ignored }
+            store.send(.highlightMoved(by: offset))
+            return .handled
+        }
+
+        private func openHighlight() -> KeyPress.Result {
+            guard store.entry == nil, store.highlightedPath != nil else { return .ignored }
+            store.send(.highlightOpened)
             return .handled
         }
     }

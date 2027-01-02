@@ -266,6 +266,7 @@ public enum RegularTableMetrics {
                 Button { onSort(column.id) } label: { label }
                     .buttonStyle(.plain)
                     .accessibilityAddTraits(isSorted ? [.isHeader, .isSelected] : .isHeader)
+                    .accessibilityValue(indicator.accessibilityValue)
             } else {
                 label
                     .accessibilityAddTraits(.isHeader)

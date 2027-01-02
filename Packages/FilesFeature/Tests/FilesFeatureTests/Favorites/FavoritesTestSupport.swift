@@ -44,4 +44,13 @@ extension FavoritesTestSupport {
     func receiveSearchPaths(_ store: TestStoreOf<FavoritesFeature>, _ favorites: [Favorite]) async {
         await store.receive(\.search.favoritesChanged) { $0.search.favoritePaths = favorites.map(\.path) }
     }
+
+    func receiveRemoval(
+        _ store: TestStoreOf<FavoritesFeature>,
+        of paths: [String],
+        leaving favorites: [Favorite]
+    ) async {
+        await receiveSearchPaths(store, favorites)
+        await store.receive(.delegate(.tab(.favoritesRemoved(paths: paths))))
+    }
 }

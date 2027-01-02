@@ -110,7 +110,10 @@ struct GalleryImageFeature {
                 state.loadedSignature = load.item.cacheSignature
                 state.phase = .loading
             }
-            guard case .loading = state.phase else { return .none }
+            switch state.phase {
+            case .loading, .streaming: break
+            default: return .none
+            }
             return .run { send in await self.load(load, send: send) }
 
         case .retryButtonTapped:
@@ -173,12 +176,16 @@ struct GalleryImageFeature {
 
     private func stream(_ url: URL, load: Load, send: Send<Action>) async {
         var lastFrame: PlatformImage?
-        for await frame in imageStream.frames(url, load.target) {
-            if Task.isCancelled {
-                return
+        do {
+            for try await frame in imageStream.frames(url, load.target) {
+                if Task.isCancelled {
+                    return
+                }
+                lastFrame = frame
+                await send(.phaseChanged(.streaming(frame)))
             }
-            lastFrame = frame
-            await send(.phaseChanged(.streaming(frame)))
+        } catch {
+            lastFrame = nil
         }
         if Task.isCancelled {
             return

@@ -137,6 +137,7 @@ struct AuthClientAccountsTests: AuthClientLiveHarness {
         #expect(logout.url?.host() == serverURL.host())
         #expect(logout.value(forHTTPHeaderField: TestHTTP.cookie) == TestSession.cookieHeader)
         #expect(logout.httpShouldHandleCookies == false)
+        #expect(logout.timeoutInterval == 5, "signing out never waits long for a silent server")
     }
 
     @Test("a second account on the same server leaves the first one's cookie in place until it is switched to")
@@ -183,6 +184,29 @@ struct AuthClientAccountsTests: AuthClientLiveHarness {
         await client.finishLogouts()
 
         #expect(logouts.values == [TestSession.cookieHeader])
+    }
+
+    @Test("a sign out the server could not process is repeated, one it answered is not", arguments: [
+        (HTTPStatus.internalServerError, 2),
+        (.badGateway, 2),
+        (.serviceUnavailable, 2),
+        (.notFound, 1),
+    ])
+    func aSignOutTheServerCouldNotProcessIsRepeated(status: HTTPStatus, expected: Int) async throws {
+        let fixture = try makeFixture()
+        let attempts = Recorded<String>()
+        let client = makeClient(cookieStorage: fixture.cookieStorage, keychainClient: fixture.keychain) { request in
+            attempts.add(request.value(forHTTPHeaderField: TestHTTP.cookie) ?? "")
+            let url = try #require(request.url)
+            return try (Data(), #require(HTTPURLResponse(
+                url: url, statusCode: status.rawValue, httpVersion: nil, headerFields: nil
+            )))
+        }
+
+        _ = try await client.removeAccount(fixture.first.accountID)
+        await client.finishLogouts()
+
+        #expect(attempts.values == Array(repeating: fixture.first.cookieHeader, count: expected))
     }
 
     @Test("a sign out does not wait for the ones other servers still miss")

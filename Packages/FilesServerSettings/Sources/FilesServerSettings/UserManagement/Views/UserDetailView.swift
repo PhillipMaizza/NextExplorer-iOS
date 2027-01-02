@@ -82,16 +82,7 @@ struct UserDetailView: View {
             removeVolumeAlert(store: store.scope(state: \.volumes, action: \.volumes))
         }
         .dsAlert(isPresented: grantAdminAlertPresented) {
-            DSAlertSheet(
-                icon: .shield,
-                title: L10n.UserDetail.grantAdminTitle,
-                message: store.confirmation?.grantAdmin.map { L10n.UserDetail.grantAdminMessage($0.displayLabel) },
-                confirmTitle: L10n.UserDetail.roleGrantAdmin,
-                dismissTitle: L10n.Dialog.keepAsMember,
-                role: .standard,
-                onConfirm: { store.send(.grantAdminConfirmed) },
-                onDismiss: { store.send(.grantAdminCancelled) }
-            )
+            grantAdminAlert(store: store)
         }
         .dsAlert(isPresented: securityResetAlertPresented) {
             securityResetAlert(store: store)

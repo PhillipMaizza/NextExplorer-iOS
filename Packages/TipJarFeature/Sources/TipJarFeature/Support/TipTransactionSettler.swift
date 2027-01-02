@@ -9,10 +9,17 @@ import StoreKit
 /// (a real `Transaction` cannot be constructed outside StoreKit).
 protocol TipSettleable: Sendable {
     var productID: String { get }
+    var revocationDate: Date? { get }
     func finish() async
 }
 
 extension Transaction: TipSettleable {}
+
+extension SharedKey where Self == InMemoryKey<Int>.Default {
+    static var settledTips: Self {
+        Self[.inMemory("settledTips"), default: 0]
+    }
+}
 
 /// Finishes tip transactions, verified or not. A tip is a consumable that unlocks nothing, so a
 /// transaction that failed JWS verification grants nothing either way; it is logged and then
@@ -48,13 +55,15 @@ enum TipTransactionSettler {
         guard TipProductID.isTip(transaction.productID),
               await settle(transaction, verificationError: verificationError)
         else { return }
-        markSupporter(productID: transaction.productID, isRevoked: false)
+        markSupporter(productID: transaction.productID, isRevoked: transaction.revocationDate != nil)
     }
 
     static func markSupporter(productID: String, isRevoked: Bool) {
         guard TipProductID.isTip(productID), !isRevoked else { return }
         @Shared(.appStorage(AppStorageKeys.isSupporter)) var isSupporter = false
         $isSupporter.withLock { $0 = true }
+        @Shared(.settledTips) var settledTips
+        $settledTips.withLock { $0 += 1 }
     }
 
     static func settleIfTip(_ result: VerificationResult<Transaction>) async {

@@ -54,9 +54,11 @@ struct UserManagementListTests: UserManagementTestSupport {
         var state = UserManagementFeature.State(serverURL: serverURL, currentUserID: TestID.name())
         state.phase = phase
         #expect(state.listDisplay == display)
+        #expect(state.refreshError == nil, "an empty list says it in its own place")
 
         state.users = [makeUser(id: "1")]
         #expect(state.listDisplay == .users)
+        #expect(state.refreshError == phase.errorMessage)
 
         state.searchQuery = "nobody"
         #expect(state.listDisplay == .noMatches)

@@ -6,6 +6,7 @@ import FilesTransfers
 @CasePathable
 public enum TabRequest: Equatable, Sendable {
     case favoritesChanged
+    case favoritesRemoved(paths: [String])
     case launchFolderToggleRequested(path: String)
     case launchFolderInfoRequested
     /// Files the user picked from the `+` menu, each already carrying its destination

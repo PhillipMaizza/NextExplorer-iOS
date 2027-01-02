@@ -14,6 +14,8 @@
         static let failureListMaxHeight: CGFloat = .size96
         static let logoSize: CGFloat = .size40
         static let iconWidth: CGFloat = .size20
+        static let visibleNames = 6
+        static let namesHeight: CGFloat = 220
         static let rowPadding: CGFloat = .space12
         static let noticePadding: CGFloat = .space12
         static let noticeOpacity: Double = .opacityFaint
@@ -31,7 +33,7 @@
             VStack(alignment: .leading, spacing: .space16) {
                 header
                 if store.shouldShowNames {
-                    ShareUploadNameFields(store: store)
+                    nameFields
                         .regularDialogReveal()
                 }
                 if store.showsAccountSection {
@@ -56,6 +58,18 @@
             .frame(width: Metrics.width)
             .frame(minHeight: Metrics.minHeight, alignment: .top)
             .fixedSize(horizontal: false, vertical: true)
+        }
+
+        @ViewBuilder
+        private var nameFields: some View {
+            if store.names.count > Metrics.visibleNames {
+                ScrollView {
+                    ShareUploadNameFields(store: store)
+                }
+                .frame(height: Metrics.namesHeight)
+            } else {
+                ShareUploadNameFields(store: store)
+            }
         }
 
         private var buttons: some View {

@@ -39,6 +39,17 @@ extension AppSuites {
             #expect(recorder.events.value.isEmpty, "the account keeps its offline files")
         }
 
+        @Test("A Mac window opened again keeps the account open instead of starting the app over")
+        func reopenedWindowKeepsTheAccount() async {
+            let store = makeStore(signedInWithPolicy())
+
+            await store.send(.onAppear)
+            await store.finish()
+
+            #expect(ended.value.isEmpty)
+            #expect(recorder.events.value.isEmpty)
+        }
+
         @Test("Coming back after the lock time locks the account, stops its offline work and ends its session")
         func returnAfterTimeoutLocks() async {
             let store = makeStore(signedInWithPolicy())
@@ -64,6 +75,32 @@ extension AppSuites {
 
             #expect(ended.value == [AppFixtures.accountA])
             #expect(recorder.events.value == [.thumbnailMemoryCleared])
+        }
+
+        @Test("A server that does not answer never holds back another account's sign out", .timeLimit(.minutes(1)))
+        func everyLockedSessionEndsAtOnce() async {
+            let other = AppFixtures.credentials(AppFixtures.serverB, TestUser.bob)
+            let secondAsked = AsyncGate()
+            await withDependencies { [ended, policyA] in
+                recorder.install(into: &$0)
+                $0.authClient.endSession = { credentials in
+                    if credentials.accountID == policyA.accountID {
+                        try? await secondAsked.wait()
+                    } else {
+                        secondAsked.open()
+                    }
+                    ended.withValue { $0.append(credentials.accountID) }
+                }
+            } operation: {
+                let feature = AppFeature()
+                await AppFeature.endLockedSessions(
+                    [policyA, other],
+                    authClient: feature.authClient,
+                    accountCacheWipe: feature.accountCacheWipe
+                )
+            }
+
+            #expect(Set(ended.value) == [AppFixtures.accountA, AppFixtures.accountB])
         }
 
         @Test("Leaving from the lock screen still locks another account set to lock immediately")

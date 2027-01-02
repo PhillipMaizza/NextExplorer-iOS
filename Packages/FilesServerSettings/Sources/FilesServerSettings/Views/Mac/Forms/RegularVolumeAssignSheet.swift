@@ -52,6 +52,7 @@ struct RegularVolumeAssignSheet: View {
                 ) { store.send(.volumeFolderButtonTapped) }
             }
         }
+        .interactiveDismissDisabled(store.isSheetDirty || sheet?.isSubmitting == true)
         .sheet(item: $store.scope(state: \.folderPicker, action: \.folderPicker)) {
             DestinationPickerView(store: $0)
         }
