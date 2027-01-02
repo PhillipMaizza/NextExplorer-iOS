@@ -276,7 +276,7 @@ shared.canEdit	kan redigere
 shared.viewOnly	kun visning
 shared.statusPassword	passord
 shared.neverExpires	utløper aldri
-shared.neverOpened	Aldri
+shared.neverOpened	Ikke ennå
 shared.expiresUntil	til %@
 shared.fromSharer	Fra %@
 shared.statusStep	%1$@ · %2$@
@@ -1027,7 +1027,7 @@ browse.nameErrorReserved	Serveren bruker det navnet. Velg et annet.
 browse.nameErrorSeparators	Et navn kan ikke inneholde / eller \.
 browse.searchTooShort	Skriv minst %lld tegn for å søke i undermapper.
 browse.searchStoppedEarly	Søket stoppet ved tidsgrensen. Dette er resultatene som er funnet så langt.
-browse.searchFirstOnly#one	Viser det første %lld resultatet.
+browse.searchFirstOnly#one	Viser %lld resultat.
 browse.searchFirstOnly#other	Viser de første %lld resultatene.
 browse.searchShowMore	Vis mer
 browse.searchMatchedByName	Navn
@@ -1109,7 +1109,7 @@ browse.showInFinder	Vis i Finder
 browse.showInEnclosingFolder	Vis i overordnet mappe
 browse.actionCut	Klipp ut
 browse.clipboardCutOne	%@ er klar til å flyttes
-browse.clipboardCutMany#one	%lld element er klare til å flyttes
+browse.clipboardCutMany#one	%lld element er klart til å flyttes
 browse.clipboardCutMany#other	%lld elementer er klare til å flyttes
 menu.enclosingFolder	Overordnet mappe
 common.more	Mer
@@ -1730,7 +1730,7 @@ dialog.keepToken	Behold token
 dialog.stayHere	Bli her
 dialog.keepDownloads	Behold nedlastinger
 dialog.keepCache	Behold hurtigbuffer
-dialog.dontTrust	Ikke klarer
+dialog.dontTrust	Ikke stol på
 dialog.stayOnAccount	Bli på denne kontoen
 dialog.keepLink	Behold lenke
 dialog.keepFavorites	Behold favoritter

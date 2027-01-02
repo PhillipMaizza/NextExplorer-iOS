@@ -267,7 +267,7 @@ shared.canEdit	pode editar
 shared.viewOnly	só leitura
 shared.statusPassword	palavra-passe
 shared.neverExpires	nunca expira
-shared.neverOpened	Nunca
+shared.neverOpened	Ainda não
 shared.expiresUntil	até %@
 shared.fromSharer	De %@
 shared.statusStep	%1$@ · %2$@
@@ -561,7 +561,7 @@ userManagement.toastAdminGranted	Agora é administrador
 userManagement.toastUserRemoved	Utilizador removido
 userManagement.toastUnlocked	Conta desbloqueada
 userManagement.toastTwoFactorReset	Autenticação de dois fatores reposta
-userManagement.toastPasskeysRemoved	Passkeys removidas
+userManagement.toastPasskeysRemoved	Chaves de acesso removidas
 userManagement.toastUserCreated	Utilizador criado
 userManagement.toastPasswordUpdated	Palavra-passe atualizada
 userManagement.toastVolumeSaved	Volume guardado
@@ -620,13 +620,13 @@ userDetail.lockRelease	Desbloquear
 userDetail.twoFactorTitle	Autenticação de dois fatores
 userDetail.twoFactorOn	Ativa. Reponha se o utilizador perdeu o dispositivo e os códigos de recuperação.
 userDetail.twoFactorReset	Repor dois fatores
-userDetail.passkeysTitle	Passkeys
-userDetail.passkeysSubtitle	Remove todas as passkeys. O utilizador pode adicionar uma nova depois de iniciar sessão de outra forma.
-userDetail.passkeysRemove	Remover passkeys
+userDetail.passkeysTitle	Chaves de acesso
+userDetail.passkeysSubtitle	Remove todas as chaves de acesso. O utilizador pode adicionar uma nova depois de iniciar sessão de outra forma.
+userDetail.passkeysRemove	Remover chaves de acesso
 userDetail.resetTwoFactorTitle	Repor a autenticação de dois fatores?
 userDetail.resetTwoFactorMessage	%@ pode iniciar sessão sem um segundo passo até a configurar novamente.
-userDetail.resetPasskeysTitle	Remover passkeys?
-userDetail.resetPasskeysMessage	Todas as passkeys de %@ são removidas. A entrada passa a ser feita com a palavra-passe ou com início de sessão único.
+userDetail.resetPasskeysTitle	Remover chaves de acesso?
+userDetail.resetPasskeysMessage	Todas as chaves de acesso de %@ são removidas. A entrada passa a ser feita com a palavra-passe ou com início de sessão único.
 userDetail.grantAdminTitle	Tornar administrador?
 userDetail.grantAdminMessage	%@ passa a ser administrador com controlo total sobre ficheiros, partilhas e utilizadores. Os administradores não podem ser despromovidos a partir da aplicação.
 userDetail.volumeSheetLabelField	Etiqueta
@@ -690,7 +690,7 @@ browse.nameErrorReserved	O servidor usa esse nome. Escolha outro.
 browse.nameErrorSeparators	Um nome não pode conter / ou \.
 browse.searchTooShort	Escreva pelo menos %lld caracteres para pesquisar subpastas.
 browse.searchStoppedEarly	A pesquisa parou no limite de tempo. Estes são os resultados encontrados até agora.
-browse.searchFirstOnly#one	A mostrar o primeiro %lld resultado.
+browse.searchFirstOnly#one	A mostrar apenas %lld resultado.
 browse.searchFirstOnly#other	A mostrar os primeiros %lld resultados.
 browse.searchShowMore	Mostrar mais
 browse.searchMatchedByName	Nome
@@ -838,7 +838,7 @@ downloadQueue.emptyList	Nenhuma transferência em curso.
 downloadQueue.emptyTitle	Ainda sem transferências
 downloadQueue.emptyHint	Os ficheiros que transferir aparecem aqui com o progresso.
 downloadQueue.statusSaved	Guardado
-downloadQueue.cancelAll	Cancelar todas as transferências recebidas
+downloadQueue.cancelAll	Cancelar todas as transferências
 downloadQueue.barFailedOne	1 transferência falhou
 downloadQueue.barFailedMany#one	%lld transferência falhou
 downloadQueue.barFailedMany#other	%lld transferências falharam
@@ -1131,7 +1131,7 @@ activityLog.action.signIn	Início de sessão
 activityLog.action.signOut	Fim de sessão
 activityLog.action.accountPassword	Palavra-passe alterada
 activityLog.action.accountTwoFactor	Autenticação de dois fatores alterada
-activityLog.action.accountPasskey	Passkey alterada
+activityLog.action.accountPasskey	Chave de acesso alterada
 activityLog.action.accountToken	Token de API alterado
 activityLog.action.adminUser	Conta alterada
 activityLog.action.adminSettings	Definições alteradas
@@ -1303,7 +1303,7 @@ login.codeIntroRecovery	Introduza um dos seus códigos de recuperação. Cada um
 login.codeSubmit	Verificar
 login.codeUseAuthenticator	Utilizar antes o código da aplicação de autenticação
 login.codeUseRecovery	Utilizar antes um código de recuperação
-login.diagnosticsButton	Partilhar registo de acesso
+login.diagnosticsButton	Partilhar registo de início de sessão
 login.diagnosticsIntro	Este registo mostra o que o servidor respondeu em cada passo, para ajudar a descobrir porque falha o início de sessão. Nunca contém a sua palavra-passe, o endereço introduzido ou o seu nome de utilizador. Envie-o ao administrador do servidor ou ao programador.
 login.diagnosticsTitle	Registo de início de sessão
 login.errorInvalidCode	Esse código não está certo. Aguarde por um novo.
@@ -1524,7 +1524,7 @@ serverTools.missingFormats	Não consegue abrir: %@
 shareUpload.deferredTitle	Ficheiros grandes em espera
 shareUpload.deferredBody#one	Abra o NextExplorer para enviar %lld ficheiro grande.
 shareUpload.deferredBody#other	Abra o NextExplorer para enviar %lld ficheiros grandes.
-shareUpload.failureTooLarge#one	%lld ficheiro não foi enviado. A ligação ao seu servidor recusa ficheiros tão grandes. Partilhe-os novamente e o NextExplorer envia-os por partes.
+shareUpload.failureTooLarge#one	%lld ficheiro não foi enviado. A ligação ao seu servidor recusa ficheiros tão grandes. Partilhe-o novamente e o NextExplorer envia-o por partes.
 shareUpload.failureTooLarge#other	%lld ficheiros não foram enviados. A ligação ao seu servidor recusa ficheiros tão grandes. Partilhe-os novamente e o NextExplorer envia-os por partes.
 shareUpload.startedDeferred	Guardado para o NextExplorer. Abra a app para enviar os ficheiros grandes.
 menu.goToFolderPlaceholder	Documentos/Relatórios
@@ -1735,7 +1735,7 @@ dialog.keepInTrash	Manter no lixo
 dialog.keepVolume	Manter volume
 dialog.keepUser	Manter utilizador
 dialog.keepTwoFactor	Manter ativada
-dialog.keepPasskeys	Manter passkeys
+dialog.keepPasskeys	Manter chaves de acesso
 dialog.keepAsMember	Manter como membro
 dialog.notNow	Agora não
 dialog.keepVersions	Manter versões
@@ -1798,7 +1798,7 @@ transfers.keepGoing	Continuar
 transfers.downloads	Transferências recebidas
 transfers.retryAllFailed	Tentar novamente tudo o que falhou
 transfers.cancelUploadsQuestion	Cancelar todos os envios?
-transfers.cancelDownloadsQuestion	Cancelar todas as transferências recebidas?
+transfers.cancelDownloadsQuestion	Cancelar todas as transferências?
 transfers.cancelAllMessage	Os ficheiros concluídos mantêm-se.
 transfers.uploadProblems#one	%lld problema impede os seus envios
 transfers.uploadProblems#other	%lld problemas impedem os seus envios

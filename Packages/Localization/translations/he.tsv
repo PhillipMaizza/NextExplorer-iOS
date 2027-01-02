@@ -97,7 +97,7 @@ browse.actionNewFile	יצירת קובץ
 browse.newFileTypeHint	השתמשו בסוג קובץ שהעורך יכול לפתוח, כמו ‎.txt‎, ‎.md‎ או ‎.js‎.
 browse.deleteConfirmTitle	למחוק?
 browse.deleteConfirmOne	למחוק את ״%@״?
-browse.deleteConfirmMany#one	למחוק %lld פריט?
+browse.deleteConfirmMany#one	למחוק פריט %lld?
 browse.deleteConfirmMany#two	למחוק %lld פריטים?
 browse.deleteConfirmMany#other	למחוק %lld פריטים?
 browse.deleteMessage	לא ניתן לבטל פעולה זו.
@@ -126,10 +126,10 @@ browse.actionMoveTo	העברה אל
 browse.actionCopyTo	העתקה לתיקייה
 browse.destinationPickerNoFolders	אין כאן תיקיות
 browse.destinationPickerLoadFailed	לא ניתן היה לטעון את התיקיות.
-browse.destinationPickerMoveItems#one	העברת %lld פריט
+browse.destinationPickerMoveItems#one	העברת פריט %lld
 browse.destinationPickerMoveItems#two	העברת %lld פריטים
 browse.destinationPickerMoveItems#other	העברת %lld פריטים
-browse.destinationPickerCopyItems#one	העתקת %lld פריט
+browse.destinationPickerCopyItems#one	העתקת פריט %lld
 browse.destinationPickerCopyItems#two	העתקת %lld פריטים
 browse.destinationPickerCopyItems#other	העתקת %lld פריטים
 browse.destinationPickerLocations	מיקומים
@@ -140,7 +140,7 @@ browse.destinationPickerNoRights	אין לכם אפשרות להוסיף את ה
 browse.destinationPickerChooseFolder	בחירת תיקייה
 browse.actionMove	העברה
 browse.actionPaste	הדבקה
-browse.actionPasteCount#one	הדבקת %lld פריט
+browse.actionPasteCount#one	הדבקת פריט %lld
 browse.actionPasteCount#two	הדבקת %lld פריטים
 browse.actionPasteCount#other	הדבקת %lld פריטים
 browse.actionPasteHere	הדבקה כאן
@@ -150,17 +150,17 @@ browse.actionPasteIntoFolder	הדבקה לתיקייה
 browse.actionClearClipboard	ניקוי הלוח
 browse.progressMoving	מעביר…
 browse.progressCopying	מעתיק…
-browse.transferMovedWithSkipped#one	%1$lld פריט הועבר, %2$lld דולגו
+browse.transferMovedWithSkipped#one	פריט %1$lld הועבר, %2$lld דולגו
 browse.transferMovedWithSkipped#two	%1$lld פריטים הועברו, %2$lld דולגו
 browse.transferMovedWithSkipped#other	%1$lld פריטים הועברו, %2$lld דולגו
-browse.transferCopiedWithSkipped#one	%1$lld פריט הועתק, %2$lld דולגו
+browse.transferCopiedWithSkipped#one	פריט %1$lld הועתק, %2$lld דולגו
 browse.transferCopiedWithSkipped#two	%1$lld פריטים הועתקו, %2$lld דולגו
 browse.transferCopiedWithSkipped#other	%1$lld פריטים הועתקו, %2$lld דולגו
 browse.transferConflictTitle	להחליף פריטים?
 browse.transferConflictTitleOne	להחליף את ״%@״?
 browse.transferConflictMessageOne	‏״%@״ כבר קיים בתיקייה הזו.
 browse.transferConflictMessageNamed	הפריט כבר קיים בתיקייה הזאת.
-browse.transferConflictMessageMany#one	%lld פריט כבר קיים בתיקייה הזו.
+browse.transferConflictMessageMany#one	פריט %lld כבר קיים בתיקייה הזו.
 browse.transferConflictMessageMany#two	%lld פריטים כבר קיימים בתיקייה הזו.
 browse.transferConflictMessageMany#other	%lld פריטים כבר קיימים בתיקייה הזו.
 browse.transferConflictReplace	החלפה
@@ -187,7 +187,7 @@ favorites.editColorBlue	כחול
 favorites.editColorPurple	סגול
 favorites.editSave	שמירה
 favorites.reorderFailed	לא ניתן היה לשמור את הסדר החדש.
-favorites.removeConfirm#one	להסיר %lld מועדף?
+favorites.removeConfirm#one	להסיר מועדף %lld?
 favorites.removeConfirm#two	להסיר %lld מועדפים?
 favorites.removeConfirm#other	להסיר %lld מועדפים?
 favorites.removeMessage	פעולה זו רק מסירה אותם מהמועדפים.
@@ -229,7 +229,7 @@ uploads.reviewAddMore	הוספת קבצים נוספים
 uploads.reviewPreviewFile	תצוגה מקדימה של %@
 uploads.reviewInsecureNetworkNotice	מחובר באמצעות http. אם השרת הזה נמצא רק ברשת הביתית שלכם, ההעלאות לא יעבדו כשאתם מחוץ לרשת.
 uploads.stagingFailed	לא ניתן היה לקרוא את הקבצים האלה.
-uploads.stagingSkipped#one	לא ניתן היה להכין %lld פריט והוא הושמט.
+uploads.stagingSkipped#one	לא ניתן היה להכין פריט %lld והוא הושמט.
 uploads.stagingSkipped#two	לא ניתן היה להכין %lld פריטים והם הושמטו.
 uploads.stagingSkipped#other	לא ניתן היה להכין %lld פריטים והם הושמטו.
 uploads.discardTitle	לבטל את ההעלאה?
@@ -245,7 +245,7 @@ uploads.barFailedMany#one	העלאה %lld נכשלה
 uploads.barFailedMany#two	%lld העלאות נכשלו
 uploads.barFailedMany#other	%lld העלאות נכשלו
 uploads.complete	ההעלאה הושלמה
-uploads.completeMany#one	%lld קובץ הועלה
+uploads.completeMany#one	קובץ %lld הועלה
 uploads.completeMany#two	%lld קבצים הועלו
 uploads.completeMany#other	%lld קבצים הועלו
 uploads.failedGeneric	לא ניתן היה להעלות את הקובץ הזה.
@@ -259,10 +259,10 @@ shared.sharedWithMe	שותף איתי
 shared.sectionExpired	פג תוקף
 shared.filterAll	הכול
 shared.filterAnyone	כל אחד
-shared.daysLeft#one	נותר %lld יום
+shared.daysLeft#one	נותר יום אחד (%lld)
 shared.daysLeft#two	נותרו %lld ימים
 shared.daysLeft#other	נותרו %lld ימים
-shared.itemCount#one	%lld פריט
+shared.itemCount#one	פריט %lld
 shared.itemCount#two	%lld פריטים
 shared.itemCount#other	%lld פריטים
 common.on	פועל
@@ -290,17 +290,17 @@ shared.canEdit	יכול לערוך
 shared.viewOnly	צפייה בלבד
 shared.statusPassword	סיסמה
 shared.neverExpires	ללא תפוגה
-shared.neverOpened	אף פעם
+shared.neverOpened	עדיין לא
 shared.expiresUntil	עד %@
 shared.fromSharer	מאת %@
 shared.statusStep	%1$@ · %2$@
-shared.shareCount#one	%lld קישור
+shared.shareCount#one	קישור %lld
 shared.shareCount#two	%lld קישורים
 shared.shareCount#other	%lld קישורים
-shared.peopleCount#one	%lld אדם
+shared.peopleCount#one	אדם %lld
 shared.peopleCount#two	%lld אנשים
 shared.peopleCount#other	%lld אנשים
-shared.downloadCount#one	%lld הורדה
+shared.downloadCount#one	הורדה %lld
 shared.downloadCount#two	%lld הורדות
 shared.downloadCount#other	%lld הורדות
 shared.showMore	הצגת עוד
@@ -900,7 +900,7 @@ login.serverInfoAdminTitle	מישהו הגדיר אותו בשבילי
 login.serverInfoAdminBody	בקשו את כתובת האתר של השרת ואת פרטי החשבון שלכם, והזינו אותם כאן.
 login.serverInfoBack	חזרה לכניסה
 login.testConnection	בדיקת חיבור
-login.identifierField	שם או אימייל
+login.identifierField	שם משתמש או אימייל
 login.passwordField	סיסמה
 login.showPassword	הצגת סיסמה
 login.hidePassword	הסתרת סיסמה
@@ -1045,7 +1045,7 @@ browse.nameErrorReserved	השרת משתמש בשם הזה. בחרו שם אחר
 browse.nameErrorSeparators	שם לא יכול להכיל / או \.
 browse.searchTooShort	הקלידו לפחות %lld תווים כדי לחפש בתיקיות משנה.
 browse.searchStoppedEarly	החיפוש נעצר במגבלת הזמן שלו. אלה התוצאות שנמצאו עד כה.
-browse.searchFirstOnly#one	מוצגת %lld התוצאה הראשונה.
+browse.searchFirstOnly#one	מוצגת התוצאה הראשונה (%lld).
 browse.searchFirstOnly#two	מוצגות %lld התוצאות הראשונות.
 browse.searchFirstOnly#other	מוצגות %lld התוצאות הראשונות.
 browse.searchShowMore	הצגת עוד
@@ -1076,7 +1076,7 @@ tipJar.starOnGitHub	סימון בכוכב ב־GitHub
 tipJar.reportProblem	דיווח על בעיה או רעיון
 tipJar.thanksTitle	תודה!
 tipJar.thanksMessage	עזרתם לשמור על NextExplorer בחינם לכולם.
-tipJar.supporter	תומכים
+tipJar.supporter	תומך/ת
 tipJar.supporterHint	הסימן מופיע עכשיו ליד הגרסה בהגדרות.
 tipJar.explanation	NextExplorer הוא חינמי ובקוד פתוח. אם הוא שימושי עבורכם, טיפ קטן עוזר להמשיך לפתח אותו. תודה!
 tipJar.errorLoad	לא ניתן היה לטעון את אפשרויות הטיפ. נסו שוב.
@@ -1118,7 +1118,7 @@ settings.rowRateApp	דירוג NextExplorer
 settings.rowSupport	עזרה ותמיכה
 menu.refresh	רענון
 browse.downloadSavedTo	נשמר ב־%@
-browse.downloadSavedAllTo#one	נשמר %1$lld פריט ב־%2$@
+browse.downloadSavedAllTo#one	נשמר פריט %1$lld ב־%2$@
 browse.downloadSavedAllTo#two	נשמרו %1$lld פריטים ב־%2$@
 browse.downloadSavedAllTo#other	נשמרו %1$lld פריטים ב־%2$@
 openWith.openIn	פתיחה ב־%@
@@ -1129,7 +1129,7 @@ browse.showInFinder	הצגה ב־Finder
 browse.showInEnclosingFolder	הצגה בתיקייה המכילה
 browse.actionCut	גזירה
 browse.clipboardCutOne	%@ מוכן להעברה
-browse.clipboardCutMany#one	%lld פריט מוכן להעברה
+browse.clipboardCutMany#one	פריט %lld מוכן להעברה
 browse.clipboardCutMany#two	%lld פריטים מוכנים להעברה
 browse.clipboardCutMany#other	%lld פריטים מוכנים להעברה
 menu.enclosingFolder	תיקייה מכילה
@@ -1162,7 +1162,7 @@ downloadQueue.barTitleMany#one	מוריד פריט %lld
 downloadQueue.barTitleMany#two	מוריד %lld פריטים
 downloadQueue.barTitleMany#other	מוריד %lld פריטים
 downloadQueue.savedOne	נשמר בהורדות
-downloadQueue.savedMany#one	%lld פריט נשמר בהורדות
+downloadQueue.savedMany#one	פריט %lld נשמר בהורדות
 downloadQueue.savedMany#two	%lld פריטים נשמרו בהורדות
 downloadQueue.savedMany#other	%lld פריטים נשמרו בהורדות
 downloadQueue.bytesOf	%1$@ מתוך %2$@
@@ -1187,7 +1187,7 @@ macSettings.permission	הרשאה
 menu.go	מעבר
 menu.showAll	הצגת הכול
 uploads.notifyDone	ההעלאות הסתיימו
-uploads.notifyBody#one	%lld קובץ הועלה
+uploads.notifyBody#one	קובץ %lld הועלה
 uploads.notifyBody#two	%lld קבצים הועלו
 uploads.reviewPickFolderHint	בחרו תיקייה שאליה יועלו הקבצים האלה.
 uploads.destinationRootNotice	אי אפשר להעלות קבצים לתיקיית השורש. פתחו תיקייה שאליה תרצו להעלות.
@@ -1311,23 +1311,23 @@ shareUpload.nothingToUpload	אין כאן דבר ש־NextExplorer יכול לה�
 shareUpload.failed	לא ניתן היה להכין את הקבצים להעלאה.
 shareUpload.notificationDoneTitle	ההעלאה הסתיימה
 shareUpload.notificationFailedTitle	חלק מהקבצים לא הועלו
-shareUpload.notificationDoneBody#one	%lld קובץ הועלה אל ״%@״.
+shareUpload.notificationDoneBody#one	קובץ %lld הועלה אל ״%@״.
 shareUpload.notificationDoneBody#other	%lld קבצים הועלו אל ״%@״.
 shareUpload.notificationDoneBody#two	%lld קבצים הועלו אל ״%@״.
 shareUpload.notificationAllFailedTitle	ההעלאה נכשלה
-shareUpload.failureUnauthorized#one	%lld קובץ לא הועלה. התחברו ונסו שוב.
+shareUpload.failureUnauthorized#one	קובץ %lld לא הועלה. התחברו ונסו שוב.
 shareUpload.failureUnauthorized#other	%lld קבצים לא הועלו. התחברו ונסו שוב.
 shareUpload.failureUnauthorized#two	%lld קבצים לא הועלו. התחברו ונסו שוב.
-shareUpload.failureForbidden#one	%lld קובץ לא הועלה. אין לכם הרשאה להוסיף קבצים לתיקייה הזו.
+shareUpload.failureForbidden#one	קובץ %lld לא הועלה. אין לכם הרשאה להוסיף קבצים לתיקייה הזו.
 shareUpload.failureForbidden#other	%lld קבצים לא הועלו. אין לכם הרשאה להוסיף קבצים לתיקייה הזו.
 shareUpload.failureForbidden#two	%lld קבצים לא הועלו. אין לכם הרשאה להוסיף קבצים לתיקייה הזו.
-shareUpload.failureServerFull#one	%lld קובץ לא הועלה. אזל מקום האחסון בשרת.
+shareUpload.failureServerFull#one	קובץ %lld לא הועלה. אזל מקום האחסון בשרת.
 shareUpload.failureServerFull#other	%lld קבצים לא הועלו. אזל מקום האחסון בשרת.
 shareUpload.failureServerFull#two	%lld קבצים לא הועלו. אזל מקום האחסון בשרת.
-shareUpload.failureNetwork#one	%lld קובץ לא הועלה. החיבור נכשל. נסו שוב כשתחזרו להיות מקוונים.
+shareUpload.failureNetwork#one	קובץ %lld לא הועלה. החיבור נכשל. נסו שוב כשתחזרו להיות מקוונים.
 shareUpload.failureNetwork#other	%lld קבצים לא הועלו. החיבור נכשל. נסו שוב כשתחזרו להיות מקוונים.
 shareUpload.failureNetwork#two	%lld קבצים לא הועלו. החיבור נכשל. נסו שוב כשתחזרו להיות מקוונים.
-shareUpload.failureOther#one	לא ניתן היה להעלות %lld קובץ.
+shareUpload.failureOther#one	לא ניתן היה להעלות קובץ %lld.
 shareUpload.failureOther#other	לא ניתן היה להעלות %lld קבצים.
 shareUpload.failureOther#two	לא ניתן היה להעלות %lld קבצים.
 shareUpload.notificationHiddenPreview	פתחו את NextExplorer כדי לראות איך עברה ההעלאה.
@@ -1401,7 +1401,7 @@ search.fromAllFolders	תוצאות מכל התיקיות
 search.onlyFolder	רק %@
 offline.tabEmpty	עדיין אין דבר זמין במצב לא מקוון. בחרו ״שמירה במצב לא מקוון״ עבור קובץ או תיקייה.
 offline.removeItemTitle	להסיר את ״%@״ מהמכשיר הזה?
-offline.removeItemsTitle#one	להסיר %lld פריט מהמכשיר הזה?
+offline.removeItemsTitle#one	להסיר פריט %lld מהמכשיר הזה?
 offline.removeItemsTitle#two	להסיר %lld פריטים מהמכשיר הזה?
 offline.removeItemsTitle#other	להסיר %lld פריטים מהמכשיר הזה?
 offline.removeItemMessage	העותק במכשיר הזה יימחק. הקבצים שלכם בשרת לא מושפעים.
@@ -1429,7 +1429,7 @@ trash.title	פח אשפה
 trash.searchPrompt	חיפוש בפח האשפה
 trash.moveToTrash	העברה לפח
 trash.deletePermanently	מחיקה לצמיתות
-trash.deleteMessage#one	הפח שומר פריטים שנמחקו עד %lld יום, כדי שאפשר יהיה לשחזר אותם.
+trash.deleteMessage#one	הפח שומר פריטים שנמחקו עד יום אחד (%lld), כדי שאפשר יהיה לשחזר אותם.
 trash.deleteMessage#two	הפח שומר פריטים שנמחקו עד %lld ימים, כדי שאפשר יהיה לשחזר אותם.
 trash.deleteMessage#other	הפח שומר פריטים שנמחקו עד %lld ימים, כדי שאפשר יהיה לשחזר אותם.
 trash.deleteMessageGeneric	אפשר לשחזר פריטים שנמחקו מהפח.
@@ -1450,7 +1450,7 @@ trash.movedToTrash#one	פריטים שהועברו לפח: %lld
 trash.movedToTrash#two	פריטים שהועברו לפח: %lld
 trash.movedToTrash#other	פריטים שהועברו לפח: %lld
 trash.replaceKept	דבר לא הוחלף, כי לא ניתן היה להעביר את ״%@״ לפח.
-trash.subtitle#one	הפריטים נשארים עד %lld יום אחרי המחיקה, או פחות אם נגמר המקום בפח.
+trash.subtitle#one	הפריטים נשארים עד יום אחד (%lld) אחרי המחיקה, או פחות אם נגמר המקום בפח.
 trash.subtitle#two	הפריטים נשארים עד %lld ימים אחרי המחיקה, או פחות אם נגמר המקום בפח.
 trash.subtitle#other	הפריטים נשארים עד %lld ימים אחרי המחיקה, או פחות אם נגמר המקום בפח.
 trash.emptyState	הפח ריק.
@@ -1531,16 +1531,16 @@ trash.columnOriginalLocation	מיקום מקורי
 trash.columnDeletedBy	נמחק על ידי
 trash.columnDeletedOn	תאריך מחיקה
 trash.columnRemoved	הסרה
-trash.stayedUnavailable#one	%lld פריט נשאר: הכרך שלו אינו זמין.
+trash.stayedUnavailable#one	פריט %lld נשאר: הכרך שלו אינו זמין.
 trash.stayedUnavailable#two	%lld פריטים נשארו: הכרך שלהם אינו זמין.
 trash.stayedUnavailable#other	%lld פריטים נשארו: הכרך שלהם אינו זמין.
 trash.confirmDeleteSomeUnavailable#one	%lld מהם נמצא בכרך שאינו זמין, ולכן הקובץ שלו נשאר שם.
 trash.confirmDeleteSomeUnavailable#two	%lld מהם נמצאים בכרך שאינו זמין, ולכן הקבצים שלהם נשארים שם.
 trash.confirmDeleteSomeUnavailable#other	%lld מהם נמצאים בכרך שאינו זמין, ולכן הקבצים שלהם נשארים שם.
-trash.moveManyTitle#one	להעביר %lld פריט לפח?
+trash.moveManyTitle#one	להעביר פריט %lld לפח?
 trash.moveManyTitle#two	להעביר %lld פריטים לפח?
 trash.moveManyTitle#other	להעביר %lld פריטים לפח?
-trash.confirmEmptyCount#one	%lld פריט יימחק לצמיתות.
+trash.confirmEmptyCount#one	פריט %lld יימחק לצמיתות.
 trash.confirmEmptyCount#two	%lld פריטים יימחקו לצמיתות.
 trash.confirmEmptyCount#other	%lld פריטים יימחקו לצמיתות.
 trash.moveOneTitle	להעביר את ״%@״ לפח?
@@ -1559,10 +1559,10 @@ trash.deletedOnDate	נמחק %@
 trash.moveMixedTitle	להעביר %1$lld לפח האשפה ולמחוק %2$lld לצמיתות?
 trash.moveAndDelete	העברה ומחיקה
 trash.openFolderToRestore	פתחו תיקייה כדי לשחזר אליה.
-shareUpload.deferredBody#one	פתחו את NextExplorer כדי להעלות קובץ גדול %lld.
+shareUpload.deferredBody#one	פתחו את NextExplorer כדי להעלות קובץ גדול אחד (%lld).
 shareUpload.deferredBody#other	פתחו את NextExplorer כדי להעלות %lld קבצים גדולים.
 shareUpload.deferredBody#two	פתחו את NextExplorer כדי להעלות %lld קבצים גדולים.
-shareUpload.failureTooLarge#one	%lld קובץ לא הועלה. חיבור השרת שלכם דוחה קבצים גדולים כל כך. שתפו אותם שוב ו־NextExplorer ישלח אותם בחלקים.
+shareUpload.failureTooLarge#one	קובץ %lld לא הועלה. חיבור השרת שלכם דוחה קבצים גדולים כל כך. שתפו אותו שוב ו־NextExplorer ישלח אותו בחלקים.
 shareUpload.failureTooLarge#other	%lld קבצים לא הועלו. חיבור השרת שלכם דוחה קבצים גדולים כל כך. שתפו אותם שוב ו־NextExplorer ישלח אותם בחלקים.
 shareUpload.failureTooLarge#two	%lld קבצים לא הועלו. חיבור השרת שלכם דוחה קבצים גדולים כל כך. שתפו אותם שוב ו־NextExplorer ישלח אותם בחלקים.
 emptyState.dropHintFiles	אפשר גם לגרור לכאן קבצים מ״קבצים״ או מ״תמונות״.
@@ -1592,10 +1592,10 @@ common.resetFilters	איפוס המסננים
 common.clearFinished	ניקוי ההעברות שהסתיימו
 versionedFiles.pathHeader	נתיב
 versionedFiles.versionsHeader	גרסאות
-versionedFiles.versionCount#one	%lld גרסה
+versionedFiles.versionCount#one	גרסה %lld
 versionedFiles.versionCount#two	%lld גרסאות
 versionedFiles.versionCount#other	%lld גרסאות
-versionedFiles.confirmDeleteCount#one	למחוק %lld גרסה?
+versionedFiles.confirmDeleteCount#one	למחוק גרסה %lld?
 versionedFiles.confirmDeleteCount#two	למחוק %lld גרסאות?
 versionedFiles.confirmDeleteCount#other	למחוק %lld גרסאות?
 versionedFiles.filtersTitle	מיון וסינון
@@ -1603,10 +1603,10 @@ fileInfo.sectionSelected	נבחרו
 fileInfo.selectionFootnote	שיתוף, גרסאות והרשאות מוצגים כשנבחר פריט אחד.
 fileInfo.moreSelected	עוד %lld
 fileInfo.dateRange	%1$@ – %2$@
-browse.folderCount#one	%lld תיקייה
+browse.folderCount#one	תיקייה %lld
 browse.folderCount#two	%lld תיקיות
 browse.folderCount#other	%lld תיקיות
-browse.fileCount#one	%lld קובץ
+browse.fileCount#one	קובץ %lld
 browse.fileCount#two	%lld קבצים
 browse.fileCount#other	%lld קבצים
 browse.contentSummary	%1$@, %2$@
@@ -1627,7 +1627,7 @@ lockedSettings.showLockScreen	הצגת מסך הנעילה
 lockedSettings.accountFooter	החשבון הזה נעול והסשן שלו הסתיים. התחברו שוב ממסך הנעילה כדי לראות את ההגדרות שלו ושל השרת.
 requireSignIn.footer	כשהאפליקציה ננעלת, מתחברים לשרת שלכם כדי לפתוח אותה שוב.
 requireSignIn.sectionLock	נעילה אחרי יציאה
-requireSignIn.appStart	רק כשהאפליקציה מופעל מחדש
+requireSignIn.appStart	רק כשהאפליקציה מופעלת מחדש
 requireSignIn.immediately	מיד
 requireSignIn.thirtySeconds	אחרי 30 שניות
 requireSignIn.oneMinute	אחרי דקה
@@ -1914,7 +1914,7 @@ settings.maxUploadSize	גודל העלאה מרבי
 settings.maxUploadSizeHelp	לכל קובץ, ב‑MB. 0 פירושו ללא הגבלה.
 uploads.overLimit	הוא גדול מגודל ההעלאה המרבי שהגדרתם.
 browse.clipboardReadyOne	%@ מוכן להדבקה
-browse.clipboardReadyMany#one	%lld פריט מוכן להדבקה
+browse.clipboardReadyMany#one	פריט %lld מוכן להדבקה
 browse.clipboardReadyMany#two	%lld פריטים מוכנים להדבקה
 browse.clipboardReadyMany#other	%lld פריטים מוכנים להדבקה
 browse.transferMovedTo#one	פריט %1$lld הועבר אל %2$@
@@ -1943,10 +1943,10 @@ offline.thisIPadOnly	רק ב־iPad הזה
 offline.thisMacOnly	רק ב־Mac הזה
 trash.columnDaysLeft	ימים שנותרו
 trash.deletedForGoodToday	יימחק לצמיתות היום
-trash.deletedForGoodIn#one	יימחק לצמיתות בעוד %lld יום
+trash.deletedForGoodIn#one	יימחק לצמיתות בעוד יום אחד (%lld)
 trash.deletedForGoodIn#two	יימחק לצמיתות בעוד %lld ימים
 trash.deletedForGoodIn#other	יימחק לצמיתות בעוד %lld ימים
-trash.restoreItems#one	שחזור %lld פריט
+trash.restoreItems#one	שחזור פריט %lld
 trash.restoreItems#two	שחזור %lld פריטים
 trash.restoreItems#other	שחזור %lld פריטים
 serverTools.cannotOpenFormats	אי אפשר לפתוח קובצי %@
@@ -1957,7 +1957,7 @@ serverTools.purposeRsync	מעתיקה ומעבירה תיקיות גדולות.
 serverTools.purposeSevenZip	פותחת ויוצרת ארכיונים.
 fileInfo.dateUnknown	תאריך לא ידוע
 dialog.keepFile	השארת הקובץ
-versionedFiles.deleteVersions#one	מחיקת %lld גרסה
+versionedFiles.deleteVersions#one	מחיקת גרסה %lld
 versionedFiles.deleteVersions#two	מחיקת %lld גרסאות
 versionedFiles.deleteVersions#other	מחיקת %lld גרסאות
 emptyGuide.sessionExpiredTitle	תוקף הסשן שלכם פג

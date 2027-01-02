@@ -267,7 +267,7 @@ shared.canEdit	kan redigera
 shared.viewOnly	endast visa
 shared.statusPassword	lösenord
 shared.neverExpires	upphör aldrig
-shared.neverOpened	Aldrig
+shared.neverOpened	Inte än
 shared.expiresUntil	till %@
 shared.fromSharer	Från %@
 shared.statusStep	%1$@ · %2$@
@@ -691,7 +691,7 @@ browse.nameErrorReserved	Servern använder det namnet. Välj ett annat.
 browse.nameErrorSeparators	Ett namn får inte innehålla / eller \.
 browse.searchTooShort	Skriv minst %lld tecken för att söka i undermappar.
 browse.searchStoppedEarly	Sökningen stoppades vid tidsgränsen. Det här är resultaten som hittats hittills.
-browse.searchFirstOnly#one	Visar det första %lld resultatet.
+browse.searchFirstOnly#one	Visar %lld resultat.
 browse.searchFirstOnly#other	Visar de första %lld resultaten.
 browse.searchShowMore	Visa fler
 browse.searchMatchedByName	Namn
@@ -852,8 +852,8 @@ downloadQueue.bytesOf	%1$@ av %2$@
 downloadQueue.timeLeft	%@ kvar
 browse.sectionPersonal	Personligt
 browse.downloadSavedTo	Sparad i %@
-browse.downloadSavedAllTo#one	Sparade %1$lld objekt i %2$@
-browse.downloadSavedAllTo#other	Sparade %1$lld objekt i %2$@
+browse.downloadSavedAllTo#one	%1$lld objekt sparat i %2$@
+browse.downloadSavedAllTo#other	%1$lld objekt sparade i %2$@
 macSettings.addAccount	Lägg till konto
 macSettings.accountSettings	Kontoinställningar
 macSettings.switchAccountHeader	Byt konto
@@ -1524,7 +1524,7 @@ serverTools.missingFormats	Kan inte öppna: %@
 shareUpload.deferredTitle	Stora filer väntar
 shareUpload.deferredBody#one	Öppna NextExplorer för att ladda upp %lld stor fil.
 shareUpload.deferredBody#other	Öppna NextExplorer för att ladda upp %lld stora filer.
-shareUpload.failureTooLarge#one	%lld fil laddades inte upp. Anslutningen till din server nekar så stora filer. Dela dem igen så skickar NextExplorer dem i delar.
+shareUpload.failureTooLarge#one	%lld fil laddades inte upp. Anslutningen till din server nekar så stora filer. Dela den igen så skickar NextExplorer den i delar.
 shareUpload.failureTooLarge#other	%lld filer laddades inte upp. Anslutningen till din server nekar så stora filer. Dela dem igen så skickar NextExplorer dem i delar.
 shareUpload.startedDeferred	Sparat för NextExplorer. Öppna appen för att ladda upp dina stora filer.
 menu.goToFolderPlaceholder	Dokument/Rapporter
@@ -1746,7 +1746,7 @@ dialog.keepToken	Behåll token
 dialog.stayHere	Stanna här
 dialog.keepDownloads	Behåll nedladdningar
 dialog.keepCache	Behåll cache
-dialog.dontTrust	Lita inte på servern
+dialog.dontTrust	Lita inte på
 dialog.stayOnAccount	Stanna på det här kontot
 dialog.keepLink	Behåll länk
 dialog.keepFavorites	Behåll favoriter

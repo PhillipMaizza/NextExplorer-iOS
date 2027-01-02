@@ -250,7 +250,7 @@ shared.canEdit	편집 가능
 shared.viewOnly	보기 전용
 shared.statusPassword	비밀번호
 shared.neverExpires	만료 없음
-shared.neverOpened	없음
+shared.neverOpened	아직 없음
 shared.expiresUntil	%@까지
 shared.fromSharer	%@ 님이 보냄
 shared.statusStep	%1$@ · %2$@

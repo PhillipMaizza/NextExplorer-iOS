@@ -258,7 +258,7 @@ shared.canEdit	có thể sửa
 shared.viewOnly	chỉ xem
 shared.statusPassword	mật khẩu
 shared.neverExpires	không bao giờ hết hạn
-shared.neverOpened	Chưa từng
+shared.neverOpened	Chưa mở
 shared.expiresUntil	đến %@
 shared.fromSharer	Từ %@
 shared.statusStep	%1$@ · %2$@

@@ -250,7 +250,7 @@ shared.canEdit	編集可
 shared.viewOnly	閲覧のみ
 shared.statusPassword	パスワード
 shared.neverExpires	無期限
-shared.neverOpened	まだなし
+shared.neverOpened	まだありません
 shared.expiresUntil	%@まで
 shared.fromSharer	%@から
 shared.statusStep	%1$@ · %2$@
@@ -348,17 +348,17 @@ editShare.usersHint	選んだユーザーのみ（ログイン後）。
 editShare.discardTitle	変更を破棄しますか？
 editShare.discard	破棄
 editShare.keepEditing	編集を続ける
-thumbnailSettings.navigationTitle	サムネール
-thumbnailSettings.subtitle	サーバーがすべてのクライアント向けに画像サムネールを生成する方法を制御します。
-thumbnailSettings.enable	サムネールを生成
+thumbnailSettings.navigationTitle	サムネイル
+thumbnailSettings.subtitle	サーバーがすべてのクライアント向けに画像サムネイルを生成する方法を制御します。
+thumbnailSettings.enable	サムネイルを生成
 thumbnailSettings.enableHelp	オフにすると、代わりにすべての場所でフル画像を提供します。
 thumbnailSettings.quality	品質
 thumbnailSettings.qualityHelp	高いほど見栄えが良くなり、容量も増えます。
 thumbnailSettings.maxDimension	最大寸法
-thumbnailSettings.maxDimensionHelp	生成されるサムネールの最長辺（ピクセル単位）。
-thumbnailSettings.concurrency	同時に作成するサムネール
-thumbnailSettings.concurrencyHelp	サーバーが一度に生成するサムネールの数。
-thumbnailSettings.unavailable	サムネール設定は管理者のみが利用できます。
+thumbnailSettings.maxDimensionHelp	生成されるサムネイルの最長辺（ピクセル単位）。
+thumbnailSettings.concurrency	同時に作成するサムネイル
+thumbnailSettings.concurrencyHelp	サーバーが一度に生成するサムネイルの数。
+thumbnailSettings.unavailable	サムネイル設定は管理者のみが利用できます。
 thumbnailSettings.saveButton	変更を保存
 accessRules.navigationTitle	フォルダアクセスルール
 accessRules.subtitle	ルールは、1つのフォルダでできることを変更します。「読み取り専用」は変更を防ぎます。「非表示」はフォルダをリストから外します。
@@ -383,7 +383,7 @@ accessRules.unavailable	アクセスルールは管理者のみが利用でき�
 accessRules.saveButton	変更を保存
 accessRules.editRule	ルールを編集
 settings.changesSaved	変更を保存しました
-settings.rowThumbnails	サムネール
+settings.rowThumbnails	サムネイル
 settings.rowAccessRules	フォルダアクセスルール
 settings.navigationTitle	設定
 settings.appVersion	v. %1$@ (b. %2$@)
@@ -404,7 +404,7 @@ settings.sectionOnlyOffice	ONLYOFFICE
 settings.toggleOpenInOnlyOffice	OfficeファイルをONLYOFFICEで編集
 settings.toggleOpenInOnlyOfficeFooter	オフにすると、書類、スプレッドシート、プレゼンテーションはプレビューで開きます。
 settings.toggleHaptics	触覚フィードバック
-settings.toggleShowThumbnails	サムネールを表示
+settings.toggleShowThumbnails	サムネイルを表示
 settings.toggleShowExtensions	ファイル拡張子を表示
 settings.toggleKeepClipboard	貼り付け後も項目を保持
 settings.toggleKeepClipboardSubtitle	コピーした項目は、別のフォルダにも貼り付けられるように残ります。切り取った項目は、貼り付け後に残りません。
@@ -427,7 +427,7 @@ settings.removeAllDownloadsConfirm	すべて削除
 settings.removeAllDownloadsMessage	このデバイスのアプリ内に保存されたダウンロードを削除します。オフラインファイルは残り、サーバー上のものもすべて残ります。
 settings.clearCacheTitle	キャッシュを消去しますか？
 settings.clearCacheConfirm	消去
-settings.clearCacheMessage	このアカウントのオフラインで使用するキャッシュ済みのプレビュー、サムネール、保存済みフォルダリストを消去します。ほかのアカウントとサーバーには影響しません。
+settings.clearCacheMessage	このアカウントのオフラインで使用するキャッシュ済みのプレビュー、サムネイル、保存済みフォルダリストを消去します。ほかのアカウントとサーバーには影響しません。
 settings.signOutAlertTitle	ログアウトしますか？
 settings.signOutMessage	再度ログインが必要になります。このアカウントのオフラインファイルとダウンロードはこのデバイスから削除されます。サーバー上のファイルは残ります。
 settings.signOutButton	ログアウト
@@ -1459,7 +1459,7 @@ media.audioTrack	音声トラック
 media.subtitles	字幕
 media.tracks	音声と字幕
 serverTools.navigationTitle	サーバーツール
-serverTools.subtitle	サーバーがサムネール、検索、アーカイブに使う任意のプログラムです。
+serverTools.subtitle	サーバーがサムネイル、検索、アーカイブに使う任意のプログラムです。
 serverTools.unavailable	サーバーツールは管理者のみ利用できます。
 serverTools.installed	インストール済み
 serverTools.missing	未インストール
@@ -1786,7 +1786,7 @@ settings.switchAccount	アカウントを切り替え
 settings.uploadDefaultsNeedsFolder	先にデフォルトのフォルダを選んでください。
 settings.groupApp	アプリ
 settings.groupAdministration	管理
-settings.signOutNamedTitle	%@をログアウトしますか？
+settings.signOutNamedTitle	%@からログアウトしますか？
 settings.maxUploadSize	アップロードの最大サイズ
 settings.maxUploadSizeHelp	ファイルごと、MB 単位。0は無制限です。
 uploads.overLimit	設定したアップロードの最大サイズを超えています。
@@ -1817,7 +1817,7 @@ trash.deletedForGoodToday	今日完全に削除されます
 trash.deletedForGoodIn#other	%lld日後に完全に削除されます
 trash.restoreItems#other	%lld項目を復元
 serverTools.cannotOpenFormats	%@ファイルを開けません
-serverTools.purposeFfmpeg	動画のサムネールとプレビューを作成します。
+serverTools.purposeFfmpeg	動画のサムネイルとプレビューを作成します。
 serverTools.purposeFfprobe	動画と音楽の長さ、サイズ、フォーマットを読み取ります。
 serverTools.purposeRipgrep	ファイル内の単語を検索します。
 serverTools.purposeRsync	大きなフォルダをコピー、移動します。

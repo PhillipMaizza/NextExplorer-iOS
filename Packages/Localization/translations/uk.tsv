@@ -137,7 +137,7 @@ browse.destinationPickerCopyItems#one	Копіювати %lld елемент
 browse.destinationPickerCopyItems#few	Копіювати %lld елементи
 browse.destinationPickerCopyItems#many	Копіювати %lld елементів
 browse.destinationPickerCopyItems#other	Копіювати %lld елемента
-browse.destinationPickerLocations	Розташування
+browse.destinationPickerLocations	Місця
 browse.destinationPickerInto	До %@
 browse.destinationPickerAlreadyThere	Вже в %@
 browse.destinationPickerIntoItself	Папку не можна вкласти в саму себе
@@ -308,7 +308,7 @@ shared.canEdit	може редагувати
 shared.viewOnly	лише перегляд
 shared.statusPassword	пароль
 shared.neverExpires	безстроково
-shared.neverOpened	Ще не було
+shared.neverOpened	Ще не відкривали
 shared.expiresUntil	до %@
 shared.fromSharer	Від %@
 shared.statusStep	%1$@ · %2$@
@@ -513,7 +513,7 @@ activityLog.action.signIn	Вхід
 activityLog.action.signOut	Вихід
 activityLog.action.accountPassword	Пароль змінено
 activityLog.action.accountTwoFactor	Двофакторну автентифікацію змінено
-activityLog.action.accountPasskey	Ключ допуску змінено
+activityLog.action.accountPasskey	Ключ доступу змінено
 activityLog.action.accountToken	Токен API змінено
 activityLog.action.adminUser	Обліковий запис змінено
 activityLog.action.adminSettings	Налаштування змінено
@@ -813,7 +813,7 @@ userManagement.toastAdminGranted	Тепер адміністратор
 userManagement.toastUserRemoved	Користувача вилучено
 userManagement.toastUnlocked	Обліковий запис розблоковано
 userManagement.toastTwoFactorReset	Двофакторну автентифікацію скинуто
-userManagement.toastPasskeysRemoved	Ключі допуску вилучено
+userManagement.toastPasskeysRemoved	Ключі доступу вилучено
 userManagement.toastUserCreated	Користувача створено
 userManagement.toastPasswordUpdated	Пароль оновлено
 userManagement.toastVolumeSaved	Том збережено
@@ -872,13 +872,13 @@ userDetail.lockRelease	Розблокувати
 userDetail.twoFactorTitle	Двофакторна автентифікація
 userDetail.twoFactorOn	Увімкнено. Скиньте її, якщо користувач втратив пристрій і коди відновлення.
 userDetail.twoFactorReset	Скинути двофакторну автентифікацію
-userDetail.passkeysTitle	Ключі допуску
-userDetail.passkeysSubtitle	Вилучає всі ключі допуску. Користувач зможе додати новий, увійшовши іншим способом.
-userDetail.passkeysRemove	Вилучити ключі допуску
+userDetail.passkeysTitle	Ключі доступу
+userDetail.passkeysSubtitle	Вилучає всі ключі доступу. Користувач зможе додати новий, увійшовши іншим способом.
+userDetail.passkeysRemove	Вилучити ключі доступу
 userDetail.resetTwoFactorTitle	Скинути двофакторну автентифікацію?
 userDetail.resetTwoFactorMessage	%@ може входити без другого кроку, доки не налаштує його знову.
-userDetail.resetPasskeysTitle	Вилучити ключі допуску?
-userDetail.resetPasskeysMessage	Усі ключі допуску %@ буде вилучено. Для входу знадобиться пароль або єдиний вхід.
+userDetail.resetPasskeysTitle	Вилучити ключі доступу?
+userDetail.resetPasskeysMessage	Усі ключі доступу %@ буде вилучено. Для входу знадобиться пароль або єдиний вхід.
 userDetail.grantAdminTitle	Зробити адміністратором?
 userDetail.grantAdminMessage	%@ стане адміністратором із повним контролем над файлами, спільним доступом і користувачами. Адміністраторів не можна понизити в застосунку.
 userDetail.volumeSheetLabelField	Мітка
@@ -1156,7 +1156,7 @@ browse.actionCut	Вирізати
 browse.clipboardCutOne	Готово до переміщення: %@
 browse.clipboardCutMany#one	%lld елемент готовий до переміщення
 browse.clipboardCutMany#few	%lld елементи готові до переміщення
-browse.clipboardCutMany#many	%lld елементів готові до переміщення
+browse.clipboardCutMany#many	%lld елементів готово до переміщення
 browse.clipboardCutMany#other	%lld елемента готові до переміщення
 menu.enclosingFolder	Батьківська папка
 common.more	Більше
@@ -1443,7 +1443,7 @@ offline.removeItemsTitle#many	Прибрати %lld елементів з цьо
 offline.removeItemsTitle#other	Прибрати %lld елемента з цього пристрою?
 offline.removeItemMessage	Копію на цьому пристрої буде видалено. Ваші файли на сервері не зачіпаються.
 offline.shareNotKept	Цих файлів ще немає на цьому пристрої.
-browse.actionRemoveFromOffline	Вилучити з офлайн
+browse.actionRemoveFromOffline	Вилучити з офлайн-доступу
 offline.rowUpdating	Оновлення…
 offline.rowWaitingForNetwork	Очікування мережі
 offline.rowUpdateFailed	Не вдалося оновити
@@ -1517,10 +1517,10 @@ trash.emptyTrash	Очистити кошик
 trash.confirmDeleteNamed	«%@» буде видалено назавжди. Цю дію не можна скасувати.
 trash.confirmDeleteUnavailable	Том елемента «%@» недоступний. Елемент зникне з кошика, але файл залишиться на цьому томі й знову з’явиться тут, якщо том повернеться.
 trash.confirmDeleteTitle	Видалити назавжди?
-trash.confirmDeleteMessage#one	Елементи буде видалено назавжди (кількість: %lld). Цю дію не можна скасувати.
-trash.confirmDeleteMessage#few	Елементи буде видалено назавжди (кількість: %lld). Цю дію не можна скасувати.
-trash.confirmDeleteMessage#many	Елементи буде видалено назавжди (кількість: %lld). Цю дію не можна скасувати.
-trash.confirmDeleteMessage#other	Елементи буде видалено назавжди (кількість: %lld). Цю дію не можна скасувати.
+trash.confirmDeleteMessage#one	%lld елемент буде видалено назавжди. Цю дію не можна скасувати.
+trash.confirmDeleteMessage#few	%lld елементи буде видалено назавжди. Цю дію не можна скасувати.
+trash.confirmDeleteMessage#many	%lld елементів буде видалено назавжди. Цю дію не можна скасувати.
+trash.confirmDeleteMessage#other	%lld елемента буде видалено назавжди. Цю дію не можна скасувати.
 trash.confirmEmptyTitle	Очистити кошик?
 trash.restored#one	Відновлено: %lld
 trash.restored#few	Відновлено: %lld
@@ -1618,7 +1618,7 @@ shareUpload.deferredBody#one	Відкрийте NextExplorer, щоб виван�
 shareUpload.deferredBody#other	Відкрийте NextExplorer, щоб вивантажити %lld великого файлу.
 shareUpload.deferredBody#few	Відкрийте NextExplorer, щоб вивантажити %lld великі файли.
 shareUpload.deferredBody#many	Відкрийте NextExplorer, щоб вивантажити %lld великих файлів.
-shareUpload.failureTooLarge#one	%lld файл не вивантажено. З’єднання із сервером відхиляє такі великі файли. Поділіться ними знову, і NextExplorer надішле їх частинами.
+shareUpload.failureTooLarge#one	%lld файл не вивантажено. З’єднання із сервером відхиляє такі великі файли. Поділіться ним знову, і NextExplorer надішле його частинами.
 shareUpload.failureTooLarge#other	%lld файлу не вивантажено. З’єднання із сервером відхиляє такі великі файли. Поділіться ними знову, і NextExplorer надішле їх частинами.
 shareUpload.failureTooLarge#few	%lld файли не вивантажено. З’єднання із сервером відхиляє такі великі файли. Поділіться ними знову, і NextExplorer надішле їх частинами.
 shareUpload.failureTooLarge#many	%lld файлів не вивантажено. З’єднання із сервером відхиляє такі великі файли. Поділіться ними знову, і NextExplorer надішле їх частинами.
@@ -1840,7 +1840,7 @@ dialog.keepInTrash	Залишити в кошику
 dialog.keepVolume	Залишити том
 dialog.keepUser	Залишити користувача
 dialog.keepTwoFactor	Залишити ввімкненою
-dialog.keepPasskeys	Залишити ключі допуску
+dialog.keepPasskeys	Залишити ключі доступу
 dialog.keepAsMember	Залишити учасником
 dialog.notNow	Не зараз
 dialog.keepVersions	Залишити версії

@@ -276,7 +276,7 @@ shared.canEdit	μπορεί να επεξεργαστεί
 shared.viewOnly	μόνο προβολή
 shared.statusPassword	κωδικός
 shared.neverExpires	δεν λήγει
-shared.neverOpened	Ποτέ
+shared.neverOpened	Όχι ακόμη
 shared.expiresUntil	έως %@
 shared.fromSharer	Από %@
 shared.statusStep	%1$@ · %2$@
@@ -1020,14 +1020,14 @@ login.codeField	Κωδικός
 login.codeSubmit	Επαλήθευση
 login.errorInvalidCode	Ο κωδικός δεν είναι σωστός. Περιμένετε έναν νέο.
 login.errorSecondFactorExpired	Αυτή η σύνδεση έληξε. Εισαγάγετε ξανά τον κωδικό πρόσβασής σας.
-login.diagnosticsButton	Κοινή χρήση αρχείου σύνδεσης
+login.diagnosticsButton	Κοινή χρήση αρχείου καταγραφής σύνδεσης
 login.diagnosticsTitle	Αρχείο καταγραφής σύνδεσης
 login.diagnosticsIntro	Αυτό το αρχείο καταγραφής δείχνει τι απάντησε ο διακομιστής σε κάθε βήμα, ώστε να βρεθεί γιατί αποτυγχάνει η σύνδεση. Δεν περιέχει ποτέ τον κωδικό σας, τη διεύθυνση που πληκτρολογήσατε ή το όνομα χρήστη σας. Στείλτε το στον διαχειριστή του διακομιστή ή στον προγραμματιστή.
 browse.nameErrorReserved	Ο διακομιστής χρησιμοποιεί αυτό το όνομα. Επιλέξτε άλλο.
 browse.nameErrorSeparators	Ένα όνομα δεν μπορεί να περιέχει / ή \.
 browse.searchTooShort	Πληκτρολογήστε τουλάχιστον %lld χαρακτήρες για αναζήτηση σε υποφακέλους.
 browse.searchStoppedEarly	Η αναζήτηση σταμάτησε στο χρονικό της όριο. Αυτά είναι τα αποτελέσματα που βρέθηκαν μέχρι τώρα.
-browse.searchFirstOnly#one	Εμφανίζεται το πρώτο %lld αποτέλεσμα.
+browse.searchFirstOnly#one	Εμφανίζεται μόνο %lld αποτέλεσμα.
 browse.searchFirstOnly#other	Εμφανίζονται τα πρώτα %lld αποτελέσματα.
 browse.searchShowMore	Εμφάνιση περισσότερων
 browse.searchMatchedByName	Όνομα
@@ -1366,8 +1366,8 @@ search.fromAllFolders	Αποτελέσματα από όλους τους φακ
 search.onlyFolder	Μόνο %@
 offline.tabEmpty	Τίποτα δεν είναι διαθέσιμο εκτός σύνδεσης ακόμη. Επιλέξτε «Διατήρηση εκτός σύνδεσης» σε ένα αρχείο ή φάκελο.
 offline.removeItemTitle	Κατάργηση του «%@» από αυτή τη συσκευή;
-offline.removeItemsTitle#one	Κατάργηση %lld στοιχείου από αυτή τη συσκευή;
-offline.removeItemsTitle#other	Κατάργηση %lld στοιχείων από αυτή τη συσκευή;
+offline.removeItemsTitle#one	Κατάργηση %lld στοιχείου από αυτήν τη συσκευή;
+offline.removeItemsTitle#other	Κατάργηση %lld στοιχείων από αυτήν τη συσκευή;
 offline.removeItemMessage	Το αντίγραφο σε αυτήν τη συσκευή διαγράφεται. Τα αρχεία σας στον διακομιστή δεν επηρεάζονται.
 offline.shareNotKept	Αυτά τα αρχεία δεν βρίσκονται ακόμη σε αυτή τη συσκευή.
 browse.actionRemoveFromOffline	Αφαίρεση από τα Εκτός σύνδεσης
@@ -1781,7 +1781,7 @@ browse.searchEverywhereSubtitle	Αναζήτηση του «%@» σε όλους
 transfers.title	Μεταφορές
 transfers.keepGoing	Συνέχεια
 transfers.downloads	Λήψεις
-transfers.retryAllFailed	Επανάληψη όλων
+transfers.retryAllFailed	Επανάληψη όλων των αποτυχημένων
 transfers.cancelUploadsQuestion	Ακύρωση όλων των μεταφορτώσεων;
 transfers.cancelDownloadsQuestion	Ακύρωση όλων των λήψεων;
 transfers.cancelAllMessage	Τα ολοκληρωμένα αρχεία παραμένουν.
@@ -1801,7 +1801,7 @@ browse.launchFolderInfoMessage	Αυτός ο φάκελος ανοίγει ότ�
 browse.actionMoveToFolder	Μετακίνηση σε φάκελο
 browse.destinationPickerMoveNamed	Μετακίνηση του «%@»
 browse.destinationPickerCopyNamed	Αντιγραφή του «%@»
-browse.pasteOpenFolder	Ανοίξτε τον φάκελο προορισμού
+browse.pasteOpenFolder	Ανοίξτε έναν φάκελο για επικόλληση
 browse.pasteAlreadyHere	Βρίσκεται ήδη σε αυτόν τον φάκελο
 browse.openFolderAtLaunch	Άνοιγμα αυτού του φακέλου κατά την εκκίνηση
 browse.archivePasswordMessageNamed	Εισαγάγετε τον κωδικό του «%@» για να το αποσυμπιέσετε.

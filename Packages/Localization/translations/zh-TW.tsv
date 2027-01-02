@@ -35,7 +35,7 @@ sort.ascending	遞增
 sort.descending	遞減
 select.selectAll	全選
 select.deselectAll	取消全選
-select.listView	列表顯示方式
+select.listView	清單顯示方式
 select.gridView	網格顯示方式
 emptyState.folderEmpty	此資料夾是空的
 emptyState.folderEmptyBody	加入照片、文件、影片或任何你想存放在這裡的內容。
@@ -250,7 +250,7 @@ shared.canEdit	可編輯
 shared.viewOnly	僅檢視
 shared.statusPassword	密碼
 shared.neverExpires	永不過期
-shared.neverOpened	從未
+shared.neverOpened	尚未開啟
 shared.expiresUntil	至%@
 shared.fromSharer	來自%@
 shared.statusStep	%1$@ · %2$@
@@ -361,7 +361,7 @@ thumbnailSettings.concurrencyHelp	伺服器一次生成多少個縮圖。
 thumbnailSettings.unavailable	縮圖設定僅對管理員可用。
 thumbnailSettings.saveButton	儲存變更
 accessRules.navigationTitle	資料夾存取規則
-accessRules.subtitle	規則會變更可在某個資料夾中執行的操作。「唯讀」會阻止變更。「隱藏」會將資料夾從列表中移除。
+accessRules.subtitle	規則會變更可在某個資料夾中執行的操作。「唯讀」會阻止變更。「隱藏」會將資料夾從清單中移除。
 accessRules.addRule	加入規則
 accessRules.errorPath	「%@」不是卷宗內資料夾的路徑。
 accessRules.empty	尚無存取規則
@@ -427,7 +427,7 @@ settings.removeAllDownloadsConfirm	全部移除
 settings.removeAllDownloadsMessage	這會刪除此裝置上 App 內保留的下載項目。離線檔案會保留，伺服器上的所有內容也會保留。
 settings.clearCacheTitle	清除快取？
 settings.clearCacheConfirm	清除
-settings.clearCacheMessage	這會清除此帳號用於離線的快取預覽、縮圖和已儲存的資料夾列表。其他帳號和伺服器不受影響。
+settings.clearCacheMessage	這會清除此帳號用於離線的快取預覽、縮圖和已儲存的資料夾清單。其他帳號和伺服器不受影響。
 settings.signOutAlertTitle	登出？
 settings.signOutMessage	你需要重新登入。此帳號的離線檔案和下載項目會從此裝置移除。伺服器上的檔案會保留。
 settings.signOutButton	登出
@@ -529,10 +529,10 @@ userManagement.createPasswordPlaceholder	至少 %lld 個字元
 userManagement.createGrantAdminToggle	設為管理員
 userManagement.createGrantAdminSubtitle	完整控制檔案、分享和使用者。無法從 App 取消管理員權限。
 userManagement.createSubmit	建立使用者
-userManagement.setPasswordNavigationTitle	重置密碼
+userManagement.setPasswordNavigationTitle	重設密碼
 userManagement.setPasswordNewField	新密碼
 userManagement.setPasswordPlaceholder	至少 %lld 個字元
-userManagement.setPasswordResetTitle	重置密碼
+userManagement.setPasswordResetTitle	重設密碼
 userManagement.setPasswordSetTitle	設定密碼
 userManagement.setPasswordResetIntro	為 %@ 設定新的本機密碼。其目前密碼將停止運作。
 userManagement.setPasswordSetIntro	為 %@ 設定本機密碼，不需單一登入也能登入。
@@ -540,7 +540,7 @@ userManagement.toastProfileUpdated	個人資料已更新
 userManagement.toastAdminGranted	現在是管理員
 userManagement.toastUserRemoved	使用者已移除
 userManagement.toastUnlocked	帳號已解除鎖定
-userManagement.toastTwoFactorReset	已重置雙重驗證
+userManagement.toastTwoFactorReset	已重設雙重驗證
 userManagement.toastPasskeysRemoved	通行密鑰已移除
 userManagement.toastUserCreated	使用者已建立
 userManagement.toastPasswordUpdated	密碼已更新
@@ -572,7 +572,7 @@ userDetail.roleMemberSubtitle	可以使用其有權存取的檔案。
 userDetail.roleGrantAdmin	設為管理員
 userDetail.passwordHasLocal	此使用者使用電子郵件和密碼登入。
 userDetail.passwordSSOOnly	此使用者沒有本機密碼，只能透過單一登入來登入。
-userDetail.passwordReset	重置密碼
+userDetail.passwordReset	重設密碼
 userDetail.passwordSet	設定密碼
 userDetail.ssoNone	沒有已連結的單一登入供應商。
 userDetail.ssoBadge	SSO
@@ -598,12 +598,12 @@ userDetail.lockTitle	登入鎖定
 userDetail.lockedUntil	因登入失敗次數過多，已鎖定至 %@。
 userDetail.lockRelease	解除鎖定
 userDetail.twoFactorTitle	雙重驗證
-userDetail.twoFactorOn	已開啟。如果使用者遺失裝置和復原碼，請重置。
-userDetail.twoFactorReset	重置雙重驗證
+userDetail.twoFactorOn	已開啟。如果使用者遺失裝置和復原碼，請重設。
+userDetail.twoFactorReset	重設雙重驗證
 userDetail.passkeysTitle	通行密鑰
 userDetail.passkeysSubtitle	移除所有通行密鑰。使用者以其他方式登入後可加入新的通行密鑰。
 userDetail.passkeysRemove	移除通行密鑰
-userDetail.resetTwoFactorTitle	要重置雙重驗證嗎？
+userDetail.resetTwoFactorTitle	要重設雙重驗證嗎？
 userDetail.resetTwoFactorMessage	在重新設定之前，%@ 不需要第二步即可登入。
 userDetail.resetPasskeysTitle	移除通行密鑰？
 userDetail.resetPasskeysMessage	%@ 的所有通行密鑰都會移除。之後使用密碼或單一登入來登入。
@@ -708,7 +708,7 @@ login.serverInfoNeedAccountDetail	使用者名稱或電子郵件和密碼，或�
 login.serverInfoNeedCertificate	憑證檔案
 login.serverInfoNeedCertificateDetail	僅當對方表示伺服器需要時
 login.serverInfoTitle	什麼是伺服器？
-login.serverInfoBody	NextExplorer 會連線到你自己的 NextExplorer 伺服器。管理員負責運行伺服器、建立帳號並與你分享其網址。輸入該網址即可登入。\n\n還沒有伺服器？安裝指南會教你如何自行架設。
+login.serverInfoBody	NextExplorer 會連線到你自己的 NextExplorer 伺服器。管理員負責架設並管理伺服器、建立帳號並與你分享其網址。輸入該網址即可登入。\n\n還沒有伺服器？安裝指南會教你如何自行架設。
 login.serverInfoGuide	開啟安裝指南
 login.serverInfoSetupTitle	自行設定伺服器
 login.serverInfoAdminTitle	別人已幫我設定好
@@ -747,7 +747,7 @@ settings.accountChangeFailed	目前無法變更你的帳號，請再試一次。
 settings.signOutFailed	目前無法登出，請再試一次。
 settings.switchFailed	目前無法切換帳號，請再試一次。
 common.pair	%1$@, %2$@
-settings.accountActiveLabel	%1$@, %2$@, 使用中的帳號
+settings.accountActiveLabel	%1$@，%2$@，使用中的帳號
 settings.badgeActive	使用中
 
 # ---- offline ----
@@ -1086,7 +1086,7 @@ activityLog.searchPlaceholder	搜尋活動
 activityLog.refresh	重新整理
 activityLog.clear	清空記錄
 activityLog.clearTitle	要清空記錄嗎？
-activityLog.clearMessage	所有已記錄的內容都將被刪除，此操作無法還原。
+activityLog.clearMessage	所有已記錄的內容都將被刪除，此操作無法復原。
 activityLog.clearConfirm	清空記錄
 activityLog.more	顯示更多
 activityLog.refusedSuffix	遭拒
@@ -1284,14 +1284,14 @@ trashSettings.maxSizeInvalid	請輸入大於 0 的大小，或留空。
 twoFactor.codeAccessibilityLabel	驗證器驗證碼
 twoFactor.confirmButton	驗證並開啟
 twoFactor.copyCodesButton	複製復原碼
-twoFactor.copyKeyAccessibilityLabel	複製設定密鑰
-twoFactor.stepAddKey	將密鑰加入你的 App
+twoFactor.copyKeyAccessibilityLabel	複製設定金鑰
+twoFactor.stepAddKey	將金鑰加入你的 App
 twoFactor.openAppButton	在驗證器 App 中開啟
 twoFactor.showQRCode	顯示 QR 碼
 twoFactor.hideQRCode	隱藏 QR 碼
 twoFactor.qrHint	用其他裝置上的 App 掃描
 twoFactor.stepEnterCode	輸入其中顯示的驗證碼
-twoFactor.keyLabel	設定密鑰
+twoFactor.keyLabel	設定金鑰
 twoFactor.manageButton	管理
 twoFactor.navigationTitle	雙重驗證
 twoFactor.newCodesButton	取得新的復原碼
@@ -1370,7 +1370,7 @@ trash.reasonZoneRoot	整個卷宗無法放入其本身的垃圾桶。
 trash.reasonZoneUnwritable	無法寫入其卷宗的垃圾桶。
 trash.reasonNoZone	它所在的位置沒有垃圾桶。
 trash.reasonUnknown	伺服器未說明原因。
-trash.deleteLinkedShares#other	此內容有 %lld 個分享連結。內容在垃圾桶中時連結失效，還原時可以還原。
+trash.deleteLinkedShares#other	此內容有 %lld 個分享連結。內容在垃圾桶中時連結會失效；還原內容時，也可以一併恢復連結。
 trash.keptTitle	無法移到垃圾桶
 trash.keptTooLarge	「%1$@」大小為 %2$@，超過其卷宗垃圾桶可容納的 %3$@。
 trash.keptReason	「%1$@」仍在其資料夾中。%2$@
@@ -1500,7 +1500,7 @@ common.valueRange	%1$@ 至 %2$@
 common.moreInfo	更多資訊
 common.retryFailed	重試失敗的檔案
 common.filters	篩選
-common.resetFilters	重置篩選
+common.resetFilters	重設篩選
 common.clearFinished	清除已完成
 versionedFiles.pathHeader	路徑
 versionedFiles.versionsHeader	版本
@@ -1563,7 +1563,7 @@ emptyGuide.offlineTitleDevice	將檔案保留在這台裝置上
 emptyGuide.offlineBody	在「瀏覽」中右鍵點按任何檔案或資料夾並選擇「%@」。\n每次 App 同步時，資料夾都會取得新檔案。\n\n已下載的檔案即使沒有連線也能開啟。
 emptyGuide.offlineBodyTouch	在「瀏覽」中按住任何檔案或資料夾並選擇「%@」。\n每次 App 同步時，資料夾都會取得新檔案。\n\n已下載的檔案即使沒有連線也能開啟。
 emptyGuide.accessRulesReadOnly	「%@」允許開啟資料夾，但不能變更其中的內容。
-emptyGuide.accessRulesHidden	「%@」會把資料夾從所有列表和搜尋中移除。
+emptyGuide.accessRulesHidden	「%@」會把資料夾從所有清單和搜尋中移除。
 emptyGuide.readOnlyTitle	此資料夾為唯讀
 emptyGuide.readOnlyOpen	加入此處的檔案可供你開啟和下載。
 emptyGuide.readOnlyOpenOnly	加入此處的檔案可供你開啟。
@@ -1571,7 +1571,7 @@ emptyGuide.readOnlyLocked	你在此處無法上傳、新增資料夾、重新命
 emptyGuide.openAccessRules	開啟%@
 settings.groupTheme	主題
 settings.sectionFiles	檔案
-settings.groupFileLists	檔案列表
+settings.groupFileLists	檔案清單
 settings.groupPreviews	預覽
 emptyGuide.trashTitle	垃圾桶是空的
 emptyGuide.trashRestore	還原會將項目放回原處，或放入你選擇的任何資料夾。
@@ -1642,7 +1642,7 @@ emptyGuide.listFailedOfflineTitle	你目前離線
 emptyGuide.listFailedServerBody	伺服器可能正忙碌或正在重新啟動，再試一次通常就能成功。
 emptyGuide.listFailedNoAccessTitle	你沒有存取權
 emptyGuide.listFailedNoAccessBody	請伺服器管理員授予你的帳號存取權限。
-emptyGuide.listFailedOtherTitle	無法載入此列表
+emptyGuide.listFailedOtherTitle	無法載入此清單
 emptyGuide.listFailedOtherBody	請稍後再試一次。如果持續發生，下方的詳細資訊可協助伺服器管理員。
 emptyGuide.showDetails	顯示詳細資訊
 emptyGuide.hideDetails	隱藏詳細資訊
@@ -1712,7 +1712,7 @@ login.trustCertificateMessage	「%1$@」出示的憑證無法由你的裝置驗�
 login.trustCertificateButton	信任並繼續
 login.sessionEndedNotice	你的工作階段已結束，因此已移除此裝置上的離線檔案。\n伺服器上的檔案安全無虞。
 login.forgotPasswordHint	忘記了嗎？伺服器管理員可以設定新密碼。
-login.lostCodesHint	遺失復原碼了嗎？請伺服器管理員重置雙重驗證。
+login.lostCodesHint	遺失復原碼了嗎？請伺服器管理員重設雙重驗證。
 login.recoveryTitle	輸入復原碼
 login.diagnosticsEmpty	尚無登入嘗試
 settings.serverNeeds	需要 %@

@@ -71,8 +71,8 @@ browse.actionExtract	Arşivden çıkar
 browse.actionExtractHere	Buraya çıkar
 browse.actionVersions	Sürümler
 browse.actionShowAllVersions	Tüm sürümleri göster
-browse.downloadAsTitle#one	%lld öğeyi şöyle indir
-browse.downloadAsTitle#other	%lld öğeyi şöyle indir
+browse.downloadAsTitle#one	%lld öğeyi farklı indir
+browse.downloadAsTitle#other	%lld öğeyi farklı indir
 browse.downloadOneArchive	Tek arşiv
 browse.downloadSeparateFiles	Ayrı dosyalar
 browse.downloadSeparateFilesHint	Her klasör kendi ZIP dosyası olarak gelir.
@@ -276,7 +276,7 @@ shared.canEdit	düzenleyebilir
 shared.viewOnly	yalnızca görüntüleme
 shared.statusPassword	parola
 shared.neverExpires	süresi dolmaz
-shared.neverOpened	Hiç
+shared.neverOpened	Henüz değil
 shared.expiresUntil	%@ tarihine kadar
 shared.fromSharer	Gönderen: %@
 shared.statusStep	%1$@ · %2$@

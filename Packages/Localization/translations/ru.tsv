@@ -101,7 +101,7 @@ browse.deleteMessage	Это действие нельзя отменить.
 browse.deleteLinkedSharesOne	При этом также удаляется 1 ссылка, ведущая сюда.
 browse.deleteLinkedSharesMany#one	При этом также удалится %lld ссылка для доступа, ведущая сюда.
 browse.deleteLinkedSharesMany#few	При этом также удалятся %lld ссылки для доступа, ведущие сюда.
-browse.deleteLinkedSharesMany#many	При этом также удалятся %lld ссылок для доступа, ведущих сюда.
+browse.deleteLinkedSharesMany#many	При этом также удалится %lld ссылок для доступа, ведущих сюда.
 browse.deleteLinkedSharesMany#other	При этом также удалятся %lld ссылки для доступа, ведущие сюда.
 browse.searchNoMatchesInFolder	Нет результатов для «%@»
 browse.searchEverywhere	Искать во всех папках
@@ -134,7 +134,7 @@ browse.destinationPickerCopyItems#one	Скопировать %lld объект
 browse.destinationPickerCopyItems#few	Скопировать %lld объекта
 browse.destinationPickerCopyItems#many	Скопировать %lld объектов
 browse.destinationPickerCopyItems#other	Скопировать %lld объекта
-browse.destinationPickerLocations	Расположения
+browse.destinationPickerLocations	Места
 browse.destinationPickerInto	В %@
 browse.destinationPickerAlreadyThere	Уже в %@
 browse.destinationPickerIntoItself	Папку нельзя поместить в саму себя
@@ -168,7 +168,7 @@ browse.transferConflictMessageOne	«%@» уже существует в этой
 browse.transferConflictMessageNamed	Уже есть в этой папке.
 browse.transferConflictMessageMany#one	%lld объект уже существует в этой папке.
 browse.transferConflictMessageMany#few	%lld объекта уже существуют в этой папке.
-browse.transferConflictMessageMany#many	%lld объектов уже существуют в этой папке.
+browse.transferConflictMessageMany#many	%lld объектов уже существует в этой папке.
 browse.transferConflictMessageMany#other	%lld объекта уже существуют в этой папке.
 browse.transferConflictReplace	Заменить
 browse.transferConflictKeepBoth	Оставить оба
@@ -256,7 +256,7 @@ uploads.completeMany#other	Загружено %lld файла
 uploads.failedGeneric	Не удалось загрузить этот файл.
 uploads.clear	Очистить
 uploads.emptyList	Пока нет загрузок на сервер.
-uploads.cancelAll	Отменить загрузку на сервер
+uploads.cancelAll	Отменить все загрузки
 shared.navigationTitle	Общие
 shared.segmentByMe	Мной
 shared.segmentWithMe	Со мной
@@ -281,7 +281,7 @@ shared.copyFolderLink	Скопировать ссылку на папку
 shared.copyFileLink	Скопировать ссылку на файл
 shared.moreLinks	Другие ссылки
 shared.setNewDate	Задать новую дату
-shared.noAccountNeeded	Для открытия не нужна аккаунт
+shared.noAccountNeeded	Для открытия не нужен аккаунт
 shared.metaExpires	Истекает
 shared.metaExpired	Истёк
 shared.metaLabel	Метка
@@ -297,7 +297,7 @@ shared.canEdit	может редактировать
 shared.viewOnly	только просмотр
 shared.statusPassword	пароль
 shared.neverExpires	бессрочно
-shared.neverOpened	Ещё не было
+shared.neverOpened	Ещё не открывали
 shared.expiresUntil	до %@
 shared.fromSharer	От %@
 shared.statusStep	%1$@ · %2$@
@@ -471,7 +471,7 @@ settings.rowDateFormat	Формат даты
 settings.rowLanguage	Язык
 settings.rowThumbnailSize	Размер сетки
 settings.rowRemoveAllDownloads	Удалить все скачанные файлы
-settings.rowClearCache	Очистить кеш
+settings.rowClearCache	Очистить кэш
 settings.rowOpenSourceLicenses	Лицензии открытого кода
 settings.rowPrivacyPolicy	Политика конфиденциальности
 settings.rowTermsOfUse	Условия использования
@@ -480,13 +480,13 @@ settings.rowChangePassword	Изменить пароль
 settings.rowServer	Сервер
 settings.rowBranding	Название и логотип
 settings.storageFootnote	Это касается только этого устройства. На сервере ничего не удаляется.
-settings.storageFootnoteMac	Очистка кеша затрагивает только этот Mac; на сервере ничего не меняется.
+settings.storageFootnoteMac	Очистка кэша затрагивает только этот Mac; на сервере ничего не меняется.
 settings.removeAllDownloadsTitle	Удалить все скачанные файлы?
 settings.removeAllDownloadsConfirm	Удалить все
 settings.removeAllDownloadsMessage	Будут удалены файлы, скачанные в приложении на этом устройстве. Офлайн-файлы останутся, и всё останется на сервере.
-settings.clearCacheTitle	Очистить кеш?
+settings.clearCacheTitle	Очистить кэш?
 settings.clearCacheConfirm	Очистить
-settings.clearCacheMessage	Это очистит кешированные превью, миниатюры и сохранённые списки папок этой аккаунта для офлайн-режима. Другие аккаунты и сервер не затрагиваются.
+settings.clearCacheMessage	Это очистит кэшированные превью, миниатюры и сохранённые списки папок этого аккаунта для офлайн-режима. Другие аккаунты и сервер не затрагиваются.
 settings.signOutAlertTitle	Выйти?
 settings.signOutMessage	Вам потребуется войти снова. Офлайн-файлы и скачанные файлы этого аккаунта будут удалены с этого устройства. Файлы на сервере останутся.
 settings.signOutButton	Выйти
@@ -721,7 +721,7 @@ login.errorSessionExpired	Ваш сеанс истёк. Войдите снов�
 login.errorIncomplete	Вход не завершён. Повторите попытку.
 login.errorUnreachable	Не удалось связаться с этим сервером. Проверьте адрес и повторите попытку.
 login.errorUnexpectedResponse	Это не сервер NextExplorer. Проверьте адрес.
-login.errorAccountNameInUse	Другой человек с таким же именем пользователя уже вошёл на этот сервер. Сначала выйдите из той аккаунта.
+login.errorAccountNameInUse	Другой человек с таким же именем пользователя уже вошёл на этот сервер. Сначала выйдите из того аккаунта.
 login.errorKeychain	Не удалось сохранить ваш сеанс на этом устройстве.
 login.errorRateLimited	Слишком много попыток. Подождите несколько минут и повторите попытку.
 login.errorServer	На сервере возникла проблема (ошибка %lld). Повторите попытку позже.
@@ -729,7 +729,7 @@ browse.nameErrorReserved	Это имя использует сервер. Выб
 browse.nameErrorSeparators	Имя не может содержать / или \.
 browse.searchTooShort	Введите не менее %lld символов, чтобы искать во вложенных папках.
 browse.searchStoppedEarly	Поиск остановлен по истечении лимита времени. Вот результаты, найденные на данный момент.
-browse.searchFirstOnly#one	Показан первый %lld результат.
+browse.searchFirstOnly#one	Показан %lld результат.
 browse.searchFirstOnly#few	Показаны первые %lld результата.
 browse.searchFirstOnly#many	Показаны первые %lld результатов.
 browse.searchFirstOnly#other	Показаны первые %lld результата.
@@ -768,7 +768,7 @@ login.serverInfoQuestion	У вас есть сервер?
 login.serverInfoIntro	NextExplorer подключается к вашему собственному серверу, который ведёте вы или ваш знакомый.
 login.serverInfoNeedAddress	Веб-адрес
 login.serverInfoNeedAddressDetail	Например, files.example.com
-login.serverInfoNeedAccount	Ваша аккаунт
+login.serverInfoNeedAccount	Ваш аккаунт
 login.serverInfoNeedAccountDetail	Имя пользователя или почта и пароль либо SSO
 login.serverInfoNeedCertificate	Файл сертификата
 login.serverInfoNeedCertificateDetail	Только если вам скажут, что серверу он нужен
@@ -777,7 +777,7 @@ login.serverInfoBody	NextExplorer подключается к вашему со�
 login.serverInfoGuide	Открыть руководство по установке
 login.serverInfoSetupTitle	Настроить свой сервер
 login.serverInfoAdminTitle	Кто-то настроил его для меня
-login.serverInfoAdminBody	Попросите веб-адрес сервера и данные своей аккаунта, затем введите их здесь.
+login.serverInfoAdminBody	Попросите веб-адрес сервера и данные своего аккаунта, затем введите их здесь.
 login.serverInfoBack	Назад ко входу
 login.ssoButton	Войти через SSO
 login.ssoOnlyNote	Этот сервер использует единый вход. Вы входите с аккаунтом своей организации в защищённом окне.
@@ -837,8 +837,8 @@ offline.resyncRow	Обновить офлайн-файлы
 offline.badgeAvailable	Доступно офлайн
 offline.manageRow	Управление офлайн-файлами
 offline.manageTitle	Офлайн-файлы
-offline.manageEmpty	Ничего не загружено для офлайн-доступа.
-offline.manageEmptyTitle	Пока ничего не загружено
+offline.manageEmpty	Ничего не скачано для офлайн-доступа.
+offline.manageEmptyTitle	Пока ничего не скачано
 offline.preferOfflineToggle	Воспроизводить скачанные копии
 offline.preferOfflineSubtitle	Использовать скачанное видео вместо потоковой передачи, когда оно доступно.
 offline.tunnelSpeedNote	Доступ к серверу через удалённый туннель может замедлить скачивание. Для больших файлов подключитесь к той же сети и используйте локальный адрес сервера.
@@ -860,7 +860,7 @@ browse.actionCut	Вырезать
 browse.clipboardCutOne	Готово к перемещению: %@
 browse.clipboardCutMany#one	%lld объект готов к перемещению
 browse.clipboardCutMany#few	%lld объекта готовы к перемещению
-browse.clipboardCutMany#many	%lld объектов готовы к перемещению
+browse.clipboardCutMany#many	%lld объектов готово к перемещению
 browse.clipboardCutMany#other	%lld объекта готовы к перемещению
 menu.enclosingFolder	Родительская папка
 common.more	Ещё
@@ -893,11 +893,11 @@ downloadQueue.barTitleMany#one	Скачивание %lld объекта
 downloadQueue.barTitleMany#few	Скачивание %lld объектов
 downloadQueue.barTitleMany#many	Скачивание %lld объектов
 downloadQueue.barTitleMany#other	Скачивание %lld объекта
-downloadQueue.savedOne	Сохранено в Загрузках
-downloadQueue.savedMany#one	%lld объект сохранён в Загрузках
-downloadQueue.savedMany#few	%lld объекта сохранены в Загрузках
-downloadQueue.savedMany#many	%lld объектов сохранены в Загрузках
-downloadQueue.savedMany#other	%lld объекта сохранено в Загрузках
+downloadQueue.savedOne	Сохранено в «Загрузках»
+downloadQueue.savedMany#one	%lld объект сохранён в «Загрузках»
+downloadQueue.savedMany#few	%lld объекта сохранены в «Загрузках»
+downloadQueue.savedMany#many	%lld объектов сохранено в «Загрузках»
+downloadQueue.savedMany#other	%lld объекта сохранено в «Загрузках»
 downloadQueue.bytesOf	%1$@ из %2$@
 downloadQueue.timeLeft	осталось %@
 browse.sectionPersonal	Личное
@@ -918,8 +918,8 @@ macSettings.role	Роль
 macSettings.roleAdmin	Администратор
 macSettings.status	Статус
 macSettings.statusSignedIn	Вход выполнен
-macSettings.cache	Кеш
-macSettings.cachedFiles	Кешированные файлы
+macSettings.cache	Кэш
+macSettings.cachedFiles	Кэшированные файлы
 macSettings.support	Помощь и поддержка
 macSettings.permission	Доступ
 menu.go	Переход
@@ -987,7 +987,7 @@ media.pause	Пауза
 media.position	Позиция воспроизведения
 media.positionValue	%1$@ из %2$@
 menu.quitTransfersTitle	Завершить NextExplorer?
-menu.quitTransfersMessage	Загрузки или скачивания ещё выполняются. Если завершить сейчас, они будут остановлены.
+menu.quitTransfersMessage	Загрузки на сервер или скачивания ещё выполняются. Если завершить сейчас, они будут остановлены.
 menu.quitTransfersConfirm	Завершить
 textPreview.unsavedMessage	Если не сохранить изменения, они будут потеряны.
 textPreview.dontSave	Не сохранять
@@ -1078,7 +1078,7 @@ shareUpload.failureOther#many	%lld файлов не удалось загруз
 shareUpload.failureOther#other	%lld файла не удалось загрузить.
 shareUpload.notificationHiddenPreview	Откройте NextExplorer, чтобы узнать результат загрузки.
 shareUpload.retryFailedTitle	Не удалось повторить попытку
-shareUpload.retryFailedBody	Откройте NextExplorer и загрузите файлы снова.
+shareUpload.retryFailedBody	Откройте NextExplorer и поделитесь файлами ещё раз.
 shareUpload.insufficientSpace	На этом устройстве недостаточно свободного места, чтобы подготовить эти файлы к загрузке.
 settings.uploadDefaultsRow	Отправка в NextExplorer
 settings.uploadDefaultsFolder	Папка по умолчанию
@@ -1103,14 +1103,14 @@ shareUpload.causeCannotRead	Его не удалось прочитать.
 shareUpload.causeNotEnoughSpace	На этом устройстве недостаточно свободного места.
 shareUpload.causeUnknown	Его не удалось подготовить.
 shareUpload.folderHint	Открывает выбор папки.
-shareUpload.accountHint	Выберите, какая аккаунт получит файлы.
+shareUpload.accountHint	Выберите, какой аккаунт получит файлы.
 error.timedOut	Сервер слишком долго не отвечал. Действие всё равно может завершиться.
 error.changedOnServer	Этот файл был изменён на сервере после того, как вы его открыли.
 textPreview.conflictTitle	«%@» изменён на сервере
 textPreview.conflictMessage	Оставьте свою версию или загрузите файл заново, отменив свои правки. Заменённая версия останется в истории версий.
 textPreview.conflictOverwrite	Оставить мою версию
 textPreview.conflictReload	Отменить мои правки и загрузить заново
-offline.waitingForNetwork	Будет загружено, когда вы снова будете в сети
+offline.waitingForNetwork	Скачается, когда вы снова будете в сети
 browse.bulkFavoriteFailed	Не удалось обновить избранное: %1$lld из %2$lld
 shareUpload.livePhotoNote	Live Photos загружаются вместе с видео движения.
 shareUpload.retrySignInBody	Войдите в NextExplorer, затем нажмите «Повторить».
@@ -1203,7 +1203,7 @@ activityLog.action.accountPassword	Пароль изменён
 activityLog.action.accountTwoFactor	Двухфакторная аутентификация изменена
 activityLog.action.accountPasskey	Ключ доступа изменён
 activityLog.action.accountToken	API-токен изменён
-activityLog.action.adminUser	Аккаунт изменена
+activityLog.action.adminUser	Аккаунт изменён
 activityLog.action.adminSettings	Настройки изменены
 activityLog.action.adminActivityClear	Журнал очищен
 activityLog.action.shareCreate	Ссылка для доступа создана
@@ -1317,7 +1317,7 @@ apiTokens.copiedToken	Скопировано
 apiTokens.copyToken	Скопировать токен
 apiTokens.createSubmit	Создать токен
 apiTokens.created	Создан %@
-apiTokens.emptyMessage	Создайте токен, чтобы скрипт мог использовать вашу аккаунт.
+apiTokens.emptyMessage	Создайте токен, чтобы скрипт мог использовать ваш аккаунт.
 apiTokens.emptyTitle	Нет API-токенов
 apiTokens.expired	Истёк %@
 apiTokens.expires	Истекает %@
@@ -1334,7 +1334,7 @@ apiTokens.fieldStatus	Статус
 apiTokens.fieldName	Имя
 apiTokens.fieldPassword	Ваш пароль
 apiTokens.formTitle	Новый API-токен
-apiTokens.intro	API-токены позволяют скриптам и другим инструментам использовать вашу аккаунт без пароля. Токен делает только то, что разрешает его доступ, и вы можете отозвать его в любой момент.
+apiTokens.intro	API-токены позволяют скриптам и другим инструментам использовать ваш аккаунт без пароля. Токен делает только то, что разрешает его доступ, и вы можете отозвать его в любой момент.
 apiTokens.issuedDone	Токен скопирован
 apiTokens.issuedIntro	Токен показывается только один раз. Сохраните его в надёжном месте. Если вы его потеряете, отзовите его и создайте новый.
 apiTokens.issuedTitle	Скопируйте токен
@@ -1349,7 +1349,7 @@ apiTokens.neverExpires	Бессрочный
 apiTokens.neverUsed	Не использовался
 apiTokens.newButton	Новый токен
 apiTokens.passwordHint	Введите пароль, чтобы создать токен.
-apiTokens.noPasswordWarning	У вашей аккаунта нет пароля, поэтому токены создаются без его запроса. Добавьте пароль к аккаунта, чтобы защитить создание токенов.
+apiTokens.noPasswordWarning	У вашего аккаунта нет пароля, поэтому токены создаются без его запроса. Добавьте пароль к аккаунту, чтобы защитить создание токенов.
 apiTokens.renameAction	Переименовать
 apiTokens.renameSave	Сохранить
 apiTokens.renameTitle	Переименовать токен
@@ -1360,7 +1360,7 @@ apiTokens.revokeTitle	Отозвать токен?
 apiTokens.scopeRead	Только чтение
 apiTokens.scopeWrite	Чтение и запись
 apiTokens.scopeWriteWarning	Токен для чтения и записи может создавать, изменять и удалять файлы с вашими правами. Храните его в секрете.
-changePassword.addIntro	Эта аккаунт входит через единый вход и пока не имеет пароля. Добавьте его, чтобы также входить с помощью адреса эл. почты или имени пользователя.
+changePassword.addIntro	Этот аккаунт входит через единый вход и пока не имеет пароля. Добавьте его, чтобы также входить с помощью адреса эл. почты или имени пользователя.
 changePassword.addNavigationTitle	Добавить пароль
 changePassword.addSubmitButton	Добавить пароль
 changePassword.wrongCurrent	Текущий пароль неверен.
@@ -1368,7 +1368,7 @@ ffmpegSettings.ffmpegPlaceholder	/usr/local/bin/ffmpeg
 ffmpegSettings.ffprobePlaceholder	/usr/local/bin/ffprobe
 ffmpegSettings.ffprobeTitle	FFprobe
 login.codeField	Код
-login.codeIntroAuthenticator	Для этой аккаунта нужен второй шаг. Введите 6-значный код из приложения-аутентификатора.
+login.codeIntroAuthenticator	Для этого аккаунта нужен второй шаг. Введите 6-значный код из приложения-аутентификатора.
 login.codeIntroRecovery	Введите один из резервных кодов. Каждый работает только один раз.
 login.codeSubmit	Подтвердить
 login.codeUseAuthenticator	Использовать код из приложения-аутентификатора
@@ -1425,7 +1425,7 @@ twoFactor.addStepTitle	Добавьте второй шаг
 twoFactor.lowCodesHint	Получите новые коды, пока эти не закончились.
 browse.actionKeepOffline	Сохранить офлайн
 downloadQueue.savedToPhotos	Сохранено в «Фото»
-downloadQueue.savedToDevice	Загружено
+downloadQueue.savedToDevice	Скачано
 downloadQueue.photosAccessDenied	Разрешите доступ к «Фото» в настройках, чтобы сохранять изображения и видео.
 downloadQueue.photosSaveFailed	Не удалось добавить это в «Фото».
 downloadQueue.failedGeneric	Не удалось скачать этот файл.
@@ -1636,7 +1636,7 @@ shareUpload.deferredBody#one	Откройте NextExplorer, чтобы загр�
 shareUpload.deferredBody#few	Откройте NextExplorer, чтобы загрузить %lld больших файла.
 shareUpload.deferredBody#many	Откройте NextExplorer, чтобы загрузить %lld больших файлов.
 shareUpload.deferredBody#other	Откройте NextExplorer, чтобы загрузить %lld больших файла.
-shareUpload.failureTooLarge#one	%lld файл не загружен. Соединение с сервером отклоняет такие большие файлы. Поделитесь ими снова, и NextExplorer загрузит их по частям.
+shareUpload.failureTooLarge#one	%lld файл не загружен. Соединение с сервером отклоняет такие большие файлы. Поделитесь им снова, и NextExplorer загрузит его по частям.
 shareUpload.failureTooLarge#few	%lld файла не загружены. Соединение с сервером отклоняет такие большие файлы. Поделитесь ими снова, и NextExplorer загрузит их по частям.
 shareUpload.failureTooLarge#many	%lld файлов не загружено. Соединение с сервером отклоняет такие большие файлы. Поделитесь ими снова, и NextExplorer загрузит их по частям.
 shareUpload.failureTooLarge#other	%lld файла не загружено. Соединение с сервером отклоняет такие большие файлы. Поделитесь ими снова, и NextExplorer загрузит их по частям.
@@ -1705,13 +1705,13 @@ settings.rowRequireSignIn	Требовать вход
 lock.title	NextExplorer заблокирован
 lock.subtitle	Войдите снова, чтобы открыть файлы.
 lock.signIn	Войти
-lock.otherAccount	Это другая аккаунт. Войдите как %@, чтобы разблокировать, или выйдите.
+lock.otherAccount	Это другой аккаунт. Войдите как %@, чтобы разблокировать, или выйдите.
 lock.status	Заблокировано
 lock.selectOrAddAccount	Выбрать или добавить аккаунт
 lock.errorUnreachable	Не удалось связаться с %@. Проверьте подключение и повторите попытку.
 lockedSettings.note	%@ заблокирован. Настройки аккаунта и сервера вернутся после повторного входа.
 lockedSettings.showLockScreen	Показать экран блокировки
-lockedSettings.accountFooter	Эта аккаунт заблокирована, и её сеанс завершён. Войдите снова на экране блокировки, чтобы увидеть её настройки и настройки сервера.
+lockedSettings.accountFooter	Этот аккаунт заблокирован, и её сеанс завершён. Войдите снова на экране блокировки, чтобы увидеть её настройки и настройки сервера.
 requireSignIn.footer	Когда приложение заблокировано, войдите на свой сервер, чтобы открыть его снова.
 requireSignIn.sectionLock	Блокировать после выхода
 requireSignIn.appStart	Только при перезапуске приложения
@@ -1720,7 +1720,7 @@ requireSignIn.thirtySeconds	Через 30 секунд
 requireSignIn.oneMinute	Через 1 минуту
 requireSignIn.fiveMinutes	Через 5 минут
 requireSignIn.keepOfflineFiles	Сохранять офлайн-файлы
-requireSignIn.keepOfflineFilesFooter	Если выключено, блокировка также удаляет с этого устройства офлайн-файлы и кешированные папки этой аккаунта.
+requireSignIn.keepOfflineFilesFooter	Если выключено, блокировка также удаляет с этого устройства офлайн-файлы и кэшированные папки этого аккаунта.
 shareUpload.locked	NextExplorer заблокирован. Откройте его, войдите снова и поделитесь ещё раз.
 shareUpload.readyCount	Готово файлов: %1$lld из %2$lld
 shareUpload.unreachable	Не удалось связаться с %@. Загрузка начнётся, когда сервер ответит.
@@ -1867,7 +1867,7 @@ dialog.keepLog	Оставить журнал
 dialog.keepToken	Оставить токен
 dialog.stayHere	Остаться здесь
 dialog.keepDownloads	Оставить скачанные файлы
-dialog.keepCache	Оставить кеш
+dialog.keepCache	Оставить кэш
 dialog.dontTrust	Не доверять
 dialog.stayOnAccount	Остаться в этом аккаунте
 dialog.keepLink	Оставить ссылку
@@ -1919,7 +1919,7 @@ transfers.title	Передачи
 transfers.keepGoing	Продолжить
 transfers.downloads	Скачивания
 transfers.retryAllFailed	Повторить все неудавшиеся
-transfers.cancelUploadsQuestion	Отменить загрузку на сервер?
+transfers.cancelUploadsQuestion	Отменить все загрузки?
 transfers.cancelDownloadsQuestion	Отменить все скачивания?
 transfers.cancelAllMessage	Готовые файлы останутся.
 transfers.uploadProblems#one	%lld проблема с загрузкой
@@ -1956,7 +1956,7 @@ settings.toggleShowExtensionWhenRenaming	Показывать расширени
 settings.toggleShowExtensionWhenRenamingInfo	Поля переименования скрывают расширение файла, например .pdf, и возвращают его при сохранении, чтобы переименование случайно не изменило тип файла. Включите, чтобы видеть и редактировать расширение.
 settings.toggleShowExtensionWhenRenamingHint	Если выключено, переименование не может случайно изменить тип файла.
 settings.serverFeaturesHeader	Функции
-settings.storageFootnoteDevice	Очистка кеша влияет только на это устройство; на сервере ничего не меняется.
+settings.storageFootnoteDevice	Очистка кэша влияет только на это устройство; на сервере ничего не меняется.
 settings.sectionPasting	Вставка
 settings.moreAccountsBadge	+%lld
 settings.switchAccountTitle	Сменить аккаунт?

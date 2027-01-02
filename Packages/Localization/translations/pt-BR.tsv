@@ -105,7 +105,7 @@ browse.deleteLinkedSharesOne	Isto também remove 1 link de compartilhamento que 
 browse.deleteLinkedSharesMany#one	Isto também remove %lld link de compartilhamento que aponta para aqui.
 browse.deleteLinkedSharesMany#other	Isto também remove %lld links de compartilhamento que apontam para aqui.
 browse.searchNoMatchesInFolder	Sem resultados para “%@”
-browse.searchEverywhere	Buscar em todo lugar
+browse.searchEverywhere	Buscar em todas as pastas
 browse.searchFailed	Não foi possível buscar. Verifique a conexão e tente novamente.
 browse.progressExtracting	Extraindo…
 browse.archivePasswordTitle	Senha necessária
@@ -281,7 +281,7 @@ shared.canEdit	pode editar
 shared.viewOnly	somente leitura
 shared.statusPassword	senha
 shared.neverExpires	nunca expira
-shared.neverOpened	Nunca
+shared.neverOpened	Ainda não
 shared.expiresUntil	até %@
 shared.fromSharer	De %@
 shared.statusStep	%1$@ · %2$@
@@ -477,7 +477,7 @@ activityLog.action.signIn	Login
 activityLog.action.signOut	Logout
 activityLog.action.accountPassword	Senha alterada
 activityLog.action.accountTwoFactor	Autenticação de dois fatores alterada
-activityLog.action.accountPasskey	Passkey alterada
+activityLog.action.accountPasskey	Chave de acesso alterada
 activityLog.action.accountToken	Token de API alterado
 activityLog.action.adminUser	Conta alterada
 activityLog.action.adminSettings	Configurações alteradas
@@ -778,7 +778,7 @@ userManagement.toastAdminGranted	Agora é administrador
 userManagement.toastUserRemoved	Usuário removido
 userManagement.toastUnlocked	Conta desbloqueada
 userManagement.toastTwoFactorReset	Autenticação de dois fatores redefinida
-userManagement.toastPasskeysRemoved	Passkeys removidas
+userManagement.toastPasskeysRemoved	Chaves de acesso removidas
 userManagement.toastUserCreated	Usuário criado
 userManagement.toastPasswordUpdated	Senha atualizada
 userManagement.toastVolumeSaved	Volume salvo
@@ -837,13 +837,13 @@ userDetail.lockRelease	Desbloquear
 userDetail.twoFactorTitle	Autenticação de dois fatores
 userDetail.twoFactorOn	Ativa. Redefina se o usuário perdeu o dispositivo e os códigos de recuperação.
 userDetail.twoFactorReset	Redefinir dois fatores
-userDetail.passkeysTitle	Passkeys
-userDetail.passkeysSubtitle	Remove todas as passkeys. O usuário pode adicionar uma nova depois de entrar de outra forma.
-userDetail.passkeysRemove	Remover passkeys
+userDetail.passkeysTitle	Chaves de acesso
+userDetail.passkeysSubtitle	Remove todas as chaves de acesso. O usuário pode adicionar uma nova depois de entrar de outra forma.
+userDetail.passkeysRemove	Remover chaves de acesso
 userDetail.resetTwoFactorTitle	Redefinir a autenticação de dois fatores?
 userDetail.resetTwoFactorMessage	%@ pode entrar sem uma segunda etapa até configurá-la novamente.
-userDetail.resetPasskeysTitle	Remover passkeys?
-userDetail.resetPasskeysMessage	Todas as passkeys de %@ são removidas. A entrada passa a ser com a senha ou com login único.
+userDetail.resetPasskeysTitle	Remover chaves de acesso?
+userDetail.resetPasskeysMessage	Todas as chaves de acesso de %@ são removidas. A entrada passa a ser com a senha ou com login único.
 userDetail.grantAdminTitle	Tornar administrador?
 userDetail.grantAdminMessage	%@ passa a ser administrador, com controle total sobre arquivos, compartilhamentos e usuários. Administradores não podem ser rebaixados pelo app.
 userDetail.volumeSheetLabelField	Rótulo
@@ -933,7 +933,7 @@ browse.nameErrorReserved	O servidor usa esse nome. Escolha outro.
 browse.nameErrorSeparators	Um nome não pode conter / ou \.
 browse.searchTooShort	Digite pelo menos %lld caracteres para buscar em subpastas.
 browse.searchStoppedEarly	A busca parou no limite de tempo. Estes são os resultados encontrados até agora.
-browse.searchFirstOnly#one	Mostrando o primeiro %lld resultado.
+browse.searchFirstOnly#one	Mostrando apenas %lld resultado.
 browse.searchFirstOnly#other	Mostrando os primeiros %lld resultados.
 browse.searchShowMore	Mostrar mais
 browse.searchMatchedByName	Nome
@@ -1732,7 +1732,7 @@ dialog.keepInTrash	Manter na lixeira
 dialog.keepVolume	Manter volume
 dialog.keepUser	Manter usuário
 dialog.keepTwoFactor	Manter ativada
-dialog.keepPasskeys	Manter passkeys
+dialog.keepPasskeys	Manter chaves de acesso
 dialog.keepAsMember	Manter como membro
 dialog.notNow	Agora não
 dialog.keepVersions	Manter versões

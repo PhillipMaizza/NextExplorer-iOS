@@ -31,29 +31,29 @@ struct L10nPluralTests {
         PluralCase(language: "ru", rule: "four forms", count: 5, text: "5 файлов не удалось загрузить."),
         PluralCase(language: "ru", rule: "four forms", count: 21, text: "21 файл не удалось загрузить."),
         PluralCase(language: "ru", rule: "four forms", count: 11, text: "11 файлов не удалось загрузить."),
-        PluralCase(language: "ar", rule: "six forms, no dual after a number", count: 0, text: "تعذّر رفع 0 ملف."),
-        PluralCase(language: "ar", rule: "six forms, no dual after a number", count: 1, text: "تعذّر رفع 1 ملف."),
+        PluralCase(language: "ar", rule: "six forms, each its own text", count: 0, text: "تعذّر رفع 0 ملف."),
+        PluralCase(language: "ar", rule: "six forms, each its own text", count: 1, text: "تعذّر رفع 1 ملف."),
         PluralCase(
             language: "ar",
-            rule: "six forms, no dual after a number",
+            rule: "six forms, each its own text",
             count: 2,
-            text: "تعذّر رفع 2 ملف."
+            text: "تعذّر رفع ملفين (2)."
         ),
         PluralCase(
             language: "ar",
-            rule: "six forms, no dual after a number",
+            rule: "six forms, each its own text",
             count: 3,
             text: "تعذّر رفع 3 ملفات."
         ),
         PluralCase(
             language: "ar",
-            rule: "six forms, no dual after a number",
+            rule: "six forms, each its own text",
             count: 11,
             text: "تعذّر رفع 11 ملفًا."
         ),
         PluralCase(
             language: "ar",
-            rule: "six forms, no dual after a number",
+            rule: "six forms, each its own text",
             count: 100,
             text: "تعذّر رفع 100 ملف."
         ),

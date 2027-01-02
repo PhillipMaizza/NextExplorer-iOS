@@ -267,7 +267,7 @@ shared.canEdit	kann bearbeiten
 shared.viewOnly	nur ansehen
 shared.statusPassword	Passwort
 shared.neverExpires	läuft nie ab
-shared.neverOpened	Nie
+shared.neverOpened	Noch nicht
 shared.expiresUntil	bis %@
 shared.fromSharer	Von %@
 shared.statusStep	%1$@ · %2$@
@@ -691,7 +691,7 @@ browse.nameErrorReserved	Der Server verwendet diesen Namen. Wähle einen anderen
 browse.nameErrorSeparators	Ein Name darf kein / oder \ enthalten.
 browse.searchTooShort	Gib mindestens %lld Zeichen ein, um Unterordner zu durchsuchen.
 browse.searchStoppedEarly	Die Suche wurde am Zeitlimit beendet. Das sind die bisher gefundenen Ergebnisse.
-browse.searchFirstOnly#one	Das erste %lld Ergebnis wird angezeigt.
+browse.searchFirstOnly#one	Nur %lld Ergebnis wird angezeigt.
 browse.searchFirstOnly#other	Die ersten %lld Ergebnisse werden angezeigt.
 browse.searchShowMore	Mehr anzeigen
 browse.searchMatchedByName	Name
@@ -1416,8 +1416,8 @@ trash.keptReason	„%1$@“ ist noch in seinem Ordner. %2$@
 trash.movedToTrash#one	%lld Element in den Papierkorb verschoben
 trash.movedToTrash#other	%lld Elemente in den Papierkorb verschoben
 trash.replaceKept	Nichts wurde ersetzt, weil „%@“ nicht in den Papierkorb verschoben werden konnte.
-trash.subtitle#one	Elemente bleiben nach dem Löschen bis zu %lld Tag, kürzer, wenn der Papierkorb voll wird.
-trash.subtitle#other	Elemente bleiben nach dem Löschen bis zu %lld Tage, kürzer, wenn der Papierkorb voll wird.
+trash.subtitle#one	Elemente bleiben nach dem Löschen bis zu %lld Tag erhalten, kürzer, wenn der Papierkorb voll wird.
+trash.subtitle#other	Elemente bleiben nach dem Löschen bis zu %lld Tage erhalten, kürzer, wenn der Papierkorb voll wird.
 trash.emptyState	Der Papierkorb ist leer.
 trash.disabledNotice	Der Papierkorb ist ausgeschaltet: Löschen entfernt Elemente endgültig. Was noch hier ist, kann wiederhergestellt werden.
 trash.unavailable	Volume nicht verfügbar
@@ -1513,9 +1513,9 @@ trash.openFolderToRestore	Öffne einen Ordner, um dort wiederherzustellen.
 media.audioTrack	Tonspur
 media.subtitles	Untertitel
 media.tracks	Ton und Untertitel
-serverTools.navigationTitle	Server-Werkzeuge
+serverTools.navigationTitle	Serverwerkzeuge
 serverTools.subtitle	Optionale Programme, die der Server für Miniaturen, die Suche und Archive nutzt.
-serverTools.unavailable	Server-Werkzeuge sind nur für Administratoren verfügbar.
+serverTools.unavailable	Serverwerkzeuge sind nur für Administratoren verfügbar.
 serverTools.installed	Installiert
 serverTools.missing	Fehlt
 serverTools.notUsed	Nicht genutzt

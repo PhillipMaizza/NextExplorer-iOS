@@ -297,7 +297,7 @@ shared.canEdit	może edytować
 shared.viewOnly	tylko podgląd
 shared.statusPassword	hasło
 shared.neverExpires	nigdy nie wygasa
-shared.neverOpened	Nigdy
+shared.neverOpened	Jeszcze nie
 shared.expiresUntil	do %@
 shared.fromSharer	Od %@
 shared.statusStep	%1$@ · %2$@
@@ -658,7 +658,7 @@ userDetail.lockedUntil	Zablokowane do %@ po zbyt wielu nieudanych próbach logow
 userDetail.lockRelease	Odblokuj
 userDetail.twoFactorTitle	Uwierzytelnianie dwuskładnikowe
 userDetail.twoFactorOn	Włączone. Zresetuj, jeśli użytkownik zgubił urządzenie i kody odzyskiwania.
-userDetail.twoFactorReset	Zresetuj uwierzytelnianie
+userDetail.twoFactorReset	Zresetuj uwierzytelnianie dwuskładnikowe
 userDetail.passkeysTitle	Klucze dostępu
 userDetail.passkeysSubtitle	Usuwa wszystkie klucze dostępu. Użytkownik może dodać nowy po zalogowaniu się w inny sposób.
 userDetail.passkeysRemove	Usuń klucze dostępu
@@ -902,10 +902,10 @@ downloadQueue.bytesOf	%1$@ z %2$@
 downloadQueue.timeLeft	pozostało %@
 browse.sectionPersonal	Osobiste
 browse.downloadSavedTo	Zapisano w %@
-browse.downloadSavedAllTo#one	Zapisano %1$lld element w %2$@
-browse.downloadSavedAllTo#few	Zapisano %1$lld elementy w %2$@
-browse.downloadSavedAllTo#many	Zapisano %1$lld elementów w %2$@
-browse.downloadSavedAllTo#other	Zapisano %1$lld elementu w %2$@
+browse.downloadSavedAllTo#one	Zapisano %1$lld element w: %2$@
+browse.downloadSavedAllTo#few	Zapisano %1$lld elementy w: %2$@
+browse.downloadSavedAllTo#many	Zapisano %1$lld elementów w: %2$@
+browse.downloadSavedAllTo#other	Zapisano %1$lld elementu w: %2$@
 macSettings.addAccount	Dodaj konto
 macSettings.accountSettings	Ustawienia konta
 macSettings.switchAccountHeader	Przełącz konto
@@ -965,7 +965,7 @@ fileInfo.replaceMessage	Plik %1$@ zostanie zastąpiony wersją z %2$@. Obecna za
 fileInfo.renameTitle	Zmień nazwę wersji
 fileInfo.renamePlaceholder	Nazwa wersji
 fileInfo.versionPin	Zachowaj tę wersję
-fileInfo.versionUnpin	Nie zachowuj tej wersji
+fileInfo.versionUnpin	Przestań zachowywać tę wersję
 fileInfo.versionKept	Zachowana
 fileInfo.deleteTitle	Usunąć tę wersję?
 fileInfo.deleteAll	Usuń wszystkie wersje
@@ -1484,7 +1484,7 @@ trash.reasonZoneRoot	Cały wolumin nie może trafić do własnego kosza.
 trash.reasonZoneUnwritable	Nie można zapisywać w koszu tego woluminu.
 trash.reasonNoZone	Nie jest w miejscu, które ma kosz.
 trash.reasonUnknown	Serwer nie podał przyczyny.
-trash.deleteLinkedShares#one	Ta zawartość ma linki do udostępniania (%lld). Nie działają, dopóki zawartość jest w koszu, i można je przywrócić razem z nią.
+trash.deleteLinkedShares#one	Ta zawartość ma %lld link do udostępniania. Nie działa, dopóki zawartość jest w koszu, i można go przywrócić razem z nią.
 trash.deleteLinkedShares#few	Ta zawartość ma linki do udostępniania (%lld). Nie działają, dopóki zawartość jest w koszu, i można je przywrócić razem z nią.
 trash.deleteLinkedShares#many	Ta zawartość ma linki do udostępniania (%lld). Nie działają, dopóki zawartość jest w koszu, i można je przywrócić razem z nią.
 trash.deleteLinkedShares#other	Ta zawartość ma linki do udostępniania (%lld). Nie działają, dopóki zawartość jest w koszu, i można je przywrócić razem z nią.
@@ -1565,18 +1565,18 @@ trash.failureCancelled	Przywracanie zatrzymało się, zanim do niego doszło.
 trash.failureUnknown	Serwer nie mógł tego przywrócić. Spróbuj ponownie.
 trash.sharesBadge	Miało linki do udostępniania
 trash.sharesChooseTitle	Przywrócić też linki do udostępniania?
-trash.sharesChooseMessage#one	Do tego, co przywracasz, należały linki do udostępniania (%lld). Od usunięcia nie działają.
+trash.sharesChooseMessage#one	Do tego, co przywracasz, należał %lld link do udostępniania. Od usunięcia nie działa.
 trash.sharesChooseMessage#few	Do tego, co przywracasz, należały linki do udostępniania (%lld). Od usunięcia nie działają.
 trash.sharesChooseMessage#many	Do tego, co przywracasz, należały linki do udostępniania (%lld). Od usunięcia nie działają.
 trash.sharesChooseMessage#other	Do tego, co przywracasz, należały linki do udostępniania (%lld). Od usunięcia nie działają.
 trash.sharesChooseElsewhere	Po przywróceniu będą wskazywać nowe położenie.
 trash.sharesKeep	Przywróć z linkami
 trash.sharesDrop	Usuń linki
-trash.sharesRestored#one	Przywrócone linki do udostępniania: %lld
+trash.sharesRestored#one	Przywrócono %lld link do udostępniania
 trash.sharesRestored#few	Przywrócone linki do udostępniania: %lld
 trash.sharesRestored#many	Przywrócone linki do udostępniania: %lld
 trash.sharesRestored#other	Przywrócone linki do udostępniania: %lld
-trash.sharesDropped#one	Usunięte linki do udostępniania: %lld
+trash.sharesDropped#one	Usunięto %lld link do udostępniania
 trash.sharesDropped#few	Usunięte linki do udostępniania: %lld
 trash.sharesDropped#many	Usunięte linki do udostępniania: %lld
 trash.sharesDropped#other	Usunięte linki do udostępniania: %lld
@@ -1636,7 +1636,7 @@ shareUpload.deferredBody#one	Otwórz NextExplorer, aby przesłać %lld duży pli
 shareUpload.deferredBody#few	Otwórz NextExplorer, aby przesłać %lld duże pliki.
 shareUpload.deferredBody#many	Otwórz NextExplorer, aby przesłać %lld dużych plików.
 shareUpload.deferredBody#other	Otwórz NextExplorer, aby przesłać %lld dużego pliku.
-shareUpload.failureTooLarge#one	%lld plik nie został przesłany. Połączenie z serwerem odrzuca tak duże pliki. Udostępnij je ponownie, a NextExplorer wyśle je w częściach.
+shareUpload.failureTooLarge#one	%lld plik nie został przesłany. Połączenie z serwerem odrzuca tak duże pliki. Udostępnij go ponownie, a NextExplorer wyśle go w częściach.
 shareUpload.failureTooLarge#few	%lld pliki nie zostały przesłane. Połączenie z serwerem odrzuca tak duże pliki. Udostępnij je ponownie, a NextExplorer wyśle je w częściach.
 shareUpload.failureTooLarge#many	%lld plików nie zostało przesłanych. Połączenie z serwerem odrzuca tak duże pliki. Udostępnij je ponownie, a NextExplorer wyśle je w częściach.
 shareUpload.failureTooLarge#other	%lld pliku nie zostało przesłane. Połączenie z serwerem odrzuca tak duże pliki. Udostępnij je ponownie, a NextExplorer wyśle je w częściach.

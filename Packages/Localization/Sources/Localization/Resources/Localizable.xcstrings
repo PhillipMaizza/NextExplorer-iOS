@@ -4066,7 +4066,7 @@
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "規則會變更可在某個資料夾中執行的操作。「唯讀」會阻止變更。「隱藏」會將資料夾從列表中移除。"
+            "value": "規則會變更可在某個資料夾中執行的操作。「唯讀」會阻止變更。「隱藏」會將資料夾從清單中移除。"
           }
         }
       }
@@ -4483,7 +4483,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Passkey cambiada"
+            "value": "Llave de acceso cambiada"
           }
         },
         "fi": {
@@ -4495,7 +4495,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Passkey modifiée"
+            "value": "Clé d’accès modifiée"
           }
         },
         "he": {
@@ -4561,13 +4561,13 @@
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Passkey alterada"
+            "value": "Chave de acesso alterada"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Passkey alterada"
+            "value": "Chave de acesso alterada"
           }
         },
         "ro": {
@@ -4603,7 +4603,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ключ допуску змінено"
+            "value": "Ключ доступу змінено"
           }
         },
         "vi": {
@@ -5044,7 +5044,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kaksivaiheista tunnistautumista muutettu"
+            "value": "Kaksivaiheinen todennus muutettu"
           }
         },
         "fr": {
@@ -5689,7 +5689,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Аккаунт изменена"
+            "value": "Аккаунт изменён"
           }
         },
         "sv": {
@@ -9061,7 +9061,7 @@
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "所有已記錄的內容都將被刪除，此操作無法還原。"
+            "value": "所有已記錄的內容都將被刪除，此操作無法復原。"
           }
         }
       }
@@ -14939,7 +14939,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Создайте токен, чтобы скрипт мог использовать вашу аккаунт."
+            "value": "Создайте токен, чтобы скрипт мог использовать ваш аккаунт."
           }
         },
         "sv": {
@@ -17899,7 +17899,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "API-токены позволяют скриптам и другим инструментам использовать вашу аккаунт без пароля. Токен делает только то, что разрешает его доступ, и вы можете отозвать его в любой момент."
+            "value": "API-токены позволяют скриптам и другим инструментам использовать ваш аккаунт без пароля. Токен делает только то, что разрешает его доступ, и вы можете отозвать его в любой момент."
           }
         },
         "sv": {
@@ -20674,7 +20674,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "У вашей аккаунта нет пароля, поэтому токены создаются без его запроса. Добавьте пароль к аккаунта, чтобы защитить создание токенов."
+            "value": "У вашего аккаунта нет пароля, поэтому токены создаются без его запроса. Добавьте пароль к аккаунту, чтобы защитить создание токенов."
           }
         },
         "sv": {
@@ -24278,7 +24278,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo abrir este archivo comprimido."
+            "value": "No se ha podido abrir este archivo comprimido."
           }
         },
         "fi": {
@@ -24463,7 +24463,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo abrir este archivo."
+            "value": "No se ha podido abrir este archivo."
           }
         },
         "fi": {
@@ -27614,7 +27614,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pidä offline-tilassa"
+            "value": "Säilytä offline-käyttöön"
           }
         },
         "fr": {
@@ -29270,7 +29270,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "لصق %lld عنصر"
+                  "value": "لصق عنصرين (%lld)"
                 }
               },
               "few": {
@@ -29438,7 +29438,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "הדבקת %lld פריט"
+                  "value": "הדבקת פריט %lld"
                 }
               },
               "two": {
@@ -31090,7 +31090,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Вилучити з офлайн"
+            "value": "Вилучити з офлайн-доступу"
           }
         },
         "vi": {
@@ -33190,7 +33190,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudieron actualizar %1$lld de %2$lld favoritos"
+            "value": "No se han podido actualizar %1$lld de %2$lld favoritos"
           }
         },
         "fi": {
@@ -33372,7 +33372,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "‏%lld عنصر جاهز للنقل"
+                  "value": "‏عنصران (%lld) جاهزان للنقل"
                 }
               },
               "few": {
@@ -33540,7 +33540,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld פריט מוכן להעברה"
+                  "value": "פריט %lld מוכן להעברה"
                 }
               },
               "two": {
@@ -33654,7 +33654,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld element er klare til å flyttes"
+                  "value": "%lld element er klart til å flyttes"
                 }
               },
               "other": {
@@ -33792,7 +33792,7 @@
               "many": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld объектов готовы к перемещению"
+                  "value": "%lld объектов готово к перемещению"
                 }
               },
               "other": {
@@ -33870,7 +33870,7 @@
               "many": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld елементів готові до переміщення"
+                  "value": "%lld елементів готово до переміщення"
                 }
               },
               "other": {
@@ -34312,7 +34312,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld פריט מוכן להדבקה"
+                  "value": "פריט %lld מוכן להדבקה"
                 }
               },
               "two": {
@@ -35286,7 +35286,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "حذف %lld عنصر؟"
+                  "value": "حذف عنصرين (%lld)؟"
                 }
               },
               "few": {
@@ -35454,7 +35454,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "למחוק %lld פריט?"
+                  "value": "למחוק פריט %lld?"
                 }
               },
               "two": {
@@ -36243,7 +36243,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "يؤدي هذا أيضًا إلى إزالة %lld رابط مشاركة تشير إلى هنا."
+                  "value": "يؤدي هذا أيضًا إلى إزالة رابطَي مشاركة (%lld) يشيران إلى هنا."
                 }
               },
               "few": {
@@ -36663,7 +36663,7 @@
               "many": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "При этом также удалятся %lld ссылок для доступа, ведущих сюда."
+                  "value": "При этом также удалится %lld ссылок для доступа, ведущих сюда."
                 }
               },
               "other": {
@@ -37203,7 +37203,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo comprobar la papelera ni los enlaces para compartir. Si este servidor tiene papelera, lo que elimines irá allí. Si no, no se puede deshacer."
+            "value": "No se ha podido comprobar la papelera ni los enlaces para compartir. Si este servidor tiene papelera, lo que elimines irá allí. Si no, no se puede deshacer."
           }
         },
         "fi": {
@@ -38125,7 +38125,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "نسخ %lld عنصر"
+                  "value": "نسخ عنصرين (%lld)"
                 }
               },
               "few": {
@@ -38293,7 +38293,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "העתקת %lld פריט"
+                  "value": "העתקת פריט %lld"
                 }
               },
               "two": {
@@ -38924,7 +38924,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "यहाँ कॉपी करें"
+            "value": "कहाँ कॉपी करें"
           }
         },
         "hu": {
@@ -39640,7 +39640,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudieron cargar las carpetas."
+            "value": "No se han podido cargar las carpetas."
           }
         },
         "fi": {
@@ -39921,7 +39921,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Расположения"
+            "value": "Места"
           }
         },
         "sv": {
@@ -39945,7 +39945,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Розташування"
+            "value": "Місця"
           }
         },
         "vi": {
@@ -40007,7 +40007,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "نقل %lld عنصر"
+                  "value": "نقل عنصرين (%lld)"
                 }
               },
               "few": {
@@ -40175,7 +40175,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "העברת %lld פריט"
+                  "value": "העברת פריט %lld"
                 }
               },
               "two": {
@@ -40806,7 +40806,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "यहाँ ले जाएँ"
+            "value": "कहाँ ले जाएँ"
           }
         },
         "hu": {
@@ -41704,7 +41704,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "تنزيل %lld عنصر بصيغة"
+                  "value": "تنزيل عنصرين (%lld) بصيغة"
                 }
               },
               "few": {
@@ -41854,13 +41854,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Télécharger %lld élément en tant que"
+                  "value": "Télécharger %lld élément au format"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Télécharger %lld éléments en tant que"
+                  "value": "Télécharger %lld éléments au format"
                 }
               }
             }
@@ -42172,13 +42172,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld öğeyi şöyle indir"
+                  "value": "%lld öğeyi farklı indir"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld öğeyi şöyle indir"
+                  "value": "%lld öğeyi farklı indir"
                 }
               }
             }
@@ -42679,7 +42679,7 @@
                   "two": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "تم حفظ %arg عنصر في %2$@"
+                      "value": "تم حفظ عنصرين (%arg) في %2$@"
                     }
                   },
                   "few": {
@@ -42759,13 +42759,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "Gemte %arg element i %2$@"
+                      "value": "%arg element gemt i %2$@"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "Gemte %arg elementer i %2$@"
+                      "value": "%arg elementer gemt i %2$@"
                     }
                   }
                 }
@@ -42871,13 +42871,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "Tallennettu %arg kohde kohteeseen %2$@"
+                      "value": "%arg kohde tallennettu: %2$@"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "Tallennettu %arg kohdetta kohteeseen %2$@"
+                      "value": "%arg kohdetta tallennettu: %2$@"
                     }
                   }
                 }
@@ -42927,7 +42927,7 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "נשמר %arg פריט ב־%2$@"
+                      "value": "נשמר פריט %arg ב־%2$@"
                     }
                   },
                   "two": {
@@ -42989,13 +42989,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "Mentve %arg elem ide: %2$@"
+                      "value": "%arg elem mentve ide: %2$@"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "Mentve %arg elem ide: %2$@"
+                      "value": "%arg elem mentve ide: %2$@"
                     }
                   }
                 }
@@ -43167,25 +43167,25 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "Zapisano %arg element w %2$@"
+                      "value": "Zapisano %arg element w: %2$@"
                     }
                   },
                   "few": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "Zapisano %arg elementy w %2$@"
+                      "value": "Zapisano %arg elementy w: %2$@"
                     }
                   },
                   "many": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "Zapisano %arg elementów w %2$@"
+                      "value": "Zapisano %arg elementów w: %2$@"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "Zapisano %arg elementu w %2$@"
+                      "value": "Zapisano %arg elementu w: %2$@"
                     }
                   }
                 }
@@ -43337,13 +43337,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "Sparade %arg objekt i %2$@"
+                      "value": "%arg objekt sparat i %2$@"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "Sparade %arg objekt i %2$@"
+                      "value": "%arg objekt sparade i %2$@"
                     }
                   }
                 }
@@ -44288,7 +44288,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld ملف"
+                  "value": "ملفان (%lld)"
                 }
               },
               "few": {
@@ -44456,7 +44456,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld קובץ"
+                  "value": "קובץ %lld"
                 }
               },
               "two": {
@@ -44875,7 +44875,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld مجلد"
+                  "value": "مجلدان (%lld)"
                 }
               },
               "few": {
@@ -45043,7 +45043,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld תיקייה"
+                  "value": "תיקייה %lld"
                 }
               },
               "two": {
@@ -50084,7 +50084,7 @@
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ανοίξτε τον φάκελο προορισμού"
+            "value": "Ανοίξτε έναν φάκελο για επικόλληση"
           }
         },
         "es": {
@@ -52949,7 +52949,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Buscar em todo lugar"
+            "value": "Buscar em todas as pastas"
           }
         },
         "ro": {
@@ -53420,7 +53420,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo buscar. Comprueba tu conexión e inténtalo de nuevo."
+            "value": "No se ha podido buscar. Comprueba tu conexión e inténtalo de nuevo."
           }
         },
         "fi": {
@@ -53444,7 +53444,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "खोज नहीं सके। अपना कनेक्शन जांचें और फिर से कोशिश करें।"
+            "value": "खोज नहीं सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।"
           }
         },
         "hu": {
@@ -53602,7 +53602,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "تُعرض أول %lld نتيجة."
+                  "value": "تُعرض أول نتيجتين (%lld)."
                 }
               },
               "few": {
@@ -53662,7 +53662,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Viser det første %lld resultat."
+                  "value": "Viser %lld resultat."
                 }
               },
               "other": {
@@ -53680,7 +53680,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Das erste %lld Ergebnis wird angezeigt."
+                  "value": "Nur %lld Ergebnis wird angezeigt."
                 }
               },
               "other": {
@@ -53698,7 +53698,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Εμφανίζεται το πρώτο %lld αποτέλεσμα."
+                  "value": "Εμφανίζεται μόνο %lld αποτέλεσμα."
                 }
               },
               "other": {
@@ -53716,7 +53716,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Se muestra el primer %lld resultado."
+                  "value": "Se muestra solo %lld resultado."
                 }
               },
               "other": {
@@ -53734,7 +53734,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Näytetään ensimmäinen %lld tulos."
+                  "value": "Näytetään %lld tulos."
                 }
               },
               "other": {
@@ -53752,7 +53752,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Affichage du premier résultat (%lld)."
+                  "value": "Affichage de %lld résultat."
                 }
               },
               "other": {
@@ -53770,7 +53770,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "מוצגת %lld התוצאה הראשונה."
+                  "value": "מוצגת התוצאה הראשונה (%lld)."
                 }
               },
               "two": {
@@ -53842,7 +53842,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "È mostrato il primo %lld risultato."
+                  "value": "È mostrato solo %lld risultato."
                 }
               },
               "other": {
@@ -53884,7 +53884,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Viser det første %lld resultatet."
+                  "value": "Viser %lld resultat."
                 }
               },
               "other": {
@@ -53902,7 +53902,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Het eerste %lld resultaat wordt getoond."
+                  "value": "Alleen %lld resultaat wordt getoond."
                 }
               },
               "other": {
@@ -53950,7 +53950,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "A mostrar o primeiro %lld resultado."
+                  "value": "A mostrar apenas %lld resultado."
                 }
               },
               "other": {
@@ -53968,7 +53968,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Mostrando o primeiro %lld resultado."
+                  "value": "Mostrando apenas %lld resultado."
                 }
               },
               "other": {
@@ -53986,7 +53986,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Se afișează primul %lld rezultat."
+                  "value": "Se afișează doar %lld rezultat."
                 }
               },
               "few": {
@@ -54010,7 +54010,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Показан первый %lld результат."
+                  "value": "Показан %lld результат."
                 }
               },
               "few": {
@@ -54040,7 +54040,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Visar det första %lld resultatet."
+                  "value": "Visar %lld resultat."
                 }
               },
               "other": {
@@ -54058,7 +54058,7 @@
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "กำลังแสดง %lld ผลลัพธ์แรก"
+                  "value": "กำลังแสดงผลลัพธ์ %lld รายการแรก"
                 }
               }
             }
@@ -57519,7 +57519,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "يوجد بالفعل %lld عنصر في هذا المجلد."
+                  "value": "يوجد بالفعل عنصران (%lld) في هذا المجلد."
                 }
               },
               "few": {
@@ -57687,7 +57687,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld פריט כבר קיים בתיקייה הזו."
+                  "value": "פריט %lld כבר קיים בתיקייה הזו."
                 }
               },
               "two": {
@@ -57939,7 +57939,7 @@
               "many": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld объектов уже существуют в этой папке."
+                  "value": "%lld объектов уже существует в этой папке."
                 }
               },
               "other": {
@@ -59936,7 +59936,7 @@
                   "two": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "تم نسخ %arg عنصر، وتم تخطي %2$lld"
+                      "value": "تم نسخ عنصرين (%arg)، وتم تخطي %2$lld"
                     }
                   },
                   "few": {
@@ -60184,7 +60184,7 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "%arg פריט הועתק, %2$lld דולגו"
+                      "value": "פריט %arg הועתק, %2$lld דולגו"
                     }
                   },
                   "two": {
@@ -61710,7 +61710,7 @@
                   "two": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "تم نقل %arg عنصر، وتم تخطي %2$lld"
+                      "value": "تم نقل عنصرين (%arg)، وتم تخطي %2$lld"
                     }
                   },
                   "few": {
@@ -61958,7 +61958,7 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "%arg פריט הועבר, %2$lld דולגו"
+                      "value": "פריט %arg הועבר, %2$lld דולגו"
                     }
                   },
                   "two": {
@@ -62863,7 +62863,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Эта аккаунт входит через единый вход и пока не имеет пароля. Добавьте его, чтобы также входить с помощью адреса эл. почты или имени пользователя."
+            "value": "Этот аккаунт входит через единый вход и пока не имеет пароля. Добавьте его, чтобы также входить с помощью адреса эл. почты или имени пользователя."
           }
         },
         "sv": {
@@ -62875,7 +62875,7 @@
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "บัญชีนี้เข้าสู่ระบบด้วยการเข้าสู่ระบบครั้งเดียวและยังไม่มีรหัสผ่าน เพิ่มรหัสผ่านเพื่อให้เข้าสู่ระบบด้วยที่อยู่อีเมลหรือชื่อผู้ใช้ได้ด้วย"
+            "value": "บัญชีนี้ใช้การเข้าสู่ระบบครั้งเดียว (SSO) และยังไม่มีรหัสผ่าน เพิ่มรหัสผ่านเพื่อให้เข้าสู่ระบบด้วยที่อยู่อีเมลหรือชื่อผู้ใช้ได้ด้วย"
           }
         },
         "tr": {
@@ -66282,7 +66282,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo eliminar el certificado de este dispositivo."
+            "value": "No se ha podido eliminar el certificado de este dispositivo."
           }
         },
         "fi": {
@@ -66467,7 +66467,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo guardar el certificado en este dispositivo."
+            "value": "No se ha podido guardar el certificado en este dispositivo."
           }
         },
         "fi": {
@@ -66652,7 +66652,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo leer ese archivo."
+            "value": "No se ha podido leer ese archivo."
           }
         },
         "fi": {
@@ -71289,7 +71289,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Retirer les terminés"
+            "value": "Effacer les terminés"
           }
         },
         "he": {
@@ -74237,7 +74237,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo cargar"
+            "value": "No se ha podido cargar"
           }
         },
         "fi": {
@@ -76780,7 +76780,7 @@
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "重置篩選"
+            "value": "重設篩選"
           }
         }
       }
@@ -77382,7 +77382,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo guardar. Inténtalo de nuevo."
+            "value": "No se ha podido guardar. Inténtalo de nuevo."
           }
         },
         "fi": {
@@ -77567,7 +77567,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo guardar"
+            "value": "No se ha podido guardar"
           }
         },
         "fi": {
@@ -87432,7 +87432,7 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ikke klarer"
+            "value": "Ikke stol på"
           }
         },
         "nl": {
@@ -87474,7 +87474,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lita inte på servern"
+            "value": "Lita inte på"
           }
         },
         "th": {
@@ -87838,7 +87838,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Оставить кеш"
+            "value": "Оставить кэш"
           }
         },
         "sv": {
@@ -89592,7 +89592,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Conservar passkeys"
+            "value": "Conservar llaves de acceso"
           }
         },
         "fi": {
@@ -89604,7 +89604,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Garder les passkeys"
+            "value": "Garder les clés d’accès"
           }
         },
         "he": {
@@ -89670,13 +89670,13 @@
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manter passkeys"
+            "value": "Manter chaves de acesso"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manter passkeys"
+            "value": "Manter chaves de acesso"
           }
         },
         "ro": {
@@ -89712,7 +89712,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Залишити ключі допуску"
+            "value": "Залишити ключі доступу"
           }
         },
         "vi": {
@@ -92105,7 +92105,7 @@
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "คงการเข้าสู่ระบบ"
+            "value": "อยู่ในระบบต่อ"
           }
         },
         "tr": {
@@ -93691,7 +93691,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "جارٍ تنزيل %lld عنصر"
+                  "value": "جارٍ تنزيل عنصرين (%lld)"
                 }
               },
               "few": {
@@ -93991,13 +93991,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld item downloaden"
+                  "value": "%lld item wordt gedownload"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld items downloaden"
+                  "value": "%lld items worden gedownload"
                 }
               }
             }
@@ -94347,7 +94347,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ downloaden"
+            "value": "%@ wordt gedownload"
           }
         },
         "pl": {
@@ -94729,7 +94729,7 @@
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cancelar todas as transferências recebidas"
+            "value": "Cancelar todas as transferências"
           }
         },
         "pt-BR": {
@@ -95391,7 +95391,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo descargar este archivo."
+            "value": "No se ha podido descargar este archivo."
           }
         },
         "fi": {
@@ -96131,7 +96131,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo añadir a Fotos."
+            "value": "No se ha podido añadir a Fotos."
           }
         },
         "fi": {
@@ -96313,7 +96313,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "تم حفظ %lld عنصر في التنزيلات"
+                  "value": "تم حفظ عنصرين (%lld) في التنزيلات"
                 }
               },
               "few": {
@@ -96343,25 +96343,25 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld položka uložena do Stažených"
+                  "value": "%lld položka uložena do složky Stažené"
                 }
               },
               "few": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld položky uloženy do Stažených"
+                  "value": "%lld položky uloženy do složky Stažené"
                 }
               },
               "many": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld položky uloženo do Stažených"
+                  "value": "%lld položky uloženo do složky Stažené"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld položek uloženo do Stažených"
+                  "value": "%lld položek uloženo do složky Stažené"
                 }
               }
             }
@@ -96481,7 +96481,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld פריט נשמר בהורדות"
+                  "value": "פריט %lld נשמר בהורדות"
                 }
               },
               "two": {
@@ -96721,25 +96721,25 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld объект сохранён в Загрузках"
+                  "value": "%lld объект сохранён в «Загрузках»"
                 }
               },
               "few": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld объекта сохранены в Загрузках"
+                  "value": "%lld объекта сохранены в «Загрузках»"
                 }
               },
               "many": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld объектов сохранены в Загрузках"
+                  "value": "%lld объектов сохранено в «Загрузках»"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld объекта сохранено в Загрузках"
+                  "value": "%lld объекта сохранено в «Загрузках»"
                 }
               }
             }
@@ -96769,7 +96769,7 @@
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "บันทึก %lld รายการไปที่ดาวน์โหลดแล้ว"
+                  "value": "บันทึก %lld รายการไปที่โฟลเดอร์ดาวน์โหลดแล้ว"
                 }
               }
             }
@@ -96841,7 +96841,7 @@
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld 个项目已保存到下载"
+                  "value": "%lld 个项目保存到“下载”"
                 }
               }
             }
@@ -96999,7 +96999,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Сохранено в Загрузках"
+            "value": "Сохранено в «Загрузках»"
           }
         },
         "sv": {
@@ -97035,7 +97035,7 @@
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "已保存到下载"
+            "value": "保存到“下载”"
           }
         },
         "zh-TW": {
@@ -97184,7 +97184,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Загружено"
+            "value": "Скачано"
           }
         },
         "sv": {
@@ -98013,7 +98013,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo completar esa acción."
+            "value": "No se ha podido completar esa acción."
           }
         },
         "fi": {
@@ -100741,7 +100741,7 @@
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "「%@」會把資料夾從所有列表和搜尋中移除。"
+            "value": "「%@」會把資料夾從所有清單和搜尋中移除。"
           }
         }
       }
@@ -105992,7 +105992,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "थोड़ी देर में फिर से प्रयास करें। अगर ऐसा होता रहे, तो नीचे दिए विवरण सर्वर के एडमिन की मदद करेंगे।"
+            "value": "थोड़ी देर में फिर से कोशिश करें। अगर ऐसा होता रहे, तो नीचे दिए विवरण सर्वर के एडमिन की मदद करेंगे।"
           }
         },
         "hu": {
@@ -106153,7 +106153,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo cargar esta lista"
+            "value": "No se ha podido cargar esta lista"
           }
         },
         "fi": {
@@ -106291,7 +106291,7 @@
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "無法載入此列表"
+            "value": "無法載入此清單"
           }
         }
       }
@@ -106893,7 +106893,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo conectar con el servidor"
+            "value": "No se ha podido conectar con el servidor"
           }
         },
         "fi": {
@@ -110593,7 +110593,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo abrir esta carpeta ahora. Puede que el servidor esté ocupado o reiniciándose, así que volver a intentarlo suele funcionar."
+            "value": "No se ha podido abrir esta carpeta ahora. Puede que el servidor esté ocupado o reiniciándose, así que volver a intentarlo suele funcionar."
           }
         },
         "fi": {
@@ -114848,7 +114848,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo conectar con el servidor."
+            "value": "No se ha podido conectar con el servidor."
           }
         },
         "fi": {
@@ -115588,7 +115588,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo comprimir o extraer"
+            "value": "No se ha podido comprimir o extraer"
           }
         },
         "fi": {
@@ -116513,7 +116513,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo eliminar"
+            "value": "No se ha podido eliminar"
           }
         },
         "fi": {
@@ -116698,7 +116698,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo vaciar la papelera"
+            "value": "No se ha podido vaciar la papelera"
           }
         },
         "fi": {
@@ -116883,7 +116883,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudieron actualizar los favoritos"
+            "value": "No se han podido actualizar los favoritos"
           }
         },
         "fi": {
@@ -117253,7 +117253,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo conectar con el servidor."
+            "value": "No se ha podido conectar con el servidor."
           }
         },
         "fi": {
@@ -117438,7 +117438,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo conectar con el servidor. Comprueba tu conexión e inténtalo de nuevo."
+            "value": "No se ha podido conectar con el servidor. Comprueba tu conexión e inténtalo de nuevo."
           }
         },
         "fi": {
@@ -117462,7 +117462,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "सर्वर तक नहीं पहुँचा जा सका। अपना कनेक्शन जाँचें और फिर से प्रयास करें।"
+            "value": "सर्वर तक नहीं पहुँचा जा सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।"
           }
         },
         "hu": {
@@ -117808,7 +117808,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo rehacer"
+            "value": "No se ha podido rehacer"
           }
         },
         "fi": {
@@ -117993,7 +117993,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo actualizar"
+            "value": "No se ha podido actualizar"
           }
         },
         "fi": {
@@ -118178,7 +118178,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo restaurar"
+            "value": "No se ha podido restaurar"
           }
         },
         "fi": {
@@ -119288,7 +119288,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo mover o copiar"
+            "value": "No se ha podido mover o copiar"
           }
         },
         "fi": {
@@ -119473,7 +119473,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo deshacer"
+            "value": "No se ha podido deshacer"
           }
         },
         "fi": {
@@ -123893,7 +123893,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "להסיר %lld מועדף?"
+                  "value": "להסיר מועדף %lld?"
                 }
               },
               "two": {
@@ -124426,13 +124426,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "No se pudo quitar %lld favorito"
+                  "value": "No se ha podido quitar %lld favorito"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "No se pudieron quitar %lld favoritos"
+                  "value": "No se han podido quitar %lld favoritos"
                 }
               }
             }
@@ -124902,7 +124902,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo quitar “%@” de Favoritos"
+            "value": "No se ha podido quitar “%@” de Favoritos"
           }
         },
         "fi": {
@@ -125272,7 +125272,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo guardar el nuevo orden."
+            "value": "No se ha podido guardar el nuevo orden."
           }
         },
         "fi": {
@@ -138222,7 +138222,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo eliminar la versión “%@”"
+            "value": "No se ha podido eliminar la versión “%@”"
           }
         },
         "fi": {
@@ -140144,7 +140144,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie zachowuj tej wersji"
+            "value": "Przestań zachowywać tę wersję"
           }
         },
         "pt": {
@@ -140442,7 +140442,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudieron cargar las versiones. Comprueba la conexión e inténtalo de nuevo."
+            "value": "No se han podido cargar las versiones. Comprueba la conexión e inténtalo de nuevo."
           }
         },
         "fi": {
@@ -145992,7 +145992,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo cargar esta imagen."
+            "value": "No se ha podido cargar esta imagen."
           }
         },
         "fi": {
@@ -146177,7 +146177,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo cargar %@"
+            "value": "No se ha podido cargar %@"
           }
         },
         "fi": {
@@ -148027,7 +148027,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo conectar con %@. Comprueba tu conexión e inténtalo de nuevo."
+            "value": "No se ha podido conectar con %@. Comprueba tu conexión e inténtalo de nuevo."
           }
         },
         "fi": {
@@ -148051,7 +148051,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ तक नहीं पहुँचा जा सका। अपना कनेक्शन जाँचें और फिर से प्रयास करें।"
+            "value": "%@ तक नहीं पहुँचा जा सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।"
           }
         },
         "hu": {
@@ -148308,7 +148308,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Это другая аккаунт. Войдите как %@, чтобы разблокировать, или выйдите."
+            "value": "Это другой аккаунт. Войдите как %@, чтобы разблокировать, или выйдите."
           }
         },
         "sv": {
@@ -149603,7 +149603,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Эта аккаунт заблокирована, и её сеанс завершён. Войдите снова на экране блокировки, чтобы увидеть её настройки и настройки сервера."
+            "value": "Этот аккаунт заблокирован, и её сеанс завершён. Войдите снова на экране блокировки, чтобы увидеть её настройки и настройки сервера."
           }
         },
         "sv": {
@@ -151268,7 +151268,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Для этой аккаунта нужен второй шаг. Введите 6-значный код из приложения-аутентификатора."
+            "value": "Для этого аккаунта нужен второй шаг. Введите 6-значный код из приложения-аутентификатора."
           }
         },
         "sv": {
@@ -152461,7 +152461,7 @@
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Κοινή χρήση αρχείου σύνδεσης"
+            "value": "Κοινή χρήση αρχείου καταγραφής σύνδεσης"
           }
         },
         "es": {
@@ -152545,7 +152545,7 @@
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Partilhar registo de acesso"
+            "value": "Partilhar registo de início de sessão"
           }
         },
         "pt-BR": {
@@ -153488,7 +153488,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Другой человек с таким же именем пользователя уже вошёл на этот сервер. Сначала выйдите из той аккаунта."
+            "value": "Другой человек с таким же именем пользователя уже вошёл на этот сервер. Сначала выйдите из того аккаунта."
           }
         },
         "sv": {
@@ -153971,7 +153971,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "साइन इन पूरा नहीं हुआ। कृपया फिर से प्रयास करें।"
+            "value": "साइन इन पूरा नहीं हुआ। कृपया फिर से कोशिश करें।"
           }
         },
         "hu": {
@@ -154687,7 +154687,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo guardar tu sesión en este dispositivo."
+            "value": "No se ha podido guardar tu sesión en este dispositivo."
           }
         },
         "fi": {
@@ -156191,7 +156191,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "सिंगल साइन-ऑन पूरा नहीं हुआ। कृपया फिर से प्रयास करें।"
+            "value": "सिंगल साइन-ऑन पूरा नहीं हुआ। कृपया फिर से कोशिश करें।"
           }
         },
         "hu": {
@@ -156537,7 +156537,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo conectar con ese servidor. Comprueba la dirección e inténtalo de nuevo."
+            "value": "No se ha podido conectar con ese servidor. Comprueba la dirección e inténtalo de nuevo."
           }
         },
         "fi": {
@@ -156561,7 +156561,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "उस सर्वर तक नहीं पहुँच सके। पता जांचें और फिर से कोशिश करें।"
+            "value": "उस सर्वर तक नहीं पहुँच सके। पता जाँचें और फिर से कोशिश करें।"
           }
         },
         "hu": {
@@ -157295,7 +157295,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "שם או אימייל"
+            "value": "שם משתמש או אימייל"
           }
         },
         "hi": {
@@ -157653,7 +157653,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Katosivatko koodit? Pyydä palvelimen ylläpitäjää nollaamaan kaksivaiheinen tunnistautuminen."
+            "value": "Katosivatko koodit? Pyydä palvelimen ylläpitäjää nollaamaan kaksivaiheinen todennus."
           }
         },
         "fr": {
@@ -157785,7 +157785,7 @@
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "遺失復原碼了嗎？請伺服器管理員重置雙重驗證。"
+            "value": "遺失復原碼了嗎？請伺服器管理員重設雙重驗證。"
           }
         }
       }
@@ -160142,13 +160142,13 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cere adresa web a serverului și contul tău, apoi introdu-le aici."
+            "value": "Cere-le adresa web a serverului și contul tău, apoi introdu-le aici."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Попросите веб-адрес сервера и данные своей аккаунта, затем введите их здесь."
+            "value": "Попросите веб-адрес сервера и данные своего аккаунта, затем введите их здесь."
           }
         },
         "sv": {
@@ -160745,7 +160745,7 @@
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "NextExplorer 會連線到你自己的 NextExplorer 伺服器。管理員負責運行伺服器、建立帳號並與你分享其網址。輸入該網址即可登入。\n\n還沒有伺服器？安裝指南會教你如何自行架設。"
+            "value": "NextExplorer 會連線到你自己的 NextExplorer 伺服器。管理員負責架設並管理伺服器、建立帳號並與你分享其網址。輸入該網址即可登入。\n\n還沒有伺服器？安裝指南會教你如何自行架設。"
           }
         }
       }
@@ -161258,7 +161258,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ваша аккаунт"
+            "value": "Ваш аккаунт"
           }
         },
         "sv": {
@@ -164886,7 +164886,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "कनेक्शन जांचें"
+            "value": "कनेक्शन जाँचें"
           }
         },
         "hu": {
@@ -166993,7 +166993,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Кеш"
+            "value": "Кэш"
           }
         },
         "sv": {
@@ -167178,7 +167178,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Кешированные файлы"
+            "value": "Кэшированные файлы"
           }
         },
         "sv": {
@@ -174578,7 +174578,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Загрузки или скачивания ещё выполняются. Если завершить сейчас, они будут остановлены."
+            "value": "Загрузки на сервер или скачивания ещё выполняются. Если завершить сейчас, они будут остановлены."
           }
         },
         "sv": {
@@ -177257,7 +177257,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo abrir el editor"
+            "value": "No se ha podido abrir el editor"
           }
         },
         "fi": {
@@ -178737,7 +178737,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo completar la descarga sin conexión."
+            "value": "No se ha podido completar la descarga sin conexión."
           }
         },
         "fi": {
@@ -179388,7 +179388,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ничего не загружено для офлайн-доступа."
+            "value": "Ничего не скачано для офлайн-доступа."
           }
         },
         "sv": {
@@ -179573,7 +179573,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Пока ничего не загружено"
+            "value": "Пока ничего не скачано"
           }
         },
         "sv": {
@@ -182064,7 +182064,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "إزالة %lld عنصر من هذا الجهاز؟"
+                  "value": "إزالة عنصرين (%lld) من هذا الجهاز؟"
                 }
               },
               "few": {
@@ -182160,13 +182160,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Κατάργηση %lld στοιχείου από αυτή τη συσκευή;"
+                  "value": "Κατάργηση %lld στοιχείου από αυτήν τη συσκευή;"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Κατάργηση %lld στοιχείων από αυτή τη συσκευή;"
+                  "value": "Κατάργηση %lld στοιχείων από αυτήν τη συσκευή;"
                 }
               }
             }
@@ -182232,7 +182232,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "להסיר %lld פריט מהמכשיר הזה?"
+                  "value": "להסיר פריט %lld מהמכשיר הזה?"
                 }
               },
               "two": {
@@ -182520,7 +182520,7 @@
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "นำ %lld รายการออกจากอุปกรณ์นี้ใช่ไหม"
+                  "value": "นำ %lld รายการออกจากอุปกรณ์นี้หรือไม่"
                 }
               }
             }
@@ -183209,7 +183209,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo actualizar"
+            "value": "No se ha podido actualizar"
           }
         },
         "fi": {
@@ -184874,7 +184874,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo cargar esta carpeta."
+            "value": "No se ha podido cargar esta carpeta."
           }
         },
         "fi": {
@@ -185065,7 +185065,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pidä offline-tilassa"
+            "value": "Säilytä offline-käyttöön"
           }
         },
         "fr": {
@@ -185250,7 +185250,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pidä tiedostot offline-tilassa"
+            "value": "Säilytä tiedostoja offline-käyttöön"
           }
         },
         "fr": {
@@ -185620,7 +185620,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mitään ei ole vielä saatavilla offline-tilassa. Valitse tiedostolle tai kansiolle ”Pidä offline-tilassa”."
+            "value": "Mitään ei ole vielä saatavilla offline-tilassa. Valitse tiedostolle tai kansiolle ”Säilytä offline-käyttöön”."
           }
         },
         "fr": {
@@ -186450,7 +186450,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Будет загружено, когда вы снова будете в сети"
+            "value": "Скачается, когда вы снова будете в сети"
           }
         },
         "sv": {
@@ -186539,7 +186539,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo abrir este archivo."
+            "value": "No se ha podido abrir este archivo."
           }
         },
         "fi": {
@@ -192644,7 +192644,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo compartir este archivo"
+            "value": "No se ha podido compartir este archivo"
           }
         },
         "fi": {
@@ -192847,7 +192847,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "רק כשהאפליקציה מופעל מחדש"
+            "value": "רק כשהאפליקציה מופעלת מחדש"
           }
         },
         "hi": {
@@ -193850,7 +193850,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Если выключено, блокировка также удаляет с этого устройства офлайн-файлы и кешированные папки этой аккаунта."
+            "value": "Если выключено, блокировка также удаляет с этого устройства офлайн-файлы и кэшированные папки этого аккаунта."
           }
         },
         "sv": {
@@ -199442,7 +199442,7 @@
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "列表顯示方式"
+            "value": "清單顯示方式"
           }
         }
       }
@@ -200969,7 +200969,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo guardar tu elección en este dispositivo"
+            "value": "No se ha podido guardar tu elección en este dispositivo"
           }
         },
         "fi": {
@@ -201709,7 +201709,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo conectar con el servidor"
+            "value": "No se ha podido conectar con el servidor"
           }
         },
         "fi": {
@@ -205952,7 +205952,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Server-Werkzeuge"
+            "value": "Serverwerkzeuge"
           }
         },
         "el": {
@@ -206567,7 +206567,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "動画のサムネールとプレビューを作成します。"
+            "value": "動画のサムネイルとプレビューを作成します。"
           }
         },
         "ko": {
@@ -207492,7 +207492,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "サーバーがサムネール、検索、アーカイブに使う任意のプログラムです。"
+            "value": "サーバーがサムネイル、検索、アーカイブに使う任意のプログラムです。"
           }
         },
         "ko": {
@@ -207617,7 +207617,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Server-Werkzeuge sind nur für Administratoren verfügbar."
+            "value": "Serverwerkzeuge sind nur für Administratoren verfügbar."
           }
         },
         "el": {
@@ -207952,7 +207952,7 @@
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@, %2$@, 使用中的帳號"
+            "value": "%1$@，%2$@，使用中的帳號"
           }
         }
       }
@@ -207999,7 +207999,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudieron cambiar tus cuentas ahora mismo. Inténtalo de nuevo."
+            "value": "No se han podido cambiar tus cuentas ahora mismo. Inténtalo de nuevo."
           }
         },
         "fi": {
@@ -209897,7 +209897,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "このアカウントのオフラインで使用するキャッシュ済みのプレビュー、サムネール、保存済みフォルダリストを消去します。ほかのアカウントとサーバーには影響しません。"
+            "value": "このアカウントのオフラインで使用するキャッシュ済みのプレビュー、サムネイル、保存済みフォルダリストを消去します。ほかのアカウントとサーバーには影響しません。"
           }
         },
         "ko": {
@@ -209945,7 +209945,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Это очистит кешированные превью, миниатюры и сохранённые списки папок этой аккаунта для офлайн-режима. Другие аккаунты и сервер не затрагиваются."
+            "value": "Это очистит кэшированные превью, миниатюры и сохранённые списки папок этого аккаунта для офлайн-режима. Другие аккаунты и сервер не затрагиваются."
           }
         },
         "sv": {
@@ -209987,7 +209987,7 @@
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "這會清除此帳號用於離線的快取預覽、縮圖和已儲存的資料夾列表。其他帳號和伺服器不受影響。"
+            "value": "這會清除此帳號用於離線的快取預覽、縮圖和已儲存的資料夾清單。其他帳號和伺服器不受影響。"
           }
         }
       }
@@ -210130,7 +210130,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Очистить кеш?"
+            "value": "Очистить кэш?"
           }
         },
         "sv": {
@@ -211150,7 +211150,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tehnyt ❤️:lla Phillip Maizza"
+            "value": "Tehnyt rakkaudella ❤️ Phillip Maizza"
           }
         },
         "fr": {
@@ -212392,7 +212392,7 @@
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "檔案列表"
+            "value": "檔案清單"
           }
         }
       }
@@ -216235,7 +216235,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Очистить кеш"
+            "value": "Очистить кэш"
           }
         },
         "sv": {
@@ -218962,7 +218962,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "サムネール"
+            "value": "サムネイル"
           }
         },
         "ko": {
@@ -224834,7 +224834,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo cerrar la sesión en este momento. Inténtalo de nuevo."
+            "value": "No se ha podido cerrar la sesión en este momento. Inténtalo de nuevo."
           }
         },
         "fi": {
@@ -225252,7 +225252,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@をログアウトしますか？"
+            "value": "%@からログアウトしますか？"
           }
         },
         "ko": {
@@ -225855,7 +225855,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Очистка кеша влияет только на это устройство; на сервере ничего не меняется."
+            "value": "Очистка кэша влияет только на это устройство; на сервере ничего не меняется."
           }
         },
         "sv": {
@@ -226040,7 +226040,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Очистка кеша затрагивает только этот Mac; на сервере ничего не меняется."
+            "value": "Очистка кэша затрагивает только этот Mac; на сервере ничего не меняется."
           }
         },
         "sv": {
@@ -226869,7 +226869,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo cambiar de cuenta en este momento. Inténtalo de nuevo."
+            "value": "No se ha podido cambiar de cuenta en este momento. Inténtalo de nuevo."
           }
         },
         "fi": {
@@ -229507,7 +229507,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "サムネールを表示"
+            "value": "サムネイルを表示"
           }
         },
         "ko": {
@@ -231405,7 +231405,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Выберите, какая аккаунт получит файлы."
+            "value": "Выберите, какой аккаунт получит файлы."
           }
         },
         "sv": {
@@ -231864,7 +231864,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo leer."
+            "value": "No se ha podido leer."
           }
         },
         "fi": {
@@ -232419,7 +232419,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo preparar."
+            "value": "No se ha podido preparar."
           }
         },
         "fi": {
@@ -233341,7 +233341,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "افتح NextExplorer لرفع %lld ملف كبير."
+                  "value": "افتح NextExplorer لرفع ملفين كبيرين (%lld)."
                 }
               },
               "few": {
@@ -233509,7 +233509,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "פתחו את NextExplorer כדי להעלות קובץ גדול %lld."
+                  "value": "פתחו את NextExplorer כדי להעלות קובץ גדול אחד (%lld)."
                 }
               },
               "two": {
@@ -234116,7 +234116,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudieron preparar los archivos para subirlos."
+            "value": "No se han podido preparar los archivos para subirlos."
           }
         },
         "fi": {
@@ -234486,7 +234486,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudieron preparar estos archivos:"
+            "value": "No se han podido preparar estos archivos:"
           }
         },
         "fi": {
@@ -234668,7 +234668,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "لم يتم رفع %lld ملف. ليست لديك صلاحية إضافة ملفات إلى هذا المجلد."
+                  "value": "لم يتم رفع ملفين (%lld). ليست لديك صلاحية إضافة ملفات إلى هذا المجلد."
                 }
               },
               "few": {
@@ -234836,7 +234836,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld קובץ לא הועלה. אין לכם הרשאה להוסיף קבצים לתיקייה הזו."
+                  "value": "קובץ %lld לא הועלה. אין לכם הרשאה להוסיף קבצים לתיקייה הזו."
                 }
               },
               "two": {
@@ -235255,7 +235255,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "لم يتم رفع %lld ملف. فشل الاتصال. حاول مرة أخرى عند عودة الاتصال."
+                  "value": "لم يتم رفع ملفين (%lld). فشل الاتصال. حاول مرة أخرى عند عودة الاتصال."
                 }
               },
               "few": {
@@ -235423,7 +235423,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld קובץ לא הועלה. החיבור נכשל. נסו שוב כשתחזרו להיות מקוונים."
+                  "value": "קובץ %lld לא הועלה. החיבור נכשל. נסו שוב כשתחזרו להיות מקוונים."
                 }
               },
               "two": {
@@ -235842,7 +235842,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "تعذّر رفع %lld ملف."
+                  "value": "تعذّر رفع ملفين (%lld)."
                 }
               },
               "few": {
@@ -236010,7 +236010,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "לא ניתן היה להעלות %lld קובץ."
+                  "value": "לא ניתן היה להעלות קובץ %lld."
                 }
               },
               "two": {
@@ -236429,7 +236429,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "لم يتم رفع %lld ملف. نفدت مساحة التخزين على الخادم."
+                  "value": "لم يتم رفع ملفين (%lld). نفدت مساحة التخزين على الخادم."
                 }
               },
               "few": {
@@ -236597,7 +236597,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld קובץ לא הועלה. אזל מקום האחסון בשרת."
+                  "value": "קובץ %lld לא הועלה. אזל מקום האחסון בשרת."
                 }
               },
               "two": {
@@ -237010,13 +237010,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "لم يتم رفع %lld ملف. اتصال الخادم يرفض ملفات بهذا الحجم. شاركها مرة أخرى وسيرسلها NextExplorer على أجزاء."
+                  "value": "لم يتم رفع %lld ملف. اتصال الخادم يرفض ملفات بهذا الحجم. شاركه مرة أخرى وسيرسله NextExplorer على أجزاء."
                 }
               },
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "لم يتم رفع %lld ملف. اتصال الخادم يرفض ملفات بهذا الحجم. شاركها مرة أخرى وسيرسلها NextExplorer على أجزاء."
+                  "value": "لم يتم رفع ملفين (%lld). اتصال الخادم يرفض ملفات بهذا الحجم. شاركهما مرة أخرى وسيرسلهما NextExplorer على أجزاء."
                 }
               },
               "few": {
@@ -237046,7 +237046,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld soubor se nenahrál. Připojení k serveru takto velké soubory odmítá. Sdílejte je znovu a NextExplorer je odešle po částech."
+                  "value": "%lld soubor se nenahrál. Připojení k serveru takto velké soubory odmítá. Sdílejte ho znovu a NextExplorer ho odešle po částech."
                 }
               },
               "few": {
@@ -237130,7 +237130,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld archivo no se subió. La conexión con tu servidor rechaza archivos tan grandes. Compártelos de nuevo y NextExplorer los enviará por partes."
+                  "value": "%lld archivo no se subió. La conexión con tu servidor rechaza archivos tan grandes. Compártelo de nuevo y NextExplorer lo enviará por partes."
                 }
               },
               "other": {
@@ -237166,7 +237166,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld fichier n’a pas été importé. La connexion à votre serveur refuse les fichiers de cette taille. Partagez-les de nouveau et NextExplorer les importera par morceaux."
+                  "value": "%lld fichier n’a pas été importé. La connexion à votre serveur refuse les fichiers de cette taille. Partagez-le de nouveau et NextExplorer l’importera par morceaux."
                 }
               },
               "other": {
@@ -237184,7 +237184,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld קובץ לא הועלה. חיבור השרת שלכם דוחה קבצים גדולים כל כך. שתפו אותם שוב ו־NextExplorer ישלח אותם בחלקים."
+                  "value": "קובץ %lld לא הועלה. חיבור השרת שלכם דוחה קבצים גדולים כל כך. שתפו אותו שוב ו־NextExplorer ישלח אותו בחלקים."
                 }
               },
               "two": {
@@ -237208,7 +237208,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld फ़ाइल अपलोड नहीं हुई। आपके सर्वर का कनेक्शन इतनी बड़ी फ़ाइलें मना करता है। इन्हें फिर से शेयर करें, NextExplorer इन्हें हिस्सों में भेजेगा।"
+                  "value": "%lld फ़ाइल अपलोड नहीं हुई। आपके सर्वर का कनेक्शन इतनी बड़ी फ़ाइलें मना करता है। इसे फिर से शेयर करें, NextExplorer इसे हिस्सों में भेजेगा।"
                 }
               },
               "other": {
@@ -237256,7 +237256,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld file non è stato caricato. La connessione al tuo server rifiuta file così grandi. Condividili di nuovo e NextExplorer li invierà a blocchi."
+                  "value": "%lld file non è stato caricato. La connessione al tuo server rifiuta file così grandi. Condividilo di nuovo e NextExplorer lo invierà a blocchi."
                 }
               },
               "other": {
@@ -237316,7 +237316,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld bestand is niet geüpload. De verbinding met je server weigert zulke grote bestanden. Deel ze opnieuw en NextExplorer verstuurt ze in delen."
+                  "value": "%lld bestand is niet geüpload. De verbinding met je server weigert zulke grote bestanden. Deel het opnieuw en NextExplorer verstuurt het in delen."
                 }
               },
               "other": {
@@ -237334,7 +237334,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld plik nie został przesłany. Połączenie z serwerem odrzuca tak duże pliki. Udostępnij je ponownie, a NextExplorer wyśle je w częściach."
+                  "value": "%lld plik nie został przesłany. Połączenie z serwerem odrzuca tak duże pliki. Udostępnij go ponownie, a NextExplorer wyśle go w częściach."
                 }
               },
               "few": {
@@ -237364,7 +237364,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld ficheiro não foi enviado. A ligação ao seu servidor recusa ficheiros tão grandes. Partilhe-os novamente e o NextExplorer envia-os por partes."
+                  "value": "%lld ficheiro não foi enviado. A ligação ao seu servidor recusa ficheiros tão grandes. Partilhe-o novamente e o NextExplorer envia-o por partes."
                 }
               },
               "other": {
@@ -237400,7 +237400,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld fișier nu a fost încărcat. Conexiunea la server refuză fișiere atât de mari. Partajează-le din nou și NextExplorer le trimite în bucăți."
+                  "value": "%lld fișier nu a fost încărcat. Conexiunea la server refuză fișiere atât de mari. Partajează-l din nou și NextExplorer îl trimite în bucăți."
                 }
               },
               "few": {
@@ -237424,7 +237424,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld файл не загружен. Соединение с сервером отклоняет такие большие файлы. Поделитесь ими снова, и NextExplorer загрузит их по частям."
+                  "value": "%lld файл не загружен. Соединение с сервером отклоняет такие большие файлы. Поделитесь им снова, и NextExplorer загрузит его по частям."
                 }
               },
               "few": {
@@ -237454,7 +237454,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld fil laddades inte upp. Anslutningen till din server nekar så stora filer. Dela dem igen så skickar NextExplorer dem i delar."
+                  "value": "%lld fil laddades inte upp. Anslutningen till din server nekar så stora filer. Dela den igen så skickar NextExplorer den i delar."
                 }
               },
               "other": {
@@ -237502,7 +237502,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld файл не вивантажено. З’єднання із сервером відхиляє такі великі файли. Поділіться ними знову, і NextExplorer надішле їх частинами."
+                  "value": "%lld файл не вивантажено. З’єднання із сервером відхиляє такі великі файли. Поділіться ним знову, і NextExplorer надішле його частинами."
                 }
               },
               "few": {
@@ -237603,7 +237603,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "لم يتم رفع %lld ملف. سجّل الدخول، ثم حاول مرة أخرى."
+                  "value": "لم يتم رفع ملفين (%lld). سجّل الدخول، ثم حاول مرة أخرى."
                 }
               },
               "few": {
@@ -237771,7 +237771,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld קובץ לא הועלה. התחברו ונסו שוב."
+                  "value": "קובץ %lld לא הועלה. התחברו ונסו שוב."
                 }
               },
               "two": {
@@ -237795,13 +237795,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld फ़ाइल अपलोड नहीं हुई। साइन इन करें, फिर से प्रयास करें।"
+                  "value": "%lld फ़ाइल अपलोड नहीं हुई। साइन इन करें, फिर से कोशिश करें।"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld फ़ाइलें अपलोड नहीं हुईं। साइन इन करें, फिर से प्रयास करें।"
+                  "value": "%lld फ़ाइलें अपलोड नहीं हुईं। साइन इन करें, फिर से कोशिश करें।"
                 }
               }
             }
@@ -240595,7 +240595,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "تم رفع %lld ملف إلى «%@»."
+                  "value": "تم رفع ملفين (%lld) إلى «%@»."
                 }
               },
               "few": {
@@ -240763,7 +240763,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld קובץ הועלה אל ״%@״."
+                  "value": "קובץ %lld הועלה אל ״%@״."
                 }
               },
               "two": {
@@ -242761,7 +242761,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Откройте NextExplorer и загрузите файлы снова."
+            "value": "Откройте NextExplorer и поделитесь файлами ещё раз."
           }
         },
         "sv": {
@@ -242850,7 +242850,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo reintentar"
+            "value": "No se ha podido reintentar"
           }
         },
         "fi": {
@@ -242874,7 +242874,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "फिर से प्रयास नहीं हो सका"
+            "value": "फिर से कोशिश नहीं हो सकी"
           }
         },
         "hu": {
@@ -244330,7 +244330,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo conectar con %@. La subida empieza cuando el servidor responda."
+            "value": "No se ha podido conectar con %@. La subida empieza cuando el servidor responda."
           }
         },
         "fi": {
@@ -247102,7 +247102,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "متبقٍ %lld يوم"
+                  "value": "متبقٍ يومان (%lld)"
                 }
               },
               "few": {
@@ -247270,7 +247270,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "נותר %lld יום"
+                  "value": "נותר יום אחד (%lld)"
                 }
               },
               "two": {
@@ -249909,7 +249909,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld تنزيل"
+                  "value": "تنزيلان (%lld)"
                 }
               },
               "few": {
@@ -250077,7 +250077,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld הורדה"
+                  "value": "הורדה %lld"
                 }
               },
               "two": {
@@ -250529,7 +250529,7 @@
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ossza meg egy fájlt vagy mappát, hogy itt lássa a linkjét."
+            "value": "Osszon meg egy fájlt vagy mappát, hogy itt lássa a linkjét."
           }
         },
         "id": {
@@ -251791,7 +251791,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "تمت التصفية حسب %lld شخص"
+                  "value": "تمت التصفية حسب شخصين (%lld)"
                 }
               },
               "few": {
@@ -253118,7 +253118,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld عنصر"
+                  "value": "عنصران (%lld)"
                 }
               },
               "few": {
@@ -253286,7 +253286,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld פריט"
+                  "value": "פריט %lld"
                 }
               },
               "two": {
@@ -257193,67 +257193,67 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "لم يحدث بعد"
+            "value": "لم يُفتح بعد"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nikdy"
+            "value": "Zatím ne"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aldrig"
+            "value": "Ikke endnu"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie"
+            "value": "Noch nicht"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ποτέ"
+            "value": "Όχι ακόμη"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nunca"
+            "value": "Todavía no"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ei koskaan"
+            "value": "Ei vielä"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jamais"
+            "value": "Pas encore"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "אף פעם"
+            "value": "עדיין לא"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "कभी नहीं"
+            "value": "अभी तक नहीं"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Még soha"
+            "value": "Még nem"
           }
         },
         "id": {
@@ -257265,67 +257265,67 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mai"
+            "value": "Non ancora"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "まだなし"
+            "value": "まだありません"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "없음"
+            "value": "아직 없음"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aldri"
+            "value": "Ikke ennå"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nooit"
+            "value": "Nog niet"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nigdy"
+            "value": "Jeszcze nie"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nunca"
+            "value": "Ainda não"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nunca"
+            "value": "Ainda não"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Niciodată"
+            "value": "Încă nu"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ещё не было"
+            "value": "Ещё не открывали"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aldrig"
+            "value": "Inte än"
           }
         },
         "th": {
@@ -257337,31 +257337,31 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hiç"
+            "value": "Henüz değil"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ще не було"
+            "value": "Ще не відкривали"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chưa từng"
+            "value": "Chưa mở"
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "从未"
+            "value": "尚未打开"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "從未"
+            "value": "尚未開啟"
           }
         }
       }
@@ -257504,7 +257504,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Для открытия не нужна аккаунт"
+            "value": "Для открытия не нужен аккаунт"
           }
         },
         "sv": {
@@ -258330,7 +258330,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld شخص"
+                  "value": "شخصان (%lld)"
                 }
               },
               "few": {
@@ -258498,7 +258498,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld אדם"
+                  "value": "אדם %lld"
                 }
               },
               "two": {
@@ -260212,7 +260212,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld رابط"
+                  "value": "رابطان (%lld)"
                 }
               },
               "few": {
@@ -260380,7 +260380,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld קישור"
+                  "value": "קישור %lld"
                 }
               },
               "two": {
@@ -265821,7 +265821,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "अपना संस्करण रखें, या फ़ाइल फिर से लोड करें और अपने संपादन छोड़ दें। बदला गया संस्करण इतिहास में रहता है।"
+            "value": "अपना संस्करण रखें, या फ़ाइल फिर से लोड करें और अपने संपादन छोड़ दें। बदला गया संस्करण, संस्करण इतिहास में रहता है।"
           }
         },
         "hu": {
@@ -266907,7 +266907,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo cargar este archivo. Comprueba tu conexión e inténtalo de nuevo."
+            "value": "No se ha podido cargar este archivo. Comprueba tu conexión e inténtalo de nuevo."
           }
         },
         "fi": {
@@ -266931,7 +266931,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "यह फ़ाइल लोड नहीं कर सके। अपना कनेक्शन जांचें और फिर से कोशिश करें।"
+            "value": "यह फ़ाइल लोड नहीं कर सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।"
           }
         },
         "hu": {
@@ -267695,7 +267695,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "同時に作成するサムネール"
+            "value": "同時に作成するサムネイル"
           }
         },
         "ko": {
@@ -267880,7 +267880,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "サーバーが一度に生成するサムネールの数。"
+            "value": "サーバーが一度に生成するサムネイルの数。"
           }
         },
         "ko": {
@@ -268065,7 +268065,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "サムネールを生成"
+            "value": "サムネイルを生成"
           }
         },
         "ko": {
@@ -268620,7 +268620,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "生成されるサムネールの最長辺（ピクセル単位）。"
+            "value": "生成されるサムネイルの最長辺（ピクセル単位）。"
           }
         },
         "ko": {
@@ -268805,7 +268805,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "サムネール"
+            "value": "サムネイル"
           }
         },
         "ko": {
@@ -269545,7 +269545,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "サーバーがすべてのクライアント向けに画像サムネールを生成する方法を制御します。"
+            "value": "サーバーがすべてのクライアント向けに画像サムネイルを生成する方法を制御します。"
           }
         },
         "ko": {
@@ -269730,7 +269730,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "サムネール設定は管理者のみが利用できます。"
+            "value": "サムネイル設定は管理者のみが利用できます。"
           }
         },
         "ko": {
@@ -270977,7 +270977,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudieron cargar las opciones de propina. Inténtalo de nuevo."
+            "value": "No se han podido cargar las opciones de propina. Inténtalo de nuevo."
           }
         },
         "fi": {
@@ -272439,7 +272439,7 @@
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bidragyder"
+            "value": "Støtter"
           }
         },
         "de": {
@@ -272475,7 +272475,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "תומכים"
+            "value": "תומך/ת"
           }
         },
         "hi": {
@@ -273645,7 +273645,7 @@
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cancelar todas as transferências recebidas?"
+            "value": "Cancelar todas as transferências?"
           }
         },
         "pt-BR": {
@@ -273848,7 +273848,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Отменить загрузку на сервер?"
+            "value": "Отменить все загрузки?"
           }
         },
         "sv": {
@@ -274888,7 +274888,7 @@
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Επανάληψη όλων"
+            "value": "Επανάληψη όλων των αποτυχημένων"
           }
         },
         "es": {
@@ -274900,7 +274900,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yritä kaikkia uudelleen"
+            "value": "Yritä epäonnistuneita uudelleen"
           }
         },
         "fr": {
@@ -277444,25 +277444,25 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Елементи буде видалено назавжди (кількість: %lld). Цю дію не можна скасувати."
+                  "value": "%lld елемент буде видалено назавжди. Цю дію не можна скасувати."
                 }
               },
               "few": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Елементи буде видалено назавжди (кількість: %lld). Цю дію не можна скасувати."
+                  "value": "%lld елементи буде видалено назавжди. Цю дію не можна скасувати."
                 }
               },
               "many": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Елементи буде видалено назавжди (кількість: %lld). Цю дію не можна скасувати."
+                  "value": "%lld елементів буде видалено назавжди. Цю дію не можна скасувати."
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Елементи буде видалено назавжди (кількість: %lld). Цю дію не можна скасувати."
+                  "value": "%lld елемента буде видалено назавжди. Цю дію не можна скасувати."
                 }
               }
             }
@@ -278687,7 +278687,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "سيُحذف %lld عنصر نهائيًا."
+                  "value": "سيُحذف عنصران (%lld) نهائيًا."
                 }
               },
               "few": {
@@ -278855,7 +278855,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld פריט יימחק לצמיתות."
+                  "value": "פריט %lld יימחק לצמיתות."
                 }
               },
               "two": {
@@ -279674,7 +279674,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Obsah má odkazy ke sdílení (počet: %lld). Dokud je obsah v koši, nefungují, a při obnovení je lze vrátit."
+                  "value": "Obsah má %lld odkaz ke sdílení. Dokud je obsah v koši, odkaz nefunguje a při obnovení ho lze vrátit."
                 }
               },
               "few": {
@@ -279836,13 +279836,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "इस सामग्री का %lld शेयर लिंक है। सामग्री ट्रैश में रहने तक यह काम नहीं करेगा, और रीस्टोर पर इसे वापस लाया जा सकता है।"
+                  "value": "इस सामग्री का %lld शेयर लिंक है। सामग्री ट्रैश में रहने तक यह काम नहीं करेगा, और रीस्टोर करने पर इसे वापस लाया जा सकता है।"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "इस सामग्री के %lld शेयर लिंक हैं। सामग्री ट्रैश में रहने तक ये काम नहीं करेंगे, और रीस्टोर पर इन्हें वापस लाया जा सकता है।"
+                  "value": "इस सामग्री के %lld शेयर लिंक हैं। सामग्री ट्रैश में रहने तक ये काम नहीं करेंगे, और रीस्टोर करने पर इन्हें वापस लाया जा सकता है।"
                 }
               }
             }
@@ -279962,7 +279962,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Ta zawartość ma linki do udostępniania (%lld). Nie działają, dopóki zawartość jest w koszu, i można je przywrócić razem z nią."
+                  "value": "Ta zawartość ma %lld link do udostępniania. Nie działa, dopóki zawartość jest w koszu, i można go przywrócić razem z nią."
                 }
               },
               "few": {
@@ -280172,7 +280172,7 @@
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "此内容有 %lld 个共享链接。内容在回收站中时链接失效，恢复时可以恢复。"
+                  "value": "此内容有 %lld 个共享链接。内容在回收站中时链接会失效；恢复内容时，也可以一并恢复链接。"
                 }
               }
             }
@@ -280184,7 +280184,7 @@
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "此內容有 %lld 個分享連結。內容在垃圾桶中時連結失效，還原時可以還原。"
+                  "value": "此內容有 %lld 個分享連結。內容在垃圾桶中時連結會失效；還原內容時，也可以一併恢復連結。"
                 }
               }
             }
@@ -280231,7 +280231,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "تحتفظ سلة المهملات بالعناصر المحذوفة لمدة تصل إلى %lld يوم حتى يمكن استعادتها."
+                  "value": "تحتفظ سلة المهملات بالعناصر المحذوفة لمدة تصل إلى يومين (%lld) حتى يمكن استعادتها."
                 }
               },
               "few": {
@@ -280399,7 +280399,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "הפח שומר פריטים שנמחקו עד %lld יום, כדי שאפשר יהיה לשחזר אותם."
+                  "value": "הפח שומר פריטים שנמחקו עד יום אחד (%lld), כדי שאפשר יהיה לשחזר אותם."
                 }
               },
               "two": {
@@ -281928,7 +281928,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "يُحذف نهائيًا خلال %lld يوم"
+                  "value": "يُحذف نهائيًا خلال يومين (%lld)"
                 }
               },
               "few": {
@@ -282096,7 +282096,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "יימחק לצמיתות בעוד %lld יום"
+                  "value": "יימחק לצמיתות בעוד יום אחד (%lld)"
                 }
               },
               "two": {
@@ -285196,7 +285196,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "इसे अभी रीस्टोर किया या हटाया जा रहा है। थोड़ी देर में फिर कोशिश करें।"
+            "value": "इसे अभी रीस्टोर किया या हटाया जा रहा है। थोड़ी देर में फिर से कोशिश करें।"
           }
         },
         "hu": {
@@ -286676,7 +286676,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "सर्वर इसे रीस्टोर नहीं कर सका। फिर कोशिश करें।"
+            "value": "सर्वर इसे रीस्टोर नहीं कर सका। फिर से कोशिश करें।"
           }
         },
         "hu": {
@@ -287022,7 +287022,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo abrir esta carpeta."
+            "value": "No se ha podido abrir esta carpeta."
           }
         },
         "fi": {
@@ -289089,7 +289089,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo cargar la papelera."
+            "value": "No se ha podido cargar la papelera."
           }
         },
         "fi": {
@@ -289826,7 +289826,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "هل تريد نقل %lld عنصر إلى سلة المهملات؟"
+                  "value": "هل تريد نقل عنصرين (%lld) إلى سلة المهملات؟"
                 }
               },
               "few": {
@@ -289994,7 +289994,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "להעביר %lld פריט לפח?"
+                  "value": "להעביר פריט %lld לפח?"
                 }
               },
               "two": {
@@ -292145,7 +292145,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo eliminar “%@”"
+            "value": "No se ha podido eliminar “%@”"
           }
         },
         "fi": {
@@ -292917,7 +292917,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo restaurar “%@”"
+            "value": "No se ha podido restaurar “%@”"
           }
         },
         "fi": {
@@ -293472,7 +293472,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo abrir “%@”"
+            "value": "No se ha podido abrir “%@”"
           }
         },
         "fi": {
@@ -296429,7 +296429,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "استعادة %lld عنصر"
+                  "value": "استعادة عنصرين (%lld)"
                 }
               },
               "few": {
@@ -296597,7 +296597,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "שחזור %lld פריט"
+                  "value": "שחזור פריט %lld"
                 }
               },
               "two": {
@@ -297228,7 +297228,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "यहाँ रीस्टोर करें:"
+            "value": "कहाँ रीस्टोर करें"
           }
         },
         "hu": {
@@ -298743,7 +298743,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "K obnovovanému obsahu patřily odkazy ke sdílení (počet: %lld). Od smazání nefungují."
+                  "value": "K obnovovanému obsahu patřil %lld odkaz ke sdílení. Od smazání nefunguje."
                 }
               },
               "few": {
@@ -298929,7 +298929,7 @@
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld megosztási link tartozott ahhoz, amit visszaállít. A törlés óta nem működnek."
+                  "value": "%lld megosztási link tartozott ahhoz, amit visszaállít. A törlés óta nem működik."
                 }
               }
             }
@@ -299031,7 +299031,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Do tego, co przywracasz, należały linki do udostępniania (%lld). Od usunięcia nie działają."
+                  "value": "Do tego, co przywracasz, należał %lld link do udostępniania. Od usunięcia nie działa."
                 }
               },
               "few": {
@@ -299097,19 +299097,19 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld link de partajare aparținea celor pe care le restaurezi. Nu mai funcționează de la ștergere."
+                  "value": "%lld link de partajare aparținea elementelor pe care le restaurezi. Nu mai funcționează de la ștergere."
                 }
               },
               "few": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld linkuri de partajare aparțineau celor pe care le restaurezi. Nu mai funcționează de la ștergere."
+                  "value": "%lld linkuri de partajare aparțineau elementelor pe care le restaurezi. Nu mai funcționează de la ștergere."
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld de linkuri de partajare aparțineau celor pe care le restaurezi. Nu mai funcționează de la ștergere."
+                  "value": "%lld de linkuri de partajare aparțineau elementelor pe care le restaurezi. Nu mai funcționează de la ștergere."
                 }
               }
             }
@@ -299700,7 +299700,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Smazané odkazy ke sdílení: %lld"
+                  "value": "Smazán %lld odkaz ke sdílení"
                 }
               },
               "few": {
@@ -299988,7 +299988,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Usunięte linki do udostępniania: %lld"
+                  "value": "Usunięto %lld link do udostępniania"
                 }
               },
               "few": {
@@ -300472,7 +300472,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Vrácené odkazy ke sdílení: %lld"
+                  "value": "Vrácen %lld odkaz ke sdílení"
                 }
               },
               "few": {
@@ -300760,7 +300760,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Przywrócone linki do udostępniania: %lld"
+                  "value": "Przywrócono %lld link do udostępniania"
                 }
               },
               "few": {
@@ -301029,7 +301029,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "بقي %lld عنصر: وحدة التخزين الخاصة بها غير متاحة."
+                  "value": "بقي عنصران (%lld): وحدة التخزين الخاصة بهما غير متاحة."
                 }
               },
               "few": {
@@ -301197,7 +301197,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld פריט נשאר: הכרך שלו אינו זמין."
+                  "value": "פריט %lld נשאר: הכרך שלו אינו זמין."
                 }
               },
               "two": {
@@ -301801,7 +301801,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "تبقى العناصر لمدة تصل إلى %lld يوم بعد حذفها، أو أقل إذا نفدت مساحة سلة المهملات."
+                  "value": "تبقى العناصر لمدة تصل إلى يومين (%lld) بعد حذفها، أو أقل إذا نفدت مساحة سلة المهملات."
                 }
               },
               "few": {
@@ -301879,13 +301879,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Elemente bleiben nach dem Löschen bis zu %lld Tag, kürzer, wenn der Papierkorb voll wird."
+                  "value": "Elemente bleiben nach dem Löschen bis zu %lld Tag erhalten, kürzer, wenn der Papierkorb voll wird."
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Elemente bleiben nach dem Löschen bis zu %lld Tage, kürzer, wenn der Papierkorb voll wird."
+                  "value": "Elemente bleiben nach dem Löschen bis zu %lld Tage erhalten, kürzer, wenn der Papierkorb voll wird."
                 }
               }
             }
@@ -301969,7 +301969,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "הפריטים נשארים עד %lld יום אחרי המחיקה, או פחות אם נגמר המקום בפח."
+                  "value": "הפריטים נשארים עד יום אחד (%lld) אחרי המחיקה, או פחות אם נגמר המקום בפח."
                 }
               },
               "two": {
@@ -305721,7 +305721,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo eliminar una versión"
+            "value": "No se ha podido eliminar una versión"
           }
         },
         "fi": {
@@ -308502,7 +308502,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enimmäismäärä, jonka roskakori saa viedä taltiolla, 1 ja 90 prosentin väliltä."
+            "value": "Enimmäismäärä, jonka roskakori saa viedä taltiolla, 1-90 %."
           }
         },
         "fr": {
@@ -311110,7 +311110,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "इन स्तरों के बाद हर सप्ताह एक संस्करण रखा जाता है। ऑफ़िस संपादन का एक सत्र एक संस्करण छोड़ता है, और इस अंतराल से अधिक बार नहीं एक चेकपॉइंट। रखे गए संस्करण छँटाई और प्रति फ़ाइल सीमा से मुक्त रहते हैं।"
+            "value": "इन स्तरों के बाद हर सप्ताह एक संस्करण रखा जाता है। ऑफ़िस संपादन का एक सत्र एक संस्करण छोड़ता है, साथ ही इस अंतराल पर अधिकतम एक चेकपॉइंट। रखे गए संस्करण छँटाई और प्रति फ़ाइल सीमा से मुक्त रहते हैं।"
           }
         },
         "hu": {
@@ -311122,7 +311122,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Setelah tingkatan ini, satu versi per minggu dipertahankan. Satu sesi pengeditan Office meninggalkan satu versi, ditambah titik pemeriksaan paling sering sekian. Versi yang Anda pertahankan lolos dari pengurangan dan batas per file."
+            "value": "Setelah tingkatan ini, satu versi per minggu dipertahankan. Satu sesi pengeditan Office meninggalkan satu versi, ditambah titik pemeriksaan paling banyak satu per selang waktu ini. Versi yang Anda pertahankan lolos dari pengurangan dan batas per file."
           }
         },
         "it": {
@@ -311194,7 +311194,7 @@
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "หลังจากขั้นเหล่านี้ จะเก็บหนึ่งเวอร์ชันต่อสัปดาห์ เซสชันแก้ไขของ Office จะทิ้งหนึ่งเวอร์ชัน บวกจุดตรวจสอบอย่างถี่ที่สุดเท่านี้ เวอร์ชันที่คุณเลือกเก็บไว้จะไม่ถูกลดทอนและไม่นับรวมในขีดจำกัดต่อไฟล์"
+            "value": "หลังจากขั้นเหล่านี้ จะเก็บหนึ่งเวอร์ชันต่อสัปดาห์ เซสชันแก้ไขของ Office จะเหลือไว้หนึ่งเวอร์ชัน บวกจุดตรวจสอบอย่างถี่ที่สุดเท่านี้ เวอร์ชันที่คุณเลือกเก็บไว้จะไม่ถูกลดทอนและไม่นับรวมในขีดจำกัดต่อไฟล์"
           }
         },
         "tr": {
@@ -311647,7 +311647,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tarkista arvot: säilytysaika 1 ja 3650 päivän väliltä, osuus 1 ja 90 prosentin väliltä, positiivinen koko tai ei mitään."
+            "value": "Tarkista arvot: säilytysaika 1-3650 päivää, osuus 1-90 %, positiivinen koko tai ei mitään."
           }
         },
         "fr": {
@@ -314052,7 +314052,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tarkista arvot: 1 ja 720 tunnin väliltä, tuntiversiot 1 ja 365 päivän väliltä, päiväversiot 1 ja 3650 päivän väliltä, 1 ja 1000 version väliltä tiedostoa kohti, tarkistuspiste 1 ja 1440 minuutin väliltä."
+            "value": "Tarkista arvot: 1-720 tuntia, tuntiversiot 1-365 päivää, päiväversiot 1-3650 päivää, 1-1000 versiota tiedostoa kohti, tarkistuspiste 1-1440 minuuttia."
           }
         },
         "fr": {
@@ -316589,7 +316589,7 @@
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "複製設定密鑰"
+            "value": "複製設定金鑰"
           }
         }
       }
@@ -316959,7 +316959,7 @@
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "設定密鑰"
+            "value": "設定金鑰"
           }
         }
       }
@@ -317558,7 +317558,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "تبقى %lld رمز استرداد فقط"
+                  "value": "تبقى رمزا استرداد (%lld) فقط"
                 }
               },
               "few": {
@@ -318524,7 +318524,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kaksivaiheinen tunnistautuminen"
+            "value": "Kaksivaiheinen todennus"
           }
         },
         "fr": {
@@ -319079,7 +319079,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kaksivaiheinen tunnistautuminen on päällä"
+            "value": "Kaksivaiheinen todennus on päällä"
           }
         },
         "fr": {
@@ -320004,7 +320004,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Syötä salasanasi poistaaksesi kaksivaiheisen tunnistautumisen käytöstä."
+            "value": "Syötä salasanasi poistaaksesi kaksivaiheisen todennuksen käytöstä."
           }
         },
         "fr": {
@@ -321801,7 +321801,7 @@
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "將密鑰加入你的 App"
+            "value": "將金鑰加入你的 App"
           }
         }
       }
@@ -326872,7 +326872,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "جارٍ رفع %lld ملف"
+                  "value": "جارٍ رفع ملفين (%lld)"
                 }
               },
               "few": {
@@ -327172,13 +327172,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld bestand uploaden"
+                  "value": "%lld bestand wordt geüpload"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld bestanden uploaden"
+                  "value": "%lld bestanden worden geüpload"
                 }
               }
             }
@@ -327528,7 +327528,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ uploaden"
+            "value": "%@ wordt geüpload"
           }
         },
         "pl": {
@@ -328113,7 +328113,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Отменить загрузку на сервер"
+            "value": "Отменить все загрузки"
           }
         },
         "sv": {
@@ -328214,7 +328214,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vider"
+            "value": "Effacer"
           }
         },
         "he": {
@@ -328569,7 +328569,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "تم رفع %lld ملف"
+                  "value": "تم رفع ملفين (%lld)"
                 }
               },
               "few": {
@@ -328737,7 +328737,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld קובץ הועלה"
+                  "value": "קובץ %lld הועלה"
                 }
               },
               "two": {
@@ -329553,7 +329553,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "यहाँ अपलोड करें"
+            "value": "कहाँ अपलोड करें"
           }
         },
         "hu": {
@@ -330824,7 +330824,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo subir este archivo."
+            "value": "No se ha podido subir este archivo."
           }
         },
         "fi": {
@@ -331376,7 +331376,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "تم رفع %lld ملف"
+                  "value": "تم رفع ملفين (%lld)"
                 }
               },
               "few": {
@@ -331544,7 +331544,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld קובץ הועלה"
+                  "value": "קובץ %lld הועלה"
                 }
               },
               "two": {
@@ -334368,7 +334368,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "رفع %lld ملف"
+                  "value": "رفع ملفين (%lld)"
                 }
               },
               "few": {
@@ -335513,7 +335513,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudieron leer esos archivos."
+            "value": "No se han podido leer esos archivos."
           }
         },
         "fi": {
@@ -335695,7 +335695,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "تعذّر تحضير %lld عنصر وتم استبعادها."
+                  "value": "تعذّر تحضير عنصرين (%lld) وتم استبعادهما."
                 }
               },
               "few": {
@@ -335809,13 +335809,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "No se pudo preparar %lld elemento y quedó excluido."
+                  "value": "No se ha podido preparar %lld elemento y quedó excluido."
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "No se pudieron preparar %lld elementos y quedaron excluidos."
+                  "value": "No se han podido preparar %lld elementos y quedaron excluidos."
                 }
               }
             }
@@ -335863,7 +335863,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "לא ניתן היה להכין %lld פריט והוא הושמט."
+                  "value": "לא ניתן היה להכין פריט %lld והוא הושמט."
                 }
               },
               "two": {
@@ -337580,7 +337580,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudieron cargar las carpetas."
+            "value": "No se han podido cargar las carpetas."
           }
         },
         "fi": {
@@ -338320,7 +338320,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo hacer administrador a %@"
+            "value": "No se ha podido hacer administrador a %@"
           }
         },
         "fi": {
@@ -338505,7 +338505,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo actualizar la recuperación de la cuenta"
+            "value": "No se ha podido actualizar la recuperación de la cuenta"
           }
         },
         "fi": {
@@ -338690,7 +338690,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo eliminar a %@"
+            "value": "No se ha podido eliminar a %@"
           }
         },
         "fi": {
@@ -338875,7 +338875,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo quitar el volumen"
+            "value": "No se ha podido quitar el volumen"
           }
         },
         "fi": {
@@ -339985,7 +339985,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quitar passkeys"
+            "value": "Quitar llaves de acceso"
           }
         },
         "fi": {
@@ -339997,7 +339997,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Supprimer les passkeys"
+            "value": "Supprimer les clés d’accès"
           }
         },
         "he": {
@@ -340063,13 +340063,13 @@
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remover passkeys"
+            "value": "Remover chaves de acesso"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remover passkeys"
+            "value": "Remover chaves de acesso"
           }
         },
         "ro": {
@@ -340105,7 +340105,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Вилучити ключі допуску"
+            "value": "Вилучити ключі доступу"
           }
         },
         "vi": {
@@ -340170,7 +340170,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quita todas las passkeys. El usuario puede añadir una nueva tras iniciar sesión de otra forma."
+            "value": "Quita todas las llaves de acceso. El usuario puede añadir una nueva tras iniciar sesión de otra forma."
           }
         },
         "fi": {
@@ -340182,7 +340182,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Supprime toutes les passkeys. L’utilisateur pourra en ajouter une après s’être connecté autrement."
+            "value": "Supprime toutes les clés d’accès. L’utilisateur pourra en ajouter une après s’être connecté autrement."
           }
         },
         "he": {
@@ -340248,13 +340248,13 @@
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remove todas as passkeys. O utilizador pode adicionar uma nova depois de iniciar sessão de outra forma."
+            "value": "Remove todas as chaves de acesso. O utilizador pode adicionar uma nova depois de iniciar sessão de outra forma."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remove todas as passkeys. O usuário pode adicionar uma nova depois de entrar de outra forma."
+            "value": "Remove todas as chaves de acesso. O usuário pode adicionar uma nova depois de entrar de outra forma."
           }
         },
         "ro": {
@@ -340290,7 +340290,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Вилучає всі ключі допуску. Користувач зможе додати новий, увійшовши іншим способом."
+            "value": "Вилучає всі ключі доступу. Користувач зможе додати новий, увійшовши іншим способом."
           }
         },
         "vi": {
@@ -340355,7 +340355,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Passkeys"
+            "value": "Llaves de acceso"
           }
         },
         "fi": {
@@ -340367,7 +340367,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Passkeys"
+            "value": "Clés d’accès"
           }
         },
         "he": {
@@ -340433,13 +340433,13 @@
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Passkeys"
+            "value": "Chaves de acesso"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Passkeys"
+            "value": "Chaves de acesso"
           }
         },
         "ro": {
@@ -340475,7 +340475,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ключі допуску"
+            "value": "Ключі доступу"
           }
         },
         "vi": {
@@ -340863,7 +340863,7 @@
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "重置密碼"
+            "value": "重設密碼"
           }
         }
       }
@@ -341018,7 +341018,7 @@
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ผู้ใช้นี้ไม่มีรหัสผ่านภายในและเข้าสู่ระบบด้วยการเข้าสู่ระบบครั้งเดียวเท่านั้น"
+            "value": "ผู้ใช้นี้ไม่มีรหัสผ่านภายในและใช้การเข้าสู่ระบบครั้งเดียว (SSO) เท่านั้น"
           }
         },
         "tr": {
@@ -343130,7 +343130,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se quitan todas las passkeys de %@. Podrá iniciar sesión con su contraseña o con el inicio de sesión único."
+            "value": "Se quitan todas las llaves de acceso de %@. Podrá iniciar sesión con su contraseña o con el inicio de sesión único."
           }
         },
         "fi": {
@@ -343142,7 +343142,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toutes les passkeys de %@ seront supprimées. La connexion se fera par mot de passe ou authentification unique."
+            "value": "Toutes les clés d’accès de %@ seront supprimées. La connexion se fera par mot de passe ou authentification unique."
           }
         },
         "he": {
@@ -343208,13 +343208,13 @@
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Todas as passkeys de %@ são removidas. A entrada passa a ser feita com a palavra-passe ou com início de sessão único."
+            "value": "Todas as chaves de acesso de %@ são removidas. A entrada passa a ser feita com a palavra-passe ou com início de sessão único."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Todas as passkeys de %@ são removidas. A entrada passa a ser com a senha ou com login único."
+            "value": "Todas as chaves de acesso de %@ são removidas. A entrada passa a ser com a senha ou com login único."
           }
         },
         "ro": {
@@ -343250,7 +343250,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Усі ключі допуску %@ буде вилучено. Для входу знадобиться пароль або єдиний вхід."
+            "value": "Усі ключі доступу %@ буде вилучено. Для входу знадобиться пароль або єдиний вхід."
           }
         },
         "vi": {
@@ -343315,7 +343315,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "¿Eliminar passkeys?"
+            "value": "¿Eliminar llaves de acceso?"
           }
         },
         "fi": {
@@ -343327,7 +343327,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Supprimer les passkeys ?"
+            "value": "Supprimer les clés d’accès ?"
           }
         },
         "he": {
@@ -343393,13 +343393,13 @@
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remover passkeys?"
+            "value": "Remover chaves de acesso?"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remover passkeys?"
+            "value": "Remover chaves de acesso?"
           }
         },
         "ro": {
@@ -343435,7 +343435,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Вилучити ключі допуску?"
+            "value": "Вилучити ключі доступу?"
           }
         },
         "vi": {
@@ -343691,7 +343691,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nollataanko kaksivaiheinen tunnistautuminen?"
+            "value": "Nollataanko kaksivaiheinen todennus?"
           }
         },
         "fr": {
@@ -343823,7 +343823,7 @@
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "要重置雙重驗證嗎？"
+            "value": "要重設雙重驗證嗎？"
           }
         }
       }
@@ -344264,7 +344264,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "फ़ाइलों, शेयरिंग और उपयोगकर्ताओं पर पूर्ण नियंत्रण।"
+            "value": "फ़ाइलों, शेयर लिंक और उपयोगकर्ताओं पर पूर्ण नियंत्रण।"
           }
         },
         "hu": {
@@ -344276,7 +344276,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kendali penuh atas file, tautan berbagi, dan pengguna."
+            "value": "Kontrol penuh atas file, tautan berbagi, dan pengguna."
           }
         },
         "it": {
@@ -346783,7 +346783,7 @@
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "已開啟。如果使用者遺失裝置和復原碼，請重置。"
+            "value": "已開啟。如果使用者遺失裝置和復原碼，請重設。"
           }
         }
       }
@@ -346836,7 +346836,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nollaa kaksivaiheinen tunnistautuminen"
+            "value": "Nollaa kaksivaiheinen todennus"
           }
         },
         "fr": {
@@ -346902,7 +346902,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zresetuj uwierzytelnianie"
+            "value": "Zresetuj uwierzytelnianie dwuskładnikowe"
           }
         },
         "pt": {
@@ -346968,7 +346968,7 @@
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "重置雙重驗證"
+            "value": "重設雙重驗證"
           }
         }
       }
@@ -347021,7 +347021,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kaksivaiheinen tunnistautuminen"
+            "value": "Kaksivaiheinen todennus"
           }
         },
         "fr": {
@@ -349629,7 +349629,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "वॉल्यूम उपयोगकर्ता को डिफ़ॉल्ट शेयर स्थान से बाहर के फ़ोल्डर तक पहुँच देते हैं। वॉल्यूम हटाने से फ़ाइलें कभी नहीं हटतीं।"
+            "value": "वॉल्यूम उपयोगकर्ता को डिफ़ॉल्ट साझा स्थान से बाहर के फ़ोल्डर तक पहुँच देते हैं। वॉल्यूम हटाने से फ़ाइलें कभी नहीं हटतीं।"
           }
         },
         "hu": {
@@ -349999,7 +349999,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "वॉल्यूम के बिना यह उपयोगकर्ता केवल सर्वर के शेयर फ़ोल्डर देखता है।"
+            "value": "वॉल्यूम के बिना यह उपयोगकर्ता केवल सर्वर के साझा फ़ोल्डर देखता है।"
           }
         },
         "hu": {
@@ -350739,7 +350739,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "फ़ाइलों, शेयरिंग और उपयोगकर्ताओं पर पूरा नियंत्रण। ऐप से एडमिन का अधिकार वापस नहीं लिया जा सकता।"
+            "value": "फ़ाइलों, शेयर लिंक और उपयोगकर्ताओं पर पूरा नियंत्रण। ऐप से एडमिन का अधिकार वापस नहीं लिया जा सकता।"
           }
         },
         "hu": {
@@ -354368,7 +354368,7 @@
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "重置密碼"
+            "value": "重設密碼"
           }
         }
       }
@@ -355108,7 +355108,7 @@
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "重置密碼"
+            "value": "重設密碼"
           }
         }
       }
@@ -356820,7 +356820,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Passkeys eliminadas"
+            "value": "Llaves de acceso eliminadas"
           }
         },
         "fi": {
@@ -356832,7 +356832,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Passkeys supprimées"
+            "value": "Clés d’accès supprimées"
           }
         },
         "he": {
@@ -356898,13 +356898,13 @@
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Passkeys removidas"
+            "value": "Chaves de acesso removidas"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Passkeys removidas"
+            "value": "Chaves de acesso removidas"
           }
         },
         "ro": {
@@ -356940,7 +356940,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ключі допуску вилучено"
+            "value": "Ключі доступу вилучено"
           }
         },
         "vi": {
@@ -357381,7 +357381,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kaksivaiheinen tunnistautuminen nollattu"
+            "value": "Kaksivaiheinen todennus nollattu"
           }
         },
         "fr": {
@@ -357513,7 +357513,7 @@
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "已重置雙重驗證"
+            "value": "已重設雙重驗證"
           }
         }
       }
@@ -359222,7 +359222,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "هل تريد حذف %lld إصدار؟"
+                  "value": "هل تريد حذف إصدارين (%lld)؟"
                 }
               },
               "few": {
@@ -359390,7 +359390,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "למחוק %lld גרסה?"
+                  "value": "למחוק גרסה %lld?"
                 }
               },
               "two": {
@@ -360182,7 +360182,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudieron eliminar algunas versiones. Revísalas e inténtalo de nuevo."
+            "value": "No se han podido eliminar algunas versiones. Revísalas e inténtalo de nuevo."
           }
         },
         "fi": {
@@ -360734,7 +360734,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "حذف %lld إصدار"
+                  "value": "حذف إصدارين (%lld)"
                 }
               },
               "few": {
@@ -360902,7 +360902,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "מחיקת %lld גרסה"
+                  "value": "מחיקת גרסה %lld"
                 }
               },
               "two": {
@@ -362070,7 +362070,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kohteet %1$lld ja %2$lld väliltä, yhteensä %3$lld"
+            "value": "%1$lld-%2$lld / %3$lld"
           }
         },
         "fr": {
@@ -365206,7 +365206,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld إصدار"
+                  "value": "إصداران (%lld)"
                 }
               },
               "few": {
@@ -365374,7 +365374,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld גרסה"
+                  "value": "גרסה %lld"
                 }
               },
               "two": {

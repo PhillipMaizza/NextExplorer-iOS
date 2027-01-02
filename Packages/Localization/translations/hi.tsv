@@ -99,7 +99,7 @@ browse.deleteLinkedSharesMany#one	इससे यहाँ इंगित क�
 browse.deleteLinkedSharesMany#other	इससे यहाँ इंगित करने वाले %lld शेयर लिंक भी हट जाते हैं।
 browse.searchNoMatchesInFolder	“%@” के लिए कोई परिणाम नहीं
 browse.searchEverywhere	सभी फ़ोल्डर में खोजें
-browse.searchFailed	खोज नहीं सके। अपना कनेक्शन जांचें और फिर से कोशिश करें।
+browse.searchFailed	खोज नहीं सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।
 browse.progressExtracting	एक्सट्रैक्ट हो रहा है…
 browse.archivePasswordTitle	पासवर्ड आवश्यक है
 browse.archivePasswordMessage	यह संग्रह सुरक्षित है। इसे एक्सट्रैक्ट करने के लिए इसका पासवर्ड दर्ज करें।
@@ -109,9 +109,9 @@ browse.progressCompressing	कंप्रेस किया जा रहा �
 browse.offlineBannerDetail	%@ से सहेजी गई प्रति दिखाई जा रही है
 browse.actionCopy	कॉपी करें
 browse.actionCopyPath	पथ कॉपी करें
-browse.destinationPickerMoveTitle	यहाँ ले जाएँ
+browse.destinationPickerMoveTitle	कहाँ ले जाएँ
 browse.destinationPickerConfirmMove	यहाँ ले जाएँ
-browse.destinationPickerCopyTitle	यहाँ कॉपी करें
+browse.destinationPickerCopyTitle	कहाँ कॉपी करें
 browse.destinationPickerConfirmCopy	यहाँ कॉपी करें
 browse.destinationPickerInside	%@ में
 browse.actionMoveTo	यहाँ ले जाएँ
@@ -192,7 +192,7 @@ uploads.actionUploadFromPhotos	फ़ोटो से अपलोड करे�
 uploads.actionTakePhoto	फ़ोटो या वीडियो लें
 uploads.cameraDeniedTitle	कैमरा एक्सेस आवश्यक
 uploads.cameraDeniedMessage	फ़ोटो या वीडियो लेने के लिए सेटिंग्स में कैमरा एक्सेस की अनुमति दें।
-uploads.destinationTitle	यहाँ अपलोड करें
+uploads.destinationTitle	कहाँ अपलोड करें
 uploads.destinationConfirm	यहाँ अपलोड करें
 uploads.reviewPickFolderHint	इन फ़ाइलों को अपलोड करने के लिए कोई फ़ोल्डर चुनें।
 uploads.destinationRootNotice	रूट फ़ोल्डर में फ़ाइलें अपलोड नहीं की जा सकतीं। अपलोड करने के लिए कोई फ़ोल्डर खोलें।
@@ -267,7 +267,7 @@ shared.canEdit	संपादित कर सकते हैं
 shared.viewOnly	सिर्फ़ देखें
 shared.statusPassword	पासवर्ड
 shared.neverExpires	कभी समाप्त नहीं
-shared.neverOpened	कभी नहीं
+shared.neverOpened	अभी तक नहीं
 shared.expiresUntil	%@ तक
 shared.fromSharer	%@ से
 shared.statusStep	%1$@ · %2$@
@@ -528,7 +528,7 @@ gallery.loadFailedTitle	%@ लोड नहीं हो सका
 gallery.decodeFailed	फ़ाइल खराब हो सकती है या ऐसे फ़ॉर्मेट में हो सकती है जिसे यह Mac नहीं पढ़ सकता।
 gallery.checkConnection	कनेक्शन जाँचें और फिर से कोशिश करें।
 textPreview.saved	सहेजा गया
-textPreview.loadFailed	यह फ़ाइल लोड नहीं कर सके। अपना कनेक्शन जांचें और फिर से कोशिश करें।
+textPreview.loadFailed	यह फ़ाइल लोड नहीं कर सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।
 userManagement.navigationTitle	उपयोगकर्ता प्रबंधन
 userManagement.searchPrompt	उपयोगकर्ता खोजें
 userManagement.createUser	उपयोगकर्ता बनाएँ
@@ -548,7 +548,7 @@ userManagement.createUsernameField	उपयोगकर्ता नाम (व
 userManagement.createUsernamePlaceholder	ईमेल से व्युत्पन्न
 userManagement.createPasswordPlaceholder	कम से कम %lld अक्षर
 userManagement.createGrantAdminToggle	एडमिन बनाएँ
-userManagement.createGrantAdminSubtitle	फ़ाइलों, शेयरिंग और उपयोगकर्ताओं पर पूरा नियंत्रण। ऐप से एडमिन का अधिकार वापस नहीं लिया जा सकता।
+userManagement.createGrantAdminSubtitle	फ़ाइलों, शेयर लिंक और उपयोगकर्ताओं पर पूरा नियंत्रण। ऐप से एडमिन का अधिकार वापस नहीं लिया जा सकता।
 userManagement.createSubmit	उपयोगकर्ता बनाएँ
 userManagement.setPasswordNavigationTitle	पासवर्ड रीसेट करें
 userManagement.setPasswordNewField	नया पासवर्ड
@@ -586,7 +586,7 @@ userDetail.profileUsernamePlaceholder	उपयोगकर्ता नाम
 userDetail.profileEmailField	ईमेल
 userDetail.profileSave	बदलाव सहेजें
 userDetail.roleAdmin	एडमिन
-userDetail.roleAdminSubtitle	फ़ाइलों, शेयरिंग और उपयोगकर्ताओं पर पूर्ण नियंत्रण।
+userDetail.roleAdminSubtitle	फ़ाइलों, शेयर लिंक और उपयोगकर्ताओं पर पूर्ण नियंत्रण।
 userDetail.roleAdminLocked	एडमिन को ऐप से पदावनत नहीं किया जा सकता।
 userDetail.roleMember	सदस्य
 userDetail.roleMemberSubtitle	जिन फ़ाइलों तक पहुँच है, उनका उपयोग कर सकता है।
@@ -602,12 +602,12 @@ userDetail.dangerZoneTitle	खतरा क्षेत्र
 userDetail.dangerZoneSubtitle	किसी उपयोगकर्ता को हटाने से उसका एक्सेस तुरंत रद्द हो जाता है। सर्वर पर उसके स्वामित्व वाली फ़ाइलें नहीं हटाई जातीं।
 userDetail.dangerZoneRemoveUser	उपयोगकर्ता हटाएँ
 userDetail.volumesNone	कोई वॉल्यूम निर्दिष्ट नहीं
-userDetail.volumesNoneSubtitle	वॉल्यूम के बिना यह उपयोगकर्ता केवल सर्वर के शेयर फ़ोल्डर देखता है।
+userDetail.volumesNoneSubtitle	वॉल्यूम के बिना यह उपयोगकर्ता केवल सर्वर के साझा फ़ोल्डर देखता है।
 userDetail.volumesAssign	वॉल्यूम निर्दिष्ट करें
 userDetail.volumeErrorLabelTaken	इस उपयोगकर्ता के पास इस नाम का वॉल्यूम पहले से है।
 userDetail.volumeErrorPathTaken	यह फ़ोल्डर इस उपयोगकर्ता को पहले से असाइन है।
 userDetail.volumeErrorReservedLabel	सर्वर “%@” को अपने लिए रखता है। कोई दूसरा नाम चुनें।
-userDetail.volumesFootnote	वॉल्यूम उपयोगकर्ता को डिफ़ॉल्ट शेयर स्थान से बाहर के फ़ोल्डर तक पहुँच देते हैं। वॉल्यूम हटाने से फ़ाइलें कभी नहीं हटतीं।
+userDetail.volumesFootnote	वॉल्यूम उपयोगकर्ता को डिफ़ॉल्ट साझा स्थान से बाहर के फ़ोल्डर तक पहुँच देते हैं। वॉल्यूम हटाने से फ़ाइलें कभी नहीं हटतीं।
 userDetail.volumeEditAccessibility	%@ संपादित करें
 userDetail.volumeRemoveAccessibility	%@ हटाएँ
 userDetail.removeVolumeTitle	वॉल्यूम हटाएँ?
@@ -654,7 +654,7 @@ previewToolbar.rename	नाम बदलें
 login.serverQuestion	आपके सर्वर का पता क्या है?
 login.otherServerQuestion	दूसरा सर्वर कहाँ है?
 login.checkingServer	सर्वर की जाँच हो रही है
-login.testConnection	कनेक्शन जांचें
+login.testConnection	कनेक्शन जाँचें
 login.passwordField	पासवर्ड
 login.submit	साइन इन करें
 login.plaintextWarning	यह कनेक्शन एन्क्रिप्टेड नहीं है। दूसरे लोग आपका पासवर्ड पढ़ सकते हैं।
@@ -662,7 +662,7 @@ error.sessionExpired	आपका सत्र समाप्त हो गय�
 error.accountsSignedOut	%@ से साइन आउट हो गया
 error.rateLimited	बहुत अधिक अनुरोध। थोड़ी देर में फिर से कोशिश करें।
 error.network	सर्वर तक नहीं पहुँच सके।
-error.offline	सर्वर तक नहीं पहुँचा जा सका। अपना कनेक्शन जाँचें और फिर से प्रयास करें।
+error.offline	सर्वर तक नहीं पहुँचा जा सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।
 error.decoding	सर्वर ने अप्रत्याशित रूप से प्रतिक्रिया दी।
 error.server	सर्वर त्रुटि (%lld)।
 error.forbidden	आपके पास यह करने की अनुमति नहीं है।
@@ -680,8 +680,8 @@ login.portHint	एक पोर्ट जोड़ें, जैसे :3000। 
 login.errorInvalidServer	एक मान्य सर्वर पता दर्ज करें।
 login.errorInvalidCredentials	गलत उपयोगकर्ता नाम या पासवर्ड।
 login.errorSessionExpired	आपका सत्र समाप्त हो गया। कृपया फिर से साइन इन करें।
-login.errorIncomplete	साइन इन पूरा नहीं हुआ। कृपया फिर से प्रयास करें।
-login.errorUnreachable	उस सर्वर तक नहीं पहुँच सके। पता जांचें और फिर से कोशिश करें।
+login.errorIncomplete	साइन इन पूरा नहीं हुआ। कृपया फिर से कोशिश करें।
+login.errorUnreachable	उस सर्वर तक नहीं पहुँच सके। पता जाँचें और फिर से कोशिश करें।
 login.errorUnexpectedResponse	यह NextExplorer सर्वर नहीं है। पता जाँचें।
 login.errorAccountNameInUse	इसी यूज़रनेम वाला कोई और व्यक्ति इस सर्वर पर पहले से साइन इन है। पहले उस खाते से साइन आउट करें।
 login.errorKeychain	इस डिवाइस पर आपका सत्र सहेज नहीं सके।
@@ -739,7 +739,7 @@ login.serverInfoAdminBody	उनसे सर्वर का वेब पत�
 login.serverInfoBack	साइन इन पर वापस जाएँ
 login.ssoButton	SSO से साइन इन करें
 login.ssoOnlyNote	यह सर्वर सिंगल साइन-ऑन का उपयोग करता है। आप एक सुरक्षित विंडो में अपने संगठन के खाते से साइन इन करते हैं।
-login.errorSso	सिंगल साइन-ऑन पूरा नहीं हुआ। कृपया फिर से प्रयास करें।
+login.errorSso	सिंगल साइन-ऑन पूरा नहीं हुआ। कृपया फिर से कोशिश करें।
 settings.toggleShowTabLabels	टैब लेबल दिखाएँ
 login.orDivider	या
 login.errorNoAuthMethods	इस सर्वर पर साइन इन का कोई तरीका चालू नहीं है। इसके एडमिन से कोई एक चालू करने को कहें।
@@ -996,8 +996,8 @@ shareUpload.notificationFailedTitle	कुछ फ़ाइलें अपलो
 shareUpload.notificationDoneBody#one	%lld फ़ाइल “%@” में अपलोड हुई।
 shareUpload.notificationDoneBody#other	%lld फ़ाइलें “%@” में अपलोड हुईं।
 shareUpload.notificationAllFailedTitle	अपलोड विफल रहा
-shareUpload.failureUnauthorized#one	%lld फ़ाइल अपलोड नहीं हुई। साइन इन करें, फिर से प्रयास करें।
-shareUpload.failureUnauthorized#other	%lld फ़ाइलें अपलोड नहीं हुईं। साइन इन करें, फिर से प्रयास करें।
+shareUpload.failureUnauthorized#one	%lld फ़ाइल अपलोड नहीं हुई। साइन इन करें, फिर से कोशिश करें।
+shareUpload.failureUnauthorized#other	%lld फ़ाइलें अपलोड नहीं हुईं। साइन इन करें, फिर से कोशिश करें।
 shareUpload.failureForbidden#one	%lld फ़ाइल अपलोड नहीं हुई। इस फ़ोल्डर में फ़ाइलें जोड़ने की आपके पास अनुमति नहीं है।
 shareUpload.failureForbidden#other	%lld फ़ाइलें अपलोड नहीं हुईं। इस फ़ोल्डर में फ़ाइलें जोड़ने की आपके पास अनुमति नहीं है।
 shareUpload.failureServerFull#one	%lld फ़ाइल अपलोड नहीं हुई। सर्वर में स्टोरेज की जगह खत्म हो गई है।
@@ -1007,7 +1007,7 @@ shareUpload.failureNetwork#other	%lld फ़ाइलें अपलोड न�
 shareUpload.failureOther#one	%lld फ़ाइल अपलोड नहीं की जा सकी।
 shareUpload.failureOther#other	%lld फ़ाइलें अपलोड नहीं की जा सकीं।
 shareUpload.notificationHiddenPreview	अपलोड का नतीजा देखने के लिए NextExplorer खोलें।
-shareUpload.retryFailedTitle	फिर से प्रयास नहीं हो सका
+shareUpload.retryFailedTitle	फिर से कोशिश नहीं हो सकी
 shareUpload.retryFailedBody	NextExplorer खोलें और फ़ाइलें फिर से शेयर करें।
 shareUpload.insufficientSpace	इन फ़ाइलों को अपलोड के लिए तैयार करने के लिए इस डिवाइस पर पर्याप्त खाली जगह नहीं है।
 settings.uploadDefaultsRow	NextExplorer पर शेयर करना
@@ -1037,7 +1037,7 @@ shareUpload.accountHint	चुनें कि फ़ाइलें कौन-�
 error.timedOut	सर्वर ने जवाब देने में बहुत देर लगा दी। कार्रवाई फिर भी पूरी हो सकती है।
 error.changedOnServer	आपके इस फ़ाइल को खोलने के बाद सर्वर पर यह बदल दी गई है।
 textPreview.conflictTitle	“%@” सर्वर पर बदल गई
-textPreview.conflictMessage	अपना संस्करण रखें, या फ़ाइल फिर से लोड करें और अपने संपादन छोड़ दें। बदला गया संस्करण इतिहास में रहता है।
+textPreview.conflictMessage	अपना संस्करण रखें, या फ़ाइल फिर से लोड करें और अपने संपादन छोड़ दें। बदला गया संस्करण, संस्करण इतिहास में रहता है।
 textPreview.conflictOverwrite	मेरा संस्करण रखें
 textPreview.conflictReload	मेरे संपादन छोड़ें और फिर से लोड करें
 offline.waitingForNetwork	ऑनलाइन लौटने पर डाउनलोड होगा
@@ -1169,7 +1169,7 @@ trashSettings.dailyDays	फिर हर दिन एक
 trashSettings.maxPerFile	प्रति फ़ाइल अधिकतम संस्करण
 trashSettings.maxPerFileSummary	प्रति फ़ाइल अधिकतम संस्करण: %lld
 trashSettings.checkpointMinutes	Office में संस्करणों के बीच का समय
-trashSettings.tiersHelp	इन स्तरों के बाद हर सप्ताह एक संस्करण रखा जाता है। ऑफ़िस संपादन का एक सत्र एक संस्करण छोड़ता है, और इस अंतराल से अधिक बार नहीं एक चेकपॉइंट। रखे गए संस्करण छँटाई और प्रति फ़ाइल सीमा से मुक्त रहते हैं।
+trashSettings.tiersHelp	इन स्तरों के बाद हर सप्ताह एक संस्करण रखा जाता है। ऑफ़िस संपादन का एक सत्र एक संस्करण छोड़ता है, साथ ही इस अंतराल पर अधिकतम एक चेकपॉइंट। रखे गए संस्करण छँटाई और प्रति फ़ाइल सीमा से मुक्त रहते हैं।
 trashSettings.versionsInvalid	मान जाँचें: 1 से 720 घंटे, घंटेवार संस्करण 1 से 365 दिन, दैनिक संस्करण 1 से 3650 दिन, प्रति फ़ाइल 1 से 1000 संस्करण, 1 से 1440 मिनट का चेकपॉइंट।
 trashSettings.sharedSpace	संस्करण और ट्रैश हर वॉल्यूम का आरक्षित स्थान शेयर करते हैं। जगह कम पड़ने पर पहले पुराने संस्करण हटते हैं, फिर ट्रैश के आइटम, फिर हर फ़ाइल का नवीनतम संस्करण, और अंत में रखे गए संस्करण।
 trashSettings.saveButton	बदलाव सहेजें
@@ -1408,8 +1408,8 @@ trash.reasonZoneRoot	पूरा वॉल्यूम अपने ही ट�
 trash.reasonZoneUnwritable	इसके वॉल्यूम के ट्रैश में लिखा नहीं जा सकता।
 trash.reasonNoZone	यह ऐसी जगह नहीं है जहाँ ट्रैश हो।
 trash.reasonUnknown	सर्वर ने कारण नहीं बताया।
-trash.deleteLinkedShares#one	इस सामग्री का %lld शेयर लिंक है। सामग्री ट्रैश में रहने तक यह काम नहीं करेगा, और रीस्टोर पर इसे वापस लाया जा सकता है।
-trash.deleteLinkedShares#other	इस सामग्री के %lld शेयर लिंक हैं। सामग्री ट्रैश में रहने तक ये काम नहीं करेंगे, और रीस्टोर पर इन्हें वापस लाया जा सकता है।
+trash.deleteLinkedShares#one	इस सामग्री का %lld शेयर लिंक है। सामग्री ट्रैश में रहने तक यह काम नहीं करेगा, और रीस्टोर करने पर इसे वापस लाया जा सकता है।
+trash.deleteLinkedShares#other	इस सामग्री के %lld शेयर लिंक हैं। सामग्री ट्रैश में रहने तक ये काम नहीं करेंगे, और रीस्टोर करने पर इन्हें वापस लाया जा सकता है।
 trash.keptTitle	ट्रैश में नहीं ले जाया जा सकता
 trash.keptTooLarge	“%1$@” %2$@ का है, जो इसके वॉल्यूम के ट्रैश की %3$@ सीमा से अधिक है।
 trash.keptReason	“%1$@” अब भी अपने फ़ोल्डर में है। %2$@
@@ -1433,7 +1433,7 @@ trash.deletedBy	%@ द्वारा हटाया गया
 trash.deletedThroughShareLink	शेयर लिंक से हटाया गया
 trash.restore	रीस्टोर करें
 trash.restoreTo	किसी फ़ोल्डर में रीस्टोर करें
-trash.restoreToTitle	यहाँ रीस्टोर करें:
+trash.restoreToTitle	कहाँ रीस्टोर करें
 trash.restoreHere	यहाँ रीस्टोर करें
 trash.restoreFolder	पूरा फ़ोल्डर रीस्टोर करें
 trash.openLocation	मूल स्थान खोलें
@@ -1460,13 +1460,13 @@ trash.leftBehind#other	%lld आइटम हटाए नहीं जा सक
 trash.failureForbidden	आपके पास इसके फ़ोल्डर का एक्सेस अब नहीं है। इसे किसी दूसरे फ़ोल्डर में रीस्टोर करें।
 trash.failureBlocked	अब एक फ़ाइल का नाम इसके फ़ोल्डर जैसा है। इसे किसी दूसरी जगह रीस्टोर करें।
 trash.failureUnavailable	इसका वॉल्यूम उपलब्ध नहीं है।
-trash.failureBusy	इसे अभी रीस्टोर किया या हटाया जा रहा है। थोड़ी देर में फिर कोशिश करें।
+trash.failureBusy	इसे अभी रीस्टोर किया या हटाया जा रहा है। थोड़ी देर में फिर से कोशिश करें।
 trash.failureLost	यह फ़ाइल सर्वर पर नहीं है।
 trash.failureNotFound	वह अब ट्रैश में नहीं है।
 trash.failureDestinationForbidden	आप उस फ़ोल्डर में आइटम नहीं बना सकते।
 trash.failureInvalidDestination	उस फ़ोल्डर में रीस्टोर नहीं किया जा सकता। कोई दूसरा चुनें।
 trash.failureCancelled	रीस्टोर इस तक पहुँचने से पहले रुक गया।
-trash.failureUnknown	सर्वर इसे रीस्टोर नहीं कर सका। फिर कोशिश करें।
+trash.failureUnknown	सर्वर इसे रीस्टोर नहीं कर सका। फिर से कोशिश करें।
 trash.sharesBadge	इसके शेयर लिंक थे
 trash.sharesChooseTitle	शेयर लिंक भी रीस्टोर करें?
 trash.sharesChooseMessage#one	आप जो रीस्टोर कर रहे हैं उसका %lld शेयर लिंक था। हटाए जाने के बाद से यह काम नहीं करता।
@@ -1524,7 +1524,7 @@ serverTools.missingFormats	नहीं खुल सकते: %@
 shareUpload.deferredTitle	बड़ी फ़ाइलें प्रतीक्षा में
 shareUpload.deferredBody#one	%lld बड़ी फ़ाइल अपलोड करने के लिए NextExplorer खोलें।
 shareUpload.deferredBody#other	%lld बड़ी फ़ाइलें अपलोड करने के लिए NextExplorer खोलें।
-shareUpload.failureTooLarge#one	%lld फ़ाइल अपलोड नहीं हुई। आपके सर्वर का कनेक्शन इतनी बड़ी फ़ाइलें मना करता है। इन्हें फिर से शेयर करें, NextExplorer इन्हें हिस्सों में भेजेगा।
+shareUpload.failureTooLarge#one	%lld फ़ाइल अपलोड नहीं हुई। आपके सर्वर का कनेक्शन इतनी बड़ी फ़ाइलें मना करता है। इसे फिर से शेयर करें, NextExplorer इसे हिस्सों में भेजेगा।
 shareUpload.failureTooLarge#other	%lld फ़ाइलें अपलोड नहीं हुईं। आपके सर्वर का कनेक्शन इतनी बड़ी फ़ाइलें मना करता है। इन्हें फिर से शेयर करें, NextExplorer इन्हें हिस्सों में भेजेगा।
 shareUpload.startedDeferred	NextExplorer के लिए सहेजा गया। बड़ी फ़ाइलें अपलोड करने के लिए ऐप खोलें।
 menu.goToFolderPlaceholder	दस्तावेज़/रिपोर्ट
@@ -1586,7 +1586,7 @@ lock.signIn	साइन इन करें
 lock.otherAccount	यह कोई दूसरा खाता है। अनलॉक करने के लिए %@ के रूप में साइन इन करें, या साइन आउट करें।
 lock.status	लॉक है
 lock.selectOrAddAccount	खाता चुनें या जोड़ें
-lock.errorUnreachable	%@ तक नहीं पहुँचा जा सका। अपना कनेक्शन जाँचें और फिर से प्रयास करें।
+lock.errorUnreachable	%@ तक नहीं पहुँचा जा सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।
 lockedSettings.note	%@ लॉक है। फिर से साइन इन करने के बाद खाते और सर्वर की सेटिंग्स वापस आ जाएँगी।
 lockedSettings.showLockScreen	लॉक स्क्रीन दिखाएँ
 lockedSettings.accountFooter	यह खाता लॉक है और इसका सत्र समाप्त हो गया है। इसकी और सर्वर की सेटिंग्स देखने के लिए लॉक स्क्रीन से फिर से साइन इन करें।
@@ -1704,7 +1704,7 @@ emptyGuide.listFailedServerBody	हो सकता है वह व्यस�
 emptyGuide.listFailedNoAccessTitle	आपके पास एक्सेस नहीं है
 emptyGuide.listFailedNoAccessBody	सर्वर के एडमिन से अपने खाते को पहुँच देने को कहें।
 emptyGuide.listFailedOtherTitle	यह सूची लोड नहीं हो सकी
-emptyGuide.listFailedOtherBody	थोड़ी देर में फिर से प्रयास करें। अगर ऐसा होता रहे, तो नीचे दिए विवरण सर्वर के एडमिन की मदद करेंगे।
+emptyGuide.listFailedOtherBody	थोड़ी देर में फिर से कोशिश करें। अगर ऐसा होता रहे, तो नीचे दिए विवरण सर्वर के एडमिन की मदद करेंगे।
 emptyGuide.showDetails	विवरण दिखाएँ
 emptyGuide.hideDetails	विवरण छिपाएँ
 emptyGuide.noConnection	कोई कनेक्शन नहीं

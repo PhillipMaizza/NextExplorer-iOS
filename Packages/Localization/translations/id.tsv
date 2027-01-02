@@ -489,7 +489,7 @@ trashSettings.dailyDays	Lalu satu per hari
 trashSettings.maxPerFile	Versi per file paling banyak
 trashSettings.maxPerFileSummary	Versi per file paling banyak: %lld
 trashSettings.checkpointMinutes	Jeda antarversi di Office
-trashSettings.tiersHelp	Setelah tingkatan ini, satu versi per minggu dipertahankan. Satu sesi pengeditan Office meninggalkan satu versi, ditambah titik pemeriksaan paling sering sekian. Versi yang Anda pertahankan lolos dari pengurangan dan batas per file.
+trashSettings.tiersHelp	Setelah tingkatan ini, satu versi per minggu dipertahankan. Satu sesi pengeditan Office meninggalkan satu versi, ditambah titik pemeriksaan paling banyak satu per selang waktu ini. Versi yang Anda pertahankan lolos dari pengurangan dan batas per file.
 trashSettings.versionsInvalid	Periksa nilainya: 1 sampai 720 jam, versi per jam selama 1 sampai 365 hari, versi harian selama 1 sampai 3650 hari, 1 sampai 1000 versi per file, titik pemeriksaan 1 sampai 1440 menit.
 trashSettings.sharedSpace	Versi dan sampah berbagi ruang khusus setiap volume. Saat ruang menipis, versi lama dihapus lebih dulu, lalu item sampah, lalu versi terbaru tiap file, dan versi yang Anda pertahankan paling akhir.
 trashSettings.saveButton	Simpan perubahan
@@ -776,7 +776,7 @@ userDetail.profileUsernamePlaceholder	Nama pengguna
 userDetail.profileEmailField	Email
 userDetail.profileSave	Simpan perubahan
 userDetail.roleAdmin	Administrator
-userDetail.roleAdminSubtitle	Kendali penuh atas file, tautan berbagi, dan pengguna.
+userDetail.roleAdminSubtitle	Kontrol penuh atas file, tautan berbagi, dan pengguna.
 userDetail.roleAdminLocked	Administrator tidak dapat diturunkan dari aplikasi.
 userDetail.roleMember	Anggota
 userDetail.roleMemberSubtitle	Dapat memakai file yang bisa diaksesnya.

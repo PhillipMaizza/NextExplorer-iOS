@@ -280,7 +280,7 @@ shared.canEdit	poate edita
 shared.viewOnly	doar vizualizare
 shared.statusPassword	parolă
 shared.neverExpires	nu expiră
-shared.neverOpened	Niciodată
+shared.neverOpened	Încă nu
 shared.expiresUntil	până la %@
 shared.fromSharer	De la %@
 shared.statusStep	%1$@ · %2$@
@@ -708,7 +708,7 @@ browse.nameErrorReserved	Serverul folosește acest nume. Alege altul.
 browse.nameErrorSeparators	Un nume nu poate conține / sau \.
 browse.searchTooShort	Tastează cel puțin %lld caractere pentru a căuta în subdosare.
 browse.searchStoppedEarly	Căutarea s-a oprit la limita de timp. Acestea sunt rezultatele găsite până acum.
-browse.searchFirstOnly#one	Se afișează primul %lld rezultat.
+browse.searchFirstOnly#one	Se afișează doar %lld rezultat.
 browse.searchFirstOnly#few	Se afișează primele %lld rezultate.
 browse.searchFirstOnly#other	Se afișează primele %lld de rezultate.
 browse.searchShowMore	Afișează mai multe
@@ -754,7 +754,7 @@ login.serverInfoBody	NextExplorer se conectează la propriul tău server NextExp
 login.serverInfoGuide	Deschide ghidul de configurare
 login.serverInfoSetupTitle	Îl configurez eu
 login.serverInfoAdminTitle	L-a configurat cineva pentru mine
-login.serverInfoAdminBody	Cere adresa web a serverului și contul tău, apoi introdu-le aici.
+login.serverInfoAdminBody	Cere-le adresa web a serverului și contul tău, apoi introdu-le aici.
 login.serverInfoBack	Înapoi la autentificare
 login.ssoButton	Autentificare cu SSO
 login.ssoOnlyNote	Acest server folosește autentificarea unică. Te conectezi cu contul organizației tale într-o fereastră securizată.
@@ -1517,9 +1517,9 @@ trash.failureCancelled	Restaurarea s-a oprit înainte să ajungă la el.
 trash.failureUnknown	Serverul nu l-a putut restaura. Încearcă din nou.
 trash.sharesBadge	Avea linkuri de partajare
 trash.sharesChooseTitle	Restaurezi și linkurile de partajare?
-trash.sharesChooseMessage#one	%lld link de partajare aparținea celor pe care le restaurezi. Nu mai funcționează de la ștergere.
-trash.sharesChooseMessage#few	%lld linkuri de partajare aparțineau celor pe care le restaurezi. Nu mai funcționează de la ștergere.
-trash.sharesChooseMessage#other	%lld de linkuri de partajare aparțineau celor pe care le restaurezi. Nu mai funcționează de la ștergere.
+trash.sharesChooseMessage#one	%lld link de partajare aparținea elementelor pe care le restaurezi. Nu mai funcționează de la ștergere.
+trash.sharesChooseMessage#few	%lld linkuri de partajare aparțineau elementelor pe care le restaurezi. Nu mai funcționează de la ștergere.
+trash.sharesChooseMessage#other	%lld de linkuri de partajare aparțineau elementelor pe care le restaurezi. Nu mai funcționează de la ștergere.
 trash.sharesChooseElsewhere	Readuse, vor indica noua locație.
 trash.sharesKeep	Restaurează cu linkuri
 trash.sharesDrop	Șterge linkurile
@@ -1580,7 +1580,7 @@ shareUpload.deferredTitle	Fișiere mari în așteptare
 shareUpload.deferredBody#one	Deschide NextExplorer pentru a încărca %lld fișier mare.
 shareUpload.deferredBody#few	Deschide NextExplorer pentru a încărca %lld fișiere mari.
 shareUpload.deferredBody#other	Deschide NextExplorer pentru a încărca %lld de fișiere mari.
-shareUpload.failureTooLarge#one	%lld fișier nu a fost încărcat. Conexiunea la server refuză fișiere atât de mari. Partajează-le din nou și NextExplorer le trimite în bucăți.
+shareUpload.failureTooLarge#one	%lld fișier nu a fost încărcat. Conexiunea la server refuză fișiere atât de mari. Partajează-l din nou și NextExplorer îl trimite în bucăți.
 shareUpload.failureTooLarge#few	%lld fișiere nu au fost încărcate. Conexiunea la server refuză fișiere atât de mari. Partajează-le din nou și NextExplorer le trimite în bucăți.
 shareUpload.failureTooLarge#other	%lld de fișiere nu au fost încărcate. Conexiunea la server refuză fișiere atât de mari. Partajează-le din nou și NextExplorer le trimite în bucăți.
 shareUpload.startedDeferred	Salvat pentru NextExplorer. Deschide aplicația pentru a încărca fișierele mari.

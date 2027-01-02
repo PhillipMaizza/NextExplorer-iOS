@@ -267,7 +267,7 @@ shared.canEdit	può modificare
 shared.viewOnly	solo lettura
 shared.statusPassword	password
 shared.neverExpires	non scade mai
-shared.neverOpened	Mai
+shared.neverOpened	Non ancora
 shared.expiresUntil	fino al %@
 shared.fromSharer	Da %@
 shared.statusStep	%1$@ · %2$@
@@ -690,7 +690,7 @@ browse.nameErrorReserved	Il server usa questo nome. Scegline un altro.
 browse.nameErrorSeparators	Un nome non può contenere / o \.
 browse.searchTooShort	Digita almeno %lld caratteri per cercare nelle sottocartelle.
 browse.searchStoppedEarly	La ricerca si è fermata al limite di tempo. Questi sono i risultati trovati finora.
-browse.searchFirstOnly#one	È mostrato il primo %lld risultato.
+browse.searchFirstOnly#one	È mostrato solo %lld risultato.
 browse.searchFirstOnly#other	Sono mostrati i primi %lld risultati.
 browse.searchShowMore	Mostra altri
 browse.searchMatchedByName	Nome
@@ -1524,7 +1524,7 @@ serverTools.missingFormats	Non apribili: %@
 shareUpload.deferredTitle	File grandi in attesa
 shareUpload.deferredBody#one	Apri NextExplorer per caricare %lld file grande.
 shareUpload.deferredBody#other	Apri NextExplorer per caricare %lld file grandi.
-shareUpload.failureTooLarge#one	%lld file non è stato caricato. La connessione al tuo server rifiuta file così grandi. Condividili di nuovo e NextExplorer li invierà a blocchi.
+shareUpload.failureTooLarge#one	%lld file non è stato caricato. La connessione al tuo server rifiuta file così grandi. Condividilo di nuovo e NextExplorer lo invierà a blocchi.
 shareUpload.failureTooLarge#other	%lld file non sono stati caricati. La connessione al tuo server rifiuta file così grandi. Condividili di nuovo e NextExplorer li invierà a blocchi.
 shareUpload.startedDeferred	Salvato per NextExplorer. Apri l’app per caricare i file grandi.
 menu.goToFolderPlaceholder	Documenti/Report

@@ -250,7 +250,7 @@ shared.canEdit	可编辑
 shared.viewOnly	仅查看
 shared.statusPassword	密码
 shared.neverExpires	永不过期
-shared.neverOpened	从未
+shared.neverOpened	尚未打开
 shared.expiresUntil	至%@
 shared.fromSharer	来自%@
 shared.statusStep	%1$@ · %2$@
@@ -819,8 +819,8 @@ downloadQueue.barFailedOne	1 个下载失败
 downloadQueue.barFailedMany#other	%lld 个下载失败
 downloadQueue.barTitleOne	正在下载 %@
 downloadQueue.barTitleMany#other	正在下载 %lld 个项目
-downloadQueue.savedOne	已保存到下载
-downloadQueue.savedMany#other	%lld 个项目已保存到下载
+downloadQueue.savedOne	保存到“下载”
+downloadQueue.savedMany#other	%lld 个项目保存到“下载”
 downloadQueue.bytesOf	%1$@ / %2$@
 downloadQueue.timeLeft	剩余 %@
 browse.sectionPersonal	个人
@@ -1370,7 +1370,7 @@ trash.reasonZoneRoot	整个卷无法放入其自身的回收站。
 trash.reasonZoneUnwritable	无法写入其所在卷的回收站。
 trash.reasonNoZone	它所在的位置没有回收站。
 trash.reasonUnknown	服务器未说明原因。
-trash.deleteLinkedShares#other	此内容有 %lld 个共享链接。内容在回收站中时链接失效，恢复时可以恢复。
+trash.deleteLinkedShares#other	此内容有 %lld 个共享链接。内容在回收站中时链接会失效；恢复内容时，也可以一并恢复链接。
 trash.keptTitle	无法移到回收站
 trash.keptTooLarge	“%1$@”大小为 %2$@，超过其卷回收站可容纳的 %3$@。
 trash.keptReason	“%1$@”仍在其文件夹中。%2$@

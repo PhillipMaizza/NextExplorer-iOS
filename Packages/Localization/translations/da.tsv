@@ -276,7 +276,7 @@ shared.canEdit	kan redigere
 shared.viewOnly	kun visning
 shared.statusPassword	adgangskode
 shared.neverExpires	udløber aldrig
-shared.neverOpened	Aldrig
+shared.neverOpened	Ikke endnu
 shared.expiresUntil	indtil %@
 shared.fromSharer	Fra %@
 shared.statusStep	%1$@ · %2$@
@@ -1027,7 +1027,7 @@ browse.nameErrorReserved	Serveren bruger det navn. Vælg et andet.
 browse.nameErrorSeparators	Et navn må ikke indeholde / eller \.
 browse.searchTooShort	Skriv mindst %lld tegn for at søge i undermapper.
 browse.searchStoppedEarly	Søgningen stoppede ved tidsgrænsen. Det er de resultater, der er fundet indtil nu.
-browse.searchFirstOnly#one	Viser det første %lld resultat.
+browse.searchFirstOnly#one	Viser %lld resultat.
 browse.searchFirstOnly#other	Viser de første %lld resultater.
 browse.searchShowMore	Vis mere
 browse.searchMatchedByName	Navn
@@ -1057,7 +1057,7 @@ tipJar.starOnGitHub	Giv en stjerne på GitHub
 tipJar.reportProblem	Meld et problem eller en idé
 tipJar.thanksTitle	Tak!
 tipJar.thanksMessage	Du hjælper med at holde NextExplorer gratis for alle.
-tipJar.supporter	Bidragyder
+tipJar.supporter	Støtter
 tipJar.supporterHint	Mærket vises nu ved siden af versionen i Indstillinger.
 tipJar.explanation	NextExplorer er gratis og open source. Hvis det er nyttigt for dig, hjælper lidt drikkepenge med at holde det kørende. Tak!
 tipJar.errorLoad	Muligheder for drikkepenge kunne ikke indlæses. Prøv igen.
@@ -1099,8 +1099,8 @@ settings.rowRateApp	Bedøm NextExplorer
 settings.rowSupport	Hjælp og support
 menu.refresh	Opdater
 browse.downloadSavedTo	Gemt i %@
-browse.downloadSavedAllTo#one	Gemte %1$lld element i %2$@
-browse.downloadSavedAllTo#other	Gemte %1$lld elementer i %2$@
+browse.downloadSavedAllTo#one	%1$lld element gemt i %2$@
+browse.downloadSavedAllTo#other	%1$lld elementer gemt i %2$@
 openWith.openIn	Åbn i %@
 openWith.openWith	Åbn med
 openWith.viewAsText	Vis som tekst

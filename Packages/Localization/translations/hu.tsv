@@ -276,7 +276,7 @@ shared.canEdit	szerkesztheti
 shared.viewOnly	csak megtekintés
 shared.statusPassword	jelszó
 shared.neverExpires	nem jár le
-shared.neverOpened	Még soha
+shared.neverOpened	Még nem
 shared.expiresUntil	eddig: %@
 shared.fromSharer	Feladó: %@
 shared.statusStep	%1$@ · %2$@
@@ -289,7 +289,7 @@ shared.downloadCount#other	%lld letöltés
 shared.showMore	Továbbiak megjelenítése
 shared.showLess	Kevesebb megjelenítése
 shared.badgeExpired	lejárt
-shared.emptyByMe	Ossza meg egy fájlt vagy mappát, hogy itt lássa a linkjét.
+shared.emptyByMe	Osszon meg egy fájlt vagy mappát, hogy itt lássa a linkjét.
 shared.emptyWithMe	A mások által Önnel megosztott linkek itt jelennek meg.
 shared.noSearchMatches	Nincs a keresésnek megfelelő megosztási link: „%@”.
 shared.noSearchMatchesFiltered	Itt semmi sem felel meg a következőnek: „%@”. Az összes link kereséséhez válassza a Mind lehetőséget.
@@ -1099,8 +1099,8 @@ settings.rowRateApp	A NextExplorer értékelése
 settings.rowSupport	Súgó és támogatás
 menu.refresh	Frissítés
 browse.downloadSavedTo	Mentve ide: %@
-browse.downloadSavedAllTo#one	Mentve %1$lld elem ide: %2$@
-browse.downloadSavedAllTo#other	Mentve %1$lld elem ide: %2$@
+browse.downloadSavedAllTo#one	%1$lld elem mentve ide: %2$@
+browse.downloadSavedAllTo#other	%1$lld elem mentve ide: %2$@
 openWith.openIn	Megnyitás ebben: %@
 openWith.openWith	Megnyitás ezzel
 openWith.viewAsText	Megtekintés szövegként
@@ -1465,7 +1465,7 @@ trash.failureUnknown	A szerver nem tudta visszaállítani. Próbálja újra.
 trash.sharesBadge	Voltak megosztási linkjei
 trash.sharesChooseTitle	A megosztási linkeket is visszaállítja?
 trash.sharesChooseMessage#one	%lld megosztási link tartozott ahhoz, amit visszaállít. A törlés óta nem működik.
-trash.sharesChooseMessage#other	%lld megosztási link tartozott ahhoz, amit visszaállít. A törlés óta nem működnek.
+trash.sharesChooseMessage#other	%lld megosztási link tartozott ahhoz, amit visszaállít. A törlés óta nem működik.
 trash.sharesChooseElsewhere	Ha visszahozza, az új helyre mutatnak.
 trash.sharesKeep	Visszaállítás linkekkel
 trash.sharesDrop	Linkek törlése

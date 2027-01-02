@@ -216,9 +216,9 @@ uploads.discardTitle	Upload verwerpen?
 uploads.discardMessage	De bestanden die je hebt toegevoegd worden niet geüpload.
 uploads.discardConfirm	Verwerpen
 uploads.statusWaiting	Wachten
-uploads.barTitleOne	%@ uploaden
-uploads.barTitleMany#one	%lld bestand uploaden
-uploads.barTitleMany#other	%lld bestanden uploaden
+uploads.barTitleOne	%@ wordt geüpload
+uploads.barTitleMany#one	%lld bestand wordt geüpload
+uploads.barTitleMany#other	%lld bestanden worden geüpload
 uploads.barFailedOne	1 upload mislukt
 uploads.barFailedMany#one	%lld upload mislukt
 uploads.barFailedMany#other	%lld uploads mislukt
@@ -267,7 +267,7 @@ shared.canEdit	kan bewerken
 shared.viewOnly	alleen bekijken
 shared.statusPassword	wachtwoord
 shared.neverExpires	verloopt nooit
-shared.neverOpened	Nooit
+shared.neverOpened	Nog niet
 shared.expiresUntil	tot %@
 shared.fromSharer	Van %@
 shared.statusStep	%1$@ · %2$@
@@ -691,7 +691,7 @@ browse.nameErrorReserved	De server gebruikt die naam. Kies een andere.
 browse.nameErrorSeparators	Een naam mag geen / of \ bevatten.
 browse.searchTooShort	Typ minstens %lld tekens om in submappen te zoeken.
 browse.searchStoppedEarly	De zoekopdracht is gestopt bij de tijdslimiet. Dit zijn de resultaten die tot nu toe zijn gevonden.
-browse.searchFirstOnly#one	Het eerste %lld resultaat wordt getoond.
+browse.searchFirstOnly#one	Alleen %lld resultaat wordt getoond.
 browse.searchFirstOnly#other	De eerste %lld resultaten worden getoond.
 browse.searchShowMore	Meer tonen
 browse.searchMatchedByName	Naam
@@ -842,9 +842,9 @@ downloadQueue.cancelAll	Alle downloads annuleren
 downloadQueue.barFailedOne	1 download mislukt
 downloadQueue.barFailedMany#one	%lld download mislukt
 downloadQueue.barFailedMany#other	%lld downloads mislukt
-downloadQueue.barTitleOne	%@ downloaden
-downloadQueue.barTitleMany#one	%lld item downloaden
-downloadQueue.barTitleMany#other	%lld items downloaden
+downloadQueue.barTitleOne	%@ wordt gedownload
+downloadQueue.barTitleMany#one	%lld item wordt gedownload
+downloadQueue.barTitleMany#other	%lld items worden gedownload
 downloadQueue.savedOne	Opgeslagen in Downloads
 downloadQueue.savedMany#one	%lld item opgeslagen in Downloads
 downloadQueue.savedMany#other	%lld items opgeslagen in Downloads
@@ -1524,7 +1524,7 @@ serverTools.missingFormats	Kan niet openen: %@
 shareUpload.deferredTitle	Grote bestanden wachten
 shareUpload.deferredBody#one	Open NextExplorer om %lld groot bestand te uploaden.
 shareUpload.deferredBody#other	Open NextExplorer om %lld grote bestanden te uploaden.
-shareUpload.failureTooLarge#one	%lld bestand is niet geüpload. De verbinding met je server weigert zulke grote bestanden. Deel ze opnieuw en NextExplorer verstuurt ze in delen.
+shareUpload.failureTooLarge#one	%lld bestand is niet geüpload. De verbinding met je server weigert zulke grote bestanden. Deel het opnieuw en NextExplorer verstuurt het in delen.
 shareUpload.failureTooLarge#other	%lld bestanden zijn niet geüpload. De verbinding met je server weigert zulke grote bestanden. Deel ze opnieuw en NextExplorer verstuurt ze in delen.
 shareUpload.startedDeferred	Opgeslagen voor NextExplorer. Open de app om je grote bestanden te uploaden.
 menu.goToFolderPlaceholder	Documenten/Rapporten

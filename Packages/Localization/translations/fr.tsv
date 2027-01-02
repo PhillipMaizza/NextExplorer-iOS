@@ -69,8 +69,8 @@ browse.actionExtract	Extraire
 browse.actionExtractHere	Extraire ici
 browse.actionVersions	Versions
 browse.actionShowAllVersions	Afficher toutes les versions
-browse.downloadAsTitle#one	Télécharger %lld élément en tant que
-browse.downloadAsTitle#other	Télécharger %lld éléments en tant que
+browse.downloadAsTitle#one	Télécharger %lld élément au format
+browse.downloadAsTitle#other	Télécharger %lld éléments au format
 browse.downloadOneArchive	Une archive
 browse.downloadSeparateFiles	Fichiers séparés
 browse.downloadSeparateFilesHint	Chaque dossier arrive dans son propre ZIP.
@@ -226,7 +226,7 @@ uploads.complete	Importation terminée
 uploads.completeMany#one	%lld fichier importé
 uploads.completeMany#other	%lld fichiers importés
 uploads.failedGeneric	Impossible d’importer ce fichier.
-uploads.clear	Vider
+uploads.clear	Effacer
 uploads.emptyList	Aucune importation pour l’instant.
 uploads.emptyTitle	Aucune importation pour l’instant
 uploads.emptyHint	Les fichiers que vous importez apparaissent ici avec leur progression.
@@ -267,7 +267,7 @@ shared.canEdit	peut modifier
 shared.viewOnly	lecture seule
 shared.statusPassword	mot de passe
 shared.neverExpires	n’expire jamais
-shared.neverOpened	Jamais
+shared.neverOpened	Pas encore
 shared.expiresUntil	jusqu’au %@
 shared.fromSharer	De %@
 shared.statusStep	%1$@ · %2$@
@@ -562,7 +562,7 @@ userManagement.toastAdminGranted	Désormais administrateur
 userManagement.toastUserRemoved	Utilisateur supprimé
 userManagement.toastUnlocked	Compte déverrouillé
 userManagement.toastTwoFactorReset	Authentification à deux facteurs réinitialisée
-userManagement.toastPasskeysRemoved	Passkeys supprimées
+userManagement.toastPasskeysRemoved	Clés d’accès supprimées
 userManagement.toastUserCreated	Utilisateur créé
 userManagement.toastPasswordUpdated	Mot de passe mis à jour
 userManagement.toastVolumeSaved	Volume enregistré
@@ -621,13 +621,13 @@ userDetail.lockRelease	Déverrouiller
 userDetail.twoFactorTitle	Authentification à deux facteurs
 userDetail.twoFactorOn	Activée. Réinitialisez-la si l’utilisateur a perdu son appareil et ses codes de récupération.
 userDetail.twoFactorReset	Réinitialiser les deux facteurs
-userDetail.passkeysTitle	Passkeys
-userDetail.passkeysSubtitle	Supprime toutes les passkeys. L’utilisateur pourra en ajouter une après s’être connecté autrement.
-userDetail.passkeysRemove	Supprimer les passkeys
+userDetail.passkeysTitle	Clés d’accès
+userDetail.passkeysSubtitle	Supprime toutes les clés d’accès. L’utilisateur pourra en ajouter une après s’être connecté autrement.
+userDetail.passkeysRemove	Supprimer les clés d’accès
 userDetail.resetTwoFactorTitle	Réinitialiser l’authentification à deux facteurs ?
 userDetail.resetTwoFactorMessage	%@ pourra se connecter sans seconde étape jusqu’à sa nouvelle configuration.
-userDetail.resetPasskeysTitle	Supprimer les passkeys ?
-userDetail.resetPasskeysMessage	Toutes les passkeys de %@ seront supprimées. La connexion se fera par mot de passe ou authentification unique.
+userDetail.resetPasskeysTitle	Supprimer les clés d’accès ?
+userDetail.resetPasskeysMessage	Toutes les clés d’accès de %@ seront supprimées. La connexion se fera par mot de passe ou authentification unique.
 userDetail.grantAdminTitle	Nommer administrateur ?
 userDetail.grantAdminMessage	%@ deviendra administrateur avec un contrôle total sur les fichiers, les partages et les utilisateurs. Un administrateur ne peut pas être rétrogradé depuis l’app.
 userDetail.volumeSheetLabelField	Libellé
@@ -691,7 +691,7 @@ browse.nameErrorReserved	Le serveur utilise ce nom. Choisissez-en un autre.
 browse.nameErrorSeparators	Un nom ne peut pas contenir / ou \.
 browse.searchTooShort	Saisissez au moins %lld caractères pour rechercher dans les sous-dossiers.
 browse.searchStoppedEarly	La recherche s’est arrêtée à sa limite de temps. Voici les résultats trouvés jusqu’ici.
-browse.searchFirstOnly#one	Affichage du premier résultat (%lld).
+browse.searchFirstOnly#one	Affichage de %lld résultat.
 browse.searchFirstOnly#other	Affichage des %lld premiers résultats.
 browse.searchShowMore	Afficher plus
 browse.searchMatchedByName	Nom
@@ -1131,7 +1131,7 @@ activityLog.action.signIn	Connexion
 activityLog.action.signOut	Déconnexion
 activityLog.action.accountPassword	Mot de passe modifié
 activityLog.action.accountTwoFactor	Authentification à deux facteurs modifiée
-activityLog.action.accountPasskey	Passkey modifiée
+activityLog.action.accountPasskey	Clé d’accès modifiée
 activityLog.action.accountToken	Jeton d’API modifié
 activityLog.action.adminUser	Compte modifié
 activityLog.action.adminSettings	Réglages modifiés
@@ -1524,7 +1524,7 @@ serverTools.missingFormats	Ne peut pas ouvrir : %@
 shareUpload.deferredTitle	Fichiers volumineux en attente
 shareUpload.deferredBody#one	Ouvrez NextExplorer pour importer %lld fichier volumineux.
 shareUpload.deferredBody#other	Ouvrez NextExplorer pour importer %lld fichiers volumineux.
-shareUpload.failureTooLarge#one	%lld fichier n’a pas été importé. La connexion à votre serveur refuse les fichiers de cette taille. Partagez-les de nouveau et NextExplorer les importera par morceaux.
+shareUpload.failureTooLarge#one	%lld fichier n’a pas été importé. La connexion à votre serveur refuse les fichiers de cette taille. Partagez-le de nouveau et NextExplorer l’importera par morceaux.
 shareUpload.failureTooLarge#other	%lld fichiers n’ont pas été importés. La connexion à votre serveur refuse les fichiers de cette taille. Partagez-les de nouveau et NextExplorer les importera par morceaux.
 shareUpload.startedDeferred	Enregistré pour NextExplorer. Ouvrez l’app pour importer vos gros fichiers.
 menu.goToFolderPlaceholder	Documents/Rapports
@@ -1558,7 +1558,7 @@ common.moreInfo	Plus d’infos
 common.retryFailed	Réessayer les fichiers en échec
 common.filters	Filtres
 common.resetFilters	Réinitialiser les filtres
-common.clearFinished	Retirer les terminés
+common.clearFinished	Effacer les terminés
 versionedFiles.pathHeader	Chemin
 versionedFiles.versionsHeader	Versions
 versionedFiles.versionCount#one	%lld version
@@ -1735,7 +1735,7 @@ dialog.keepInTrash	Garder dans la corbeille
 dialog.keepVolume	Garder le volume
 dialog.keepUser	Garder l’utilisateur
 dialog.keepTwoFactor	Laisser activée
-dialog.keepPasskeys	Garder les passkeys
+dialog.keepPasskeys	Garder les clés d’accès
 dialog.keepAsMember	Garder comme membre
 dialog.notNow	Pas maintenant
 dialog.keepVersions	Garder les versions

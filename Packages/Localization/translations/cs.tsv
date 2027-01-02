@@ -308,7 +308,7 @@ shared.canEdit	může upravovat
 shared.viewOnly	jen zobrazení
 shared.statusPassword	heslo
 shared.neverExpires	nikdy nevyprší
-shared.neverOpened	Nikdy
+shared.neverOpened	Zatím ne
 shared.expiresUntil	do %@
 shared.fromSharer	Od %@
 shared.statusStep	%1$@ · %2$@
@@ -1191,10 +1191,10 @@ downloadQueue.barTitleMany#few	Stahují se %lld položky
 downloadQueue.barTitleMany#many	Stahuje se %lld položky
 downloadQueue.barTitleMany#other	Stahuje se %lld položek
 downloadQueue.savedOne	Uloženo do Stažených
-downloadQueue.savedMany#one	%lld položka uložena do Stažených
-downloadQueue.savedMany#few	%lld položky uloženy do Stažených
-downloadQueue.savedMany#many	%lld položky uloženo do Stažených
-downloadQueue.savedMany#other	%lld položek uloženo do Stažených
+downloadQueue.savedMany#one	%lld položka uložena do složky Stažené
+downloadQueue.savedMany#few	%lld položky uloženy do složky Stažené
+downloadQueue.savedMany#many	%lld položky uloženo do složky Stažené
+downloadQueue.savedMany#other	%lld položek uloženo do složky Stažené
 downloadQueue.bytesOf	%1$@ z %2$@
 downloadQueue.timeLeft	Zbývá: %@
 browse.sectionPersonal	Osobní
@@ -1478,7 +1478,7 @@ trash.reasonZoneRoot	Celý svazek nelze přesunout do jeho vlastního koše.
 trash.reasonZoneUnwritable	Do koše jeho svazku nelze zapisovat.
 trash.reasonNoZone	Není na místě, které má koš.
 trash.reasonUnknown	Server neuvedl důvod.
-trash.deleteLinkedShares#one	Obsah má odkazy ke sdílení (počet: %lld). Dokud je obsah v koši, nefungují, a při obnovení je lze vrátit.
+trash.deleteLinkedShares#one	Obsah má %lld odkaz ke sdílení. Dokud je obsah v koši, odkaz nefunguje a při obnovení ho lze vrátit.
 trash.deleteLinkedShares#few	Obsah má odkazy ke sdílení (počet: %lld). Dokud je obsah v koši, nefungují, a při obnovení je lze vrátit.
 trash.deleteLinkedShares#many	Obsah má odkazy ke sdílení (počet: %lld). Dokud je obsah v koši, nefungují, a při obnovení je lze vrátit.
 trash.deleteLinkedShares#other	Obsah má odkazy ke sdílení (počet: %lld). Dokud je obsah v koši, nefungují, a při obnovení je lze vrátit.
@@ -1559,18 +1559,18 @@ trash.failureCancelled	Obnovení se zastavilo dřív, než se k němu dostalo.
 trash.failureUnknown	Server položku nedokázal obnovit. Zkuste to znovu.
 trash.sharesBadge	Mělo odkazy ke sdílení
 trash.sharesChooseTitle	Obnovit i odkazy ke sdílení?
-trash.sharesChooseMessage#one	K obnovovanému obsahu patřily odkazy ke sdílení (počet: %lld). Od smazání nefungují.
+trash.sharesChooseMessage#one	K obnovovanému obsahu patřil %lld odkaz ke sdílení. Od smazání nefunguje.
 trash.sharesChooseMessage#few	K obnovovanému obsahu patřily odkazy ke sdílení (počet: %lld). Od smazání nefungují.
 trash.sharesChooseMessage#many	K obnovovanému obsahu patřily odkazy ke sdílení (počet: %lld). Od smazání nefungují.
 trash.sharesChooseMessage#other	K obnovovanému obsahu patřily odkazy ke sdílení (počet: %lld). Od smazání nefungují.
 trash.sharesChooseElsewhere	Po vrácení budou odkazovat na nové umístění.
 trash.sharesKeep	Obnovit s odkazy
 trash.sharesDrop	Smazat odkazy
-trash.sharesRestored#one	Vrácené odkazy ke sdílení: %lld
+trash.sharesRestored#one	Vrácen %lld odkaz ke sdílení
 trash.sharesRestored#few	Vrácené odkazy ke sdílení: %lld
 trash.sharesRestored#many	Vrácené odkazy ke sdílení: %lld
 trash.sharesRestored#other	Vrácené odkazy ke sdílení: %lld
-trash.sharesDropped#one	Smazané odkazy ke sdílení: %lld
+trash.sharesDropped#one	Smazán %lld odkaz ke sdílení
 trash.sharesDropped#few	Smazané odkazy ke sdílení: %lld
 trash.sharesDropped#many	Smazané odkazy ke sdílení: %lld
 trash.sharesDropped#other	Smazané odkazy ke sdílení: %lld
@@ -1618,7 +1618,7 @@ shareUpload.deferredBody#one	Otevřete NextExplorer a nahrajte %lld velký soubo
 shareUpload.deferredBody#other	Otevřete NextExplorer a nahrajte %lld velkých souborů.
 shareUpload.deferredBody#few	Otevřete NextExplorer a nahrajte %lld velké soubory.
 shareUpload.deferredBody#many	Otevřete NextExplorer a nahrajte %lld velkého souboru.
-shareUpload.failureTooLarge#one	%lld soubor se nenahrál. Připojení k serveru takto velké soubory odmítá. Sdílejte je znovu a NextExplorer je odešle po částech.
+shareUpload.failureTooLarge#one	%lld soubor se nenahrál. Připojení k serveru takto velké soubory odmítá. Sdílejte ho znovu a NextExplorer ho odešle po částech.
 shareUpload.failureTooLarge#other	%lld souborů se nenahrálo. Připojení k serveru takto velké soubory odmítá. Sdílejte je znovu a NextExplorer je odešle po částech.
 shareUpload.failureTooLarge#few	%lld soubory se nenahrály. Připojení k serveru takto velké soubory odmítá. Sdílejte je znovu a NextExplorer je odešle po částech.
 shareUpload.failureTooLarge#many	%lld souboru se nenahrálo. Připojení k serveru takto velké soubory odmítá. Sdílejte je znovu a NextExplorer je odešle po částech.

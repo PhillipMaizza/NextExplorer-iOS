@@ -276,7 +276,7 @@ shared.canEdit	voi muokata
 shared.viewOnly	vain katselu
 shared.statusPassword	salasana
 shared.neverExpires	ei vanhene
-shared.neverOpened	Ei koskaan
+shared.neverOpened	Ei vielä
 shared.expiresUntil	%@ asti
 shared.fromSharer	Lähettäjä %@
 shared.statusStep	%1$@ · %2$@
@@ -472,7 +472,7 @@ activityLog.unavailable	Toimintaloki on vain ylläpitäjien käytettävissä.
 activityLog.action.signIn	Sisäänkirjautuminen
 activityLog.action.signOut	Uloskirjautuminen
 activityLog.action.accountPassword	Salasana vaihdettu
-activityLog.action.accountTwoFactor	Kaksivaiheista tunnistautumista muutettu
+activityLog.action.accountTwoFactor	Kaksivaiheinen todennus muutettu
 activityLog.action.accountPasskey	Pääsyavain muutettu
 activityLog.action.accountToken	API-tunnus muutettu
 activityLog.action.adminUser	Tili muutettu
@@ -496,11 +496,11 @@ trashSettings.enabledHelp	Kun tämä on pois päältä, poistaminen poistaa koht
 trashSettings.retention	Säilytysaika
 trashSettings.retentionHelp	Vähintään 1 ja enintään 3650 päivää.
 trashSettings.maxPercent	Kunkin taltion osuus
-trashSettings.maxPercentHelp	Enimmäismäärä, jonka roskakori saa viedä taltiolla, 1 ja 90 prosentin väliltä.
+trashSettings.maxPercentHelp	Enimmäismäärä, jonka roskakori saa viedä taltiolla, 1-90 %.
 trashSettings.maxSize	Kokoraja taltiota kohti
 trashSettings.maxSizeHelp	Valinnainen. Osuuden ja rajan pienempi on voimassa.
 trashSettings.maxSizeNone	Ei rajaa
-trashSettings.trashInvalid	Tarkista arvot: säilytysaika 1 ja 3650 päivän väliltä, osuus 1 ja 90 prosentin väliltä, positiivinen koko tai ei mitään.
+trashSettings.trashInvalid	Tarkista arvot: säilytysaika 1-3650 päivää, osuus 1-90 %, positiivinen koko tai ei mitään.
 trashSettings.versionsHeader	Tiedostoversiot
 trashSettings.versionsSubtitle	Jokainen tallennus säilyttää korvaamansa sisällön kopioimatta sitä samassa varatussa tilassa kuin roskakori. Vanhempia versioita harvennetaan ajan myötä.
 trashSettings.versionsEnabled	Säilytä tiedostojen aiemmat versiot
@@ -512,7 +512,7 @@ trashSettings.maxPerFile	Versioita tiedostoa kohti enintään
 trashSettings.maxPerFileSummary	Versioita tiedostoa kohti enintään: %lld
 trashSettings.checkpointMinutes	Versioiden väli Officessa
 trashSettings.tiersHelp	Näiden portaiden jälkeen säilytetään yksi versio viikossa. Officen muokkausistunto jättää yhden version sekä tarkistuspisteen enintään tällä tiheydellä. Kiinnitetyt versiot välttävät harvennuksen ja tiedostokohtaisen rajan.
-trashSettings.versionsInvalid	Tarkista arvot: 1 ja 720 tunnin väliltä, tuntiversiot 1 ja 365 päivän väliltä, päiväversiot 1 ja 3650 päivän väliltä, 1 ja 1000 version väliltä tiedostoa kohti, tarkistuspiste 1 ja 1440 minuutin väliltä.
+trashSettings.versionsInvalid	Tarkista arvot: 1-720 tuntia, tuntiversiot 1-365 päivää, päiväversiot 1-3650 päivää, 1-1000 versiota tiedostoa kohti, tarkistuspiste 1-1440 minuuttia.
 trashSettings.sharedSpace	Versiot ja roskakori jakavat kunkin taltion varatun tilan. Kun tila käy vähiin, vanhemmat versiot poistuvat ensin, sitten roskakorin kohteet, sitten kunkin tiedoston uusin versio ja viimeisenä kiinnitetyt versiot.
 trashSettings.saveButton	Tallenna muutokset
 trashSettings.discardButton	Hylkää
@@ -576,7 +576,7 @@ versionedFiles.confirmMessage	Poistettuja versioita ei voi palauttaa.
 versionedFiles.confirmDelete	Poista
 versionedFiles.previous	Edellinen
 versionedFiles.next	Seuraava
-versionedFiles.pageRange	Kohteet %1$lld ja %2$lld väliltä, yhteensä %3$lld
+versionedFiles.pageRange	%1$lld-%2$lld / %3$lld
 accessRules.navigationTitle	Kansioiden käyttösäännöt
 accessRules.subtitle	Sääntö muuttaa, mitä yhdessä kansiossa voi tehdä. Vain luku estää muutokset. Piilotettu poistaa kansion luetteloista.
 accessRules.addRule	Lisää sääntö
@@ -773,7 +773,7 @@ userManagement.toastProfileUpdated	Profiili päivitetty
 userManagement.toastAdminGranted	On nyt ylläpitäjä
 userManagement.toastUserRemoved	Käyttäjä poistettu
 userManagement.toastUnlocked	Tilin lukitus avattu
-userManagement.toastTwoFactorReset	Kaksivaiheinen tunnistautuminen nollattu
+userManagement.toastTwoFactorReset	Kaksivaiheinen todennus nollattu
 userManagement.toastPasskeysRemoved	Pääsyavaimet poistettu
 userManagement.toastUserCreated	Käyttäjä luotu
 userManagement.toastPasswordUpdated	Salasana päivitetty
@@ -830,13 +830,13 @@ userDetail.sectionAccountRecovery	Tilin palautus
 userDetail.lockTitle	Kirjautumisen lukitus
 userDetail.lockedUntil	Lukittu %@ asti liian monen epäonnistuneen kirjautumisyrityksen vuoksi.
 userDetail.lockRelease	Avaa lukitus
-userDetail.twoFactorTitle	Kaksivaiheinen tunnistautuminen
+userDetail.twoFactorTitle	Kaksivaiheinen todennus
 userDetail.twoFactorOn	Käytössä. Nollaa se, jos käyttäjä on menettänyt laitteensa ja palautuskoodinsa.
-userDetail.twoFactorReset	Nollaa kaksivaiheinen tunnistautuminen
+userDetail.twoFactorReset	Nollaa kaksivaiheinen todennus
 userDetail.passkeysTitle	Pääsyavaimet
 userDetail.passkeysSubtitle	Poistaa kaikki pääsyavaimet. Käyttäjä voi lisätä uuden kirjauduttuaan sisään toisella tavalla.
 userDetail.passkeysRemove	Poista pääsyavaimet
-userDetail.resetTwoFactorTitle	Nollataanko kaksivaiheinen tunnistautuminen?
+userDetail.resetTwoFactorTitle	Nollataanko kaksivaiheinen todennus?
 userDetail.resetTwoFactorMessage	%@ voi kirjautua ilman toista vaihetta, kunnes se otetaan uudelleen käyttöön.
 userDetail.resetPasskeysTitle	Poistetaanko pääsyavaimet?
 userDetail.resetPasskeysMessage	Kaikki käyttäjän %@ pääsyavaimet poistetaan. Kirjautuminen onnistuu salasanalla tai kertakirjautumisella.
@@ -913,7 +913,7 @@ changePassword.addSubmitButton	Lisää salasana
 changePassword.errorMinLength	Käytä vähintään %lld merkkiä.
 changePassword.errorMismatch	Salasanat eivät täsmää.
 changePassword.wrongCurrent	Nykyinen salasana on väärä.
-twoFactor.navigationTitle	Kaksivaiheinen tunnistautuminen
+twoFactor.navigationTitle	Kaksivaiheinen todennus
 twoFactor.offIntro	Salasanan jälkeen syötät koodin todennussovelluksesta.
 twoFactor.turnOnButton	Ota käyttöön
 twoFactor.stepAddKey	Lisää avain sovellukseesi
@@ -932,12 +932,12 @@ twoFactor.recoveryIntro	Jokainen koodi toimii kerran, jos menetät todennussovel
 twoFactor.copyCodesButton	Kopioi koodit
 twoFactor.shareCodesButton	Jaa koodit
 twoFactor.recoveryDoneButton	Olen tallentanut ne
-twoFactor.onTitle	Kaksivaiheinen tunnistautuminen on päällä
+twoFactor.onTitle	Kaksivaiheinen todennus on päällä
 twoFactor.recoveryCodesLeft	Palautuskoodeja jäljellä: %lld
 twoFactor.newCodesButton	Hanki uudet palautuskoodit
 twoFactor.turnOffButton	Poista käytöstä
 twoFactor.passwordNewCodesIntro	Syötä salasanasi korvataksesi palautuskoodisi. Vanhat lakkaavat toimimasta.
-twoFactor.passwordTurnOffIntro	Syötä salasanasi poistaaksesi kaksivaiheisen tunnistautumisen käytöstä.
+twoFactor.passwordTurnOffIntro	Syötä salasanasi poistaaksesi kaksivaiheisen todennuksen käytöstä.
 twoFactor.passwordField	Salasana
 twoFactor.passwordConfirmButton	Hae uudet koodit
 twoFactor.manageButton	Hallinnoi
@@ -1027,7 +1027,7 @@ browse.nameErrorReserved	Palvelin käyttää tätä nimeä. Valitse toinen.
 browse.nameErrorSeparators	Nimi ei voi sisältää merkkiä / tai \.
 browse.searchTooShort	Kirjoita vähintään %lld merkkiä hakeaksesi alikansioista.
 browse.searchStoppedEarly	Haku pysähtyi aikarajaansa. Nämä ovat toistaiseksi löydetyt tulokset.
-browse.searchFirstOnly#one	Näytetään ensimmäinen %lld tulos.
+browse.searchFirstOnly#one	Näytetään %lld tulos.
 browse.searchFirstOnly#other	Näytetään ensimmäiset %lld tulosta.
 browse.searchShowMore	Näytä lisää
 browse.searchMatchedByName	Nimi
@@ -1045,7 +1045,7 @@ filter.audio	Äänet
 filter.documents	Asiakirjat
 filter.archives	Arkistot
 filter.other	Muut
-settings.creditsMadeBy	Tehnyt ❤️:lla Phillip Maizza
+settings.creditsMadeBy	Tehnyt rakkaudella ❤️ Phillip Maizza
 settings.creditsLikeApp	Pidätkö sovelluksesta?
 tipJar.title	Tue projektia
 tipJar.give	Anna %@
@@ -1064,7 +1064,7 @@ tipJar.errorLoad	Juomarahavaihtoehtoja ei voitu ladata. Yritä uudelleen.
 tipJar.errorPurchase	Osto ei onnistunut. Yritä uudelleen.
 tipJar.pending	Odotetaan hyväksyntää. Veloitus tehdään hyväksynnän jälkeen.
 offline.sectionTitle	Offline
-offline.settingsRow	Pidä tiedostot offline-tilassa
+offline.settingsRow	Säilytä tiedostoja offline-käyttöön
 offline.footnote	Ladatut tiedostot aukeavat myös ilman yhteyttä.
 offline.available	%@ saatavilla offline-tilassa
 offline.removeRow	Poista offline-tiedostot
@@ -1074,7 +1074,7 @@ offline.preparing	Valmistellaan…
 offline.downloadingName	Ladataan: %@
 offline.progressCount	%lld / %lld tiedostoa
 offline.downloadFailed	Offline-latausta ei voitu suorittaa loppuun.
-offline.selectionTitle	Pidä offline-tilassa
+offline.selectionTitle	Säilytä offline-käyttöön
 offline.selectionEmpty	Tämä kansio on tyhjä
 offline.selectionLoadFailed	Tätä kansiota ei voitu ladata.
 offline.selectionEstimate	Arvioitu lataus
@@ -1099,8 +1099,8 @@ settings.rowRateApp	Arvioi NextExplorer
 settings.rowSupport	Ohje ja tuki
 menu.refresh	Päivitä
 browse.downloadSavedTo	Tallennettu kohteeseen %@
-browse.downloadSavedAllTo#one	Tallennettu %1$lld kohde kohteeseen %2$@
-browse.downloadSavedAllTo#other	Tallennettu %1$lld kohdetta kohteeseen %2$@
+browse.downloadSavedAllTo#one	%1$lld kohde tallennettu: %2$@
+browse.downloadSavedAllTo#other	%1$lld kohdetta tallennettu: %2$@
 openWith.openIn	Avaa sovelluksessa %@
 openWith.openWith	Avaa sovelluksella
 openWith.viewAsText	Näytä tekstinä
@@ -1346,7 +1346,7 @@ trashSettings.lastCleanUp	Viimeisin siivous
 trashSettings.zoneMismatch	Taltion roskakori ei vastaa sen luetteloa. Seuraava siivous korjaa tämän.
 trashSettings.maxSizeInvalid	Anna koko, joka on yli 0, tai jätä tyhjäksi.
 versionedFiles.refresh	Päivitä
-browse.actionKeepOffline	Pidä offline-tilassa
+browse.actionKeepOffline	Säilytä offline-käyttöön
 downloadQueue.savedToPhotos	Tallennettu Kuviin
 downloadQueue.savedToDevice	Ladattu
 downloadQueue.photosAccessDenied	Salli pääsy Kuviin Asetuksissa, jotta voit tallentaa kuvia ja videoita.
@@ -1364,7 +1364,7 @@ search.nothingInThisFolder	Tässä kansiossa mikään ei ole nimeltään tai sis
 search.showAllEverywhere	Näytä kaikki tulokset kaikkialta
 search.fromAllFolders	Tulokset kaikista kansioista
 search.onlyFolder	Vain %@
-offline.tabEmpty	Mitään ei ole vielä saatavilla offline-tilassa. Valitse tiedostolle tai kansiolle ”Pidä offline-tilassa”.
+offline.tabEmpty	Mitään ei ole vielä saatavilla offline-tilassa. Valitse tiedostolle tai kansiolle ”Säilytä offline-käyttöön”.
 offline.removeItemTitle	Poistetaanko ”%@” tästä laitteesta?
 offline.removeItemsTitle#one	Poistetaanko %lld kohde tästä laitteesta?
 offline.removeItemsTitle#other	Poistetaanko %lld kohdetta tästä laitteesta?
@@ -1757,7 +1757,7 @@ login.trustCertificateMessage	”%1$@” esittää varmenteen, jota laitteesi ei
 login.trustCertificateButton	Luota ja jatka
 login.sessionEndedNotice	Istuntosi päättyi, joten tämän laitteen offline-tiedostot poistettiin.\nPalvelimella olevat tiedostosi ovat turvassa.
 login.forgotPasswordHint	Unohditko sen? Palvelimen ylläpitäjä voi asettaa uuden.
-login.lostCodesHint	Katosivatko koodit? Pyydä palvelimen ylläpitäjää nollaamaan kaksivaiheinen tunnistautuminen.
+login.lostCodesHint	Katosivatko koodit? Pyydä palvelimen ylläpitäjää nollaamaan kaksivaiheinen todennus.
 login.recoveryTitle	Anna palautuskoodi
 login.diagnosticsEmpty	Ei vielä kirjautumisyrityksiä
 settings.serverNeeds	Vaatii %@
@@ -1781,7 +1781,7 @@ browse.searchEverywhereSubtitle	Hae ”%@” kaikista kansioista
 transfers.title	Siirrot
 transfers.keepGoing	Jatka
 transfers.downloads	Lataukset
-transfers.retryAllFailed	Yritä kaikkia uudelleen
+transfers.retryAllFailed	Yritä epäonnistuneita uudelleen
 transfers.cancelUploadsQuestion	Perutaanko kaikki lähetykset?
 transfers.cancelDownloadsQuestion	Perutaanko kaikki lataukset?
 transfers.cancelAllMessage	Valmiit tiedostot säilyvät.
