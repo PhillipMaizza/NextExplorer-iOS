@@ -71,6 +71,19 @@ struct TrashRestoreProgressTests {
         }
     }
 
+    @Test("A second click while a restore runs starts nothing", arguments: [
+        TrashRestoreFeature.Action.restore(.items(["t3"]), shareCount: 0),
+        .restore(.items(["t3"]), shareCount: 1),
+        .restoreTo(.items(["t3"]), items: [], shareCount: 0),
+        .undoButtonTapped,
+    ])
+    func aSecondClickStartsNothing(_ action: TrashRestoreFeature.Action) async {
+        var state = TrashRestoreFeature.State(serverURL: TestHost.serverURL)
+        state.phase = .inPlace
+        state.undoable = TrashRestoreFeature.restoredItems(in: result)
+        await TestStore(initialState: state) { TrashRestoreFeature() }.send(action)
+    }
+
     @Test("A late progress report after the restore ended changes nothing")
     func progressAfterEndIsIgnored() async {
         await store { _ in }.send(.progressed(Constants.halfway))

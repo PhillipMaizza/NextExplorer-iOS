@@ -115,6 +115,21 @@ struct TrashRestoreUndoTests {
         await store.receive(.delegate(.finished))
     }
 
+    @Test("An Undo that moved nothing is a failure, never a success")
+    func undoThatMovedNothingIsAFailure() async {
+        var state = TrashRestoreFeature.State(serverURL: TestHost.serverURL)
+        state.undoable = TrashRestoreFeature.restoredItems(in: TrashActionResult(items: [restored]))
+        let store = TestStore(initialState: state) { TrashRestoreFeature() } withDependencies: {
+            $0.filesClient.deleteItems = { _, _, _, _ in DeleteOutcome(items: []) }
+        }
+
+        await store.send(.undoButtonTapped) { $0.undoable = [] }
+        await store.receive(\.undoResponse.success) {
+            $0.notice = TrashNotice(title: L10n.Trash.failureUnknown, reason: nil, kind: .failure, sequence: 1)
+        }
+        await store.receive(.delegate(.finished))
+    }
+
     @Test("A restore that left some items behind is a warning, and keeps Undo")
     func aPartialRestoreWarns() async {
         let left = TrashActionResult.Entry(key: "t4", status: .busy, name: TestFile.aText)
