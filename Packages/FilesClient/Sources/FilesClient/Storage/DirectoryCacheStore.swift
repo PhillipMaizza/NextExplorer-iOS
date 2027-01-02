@@ -130,7 +130,7 @@ extension DirectoryCacheStore: DependencyKey {
                 guard
                     let fileURL = fileURL(scope: scope, serverURL: serverURL, path: path),
                     let data = try? Data(contentsOf: fileURL),
-                    let cached = try? JSONDecoder.cache.decode(CachedDirectory.self, from: data)
+                    let cached = try? JSONDecoder().decode(CachedDirectory.self, from: data)
                 else { return nil }
                 guard cached.schemaVersion == CachedDirectory.currentSchemaVersion else {
                     try? fileManager.removeItem(at: fileURL)
@@ -154,7 +154,7 @@ extension DirectoryCacheStore: DependencyKey {
                     try? fileManager.removeItem(at: fileURL)
                     return
                 }
-                guard let data = try? JSONEncoder.cache.encode(entry)
+                guard let data = try? JSONEncoder().encode(entry)
                 else { return }
                 guard data.count <= Constants.maxEntryBytes else {
                     try? fileManager.removeItem(at: fileURL)
@@ -169,9 +169,9 @@ extension DirectoryCacheStore: DependencyKey {
                 guard
                     let fileURL = fileURL(scope: scope, serverURL: serverURL, path: path),
                     let data = try? Data(contentsOf: fileURL),
-                    let current = try? JSONDecoder.cache.decode(CachedDirectory.self, from: data),
+                    let current = try? JSONDecoder().decode(CachedDirectory.self, from: data),
                     current.etag == expectedETag,
-                    let encoded = try? JSONEncoder.cache.encode(current.refreshed(at: fetchedAt)) else { return }
+                    let encoded = try? JSONEncoder().encode(current.refreshed(at: fetchedAt)) else { return }
                 try? cacheDirectory?.write(encoded, to: fileURL, maxEntries: maxEntries, maxTotalBytes: maxTotalBytes)
             }
         }
@@ -336,21 +336,5 @@ public extension DependencyValues {
     var directoryCacheStore: DirectoryCacheStore {
         get { self[DirectoryCacheStore.self] }
         set { self[DirectoryCacheStore.self] = newValue }
-    }
-}
-
-private extension JSONDecoder {
-    static var cache: JSONDecoder {
-        let decoder = JSONDecoder()
-        decoder.dateDecodingStrategy = .iso8601
-        return decoder
-    }
-}
-
-private extension JSONEncoder {
-    static var cache: JSONEncoder {
-        let encoder = JSONEncoder()
-        encoder.dateEncodingStrategy = .iso8601
-        return encoder
     }
 }

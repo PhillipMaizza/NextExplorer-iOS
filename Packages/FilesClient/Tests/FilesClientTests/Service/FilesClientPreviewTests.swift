@@ -48,6 +48,29 @@ extension FilesClientLiveTests {
             #expect(StubURLProtocol.capturedRequest == nil)
         }
 
+        @Test("Closing a preview while it downloads stops the transfer", .timeLimit(.minutes(1)))
+        func closingAPreviewStopsItsDownload() async throws {
+            let started = AsyncGate()
+            let stopped = AsyncGate()
+            var network = NetworkClient.live(protocolClasses: [StubURLProtocol.self])
+            network.download = { _ in
+                started.open()
+                defer { stopped.open() }
+                try await suspendUntilCancelled()
+                throw CancellationError()
+            }
+            let service = FilesService(networkClient: network)
+            let item = uniquePreviewItem(name: SampleName.reportPDF, kind: TestKind.pdf)
+            let serverURL = serverURL
+
+            let opening = Task { try await service.previewFile(serverURL: serverURL, item: item) }
+            try await started.wait()
+            opening.cancel()
+
+            try await stopped.wait()
+            await #expect(throws: (any Error).self) { try await opening.value }
+        }
+
         @Test
         func thumbnailURLResolvesAStaticCachedPathAgainstTheServerURL() async throws {
             try stub(statusCode: 200, body: FilesClientFixture.previewThumbnailStaticPath.data())

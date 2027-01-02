@@ -75,6 +75,7 @@ private struct DragToSelectModifier: ViewModifier {
     @State private var frames = DragSelectFrames()
     @State private var sweep: DragSelectionSweep?
     @State private var lastItemID: String?
+    @State private var orderedIDs: [String] = []
 
     func body(content: Content) -> some View {
         #if os(iOS)
@@ -100,6 +101,7 @@ private struct DragToSelectModifier: ViewModifier {
         guard let anchorID = frames.id(at: start) else { return }
         sweep = DragSelectionSweep(anchorID: anchorID, selection: selection)
         lastItemID = nil
+        orderedIDs = order()
         #if os(iOS)
             SlideToSelectTip.slideUsed()
         #endif
@@ -109,7 +111,10 @@ private struct DragToSelectModifier: ViewModifier {
     private func sweep(to point: CGPoint) {
         guard let sweep, let itemID = frames.id(at: point), itemID != lastItemID else { return }
         lastItemID = itemID
-        let next = sweep.selection(order: order(), currentID: itemID)
+        if !orderedIDs.contains(itemID) {
+            orderedIDs = order()
+        }
+        let next = sweep.selection(order: orderedIDs, currentID: itemID)
         if next != selection {
             onChange(next)
         }

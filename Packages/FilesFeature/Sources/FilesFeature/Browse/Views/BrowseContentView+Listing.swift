@@ -128,7 +128,7 @@ extension BrowseContentView {
         .safeAreaInset(edge: .top, spacing: 0) {
             PinnedTitleSearchHeader(
                 title: displayTitle,
-                selectionTitle: store.isSelecting ? SelectionTitle.text(count: store.selectedItems.count) : nil,
+                selectionTitle: store.isSelecting ? SelectionTitle.text(count: store.unsortedPicks.count) : nil,
                 subtitle: headerSubtitle,
                 crumbs: store.headerCrumbs,
                 onCrumbTapped: { store.send(.delegate(.openPath(path: $0.path, title: $0.title))) },

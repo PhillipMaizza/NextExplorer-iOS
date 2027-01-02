@@ -203,7 +203,7 @@
     extension BrowseKeyboardActions {
         init(store: StoreOf<BrowseFeature>, shouldKeepClipboard: Bool, open: @escaping (FileItem) -> Void) {
             let canPaste = store.clipboard != nil && !store.directoryPath.isEmpty
-            let selected = store.state.actions(for: store.selectedItems)
+            let selected = store.state.actions(for: store.unsortedPicks)
             self.init(
                 cut: selected.canMove ? { store.send(.cutSelectionButtonTapped) } : nil,
                 copy: { store.send(.copySelectionButtonTapped) },

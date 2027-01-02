@@ -1,11 +1,13 @@
 import ComposableArchitecture
 import CoreModels
+import FilesClient
 @testable import FolderPickerFeature
 import Foundation
 import Localization
 import Testing
 import TestUtils
 
+@Suite(.isolatedDependencies)
 @MainActor
 struct DestinationPickerListDisplayTests: DestinationPickerTestHelpers {
     private func state() -> DestinationPickerFeature.State {
@@ -23,6 +25,26 @@ struct DestinationPickerListDisplayTests: DestinationPickerTestHelpers {
         #expect(state.listDisplay == .noFolders)
         finishLoad(&state, folders: [folder(SampleName.photos)])
         #expect(state.listDisplay == .folders)
+    }
+
+    @Test("Opening a folder shows it loading, never the rows of the folder just left")
+    func openingAFolderDropsTheRowsLeftBehind() async {
+        var start = state()
+        finishLoad(&start, folders: [folder(SampleName.photos)])
+        let store = TestStore(initialState: start) {
+            DestinationPickerFeature()
+        } withDependencies: {
+            $0.filesClient.browse = { _, _ in
+                try await suspendUntilCancelled()
+                throw FilesClientError.offline
+            }
+        }
+
+        let opening = await store.send(.rowOpened(SampleName.photos)) {
+            startLoading(&$0, at: SampleName.photos, history: [""])
+        }
+        #expect(store.state.listDisplay == .loading)
+        await opening.cancel()
     }
 
     @Test("A searchable term switches the list to the search phase")

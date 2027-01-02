@@ -39,6 +39,7 @@ extension DestinationPickerTestHelpers {
         state.navigationHistory = history
         state.phase = .loading
         state.currentAccess = nil
+        state.folders = []
     }
 
     func finishLoadChild(_ state: inout DestinationPickerFeature.State, of path: String) {

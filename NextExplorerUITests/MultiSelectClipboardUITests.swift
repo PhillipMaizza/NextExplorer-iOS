@@ -56,6 +56,7 @@
             XCTAssertTrue(scrollTo(browse.row(Fixture.nextFile), in: app))
             browse.row(Fixture.nextFile).tap()
 
+            XCTAssertTrue(browse.row(Fixture.nextFile).isSelected, "VoiceOver hears which rows are selected")
             XCTAssertTrue(browse.bulkDeleteButton.waitToAppear())
             XCTAssertTrue(
                 browse.offlineSelectionButton.isEnabled(within: UITestTimeout.standard),

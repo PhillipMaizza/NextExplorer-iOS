@@ -55,7 +55,9 @@ public struct RegularUsersSettingsPane: View {
                 )) {
                     PadPushedPage(
                         title: nil,
-                        onBack: { store.send(.detailDismissed) }
+                        canGoBack: { !store.hasUnsavedProfile },
+                        onBack: { store.send(.detailBackButtonTapped) },
+                        onBlocked: { store.send(.detailBackButtonTapped) }
                     ) {
                         if let detailStore = store.scope(state: \.detail, action: \.detail.presented) {
                             RegularUserDetailTools(store: detailStore)
@@ -95,6 +97,14 @@ private struct UserManagementDialogs: ViewModifier {
                 onDismiss: { store.send(.passwordSheetDismissed) }
             )) {
                 RegularSetPasswordSheet(store: store)
+            }
+            .dsAlert(isShown: isActive && store.isAskingToLeave) {
+                .unsavedChanges(
+                    canSave: store.detail?.isProfileSaveEnabled == true,
+                    onSave: { store.send(.leaveSaveConfirmed) },
+                    onDiscard: { store.send(.leaveDiscardConfirmed) },
+                    onCancel: { store.send(.leaveCancelled) }
+                )
             }
     }
 }

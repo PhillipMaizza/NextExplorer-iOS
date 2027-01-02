@@ -163,7 +163,7 @@
                     result: result,
                     serverURL: store.serverURL,
                     shouldShowThumbnails: store.preferences.shouldShowThumbnails,
-                    isActive: (store.activeIndex ?? 0) == index,
+                    isActive: store.returnIndex == index,
                     onHover: { isInside in
                         // Entering a row highlights it; leaving never clears, since the exit of the row
                         // left can land after the enter of the next and drop the highlight. A pointer

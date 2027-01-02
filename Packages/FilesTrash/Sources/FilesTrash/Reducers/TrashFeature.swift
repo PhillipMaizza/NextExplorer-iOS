@@ -179,7 +179,7 @@ public struct TrashFeature {
 
             case let .searchQueryChanged(query):
                 state.searchQuery = query
-                state.selectedIDs.formIntersection(state.displayedItems.map(\.id))
+                state.selectedIDs.formIntersection(state.unsortedMatches.map(\.id))
                 return .none
 
             case let .itemButtonTapped(item):
@@ -249,7 +249,7 @@ public struct TrashFeature {
                 return .none
 
             case .selectAllButtonTapped:
-                state.selectedIDs = state.isAllSelected ? [] : Set(state.displayedItems.map(\.id))
+                state.selectedIDs = state.isAllSelected ? [] : Set(state.unsortedMatches.map(\.id))
                 return .none
 
             case let .selectionSwept(ids):

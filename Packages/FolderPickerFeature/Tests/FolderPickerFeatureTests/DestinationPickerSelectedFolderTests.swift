@@ -91,6 +91,7 @@ struct DestinationPickerSelectedFolderTests: DestinationPickerTestHelpers {
         await store.send(.folderButtonTapped(documents)) {
             $0.directoryPath = documents.id
             $0.navigationHistory = [TestFolder.inbox]
+            $0.folders = []
             $0.selectedFolderPath = nil
             $0.phase = .loading
             $0.currentAccess = nil

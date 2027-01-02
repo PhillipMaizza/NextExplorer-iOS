@@ -35,11 +35,8 @@ extension BrowseFeature.State {
         }
     #endif
 
-    var selectedOfflineAction: OfflineBulkAction? {
-        OfflineBulkAction.resolve(
-            selectedIDs: selectedItems.map(\.id),
-            offlineIDs: offlineItemIDs
-        )
+    func offlineAction(for picked: [FileItem]) -> OfflineBulkAction? {
+        OfflineBulkAction.resolve(selectedIDs: picked.map(\.id), offlineIDs: offlineItemIDs)
     }
 
     func offersFolderSizeRefresh(_ item: FileItem) -> Bool {
@@ -184,12 +181,11 @@ extension BrowseFeature.State {
     }
 
     var displayedItems: IdentifiedArrayOf<FileItem> {
-        IdentifiedArrayOf.firstWins(FileItem.sorted(
-            filteredItems,
-            by: sortOption,
-            direction: sortDirection,
-            folderSizes: folderSizes
-        ))
+        IdentifiedArrayOf.firstWins(sorted(filteredItems))
+    }
+
+    func sorted(_ items: [FileItem]) -> [FileItem] {
+        FileItem.sorted(items, by: sortOption, direction: sortDirection, folderSizes: folderSizes)
     }
 
     var visibleItems: [FileItem] {
@@ -231,7 +227,7 @@ extension BrowseFeature.State {
             let hits = selectableHits.ids
             return !hits.isEmpty && selectedItemIDs.isSuperset(of: hits)
         }
-        return hasDisplayedItems && selectedItems.count == displayedItemCount
+        return !selectedItemIDs.isEmpty && hasDisplayedItems && unsortedPicks.count == displayedItemCount
     }
 
     var hasDisplayedItems: Bool {

@@ -1,10 +1,16 @@
 #if os(macOS)
+    import AppKit
     @testable import DesignSystem
+    import SwiftUI
     import Testing
 
     @MainActor
     @Suite("Mac context menu keys")
     struct MacContextMenuKeysTests {
+        private enum Constants {
+            static let command = NSEvent.ModifierFlags.command.rawValue
+        }
+
         private func keys(enabled: [Int], disabled: [Int] = [], submenus: [Int] = []) -> MacContextMenuKeys {
             let keys = MacContextMenuKeys()
             for index in enabled {
@@ -25,6 +31,25 @@
             keys.move(by: step)
             keys.move(by: step)
             #expect(keys.highlighted == start)
+        }
+
+        @Test("a shortcut runs the open menu's own row for it, and only that one", arguments: [
+            ("\u{7F}", Constants.command, ["delete"]),
+            ("c", Constants.command, ["copy"]),
+            ("C", Constants.command | NSEvent.ModifierFlags.shift.rawValue, []),
+            ("x", Constants.command, []),
+            ("c", 0, []),
+        ])
+        func shortcutsRunTheMenusRow(characters: String, flags: UInt, expected: [String]) {
+            var ran: [String] = []
+            let keys = MacContextMenuKeys()
+            keys.register(0, isEnabled: true, shortcut: KeyboardShortcut("c")) { ran.append("copy") }
+            keys.register(1, isEnabled: false, shortcut: KeyboardShortcut("x")) { ran.append("cut") }
+            keys.register(2, isEnabled: true, shortcut: KeyboardShortcut(.delete)) { ran.append("delete") }
+
+            KeyboardShortcut(characters: characters, flags: .init(rawValue: flags)).map(keys.activate)
+
+            #expect(ran == expected)
         }
 
         @Test("disabled rows are skipped, also from a hovered disabled row")

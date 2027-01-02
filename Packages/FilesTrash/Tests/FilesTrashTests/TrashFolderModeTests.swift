@@ -1,6 +1,10 @@
 import ComposableArchitecture
 import CoreModels
+import DesignSystem
+import FilesClient
+import FilesSupport
 @testable import FilesTrash
+import Localization
 import Testing
 import TestUtils
 
@@ -91,6 +95,51 @@ struct TrashFolderModeTests {
         if !isWholeFolder {
             await store.receive(\.loadResponse) { $0.phase = .loaded }
         }
+    }
+
+    @Test("A whole folder restore that brought nothing back leaves the folder open and says why", arguments: [
+        Result<TrashActionResult, FilesClientError>.failure(.offline),
+        .success(TrashActionResult(items: [.init(key: "t2", status: .busy)])),
+    ])
+    func failedWholeFolderRestoreStaysOpen(answer: Result<TrashActionResult, FilesClientError>) async {
+        let store = store(.restoringWholeFolder, isRestoring: true)
+
+        await store.send(.restore(.response(answer))) {
+            $0.mode = .browsing
+            $0.restore.phase = .idle
+            $0.restore.notice = switch answer {
+            case .success: TrashNotice(
+                    title: L10n.Trash.notRestored(1),
+                    reason: L10n.Trash.failureBusy,
+                    kind: .failure,
+                    sequence: 1
+                )
+            case let .failure(error): TrashNotice(
+                    title: L10n.Error.restoreFailed, reason: error.userMessage, kind: .failure, sequence: 1
+                )
+            }
+        }
+        await reloadsAndStaysOpen(store)
+    }
+
+    @Test("Cancelling a whole folder restore leaves the folder open")
+    func cancelledWholeFolderRestoreStaysOpen() async {
+        let store = store(.restoringWholeFolder, isRestoring: true)
+
+        await store.send(.restore(.cancelButtonTapped)) {
+            $0.mode = .browsing
+            $0.restore.phase = .idle
+        }
+        await reloadsAndStaysOpen(store)
+    }
+
+    private func reloadsAndStaysOpen(_ store: TestStoreOf<TrashFolderFeature>) async {
+        await store.receive(.restore(.delegate(.finished))) {
+            $0.selectedNames = []
+            $0.phase = .loading
+        }
+        await store.receive(.delegate(.restored(isWholeFolder: false)))
+        await store.receive(\.loadResponse) { $0.phase = .loaded }
     }
 
     @Test("Dismissing the share choice ends only a whole folder restore", arguments: [

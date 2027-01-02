@@ -285,4 +285,48 @@ struct SpotlightFeatureTests {
         await store.send(.submitted)
         await store.receive(.delegate(.openResult(folderHit)))
     }
+
+    @Test("Return waits for the typed term's answer instead of opening the earlier term's first hit")
+    func returnNeverOpensAnEarlierTermsHit() async {
+        let clock = TestClock<Duration>()
+        let store = store(loaded([otherHit]), clock: clock, page: SearchPage(items: [fileHit]))
+
+        await store.send(.queryChanged(TestSearch.longerTerm)) {
+            $0.query = TestSearch.longerTerm
+            $0.phase = .loading
+        }
+        await store.send(.submitted)
+
+        await clock.advance(by: FilesClient.searchDebounce)
+        await store.receive(\.searchResponse) {
+            $0.results = [fileHit]
+            $0.phase = .loaded
+        }
+        await store.receive(\.onDeviceComputed)
+        await store.send(.submitted)
+        await store.receive(.delegate(.openResult(fileHit)))
+    }
+
+    @Test("Return still opens what is listed while Show more widens the same search")
+    func returnOpensAListedHitWhileWidening() async {
+        var start = loaded([fileHit], limit: Constants.secondStep)
+        start.phase = .loading
+        let store = TestStore(initialState: start) { SpotlightFeature() }
+
+        await store.send(.submitted)
+        await store.receive(.delegate(.openResult(fileHit)))
+    }
+
+    @Test("A space typed after an answered term keeps its hits and asks nothing")
+    func aTrailingSpaceAsksNothing() async {
+        let clock = TestClock<Duration>()
+        let asked = LockIsolated<[Ask]>([])
+        let store = store(
+            loaded([fileHit], activeIndex: 0), clock: clock, asked: asked, page: SearchPage(items: [fileHit])
+        )
+
+        await store.send(.queryChanged(TestSearch.term + " ")) { $0.query = TestSearch.term + " " }
+        await clock.advance(by: FilesClient.searchDebounce)
+        #expect(asked.value.isEmpty)
+    }
 }

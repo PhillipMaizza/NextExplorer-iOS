@@ -15,11 +15,27 @@
         }
     }
 
+    extension KeyboardShortcut {
+        private static let forwardedDelete: Character = "\u{7F}"
+
+        init?(characters: String?, flags: NSEvent.ModifierFlags) {
+            guard let typed = characters?.lowercased().first else { return nil }
+            var modifiers: EventModifiers = []
+            if flags.contains(.command) { modifiers.insert(.command) }
+            if flags.contains(.shift) { modifiers.insert(.shift) }
+            if flags.contains(.option) { modifiers.insert(.option) }
+            if flags.contains(.control) { modifiers.insert(.control) }
+            guard !modifiers.isEmpty else { return nil }
+            self.init(typed == Self.forwardedDelete ? .delete : KeyEquivalent(typed), modifiers: modifiers)
+        }
+    }
+
     @MainActor
     @Observable
     final class MacContextMenuKeys {
         private struct Row {
             let isSubmenu: Bool
+            let shortcut: KeyboardShortcut?
             let action: () -> Void
         }
 
@@ -31,8 +47,14 @@
             highlighted.flatMap { rows[$0] }?.isSubmenu ?? false
         }
 
-        func register(_ index: Int, isEnabled: Bool, isSubmenu: Bool = false, action: @escaping () -> Void) {
-            rows[index] = isEnabled ? Row(isSubmenu: isSubmenu, action: action) : nil
+        func register(
+            _ index: Int,
+            isEnabled: Bool,
+            isSubmenu: Bool = false,
+            shortcut: KeyboardShortcut? = nil,
+            action: @escaping () -> Void
+        ) {
+            rows[index] = isEnabled ? Row(isSubmenu: isSubmenu, shortcut: shortcut, action: action) : nil
             if highlightsFirstRow {
                 highlighted = rows.keys.min()
             }
@@ -70,6 +92,10 @@
 
         func activate() {
             highlighted.flatMap { rows[$0] }?.action()
+        }
+
+        func activate(_ pressed: KeyboardShortcut) {
+            rows.values.first { $0.shortcut == pressed }?.action()
         }
     }
 #endif

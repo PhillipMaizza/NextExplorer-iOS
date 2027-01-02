@@ -112,6 +112,7 @@ struct DestinationPickerReplaceTests: DestinationPickerTestHelpers {
         await store.send(.folderButtonTapped(folder(SampleName.documents))) {
             $0.directoryPath = SampleName.documents
             $0.navigationHistory = [TestFolder.inbox]
+            $0.folders = []
             $0.selectedFilePath = nil
             $0.phase = .loading
             $0.currentAccess = nil
@@ -158,6 +159,7 @@ struct DestinationPickerReplaceTests: DestinationPickerTestHelpers {
             $0.searchQuery = ""
             $0.searchResults = []
             $0.pendingFileSelection = picked.id
+            $0.folders = []
             $0.phase = .loading
             $0.currentAccess = nil
             $0.selectedFilePath = nil

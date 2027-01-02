@@ -82,13 +82,31 @@ public enum UploadStagingLocation {
         }
     }
 
-    private static func copy(_ source: URL, named name: String, into directory: URL) -> PickedFile? {
+    static func copy(_ source: URL, named name: String, into directory: URL) -> PickedFile? {
         let temp = directory.appendingPathComponent(UUID().uuidString)
             .appendingPathExtension(source.pathExtension)
         temp.removeQuietly()
         guard (try? FileManager.default.copyItem(at: source, to: temp)) != nil else { return nil }
         let size = temp.fileByteCount ?? 0
         return PickedFile(fileURL: temp, fileName: name, size: size)
+    }
+}
+
+/// A photo or video from the library, copied as a file: a video read as `Data` would sit in memory whole.
+struct PickedMedia: Transferable {
+    let fileURL: URL
+
+    static var transferRepresentation: some TransferRepresentation {
+        FileRepresentation(importedContentType: .image, importing: stage)
+        FileRepresentation(importedContentType: .movie, importing: stage)
+    }
+
+    private static func stage(_ received: ReceivedTransferredFile) throws -> PickedMedia {
+        let source = received.file
+        guard let file = UploadStagingLocation.copy(
+            source, named: source.lastPathComponent, into: UploadStagingLocation.directory
+        ) else { throw CocoaError(.fileWriteUnknown) }
+        return PickedMedia(fileURL: file.fileURL)
     }
 }
 
@@ -178,25 +196,19 @@ extension UploadStagingClient: DependencyKey {
         stagePhotos: { items in
             AsyncStream { continuation in
                 let task = Task {
-                    let directory = UploadStagingLocation.directory
                     let stamp = Int(Date().timeIntervalSince1970)
-                    // Each `loadTransferable(type: Data.self)` pulls a whole photo into memory.
-                    // Cap how many are in flight at once so picking a large batch of ProRAW /
-                    // HEIC shots doesn't hold all of them resident and trip a memory kill.
+                    // Each item may be downloaded from iCloud first: a few at a time.
                     let maxConcurrent = 3
                     await withTaskGroup(of: (index: Int, files: [PickedFile]).self) { group in
                         func addTask(index: Int) {
                             let item = items[index]
                             group.addTask {
-                                guard let data = try? await item.loadTransferable(type: Data.self) else { return (
-                                    index,
-                                    []
-                                ) }
-                                let ext = item.supportedContentTypes.first?.preferredFilenameExtension ?? "dat"
-                                let name = "IMG_\(stamp)_\(index + 1).\(ext)"
-                                let temp = directory.appendingPathComponent("\(UUID().uuidString)-\(name)")
-                                guard (try? data.write(to: temp)) != nil else { return (index, []) }
-                                return (index, [PickedFile(fileURL: temp, fileName: name, size: Int64(data.count))])
+                                guard let media = try? await item.loadTransferable(type: PickedMedia.self)
+                                else { return (index, []) }
+                                let ext = media.fileURL.pathExtension
+                                let name = "IMG_\(stamp)_\(index + 1)" + (ext.isEmpty ? "" : ".\(ext)")
+                                let size = media.fileURL.fileByteCount ?? 0
+                                return (index, [PickedFile(fileURL: media.fileURL, fileName: name, size: size)])
                             }
                         }
 

@@ -164,7 +164,8 @@ public struct TrashTableView: View {
     #if os(macOS)
         private var macTable: some View {
             let columns = TrashSortOption.fit(width: width, sortedBy: store.sortOption)
-            return Table(store.displayedItems, selection: $selection, sortOrder: sortOrder) {
+            let shown = store.displayedItems
+            return Table(shown, selection: $selection, sortOrder: sortOrder) {
                 TableColumn(L10n.Sort.name, value: \.name) { item in
                     cell(.name, item)
                         .boardTableCell()
@@ -207,7 +208,7 @@ public struct TrashTableView: View {
                 .clipped()
                 .focusedWhenOnTop($isFocused)
                 .disabled(store.isBusy)
-                .onChange(of: store.displayedItems.map(\.id)) { _, ids in selection.formIntersection(ids) }
+                .onChange(of: shown.map(\.id)) { _, ids in selection.formIntersection(ids) }
         }
 
         /// The store owns the sort; the table renders it and reports header clicks.
@@ -265,7 +266,7 @@ public struct TrashTableView: View {
         }
 
         private func items(_ ids: Set<TrashItem.ID>) -> [TrashItem] {
-            store.displayedItems.filter { ids.contains($0.id) }
+            store.unsortedMatches.filter { ids.contains($0.id) }
         }
     #endif
 

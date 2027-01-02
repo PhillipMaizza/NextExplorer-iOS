@@ -6,6 +6,24 @@ import Testing
 import TestUtils
 
 struct UploadStagingClientTests {
+    @Test("A picked video or photo is staged as a file with its own type and bytes", arguments: ["mov", "png"])
+    func pickedMediaIsStagedAsAFile(ext: String) async throws {
+        let source = FileManager.default.temporaryDirectory.appendingPathComponent("\(TestID.name()).\(ext)")
+        let bytes = Data("x".utf8)
+        try bytes.write(to: source)
+        defer { source.removeQuietly() }
+        let provider = try #require(NSItemProvider(contentsOf: source))
+
+        let media = try await withCheckedThrowingContinuation { continuation in
+            _ = provider.loadTransferable(type: PickedMedia.self) { continuation.resume(with: $0) }
+        }
+        defer { media.fileURL.removeQuietly() }
+
+        #expect(media.fileURL.deletingLastPathComponent().path == UploadStagingLocation.directory.path)
+        #expect(media.fileURL.pathExtension == ext)
+        #expect(try Data(contentsOf: media.fileURL) == bytes)
+    }
+
     @Test
     func discardDeletesStagedFilesAndIgnoresMissingOnes() async throws {
         let directory = UploadStagingLocation.directory

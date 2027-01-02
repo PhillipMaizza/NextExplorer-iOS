@@ -79,9 +79,18 @@ public struct SpotlightFeature {
             sections.onDevice + sections.remote
         }
 
-        /// The hit Return opens: the highlighted one, else the first.
+        /// The hit Return opens: the highlighted one, else the first once it answers the typed term.
         var returnTarget: SearchResultItem? {
-            displayed[safe: activeIndex ?? 0]
+            returnIndex.flatMap { displayed[safe: $0] }
+        }
+
+        var returnIndex: Int? {
+            activeIndex ?? (isShowingEarlierAnswer ? nil : 0)
+        }
+
+        private var isShowingEarlierAnswer: Bool {
+            let isShowingMore = limit > FilesClient.searchLimitSteps[0]
+            return phase == .loading && !isShowingMore
         }
     }
 
@@ -126,6 +135,7 @@ public struct SpotlightFeature {
                 guard query != state.query else { return .none }
                 let isNewTerm = SearchTerm(query) != SearchTerm(state.query)
                 state.query = query
+                guard isNewTerm || state.phase.errorMessage != nil else { return .none }
                 state.activeIndex = nil
                 if isNewTerm {
                     state.limit = FilesClient.searchLimitSteps[0]

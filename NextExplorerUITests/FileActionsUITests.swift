@@ -48,6 +48,29 @@
             createShareLink(app, browse)
         }
 
+        func testPermissionBoxesSayTheirNameAndState() throws {
+            try XCTSkipIf(UITestDevice.isPad, "The iPad dialog draws labelled toggles")
+            let app = launchApp(auth: .loggedIn, scenario: .normal)
+            let browse = BrowseScreen(app: app)
+            let permissions = app.labeledButton(L10n.Browse.actionPermissions)
+            openFolder(Fixture.folder, in: browse)
+            XCTAssertTrue(scrollTo(browse.row(Fixture.file), in: app))
+
+            openMenu({ browse.row(Fixture.file).longPress() }, until: browse.deleteAction)
+            app.labeledButton(L10n.Common.more).tap()
+            XCTAssertTrue(permissions.waitToAppear())
+            permissions.tap()
+
+            let ownerCanRead = app.buttons[L10n.Common.pair(L10n.Permissions.scopeOwner, L10n.Permissions.rightRead)]
+            XCTAssertTrue(ownerCanRead.waitToAppear(), "VoiceOver hears whose right a box is for")
+            let wasOn = ownerCanRead.isSelected
+            ownerCanRead.tap()
+            XCTAssertTrue(
+                waitUntil(NSPredicate(format: "isSelected == %@", NSNumber(value: !wasOn)), on: ownerCanRead),
+                "VoiceOver hears the box change"
+            )
+        }
+
         private func createShareLink(_ app: XCUIApplication, _ browse: BrowseScreen) {
             XCTAssertTrue(scrollTo(browse.row(Fixture.nextFile), in: app))
             openMenu({ browse.row(Fixture.nextFile).longPress() }, until: browse.shareAction)

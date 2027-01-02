@@ -18,10 +18,12 @@ struct DirectoryCacheStoreTests {
         try? FileManager.default.removeItem(at: root)
     }
 
-    private func result(path: String, itemNames: [String]) -> BrowseResult {
+    private func result(
+        path: String, itemNames: [String], dateModified: Date = MockDate.date
+    ) -> BrowseResult {
         BrowseResult(
             items: itemNames.map {
-                FileItem(name: $0, path: path, dateModified: MockDate.date, size: 1, kind: TestKind.text)
+                FileItem(name: $0, path: path, dateModified: dateModified, size: 1, kind: TestKind.text)
             },
             access: FileAccess(
                 canRead: true, canWrite: false, canUpload: false,
@@ -49,6 +51,23 @@ struct DirectoryCacheStoreTests {
         #expect(cached?.items.map(\.name) == [TestFile.aText, TestFile.bText])
         #expect(cached?.access.canDownload == true)
         #expect(cached?.fetchedAt == fetchedAt)
+    }
+
+    @Test("A listing read back keeps each file's exact date, so a copy kept on the device still matches it")
+    func aListingKeepsFractionsOfASecond() {
+        let (store, root) = makeStore()
+        defer { cleanUp(root) }
+        let listing = result(
+            path: TestPath.docsLowercase, itemNames: [TestFile.aText],
+            dateModified: MockDate.date.addingTimeInterval(0.123)
+        )
+
+        store.write(
+            serverURL: serverURL, path: TestPath.docsLowercase, result: listing, etag: nil, fetchedAt: MockDate.date
+        )
+
+        let cached = store.read(serverURL: serverURL, path: TestPath.docsLowercase)
+        #expect(cached?.items.map(\.cacheSignature) == listing.items.map(\.cacheSignature))
     }
 
     @Test
