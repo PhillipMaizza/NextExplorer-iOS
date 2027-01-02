@@ -208,7 +208,7 @@ struct TrashSettingsLoadingTests: TrashSettingsTestSupport {
     func aFailedReloadKeepsTheLoadedFormAndShowsTheMessage() async {
         let store = store(state: loadedState())
 
-        await store.send(.settingsResponse(.failure(.offline))) { $0.errorMessage = L10n.Error.offline }
+        await store.send(.settingsResponse(.failure(.offline))) { $0.failure = .load(L10n.Error.offline) }
 
         #expect(store.state.phase == .loaded)
     }

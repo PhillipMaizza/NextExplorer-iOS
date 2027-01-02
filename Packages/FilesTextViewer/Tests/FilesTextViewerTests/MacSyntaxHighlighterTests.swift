@@ -1,4 +1,5 @@
 #if os(macOS)
+    import AppKit
     @testable import FilesTextViewer
     import Foundation
     import Testing
@@ -43,6 +44,27 @@
             #expect(!colours.isEmpty == isColoured)
         }
 
+        @Test("Painting again after an edit touches only the part that looks different")
+        func repaintingTouchesOnlyWhatChanged() throws {
+            let language = try #require(MacSyntaxLanguage.forKind(TestKind.swift))
+            let storage = NSTextStorage(string: "let first = 1\nlet last = 2")
+            let recorder = PaintRecorder()
+            storage.delegate = recorder
+            MacSyntaxHighlighter.paint(MacSyntaxHighlighter.spans(for: storage.string, language: language), on: storage)
+            let keyword = MacSyntaxHighlighter.color(forCapture: "keyword")
+            #expect(storage.attribute(.foregroundColor, at: 14, effectiveRange: nil) as? NSColor == keyword)
+
+            recorder.ranges = []
+            MacSyntaxHighlighter.paint(MacSyntaxHighlighter.spans(for: storage.string, language: language), on: storage)
+            #expect(recorder.ranges.isEmpty)
+
+            storage.replaceCharacters(in: NSRange(location: 0, length: 1), with: "s")
+            recorder.ranges = []
+            MacSyntaxHighlighter.paint(MacSyntaxHighlighter.spans(for: storage.string, language: language), on: storage)
+            #expect(recorder.ranges == [NSRange(location: 0, length: 3)])
+            #expect(storage.attribute(.foregroundColor, at: 0, effectiveRange: nil) as? NSColor == .labelColor)
+        }
+
         @Test
         func oversizedDocumentsAreNotParsed() throws {
             let language = try #require(MacSyntaxLanguage.forKind(TestKind.json))
@@ -58,6 +80,19 @@
             let second = MacSyntaxHighlighter.spans(for: sample, language: language)
             #expect(!first.isEmpty)
             #expect(first.map(\.range) == second.map(\.range))
+        }
+    }
+
+    private final class PaintRecorder: NSObject, NSTextStorageDelegate {
+        var ranges: [NSRange] = []
+
+        func textStorage(
+            _: NSTextStorage,
+            didProcessEditing _: NSTextStorageEditActions,
+            range editedRange: NSRange,
+            changeInLength _: Int
+        ) {
+            ranges.append(editedRange)
         }
     }
 #endif

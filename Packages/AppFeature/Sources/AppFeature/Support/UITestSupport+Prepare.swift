@@ -65,6 +65,7 @@ import FilesSupport
             dependencies.previewCacheStore = .testValue
             dependencies.thumbnailCache = .testValue
             dependencies.offlineFileStore = .inMemory()
+            dependencies.deviceSaver.saveToPhotos = { _, _ in }
             #if os(macOS)
                 chooseSaveFolder(in: &dependencies.saveLocationPicker)
             #endif

@@ -1,6 +1,7 @@
 @testable import DesignSystem
 import SwiftUI
 import Testing
+import TestUtils
 
 @Suite("Colour contrast")
 @MainActor
@@ -14,15 +15,7 @@ struct ColorContrastTests {
     }
 
     private func contrast(_ text: Color, on fill: Color, in scheme: ColorScheme) -> Double {
-        var environment = EnvironmentValues()
-        environment.colorScheme = scheme
-        let luminances = [text, fill].map { color in
-            let resolved = color.resolve(in: environment)
-            return 0.2126 * Double(resolved.linearRed)
-                + 0.7152 * Double(resolved.linearGreen)
-                + 0.0722 * Double(resolved.linearBlue)
-        }.sorted()
-        return (luminances[1] + 0.05) / (luminances[0] + 0.05)
+        text.contrast(on: fill, in: scheme)
     }
 
     @Test("initials stay readable on every person's fill", arguments: [ColorScheme.light, .dark])
@@ -33,6 +26,19 @@ struct ColorContrastTests {
         }
         #expect(unreadable == [])
         #expect(Set(people.map(Color.categorical(for:))).count == Color.categoricalPalette.count)
+    }
+
+    @Test(
+        "a running bar and a picked radio stand out from what they sit on",
+        arguments: [ColorScheme.light, .dark],
+        [
+            (DSProgressState.running.tint, Color.regularRaisedLine),
+            (DSSelectionIndicator.Mark.radio.selectedColor, .regularCard),
+            (DSSelectionIndicator.Mark.radio.selectedColor, .backgroundSecondary),
+        ]
+    )
+    func marksStandOut(scheme: ColorScheme, pair: (mark: Color, surface: Color)) {
+        #expect(contrast(pair.mark, on: pair.surface, in: scheme) >= Self.controlEdgeMinimum)
     }
 
     @Test("white labels stay readable on filled buttons", arguments: [ColorScheme.light, .dark])

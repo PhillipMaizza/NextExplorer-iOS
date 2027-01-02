@@ -1054,6 +1054,7 @@ offline.selectionTitle	Giữ ngoại tuyến
 offline.selectionEmpty	Thư mục này trống
 offline.selectionLoadFailed	Không thể tải thư mục này.
 offline.selectionEstimate	Dung lượng tải xuống ước tính
+offline.selectionAtLeast	Ít nhất %@
 offline.selectionDownload	Tải xuống
 offline.selectionInsufficientSpace	Không đủ dung lượng trống trên thiết bị này
 offline.resyncRow	Cập nhật tệp ngoại tuyến
@@ -1222,6 +1223,7 @@ clientCertificate.errorInvalidFile	Đây không phải là tệp chứng chỉ .
 clientCertificate.errorNoIdentity	Tệp này không có khóa riêng. Hãy xuất chứng chỉ cùng với khóa của nó.
 clientCertificate.errorStorage	Không thể lưu chứng chỉ trên thiết bị này.
 clientCertificate.errorUnreadable	Không thể đọc tệp đó.
+clientCertificate.errorTooLarge	Tệp đó quá lớn để là chứng chỉ.
 clientCertificate.errorRemove	Không thể xóa chứng chỉ khỏi thiết bị này.
 clientCertificate.removeTitle	Xóa chứng chỉ?
 clientCertificate.removeMessage	NextExplorer sẽ ngừng xuất trình chứng chỉ này cho %@. Nếu máy chủ đó yêu cầu, ứng dụng sẽ không kết nối được cho đến khi bạn thêm lại chứng chỉ.

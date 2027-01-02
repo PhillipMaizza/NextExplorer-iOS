@@ -160,11 +160,7 @@ struct SessionCookieStore: Sendable {
     /// Throws when the set can't be read, so an unreadable keychain never reads as "none left".
     @discardableResult
     func remove(id: String) throws -> SessionCredentials? {
-        try remove(id: id, from: loadForChange())
-    }
-
-    private func remove(id: String, from stored: StoredSessions) throws -> SessionCredentials? {
-        var stored = stored
+        var stored = try loadForChange()
         let removed = stored.session(id: id)
         stored.remove(id: id)
         try saveStored(stored)
@@ -202,19 +198,6 @@ struct SessionCookieStore: Sendable {
         var stored = try loadForChange()
         stored.setProfile(of: user, id: id)
         try saveStored(stored)
-    }
-
-    /// Session expiry / 401 teardown of the active account only: drops it and switches to the next
-    /// remaining account if there is one. Returns the new active account, or `nil` when none left.
-    /// Throws when the set can't be read, so an unreadable keychain never reads as "none left".
-    @discardableResult
-    func clearActive() throws -> SessionCredentials? {
-        let stored = try loadForChange()
-        guard let active = stored.active else {
-            clearAll()
-            return nil
-        }
-        return try remove(id: active.accountID, from: stored)
     }
 
     /// Full teardown: every account signed out (or a hard reset). Clears the Keychain set and all

@@ -2,6 +2,7 @@
     import AppFeature
     import AppStorageKeys
     import ComposableArchitecture
+    import DesignSystem
     import FilesFeature
     import FilesSettings
     import FilesSupport
@@ -23,6 +24,7 @@
         @FocusedValue(\.toggleSidebar) private var toggleSidebar
         @FocusedValue(\.printPreview) private var printPreview
         @FocusedValue(\.previewZoom) private var previewZoom
+        @FocusedValue(\.textFinder) private var textFinder
 
         private static var sections: [AppMenu.Section] {
             AppMenu.sections(includingOffline: true)
@@ -86,8 +88,14 @@
                 itemButton(L10n.Menu.copyPath, itemActions?.copyPath)
                     .keyboardShortcut("c", modifiers: [.command, .option])
                 Divider()
-                Button(L10n.Common.search) { SearchFocusRequest.post() }
-                    .keyboardShortcut("f")
+                Button(L10n.Common.search) {
+                    if let textFinder {
+                        textFinder()
+                    } else {
+                        SearchFocusRequest.post()
+                    }
+                }
+                .keyboardShortcut("f")
             }
             CommandGroup(before: .sidebar) {
                 Button(L10n.Menu.refresh) { send(.refreshMenuButtonTapped) }

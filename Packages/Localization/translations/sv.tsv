@@ -789,6 +789,7 @@ offline.selectionTitle	Behåll offline
 offline.selectionEmpty	Den här mappen är tom
 offline.selectionLoadFailed	Den här mappen kunde inte läsas in.
 offline.selectionEstimate	Uppskattad nedladdning
+offline.selectionAtLeast	Minst %@
 offline.selectionDownload	Ladda ner
 offline.selectionInsufficientSpace	Otillräckligt med ledigt utrymme på enheten
 offline.resyncRow	Uppdatera offlinefiler
@@ -963,6 +964,7 @@ clientCertificate.errorInvalidFile	Det här är ingen giltig .p12- eller .pfx-ce
 clientCertificate.errorNoIdentity	Filen saknar privat nyckel. Exportera certifikatet tillsammans med nyckeln.
 clientCertificate.errorStorage	Det gick inte att spara certifikatet på den här enheten.
 clientCertificate.errorUnreadable	Det gick inte att läsa filen.
+clientCertificate.errorTooLarge	Filen är för stor för att vara ett certifikat.
 clientCertificate.removeTitle	Ta bort certifikatet?
 clientCertificate.removeMessage	NextExplorer slutar visa upp det för %@. Om servern kräver ett kan appen inte ansluta förrän du lägger till ett certifikat igen.
 clientCertificate.removeConfirm	Ta bort

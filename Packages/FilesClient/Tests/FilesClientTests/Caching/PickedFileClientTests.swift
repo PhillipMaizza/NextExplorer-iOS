@@ -15,23 +15,30 @@ struct PickedFileClientTests {
         return url
     }
 
-    @Test("A file at the limit reads and one byte over reads as nothing", arguments: [
-        (Constants.content.utf8.count, true),
-        (Constants.content.utf8.count - 1, false),
-    ])
-    func limit(maxBytes: Int, isRead: Bool) async throws {
-        let url = try write(Data(Constants.content.utf8))
+    @Test("A file at the limit reads and one byte over is too large")
+    func limit() async throws {
+        let bytes = Data(Constants.content.utf8)
+        let url = try write(bytes)
         defer { try? FileManager.default.removeItem(at: url) }
-        #expect(await PickedFileClient.liveValue.read(url, maxBytes) == (isRead ? Data(Constants.content.utf8) : nil))
+        #expect(try await PickedFileClient.liveValue.read(url, bytes.count) == bytes)
+        await #expect(throws: PickedFileError.tooLarge) {
+            try await PickedFileClient.liveValue.read(url, bytes.count - 1)
+        }
     }
 
-    @Test("Without a limit any file reads, and a missing file reads as nothing")
-    func unlimitedAndMissing() async throws {
-        let url = try write(Data(Constants.content.utf8))
+    @Test("Without a limit any file reads")
+    func unlimited() async throws {
+        let bytes = Data(Constants.content.utf8)
+        let url = try write(bytes)
         defer { try? FileManager.default.removeItem(at: url) }
-        #expect(await PickedFileClient.liveValue.read(url, nil) == Data(Constants.content.utf8))
+        #expect(try await PickedFileClient.liveValue.read(url, nil) == bytes)
+    }
+
+    @Test("A missing file is unreadable, with or without a limit", arguments: [nil, 10])
+    func missing(maxBytes: Int?) async {
         let missing = FileManager.default.temporaryDirectory.appendingPathComponent(TestID.name())
-        #expect(await PickedFileClient.liveValue.read(missing, nil) == nil)
-        #expect(await PickedFileClient.liveValue.read(missing, 10) == nil)
+        await #expect(throws: PickedFileError.unreadable) {
+            try await PickedFileClient.liveValue.read(missing, maxBytes)
+        }
     }
 }

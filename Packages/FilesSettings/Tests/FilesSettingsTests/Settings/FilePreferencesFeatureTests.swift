@@ -132,16 +132,76 @@ struct FilePreferencesFeatureTests {
         #expect(recorded.value == ["\(key.rawValue)=\(value)"])
     }
 
-    @Test
-    func aFailedPersistLeavesTheOptimisticToggleInPlace() async {
+    @Test("A switch the server did not save goes back to the last saved value", arguments: [
+        [true],
+        [true, false, true],
+        [true, false],
+    ])
+    func aFailedSaveGoesBack(taps: [Bool]) async {
+        let gate = AsyncGate()
         let store = makeStore {
-            $0.filesClient.updatePreference = { _, _, _ in throw FilesClientError.offline }
+            $0.filesClient.updatePreference = { _, _, _ in
+                try await gate.wait()
+                throw FilesClientError.offline
+            }
+        }
+
+        var lastSave: TestStoreTask?
+        for value in taps {
+            lastSave = await store.send(.showHiddenFilesToggled(value)) {
+                $0.$preferences.withLock { $0.shouldShowHiddenFiles = value }
+            }
+        }
+        gate.open()
+        await lastSave?.finish()
+        store.assert { $0.$preferences.withLock { $0.shouldShowHiddenFiles = false } }
+    }
+
+    @Test("A save cut short never outlives what the server says next")
+    func aFailedSaveGoesBackToTheLoadedValue() async {
+        let gate = AsyncGate()
+        let store = makeStore {
+            $0.filesClient.fetchPreferences = { _ in UserPreferences(shouldShowHiddenFiles: true) }
+            $0.filesClient.updatePreference = { _, _, _ in
+                try await gate.wait()
+                throw FilesClientError.offline
+            }
+        }
+
+        let cutShort = await store.send(.showHiddenFilesToggled(true)) {
+            $0.$preferences.withLock { $0.shouldShowHiddenFiles = true }
+        }
+        await cutShort.cancel()
+        await store.send(.loadPreferences)
+        await store.receive(\.preferencesResponse.success) { $0.preferencesPhase = .loaded }
+
+        let save = await store.send(.showHiddenFilesToggled(false)) {
+            $0.$preferences.withLock { $0.shouldShowHiddenFiles = false }
+        }
+        gate.open()
+        await save.finish()
+        store.assert { $0.$preferences.withLock { $0.shouldShowHiddenFiles = true } }
+    }
+
+    @Test("A save that fails after switching accounts leaves the new account's switch alone")
+    func aLateFailureStaysWithItsAccount() async {
+        let gate = AsyncGate()
+        let scope = LockIsolated(TestAccountID.alice)
+        let store = makeStore {
+            $0.cacheScope.current = { scope.value }
+            $0.filesClient.updatePreference = { _, _, _ in
+                try await gate.wait()
+                throw FilesClientError.offline
+            }
         }
 
         await store.send(.showHiddenFilesToggled(true)) {
             $0.$preferences.withLock { $0.shouldShowHiddenFiles = true }
         }
+        scope.setValue(TestAccountID.bob)
+        gate.open()
         await store.finish()
+        #expect(store.state.preferences.shouldShowHiddenFiles)
     }
 
     @Test

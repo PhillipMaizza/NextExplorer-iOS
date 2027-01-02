@@ -344,6 +344,10 @@ public extension SharedKey where Self == AppStorageKey<Int>.Default {
     static var unfinishedUploads: Self {
         Self[.appStorage("unfinishedUploads"), default: 0]
     }
+
+    static var lostShareUploads: Self {
+        Self[.appStorage("lostShareUploads"), default: 0]
+    }
 }
 
 private extension UploadsFeature.State {

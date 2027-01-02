@@ -171,7 +171,7 @@ struct TrashSettingsSavingTests: TrashSettingsTestSupport {
         await store.send(.saveButtonTapped) { $0.phase = .saving }
         await store.receive(\.saveResponse.failure) {
             $0.phase = .loaded
-            $0.errorMessage = "Bad value."
+            $0.failure = .save("Bad value.")
         }
 
         #expect(store.state.isDirty)
@@ -185,7 +185,7 @@ struct TrashSettingsSavingTests: TrashSettingsTestSupport {
         await store.send(.saveButtonTapped) { $0.phase = .saving }
         await store.receive(.saveResponse(.failure(.decoding("Settings response carried no trash settings.")))) {
             $0.phase = .loaded
-            $0.errorMessage = L10n.Error.decoding
+            $0.failure = .save(L10n.Error.decoding)
         }
     }
 
@@ -197,19 +197,19 @@ struct TrashSettingsSavingTests: TrashSettingsTestSupport {
         await store.send(.saveButtonTapped) { $0.phase = .saving }
         await store.receive(.saveResponse(.failure(.decoding("Settings response carried no version settings.")))) {
             $0.phase = .loaded
-            $0.errorMessage = L10n.Error.decoding
+            $0.failure = .save(L10n.Error.decoding)
         }
     }
 
     @Test
     func discardingRestoresBothForms() async {
         var state = loadedState()
-        state.errorMessage = TestValue.outdated
+        state.failure = .save(TestValue.outdated)
         let store = store(state: state)
 
         await store.send(.retentionChanged("7")) {
             $0.trashDraft.retentionText = "7"
-            $0.errorMessage = nil
+            $0.failure = nil
         }
         await store.send(.versionFieldChanged(.maxPerFile, "9")) { $0.versionsDraft.maxPerFileText = "9" }
         await store.send(.discardButtonTapped) {

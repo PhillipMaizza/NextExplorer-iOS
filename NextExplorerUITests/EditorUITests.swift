@@ -20,5 +20,24 @@
 
             XCTAssertTrue(editor.editButton.waitToAppear(), "Saving should return to the read only Edit control")
         }
+
+        func testSearchFindsTextInTheFile() {
+            let app = launchApp(auth: .loggedIn, scenario: .gallery)
+            let browse = BrowseScreen(app: app)
+            openFolder(TextPreviewScreen.galleryFolder, in: browse)
+            let page = TextPreviewScreen(app: app)
+            openMenu({ browse.item(TextPreviewScreen.notesFile).tap() }, until: page.searchButton)
+            XCTAssertLessThan(
+                page.searchButton.frame.maxX, page.closeButton.frame.minX, "Close stays at the edge, after Search"
+            )
+            page.searchButton.tap()
+
+            XCTAssertTrue(page.findField.waitToAppear(), "Search opens the find bar")
+            page.findField.typeText(TextPreviewScreen.notesText)
+            XCTAssertTrue(
+                waitUntil(NSPredicate(format: "label == %@", "1 of 1"), on: page.findResult),
+                "The find bar counts the match"
+            )
+        }
     }
 #endif

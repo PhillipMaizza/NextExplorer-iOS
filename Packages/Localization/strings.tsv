@@ -1286,6 +1286,7 @@ offline.selectionTitle	Keep offline
 offline.selectionEmpty	This folder is empty
 offline.selectionLoadFailed	This folder couldn’t be loaded.
 offline.selectionEstimate	Estimated download
+offline.selectionAtLeast	At least %@
 offline.selectionDownload	Download
 offline.selectionInsufficientSpace	Not enough free space on this device
 offline.resyncRow	Update offline files
@@ -1485,6 +1486,7 @@ clientCertificate.errorInvalidFile	This isn’t a valid .p12 or .pfx certificate
 clientCertificate.errorNoIdentity	This file has no private key. Export the certificate together with its key.
 clientCertificate.errorStorage	Couldn’t save the certificate on this device.
 clientCertificate.errorUnreadable	Couldn’t read that file.
+clientCertificate.errorTooLarge	That file is too large to be a certificate.
 clientCertificate.errorRemove	Couldn’t remove the certificate from this device.
 clientCertificate.removeTitle	Remove certificate?
 clientCertificate.removeMessage	NextExplorer will stop presenting it to %@. If that server requires one, the app can’t connect until you add a certificate again.

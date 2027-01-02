@@ -1121,6 +1121,7 @@ offline.selectionTitle	Зберегти офлайн
 offline.selectionEmpty	Ця папка порожня
 offline.selectionLoadFailed	Не вдалося завантажити цю папку.
 offline.selectionEstimate	Орієнтовний обсяг завантаження
+offline.selectionAtLeast	Щонайменше %@
 offline.selectionDownload	Завантажити
 offline.selectionInsufficientSpace	Недостатньо вільного місця на цьому пристрої
 offline.resyncRow	Оновити офлайн-файли
@@ -1311,6 +1312,7 @@ clientCertificate.errorInvalidFile	Це не дійсний файл серти�
 clientCertificate.errorNoIdentity	У цьому файлі немає приватного ключа. Експортуйте сертифікат разом із ключем.
 clientCertificate.errorStorage	Не вдалося зберегти сертифікат на цьому пристрої.
 clientCertificate.errorUnreadable	Не вдалося прочитати цей файл.
+clientCertificate.errorTooLarge	Цей файл завеликий для сертифіката.
 clientCertificate.errorRemove	Не вдалося вилучити сертифікат із цього пристрою.
 clientCertificate.removeTitle	Вилучити сертифікат?
 clientCertificate.removeMessage	NextExplorer більше не пред’являтиме його серверу %@. Якщо цей сервер вимагає сертифікат, застосунок не зможе підключитися, доки ви знову не додасте сертифікат.

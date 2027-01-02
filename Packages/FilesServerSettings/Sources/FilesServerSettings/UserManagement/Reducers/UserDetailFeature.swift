@@ -144,6 +144,19 @@ public struct UserDetailFeature {
             isProfileDirty && !isSavingProfile && profileEmailError == nil && profileUsernameError == nil
         }
 
+        mutating func adopt(_ newUser: User) {
+            if editDisplayName == user.displayName ?? "" {
+                editDisplayName = newUser.displayName ?? ""
+            }
+            if editUsername == user.username {
+                editUsername = newUser.username
+            }
+            if editEmail == user.email ?? "" {
+                editEmail = newUser.email ?? ""
+            }
+            user = newUser
+        }
+
         mutating func seedProfileForm(from user: User? = nil) {
             let user = user ?? self.user
             editDisplayName = user.displayName ?? ""

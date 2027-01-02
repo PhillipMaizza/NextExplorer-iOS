@@ -235,7 +235,10 @@ struct BackgroundUploadEventsTests {
                 loaded.withValue { $0 += 1 }
                 return []
             },
-            reconnect: { _ in reconnected.withValue { $0 += 1 } }
+            reconnect: { _ in
+                reconnected.withValue { $0 += 1 }
+                return 0
+            }
         )
 
         #expect(loaded.value == 0)
@@ -250,10 +253,23 @@ struct BackgroundUploadEventsTests {
         await BackgroundUploadEvents.reconnectPending(
             hasPending: { true },
             sessions: { [account] },
-            reconnect: { sessions in received.withValue { $0.append(sessions) } }
+            reconnect: { sessions in
+                received.withValue { $0.append(sessions) }
+                return 0
+            }
         )
 
         #expect(received.value == [[account]])
+    }
+
+    @Test("Failed shared files the user was never told about are kept for the app's own notice")
+    func unseenFailuresAreCounted() async {
+        @Shared(.lostShareUploads) var lostShareUploads
+        $lostShareUploads.withLock { $0 = 1 }
+
+        await BackgroundUploadEvents.reconnectPending(hasPending: { true }, sessions: { [] }, reconnect: { _ in 2 })
+
+        #expect(lostShareUploads == 3)
     }
 
     // MARK: The periodic reconnect

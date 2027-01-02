@@ -831,6 +831,7 @@ offline.selectionTitle	Zachowaj offline
 offline.selectionEmpty	Ten folder jest pusty
 offline.selectionLoadFailed	Nie udało się załadować tego folderu.
 offline.selectionEstimate	Szacowane pobieranie
+offline.selectionAtLeast	Co najmniej %@
 offline.selectionDownload	Pobierz
 offline.selectionInsufficientSpace	Za mało wolnego miejsca na tym urządzeniu
 offline.resyncRow	Zaktualizuj pliki offline
@@ -1021,6 +1022,7 @@ clientCertificate.errorInvalidFile	To nie jest prawidłowy plik certyfikatu .p12
 clientCertificate.errorNoIdentity	Ten plik nie zawiera klucza prywatnego. Wyeksportuj certyfikat razem z kluczem.
 clientCertificate.errorStorage	Nie udało się zapisać certyfikatu na tym urządzeniu.
 clientCertificate.errorUnreadable	Nie udało się odczytać pliku.
+clientCertificate.errorTooLarge	Ten plik jest za duży jak na certyfikat.
 clientCertificate.removeTitle	Usunąć certyfikat?
 clientCertificate.removeMessage	NextExplorer przestanie go przedstawiać serwerowi %@. Jeśli ten serwer go wymaga, aplikacja nie połączy się, dopóki ponownie nie dodasz certyfikatu.
 clientCertificate.removeConfirm	Usuń

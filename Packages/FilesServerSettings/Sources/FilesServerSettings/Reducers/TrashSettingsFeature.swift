@@ -23,7 +23,7 @@ public struct TrashSettingsFeature {
         var trashDraft = TrashDraft()
         var versionsDraft = VersionsDraft()
         public var phase: SettingsFormPhase = .idle
-        public var errorMessage: String?
+        public var failure: SettingsFailure?
         public var zones: [TrashZone] = []
         var zonesPhase: DataPhase = .idle
         var zonesError: String?
@@ -147,7 +147,7 @@ public struct TrashSettingsFeature {
             case .onAppear:
                 guard !state.isSaving else { return .none }
                 state.phase.beginReload()
-                state.errorMessage = nil
+                state.failure = nil
                 let settings = Effect<Action>.loadSettings(
                     filesClient,
                     serverURL: state.serverURL,
@@ -179,7 +179,7 @@ public struct TrashSettingsFeature {
                 if state.loadedTrash == nil {
                     state.phase.loadFailed(error.userMessage)
                 } else {
-                    state.errorMessage = error.userMessage
+                    state.failure = .load(error.userMessage)
                 }
                 return .none
 
@@ -195,27 +195,27 @@ public struct TrashSettingsFeature {
 
             case let .trashEnabledChanged(isOn):
                 state.trashDraft.isEnabled = isOn
-                state.errorMessage = nil
+                state.failure = nil
                 return .none
 
             case let .retentionChanged(text):
                 state.trashDraft.retentionText = text.filter(\.isASCIIDigit)
-                state.errorMessage = nil
+                state.failure = nil
                 return .none
 
             case let .maxPercentChanged(text):
                 state.trashDraft.maxPercentText = text.filter(\.isASCIIDigit)
-                state.errorMessage = nil
+                state.failure = nil
                 return .none
 
             case let .maxSizeChanged(text):
                 state.trashDraft.maxSizeText = text.filter { $0.isASCIIDigit || $0 == "." || $0 == "," }
-                state.errorMessage = nil
+                state.failure = nil
                 return .none
 
             case let .versionsEnabledChanged(isOn):
                 state.versionsDraft.isEnabled = isOn
-                state.errorMessage = nil
+                state.failure = nil
                 return .none
 
             case let .versionFieldChanged(field, text):
@@ -227,7 +227,7 @@ public struct TrashSettingsFeature {
                 case .maxPerFile: state.versionsDraft.maxPerFileText = digits
                 case .checkpointMinutes: state.versionsDraft.checkpointMinutesText = digits
                 }
-                state.errorMessage = nil
+                state.failure = nil
                 return .none
 
             case .discardButtonTapped:
@@ -237,7 +237,7 @@ public struct TrashSettingsFeature {
                 if let versions = state.loadedVersions {
                     state.versionsDraft = VersionsDraft(versions)
                 }
-                state.errorMessage = nil
+                state.failure = nil
                 return .none
 
             case .saveButtonTapped:
@@ -250,7 +250,7 @@ public struct TrashSettingsFeature {
                     patch.versions = state.versionsDraft.parsed
                 }
                 state.phase = .saving
-                state.errorMessage = nil
+                state.failure = nil
                 let sentTrash = patch.trash != nil
                 let sentVersions = patch.versions != nil
                 let serverURL = state.serverURL
@@ -288,7 +288,7 @@ public struct TrashSettingsFeature {
 
             case let .saveResponse(.failure(error)):
                 state.phase = .loaded
-                state.errorMessage = error.userMessage
+                state.failure = .save(error.userMessage)
                 return .none
 
             case .verifyButtonTapped:

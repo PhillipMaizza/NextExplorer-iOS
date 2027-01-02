@@ -185,6 +185,11 @@ struct UploadNotifier: Sendable {
         ))
     }
 
+    static func unseen(_ count: Int, using authorization: NotificationAuthorization = .live) async -> Int {
+        guard count > 0, await authorization.status() == .denied else { return 0 }
+        return count
+    }
+
     /// Said when Retry could not start anything, so the user is never left with silence.
     static func postRetryFailed(
         _ reason: UploadNotifications.RetryFailure,

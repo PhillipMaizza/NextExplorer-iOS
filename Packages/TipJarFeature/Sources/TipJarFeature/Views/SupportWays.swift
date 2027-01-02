@@ -1,6 +1,6 @@
+import CoreModels
 import DesignSystem
 import Localization
-import StoreKit
 import SwiftUI
 
 private enum Constants {
@@ -11,7 +11,6 @@ private enum Constants {
 struct SupportWays: View {
     let reportURL: URL
     @Environment(\.openURL) private var openURL
-    @Environment(\.requestReview) private var requestReview
     @Environment(\.isRegularLayout) private var isRegularLayout
 
     var body: some View {
@@ -20,7 +19,7 @@ struct SupportWays: View {
                 .type(.body3(.semibold), style: .secondary)
                 .padding(.horizontal, .space4)
             VStack(spacing: .zero) {
-                row(L10n.Settings.rowRateApp, icon: IconKit.star) { requestReview() }
+                row(L10n.Settings.rowRateApp, icon: IconKit.star) { openURL(AppIdentity.reviewPage) }
                 Divider()
                 row(L10n.TipJar.starOnGitHub, icon: IconKit.kindCode) { openURL(Constants.repository) }
                 Divider()

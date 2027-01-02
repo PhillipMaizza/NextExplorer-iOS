@@ -16,19 +16,19 @@ extension AdminSettingsFeature.State {
 
     private var contentFailure: AdminSaveFailure? {
         failure(
-            thumbnailSettings?.form.errorMessage,
+            thumbnailSettings?.form.failure,
             canRetry: thumbnailSettings?.isSaveEnabled,
             .thumbnailSettings(.presented(.saveButtonTapped))
         ) ?? failure(
-            uploadSettings?.form.errorMessage,
+            uploadSettings?.form.failure,
             canRetry: uploadSettings?.isSaveEnabled,
             .uploadSettings(.presented(.saveButtonTapped))
         ) ?? failure(
-            ffmpegSettings?.form.errorMessage,
+            ffmpegSettings?.form.failure,
             canRetry: ffmpegSettings?.isSaveEnabled,
             .ffmpegSettings(.presented(.saveButtonTapped))
         ) ?? failure(
-            trashSettings?.errorMessage,
+            trashSettings?.failure,
             canRetry: trashSettings?.isSaveEnabled,
             .trashSettings(.presented(.saveButtonTapped))
         )
@@ -36,11 +36,11 @@ extension AdminSettingsFeature.State {
 
     private var serverFailure: AdminSaveFailure? {
         failure(
-            searchIndexSettings?.errorMessage,
+            searchIndexSettings?.failure,
             canRetry: searchIndexSettings?.isSaveEnabled,
             .searchIndexSettings(.presented(.saveButtonTapped))
         ) ?? failure(
-            folderSizeSettings?.errorMessage,
+            folderSizeSettings?.failure,
             canRetry: folderSizeSettings?.isSaveEnabled,
             .folderSizeSettings(.presented(.saveButtonTapped))
         )
@@ -48,25 +48,29 @@ extension AdminSettingsFeature.State {
 
     private var accountFailure: AdminSaveFailure? {
         failure(
-            serverDetails?.errorMessage,
+            serverDetails?.errorMessage.map(SettingsFailure.save),
             canRetry: serverDetails?.isSaveEnabled,
             .serverDetails(.presented(.updateButtonTapped))
         ) ?? failure(
-            accessRules?.errorMessage,
+            accessRules?.failure,
             canRetry: accessRules?.isSaveEnabled,
             .accessRules(.presented(.saveButtonTapped))
         ) ?? failure(
-            activityLog?.phase == .loaded ? activityLog?.settingsError : nil,
+            activityLog?.phase == .loaded ? activityLog?.settingsError.map(SettingsFailure.save) : nil,
             canRetry: activityLog?.isSaveSettingsEnabled,
             .activityLog(.presented(.saveSettingsButtonTapped))
         )
     }
 
     private func failure(
-        _ message: String?,
+        _ failure: SettingsFailure?,
         canRetry: Bool?,
         _ retry: AdminSettingsFeature.Action
     ) -> AdminSaveFailure? {
-        message.map { AdminSaveFailure(message: $0, retry: canRetry == true ? retry : nil) }
+        switch failure {
+        case let .save(message): AdminSaveFailure(message: message, retry: canRetry == true ? retry : nil)
+        case let .load(message): AdminSaveFailure(message: message, retry: nil)
+        case nil: nil
+        }
     }
 }

@@ -1097,6 +1097,7 @@ offline.selectionTitle	שמירה במצב לא מקוון
 offline.selectionEmpty	התיקייה הזו ריקה
 offline.selectionLoadFailed	לא ניתן היה לטעון את התיקייה הזו.
 offline.selectionEstimate	הורדה משוערת
+offline.selectionAtLeast	לפחות %@
 offline.selectionDownload	הורדה
 offline.selectionInsufficientSpace	אין מספיק מקום פנוי במכשיר זה
 offline.resyncRow	עדכון קבצים לא מקוונים
@@ -1281,6 +1282,7 @@ clientCertificate.errorInvalidFile	זה אינו קובץ אישור ‎.p12‎ 
 clientCertificate.errorNoIdentity	בקובץ הזה אין מפתח פרטי. ייצאו את האישור יחד עם המפתח שלו.
 clientCertificate.errorStorage	לא ניתן היה לשמור את האישור במכשיר הזה.
 clientCertificate.errorUnreadable	לא ניתן היה לקרוא את הקובץ הזה.
+clientCertificate.errorTooLarge	הקובץ הזה גדול מדי עבור אישור.
 clientCertificate.errorRemove	לא ניתן היה להסיר את האישור מהמכשיר הזה.
 clientCertificate.removeTitle	להסיר את האישור?
 clientCertificate.removeMessage	NextExplorer יפסיק להציג אותו ל־%@. אם השרת הזה דורש אישור, האפליקציה לא תוכל להתחבר עד שתוסיפו אישור שוב.

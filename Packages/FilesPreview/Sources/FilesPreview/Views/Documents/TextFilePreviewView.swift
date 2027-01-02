@@ -60,6 +60,9 @@ public struct TextFilePreviewView: View {
     var canEdit = true
 
     @State private var mode = TextEditMode.reading
+    #if os(iOS)
+        @State private var finder: TextFinder?
+    #endif
 
     private var errorMessage: String? {
         if case let .failed(message) = load {
@@ -168,6 +171,7 @@ public struct TextFilePreviewView: View {
         #else
             NavigationStack {
                 editorBody
+                    .onTextFinderChange($finder)
                     .background(Color.backgroundPrimary.ignoresSafeArea())
                     .navigationTitle(fileName)
                     .navigationBarTitleDisplayMode(.inline)
@@ -188,6 +192,7 @@ public struct TextFilePreviewView: View {
                             ToolbarItem(placement: .topBarTrailing) { openInBrowserButton }
                         }
                         ToolbarItem(placement: .topBarTrailing) { editToggleButton }
+                        FindToolbarItem(finder: finder)
                         DismissToolbarItem(L10n.Common.close, action: requestClose)
                     }
             }

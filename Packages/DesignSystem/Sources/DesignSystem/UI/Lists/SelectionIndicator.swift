@@ -26,7 +26,7 @@ public struct DSSelectionIndicator: View {
 
         var selectedColor: Color {
             switch self {
-            case .radio: .accent
+            case .radio: .accentText
             case .check, .square: .onAccent
             }
         }

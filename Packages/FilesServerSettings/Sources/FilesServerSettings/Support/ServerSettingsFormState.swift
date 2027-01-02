@@ -3,7 +3,7 @@ import SwiftUI
 
 public protocol ServerSettingsFormState {
     var phase: SettingsFormPhase { get }
-    var errorMessage: String? { get }
+    var failure: SettingsFailure? { get }
     var hasLoaded: Bool { get }
 }
 

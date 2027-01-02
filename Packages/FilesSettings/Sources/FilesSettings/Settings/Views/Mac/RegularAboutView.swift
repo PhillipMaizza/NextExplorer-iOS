@@ -5,7 +5,6 @@ import AppStorageKeys
 import CoreModels
 import DesignSystem
 import Localization
-import StoreKit
 import SwiftUI
 import TipJarFeature
 
@@ -57,7 +56,6 @@ struct RegularAboutContent: View {
     var onTip: (@MainActor () -> Void)?
     let onLicenses: () -> Void
 
-    @Environment(\.requestReview) private var requestReview
     @Environment(\.openURL) private var openURL
     @AppStorage(AppStorageKeys.isSupporter) private var isSupporter = false
 
@@ -74,7 +72,9 @@ struct RegularAboutContent: View {
                                 .buttonStyle(.ds(.primary, size: .small))
                         }
                     }
-                    RegularFormLinkRow(L10n.Settings.rowRateApp, icon: IconKit.star) { requestReview() }
+                    RegularFormLinkRow(L10n.Settings.rowRateApp, icon: IconKit.star, destination: .external) {
+                        openURL(AppIdentity.reviewPage)
+                    }
                     RegularFormLinkRow(
                         L10n.MacSettings.support,
                         icon: IconKit.help,

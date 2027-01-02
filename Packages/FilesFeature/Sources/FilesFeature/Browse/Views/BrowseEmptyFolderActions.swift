@@ -6,9 +6,6 @@ import FilesSupport
 import FilesTransfers
 import Localization
 import SwiftUI
-#if os(iOS)
-    import GameController
-#endif
 
 struct BrowseEmptyFolderActions: View {
     let store: StoreOf<BrowseFeature>
@@ -18,7 +15,6 @@ struct BrowseEmptyFolderActions: View {
 
     #if os(iOS)
         @Environment(\.screen) private var screen
-        @State private var hasKeyboard = GCKeyboard.coalesced != nil
     #endif
 
     var body: some View {
@@ -83,33 +79,11 @@ struct BrowseEmptyFolderActions: View {
 
     @ViewBuilder
     private var actions: some View {
-        if hasAnyAction, isCompact {
-            compactCard
-        } else if hasAnyAction {
-            VStack(spacing: .space4) {
-                Text(title)
-                    .type(.headline4)
-                    .foregroundStyle(Color.primaryDS)
-                Text(L10n.EmptyState.folderEmpty)
-                    .type(.body3(.regular), style: .secondary)
-                tiles
-                    .padding(.top, .space16)
-                if let dropHint {
-                    Text(dropHint)
-                        .type(.caption(.regular), style: .secondary)
-                        .padding(.top, .space12)
-                }
-            }
-            .multilineTextAlignment(.center)
-            .frame(maxWidth: maxWidth)
-            .padding(.horizontal, .space16)
+        if hasAnyAction {
             #if os(iOS)
-                .onReceive(NotificationCenter.default.publisher(for: .GCKeyboardDidConnect)) { _ in
-                    hasKeyboard = true
-                }
-                .onReceive(NotificationCenter.default.publisher(for: .GCKeyboardDidDisconnect)) { _ in
-                    hasKeyboard = GCKeyboard.coalesced != nil
-                }
+                compactCard
+            #else
+                tileGuide
             #endif
         } else {
             EmptyStateView(icon: IconKit.folder, message: L10n.EmptyState.folderEmpty)
@@ -131,30 +105,6 @@ struct BrowseEmptyFolderActions: View {
             !screen.isRegular
         #else
             false
-        #endif
-    }
-
-    private var showsShortcuts: Bool {
-        #if os(iOS)
-            hasKeyboard
-        #else
-            true
-        #endif
-    }
-
-    private var maxWidth: CGFloat {
-        #if os(iOS)
-            EmptyFolderMetrics.padMaxWidth
-        #else
-            EmptyFolderMetrics.macMaxWidth
-        #endif
-    }
-
-    private var columnCount: Int {
-        #if os(iOS)
-            EmptyFolderMetrics.padColumns
-        #else
-            EmptyFolderMetrics.macColumns
         #endif
     }
 
@@ -183,29 +133,55 @@ struct BrowseEmptyFolderActions: View {
         .accessibilityLabelWithTooltip(L10n.Uploads.menuTitle)
     }
 
-    private var tiles: some View {
-        LazyVGrid(
-            columns: Array(repeating: GridItem(.flexible(), spacing: .space8), count: columnCount),
-            spacing: .space8
-        ) {
-            if store.canUploadHere {
-                uploadMenu {
-                    EmptyFolderTile(title: L10n.Uploads.menuTitle, icon: IconKit.upload, shortcut: nil)
+    #if os(macOS)
+        private var tileGuide: some View {
+            VStack(spacing: .space4) {
+                Text(title)
+                    .type(.headline4)
+                    .foregroundStyle(Color.primaryDS)
+                Text(L10n.EmptyState.folderEmpty)
+                    .type(.body3(.regular), style: .secondary)
+                tiles
+                    .padding(.top, .space16)
+                if let dropHint {
+                    Text(dropHint)
+                        .type(.caption(.regular), style: .secondary)
+                        .padding(.top, .space12)
                 }
             }
-            ForEach(createActions) { action in
-                Button(action: action.perform) {
-                    EmptyFolderTile(
-                        title: action.title,
-                        icon: action.icon,
-                        shortcut: showsShortcuts ? action.shortcut.glyphs : nil
-                    )
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: EmptyFolderMetrics.macMaxWidth)
+            .padding(.horizontal, .space16)
+        }
+
+        private var tiles: some View {
+            LazyVGrid(
+                columns: Array(
+                    repeating: GridItem(.flexible(), spacing: .space8),
+                    count: EmptyFolderMetrics.macColumns
+                ),
+                spacing: .space8
+            ) {
+                if store.canUploadHere {
+                    uploadMenu {
+                        EmptyFolderTile(title: L10n.Uploads.menuTitle, icon: IconKit.upload, shortcut: nil)
+                    }
                 }
-                .buttonStyle(DSPressableButtonStyle())
-                .disabled(!action.isEnabled)
+                ForEach(createActions) { action in
+                    Button(action: action.perform) {
+                        EmptyFolderTile(
+                            title: action.title,
+                            icon: action.icon,
+                            shortcut: action.shortcut.glyphs
+                        )
+                    }
+                    .buttonStyle(DSPressableButtonStyle())
+                    .disabled(!action.isEnabled)
+                }
             }
         }
-    }
+
+    #endif
 
     private var compactCard: some View {
         EmptyCard(

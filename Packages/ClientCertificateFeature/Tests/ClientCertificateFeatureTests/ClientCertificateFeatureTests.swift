@@ -1,6 +1,7 @@
 @testable import ClientCertificateFeature
 import ComposableArchitecture
 import CoreModels
+import FilesClient
 import Foundation
 import NetworkClient
 import Testing
@@ -62,7 +63,7 @@ struct ClientCertificateFeatureTests {
         await store.send(.chooseFileButtonTapped) {
             $0.presentation = .fileImporter
         }
-        await store.send(.fileLoaded(file)) {
+        await store.send(.fileLoaded(.success(file))) {
             $0.pendingFile = file
         }
         await store.send(.passphraseChanged(Constants.passphrase)) {
@@ -228,31 +229,17 @@ struct ClientCertificateFeatureTests {
         }
 
         await store.send(.closeButtonTapped)
-        await store.send(.discardFileButtonTapped)
         await store.send(.chooseFileButtonTapped)
     }
 
-    @Test("Discarding a picked file returns to the overview")
-    func discardFile() async {
-        let store = TestStore(
-            initialState: ClientCertificateFeature.State(
-                origin: origin, status: .empty, pendingFile: file, passphrase: "x", importPhase: .failed(.wrongPassword)
-            )
-        ) {
-            ClientCertificateFeature()
-        }
-
-        await store.send(.discardFileButtonTapped) {
-            $0.pendingFile = nil
-            $0.passphrase = ""
-            $0.importPhase = .idle
-        }
-    }
-
     @Test(
-        "A picked file is read with the size limit and kept under its name; an unreadable one fails and keeps the earlier file"
+        "A picked file is read with the size limit and kept under its name; one that fails keeps the earlier file",
+        arguments: [
+            (PickedFileError.unreadable, ClientCertificateFeature.Failure.unreadable),
+            (.tooLarge, .tooLarge),
+        ]
     )
-    func pickedFile() async {
+    func pickedFile(error: PickedFileError, failure: ClientCertificateFeature.Failure) async {
         let picked = URL(fileURLWithPath: "/picked/" + Constants.certificateFileName)
         let limits = LockIsolated<[Int?]>([])
         let store = TestStore(initialState: ClientCertificateFeature.State(origin: origin, status: .empty)) {
@@ -260,7 +247,8 @@ struct ClientCertificateFeatureTests {
         } withDependencies: {
             $0.pickedFile.read = { url, maxBytes in
                 limits.withValue { $0.append(maxBytes) }
-                return url == picked ? Data([9, 8, 7]) : nil
+                guard url == picked else { throw error }
+                return Data([9, 8, 7])
             }
         }
 
@@ -270,7 +258,7 @@ struct ClientCertificateFeatureTests {
         }
         await store.send(.filePicked(URL(fileURLWithPath: "/picked/other.p12")))
         await store.receive(\.fileLoaded) {
-            $0.importPhase = .failed(.unreadable)
+            $0.importPhase = .failed(failure)
         }
         #expect(limits.value == [1024 * 1024, 1024 * 1024])
     }
@@ -337,13 +325,14 @@ extension ClientCertificateFeatureTests {
         importing.importPhase = .importing
         let store = TestStore(initialState: importing) { ClientCertificateFeature() }
 
-        await store.send(.fileLoaded(isReadable ? file : nil))
+        await store.send(.fileLoaded(isReadable ? .success(file) : .failure(.unreadable)))
     }
 
     @Test("A file that can never install offers no Install; an unreadable second pick keeps the first", arguments: [
         (ClientCertificateFeature.Failure.invalidFile, false),
         (.noIdentity, false),
         (.unreadable, true),
+        (.tooLarge, true),
         (.wrongPassword, true),
         (.storage, true),
     ])

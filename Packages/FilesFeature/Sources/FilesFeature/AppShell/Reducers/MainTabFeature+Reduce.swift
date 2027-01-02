@@ -259,6 +259,9 @@ extension MainTabFeature {
             return .none
 
         case .saveFailedNoticeDismissed:
+            if state.saveFailedNotice == nil {
+                state.$lostShareUploads.withLock { $0 = 0 }
+            }
             state.saveFailedNotice = nil
             return .none
 

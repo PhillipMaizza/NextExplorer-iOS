@@ -40,11 +40,8 @@ extension UserDetailFeature {
 
         case let .listAnswered(user, otherUsers):
             guard user.id == state.user.id else { return .none }
-            state.user = user
+            state.adopt(user)
             state.otherUsers = otherUsers
-            if !state.isProfileDirty {
-                state.seedProfileForm()
-            }
             return .none
 
         default:

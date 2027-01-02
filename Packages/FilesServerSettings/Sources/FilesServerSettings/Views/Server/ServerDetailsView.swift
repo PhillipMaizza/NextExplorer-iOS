@@ -39,7 +39,7 @@ public struct ServerDetailsView: View {
             isSaving: store.isSaving,
             isSaveEnabled: store.isSaveEnabled,
             isDirty: store.isDirty,
-            errorMessage: store.errorMessage,
+            failure: store.errorMessage.map(SettingsFailure.save),
             onSave: { store.send(.updateButtonTapped) },
             onDiscard: { store.send(.discardButtonTapped) }
         ))

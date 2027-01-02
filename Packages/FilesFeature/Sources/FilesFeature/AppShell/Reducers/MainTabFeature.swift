@@ -72,6 +72,7 @@ public struct MainTabFeature {
         @Shared(.inMemory(SharedFileInbox.sharedKey)) var sharedFileInbox: [URL] = []
         var signedOutAccounts: [AccountSummary] = []
         public var saveFailedNotice: String?
+        @Shared(.lostShareUploads) var lostShareUploads
         @Shared(.inMemory(LaunchFolder.sharedKey)) var launchFolder: String?
         var launchFolderChoice = LaunchFolderFeature.State()
         @Shared(.inMemory(AccountRole.isAdminSharedKey)) var isAdmin = false

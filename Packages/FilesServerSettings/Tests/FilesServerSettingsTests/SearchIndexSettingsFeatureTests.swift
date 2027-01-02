@@ -188,7 +188,7 @@ struct SearchIndexSettingsFeatureTests {
             replacesPaths: false
         )) {
             $0.phase = .loaded
-            $0.errorMessage = L10n.Error.decoding
+            $0.failure = .save(L10n.Error.decoding)
         }
     }
 }

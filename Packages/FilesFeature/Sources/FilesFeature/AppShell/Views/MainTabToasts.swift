@@ -73,11 +73,11 @@ struct MainTabToasts: ViewModifier {
                 }
             }, extraBottomInset: extraBottomInset)
             .dsToast(dismissable($saveFailedMessage) {
-                if store.saveFailedNotice != nil {
+                if store.failureNotice != nil {
                     store.send(.saveFailedNoticeDismissed)
                 }
             }, extraBottomInset: extraBottomInset)
-            .onChange(of: store.saveFailedNotice, initial: true) { _, notice in
+            .onChange(of: store.failureNotice, initial: true) { _, notice in
                 saveFailedMessage = notice.map { .notice($0, reason: nil, style: .failure) }
             }
             .onChange(of: store.transfers.downloadToast, initial: true) { _, message in

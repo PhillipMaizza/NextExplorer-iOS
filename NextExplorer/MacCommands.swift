@@ -10,7 +10,6 @@ import FilesSupport
     import DesignSystem
     import FilesFeature
     import Localization
-    import StoreKit
     import SwiftUI
 
     /// Mac menu bar: section switching, refresh, new folder and find wired into the root store,
@@ -20,6 +19,7 @@ import FilesSupport
         let store: StoreOf<AppFeature>
 
         @FocusedValue(\.focusSearchField) private var focusSearchField
+        @FocusedValue(\.textFinder) private var textFinder
         /// Present while the file table has focus; otherwise the Edit menu edits text as usual.
         @FocusedValue(\.browseKeyboardActions) private var fileActions
         @FocusedValue(\.openInspector) private var openInspector
@@ -142,9 +142,15 @@ import FilesSupport
                     .keyboardShortcut("c", modifiers: [.command, .option])
                     .disabled(!menu.isCopyPathEnabled)
                 Divider()
-                Button(L10n.Common.search) { focusSearchField?() }
-                    .keyboardShortcut("f")
-                    .disabled(focusSearchField == nil)
+                Button(L10n.Common.search) {
+                    if let textFinder {
+                        textFinder()
+                    } else {
+                        focusSearchField?()
+                    }
+                }
+                .keyboardShortcut("f")
+                .disabled(textFinder == nil && focusSearchField == nil)
                 Button(L10n.Spotlight.placeholder) { send(.spotlightToggled) }
                     .keyboardShortcut("k")
             }
@@ -267,12 +273,11 @@ import FilesSupport
         }
     }
 
-    /// `requestReview` is only reachable through the environment, so the menu item is a view.
     private struct RateAppButton: View {
-        @Environment(\.requestReview) private var requestReview
+        @Environment(\.openURL) private var openURL
 
         var body: some View {
-            Button(L10n.Menu.rateApp) { requestReview() }
+            Button(L10n.Menu.rateApp) { openURL(AppIdentity.reviewPage) }
         }
     }
 

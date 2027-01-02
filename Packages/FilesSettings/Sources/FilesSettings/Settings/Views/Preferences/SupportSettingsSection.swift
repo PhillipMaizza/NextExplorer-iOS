@@ -1,6 +1,6 @@
+import CoreModels
 import DesignSystem
 import Localization
-import StoreKit
 import SwiftUI
 
 /// Hosted pages the app links to outside Settings' legal rows.
@@ -28,7 +28,6 @@ public enum AppLinks {
 struct SupportSettingsSection: View {
     let filter: SettingsSearchFilter
 
-    @Environment(\.requestReview) private var requestReview
     @Environment(\.openURL) private var openURL
 
     var body: some View {
@@ -36,7 +35,7 @@ struct SupportSettingsSection: View {
             Section {
                 if filter.matches(L10n.Settings.rowRateApp) {
                     row(title: L10n.Settings.rowRateApp, icon: IconKit.star, trailing: IconKit.externalLink) {
-                        requestReview()
+                        openURL(AppIdentity.reviewPage)
                     }
                 }
                 if filter.matches(L10n.Settings.rowSupport) {

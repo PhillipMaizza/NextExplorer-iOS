@@ -23,6 +23,7 @@ struct HTMLPageFeature {
     @ObservableState
     struct State: Equatable {
         var phase = Phase.staging
+        var link: URL?
     }
 
     struct Request {
@@ -36,9 +37,13 @@ struct HTMLPageFeature {
         case stageRequested(Request)
         case staged(Staged)
         case stagingFailed
+        case linkTapped(URL)
+        case linkConfirmed
+        case linkCancelled
     }
 
     @Dependency(\.htmlStaging) var htmlStaging
+    @Dependency(\.openURL) var openURL
 
     var body: some Reducer<State, Action> {
         Reduce(update)
@@ -64,6 +69,20 @@ struct HTMLPageFeature {
         case let .staged(staged):
             state.phase = .staged(staged)
             return .none
+
+        case let .linkTapped(link):
+            guard let scheme = link.scheme?.lowercased(), ["http", "https"].contains(scheme) else { return .none }
+            state.link = link
+            return .none
+
+        case .linkCancelled:
+            state.link = nil
+            return .none
+
+        case .linkConfirmed:
+            guard let link = state.link else { return .none }
+            state.link = nil
+            return .run { [openURL] _ in await openURL(link) }
 
         case .stagingFailed:
             state.phase = .failed

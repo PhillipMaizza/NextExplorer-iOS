@@ -7,8 +7,8 @@ import Testing
 import TestUtils
 
 @Suite("LocalAuthService")
-struct LocalAuthServiceTests {
-    private let serverURL = TestHost.serverURL
+struct LocalAuthServiceTests: AuthClientLiveHarness {
+    let serverURL = TestHost.serverURL
 
     private func makeService(
         _ handler: @escaping @Sendable (URLRequest) async throws -> (Data, HTTPURLResponse)
@@ -112,7 +112,7 @@ struct LocalAuthServiceTests {
     private enum Operation: CaseIterable, Sendable {
         case status, login, loginTOTP, exchangeOIDC, me, logout
 
-        func run(_ service: LocalAuthService, serverURL: URL) async throws {
+        func run(_ service: LocalAuthService, serverURL: URL, credentials: SessionCredentials) async throws {
             switch self {
             case .status: _ = try await service.status(serverURL: serverURL)
             case .login: _ = try await service.login(
@@ -127,7 +127,7 @@ struct LocalAuthServiceTests {
                     codeVerifier: Constants.verifier
                 )
             case .me: _ = try await service.me(serverURL: serverURL)
-            case .logout: try await service.logout(serverURL: serverURL)
+            case .logout: try await service.logout(credentials)
             }
         }
     }
@@ -153,7 +153,7 @@ struct LocalAuthServiceTests {
         let service = makeService { _ in throw testCase.networkError }
 
         await #expect(throws: testCase.expected) {
-            try await operation.run(service, serverURL: serverURL)
+            try await operation.run(service, serverURL: serverURL, credentials: credentials())
         }
     }
 }

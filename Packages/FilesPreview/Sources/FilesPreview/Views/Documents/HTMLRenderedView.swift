@@ -20,13 +20,24 @@ struct HTMLRenderedView: View {
                 HTMLWebView(
                     fileURL: staged.fileURL,
                     readAccessURL: staged.fileURL.deletingLastPathComponent(),
-                    contentRules: staged.contentRules
+                    contentRules: staged.contentRules,
+                    onLink: { store.send(.linkTapped($0)) }
                 )
             case .failed:
                 PreviewErrorView(message: L10n.Archive.openFailed) {
                     store.send(.stageRequested(request))
                 }
             }
+        }
+        .dsAlert(isShown: store.link != nil) {
+            DSAlertSheet(
+                icon: .shareLink,
+                title: L10n.Browse.actionOpenInBrowser,
+                message: store.link?.absoluteString,
+                confirmTitle: L10n.Browse.open,
+                onConfirm: { store.send(.linkConfirmed) },
+                onDismiss: { store.send(.linkCancelled) }
+            )
         }
         .task(id: html) {
             await store.send(.stageRequested(request)).finish()

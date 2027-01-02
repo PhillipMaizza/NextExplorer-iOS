@@ -10,7 +10,7 @@ struct SettingsSaveBar: View {
     let isSaving: Bool
     let isSaveEnabled: Bool
     let isDirty: Bool
-    var errorMessage: String?
+    var failure: SettingsFailure?
     let onSave: () -> Void
     let onDiscard: () -> Void
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -23,23 +23,17 @@ struct SettingsSaveBar: View {
 
     var body: some View {
         VStack(spacing: .space8) {
-            if let errorMessage {
-                DSNote(
-                    errorMessage,
-                    kind: .error,
-                    title: isDirty
-                        ? L10n.Common.saveFailedTitle
-                        : L10n.Common.loadFailedTitle
-                )
+            if let failure {
+                DSNote(failure.message, kind: .error, title: failure.title)
             }
             buttons
         }
         .padding(.horizontal, ServerSettingsMetrics.horizontalPadding)
-        .padding(.top, errorMessage == nil ? .zero : .space8)
+        .padding(.top, failure == nil ? .zero : .space8)
         .padding(.bottom, .space8)
-        .dsBottomBarBackground(isShown: isDirty || isSaving || errorMessage != nil)
+        .dsBottomBarBackground(isShown: isDirty || isSaving || failure != nil)
         .animation(DSMotion.stateFade, value: isDirty)
-        .animation(DSMotion.stateFade, value: errorMessage)
+        .animation(DSMotion.stateFade, value: failure)
     }
 
     private var buttons: some View {

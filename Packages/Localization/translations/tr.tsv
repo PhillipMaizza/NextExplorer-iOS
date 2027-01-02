@@ -1078,6 +1078,7 @@ offline.selectionTitle	Çevrimdışı tut
 offline.selectionEmpty	Bu klasör boş
 offline.selectionLoadFailed	Bu klasör yüklenemedi.
 offline.selectionEstimate	Tahmini indirme
+offline.selectionAtLeast	En az %@
 offline.selectionDownload	İndir
 offline.selectionInsufficientSpace	Bu cihazda yeterli boş alan yok
 offline.resyncRow	Çevrimdışı dosyaları güncelle
@@ -1252,6 +1253,7 @@ clientCertificate.errorInvalidFile	Bu geçerli bir .p12 veya .pfx sertifika dosy
 clientCertificate.errorNoIdentity	Bu dosyada özel anahtar yok. Sertifikayı anahtarıyla birlikte dışa aktarın.
 clientCertificate.errorStorage	Sertifika bu cihaza kaydedilemedi.
 clientCertificate.errorUnreadable	Bu dosya okunamadı.
+clientCertificate.errorTooLarge	Bu dosya bir sertifika için çok büyük.
 clientCertificate.errorRemove	Sertifika bu cihazdan kaldırılamadı.
 clientCertificate.removeTitle	Sertifika kaldırılsın mı?
 clientCertificate.removeMessage	NextExplorer bunu artık %@ sunucusuna sunmayacak. O sunucu bir sertifika gerektiriyorsa, yeniden sertifika ekleyene kadar uygulama bağlanamaz.

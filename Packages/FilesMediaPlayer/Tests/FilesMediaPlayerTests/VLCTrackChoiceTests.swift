@@ -1,5 +1,6 @@
 @testable import FilesMediaPlayer
 import Foundation
+import Localization
 import Testing
 
 @MainActor
@@ -13,6 +14,7 @@ struct VLCTrackChoiceTests {
 
         #expect(tracks.map(\.id) == [-1, 3, 4])
         #expect(tracks.map(\.name) == ["Disable", "English", "Français"])
+        #expect(tracks.map(\.title) == [L10n.Common.off, "English", "Français"])
     }
 
     @Test

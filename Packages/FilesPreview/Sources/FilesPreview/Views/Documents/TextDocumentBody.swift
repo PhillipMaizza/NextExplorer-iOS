@@ -56,12 +56,12 @@ struct TextDocumentBody: View {
             renderedPage
         } else if showsPageBesideText {
             HStack(spacing: .zero) {
-                code
+                code.findsInText()
                 Hairline(.vertical)
                 renderedPage
             }
         } else {
-            code
+            code.findsInText()
         }
     }
 

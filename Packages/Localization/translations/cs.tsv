@@ -1122,6 +1122,7 @@ offline.selectionTitle	Ponechat offline
 offline.selectionEmpty	Tato složka je prázdná
 offline.selectionLoadFailed	Tuto složku se nepodařilo načíst.
 offline.selectionEstimate	Odhadovaná velikost stažení
+offline.selectionAtLeast	Nejméně %@
 offline.selectionDownload	Stáhnout
 offline.selectionInsufficientSpace	Na tomto zařízení není dost volného místa
 offline.resyncRow	Aktualizovat offline soubory
@@ -1311,6 +1312,7 @@ clientCertificate.errorInvalidFile	Toto není platný soubor certifikátu .p12 n
 clientCertificate.errorNoIdentity	Tento soubor neobsahuje soukromý klíč. Exportujte certifikát spolu s jeho klíčem.
 clientCertificate.errorStorage	Certifikát se nepodařilo uložit na tomto zařízení.
 clientCertificate.errorUnreadable	Tento soubor se nepodařilo přečíst.
+clientCertificate.errorTooLarge	Tento soubor je na certifikát příliš velký.
 clientCertificate.errorRemove	Certifikát se nepodařilo odebrat z tohoto zařízení.
 clientCertificate.removeTitle	Odebrat certifikát?
 clientCertificate.removeMessage	NextExplorer ho přestane předkládat serveru %@. Pokud tento server certifikát vyžaduje, aplikace se nepřipojí, dokud certifikát znovu nepřidáte.

@@ -35,6 +35,7 @@ let package = Package(
                 "CoreModels",
                 "TestUtils",
                 "ClientCertificateFeature",
+                "FilesClient",
                 .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
             ],
             swiftSettings: [.swiftLanguageMode(.v6)]

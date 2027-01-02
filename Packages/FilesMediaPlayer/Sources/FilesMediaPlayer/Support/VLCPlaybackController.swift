@@ -1,4 +1,5 @@
 import Foundation
+import Localization
 import Observation
 import VLCKitSPM
 
@@ -12,6 +13,10 @@ private enum Constants {
 struct VLCTrackChoice: Equatable, Identifiable {
     let id: Int32
     let name: String
+
+    var title: String {
+        id < 0 ? L10n.Common.off : name
+    }
 }
 
 /// Bridges `VLCMediaPlayer` (delegate/KVO, ObjC) into observable SwiftUI state and owns the

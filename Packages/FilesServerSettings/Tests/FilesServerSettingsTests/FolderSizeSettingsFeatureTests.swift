@@ -151,7 +151,7 @@ struct FolderSizeSettingsFeatureTests {
         let store = store(state: loadedState(settings()), fetch: { throw FilesClientError.timedOut })
 
         await store.send(.onAppear)
-        await store.receive(\.loadResponse.failure) { $0.errorMessage = L10n.Error.timedOut }
+        await store.receive(\.loadResponse.failure) { $0.failure = .load(L10n.Error.timedOut) }
     }
 
     @Test
@@ -249,7 +249,7 @@ struct FolderSizeSettingsFeatureTests {
             replacesPaths: false
         )) {
             $0.phase = .loaded
-            $0.errorMessage = TestFailure.adminRequired
+            $0.failure = .save(TestFailure.adminRequired)
         }
 
         #expect(store.state.choice == .off)

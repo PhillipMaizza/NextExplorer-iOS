@@ -36,12 +36,8 @@ public struct AccessRulesView: View {
                         ruleList(store.drafts.elements)
                     }
 
-                    if let error = store.errorMessage ?? store.phase.errorMessage {
-                        DSNote(
-                            error,
-                            kind: .error,
-                            title: store.isDirty ? L10n.Common.saveFailedTitle : L10n.Common.loadFailedTitle
-                        )
+                    if let failure = store.failure ?? store.phase.errorMessage.map(SettingsFailure.load) {
+                        DSNote(failure.message, kind: .error, title: failure.title)
                     }
                 }
             }
@@ -105,7 +101,7 @@ private extension AccessRulesFeature.State {
             state.loaded = state.drafts
         }
         state.phase = loaded ? .loaded : .idle
-        state.errorMessage = error
+        state.failure = error.map(SettingsFailure.save)
         return state
     }
 }

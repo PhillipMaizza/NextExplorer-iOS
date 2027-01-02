@@ -169,12 +169,12 @@ struct AccessRulesFeatureTests {
     @Test
     func editingClearsAShownSaveError() async {
         var state = loadedState([rule("1", TestFolder.docs)])
-        state.errorMessage = TestValue.outdated
+        state.failure = .save(TestValue.outdated)
         let store = makeStore(state)
 
         await store.send(.binding(.set(\.[pathOf: "1"], TestFolder.docs2))) {
             $0.drafts[id: "1"]?.path = TestFolder.docs2
-            $0.errorMessage = nil
+            $0.failure = nil
         }
     }
 
@@ -218,7 +218,7 @@ struct AccessRulesFeatureTests {
         await store.send(.saveButtonTapped) { $0.phase = .saving }
         await store.receive(\.saveResponse.failure) {
             $0.phase = .loaded
-            $0.errorMessage = TestFailure.adminRequiredForSystemSettings
+            $0.failure = .save(TestFailure.adminRequiredForSystemSettings)
         }
         #expect(store.state.drafts == [rule("a", TestFolder.reports)])
     }

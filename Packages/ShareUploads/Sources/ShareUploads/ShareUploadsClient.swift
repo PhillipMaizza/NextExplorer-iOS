@@ -17,7 +17,7 @@ public struct ShareUploadsClient: Sendable {
     public var handleEvents: @Sendable (_ identifier: String, _ completion: @escaping @Sendable () -> Void)
         -> Bool = { _, _ in false }
     public var hasPendingBatches: @Sendable () -> Bool = { false }
-    public let reconnect: @Sendable (_ sessions: [SessionCredentials]) -> Void
+    public var reconnect: @Sendable (_ sessions: [SessionCredentials]) async -> Int = { _ in 0 }
     public var accountID: @Sendable (_ batchID: String) -> String?
     public var retryFailed: @Sendable (_ batchID: String, _ credentials: SessionCredentials) -> Int = { _, _ in 0 }
     public var makeBatch: @Sendable (_ credentials: SessionCredentials, _ destination: String) throws -> UploadBatch
@@ -40,7 +40,10 @@ extension ShareUploadsClient: DependencyKey {
             return true
         },
         hasPendingBatches: { BackgroundUploader.shared.hasPendingBatches() },
-        reconnect: { BackgroundUploader.shared.reconnectPending(sessions: $0) },
+        reconnect: {
+            let lostCount = BackgroundUploader.shared.reconnectPending(sessions: $0)
+            return await UploadNotifier.unseen(lostCount)
+        },
         accountID: { BackgroundUploader.shared.accountID(ofBatch: $0) },
         retryFailed: { BackgroundUploader.shared.retryFailed(batchID: $0, credentials: $1) },
         makeBatch: { try BackgroundUploader.shared.makeBatch(credentials: $0, destination: $1) },
@@ -56,7 +59,7 @@ extension ShareUploadsClient: DependencyKey {
         pendingDeferred: { _ in [] },
         handleEvents: { _, _ in false },
         hasPendingBatches: { false },
-        reconnect: { _ in },
+        reconnect: { _ in 0 },
         accountID: { _ in nil },
         retryFailed: { _, _ in 0 },
         makeBatch: { _, _ in throw CocoaError(.fileNoSuchFile) },

@@ -42,26 +42,24 @@ extension UserDetailFeatureTests {
         }
     }
 
-    @Test
-    func aListAnswerNeverOverwritesTheForm() async {
-        let renamed = User(
-            id: "2",
-            username: "janet",
-            email: TestUser.janeEmail,
-            displayName: TestUser.janeName,
-            roles: []
-        )
+    @Test("Another admin's change reaches every field nobody touched here, and never what was typed")
+    func aListAnswerFillsOnlyUntouchedFields() async {
+        let renamed = User(id: "2", username: "janet", email: TestUser.janeEmail, displayName: "Janet", roles: [])
         let store = makeStore(makeState())
 
         await store.send(.listAnswered(user, otherUsers: [])) { $0.otherUsers = [] }
-        await store.send(.listAnswered(renamed, otherUsers: [])) { $0.user = renamed }
-        #expect(store.state.editUsername == TestUser.jane)
+        await store.send(.listAnswered(renamed, otherUsers: [])) {
+            $0.user = renamed
+            $0.editUsername = renamed.username
+            $0.editDisplayName = "Janet"
+        }
+        #expect(!store.state.isProfileDirty)
         await store.send(.binding(.set(\.editDisplayName, "Draft"))) { $0.editDisplayName = "Draft" }
         await store.send(.listAnswered(user, otherUsers: [other])) {
             $0.user = user
             $0.otherUsers = [other]
+            $0.editUsername = user.username
         }
-        #expect(store.state.editDisplayName == "Draft")
     }
 
     @Test("Only a failed profile save offers to try again; the others ask first", arguments: [

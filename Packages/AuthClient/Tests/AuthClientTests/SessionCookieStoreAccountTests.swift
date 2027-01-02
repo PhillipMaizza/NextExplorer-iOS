@@ -109,7 +109,6 @@ struct SessionCookieStoreAccountTests: SessionCookieStoreSupport {
 
         #expect(throws: (any Error).self) { try store.setActive(id: credsA.accountID) }
         #expect(throws: (any Error).self) { try store.remove(id: credsB.accountID) }
-        #expect(throws: (any Error).self) { try store.clearActive() }
 
         #expect(healthy.activeCredentials()?.accountID == credsB.accountID)
         #expect(healthy.allSessions().count == 2)
@@ -164,9 +163,6 @@ struct SessionCookieStoreAccountTests: SessionCookieStoreSupport {
         }
         #expect(throws: KeychainError.self) {
             try store.remove(id: credentials.accountID)
-        }
-        #expect(throws: KeychainError.self) {
-            try store.clearActive()
         }
         #expect(writes.values.isEmpty)
     }

@@ -70,6 +70,15 @@ public struct OfflineSelectionFeature {
             }
         }
 
+        @MainActor var estimateText: String {
+            let size = FileSizeFormat.string(estimatedBytes)
+            if isEstimating {
+                return L10n.ellipsized(size)
+            }
+            let hasUnknownFolder = selection.values.contains { $0.isDirectory && folderSizes[$0.id] == nil }
+            return hasUnknownFolder ? L10n.Offline.selectionAtLeast(size) : size
+        }
+
         var isOverFreeSpace: Bool {
             @Dependency(\.deviceStorage) var deviceStorage
             return !isEstimating && estimatedBytes > deviceStorage.freeBytes()
@@ -195,7 +204,11 @@ public struct OfflineSelectionFeature {
                 let path = item.id
                 return .run { send in
                     try await send(.folderSizeResponse(path: path, apiResult {
-                        try await filesClient.fetchMetadata(serverURL, path).directory?.totalSize ?? 0
+                        guard let size = try await filesClient.fetchMetadata(serverURL, path).directory?.totalSize
+                        else {
+                            throw FilesClientError.decoding("Folder metadata carried no size.")
+                        }
+                        return size
                     }))
                 }
                 .cancellable(id: CancelID.folderSize(path), cancelInFlight: true)

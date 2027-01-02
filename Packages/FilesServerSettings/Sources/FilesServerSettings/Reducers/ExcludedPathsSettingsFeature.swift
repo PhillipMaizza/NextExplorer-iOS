@@ -29,7 +29,7 @@ public struct ExcludedPathsSettingsFeature<Section: ExcludedPathsSection> {
         public var newPath = ""
         var lockedBy: String?
         public var phase: SettingsFormPhase = .idle
-        public var errorMessage: String?
+        public var failure: SettingsFailure?
         var effectiveChoice: Section.Choice?
         @Presents var folderPicker: DestinationPickerFeature.State?
 
@@ -77,7 +77,7 @@ public struct ExcludedPathsSettingsFeature<Section: ExcludedPathsSection> {
 
     private func save(_ state: inout State, patch: SystemSettingsPatch, replacesPaths: Bool) -> Effect<Action> {
         state.phase = .saving
-        state.errorMessage = nil
+        state.failure = nil
         let known = state.loadedExcluded?.paths ?? []
         let drafts = state.draftPaths
         let mergedPatch: @Sendable (SystemSettings) -> SystemSettingsPatch = { settings in
@@ -105,7 +105,7 @@ public struct ExcludedPathsSettingsFeature<Section: ExcludedPathsSection> {
             case .onAppear:
                 guard !state.isSaving else { return .none }
                 state.phase.beginReload()
-                state.errorMessage = nil
+                state.failure = nil
                 return .loadSnapshot(
                     filesClient,
                     serverURL: state.serverURL,
@@ -140,7 +140,7 @@ public struct ExcludedPathsSettingsFeature<Section: ExcludedPathsSection> {
                 if state.loaded == nil {
                     state.phase.loadFailed(error.userMessage)
                 } else {
-                    state.errorMessage = error.userMessage
+                    state.failure = .load(error.userMessage)
                 }
                 return .none
 
@@ -205,7 +205,7 @@ public struct ExcludedPathsSettingsFeature<Section: ExcludedPathsSection> {
 
             case let .saveResponse(.failure(error), _):
                 state.phase = .loaded
-                state.errorMessage = error.userMessage
+                state.failure = .save(error.userMessage)
                 return .none
 
             case .delegate:
