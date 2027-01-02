@@ -14,14 +14,15 @@
         var canDrag = true
 
         func body(content: Content) -> some View {
-            content.modifier(IOSRowDragDrop(
+            let state = store.state
+            return content.modifier(IOSRowDragDrop(
                 item: item,
-                serverURL: store.serverURL,
-                scope: store.cacheScope,
+                serverURL: state.serverURL,
+                scope: state.cacheScope,
                 // Select mode too: the lifted selection dropped on a folder moves into it, as in Files.
                 canDropHere: true,
-                canMove: store.canMoveHere,
-                canUpload: store.canUploadHere,
+                canMove: state.canMoveHere,
+                canUpload: state.canUploadHere,
                 canDrag: canDrag,
                 selection: { store.isSelecting ? store.selectedItems : [] },
                 onDrop: { IOSBrowseDropSender.send($0, onto: item, store: store) }

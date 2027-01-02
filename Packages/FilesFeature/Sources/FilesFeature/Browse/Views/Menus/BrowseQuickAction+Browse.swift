@@ -8,10 +8,11 @@ import Localization
 extension BrowseQuickAction {
     /// What `item` offers on this screen; nothing while selecting, where a tap picks instead.
     static func actions(for item: FileItem, store: StoreOf<BrowseFeature>) -> [BrowseQuickAction] {
-        guard !store.isSelecting else { return [] }
+        let state = store.state
+        guard !state.isSelecting else { return [] }
         var actions: [BrowseQuickAction] = []
         // Device content cannot be deleted, only taken off the device, as on the tab's own rows.
-        if store.shouldShowDeviceContent, store.offlineItemIDs.contains(item.id) {
+        if state.shouldShowDeviceContent, state.offlineItemIDs.contains(item.id) {
             actions.append(BrowseQuickAction(
                 title: L10n.Browse.actionRemoveFromOffline,
                 icon: IconKit.availableOffline,
@@ -19,7 +20,7 @@ extension BrowseQuickAction {
                 perform: { store.send(.offlineToggleButtonTapped(item)) }
             ))
         }
-        if store.access?.canDelete ?? false {
+        if state.access?.canDelete ?? false {
             actions.append(BrowseQuickAction(
                 title: L10n.Common.delete,
                 icon: IconKit.delete,
@@ -28,17 +29,17 @@ extension BrowseQuickAction {
             ))
         }
         // Only folders can be favorited: the server 400s on anything else.
-        if item.isDirectory, !store.shouldShowDeviceContent {
-            let favorite = FavoriteToggle(isFavorite: store.favoritePaths.contains(item.id))
+        if item.isDirectory, !state.shouldShowDeviceContent {
+            let favorite = FavoriteToggle(isFavorite: state.favoritePaths.contains(item.id))
             actions.append(BrowseQuickAction(
                 title: favorite.title,
                 icon: favorite.icon,
                 tint: .primaryDS,
-                isEnabled: store.hasLoadedFavorites,
+                isEnabled: state.hasLoadedFavorites,
                 perform: { store.send(.favoriteToggleButtonTapped(item)) }
             ))
         }
-        if store.access?.canWrite ?? false {
+        if state.access?.canWrite ?? false {
             actions.append(BrowseQuickAction(
                 title: L10n.Browse.actionRename,
                 icon: IconKit.rename,

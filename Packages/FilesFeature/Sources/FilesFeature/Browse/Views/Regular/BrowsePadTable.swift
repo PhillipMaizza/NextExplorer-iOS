@@ -40,26 +40,27 @@
                 highlightedID: store.highlightedItemID,
                 onOpen: open
             ) { column, item in
+                let state = store.state
                 Group {
                     if column == .name {
-                        nameCell(item)
+                        nameCell(item, in: state)
                     } else {
                         BrowseDetailCell(
                             column: column,
                             item: item,
-                            isPersonalSpace: isPersonalSpace(item),
-                            folderSize: store.folderSizes[item.id],
+                            isPersonalSpace: state.isPersonalSpaceRow(item),
+                            folderSize: state.folderSizes[item.id],
                             dateFormat: dateFormat
                         )
                     }
                 }
-                .opacity(isCut(item) ? BrowseTableMetrics.cutRowOpacity : 1)
+                .opacity(state.isCut(item) ? BrowseTableMetrics.cutRowOpacity : 1)
             } menu: { item in
-                if !isPersonalSpace(item) {
+                if !store.state.isPersonalSpaceRow(item) {
                     fileActions(item)
                 }
             } swipeActions: { item in
-                if !isPersonalSpace(item) {
+                if !store.state.isPersonalSpaceRow(item) {
                     BrowseQuickActionButtons(actions: BrowseQuickAction.actions(for: item, store: store), style: .swipe)
                 }
             }
@@ -67,33 +68,26 @@
             .modifier(PadItemCommands(store: store, cursorID: cursorID, onOpen: open))
         }
 
-        private func nameCell(_ item: FileItem) -> some View {
-            BrowseNameCell(
+        private func nameCell(_ item: FileItem, in state: BrowseFeature.State) -> some View {
+            let isPersonalSpace = state.isPersonalSpaceRow(item)
+            return BrowseNameCell(
                 item: item,
-                title: isPersonalSpace(item) ? L10n.Browse.myFiles : item.name,
-                glyph: isPersonalSpace(item) ? IconKit.person : IconKit.folderFill,
-                serverURL: store.preferences.shouldShowThumbnails ? store.serverURL : nil,
-                isCut: isCut(item),
-                isLaunchFolder: item.id == store.launchFolder,
-                isOffline: store.offlineItemIDs.contains(item.id),
-                isFavorite: store.favoritePaths.contains(item.id),
+                title: isPersonalSpace ? L10n.Browse.myFiles : item.name,
+                glyph: isPersonalSpace ? IconKit.person : IconKit.folderFill,
+                serverURL: state.preferences.shouldShowThumbnails ? state.serverURL : nil,
+                isCut: state.isCut(item),
+                isLaunchFolder: item.id == state.launchFolder,
+                isOffline: state.offlineItemIDs.contains(item.id),
+                isFavorite: state.favoritePaths.contains(item.id),
                 matchedSource: source.source(for: item.id)
             )
         }
 
-        private func isPersonalSpace(_ item: FileItem) -> Bool {
-            store.shouldShowPersonalSpace && item.id == FileItem.personalSpaceRow.id
-        }
-
-        private func isCut(_ item: FileItem) -> Bool {
-            store.clipboard?.cutItemPaths.contains(item.id) == true
-        }
-
         private func open(_ item: FileItem) {
             if store.isSelecting {
-                guard !isPersonalSpace(item) else { return }
+                guard !store.state.isPersonalSpaceRow(item) else { return }
                 store.send(.itemSelectionToggled(item.id))
-            } else if isPersonalSpace(item) {
+            } else if store.state.isPersonalSpaceRow(item) {
                 store.send(.personalSpaceButtonTapped)
             } else if store.isInspectorOpen, store.infoItem?.id != item.id {
                 store.send(.inspector(.infoButtonTapped(item)))

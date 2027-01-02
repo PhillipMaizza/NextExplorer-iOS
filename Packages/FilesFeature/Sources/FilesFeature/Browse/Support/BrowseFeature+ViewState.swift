@@ -29,6 +29,14 @@ extension BrowseFeature.State {
         directoryPath.isEmpty && isPersonalSpaceEnabled && !isSearching && !isSelecting
     }
 
+    func isPersonalSpaceRow(_ item: FileItem) -> Bool {
+        shouldShowPersonalSpace && item.id == FileItem.personalSpaceRow.id
+    }
+
+    func isCut(_ item: FileItem) -> Bool {
+        clipboard?.cutItemPaths.contains(item.id) == true
+    }
+
     var isPersonalSpaceSelected: Bool {
         shouldShowPersonalSpace && selectedItemIDs == [PersonalSpace.rootPath]
     }
