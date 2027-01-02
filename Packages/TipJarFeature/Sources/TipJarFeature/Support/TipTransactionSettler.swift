@@ -15,6 +15,12 @@ protocol TipSettleable: Sendable {
 
 extension Transaction: TipSettleable {}
 
+extension SharedKey where Self == InMemoryKey<Int>.Default {
+    static var settledTips: Self {
+        Self[.inMemory("settledTips"), default: 0]
+    }
+}
+
 /// Finishes tip transactions, verified or not. A tip is a consumable that unlocks nothing, so a
 /// transaction that failed JWS verification grants nothing either way; it is logged and then
 /// finished so StoreKit stops redelivering it on every launch.
@@ -56,6 +62,8 @@ enum TipTransactionSettler {
         guard TipProductID.isTip(productID), !isRevoked else { return }
         @Shared(.appStorage(AppStorageKeys.isSupporter)) var isSupporter = false
         $isSupporter.withLock { $0 = true }
+        @Shared(.settledTips) var settledTips
+        $settledTips.withLock { $0 += 1 }
     }
 
     static func settleIfTip(_ result: VerificationResult<Transaction>) async {

@@ -11,13 +11,17 @@ struct SupportAmounts: View {
     let selectedID: String?
     let onSelect: (String) -> Void
     @Environment(\.isRegularLayout) private var isRegularLayout
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var shape: RoundedRectangle {
         RoundedRectangle(cornerRadius: .radiusCard, style: .continuous)
     }
 
     var body: some View {
-        HStack(spacing: .space12) {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(spacing: .space12))
+            : AnyLayout(HStackLayout(spacing: .space12))
+        layout {
             ForEach(products) { product in
                 Button { onSelect(product.id) } label: { tile(product) }
                     .buttonStyle(DSPressableButtonStyle())
@@ -25,6 +29,7 @@ struct SupportAmounts: View {
                     .accessibilityAddTraits(product.id == selectedID ? .isSelected : [])
             }
         }
+        .fixedSize(horizontal: false, vertical: true)
     }
 
     private func tile(_ product: TipProduct) -> some View {
@@ -37,7 +42,7 @@ struct SupportAmounts: View {
         }
         .padding(.vertical, .space16)
         .padding(.horizontal, .space8)
-        .frame(maxWidth: .infinity)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(isRegularLayout ? Color.regularRow : Color.backgroundSecondary, in: shape)
         .overlay(shape.strokeBorder(Color.accent, lineWidth: .borderWidthFocused).opacity(
             product.id == selectedID

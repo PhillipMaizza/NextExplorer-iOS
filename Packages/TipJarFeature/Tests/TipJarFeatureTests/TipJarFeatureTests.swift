@@ -87,23 +87,38 @@ struct TipJarFeatureTests {
         #expect(bought.value == TipProductID.small)
     }
 
-    @Test(
-        "a tip cancelled clears the spinner, a pending one shows the waiting note, neither says thank you",
-        arguments: [
-            (TipPurchaseOutcome.userCancelled, TipJarFeature.Purchase.idle), (.pending, .pending),
-        ]
-    )
-    func tipNotCompleted(outcome: TipPurchaseOutcome, expected: TipJarFeature.Purchase) async {
+    @Test("a cancelled tip clears the spinner and says no thank you")
+    func tipNotCompleted() async {
         let store = TestStore(
             initialState: TipJarFeature.State(productsPhase: .loaded, products: sample)
         ) {
             TipJarFeature()
         } withDependencies: {
-            $0.storeKitTipClient.purchase = { _ in outcome }
+            $0.storeKitTipClient.purchase = { _ in .userCancelled }
         }
 
         await store.send(.giveButtonTapped) { $0.purchase = .purchasing(TipProductID.medium) }
-        await store.receive(\.purchaseResponse) { $0.purchase = expected }
+        await store.receive(\.purchaseResponse) { $0.purchase = .idle }
+    }
+
+    @Test("A tip approved while the page still waits for it says thank you")
+    func anApprovedTipIsThanked() async {
+        let store = TestStore(
+            initialState: TipJarFeature.State(productsPhase: .loaded, products: sample)
+        ) {
+            TipJarFeature()
+        } withDependencies: {
+            $0.storeKitTipClient.purchase = { _ in .pending }
+        }
+
+        await store.send(.giveButtonTapped) { $0.purchase = .purchasing(TipProductID.medium) }
+        await store.receive(\.purchaseResponse) { $0.purchase = .pending }
+        TipTransactionSettler.markSupporter(productID: TipProductID.medium, isRevoked: false)
+        await store.receive(\.pendingTipSettled) {
+            $0.purchase = .thanked
+            $0.$isSupporter.withLock { $0 = true }
+            $0.$settledTips.withLock { $0 = 1 }
+        }
     }
 
     @Test("tip failure: surfaces the localized error and clears the spinner")

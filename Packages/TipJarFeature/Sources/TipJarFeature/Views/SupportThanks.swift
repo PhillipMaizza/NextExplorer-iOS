@@ -22,6 +22,7 @@ struct SupportThanks: View {
         .multilineTextAlignment(.center)
         .fixedSize(horizontal: false, vertical: true)
         .frame(maxWidth: .infinity)
+        .announcesError(L10n.TipJar.thanksTitle)
     }
 }
 
