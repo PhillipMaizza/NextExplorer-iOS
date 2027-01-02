@@ -16,7 +16,7 @@
             }
         }
 
-        private static let indent = "  "
+        private static let indentWidth = 2
         private static let crampedLineGrowth = 2
 
         public static func format(_ text: String, kind: String) -> String? {
@@ -38,76 +38,68 @@
                   (try? JSONSerialization.jsonObject(with: data, options: .fragmentsAllowed)) != nil
             else { return nil }
             var printer = JSONPrinter()
-            text.forEach { printer.consume($0) }
-            return printer.output
+            Array(data).forEach { printer.consume($0) }
+            return String(decoding: printer.output, as: UTF8.self)
         }
 
         private struct JSONPrinter {
             private enum Mode {
                 case structural
+                case opened
                 case inString
                 case escaped
             }
 
-            var output = ""
+            var output: [UInt8] = []
             private var depth = 0
             private var mode = Mode.structural
-            private var pendingOpen: Character?
 
             private mutating func newline() {
-                output += "\n" + String(repeating: PrettyText.indent, count: depth)
+                output.append(UInt8(ascii: "\n"))
+                output.append(contentsOf: repeatElement(UInt8(ascii: " "), count: depth * PrettyText.indentWidth))
             }
 
-            mutating func consume(_ character: Character) {
-                if mode == .structural, character.isWhitespace {
-                    return
-                }
-                if let open = pendingOpen {
-                    pendingOpen = nil
-                    if (character == "}" && open == "{") || (character == "]" && open == "[") {
-                        output.append(character)
-                        depth -= 1
-                        return
-                    }
-                    newline()
-                }
+            mutating func consume(_ byte: UInt8) {
                 switch mode {
-                case .structural: consumeStructural(character)
-                case .inString, .escaped: consumeInString(character)
+                case .structural, .opened: consumeStructural(byte)
+                case .inString, .escaped: consumeInString(byte)
                 }
             }
 
-            private mutating func consumeInString(_ character: Character) {
-                output.append(character)
+            private mutating func consumeInString(_ byte: UInt8) {
+                output.append(byte)
                 if mode == .escaped {
                     mode = .inString
-                } else if character == "\\" {
+                } else if byte == UInt8(ascii: "\\") {
                     mode = .escaped
-                } else if character == "\"" {
+                } else if byte == UInt8(ascii: "\"") {
                     mode = .structural
                 }
             }
 
-            private mutating func consumeStructural(_ character: Character) {
-                switch character {
-                case "\"":
-                    mode = .inString
-                    output.append(character)
-                case "{", "[":
-                    output.append(character)
-                    depth += 1
-                    pendingOpen = character
-                case "}", "]":
+            private mutating func consumeStructural(_ byte: UInt8) {
+                guard byte > UInt8(ascii: " ") else { return }
+                let isCloser = byte == UInt8(ascii: "}") || byte == UInt8(ascii: "]")
+                if isCloser {
                     depth -= 1
+                }
+                if isCloser != (mode == .opened) {
                     newline()
-                    output.append(character)
-                case ",":
-                    output.append(character)
+                }
+                mode = .structural
+                output.append(byte)
+                switch byte {
+                case UInt8(ascii: "\""):
+                    mode = .inString
+                case UInt8(ascii: "{"), UInt8(ascii: "["):
+                    mode = .opened
+                    depth += 1
+                case UInt8(ascii: ","):
                     newline()
-                case ":":
-                    output += ": "
+                case UInt8(ascii: ":"):
+                    output.append(UInt8(ascii: " "))
                 default:
-                    output.append(character)
+                    break
                 }
             }
         }

@@ -18,6 +18,7 @@
                     TestKind.json.uppercased()
                 ),
                 (.prettyEscaped, .prettyEscapedLaidOut, TestKind.json),
+                (.prettyAccent, .prettyAccentLaidOut, TestKind.json),
             ]
         )
         func compactJSONIsIndented(
