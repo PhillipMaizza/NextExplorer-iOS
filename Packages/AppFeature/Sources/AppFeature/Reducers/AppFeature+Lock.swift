@@ -23,10 +23,10 @@ extension AppFeature {
             showLock(&state, account: account)
             return .none
         case let .accountsLocked(locked):
-            state.unsavedLocks.subtract(locked.map(\.accountID))
+            state.unsavedLocks?.subtract(locked.map(\.accountID))
             return finishLocking(locked)
         case let .lockFailed(accountIDs):
-            state.unsavedLocks.formUnion(accountIDs.filter { $0 != state.currentAccountID })
+            state.keepUnsavedLocks(accountIDs)
             return .none
         case let .destination(.locked(.delegate(.signedIn(user, serverURL)))):
             return lockSignedIn(&state, user: user, serverURL: serverURL)
@@ -58,8 +58,8 @@ extension AppFeature {
             let scope = credentials.flatMap { localDownloadStore.ownerScope($0.accountID) }
             await send(.sessionRestoreResponse(credentials, recordedDownloadScope: scope))
             guard let locked else {
-                let sessions = await (try? authClient.listSessionsOrThrow()) ?? []
-                await send(.lockFailed(Self.unlockedIDs(in: sessions)))
+                let sessions = try? await authClient.listSessionsOrThrow()
+                await send(.lockFailed(sessions.map(Self.unlockedIDs)))
                 return
             }
             await Self.endLockedSessions(locked, authClient: authClient, accountCacheWipe: accountCacheWipe)
@@ -72,7 +72,7 @@ extension AppFeature {
 
     private func lockDue(_ state: inout State, away: Duration) -> Effect<Action> {
         let timedOut = state.accounts.filter { $0.requireSignIn?.lockAfter.locks(after: away) == true }.map(\.id)
-        let due = state.unsavedLocks.union(timedOut)
+        let due = (state.unsavedLocks ?? []).union(timedOut)
             .intersection(state.accounts.filter { !$0.isLocked }.map(\.id))
         guard !due.isEmpty else { return .none }
         let authClient = authClient
@@ -239,5 +239,20 @@ extension AppFeature.Destination.State {
         case .authenticated: self.is(\.authenticated)
         case .locked: self.is(\.locked)
         }
+    }
+}
+
+extension AppFeature.State {
+    mutating func keepUnsavedLocks(_ accountIDs: Set<String>?) {
+        let listed = accounts.filter { $0.requireSignIn != nil && !$0.isLocked }.map(\.id)
+        guard let unsaved = accountIDs ?? (accounts.isEmpty ? nil : Set(listed)) else {
+            unsavedLocks = nil
+            return
+        }
+        unsavedLocks = (unsavedLocks ?? []).union(unsaved.filter { $0 != currentAccountID })
+    }
+
+    func isLockUnsaved(_ credentials: SessionCredentials) -> Bool {
+        unsavedLocks?.contains(credentials.accountID) ?? (credentials.requireSignIn != nil)
     }
 }
