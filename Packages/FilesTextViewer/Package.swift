@@ -26,7 +26,6 @@ let package = Package(
             dependencies: [
                 "DesignSystem",
                 .product(name: "NXTFoundation", package: "NXTUtils"),
-                .product(name: "Dependencies", package: "swift-dependencies"),
                 .product(name: "Markdown", package: "swift-markdown"),
                 .product(name: "Runestone", package: "Runestone", condition: .when(platforms: [.iOS])),
                 // Curated to the code/text kinds `FileTypeIcon`'s badge table already covers:
