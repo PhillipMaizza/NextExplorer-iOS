@@ -325,6 +325,6 @@ struct ArchiveBrowserFeatureTests {
         await store.send(.sortColumnTapped(.size)) { $0.sortOption = .size }
         #expect(store.state.tableItems.map(\.id) == bySize)
         await store.send(.sortColumnTapped(.size)) { $0.sortDirection = .descending }
-        #expect(store.state.tableItems.map(\.id) != bySize)
+        #expect(store.state.tableItems.map(\.id) == [photos, photo, locked, notes].map(\.path))
     }
 }

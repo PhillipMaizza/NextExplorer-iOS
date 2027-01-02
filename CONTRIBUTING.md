@@ -57,6 +57,12 @@ The backend contract is authoritative. Never invent an API shape, a limit or a v
 
 ## Deterministic tests
 
+[TESTS.md](TESTS.md) says which tests are worth writing and which are not. Read it before you add, change or remove one.
+
+- Before you write a test, answer the four questions under "Before writing a test" in it. If no realistic bug would make the test fail, do not write it.
+- Before you remove or merge a test, name the test that still catches the same bug, or the rule in `TESTS.md` that the test breaks. Never remove or weaken a test because it fails.
+- After you write or rewrite a test, put the bug in by hand once, see the test fail, and take the bug out again.
+
 A test gives the same result on every run, on every machine, under any load. CI enforces it with `Scripts/check-test-determinism.py`: any use of a banned pattern fails the build (there is no baseline or allow list).
 
 | Instead of | Use |

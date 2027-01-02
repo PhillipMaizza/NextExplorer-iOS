@@ -42,7 +42,7 @@ struct LoginDiagnosticsTests {
             hidden: TestUser.asmith
         ),
         IdentifierCase(
-            identifier: "  \(TestUser.asmith) ",
+            identifier: "  \(TestUser.asmith) \n",
             description: "username shaped, 6 characters, surrounding whitespace removed",
             hidden: TestUser.asmith
         ),
@@ -61,12 +61,6 @@ struct LoginDiagnosticsTests {
         let text = LoginDiagnostics.describe(identifier: example.identifier)
         #expect(text == example.description)
         #expect(!text.contains(example.hidden))
-    }
-
-    @Test("edge case: surrounding whitespace is reported, because it is a real cause of a refused sign in")
-    func identifierWhitespaceIsReported() {
-        let text = LoginDiagnostics.describe(identifier: "  asmith \n")
-        #expect(text == "username shaped, 6 characters, surrounding whitespace removed")
     }
 
     @Test("a password is only ever empty or set")

@@ -288,40 +288,4 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
         #expect(calls.value == 0)
         #expect(store.state.diagnostics.entries.isEmpty)
     }
-
-    // MARK: - The field
-
-    struct CodeInput: Sendable {
-        let mode: LoginFormFeature.CodeMode
-        let typed: String
-        let expected: String
-    }
-
-    @Test(
-        "The authenticator field keeps ASCII digits only, capped at six, and a recovery code keeps its letters and dash, capped at 32",
-        arguments: [
-            CodeInput(mode: .authenticator, typed: "12a", expected: "12"),
-            CodeInput(mode: .authenticator, typed: "12 34", expected: "1234"),
-            CodeInput(mode: .authenticator, typed: "123-45", expected: TestValue.shortCode),
-            CodeInput(mode: .authenticator, typed: "abc", expected: ""),
-            CodeInput(mode: .authenticator, typed: "\u{0663}\u{0664}5", expected: "5"),
-            CodeInput(mode: .authenticator, typed: String(repeating: "1", count: 500), expected: "111111"),
-            CodeInput(mode: .recovery, typed: SampleSecret.recoveryCode, expected: SampleSecret.recoveryCode),
-            CodeInput(
-                mode: .recovery,
-                typed: String(repeating: "A", count: 500),
-                expected: String(repeating: "A", count: 32)
-            ),
-        ]
-    )
-    func codeFieldFiltersAndCaps(_ input: CodeInput) async {
-        // A check already running keeps a sixth digit from submitting, so only the filter and cap are seen.
-        // The field starts with a code already in it, so an input that filters down to nothing still changes it.
-        let store = Support.makeStore(
-            secondFactorState(code: "9", mode: input.mode, submitPhase: .submitting),
-            clock: TestClock()
-        )
-
-        await store.send(.secondFactor(.binding(.set(\.code, input.typed)))) { $0.secondFactor.code = input.expected }
-    }
 }

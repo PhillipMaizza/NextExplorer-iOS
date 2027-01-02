@@ -122,7 +122,10 @@ extension FilesClientLiveTests {
         func revokingATokenThatIsGoneSurfacesTheMessage() async throws {
             try stub(statusCode: 404, body: FilesClientFixture.apiTokenErrorNotFound.string())
 
-            await #expect(throws: FilesClientError.self) {
+            await #expect(throws: FilesClientError.serverMessage(
+                statusCode: 404,
+                message: "There is no such token on this account."
+            )) {
                 try await makeClient().revokeAPIToken(serverURL, TestValue.gone)
             }
         }

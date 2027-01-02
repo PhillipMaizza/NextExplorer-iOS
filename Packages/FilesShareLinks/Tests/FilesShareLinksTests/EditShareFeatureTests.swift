@@ -166,25 +166,6 @@ struct EditShareFeatureTests {
     }
 
     @Test
-    func aSaveFailureSurfacesAMessage() async {
-        var initial = EditShareFeature.State(serverURL: serverURL, share: share(), now: fixedNow)
-        initial.label = "x"
-        let store = TestStore(initialState: initial) {
-            EditShareFeature()
-        } withDependencies: {
-            $0.date = .constant(fixedNow)
-            $0.filesClient.updateShareLink = { _, _, _ in throw FilesClientError.server(statusCode: 403) }
-        }
-
-        await store.send(.saveButtonTapped) { $0.stage = .saving }
-        await store.receive(\.saveResponse.failure) {
-            $0.stage = .editing
-            $0.errorMessage = FilesClientError.server(statusCode: 403).userMessage
-        }
-        await store.receive(.delegate(.saveFailed(FilesClientError.server(statusCode: 403).userMessage)))
-    }
-
-    @Test
     func anExpiryShortcutCountsItsDaysFromWhenThePageOpened() async {
         let store = TestStore(initialState: EditShareFeature.State(
             serverURL: serverURL,

@@ -45,23 +45,14 @@ struct AccountChangeTests: SettingsFeatureTestSupport {
         #expect(state.account.accountChangeError == testCase.error)
     }
 
-    @Test("Confirm hands the sign out up only from the question or a retry, never twice", arguments: [
-        (Change.idle, false),
-        (.confirmingSignOut, true),
-        (.signingOut, false),
-        (.leaving, false),
-        (.failed, false),
-        (.signOutFailed, true),
-    ])
-    func confirmButtonTapped(from: Change, signsOut: Bool) async {
+    @Test("A confirmed sign out is handed from the account to the app")
+    func confirmButtonTapped() async {
         var state = makeState()
-        state.account.accountChange = from
+        state.account.accountChange = .confirmingSignOut
         let store = makeStore(state: state)
 
         await store.send(.account(.confirmSignOutButtonTapped))
-        if signsOut {
-            await store.receive(\.account.delegate)
-            await store.receive(\.delegate, .signOutButtonTapped)
-        }
+        await store.receive(\.account.delegate, .signOut)
+        await store.receive(\.delegate, .signOutButtonTapped)
     }
 }

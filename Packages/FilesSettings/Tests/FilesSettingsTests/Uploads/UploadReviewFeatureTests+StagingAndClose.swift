@@ -46,12 +46,21 @@ extension UploadReviewFeatureTests {
         #expect(stagedDocuments.value.isEmpty)
     }
 
-    @Test(arguments: UploadReviewFeature.StagingPhase.allCases, [true, false])
-    func theStagingFailureShowsOnlyWhileNoFilesArrived(staging: UploadReviewFeature.StagingPhase, hasFiles: Bool) {
+    @Test(arguments: [
+        (UploadReviewFeature.StagingPhase.failed, false, true),
+        (.failed, true, false),
+        (.idle, false, false),
+        (.idle, true, false),
+    ])
+    func theStagingFailureShowsOnlyWhileNoFilesArrived(
+        staging: UploadReviewFeature.StagingPhase,
+        hasFiles: Bool,
+        isShown: Bool
+    ) {
         var review = state(files: hasFiles ? [file(TestFile.aPhoto, id: 0, size: 10)] : [])
         review.staging = staging
 
-        #expect(review.isShowingStagingFailure == (staging == .failed && !hasFiles))
+        #expect(review.isShowingStagingFailure == isShown)
     }
 
     @Test

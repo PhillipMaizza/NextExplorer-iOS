@@ -117,6 +117,7 @@ struct SessionCookieStoreTests: SessionCookieStoreSupport {
         try keychainClient.save(TestStorageKey.storedSessions, Data(SessionCookieConstants.corruptBlob.utf8))
         let store = makeStore(keychainClient: keychainClient)
         #expect(store.activeCredentials() == nil)
+        #expect(store.allSessions().isEmpty)
     }
 
     // MARK: - migration

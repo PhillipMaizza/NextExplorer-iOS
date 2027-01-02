@@ -117,7 +117,7 @@ extension FilesClientLiveTests {
             StubURLProtocol.capturedRequest = nil
             _ = try await makeClient().fetchMetadata(serverURL, "My Docs/#tag")
             let url = try #require(StubURLProtocol.capturedRequest?.url)
-            #expect(url.pathComponents.contains("#tag"))
+            #expect(url.pathComponents.suffix(2) == ["My Docs", "#tag"])
         }
     }
 }

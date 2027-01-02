@@ -27,14 +27,22 @@ struct NetworkClientLiveTests {
         #expect(response.statusCode == statusCode)
     }
 
-    @Test("wraps a transport failure (e.g. offline homelab server) as NetworkError.transport")
-    func transportFailureIsWrapped() async {
-        StubURLProtocol.failure = URLError(.cannotConnectToHost)
+    @Test("an unreachable server is offline, any other failed transfer a transport failure", arguments: [
+        (URLError.Code.cannotConnectToHost, true),
+        (.badServerResponse, false),
+    ])
+    func transportFailureIsWrapped(code: URLError.Code, isOffline: Bool) async {
+        StubURLProtocol.failure = URLError(code)
         let client = NetworkClient.live(protocolClasses: [StubURLProtocol.self])
 
         let request = URLRequest(url: URL(string: Constants.statusURLString)!)
-        await #expect(throws: NetworkError.self) {
+        let error = await #expect(throws: NetworkError.self) {
             _ = try await client.send(request)
+        }
+        switch error {
+        case .offline: #expect(isOffline)
+        case .transport: #expect(!isOffline)
+        default: Issue.record("expected offline or transport, got \(String(describing: error))")
         }
     }
 
@@ -95,7 +103,7 @@ struct NetworkClientLiveTests {
 
     // MARK: downloadWithProgress (completion handler + KVO progress, no per chunk delegate)
 
-    @Test("downloadWithProgress lands the body on disk, returns the response, and reports final progress")
+    @Test("downloadWithProgress lands the body on disk, returns the response, and never reports more than the whole")
     func downloadWithProgressStreamsAndReports() async throws {
         let payload = Data(repeating: 0xCD, count: 64 * 1024)
         StubURLProtocol.stub = .init(
@@ -116,7 +124,6 @@ struct NetworkClientLiveTests {
         // The file must outlive the call (URLSession deletes its own temp on return).
         #expect(FileManager.default.fileExists(atPath: fileURL.path))
         #expect(try Data(contentsOf: fileURL) == payload)
-        // Byte counts never exceed the declared total and the fraction stays within 0...1.
         let reported = reports.value
         #expect(reported.allSatisfy { $0.receivedBytes <= Int64(payload.count) })
         #expect(reported.allSatisfy { ($0.fraction ?? 0) >= 0 && ($0.fraction ?? 0) <= 1 })

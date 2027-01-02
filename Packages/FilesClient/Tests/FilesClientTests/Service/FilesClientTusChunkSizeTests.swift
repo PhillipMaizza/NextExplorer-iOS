@@ -111,7 +111,7 @@ extension FilesClientLiveTests {
             resume.uploadURL = TusUpload.uploadURL(serverURL: serverURL, location: uploadPath)
             defer { resume.uploadURL = nil }
 
-            await #expect(throws: FilesClientError.self) {
+            await #expect(throws: FilesClientError.server(statusCode: 503)) {
                 try await service.uploadChunked(
                     FilesService.TusJob(
                         serverURL: serverURL, fileURL: fileURL, fileName: SampleName.notesText,

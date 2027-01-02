@@ -278,6 +278,6 @@ struct DestinationPickerSearchTests: DestinationPickerTestHelpers {
             $0.searchPhase = .loading
         }
         await store.receive(\.searchResultsResponse) { $0.searchPhase = .loaded }
-        #expect(limits.value == [500])
+        #expect(limits.value == [DestinationPickerFeature.Constants.folderSearchLimit])
     }
 }

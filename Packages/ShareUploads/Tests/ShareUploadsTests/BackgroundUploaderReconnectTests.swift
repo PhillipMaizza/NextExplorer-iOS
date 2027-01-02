@@ -55,7 +55,7 @@ struct BackgroundUploaderReconnectTests {
         #expect(!harness.exists(batch.directory))
     }
 
-    @Test("The pending action depends on age, results and the finished marker")
+    @Test("The pending action depends on age, results and when the batch was claimed")
     func pendingActions() {
         let start = TestClock.reference
         func action(results: Int, claimedAt: Date? = nil, after: TimeInterval) -> BackgroundUploader.PendingAction {
@@ -72,7 +72,7 @@ struct BackgroundUploaderReconnectTests {
         #expect(action(results: 2, claimedAt: start, after: BackgroundUploader.failedRetention + 1) == .expire)
     }
 
-    @Test("A young started batch is left alone at reconnect, an old one without results is not finished early")
+    @Test("A young started batch is left alone at reconnect")
     func youngBatchIsSkipped() throws {
         let harness = try Harness()
         defer { harness.tearDown() }
@@ -234,7 +234,7 @@ struct BackgroundUploaderReconnectTests {
         #expect(harness.events.pendingTimers == 0, "and cancelled once the completion had run")
     }
 
-    @Test("Waking up for a batch with live tasks holds the completion until the safety timer or the events finish")
+    @Test("Waking up for a batch with live tasks holds the completion until the safety timer fires")
     func liveTasksHoldTheCompletion() throws {
         let harness = try Harness()
         defer { harness.tearDown() }

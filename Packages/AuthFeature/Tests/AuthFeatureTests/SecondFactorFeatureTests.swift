@@ -50,6 +50,22 @@ struct SecondFactorFeatureTests {
         "Typing filters and caps the code in the same step, and sends nothing short of a sixth digit on an idle authenticator",
         arguments: [
             EditCase(mode: .authenticator, phase: .idle, typed: "12a3", expected: "123"),
+            EditCase(mode: .authenticator, phase: .idle, typed: "12 34", expected: "1234"),
+            EditCase(mode: .authenticator, phase: .idle, typed: "123-45", expected: TestValue.shortCode),
+            EditCase(mode: .authenticator, phase: .idle, typed: "abc", expected: ""),
+            EditCase(mode: .authenticator, phase: .idle, typed: "\u{0663}\u{0664}5", expected: "5"),
+            EditCase(
+                mode: .authenticator,
+                phase: .submitting,
+                typed: String(repeating: "1", count: 500),
+                expected: "111111"
+            ),
+            EditCase(
+                mode: .recovery,
+                phase: .idle,
+                typed: SampleSecret.recoveryCode,
+                expected: SampleSecret.recoveryCode
+            ),
             EditCase(
                 mode: .authenticator,
                 phase: .submitting,
@@ -65,13 +81,13 @@ struct SecondFactorFeatureTests {
             EditCase(
                 mode: .recovery,
                 phase: .idle,
-                typed: String(repeating: "A", count: 40),
+                typed: String(repeating: "A", count: 500),
                 expected: String(repeating: "A", count: 32)
             ),
         ]
     )
     func typingFiltersWithoutSending(_ testCase: EditCase) async {
-        let store = store(state(mode: testCase.mode, phase: testCase.phase))
+        let store = store(state(code: "9", mode: testCase.mode, phase: testCase.phase))
         await store.send(.binding(.set(\.code, testCase.typed))) { $0.code = testCase.expected }
     }
 

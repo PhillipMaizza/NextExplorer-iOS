@@ -258,7 +258,7 @@ struct SharedItemsClientLiveTests {
             _ = try await task.value
         }
         #expect(progress.isCancelled, "the copy itself is stopped, not just ignored")
-        #expect(throws: (any Error).self) { try client.start() }
+        #expect(throws: CocoaError(.fileNoSuchFile)) { try client.start() }
     }
 
     @Test("a folder shared next to a file is named as a folder and the file still stages")
@@ -312,7 +312,7 @@ struct SharedItemsClientLiveTests {
     @Test("starting without a staged batch throws instead of uploading nothing")
     func startNeedsABatch() {
         let client = client([])
-        #expect(throws: (any Error).self) { try client.start() }
+        #expect(throws: CocoaError(.fileNoSuchFile)) { try client.start() }
     }
 
     @Test("discarding drops the staged batch once, and a second discard changes nothing")
@@ -324,7 +324,7 @@ struct SharedItemsClientLiveTests {
         client.discard()
         client.discard()
 
-        #expect(throws: (any Error).self) { try client.start() }
+        #expect(throws: CocoaError(.fileNoSuchFile)) { try client.start() }
         #expect(client.count() == 1, "the shared items themselves are untouched")
     }
 

@@ -28,8 +28,8 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
         await store.send(.secondFactor(.toggleCodeModeButtonTapped)) { $0.secondFactor.codeMode = .authenticator }
     }
 
-    @Test("Toggling the mode cancels the pending dismissal of the error it cleared")
-    func toggleCancelsErrorDismissal() async {
+    @Test("Toggling the mode clears the error at once, and its timed reset changes nothing else")
+    func toggleClearsTheErrorBeforeItsTimedReset() async {
         let clock = TestClock()
         let store = Support.makeStore(secondFactorState(code: TestAccount.invalidTotpCode), clock: clock) {
             $0.authClient.loginTOTP = { _, _ in throw AuthClientError.invalidCode }

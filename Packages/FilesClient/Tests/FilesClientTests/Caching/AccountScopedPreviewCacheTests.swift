@@ -68,7 +68,7 @@ struct AccountScopedPreviewCacheTests: AccountScopedCacheSupport {
         #expect(FilesService.previewCacheSizeBytes(scope: accountB, in: caches) == 24)
     }
 
-    @Test("Offline cache: a slot is stored under the scope captured at start, not the current one")
+    @Test("Offline cache: a slot is stored under the scope it was given and no other")
     func offlineStoreUsesTheCapturedScope() throws {
         let scope = "offline-captured-\(TestID.name())"
         let item = FileItem(

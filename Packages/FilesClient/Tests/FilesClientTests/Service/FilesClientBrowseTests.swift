@@ -183,7 +183,7 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func prefetchDirectoryWritesThroughOverTheLowPrioritySession() async throws {
+        func prefetchDirectoryWritesThroughToTheDirectoryCache() async throws {
             try stub(
                 statusCode: 200,
                 body: browseResultJSON,

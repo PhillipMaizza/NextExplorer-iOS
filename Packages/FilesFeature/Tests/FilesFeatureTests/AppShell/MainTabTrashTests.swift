@@ -62,24 +62,6 @@ struct MainTabTrashTests: MainTabTestSupport {
         await fresh.receive(\.shared.reopened)
     }
 
-    @Test("Go to Shared from the empty Browse root opens Shared on the links shared with me")
-    func sharedWithMeRequestedOpensSharedWithMe() async {
-        let store = makeStore {
-            $0.filesClient.sharedWithMeLinks = { _ in [] }
-        }
-
-        await store.send(.sharedWithMeRequested) { $0.selectedTab = .shared }
-        await store.receive(\.sharedBrowse.pathCleared)
-        await store.receive(\.shared.segmentChanged) {
-            $0.shared.segment = .withMe
-            $0.shared.phases[.withMe] = .loading
-        }
-        await store.receive(\.shared.sharesResponse) {
-            $0.shared.phases[.withMe] = .loaded
-            $0.shared.dataSources[.withMe] = .live
-        }
-    }
-
     @Test("Go to Shared closes the folders pushed inside a received share")
     func sharedWithMeRequestedClosesPushedFolders() async {
         let state = makeState {

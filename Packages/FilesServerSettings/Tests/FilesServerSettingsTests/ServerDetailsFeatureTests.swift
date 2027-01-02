@@ -193,7 +193,7 @@ struct ServerDetailsFeatureTests {
     }
 
     @Test
-    func aGalleryPickLoadsItsBytesAndClearsTheSelection() async {
+    func aGalleryPickLoadsItsBytes() async {
         let item = PhotosPickerItem(itemIdentifier: TestValue.photo)
         let bytes = Data("bytes".utf8)
         let store = TestStore(initialState: makeState()) { ServerDetailsFeature() } withDependencies: {

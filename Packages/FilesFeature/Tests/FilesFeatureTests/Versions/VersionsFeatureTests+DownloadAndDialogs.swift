@@ -181,9 +181,8 @@ extension VersionsFeatureTests {
             $0.dialog = .rename(Self.sampleVersion, draft: "")
         }
         await store.send(.renameDraftChanged(tooLong)) {
-            $0.dialog = .rename(Self.sampleVersion, draft: FileVersion.cappedLabel(tooLong))
+            $0.dialog = .rename(Self.sampleVersion, draft: String(repeating: "a", count: FileVersion.maxLabelLength))
         }
-        #expect(store.state.renameDraft.count == FileVersion.maxLabelLength)
     }
 }
 

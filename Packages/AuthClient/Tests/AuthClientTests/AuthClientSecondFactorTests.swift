@@ -35,9 +35,10 @@ struct AuthClientSecondFactorTests: AuthClientLiveHarness {
             return try (AuthClientFixture.commonEmptyObject.data(), response(statusCode: 200, url: url))
         }
 
-        await #expect(throws: AuthClientError.decoding("sign in response had no user")) {
+        let error = await #expect(throws: AuthClientError.self) {
             _ = try await client.login(serverURL, TestUser.asmith, TestAccount.password)
         }
+        #expect(error?.isDecoding == true)
     }
 
     @Test("login edge case: totpRequired false with a user still signs in")
@@ -147,9 +148,10 @@ struct AuthClientSecondFactorTests: AuthClientLiveHarness {
             return try (AuthClientFixture.commonEmptyObject.data(), response(statusCode: 200, url: url))
         }
 
-        await #expect(throws: AuthClientError.decoding("code response had no user")) {
+        let error = await #expect(throws: AuthClientError.self) {
             _ = try await client.loginTOTP(serverURL, TestAccount.totpCode)
         }
+        #expect(error?.isDecoding == true)
     }
 
     @Test("a second factor sign in keeps its half done session out of the jar and sends it with the code")

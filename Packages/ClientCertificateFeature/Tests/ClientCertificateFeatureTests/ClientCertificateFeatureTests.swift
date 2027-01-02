@@ -328,7 +328,7 @@ extension ClientCertificateFeatureTests {
         await store.send(.fileLoaded(isReadable ? .success(file) : .failure(.unreadable)))
     }
 
-    @Test("A file that can never install offers no Install; an unreadable second pick keeps the first", arguments: [
+    @Test("A file that can never install offers no Install, one that may still install keeps it", arguments: [
         (ClientCertificateFeature.Failure.invalidFile, false),
         (.noIdentity, false),
         (.unreadable, true),

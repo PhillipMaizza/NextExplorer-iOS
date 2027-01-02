@@ -77,11 +77,13 @@ struct LoginFormFeatureTests {
     @Test("monkey test: thousands of garbage server inputs never crash, and any URL that survives is clean")
     func normalizedURLFuzzing() {
         var rng = SplitMix64(seed: 0xC0FFEE_0027)
+        var survivors = 0
         for _ in 0 ..< 4000 {
             let junk = FuzzStrings.random(using: &rng, maxLength: 60)
             for scheme in [LoginFormFeature.URLScheme.https, .http] {
                 // The only hard requirement: this must not trap on any input.
                 guard let url = LoginFormFeature.normalizedURL(scheme: scheme, host: junk) else { continue }
+                survivors += 1
                 #expect(url.scheme == scheme.rawValue)
                 #expect(!(url.host ?? "").isEmpty, "host missing for \(junk.debugDescription)")
                 #expect(url.path.isEmpty, "path leaked for \(junk.debugDescription): \(url.path)")
@@ -93,6 +95,7 @@ struct LoginFormFeatureTests {
                 }
             }
         }
+        #expect(survivors > 0)
     }
 
     // MARK: - Field length caps

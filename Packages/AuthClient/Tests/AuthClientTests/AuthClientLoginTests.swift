@@ -114,9 +114,10 @@ struct AuthClientLoginTests: AuthClientLiveHarness {
             let url = try #require(request.url)
             return try (Data(TestFailure.notJSON.utf8), response(statusCode: 200, url: url))
         }
-        await #expect(throws: AuthClientError.self) {
+        let error = await #expect(throws: AuthClientError.self) {
             _ = try await client.login(serverURL, TestAccount.username, TestAccount.password)
         }
+        #expect(error?.isDecoding == true)
     }
 
     @Test("login error path: a keychain write failure surfaces as AuthClientError.keychain")

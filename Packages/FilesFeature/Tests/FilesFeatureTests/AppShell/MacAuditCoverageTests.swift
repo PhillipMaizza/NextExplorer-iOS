@@ -1,6 +1,7 @@
 import CoreModels
 @testable import FilesServerSettings
 @testable import FilesSettings
+import FilesSupport
 import FilesSupportTestSupport
 @testable import FilesTransfers
 import TestUtils
@@ -154,6 +155,17 @@ import TestUtils
             #expect(state.hasTransfersInFlight)
             state.downloadQueue.jobs[id: UUID(0)]?.status = .completed
             #expect(!state.hasTransfersInFlight)
+            state.uploads.jobs.append(UploadsFeature.UploadJob(
+                upload: PendingUpload(
+                    id: UUID(1),
+                    fileURL: FileManager.default.temporaryDirectory.appendingPathComponent(TestFile.aText),
+                    fileName: TestFile.aText,
+                    destination: TestFolder.inbox
+                ),
+                progress: 0,
+                status: .running
+            ))
+            #expect(state.hasTransfersInFlight)
         }
 
         @Test("Leaving an admin pane releases it so it loads fresh next time")

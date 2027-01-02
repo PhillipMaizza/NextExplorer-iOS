@@ -85,9 +85,10 @@ extension FilesClientLiveTests {
         func authStatusWithAMalformedBodyIsADecodingError() async throws {
             try stub(statusCode: 200, body: FilesClientFixture.commonUnexpectedKeyNope.string())
 
-            await #expect(throws: FilesClientError.self) {
+            let error = await #expect(throws: FilesClientError.self) {
                 _ = try await makeClient().fetchAuthStatus(serverURL)
             }
+            #expect(error?.isDecoding == true)
         }
     }
 }

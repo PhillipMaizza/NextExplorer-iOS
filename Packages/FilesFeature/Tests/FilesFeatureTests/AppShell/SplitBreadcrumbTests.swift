@@ -66,7 +66,7 @@ struct SplitBreadcrumbTests: MainTabTestSupport {
 
         let breadcrumb = state.splitBreadcrumb
         #expect(breadcrumb?.directoryPath == root + "/2024")
-        #expect(breadcrumb?.root == .receivedShare(title: state.receivedShareTitle(root: root), path: root))
+        #expect(breadcrumb?.root == .receivedShare(title: "OnlyImg", path: root))
     }
 
     @Test

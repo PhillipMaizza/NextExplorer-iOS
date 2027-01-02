@@ -163,12 +163,12 @@ extension CreateShareLinkFeatureTests {
     }
 
     @Test(arguments: [(0.0, true), (60.0, true), (TimeInterval.day, false)])
-    func theChipShowsTheTimeOnlyForALinkThatExpiresTheSameDay(offset: TimeInterval, showsTime: Bool) {
+    func theChipShowsTheTimeOnlyForALinkThatExpiresTheSameDay(offset: TimeInterval, showsTime: Bool) throws {
         let expiresAt = now.addingTimeInterval(offset)
         let share = makeCreated(expiresAt: expiresAt).share
         let dateOnly = expiresAt.formatted(date: .abbreviated, time: .omitted)
 
-        let text = share.expiryChipText(now: now)
+        let text = try #require(share.expiryChipText(now: now))
 
         #expect((text != dateOnly) == showsTime)
         #expect(makeCreated().share.expiryChipText(now: now) == nil)

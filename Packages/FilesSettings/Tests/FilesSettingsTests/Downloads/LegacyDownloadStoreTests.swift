@@ -332,6 +332,9 @@ struct LegacyDownloadStoreTests {
         _ = try sandbox.store.save(sandbox.source(), SampleName.reportPDF, Constants.scopeA)
 
         sandbox.store.removeAccount(TestAccountID.bob)
+        sandbox.store.recordOwner(TestAccountID.bob, TestID.name())
+        sandbox.store.removeAccount(TestAccountID.bob)
+        sandbox.store.removeAccount(TestAccountID.bob)
 
         #expect(try sandbox.store.list(Constants.scopeA).map(\.fileName) == [SampleName.reportPDF])
     }

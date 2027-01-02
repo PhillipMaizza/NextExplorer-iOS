@@ -61,6 +61,14 @@ struct SettingsHeaderToolsTests {
             $0.security.apiTokens = tokens
         }
         #expect(working.headerTools(for: .apiTokens) == .newToken(isDisabled: true))
+
+        let full = settings {
+            let tokens = (0 ..< APITokenLimits.maxTokensPerAccount).map {
+                APIToken(id: "\($0)", name: TestValue.report, scope: .read, createdAt: "")
+            }
+            $0.security.apiTokens = APITokensFeature.State(serverURL: serverURL, phase: .loaded, tokens: tokens)
+        }
+        #expect(full.headerTools(for: .apiTokens) == .newToken(isDisabled: true))
     }
 
     @Test

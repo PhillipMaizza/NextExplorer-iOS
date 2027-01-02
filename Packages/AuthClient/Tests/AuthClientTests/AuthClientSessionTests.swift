@@ -176,9 +176,10 @@ struct AuthClientSessionTests: AuthClientLiveHarness {
         )
         let client = makeClient(cookieStorage: makeCookieStorage(), keychainClient: unreadable, handler: okHandler())
         #expect(await client.listSessions().isEmpty)
-        await #expect(throws: AuthClientError.self) {
+        let error = await #expect(throws: AuthClientError.self) {
             _ = try await client.listSessionsOrThrow()
         }
+        #expect(error?.isKeychain == true)
     }
 
     @Test("loadSession throws when the stored blob can't be decoded")
@@ -187,9 +188,10 @@ struct AuthClientSessionTests: AuthClientLiveHarness {
         try keychain.save(TestStorageKey.storedSessions, Data(TestFailure.notJSON.utf8))
         let client = makeClient(cookieStorage: makeCookieStorage(), keychainClient: keychain, handler: okHandler())
 
-        await #expect(throws: AuthClientError.self) {
+        let error = await #expect(throws: AuthClientError.self) {
             _ = try await client.loadSession()
         }
+        #expect(error?.isKeychain == true)
     }
 }
 

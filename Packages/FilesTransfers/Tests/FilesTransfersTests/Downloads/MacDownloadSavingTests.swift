@@ -216,7 +216,7 @@ import TestUtils
                 $0.downloadItem = { _, _, _ in throw URLError(.networkConnectionLost) }
             }
 
-            await #expect(throws: (any Error).self) {
+            await #expect(throws: URLError(.networkConnectionLost)) {
                 try await MacDownloadSaving.save(
                     DownloadSaveRequest(item: folder, target: .replacing(target)), serverURL: serverURL,
                     filesClient: client
@@ -250,7 +250,7 @@ import TestUtils
                 }
             }
 
-            await #expect(throws: (any Error).self) {
+            await #expect(throws: FilesClientError.forbidden(message: nil)) {
                 try await MacDownloadSaving.save(
                     DownloadSaveRequest(item: folder, target: .replacing(target)), serverURL: serverURL,
                     filesClient: client

@@ -126,7 +126,7 @@ extension FilesClientLiveTests {
         func aRefusalBeforeTheStreamCarriesItsMessage() async throws {
             try prepare(statusCode: 403, fixture: .commonErrorAdminRequired)
 
-            await #expect(throws: FilesClientError.self) {
+            await #expect(throws: FilesClientError.forbidden(message: "Admin access required.")) {
                 _ = try await makeClient().restoreTrash(
                     serverURL,
                     .items([Constants.itemID]),

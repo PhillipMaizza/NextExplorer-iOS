@@ -69,3 +69,9 @@ extension FilesClientLiveHarness {
         return try .init(statusCode: statusCode, headers: headers, body: fixture.data())
     }
 }
+
+extension FilesClientError {
+    var isDecoding: Bool {
+        if case .decoding = self { true } else { false }
+    }
+}

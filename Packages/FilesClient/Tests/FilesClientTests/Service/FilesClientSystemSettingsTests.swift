@@ -105,7 +105,7 @@ extension FilesClientLiveTests {
         func clearSurfacesAFailure() async {
             stub(statusCode: 500, body: "")
 
-            await #expect(throws: FilesClientError.self) {
+            await #expect(throws: FilesClientError.server(statusCode: 500)) {
                 try await makeClient().clearActivity(serverURL)
             }
         }
@@ -156,7 +156,7 @@ extension FilesClientLiveTests {
         func maintenanceSurfacesAFailure() async {
             stub(statusCode: 500)
 
-            await #expect(throws: FilesClientError.self) {
+            await #expect(throws: FilesClientError.server(statusCode: 500)) {
                 try await makeClient().runTrashMaintenance(serverURL)
             }
         }
@@ -264,7 +264,10 @@ extension FilesClientLiveTests {
         func aFailedDeletionSurfacesTheMessage() async throws {
             try stub(statusCode: 404, body: FilesClientFixture.versionsErrorHistoryMissing.string())
 
-            await #expect(throws: FilesClientError.self) {
+            await #expect(throws: FilesClientError.serverMessage(
+                statusCode: 404,
+                message: "This history does not exist."
+            )) {
                 _ = try await makeClient().deleteVersionsOfFile(serverURL, TestValue.gone, [TestETag.first])
             }
         }

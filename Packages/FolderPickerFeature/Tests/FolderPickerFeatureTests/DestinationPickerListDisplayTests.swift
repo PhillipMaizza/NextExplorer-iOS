@@ -78,7 +78,11 @@ struct DestinationPickerListDisplayTests: DestinationPickerTestHelpers {
         var state = state()
         #expect(state.statusMessage == nil)
         finishLoad(&state, folders: [folder(SampleName.photos)])
-        #expect(state.statusMessage != nil)
+        #expect(state.statusMessage == L10n.Browse.destinationPickerChooseFolder)
+        state.directoryPath = SampleName.documents
+        #expect(state.statusMessage == L10n.Browse.destinationPickerInto(state.destinationTrail))
+        state.currentAccess = nil
+        #expect(state.statusMessage == L10n.Browse.destinationPickerNoRights)
         state.searchQuery = shortSearchTerm
         #expect(state.statusMessage == SearchHint.tooShort)
     }

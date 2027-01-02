@@ -94,7 +94,7 @@ struct ServerCertificateFeatureTests {
         #expect(ServerCertificateFeature.State(serverURL: url).isAvailable == isAvailable)
     }
 
-    @Test("Return never trusts a replaced certificate")
+    @Test("A replaced certificate is asked about with its own title and a role Return does not confirm")
     func question() {
         let first = ServerCertificateFeature.Phase.untrusted(Self.certificate).question(onTrust: {}, onDismiss: {})
         let changed = ServerCertificateFeature.Phase.changed(Self.certificate).question(onTrust: {}, onDismiss: {})

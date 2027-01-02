@@ -95,10 +95,15 @@ struct AdminSettingsFeatureTests {
     @Test
     func theServerPaneCarriesTheSharedBranding() async {
         let store = makeStore()
+        let shared = Branding(appName: TestValue.brandName)
+        store.state.$branding.withLock { $0 = shared }
 
-        await store.send(.paneOpened(.branding)) { $0.open(.branding) }
+        await store.send(.paneOpened(.branding)) {
+            $0.$branding.withLock { $0 = shared }
+            $0.open(.branding)
+        }
 
-        #expect(store.state.serverDetails?.branding == Branding())
+        #expect(store.state.serverDetails?.branding == shared)
     }
 
     @Test

@@ -157,6 +157,10 @@ struct BrowseStackFeatureTests {
             $0.path.removeAll()
             $0.forwardStack = [trips]
         }
+        await store.send(.goForward) {
+            $0.path.append(trips)
+            $0.forwardStack = []
+        }
     }
 
     private let listed = FileItem(

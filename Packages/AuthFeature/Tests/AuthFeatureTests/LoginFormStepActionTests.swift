@@ -3,6 +3,7 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import Foundation
+import Localization
 import Testing
 import TestUtils
 
@@ -31,11 +32,24 @@ struct LoginFormStepActionTests {
         await store.receive(\.certificate.lookUpRequested)
     }
 
-    @Test("Tapping the Log in step from the server page tests the connection, but only once a host is typed")
+    @Test("Tapping the Log in step from the server page does nothing until a host is typed")
     func theLogInStepNeedsAHost() async {
         let store = Support.makeStore(LoginFormFeature.State(currentPage: .server, host: ""), clock: TestClock())
 
         await store.send(.stepSelected(.credentials))
+    }
+
+    @Test("Tapping the Log in step with a host typed tests that server")
+    func theLogInStepTestsATypedHost() async {
+        let store = Support.makeStore(LoginFormFeature.State(currentPage: .server, host: "a b"), clock: TestClock())
+
+        let step = await store.send(.stepSelected(.credentials))
+        await store.receive(\.testConnectionButtonTapped) {
+            $0.connectionPhase = .failure
+            $0.errorMessage = L10n.Login.errorInvalidServer
+            $0.invalidFieldsScope = .address
+        }
+        await step.cancel()
     }
 
     @Test("Tapping the step you are already on changes nothing", arguments: [
