@@ -151,6 +151,18 @@ class ViewBaselineTests(unittest.TestCase):
             check.VIEW_BASELINE.update(saved)
 
 
+class ExecutableTests(unittest.TestCase):
+    def test_only_a_hook_or_shell_script_without_the_bit_fails(self):
+        listing = "\n".join((
+            "100644 aaa 0\t.githooks/pre-commit",
+            "100755 aaa 0\t.githooks/commit-msg",
+            "100644 blob aaa\tScripts/run.sh",
+            "100644 aaa 0\tScripts/check.py",
+        ))
+        found = [finding.split(":")[0] for finding in check.check_executable(listing)]
+        self.assertEqual(found, [".githooks/pre-commit", "Scripts/run.sh"])
+
+
 class DiffTests(unittest.TestCase):
     def test_added_lines_carry_their_new_line_numbers(self):
         added = check.parse_diff(DIFF.format(path=SOURCE))

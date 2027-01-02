@@ -90,7 +90,7 @@ extension ThumbnailLoader: DependencyKey {
         }
     )
 
-    static let previewValue = ThumbnailLoader(
+    static let testValue = ThumbnailLoader(
         states: { _ in AsyncStream { $0.yield(.empty)
             $0.finish()
         } },
@@ -100,7 +100,7 @@ extension ThumbnailLoader: DependencyKey {
         localPicture: { _, _, _ in nil }
     )
 
-    static let testValue = previewValue
+    static let previewValue = testValue
 
     private static func firstFrame(of url: URL, maxPixelSize: CGFloat) async -> PlatformImage? {
         let generator = AVAssetImageGenerator(asset: AVURLAsset(url: url))
