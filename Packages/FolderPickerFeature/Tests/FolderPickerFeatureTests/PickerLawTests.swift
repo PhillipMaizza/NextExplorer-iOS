@@ -3,6 +3,7 @@ import CoreModels
 import FilesClient
 @testable import FolderPickerFeature
 import Foundation
+import Localization
 import ReducerLaws
 import Testing
 import TestUtils
@@ -67,5 +68,23 @@ struct PickerLawTests {
     ])
     func movingOn(_ law: StaleAnswerLaw<DestinationPickerFeature>) async {
         await law.check(DestinationPickerFeature())
+    }
+
+    @Test(arguments: [
+        ReloadLaw<DestinationPickerFeature>(
+            \.foldersResponse,
+            state: picker(),
+            load: .retryButtonTapped,
+            shows: L10n.Browse.destinationPickerLoadFailed
+        ) { values, held in
+            values.filesClient.serverFeatures = { _ in ServerFeatures() }
+            values.filesClient.browse = { _, path in
+                try await held()
+                return BrowseResult(items: [], access: access, path: path)
+            }
+        },
+    ])
+    func loading(_ law: ReloadLaw<DestinationPickerFeature>) async {
+        await law.check(DestinationPickerFeature(), failure: FilesClientError.server(statusCode: 500))
     }
 }
