@@ -95,31 +95,6 @@ struct AuthClientSessionTests: AuthClientLiveHarness {
         #expect(try keychainClient.load(TestStorageKey.storedSessions) == nil)
     }
 
-    @Test(
-        "logout edge case: server unreachable is swallowed (best-effort) and the local session is left to removeAccount"
-    )
-    func logoutServerUnreachableIsBestEffort() async throws {
-        let cookieStorage = makeCookieStorage()
-        let keychainClient = KeychainClient.inMemory()
-        let credentials = try credentials()
-        let store = SessionCookieStore(keychainClient: keychainClient, cookieStorage: cookieStorage)
-        try store.persist(credentials)
-        let attempts = Recorded<URLRequest>()
-        let client = makeClient(cookieStorage: cookieStorage, keychainClient: keychainClient) { request in
-            attempts.add(request)
-            throw NetworkError.transport(TestFailure.offline)
-        }
-
-        try await client.logout(serverURL)
-
-        #expect(attempts.values.count == 1, "the server was asked once and the failure was swallowed")
-        #expect(attempts.values.first?.url?.path.contains("logout") == true)
-        #expect(
-            store.activeCredentials() == credentials,
-            "logout is server side only: removing the account is what clears it locally"
-        )
-    }
-
     @Test("removeAccount edge case: an unreachable server still clears the session and cookie locally")
     func removeAccountServerUnreachableStillClearsLocally() async throws {
         let cookieStorage = makeCookieStorage()

@@ -316,13 +316,6 @@ import FilesSettings
                     return stored.active
                 }
             }
-            client.clearActiveSession = {
-                sessions.withValue { stored -> SessionCredentials? in
-                    guard let active = stored.active else { return nil }
-                    stored.remove(id: active.accountID)
-                    return stored.active
-                }
-            }
             client.clearAllSessions = { sessions.setValue(StoredSessions()) }
             client.lockSessions = { shouldLock in sessions.withValue { $0.lock(where: shouldLock) } }
             client.setRequireSignIn = { id, requireSignIn in

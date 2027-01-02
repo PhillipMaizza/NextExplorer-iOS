@@ -15,7 +15,6 @@ public struct AuthClient: Sendable {
     /// `AuthClientError.oidcCancelled` when the user dismisses the web sheet.
     public var loginOIDC: @Sendable (_ serverURL: URL, _ browserSession: OIDCBrowserSession) async throws -> User
     public var me: @Sendable (_ serverURL: URL) async throws -> User
-    public var logout: @Sendable (_ serverURL: URL) async throws -> Void
     /// Restores the active account's session (installs its cookie), or `nil` if no account is
     /// stored.
     public var restoreSession: @Sendable () async -> SessionCredentials?
@@ -39,10 +38,6 @@ public struct AuthClient: Sendable {
     /// can't be read throws `AuthClientError.keychain` and changes nothing, instead of reading as
     /// "no account left".
     public var removeAccount: @Sendable (_ accountID: String) async throws -> SessionCredentials?
-    /// Tears down just the active account (session expiry / 401) and returns the next remaining
-    /// account, or `nil` when none are left. A keychain that can't be read throws
-    /// `AuthClientError.keychain` and changes nothing, instead of reading as "no account left".
-    public var clearActiveSession: @Sendable () async throws -> SessionCredentials?
     /// Full teardown: every account signed out (hard reset of the stored set and its cookies).
     public var clearAllSessions: @Sendable () async -> Void
     public var lockSessions: @Sendable (

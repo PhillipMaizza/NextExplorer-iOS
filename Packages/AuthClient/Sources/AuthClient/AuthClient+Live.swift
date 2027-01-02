@@ -29,9 +29,6 @@ public extension AuthClient {
             me: { serverURL in
                 try await localAuthService.me(serverURL: serverURL)
             },
-            logout: { serverURL in
-                try? await localAuthService.logout(serverURL: serverURL)
-            },
             restoreSession: auth.restoreSession,
             loadSession: auth.loadSession,
             listSessions: auth.listSessions,
@@ -39,7 +36,6 @@ public extension AuthClient {
             activeAccountID: auth.activeAccountID,
             switchAccount: auth.switchAccount,
             removeAccount: auth.removeAccount,
-            clearActiveSession: auth.clearActiveSession,
             clearAllSessions: auth.clearAllSessions,
             lockSessions: auth.lockSessions,
             endSession: auth.endSession,

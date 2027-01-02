@@ -99,11 +99,11 @@ struct AuthClientAccountsTests: AuthClientLiveHarness {
         ))
     }
 
-    @Test("clearing the active session drops only that account and promotes the next one")
-    func clearActivePromotesNext() async throws {
+    @Test("removing the active account drops only that account and promotes the next one")
+    func removingTheActiveAccountPromotesNext() async throws {
         let fixture = try makeFixture()
 
-        let next = try await fixture.client.clearActiveSession()
+        let next = try await fixture.client.removeAccount(fixture.second.accountID)
 
         #expect(next == fixture.first)
         let stored = try storedSessions(fixture.keychain)
@@ -111,12 +111,12 @@ struct AuthClientAccountsTests: AuthClientLiveHarness {
         #expect(stored.activeID == fixture.first.accountID)
     }
 
-    @Test("clearing the last remaining session leaves no account and no stored credentials")
-    func clearLastSession() async throws {
+    @Test("removing the last account leaves no account and no stored credentials")
+    func removeTheLastAccount() async throws {
         let fixture = try makeFixture()
-        _ = try await fixture.client.clearActiveSession()
+        _ = try await fixture.client.removeAccount(fixture.second.accountID)
 
-        #expect(try await fixture.client.clearActiveSession() == nil)
+        #expect(try await fixture.client.removeAccount(fixture.first.accountID) == nil)
         #expect(await fixture.client.activeAccountID() == nil)
         #expect(try storedSessions(fixture.keychain) == StoredSessions())
     }
@@ -224,7 +224,7 @@ struct AuthClientAccountsTests: AuthClientLiveHarness {
         #expect(attempts.values == [fixture.first.cookieHeader, fixture.second.cookieHeader])
     }
 
-    @Test("switching, removing or clearing with an unreadable keychain throws and changes nothing")
+    @Test("switching or removing with an unreadable keychain throws and changes nothing")
     func unreadableKeychainThrows() async {
         let unreadable = KeychainClient(
             save: { _, _ in Issue.record("nothing may be saved over an unread set") },
@@ -242,18 +242,6 @@ struct AuthClientAccountsTests: AuthClientLiveHarness {
         await #expect(throws: AuthClientError.self) {
             _ = try await client.removeAccount(Constants.unknownAccountID)
         }
-        await #expect(throws: AuthClientError.self) {
-            _ = try await client.clearActiveSession()
-        }
-    }
-
-    @Test("clearing with nothing stored returns nil and stores nothing")
-    func clearWithNothingStored() async throws {
-        let keychain = KeychainClient.inMemory()
-        let client = makeClient(cookieStorage: makeCookieStorage(), keychainClient: keychain, handler: okHandler())
-
-        #expect(try await client.clearActiveSession() == nil)
-        #expect(try keychain.load(TestStorageKey.storedSessions) == nil)
     }
 }
 

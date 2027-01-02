@@ -184,7 +184,7 @@ struct LiveAuth: Sendable {
         var unreachable: [SessionCredentials] = []
         for credentials in sessions {
             do {
-                try await localAuthService.logout(serverURL: credentials.serverBaseURL, credentials: credentials)
+                try await localAuthService.logout(credentials)
             } catch {
                 if (error as? AuthClientError)?.mayHaveMissedTheServer == true {
                     unreachable.append(credentials)
@@ -194,10 +194,6 @@ struct LiveAuth: Sendable {
         let ended = sessions.filter { !unreachable.contains($0) }
         guard !ended.isEmpty else { return }
         await onCookieQueue { pendingLogouts.remove(ended) }
-    }
-
-    func clearActiveSession() async throws -> SessionCredentials? {
-        try await onCookieQueue { try keychainErrors { try cookieStore.clearActive() } }
     }
 
     func clearAllSessions() async {
