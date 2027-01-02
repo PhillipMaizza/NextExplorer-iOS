@@ -81,6 +81,16 @@
             #expect(!first.isEmpty)
             #expect(first.map(\.range) == second.map(\.range))
         }
+
+        @Test("A language's query is compiled once, and languages that share query files keep their own")
+        func compilesEachLanguagesQueryOnce() throws {
+            let typeScript = try #require(MacSyntaxLanguage.forKind("ts"))
+            let tsx = try #require(MacSyntaxLanguage.forKind("tsx"))
+            let query = try #require(MacSyntaxHighlighter.query(for: typeScript))
+
+            #expect(MacSyntaxHighlighter.query(for: typeScript) == query)
+            #expect(MacSyntaxHighlighter.query(for: tsx) != query)
+        }
     }
 
     private final class PaintRecorder: NSObject, NSTextStorageDelegate {

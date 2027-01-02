@@ -8,29 +8,43 @@ public extension FileItem {
         direction: SortDirection,
         folderSizes: [FileItem.ID: Int64] = [:]
     ) -> [FileItem] {
-        func size(_ item: FileItem) -> Int64 {
-            item.isDirectory ? folderSizes[item.id] ?? 0 : item.size
+        switch option {
+        case .name:
+            sorted(items, direction, byText: \.name)
+        case .size:
+            sorted(items, direction) { $0.isDirectory ? folderSizes[$0.id] ?? 0 : $0.size }
+        case .dateModified:
+            sorted(items, direction, by: \.dateModified)
+        case .kind:
+            sorted(items, direction, byText: \.kind)
         }
+    }
+
+    private static func sorted(
+        _ items: some Collection<FileItem>,
+        _ direction: SortDirection,
+        byText text: (FileItem) -> String
+    ) -> [FileItem] {
+        let wanted = direction == .ascending ? ComparisonResult.orderedAscending : .orderedDescending
         return items.sorted { lhs, rhs in
             guard lhs.isDirectory == rhs.isDirectory else { return lhs.isDirectory }
-            let isAscending: Bool
-            switch option {
-            case .name:
-                let order = lhs.name.localizedCaseInsensitiveCompare(rhs.name)
-                guard order != .orderedSame else { return false }
-                isAscending = order == .orderedAscending
-            case .size:
-                guard size(lhs) != size(rhs) else { return false }
-                isAscending = size(lhs) < size(rhs)
-            case .dateModified:
-                guard lhs.dateModified != rhs.dateModified else { return false }
-                isAscending = lhs.dateModified < rhs.dateModified
-            case .kind:
-                let order = lhs.kind.localizedCaseInsensitiveCompare(rhs.kind)
-                guard order != .orderedSame else { return false }
-                isAscending = order == .orderedAscending
-            }
-            return direction == .ascending ? isAscending : !isAscending
+            return text(lhs).localizedCaseInsensitiveCompare(text(rhs)) == wanted
         }
+    }
+
+    private static func sorted(
+        _ items: some Collection<FileItem>,
+        _ direction: SortDirection,
+        by key: (FileItem) -> some Comparable
+    ) -> [FileItem] {
+        let items = Array(items)
+        let keys = items.map(key)
+        let folders = items.map(\.isDirectory)
+        return items.indices
+            .sorted { lhs, rhs in
+                guard folders[lhs] == folders[rhs] else { return folders[lhs] }
+                return direction == .ascending ? keys[lhs] < keys[rhs] : keys[rhs] < keys[lhs]
+            }
+            .map { items[$0] }
     }
 }

@@ -158,7 +158,7 @@
             let pinnedRows = rows.filter { $0.pinned != nil }
             return MacItemPeek(
                 item: selection.count == 1 ? peekItem(for: selection.first, in: rows) : nil,
-                items: pinnedRows.compactMap { peekItem(for: $0.id, in: rows) },
+                items: { pinnedRows.compactMap { peekItem(for: $0.id, in: rows) } },
                 isPeeking: $isPeeking,
                 serverURL: store.serverURL,
                 shouldShowThumbnails: store.preferences.shouldShowThumbnails,

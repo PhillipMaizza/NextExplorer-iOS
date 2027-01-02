@@ -9,6 +9,8 @@ enum FilesTextViewerFixture: String, FixtureFile {
     case prettyCompactLaidOut = "pretty/compact-laid-out"
     case prettyEscaped = "pretty/escaped"
     case prettyEscapedLaidOut = "pretty/escaped-laid-out"
+    case prettyAccent = "pretty/accent"
+    case prettyAccentLaidOut = "pretty/accent-laid-out"
     case prettyCramped = "pretty/cramped"
     case prettyIndented = "pretty/indented"
     case prettyTruncated = "pretty/truncated"

@@ -1,9 +1,9 @@
 #if os(macOS)
     import AppKit
-    import Dependencies
     import DesignSystem
     import Foundation
     import SwiftUI
+    import Synchronization
     import TreeSitter
     import TreeSitterBash
     import TreeSitterBashQueries
@@ -52,7 +52,7 @@
 
     /// A tree sitter grammar plus its highlight queries. TypeScript, TSX, SCSS and C++ layer their
     /// queries over the language they extend, the same way Runestone composes them on iOS.
-    struct MacSyntaxLanguage: @unchecked Sendable {
+    struct MacSyntaxLanguage: Hashable, @unchecked Sendable {
         let language: UnsafePointer<TSLanguage>?
         let queryURLs: [URL]
 
@@ -130,6 +130,20 @@
         let capture: String
     }
 
+    private struct CompiledQuery: @unchecked Sendable {
+        let pointer: OpaquePointer?
+
+        init(_ language: MacSyntaxLanguage) {
+            let source = language.queryURLs.compactMap { try? String(contentsOf: $0, encoding: .utf8) }
+                .joined(separator: "\n")
+            var errorOffset: UInt32 = 0
+            var errorType = TSQueryErrorNone
+            pointer = source.withCString { text in
+                ts_query_new(language.language, text, UInt32(strlen(text)), &errorOffset, &errorType)
+            }
+        }
+    }
+
     /// Runs a language's highlight queries over a document. Pure and synchronous: callers run it
     /// off the main actor and apply the spans afterwards.
     enum MacSyntaxHighlighter {
@@ -149,15 +163,7 @@
             guard let tree else { return [] }
             defer { ts_tree_delete(tree) }
 
-            let source = querySource(for: language.queryURLs)
-            var errorOffset: UInt32 = 0
-            var errorType = TSQueryErrorNone
-            let query = source.withCString { pointer in
-                ts_query_new(grammar, pointer, UInt32(strlen(pointer)), &errorOffset, &errorType)
-            }
-            guard let query else { return [] }
-            defer { ts_query_delete(query) }
-            guard let cursor = ts_query_cursor_new() else { return [] }
+            guard let query = query(for: language), let cursor = ts_query_cursor_new() else { return [] }
             defer { ts_query_cursor_delete(cursor) }
             ts_query_cursor_exec(cursor, query, ts_tree_root_node(tree))
 
@@ -203,17 +209,14 @@
             return spans
         }
 
-        /// The query files ship in the bundle and never change, so each set is read from disk
-        /// once rather than on every rehighlight while typing.
-        private static let querySources = LockIsolated<[[URL]: String]>([:])
+        private static let queries = Mutex<[MacSyntaxLanguage: CompiledQuery]>([:])
 
-        private static func querySource(for urls: [URL]) -> String {
-            if let cached = querySources.value[urls] {
-                return cached
-            }
-            let source = urls.compactMap { try? String(contentsOf: $0, encoding: .utf8) }.joined(separator: "\n")
-            querySources.withValue { $0[urls] = source }
-            return source
+        static func query(for language: MacSyntaxLanguage) -> OpaquePointer? {
+            queries.withLock { queries in
+                let compiled = queries[language] ?? CompiledQuery(language)
+                queries[language] = compiled
+                return compiled
+            }.pointer
         }
 
         static func paint(_ spans: [MacSyntaxSpan], on storage: NSTextStorage) {

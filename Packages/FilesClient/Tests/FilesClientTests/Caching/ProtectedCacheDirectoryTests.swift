@@ -12,6 +12,7 @@ struct ProtectedCacheDirectoryTests {
         static let otherPrefix = "account-b-"
         static let otherExtension = "tmp"
         static let writeEntryCap = 2
+        static let roomyEntryCap = 20
     }
 
     private func temporaryDirectory() throws -> URL {
@@ -145,6 +146,27 @@ struct ProtectedCacheDirectoryTests {
         try put("c", in: directory, age: nil)
 
         #expect(names(in: directory) == ["b", "c"])
+    }
+
+    @Test("A full cache makes room for several writes at once, so the next one lists nothing", arguments: [
+        (entries: Constants.roomyEntryCap, bytes: Int64.max),
+        (entries: .max, bytes: Int64(Constants.roomyEntryCap * Constants.entryBytes)),
+    ])
+    func aFullCacheMakesRoomForSeveralWrites(cap: (entries: Int, bytes: Int64)) throws {
+        let root = try temporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let directory = try #require(ProtectedCacheDirectory(
+            name: Constants.name,
+            base: root,
+            fileExtension: TestKind.json
+        ))
+        for index in 0 ... Constants.roomyEntryCap {
+            try write("\(index)", in: directory, age: TimeInterval(index))
+        }
+
+        directory.evict(maxEntries: cap.entries, maxTotalBytes: cap.bytes)
+
+        #expect(names(in: directory) == (3 ... Constants.roomyEntryCap).map(String.init))
     }
 
     @Test("An entry removed by other means never makes a write evict a live one")

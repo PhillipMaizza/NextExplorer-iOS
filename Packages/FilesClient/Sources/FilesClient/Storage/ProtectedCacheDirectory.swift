@@ -81,12 +81,15 @@ public struct ProtectedCacheDirectory: Sendable {
         }
     }
 
-    /// Removes the oldest entries until at most `maxEntries` remain and they fit `maxTotalBytes`.
+    /// Past a cap, frees a tenth of it, oldest first, so a full folder is not listed on every write.
     public func evict(maxEntries: Int, maxTotalBytes: Int64) {
         let entries = entriesByAge()
         var totalBytes = entries.reduce(0) { $0 + $1.size }
         var index = 0
-        while index < entries.count, entries.count - index > maxEntries || totalBytes > maxTotalBytes {
+        let isOverCap = entries.count > maxEntries || totalBytes > maxTotalBytes
+        let entryGoal = isOverCap ? maxEntries - maxEntries / 10 : maxEntries
+        let byteGoal = isOverCap ? maxTotalBytes - maxTotalBytes / 10 : maxTotalBytes
+        while index < entries.count, entries.count - index > entryGoal || totalBytes > byteGoal {
             try? FileManager.default.removeItem(at: entries[index].url)
             totalBytes -= entries[index].size
             index += 1

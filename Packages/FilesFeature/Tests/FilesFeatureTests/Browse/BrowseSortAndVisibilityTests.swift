@@ -122,6 +122,17 @@ struct BrowseSortAndVisibilityTests {
         #expect(state.displayedItems.map(\.name) == ["zzz", "aaa.txt"])
     }
 
+    @Test(
+        "Items that tie keep the order they arrived in",
+        arguments: SortOption.allCases,
+        SortDirection.allCases
+    )
+    func tiesKeepTheirOrder(option: SortOption, direction: SortDirection) {
+        let tied = [TestFolder.docs, "", TestFolder.trips].map { BrowseFixtures.file(TestFile.aText, in: $0) }
+
+        #expect(FileItem.sorted(tied, by: option, direction: direction) == tied)
+    }
+
     @Test("A narrowed listing keeps reading, sharing and downloading and drops every write")
     func narrowedAccessKeepsOnlyTheReadRights() {
         #expect(
