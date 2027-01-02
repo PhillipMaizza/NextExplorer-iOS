@@ -104,8 +104,9 @@ struct BackgroundUploaderReconnectTests {
         #expect(harness.recorder.outcomes.count == 1, "expiring never reports again")
     }
 
-    @Test("Lost files count as unseen only while notifications are off", arguments: [
+    @Test("Lost files count as unseen while notifications are off or were never allowed", arguments: [
         (UNAuthorizationStatus.denied, 2, 2),
+        (.notDetermined, 2, 2),
         (.denied, 0, 0),
         (.authorized, 2, 0),
         (.provisional, 2, 0),
