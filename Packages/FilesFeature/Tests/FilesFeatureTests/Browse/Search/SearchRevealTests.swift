@@ -40,7 +40,7 @@ struct SearchRevealTests {
         state.reveal = .select(folder.id)
         state.search.searchQuery = TestValue.report
         state.selectedFolderCategories = [BrowseFeature.State.category(of: image)]
-        let store = BrowseFixtures.store(state) { $0.continuousClock = ImmediateClock() }
+        let store = BrowseFixtures.store(state) { $0.continuousClock = RecordingClock() }
 
         await store.send(.revealItemShown(folder.id)) {
             $0.reveal = nil

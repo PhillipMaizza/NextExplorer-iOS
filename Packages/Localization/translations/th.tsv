@@ -1073,7 +1073,7 @@ menu.redo	ทำซ้ำ
 menu.undo	เลิกทำ
 settings.sectionSupport	การสนับสนุน
 settings.rowRateApp	ให้คะแนน NextExplorer
-settings.rowSupport	ความช่วยเหลือและการสนับสนุน
+settings.rowSupport	ช่วยเหลือและสนับสนุน
 menu.refresh	รีเฟรช
 browse.downloadSavedTo	บันทึกไปที่ %@ แล้ว
 browse.downloadSavedAllTo#other	บันทึก %1$lld รายการไปที่ %2$@ แล้ว
@@ -1130,7 +1130,7 @@ macSettings.status	สถานะ
 macSettings.statusSignedIn	เข้าสู่ระบบแล้ว
 macSettings.cache	แคช
 macSettings.cachedFiles	ไฟล์ในแคช
-macSettings.support	ความช่วยเหลือและการสนับสนุน
+macSettings.support	ช่วยเหลือและสนับสนุน
 macSettings.permission	สิทธิ์
 menu.go	ไป
 menu.showAll	แสดงทั้งหมด

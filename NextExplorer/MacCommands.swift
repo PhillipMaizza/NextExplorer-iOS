@@ -168,15 +168,7 @@ import FilesSupport
                 }
                 .keyboardShortcut("r")
                 Divider()
-                Button(L10n.Menu.zoomIn) { previewZoom?.zoomIn() }
-                    .keyboardShortcut("+")
-                    .disabled(previewZoom == nil)
-                Button(L10n.Menu.zoomOut) { previewZoom?.zoomOut() }
-                    .keyboardShortcut("-")
-                    .disabled(previewZoom == nil)
-                Button(L10n.Menu.zoomToFit) { previewZoom?.zoomToFit() }
-                    .keyboardShortcut("0")
-                    .disabled(previewZoom == nil)
+                AppMenu.zoomItems(previewZoom)
                 Divider()
             }
             CommandMenu(L10n.Menu.go) {

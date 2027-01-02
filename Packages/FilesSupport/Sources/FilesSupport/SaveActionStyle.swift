@@ -7,10 +7,6 @@ public enum SaveActionStyle {
         L10n.Browse.actionDownload
     }
 
-    static var icon: Image {
-        IconKit.download
-    }
-
     public static func isAvailable(for isDirectory: Bool) -> Bool {
         #if os(macOS)
             true

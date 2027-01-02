@@ -50,7 +50,6 @@ let package = Package(
                 "FilesClient",
                 "FilesSupport",
                 "FolderPickerFeature",
-                .product(name: "FilesSupportTestSupport", package: "FilesSupport"),
                 "Localization",
                 "TestUtils",
                 .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),

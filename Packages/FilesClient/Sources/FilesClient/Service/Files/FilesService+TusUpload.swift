@@ -111,15 +111,28 @@ extension FilesService {
                 )
                 failures = 0
             } catch let TusFailure.retryable(error) {
-                failures += 1
-                guard failures <= TusConstants.maxRetries else { throw error }
-                try await clock.sleep(for: Self.tusRetryDelay(afterFailure: failures))
-                offset = try await tusOffset(uploadURL: uploadURL)
+                offset = try await offsetAfterFailure(error, uploadURL: uploadURL, failures: &failures)
             } catch let TusFailure.pieceTooLarge(error) {
                 guard let smaller = UploadMode.fallbackLadderMiB
                     .first(where: { $0 * UploadSettings.bytesPerMiB < piece.length })
                 else { throw error }
                 pieceBytes = smaller * UploadSettings.bytesPerMiB
+            }
+        }
+    }
+
+    private func offsetAfterFailure(
+        _ failure: FilesClientError, uploadURL: URL, failures: inout Int
+    ) async throws -> Int {
+        var failure = failure
+        while true {
+            failures += 1
+            guard failures <= TusConstants.maxRetries else { throw failure }
+            try await clock.sleep(for: Self.tusRetryDelay(afterFailure: failures))
+            do {
+                return try await tusOffset(uploadURL: uploadURL)
+            } catch let error as FilesClientError where Self.isTransient(error) || Self.isServerHiccup(error) {
+                failure = error
             }
         }
     }
@@ -264,6 +277,15 @@ extension FilesService {
         switch error {
         case .network, .timedOut: return true
         default: return false
+        }
+    }
+
+    private static func isServerHiccup(_ error: FilesClientError) -> Bool {
+        switch error {
+        case let .server(statusCode), let .serverMessage(statusCode, _):
+            HTTPStatus.serverError ~= statusCode && statusCode != HTTPStatus.insufficientStorage
+        default:
+            false
         }
     }
 

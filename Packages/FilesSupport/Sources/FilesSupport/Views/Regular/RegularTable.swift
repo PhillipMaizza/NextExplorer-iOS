@@ -6,6 +6,7 @@ import SwiftUI
 #endif
 
 public enum RegularTableMetrics {
+    public static let textMinimumScale: CGFloat = 0.75
     #if os(macOS)
         public static let columnSpacing = DSTableMetrics.columnSpacing
     #else
@@ -251,6 +252,7 @@ public enum RegularTableMetrics {
                     .type(.body2(isSorted ? .semibold : .regular))
                     .foregroundStyle(Color.regularChromeText)
                     .lineLimit(1)
+                    .minimumScaleFactor(RegularTableMetrics.textMinimumScale)
                     .redacted(reason: headerStyle.redaction)
                 Spacer(minLength: .zero)
                 if headerStyle == .titles, let icon = indicator.icon {

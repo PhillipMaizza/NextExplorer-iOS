@@ -70,6 +70,16 @@ def split_plurals(entries):
     return plain, plurals
 
 
+# Plural forms a language uses for exactly one number ("one file", "two files" in Hebrew), so the words can
+# stand without it. Only where the count is the text's single value: dropping it would shift the others.
+EXACT_CATEGORIES = {"ar": {"zero", "one", "two"}, "he": {"one", "two"}}
+
+
+def _spells_out_count(lang, match, value, english):
+    exact = match and match["category"] in EXACT_CATEGORIES.get(lang, ())
+    return bool(exact) and _format_tokens(english) == ["%lld"] and not _format_tokens(value)
+
+
 def _format_tokens(value):
     """The multiset of printf specifiers in a string, e.g. %@ %lld %1$@, order insensitive so a
     language may reorder arguments (positional %n$@) but must keep the same set."""
@@ -93,7 +103,7 @@ def parse_translations(en_map):
             source = f"{match['base']}#other" if match else key
             if source not in en_map:
                 continue
-            if _format_tokens(value) != _format_tokens(en_map[source]):
+            if _format_tokens(value) != _format_tokens(en_map[source]) and not _spells_out_count(lang, match, value, en_map[source]):
                 problems.append(f"{lang}/{key}: placeholders {_format_tokens(value)} != en {_format_tokens(en_map[source])}")
             mapping[key] = value
         result[lang] = mapping

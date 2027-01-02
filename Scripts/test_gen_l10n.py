@@ -32,6 +32,29 @@ class PluralTranslationTests(unittest.TestCase):
         self.assertIn("de/files", str(raised.exception))
 
 
+class SpelledOutCountTests(unittest.TestCase):
+    def parse(self, language, line, english="%lld files"):
+        with tempfile.TemporaryDirectory() as folder:
+            (pathlib.Path(folder) / f"{language}.tsv").write_text(f"{line}\nfiles#other\t{english}\n")
+            original = gen.TRANSLATIONS
+            gen.TRANSLATIONS = pathlib.Path(folder)
+            try:
+                return gen.parse_translations({"files#other": english})
+            finally:
+                gen.TRANSLATIONS = original
+
+    def test_a_form_for_one_exact_number_may_say_it_in_words(self):
+        self.assertEqual(self.parse("he", "files#two\tשני קבצים")["he"]["files#two"], "שני קבצים")
+
+    def test_a_form_that_covers_other_numbers_keeps_the_number(self):
+        with self.assertRaises(SystemExit):
+            self.parse("ru", "files#one\tфайл")
+
+    def test_a_text_with_a_second_value_keeps_the_number(self):
+        with self.assertRaises(SystemExit):
+            self.parse("he", "files#two\tשני קבצים אל %@", english="%lld files to %@")
+
+
 class CatalogFallbackTests(unittest.TestCase):
     def test_every_language_gets_every_key_with_english_as_fallback(self):
         with tempfile.TemporaryDirectory() as folder:

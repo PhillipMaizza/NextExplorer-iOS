@@ -22,14 +22,6 @@ public enum TrashSortOption: String, Hashable, Sendable, CaseIterable {
         case .removed: L10n.Trash.columnRemoved
         }
     }
-
-    public var icon: Image {
-        switch self {
-        case .name, .location, .deletedBy: IconKit.textformat
-        case .size: IconKit.drive
-        case .deletedOn, .removed: IconKit.calendar
-        }
-    }
 }
 
 extension TrashItem {

@@ -27,8 +27,4 @@ public enum DisclosureState: Hashable {
     public mutating func toggle() {
         self = toggled
     }
-
-    var accessibilityTraits: AccessibilityTraits {
-        isExpanded ? .isSelected : []
-    }
 }

@@ -48,31 +48,26 @@ struct ThumbnailLoaderTests {
 
     @Test
     func aThumbnailBeingMadeIsAskedForAgainAfterTheDelayTheServerGave() async {
-        let clock = TestClock()
+        let clock = RecordingClock()
         let asks = LockIsolated(0)
-        let task = Task {
-            await withDependencies {
-                $0.continuousClock = clock
-                $0.thumbnailCache = .testValue
-                $0.offlineFileStore.localURLIgnoringStaleness = { _ in nil }
-                $0.filesClient.thumbnailURL = { _, _ in
-                    let attempt = asks.withValue { value -> Int in
-                        value += 1
-                        return value
-                    }
-                    if attempt == 1 {
-                        throw ThumbnailPendingError(retryAfter: Constants.askedDelay)
-                    }
-                    return nil
+        let result = await withDependencies {
+            $0.continuousClock = clock
+            $0.thumbnailCache = .testValue
+            $0.offlineFileStore.localURLIgnoringStaleness = { _ in nil }
+            $0.filesClient.thumbnailURL = { _, _ in
+                let attempt = asks.withValue { value -> Int in
+                    value += 1
+                    return value
                 }
-            } operation: {
-                await states(request(path: "\(TestFolder.docs)/\(TestID.name()).bin"))
+                if attempt == 1 {
+                    throw ThumbnailPendingError(retryAfter: Constants.askedDelay)
+                }
+                return nil
             }
+        } operation: {
+            await states(request(path: "\(TestFolder.docs)/\(TestID.name()).bin"))
         }
-        await clock.advance(by: .seconds(1))
-        #expect(asks.value == 1)
-        await clock.advance(by: Constants.askedDelay)
-        let result = await task.value
+        #expect(clock.sleeps == [Constants.askedDelay])
         #expect(asks.value == 2)
         #expect(result.first?.isEmpty == true)
     }

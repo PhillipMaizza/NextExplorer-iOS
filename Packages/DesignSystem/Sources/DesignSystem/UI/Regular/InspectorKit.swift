@@ -317,12 +317,6 @@ private struct QuickActionsLayout<Content: View>: View {
     }
 #endif
 
-extension InspectorQuickActions where More == EmptyView {
-    init(actions: [InspectorQuickAction]) {
-        self.init(actions: actions) { EmptyView() }
-    }
-}
-
 #Preview("Inspector kit") {
     VStack(alignment: .leading, spacing: InspectorMetrics.sectionSpacing) {
         InspectorQuickActions(actions: [

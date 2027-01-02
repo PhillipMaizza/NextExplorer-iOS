@@ -47,7 +47,6 @@ public extension View {
 
 private struct PreviewTile: View {
     let name: String
-    @Environment(\.gridTileSelection) private var selection
 
     var body: some View {
         VStack(spacing: .space8) {
