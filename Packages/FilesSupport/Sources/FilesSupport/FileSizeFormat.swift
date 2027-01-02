@@ -6,15 +6,8 @@ import Localization
 /// the same everywhere and the formatter is built once.
 @MainActor
 public enum FileSizeFormat {
-    private static let formatter: ByteCountFormatter = {
-        let formatter = ByteCountFormatter()
-        formatter.countStyle = .file
-        formatter.allowsNonnumericFormatting = false
-        return formatter
-    }()
-
     public static func string(_ bytes: Int64) -> String {
-        formatter.string(fromByteCount: bytes)
+        DownloadProgressText.bytes(bytes, locale: LocalizationOverride.locale)
     }
 
     private static let threeDigitFormatter: ByteCountFormatter = {

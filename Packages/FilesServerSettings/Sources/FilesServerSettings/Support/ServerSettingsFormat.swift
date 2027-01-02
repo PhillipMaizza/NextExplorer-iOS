@@ -5,7 +5,7 @@ import Localization
 
 enum ServerSettingsFormat {
     static func bytes(_ count: Int) -> String {
-        DownloadProgressText.bytes(Int64(count), locale: .current)
+        DownloadProgressText.bytes(Int64(count), locale: LocalizationOverride.locale)
     }
 
     static func dateAndTime(_ date: Date) -> String {
