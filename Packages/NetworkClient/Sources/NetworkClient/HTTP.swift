@@ -34,7 +34,6 @@ public struct HTTPStatus: RawRepresentable, Hashable, Sendable {
     public static let gone = HTTPStatus(rawValue: 410)
     public static let payloadTooLarge = HTTPStatus(rawValue: 413)
     public static let unprocessableContent = HTTPStatus(rawValue: 422)
-    static let locked = HTTPStatus(rawValue: 423)
     public static let tooManyRequests = HTTPStatus(rawValue: 429)
     public static let internalServerError = HTTPStatus(rawValue: 500)
     public static let badGateway = HTTPStatus(rawValue: 502)

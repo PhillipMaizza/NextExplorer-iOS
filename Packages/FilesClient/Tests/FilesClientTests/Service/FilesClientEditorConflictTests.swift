@@ -45,6 +45,29 @@ extension FilesClientLiveTests {
             resetStubs()
         }
 
+        @Test("A file someone else wrote right after the save keeps the next save from overwriting it")
+        func aWriteThatLandsRightAfterTheSaveIsNotTakenForOurs() async throws {
+            resetStubs()
+            StubURLProtocol.methodStubs[FilesClientTestValue.putEditor] = try editorStub(
+                statusCode: 200,
+                fixture: .commonSuccessTrue
+            )
+            StubURLProtocol.methodStubs[FilesClientTestValue.postEditor] = try editorStub(
+                statusCode: 200,
+                etag: #"W/"other""#,
+                fixture: .editorContentTheirs
+            )
+
+            let saved = try await makeClient().saveTextContent(
+                serverURL,
+                TestPath.docsNote,
+                EditorText(TestValue.mine)
+            )
+
+            #expect(saved == EditorText(TestValue.mine, etag: FilesService.offlineCopyETag))
+            resetStubs()
+        }
+
         @Test
         func savingAFileChangedOnTheServerThrowsOnceThenOverwrites() async throws {
             resetStubs()

@@ -241,6 +241,7 @@ public struct SidebarRow<Trailing: View>: View {
                         .type(size.textType(isSelected: isSelected))
                         .foregroundStyle(Color.regularChromeText)
                         .lineLimit(1)
+                        .minimumScaleFactor(RegularTableMetrics.textMinimumScale)
                     Spacer(minLength: .zero)
                     if hasDot {
                         NewFilesDot()

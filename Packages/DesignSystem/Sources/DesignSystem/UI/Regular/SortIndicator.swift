@@ -18,19 +18,11 @@ public enum SortIndicator: Hashable, Sendable, CaseIterable {
         }
     }
 
-    var isSorted: Bool {
-        self != .none
-    }
-
     public var icon: Image? {
         switch self {
         case .none: nil
         case .ascending: IconKit.chevronUp
         case .descending: IconKit.chevronDown
         }
-    }
-
-    var foreground: Color {
-        isSorted ? .regularChromeText : .secondaryDS
     }
 }

@@ -57,6 +57,25 @@ struct TrashRestoreProgressTests {
         await store.receive(.delegate(.finished))
     }
 
+    @Test("A restore the server refuses says why and ends")
+    func refusedRestoreReportsTheReason() async {
+        let store = store {
+            $0.filesClient.restoreTrash = { _, _, _, _, _ in throw FilesClientError.offline }
+        }
+
+        await pickDestination(store)
+        await store.receive(\.response.failure) {
+            $0.phase = .idle
+            $0.notice = TrashNotice(
+                title: L10n.Error.restoreFailed,
+                reason: FilesClientError.offline.userMessage,
+                kind: .failure,
+                sequence: 1
+            )
+        }
+        await store.receive(.delegate(.finished))
+    }
+
     @Test("Closing the folder picker without an answer drops the request it was asked for")
     func closingThePickerDropsTheRequest() async {
         let store = store { _ in }
@@ -69,6 +88,19 @@ struct TrashRestoreProgressTests {
             $0.awaiting = nil
             $0.destinationPicker = nil
         }
+    }
+
+    @Test("A second click while a restore runs starts nothing", arguments: [
+        TrashRestoreFeature.Action.restore(.items(["t3"]), shareCount: 0),
+        .restore(.items(["t3"]), shareCount: 1),
+        .restoreTo(.items(["t3"]), items: [], shareCount: 0),
+        .undoButtonTapped,
+    ])
+    func aSecondClickStartsNothing(_ action: TrashRestoreFeature.Action) async {
+        var state = TrashRestoreFeature.State(serverURL: TestHost.serverURL)
+        state.phase = .inPlace
+        state.undoable = TrashRestoreFeature.restoredItems(in: result)
+        await TestStore(initialState: state) { TrashRestoreFeature() }.send(action)
     }
 
     @Test("A late progress report after the restore ended changes nothing")

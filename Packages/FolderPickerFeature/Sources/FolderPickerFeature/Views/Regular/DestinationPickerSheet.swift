@@ -9,7 +9,6 @@ import SwiftUI
 private enum Metrics {
     static let rowHeight: CGFloat = PickerMetrics.rowHeight
     static let rowInset: CGFloat = .space12
-    static let tileSize: CGFloat = PickerMetrics.tileSize
     static let headerTop: CGFloat = .space24
     static let footerVertical: CGFloat = .space16
 }

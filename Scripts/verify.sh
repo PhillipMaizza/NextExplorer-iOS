@@ -34,9 +34,11 @@ checks() {
     "python3 Scripts/check-test-determinism.py"
     "python3 Scripts/check-house-rules.py --base origin/main"
     "uncommitted_rules"
+    "python3 Scripts/tree_rules.py"
     "python3 Scripts/check-comments.py"
     "python3 Scripts/check-action-coverage.py"
     "python3 Scripts/check-critical-translations.py"
+    "python3 Scripts/check-app-config.py"
     "python3 Scripts/sync-package-pins.py --check"
     "actionlint"
   )
@@ -59,19 +61,6 @@ checks() {
   return "$failed"
 }
 
-# A warning in our own code fails the build; those of dependencies do not count.
-build() {
-  local log status=0
-  log=$(mktemp)
-  xcodebuild "$@" | tee "$log" || status=$?
-  if grep -E "^$PWD/(Packages|NextExplorer)[^:]*:[0-9]+:[0-9]+: warning:" "$log" | sort -u | grep .; then
-    echo "The build has warnings" >&2
-    status=1
-  fi
-  rm -f "$log"
-  return "$status"
-}
-
 # One workspace and one DerivedData per platform, as CI does: a module built through a project
 # instead of the workspace recompiles, and so does one built into a second DerivedData.
 MAC_DERIVED_DATA=/tmp/nextplorer-build-mac
@@ -90,7 +79,7 @@ trim_cache() {
 
 mac_tests() {
   local flags=(-workspace PackageTests.xcworkspace -scheme PackageTests -destination 'platform=macOS' -derivedDataPath "$MAC_DERIVED_DATA" -skipMacroValidation -skipPackagePluginValidation -enableCodeCoverage NO "${CACHE[@]}")
-  build build-for-testing "${flags[@]}"
+  Scripts/build-without-warnings.sh build-for-testing "${flags[@]}"
   xcodebuild test-without-building "${flags[@]}"
 }
 
@@ -99,7 +88,7 @@ ios_tests() {
   local flags=(-workspace PackageTests.xcworkspace -scheme PackageTests -destination "id=$IPHONE" -derivedDataPath "$IOS_DERIVED_DATA" -skipMacroValidation -skipPackagePluginValidation -enableCodeCoverage NO)
   local tested
   tested=$(python3 Scripts/written_rules.py)
-  build build-for-testing "${flags[@]}"
+  Scripts/build-without-warnings.sh build-for-testing "${flags[@]}"
   xcodebuild test-without-building "${flags[@]}"
   echo "$tested" >"$(git rev-parse --git-path ios-tests-passed)"
 }
@@ -107,16 +96,16 @@ ios_tests() {
 app() {
   local flags=(-workspace PackageTests.xcworkspace -scheme NextExplorer -skipMacroValidation -skipPackagePluginValidation CLANG_COVERAGE_MAPPING=NO "${CACHE[@]}")
   case "$1" in
-    ios) build "${flags[@]}" -destination "id=$IPHONE" -derivedDataPath "$IOS_DERIVED_DATA" ENABLE_DEBUG_DYLIB=NO build ;;
-    ipad) build "${flags[@]}" -destination "id=$IPAD" -derivedDataPath "$IOS_DERIVED_DATA" ENABLE_DEBUG_DYLIB=NO build ;;
-    mac) build "${flags[@]}" -destination 'platform=macOS' -derivedDataPath "$MAC_DERIVED_DATA" CODE_SIGNING_ALLOWED=NO build ;;
+    ios) Scripts/build-without-warnings.sh "${flags[@]}" -destination "id=$IPHONE" -derivedDataPath "$IOS_DERIVED_DATA" ENABLE_DEBUG_DYLIB=NO build ;;
+    ipad) Scripts/build-without-warnings.sh "${flags[@]}" -destination "id=$IPAD" -derivedDataPath "$IOS_DERIVED_DATA" ENABLE_DEBUG_DYLIB=NO build ;;
+    mac) Scripts/build-without-warnings.sh "${flags[@]}" -destination 'platform=macOS' -derivedDataPath "$MAC_DERIVED_DATA" CODE_SIGNING_ALLOWED=NO build ;;
     *) echo "usage: $0 app ios|ipad|mac" >&2; exit 2 ;;
   esac
 }
 
 # The Release build CI runs: code that only compiles in Debug breaks here and nowhere else.
 release() {
-  build build -project NextExplorer.xcodeproj -scheme NextExplorer -configuration Release \
+  Scripts/build-without-warnings.sh build -project NextExplorer.xcodeproj -scheme NextExplorer -configuration Release \
     -destination 'generic/platform=macOS' -derivedDataPath /tmp/nextplorer-build-release \
     -skipMacroValidation -skipPackagePluginValidation -onlyUsePackageVersionsFromResolvedFile CODE_SIGNING_ALLOWED=NO "${CACHE[@]}"
 }

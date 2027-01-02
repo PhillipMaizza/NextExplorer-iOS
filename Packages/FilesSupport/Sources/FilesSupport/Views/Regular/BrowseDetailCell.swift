@@ -28,6 +28,7 @@ public struct BrowseDetailCell: View {
         Text(text)
             .foregroundStyle(.tableDetail)
             .lineLimit(1)
+            .minimumScaleFactor(RegularTableMetrics.textMinimumScale)
             .monospacedDigit()
     }
 

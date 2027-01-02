@@ -1,6 +1,7 @@
 import AppFeature
 import ComposableArchitecture
 import FilesFeature
+import FilesSupport
 import Localization
 import SwiftUI
 
@@ -11,6 +12,19 @@ enum AppMenu {
         let tab: MainTabFeature.Tab
         let title: String
         let key: KeyEquivalent
+    }
+
+    @MainActor
+    static func zoomItems(_ zoom: PreviewZoomActions?) -> some View {
+        Group {
+            Button(L10n.Menu.zoomIn) { zoom?.zoomIn() }
+                .keyboardShortcut("+")
+            Button(L10n.Menu.zoomOut) { zoom?.zoomOut() }
+                .keyboardShortcut("-")
+            Button(L10n.Menu.zoomToFit) { zoom?.zoomToFit() }
+                .keyboardShortcut("0")
+        }
+        .disabled(zoom == nil)
     }
 
     /// Computed, not stored: the titles must follow a language change. The Mac lists Offline in

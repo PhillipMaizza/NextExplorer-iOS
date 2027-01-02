@@ -32,9 +32,6 @@ let package = Package(
         .package(path: "../DesignSystem"),
         .package(path: "../Localization"),
         .package(url: "https://github.com/pointfreeco/swift-composable-architecture", from: "1.17.0"),
-        // Direct pin so the test target can reach `DependenciesTestSupport` (the `.dependencies`
-        // test trait): it ships in swift-dependencies, which TCA already pulls in transitively.
-        .package(url: "https://github.com/pointfreeco/swift-dependencies", from: "1.9.0"),
     ],
     targets: [
         .target(
@@ -91,7 +88,6 @@ let package = Package(
                 "FilesPermissions",
                 "TestUtils",
                 "FilesFeature",
-                .product(name: "FilesArchiveReader", package: "FilesArchiveReader"),
                 .product(name: "FilesPreview", package: "FilesPreview"),
                 .product(name: "FilesServerSettings", package: "FilesServerSettings"),
                 .product(name: "FilesSettings", package: "FilesSettings"),
@@ -111,7 +107,6 @@ let package = Package(
                 .product(name: "NetworkClient", package: "NetworkClient"),
                 .product(name: "ShareUploads", package: "ShareUploads"),
                 .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
-                .product(name: "DependenciesTestSupport", package: "swift-dependencies"),
             ],
             resources: [.copy("Fixtures")],
             swiftSettings: [.swiftLanguageMode(.v6)]

@@ -44,7 +44,7 @@ public struct BrowseTableColumns: Equatable {
     }
 }
 
-public enum BrowseColumn: Hashable, CaseIterable {
+public enum BrowseColumn: Hashable, CaseIterable, Sendable {
     case name, date, size, kind
 
     public var title: String {

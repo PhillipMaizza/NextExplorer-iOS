@@ -12,8 +12,6 @@ private enum Metrics {
     /// intro card, so the form reads as distinct groups rather than one long stack.
     static let groupSpacing: CGFloat = .space32
     static let horizontalPadding: CGFloat = .space16
-    static let cardCornerRadius: CGFloat = .radiusCard
-    static let cardPadding: CGFloat = .space12
 }
 
 /// Self service password change, pushed from the Settings sign out row. Mirrors the web

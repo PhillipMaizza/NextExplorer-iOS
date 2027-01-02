@@ -76,7 +76,7 @@ public struct UploadReviewFeature {
 
         public init(serverURL: URL, files: [PickedFile] = [], startingDestination: String, preparingCount: Int = 0) {
             self.serverURL = serverURL
-            self.files = IdentifiedArray(uniqueElements: files)
+            self.files = IdentifiedArrayOf.firstWins(files)
             destination = startingDestination
             self.preparingCount = preparingCount
         }

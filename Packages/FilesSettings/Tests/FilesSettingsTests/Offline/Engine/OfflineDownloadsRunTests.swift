@@ -135,6 +135,29 @@ struct OfflineDownloadsRunTests: OfflineDownloadsTestSupport {
         #expect(offline.listing(TestFolder.capitalOther) == nil)
     }
 
+    @Test("A file kept on its own downloads again only when the server's copy changed", arguments: [5, 6] as [Int64])
+    func aKeptFileIsComparedWithTheServer(serverSize: Int64) async {
+        let kept = file(TestFile.aText, path: "A", size: 5)
+        let served = file(TestFile.aText, path: "A", size: serverSize)
+        var offline = OfflineFileStore.inMemory()
+        offline.setPinnedRoots([OfflinePinnedRoot(path: kept.id, isDirectory: false)])
+        offline.localURL = { $0 == kept ? URL(fileURLWithPath: TestPath.tmpAText) : nil }
+        let downloaded = LockIsolated<[FileItem]>([])
+        let run = makeRun(
+            offline: offline,
+            browse: { [self] path in listing([served, file(TestFile.bText, path: "A")], path: path) },
+            download: { item in
+                downloaded.withValue { $0.append(item) }
+                return URL(fileURLWithPath: TestPath.tmpAText)
+            }
+        )
+
+        await run.store.send(.autoSync(force: true)).finish()
+
+        #expect(downloaded.value == (served == kept ? [] : [served]))
+        #expect(offline.listing("A") == nil)
+    }
+
     @Test
     func resyncReDownloadsThePinnedRoots() async {
         let offline = pinnedStore(["A"])

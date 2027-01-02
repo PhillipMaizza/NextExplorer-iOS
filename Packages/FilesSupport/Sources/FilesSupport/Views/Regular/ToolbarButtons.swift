@@ -13,7 +13,6 @@ private enum Constants {
 public enum ToolbarMetrics {
     public static let gap: CGFloat = .space8
     public static let appearScale: CGFloat = 0.6
-    static let buttonSize: CGFloat = Constants.buttonSize
 }
 
 public struct ToolbarCircleButtonStyle: ButtonStyle {

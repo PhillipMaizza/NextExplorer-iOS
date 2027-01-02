@@ -46,13 +46,6 @@ public extension BrowseFeature {
     /// (`backend/src/routes/search.js`) and still needs one.
     enum SearchScope: Hashable, Sendable, CaseIterable {
         case thisFolder, everywhere
-
-        var title: String {
-            switch self {
-            case .thisFolder: L10n.Browse.scopeThisFolder
-            case .everywhere: L10n.Browse.scopeEverywhere
-            }
-        }
     }
 
     struct VolumeSearch: Equatable, Sendable {

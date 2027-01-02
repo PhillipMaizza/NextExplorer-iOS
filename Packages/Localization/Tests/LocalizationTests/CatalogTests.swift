@@ -54,6 +54,8 @@ struct CatalogTests {
         "ja": ["other"], "ko": ["other"], "zh-CN": ["other"], "zh-TW": ["other"],
     ]
 
+    private static let exactCategories: [String: Set<String>] = ["ar": ["zero", "one", "two"], "he": ["one", "two"]]
+
     private static func catalog() throws -> Catalog {
         let url = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
@@ -109,10 +111,26 @@ struct CatalogTests {
             else { continue }
             for (language, localization) in entry.localizations ?? [:] {
                 for (category, form) in localization.variations?.plural ?? [:] {
-                    #expect(Self.placeholders(of: form.stringUnit.value) == reference, "\(key) \(language) \(category)")
+                    let found = Self.placeholders(of: form.stringUnit.value)
+                    let isSpelledOut = reference == ["%lld"] && found.isEmpty
+                        && Self.exactCategories[language, default: []].contains(category)
+                    #expect(isSpelledOut || found == reference, "\(key) \(language) \(category)")
                 }
             }
         }
+    }
+
+    @Test("one and two said in words do not repeat the number in brackets", arguments: exactCategories.keys.sorted())
+    func spelledOutCountsCarryNoNumber(language: String) throws {
+        let repeated = try Self.catalog().strings.flatMap { key, entry in
+            (entry.localizations?[language]?.variations?.plural ?? [:]).compactMap { category, form in
+                let value = form.stringUnit.value
+                let isRepeated = Self.exactCategories[language, default: []].contains(category)
+                    && Self.placeholders(of: value) == ["%lld"] && value.contains("(%lld)")
+                return isRepeated ? "\(key) \(category)" : nil
+            }
+        }
+        #expect(repeated.isEmpty, "\(repeated.sorted().prefix(5))")
     }
 
     @Test("every translated plain string keeps the placeholders of its English source")

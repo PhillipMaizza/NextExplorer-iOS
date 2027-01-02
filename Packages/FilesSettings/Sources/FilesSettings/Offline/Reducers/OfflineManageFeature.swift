@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import FilesClient
+import FilesSupport
 import Foundation
 
 /// Lists what the user has pinned for offline use, with each pinned root's size, and lets them remove
@@ -71,7 +72,7 @@ public struct OfflineManageFeature {
             switch action {
             case .onAppear:
                 let known = state.usages
-                state.usages = IdentifiedArray(uniqueElements: offlineFileStore.pinnedRoots().map { root in
+                state.usages = IdentifiedArrayOf.firstWins(offlineFileStore.pinnedRoots().map { root in
                     known[id: root.path] ?? offlineFileStore.unmeasuredUsage(of: root)
                 })
                 state.phase = .loaded
@@ -81,7 +82,7 @@ public struct OfflineManageFeature {
                 return phase.hasEnded ? load() : .none
 
             case let .usagesLoaded(usages):
-                state.usages = IdentifiedArray(uniqueElements: usages)
+                state.usages = IdentifiedArrayOf.firstWins(usages)
                 state.phase = .loaded
                 return .none
 

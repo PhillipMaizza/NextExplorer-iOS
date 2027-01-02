@@ -78,6 +78,12 @@ struct SharedPeopleRail: View {
         .scrollStartOnResize()
     }
 
+    static let compactItemWidth = Constants.compactItemWidth
+
+    nonisolated static func labelLines(for label: String) -> Int {
+        label.contains(" ") ? 2 : 1
+    }
+
     private func isSelected(_ filter: SharedFeature.Filter) -> Bool {
         guard let id = filter.personID, case let .people(picked) = selection else {
             return filter == selection
@@ -123,7 +129,8 @@ private struct SharedRailButton: View {
                     }
                 Text(label)
                     .type(.caption(isSelected ? .bold : .regular), style: isSelected ? .primaryOnSurface : .secondary)
-                    .lineLimit(isCompact ? 1 : 2)
+                    .lineLimit(SharedPeopleRail.labelLines(for: label))
+                    .minimumScaleFactor(RegularTableMetrics.textMinimumScale)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
                     .help(option.name)

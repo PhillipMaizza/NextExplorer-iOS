@@ -25,7 +25,7 @@ struct ArchiveBrowserFeatureTests {
         isDirectory: true,
         size: nil
     )
-    private let notes = ArchiveListingEntry(
+    let notes = ArchiveListingEntry(
         path: SampleName.notesText,
         name: SampleName.notesText,
         isDirectory: false,
@@ -52,7 +52,7 @@ struct ArchiveBrowserFeatureTests {
         [photos, notes, photo, locked]
     }
 
-    private func store(
+    func store(
         localFileURL: URL? = nil,
         configure: (inout DependencyValues) -> Void = { _ in }
     ) -> TestStoreOf<ArchiveBrowserFeature> {
@@ -76,7 +76,7 @@ struct ArchiveBrowserFeatureTests {
         }
     }
 
-    private func openRoot(_ store: TestStoreOf<ArchiveBrowserFeature>) async {
+    func openRoot(_ store: TestStoreOf<ArchiveBrowserFeature>) async {
         await store.send(.task) { $0.phase = .loading }
         await store.receive(\.sourceResolved.success) { $0.source = .server }
         await store.receive(\.levelResponse) {

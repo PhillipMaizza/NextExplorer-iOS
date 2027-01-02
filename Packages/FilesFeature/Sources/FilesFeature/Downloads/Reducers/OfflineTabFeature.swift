@@ -24,14 +24,6 @@ public struct OfflineTabFeature {
             case .dateAdded: L10n.Sort.dateAdded
             }
         }
-
-        public var icon: Image {
-            switch self {
-            case .name: IconKit.textformat
-            case .size: IconKit.drive
-            case .dateAdded: IconKit.calendar
-            }
-        }
     }
 
     @ObservableState

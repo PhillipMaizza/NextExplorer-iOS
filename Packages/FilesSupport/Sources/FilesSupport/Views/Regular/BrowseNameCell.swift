@@ -63,7 +63,6 @@ public struct BrowseNameCell: View {
     var onRenameCommit: (String) -> Void = { _ in }
     var onRenameCancel: () -> Void = {}
 
-    @AppStorage(AppStorageKeys.showFilenameExtensions) private var shouldShowFilenameExtensions = true
     @AppStorage(AppStorageKeys.showExtensionWhenRenaming) private var shouldShowExtensionWhenRenaming = false
 
     public var body: some View {

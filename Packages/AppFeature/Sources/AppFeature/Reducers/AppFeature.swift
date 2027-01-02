@@ -68,7 +68,7 @@ public struct AppFeature {
         var splashPhase = SplashPhase.covering
         @Shared(.appStorage(AppStorageKeys.hasSeenSplash)) var hasSeenSplash = false
         var leftAt: Date?
-        var unsavedLocks: Set<String> = []
+        var unsavedLocks: Set<String>? = []
         var expiredAccounts: [AccountSummary] = []
         var returnAccountID: String?
 
@@ -142,7 +142,7 @@ public struct AppFeature {
         case appReturned
         case lockShown(AccountSummary)
         case accountsLocked([SessionCredentials])
-        case lockFailed(Set<String>)
+        case lockFailed(Set<String>?)
         case lockedAccountSignedOut(SessionCredentials?)
         case destination(Destination.Action)
     }
@@ -277,6 +277,9 @@ public struct AppFeature {
 
             case let .accountsRefreshed(accounts):
                 state.$accounts.withLock { $0 = accounts }
+                if state.unsavedLocks == nil {
+                    state.keepUnsavedLocks(nil)
+                }
                 return .none
 
             case let .destination(.unauthenticated(.delegate(.authenticated(user, serverURL)))):
@@ -382,7 +385,7 @@ public struct AppFeature {
         .onChange(of: \.currentAccountID) { leftAccountID, openedAccountID in
             Reduce { state, _ in
                 if let openedAccountID {
-                    state.unsavedLocks.remove(openedAccountID)
+                    state.unsavedLocks?.remove(openedAccountID)
                 }
                 return leftAccountID.map { .cancel(id: AccountWork(accountID: $0)) } ?? .none
             }

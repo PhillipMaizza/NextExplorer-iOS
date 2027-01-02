@@ -235,7 +235,7 @@ extension BrowseFeature.State {
     }
 
     var isLaunchFolderOpen: Bool {
-        launchFolder != nil && launchFolder == folderItem(now: .now)?.id
+        launchFolder != nil && launchFolder == folderItem(now: FileItem.unknownDate)?.id
     }
 
     func folderItem(now: Date) -> FileItem? {

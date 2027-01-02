@@ -61,6 +61,10 @@ or an oversized file grows, so older code is never blocked; it is fixed when tou
   denylisted term       a term listed in .git/info/house-rules-denylist (local only, never committed);
                         a line "!prefix" there exempts paths starting with prefix
   localization drift    strings.tsv or a translation changed but the generated files were not regenerated
+  tree rules            Scripts/tree_rules.py: patterns that caused bugs here before (ids that trap, a failed
+                        read taken for an empty one, a session or cookie outside its home...), on the whole
+                        tree, each with a reason for every exception
+  executable            a hook or shell script committed without its executable bit
   package map           a package under Packages/ with no table row in docs/ARCHITECTURE.md, or a row whose
                         package is gone
   test determinism      Scripts/check-test-determinism.py on the staged tests
@@ -177,6 +181,7 @@ GENERATED_L10N = (
 
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import tree_rules  # noqa: E402
 import written_rules  # noqa: E402
 
 
@@ -518,6 +523,17 @@ def check_package_map(manifests, document):
     ]
 
 
+def check_executable(listing):
+    """Shell scripts and hooks without the executable bit in a `git ls-files -s` or `git ls-tree -r` listing:
+    git skips such a hook without a word, and CI cannot start such a script."""
+    entries = (line.split("\t", 1) for line in listing.splitlines())
+    return [
+        f"{path}: not executable, run git update-index --chmod=+x"
+        for mode, path in entries
+        if mode.startswith("100644") and (path.startswith(".githooks/") or (path.startswith("Scripts/") and path.endswith(".sh")))
+    ]
+
+
 def check_determinism(changed):
     if not any(is_test(path) for path in changed):
         return []
@@ -654,7 +670,8 @@ def check_worktree(paths, denylist):
     listing = git("ls-files", "-co", "--exclude-standard", "--", "Packages").splitlines()
     wanted = {path for path in listing if path.endswith(".swift") and needed_for_written(path, added)} | set(added)
     contents = {path: (ROOT / path).read_text(errors="replace") for path in wanted if (ROOT / path).is_file()}
-    return findings + check_written(added, contents)
+    shipped = {path: contents.get(path) or (ROOT / path).read_text(errors="replace") for path in added}
+    return findings + check_written(added, contents) + tree_rules.findings(shipped, is_whole_tree=False)
 
 
 def main():
@@ -676,6 +693,8 @@ def main():
         findings += check_branch(git("branch", "--show-current").strip())
         findings += check_written_change(["--cached"], changed, None)
         findings += check_staged_ios_tests(changed)
+        findings += tree_rules.findings({path: blob(f":{path}") or "" for path in changed}, is_whole_tree=False)
+        findings += check_executable(git("ls-files", "-s"))
         findings += check_localization(changed, None)
         findings += check_determinism(changed)
         findings += check_comments(changed, None)
@@ -694,6 +713,8 @@ def main():
         sources = {path: blob(f"HEAD:{path}") or "" for path in swift}
         findings += check_all_flags(sources)
         findings += check_view_baseline(sources)
+        findings += tree_rules.findings(sources)
+        findings += check_executable(git("ls-tree", "-r", "HEAD"))
         findings += check_child_baseline(sources)
         findings += check_comments(changed, "HEAD")
         for sha in git("rev-list", "--no-merges", f"{base}..HEAD").split():

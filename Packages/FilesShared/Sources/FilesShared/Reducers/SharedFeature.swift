@@ -38,14 +38,6 @@ public struct SharedFeature {
             case .expiration: L10n.Sort.expiration
             }
         }
-
-        public var icon: Image {
-            switch self {
-            case .dateShared: IconKit.calendar
-            case .name: IconKit.textformat
-            case .expiration: IconKit.calendar
-            }
-        }
     }
 
     @ObservableState
@@ -107,11 +99,6 @@ public struct SharedFeature {
 
         func phase(for segment: Segment) -> DataPhase {
             phases[segment] ?? .idle
-        }
-
-        /// The current segment's first load failure text, if that's still its state.
-        var errorMessage: String? {
-            phase.errorMessage
         }
 
         func isExpired(_ share: Share) -> Bool {

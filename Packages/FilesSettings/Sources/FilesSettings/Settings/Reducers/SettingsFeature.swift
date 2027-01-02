@@ -181,6 +181,7 @@ public struct SettingsFeature {
             /// Every local download was just deleted: `MainTabFeature` clears the
             /// Downloads tab's list without waiting for it to rescan the (now empty) disk.
             case allDownloadsRemoved
+            case downloadsRemovalFailed
             /// Multiserver switcher intent, handled upstream where `authClient` lives.
             case switchAccount(String)
             case removeAccount(String)
@@ -192,8 +193,6 @@ public struct SettingsFeature {
             case offline(OfflineSettingsFeature.Action.Delegate)
         }
     }
-
-    @Dependency(\.filesClient) var filesClient
 
     public init() {}
 

@@ -87,7 +87,7 @@ extension UploadsTestSupport {
     func makeStore(
         _ state: State,
         isSourcePresent: Bool = true,
-        clock: any Clock<Duration> = ImmediateClock(),
+        clock: any Clock<Duration> = RecordingClock(),
         upload: @escaping @Sendable (UploadCall, @Sendable (Double) -> Void) async throws -> Void = { _, _ in }
     ) -> Store {
         let uploadCalls = uploadCalls

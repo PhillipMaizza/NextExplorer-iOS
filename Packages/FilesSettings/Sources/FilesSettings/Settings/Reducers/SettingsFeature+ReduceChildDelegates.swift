@@ -15,6 +15,9 @@ extension SettingsFeature {
         case .storage(.delegate(.allDownloadsRemoved)):
             .send(.delegate(.allDownloadsRemoved))
 
+        case .storage(.delegate(.downloadsRemovalFailed)):
+            .send(.delegate(.downloadsRemovalFailed))
+
         case let .offline(.delegate(request)):
             .send(.delegate(.offline(request)))
 

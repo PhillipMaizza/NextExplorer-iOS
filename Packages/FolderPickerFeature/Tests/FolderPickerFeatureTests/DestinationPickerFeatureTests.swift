@@ -40,6 +40,25 @@ struct DestinationPickerFeatureTests: DestinationPickerTestHelpers {
         await store.receive(\.locationsResponse) { $0.locations = [folder(SampleName.documents)] }
     }
 
+    @Test("A server that names one folder twice, in a listing or a search, shows it once")
+    func aRepeatedFolderIsShownOnce() async {
+        let store = TestStore(
+            initialState: DestinationPickerFeature.State(serverURL: serverURL, uploadStartingAt: SampleName.media)
+        ) {
+            DestinationPickerFeature()
+        }
+        let photos = folder(SampleName.photos, path: SampleName.media)
+        let hit = summerFolderResult(path: TestPath.mediaPhotos2024)
+
+        await store.send(.foldersResponse(.success(
+            BrowseResult(items: [photos, photos], access: access(), path: SampleName.media)
+        ))) { finishLoad(&$0, folders: [photos]) }
+        await store.send(.searchResultsResponse(.success([hit, hit]), term: "")) {
+            $0.searchPhase = .loaded
+            $0.searchResults = [hit]
+        }
+    }
+
     @Test
     func uploadModeConfirmStaysDisabledUntilTheFolderReportsUploadAccess() {
         let atRoot = DestinationPickerFeature.State(serverURL: serverURL, uploadStartingAt: "")

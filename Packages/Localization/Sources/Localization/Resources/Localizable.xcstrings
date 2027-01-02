@@ -29270,7 +29270,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "لصق عنصرين (%lld)"
+                  "value": "لصق عنصرين"
                 }
               },
               "few": {
@@ -29438,7 +29438,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "הדבקת פריט אחד (%lld)"
+                  "value": "הדבקת פריט אחד"
                 }
               },
               "two": {
@@ -33372,7 +33372,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "‏عنصران (%lld) جاهزان للنقل"
+                  "value": "‏عنصران جاهزان للنقل"
                 }
               },
               "few": {
@@ -33540,7 +33540,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "פריט אחד (%lld) מוכן להעברה"
+                  "value": "פריט אחד מוכן להעברה"
                 }
               },
               "two": {
@@ -34312,7 +34312,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "פריט אחד (%lld) מוכן להדבקה"
+                  "value": "פריט אחד מוכן להדבקה"
                 }
               },
               "two": {
@@ -35286,7 +35286,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "حذف عنصرين (%lld)؟"
+                  "value": "حذف عنصرين؟"
                 }
               },
               "few": {
@@ -35454,7 +35454,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "למחוק פריט אחד (%lld)?"
+                  "value": "למחוק פריט אחד?"
                 }
               },
               "two": {
@@ -36243,7 +36243,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "يؤدي هذا أيضًا إلى إزالة رابطَي مشاركة (%lld) يشيران إلى هنا."
+                  "value": "يؤدي هذا أيضًا إلى إزالة رابطَي مشاركة يشيران إلى هنا."
                 }
               },
               "few": {
@@ -36411,7 +36411,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "פעולה זו תסיר גם קישור שיתוף אחד (%lld) שמצביע לכאן."
+                  "value": "פעולה זו תסיר גם קישור שיתוף אחד שמצביע לכאן."
                 }
               },
               "two": {
@@ -38125,7 +38125,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "نسخ عنصرين (%lld)"
+                  "value": "نسخ عنصرين"
                 }
               },
               "few": {
@@ -38293,7 +38293,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "העתקת פריט אחד (%lld)"
+                  "value": "העתקת פריט אחד"
                 }
               },
               "two": {
@@ -40007,7 +40007,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "نقل عنصرين (%lld)"
+                  "value": "نقل عنصرين"
                 }
               },
               "few": {
@@ -40175,7 +40175,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "העברת פריט אחד (%lld)"
+                  "value": "העברת פריט אחד"
                 }
               },
               "two": {
@@ -41704,7 +41704,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "تنزيل عنصرين (%lld) بصيغة"
+                  "value": "تنزيل عنصرين بصيغة"
                 }
               },
               "few": {
@@ -41872,7 +41872,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "הורדת פריט אחד (%lld) בתור"
+                  "value": "הורדת פריט אחד בתור"
                 }
               },
               "two": {
@@ -44288,7 +44288,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "ملفان (%lld)"
+                  "value": "ملفان"
                 }
               },
               "few": {
@@ -44456,7 +44456,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "קובץ אחד (%lld)"
+                  "value": "קובץ אחד"
                 }
               },
               "two": {
@@ -44875,7 +44875,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "مجلدان (%lld)"
+                  "value": "مجلدان"
                 }
               },
               "few": {
@@ -45043,7 +45043,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "תיקייה אחת (%lld)"
+                  "value": "תיקייה אחת"
                 }
               },
               "two": {
@@ -53602,7 +53602,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "تُعرض أول نتيجتين (%lld)."
+                  "value": "تُعرض أول نتيجتين."
                 }
               },
               "few": {
@@ -53770,7 +53770,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "מוצגת התוצאה הראשונה (%lld)."
+                  "value": "מוצגת התוצאה הראשונה."
                 }
               },
               "two": {
@@ -57519,7 +57519,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "يوجد بالفعل عنصران (%lld) في هذا المجلد."
+                  "value": "يوجد بالفعل عنصران في هذا المجلد."
                 }
               },
               "few": {
@@ -57687,7 +57687,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "פריט אחד (%lld) כבר קיים בתיקייה הזו."
+                  "value": "פריט אחד כבר קיים בתיקייה הזו."
                 }
               },
               "two": {
@@ -93272,7 +93272,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "הורדה אחת (%lld) נכשלה"
+                  "value": "הורדה אחת נכשלה"
                 }
               },
               "two": {
@@ -93876,7 +93876,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "جارٍ تنزيل عنصرين (%lld)"
+                  "value": "جارٍ تنزيل عنصرين"
                 }
               },
               "few": {
@@ -94044,7 +94044,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "מוריד פריט אחד (%lld)"
+                  "value": "מוריד פריט אחד"
                 }
               },
               "two": {
@@ -96498,7 +96498,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "تم حفظ عنصرين (%lld) في التنزيلات"
+                  "value": "تم حفظ عنصرين في التنزيلات"
                 }
               },
               "few": {
@@ -96666,7 +96666,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "פריט אחד (%lld) נשמר בהורדות"
+                  "value": "פריט אחד נשמר בהורדות"
                 }
               },
               "two": {
@@ -124078,7 +124078,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "להסיר מועדף אחד (%lld)?"
+                  "value": "להסיר מועדף אחד?"
                 }
               },
               "two": {
@@ -124491,13 +124491,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "تعذّرت إزالة عنصر مفضل واحد (%lld)"
+                  "value": "تعذّرت إزالة عنصر مفضل واحد"
                 }
               },
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "تعذّرت إزالة عنصرين مفضلين (%lld)"
+                  "value": "تعذّرت إزالة عنصرين مفضلين"
                 }
               },
               "few": {
@@ -124665,7 +124665,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "לא ניתן היה להסיר מועדף אחד (%lld)"
+                  "value": "לא ניתן היה להסיר מועדף אחד"
                 }
               },
               "two": {
@@ -169225,7 +169225,7 @@
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ความช่วยเหลือและการสนับสนุน"
+            "value": "ช่วยเหลือและสนับสนุน"
           }
         },
         "tr": {
@@ -182249,7 +182249,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "إزالة عنصرين (%lld) من هذا الجهاز؟"
+                  "value": "إزالة عنصرين من هذا الجهاز؟"
                 }
               },
               "few": {
@@ -182417,7 +182417,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "להסיר פריט אחד (%lld) מהמכשיר הזה?"
+                  "value": "להסיר פריט אחד מהמכשיר הזה?"
                 }
               },
               "two": {
@@ -218837,7 +218837,7 @@
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ความช่วยเหลือและการสนับสนุน"
+            "value": "ช่วยเหลือและสนับสนุน"
           }
         },
         "tr": {
@@ -233711,7 +233711,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "افتح NextExplorer لرفع ملفين كبيرين (%lld)."
+                  "value": "افتح NextExplorer لرفع ملفين كبيرين."
                 }
               },
               "few": {
@@ -233879,7 +233879,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "פתחו את NextExplorer כדי להעלות קובץ גדול אחד (%lld)."
+                  "value": "פתחו את NextExplorer כדי להעלות קובץ גדול אחד."
                 }
               },
               "two": {
@@ -235038,7 +235038,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "لم يتم رفع ملفين (%lld). ليست لديك صلاحية إضافة ملفات إلى هذا المجلد."
+                  "value": "لم يتم رفع ملفين. ليست لديك صلاحية إضافة ملفات إلى هذا المجلد."
                 }
               },
               "few": {
@@ -235206,7 +235206,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "קובץ אחד (%lld) לא הועלה. אין לכם הרשאה להוסיף קבצים לתיקייה הזו."
+                  "value": "קובץ אחד לא הועלה. אין לכם הרשאה להוסיף קבצים לתיקייה הזו."
                 }
               },
               "two": {
@@ -235625,7 +235625,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "لم يتم رفع ملفين (%lld). فشل الاتصال. حاول مرة أخرى عند عودة الاتصال."
+                  "value": "لم يتم رفع ملفين. فشل الاتصال. حاول مرة أخرى عند عودة الاتصال."
                 }
               },
               "few": {
@@ -235793,7 +235793,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "קובץ אחד (%lld) לא הועלה. החיבור נכשל. נסו שוב כשתחזרו להיות מקוונים."
+                  "value": "קובץ אחד לא הועלה. החיבור נכשל. נסו שוב כשתחזרו להיות מקוונים."
                 }
               },
               "two": {
@@ -236212,7 +236212,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "تعذّر رفع ملفين (%lld)."
+                  "value": "تعذّر رفع ملفين."
                 }
               },
               "few": {
@@ -236380,7 +236380,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "לא ניתן היה להעלות קובץ אחד (%lld)."
+                  "value": "לא ניתן היה להעלות קובץ אחד."
                 }
               },
               "two": {
@@ -236799,7 +236799,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "لم يتم رفع ملفين (%lld). نفدت مساحة التخزين على الخادم."
+                  "value": "لم يتم رفع ملفين. نفدت مساحة التخزين على الخادم."
                 }
               },
               "few": {
@@ -236967,7 +236967,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "קובץ אחד (%lld) לא הועלה. אזל מקום האחסון בשרת."
+                  "value": "קובץ אחד לא הועלה. אזל מקום האחסון בשרת."
                 }
               },
               "two": {
@@ -237386,7 +237386,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "لم يتم رفع ملفين (%lld). اتصال الخادم يرفض ملفات بهذا الحجم. شاركهما مرة أخرى وسيرسلهما NextExplorer على أجزاء."
+                  "value": "لم يتم رفع ملفين. اتصال الخادم يرفض ملفات بهذا الحجم. شاركهما مرة أخرى وسيرسلهما NextExplorer على أجزاء."
                 }
               },
               "few": {
@@ -237554,7 +237554,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "קובץ אחד (%lld) לא הועלה. חיבור השרת שלכם דוחה קבצים גדולים כל כך. שתפו אותו שוב ו־NextExplorer ישלח אותו בחלקים."
+                  "value": "קובץ אחד לא הועלה. חיבור השרת שלכם דוחה קבצים גדולים כל כך. שתפו אותו שוב ו־NextExplorer ישלח אותו בחלקים."
                 }
               },
               "two": {
@@ -237973,7 +237973,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "لم يتم رفع ملفين (%lld). سجّل الدخول، ثم حاول مرة أخرى."
+                  "value": "لم يتم رفع ملفين. سجّل الدخول، ثم حاول مرة أخرى."
                 }
               },
               "few": {
@@ -238141,7 +238141,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "קובץ אחד (%lld) לא הועלה. התחברו ונסו שוב."
+                  "value": "קובץ אחד לא הועלה. התחברו ונסו שוב."
                 }
               },
               "two": {
@@ -247472,7 +247472,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "متبقٍ يومان (%lld)"
+                  "value": "متبقٍ يومان"
                 }
               },
               "few": {
@@ -247640,7 +247640,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "נותר יום אחד (%lld)"
+                  "value": "נותר יום אחד"
                 }
               },
               "two": {
@@ -250279,7 +250279,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "تنزيلان (%lld)"
+                  "value": "تنزيلان"
                 }
               },
               "few": {
@@ -250447,7 +250447,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "הורדה אחת (%lld)"
+                  "value": "הורדה אחת"
                 }
               },
               "two": {
@@ -252161,7 +252161,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "تمت التصفية حسب شخصين (%lld)"
+                  "value": "تمت التصفية حسب شخصين"
                 }
               },
               "few": {
@@ -252329,7 +252329,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "מסונן לפי אדם אחד (%lld)"
+                  "value": "מסונן לפי אדם אחד"
                 }
               },
               "two": {
@@ -253488,7 +253488,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "عنصران (%lld)"
+                  "value": "عنصران"
                 }
               },
               "few": {
@@ -253656,7 +253656,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "פריט אחד (%lld)"
+                  "value": "פריט אחד"
                 }
               },
               "two": {
@@ -258700,7 +258700,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "شخصان (%lld)"
+                  "value": "شخصان"
                 }
               },
               "few": {
@@ -258868,7 +258868,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "אדם אחד (%lld)"
+                  "value": "אדם אחד"
                 }
               },
               "two": {
@@ -260582,7 +260582,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "رابطان (%lld)"
+                  "value": "رابطان"
                 }
               },
               "few": {
@@ -260750,7 +260750,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "קישור אחד (%lld)"
+                  "value": "קישור אחד"
                 }
               },
               "two": {
@@ -279057,7 +279057,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "سيُحذف عنصران (%lld) نهائيًا."
+                  "value": "سيُحذف عنصران نهائيًا."
                 }
               },
               "few": {
@@ -279225,7 +279225,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "פריט אחד (%lld) יימחק לצמיתות."
+                  "value": "פריט אחד יימחק לצמיתות."
                 }
               },
               "two": {
@@ -280601,7 +280601,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "تحتفظ سلة المهملات بالعناصر المحذوفة لمدة تصل إلى يومين (%lld) حتى يمكن استعادتها."
+                  "value": "تحتفظ سلة المهملات بالعناصر المحذوفة لمدة تصل إلى يومين حتى يمكن استعادتها."
                 }
               },
               "few": {
@@ -280769,7 +280769,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "הפח שומר פריטים שנמחקו עד יום אחד (%lld), כדי שאפשר יהיה לשחזר אותם."
+                  "value": "הפח שומר פריטים שנמחקו עד יום אחד, כדי שאפשר יהיה לשחזר אותם."
                 }
               },
               "two": {
@@ -282298,7 +282298,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "يُحذف نهائيًا خلال يومين (%lld)"
+                  "value": "يُحذف نهائيًا خلال يومين"
                 }
               },
               "few": {
@@ -282466,7 +282466,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "יימחק לצמיתות בעוד יום אחד (%lld)"
+                  "value": "יימחק לצמיתות בעוד יום אחד"
                 }
               },
               "two": {
@@ -290196,7 +290196,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "هل تريد نقل عنصرين (%lld) إلى سلة المهملات؟"
+                  "value": "هل تريد نقل عنصرين إلى سلة المهملات؟"
                 }
               },
               "few": {
@@ -290364,7 +290364,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "להעביר פריט אחד (%lld) לפח?"
+                  "value": "להעביר פריט אחד לפח?"
                 }
               },
               "two": {
@@ -296799,7 +296799,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "استعادة عنصرين (%lld)"
+                  "value": "استعادة عنصرين"
                 }
               },
               "few": {
@@ -296967,7 +296967,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "שחזור פריט אחד (%lld)"
+                  "value": "שחזור פריט אחד"
                 }
               },
               "two": {
@@ -301399,7 +301399,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "بقي عنصران (%lld): وحدة التخزين الخاصة بهما غير متاحة."
+                  "value": "بقي عنصران: وحدة التخزين الخاصة بهما غير متاحة."
                 }
               },
               "few": {
@@ -301567,7 +301567,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "פריט אחד (%lld) נשאר: הכרך שלו אינו זמין."
+                  "value": "פריט אחד נשאר: הכרך שלו אינו זמין."
                 }
               },
               "two": {
@@ -302171,7 +302171,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "تبقى العناصر لمدة تصل إلى يومين (%lld) بعد حذفها، أو أقل إذا نفدت مساحة سلة المهملات."
+                  "value": "تبقى العناصر لمدة تصل إلى يومين بعد حذفها، أو أقل إذا نفدت مساحة سلة المهملات."
                 }
               },
               "few": {
@@ -302339,7 +302339,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "הפריטים נשארים עד יום אחד (%lld) אחרי המחיקה, או פחות אם נגמר המקום בפח."
+                  "value": "הפריטים נשארים עד יום אחד אחרי המחיקה, או פחות אם נגמר המקום בפח."
                 }
               },
               "two": {
@@ -317928,7 +317928,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "تبقى رمزا استرداد (%lld) فقط"
+                  "value": "تبقى رمزا استرداد فقط"
                 }
               },
               "few": {
@@ -318096,7 +318096,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "נותר רק קוד שחזור אחד (%lld)"
+                  "value": "נותר רק קוד שחזור אחד"
                 }
               },
               "two": {
@@ -326638,7 +326638,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "העלאה אחת (%lld) נכשלה"
+                  "value": "העלאה אחת נכשלה"
                 }
               },
               "two": {
@@ -327242,7 +327242,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "جارٍ رفع ملفين (%lld)"
+                  "value": "جارٍ رفع ملفين"
                 }
               },
               "few": {
@@ -327410,7 +327410,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "מעלה קובץ אחד (%lld)"
+                  "value": "מעלה קובץ אחד"
                 }
               },
               "two": {
@@ -328939,7 +328939,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "تم رفع ملفين (%lld)"
+                  "value": "تم رفع ملفين"
                 }
               },
               "few": {
@@ -329107,7 +329107,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "קובץ אחד (%lld) הועלה"
+                  "value": "קובץ אחד הועלה"
                 }
               },
               "two": {
@@ -331746,7 +331746,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "تم رفع ملفين (%lld)"
+                  "value": "تم رفع ملفين"
                 }
               },
               "few": {
@@ -331914,7 +331914,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "קובץ אחד (%lld) הועלה"
+                  "value": "קובץ אחד הועלה"
                 }
               },
               "two": {
@@ -334738,7 +334738,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "رفع ملفين (%lld)"
+                  "value": "رفع ملفين"
                 }
               },
               "few": {
@@ -334906,7 +334906,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "העלאת קובץ אחד (%lld)"
+                  "value": "העלאת קובץ אחד"
                 }
               },
               "two": {
@@ -336065,7 +336065,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "تعذّر تحضير عنصرين (%lld) وتم استبعادهما."
+                  "value": "تعذّر تحضير عنصرين وتم استبعادهما."
                 }
               },
               "few": {
@@ -336233,7 +336233,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "לא ניתן היה להכין פריט אחד (%lld) והוא הושמט."
+                  "value": "לא ניתן היה להכין פריט אחד והוא הושמט."
                 }
               },
               "two": {
@@ -359592,7 +359592,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "هل تريد حذف إصدارين (%lld)؟"
+                  "value": "هل تريد حذف إصدارين؟"
                 }
               },
               "few": {
@@ -359760,7 +359760,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "למחוק גרסה אחת (%lld)?"
+                  "value": "למחוק גרסה אחת?"
                 }
               },
               "two": {
@@ -361104,7 +361104,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "حذف إصدارين (%lld)"
+                  "value": "حذف إصدارين"
                 }
               },
               "few": {
@@ -361272,7 +361272,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "מחיקת גרסה אחת (%lld)"
+                  "value": "מחיקת גרסה אחת"
                 }
               },
               "two": {
@@ -365576,7 +365576,7 @@
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "إصداران (%lld)"
+                  "value": "إصداران"
                 }
               },
               "few": {
@@ -365744,7 +365744,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "גרסה אחת (%lld)"
+                  "value": "גרסה אחת"
                 }
               },
               "two": {

@@ -76,6 +76,7 @@ struct SharedExpiryCell: View {
     var body: some View {
         Text(text)
             .lineLimit(1)
+            .minimumScaleFactor(RegularTableMetrics.textMinimumScale)
             .fontWeight(notice == nil ? .regular : .semibold)
             .foregroundStyle(
                 prominence == .increased

@@ -21,7 +21,6 @@ let package = Package(
         .package(path: "../ShareUploads"),
         .package(path: "../TestUtils"),
         .package(url: "https://github.com/pointfreeco/swift-composable-architecture", from: "1.17.0"),
-        .package(url: "https://github.com/pointfreeco/swift-dependencies", from: "1.9.0"),
     ],
     targets: [
         .target(
@@ -56,7 +55,6 @@ let package = Package(
                 "TestUtils",
                 .product(name: "FilesSupportTestSupport", package: "FilesSupport"),
                 .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
-                .product(name: "DependenciesTestSupport", package: "swift-dependencies"),
             ],
             swiftSettings: [.swiftLanguageMode(.v6)]
         ),

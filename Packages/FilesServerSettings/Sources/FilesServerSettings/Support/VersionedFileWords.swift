@@ -58,13 +58,6 @@ enum VersionedFileWords {
 }
 
 extension VersionedFileState {
-    var textStyle: Typography.TextStyle {
-        switch self {
-        case .live, .trashed: .secondary
-        case .orphaned: .error
-        }
-    }
-
     var tone: DSChip.Tone {
         switch self {
         case .live: .green

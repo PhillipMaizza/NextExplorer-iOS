@@ -20,14 +20,6 @@ public extension UserManagementFeature {
             case .email: L10n.UserManagement.sortEmail
             }
         }
-
-        public var icon: Image {
-            switch self {
-            case .type: IconKit.shield
-            case .name: IconKit.textformat
-            case .email: IconKit.envelope
-            }
-        }
     }
 }
 

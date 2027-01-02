@@ -7,8 +7,6 @@ import NXTSwiftUI
 import SampleData
 import SwiftUI
 
-private typealias Metrics = APITokensMetrics
-
 /// The form for a new token: name, access as the app's segmented control, how long it lasts as a
 /// row of buttons, and the account password when the account has one. An account without a password
 /// gets a warning instead, since the server then issues tokens without asking for one.

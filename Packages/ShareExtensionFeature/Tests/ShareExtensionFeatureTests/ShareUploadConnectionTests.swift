@@ -138,7 +138,7 @@ extension ShareUploadFeatureTests {
                     folderPath: SampleName.photos,
                     shouldUploadWithoutAsking: true
                 )])
-                $0.continuousClock = ImmediateClock()
+                $0.continuousClock = RecordingClock()
             }
             await startAutomatic(store, count: 1, connection: .unreachable)
             await store.receive(\.uploadButtonTapped) {

@@ -136,10 +136,6 @@ public extension BrowseFeature.State {
         archive.archivePasswordPrompt
     }
 
-    var fileActionProgressMessage: String? {
-        archive.fileActionProgressMessage
-    }
-
     var shownFileActionProgressMessage: String? {
         archive.fileActionProgressMessage == archive.closedProgressMessage ? nil : archive.fileActionProgressMessage
     }
@@ -228,10 +224,6 @@ public extension BrowseFeature.State {
         search.searchQuery
     }
 
-    var searchScope: BrowseFeature.SearchScope {
-        search.searchScope
-    }
-
     var elsewherePhase: DataPhase {
         search.elsewherePhase
     }
@@ -252,10 +244,6 @@ public extension BrowseFeature.State {
         search.searchPhase
     }
 
-    var searchAnsweredTerm: String? {
-        search.searchAnsweredTerm
-    }
-
     var searchSavedItems: [String: FileItem]? {
         search.searchSavedItems
     }
@@ -266,10 +254,6 @@ public extension BrowseFeature.State {
 
     var selectedSearchCategories: Set<FileCategory> {
         search.selectedSearchCategories
-    }
-
-    var searchLimit: Int {
-        search.searchLimit
     }
 
     var searchShortfall: SearchShortfall? {
@@ -302,10 +286,6 @@ public extension BrowseFeature.State {
 
     var refusedFolderSizeRefreshIDs: Set<FileItem.ID> {
         folderSizing.refusedFolderSizeRefreshIDs
-    }
-
-    internal var refreshingFolderSizeIDs: Set<FileItem.ID> {
-        folderSizing.refreshingFolderSizeIDs
     }
 
     internal var folderSizeListing: BrowseFolderSizesFeature.Listing {

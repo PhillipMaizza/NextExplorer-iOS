@@ -51,25 +51,13 @@
         }
 
         private var audienceSection: some View {
-            Section {
-                EditShareChoices(
-                    options: ShareTarget.allCases,
-                    selection: store.target,
-                    title: \.title,
-                    hint: \.hint,
-                    icon: \.icon,
-                    onSelect: { store.send(.targetChanged($0), animation: DSMotion.stateFade) }
-                )
-                if store.target == .users {
-                    SharePeopleRow(
-                        count: store.selectedUserIDs.count,
-                        isLoading: store.usersPhase == .loading,
-                        onOpen: onOpenPeople
-                    )
-                }
-            } header: {
-                DSFieldLabel(L10n.CreateShare.sectionWhoCanAccess).listTitleEdge()
-            }
+            ShareAudienceSection(
+                target: store.target,
+                peopleCount: store.selectedUserIDs.count,
+                peoplePhase: store.usersPhase,
+                onSelect: { store.send(.targetChanged($0), animation: DSMotion.stateFade) },
+                onOpenPeople: onOpenPeople
+            )
         }
 
         private var accessSection: some View {

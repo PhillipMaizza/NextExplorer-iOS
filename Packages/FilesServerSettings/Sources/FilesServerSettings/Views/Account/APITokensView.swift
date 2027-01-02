@@ -8,7 +8,6 @@ import SwiftUI
 
 enum APITokensMetrics {
     static let sectionSpacing: CGFloat = .space16
-    static let rowIconSize: CGFloat = .size20
     static let iconFillOpacity: Double = .opacityFaint
     static let horizontalPadding: CGFloat = .space16
 }

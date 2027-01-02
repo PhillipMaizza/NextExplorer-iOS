@@ -104,15 +104,7 @@
                 Toggle(L10n.Settings.toggleShowHiddenFiles, isOn: shouldShowHiddenFiles)
                     .keyboardShortcut(".", modifiers: [.command, .shift])
                 Divider()
-                Button(L10n.Menu.zoomIn) { previewZoom?.zoomIn() }
-                    .keyboardShortcut("+")
-                    .disabled(previewZoom == nil)
-                Button(L10n.Menu.zoomOut) { previewZoom?.zoomOut() }
-                    .keyboardShortcut("-")
-                    .disabled(previewZoom == nil)
-                Button(L10n.Menu.zoomToFit) { previewZoom?.zoomToFit() }
-                    .keyboardShortcut("0")
-                    .disabled(previewZoom == nil)
+                AppMenu.zoomItems(previewZoom)
                 Divider()
             }
             CommandGroup(replacing: .sidebar) {

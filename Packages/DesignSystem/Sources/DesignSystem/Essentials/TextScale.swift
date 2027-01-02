@@ -47,14 +47,6 @@ public enum ControlHeight: CaseIterable, Sendable {
         case .formRow: 52
         }
     }
-
-    public func points(scale: CGFloat) -> CGFloat {
-        points * TextScale.clamped(scale)
-    }
-
-    public func points(ofRows count: Int) -> CGFloat {
-        CGFloat(count) * points + CGFloat(max(count - 1, 0)) * .borderWidthHairline
-    }
 }
 
 public extension EnvironmentValues {

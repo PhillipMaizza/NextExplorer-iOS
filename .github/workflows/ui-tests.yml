@@ -160,17 +160,7 @@ jobs:
         # first and waiting for bootstatus avoids it.
         run: |
           set -euo pipefail
-          # Exact name on the newest iOS runtime: a plain name filter also matches "iPhone 17e".
-          UDID=$(xcrun simctl list devices available -j | python3 -c '
-          import json, os, sys
-          name = os.environ["SIM_DEVICE"]
-          devices = json.load(sys.stdin)["devices"]
-          runtimes = sorted((r for r in devices if ".iOS-" in r), reverse=True)
-          print(next((d["udid"] for r in runtimes for d in devices[r] if d["name"] == name), ""))
-          ')
-          if [ -z "${UDID}" ]; then
-            echo "No available '${SIM_DEVICE}' simulator on this runner"; exit 1
-          fi
+          UDID=$(xcrun simctl list devices available -j | python3 Scripts/ci-simulator-id.py "${SIM_DEVICE}")
           echo "SIM_UDID=${UDID}" >> "${GITHUB_ENV}"
           echo "Booting ${SIM_DEVICE} (${UDID})"
           xcrun simctl boot "${UDID}" || true
