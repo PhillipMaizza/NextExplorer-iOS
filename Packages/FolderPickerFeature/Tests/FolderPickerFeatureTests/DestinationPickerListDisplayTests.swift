@@ -73,12 +73,16 @@ struct DestinationPickerListDisplayTests: DestinationPickerTestHelpers {
         #expect(state.headerItemCount == 0)
     }
 
-    @Test("The status line names nothing while loading, then asks for a folder, and a short term hint comes first")
+    @Test("The status line prefers the short term hint, then the refusal, then the destination")
     func statusMessage() {
         var state = state()
         #expect(state.statusMessage == nil)
         finishLoad(&state, folders: [folder(SampleName.photos)])
         #expect(state.statusMessage == L10n.Browse.destinationPickerChooseFolder)
+        state.directoryPath = SampleName.documents
+        #expect(state.statusMessage == L10n.Browse.destinationPickerInto(state.destinationTrail))
+        state.currentAccess = nil
+        #expect(state.statusMessage == L10n.Browse.destinationPickerNoRights)
         state.searchQuery = shortSearchTerm
         #expect(state.statusMessage == SearchHint.tooShort)
     }

@@ -110,5 +110,9 @@ extension DocumentThumbnailStoreTests {
         let store = DocumentThumbnailStore()
         let first = store.entry(forKey: "a")
         #expect(store.entry(forKey: "a") === first)
+
+        let later = (0 ..< 1000).map { store.entry(forKey: "\($0)") }
+        #expect(store.entry(forKey: "999") === later[999])
+        #expect(store.entry(forKey: "a") !== first)
     }
 }

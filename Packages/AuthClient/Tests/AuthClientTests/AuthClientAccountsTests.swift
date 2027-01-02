@@ -236,12 +236,14 @@ struct AuthClientAccountsTests: AuthClientLiveHarness {
             throw NetworkError.transport(TestFailure.offline)
         }
 
-        await #expect(throws: AuthClientError.self) {
+        let error = await #expect(throws: AuthClientError.self) {
             _ = try await client.switchAccount(Constants.unknownAccountID)
         }
-        await #expect(throws: AuthClientError.self) {
+        #expect(error?.isKeychain == true)
+        let removalError = await #expect(throws: AuthClientError.self) {
             _ = try await client.removeAccount(Constants.unknownAccountID)
         }
+        #expect(removalError?.isKeychain == true)
     }
 }
 

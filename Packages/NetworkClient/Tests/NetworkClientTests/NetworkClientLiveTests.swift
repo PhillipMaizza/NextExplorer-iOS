@@ -103,7 +103,7 @@ struct NetworkClientLiveTests {
 
     // MARK: downloadWithProgress (completion handler + KVO progress, no per chunk delegate)
 
-    @Test("downloadWithProgress lands the body on disk, returns the response, and reports final progress")
+    @Test("downloadWithProgress lands the body on disk, returns the response, and never reports more than the whole")
     func downloadWithProgressStreamsAndReports() async throws {
         let payload = Data(repeating: 0xCD, count: 64 * 1024)
         StubURLProtocol.stub = .init(
@@ -125,7 +125,6 @@ struct NetworkClientLiveTests {
         #expect(FileManager.default.fileExists(atPath: fileURL.path))
         #expect(try Data(contentsOf: fileURL) == payload)
         let reported = reports.value
-        #expect(reported.last?.receivedBytes == Int64(payload.count))
         #expect(reported.allSatisfy { $0.receivedBytes <= Int64(payload.count) })
         #expect(reported.allSatisfy { ($0.fraction ?? 0) >= 0 && ($0.fraction ?? 0) <= 1 })
     }

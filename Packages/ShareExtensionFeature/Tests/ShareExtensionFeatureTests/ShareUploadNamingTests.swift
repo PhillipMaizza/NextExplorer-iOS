@@ -84,6 +84,28 @@ extension ShareUploadFeatureTests {
         }
 
         @Test
+        func namesCannotChangeWhileTheFilesArePreparing() async {
+            let store = await readyStore(renames: LockIsolated([]))
+            let gate = AsyncGate()
+            store.dependencies.sharedItems.prepare = { _, _, _, _, _ in
+                try await gate.wait()
+                return PreparationReport(stagedCount: 2, failures: [])
+            }
+            await store.send(.uploadButtonTapped) {
+                $0.phase = .preparing
+                $0.preparingTotal = 2
+            }
+            await store.send(.nameChanged(index: 0, Constants.newName))
+            gate.open()
+            await store.receive(\.preparationFinished) {
+                $0.stagedCount = 2
+                $0.phase = .handingOff
+            }
+            await store.receive(\.uploadResponse.success) { $0.phase = .started }
+            await store.send(.viewDisappeared)
+        }
+
+        @Test
         func namesCannotChangeOnceTheUploadStarted() async {
             let renames = LockIsolated<[[Int: String]]>([])
             let store = await readyStore(renames: renames)

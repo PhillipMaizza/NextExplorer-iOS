@@ -33,7 +33,7 @@ struct StreamingPlaybackTests {
     }
 
     @Test
-    func thePlayerIsBuiltOnceAndReusedUntilTornDown() throws {
+    func thePlayerIsBuiltOnceAndStaysTheSameAfterTearDown() throws {
         let url = try #require(URL(string: Constants.remoteURL))
         let playback = StreamingPlayback(url: url, fileExtension: TestKind.video)
 
