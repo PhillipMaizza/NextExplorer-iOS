@@ -2,10 +2,6 @@ import DesignSystem
 import Localization
 import SwiftUI
 
-private enum Constants {
-    static let spacing: CGFloat = .space16
-}
-
 #if os(macOS)
     private typealias FailurePage = MacPeekFileSummary
 #elseif os(iOS)

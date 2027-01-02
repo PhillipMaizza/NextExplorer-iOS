@@ -256,8 +256,6 @@ public struct FavoritesFeature {
     @Dependency(\.filesClient) var filesClient
     @Dependency(\.jsonCacheStore) var jsonCacheStore
     @Dependency(\.offlineFileStore) var offlineFileStore
-    @Dependency(\.directoryCacheStore) var directoryCacheStore
-    @Dependency(\.continuousClock) var clock
     @Dependency(\.date) var date
 
     static let cacheNamespace = "favorites"

@@ -66,10 +66,6 @@ extension BrowseFeature.State {
         search.effectiveSearchScope
     }
 
-    var searchBasePath: String {
-        search.searchBasePath
-    }
-
     var sortOption: SortOption {
         savedSort?.option ?? defaultSortOption
     }

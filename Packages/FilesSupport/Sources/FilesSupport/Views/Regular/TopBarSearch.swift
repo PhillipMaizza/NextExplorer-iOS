@@ -10,7 +10,6 @@ private enum Metrics {
     #else
         static let height: CGFloat = .size44
     #endif
-    static let clearSize: CGFloat = .size24
 }
 
 public struct TopBarSearch: View {

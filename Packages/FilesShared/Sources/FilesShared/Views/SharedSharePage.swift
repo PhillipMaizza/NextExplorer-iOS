@@ -7,8 +7,6 @@ import FilesSupport
 import Localization
 import SwiftUI
 
-private enum Constants {}
-
 /// One share in the item sheet: the item, the copy split button, who it reaches, then its facts
 /// and Edit and Delete. Edit pushes `EditSharePage` on top of it. With me drops every owner control
 /// and says who controls the share. The sheet's root when the item has one share, otherwise pushed

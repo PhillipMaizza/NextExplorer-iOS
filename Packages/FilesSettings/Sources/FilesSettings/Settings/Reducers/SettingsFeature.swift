@@ -193,8 +193,6 @@ public struct SettingsFeature {
         }
     }
 
-    @Dependency(\.filesClient) var filesClient
-
     public init() {}
 
     public var body: some ReducerOf<Self> {
