@@ -94,6 +94,7 @@ struct RegularOfflineSelectionSheet: View {
             .buttonStyle(DSPressableButtonStyle())
             .disabled(isOffline)
             .accessibilityLabel(item.name)
+            .accessibilityValue(isOffline ? L10n.Offline.badgeAvailable : "")
             .accessibilityAddTraits(isSelected ? .isSelected : [])
             Button {
                 if item.isDirectory {

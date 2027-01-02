@@ -37,6 +37,7 @@ struct VLCPlaybackControls<Artwork: View>: View {
                         seconds: VLCPlaybackConstants.seekStepSeconds
                     )
                 }
+                .environment(\.layoutDirection, .leftToRight)
             }
 
             Spacer()

@@ -32,6 +32,7 @@ struct CreateUserSheet: View {
                     closeAccessibilityLabel: L10n.Common.close,
                     onClose: { dismiss() }
                 )
+                .disabled(store.createSheet?.isSubmitting == true)
 
                 if let sheet = store.createSheet {
                     LabeledField(L10n.UserManagement.createEmailField) {
@@ -128,6 +129,7 @@ struct SetPasswordSheet: View {
                     closeAccessibilityLabel: L10n.Common.close,
                     onClose: { dismiss() }
                 )
+                .disabled(store.passwordSheet?.isSubmitting == true)
 
                 if let sheet = store.passwordSheet {
                     LabeledField(L10n.UserManagement.setPasswordNewField) {

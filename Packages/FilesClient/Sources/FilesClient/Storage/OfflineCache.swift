@@ -65,10 +65,6 @@ enum OfflineCache {
         return [metaSidecarName, pathSidecarName].contains(safe) ? "_" + safe : safe
     }
 
-    static func metaValue(dateModified: Date, size: Int64) -> String {
-        "\(dateModified.timeIntervalSince1970)|\(size)"
-    }
-
     /// Slot (directory, the raw file, its staleness sidecar) for `item`. RAW images keep the
     /// original extension here (unlike the preview cache): offline pins download the verbatim file
     /// via `POST /api/download`, and `CGImageSource` decodes RAW natively.
@@ -89,7 +85,7 @@ enum OfflineCache {
         guard let slot = slot(for: item, create: false, scope: scope),
               FileManager.default.fileExists(atPath: slot.fileURL.path),
               let meta = try? String(contentsOf: slot.metaURL, encoding: .utf8),
-              meta == metaValue(dateModified: item.dateModified, size: item.size)
+              meta == item.cacheSignature
         else { return nil }
         return slot.fileURL
     }
@@ -120,8 +116,7 @@ enum OfflineCache {
                 } else {
                     try FileManager.default.moveItem(at: downloadedURL, to: slot.fileURL)
                 }
-                try metaValue(dateModified: item.dateModified, size: item.size)
-                    .write(to: slot.metaURL, atomically: true, encoding: .utf8)
+                try item.cacheSignature.write(to: slot.metaURL, atomically: true, encoding: .utf8)
             } catch {
                 // A new slot without its files could never be listed, sized or removed; an earlier copy
                 // stays, so a failed refresh never costs the file already kept.
