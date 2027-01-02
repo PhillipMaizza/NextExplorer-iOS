@@ -141,7 +141,7 @@ public struct DestinationPickerView: View {
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             case let .searchFailed(message):
-                EmptyStateView(icon: IconKit.error, message: message)
+                EmptyStateView(icon: IconKit.error, message: message) { store.send(.retryButtonTapped) }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             case .noFolders:
                 DSGroupedList { newFolderSection }
@@ -190,9 +190,10 @@ public struct DestinationPickerView: View {
 
         @ViewBuilder
         private var foldersSection: some View {
-            if !store.phoneFolderRows.isEmpty {
+            let rows = store.phoneFolderRows
+            if !rows.isEmpty {
                 Section {
-                    ForEach(store.phoneFolderRows) { row in
+                    ForEach(rows) { row in
                         openButton(row)
                     }
                 } header: {

@@ -18,6 +18,8 @@ struct DestinationPickerSheet: View {
     @Bindable var store: StoreOf<DestinationPickerFeature>
     let title: String
     let confirmTitle: String
+    @FocusState private var isSearchFocused: Bool
+    @FocusState private var isListFocused: Bool
 
     var body: some View {
         VStack(spacing: .zero) {
@@ -54,12 +56,17 @@ struct DestinationPickerSheet: View {
         .frame(width: PickerMetrics.sheetWidth)
         .animation(DSMotion.stateFade, value: store.showsSearchResults)
         .background {
-            Button(L10n.Browse.open) {
-                if let id = store.highlightedRow {
-                    store.send(.rowOpened(id))
+            Group {
+                Button(L10n.Browse.open) {
+                    if let id = store.highlightedRow {
+                        store.send(.rowOpened(id))
+                    }
                 }
+                .keyboardShortcut(.downArrow, modifiers: .command)
+                Button(L10n.Common.back) { store.send(.backButtonTapped) }
+                    .keyboardShortcut(.upArrow, modifiers: .command)
+                    .disabled(!store.canNavigateBack)
             }
-            .keyboardShortcut(.downArrow, modifiers: .command)
             .opacity(0)
             .allowsHitTesting(false)
             .accessibilityHidden(true)
@@ -96,7 +103,8 @@ struct DestinationPickerSheet: View {
             Spacer(minLength: .space8)
             RegularSearchField(
                 L10n.Common.search,
-                text: $store.searchQuery.sending(\.searchQueryChanged)
+                text: $store.searchQuery.sending(\.searchQueryChanged),
+                focus: $isSearchFocused
             )
             .frame(width: PickerMetrics.searchWidth)
         }
@@ -109,6 +117,7 @@ struct DestinationPickerSheet: View {
         DialogButtons(
             confirmTitle: confirmTitle,
             isConfirmEnabled: store.canConfirm,
+            isReturnConfirming: !isSearchFocused,
             onCancel: { store.send(.cancelButtonTapped) },
             onConfirm: { store.send(.confirmButtonTapped) }
         ) {
@@ -141,7 +150,7 @@ struct DestinationPickerSheet: View {
                 .frame(maxHeight: .infinity)
                 .regularDialogReveal()
         case let .searchFailed(message):
-            failure(message)
+            failure(message) { store.send(.retryButtonTapped) }
                 .regularDialogReveal()
         case .noSearchResults, .noFolderMatches:
             messageRow(store.noSearchMatchesMessage)
@@ -202,6 +211,7 @@ struct DestinationPickerSheet: View {
             rows: rows,
             isLastRowDivided: isLastRowDivided,
             selection: store.highlightedRow,
+            isFocused: $isListFocused,
             onSelect: { store.send(.rowSelected($0)) },
             onOpen: { store.send(.rowDoubleClicked($0.id)) },
             label: { row in
@@ -218,26 +228,19 @@ struct DestinationPickerSheet: View {
         )
     }
 
-    private func failure(_ message: String, retry: (() -> Void)? = nil) -> some View {
+    private func failure(_ message: String, retry: @escaping () -> Void) -> some View {
         #if os(iOS)
             EmptyGuide(title: L10n.Common.loadFailedTitle) {
                 EmptyGuideTile(icon: IconKit.error, tone: .negative)
             } detail: {
                 GuideBody(message)
             } actions: {
-                if let retry {
-                    GuideButton(L10n.Common.retry, action: retry)
-                }
+                GuideButton(L10n.Common.retry, action: retry)
             }
         #else
-            DSNote(
-                message,
-                kind: .error,
-                actionTitle: retry == nil ? nil : L10n.Common.retry,
-                action: { retry?() }
-            )
-            .padding(.horizontal, .space16)
-            .padding(.top, .space12)
+            DSNote(message, kind: .error, actionTitle: L10n.Common.retry, action: retry)
+                .padding(.horizontal, .space16)
+                .padding(.top, .space12)
         #endif
     }
 

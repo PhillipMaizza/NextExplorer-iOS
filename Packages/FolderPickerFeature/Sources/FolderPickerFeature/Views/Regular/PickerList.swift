@@ -7,11 +7,11 @@ struct PickerList<Row: Identifiable, RowLabel: View, Footer: View>: View {
     let rows: [Row]
     var isLastRowDivided = false
     let selection: Row.ID?
+    let isFocused: FocusState<Bool>.Binding
     let onSelect: (Row.ID?) -> Void
     let onOpen: (Row) -> Void
     @ViewBuilder let label: (Row) -> RowLabel
     @ViewBuilder var footer: () -> Footer
-    @FocusState private var isFocused: Bool
 
     var body: some View {
         ScrollViewReader { proxy in
@@ -25,7 +25,7 @@ struct PickerList<Row: Identifiable, RowLabel: View, Footer: View>: View {
                 .padding(.horizontal, .space16)
             }
             .focusable()
-            .focused($isFocused)
+            .focused(isFocused)
             .focusEffectDisabled()
             .onKeyPress(.downArrow) { move(by: 1) }
             .onKeyPress(.upArrow) { move(by: -1) }
@@ -46,7 +46,7 @@ struct PickerList<Row: Identifiable, RowLabel: View, Footer: View>: View {
             .onTapGesture(count: 2) { onOpen(row) }
             .simultaneousGesture(TapGesture().onEnded {
                 onSelect(row.id)
-                isFocused = true
+                isFocused.wrappedValue = true
             })
             .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
             .accessibilityAction { onSelect(row.id) }
@@ -67,11 +67,19 @@ extension PickerList where Footer == EmptyView {
     init(
         rows: [Row],
         selection: Row.ID?,
+        isFocused: FocusState<Bool>.Binding,
         onSelect: @escaping (Row.ID?) -> Void,
         onOpen: @escaping (Row) -> Void,
         @ViewBuilder label: @escaping (Row) -> RowLabel
     ) {
-        self.init(rows: rows, selection: selection, onSelect: onSelect, onOpen: onOpen, label: label) { EmptyView() }
+        self.init(
+            rows: rows,
+            selection: selection,
+            isFocused: isFocused,
+            onSelect: onSelect,
+            onOpen: onOpen,
+            label: label
+        ) { EmptyView() }
     }
 }
 
@@ -103,9 +111,11 @@ private struct PreviewRow: Identifiable {
 
 #Preview("Picker list") {
     @Previewable @State var selection: String? = SampleName.photos
+    @Previewable @FocusState var isFocused: Bool
     PickerList(
         rows: [SampleName.documents, SampleName.photos, SampleName.projects].map(PreviewRow.init),
         selection: selection,
+        isFocused: $isFocused,
         onSelect: { selection = $0 },
         onOpen: { _ in }
     ) { row in

@@ -114,6 +114,7 @@ extension DestinationPickerFeature {
         let serverURL = state.serverURL
         let scope = state.directoryPath
         let query = term.text
+        let limit = state.purpose.isPickingFile ? Constants.fileSearchLimit : Constants.folderSearchLimit
         let filesClient = filesClient
         let clock = clock
         return .run { send in
@@ -121,7 +122,7 @@ extension DestinationPickerFeature {
                 try await clock.sleep(for: FilesClient.searchDebounce)
             }
             try await send(.searchResultsResponse(
-                apiResult { try await filesClient.search(serverURL, scope, query, Constants.searchLimit).items },
+                apiResult { try await filesClient.search(serverURL, scope, query, limit).items },
                 term: query
             ))
         }

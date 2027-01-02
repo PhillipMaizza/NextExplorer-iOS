@@ -12,7 +12,8 @@ import Localization
 @Reducer
 public struct DestinationPickerFeature {
     enum Constants {
-        static let searchLimit = 50
+        static let fileSearchLimit = 50
+        static let folderSearchLimit = 500
     }
 
     public enum Purpose: Equatable, Sendable {
@@ -89,6 +90,9 @@ public struct DestinationPickerFeature {
                 // keeps the two answers from racing each other.
                 guard state.purpose != .serverFolder else { return load(&state) }
                 return .concatenate(load(&state), loadRecents(state), loadLocations(state))
+
+            case .retryButtonTapped where state.showsSearchResults && state.searchPhase.errorMessage != nil:
+                return search(&state, isDebounced: false)
 
             case .retryButtonTapped:
                 guard state.purpose != .serverFolder, state.recents.isEmpty, state.locations.isEmpty else {
