@@ -130,7 +130,8 @@ struct ClientCertificateTests {
         let store = ClientIdentityStore(keychain: .inMemory())
         let client = try makeClient(store: store)
         try install(.clientIdentity, in: store, for: baseURL)
-        try install(.clientIdentity, in: store, for: #require(URL(string: "https://other.example:8443")))
+        let otherURL = try #require(URL(string: "https://other.example:8443"))
+        try install(.clientIdentity, in: store, for: otherURL)
         let (_, first) = try await request(client, baseURL)
         #expect(first.statusCode == 200)
 
@@ -138,6 +139,7 @@ struct ClientCertificateTests {
         await #expect(throws: NetworkError.clientCertificateRequired) {
             try await request(client, baseURL)
         }
+        #expect(store.hasCertificate(for: otherURL))
     }
 
     @Test("A real 400 from the server is never taken for a certificate refusal")

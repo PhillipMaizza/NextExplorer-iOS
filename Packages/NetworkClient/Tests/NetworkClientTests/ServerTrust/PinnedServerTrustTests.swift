@@ -85,6 +85,7 @@ struct PinnedServerTrustTests {
     func failureExpires() {
         let store = makeStore()
         _ = decision(store, SelfSignedCertificates.first)
+        #expect(store.recentFailure(for: url) != nil)
         clock.advance(by: 11)
         #expect(store.recentFailure(for: url) == nil)
     }
@@ -129,6 +130,7 @@ struct PinnedServerTrustTests {
                 subject: TestHost.server, certificateData: Data(), publicKey: Data(), origin: origins[index]
             ))
         }
+        #expect(origins.allSatisfy(store.hasPin))
         try store.forget(except: [])
 
         #expect(origins.filter { store.hasPin(for: $0) }.isEmpty)

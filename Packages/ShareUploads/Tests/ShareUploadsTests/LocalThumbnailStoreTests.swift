@@ -125,7 +125,7 @@ struct LocalThumbnailStoreTests {
         #expect(read(store, scope: account, size: size, modified: MockDate.date) != nil)
     }
 
-    @Test("An original over 64 MB is not seeded, to spare the share extension's time and memory")
+    @Test("An original over 64 MB makes no thumbnail, to spare the share extension's time and memory")
     func aLargeOriginalIsNotSeeded() throws {
         let root = try temporaryDirectory()
         defer { try? FileManager.default.removeItem(at: root) }
@@ -241,7 +241,10 @@ struct LocalThumbnailStoreTests {
         batch.writeEnvelope = { _, _, _, _, _ in throw CocoaError(.fileWriteOutOfSpace) }
         batch.thumbnailStore.seed = { _, _, path, _, _ in seeds.append(path) }
 
-        #expect(throws: (any Error).self) { try batch.envelope(for: file, fileName: ThumbnailFixture.pngName) }
+        #expect(throws: ShareUploadError.insufficientSpace) { try batch.envelope(
+            for: file,
+            fileName: ThumbnailFixture.pngName
+        ) }
         #expect(seeds.entries.isEmpty)
     }
 

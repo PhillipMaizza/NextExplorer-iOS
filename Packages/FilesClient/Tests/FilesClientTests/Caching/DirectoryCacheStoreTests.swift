@@ -166,7 +166,7 @@ struct DirectoryCacheStoreTests {
     }
 
     @Test
-    func anOversizedFolderIsNotCachedAndReplacesNoPriorEntry() {
+    func anOversizedFolderIsNotCachedAndDropsThePriorEntry() {
         let (store, root) = makeStore()
         defer { cleanUp(root) }
 

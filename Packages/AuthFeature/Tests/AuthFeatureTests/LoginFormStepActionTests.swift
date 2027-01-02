@@ -31,7 +31,7 @@ struct LoginFormStepActionTests {
         await store.receive(\.certificate.lookUpRequested)
     }
 
-    @Test("Tapping the Log in step from the server page tests the connection, but only once a host is typed")
+    @Test("Tapping the Log in step from the server page does nothing until a host is typed")
     func theLogInStepNeedsAHost() async {
         let store = Support.makeStore(LoginFormFeature.State(currentPage: .server, host: ""), clock: TestClock())
 

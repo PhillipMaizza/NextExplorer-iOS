@@ -87,3 +87,9 @@ final class Recorded<Value: Sendable>: Sendable {
         stored.withLock { $0.append(value) }
     }
 }
+
+extension AuthClientError {
+    var isDecoding: Bool {
+        if case .decoding = self { true } else { false }
+    }
+}

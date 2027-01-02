@@ -39,6 +39,7 @@ let package = Package(
                 "TestUtils",
                 "FilesClient",
                 "NetworkClient",
+                "Localization",
                 .product(name: "Dependencies", package: "swift-dependencies"),
             ],
             resources: [.copy("Fixtures")],

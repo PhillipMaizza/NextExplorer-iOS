@@ -145,7 +145,7 @@ struct SharedFeatureItemsTests {
 
         #expect(items.map(\.id) == ["w1", "w2"])
         #expect(items[0].badges[0].people == [SharePerson(id: "u1", name: TestUser.annaName)])
-        #expect(items[1].badges[0].people[0].name == state().sharedByLabel(for: second))
+        #expect(items[1].badges[0].people[0].name == L10n.Shared.sharedByUnknown)
         #expect(items.allSatisfy { $0.location == nil })
     }
 

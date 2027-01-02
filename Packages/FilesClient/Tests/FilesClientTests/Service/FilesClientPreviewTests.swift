@@ -68,7 +68,7 @@ extension FilesClientLiveTests {
             opening.cancel()
 
             try await stopped.wait()
-            await #expect(throws: (any Error).self) { try await opening.value }
+            await #expect(throws: FilesClientError.self) { try await opening.value }
         }
 
         @Test

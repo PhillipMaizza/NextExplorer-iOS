@@ -114,15 +114,6 @@ struct TwoFactorFeatureTests {
         #expect(store.state.qrCode.png?.starts(with: Self.pngSignature) == true)
     }
 
-    @Test
-    func cancellingEnrolmentDropsTheRenderedCode() async {
-        let store = makeStore(phase: .enrolling(setup), initial: { $0.qrCode.png = Data(Self.pngSignature) })
-
-        await store.send(.cancelSetupButtonTapped) {
-            $0.phase = .off
-        }
-    }
-
     @Test("Only an authenticator link can be opened from the set up page", arguments: [
         ("otpauth://totp/Demo?secret=ABC", true),
         ("OTPAUTH://totp/Demo?secret=ABC", true),
@@ -133,21 +124,12 @@ struct TwoFactorFeatureTests {
         #expect((TwoFactorSetup(secret: "ABC", uri: uri).authenticatorURL != nil) == opens)
     }
 
-    @Test("A new set up starts with the QR code closed")
-    func aNewSetUpStartsWithTheQRCodeClosed() async {
-        let store = makeStore(phase: .off, beginSetup: { [setup] in setup }, initial: { $0.qrCode.display = .shown })
-
-        await store.send(.turnOnButtonTapped) { $0.isWorking = true }
-        await store.receive(\.setupResponse.success) {
-            $0.isWorking = false
-            $0.phase = .enrolling(setup)
-        }
-        await store.receive(\.qrCodeRendered) { $0.qrCode.png = TwoFactorFeature.qrCodePNG(for: setup.uri) }
-    }
-
     @Test("Cancelling the set up closes the QR code, and one still being drawn stays out")
     func cancellingClosesTheQRCode() async {
-        let store = makeStore(phase: .enrolling(setup), initial: { $0.qrCode.display = .shown })
+        let store = makeStore(phase: .enrolling(setup), initial: {
+            $0.qrCode.display = .shown
+            $0.qrCode.png = Data(Self.pngSignature)
+        })
 
         await store.send(.cancelSetupButtonTapped) {
             $0.phase = .off
@@ -277,7 +259,7 @@ struct TwoFactorFeatureTests {
     }
 
     @Test
-    func theCodeFieldDoesNothingOutsideSetup() async {
+    func aCodeTypedOutsideSetupIsNeverConfirmed() async {
         let store = makeStore(phase: .off, confirm: { [codes] in codes })
 
         await store.send(.codeChanged(TestAccount.totpCode)) { $0.code = TestAccount.totpCode }

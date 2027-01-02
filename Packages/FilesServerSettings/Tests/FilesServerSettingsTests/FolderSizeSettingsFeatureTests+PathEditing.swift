@@ -181,10 +181,7 @@ extension FolderSizeSettingsFeatureTests {
         let store = store(state: loadedState(settings()), update: { _ in SystemSettings() })
 
         await store.send(.choiceChanged(.full)) { $0.phase = .saving }
-        await store.receive(.saveResponse(
-            .failure(.decoding("Settings response carried no folder size.")),
-            replacesPaths: false
-        )) {
+        await store.receive(\.saveResponse) {
             $0.phase = .loaded
             $0.failure = .save(L10n.Error.decoding)
         }

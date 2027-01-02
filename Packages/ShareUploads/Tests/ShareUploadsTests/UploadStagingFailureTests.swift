@@ -66,7 +66,7 @@ struct UploadStagingFailureTests {
         var batch = try makeBatch(in: root)
         batch.writeEnvelope = failingWriter(CocoaError(.fileReadCorruptFile))
 
-        #expect(throws: CocoaError.self) {
+        #expect(throws: CocoaError(.fileReadCorruptFile)) {
             try batch.envelope(for: source(in: root), fileName: Constants.aBinary)
         }
         #expect(envelopes(of: batch).isEmpty)

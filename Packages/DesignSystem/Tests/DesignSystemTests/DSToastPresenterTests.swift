@@ -122,8 +122,8 @@ struct DSToastPresenterTests {
         #expect(presenter.isDrawnByHost)
     }
 
-    @Test("dismissing a toast removes it even when the screen that raised it can no longer clear its own state")
-    func dismissRemovesAnOrphanedToast() {
+    @Test("dismissing a toast removes it without the screen that raised it clearing its own state")
+    func dismissRemovesAToastItsScreenStillHolds() {
         let presenter = DSToastPresenter()
         let raiser = TestID.uuid()
         presenter.didAppear(raiser)
@@ -231,7 +231,7 @@ struct DSToastPresenterTests {
         #expect(presenter.visibleID == DSToastMessage.progress("Copying…").id)
     }
 
-    @Test("brief toasts with the same text stay distinct, so each gets its own timer")
+    @Test("brief toasts with the same text stay distinct")
     func briefToastsWithSameTextDiffer() {
         #expect(DSToastMessage.success(TestToast.copied) != DSToastMessage.success(TestToast.copied))
         #expect(DSToastMessage.failure("Could not copy") != DSToastMessage.failure("Could not copy"))

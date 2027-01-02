@@ -15,7 +15,7 @@ struct MainTabInspectorAndActivityTests {
         MainTabFeature.State(serverURL: TestHost.serverURL, user: User.preview)
     }
 
-    @Test("The download bar shows for a running or failed queue, whatever Offline is doing")
+    @Test("The download bar shows while a download waits or failed, and not once it is done")
     func aVisibleQueueAlwaysShowsTheActivity() {
         var state = state()
         #expect(!state.showsDownloadActivity)
@@ -33,6 +33,9 @@ struct MainTabInspectorAndActivityTests {
             status: .completed
         )]
         #expect(!state.showsDownloadActivity)
+
+        state.downloadQueue.jobs[id: UUID(0)]?.status = .failed(TestFailure.offline)
+        #expect(state.showsDownloadActivity)
     }
 
     @Test(

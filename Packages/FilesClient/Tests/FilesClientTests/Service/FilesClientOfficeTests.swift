@@ -36,9 +36,10 @@ extension FilesClientLiveTests {
         func refusesOtherSchemes() async throws {
             try prepare(statusCode: 200, fixture: .onlyOfficeConfigScriptScheme)
 
-            await #expect(throws: FilesClientError.self) {
+            let error = await #expect(throws: FilesClientError.self) {
                 _ = try await makeClient().openOfficeDocument(serverURL, Constants.path, .edit, .light)
             }
+            #expect(error?.isDecoding == true)
         }
 
         @Test("Heartbeat, force save and session end name the path and the session")

@@ -14,6 +14,7 @@ struct ServerSettingsFuzzTests {
     @Test("monkey test: any size cap text never crashes, and an accepted cap is a positive byte count")
     func sizeCapFuzzing() {
         var rng = SplitMix64(seed: 0xCA9_5129)
+        var accepted = 0
         for index in 0 ..< 6000 {
             let text = index.isMultiple(of: 2)
                 ? Self.numeric(using: &rng, maxLength: 30)
@@ -21,11 +22,13 @@ struct ServerSettingsFuzzTests {
             let parsed = TrashSettings.maxBytes(fromGiBText: text)
             guard let parsed else { continue }
             if let bytes = parsed {
+                accepted += 1
                 #expect(bytes > 0)
             } else {
                 #expect(text.trimmingCharacters(in: .whitespaces).isEmpty)
             }
         }
+        #expect(accepted > 0)
     }
 
     @Test("monkey test: adding a path never breaks the list's invariants")

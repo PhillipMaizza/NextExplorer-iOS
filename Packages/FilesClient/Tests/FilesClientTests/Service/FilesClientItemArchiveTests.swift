@@ -9,7 +9,7 @@ import TestUtils
 extension FilesClientLiveTests {
     struct FilesClientItemArchiveTests: FilesClientLiveHarness {
         @Test
-        func extractZipHitsPlainAPIExtractPathNotAPIFilesExtract() async throws {
+        func extractZipPostsTheArchivePathToTheZipExtractRoute() async throws {
             let json = try FilesClientFixture.itemMutationCompressedBundleDirectory.string()
             stub(statusCode: 201, body: Data(json.utf8))
             StubURLProtocol.capturedRequest = nil
@@ -162,9 +162,10 @@ extension FilesClientLiveTests {
         @Test
         func anNDJSONStreamWithoutADoneLineIsADecodingError() throws {
             let data = try FilesClientFixture.itemMutationArchiveStartLine.data()
-            #expect(throws: FilesClientError.self) {
+            let error = #expect(throws: FilesClientError.self) {
                 _ = try FilesService.decodeStreamedOperation(FilesService.CompressItemEnvelope.self, from: data)
             }
+            #expect(error?.isDecoding == true)
         }
     }
 }

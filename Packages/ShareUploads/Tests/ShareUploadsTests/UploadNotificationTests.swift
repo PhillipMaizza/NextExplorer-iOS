@@ -30,11 +30,11 @@ struct UploadNotificationTests {
 
     @Test("A clean batch says where the files went and counts them")
     func allUploaded() {
-        let one = english { UploadNotification(outcome: outcome(uploaded: 1)) }
-        let many = english { UploadNotification(outcome: outcome(uploaded: 3)) }
-        #expect(one.title == "Upload finished")
-        #expect(one.body == "1 file uploaded to “2026”.")
-        #expect(many.body == "3 files uploaded to “2026”.")
+        let one = UploadNotification(outcome: outcome(uploaded: 1))
+        let many = UploadNotification(outcome: outcome(uploaded: 3))
+        #expect(one.title == L10n.ShareUpload.notificationDoneTitle)
+        #expect(one.body == L10n.ShareUpload.notificationDoneBody(1, Constants.folder))
+        #expect(many.body == L10n.ShareUpload.notificationDoneBody(3, Constants.folder))
         #expect(!many.canRetry)
         #expect(many.subtitle == TestHost.server)
     }
@@ -51,24 +51,24 @@ struct UploadNotificationTests {
     @Test("The title says some files failed only when others succeeded, and all failed when none did")
     func titles() {
         let failure = [FailedUpload(name: TestFile.aPhoto, cause: .network)]
-        let some = english { UploadNotification(outcome: outcome(uploaded: 2, failures: failure)) }
-        let none = english { UploadNotification(outcome: outcome(uploaded: 0, failures: failure)) }
-        #expect(some.title == "Some files didn’t upload")
-        #expect(none.title == "Upload failed")
+        let some = UploadNotification(outcome: outcome(uploaded: 2, failures: failure))
+        let none = UploadNotification(outcome: outcome(uploaded: 0, failures: failure))
+        #expect(some.title == L10n.ShareUpload.notificationFailedTitle)
+        #expect(none.title == L10n.ShareUpload.notificationAllFailedTitle)
     }
 
-    @Test("Each cause gets its own advice, with the failed names listed")
-    func causeAwareBody() {
-        func body(_ cause: UploadFailureCause, count: Int = 1) -> String {
-            let failures = (1 ... count).map { FailedUpload(name: "f\($0).jpg", cause: cause) }
-            return english { UploadNotification(outcome: outcome(uploaded: 0, failures: failures)).body }
-        }
-        #expect(body(.unauthorized) == "1 file wasn’t uploaded. Sign in, then try again.\nf1.jpg")
-        #expect(body(.forbidden).contains("permission"))
-        #expect(body(.serverFull).contains("out of storage"))
-        #expect(body(.network).contains("connection failed"))
-        #expect(body(.other) == "1 file couldn’t be uploaded.\nf1.jpg")
-        #expect(body(.network, count: 2).hasPrefix("2 files weren’t uploaded."))
+    @Test("Each cause gets its own advice, with the failed name below it", arguments: [
+        (UploadFailureCause.unauthorized, L10n.ShareUpload.failureUnauthorized(1)),
+        (.forbidden, L10n.ShareUpload.failureForbidden(1)),
+        (.serverFull, L10n.ShareUpload.failureServerFull(1)),
+        (.tooLarge, L10n.ShareUpload.failureTooLarge(1)),
+        (.network, L10n.ShareUpload.failureNetwork(1)),
+        (.other, L10n.ShareUpload.failureOther(1)),
+    ])
+    func causeAwareBody(cause: UploadFailureCause, advice: String) {
+        let failures = [FailedUpload(name: TestFile.aPhoto, cause: cause)]
+        #expect(UploadNotification(outcome: outcome(uploaded: 0, failures: failures)).body
+            == "\(advice)\n\(TestFile.aPhoto)")
     }
 
     @Test("Mixed causes get one line each and a long name list is cut with a count")
@@ -83,8 +83,8 @@ struct UploadNotificationTests {
         let notification = english { UploadNotification(outcome: outcome(uploaded: 0, failures: failures)) }
         let lines = notification.body.components(separatedBy: "\n")
         #expect(lines.count == 3)
-        #expect(lines[0].hasPrefix("1 file wasn’t uploaded. Sign in, then try again."))
-        #expect(lines[1].hasPrefix("4 files weren’t uploaded."))
+        #expect(lines[0] == english { L10n.ShareUpload.failureUnauthorized(1) })
+        #expect(lines[1] == english { L10n.ShareUpload.failureNetwork(4) })
         #expect(lines[2] == "a.jpg, b.jpg, c.jpg, and 2 more")
     }
 
@@ -144,18 +144,18 @@ struct UploadNotificationTests {
         let center = RecordingCenter()
         let failures = [FailedUpload(name: TestFile.aPhoto, cause: .network)]
 
-        english { UploadNotifier.posting(to: center.center).batchFinished(outcome(uploaded: 1, failures: failures)) }
-        english { UploadNotifier.posting(to: center.center).batchFinished(outcome(uploaded: 2)) }
+        UploadNotifier.posting(to: center.center).batchFinished(outcome(uploaded: 1, failures: failures))
+        UploadNotifier.posting(to: center.center).batchFinished(outcome(uploaded: 2))
 
         let requests = center.requests
         #expect(requests.map(\.identifier) == [TestUpload.batchID, TestUpload.batchID])
-        #expect(requests[0].content.title == "Some files didn’t upload")
+        #expect(requests[0].content.title == L10n.ShareUpload.notificationFailedTitle)
         #expect(requests[0].content.categoryIdentifier == UploadNotificationIdentifier.failedCategory)
         #expect(requests[0].content.subtitle == TestHost.server)
         #expect(requests[0].content.threadIdentifier == TestUpload.accountID)
         #expect(requests[0].content.userInfo[UploadNotificationKey.batchID] as? String == TestUpload.batchID)
-        #expect(requests[1].content.title == "Upload finished")
-        #expect(requests[1].content.body == "2 files uploaded to “2026”.")
+        #expect(requests[1].content.title == L10n.ShareUpload.notificationDoneTitle)
+        #expect(requests[1].content.body == L10n.ShareUpload.notificationDoneBody(2, Constants.folder))
         #expect(requests[1].content.categoryIdentifier == UploadNotificationIdentifier.doneCategory)
         #expect(center.categorySets.count == 2, "the categories are registered before each post")
     }
@@ -164,24 +164,24 @@ struct UploadNotificationTests {
     func postsTheRetryFailure() {
         let center = RecordingCenter()
 
-        english { UploadNotifier.postRetryFailed(.nothingToSend, using: center.center) }
-        english { UploadNotifier.postRetryFailed(.needsSignIn, using: center.center) }
+        UploadNotifier.postRetryFailed(.nothingToSend, using: center.center)
+        UploadNotifier.postRetryFailed(.needsSignIn, using: center.center)
 
         let requests = center.requests
         #expect(requests.map(\.identifier) == Array(
             repeating: UploadNotificationIdentifier.retryFailureNotification,
             count: 2
         ))
-        #expect(requests.map(\.content.title) == ["Couldn’t try again", "Couldn’t try again"])
+        #expect(requests.map(\.content.title) == [L10n.ShareUpload.retryFailedTitle, L10n.ShareUpload.retryFailedTitle])
         #expect(requests.map(\.content.body) == [
-            "Open NextExplorer and share the files again.",
-            "Sign in to NextExplorer, then tap Try again.",
+            L10n.ShareUpload.retryFailedBody,
+            L10n.ShareUpload.retrySignInBody,
         ])
     }
 
     // MARK: Delegate
 
-    @Test("Retry restarts the batch, a tap opens the folder, a dismissal does nothing; no file is deleted by any")
+    @Test("Retry restarts the batch, a tap opens the folder, a dismissal does nothing")
     func decisions() {
         let info: [AnyHashable: Any] = [
             UploadNotificationKey.batchID: TestUpload.batchID,
@@ -291,4 +291,8 @@ struct UploadNotificationTests {
         }
         #expect(ranOnMain)
     }
+}
+
+private enum Constants {
+    static let folder = "2026"
 }

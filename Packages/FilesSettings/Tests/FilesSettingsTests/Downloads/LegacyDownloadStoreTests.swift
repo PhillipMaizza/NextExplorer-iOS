@@ -324,7 +324,7 @@ struct LegacyDownloadStoreTests {
         #expect(sandbox.store.ownerScope(TestAccountID.alice) == Constants.scopeA)
     }
 
-    @Test("Removing an account a second time, or one never recorded, removes nothing else")
+    @Test("Removing an account that was never recorded removes nothing else")
     func removeUnknownAccountIsSafe() throws {
         let sandbox = Sandbox()
         defer { sandbox.cleanUp() }

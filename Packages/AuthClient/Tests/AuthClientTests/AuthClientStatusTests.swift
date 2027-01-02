@@ -27,9 +27,10 @@ struct AuthClientStatusTests: AuthClientLiveHarness {
             let url = try #require(request.url)
             return try (Data(TestFailure.notJSON.utf8), response(statusCode: 200, url: url))
         }
-        await #expect(throws: AuthClientError.self) {
+        let error = await #expect(throws: AuthClientError.self) {
             _ = try await client.fetchStatus(serverURL)
         }
+        #expect(error?.isDecoding == true)
     }
 
     @Test("fetchStatus unexpected error: server 500 maps to AuthClientError.server")

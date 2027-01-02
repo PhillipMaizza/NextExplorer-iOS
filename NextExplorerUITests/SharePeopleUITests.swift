@@ -87,7 +87,7 @@
 
         private func expectAboveTheKeyboard(_ element: XCUIElement, in app: XCUIApplication) {
             XCTAssertTrue(element.exists)
-            guard app.keyboards.firstMatch.exists else { return }
+            XCTAssertTrue(app.keyboards.firstMatch.waitToAppear())
             XCTAssertLessThanOrEqual(element.frame.maxY, app.keyboards.firstMatch.frame.minY)
         }
     }

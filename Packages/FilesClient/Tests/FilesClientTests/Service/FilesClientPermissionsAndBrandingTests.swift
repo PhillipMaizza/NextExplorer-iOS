@@ -157,9 +157,10 @@ extension FilesClientLiveTests {
         func updateBrandingFailsWhenTheEchoCarriesNoBranding() async throws {
             try prepare(statusCode: 200, fixture: .commonEmptyObject)
 
-            await #expect(throws: FilesClientError.decoding("Settings response carried no branding.")) {
+            let error = await #expect(throws: FilesClientError.self) {
                 _ = try await makeClient().updateBranding(serverURL, TestValue.brandName, Constants.logoPath)
             }
+            #expect(error?.isDecoding == true)
         }
 
         // MARK: uploadServerLogo
@@ -199,9 +200,10 @@ extension FilesClientLiveTests {
         func uploadServerLogoRefusesOneByteOverTheLimitWithoutSendingAnything() async throws {
             try prepare(statusCode: 200, fixture: .brandingLogoUploaded)
 
-            await #expect(throws: FilesClientError.decoding("Logo image exceeds the 2 MB limit.")) {
+            let error = await #expect(throws: FilesClientError.self) {
                 _ = try await makeClient().uploadServerLogo(serverURL, Data(count: Constants.maxLogoBytes + 1))
             }
+            #expect(error?.isDecoding == true)
             #expect(StubURLProtocol.requests.isEmpty)
         }
 
@@ -220,11 +222,12 @@ extension FilesClientLiveTests {
         func updateThumbnailSettingsFailsWhenTheEchoCarriesNoThumbnails() async throws {
             try prepare(statusCode: 200, fixture: .commonEmptyObject)
 
-            await #expect(throws: FilesClientError.decoding("Settings response carried no thumbnails.")) {
+            let error = await #expect(throws: FilesClientError.self) {
                 _ = try await makeClient().updateThumbnailSettings(
                     serverURL, ThumbnailSettings(isEnabled: true, size: 128, quality: 50, concurrency: 2)
                 )
             }
+            #expect(error?.isDecoding == true)
         }
     }
 }

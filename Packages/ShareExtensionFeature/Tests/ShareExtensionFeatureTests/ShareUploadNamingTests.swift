@@ -84,7 +84,7 @@ extension ShareUploadFeatureTests {
         }
 
         @Test
-        func namesCannotChangeOnceTheFilesArePreparing() async {
+        func namesCannotChangeOnceTheUploadStarted() async {
             let renames = LockIsolated<[[Int: String]]>([])
             let store = await readyStore(renames: renames)
             await uploadCleanly(store, count: 2)

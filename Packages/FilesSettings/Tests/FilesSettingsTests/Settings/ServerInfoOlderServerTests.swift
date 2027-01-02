@@ -3,6 +3,7 @@ import CoreModels
 @testable import FilesSettings
 import FilesSupportTestSupport
 import Foundation
+import Localization
 import Testing
 import TestUtils
 
@@ -29,23 +30,23 @@ struct ServerInfoOlderServerTests {
         NoteCase(
             version: ServerVersion(3, 1, 0),
             category: .trash,
-            note: "Needs 4.0.0"
+            note: L10n.Settings.serverNeeds("4.0.0")
         ),
         NoteCase(
             version: ServerVersion(3, 1, 0),
             category: .versions,
-            note: "Needs 4.0.0"
+            note: L10n.Settings.serverNeeds("4.0.0")
         ),
         NoteCase(
             version: ServerVersion(3, 1, 0),
             category: .activity,
-            note: "Needs 4.0.0"
+            note: L10n.Settings.serverNeeds("4.0.0")
         ),
         NoteCase(version: ServerVersion(3, 1, 0), category: .folderSize, note: nil),
         NoteCase(
             version: ServerVersion(2, 2, 7),
             category: .folderSize,
-            note: "Needs 3.0.0"
+            note: L10n.Settings.serverNeeds("3.0.0")
         ),
         NoteCase(version: ServerVersion(3, 1, 0), category: .thumbnails, note: nil),
         NoteCase(version: ServerVersion(4, 0, 0), category: .trash, note: nil),

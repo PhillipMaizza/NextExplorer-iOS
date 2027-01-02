@@ -164,8 +164,8 @@ struct ItemInspectorFeatureTests {
         }
     }
 
-    @Test("Info in Favorites and at the root of Browse load side by side, and neither cancels the other")
-    func favoritesAndTheBrowseRootLoadSideBySide() async {
+    @Test("Closing Info at the root of Browse leaves the load in Favorites running")
+    func closingInfoAtTheRootLeavesTheFavoritesLoadRunning() async {
         let fresh = metadata(of: report, size: report.size)
         let gate = AsyncGate()
         let store = TestStore(initialState: InspectorPair.State()) { InspectorPair() } withDependencies: {

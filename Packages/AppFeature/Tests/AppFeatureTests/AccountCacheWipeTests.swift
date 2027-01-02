@@ -212,11 +212,17 @@ struct AccountCacheWipeTests {
         pending.add(TestAccountID.alice)
         var authClient = AuthClient.previewValue
         authClient.listSessionsOrThrow = { throw AuthClientError.keychain(String(describing: KeychainFailure())) }
+        let counters = Counters()
 
-        await makeWipe(directory: directory, pending: pending).finishPending(authClient: authClient)
+        await makeWipe(directory: directory, pending: pending, counters: counters)
+            .finishPending(authClient: authClient)
 
         #expect(directory.bound(to: TestAccountID.alice).read(serverURL: Fixture.server, path: TestFolder.docs) != nil)
         #expect(pending.accounts() == [TestAccountID.alice])
+        #expect(counters.previewClears.value.isEmpty)
+        #expect(counters.offlineRemovals.value.isEmpty)
+        #expect(counters.savedEarlierRemovals.value.isEmpty)
+        #expect(counters.uploadThumbnailClears.value.isEmpty)
     }
 
     @Test("the launch pass wipes a signed out account's leftovers but never a re added live account")

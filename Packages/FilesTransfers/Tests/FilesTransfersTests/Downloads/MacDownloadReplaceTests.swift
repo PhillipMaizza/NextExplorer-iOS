@@ -27,8 +27,8 @@
             try Data(TestFile.aText.utf8).write(to: destination)
             defer { try? FileManager.default.removeItem(at: destination) }
 
-            #expect(throws: (any Error).self) { try MacDownloadSaving.copy(missing, to: destination) }
-            #expect(throws: (any Error).self) { try MacDownloadSaving.move(missing, to: destination) }
+            #expect(throws: CocoaError.self) { try MacDownloadSaving.copy(missing, to: destination) }
+            #expect(throws: CocoaError.self) { try MacDownloadSaving.move(missing, to: destination) }
             #expect(try Data(contentsOf: destination) == Data(TestFile.aText.utf8))
         }
     }

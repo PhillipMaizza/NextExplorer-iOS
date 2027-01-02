@@ -35,7 +35,8 @@ struct SessionCookieStoreAccountTests: SessionCookieStoreSupport {
         let switched = try #require(try store.setActive(id: credsA.accountID))
         #expect(switched.accountID == credsA.accountID)
         #expect(store.activeCredentials()?.accountID == credsA.accountID)
-        #expect(cookieStorage.cookies(for: serverA)?.contains { $0.value == "aaa" } == true)
+        #expect(cookieStorage.cookies(for: serverA)?
+            .contains { $0.value == SessionCookieConstants.firstCookieValue } == true)
     }
 
     @Test("switching between two users of one server replaces the HttpOnly cookie the last sign in left")
@@ -86,7 +87,8 @@ struct SessionCookieStoreAccountTests: SessionCookieStoreSupport {
         let next = try #require(try store.remove(id: credsB.accountID))
         #expect(next.accountID == credsA.accountID)
         #expect(store.allSessions().count == 1)
-        #expect(cookieStorage.cookies(for: serverB)?.contains { $0.value == "bbb" } != true)
+        #expect(cookieStorage.cookies(for: serverB)?
+            .contains { $0.value == SessionCookieConstants.secondCookieValue } != true)
     }
 
     @Test("a keychain write that fails stops a switch or a removal and leaves cookies and the stored set alone")
@@ -107,12 +109,13 @@ struct SessionCookieStoreAccountTests: SessionCookieStoreSupport {
         failing.save = { _, _ in throw CocoaError(.fileWriteUnknown) }
         let store = makeStore(keychainClient: failing)
 
-        #expect(throws: (any Error).self) { try store.setActive(id: credsA.accountID) }
-        #expect(throws: (any Error).self) { try store.remove(id: credsB.accountID) }
+        #expect(throws: CocoaError.self) { try store.setActive(id: credsA.accountID) }
+        #expect(throws: CocoaError.self) { try store.remove(id: credsB.accountID) }
 
         #expect(healthy.activeCredentials()?.accountID == credsB.accountID)
         #expect(healthy.allSessions().count == 2)
-        #expect(cookieStorage.cookies(for: serverB)?.contains { $0.value == "bbb" } == true)
+        #expect(cookieStorage.cookies(for: serverB)?
+            .contains { $0.value == SessionCookieConstants.secondCookieValue } == true)
     }
 
     // MARK: - clearAll

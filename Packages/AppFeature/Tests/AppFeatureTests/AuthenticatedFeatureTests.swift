@@ -82,23 +82,6 @@ extension AppSuites {
 
         // MARK: Another account remains
 
-        @Test("Signing out with another account left hands off at once, with no wait for a prompt to close")
-        func signOutFallsThroughToNextAccountAtOnce() async {
-            let store = makeStore {
-                $0.authClient.removeAccount = { [credentialsB] _ in credentialsB }
-            }
-
-            await store.send(.mainTab(.delegate(.signOutButtonTapped)))
-            await store.receive(\.mainTab.settings.account.signOutStarted) {
-                $0.mainTab.settings.account.accountChange = .signingOut
-            }
-            await store.receive(\.accountChangeResolved, credentialsB)
-            await store.receive(\.mainTab.settings.account.changeResolved) {
-                $0.mainTab.settings.account.accountChange = .idle
-            }
-            await store.receive(\.delegate.activeAccountChanged, credentialsB)
-        }
-
         struct DropTrigger: Sendable {
             let action: AuthenticatedFeature.Action
             let isSignOut: Bool

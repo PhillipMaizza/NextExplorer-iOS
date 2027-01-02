@@ -174,6 +174,11 @@ struct PreviewDownloadCoordinatorTests {
         let outcome = await only.result
 
         #expect(throws: CancellationError.self) { try outcome.get() }
-        #expect(try await coordinator.run(forFileAt: target) { target } == fileA)
+        let restarts = LockIsolated(0)
+        #expect(try await coordinator.run(forFileAt: target) {
+            restarts.withValue { $0 += 1 }
+            return target
+        } == fileA)
+        #expect(restarts.value == 1)
     }
 }

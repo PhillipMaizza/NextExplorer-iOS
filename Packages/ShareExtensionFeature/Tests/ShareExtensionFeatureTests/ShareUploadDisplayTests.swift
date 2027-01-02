@@ -46,12 +46,14 @@ struct ShareUploadDisplayTests {
         #expect((makeState(phase: phase).subtitle != nil) == hasSubtitle)
     }
 
-    @Test("A folder shows by its path, and an empty one invites choosing", arguments: ["", SampleName.photos])
-    func destinationPresentation(_ destination: String) {
+    @Test("A folder shows by its path, and an empty one invites choosing", arguments: [
+        ("", L10n.ShareUpload.folderChoose, L10n.ShareUpload.folderChoose),
+        (SampleName.photos, SampleName.photos, L10n.Common.change),
+    ])
+    func destinationPresentation(destination: String, label: String, button: String) {
         let state = makeState(phase: .ready, destination: destination)
-        let isEmpty = destination.isEmpty
-        #expect(state.destinationLabel == (isEmpty ? L10n.ShareUpload.folderChoose : destination))
-        #expect(state.folderButtonTitle == (isEmpty ? L10n.ShareUpload.folderChoose : L10n.Common.change))
+        #expect(state.destinationLabel == label)
+        #expect(state.folderButtonTitle == button)
     }
 
     #if os(macOS)

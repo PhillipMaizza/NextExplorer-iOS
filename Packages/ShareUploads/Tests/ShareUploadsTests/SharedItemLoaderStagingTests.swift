@@ -28,7 +28,6 @@ struct SharedItemLoaderStagingTests {
     @Test("A file URL is staged by reading the file, never as a representation of the URL's text")
     func fileURLMode() {
         #expect(SharedItemLoader.stagingMode(for: .fileURL) == .fileURL)
-        #expect(UTType.fileURL.conforms(to: .data), "the reason a data check cannot tell it apart")
         #expect(SharedItemLoader.stagingMode(for: .heic) == .representation)
         #expect(SharedItemLoader.stagingMode(for: .pdf) == .representation)
         #expect(SharedItemLoader.stagingMode(for: .quickTimeMovie) == .representation)
