@@ -5,6 +5,7 @@ public final class HeldCall: Sendable {
     private struct State {
         var count = 0
         var hasEnded = false
+        var heldCalls = Int.max
         var failure: (any Error)?
         var waiter: (count: Int, continuation: CheckedContinuation<Bool, Never>)?
     }
@@ -19,17 +20,24 @@ public final class HeldCall: Sendable {
     }
 
     public func callAsFunction() async throws {
-        let waiter = state.withLock { state -> CheckedContinuation<Bool, Never>? in
+        let (number, waiter) = state.withLock { state -> (Int, CheckedContinuation<Bool, Never>?) in
             state.count += 1
-            guard let waiter = state.waiter, state.count >= waiter.count else { return nil }
+            guard let waiter = state.waiter, state.count >= waiter.count else { return (state.count, nil) }
             state.waiter = nil
-            return waiter.continuation
+            return (state.count, waiter.continuation)
         }
         waiter?.resume(returning: true)
+        if number > state.withLock({ $0.heldCalls }) {
+            return
+        }
         try await gate.wait()
         if let failure = state.withLock({ $0.failure }) {
             throw failure
         }
+    }
+
+    func letLaterCallsThrough() {
+        state.withLock { $0.heldCalls = 1 }
     }
 
     func answer(failure: (any Error)? = nil) {

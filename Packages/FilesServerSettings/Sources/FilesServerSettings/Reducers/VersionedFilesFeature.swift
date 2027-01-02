@@ -282,12 +282,13 @@ public struct VersionedFilesFeature {
 
             case let .deleteSelectedButtonTapped(fileID):
                 let ids = (state.details[fileID]?.versions ?? []).map(\.id).filter { state.chosen(fileID).contains($0) }
-                guard !ids.isEmpty else { return .none }
+                guard !ids.isEmpty, !state.isWorking else { return .none }
                 state.confirmation = .selected(fileID: fileID, versionIDs: ids)
                 return .none
 
             case let .deleteAllButtonTapped(fileID):
-                guard let versions = state.details[fileID]?.versions, !versions.isEmpty else { return .none }
+                guard let versions = state.details[fileID]?.versions, !versions.isEmpty,
+                      !state.isWorking else { return .none }
                 state.confirmation = .all(fileID: fileID, versionIDs: versions.map(\.id))
                 return .none
 

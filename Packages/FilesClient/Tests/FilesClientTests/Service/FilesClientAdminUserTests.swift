@@ -30,7 +30,7 @@ extension FilesClientLiveTests {
             expectNoBody()
             #expect(users.map(\.id) == ["u1", "2"])
             #expect(users[0].username == TestUser.alice)
-            #expect(users[0].email == "alice@example.com")
+            #expect(users[0].email == TestUser.aliceEmail)
             #expect(users[0].displayName == Constants.displayName)
             #expect(users[0].isAdmin)
             #expect(users[0].isEmailVerified)

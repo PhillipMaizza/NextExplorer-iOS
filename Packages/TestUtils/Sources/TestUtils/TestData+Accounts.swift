@@ -14,6 +14,7 @@ public enum TestAccount {
 
 public enum TestUser {
     public static let alice = "alice"
+    public static let aliceEmail = "alice@example.com"
     public static let bob = "bob"
     public static let jane = "jane"
     /// The account name the second factor tests sign in with.
