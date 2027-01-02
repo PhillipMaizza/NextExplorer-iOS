@@ -71,7 +71,7 @@ browse.actionVersions	الإصدارات
 browse.actionShowAllVersions	عرض كل الإصدارات
 browse.downloadAsTitle#zero	تنزيل %lld عنصر بصيغة
 browse.downloadAsTitle#one	تنزيل %lld عنصر بصيغة
-browse.downloadAsTitle#two	تنزيل عنصرين (%lld) بصيغة
+browse.downloadAsTitle#two	تنزيل عنصرين بصيغة
 browse.downloadAsTitle#few	تنزيل %lld عناصر بصيغة
 browse.downloadAsTitle#many	تنزيل %lld عنصرًا بصيغة
 browse.downloadAsTitle#other	تنزيل %lld عنصر بصيغة
@@ -97,7 +97,7 @@ browse.deleteConfirmTitle	حذف؟
 browse.deleteConfirmOne	حذف ‏«%@»؟
 browse.deleteConfirmMany#zero	حذف %lld عنصر؟
 browse.deleteConfirmMany#one	حذف %lld عنصر؟
-browse.deleteConfirmMany#two	حذف عنصرين (%lld)؟
+browse.deleteConfirmMany#two	حذف عنصرين؟
 browse.deleteConfirmMany#few	حذف %lld عناصر؟
 browse.deleteConfirmMany#many	حذف %lld عنصرًا؟
 browse.deleteConfirmMany#other	حذف %lld عنصر؟
@@ -105,7 +105,7 @@ browse.deleteMessage	لا يمكن التراجع عن هذا الإجراء.
 browse.deleteLinkedSharesOne	يؤدي هذا أيضًا إلى إزالة رابط مشاركة واحد يشير إلى هنا.
 browse.deleteLinkedSharesMany#zero	يؤدي هذا أيضًا إلى إزالة %lld رابط مشاركة يشير إلى هنا.
 browse.deleteLinkedSharesMany#one	يؤدي هذا أيضًا إلى إزالة %lld رابط مشاركة يشير إلى هنا.
-browse.deleteLinkedSharesMany#two	يؤدي هذا أيضًا إلى إزالة رابطَي مشاركة (%lld) يشيران إلى هنا.
+browse.deleteLinkedSharesMany#two	يؤدي هذا أيضًا إلى إزالة رابطَي مشاركة يشيران إلى هنا.
 browse.deleteLinkedSharesMany#few	يؤدي هذا أيضًا إلى إزالة %lld روابط مشاركة تشير إلى هنا.
 browse.deleteLinkedSharesMany#many	يؤدي هذا أيضًا إلى إزالة %lld رابط مشاركة يشير إلى هنا.
 browse.deleteLinkedSharesMany#other	يؤدي هذا أيضًا إلى إزالة %lld رابط مشاركة يشير إلى هنا.
@@ -134,13 +134,13 @@ browse.destinationPickerRecent	الأخيرة
 browse.destinationPickerReplaceTitle	أي ملف تريد استبداله؟
 browse.destinationPickerMoveItems#zero	نقل %lld عنصر
 browse.destinationPickerMoveItems#one	نقل %lld عنصر
-browse.destinationPickerMoveItems#two	نقل عنصرين (%lld)
+browse.destinationPickerMoveItems#two	نقل عنصرين
 browse.destinationPickerMoveItems#few	نقل %lld عناصر
 browse.destinationPickerMoveItems#many	نقل %lld عنصرًا
 browse.destinationPickerMoveItems#other	نقل %lld عنصر
 browse.destinationPickerCopyItems#zero	نسخ %lld عنصر
 browse.destinationPickerCopyItems#one	نسخ %lld عنصر
-browse.destinationPickerCopyItems#two	نسخ عنصرين (%lld)
+browse.destinationPickerCopyItems#two	نسخ عنصرين
 browse.destinationPickerCopyItems#few	نسخ %lld عناصر
 browse.destinationPickerCopyItems#many	نسخ %lld عنصرًا
 browse.destinationPickerCopyItems#other	نسخ %lld عنصر
@@ -154,7 +154,7 @@ browse.actionMove	نقل
 browse.actionPaste	لصق
 browse.actionPasteCount#zero	لصق %lld عنصر
 browse.actionPasteCount#one	لصق %lld عنصر
-browse.actionPasteCount#two	لصق عنصرين (%lld)
+browse.actionPasteCount#two	لصق عنصرين
 browse.actionPasteCount#few	لصق %lld عناصر
 browse.actionPasteCount#many	لصق %lld عنصرًا
 browse.actionPasteCount#other	لصق %lld عنصر
@@ -184,7 +184,7 @@ browse.transferConflictMessageOne	‏«%@» موجود بالفعل في هذا 
 browse.transferConflictMessageNamed	إنه موجود بالفعل في هذا المجلد.
 browse.transferConflictMessageMany#zero	يوجد بالفعل %lld عنصر في هذا المجلد.
 browse.transferConflictMessageMany#one	يوجد بالفعل %lld عنصر في هذا المجلد.
-browse.transferConflictMessageMany#two	يوجد بالفعل عنصران (%lld) في هذا المجلد.
+browse.transferConflictMessageMany#two	يوجد بالفعل عنصران في هذا المجلد.
 browse.transferConflictMessageMany#few	توجد بالفعل %lld عناصر في هذا المجلد.
 browse.transferConflictMessageMany#many	يوجد بالفعل %lld عنصرًا في هذا المجلد.
 browse.transferConflictMessageMany#other	يوجد بالفعل %lld عنصر في هذا المجلد.
@@ -237,7 +237,7 @@ uploads.destinationConfirm	الرفع إلى هنا
 uploads.reviewTitleOne	رفع ملف واحد
 uploads.reviewTitleMany#zero	رفع %lld ملف
 uploads.reviewTitleMany#one	رفع %lld ملف
-uploads.reviewTitleMany#two	رفع ملفين (%lld)
+uploads.reviewTitleMany#two	رفع ملفين
 uploads.reviewTitleMany#few	رفع %lld ملفات
 uploads.reviewTitleMany#many	رفع %lld ملفًا
 uploads.reviewTitleMany#other	رفع %lld ملف
@@ -254,7 +254,7 @@ uploads.reviewInsecureNetworkNotice	متصل عبر http. إذا كان هذا �
 uploads.stagingFailed	تعذّرت قراءة هذه الملفات.
 uploads.stagingSkipped#zero	تعذّر تحضير %lld عنصر وتم استبعادها.
 uploads.stagingSkipped#one	تعذّر تحضير %lld عنصر وتم استبعاده.
-uploads.stagingSkipped#two	تعذّر تحضير عنصرين (%lld) وتم استبعادهما.
+uploads.stagingSkipped#two	تعذّر تحضير عنصرين وتم استبعادهما.
 uploads.stagingSkipped#few	تعذّر تحضير %lld عناصر وتم استبعادها.
 uploads.stagingSkipped#many	تعذّر تحضير %lld عنصرًا وتم استبعادها.
 uploads.stagingSkipped#other	تعذّر تحضير %lld عنصر وتم استبعادها.
@@ -265,7 +265,7 @@ uploads.statusWaiting	في الانتظار
 uploads.barTitleOne	جارٍ رفع %@
 uploads.barTitleMany#zero	جارٍ رفع %lld ملف
 uploads.barTitleMany#one	جارٍ رفع %lld ملف
-uploads.barTitleMany#two	جارٍ رفع ملفين (%lld)
+uploads.barTitleMany#two	جارٍ رفع ملفين
 uploads.barTitleMany#few	جارٍ رفع %lld ملفات
 uploads.barTitleMany#many	جارٍ رفع %lld ملفًا
 uploads.barTitleMany#other	جارٍ رفع %lld ملف
@@ -279,7 +279,7 @@ uploads.barFailedMany#other	فشلت عمليات الرفع: %lld
 uploads.complete	اكتمل الرفع
 uploads.completeMany#zero	تم رفع %lld ملف
 uploads.completeMany#one	تم رفع %lld ملف
-uploads.completeMany#two	تم رفع ملفين (%lld)
+uploads.completeMany#two	تم رفع ملفين
 uploads.completeMany#few	تم رفع %lld ملفات
 uploads.completeMany#many	تم رفع %lld ملفًا
 uploads.completeMany#other	تم رفع %lld ملف
@@ -330,13 +330,13 @@ shared.filterAll	الكل
 shared.filterAnyone	أي شخص
 shared.daysLeft#zero	متبقٍ %lld يوم
 shared.daysLeft#one	متبقٍ %lld يوم
-shared.daysLeft#two	متبقٍ يومان (%lld)
+shared.daysLeft#two	متبقٍ يومان
 shared.daysLeft#few	متبقية %lld أيام
 shared.daysLeft#many	متبقٍ %lld يومًا
 shared.daysLeft#other	متبقٍ %lld يوم
 shared.itemCount#zero	%lld عنصر
 shared.itemCount#one	%lld عنصر
-shared.itemCount#two	عنصران (%lld)
+shared.itemCount#two	عنصران
 shared.itemCount#few	%lld عناصر
 shared.itemCount#many	%lld عنصرًا
 shared.itemCount#other	%lld عنصر
@@ -371,19 +371,19 @@ shared.fromSharer	من %@
 shared.statusStep	%1$@ · %2$@
 shared.shareCount#zero	%lld رابط
 shared.shareCount#one	%lld رابط
-shared.shareCount#two	رابطان (%lld)
+shared.shareCount#two	رابطان
 shared.shareCount#few	%lld روابط
 shared.shareCount#many	%lld رابطًا
 shared.shareCount#other	%lld رابط
 shared.peopleCount#zero	%lld شخص
 shared.peopleCount#one	%lld شخص
-shared.peopleCount#two	شخصان (%lld)
+shared.peopleCount#two	شخصان
 shared.peopleCount#few	%lld أشخاص
 shared.peopleCount#many	%lld شخصًا
 shared.peopleCount#other	%lld شخص
 shared.downloadCount#zero	%lld تنزيل
 shared.downloadCount#one	%lld تنزيل
-shared.downloadCount#two	تنزيلان (%lld)
+shared.downloadCount#two	تنزيلان
 shared.downloadCount#few	%lld تنزيلات
 shared.downloadCount#many	%lld تنزيلًا
 shared.downloadCount#other	%lld تنزيل
@@ -394,7 +394,7 @@ shared.copiedFolderZip	تم نسخ رابط ZIP للمجلد
 shared.copiedDirectFile	تم نسخ رابط الملف المباشر
 shared.filteredByPeople#zero	تمت التصفية حسب %lld شخص
 shared.filteredByPeople#one	تمت التصفية حسب %lld شخص
-shared.filteredByPeople#two	تمت التصفية حسب شخصين (%lld)
+shared.filteredByPeople#two	تمت التصفية حسب شخصين
 shared.filteredByPeople#few	تمت التصفية حسب %lld أشخاص
 shared.filteredByPeople#many	تمت التصفية حسب %lld شخصًا
 shared.filteredByPeople#other	تمت التصفية حسب %lld شخص
@@ -773,7 +773,7 @@ browse.searchTooShort	اكتب %lld أحرف على الأقل للبحث في �
 browse.searchStoppedEarly	توقف البحث عند حده الزمني. هذه هي النتائج التي عُثر عليها حتى الآن.
 browse.searchFirstOnly#zero	تُعرض أول %lld نتيجة.
 browse.searchFirstOnly#one	تُعرض أول %lld نتيجة.
-browse.searchFirstOnly#two	تُعرض أول نتيجتين (%lld).
+browse.searchFirstOnly#two	تُعرض أول نتيجتين.
 browse.searchFirstOnly#few	تُعرض أول %lld نتائج.
 browse.searchFirstOnly#many	تُعرض أول %lld نتيجة.
 browse.searchFirstOnly#other	تُعرض أول %lld نتيجة.
@@ -799,8 +799,8 @@ common.copy	نسخ
 common.copied	تم النسخ
 favorites.accessibilityBadge	مفضّل
 favorites.removeFailedCount#zero	تعذّرت إزالة %lld من المفضلة
-favorites.removeFailedCount#one	تعذّرت إزالة عنصر مفضل واحد (%lld)
-favorites.removeFailedCount#two	تعذّرت إزالة عنصرين مفضلين (%lld)
+favorites.removeFailedCount#one	تعذّرت إزالة عنصر مفضل واحد
+favorites.removeFailedCount#two	تعذّرت إزالة عنصرين مفضلين
 favorites.removeFailedCount#few	تعذّرت إزالة %lld عناصر مفضلة
 favorites.removeFailedCount#many	تعذّرت إزالة %lld عنصرًا مفضلًا
 favorites.removeFailedCount#other	تعذّرت إزالة %lld عنصر مفضل
@@ -907,7 +907,7 @@ browse.actionCut	قص
 browse.clipboardCutOne	‏%@ جاهز للنقل
 browse.clipboardCutMany#zero	‏%lld عنصر جاهز للنقل
 browse.clipboardCutMany#one	‏%lld عنصر جاهز للنقل
-browse.clipboardCutMany#two	‏عنصران (%lld) جاهزان للنقل
+browse.clipboardCutMany#two	‏عنصران جاهزان للنقل
 browse.clipboardCutMany#few	‏%lld عناصر جاهزة للنقل
 browse.clipboardCutMany#many	‏%lld عنصرًا جاهزًا للنقل
 browse.clipboardCutMany#other	‏%lld عنصر جاهز للنقل
@@ -942,14 +942,14 @@ downloadQueue.barFailedMany#other	فشلت التنزيلات: %lld
 downloadQueue.barTitleOne	جارٍ تنزيل %@
 downloadQueue.barTitleMany#zero	جارٍ تنزيل %lld عنصر
 downloadQueue.barTitleMany#one	جارٍ تنزيل %lld عنصر
-downloadQueue.barTitleMany#two	جارٍ تنزيل عنصرين (%lld)
+downloadQueue.barTitleMany#two	جارٍ تنزيل عنصرين
 downloadQueue.barTitleMany#few	جارٍ تنزيل %lld عناصر
 downloadQueue.barTitleMany#many	جارٍ تنزيل %lld عنصرًا
 downloadQueue.barTitleMany#other	جارٍ تنزيل %lld عنصر
 downloadQueue.savedOne	تم الحفظ في التنزيلات
 downloadQueue.savedMany#zero	تم حفظ %lld عنصر في التنزيلات
 downloadQueue.savedMany#one	تم حفظ %lld عنصر في التنزيلات
-downloadQueue.savedMany#two	تم حفظ عنصرين (%lld) في التنزيلات
+downloadQueue.savedMany#two	تم حفظ عنصرين في التنزيلات
 downloadQueue.savedMany#few	تم حفظ %lld عناصر في التنزيلات
 downloadQueue.savedMany#many	تم حفظ %lld عنصرًا في التنزيلات
 downloadQueue.savedMany#other	تم حفظ %lld عنصر في التنزيلات
@@ -984,7 +984,7 @@ menu.showAll	عرض الكل
 uploads.notifyDone	اكتمل الرفع
 uploads.notifyBody#zero	تم رفع %lld ملف
 uploads.notifyBody#one	تم رفع %lld ملف
-uploads.notifyBody#two	تم رفع ملفين (%lld)
+uploads.notifyBody#two	تم رفع ملفين
 uploads.notifyBody#few	تم رفع %lld ملفات
 uploads.notifyBody#many	تم رفع %lld ملفًا
 uploads.reviewPickFolderHint	اختر مجلدًا لرفع هذه الملفات إليه.
@@ -1120,31 +1120,31 @@ shareUpload.notificationDoneBody#other	تم رفع %lld ملف إلى «%@».
 shareUpload.notificationAllFailedTitle	فشل الرفع
 shareUpload.failureUnauthorized#zero	لم يتم رفع %lld ملف. سجّل الدخول، ثم حاول مرة أخرى.
 shareUpload.failureUnauthorized#one	لم يتم رفع %lld ملف. سجّل الدخول، ثم حاول مرة أخرى.
-shareUpload.failureUnauthorized#two	لم يتم رفع ملفين (%lld). سجّل الدخول، ثم حاول مرة أخرى.
+shareUpload.failureUnauthorized#two	لم يتم رفع ملفين. سجّل الدخول، ثم حاول مرة أخرى.
 shareUpload.failureUnauthorized#few	لم يتم رفع %lld ملفات. سجّل الدخول، ثم حاول مرة أخرى.
 shareUpload.failureUnauthorized#many	لم يتم رفع %lld ملفًا. سجّل الدخول، ثم حاول مرة أخرى.
 shareUpload.failureUnauthorized#other	لم يتم رفع %lld ملف. سجّل الدخول، ثم حاول مرة أخرى.
 shareUpload.failureForbidden#zero	لم يتم رفع %lld ملف. ليست لديك صلاحية إضافة ملفات إلى هذا المجلد.
 shareUpload.failureForbidden#one	لم يتم رفع %lld ملف. ليست لديك صلاحية إضافة ملفات إلى هذا المجلد.
-shareUpload.failureForbidden#two	لم يتم رفع ملفين (%lld). ليست لديك صلاحية إضافة ملفات إلى هذا المجلد.
+shareUpload.failureForbidden#two	لم يتم رفع ملفين. ليست لديك صلاحية إضافة ملفات إلى هذا المجلد.
 shareUpload.failureForbidden#few	لم يتم رفع %lld ملفات. ليست لديك صلاحية إضافة ملفات إلى هذا المجلد.
 shareUpload.failureForbidden#many	لم يتم رفع %lld ملفًا. ليست لديك صلاحية إضافة ملفات إلى هذا المجلد.
 shareUpload.failureForbidden#other	لم يتم رفع %lld ملف. ليست لديك صلاحية إضافة ملفات إلى هذا المجلد.
 shareUpload.failureServerFull#zero	لم يتم رفع %lld ملف. نفدت مساحة التخزين على الخادم.
 shareUpload.failureServerFull#one	لم يتم رفع %lld ملف. نفدت مساحة التخزين على الخادم.
-shareUpload.failureServerFull#two	لم يتم رفع ملفين (%lld). نفدت مساحة التخزين على الخادم.
+shareUpload.failureServerFull#two	لم يتم رفع ملفين. نفدت مساحة التخزين على الخادم.
 shareUpload.failureServerFull#few	لم يتم رفع %lld ملفات. نفدت مساحة التخزين على الخادم.
 shareUpload.failureServerFull#many	لم يتم رفع %lld ملفًا. نفدت مساحة التخزين على الخادم.
 shareUpload.failureServerFull#other	لم يتم رفع %lld ملف. نفدت مساحة التخزين على الخادم.
 shareUpload.failureNetwork#zero	لم يتم رفع %lld ملف. فشل الاتصال. حاول مرة أخرى عند عودة الاتصال.
 shareUpload.failureNetwork#one	لم يتم رفع %lld ملف. فشل الاتصال. حاول مرة أخرى عند عودة الاتصال.
-shareUpload.failureNetwork#two	لم يتم رفع ملفين (%lld). فشل الاتصال. حاول مرة أخرى عند عودة الاتصال.
+shareUpload.failureNetwork#two	لم يتم رفع ملفين. فشل الاتصال. حاول مرة أخرى عند عودة الاتصال.
 shareUpload.failureNetwork#few	لم يتم رفع %lld ملفات. فشل الاتصال. حاول مرة أخرى عند عودة الاتصال.
 shareUpload.failureNetwork#many	لم يتم رفع %lld ملفًا. فشل الاتصال. حاول مرة أخرى عند عودة الاتصال.
 shareUpload.failureNetwork#other	لم يتم رفع %lld ملف. فشل الاتصال. حاول مرة أخرى عند عودة الاتصال.
 shareUpload.failureOther#zero	تعذّر رفع %lld ملف.
 shareUpload.failureOther#one	تعذّر رفع %lld ملف.
-shareUpload.failureOther#two	تعذّر رفع ملفين (%lld).
+shareUpload.failureOther#two	تعذّر رفع ملفين.
 shareUpload.failureOther#few	تعذّر رفع %lld ملفات.
 shareUpload.failureOther#many	تعذّر رفع %lld ملفًا.
 shareUpload.failureOther#other	تعذّر رفع %lld ملف.
@@ -1488,7 +1488,7 @@ twoFactor.turnOffButton	إيقاف
 twoFactor.turnOnButton	تشغيل
 twoFactor.lowCodes#zero	تبقى %lld رمز استرداد
 twoFactor.lowCodes#one	تبقى %lld رمز استرداد فقط
-twoFactor.lowCodes#two	تبقى رمزا استرداد (%lld) فقط
+twoFactor.lowCodes#two	تبقى رمزا استرداد فقط
 twoFactor.lowCodes#few	تبقت %lld رموز استرداد فقط
 twoFactor.lowCodes#many	تبقى %lld رمز استرداد فقط
 twoFactor.lowCodes#other	تبقى %lld رمز استرداد فقط
@@ -1519,7 +1519,7 @@ offline.tabEmpty	لا شيء متاح دون اتصال بعد. اختر «ال�
 offline.removeItemTitle	إزالة «%@» من هذا الجهاز؟
 offline.removeItemsTitle#zero	إزالة %lld عنصر من هذا الجهاز؟
 offline.removeItemsTitle#one	إزالة %lld عنصر من هذا الجهاز؟
-offline.removeItemsTitle#two	إزالة عنصرين (%lld) من هذا الجهاز؟
+offline.removeItemsTitle#two	إزالة عنصرين من هذا الجهاز؟
 offline.removeItemsTitle#few	إزالة %lld عناصر من هذا الجهاز؟
 offline.removeItemsTitle#many	إزالة %lld عنصرًا من هذا الجهاز؟
 offline.removeItemsTitle#other	إزالة %lld عنصر من هذا الجهاز؟
@@ -1550,7 +1550,7 @@ trash.moveToTrash	نقل إلى سلة المهملات
 trash.deletePermanently	حذف نهائي
 trash.deleteMessage#zero	تحتفظ سلة المهملات بالعناصر المحذوفة لمدة تصل إلى %lld يوم حتى يمكن استعادتها.
 trash.deleteMessage#one	تحتفظ سلة المهملات بالعناصر المحذوفة لمدة تصل إلى %lld يوم حتى يمكن استعادتها.
-trash.deleteMessage#two	تحتفظ سلة المهملات بالعناصر المحذوفة لمدة تصل إلى يومين (%lld) حتى يمكن استعادتها.
+trash.deleteMessage#two	تحتفظ سلة المهملات بالعناصر المحذوفة لمدة تصل إلى يومين حتى يمكن استعادتها.
 trash.deleteMessage#few	تحتفظ سلة المهملات بالعناصر المحذوفة لمدة تصل إلى %lld أيام حتى يمكن استعادتها.
 trash.deleteMessage#many	تحتفظ سلة المهملات بالعناصر المحذوفة لمدة تصل إلى %lld يومًا حتى يمكن استعادتها.
 trash.deleteMessage#other	تحتفظ سلة المهملات بالعناصر المحذوفة لمدة تصل إلى %lld يوم حتى يمكن استعادتها.
@@ -1580,7 +1580,7 @@ trash.movedToTrash#other	عناصر نُقلت إلى سلة المهملات: %
 trash.replaceKept	لم يُستبدل أي شيء، لأنه تعذّر نقل «%@» إلى سلة المهملات.
 trash.subtitle#zero	تبقى العناصر لمدة تصل إلى %lld يوم بعد حذفها، أو أقل إذا نفدت مساحة سلة المهملات.
 trash.subtitle#one	تبقى العناصر لمدة تصل إلى %lld يوم بعد حذفها، أو أقل إذا نفدت مساحة سلة المهملات.
-trash.subtitle#two	تبقى العناصر لمدة تصل إلى يومين (%lld) بعد حذفها، أو أقل إذا نفدت مساحة سلة المهملات.
+trash.subtitle#two	تبقى العناصر لمدة تصل إلى يومين بعد حذفها، أو أقل إذا نفدت مساحة سلة المهملات.
 trash.subtitle#few	تبقى العناصر لمدة تصل إلى %lld أيام بعد حذفها، أو أقل إذا نفدت مساحة سلة المهملات.
 trash.subtitle#many	تبقى العناصر لمدة تصل إلى %lld يومًا بعد حذفها، أو أقل إذا نفدت مساحة سلة المهملات.
 trash.subtitle#other	تبقى العناصر لمدة تصل إلى %lld يوم بعد حذفها، أو أقل إذا نفدت مساحة سلة المهملات.
@@ -1694,7 +1694,7 @@ trash.columnDeletedOn	تاريخ الحذف
 trash.columnRemoved	تاريخ الإزالة النهائية
 trash.stayedUnavailable#zero	بقي %lld عنصر: وحدة التخزين الخاصة به غير متاحة.
 trash.stayedUnavailable#one	بقي %lld عنصر: وحدة التخزين الخاصة به غير متاحة.
-trash.stayedUnavailable#two	بقي عنصران (%lld): وحدة التخزين الخاصة بهما غير متاحة.
+trash.stayedUnavailable#two	بقي عنصران: وحدة التخزين الخاصة بهما غير متاحة.
 trash.stayedUnavailable#few	بقيت %lld عناصر: وحدة التخزين الخاصة بها غير متاحة.
 trash.stayedUnavailable#many	بقي %lld عنصرًا: وحدة التخزين الخاصة بها غير متاحة.
 trash.stayedUnavailable#other	بقي %lld عنصر: وحدة التخزين الخاصة بها غير متاحة.
@@ -1706,13 +1706,13 @@ trash.confirmDeleteSomeUnavailable#many	%lld منها على وحدة تخزين
 trash.confirmDeleteSomeUnavailable#other	%lld منها على وحدة تخزين غير متاحة، لذا تبقى ملفاتها هناك.
 trash.moveManyTitle#zero	هل تريد نقل %lld عنصر إلى سلة المهملات؟
 trash.moveManyTitle#one	هل تريد نقل %lld عنصر إلى سلة المهملات؟
-trash.moveManyTitle#two	هل تريد نقل عنصرين (%lld) إلى سلة المهملات؟
+trash.moveManyTitle#two	هل تريد نقل عنصرين إلى سلة المهملات؟
 trash.moveManyTitle#few	هل تريد نقل %lld عناصر إلى سلة المهملات؟
 trash.moveManyTitle#many	هل تريد نقل %lld عنصرًا إلى سلة المهملات؟
 trash.moveManyTitle#other	هل تريد نقل %lld عنصر إلى سلة المهملات؟
 trash.confirmEmptyCount#zero	سيُحذف %lld عنصر نهائيًا.
 trash.confirmEmptyCount#one	سيُحذف %lld عنصر نهائيًا.
-trash.confirmEmptyCount#two	سيُحذف عنصران (%lld) نهائيًا.
+trash.confirmEmptyCount#two	سيُحذف عنصران نهائيًا.
 trash.confirmEmptyCount#few	ستُحذف %lld عناصر نهائيًا.
 trash.confirmEmptyCount#many	سيُحذف %lld عنصرًا نهائيًا.
 trash.confirmEmptyCount#other	سيُحذف %lld عنصر نهائيًا.
@@ -1746,13 +1746,13 @@ serverTools.missingFormats	لا يمكن فتح: %@
 shareUpload.deferredTitle	ملفات كبيرة في الانتظار
 shareUpload.deferredBody#zero	افتح NextExplorer لرفع %lld ملف كبير.
 shareUpload.deferredBody#one	افتح NextExplorer لرفع %lld ملف كبير.
-shareUpload.deferredBody#two	افتح NextExplorer لرفع ملفين كبيرين (%lld).
+shareUpload.deferredBody#two	افتح NextExplorer لرفع ملفين كبيرين.
 shareUpload.deferredBody#few	افتح NextExplorer لرفع %lld ملفات كبيرة.
 shareUpload.deferredBody#many	افتح NextExplorer لرفع %lld ملفًا كبيرًا.
 shareUpload.deferredBody#other	افتح NextExplorer لرفع %lld ملف كبير.
 shareUpload.failureTooLarge#zero	لم يتم رفع %lld ملف. اتصال الخادم يرفض ملفات بهذا الحجم. شاركها مرة أخرى وسيرسلها NextExplorer على أجزاء.
 shareUpload.failureTooLarge#one	لم يتم رفع %lld ملف. اتصال الخادم يرفض ملفات بهذا الحجم. شاركه مرة أخرى وسيرسله NextExplorer على أجزاء.
-shareUpload.failureTooLarge#two	لم يتم رفع ملفين (%lld). اتصال الخادم يرفض ملفات بهذا الحجم. شاركهما مرة أخرى وسيرسلهما NextExplorer على أجزاء.
+shareUpload.failureTooLarge#two	لم يتم رفع ملفين. اتصال الخادم يرفض ملفات بهذا الحجم. شاركهما مرة أخرى وسيرسلهما NextExplorer على أجزاء.
 shareUpload.failureTooLarge#few	لم يتم رفع %lld ملفات. اتصال الخادم يرفض ملفات بهذا الحجم. شاركها مرة أخرى وسيرسلها NextExplorer على أجزاء.
 shareUpload.failureTooLarge#many	لم يتم رفع %lld ملفًا. اتصال الخادم يرفض ملفات بهذا الحجم. شاركها مرة أخرى وسيرسلها NextExplorer على أجزاء.
 shareUpload.failureTooLarge#other	لم يتم رفع %lld ملف. اتصال الخادم يرفض ملفات بهذا الحجم. شاركها مرة أخرى وسيرسلها NextExplorer على أجزاء.
@@ -1793,13 +1793,13 @@ versionedFiles.pathHeader	المسار
 versionedFiles.versionsHeader	الإصدارات
 versionedFiles.versionCount#zero	%lld إصدار
 versionedFiles.versionCount#one	%lld إصدار
-versionedFiles.versionCount#two	إصداران (%lld)
+versionedFiles.versionCount#two	إصداران
 versionedFiles.versionCount#few	%lld إصدارات
 versionedFiles.versionCount#many	%lld إصدارًا
 versionedFiles.versionCount#other	%lld إصدار
 versionedFiles.confirmDeleteCount#zero	هل تريد حذف %lld إصدار؟
 versionedFiles.confirmDeleteCount#one	هل تريد حذف %lld إصدار؟
-versionedFiles.confirmDeleteCount#two	هل تريد حذف إصدارين (%lld)؟
+versionedFiles.confirmDeleteCount#two	هل تريد حذف إصدارين؟
 versionedFiles.confirmDeleteCount#few	هل تريد حذف %lld إصدارات؟
 versionedFiles.confirmDeleteCount#many	هل تريد حذف %lld إصدارًا؟
 versionedFiles.confirmDeleteCount#other	هل تريد حذف %lld إصدار؟
@@ -1810,13 +1810,13 @@ fileInfo.moreSelected	%lld أخرى
 fileInfo.dateRange	%1$@ – %2$@
 browse.folderCount#zero	%lld مجلد
 browse.folderCount#one	%lld مجلد
-browse.folderCount#two	مجلدان (%lld)
+browse.folderCount#two	مجلدان
 browse.folderCount#few	%lld مجلدات
 browse.folderCount#many	%lld مجلدًا
 browse.folderCount#other	%lld مجلد
 browse.fileCount#zero	%lld ملف
 browse.fileCount#one	%lld ملف
-browse.fileCount#two	ملفان (%lld)
+browse.fileCount#two	ملفان
 browse.fileCount#few	%lld ملفات
 browse.fileCount#many	%lld ملفًا
 browse.fileCount#other	%lld ملف
@@ -2148,13 +2148,13 @@ trash.columnDaysLeft	الأيام المتبقية
 trash.deletedForGoodToday	يُحذف نهائيًا اليوم
 trash.deletedForGoodIn#zero	يُحذف نهائيًا خلال %lld يوم
 trash.deletedForGoodIn#one	يُحذف نهائيًا خلال %lld يوم
-trash.deletedForGoodIn#two	يُحذف نهائيًا خلال يومين (%lld)
+trash.deletedForGoodIn#two	يُحذف نهائيًا خلال يومين
 trash.deletedForGoodIn#few	يُحذف نهائيًا خلال %lld أيام
 trash.deletedForGoodIn#many	يُحذف نهائيًا خلال %lld يومًا
 trash.deletedForGoodIn#other	يُحذف نهائيًا خلال %lld يوم
 trash.restoreItems#zero	استعادة %lld عنصر
 trash.restoreItems#one	استعادة %lld عنصر
-trash.restoreItems#two	استعادة عنصرين (%lld)
+trash.restoreItems#two	استعادة عنصرين
 trash.restoreItems#few	استعادة %lld عناصر
 trash.restoreItems#many	استعادة %lld عنصرًا
 trash.restoreItems#other	استعادة %lld عنصر
@@ -2168,7 +2168,7 @@ fileInfo.dateUnknown	التاريخ غير معروف
 dialog.keepFile	إبقاء الملف
 versionedFiles.deleteVersions#zero	حذف %lld إصدار
 versionedFiles.deleteVersions#one	حذف %lld إصدار
-versionedFiles.deleteVersions#two	حذف إصدارين (%lld)
+versionedFiles.deleteVersions#two	حذف إصدارين
 versionedFiles.deleteVersions#few	حذف %lld إصدارات
 versionedFiles.deleteVersions#many	حذف %lld إصدارًا
 versionedFiles.deleteVersions#other	حذف %lld إصدار

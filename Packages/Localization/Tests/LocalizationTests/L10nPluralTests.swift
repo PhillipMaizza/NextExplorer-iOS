@@ -37,7 +37,7 @@ struct L10nPluralTests {
             language: "ar",
             rule: "six forms, each its own text",
             count: 2,
-            text: "تعذّر رفع ملفين (2)."
+            text: "تعذّر رفع ملفين."
         ),
         PluralCase(
             language: "ar",
