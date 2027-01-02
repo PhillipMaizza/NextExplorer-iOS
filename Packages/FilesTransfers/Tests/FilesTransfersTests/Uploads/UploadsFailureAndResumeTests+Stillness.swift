@@ -107,4 +107,28 @@ extension UploadsFailureAndResumeTests {
         await store.finish()
         #expect(store.state.jobs[id: UUID(0)]?.autoRetryCount == 3)
     }
+
+    @Test("A slow upload of a huge file still counts as moving between two percent steps")
+    func aSlowUploadStillReportsThatItMoves() async {
+        let start = now
+        let today = LockIsolated(start)
+        let later = start.addingTimeInterval(30)
+        let store = makeStore(state([job(TestFile.aText, 0, .queued)]), upload: { _, progress in
+            progress(0.001)
+            today.setValue(later)
+            progress(0.002)
+            progress(0.003)
+        })
+        store.dependencies.date = DateGenerator { today.value }
+
+        await store.send(.startNextIfIdle) { markUploading(&$0, 0) }
+        await store.receive(.progress(id: UUID(0), 0.002)) {
+            $0.jobs[id: UUID(0)]?.progress = 0.002
+            $0.jobs[id: UUID(0)]?.fractionPerSecond = 0.002 / 30
+            $0.jobs[id: UUID(0)]?.lastProgressAt = later
+        }
+        await store.receive(\.uploadResponse) { markCompleted(&$0, 0) }
+        await store.receive(\.delegate)
+        await store.finish()
+    }
 }
