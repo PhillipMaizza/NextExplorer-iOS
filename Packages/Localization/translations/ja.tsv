@@ -17,7 +17,7 @@ common.sort	並べ替え
 common.select	選択
 common.search	検索
 common.password	パスワード
-common.never	なし
+common.never	無期限
 common.selectedCount	%lld件を選択中
 tab.browse	ブラウズ
 tab.favorites	お気に入り
@@ -69,7 +69,7 @@ browse.actionExtract	展開
 browse.actionExtractHere	ここに展開
 browse.actionVersions	バージョン
 browse.actionShowAllVersions	すべてのバージョンを表示
-browse.downloadAsTitle	%lld項目のダウンロード方法
+browse.downloadAsTitle#other	%lld項目のダウンロード方法
 browse.downloadOneArchive	1つのアーカイブ
 browse.downloadSeparateFiles	個別のファイル
 browse.downloadSeparateFilesHint	フォルダはそれぞれ個別のZIPになります。
@@ -90,10 +90,10 @@ browse.newFolderPlaceholder	フォルダ名
 browse.newFolderConfirm	作成
 browse.deleteConfirmTitle	削除しますか？
 browse.deleteConfirmOne	「%@」を削除しますか？
-browse.deleteConfirmMany	%lld項目を削除しますか？
+browse.deleteConfirmMany#other	%lld項目を削除しますか？
 browse.deleteMessage	この操作は取り消せません。
 browse.deleteLinkedSharesOne	ここを指す共有リンク1件も削除されます。
-browse.deleteLinkedSharesMany	ここを指す共有リンク%lld件も削除されます。
+browse.deleteLinkedSharesMany#other	ここを指す共有リンク%lld件も削除されます。
 browse.searchNoMatchesInFolder	「%@」の結果がありません
 browse.searchEverywhere	すべてのフォルダを検索
 browse.searchFailed	検索できませんでした。接続を確認して再試行してください。
@@ -127,7 +127,7 @@ browse.destinationPickerNoRights	ここにはこれらの項目を追加でき�
 browse.destinationPickerChooseFolder	フォルダを選択
 browse.actionMove	移動
 browse.actionPaste	貼り付け
-browse.actionPasteCount	%lld項目を貼り付け
+browse.actionPasteCount#other	%lld項目を貼り付け
 browse.actionPasteHere	ここに貼り付け
 browse.readyToPaste	貼り付けられます
 browse.readyToMove	移動できます
@@ -142,7 +142,7 @@ browse.transferConflictTitle	項目を置き換えますか？
 browse.transferConflictTitleOne	「%@」を置き換えますか？
 browse.transferConflictMessageOne	「%@」はこのフォルダにすでに存在します。
 browse.transferConflictMessageNamed	このフォルダにすでに存在します。
-browse.transferConflictMessageMany	%lld項目がこのフォルダにすでに存在します。
+browse.transferConflictMessageMany#other	%lld項目がこのフォルダにすでに存在します。
 browse.transferConflictReplace	置き換える
 browse.transferConflictKeepBoth	両方を残す
 browse.actionOpenInBrowser	ブラウザで開く
@@ -187,7 +187,7 @@ uploads.destinationConfirm	ここにアップロード
 uploads.reviewPickFolderHint	これらのファイルのアップロード先フォルダを選択してください。
 uploads.destinationRootNotice	ルートフォルダにはファイルをアップロードできません。アップロード先のフォルダを開いてください。
 uploads.reviewTitleOne	1個のファイルをアップロード
-uploads.reviewTitleMany	%lld個のファイルをアップロード
+uploads.reviewTitleMany#other	%lld個のファイルをアップロード
 uploads.reviewSameName	同じ名前
 uploads.reviewSameNameNote	同じ名前のファイルがあります。名前を変更するか、どちらかを削除してください。
 uploads.reviewSectionPath	フォルダ
@@ -205,11 +205,11 @@ uploads.discardMessage	追加したファイルはアップロードされませ
 uploads.discardConfirm	破棄
 uploads.statusWaiting	待機中
 uploads.barTitleOne	%@をアップロード中
-uploads.barTitleMany	%lld個のファイルをアップロード中
+uploads.barTitleMany#other	%lld個のファイルをアップロード中
 uploads.barFailedOne	1件のアップロードが失敗しました
-uploads.barFailedMany	%lld件のアップロードが失敗しました
+uploads.barFailedMany#other	%lld件のアップロードが失敗しました
 uploads.complete	アップロード完了
-uploads.completeMany	%lld個のファイルをアップロードしました
+uploads.completeMany#other	%lld個のファイルをアップロードしました
 uploads.failedGeneric	このファイルをアップロードできませんでした。
 uploads.clear	消去
 uploads.emptyList	まだアップロードはありません。
@@ -250,6 +250,7 @@ shared.canEdit	編集可
 shared.viewOnly	閲覧のみ
 shared.statusPassword	パスワード
 shared.neverExpires	無期限
+shared.neverOpened	まだなし
 shared.expiresUntil	%@まで
 shared.fromSharer	%@から
 shared.statusStep	%1$@ · %2$@
@@ -669,7 +670,7 @@ browse.nameErrorReserved	この名前はサーバーが使用しています。�
 browse.nameErrorSeparators	名前に / または \ を含めることはできません。
 browse.searchTooShort	サブフォルダを検索するには、%lld文字以上入力してください。
 browse.searchStoppedEarly	検索は制限時間で停止しました。これまでに見つかった結果です。
-browse.searchFirstOnly	最初の%lld件を表示しています。
+browse.searchFirstOnly#other	最初の%lld件を表示しています。
 browse.searchShowMore	さらに表示
 browse.searchMatchedByName	名前
 browse.searchInFolder	%@内
@@ -792,7 +793,7 @@ openWith.failed	このファイルを開けませんでした。
 browse.showInFinder	Finderに表示
 browse.actionCut	切り取り
 browse.clipboardCutOne	%@を移動する準備ができました
-browse.clipboardCutMany	%lld項目を移動する準備ができました
+browse.clipboardCutMany#other	%lld項目を移動する準備ができました
 menu.enclosingFolder	内包しているフォルダ
 common.more	その他
 openWith.print	プリント
@@ -815,16 +816,16 @@ downloadQueue.emptyHint	ダウンロードしたファイルは、進行状況�
 downloadQueue.statusSaved	保存済み
 downloadQueue.cancelAll	すべてのダウンロードをキャンセル
 downloadQueue.barFailedOne	1件のダウンロードが失敗しました
-downloadQueue.barFailedMany	%lld件のダウンロードが失敗しました
+downloadQueue.barFailedMany#other	%lld件のダウンロードが失敗しました
 downloadQueue.barTitleOne	%@をダウンロード中
-downloadQueue.barTitleMany	%lld個の項目をダウンロード中
+downloadQueue.barTitleMany#other	%lld個の項目をダウンロード中
 downloadQueue.savedOne	ダウンロードに保存しました
-downloadQueue.savedMany	%lld個の項目をダウンロードに保存しました
+downloadQueue.savedMany#other	%lld個の項目をダウンロードに保存しました
 downloadQueue.bytesOf	%1$@ / %2$@
 downloadQueue.timeLeft	残り%@
 browse.sectionPersonal	個人
 browse.downloadSavedTo	%@に保存しました
-browse.downloadSavedAllTo	%1$lld件を%2$@に保存しました
+browse.downloadSavedAllTo#other	%1$lld件を%2$@に保存しました
 macSettings.addAccount	アカウントを追加
 macSettings.accountSettings	アカウント設定
 macSettings.switchAccountHeader	アカウントを切り替える
@@ -1217,7 +1218,7 @@ apiTokens.expired	期限切れ: %@
 apiTokens.expires	有効期限: %@
 apiTokens.expiry30	30日後
 apiTokens.expiry90	90日後
-apiTokens.expiryNever	なし
+apiTokens.expiryNever	無期限
 apiTokens.expiryYear	1年後
 apiTokens.lengthYear	1年
 apiTokens.fieldAccess	アクセス
@@ -1334,7 +1335,7 @@ search.fromAllFolders	すべてのフォルダの結果
 search.onlyFolder	%@のみ
 offline.tabEmpty	オフラインで利用できる項目はまだありません。ファイルまたはフォルダで「オフラインで保持」を選択してください。
 offline.removeItemTitle	「%@」をこのデバイスから削除しますか？
-offline.removeItemsTitle	%lld件の項目をこのデバイスから削除しますか？
+offline.removeItemsTitle#other	%lld件の項目をこのデバイスから削除しますか？
 offline.removeItemMessage	このデバイス上のコピーが削除されます。サーバー上のファイルには影響しません。
 offline.shareNotKept	これらのファイルはまだこのデバイスにありません。
 browse.actionRemoveFromOffline	オフラインから削除
@@ -1738,8 +1739,8 @@ transfers.retryAllFailed	失敗したものをすべて再試行
 transfers.cancelUploadsQuestion	すべてのアップロードをキャンセルしますか？
 transfers.cancelDownloadsQuestion	すべてのダウンロードをキャンセルしますか？
 transfers.cancelAllMessage	完了したファイルは残ります。
-transfers.uploadProblems	%lld件の問題でアップロードが止まっています
-transfers.downloadProblems	%lld件の問題でダウンロードが止まっています
+transfers.uploadProblems#other	%lld件の問題でアップロードが止まっています
+transfers.downloadProblems#other	%lld件の問題でダウンロードが止まっています
 transfers.reviewCertificate	証明書を確認
 textPreview.saveFailedMessage	変更内容はまだここに残っています。
 textPreview.conflictMessageNoVersions	自分のバージョンを残すと、サーバー上の変更は失われます。または、編集内容を破棄してサーバーのファイルを読み込みます。

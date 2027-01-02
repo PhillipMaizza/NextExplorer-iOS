@@ -69,7 +69,8 @@ browse.actionExtract	Entpacken
 browse.actionExtractHere	Hier entpacken
 browse.actionVersions	Versionen
 browse.actionShowAllVersions	Alle Versionen anzeigen
-browse.downloadAsTitle	%lld Elemente herunterladen als
+browse.downloadAsTitle#one	%lld Element herunterladen als
+browse.downloadAsTitle#other	%lld Elemente herunterladen als
 browse.downloadOneArchive	Ein Archiv
 browse.downloadSeparateFiles	Einzelne Dateien
 browse.downloadSeparateFilesHint	Jeder Ordner kommt als eigenes ZIP.
@@ -90,10 +91,12 @@ browse.newFolderPlaceholder	Ordnername
 browse.newFolderConfirm	Erstellen
 browse.deleteConfirmTitle	Löschen?
 browse.deleteConfirmOne	„%@“ löschen?
-browse.deleteConfirmMany	%lld Elemente löschen?
+browse.deleteConfirmMany#one	%lld Element löschen?
+browse.deleteConfirmMany#other	%lld Elemente löschen?
 browse.deleteMessage	Dies kann nicht rückgängig gemacht werden.
 browse.deleteLinkedSharesOne	Dadurch wird auch 1 Freigabelink entfernt, der hierher verweist.
-browse.deleteLinkedSharesMany	Dadurch werden auch %lld Freigabelinks entfernt, die hierher verweisen.
+browse.deleteLinkedSharesMany#one	Dadurch wird auch %lld Freigabelink entfernt, der hierher verweist.
+browse.deleteLinkedSharesMany#other	Dadurch werden auch %lld Freigabelinks entfernt, die hierher verweisen.
 browse.searchNoMatchesInFolder	Keine Treffer für „%@“
 browse.searchEverywhere	Alle Ordner durchsuchen
 browse.searchFailed	Suche fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut.
@@ -129,7 +132,8 @@ browse.destinationPickerNoRights	Du kannst diese Elemente hier nicht hinzufügen
 browse.destinationPickerChooseFolder	Wähle einen Ordner
 browse.actionMove	Verschieben
 browse.actionPaste	Einfügen
-browse.actionPasteCount	%lld Elemente einfügen
+browse.actionPasteCount#one	%lld Element einfügen
+browse.actionPasteCount#other	%lld Elemente einfügen
 browse.actionPasteHere	Hier einfügen
 browse.readyToPaste	Bereit zum Einfügen
 browse.readyToMove	Bereit zum Verschieben
@@ -146,7 +150,8 @@ browse.transferConflictTitle	Elemente ersetzen?
 browse.transferConflictTitleOne	„%@“ ersetzen?
 browse.transferConflictMessageOne	„%@“ ist in diesem Ordner bereits vorhanden.
 browse.transferConflictMessageNamed	In diesem Ordner gibt es das schon.
-browse.transferConflictMessageMany	%lld Elemente sind in diesem Ordner bereits vorhanden.
+browse.transferConflictMessageMany#one	%lld Element ist in diesem Ordner bereits vorhanden.
+browse.transferConflictMessageMany#other	%lld Elemente sind in diesem Ordner bereits vorhanden.
 browse.transferConflictReplace	Ersetzen
 browse.transferConflictKeepBoth	Beide behalten
 browse.actionOpenInBrowser	Im Browser öffnen
@@ -192,7 +197,8 @@ uploads.destinationConfirm	Hierher hochladen
 uploads.reviewPickFolderHint	Wähle einen Ordner aus, in den diese Dateien hochgeladen werden.
 uploads.destinationRootNotice	In den obersten Ordner können keine Dateien hochgeladen werden. Öffne einen Ordner, um Dateien hochzuladen.
 uploads.reviewTitleOne	1 Datei hochladen
-uploads.reviewTitleMany	%lld Dateien hochladen
+uploads.reviewTitleMany#one	%lld Datei hochladen
+uploads.reviewTitleMany#other	%lld Dateien hochladen
 uploads.reviewSameName	Gleicher Name
 uploads.reviewSameNameNote	Einige Dateien haben denselben Namen. Benenne eine um oder entferne sie.
 uploads.reviewSectionPath	Ordner
@@ -211,11 +217,14 @@ uploads.discardMessage	Die hinzugefügten Dateien werden nicht hochgeladen.
 uploads.discardConfirm	Verwerfen
 uploads.statusWaiting	Wartet
 uploads.barTitleOne	%@ wird hochgeladen
-uploads.barTitleMany	%lld Dateien werden hochgeladen
+uploads.barTitleMany#one	%lld Datei wird hochgeladen
+uploads.barTitleMany#other	%lld Dateien werden hochgeladen
 uploads.barFailedOne	1 Upload fehlgeschlagen
-uploads.barFailedMany	%lld Uploads fehlgeschlagen
+uploads.barFailedMany#one	%lld Upload fehlgeschlagen
+uploads.barFailedMany#other	%lld Uploads fehlgeschlagen
 uploads.complete	Upload abgeschlossen
-uploads.completeMany	%lld Dateien hochgeladen
+uploads.completeMany#one	%lld Datei hochgeladen
+uploads.completeMany#other	%lld Dateien hochgeladen
 uploads.failedGeneric	Diese Datei konnte nicht hochgeladen werden.
 uploads.clear	Leeren
 uploads.emptyList	Noch keine Uploads.
@@ -258,6 +267,7 @@ shared.canEdit	kann bearbeiten
 shared.viewOnly	nur ansehen
 shared.statusPassword	Passwort
 shared.neverExpires	läuft nie ab
+shared.neverOpened	Nie
 shared.expiresUntil	bis %@
 shared.fromSharer	Von %@
 shared.statusStep	%1$@ · %2$@
@@ -681,7 +691,8 @@ browse.nameErrorReserved	Der Server verwendet diesen Namen. Wähle einen anderen
 browse.nameErrorSeparators	Ein Name darf kein / oder \ enthalten.
 browse.searchTooShort	Gib mindestens %lld Zeichen ein, um Unterordner zu durchsuchen.
 browse.searchStoppedEarly	Die Suche wurde am Zeitlimit beendet. Das sind die bisher gefundenen Ergebnisse.
-browse.searchFirstOnly	Die ersten %lld Ergebnisse werden angezeigt.
+browse.searchFirstOnly#one	Das erste %lld Ergebnis wird angezeigt.
+browse.searchFirstOnly#other	Die ersten %lld Ergebnisse werden angezeigt.
 browse.searchShowMore	Mehr anzeigen
 browse.searchMatchedByName	Name
 browse.searchInFolder	In %@
@@ -805,7 +816,8 @@ openWith.failed	Diese Datei konnte nicht geöffnet werden.
 browse.showInFinder	Im Finder zeigen
 browse.actionCut	Ausschneiden
 browse.clipboardCutOne	%@ zum Verschieben bereit
-browse.clipboardCutMany	%lld Elemente zum Verschieben bereit
+browse.clipboardCutMany#one	%lld Element zum Verschieben bereit
+browse.clipboardCutMany#other	%lld Elemente zum Verschieben bereit
 menu.enclosingFolder	Übergeordneter Ordner
 common.more	Mehr
 openWith.print	Drucken
@@ -828,16 +840,20 @@ downloadQueue.emptyHint	Dateien, die du lädst, erscheinen hier mit Fortschritt.
 downloadQueue.statusSaved	Gespeichert
 downloadQueue.cancelAll	Alle Downloads abbrechen
 downloadQueue.barFailedOne	1 Download fehlgeschlagen
-downloadQueue.barFailedMany	%lld Downloads fehlgeschlagen
+downloadQueue.barFailedMany#one	%lld Download fehlgeschlagen
+downloadQueue.barFailedMany#other	%lld Downloads fehlgeschlagen
 downloadQueue.barTitleOne	%@ wird heruntergeladen
-downloadQueue.barTitleMany	%lld Elemente werden heruntergeladen
+downloadQueue.barTitleMany#one	%lld Element wird heruntergeladen
+downloadQueue.barTitleMany#other	%lld Elemente werden heruntergeladen
 downloadQueue.savedOne	In Downloads gespeichert
-downloadQueue.savedMany	%lld Elemente in Downloads gespeichert
+downloadQueue.savedMany#one	%lld Element in Downloads gespeichert
+downloadQueue.savedMany#other	%lld Elemente in Downloads gespeichert
 downloadQueue.bytesOf	%1$@ von %2$@
 downloadQueue.timeLeft	noch %@
 browse.sectionPersonal	Persönlich
 browse.downloadSavedTo	Gespeichert in %@
-browse.downloadSavedAllTo	%1$lld Elemente in %2$@ gespeichert
+browse.downloadSavedAllTo#one	%1$lld Element in %2$@ gespeichert
+browse.downloadSavedAllTo#other	%1$lld Elemente in %2$@ gespeichert
 macSettings.addAccount	Konto hinzufügen
 macSettings.accountSettings	Kontoeinstellungen
 macSettings.switchAccountHeader	Konto wechseln
@@ -1355,7 +1371,8 @@ search.fromAllFolders	Ergebnisse aus allen Ordnern
 search.onlyFolder	Nur %@
 offline.tabEmpty	Noch nichts offline verfügbar. Wähle bei einer Datei oder einem Ordner „Offline behalten“.
 offline.removeItemTitle	„%@“ von diesem Gerät entfernen?
-offline.removeItemsTitle	%lld Elemente von diesem Gerät entfernen?
+offline.removeItemsTitle#one	%lld Element von diesem Gerät entfernen?
+offline.removeItemsTitle#other	%lld Elemente von diesem Gerät entfernen?
 offline.removeItemMessage	Die Kopie auf diesem Gerät wird gelöscht. Deine Dateien auf dem Server sind nicht betroffen.
 offline.shareNotKept	Diese Dateien sind noch nicht auf diesem Gerät.
 browse.actionRemoveFromOffline	Aus Offline entfernen
@@ -1783,8 +1800,10 @@ transfers.retryAllFailed	Alle erneut versuchen
 transfers.cancelUploadsQuestion	Alle Uploads abbrechen?
 transfers.cancelDownloadsQuestion	Alle Downloads abbrechen?
 transfers.cancelAllMessage	Fertige Dateien bleiben erhalten.
-transfers.uploadProblems	%lld Probleme stoppen deine Uploads
-transfers.downloadProblems	%lld Probleme stoppen deine Downloads
+transfers.uploadProblems#one	%lld Problem stoppt deine Uploads
+transfers.uploadProblems#other	%lld Probleme stoppen deine Uploads
+transfers.downloadProblems#one	%lld Problem stoppt deine Downloads
+transfers.downloadProblems#other	%lld Probleme stoppen deine Downloads
 transfers.reviewCertificate	Zertifikat prüfen
 textPreview.saveFailedMessage	Deine Änderungen sind noch da.
 textPreview.conflictMessageNoVersions	Behältst du deine Version, gehen die Änderungen auf dem Server verloren. Oder verwirf deine Änderungen und lade die Datei vom Server.

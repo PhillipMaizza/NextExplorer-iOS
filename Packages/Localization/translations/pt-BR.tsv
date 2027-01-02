@@ -72,7 +72,8 @@ browse.actionExtract	Extrair
 browse.actionExtractHere	Extrair aqui
 browse.actionVersions	Versões
 browse.actionShowAllVersions	Mostrar todas as versões
-browse.downloadAsTitle	Baixar %lld itens como
+browse.downloadAsTitle#one	Baixar %lld item como
+browse.downloadAsTitle#other	Baixar %lld itens como
 browse.downloadOneArchive	Um arquivo compactado
 browse.downloadSeparateFiles	Arquivos separados
 browse.downloadSeparateFilesHint	Cada pasta vem como um ZIP próprio.
@@ -97,10 +98,12 @@ browse.newFileLabel	Nome do arquivo
 browse.newFileTypeHint	Use um tipo de arquivo que o editor consiga abrir, como .txt, .md ou .js.
 browse.deleteConfirmTitle	Excluir?
 browse.deleteConfirmOne	Excluir “%@”?
-browse.deleteConfirmMany	Excluir %lld itens?
+browse.deleteConfirmMany#one	Excluir %lld item?
+browse.deleteConfirmMany#other	Excluir %lld itens?
 browse.deleteMessage	Esta ação não pode ser desfeita.
 browse.deleteLinkedSharesOne	Isto também remove 1 link de compartilhamento que aponta para aqui.
-browse.deleteLinkedSharesMany	Isto também remove %lld links de compartilhamento que apontam para aqui.
+browse.deleteLinkedSharesMany#one	Isto também remove %lld link de compartilhamento que aponta para aqui.
+browse.deleteLinkedSharesMany#other	Isto também remove %lld links de compartilhamento que apontam para aqui.
 browse.searchNoMatchesInFolder	Sem resultados para “%@”
 browse.searchEverywhere	Buscar em todo lugar
 browse.searchFailed	Não foi possível buscar. Verifique a conexão e tente novamente.
@@ -136,7 +139,8 @@ browse.destinationPickerNoRights	Você não pode adicionar esses itens aqui
 browse.destinationPickerChooseFolder	Escolha uma pasta
 browse.actionMove	Mover
 browse.actionPaste	Colar
-browse.actionPasteCount	Colar %lld itens
+browse.actionPasteCount#one	Colar %lld item
+browse.actionPasteCount#other	Colar %lld itens
 browse.actionPasteHere	Colar aqui
 browse.readyToPaste	Pronto para colar
 browse.readyToMove	Pronto para mover
@@ -153,7 +157,8 @@ browse.transferConflictTitle	Substituir itens?
 browse.transferConflictTitleOne	Substituir “%@”?
 browse.transferConflictMessageOne	“%@” já existe nesta pasta.
 browse.transferConflictMessageNamed	Já existe nesta pasta.
-browse.transferConflictMessageMany	%lld itens já existem nesta pasta.
+browse.transferConflictMessageMany#one	%lld item já existe nesta pasta.
+browse.transferConflictMessageMany#other	%lld itens já existem nesta pasta.
 browse.transferConflictReplace	Substituir
 browse.transferConflictKeepBoth	Manter ambos
 browse.actionOpenInBrowser	Abrir no navegador
@@ -206,7 +211,8 @@ uploads.destinationConfirm	Enviar para cá
 uploads.reviewPickFolderHint	Escolha uma pasta para enviar estes arquivos.
 uploads.destinationRootNotice	Não é possível enviar arquivos para a pasta raiz. Abra uma pasta para enviar.
 uploads.reviewTitleOne	Enviar 1 arquivo
-uploads.reviewTitleMany	Enviar %lld arquivos
+uploads.reviewTitleMany#one	Enviar %lld arquivo
+uploads.reviewTitleMany#other	Enviar %lld arquivos
 uploads.reviewSameName	Mesmo nome
 uploads.reviewSameNameNote	Alguns arquivos têm o mesmo nome. Renomeie um deles ou remova-o.
 uploads.reviewSectionPath	Pasta
@@ -225,11 +231,14 @@ uploads.discardMessage	Os arquivos que você adicionou não serão enviados.
 uploads.discardConfirm	Descartar
 uploads.statusWaiting	Em espera
 uploads.barTitleOne	Enviando %@
-uploads.barTitleMany	Enviando %lld arquivos
+uploads.barTitleMany#one	Enviando %lld arquivo
+uploads.barTitleMany#other	Enviando %lld arquivos
 uploads.barFailedOne	1 envio falhou
-uploads.barFailedMany	%lld envios falharam
+uploads.barFailedMany#one	%lld envio falhou
+uploads.barFailedMany#other	%lld envios falharam
 uploads.complete	Envio concluído
-uploads.completeMany	%lld arquivos enviados
+uploads.completeMany#one	%lld arquivo enviado
+uploads.completeMany#other	%lld arquivos enviados
 uploads.failedGeneric	Não foi possível enviar este arquivo.
 uploads.clear	Limpar
 uploads.emptyList	Ainda não há envios.
@@ -272,6 +281,7 @@ shared.canEdit	pode editar
 shared.viewOnly	somente leitura
 shared.statusPassword	senha
 shared.neverExpires	nunca expira
+shared.neverOpened	Nunca
 shared.expiresUntil	até %@
 shared.fromSharer	De %@
 shared.statusStep	%1$@ · %2$@
@@ -923,7 +933,8 @@ browse.nameErrorReserved	O servidor usa esse nome. Escolha outro.
 browse.nameErrorSeparators	Um nome não pode conter / ou \.
 browse.searchTooShort	Digite pelo menos %lld caracteres para buscar em subpastas.
 browse.searchStoppedEarly	A busca parou no limite de tempo. Estes são os resultados encontrados até agora.
-browse.searchFirstOnly	Mostrando os primeiros %lld resultados.
+browse.searchFirstOnly#one	Mostrando o primeiro %lld resultado.
+browse.searchFirstOnly#other	Mostrando os primeiros %lld resultados.
 browse.searchShowMore	Mostrar mais
 browse.searchMatchedByName	Nome
 browse.searchInFolder	Em %@
@@ -994,7 +1005,8 @@ settings.rowRateApp	Avaliar o NextExplorer
 settings.rowSupport	Ajuda e suporte
 menu.refresh	Atualizar
 browse.downloadSavedTo	Salvo em %@
-browse.downloadSavedAllTo	Salvos %1$lld itens em %2$@
+browse.downloadSavedAllTo#one	Salvo %1$lld item em %2$@
+browse.downloadSavedAllTo#other	Salvos %1$lld itens em %2$@
 openWith.openIn	Abrir em %@
 openWith.openWith	Abrir com
 openWith.viewAsText	Ver como texto
@@ -1003,7 +1015,8 @@ browse.showInFinder	Mostrar no Finder
 browse.showInEnclosingFolder	Mostrar na pasta superior
 browse.actionCut	Recortar
 browse.clipboardCutOne	%@ pronto para mover
-browse.clipboardCutMany	%lld itens prontos para mover
+browse.clipboardCutMany#one	%lld item pronto para mover
+browse.clipboardCutMany#other	%lld itens prontos para mover
 menu.enclosingFolder	Pasta superior
 common.more	Mais
 openWith.print	Imprimir
@@ -1026,11 +1039,14 @@ downloadQueue.emptyHint	Os arquivos que você baixa aparecem aqui com o progress
 downloadQueue.statusSaved	Salvo
 downloadQueue.cancelAll	Cancelar todos os downloads
 downloadQueue.barFailedOne	1 download falhou
-downloadQueue.barFailedMany	%lld downloads falharam
+downloadQueue.barFailedMany#one	%lld download falhou
+downloadQueue.barFailedMany#other	%lld downloads falharam
 downloadQueue.barTitleOne	Baixando %@
-downloadQueue.barTitleMany	Baixando %lld itens
+downloadQueue.barTitleMany#one	Baixando %lld item
+downloadQueue.barTitleMany#other	Baixando %lld itens
 downloadQueue.savedOne	Salvo em Downloads
-downloadQueue.savedMany	%lld itens salvos em Downloads
+downloadQueue.savedMany#one	%lld item salvo em Downloads
+downloadQueue.savedMany#other	%lld itens salvos em Downloads
 downloadQueue.bytesOf	%1$@ de %2$@
 downloadQueue.timeLeft	faltam %@
 browse.sectionPersonal	Pessoal
@@ -1352,7 +1368,8 @@ search.fromAllFolders	Resultados de todas as pastas
 search.onlyFolder	Somente %@
 offline.tabEmpty	Ainda não há nada disponível offline. Escolha “Manter offline” em um arquivo ou pasta.
 offline.removeItemTitle	Remover “%@” deste dispositivo?
-offline.removeItemsTitle	Remover %lld itens deste dispositivo?
+offline.removeItemsTitle#one	Remover %lld item deste dispositivo?
+offline.removeItemsTitle#other	Remover %lld itens deste dispositivo?
 offline.removeItemMessage	A cópia neste dispositivo é excluída. Seus arquivos no servidor não são afetados.
 offline.shareNotKept	Estes arquivos ainda não estão neste dispositivo.
 browse.actionRemoveFromOffline	Remover do Offline
@@ -1780,8 +1797,10 @@ transfers.retryAllFailed	Tentar tudo o que falhou novamente
 transfers.cancelUploadsQuestion	Cancelar todos os envios?
 transfers.cancelDownloadsQuestion	Cancelar todos os downloads?
 transfers.cancelAllMessage	Os arquivos concluídos são mantidos.
-transfers.uploadProblems	%lld problemas impedem seus envios
-transfers.downloadProblems	%lld problemas impedem seus downloads
+transfers.uploadProblems#one	%lld problema impede seus envios
+transfers.uploadProblems#other	%lld problemas impedem seus envios
+transfers.downloadProblems#one	%lld problema impede seus downloads
+transfers.downloadProblems#other	%lld problemas impedem seus downloads
 transfers.reviewCertificate	Revisar certificado
 textPreview.saveFailedMessage	Suas alterações ainda estão aqui.
 textPreview.conflictMessageNoVersions	Se você mantiver sua versão, as alterações no servidor serão perdidas. Ou descarte suas edições e carregue o arquivo do servidor.

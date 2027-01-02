@@ -71,7 +71,8 @@ browse.actionExtract	Pakk ut
 browse.actionExtractHere	Pakk ut her
 browse.actionVersions	Versjoner
 browse.actionShowAllVersions	Vis alle versjoner
-browse.downloadAsTitle	Last ned %lld elementer som
+browse.downloadAsTitle#one	Last ned %lld element som
+browse.downloadAsTitle#other	Last ned %lld elementer som
 browse.downloadOneArchive	Ett arkiv
 browse.downloadSeparateFiles	Separate filer
 browse.downloadSeparateFilesHint	Hver mappe kommer som sin egen ZIP.
@@ -95,10 +96,12 @@ browse.actionNewFile	Opprett fil
 browse.newFileTypeHint	Bruk en filtype som redigeringsprogrammet kan åpne, for eksempel .txt, .md eller .js.
 browse.deleteConfirmTitle	Slette?
 browse.deleteConfirmOne	Slette «%@»?
-browse.deleteConfirmMany	Slette %lld elementer?
+browse.deleteConfirmMany#one	Slette %lld element?
+browse.deleteConfirmMany#other	Slette %lld elementer?
 browse.deleteMessage	Dette kan ikke angres.
 browse.deleteLinkedSharesOne	Dette fjerner også 1 delingslenke som peker hit.
-browse.deleteLinkedSharesMany	Dette fjerner også %lld delingslenker som peker hit.
+browse.deleteLinkedSharesMany#one	Dette fjerner også %lld delingslenke som peker hit.
+browse.deleteLinkedSharesMany#other	Dette fjerner også %lld delingslenker som peker hit.
 browse.searchNoMatchesInFolder	Ingen treff for «%@»
 browse.searchEverywhere	Søk i alle mapper
 browse.searchFailed	Kunne ikke søke. Sjekk tilkoblingen og prøv igjen.
@@ -132,7 +135,8 @@ browse.destinationPickerNoRights	Du kan ikke legge til disse elementene her
 browse.destinationPickerChooseFolder	Velg en mappe
 browse.actionMove	Flytt
 browse.actionPaste	Lim inn
-browse.actionPasteCount	Lim inn %lld elementer
+browse.actionPasteCount#one	Lim inn %lld element
+browse.actionPasteCount#other	Lim inn %lld elementer
 browse.actionPasteHere	Lim inn her
 browse.readyToPaste	Klar til å lime inn
 browse.readyToMove	Klar til å flytte
@@ -148,7 +152,8 @@ browse.transferConflictTitle	Erstatte elementer?
 browse.transferConflictTitleOne	Erstatte «%@»?
 browse.transferConflictMessageOne	«%@» finnes allerede i denne mappen.
 browse.transferConflictMessageNamed	Det finnes allerede i denne mappen.
-browse.transferConflictMessageMany	%lld elementer finnes allerede i denne mappen.
+browse.transferConflictMessageMany#one	%lld element finnes allerede i denne mappen.
+browse.transferConflictMessageMany#other	%lld elementer finnes allerede i denne mappen.
 browse.transferConflictReplace	Erstatt
 browse.transferConflictKeepBoth	Behold begge
 browse.actionOpenInBrowser	Åpne i nettleser
@@ -201,7 +206,8 @@ uploads.destinationConfirm	Last opp hit
 uploads.reviewPickFolderHint	Velg en mappe å laste opp filene til.
 uploads.destinationRootNotice	Filer kan ikke lastes opp til rotmappen. Åpne en mappe å laste opp til.
 uploads.reviewTitleOne	Last opp 1 fil
-uploads.reviewTitleMany	Last opp %lld filer
+uploads.reviewTitleMany#one	Last opp %lld fil
+uploads.reviewTitleMany#other	Last opp %lld filer
 uploads.reviewSameName	Samme navn
 uploads.reviewSameNameNote	Noen filer har samme navn. Gi en av dem nytt navn eller fjern den.
 uploads.reviewSectionPath	Mappe
@@ -220,11 +226,14 @@ uploads.discardMessage	Filene du la til, blir ikke lastet opp.
 uploads.discardConfirm	Forkast
 uploads.statusWaiting	Venter
 uploads.barTitleOne	Laster opp %@
-uploads.barTitleMany	Laster opp %lld filer
+uploads.barTitleMany#one	Laster opp %lld fil
+uploads.barTitleMany#other	Laster opp %lld filer
 uploads.barFailedOne	1 opplasting mislyktes
-uploads.barFailedMany	%lld opplastinger mislyktes
+uploads.barFailedMany#one	%lld opplasting mislyktes
+uploads.barFailedMany#other	%lld opplastinger mislyktes
 uploads.complete	Opplastingen er fullført
-uploads.completeMany	%lld filer lastet opp
+uploads.completeMany#one	%lld fil lastet opp
+uploads.completeMany#other	%lld filer lastet opp
 uploads.failedGeneric	Kunne ikke laste opp denne filen.
 uploads.clear	Tøm
 uploads.emptyList	Ingen opplastinger ennå.
@@ -267,6 +276,7 @@ shared.canEdit	kan redigere
 shared.viewOnly	kun visning
 shared.statusPassword	passord
 shared.neverExpires	utløper aldri
+shared.neverOpened	Aldri
 shared.expiresUntil	til %@
 shared.fromSharer	Fra %@
 shared.statusStep	%1$@ · %2$@
@@ -1017,7 +1027,8 @@ browse.nameErrorReserved	Serveren bruker det navnet. Velg et annet.
 browse.nameErrorSeparators	Et navn kan ikke inneholde / eller \.
 browse.searchTooShort	Skriv minst %lld tegn for å søke i undermapper.
 browse.searchStoppedEarly	Søket stoppet ved tidsgrensen. Dette er resultatene som er funnet så langt.
-browse.searchFirstOnly	Viser de første %lld resultatene.
+browse.searchFirstOnly#one	Viser det første %lld resultatet.
+browse.searchFirstOnly#other	Viser de første %lld resultatene.
 browse.searchShowMore	Vis mer
 browse.searchMatchedByName	Navn
 browse.searchInFolder	I %@
@@ -1088,7 +1099,8 @@ settings.rowRateApp	Vurder NextExplorer
 settings.rowSupport	Hjelp og støtte
 menu.refresh	Oppdater
 browse.downloadSavedTo	Lagret i %@
-browse.downloadSavedAllTo	Lagret %1$lld elementer i %2$@
+browse.downloadSavedAllTo#one	Lagret %1$lld element i %2$@
+browse.downloadSavedAllTo#other	Lagret %1$lld elementer i %2$@
 openWith.openIn	Åpne i %@
 openWith.openWith	Åpne med
 openWith.viewAsText	Vis som tekst
@@ -1097,7 +1109,8 @@ browse.showInFinder	Vis i Finder
 browse.showInEnclosingFolder	Vis i overordnet mappe
 browse.actionCut	Klipp ut
 browse.clipboardCutOne	%@ er klar til å flyttes
-browse.clipboardCutMany	%lld elementer er klare til å flyttes
+browse.clipboardCutMany#one	%lld element er klare til å flyttes
+browse.clipboardCutMany#other	%lld elementer er klare til å flyttes
 menu.enclosingFolder	Overordnet mappe
 common.more	Mer
 openWith.print	Skriv ut
@@ -1120,11 +1133,14 @@ downloadQueue.emptyHint	Filer du laster ned, vises her med fremdrift.
 downloadQueue.statusSaved	Lagret
 downloadQueue.cancelAll	Avbryt alle nedlastinger
 downloadQueue.barFailedOne	1 nedlasting mislyktes
-downloadQueue.barFailedMany	%lld nedlastinger mislyktes
+downloadQueue.barFailedMany#one	%lld nedlasting mislyktes
+downloadQueue.barFailedMany#other	%lld nedlastinger mislyktes
 downloadQueue.barTitleOne	Laster ned %@
-downloadQueue.barTitleMany	Laster ned %lld elementer
+downloadQueue.barTitleMany#one	Laster ned %lld element
+downloadQueue.barTitleMany#other	Laster ned %lld elementer
 downloadQueue.savedOne	Lagret i Nedlastinger
-downloadQueue.savedMany	%lld elementer lagret i Nedlastinger
+downloadQueue.savedMany#one	%lld element lagret i Nedlastinger
+downloadQueue.savedMany#other	%lld elementer lagret i Nedlastinger
 downloadQueue.bytesOf	%1$@ av %2$@
 downloadQueue.timeLeft	%@ igjen
 browse.sectionPersonal	Personlig
@@ -1350,7 +1366,8 @@ search.fromAllFolders	Resultater fra alle mapper
 search.onlyFolder	Bare %@
 offline.tabEmpty	Ingenting er tilgjengelig frakoblet ennå. Velg «Ha tilgjengelig frakoblet» på en fil eller mappe.
 offline.removeItemTitle	Fjerne «%@» fra denne enheten?
-offline.removeItemsTitle	Fjerne %lld elementer fra denne enheten?
+offline.removeItemsTitle#one	Fjerne %lld element fra denne enheten?
+offline.removeItemsTitle#other	Fjerne %lld elementer fra denne enheten?
 offline.removeItemMessage	Kopien på denne enheten slettes. Filene dine på serveren påvirkes ikke.
 offline.shareNotKept	Disse filene er ikke på denne enheten ennå.
 browse.actionRemoveFromOffline	Fjern fra Frakoblet
@@ -1768,8 +1785,10 @@ transfers.retryAllFailed	Prøv alle mislykkede igjen
 transfers.cancelUploadsQuestion	Avbryte alle opplastinger?
 transfers.cancelDownloadsQuestion	Avbryte alle nedlastinger?
 transfers.cancelAllMessage	Ferdige filer beholdes.
-transfers.uploadProblems	%lld problemer stopper opplastingene
-transfers.downloadProblems	%lld problemer stopper nedlastingene
+transfers.uploadProblems#one	%lld problem stopper opplastingene
+transfers.uploadProblems#other	%lld problemer stopper opplastingene
+transfers.downloadProblems#one	%lld problem stopper nedlastingene
+transfers.downloadProblems#other	%lld problemer stopper nedlastingene
 transfers.reviewCertificate	Se gjennom sertifikat
 textPreview.saveFailedMessage	Endringene dine er fortsatt her.
 textPreview.conflictMessageNoVersions	Hvis du beholder din versjon, går endringene på serveren tapt. Eller forkast endringene dine og last inn filen fra serveren.

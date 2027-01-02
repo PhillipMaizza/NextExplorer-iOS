@@ -69,7 +69,9 @@ browse.actionExtract	Extrage
 browse.actionExtractHere	Extrage aici
 browse.actionVersions	Versiuni
 browse.actionShowAllVersions	Afișează toate versiunile
-browse.downloadAsTitle	Descarcă %lld elemente ca
+browse.downloadAsTitle#one	Descarcă %lld element ca
+browse.downloadAsTitle#few	Descarcă %lld elemente ca
+browse.downloadAsTitle#other	Descarcă %lld de elemente ca
 browse.downloadOneArchive	O arhivă
 browse.downloadSeparateFiles	Fișiere separate
 browse.downloadSeparateFilesHint	Fiecare dosar vine ca ZIP separat.
@@ -90,10 +92,14 @@ browse.newFolderPlaceholder	Numele dosarului
 browse.newFolderConfirm	Creează
 browse.deleteConfirmTitle	Ștergi?
 browse.deleteConfirmOne	Ștergi „%@”?
-browse.deleteConfirmMany	Ștergi %lld elemente?
+browse.deleteConfirmMany#one	Ștergi %lld element?
+browse.deleteConfirmMany#few	Ștergi %lld elemente?
+browse.deleteConfirmMany#other	Ștergi %lld de elemente?
 browse.deleteMessage	Această acțiune nu poate fi anulată.
 browse.deleteLinkedSharesOne	Aceasta elimină și 1 link de partajare care indică aici.
-browse.deleteLinkedSharesMany	Aceasta elimină și %lld linkuri de partajare care indică aici.
+browse.deleteLinkedSharesMany#one	Aceasta elimină și %lld link de partajare care indică aici.
+browse.deleteLinkedSharesMany#few	Aceasta elimină și %lld linkuri de partajare care indică aici.
+browse.deleteLinkedSharesMany#other	Aceasta elimină și %lld de linkuri de partajare care indică aici.
 browse.searchNoMatchesInFolder	Niciun rezultat pentru „%@”
 browse.searchEverywhere	Caută în toate dosarele
 browse.searchFailed	Căutarea a eșuat. Verifică conexiunea și încearcă din nou.
@@ -131,7 +137,9 @@ browse.destinationPickerNoRights	Nu poți adăuga aceste elemente aici
 browse.destinationPickerChooseFolder	Alege un dosar
 browse.actionMove	Mută
 browse.actionPaste	Lipește
-browse.actionPasteCount	Lipește %lld elemente
+browse.actionPasteCount#one	Lipește %lld element
+browse.actionPasteCount#few	Lipește %lld elemente
+browse.actionPasteCount#other	Lipește %lld de elemente
 browse.actionPasteHere	Lipește aici
 browse.readyToPaste	Gata de lipit
 browse.readyToMove	Gata de mutat
@@ -150,7 +158,9 @@ browse.transferConflictTitle	Înlocuiești elementele?
 browse.transferConflictTitleOne	Înlocuiești „%@”?
 browse.transferConflictMessageOne	„%@” există deja în acest dosar.
 browse.transferConflictMessageNamed	Există deja în acest dosar.
-browse.transferConflictMessageMany	%lld elemente există deja în acest dosar.
+browse.transferConflictMessageMany#one	%lld element există deja în acest dosar.
+browse.transferConflictMessageMany#few	%lld elemente există deja în acest dosar.
+browse.transferConflictMessageMany#other	%lld de elemente există deja în acest dosar.
 browse.transferConflictReplace	Înlocuiește
 browse.transferConflictKeepBoth	Păstrează ambele
 browse.actionOpenInBrowser	Deschide în browser
@@ -195,7 +205,9 @@ uploads.cameraDeniedMessage	Permite accesul la cameră în Configurări pentru a
 uploads.destinationTitle	Încarcă în
 uploads.destinationConfirm	Încarcă aici
 uploads.reviewTitleOne	Încarcă 1 fișier
-uploads.reviewTitleMany	Încarcă %lld fișiere
+uploads.reviewTitleMany#one	Încarcă %lld fișier
+uploads.reviewTitleMany#few	Încarcă %lld fișiere
+uploads.reviewTitleMany#other	Încarcă %lld de fișiere
 uploads.reviewSameName	Același nume
 uploads.reviewSameNameNote	Unele fișiere au același nume. Redenumește unul sau elimină-l.
 uploads.reviewSectionPath	Dosar
@@ -215,11 +227,17 @@ uploads.discardMessage	Fișierele adăugate nu vor fi încărcate.
 uploads.discardConfirm	Renunță
 uploads.statusWaiting	În așteptare
 uploads.barTitleOne	Se încarcă %@
-uploads.barTitleMany	Se încarcă %lld fișiere
+uploads.barTitleMany#one	Se încarcă %lld fișier
+uploads.barTitleMany#few	Se încarcă %lld fișiere
+uploads.barTitleMany#other	Se încarcă %lld de fișiere
 uploads.barFailedOne	1 încărcare a eșuat
-uploads.barFailedMany	%lld încărcări au eșuat
+uploads.barFailedMany#one	%lld încărcare a eșuat
+uploads.barFailedMany#few	%lld încărcări au eșuat
+uploads.barFailedMany#other	%lld de încărcări au eșuat
 uploads.complete	Încărcare finalizată
-uploads.completeMany	%lld fișiere încărcate
+uploads.completeMany#one	%lld fișier încărcat
+uploads.completeMany#few	%lld fișiere încărcate
+uploads.completeMany#other	%lld de fișiere încărcate
 uploads.failedGeneric	Nu s-a putut încărca acest fișier.
 uploads.clear	Golește
 uploads.emptyList	Nicio încărcare încă.
@@ -262,6 +280,7 @@ shared.canEdit	poate edita
 shared.viewOnly	doar vizualizare
 shared.statusPassword	parolă
 shared.neverExpires	nu expiră
+shared.neverOpened	Niciodată
 shared.expiresUntil	până la %@
 shared.fromSharer	De la %@
 shared.statusStep	%1$@ · %2$@
@@ -689,7 +708,9 @@ browse.nameErrorReserved	Serverul folosește acest nume. Alege altul.
 browse.nameErrorSeparators	Un nume nu poate conține / sau \.
 browse.searchTooShort	Tastează cel puțin %lld caractere pentru a căuta în subdosare.
 browse.searchStoppedEarly	Căutarea s-a oprit la limita de timp. Acestea sunt rezultatele găsite până acum.
-browse.searchFirstOnly	Se afișează primele %lld rezultate.
+browse.searchFirstOnly#one	Se afișează primul %lld rezultat.
+browse.searchFirstOnly#few	Se afișează primele %lld rezultate.
+browse.searchFirstOnly#other	Se afișează primele %lld de rezultate.
 browse.searchShowMore	Afișează mai multe
 browse.searchMatchedByName	Nume
 browse.searchInFolder	În %@
@@ -814,7 +835,9 @@ openWith.failed	Fișierul nu a putut fi deschis.
 browse.showInFinder	Afișează în Finder
 browse.actionCut	Taie
 browse.clipboardCutOne	%@ gata de mutat
-browse.clipboardCutMany	%lld elemente gata de mutat
+browse.clipboardCutMany#one	%lld element gata de mutat
+browse.clipboardCutMany#few	%lld elemente gata de mutat
+browse.clipboardCutMany#other	%lld de elemente gata de mutat
 menu.enclosingFolder	Dosarul părinte
 common.more	Mai multe
 openWith.print	Tipărește
@@ -837,16 +860,24 @@ downloadQueue.emptyHint	Fișierele pe care le descarci apar aici cu progresul lo
 downloadQueue.statusSaved	Salvat
 downloadQueue.cancelAll	Anulează toate descărcările
 downloadQueue.barFailedOne	1 descărcare a eșuat
-downloadQueue.barFailedMany	%lld descărcări au eșuat
+downloadQueue.barFailedMany#one	%lld descărcare a eșuat
+downloadQueue.barFailedMany#few	%lld descărcări au eșuat
+downloadQueue.barFailedMany#other	%lld de descărcări au eșuat
 downloadQueue.barTitleOne	Se descarcă %@
-downloadQueue.barTitleMany	Se descarcă %lld elemente
+downloadQueue.barTitleMany#one	Se descarcă %lld element
+downloadQueue.barTitleMany#few	Se descarcă %lld elemente
+downloadQueue.barTitleMany#other	Se descarcă %lld de elemente
 downloadQueue.savedOne	Salvat în Descărcări
-downloadQueue.savedMany	%lld elemente salvate în Descărcări
+downloadQueue.savedMany#one	%lld element salvat în Descărcări
+downloadQueue.savedMany#few	%lld elemente salvate în Descărcări
+downloadQueue.savedMany#other	%lld de elemente salvate în Descărcări
 downloadQueue.bytesOf	%1$@ din %2$@
 downloadQueue.timeLeft	%@ rămase
 browse.sectionPersonal	Personal
 browse.downloadSavedTo	Salvat în %@
-browse.downloadSavedAllTo	Salvate %1$lld elemente în %2$@
+browse.downloadSavedAllTo#one	S-a salvat %1$lld element în %2$@
+browse.downloadSavedAllTo#few	S-au salvat %1$lld elemente în %2$@
+browse.downloadSavedAllTo#other	S-au salvat %1$lld de elemente în %2$@
 macSettings.addAccount	Adaugă cont
 macSettings.accountSettings	Setări cont
 macSettings.switchAccountHeader	Schimbă contul
@@ -1376,7 +1407,9 @@ search.fromAllFolders	Rezultate din toate dosarele
 search.onlyFolder	Doar %@
 offline.tabEmpty	Încă nu este nimic disponibil offline. Alege „Păstrează offline” pentru un fișier sau un dosar.
 offline.removeItemTitle	Elimini „%@” de pe acest dispozitiv?
-offline.removeItemsTitle	Elimini %lld elemente de pe acest dispozitiv?
+offline.removeItemsTitle#one	Elimini %lld element de pe acest dispozitiv?
+offline.removeItemsTitle#few	Elimini %lld elemente de pe acest dispozitiv?
+offline.removeItemsTitle#other	Elimini %lld de elemente de pe acest dispozitiv?
 offline.removeItemMessage	Copia de pe acest dispozitiv se șterge. Fișierele tale de pe server nu sunt afectate.
 offline.shareNotKept	Aceste fișiere nu sunt încă pe acest dispozitiv.
 browse.actionRemoveFromOffline	Elimină din offline
@@ -1828,8 +1861,12 @@ transfers.retryAllFailed	Reîncearcă toate cele eșuate
 transfers.cancelUploadsQuestion	Anulezi toate încărcările?
 transfers.cancelDownloadsQuestion	Anulezi toate descărcările?
 transfers.cancelAllMessage	Fișierele terminate rămân.
-transfers.uploadProblems	Probleme care opresc încărcările: %lld
-transfers.downloadProblems	Probleme care opresc descărcările: %lld
+transfers.uploadProblems#one	%lld problemă oprește încărcările
+transfers.uploadProblems#few	%lld probleme opresc încărcările
+transfers.uploadProblems#other	%lld de probleme opresc încărcările
+transfers.downloadProblems#one	%lld problemă oprește descărcările
+transfers.downloadProblems#few	%lld probleme opresc descărcările
+transfers.downloadProblems#other	%lld de probleme opresc descărcările
 transfers.reviewCertificate	Verifică certificatul
 textPreview.saveFailedMessage	Modificările tale sunt încă aici.
 textPreview.conflictMessageNoVersions	Dacă păstrezi versiunea ta, modificările de pe server se pierd. Sau renunță la modificările tale și încarcă fișierul de pe server.

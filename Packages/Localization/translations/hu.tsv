@@ -71,7 +71,8 @@ browse.actionExtract	Kicsomagolás
 browse.actionExtractHere	Kicsomagolás ide
 browse.actionVersions	Verziók
 browse.actionShowAllVersions	Összes verzió megjelenítése
-browse.downloadAsTitle	%lld elem letöltése így
+browse.downloadAsTitle#one	%lld elem letöltése így
+browse.downloadAsTitle#other	%lld elem letöltése így
 browse.downloadOneArchive	Egy archívum
 browse.downloadSeparateFiles	Külön fájlok
 browse.downloadSeparateFilesHint	Minden mappa külön ZIP-ként érkezik.
@@ -95,10 +96,12 @@ browse.actionNewFile	Fájl létrehozása
 browse.newFileTypeHint	Használjon olyan fájltípust, amelyet a szerkesztő meg tud nyitni, például .txt, .md vagy .js.
 browse.deleteConfirmTitle	Törli?
 browse.deleteConfirmOne	Törli a következőt: „%@”?
-browse.deleteConfirmMany	%lld elem törlése?
+browse.deleteConfirmMany#one	%lld elem törlése?
+browse.deleteConfirmMany#other	%lld elem törlése?
 browse.deleteMessage	Ez nem vonható vissza.
 browse.deleteLinkedSharesOne	Ez eltávolít 1 ide mutató megosztási linket is.
-browse.deleteLinkedSharesMany	Ez eltávolít %lld ide mutató megosztási linket is.
+browse.deleteLinkedSharesMany#one	Ez eltávolít %lld ide mutató megosztási linket is.
+browse.deleteLinkedSharesMany#other	Ez eltávolít %lld ide mutató megosztási linket is.
 browse.searchNoMatchesInFolder	Nincs találat a következőre: „%@”
 browse.searchEverywhere	Keresés az összes mappában
 browse.searchFailed	A keresés nem sikerült. Ellenőrizze a kapcsolatot, és próbálja újra.
@@ -132,7 +135,8 @@ browse.destinationPickerNoRights	Ide nem adhatja hozzá ezeket az elemeket
 browse.destinationPickerChooseFolder	Válasszon mappát
 browse.actionMove	Áthelyezés
 browse.actionPaste	Beillesztés
-browse.actionPasteCount	%lld elem beillesztése
+browse.actionPasteCount#one	%lld elem beillesztése
+browse.actionPasteCount#other	%lld elem beillesztése
 browse.actionPasteHere	Beillesztés ide
 browse.readyToPaste	Beillesztésre kész
 browse.readyToMove	Áthelyezésre kész
@@ -148,7 +152,8 @@ browse.transferConflictTitle	Lecseréli az elemeket?
 browse.transferConflictTitleOne	Lecseréli ezt: „%@”?
 browse.transferConflictMessageOne	A(z) „%@” már létezik ebben a mappában.
 browse.transferConflictMessageNamed	Már létezik ebben a mappában.
-browse.transferConflictMessageMany	%lld elem már létezik ebben a mappában.
+browse.transferConflictMessageMany#one	%lld elem már létezik ebben a mappában.
+browse.transferConflictMessageMany#other	%lld elem már létezik ebben a mappában.
 browse.transferConflictReplace	Csere
 browse.transferConflictKeepBoth	Mindkettő megtartása
 browse.actionOpenInBrowser	Megnyitás böngészőben
@@ -201,7 +206,8 @@ uploads.destinationConfirm	Feltöltés ide
 uploads.reviewPickFolderHint	Válasszon egy mappát, ahová a fájlokat feltölti.
 uploads.destinationRootNotice	A gyökérmappába nem lehet fájlokat feltölteni. Nyisson meg egy mappát a feltöltéshez.
 uploads.reviewTitleOne	1 fájl feltöltése
-uploads.reviewTitleMany	%lld fájl feltöltése
+uploads.reviewTitleMany#one	%lld fájl feltöltése
+uploads.reviewTitleMany#other	%lld fájl feltöltése
 uploads.reviewSameName	Azonos név
 uploads.reviewSameNameNote	Néhány fájlnak azonos a neve. Nevezzen át egyet, vagy távolítsa el.
 uploads.reviewSectionPath	Mappa
@@ -220,11 +226,14 @@ uploads.discardMessage	A hozzáadott fájlok nem lesznek feltöltve.
 uploads.discardConfirm	Elvetés
 uploads.statusWaiting	Várakozik
 uploads.barTitleOne	Feltöltés: %@
-uploads.barTitleMany	%lld fájl feltöltése folyamatban
+uploads.barTitleMany#one	%lld fájl feltöltése folyamatban
+uploads.barTitleMany#other	%lld fájl feltöltése folyamatban
 uploads.barFailedOne	1 feltöltés sikertelen
-uploads.barFailedMany	%lld feltöltés sikertelen
+uploads.barFailedMany#one	%lld feltöltés sikertelen
+uploads.barFailedMany#other	%lld feltöltés sikertelen
 uploads.complete	A feltöltés befejeződött
-uploads.completeMany	%lld fájl feltöltve
+uploads.completeMany#one	%lld fájl feltöltve
+uploads.completeMany#other	%lld fájl feltöltve
 uploads.failedGeneric	Ezt a fájlt nem sikerült feltölteni.
 uploads.clear	Ürítés
 uploads.emptyList	Még nincsenek feltöltések.
@@ -267,6 +276,7 @@ shared.canEdit	szerkesztheti
 shared.viewOnly	csak megtekintés
 shared.statusPassword	jelszó
 shared.neverExpires	nem jár le
+shared.neverOpened	Még soha
 shared.expiresUntil	eddig: %@
 shared.fromSharer	Feladó: %@
 shared.statusStep	%1$@ · %2$@
@@ -1017,7 +1027,8 @@ browse.nameErrorReserved	Ezt a nevet a szerver használja. Válasszon másikat.
 browse.nameErrorSeparators	A név nem tartalmazhat / vagy \ jelet.
 browse.searchTooShort	Írjon be legalább %lld karaktert az almappákban való kereséshez.
 browse.searchStoppedEarly	A keresés elérte az időkorlátját. Ezek az eddig talált eredmények.
-browse.searchFirstOnly	Az első %lld találat látható.
+browse.searchFirstOnly#one	Az első %lld találat látható.
+browse.searchFirstOnly#other	Az első %lld találat látható.
 browse.searchShowMore	Továbbiak megjelenítése
 browse.searchMatchedByName	Név
 browse.searchInFolder	Hely: %@
@@ -1088,7 +1099,8 @@ settings.rowRateApp	A NextExplorer értékelése
 settings.rowSupport	Súgó és támogatás
 menu.refresh	Frissítés
 browse.downloadSavedTo	Mentve ide: %@
-browse.downloadSavedAllTo	Mentve %1$lld elem ide: %2$@
+browse.downloadSavedAllTo#one	Mentve %1$lld elem ide: %2$@
+browse.downloadSavedAllTo#other	Mentve %1$lld elem ide: %2$@
 openWith.openIn	Megnyitás ebben: %@
 openWith.openWith	Megnyitás ezzel
 openWith.viewAsText	Megtekintés szövegként
@@ -1097,7 +1109,8 @@ browse.showInFinder	Megjelenítés a Finderben
 browse.showInEnclosingFolder	Megjelenítés a tartalmazó mappában
 browse.actionCut	Kivágás
 browse.clipboardCutOne	A(z) %@ készen áll az áthelyezésre
-browse.clipboardCutMany	%lld elem készen áll az áthelyezésre
+browse.clipboardCutMany#one	%lld elem készen áll az áthelyezésre
+browse.clipboardCutMany#other	%lld elem készen áll az áthelyezésre
 menu.enclosingFolder	Tartalmazó mappa
 common.more	Továbbiak
 openWith.print	Nyomtatás
@@ -1120,11 +1133,14 @@ downloadQueue.emptyHint	A letöltött fájlok itt jelennek meg az állapotukkal.
 downloadQueue.statusSaved	Mentve
 downloadQueue.cancelAll	Az összes letöltés megszakítása
 downloadQueue.barFailedOne	1 letöltés sikertelen
-downloadQueue.barFailedMany	%lld letöltés sikertelen
+downloadQueue.barFailedMany#one	%lld letöltés sikertelen
+downloadQueue.barFailedMany#other	%lld letöltés sikertelen
 downloadQueue.barTitleOne	Letöltés: %@
-downloadQueue.barTitleMany	%lld elem letöltése folyamatban
+downloadQueue.barTitleMany#one	%lld elem letöltése folyamatban
+downloadQueue.barTitleMany#other	%lld elem letöltése folyamatban
 downloadQueue.savedOne	Mentve a Letöltésekbe
-downloadQueue.savedMany	%lld elem mentve a Letöltésekbe
+downloadQueue.savedMany#one	%lld elem mentve a Letöltésekbe
+downloadQueue.savedMany#other	%lld elem mentve a Letöltésekbe
 downloadQueue.bytesOf	%1$@ / %2$@
 downloadQueue.timeLeft	%@ van hátra
 browse.sectionPersonal	Személyes
@@ -1350,7 +1366,8 @@ search.fromAllFolders	Találatok az összes mappából
 search.onlyFolder	Csak %@
 offline.tabEmpty	Még semmi sem érhető el offline. Válassza a(z) „Megtartás offline” lehetőséget egy fájlnál vagy mappánál.
 offline.removeItemTitle	Eltávolítja a(z) „%@” elemet erről az eszközről?
-offline.removeItemsTitle	Eltávolít %lld elemet erről az eszközről?
+offline.removeItemsTitle#one	Eltávolít %lld elemet erről az eszközről?
+offline.removeItemsTitle#other	Eltávolít %lld elemet erről az eszközről?
 offline.removeItemMessage	Az ezen az eszközön lévő másolat törlődik. A szerveren lévő fájljait nem érinti.
 offline.shareNotKept	Ezek a fájlok még nincsenek ezen az eszközön.
 browse.actionRemoveFromOffline	Eltávolítás az offline közül
@@ -1768,8 +1785,10 @@ transfers.retryAllFailed	Összes sikertelen újrapróbálása
 transfers.cancelUploadsQuestion	Megszakítja az összes feltöltést?
 transfers.cancelDownloadsQuestion	Megszakítja az összes letöltést?
 transfers.cancelAllMessage	A kész fájlok megmaradnak.
-transfers.uploadProblems	%lld probléma akadályozza a feltöltéseket
-transfers.downloadProblems	%lld probléma akadályozza a letöltéseket
+transfers.uploadProblems#one	%lld probléma akadályozza a feltöltéseket
+transfers.uploadProblems#other	%lld probléma akadályozza a feltöltéseket
+transfers.downloadProblems#one	%lld probléma akadályozza a letöltéseket
+transfers.downloadProblems#other	%lld probléma akadályozza a letöltéseket
 transfers.reviewCertificate	Tanúsítvány ellenőrzése
 textPreview.saveFailedMessage	A módosításai még itt vannak.
 textPreview.conflictMessageNoVersions	Ha megtartja a saját verzióját, a szerveren lévő módosítások elvesznek. Vagy vesse el a módosításait, és töltse be a szerver fájlját.

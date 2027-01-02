@@ -69,7 +69,8 @@ browse.actionExtract	Extraer
 browse.actionExtractHere	Extraer aquí
 browse.actionVersions	Versiones
 browse.actionShowAllVersions	Mostrar todas las versiones
-browse.downloadAsTitle	Descargar %lld elementos como
+browse.downloadAsTitle#one	Descargar %lld elemento como
+browse.downloadAsTitle#other	Descargar %lld elementos como
 browse.downloadOneArchive	Un archivo comprimido
 browse.downloadSeparateFiles	Archivos separados
 browse.downloadSeparateFilesHint	Cada carpeta llega como su propio ZIP.
@@ -90,10 +91,12 @@ browse.newFolderPlaceholder	Nombre de la carpeta
 browse.newFolderConfirm	Crear
 browse.deleteConfirmTitle	¿Eliminar?
 browse.deleteConfirmOne	¿Eliminar “%@”?
-browse.deleteConfirmMany	¿Eliminar %lld elementos?
+browse.deleteConfirmMany#one	¿Eliminar %lld elemento?
+browse.deleteConfirmMany#other	¿Eliminar %lld elementos?
 browse.deleteMessage	Esta acción no se puede deshacer.
 browse.deleteLinkedSharesOne	Esto también elimina 1 enlace para compartir que apunta aquí.
-browse.deleteLinkedSharesMany	Esto también elimina %lld enlaces para compartir que apuntan aquí.
+browse.deleteLinkedSharesMany#one	Esto también elimina %lld enlace para compartir que apunta aquí.
+browse.deleteLinkedSharesMany#other	Esto también elimina %lld enlaces para compartir que apuntan aquí.
 browse.searchNoMatchesInFolder	Sin resultados para “%@”
 browse.searchEverywhere	Buscar en todas las carpetas
 browse.searchFailed	No se pudo buscar. Comprueba tu conexión e inténtalo de nuevo.
@@ -129,7 +132,8 @@ browse.destinationPickerNoRights	No puedes añadir estos elementos aquí
 browse.destinationPickerChooseFolder	Elige una carpeta
 browse.actionMove	Mover
 browse.actionPaste	Pegar
-browse.actionPasteCount	Pegar %lld elementos
+browse.actionPasteCount#one	Pegar %lld elemento
+browse.actionPasteCount#other	Pegar %lld elementos
 browse.actionPasteHere	Pegar aquí
 browse.readyToPaste	Listo para pegar
 browse.readyToMove	Listo para mover
@@ -146,7 +150,8 @@ browse.transferConflictTitle	¿Reemplazar elementos?
 browse.transferConflictTitleOne	¿Reemplazar “%@”?
 browse.transferConflictMessageOne	“%@” ya existe en esta carpeta.
 browse.transferConflictMessageNamed	Ya existe en esta carpeta.
-browse.transferConflictMessageMany	%lld elementos ya existen en esta carpeta.
+browse.transferConflictMessageMany#one	%lld elemento ya existe en esta carpeta.
+browse.transferConflictMessageMany#other	%lld elementos ya existen en esta carpeta.
 browse.transferConflictReplace	Reemplazar
 browse.transferConflictKeepBoth	Conservar ambos
 browse.actionOpenInBrowser	Abrir en el navegador
@@ -192,7 +197,8 @@ uploads.destinationConfirm	Subir aquí
 uploads.reviewPickFolderHint	Elige una carpeta para subir estos archivos.
 uploads.destinationRootNotice	No se pueden subir archivos a la carpeta raíz. Abre una carpeta para subirlos ahí.
 uploads.reviewTitleOne	Subir 1 archivo
-uploads.reviewTitleMany	Subir %lld archivos
+uploads.reviewTitleMany#one	Subir %lld archivo
+uploads.reviewTitleMany#other	Subir %lld archivos
 uploads.reviewSameName	Mismo nombre
 uploads.reviewSameNameNote	Algunos archivos tienen el mismo nombre. Cambia el nombre de uno o quítalo.
 uploads.reviewSectionPath	Carpeta
@@ -211,11 +217,14 @@ uploads.discardMessage	Los archivos que añadiste no se subirán.
 uploads.discardConfirm	Descartar
 uploads.statusWaiting	En espera
 uploads.barTitleOne	Subiendo %@
-uploads.barTitleMany	Subiendo %lld archivos
+uploads.barTitleMany#one	Subiendo %lld archivo
+uploads.barTitleMany#other	Subiendo %lld archivos
 uploads.barFailedOne	1 subida fallida
-uploads.barFailedMany	%lld subidas fallidas
+uploads.barFailedMany#one	%lld subida fallida
+uploads.barFailedMany#other	%lld subidas fallidas
 uploads.complete	Subida completada
-uploads.completeMany	%lld archivos subidos
+uploads.completeMany#one	%lld archivo subido
+uploads.completeMany#other	%lld archivos subidos
 uploads.failedGeneric	No se pudo subir este archivo.
 uploads.clear	Vaciar
 uploads.emptyList	Aún no hay subidas.
@@ -258,6 +267,7 @@ shared.canEdit	puede editar
 shared.viewOnly	solo lectura
 shared.statusPassword	contraseña
 shared.neverExpires	no caduca
+shared.neverOpened	Nunca
 shared.expiresUntil	hasta el %@
 shared.fromSharer	De %@
 shared.statusStep	%1$@ · %2$@
@@ -680,7 +690,8 @@ browse.nameErrorReserved	El servidor usa ese nombre. Elige otro.
 browse.nameErrorSeparators	Un nombre no puede contener / o \.
 browse.searchTooShort	Escribe al menos %lld caracteres para buscar en subcarpetas.
 browse.searchStoppedEarly	La búsqueda se detuvo al alcanzar su límite de tiempo. Estos son los resultados encontrados hasta ahora.
-browse.searchFirstOnly	Se muestran los primeros %lld resultados.
+browse.searchFirstOnly#one	Se muestra el primer %lld resultado.
+browse.searchFirstOnly#other	Se muestran los primeros %lld resultados.
 browse.searchShowMore	Mostrar más
 browse.searchMatchedByName	Nombre
 browse.searchInFolder	En %@
@@ -805,7 +816,8 @@ openWith.failed	No se pudo abrir este archivo.
 browse.showInFinder	Mostrar en el Finder
 browse.actionCut	Cortar
 browse.clipboardCutOne	%@ listo para mover
-browse.clipboardCutMany	%lld elementos listos para mover
+browse.clipboardCutMany#one	%lld elemento listo para mover
+browse.clipboardCutMany#other	%lld elementos listos para mover
 menu.enclosingFolder	Carpeta contenedora
 common.more	Más
 openWith.print	Imprimir
@@ -828,16 +840,20 @@ downloadQueue.emptyHint	Los archivos que descargues aparecen aquí con su progre
 downloadQueue.statusSaved	Guardado
 downloadQueue.cancelAll	Cancelar todas las descargas
 downloadQueue.barFailedOne	1 descarga fallida
-downloadQueue.barFailedMany	%lld descargas fallidas
+downloadQueue.barFailedMany#one	%lld descarga fallida
+downloadQueue.barFailedMany#other	%lld descargas fallidas
 downloadQueue.barTitleOne	Descargando %@
-downloadQueue.barTitleMany	Descargando %lld elementos
+downloadQueue.barTitleMany#one	Descargando %lld elemento
+downloadQueue.barTitleMany#other	Descargando %lld elementos
 downloadQueue.savedOne	Guardado en Descargas
-downloadQueue.savedMany	%lld elementos guardados en Descargas
+downloadQueue.savedMany#one	%lld elemento guardado en Descargas
+downloadQueue.savedMany#other	%lld elementos guardados en Descargas
 downloadQueue.bytesOf	%1$@ de %2$@
 downloadQueue.timeLeft	quedan %@
 browse.sectionPersonal	Personal
 browse.downloadSavedTo	Guardado en %@
-browse.downloadSavedAllTo	Se guardaron %1$lld elementos en %2$@
+browse.downloadSavedAllTo#one	Se guardó %1$lld elemento en %2$@
+browse.downloadSavedAllTo#other	Se guardaron %1$lld elementos en %2$@
 macSettings.addAccount	Añadir cuenta
 macSettings.accountSettings	Ajustes de la cuenta
 macSettings.switchAccountHeader	Cambiar de cuenta
@@ -1355,7 +1371,8 @@ search.fromAllFolders	Resultados de todas las carpetas
 search.onlyFolder	Solo %@
 offline.tabEmpty	Todavía no hay nada disponible sin conexión. Elige “Mantener sin conexión” en un archivo o carpeta.
 offline.removeItemTitle	¿Quitar “%@” de este dispositivo?
-offline.removeItemsTitle	¿Quitar %lld elementos de este dispositivo?
+offline.removeItemsTitle#one	¿Quitar %lld elemento de este dispositivo?
+offline.removeItemsTitle#other	¿Quitar %lld elementos de este dispositivo?
 offline.removeItemMessage	Se elimina la copia de este dispositivo. Tus archivos en el servidor no se ven afectados.
 offline.shareNotKept	Estos archivos aún no están en este dispositivo.
 browse.actionRemoveFromOffline	Quitar de Sin conexión
@@ -1783,8 +1800,10 @@ transfers.retryAllFailed	Reintentar todo lo fallido
 transfers.cancelUploadsQuestion	¿Cancelar todas las subidas?
 transfers.cancelDownloadsQuestion	¿Cancelar todas las descargas?
 transfers.cancelAllMessage	Los archivos terminados se conservan.
-transfers.uploadProblems	%lld problemas detienen tus subidas
-transfers.downloadProblems	%lld problemas detienen tus descargas
+transfers.uploadProblems#one	%lld problema detiene tus subidas
+transfers.uploadProblems#other	%lld problemas detienen tus subidas
+transfers.downloadProblems#one	%lld problema detiene tus descargas
+transfers.downloadProblems#other	%lld problemas detienen tus descargas
 transfers.reviewCertificate	Revisar certificado
 textPreview.saveFailedMessage	Tus cambios siguen aquí.
 textPreview.conflictMessageNoVersions	Si conservas tu versión, se pierden los cambios del servidor. O descarta tus cambios y carga el archivo del servidor.

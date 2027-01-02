@@ -17,7 +17,7 @@ common.sort	Сортировка
 common.select	Выбрать
 common.search	Поиск
 common.password	Пароль
-common.never	Никогда
+common.never	Бессрочно
 common.selectedCount	Выбрано: %lld
 tab.browse	Обзор
 tab.favorites	Избранное
@@ -69,7 +69,10 @@ browse.actionExtract	Извлечь
 browse.actionExtractHere	Извлечь сюда
 browse.actionVersions	Версии
 browse.actionShowAllVersions	Показать все версии
-browse.downloadAsTitle	Скачать объекты (%lld) как
+browse.downloadAsTitle#one	Скачать %lld объект как
+browse.downloadAsTitle#few	Скачать %lld объекта как
+browse.downloadAsTitle#many	Скачать %lld объектов как
+browse.downloadAsTitle#other	Скачать %lld объекта как
 browse.downloadOneArchive	Один архив
 browse.downloadSeparateFiles	Отдельные файлы
 browse.downloadSeparateFilesHint	Каждая папка придёт отдельным ZIP.
@@ -90,10 +93,16 @@ browse.newFolderPlaceholder	Имя папки
 browse.newFolderConfirm	Создать
 browse.deleteConfirmTitle	Удалить?
 browse.deleteConfirmOne	Удалить «%@»?
-browse.deleteConfirmMany	Удалить объектов: %lld?
+browse.deleteConfirmMany#one	Удалить %lld объект?
+browse.deleteConfirmMany#few	Удалить %lld объекта?
+browse.deleteConfirmMany#many	Удалить %lld объектов?
+browse.deleteConfirmMany#other	Удалить %lld объекта?
 browse.deleteMessage	Это действие нельзя отменить.
 browse.deleteLinkedSharesOne	При этом также удаляется 1 ссылка, ведущая сюда.
-browse.deleteLinkedSharesMany	При этом также удаляется ссылок, ведущих сюда: %lld.
+browse.deleteLinkedSharesMany#one	При этом также удалится %lld ссылка для доступа, ведущая сюда.
+browse.deleteLinkedSharesMany#few	При этом также удалятся %lld ссылки для доступа, ведущие сюда.
+browse.deleteLinkedSharesMany#many	При этом также удалятся %lld ссылок для доступа, ведущих сюда.
+browse.deleteLinkedSharesMany#other	При этом также удалятся %lld ссылки для доступа, ведущие сюда.
 browse.searchNoMatchesInFolder	Нет результатов для «%@»
 browse.searchEverywhere	Искать во всех папках
 browse.searchFailed	Не удалось выполнить поиск. Проверьте соединение и повторите попытку.
@@ -133,7 +142,10 @@ browse.destinationPickerNoRights	Сюда нельзя добавить эти �
 browse.destinationPickerChooseFolder	Выберите папку
 browse.actionMove	Переместить
 browse.actionPaste	Вставить
-browse.actionPasteCount	Вставить объектов: %lld
+browse.actionPasteCount#one	Вставить %lld объект
+browse.actionPasteCount#few	Вставить %lld объекта
+browse.actionPasteCount#many	Вставить %lld объектов
+browse.actionPasteCount#other	Вставить %lld объекта
 browse.actionPasteHere	Вставить сюда
 browse.readyToPaste	Готово к вставке
 browse.readyToMove	Готово к перемещению
@@ -154,7 +166,10 @@ browse.transferConflictTitle	Заменить объекты?
 browse.transferConflictTitleOne	Заменить «%@»?
 browse.transferConflictMessageOne	«%@» уже существует в этой папке.
 browse.transferConflictMessageNamed	Уже есть в этой папке.
-browse.transferConflictMessageMany	%lld объектов уже существуют в этой папке.
+browse.transferConflictMessageMany#one	%lld объект уже существует в этой папке.
+browse.transferConflictMessageMany#few	%lld объекта уже существуют в этой папке.
+browse.transferConflictMessageMany#many	%lld объектов уже существуют в этой папке.
+browse.transferConflictMessageMany#other	%lld объекта уже существуют в этой папке.
 browse.transferConflictReplace	Заменить
 browse.transferConflictKeepBoth	Оставить оба
 browse.actionOpenInBrowser	Открыть в браузере
@@ -200,7 +215,10 @@ uploads.cameraDeniedMessage	Разрешите доступ к камере в �
 uploads.destinationTitle	Загрузить в
 uploads.destinationConfirm	Загрузить сюда
 uploads.reviewTitleOne	Загрузить 1 файл
-uploads.reviewTitleMany	Загрузить файлов: %lld
+uploads.reviewTitleMany#one	Загрузить %lld файл
+uploads.reviewTitleMany#few	Загрузить %lld файла
+uploads.reviewTitleMany#many	Загрузить %lld файлов
+uploads.reviewTitleMany#other	Загрузить %lld файла
 uploads.reviewSameName	То же имя
 uploads.reviewSameNameNote	У некоторых файлов одинаковые имена. Переименуйте один из них или удалите.
 uploads.reviewSectionPath	Папка
@@ -221,11 +239,20 @@ uploads.discardMessage	Добавленные файлы не будут заг�
 uploads.discardConfirm	Не загружать
 uploads.statusWaiting	Ожидание
 uploads.barTitleOne	Загрузка %@
-uploads.barTitleMany	Загрузка файлов: %lld
+uploads.barTitleMany#one	Загрузка %lld файла
+uploads.barTitleMany#few	Загрузка %lld файлов
+uploads.barTitleMany#many	Загрузка %lld файлов
+uploads.barTitleMany#other	Загрузка %lld файла
 uploads.barFailedOne	1 загрузка не удалась
-uploads.barFailedMany	Не удалось загрузок: %lld
+uploads.barFailedMany#one	%lld загрузка не удалась
+uploads.barFailedMany#few	%lld загрузки не удались
+uploads.barFailedMany#many	%lld загрузок не удалось
+uploads.barFailedMany#other	%lld загрузки не удалось
 uploads.complete	Загрузка завершена
-uploads.completeMany	Загружено файлов: %lld
+uploads.completeMany#one	Загружен %lld файл
+uploads.completeMany#few	Загружено %lld файла
+uploads.completeMany#many	Загружено %lld файлов
+uploads.completeMany#other	Загружено %lld файла
 uploads.failedGeneric	Не удалось загрузить этот файл.
 uploads.clear	Очистить
 uploads.emptyList	Пока нет загрузок на сервер.
@@ -270,6 +297,7 @@ shared.canEdit	может редактировать
 shared.viewOnly	только просмотр
 shared.statusPassword	пароль
 shared.neverExpires	бессрочно
+shared.neverOpened	Ещё не было
 shared.expiresUntil	до %@
 shared.fromSharer	От %@
 shared.statusStep	%1$@ · %2$@
@@ -701,7 +729,10 @@ browse.nameErrorReserved	Это имя использует сервер. Выб
 browse.nameErrorSeparators	Имя не может содержать / или \.
 browse.searchTooShort	Введите не менее %lld символов, чтобы искать во вложенных папках.
 browse.searchStoppedEarly	Поиск остановлен по истечении лимита времени. Вот результаты, найденные на данный момент.
-browse.searchFirstOnly	Показаны первые результаты: %lld.
+browse.searchFirstOnly#one	Показан первый %lld результат.
+browse.searchFirstOnly#few	Показаны первые %lld результата.
+browse.searchFirstOnly#many	Показаны первые %lld результатов.
+browse.searchFirstOnly#other	Показаны первые %lld результата.
 browse.searchShowMore	Показать ещё
 browse.searchMatchedByName	Имя
 browse.searchInFolder	В папке %@
@@ -827,7 +858,10 @@ openWith.failed	Не удалось открыть этот файл.
 browse.showInFinder	Показать в Finder
 browse.actionCut	Вырезать
 browse.clipboardCutOne	Готово к перемещению: %@
-browse.clipboardCutMany	Объектов готово к перемещению: %lld
+browse.clipboardCutMany#one	%lld объект готов к перемещению
+browse.clipboardCutMany#few	%lld объекта готовы к перемещению
+browse.clipboardCutMany#many	%lld объектов готовы к перемещению
+browse.clipboardCutMany#other	%lld объекта готовы к перемещению
 menu.enclosingFolder	Родительская папка
 common.more	Ещё
 openWith.print	Напечатать
@@ -850,16 +884,28 @@ downloadQueue.emptyHint	Скачиваемые файлы появляются �
 downloadQueue.statusSaved	Сохранено
 downloadQueue.cancelAll	Отменить все скачивания
 downloadQueue.barFailedOne	1 скачивание не удалось
-downloadQueue.barFailedMany	Не удалось скачиваний: %lld
+downloadQueue.barFailedMany#one	%lld скачивание не удалось
+downloadQueue.barFailedMany#few	%lld скачивания не удались
+downloadQueue.barFailedMany#many	%lld скачиваний не удалось
+downloadQueue.barFailedMany#other	%lld скачивания не удалось
 downloadQueue.barTitleOne	Скачивание %@
-downloadQueue.barTitleMany	Скачивание объектов: %lld
+downloadQueue.barTitleMany#one	Скачивание %lld объекта
+downloadQueue.barTitleMany#few	Скачивание %lld объектов
+downloadQueue.barTitleMany#many	Скачивание %lld объектов
+downloadQueue.barTitleMany#other	Скачивание %lld объекта
 downloadQueue.savedOne	Сохранено в Загрузках
-downloadQueue.savedMany	Сохранено в Загрузках объектов: %lld
+downloadQueue.savedMany#one	%lld объект сохранён в Загрузках
+downloadQueue.savedMany#few	%lld объекта сохранены в Загрузках
+downloadQueue.savedMany#many	%lld объектов сохранены в Загрузках
+downloadQueue.savedMany#other	%lld объекта сохранено в Загрузках
 downloadQueue.bytesOf	%1$@ из %2$@
 downloadQueue.timeLeft	осталось %@
 browse.sectionPersonal	Личное
 browse.downloadSavedTo	Сохранено в %@
-browse.downloadSavedAllTo	Сохранено объектов: %1$lld в %2$@
+browse.downloadSavedAllTo#one	Сохранён %1$lld объект в %2$@
+browse.downloadSavedAllTo#few	Сохранено %1$lld объекта в %2$@
+browse.downloadSavedAllTo#many	Сохранено %1$lld объектов в %2$@
+browse.downloadSavedAllTo#other	Сохранено %1$lld объекта в %2$@
 macSettings.addAccount	Добавить аккаунт
 macSettings.accountSettings	Настройки аккаунта
 macSettings.switchAccountHeader	Сменить аккаунт
@@ -1277,7 +1323,7 @@ apiTokens.expired	Истёк %@
 apiTokens.expires	Истекает %@
 apiTokens.expiry30	Через 30 дней
 apiTokens.expiry90	Через 90 дней
-apiTokens.expiryNever	Никогда
+apiTokens.expiryNever	Бессрочно
 apiTokens.expiryYear	Через 1 год
 apiTokens.lengthYear	1 год
 apiTokens.fieldAccess	Доступ
@@ -1397,7 +1443,10 @@ search.fromAllFolders	Результаты из всех папок
 search.onlyFolder	Только %@
 offline.tabEmpty	Пока нет ничего, что доступно офлайн. Выберите «Сохранить офлайн» для файла или папки.
 offline.removeItemTitle	Убрать «%@» с этого устройства?
-offline.removeItemsTitle	Убрать %lld объектов с этого устройства?
+offline.removeItemsTitle#one	Убрать %lld объект с этого устройства?
+offline.removeItemsTitle#few	Убрать %lld объекта с этого устройства?
+offline.removeItemsTitle#many	Убрать %lld объектов с этого устройства?
+offline.removeItemsTitle#other	Убрать %lld объекта с этого устройства?
 offline.removeItemMessage	Копия на этом устройстве будет удалена. Ваши файлы на сервере не будут затронуты.
 offline.shareNotKept	Этих файлов пока нет на этом устройстве.
 browse.actionRemoveFromOffline	Убрать из офлайн
@@ -1873,8 +1922,14 @@ transfers.retryAllFailed	Повторить все неудавшиеся
 transfers.cancelUploadsQuestion	Отменить загрузку на сервер?
 transfers.cancelDownloadsQuestion	Отменить все скачивания?
 transfers.cancelAllMessage	Готовые файлы останутся.
-transfers.uploadProblems	Проблемы с загрузкой: %lld
-transfers.downloadProblems	Проблемы со скачиванием: %lld
+transfers.uploadProblems#one	%lld проблема с загрузкой
+transfers.uploadProblems#few	%lld проблемы с загрузкой
+transfers.uploadProblems#many	%lld проблем с загрузкой
+transfers.uploadProblems#other	%lld проблемы с загрузкой
+transfers.downloadProblems#one	%lld проблема со скачиванием
+transfers.downloadProblems#few	%lld проблемы со скачиванием
+transfers.downloadProblems#many	%lld проблем со скачиванием
+transfers.downloadProblems#other	%lld проблемы со скачиванием
 transfers.reviewCertificate	Проверить сертификат
 textPreview.saveFailedMessage	Ваши изменения всё ещё здесь.
 textPreview.conflictMessageNoVersions	Если оставить свою версию, изменения на сервере будут потеряны. Или отмените свои правки и загрузите файл с сервера.

@@ -19,7 +19,7 @@ common.sort	Сортувати
 common.select	Вибрати
 common.search	Пошук
 common.password	Пароль
-common.never	Ніколи
+common.never	Безстроково
 common.selectedCount	Вибрано: %lld
 tab.browse	Огляд
 tab.favorites	Обране
@@ -71,7 +71,10 @@ browse.actionExtract	Розпакувати
 browse.actionExtractHere	Розпакувати сюди
 browse.actionVersions	Версії
 browse.actionShowAllVersions	Показати всі версії
-browse.downloadAsTitle	Завантажити елементи (%lld) як
+browse.downloadAsTitle#one	Завантажити %lld елемент як
+browse.downloadAsTitle#few	Завантажити %lld елементи як
+browse.downloadAsTitle#many	Завантажити %lld елементів як
+browse.downloadAsTitle#other	Завантажити %lld елемента як
 browse.downloadOneArchive	Один архів
 browse.downloadSeparateFiles	Окремі файли
 browse.downloadSeparateFilesHint	Кожна папка надійде окремим ZIP.
@@ -95,10 +98,16 @@ browse.actionNewFile	Створити файл
 browse.newFileTypeHint	Використайте тип файлу, який може відкрити редактор, наприклад .txt, .md або .js.
 browse.deleteConfirmTitle	Видалити?
 browse.deleteConfirmOne	Видалити «%@»?
-browse.deleteConfirmMany	Видалити елементи (%lld)?
+browse.deleteConfirmMany#one	Видалити %lld елемент?
+browse.deleteConfirmMany#few	Видалити %lld елементи?
+browse.deleteConfirmMany#many	Видалити %lld елементів?
+browse.deleteConfirmMany#other	Видалити %lld елемента?
 browse.deleteMessage	Цю дію не можна скасувати.
 browse.deleteLinkedSharesOne	Також буде вилучено 1 посилання для доступу, що веде сюди.
-browse.deleteLinkedSharesMany	Також буде вилучено посилання для доступу, що ведуть сюди (%lld).
+browse.deleteLinkedSharesMany#one	Також буде вилучено %lld посилання для доступу, що веде сюди.
+browse.deleteLinkedSharesMany#few	Також буде вилучено %lld посилання для доступу, що ведуть сюди.
+browse.deleteLinkedSharesMany#many	Також буде вилучено %lld посилань для доступу, що ведуть сюди.
+browse.deleteLinkedSharesMany#other	Також буде вилучено %lld посилання для доступу, що ведуть сюди.
 browse.searchNoMatchesInFolder	Немає збігів для «%@»
 browse.searchEverywhere	Шукати в усіх папках
 browse.searchFailed	Не вдалося виконати пошук. Перевірте з’єднання й спробуйте ще раз.
@@ -136,7 +145,10 @@ browse.destinationPickerNoRights	Сюди не можна додати ці ел
 browse.destinationPickerChooseFolder	Виберіть папку
 browse.actionMove	Перемістити
 browse.actionPaste	Вставити
-browse.actionPasteCount	Вставити елементи (%lld)
+browse.actionPasteCount#one	Вставити %lld елемент
+browse.actionPasteCount#few	Вставити %lld елементи
+browse.actionPasteCount#many	Вставити %lld елементів
+browse.actionPasteCount#other	Вставити %lld елемента
 browse.actionPasteHere	Вставити сюди
 browse.readyToPaste	Готово до вставлення
 browse.readyToMove	Готово до переміщення
@@ -156,7 +168,10 @@ browse.transferConflictTitle	Замінити елементи?
 browse.transferConflictTitleOne	Замінити «%@»?
 browse.transferConflictMessageOne	«%@» уже є в цій папці.
 browse.transferConflictMessageNamed	Уже є в цій папці.
-browse.transferConflictMessageMany	Елементів, що вже є в цій папці: %lld.
+browse.transferConflictMessageMany#one	%lld елемент уже є в цій папці.
+browse.transferConflictMessageMany#few	%lld елементи вже є в цій папці.
+browse.transferConflictMessageMany#many	%lld елементів уже є в цій папці.
+browse.transferConflictMessageMany#other	%lld елемента вже є в цій папці.
 browse.transferConflictReplace	Замінити
 browse.transferConflictKeepBoth	Залишити обидва
 browse.actionOpenInBrowser	Відкрити в браузері
@@ -211,7 +226,10 @@ uploads.cameraDeniedMessage	Дозвольте доступ до камери в
 uploads.destinationTitle	Вивантажити до
 uploads.destinationConfirm	Вивантажити сюди
 uploads.reviewTitleOne	Вивантажити 1 файл
-uploads.reviewTitleMany	Вивантажити файли (%lld)
+uploads.reviewTitleMany#one	Вивантажити %lld файл
+uploads.reviewTitleMany#few	Вивантажити %lld файли
+uploads.reviewTitleMany#many	Вивантажити %lld файлів
+uploads.reviewTitleMany#other	Вивантажити %lld файлу
 uploads.reviewSameName	Та сама назва
 uploads.reviewSameNameNote	Деякі файли мають однакову назву. Перейменуйте один із них або вилучіть.
 uploads.reviewSectionPath	Папка
@@ -232,11 +250,20 @@ uploads.discardMessage	Додані файли не буде вивантаже�
 uploads.discardConfirm	Не вивантажувати
 uploads.statusWaiting	Очікування
 uploads.barTitleOne	Вивантаження %@
-uploads.barTitleMany	Вивантаження файлів: %lld
+uploads.barTitleMany#one	Вивантаження %lld файлу
+uploads.barTitleMany#few	Вивантаження %lld файлів
+uploads.barTitleMany#many	Вивантаження %lld файлів
+uploads.barTitleMany#other	Вивантаження %lld файлу
 uploads.barFailedOne	1 вивантаження не вдалося
-uploads.barFailedMany	Невдалих вивантажень: %lld
+uploads.barFailedMany#one	%lld вивантаження не вдалося
+uploads.barFailedMany#few	%lld вивантаження не вдалися
+uploads.barFailedMany#many	%lld вивантажень не вдалося
+uploads.barFailedMany#other	%lld вивантаження не вдалося
 uploads.complete	Вивантаження завершено
-uploads.completeMany	Вивантажено файлів: %lld
+uploads.completeMany#one	Вивантажено %lld файл
+uploads.completeMany#few	Вивантажено %lld файли
+uploads.completeMany#many	Вивантажено %lld файлів
+uploads.completeMany#other	Вивантажено %lld файлу
 uploads.failedGeneric	Не вдалося вивантажити цей файл.
 uploads.clear	Очистити
 uploads.emptyList	Вивантажень ще немає.
@@ -281,6 +308,7 @@ shared.canEdit	може редагувати
 shared.viewOnly	лише перегляд
 shared.statusPassword	пароль
 shared.neverExpires	безстроково
+shared.neverOpened	Ще не було
 shared.expiresUntil	до %@
 shared.fromSharer	Від %@
 shared.statusStep	%1$@ · %2$@
@@ -993,7 +1021,7 @@ apiTokens.expiry30	Через 30 днів
 apiTokens.expiry90	Через 90 днів
 apiTokens.expiryYear	Через 1 рік
 apiTokens.lengthYear	1 рік
-apiTokens.expiryNever	Ніколи
+apiTokens.expiryNever	Безстроково
 apiTokens.fieldPassword	Ваш пароль
 apiTokens.passwordHint	Введіть пароль, щоб створити токен.
 apiTokens.noPasswordWarning	Ваш обліковий запис не має пароля, тому токени створюються без його запиту. Додайте пароль до облікового запису, щоб захистити створення токенів.
@@ -1040,7 +1068,10 @@ browse.nameErrorReserved	Цю назву використовує сервер. 
 browse.nameErrorSeparators	Назва не може містити / або \.
 browse.searchTooShort	Введіть щонайменше символів: %lld, щоб шукати в підпапках.
 browse.searchStoppedEarly	Пошук зупинився через обмеження часу. Це результати, знайдені на цей момент.
-browse.searchFirstOnly	Показано перші результати: %lld.
+browse.searchFirstOnly#one	Показано перший %lld результат.
+browse.searchFirstOnly#few	Показано перші %lld результати.
+browse.searchFirstOnly#many	Показано перші %lld результатів.
+browse.searchFirstOnly#other	Показано перші %lld результату.
 browse.searchShowMore	Показати більше
 browse.searchMatchedByName	Назва
 browse.searchInFolder	У папці %@
@@ -1111,7 +1142,10 @@ settings.rowRateApp	Оцінити NextExplorer
 settings.rowSupport	Довідка й підтримка
 menu.refresh	Оновити
 browse.downloadSavedTo	Збережено в %@
-browse.downloadSavedAllTo	Збережено елементів: %1$lld у %2$@
+browse.downloadSavedAllTo#one	Збережено %1$lld елемент у %2$@
+browse.downloadSavedAllTo#few	Збережено %1$lld елементи у %2$@
+browse.downloadSavedAllTo#many	Збережено %1$lld елементів у %2$@
+browse.downloadSavedAllTo#other	Збережено %1$lld елемента у %2$@
 openWith.openIn	Відкрити в %@
 openWith.openWith	Відкрити за допомогою
 openWith.viewAsText	Переглянути як текст
@@ -1120,7 +1154,10 @@ browse.showInFinder	Показати у Finder
 browse.showInEnclosingFolder	Показати в батьківській папці
 browse.actionCut	Вирізати
 browse.clipboardCutOne	Готово до переміщення: %@
-browse.clipboardCutMany	Елементів, готових до переміщення: %lld
+browse.clipboardCutMany#one	%lld елемент готовий до переміщення
+browse.clipboardCutMany#few	%lld елементи готові до переміщення
+browse.clipboardCutMany#many	%lld елементів готові до переміщення
+browse.clipboardCutMany#other	%lld елемента готові до переміщення
 menu.enclosingFolder	Батьківська папка
 common.more	Більше
 openWith.print	Друк
@@ -1143,11 +1180,20 @@ downloadQueue.emptyHint	Файли, які ви завантажуєте, з’�
 downloadQueue.statusSaved	Збережено
 downloadQueue.cancelAll	Скасувати всі завантаження
 downloadQueue.barFailedOne	1 завантаження не вдалося
-downloadQueue.barFailedMany	Невдалих завантажень: %lld
+downloadQueue.barFailedMany#one	%lld завантаження не вдалося
+downloadQueue.barFailedMany#few	%lld завантаження не вдалися
+downloadQueue.barFailedMany#many	%lld завантажень не вдалося
+downloadQueue.barFailedMany#other	%lld завантаження не вдалося
 downloadQueue.barTitleOne	Завантаження %@
-downloadQueue.barTitleMany	Завантаження елементів: %lld
+downloadQueue.barTitleMany#one	Завантаження %lld елемента
+downloadQueue.barTitleMany#few	Завантаження %lld елементів
+downloadQueue.barTitleMany#many	Завантаження %lld елементів
+downloadQueue.barTitleMany#other	Завантаження %lld елемента
 downloadQueue.savedOne	Збережено в «Завантаженнях»
-downloadQueue.savedMany	Елементів, збережених у «Завантаженнях»: %lld
+downloadQueue.savedMany#one	%lld елемент збережено у «Завантаженнях»
+downloadQueue.savedMany#few	%lld елементи збережено у «Завантаженнях»
+downloadQueue.savedMany#many	%lld елементів збережено у «Завантаженнях»
+downloadQueue.savedMany#other	%lld елемента збережено у «Завантаженнях»
 downloadQueue.bytesOf	%1$@ із %2$@
 downloadQueue.timeLeft	Залишилося: %@
 browse.sectionPersonal	Особисте
@@ -1391,7 +1437,10 @@ search.fromAllFolders	Результати з усіх папок
 search.onlyFolder	Лише %@
 offline.tabEmpty	Поки що нічого немає в офлайн-доступі. Виберіть «Зберегти офлайн» для файлу або папки.
 offline.removeItemTitle	Прибрати «%@» з цього пристрою?
-offline.removeItemsTitle	Прибрати %lld елементів з цього пристрою?
+offline.removeItemsTitle#one	Прибрати %lld елемент з цього пристрою?
+offline.removeItemsTitle#few	Прибрати %lld елементи з цього пристрою?
+offline.removeItemsTitle#many	Прибрати %lld елементів з цього пристрою?
+offline.removeItemsTitle#other	Прибрати %lld елемента з цього пристрою?
 offline.removeItemMessage	Копію на цьому пристрої буде видалено. Ваші файли на сервері не зачіпаються.
 offline.shareNotKept	Цих файлів ще немає на цьому пристрої.
 browse.actionRemoveFromOffline	Вилучити з офлайн
@@ -1858,8 +1907,14 @@ transfers.retryAllFailed	Повторити всі невдалі
 transfers.cancelUploadsQuestion	Скасувати всі вивантаження?
 transfers.cancelDownloadsQuestion	Скасувати всі завантаження?
 transfers.cancelAllMessage	Готові файли залишаться.
-transfers.uploadProblems	Проблеми з вивантаженням: %lld
-transfers.downloadProblems	Проблеми із завантаженням: %lld
+transfers.uploadProblems#one	%lld проблема з вивантаженням
+transfers.uploadProblems#few	%lld проблеми з вивантаженням
+transfers.uploadProblems#many	%lld проблем з вивантаженням
+transfers.uploadProblems#other	%lld проблеми з вивантаженням
+transfers.downloadProblems#one	%lld проблема із завантаженням
+transfers.downloadProblems#few	%lld проблеми із завантаженням
+transfers.downloadProblems#many	%lld проблем із завантаженням
+transfers.downloadProblems#other	%lld проблеми із завантаженням
 transfers.reviewCertificate	Перевірити сертифікат
 textPreview.saveFailedMessage	Ваші зміни все ще тут.
 textPreview.conflictMessageNoVersions	Якщо залишити свою версію, зміни на сервері буде втрачено. Або відхиліть свої зміни й завантажте файл із сервера.

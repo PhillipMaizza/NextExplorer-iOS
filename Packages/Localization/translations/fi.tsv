@@ -71,7 +71,8 @@ browse.actionExtract	Pura
 browse.actionExtractHere	Pura tähän
 browse.actionVersions	Versiot
 browse.actionShowAllVersions	Näytä kaikki versiot
-browse.downloadAsTitle	Lataa %lld kohdetta muodossa
+browse.downloadAsTitle#one	Lataa %lld kohde muodossa
+browse.downloadAsTitle#other	Lataa %lld kohdetta muodossa
 browse.downloadOneArchive	Yksi arkisto
 browse.downloadSeparateFiles	Erilliset tiedostot
 browse.downloadSeparateFilesHint	Jokainen kansio tulee omana ZIP-tiedostonaan.
@@ -95,10 +96,12 @@ browse.actionNewFile	Luo tiedosto
 browse.newFileTypeHint	Käytä tiedostotyyppiä, jonka editori osaa avata, esimerkiksi .txt, .md tai .js.
 browse.deleteConfirmTitle	Poistetaanko?
 browse.deleteConfirmOne	Poistetaanko ”%@”?
-browse.deleteConfirmMany	Poistetaanko %lld kohdetta?
+browse.deleteConfirmMany#one	Poistetaanko %lld kohde?
+browse.deleteConfirmMany#other	Poistetaanko %lld kohdetta?
 browse.deleteMessage	Tätä ei voi kumota.
 browse.deleteLinkedSharesOne	Tämä poistaa myös 1 tänne osoittavan jakolinkin.
-browse.deleteLinkedSharesMany	Tämä poistaa myös %lld tänne osoittavaa jakolinkkiä.
+browse.deleteLinkedSharesMany#one	Tämä poistaa myös %lld tänne osoittavan jakolinkin.
+browse.deleteLinkedSharesMany#other	Tämä poistaa myös %lld tänne osoittavaa jakolinkkiä.
 browse.searchNoMatchesInFolder	Ei tuloksia haulle ”%@”
 browse.searchEverywhere	Hae kaikista kansioista
 browse.searchFailed	Hakua ei voitu tehdä. Tarkista yhteytesi ja yritä uudelleen.
@@ -132,7 +135,8 @@ browse.destinationPickerNoRights	Et voi lisätä näitä kohteita tähän
 browse.destinationPickerChooseFolder	Valitse kansio
 browse.actionMove	Siirrä
 browse.actionPaste	Liitä
-browse.actionPasteCount	Liitä %lld kohdetta
+browse.actionPasteCount#one	Liitä %lld kohde
+browse.actionPasteCount#other	Liitä %lld kohdetta
 browse.actionPasteHere	Liitä tähän
 browse.readyToPaste	Valmis liitettäväksi
 browse.readyToMove	Valmis siirrettäväksi
@@ -148,7 +152,8 @@ browse.transferConflictTitle	Korvataanko kohteet?
 browse.transferConflictTitleOne	Korvataanko ”%@”?
 browse.transferConflictMessageOne	”%@” on jo tässä kansiossa.
 browse.transferConflictMessageNamed	Se on jo tässä kansiossa.
-browse.transferConflictMessageMany	%lld kohdetta on jo tässä kansiossa.
+browse.transferConflictMessageMany#one	%lld kohde on jo tässä kansiossa.
+browse.transferConflictMessageMany#other	%lld kohdetta on jo tässä kansiossa.
 browse.transferConflictReplace	Korvaa
 browse.transferConflictKeepBoth	Säilytä molemmat
 browse.actionOpenInBrowser	Avaa selaimessa
@@ -201,7 +206,8 @@ uploads.destinationConfirm	Lähetä tänne
 uploads.reviewPickFolderHint	Valitse kansio, johon nämä tiedostot lähetetään.
 uploads.destinationRootNotice	Tiedostoja ei voi lähettää juurikansioon. Avaa kansio, johon haluat lähettää.
 uploads.reviewTitleOne	Lähetä 1 tiedosto
-uploads.reviewTitleMany	Lähetä %lld tiedostoa
+uploads.reviewTitleMany#one	Lähetä %lld tiedosto
+uploads.reviewTitleMany#other	Lähetä %lld tiedostoa
 uploads.reviewSameName	Sama nimi
 uploads.reviewSameNameNote	Joillakin tiedostoilla on sama nimi. Nimeä yksi uudelleen tai poista se.
 uploads.reviewSectionPath	Kansio
@@ -220,11 +226,14 @@ uploads.discardMessage	Lisäämiäsi tiedostoja ei lähetetä.
 uploads.discardConfirm	Hylkää
 uploads.statusWaiting	Odottaa
 uploads.barTitleOne	Lähetetään: %@
-uploads.barTitleMany	Lähetetään %lld tiedostoa
+uploads.barTitleMany#one	Lähetetään %lld tiedosto
+uploads.barTitleMany#other	Lähetetään %lld tiedostoa
 uploads.barFailedOne	1 lähetys epäonnistui
-uploads.barFailedMany	%lld lähetystä epäonnistui
+uploads.barFailedMany#one	%lld lähetys epäonnistui
+uploads.barFailedMany#other	%lld lähetystä epäonnistui
 uploads.complete	Lähetys valmis
-uploads.completeMany	%lld tiedostoa lähetetty
+uploads.completeMany#one	%lld tiedosto lähetetty
+uploads.completeMany#other	%lld tiedostoa lähetetty
 uploads.failedGeneric	Tätä tiedostoa ei voitu lähettää.
 uploads.clear	Tyhjennä
 uploads.emptyList	Ei vielä lähetyksiä.
@@ -267,6 +276,7 @@ shared.canEdit	voi muokata
 shared.viewOnly	vain katselu
 shared.statusPassword	salasana
 shared.neverExpires	ei vanhene
+shared.neverOpened	Ei koskaan
 shared.expiresUntil	%@ asti
 shared.fromSharer	Lähettäjä %@
 shared.statusStep	%1$@ · %2$@
@@ -1017,7 +1027,8 @@ browse.nameErrorReserved	Palvelin käyttää tätä nimeä. Valitse toinen.
 browse.nameErrorSeparators	Nimi ei voi sisältää merkkiä / tai \.
 browse.searchTooShort	Kirjoita vähintään %lld merkkiä hakeaksesi alikansioista.
 browse.searchStoppedEarly	Haku pysähtyi aikarajaansa. Nämä ovat toistaiseksi löydetyt tulokset.
-browse.searchFirstOnly	Näytetään ensimmäiset %lld tulosta.
+browse.searchFirstOnly#one	Näytetään ensimmäinen %lld tulos.
+browse.searchFirstOnly#other	Näytetään ensimmäiset %lld tulosta.
 browse.searchShowMore	Näytä lisää
 browse.searchMatchedByName	Nimi
 browse.searchInFolder	Kansiossa %@
@@ -1088,7 +1099,8 @@ settings.rowRateApp	Arvioi NextExplorer
 settings.rowSupport	Ohje ja tuki
 menu.refresh	Päivitä
 browse.downloadSavedTo	Tallennettu kohteeseen %@
-browse.downloadSavedAllTo	Tallennettu %1$lld kohdetta kohteeseen %2$@
+browse.downloadSavedAllTo#one	Tallennettu %1$lld kohde kohteeseen %2$@
+browse.downloadSavedAllTo#other	Tallennettu %1$lld kohdetta kohteeseen %2$@
 openWith.openIn	Avaa sovelluksessa %@
 openWith.openWith	Avaa sovelluksella
 openWith.viewAsText	Näytä tekstinä
@@ -1097,7 +1109,8 @@ browse.showInFinder	Näytä Finderissa
 browse.showInEnclosingFolder	Näytä sisältävässä kansiossa
 browse.actionCut	Leikkaa
 browse.clipboardCutOne	%@ on valmis siirrettäväksi
-browse.clipboardCutMany	%lld kohdetta on valmiina siirrettäväksi
+browse.clipboardCutMany#one	%lld kohde on valmiina siirrettäväksi
+browse.clipboardCutMany#other	%lld kohdetta on valmiina siirrettäväksi
 menu.enclosingFolder	Sisältävä kansio
 common.more	Lisää
 openWith.print	Tulosta
@@ -1120,11 +1133,14 @@ downloadQueue.emptyHint	Lataamasi tiedostot näkyvät täällä edistymisen kans
 downloadQueue.statusSaved	Tallennettu
 downloadQueue.cancelAll	Peruuta kaikki lataukset
 downloadQueue.barFailedOne	1 lataus epäonnistui
-downloadQueue.barFailedMany	%lld latausta epäonnistui
+downloadQueue.barFailedMany#one	%lld lataus epäonnistui
+downloadQueue.barFailedMany#other	%lld latausta epäonnistui
 downloadQueue.barTitleOne	Ladataan: %@
-downloadQueue.barTitleMany	Ladataan %lld kohdetta
+downloadQueue.barTitleMany#one	Ladataan %lld kohde
+downloadQueue.barTitleMany#other	Ladataan %lld kohdetta
 downloadQueue.savedOne	Tallennettu Latauksiin
-downloadQueue.savedMany	%lld kohdetta tallennettu Latauksiin
+downloadQueue.savedMany#one	%lld kohde tallennettu Latauksiin
+downloadQueue.savedMany#other	%lld kohdetta tallennettu Latauksiin
 downloadQueue.bytesOf	%1$@ / %2$@
 downloadQueue.timeLeft	%@ jäljellä
 browse.sectionPersonal	Henkilökohtainen
@@ -1350,7 +1366,8 @@ search.fromAllFolders	Tulokset kaikista kansioista
 search.onlyFolder	Vain %@
 offline.tabEmpty	Mitään ei ole vielä saatavilla offline-tilassa. Valitse tiedostolle tai kansiolle ”Pidä offline-tilassa”.
 offline.removeItemTitle	Poistetaanko ”%@” tästä laitteesta?
-offline.removeItemsTitle	Poistetaanko %lld kohdetta tästä laitteesta?
+offline.removeItemsTitle#one	Poistetaanko %lld kohde tästä laitteesta?
+offline.removeItemsTitle#other	Poistetaanko %lld kohdetta tästä laitteesta?
 offline.removeItemMessage	Tässä laitteessa oleva kopio poistetaan. Palvelimella olevia tiedostojasi ei kosketa.
 offline.shareNotKept	Nämä tiedostot eivät ole vielä tällä laitteella.
 browse.actionRemoveFromOffline	Poista offline-tilasta
@@ -1768,8 +1785,10 @@ transfers.retryAllFailed	Yritä kaikkia uudelleen
 transfers.cancelUploadsQuestion	Perutaanko kaikki lähetykset?
 transfers.cancelDownloadsQuestion	Perutaanko kaikki lataukset?
 transfers.cancelAllMessage	Valmiit tiedostot säilyvät.
-transfers.uploadProblems	%lld ongelmaa estää lähetykset
-transfers.downloadProblems	%lld ongelmaa estää lataukset
+transfers.uploadProblems#one	%lld ongelma estää lähetykset
+transfers.uploadProblems#other	%lld ongelmaa estää lähetykset
+transfers.downloadProblems#one	%lld ongelma estää lataukset
+transfers.downloadProblems#other	%lld ongelmaa estää lataukset
 transfers.reviewCertificate	Tarkista varmenne
 textPreview.saveFailedMessage	Muutoksesi ovat yhä tallessa tässä.
 textPreview.conflictMessageNoVersions	Jos pidät oman versiosi, palvelimella olevat muutokset menetetään. Voit myös hylätä muokkauksesi ja ladata palvelimen tiedoston.

@@ -71,7 +71,8 @@ browse.actionExtract	Αποσυμπίεση
 browse.actionExtractHere	Αποσυμπίεση εδώ
 browse.actionVersions	Εκδόσεις
 browse.actionShowAllVersions	Εμφάνιση όλων των εκδόσεων
-browse.downloadAsTitle	Λήψη %lld στοιχείων ως
+browse.downloadAsTitle#one	Λήψη %lld στοιχείου ως
+browse.downloadAsTitle#other	Λήψη %lld στοιχείων ως
 browse.downloadOneArchive	Ένα αρχείο συμπίεσης
 browse.downloadSeparateFiles	Ξεχωριστά αρχεία
 browse.downloadSeparateFilesHint	Κάθε φάκελος έρχεται ως ξεχωριστό ZIP.
@@ -95,10 +96,12 @@ browse.actionNewFile	Δημιουργία αρχείου
 browse.newFileTypeHint	Χρησιμοποιήστε έναν τύπο αρχείου που μπορεί να ανοίξει ο επεξεργαστής, όπως .txt, .md ή .js.
 browse.deleteConfirmTitle	Διαγραφή;
 browse.deleteConfirmOne	Διαγραφή του «%@»;
-browse.deleteConfirmMany	Διαγραφή %lld στοιχείων;
+browse.deleteConfirmMany#one	Διαγραφή %lld στοιχείου;
+browse.deleteConfirmMany#other	Διαγραφή %lld στοιχείων;
 browse.deleteMessage	Αυτό δεν μπορεί να αναιρεθεί.
 browse.deleteLinkedSharesOne	Αυτό αφαιρεί επίσης 1 σύνδεσμο κοινής χρήσης που οδηγεί εδώ.
-browse.deleteLinkedSharesMany	Αυτό αφαιρεί επίσης %lld συνδέσμους κοινής χρήσης που οδηγούν εδώ.
+browse.deleteLinkedSharesMany#one	Αυτό αφαιρεί επίσης %lld σύνδεσμο κοινής χρήσης που οδηγεί εδώ.
+browse.deleteLinkedSharesMany#other	Αυτό αφαιρεί επίσης %lld συνδέσμους κοινής χρήσης που οδηγούν εδώ.
 browse.searchNoMatchesInFolder	Κανένα αποτέλεσμα για «%@»
 browse.searchEverywhere	Αναζήτηση σε όλους τους φακέλους
 browse.searchFailed	Η αναζήτηση απέτυχε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.
@@ -132,7 +135,8 @@ browse.destinationPickerNoRights	Δεν μπορείτε να προσθέσετ
 browse.destinationPickerChooseFolder	Επιλέξτε φάκελο
 browse.actionMove	Μετακίνηση
 browse.actionPaste	Επικόλληση
-browse.actionPasteCount	Επικόλληση %lld στοιχείων
+browse.actionPasteCount#one	Επικόλληση %lld στοιχείου
+browse.actionPasteCount#other	Επικόλληση %lld στοιχείων
 browse.actionPasteHere	Επικόλληση εδώ
 browse.readyToPaste	Έτοιμο για επικόλληση
 browse.readyToMove	Έτοιμο για μετακίνηση
@@ -148,7 +152,8 @@ browse.transferConflictTitle	Αντικατάσταση στοιχείων;
 browse.transferConflictTitleOne	Αντικατάσταση του «%@»;
 browse.transferConflictMessageOne	Το «%@» υπάρχει ήδη σε αυτόν τον φάκελο.
 browse.transferConflictMessageNamed	Υπάρχει ήδη σε αυτόν τον φάκελο.
-browse.transferConflictMessageMany	%lld στοιχεία υπάρχουν ήδη σε αυτόν τον φάκελο.
+browse.transferConflictMessageMany#one	%lld στοιχείο υπάρχει ήδη σε αυτόν τον φάκελο.
+browse.transferConflictMessageMany#other	%lld στοιχεία υπάρχουν ήδη σε αυτόν τον φάκελο.
 browse.transferConflictReplace	Αντικατάσταση
 browse.transferConflictKeepBoth	Διατήρηση και των δύο
 browse.actionOpenInBrowser	Άνοιγμα στο πρόγραμμα περιήγησης
@@ -201,7 +206,8 @@ uploads.destinationConfirm	Μεταφόρτωση εδώ
 uploads.reviewPickFolderHint	Επιλέξτε έναν φάκελο για τη μεταφόρτωση αυτών των αρχείων.
 uploads.destinationRootNotice	Δεν είναι δυνατή η μεταφόρτωση αρχείων στον ριζικό φάκελο. Ανοίξτε έναν φάκελο για μεταφόρτωση.
 uploads.reviewTitleOne	Μεταφόρτωση 1 αρχείου
-uploads.reviewTitleMany	Μεταφόρτωση %lld αρχείων
+uploads.reviewTitleMany#one	Μεταφόρτωση %lld αρχείου
+uploads.reviewTitleMany#other	Μεταφόρτωση %lld αρχείων
 uploads.reviewSameName	Ίδιο όνομα
 uploads.reviewSameNameNote	Ορισμένα αρχεία έχουν το ίδιο όνομα. Μετονομάστε ή αφαιρέστε ένα.
 uploads.reviewSectionPath	Φάκελος
@@ -220,11 +226,14 @@ uploads.discardMessage	Τα αρχεία που προσθέσατε δεν θα
 uploads.discardConfirm	Απόρριψη
 uploads.statusWaiting	Σε αναμονή
 uploads.barTitleOne	Μεταφόρτωση του %@
-uploads.barTitleMany	Μεταφόρτωση %lld αρχείων
+uploads.barTitleMany#one	Μεταφόρτωση %lld αρχείου
+uploads.barTitleMany#other	Μεταφόρτωση %lld αρχείων
 uploads.barFailedOne	1 μεταφόρτωση απέτυχε
-uploads.barFailedMany	%lld μεταφορτώσεις απέτυχαν
+uploads.barFailedMany#one	%lld μεταφόρτωση απέτυχε
+uploads.barFailedMany#other	%lld μεταφορτώσεις απέτυχαν
 uploads.complete	Η μεταφόρτωση ολοκληρώθηκε
-uploads.completeMany	Μεταφορτώθηκαν %lld αρχεία
+uploads.completeMany#one	Μεταφορτώθηκε %lld αρχείο
+uploads.completeMany#other	Μεταφορτώθηκαν %lld αρχεία
 uploads.failedGeneric	Δεν ήταν δυνατή η μεταφόρτωση αυτού του αρχείου.
 uploads.clear	Εκκαθάριση
 uploads.emptyList	Δεν υπάρχουν ακόμη μεταφορτώσεις.
@@ -267,6 +276,7 @@ shared.canEdit	μπορεί να επεξεργαστεί
 shared.viewOnly	μόνο προβολή
 shared.statusPassword	κωδικός
 shared.neverExpires	δεν λήγει
+shared.neverOpened	Ποτέ
 shared.expiresUntil	έως %@
 shared.fromSharer	Από %@
 shared.statusStep	%1$@ · %2$@
@@ -1017,7 +1027,8 @@ browse.nameErrorReserved	Ο διακομιστής χρησιμοποιεί αυ
 browse.nameErrorSeparators	Ένα όνομα δεν μπορεί να περιέχει / ή \.
 browse.searchTooShort	Πληκτρολογήστε τουλάχιστον %lld χαρακτήρες για αναζήτηση σε υποφακέλους.
 browse.searchStoppedEarly	Η αναζήτηση σταμάτησε στο χρονικό της όριο. Αυτά είναι τα αποτελέσματα που βρέθηκαν μέχρι τώρα.
-browse.searchFirstOnly	Εμφανίζονται τα πρώτα %lld αποτελέσματα.
+browse.searchFirstOnly#one	Εμφανίζεται το πρώτο %lld αποτέλεσμα.
+browse.searchFirstOnly#other	Εμφανίζονται τα πρώτα %lld αποτελέσματα.
 browse.searchShowMore	Εμφάνιση περισσότερων
 browse.searchMatchedByName	Όνομα
 browse.searchInFolder	Στον φάκελο %@
@@ -1088,7 +1099,8 @@ settings.rowRateApp	Αξιολόγηση του NextExplorer
 settings.rowSupport	Βοήθεια και υποστήριξη
 menu.refresh	Ανανέωση
 browse.downloadSavedTo	Αποθηκεύτηκε στο %@
-browse.downloadSavedAllTo	Αποθηκεύτηκαν %1$lld στοιχεία στο %2$@
+browse.downloadSavedAllTo#one	Αποθηκεύτηκε %1$lld στοιχείο στο %2$@
+browse.downloadSavedAllTo#other	Αποθηκεύτηκαν %1$lld στοιχεία στο %2$@
 openWith.openIn	Άνοιγμα στο %@
 openWith.openWith	Άνοιγμα με
 openWith.viewAsText	Προβολή ως κείμενο
@@ -1097,7 +1109,8 @@ browse.showInFinder	Εμφάνιση στο Finder
 browse.showInEnclosingFolder	Εμφάνιση στον περιέχοντα φάκελο
 browse.actionCut	Αποκοπή
 browse.clipboardCutOne	Το %@ είναι έτοιμο για μετακίνηση
-browse.clipboardCutMany	%lld στοιχεία έτοιμα για μετακίνηση
+browse.clipboardCutMany#one	%lld στοιχείο έτοιμο για μετακίνηση
+browse.clipboardCutMany#other	%lld στοιχεία έτοιμα για μετακίνηση
 menu.enclosingFolder	Περιέχων φάκελος
 common.more	Περισσότερα
 openWith.print	Εκτύπωση
@@ -1120,11 +1133,14 @@ downloadQueue.emptyHint	Τα αρχεία που κατεβάζετε εμφαν
 downloadQueue.statusSaved	Αποθηκεύτηκε
 downloadQueue.cancelAll	Ακύρωση όλων των λήψεων
 downloadQueue.barFailedOne	1 λήψη απέτυχε
-downloadQueue.barFailedMany	%lld λήψεις απέτυχαν
+downloadQueue.barFailedMany#one	%lld λήψη απέτυχε
+downloadQueue.barFailedMany#other	%lld λήψεις απέτυχαν
 downloadQueue.barTitleOne	Λήψη του %@
-downloadQueue.barTitleMany	Λήψη %lld στοιχείων
+downloadQueue.barTitleMany#one	Λήψη %lld στοιχείου
+downloadQueue.barTitleMany#other	Λήψη %lld στοιχείων
 downloadQueue.savedOne	Αποθηκεύτηκε στις Λήψεις
-downloadQueue.savedMany	%lld στοιχεία αποθηκεύτηκαν στις Λήψεις
+downloadQueue.savedMany#one	%lld στοιχείο αποθηκεύτηκε στις Λήψεις
+downloadQueue.savedMany#other	%lld στοιχεία αποθηκεύτηκαν στις Λήψεις
 downloadQueue.bytesOf	%1$@ από %2$@
 downloadQueue.timeLeft	Απομένουν %@
 browse.sectionPersonal	Προσωπικά
@@ -1350,7 +1366,8 @@ search.fromAllFolders	Αποτελέσματα από όλους τους φακ
 search.onlyFolder	Μόνο %@
 offline.tabEmpty	Τίποτα δεν είναι διαθέσιμο εκτός σύνδεσης ακόμη. Επιλέξτε «Διατήρηση εκτός σύνδεσης» σε ένα αρχείο ή φάκελο.
 offline.removeItemTitle	Κατάργηση του «%@» από αυτή τη συσκευή;
-offline.removeItemsTitle	Κατάργηση %lld στοιχείων από αυτή τη συσκευή;
+offline.removeItemsTitle#one	Κατάργηση %lld στοιχείου από αυτή τη συσκευή;
+offline.removeItemsTitle#other	Κατάργηση %lld στοιχείων από αυτή τη συσκευή;
 offline.removeItemMessage	Το αντίγραφο σε αυτήν τη συσκευή διαγράφεται. Τα αρχεία σας στον διακομιστή δεν επηρεάζονται.
 offline.shareNotKept	Αυτά τα αρχεία δεν βρίσκονται ακόμη σε αυτή τη συσκευή.
 browse.actionRemoveFromOffline	Αφαίρεση από τα Εκτός σύνδεσης
@@ -1768,8 +1785,10 @@ transfers.retryAllFailed	Επανάληψη όλων
 transfers.cancelUploadsQuestion	Ακύρωση όλων των μεταφορτώσεων;
 transfers.cancelDownloadsQuestion	Ακύρωση όλων των λήψεων;
 transfers.cancelAllMessage	Τα ολοκληρωμένα αρχεία παραμένουν.
-transfers.uploadProblems	%lld προβλήματα σταματούν τις μεταφορτώσεις
-transfers.downloadProblems	%lld προβλήματα σταματούν τις λήψεις
+transfers.uploadProblems#one	%lld πρόβλημα σταματά τις μεταφορτώσεις
+transfers.uploadProblems#other	%lld προβλήματα σταματούν τις μεταφορτώσεις
+transfers.downloadProblems#one	%lld πρόβλημα σταματά τις λήψεις
+transfers.downloadProblems#other	%lld προβλήματα σταματούν τις λήψεις
 transfers.reviewCertificate	Έλεγχος πιστοποιητικού
 textPreview.saveFailedMessage	Οι αλλαγές σας είναι ακόμα εδώ.
 textPreview.conflictMessageNoVersions	Αν κρατήσετε τη δική σας έκδοση, οι αλλαγές στον διακομιστή χάνονται. Ή απορρίψτε τις αλλαγές σας και φορτώστε το αρχείο του διακομιστή.

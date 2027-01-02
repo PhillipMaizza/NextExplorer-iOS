@@ -19,7 +19,7 @@ common.sort	เรียงลำดับ
 common.select	เลือก
 common.search	ค้นหา
 common.password	รหัสผ่าน
-common.never	ไม่เคย
+common.never	ไม่หมดอายุ
 common.selectedCount	เลือกแล้ว %lld
 tab.browse	เรียกดู
 tab.favorites	รายการโปรด
@@ -71,7 +71,7 @@ browse.actionExtract	แตกไฟล์
 browse.actionExtractHere	แตกไฟล์ที่นี่
 browse.actionVersions	เวอร์ชัน
 browse.actionShowAllVersions	แสดงทุกเวอร์ชัน
-browse.downloadAsTitle	ดาวน์โหลด %lld รายการเป็น
+browse.downloadAsTitle#other	ดาวน์โหลด %lld รายการเป็น
 browse.downloadOneArchive	ไฟล์บีบอัดเดียว
 browse.downloadSeparateFiles	แยกเป็นไฟล์
 browse.downloadSeparateFilesHint	แต่ละโฟลเดอร์จะมาเป็น ZIP แยกกัน
@@ -95,10 +95,10 @@ browse.actionNewFile	สร้างไฟล์
 browse.newFileTypeHint	ใช้ชนิดไฟล์ที่ตัวแก้ไขเปิดได้ เช่น .txt, .md หรือ .js
 browse.deleteConfirmTitle	ลบหรือไม่
 browse.deleteConfirmOne	ลบ “%@” หรือไม่
-browse.deleteConfirmMany	ลบ %lld รายการหรือไม่
+browse.deleteConfirmMany#other	ลบ %lld รายการหรือไม่
 browse.deleteMessage	ไม่สามารถเลิกทำได้
 browse.deleteLinkedSharesOne	การดำเนินการนี้จะนำลิงก์แชร์ 1 รายการที่ชี้มาที่นี่ออกด้วย
-browse.deleteLinkedSharesMany	การดำเนินการนี้จะนำลิงก์แชร์ %lld รายการที่ชี้มาที่นี่ออกด้วย
+browse.deleteLinkedSharesMany#other	การดำเนินการนี้จะนำลิงก์แชร์ %lld รายการที่ชี้มาที่นี่ออกด้วย
 browse.searchNoMatchesInFolder	ไม่พบผลลัพธ์สำหรับ “%@”
 browse.searchEverywhere	ค้นหาในทุกโฟลเดอร์
 browse.searchFailed	ค้นหาไม่สำเร็จ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง
@@ -130,7 +130,7 @@ browse.destinationPickerNoRights	คุณไม่สามารถเพิ�
 browse.destinationPickerChooseFolder	เลือกโฟลเดอร์
 browse.actionMove	ย้าย
 browse.actionPaste	วาง
-browse.actionPasteCount	วาง %lld รายการ
+browse.actionPasteCount#other	วาง %lld รายการ
 browse.actionPasteHere	วางที่นี่
 browse.readyToPaste	พร้อมวาง
 browse.readyToMove	พร้อมย้าย
@@ -144,7 +144,7 @@ browse.transferConflictTitle	แทนที่รายการหรือไ
 browse.transferConflictTitleOne	แทนที่ “%@” หรือไม่
 browse.transferConflictMessageOne	มี “%@” อยู่ในโฟลเดอร์นี้แล้ว
 browse.transferConflictMessageNamed	มีอยู่แล้วในโฟลเดอร์นี้
-browse.transferConflictMessageMany	มี %lld รายการอยู่ในโฟลเดอร์นี้แล้ว
+browse.transferConflictMessageMany#other	มี %lld รายการอยู่ในโฟลเดอร์นี้แล้ว
 browse.transferConflictReplace	แทนที่
 browse.transferConflictKeepBoth	เก็บไว้ทั้งสอง
 browse.actionOpenInBrowser	เปิดในเบราว์เซอร์
@@ -195,7 +195,7 @@ uploads.destinationConfirm	อัปโหลดที่นี่
 uploads.reviewPickFolderHint	เลือกโฟลเดอร์ที่จะอัปโหลดไฟล์เหล่านี้
 uploads.destinationRootNotice	อัปโหลดไฟล์ไปยังโฟลเดอร์รากไม่ได้ เปิดโฟลเดอร์ที่ต้องการอัปโหลด
 uploads.reviewTitleOne	อัปโหลด 1 ไฟล์
-uploads.reviewTitleMany	อัปโหลด %lld ไฟล์
+uploads.reviewTitleMany#other	อัปโหลด %lld ไฟล์
 uploads.reviewSameName	ชื่อซ้ำ
 uploads.reviewSameNameNote	บางไฟล์มีชื่อซ้ำกัน เปลี่ยนชื่อไฟล์หนึ่งหรือลบออก
 uploads.reviewSectionPath	โฟลเดอร์
@@ -213,11 +213,11 @@ uploads.discardMessage	ไฟล์ที่คุณเพิ่มจะไม
 uploads.discardConfirm	ละทิ้ง
 uploads.statusWaiting	กำลังรอ
 uploads.barTitleOne	กำลังอัปโหลด %@
-uploads.barTitleMany	กำลังอัปโหลด %lld ไฟล์
+uploads.barTitleMany#other	กำลังอัปโหลด %lld ไฟล์
 uploads.barFailedOne	อัปโหลดไม่สำเร็จ 1 รายการ
-uploads.barFailedMany	อัปโหลดไม่สำเร็จ %lld รายการ
+uploads.barFailedMany#other	อัปโหลดไม่สำเร็จ %lld รายการ
 uploads.complete	อัปโหลดเสร็จสิ้น
-uploads.completeMany	อัปโหลดแล้ว %lld ไฟล์
+uploads.completeMany#other	อัปโหลดแล้ว %lld ไฟล์
 uploads.failedGeneric	ไม่สามารถอัปโหลดไฟล์นี้ได้
 uploads.clear	ล้าง
 uploads.emptyList	ยังไม่มีการอัปโหลด
@@ -258,6 +258,7 @@ shared.canEdit	แก้ไขได้
 shared.viewOnly	ดูอย่างเดียว
 shared.statusPassword	รหัสผ่าน
 shared.neverExpires	ไม่มีวันหมดอายุ
+shared.neverOpened	ยังไม่เคย
 shared.expiresUntil	ถึง %@
 shared.fromSharer	จาก %@
 shared.statusStep	%1$@ · %2$@
@@ -956,7 +957,7 @@ apiTokens.expiry30	ใน 30 วัน
 apiTokens.expiry90	ใน 90 วัน
 apiTokens.expiryYear	ใน 1 ปี
 apiTokens.lengthYear	1 ปี
-apiTokens.expiryNever	ไม่เคย
+apiTokens.expiryNever	ไม่หมดอายุ
 apiTokens.fieldPassword	รหัสผ่านของคุณ
 apiTokens.passwordHint	ป้อนรหัสผ่านของคุณเพื่อสร้างโทเคน
 apiTokens.noPasswordWarning	บัญชีของคุณไม่มีรหัสผ่าน จึงสร้างโทเคนได้โดยไม่ต้องใส่รหัสผ่าน เพิ่มรหัสผ่านให้บัญชีเพื่อปกป้องการสร้างโทเคน
@@ -1003,7 +1004,7 @@ browse.nameErrorReserved	เซิร์ฟเวอร์ใช้ชื่อ�
 browse.nameErrorSeparators	ชื่อต้องไม่มี / หรือ \
 browse.searchTooShort	พิมพ์อย่างน้อย %lld อักขระเพื่อค้นหาในโฟลเดอร์ย่อย
 browse.searchStoppedEarly	การค้นหาหยุดที่ขีดจำกัดเวลา นี่คือผลลัพธ์ที่พบจนถึงตอนนี้
-browse.searchFirstOnly	กำลังแสดง %lld ผลลัพธ์แรก
+browse.searchFirstOnly#other	กำลังแสดง %lld ผลลัพธ์แรก
 browse.searchShowMore	แสดงเพิ่มเติม
 browse.searchMatchedByName	ชื่อ
 browse.searchInFolder	ใน %@
@@ -1074,7 +1075,7 @@ settings.rowRateApp	ให้คะแนน NextExplorer
 settings.rowSupport	ความช่วยเหลือและการสนับสนุน
 menu.refresh	รีเฟรช
 browse.downloadSavedTo	บันทึกไปที่ %@ แล้ว
-browse.downloadSavedAllTo	บันทึก %1$lld รายการไปที่ %2$@ แล้ว
+browse.downloadSavedAllTo#other	บันทึก %1$lld รายการไปที่ %2$@ แล้ว
 openWith.openIn	เปิดใน %@
 openWith.openWith	เปิดด้วย
 openWith.viewAsText	ดูเป็นข้อความ
@@ -1083,7 +1084,7 @@ browse.showInFinder	แสดงใน Finder
 browse.showInEnclosingFolder	แสดงในโฟลเดอร์ที่บรรจุ
 browse.actionCut	ตัด
 browse.clipboardCutOne	%@ พร้อมย้าย
-browse.clipboardCutMany	%lld รายการพร้อมย้าย
+browse.clipboardCutMany#other	%lld รายการพร้อมย้าย
 menu.enclosingFolder	โฟลเดอร์ที่บรรจุ
 common.more	เพิ่มเติม
 openWith.print	พิมพ์
@@ -1106,11 +1107,11 @@ downloadQueue.emptyHint	ไฟล์ที่คุณดาวน์โหล�
 downloadQueue.statusSaved	บันทึกแล้ว
 downloadQueue.cancelAll	ยกเลิกการดาวน์โหลดทั้งหมด
 downloadQueue.barFailedOne	ดาวน์โหลดไม่สำเร็จ 1 รายการ
-downloadQueue.barFailedMany	ดาวน์โหลดไม่สำเร็จ %lld รายการ
+downloadQueue.barFailedMany#other	ดาวน์โหลดไม่สำเร็จ %lld รายการ
 downloadQueue.barTitleOne	กำลังดาวน์โหลด %@
-downloadQueue.barTitleMany	กำลังดาวน์โหลด %lld รายการ
+downloadQueue.barTitleMany#other	กำลังดาวน์โหลด %lld รายการ
 downloadQueue.savedOne	บันทึกไปที่ดาวน์โหลดแล้ว
-downloadQueue.savedMany	บันทึก %lld รายการไปที่ดาวน์โหลดแล้ว
+downloadQueue.savedMany#other	บันทึก %lld รายการไปที่ดาวน์โหลดแล้ว
 downloadQueue.bytesOf	%1$@ จาก %2$@
 downloadQueue.timeLeft	เหลืออีก %@
 browse.sectionPersonal	ส่วนตัว
@@ -1329,7 +1330,7 @@ search.fromAllFolders	ผลลัพธ์จากทุกโฟลเดอ�
 search.onlyFolder	เฉพาะ %@
 offline.tabEmpty	ยังไม่มีสิ่งใดใช้งานแบบออฟไลน์ได้ เลือก “เก็บไว้ใช้ออฟไลน์” ที่ไฟล์หรือโฟลเดอร์
 offline.removeItemTitle	นำ “%@” ออกจากอุปกรณ์นี้ใช่ไหม
-offline.removeItemsTitle	นำ %lld รายการออกจากอุปกรณ์นี้ใช่ไหม
+offline.removeItemsTitle#other	นำ %lld รายการออกจากอุปกรณ์นี้ใช่ไหม
 offline.removeItemMessage	สำเนาบนอุปกรณ์นี้จะถูกลบ ไฟล์ของคุณบนเซิร์ฟเวอร์ไม่ได้รับผลกระทบ
 offline.shareNotKept	ไฟล์เหล่านี้ยังไม่อยู่ในอุปกรณ์นี้
 browse.actionRemoveFromOffline	นำออกจากออฟไลน์
@@ -1723,8 +1724,8 @@ transfers.retryAllFailed	ลองรายการที่ไม่สำเ�
 transfers.cancelUploadsQuestion	ยกเลิกการอัปโหลดทั้งหมดหรือไม่
 transfers.cancelDownloadsQuestion	ยกเลิกการดาวน์โหลดทั้งหมดหรือไม่
 transfers.cancelAllMessage	ไฟล์ที่เสร็จแล้วจะยังอยู่
-transfers.uploadProblems	ปัญหา %lld รายการทำให้การอัปโหลดหยุด
-transfers.downloadProblems	ปัญหา %lld รายการทำให้การดาวน์โหลดหยุด
+transfers.uploadProblems#other	ปัญหา %lld รายการทำให้การอัปโหลดหยุด
+transfers.downloadProblems#other	ปัญหา %lld รายการทำให้การดาวน์โหลดหยุด
 transfers.reviewCertificate	ตรวจสอบใบรับรอง
 textPreview.saveFailedMessage	การเปลี่ยนแปลงของคุณยังอยู่ที่นี่
 textPreview.conflictMessageNoVersions	หากเก็บเวอร์ชันของคุณไว้ การเปลี่ยนแปลงบนเซิร์ฟเวอร์จะหายไป หรือทิ้งการแก้ไขของคุณแล้วโหลดไฟล์จากเซิร์ฟเวอร์

@@ -69,7 +69,7 @@ browse.actionExtract	解压
 browse.actionExtractHere	解压到此处
 browse.actionVersions	版本
 browse.actionShowAllVersions	显示所有版本
-browse.downloadAsTitle	将 %lld 个项目下载为
+browse.downloadAsTitle#other	将 %lld 个项目下载为
 browse.downloadOneArchive	一个压缩包
 browse.downloadSeparateFiles	单独的文件
 browse.downloadSeparateFilesHint	每个文件夹各自成为一个 ZIP。
@@ -90,10 +90,10 @@ browse.newFolderPlaceholder	文件夹名称
 browse.newFolderConfirm	创建
 browse.deleteConfirmTitle	删除？
 browse.deleteConfirmOne	删除“%@”？
-browse.deleteConfirmMany	删除 %lld 项？
+browse.deleteConfirmMany#other	删除 %lld 项？
 browse.deleteMessage	此操作无法撤销。
 browse.deleteLinkedSharesOne	这还会移除 1 个指向此处的共享链接。
-browse.deleteLinkedSharesMany	这还会移除 %lld 个指向此处的共享链接。
+browse.deleteLinkedSharesMany#other	这还会移除 %lld 个指向此处的共享链接。
 browse.searchNoMatchesInFolder	没有“%@”的结果
 browse.searchEverywhere	在所有文件夹中搜索
 browse.searchFailed	无法搜索。请检查连接后重试。
@@ -127,7 +127,7 @@ browse.destinationPickerNoRights	你无法在此处添加这些项目
 browse.destinationPickerChooseFolder	选择文件夹
 browse.actionMove	移动
 browse.actionPaste	粘贴
-browse.actionPasteCount	粘贴 %lld 项
+browse.actionPasteCount#other	粘贴 %lld 项
 browse.actionPasteHere	粘贴到此处
 browse.readyToPaste	可以粘贴
 browse.readyToMove	可以移动
@@ -142,7 +142,7 @@ browse.transferConflictTitle	替换项目？
 browse.transferConflictTitleOne	要替换“%@”吗？
 browse.transferConflictMessageOne	“%@”已存在于此文件夹中。
 browse.transferConflictMessageNamed	此文件夹中已存在该项目。
-browse.transferConflictMessageMany	%lld 项已存在于此文件夹中。
+browse.transferConflictMessageMany#other	%lld 项已存在于此文件夹中。
 browse.transferConflictReplace	替换
 browse.transferConflictKeepBoth	两者都保留
 browse.actionOpenInBrowser	在浏览器中打开
@@ -187,7 +187,7 @@ uploads.destinationConfirm	上传到此处
 uploads.reviewPickFolderHint	请选择要将这些文件上传到的文件夹。
 uploads.destinationRootNotice	无法将文件上传到根文件夹。请打开要上传到的文件夹。
 uploads.reviewTitleOne	上传 1 个文件
-uploads.reviewTitleMany	上传 %lld 个文件
+uploads.reviewTitleMany#other	上传 %lld 个文件
 uploads.reviewSameName	名称相同
 uploads.reviewSameNameNote	有些文件名称相同。请重命名其中一个，或将其移除。
 uploads.reviewSectionPath	文件夹
@@ -205,11 +205,11 @@ uploads.discardMessage	你添加的文件将不会上传。
 uploads.discardConfirm	放弃
 uploads.statusWaiting	等待中
 uploads.barTitleOne	正在上传 %@
-uploads.barTitleMany	正在上传 %lld 个文件
+uploads.barTitleMany#other	正在上传 %lld 个文件
 uploads.barFailedOne	1 个上传失败
-uploads.barFailedMany	%lld 个上传失败
+uploads.barFailedMany#other	%lld 个上传失败
 uploads.complete	上传完成
-uploads.completeMany	已上传 %lld 个文件
+uploads.completeMany#other	已上传 %lld 个文件
 uploads.failedGeneric	无法上传此文件。
 uploads.clear	清除
 uploads.emptyList	暂无上传。
@@ -250,6 +250,7 @@ shared.canEdit	可编辑
 shared.viewOnly	仅查看
 shared.statusPassword	密码
 shared.neverExpires	永不过期
+shared.neverOpened	从未
 shared.expiresUntil	至%@
 shared.fromSharer	来自%@
 shared.statusStep	%1$@ · %2$@
@@ -669,7 +670,7 @@ browse.nameErrorReserved	服务器正在使用该名称。请选择其他名称�
 browse.nameErrorSeparators	名称不能包含 / 或 \。
 browse.searchTooShort	至少输入 %lld 个字符以搜索子文件夹。
 browse.searchStoppedEarly	搜索已达到时间限制而停止。以下是目前找到的结果。
-browse.searchFirstOnly	正在显示前 %lld 个结果。
+browse.searchFirstOnly#other	正在显示前 %lld 个结果。
 browse.searchShowMore	显示更多
 browse.searchMatchedByName	名称
 browse.searchInFolder	位于 %@
@@ -792,7 +793,7 @@ openWith.failed	无法打开此文件。
 browse.showInFinder	在“访达”中显示
 browse.actionCut	剪切
 browse.clipboardCutOne	%@ 已准备移动
-browse.clipboardCutMany	%lld 个项目已准备移动
+browse.clipboardCutMany#other	%lld 个项目已准备移动
 menu.enclosingFolder	上层文件夹
 common.more	更多
 openWith.print	打印
@@ -815,16 +816,16 @@ downloadQueue.emptyHint	你下载的文件会显示在这里，并附带实时�
 downloadQueue.statusSaved	已保存
 downloadQueue.cancelAll	取消所有下载
 downloadQueue.barFailedOne	1 个下载失败
-downloadQueue.barFailedMany	%lld 个下载失败
+downloadQueue.barFailedMany#other	%lld 个下载失败
 downloadQueue.barTitleOne	正在下载 %@
-downloadQueue.barTitleMany	正在下载 %lld 个项目
+downloadQueue.barTitleMany#other	正在下载 %lld 个项目
 downloadQueue.savedOne	已保存到下载
-downloadQueue.savedMany	%lld 个项目已保存到下载
+downloadQueue.savedMany#other	%lld 个项目已保存到下载
 downloadQueue.bytesOf	%1$@ / %2$@
 downloadQueue.timeLeft	剩余 %@
 browse.sectionPersonal	个人
 browse.downloadSavedTo	已保存到 %@
-browse.downloadSavedAllTo	已将 %1$lld 项保存到 %2$@
+browse.downloadSavedAllTo#other	已将 %1$lld 项保存到 %2$@
 macSettings.addAccount	添加账户
 macSettings.accountSettings	账户设置
 macSettings.switchAccountHeader	切换账户
@@ -1334,7 +1335,7 @@ search.fromAllFolders	来自所有文件夹的结果
 search.onlyFolder	仅 %@
 offline.tabEmpty	目前还没有可离线使用的内容。请在文件或文件夹上选择“保留离线副本”。
 offline.removeItemTitle	要将“%@”从此设备移除吗？
-offline.removeItemsTitle	要从此设备移除 %lld 个项目吗？
+offline.removeItemsTitle#other	要从此设备移除 %lld 个项目吗？
 offline.removeItemMessage	此设备上的副本会被删除。服务器上的文件不受影响。
 offline.shareNotKept	这些文件尚未保存到此设备。
 browse.actionRemoveFromOffline	从离线中移除
@@ -1738,8 +1739,8 @@ transfers.retryAllFailed	重试所有失败项
 transfers.cancelUploadsQuestion	要取消所有上传吗？
 transfers.cancelDownloadsQuestion	要取消所有下载吗？
 transfers.cancelAllMessage	已完成的文件会保留。
-transfers.uploadProblems	%lld 个问题导致上传停止
-transfers.downloadProblems	%lld 个问题导致下载停止
+transfers.uploadProblems#other	%lld 个问题导致上传停止
+transfers.downloadProblems#other	%lld 个问题导致下载停止
 transfers.reviewCertificate	检查证书
 textPreview.saveFailedMessage	你的更改仍在这里。
 textPreview.conflictMessageNoVersions	保留你的版本会丢失服务器上的更改。或者放弃你的编辑，加载服务器上的文件。

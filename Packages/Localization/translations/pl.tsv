@@ -69,7 +69,10 @@ browse.actionExtract	Wypakuj
 browse.actionExtractHere	Wypakuj tutaj
 browse.actionVersions	Wersje
 browse.actionShowAllVersions	Pokaż wszystkie wersje
-browse.downloadAsTitle	Pobierz elementy (%lld) jako
+browse.downloadAsTitle#one	Pobierz %lld element jako
+browse.downloadAsTitle#few	Pobierz %lld elementy jako
+browse.downloadAsTitle#many	Pobierz %lld elementów jako
+browse.downloadAsTitle#other	Pobierz %lld elementu jako
 browse.downloadOneArchive	Jedno archiwum
 browse.downloadSeparateFiles	Osobne pliki
 browse.downloadSeparateFilesHint	Każdy folder trafia jako osobny ZIP.
@@ -90,10 +93,16 @@ browse.newFolderPlaceholder	Nazwa folderu
 browse.newFolderConfirm	Utwórz
 browse.deleteConfirmTitle	Usunąć?
 browse.deleteConfirmOne	Usunąć „%@”?
-browse.deleteConfirmMany	Usunąć %lld elementów?
+browse.deleteConfirmMany#one	Usunąć %lld element?
+browse.deleteConfirmMany#few	Usunąć %lld elementy?
+browse.deleteConfirmMany#many	Usunąć %lld elementów?
+browse.deleteConfirmMany#other	Usunąć %lld elementu?
 browse.deleteMessage	Tej operacji nie można cofnąć.
 browse.deleteLinkedSharesOne	Spowoduje to również usunięcie 1 linku do udostępniania wskazującego tutaj.
-browse.deleteLinkedSharesMany	Spowoduje to również usunięcie %lld linków do udostępniania wskazujących tutaj.
+browse.deleteLinkedSharesMany#one	Spowoduje to również usunięcie %lld linku do udostępniania wskazującego tutaj.
+browse.deleteLinkedSharesMany#few	Spowoduje to również usunięcie %lld linków do udostępniania wskazujących tutaj.
+browse.deleteLinkedSharesMany#many	Spowoduje to również usunięcie %lld linków do udostępniania wskazujących tutaj.
+browse.deleteLinkedSharesMany#other	Spowoduje to również usunięcie %lld linku do udostępniania wskazującego tutaj.
 browse.searchNoMatchesInFolder	Brak wyników dla „%@”
 browse.searchEverywhere	Szukaj we wszystkich folderach
 browse.searchFailed	Nie można wyszukać. Sprawdź połączenie i spróbuj ponownie.
@@ -133,7 +142,10 @@ browse.destinationPickerNoRights	Nie możesz tu dodać tych elementów
 browse.destinationPickerChooseFolder	Wybierz folder
 browse.actionMove	Przenieś
 browse.actionPaste	Wklej
-browse.actionPasteCount	Wklej %lld elementów
+browse.actionPasteCount#one	Wklej %lld element
+browse.actionPasteCount#few	Wklej %lld elementy
+browse.actionPasteCount#many	Wklej %lld elementów
+browse.actionPasteCount#other	Wklej %lld elementu
 browse.actionPasteHere	Wklej tutaj
 browse.readyToPaste	Gotowe do wklejenia
 browse.readyToMove	Gotowe do przeniesienia
@@ -154,7 +166,10 @@ browse.transferConflictTitle	Zastąpić elementy?
 browse.transferConflictTitleOne	Zastąpić „%@”?
 browse.transferConflictMessageOne	„%@” już istnieje w tym folderze.
 browse.transferConflictMessageNamed	Już istnieje w tym folderze.
-browse.transferConflictMessageMany	%lld elementów już istnieje w tym folderze.
+browse.transferConflictMessageMany#one	%lld element już istnieje w tym folderze.
+browse.transferConflictMessageMany#few	%lld elementy już istnieją w tym folderze.
+browse.transferConflictMessageMany#many	%lld elementów już istnieje w tym folderze.
+browse.transferConflictMessageMany#other	%lld elementu już istnieje w tym folderze.
 browse.transferConflictReplace	Zastąp
 browse.transferConflictKeepBoth	Zachowaj oba
 browse.actionOpenInBrowser	Otwórz w przeglądarce
@@ -200,7 +215,10 @@ uploads.cameraDeniedMessage	Zezwól na dostęp do aparatu w Ustawieniach, aby zr
 uploads.destinationTitle	Prześlij do
 uploads.destinationConfirm	Prześlij tutaj
 uploads.reviewTitleOne	Prześlij 1 plik
-uploads.reviewTitleMany	Prześlij %lld plików
+uploads.reviewTitleMany#one	Prześlij %lld plik
+uploads.reviewTitleMany#few	Prześlij %lld pliki
+uploads.reviewTitleMany#many	Prześlij %lld plików
+uploads.reviewTitleMany#other	Prześlij %lld pliku
 uploads.reviewSameName	Ta sama nazwa
 uploads.reviewSameNameNote	Niektóre pliki mają tę samą nazwę. Zmień nazwę jednego lub go usuń.
 uploads.reviewSectionPath	Folder
@@ -221,11 +239,20 @@ uploads.discardMessage	Dodane pliki nie zostaną przesłane.
 uploads.discardConfirm	Odrzuć
 uploads.statusWaiting	Oczekiwanie
 uploads.barTitleOne	Przesyłanie %@
-uploads.barTitleMany	Przesyłanie %lld plików
+uploads.barTitleMany#one	Przesyłanie %lld pliku
+uploads.barTitleMany#few	Przesyłanie %lld plików
+uploads.barTitleMany#many	Przesyłanie %lld plików
+uploads.barTitleMany#other	Przesyłanie %lld pliku
 uploads.barFailedOne	1 przesyłanie nie powiodło się
-uploads.barFailedMany	%lld przesyłań nie powiodło się
+uploads.barFailedMany#one	%lld przesyłanie nie powiodło się
+uploads.barFailedMany#few	%lld przesyłania nie powiodły się
+uploads.barFailedMany#many	%lld przesyłań nie powiodło się
+uploads.barFailedMany#other	%lld przesyłania nie powiodło się
 uploads.complete	Przesyłanie ukończone
-uploads.completeMany	Przesłano %lld plików
+uploads.completeMany#one	Przesłano %lld plik
+uploads.completeMany#few	Przesłano %lld pliki
+uploads.completeMany#many	Przesłano %lld plików
+uploads.completeMany#other	Przesłano %lld pliku
 uploads.failedGeneric	Nie można przesłać tego pliku.
 uploads.clear	Wyczyść
 uploads.emptyList	Brak przesyłań.
@@ -270,6 +297,7 @@ shared.canEdit	może edytować
 shared.viewOnly	tylko podgląd
 shared.statusPassword	hasło
 shared.neverExpires	nigdy nie wygasa
+shared.neverOpened	Nigdy
 shared.expiresUntil	do %@
 shared.fromSharer	Od %@
 shared.statusStep	%1$@ · %2$@
@@ -701,7 +729,10 @@ browse.nameErrorReserved	Serwer używa tej nazwy. Wybierz inną.
 browse.nameErrorSeparators	Nazwa nie może zawierać / ani \.
 browse.searchTooShort	Wpisz co najmniej %lld znaki, aby przeszukać podfoldery.
 browse.searchStoppedEarly	Wyszukiwanie zatrzymało się na limicie czasu. Oto wyniki znalezione do tej pory.
-browse.searchFirstOnly	Pokazano pierwsze wyniki: %lld.
+browse.searchFirstOnly#one	Pokazano pierwszy %lld wynik.
+browse.searchFirstOnly#few	Pokazano pierwsze %lld wyniki.
+browse.searchFirstOnly#many	Pokazano pierwszych %lld wyników.
+browse.searchFirstOnly#other	Pokazano pierwsze %lld wyniku.
 browse.searchShowMore	Pokaż więcej
 browse.searchMatchedByName	Nazwa
 browse.searchInFolder	W folderze %@
@@ -827,7 +858,10 @@ openWith.failed	Nie można otworzyć tego pliku.
 browse.showInFinder	Pokaż w Finderze
 browse.actionCut	Wytnij
 browse.clipboardCutOne	Gotowe do przeniesienia: %@
-browse.clipboardCutMany	%lld elementów gotowych do przeniesienia
+browse.clipboardCutMany#one	%lld element gotowy do przeniesienia
+browse.clipboardCutMany#few	%lld elementy gotowe do przeniesienia
+browse.clipboardCutMany#many	%lld elementów gotowych do przeniesienia
+browse.clipboardCutMany#other	%lld elementu gotowego do przeniesienia
 menu.enclosingFolder	Folder nadrzędny
 common.more	Więcej
 openWith.print	Drukuj
@@ -850,16 +884,28 @@ downloadQueue.emptyHint	Pobierane pliki pojawiają się tutaj wraz z postępem.
 downloadQueue.statusSaved	Zapisano
 downloadQueue.cancelAll	Anuluj wszystkie pobierania
 downloadQueue.barFailedOne	1 pobieranie nie powiodło się
-downloadQueue.barFailedMany	Nieudane pobierania: %lld
+downloadQueue.barFailedMany#one	%lld pobieranie nie powiodło się
+downloadQueue.barFailedMany#few	%lld pobierania nie powiodły się
+downloadQueue.barFailedMany#many	%lld pobierań nie powiodło się
+downloadQueue.barFailedMany#other	%lld pobierania nie powiodło się
 downloadQueue.barTitleOne	Pobieranie %@
-downloadQueue.barTitleMany	Pobieranie elementów: %lld
+downloadQueue.barTitleMany#one	Pobieranie %lld elementu
+downloadQueue.barTitleMany#few	Pobieranie %lld elementów
+downloadQueue.barTitleMany#many	Pobieranie %lld elementów
+downloadQueue.barTitleMany#other	Pobieranie %lld elementu
 downloadQueue.savedOne	Zapisano w Pobranych
-downloadQueue.savedMany	Zapisano w Pobranych elementów: %lld
+downloadQueue.savedMany#one	Zapisano %lld element w Pobranych
+downloadQueue.savedMany#few	Zapisano %lld elementy w Pobranych
+downloadQueue.savedMany#many	Zapisano %lld elementów w Pobranych
+downloadQueue.savedMany#other	Zapisano %lld elementu w Pobranych
 downloadQueue.bytesOf	%1$@ z %2$@
 downloadQueue.timeLeft	pozostało %@
 browse.sectionPersonal	Osobiste
 browse.downloadSavedTo	Zapisano w %@
-browse.downloadSavedAllTo	Zapisano %1$lld elementów w %2$@
+browse.downloadSavedAllTo#one	Zapisano %1$lld element w %2$@
+browse.downloadSavedAllTo#few	Zapisano %1$lld elementy w %2$@
+browse.downloadSavedAllTo#many	Zapisano %1$lld elementów w %2$@
+browse.downloadSavedAllTo#other	Zapisano %1$lld elementu w %2$@
 macSettings.addAccount	Dodaj konto
 macSettings.accountSettings	Ustawienia konta
 macSettings.switchAccountHeader	Przełącz konto
@@ -1397,7 +1443,10 @@ search.fromAllFolders	Wyniki ze wszystkich folderów
 search.onlyFolder	Tylko %@
 offline.tabEmpty	Nic nie jest jeszcze dostępne offline. Wybierz „Zachowaj offline” przy pliku lub folderze.
 offline.removeItemTitle	Usunąć „%@” z tego urządzenia?
-offline.removeItemsTitle	Usunąć %lld elementów z tego urządzenia?
+offline.removeItemsTitle#one	Usunąć %lld element z tego urządzenia?
+offline.removeItemsTitle#few	Usunąć %lld elementy z tego urządzenia?
+offline.removeItemsTitle#many	Usunąć %lld elementów z tego urządzenia?
+offline.removeItemsTitle#other	Usunąć %lld elementu z tego urządzenia?
 offline.removeItemMessage	Kopia na tym urządzeniu zostanie usunięta. Pliki na serwerze pozostaną bez zmian.
 offline.shareNotKept	Te pliki nie są jeszcze na tym urządzeniu.
 browse.actionRemoveFromOffline	Usuń z offline
@@ -1873,8 +1922,14 @@ transfers.retryAllFailed	Ponów wszystkie nieudane
 transfers.cancelUploadsQuestion	Anulować wszystkie przesyłania?
 transfers.cancelDownloadsQuestion	Anulować wszystkie pobierania?
 transfers.cancelAllMessage	Ukończone pliki zostaną.
-transfers.uploadProblems	Problemy z przesyłaniem: %lld
-transfers.downloadProblems	Problemy z pobieraniem: %lld
+transfers.uploadProblems#one	%lld problem z przesyłaniem
+transfers.uploadProblems#few	%lld problemy z przesyłaniem
+transfers.uploadProblems#many	%lld problemów z przesyłaniem
+transfers.uploadProblems#other	%lld problemu z przesyłaniem
+transfers.downloadProblems#one	%lld problem z pobieraniem
+transfers.downloadProblems#few	%lld problemy z pobieraniem
+transfers.downloadProblems#many	%lld problemów z pobieraniem
+transfers.downloadProblems#other	%lld problemu z pobieraniem
 transfers.reviewCertificate	Sprawdź certyfikat
 textPreview.saveFailedMessage	Twoje zmiany nadal tu są.
 textPreview.conflictMessageNoVersions	Jeśli zachowasz swoją wersję, zmiany na serwerze przepadną. Możesz też odrzucić swoje zmiany i wczytać plik z serwera.

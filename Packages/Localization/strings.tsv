@@ -99,7 +99,8 @@ browse.actionExtract	Extract
 browse.actionExtractHere	Extract here
 browse.actionVersions	Versions
 browse.actionShowAllVersions	Show all versions
-browse.downloadAsTitle	Download %lld items as
+browse.downloadAsTitle#one	Download %lld item as
+browse.downloadAsTitle#other	Download %lld items as
 browse.downloadOneArchive	One archive
 browse.downloadSeparateFiles	Separate files
 browse.downloadSeparateFilesHint	Each folder comes as its own zip.
@@ -126,10 +127,12 @@ browse.newFileLabel	File name
 browse.newFileTypeHint	Use a file type the editor can open, such as .txt, .md or .js.
 browse.deleteConfirmTitle	Delete?
 browse.deleteConfirmOne	Delete “%@”?
-browse.deleteConfirmMany	Delete %lld items?
+browse.deleteConfirmMany#one	Delete %lld item?
+browse.deleteConfirmMany#other	Delete %lld items?
 browse.deleteMessage	This can’t be undone.
 browse.deleteLinkedSharesOne	This also removes 1 share link that points here.
-browse.deleteLinkedSharesMany	This also removes %lld share links that point here.
+browse.deleteLinkedSharesMany#one	This also removes %lld share link that points here.
+browse.deleteLinkedSharesMany#other	This also removes %lld share links that point here.
 browse.searchNoMatchesInFolder	No matches for “%@”
 browse.searchEverywhere	Search all folders
 browse.searchFailed	Couldn’t search. Check your connection and try again.
@@ -166,7 +169,8 @@ browse.destinationPickerNoRights	You can’t add these items here
 browse.destinationPickerChooseFolder	Choose a folder
 browse.actionMove	Move
 browse.actionPaste	Paste
-browse.actionPasteCount	Paste %lld items
+browse.actionPasteCount#one	Paste %lld item
+browse.actionPasteCount#other	Paste %lld items
 browse.actionPasteHere	Paste here
 browse.readyToPaste	Ready to paste
 browse.readyToMove	Ready to move
@@ -190,7 +194,8 @@ browse.transferConflictTitle	Replace items?
 browse.transferConflictTitleOne	Replace “%@”?
 browse.transferConflictMessageOne	“%@” already exists in this folder.
 browse.transferConflictMessageNamed	It already exists in this folder.
-browse.transferConflictMessageMany	%lld items already exist in this folder.
+browse.transferConflictMessageMany#one	%lld item already exists in this folder.
+browse.transferConflictMessageMany#other	%lld items already exist in this folder.
 browse.transferConflictReplace	Replace
 browse.transferConflictKeepBoth	Keep both
 browse.actionOpenInBrowser	Open in browser
@@ -251,7 +256,8 @@ uploads.destinationConfirm	Upload here
 uploads.reviewPickFolderHint	Pick a folder to upload these files into.
 uploads.destinationRootNotice	Files can’t be uploaded to the root folder. Open a folder to upload into.
 uploads.reviewTitleOne	Upload 1 file
-uploads.reviewTitleMany	Upload %lld files
+uploads.reviewTitleMany#one	Upload %lld file
+uploads.reviewTitleMany#other	Upload %lld files
 uploads.reviewSameName	Same name
 uploads.reviewSameNameNote	Some files share a name. Rename or remove one.
 uploads.reviewSectionPath	Folder
@@ -270,11 +276,14 @@ uploads.discardMessage	The files you added won’t be uploaded.
 uploads.discardConfirm	Discard
 uploads.statusWaiting	Waiting
 uploads.barTitleOne	Uploading %@
-uploads.barTitleMany	Uploading %lld files
+uploads.barTitleMany#one	Uploading %lld file
+uploads.barTitleMany#other	Uploading %lld files
 uploads.barFailedOne	1 upload failed
-uploads.barFailedMany	%lld uploads failed
+uploads.barFailedMany#one	%lld upload failed
+uploads.barFailedMany#other	%lld uploads failed
 uploads.complete	Upload complete
-uploads.completeMany	%lld files uploaded
+uploads.completeMany#one	%lld file uploaded
+uploads.completeMany#other	%lld files uploaded
 uploads.failedGeneric	Couldn’t upload this file.
 uploads.clear	Clear
 uploads.emptyList	No uploads yet.
@@ -358,6 +367,7 @@ shared.canEdit	can edit
 shared.viewOnly	view only
 shared.statusPassword	password
 shared.neverExpires	never expires
+shared.neverOpened	Not yet
 shared.expiresUntil	until %@
 shared.fromSharer	From %@
 shared.statusStep	%1$@ · %2$@
@@ -1212,7 +1222,8 @@ browse.nameErrorReserved	The server uses that name. Choose another.
 browse.nameErrorSeparators	A name can’t contain / or \.
 browse.searchTooShort	Type at least %lld characters to search subfolders.
 browse.searchStoppedEarly	The search stopped at its time limit. These are the results found so far.
-browse.searchFirstOnly	Showing the first %lld results.
+browse.searchFirstOnly#one	Showing the first %lld result.
+browse.searchFirstOnly#other	Showing the first %lld results.
 browse.searchShowMore	Show more
 browse.searchMatchedByName	Name
 browse.searchHitInText	In text
@@ -1263,7 +1274,8 @@ offline.removeRow	Remove offline files
 offline.removeConfirmTitle	Remove offline files?
 offline.removeConfirmMessage	This deletes the files saved for offline use on this device. Your files on the server are not affected.
 offline.removeItemTitle	Remove “%@” from offline?
-offline.removeItemsTitle	Remove %lld items from offline?
+offline.removeItemsTitle#one	Remove %lld item from offline?
+offline.removeItemsTitle#other	Remove %lld items from offline?
 offline.removeItemMessage	The copy on this device is deleted. Your files on the server are not affected.
 offline.shareNotKept	These files aren’t on this device yet.
 offline.preparing	Preparing…
@@ -1309,7 +1321,8 @@ settings.rowSupport	Help and support
 menu.refresh	Refresh
 # ---- save panel downloads (macOS) ----
 browse.downloadSavedTo	Saved to %@
-browse.downloadSavedAllTo	Saved %1$lld items to %2$@
+browse.downloadSavedAllTo#one	Saved %1$lld item to %2$@
+browse.downloadSavedAllTo#other	Saved %1$lld items to %2$@
 # ---- open with (macOS) ----
 openWith.openIn	Open in %@
 openWith.openWith	Open with
@@ -1319,7 +1332,8 @@ browse.showInFinder	Show in Finder
 browse.showInEnclosingFolder	Show in enclosing folder
 browse.actionCut	Cut
 browse.clipboardCutOne	%@ ready to move
-browse.clipboardCutMany	%lld items ready to move
+browse.clipboardCutMany#one	%lld item ready to move
+browse.clipboardCutMany#other	%lld items ready to move
 menu.enclosingFolder	Enclosing Folder
 common.more	More
 openWith.print	Print
@@ -1344,11 +1358,14 @@ downloadQueue.emptyHint	Files you download show up here with live progress.
 downloadQueue.statusSaved	Saved
 downloadQueue.cancelAll	Cancel all downloads
 downloadQueue.barFailedOne	1 download failed
-downloadQueue.barFailedMany	%lld downloads failed
+downloadQueue.barFailedMany#one	%lld download failed
+downloadQueue.barFailedMany#other	%lld downloads failed
 downloadQueue.barTitleOne	Downloading %@
-downloadQueue.barTitleMany	Downloading %lld items
+downloadQueue.barTitleMany#one	Downloading %lld item
+downloadQueue.barTitleMany#other	Downloading %lld items
 downloadQueue.savedOne	Saved to Downloads
-downloadQueue.savedMany	%lld items saved to Downloads
+downloadQueue.savedMany#one	%lld item saved to Downloads
+downloadQueue.savedMany#other	%lld items saved to Downloads
 downloadQueue.savedToPhotos	Saved to Photos
 downloadQueue.savedToDevice	Downloaded
 downloadQueue.photosAccessDenied	Allow Photos access in Settings to save pictures and videos.
@@ -1971,8 +1988,10 @@ transfers.retryAllFailed	Try all failed again
 transfers.cancelUploadsQuestion	Cancel all uploads?
 transfers.cancelDownloadsQuestion	Cancel all downloads?
 transfers.cancelAllMessage	Finished files stay.
-transfers.uploadProblems	%lld problems stop your uploads
-transfers.downloadProblems	%lld problems stop your downloads
+transfers.uploadProblems#one	%lld problem stops your uploads
+transfers.uploadProblems#other	%lld problems stop your uploads
+transfers.downloadProblems#one	%lld problem stops your downloads
+transfers.downloadProblems#other	%lld problems stop your downloads
 transfers.reviewCertificate	Review certificate
 textPreview.saveFailedMessage	Your changes are still here.
 textPreview.conflictMessageNoVersions	Keep your version and the changes on the server are lost. Or discard your edits and load the server’s file.

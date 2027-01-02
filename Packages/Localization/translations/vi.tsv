@@ -71,7 +71,7 @@ browse.actionExtract	Giải nén
 browse.actionExtractHere	Giải nén tại đây
 browse.actionVersions	Phiên bản
 browse.actionShowAllVersions	Hiển thị tất cả phiên bản
-browse.downloadAsTitle	Tải xuống %lld mục dưới dạng
+browse.downloadAsTitle#other	Tải xuống %lld mục dưới dạng
 browse.downloadOneArchive	Một tệp nén
 browse.downloadSeparateFiles	Các tệp riêng
 browse.downloadSeparateFilesHint	Mỗi thư mục đến dưới dạng một tệp ZIP riêng.
@@ -95,10 +95,10 @@ browse.actionNewFile	Tạo tệp
 browse.newFileTypeHint	Hãy dùng loại tệp mà trình soạn thảo có thể mở, như .txt, .md hoặc .js.
 browse.deleteConfirmTitle	Xóa?
 browse.deleteConfirmOne	Xóa “%@”?
-browse.deleteConfirmMany	Xóa %lld mục?
+browse.deleteConfirmMany#other	Xóa %lld mục?
 browse.deleteMessage	Không thể hoàn tác thao tác này.
 browse.deleteLinkedSharesOne	Thao tác này cũng xóa 1 liên kết chia sẻ trỏ đến đây.
-browse.deleteLinkedSharesMany	Thao tác này cũng xóa %lld liên kết chia sẻ trỏ đến đây.
+browse.deleteLinkedSharesMany#other	Thao tác này cũng xóa %lld liên kết chia sẻ trỏ đến đây.
 browse.searchNoMatchesInFolder	Không có kết quả cho “%@”
 browse.searchEverywhere	Tìm trong mọi thư mục
 browse.searchFailed	Không thể tìm kiếm. Hãy kiểm tra kết nối và thử lại.
@@ -130,7 +130,7 @@ browse.destinationPickerNoRights	Bạn không thể thêm các mục này vào �
 browse.destinationPickerChooseFolder	Chọn thư mục
 browse.actionMove	Di chuyển
 browse.actionPaste	Dán
-browse.actionPasteCount	Dán %lld mục
+browse.actionPasteCount#other	Dán %lld mục
 browse.actionPasteHere	Dán vào đây
 browse.readyToPaste	Sẵn sàng dán
 browse.readyToMove	Sẵn sàng di chuyển
@@ -144,7 +144,7 @@ browse.transferConflictTitle	Thay thế các mục?
 browse.transferConflictTitleOne	Thay thế “%@”?
 browse.transferConflictMessageOne	“%@” đã có trong thư mục này.
 browse.transferConflictMessageNamed	Đã có trong thư mục này.
-browse.transferConflictMessageMany	%lld mục đã có trong thư mục này.
+browse.transferConflictMessageMany#other	%lld mục đã có trong thư mục này.
 browse.transferConflictReplace	Thay thế
 browse.transferConflictKeepBoth	Giữ cả hai
 browse.actionOpenInBrowser	Mở trong trình duyệt
@@ -195,7 +195,7 @@ uploads.destinationConfirm	Tải lên đây
 uploads.reviewPickFolderHint	Chọn thư mục để tải các tệp này lên.
 uploads.destinationRootNotice	Không thể tải tệp lên thư mục gốc. Hãy mở một thư mục để tải lên.
 uploads.reviewTitleOne	Tải lên 1 tệp
-uploads.reviewTitleMany	Tải lên %lld tệp
+uploads.reviewTitleMany#other	Tải lên %lld tệp
 uploads.reviewSameName	Trùng tên
 uploads.reviewSameNameNote	Một số tệp trùng tên. Hãy đổi tên một tệp hoặc xóa đi.
 uploads.reviewSectionPath	Thư mục
@@ -213,11 +213,11 @@ uploads.discardMessage	Các tệp bạn đã thêm sẽ không được tải l�
 uploads.discardConfirm	Bỏ tệp
 uploads.statusWaiting	Đang chờ
 uploads.barTitleOne	Đang tải lên %@
-uploads.barTitleMany	Đang tải lên %lld tệp
+uploads.barTitleMany#other	Đang tải lên %lld tệp
 uploads.barFailedOne	1 lượt tải lên thất bại
-uploads.barFailedMany	%lld lượt tải lên thất bại
+uploads.barFailedMany#other	%lld lượt tải lên thất bại
 uploads.complete	Tải lên hoàn tất
-uploads.completeMany	Đã tải lên %lld tệp
+uploads.completeMany#other	Đã tải lên %lld tệp
 uploads.failedGeneric	Không thể tải tệp này lên.
 uploads.clear	Xóa
 uploads.emptyList	Chưa có lượt tải lên nào.
@@ -258,6 +258,7 @@ shared.canEdit	có thể sửa
 shared.viewOnly	chỉ xem
 shared.statusPassword	mật khẩu
 shared.neverExpires	không bao giờ hết hạn
+shared.neverOpened	Chưa từng
 shared.expiresUntil	đến %@
 shared.fromSharer	Từ %@
 shared.statusStep	%1$@ · %2$@
@@ -1003,7 +1004,7 @@ browse.nameErrorReserved	Máy chủ đang dùng tên đó. Hãy chọn tên khá
 browse.nameErrorSeparators	Tên không được chứa / hoặc \.
 browse.searchTooShort	Nhập ít nhất %lld ký tự để tìm trong thư mục con.
 browse.searchStoppedEarly	Tìm kiếm đã dừng ở giới hạn thời gian. Đây là các kết quả tìm được cho đến nay.
-browse.searchFirstOnly	Đang hiển thị %lld kết quả đầu tiên.
+browse.searchFirstOnly#other	Đang hiển thị %lld kết quả đầu tiên.
 browse.searchShowMore	Xem thêm
 browse.searchMatchedByName	Tên
 browse.searchInFolder	Trong %@
@@ -1074,7 +1075,7 @@ settings.rowRateApp	Đánh giá NextExplorer
 settings.rowSupport	Trợ giúp và hỗ trợ
 menu.refresh	Làm mới
 browse.downloadSavedTo	Đã lưu vào %@
-browse.downloadSavedAllTo	Đã lưu %1$lld mục vào %2$@
+browse.downloadSavedAllTo#other	Đã lưu %1$lld mục vào %2$@
 openWith.openIn	Mở trong %@
 openWith.openWith	Mở bằng
 openWith.viewAsText	Xem dạng văn bản
@@ -1083,7 +1084,7 @@ browse.showInFinder	Hiện trong Finder
 browse.showInEnclosingFolder	Hiện trong thư mục chứa
 browse.actionCut	Cắt
 browse.clipboardCutOne	%@ sẵn sàng để di chuyển
-browse.clipboardCutMany	%lld mục sẵn sàng để di chuyển
+browse.clipboardCutMany#other	%lld mục sẵn sàng để di chuyển
 menu.enclosingFolder	Thư mục chứa
 common.more	Xem thêm
 openWith.print	In
@@ -1106,11 +1107,11 @@ downloadQueue.emptyHint	Các tệp bạn tải xuống hiện ở đây cùng ti
 downloadQueue.statusSaved	Đã lưu
 downloadQueue.cancelAll	Hủy tất cả lượt tải xuống
 downloadQueue.barFailedOne	1 lượt tải xuống thất bại
-downloadQueue.barFailedMany	%lld lượt tải xuống thất bại
+downloadQueue.barFailedMany#other	%lld lượt tải xuống thất bại
 downloadQueue.barTitleOne	Đang tải xuống %@
-downloadQueue.barTitleMany	Đang tải xuống %lld mục
+downloadQueue.barTitleMany#other	Đang tải xuống %lld mục
 downloadQueue.savedOne	Đã lưu vào Tải xuống
-downloadQueue.savedMany	Đã lưu %lld mục vào Tải xuống
+downloadQueue.savedMany#other	Đã lưu %lld mục vào Tải xuống
 downloadQueue.bytesOf	%1$@ trên %2$@
 downloadQueue.timeLeft	Còn %@
 browse.sectionPersonal	Cá nhân
@@ -1329,7 +1330,7 @@ search.fromAllFolders	Kết quả từ mọi thư mục
 search.onlyFolder	Chỉ %@
 offline.tabEmpty	Chưa có gì khả dụng ngoại tuyến. Chọn “Giữ ngoại tuyến” trên một tệp hoặc thư mục.
 offline.removeItemTitle	Xóa “%@” khỏi thiết bị này?
-offline.removeItemsTitle	Xóa %lld mục khỏi thiết bị này?
+offline.removeItemsTitle#other	Xóa %lld mục khỏi thiết bị này?
 offline.removeItemMessage	Bản sao trên thiết bị này sẽ bị xóa. Các tệp của bạn trên máy chủ không bị ảnh hưởng.
 offline.shareNotKept	Các tệp này chưa có trên thiết bị này.
 browse.actionRemoveFromOffline	Xóa khỏi ngoại tuyến
@@ -1723,8 +1724,8 @@ transfers.retryAllFailed	Thử lại tất cả mục bị lỗi
 transfers.cancelUploadsQuestion	Hủy tất cả lượt tải lên?
 transfers.cancelDownloadsQuestion	Hủy tất cả lượt tải xuống?
 transfers.cancelAllMessage	Các tệp đã xong vẫn được giữ.
-transfers.uploadProblems	%lld sự cố đang chặn các tệp tải lên
-transfers.downloadProblems	%lld sự cố đang chặn các tệp tải xuống
+transfers.uploadProblems#other	%lld sự cố đang chặn các tệp tải lên
+transfers.downloadProblems#other	%lld sự cố đang chặn các tệp tải xuống
 transfers.reviewCertificate	Xem lại chứng chỉ
 textPreview.saveFailedMessage	Các thay đổi của bạn vẫn còn ở đây.
 textPreview.conflictMessageNoVersions	Nếu giữ phiên bản của bạn, các thay đổi trên máy chủ sẽ mất. Hoặc hủy các chỉnh sửa của bạn và tải tệp trên máy chủ.

@@ -71,7 +71,8 @@ browse.actionExtract	Udpak
 browse.actionExtractHere	Udpak her
 browse.actionVersions	Versioner
 browse.actionShowAllVersions	Vis alle versioner
-browse.downloadAsTitle	Download %lld elementer som
+browse.downloadAsTitle#one	Download %lld element som
+browse.downloadAsTitle#other	Download %lld elementer som
 browse.downloadOneArchive	Ét arkiv
 browse.downloadSeparateFiles	Separate filer
 browse.downloadSeparateFilesHint	Hver mappe kommer som sin egen ZIP.
@@ -95,10 +96,12 @@ browse.actionNewFile	Opret fil
 browse.newFileTypeHint	Brug en filtype, som editoren kan åbne, f.eks. .txt, .md eller .js.
 browse.deleteConfirmTitle	Slet?
 browse.deleteConfirmOne	Slet “%@”?
-browse.deleteConfirmMany	Slet %lld elementer?
+browse.deleteConfirmMany#one	Slet %lld element?
+browse.deleteConfirmMany#other	Slet %lld elementer?
 browse.deleteMessage	Dette kan ikke fortrydes.
 browse.deleteLinkedSharesOne	Dette fjerner også 1 delingslink, der peger hertil.
-browse.deleteLinkedSharesMany	Dette fjerner også %lld delingslinks, der peger hertil.
+browse.deleteLinkedSharesMany#one	Dette fjerner også %lld delingslink, der peger hertil.
+browse.deleteLinkedSharesMany#other	Dette fjerner også %lld delingslinks, der peger hertil.
 browse.searchNoMatchesInFolder	Ingen resultater for “%@”
 browse.searchEverywhere	Søg i alle mapper
 browse.searchFailed	Søgningen mislykkedes. Tjek din forbindelse, og prøv igen.
@@ -132,7 +135,8 @@ browse.destinationPickerNoRights	Du kan ikke tilføje disse elementer her
 browse.destinationPickerChooseFolder	Vælg en mappe
 browse.actionMove	Flyt
 browse.actionPaste	Indsæt
-browse.actionPasteCount	Indsæt %lld elementer
+browse.actionPasteCount#one	Indsæt %lld element
+browse.actionPasteCount#other	Indsæt %lld elementer
 browse.actionPasteHere	Indsæt her
 browse.readyToPaste	Klar til at indsætte
 browse.readyToMove	Klar til at flytte
@@ -148,7 +152,8 @@ browse.transferConflictTitle	Erstat elementer?
 browse.transferConflictTitleOne	Erstat “%@”?
 browse.transferConflictMessageOne	“%@” findes allerede i denne mappe.
 browse.transferConflictMessageNamed	Det findes allerede i denne mappe.
-browse.transferConflictMessageMany	%lld elementer findes allerede i denne mappe.
+browse.transferConflictMessageMany#one	%lld element findes allerede i denne mappe.
+browse.transferConflictMessageMany#other	%lld elementer findes allerede i denne mappe.
 browse.transferConflictReplace	Erstat
 browse.transferConflictKeepBoth	Behold begge
 browse.actionOpenInBrowser	Åbn i browser
@@ -201,7 +206,8 @@ uploads.destinationConfirm	Upload her
 uploads.reviewPickFolderHint	Vælg en mappe, som filerne skal uploades til.
 uploads.destinationRootNotice	Filer kan ikke uploades til rodmappen. Åbn en mappe at uploade til.
 uploads.reviewTitleOne	Upload 1 fil
-uploads.reviewTitleMany	Upload %lld filer
+uploads.reviewTitleMany#one	Upload %lld fil
+uploads.reviewTitleMany#other	Upload %lld filer
 uploads.reviewSameName	Samme navn
 uploads.reviewSameNameNote	Nogle filer har samme navn. Omdøb eller fjern en af dem.
 uploads.reviewSectionPath	Mappe
@@ -220,11 +226,14 @@ uploads.discardMessage	De filer, du har tilføjet, bliver ikke uploadet.
 uploads.discardConfirm	Kassér
 uploads.statusWaiting	Venter
 uploads.barTitleOne	Uploader %@
-uploads.barTitleMany	Uploader %lld filer
+uploads.barTitleMany#one	Uploader %lld fil
+uploads.barTitleMany#other	Uploader %lld filer
 uploads.barFailedOne	1 upload mislykkedes
-uploads.barFailedMany	%lld uploads mislykkedes
+uploads.barFailedMany#one	%lld upload mislykkedes
+uploads.barFailedMany#other	%lld uploads mislykkedes
 uploads.complete	Upload fuldført
-uploads.completeMany	%lld filer uploadet
+uploads.completeMany#one	%lld fil uploadet
+uploads.completeMany#other	%lld filer uploadet
 uploads.failedGeneric	Filen kunne ikke uploades.
 uploads.clear	Ryd
 uploads.emptyList	Ingen uploads endnu.
@@ -267,6 +276,7 @@ shared.canEdit	kan redigere
 shared.viewOnly	kun visning
 shared.statusPassword	adgangskode
 shared.neverExpires	udløber aldrig
+shared.neverOpened	Aldrig
 shared.expiresUntil	indtil %@
 shared.fromSharer	Fra %@
 shared.statusStep	%1$@ · %2$@
@@ -1017,7 +1027,8 @@ browse.nameErrorReserved	Serveren bruger det navn. Vælg et andet.
 browse.nameErrorSeparators	Et navn må ikke indeholde / eller \.
 browse.searchTooShort	Skriv mindst %lld tegn for at søge i undermapper.
 browse.searchStoppedEarly	Søgningen stoppede ved tidsgrænsen. Det er de resultater, der er fundet indtil nu.
-browse.searchFirstOnly	Viser de første %lld resultater.
+browse.searchFirstOnly#one	Viser det første %lld resultat.
+browse.searchFirstOnly#other	Viser de første %lld resultater.
 browse.searchShowMore	Vis mere
 browse.searchMatchedByName	Navn
 browse.searchInFolder	I %@
@@ -1088,7 +1099,8 @@ settings.rowRateApp	Bedøm NextExplorer
 settings.rowSupport	Hjælp og support
 menu.refresh	Opdater
 browse.downloadSavedTo	Gemt i %@
-browse.downloadSavedAllTo	Gemte %1$lld elementer i %2$@
+browse.downloadSavedAllTo#one	Gemte %1$lld element i %2$@
+browse.downloadSavedAllTo#other	Gemte %1$lld elementer i %2$@
 openWith.openIn	Åbn i %@
 openWith.openWith	Åbn med
 openWith.viewAsText	Vis som tekst
@@ -1097,7 +1109,8 @@ browse.showInFinder	Vis i Finder
 browse.showInEnclosingFolder	Vis i overordnet mappe
 browse.actionCut	Klip
 browse.clipboardCutOne	%@ klar til flytning
-browse.clipboardCutMany	%lld elementer klar til flytning
+browse.clipboardCutMany#one	%lld element klar til flytning
+browse.clipboardCutMany#other	%lld elementer klar til flytning
 menu.enclosingFolder	Overordnet mappe
 common.more	Mere
 openWith.print	Udskriv
@@ -1120,11 +1133,14 @@ downloadQueue.emptyHint	Filer, du downloader, vises her med status.
 downloadQueue.statusSaved	Gemt
 downloadQueue.cancelAll	Annuller alle downloads
 downloadQueue.barFailedOne	1 download mislykkedes
-downloadQueue.barFailedMany	%lld downloads mislykkedes
+downloadQueue.barFailedMany#one	%lld download mislykkedes
+downloadQueue.barFailedMany#other	%lld downloads mislykkedes
 downloadQueue.barTitleOne	Downloader %@
-downloadQueue.barTitleMany	Downloader %lld elementer
+downloadQueue.barTitleMany#one	Downloader %lld element
+downloadQueue.barTitleMany#other	Downloader %lld elementer
 downloadQueue.savedOne	Gemt i Downloads
-downloadQueue.savedMany	%lld elementer gemt i Downloads
+downloadQueue.savedMany#one	%lld element gemt i Downloads
+downloadQueue.savedMany#other	%lld elementer gemt i Downloads
 downloadQueue.bytesOf	%1$@ af %2$@
 downloadQueue.timeLeft	%@ tilbage
 browse.sectionPersonal	Personlig
@@ -1350,7 +1366,8 @@ search.fromAllFolders	Resultater fra alle mapper
 search.onlyFolder	Kun %@
 offline.tabEmpty	Intet er tilgængeligt offline endnu. Vælg “Behold offline” på en fil eller mappe.
 offline.removeItemTitle	Fjern “%@” fra denne enhed?
-offline.removeItemsTitle	Fjern %lld elementer fra denne enhed?
+offline.removeItemsTitle#one	Fjern %lld element fra denne enhed?
+offline.removeItemsTitle#other	Fjern %lld elementer fra denne enhed?
 offline.removeItemMessage	Kopien på denne enhed slettes. Dine filer på serveren påvirkes ikke.
 offline.shareNotKept	Disse filer er ikke på denne enhed endnu.
 browse.actionRemoveFromOffline	Fjern fra offline
@@ -1768,8 +1785,10 @@ transfers.retryAllFailed	Prøv alle mislykkede igen
 transfers.cancelUploadsQuestion	Annuller alle uploads?
 transfers.cancelDownloadsQuestion	Annuller alle downloads?
 transfers.cancelAllMessage	Færdige filer bliver.
-transfers.uploadProblems	%lld problemer stopper dine uploads
-transfers.downloadProblems	%lld problemer stopper dine downloads
+transfers.uploadProblems#one	%lld problem stopper dine uploads
+transfers.uploadProblems#other	%lld problemer stopper dine uploads
+transfers.downloadProblems#one	%lld problem stopper dine downloads
+transfers.downloadProblems#other	%lld problemer stopper dine downloads
 transfers.reviewCertificate	Gennemse certifikat
 textPreview.saveFailedMessage	Dine ændringer er der stadig.
 textPreview.conflictMessageNoVersions	Hvis du beholder din version, går ændringerne på serveren tabt. Eller kassér dine ændringer, og indlæs serverens fil.

@@ -71,7 +71,9 @@ browse.actionExtract	חילוץ
 browse.actionExtractHere	חילוץ לכאן
 browse.actionVersions	גרסאות
 browse.actionShowAllVersions	הצגת כל הגרסאות
-browse.downloadAsTitle	הורדת %lld פריטים בתור
+browse.downloadAsTitle#one	הורדת פריט %lld בתור
+browse.downloadAsTitle#two	הורדת %lld פריטים בתור
+browse.downloadAsTitle#other	הורדת %lld פריטים בתור
 browse.downloadOneArchive	ארכיון אחד
 browse.downloadSeparateFiles	קבצים נפרדים
 browse.downloadSeparateFilesHint	כל תיקייה מגיעה כ־ZIP נפרד.
@@ -95,10 +97,14 @@ browse.actionNewFile	יצירת קובץ
 browse.newFileTypeHint	השתמשו בסוג קובץ שהעורך יכול לפתוח, כמו ‎.txt‎, ‎.md‎ או ‎.js‎.
 browse.deleteConfirmTitle	למחוק?
 browse.deleteConfirmOne	למחוק את ״%@״?
-browse.deleteConfirmMany	למחוק %lld פריטים?
+browse.deleteConfirmMany#one	למחוק %lld פריט?
+browse.deleteConfirmMany#two	למחוק %lld פריטים?
+browse.deleteConfirmMany#other	למחוק %lld פריטים?
 browse.deleteMessage	לא ניתן לבטל פעולה זו.
 browse.deleteLinkedSharesOne	פעולה זו תסיר גם קישור שיתוף אחד שמצביע לכאן.
-browse.deleteLinkedSharesMany	פעולה זו תסיר גם %lld קישורי שיתוף שמצביעים לכאן.
+browse.deleteLinkedSharesMany#one	פעולה זו תסיר גם קישור שיתוף %lld שמצביע לכאן.
+browse.deleteLinkedSharesMany#two	פעולה זו תסיר גם %lld קישורי שיתוף שמצביעים לכאן.
+browse.deleteLinkedSharesMany#other	פעולה זו תסיר גם %lld קישורי שיתוף שמצביעים לכאן.
 browse.searchNoMatchesInFolder	אין תוצאות עבור ״%@״
 browse.searchEverywhere	חיפוש בכל התיקיות
 browse.searchFailed	לא ניתן היה לחפש. בדקו את החיבור ונסו שוב.
@@ -134,7 +140,9 @@ browse.destinationPickerNoRights	אין לכם אפשרות להוסיף את ה
 browse.destinationPickerChooseFolder	בחירת תיקייה
 browse.actionMove	העברה
 browse.actionPaste	הדבקה
-browse.actionPasteCount	הדבקת %lld פריטים
+browse.actionPasteCount#one	הדבקת %lld פריט
+browse.actionPasteCount#two	הדבקת %lld פריטים
+browse.actionPasteCount#other	הדבקת %lld פריטים
 browse.actionPasteHere	הדבקה כאן
 browse.readyToPaste	מוכן להדבקה
 browse.readyToMove	מוכן להעברה
@@ -152,7 +160,9 @@ browse.transferConflictTitle	להחליף פריטים?
 browse.transferConflictTitleOne	להחליף את ״%@״?
 browse.transferConflictMessageOne	‏״%@״ כבר קיים בתיקייה הזו.
 browse.transferConflictMessageNamed	הפריט כבר קיים בתיקייה הזאת.
-browse.transferConflictMessageMany	%lld פריטים כבר קיימים בתיקייה הזו.
+browse.transferConflictMessageMany#one	%lld פריט כבר קיים בתיקייה הזו.
+browse.transferConflictMessageMany#two	%lld פריטים כבר קיימים בתיקייה הזו.
+browse.transferConflictMessageMany#other	%lld פריטים כבר קיימים בתיקייה הזו.
 browse.transferConflictReplace	החלפה
 browse.transferConflictKeepBoth	שמירת שניהם
 browse.actionOpenInBrowser	פתיחה בדפדפן
@@ -205,7 +215,9 @@ uploads.cameraDeniedMessage	אפשרו גישה למצלמה בהגדרות כד
 uploads.destinationTitle	העלאה אל
 uploads.destinationConfirm	העלאה לכאן
 uploads.reviewTitleOne	העלאת קובץ אחד
-uploads.reviewTitleMany	העלאת %lld קבצים
+uploads.reviewTitleMany#one	העלאת קובץ %lld
+uploads.reviewTitleMany#two	העלאת %lld קבצים
+uploads.reviewTitleMany#other	העלאת %lld קבצים
 uploads.reviewSameName	אותו שם
 uploads.reviewSameNameNote	לכמה קבצים יש אותו שם. שנו שם לאחד מהם או הסירו אותו.
 uploads.reviewSectionPath	תיקייה
@@ -225,11 +237,17 @@ uploads.discardMessage	הקבצים שהוספתם לא יועלו.
 uploads.discardConfirm	לא להעלות
 uploads.statusWaiting	ממתין
 uploads.barTitleOne	מעלה את %@
-uploads.barTitleMany	מעלה %lld קבצים
+uploads.barTitleMany#one	מעלה קובץ %lld
+uploads.barTitleMany#two	מעלה %lld קבצים
+uploads.barTitleMany#other	מעלה %lld קבצים
 uploads.barFailedOne	העלאה אחת נכשלה
-uploads.barFailedMany	%lld העלאות נכשלו
+uploads.barFailedMany#one	העלאה %lld נכשלה
+uploads.barFailedMany#two	%lld העלאות נכשלו
+uploads.barFailedMany#other	%lld העלאות נכשלו
 uploads.complete	ההעלאה הושלמה
-uploads.completeMany	%lld קבצים הועלו
+uploads.completeMany#one	%lld קובץ הועלה
+uploads.completeMany#two	%lld קבצים הועלו
+uploads.completeMany#other	%lld קבצים הועלו
 uploads.failedGeneric	לא ניתן היה להעלות את הקובץ הזה.
 uploads.clear	ניקוי
 uploads.emptyList	עדיין אין העלאות.
@@ -272,6 +290,7 @@ shared.canEdit	יכול לערוך
 shared.viewOnly	צפייה בלבד
 shared.statusPassword	סיסמה
 shared.neverExpires	ללא תפוגה
+shared.neverOpened	אף פעם
 shared.expiresUntil	עד %@
 shared.fromSharer	מאת %@
 shared.statusStep	%1$@ · %2$@
@@ -1026,7 +1045,9 @@ browse.nameErrorReserved	השרת משתמש בשם הזה. בחרו שם אחר
 browse.nameErrorSeparators	שם לא יכול להכיל / או \.
 browse.searchTooShort	הקלידו לפחות %lld תווים כדי לחפש בתיקיות משנה.
 browse.searchStoppedEarly	החיפוש נעצר במגבלת הזמן שלו. אלה התוצאות שנמצאו עד כה.
-browse.searchFirstOnly	מוצגות %lld התוצאות הראשונות.
+browse.searchFirstOnly#one	מוצגת %lld התוצאה הראשונה.
+browse.searchFirstOnly#two	מוצגות %lld התוצאות הראשונות.
+browse.searchFirstOnly#other	מוצגות %lld התוצאות הראשונות.
 browse.searchShowMore	הצגת עוד
 browse.searchMatchedByName	שם
 browse.searchInFolder	בתיקייה %@
@@ -1097,7 +1118,9 @@ settings.rowRateApp	דירוג NextExplorer
 settings.rowSupport	עזרה ותמיכה
 menu.refresh	רענון
 browse.downloadSavedTo	נשמר ב־%@
-browse.downloadSavedAllTo	נשמרו %1$lld פריטים ב־%2$@
+browse.downloadSavedAllTo#one	נשמר %1$lld פריט ב־%2$@
+browse.downloadSavedAllTo#two	נשמרו %1$lld פריטים ב־%2$@
+browse.downloadSavedAllTo#other	נשמרו %1$lld פריטים ב־%2$@
 openWith.openIn	פתיחה ב־%@
 openWith.openWith	פתיחה באמצעות
 openWith.viewAsText	הצגה כטקסט
@@ -1106,7 +1129,9 @@ browse.showInFinder	הצגה ב־Finder
 browse.showInEnclosingFolder	הצגה בתיקייה המכילה
 browse.actionCut	גזירה
 browse.clipboardCutOne	%@ מוכן להעברה
-browse.clipboardCutMany	%lld פריטים מוכנים להעברה
+browse.clipboardCutMany#one	%lld פריט מוכן להעברה
+browse.clipboardCutMany#two	%lld פריטים מוכנים להעברה
+browse.clipboardCutMany#other	%lld פריטים מוכנים להעברה
 menu.enclosingFolder	תיקייה מכילה
 common.more	עוד
 openWith.print	הדפסה
@@ -1129,11 +1154,17 @@ downloadQueue.emptyHint	קבצים שתורידו יופיעו כאן עם הת�
 downloadQueue.statusSaved	נשמר
 downloadQueue.cancelAll	ביטול כל ההורדות
 downloadQueue.barFailedOne	הורדה אחת נכשלה
-downloadQueue.barFailedMany	%lld הורדות נכשלו
+downloadQueue.barFailedMany#one	הורדה %lld נכשלה
+downloadQueue.barFailedMany#two	%lld הורדות נכשלו
+downloadQueue.barFailedMany#other	%lld הורדות נכשלו
 downloadQueue.barTitleOne	מוריד את %@
-downloadQueue.barTitleMany	מוריד %lld פריטים
+downloadQueue.barTitleMany#one	מוריד פריט %lld
+downloadQueue.barTitleMany#two	מוריד %lld פריטים
+downloadQueue.barTitleMany#other	מוריד %lld פריטים
 downloadQueue.savedOne	נשמר בהורדות
-downloadQueue.savedMany	%lld פריטים נשמרו בהורדות
+downloadQueue.savedMany#one	%lld פריט נשמר בהורדות
+downloadQueue.savedMany#two	%lld פריטים נשמרו בהורדות
+downloadQueue.savedMany#other	%lld פריטים נשמרו בהורדות
 downloadQueue.bytesOf	%1$@ מתוך %2$@
 downloadQueue.timeLeft	נותרו %@
 browse.sectionPersonal	אישי
@@ -1370,7 +1401,9 @@ search.fromAllFolders	תוצאות מכל התיקיות
 search.onlyFolder	רק %@
 offline.tabEmpty	עדיין אין דבר זמין במצב לא מקוון. בחרו ״שמירה במצב לא מקוון״ עבור קובץ או תיקייה.
 offline.removeItemTitle	להסיר את ״%@״ מהמכשיר הזה?
-offline.removeItemsTitle	להסיר %lld פריטים מהמכשיר הזה?
+offline.removeItemsTitle#one	להסיר %lld פריט מהמכשיר הזה?
+offline.removeItemsTitle#two	להסיר %lld פריטים מהמכשיר הזה?
+offline.removeItemsTitle#other	להסיר %lld פריטים מהמכשיר הזה?
 offline.removeItemMessage	העותק במכשיר הזה יימחק. הקבצים שלכם בשרת לא מושפעים.
 offline.shareNotKept	הקבצים האלה עדיין לא נמצאים במכשיר הזה.
 browse.actionRemoveFromOffline	הסרה מהקבצים הלא מקוונים
@@ -1813,8 +1846,12 @@ transfers.retryAllFailed	ניסיון חוזר לכל מה שנכשל
 transfers.cancelUploadsQuestion	לבטל את כל ההעלאות?
 transfers.cancelDownloadsQuestion	לבטל את כל ההורדות?
 transfers.cancelAllMessage	הקבצים שהושלמו נשארים.
-transfers.uploadProblems	בעיות שעוצרות את ההעלאות: %lld
-transfers.downloadProblems	בעיות שעוצרות את ההורדות: %lld
+transfers.uploadProblems#one	בעיות שעוצרות את ההעלאות: %lld
+transfers.uploadProblems#two	בעיות שעוצרות את ההעלאות: %lld
+transfers.uploadProblems#other	בעיות שעוצרות את ההעלאות: %lld
+transfers.downloadProblems#one	בעיות שעוצרות את ההורדות: %lld
+transfers.downloadProblems#two	בעיות שעוצרות את ההורדות: %lld
+transfers.downloadProblems#other	בעיות שעוצרות את ההורדות: %lld
 transfers.reviewCertificate	בדיקת האישור
 textPreview.saveFailedMessage	השינויים שלכם עדיין כאן.
 textPreview.conflictMessageNoVersions	אם תשמרו את הגרסה שלכם, השינויים בשרת יאבדו. לחלופין, בטלו את העריכות שלכם וטענו את הקובץ מהשרת.

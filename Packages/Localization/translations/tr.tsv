@@ -19,7 +19,7 @@ common.sort	Sırala
 common.select	Seç
 common.search	Ara
 common.password	Parola
-common.never	Asla
+common.never	Süresiz
 common.selectedCount	%lld seçili
 tab.browse	Gözat
 tab.favorites	Favoriler
@@ -71,7 +71,8 @@ browse.actionExtract	Arşivden çıkar
 browse.actionExtractHere	Buraya çıkar
 browse.actionVersions	Sürümler
 browse.actionShowAllVersions	Tüm sürümleri göster
-browse.downloadAsTitle	%lld öğeyi şöyle indir
+browse.downloadAsTitle#one	%lld öğeyi şöyle indir
+browse.downloadAsTitle#other	%lld öğeyi şöyle indir
 browse.downloadOneArchive	Tek arşiv
 browse.downloadSeparateFiles	Ayrı dosyalar
 browse.downloadSeparateFilesHint	Her klasör kendi ZIP dosyası olarak gelir.
@@ -95,10 +96,12 @@ browse.actionNewFile	Dosya oluştur
 browse.newFileTypeHint	Düzenleyicinin açabileceği bir dosya türü kullanın, örneğin .txt, .md veya .js.
 browse.deleteConfirmTitle	Silinsin mi?
 browse.deleteConfirmOne	“%@” silinsin mi?
-browse.deleteConfirmMany	%lld öğe silinsin mi?
+browse.deleteConfirmMany#one	%lld öğe silinsin mi?
+browse.deleteConfirmMany#other	%lld öğe silinsin mi?
 browse.deleteMessage	Bu işlem geri alınamaz.
 browse.deleteLinkedSharesOne	Bu işlem ayrıca buraya işaret eden 1 paylaşım bağlantısını da kaldırır.
-browse.deleteLinkedSharesMany	Bu işlem ayrıca buraya işaret eden %lld paylaşım bağlantısını da kaldırır.
+browse.deleteLinkedSharesMany#one	Bu işlem ayrıca buraya işaret eden %lld paylaşım bağlantısını da kaldırır.
+browse.deleteLinkedSharesMany#other	Bu işlem ayrıca buraya işaret eden %lld paylaşım bağlantısını da kaldırır.
 browse.searchNoMatchesInFolder	“%@” için eşleşme yok
 browse.searchEverywhere	Tüm klasörlerde ara
 browse.searchFailed	Arama yapılamadı. Bağlantınızı kontrol edip tekrar deneyin.
@@ -132,7 +135,8 @@ browse.destinationPickerNoRights	Bu öğeleri buraya ekleyemezsiniz
 browse.destinationPickerChooseFolder	Bir klasör seçin
 browse.actionMove	Taşı
 browse.actionPaste	Yapıştır
-browse.actionPasteCount	%lld öğeyi yapıştır
+browse.actionPasteCount#one	%lld öğeyi yapıştır
+browse.actionPasteCount#other	%lld öğeyi yapıştır
 browse.actionPasteHere	Buraya yapıştır
 browse.readyToPaste	Yapıştırmaya hazır
 browse.readyToMove	Taşımaya hazır
@@ -148,7 +152,8 @@ browse.transferConflictTitle	Öğeler değiştirilsin mi?
 browse.transferConflictTitleOne	“%@” değiştirilsin mi?
 browse.transferConflictMessageOne	“%@” bu klasörde zaten var.
 browse.transferConflictMessageNamed	Bu klasörde zaten var.
-browse.transferConflictMessageMany	%lld öğe bu klasörde zaten var.
+browse.transferConflictMessageMany#one	%lld öğe bu klasörde zaten var.
+browse.transferConflictMessageMany#other	%lld öğe bu klasörde zaten var.
 browse.transferConflictReplace	Değiştir
 browse.transferConflictKeepBoth	İkisini de tut
 browse.actionOpenInBrowser	Tarayıcıda aç
@@ -201,7 +206,8 @@ uploads.destinationConfirm	Buraya yükle
 uploads.reviewPickFolderHint	Bu dosyaların yükleneceği klasörü seçin.
 uploads.destinationRootNotice	Dosyalar kök klasöre yüklenemez. Yüklemek için bir klasör açın.
 uploads.reviewTitleOne	1 dosya yükle
-uploads.reviewTitleMany	%lld dosya yükle
+uploads.reviewTitleMany#one	%lld dosya yükle
+uploads.reviewTitleMany#other	%lld dosya yükle
 uploads.reviewSameName	Aynı ad
 uploads.reviewSameNameNote	Bazı dosyaların adı aynı. Birinin adını değiştirin veya kaldırın.
 uploads.reviewSectionPath	Klasör
@@ -220,11 +226,14 @@ uploads.discardMessage	Eklediğiniz dosyalar yüklenmeyecek.
 uploads.discardConfirm	Dosyaları at
 uploads.statusWaiting	Bekliyor
 uploads.barTitleOne	%@ yükleniyor
-uploads.barTitleMany	%lld dosya yükleniyor
+uploads.barTitleMany#one	%lld dosya yükleniyor
+uploads.barTitleMany#other	%lld dosya yükleniyor
 uploads.barFailedOne	1 yükleme başarısız
-uploads.barFailedMany	%lld yükleme başarısız
+uploads.barFailedMany#one	%lld yükleme başarısız
+uploads.barFailedMany#other	%lld yükleme başarısız
 uploads.complete	Yükleme tamamlandı
-uploads.completeMany	%lld dosya yüklendi
+uploads.completeMany#one	%lld dosya yüklendi
+uploads.completeMany#other	%lld dosya yüklendi
 uploads.failedGeneric	Bu dosya yüklenemedi.
 uploads.clear	Temizle
 uploads.emptyList	Henüz yükleme yok.
@@ -267,6 +276,7 @@ shared.canEdit	düzenleyebilir
 shared.viewOnly	yalnızca görüntüleme
 shared.statusPassword	parola
 shared.neverExpires	süresi dolmaz
+shared.neverOpened	Hiç
 shared.expiresUntil	%@ tarihine kadar
 shared.fromSharer	Gönderen: %@
 shared.statusStep	%1$@ · %2$@
@@ -970,7 +980,7 @@ apiTokens.expiry30	30 gün sonra
 apiTokens.expiry90	90 gün sonra
 apiTokens.expiryYear	1 yıl sonra
 apiTokens.lengthYear	1 yıl
-apiTokens.expiryNever	Asla
+apiTokens.expiryNever	Süresiz
 apiTokens.fieldPassword	Parolanız
 apiTokens.passwordHint	Belirteç oluşturmak için parolanızı girin.
 apiTokens.noPasswordWarning	Hesabınızın parolası yok, bu yüzden belirteçler parola sorulmadan oluşturulur. Belirteç oluşturmayı korumak için hesabınıza bir parola ekleyin.
@@ -1017,7 +1027,8 @@ browse.nameErrorReserved	Bu adı sunucu kullanıyor. Başka bir ad seçin.
 browse.nameErrorSeparators	Bir ad / veya \ içeremez.
 browse.searchTooShort	Alt klasörlerde aramak için en az %lld karakter yazın.
 browse.searchStoppedEarly	Arama zaman sınırında durdu. Şimdiye kadar bulunan sonuçlar bunlar.
-browse.searchFirstOnly	İlk %lld sonuç gösteriliyor.
+browse.searchFirstOnly#one	İlk %lld sonuç gösteriliyor.
+browse.searchFirstOnly#other	İlk %lld sonuç gösteriliyor.
 browse.searchShowMore	Daha fazla göster
 browse.searchMatchedByName	Ad
 browse.searchInFolder	Konum: %@
@@ -1088,7 +1099,8 @@ settings.rowRateApp	NextExplorer’ı değerlendir
 settings.rowSupport	Yardım ve destek
 menu.refresh	Yenile
 browse.downloadSavedTo	%@ konumuna kaydedildi
-browse.downloadSavedAllTo	%1$lld öğe %2$@ konumuna kaydedildi
+browse.downloadSavedAllTo#one	%1$lld öğe %2$@ konumuna kaydedildi
+browse.downloadSavedAllTo#other	%1$lld öğe %2$@ konumuna kaydedildi
 openWith.openIn	%@ ile aç
 openWith.openWith	Birlikte aç
 openWith.viewAsText	Metin olarak görüntüle
@@ -1097,7 +1109,8 @@ browse.showInFinder	Finder’da göster
 browse.showInEnclosingFolder	Bulunduğu klasörde göster
 browse.actionCut	Kes
 browse.clipboardCutOne	%@ taşımaya hazır
-browse.clipboardCutMany	%lld öğe taşımaya hazır
+browse.clipboardCutMany#one	%lld öğe taşımaya hazır
+browse.clipboardCutMany#other	%lld öğe taşımaya hazır
 menu.enclosingFolder	Üst klasör
 common.more	Daha fazla
 openWith.print	Yazdır
@@ -1120,11 +1133,14 @@ downloadQueue.emptyHint	İndirdiğiniz dosyalar ilerleme durumuyla burada görü
 downloadQueue.statusSaved	Kaydedildi
 downloadQueue.cancelAll	Tüm indirmeleri iptal et
 downloadQueue.barFailedOne	1 indirme başarısız
-downloadQueue.barFailedMany	%lld indirme başarısız
+downloadQueue.barFailedMany#one	%lld indirme başarısız
+downloadQueue.barFailedMany#other	%lld indirme başarısız
 downloadQueue.barTitleOne	%@ indiriliyor
-downloadQueue.barTitleMany	%lld öğe indiriliyor
+downloadQueue.barTitleMany#one	%lld öğe indiriliyor
+downloadQueue.barTitleMany#other	%lld öğe indiriliyor
 downloadQueue.savedOne	İndirilenler’e kaydedildi
-downloadQueue.savedMany	%lld öğe İndirilenler’e kaydedildi
+downloadQueue.savedMany#one	%lld öğe İndirilenler’e kaydedildi
+downloadQueue.savedMany#other	%lld öğe İndirilenler’e kaydedildi
 downloadQueue.bytesOf	%1$@ / %2$@
 downloadQueue.timeLeft	%@ kaldı
 browse.sectionPersonal	Kişisel
@@ -1350,7 +1366,8 @@ search.fromAllFolders	Tüm klasörlerden sonuçlar
 search.onlyFolder	Yalnızca %@
 offline.tabEmpty	Henüz çevrimdışı kullanılabilir bir şey yok. Bir dosya veya klasörde “Çevrimdışı tut” seçeneğini seçin.
 offline.removeItemTitle	“%@” bu cihazdan kaldırılsın mı?
-offline.removeItemsTitle	%lld öğe bu cihazdan kaldırılsın mı?
+offline.removeItemsTitle#one	%lld öğe bu cihazdan kaldırılsın mı?
+offline.removeItemsTitle#other	%lld öğe bu cihazdan kaldırılsın mı?
 offline.removeItemMessage	Bu cihazdaki kopya silinir. Sunucudaki dosyalarınız etkilenmez.
 offline.shareNotKept	Bu dosyalar henüz bu cihazda değil.
 browse.actionRemoveFromOffline	Çevrimdışından kaldır
@@ -1768,8 +1785,10 @@ transfers.retryAllFailed	Tüm başarısızları yeniden dene
 transfers.cancelUploadsQuestion	Tüm yüklemeler iptal edilsin mi?
 transfers.cancelDownloadsQuestion	Tüm indirmeler iptal edilsin mi?
 transfers.cancelAllMessage	Tamamlanan dosyalar kalır.
-transfers.uploadProblems	%lld sorun yüklemelerinizi durduruyor
-transfers.downloadProblems	%lld sorun indirmelerinizi durduruyor
+transfers.uploadProblems#one	%lld sorun yüklemelerinizi durduruyor
+transfers.uploadProblems#other	%lld sorun yüklemelerinizi durduruyor
+transfers.downloadProblems#one	%lld sorun indirmelerinizi durduruyor
+transfers.downloadProblems#other	%lld sorun indirmelerinizi durduruyor
 transfers.reviewCertificate	Sertifikayı incele
 textPreview.saveFailedMessage	Değişiklikleriniz hâlâ burada.
 textPreview.conflictMessageNoVersions	Kendi sürümünüzü korursanız sunucudaki değişiklikler kaybolur. Ya da düzenlemelerinizi atıp sunucudaki dosyayı yükleyin.

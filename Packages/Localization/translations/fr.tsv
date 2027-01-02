@@ -69,7 +69,8 @@ browse.actionExtract	Extraire
 browse.actionExtractHere	Extraire ici
 browse.actionVersions	Versions
 browse.actionShowAllVersions	Afficher toutes les versions
-browse.downloadAsTitle	Télécharger %lld éléments en tant que
+browse.downloadAsTitle#one	Télécharger %lld élément en tant que
+browse.downloadAsTitle#other	Télécharger %lld éléments en tant que
 browse.downloadOneArchive	Une archive
 browse.downloadSeparateFiles	Fichiers séparés
 browse.downloadSeparateFilesHint	Chaque dossier arrive dans son propre ZIP.
@@ -90,10 +91,12 @@ browse.newFolderPlaceholder	Nom du dossier
 browse.newFolderConfirm	Créer
 browse.deleteConfirmTitle	Supprimer ?
 browse.deleteConfirmOne	Supprimer « %@ » ?
-browse.deleteConfirmMany	Supprimer %lld éléments ?
+browse.deleteConfirmMany#one	Supprimer %lld élément ?
+browse.deleteConfirmMany#other	Supprimer %lld éléments ?
 browse.deleteMessage	Cette action est irréversible.
 browse.deleteLinkedSharesOne	Cela supprime aussi 1 lien de partage pointant ici.
-browse.deleteLinkedSharesMany	Cela supprime aussi %lld liens de partage pointant ici.
+browse.deleteLinkedSharesMany#one	Cela supprime aussi %lld lien de partage pointant ici.
+browse.deleteLinkedSharesMany#other	Cela supprime aussi %lld liens de partage pointant ici.
 browse.searchNoMatchesInFolder	Aucun résultat pour « %@ »
 browse.searchEverywhere	Rechercher dans tous les dossiers
 browse.searchFailed	Recherche impossible. Vérifiez votre connexion et réessayez.
@@ -129,7 +132,8 @@ browse.destinationPickerNoRights	Vous ne pouvez pas ajouter ces éléments ici
 browse.destinationPickerChooseFolder	Choisissez un dossier
 browse.actionMove	Déplacer
 browse.actionPaste	Coller
-browse.actionPasteCount	Coller %lld éléments
+browse.actionPasteCount#one	Coller %lld élément
+browse.actionPasteCount#other	Coller %lld éléments
 browse.actionPasteHere	Coller ici
 browse.readyToPaste	Prêt à coller
 browse.readyToMove	Prêt à déplacer
@@ -146,7 +150,8 @@ browse.transferConflictTitle	Remplacer les éléments ?
 browse.transferConflictTitleOne	Remplacer « %@ » ?
 browse.transferConflictMessageOne	« %@ » existe déjà dans ce dossier.
 browse.transferConflictMessageNamed	Il existe déjà dans ce dossier.
-browse.transferConflictMessageMany	%lld éléments existent déjà dans ce dossier.
+browse.transferConflictMessageMany#one	%lld élément existe déjà dans ce dossier.
+browse.transferConflictMessageMany#other	%lld éléments existent déjà dans ce dossier.
 browse.transferConflictReplace	Remplacer
 browse.transferConflictKeepBoth	Conserver les deux
 browse.actionOpenInBrowser	Ouvrir dans le navigateur
@@ -192,7 +197,8 @@ uploads.destinationConfirm	Importer ici
 uploads.reviewPickFolderHint	Choisissez un dossier où importer ces fichiers.
 uploads.destinationRootNotice	Impossible d’importer des fichiers dans le dossier racine. Ouvrez un dossier pour y importer des fichiers.
 uploads.reviewTitleOne	Importer 1 fichier
-uploads.reviewTitleMany	Importer %lld fichiers
+uploads.reviewTitleMany#one	Importer %lld fichier
+uploads.reviewTitleMany#other	Importer %lld fichiers
 uploads.reviewSameName	Même nom
 uploads.reviewSameNameNote	Certains fichiers portent le même nom. Renommez-en un ou retirez-le.
 uploads.reviewSectionPath	Dossier
@@ -211,11 +217,14 @@ uploads.discardMessage	Les fichiers que vous avez ajoutés ne seront pas import�
 uploads.discardConfirm	Abandonner
 uploads.statusWaiting	En attente
 uploads.barTitleOne	Importation de %@
-uploads.barTitleMany	Importation de %lld fichiers
+uploads.barTitleMany#one	Importation de %lld fichier
+uploads.barTitleMany#other	Importation de %lld fichiers
 uploads.barFailedOne	1 importation a échoué
-uploads.barFailedMany	%lld importations ont échoué
+uploads.barFailedMany#one	%lld importation a échoué
+uploads.barFailedMany#other	%lld importations ont échoué
 uploads.complete	Importation terminée
-uploads.completeMany	%lld fichiers importés
+uploads.completeMany#one	%lld fichier importé
+uploads.completeMany#other	%lld fichiers importés
 uploads.failedGeneric	Impossible d’importer ce fichier.
 uploads.clear	Vider
 uploads.emptyList	Aucune importation pour l’instant.
@@ -258,6 +267,7 @@ shared.canEdit	peut modifier
 shared.viewOnly	lecture seule
 shared.statusPassword	mot de passe
 shared.neverExpires	n’expire jamais
+shared.neverOpened	Jamais
 shared.expiresUntil	jusqu’au %@
 shared.fromSharer	De %@
 shared.statusStep	%1$@ · %2$@
@@ -681,7 +691,8 @@ browse.nameErrorReserved	Le serveur utilise ce nom. Choisissez-en un autre.
 browse.nameErrorSeparators	Un nom ne peut pas contenir / ou \.
 browse.searchTooShort	Saisissez au moins %lld caractères pour rechercher dans les sous-dossiers.
 browse.searchStoppedEarly	La recherche s’est arrêtée à sa limite de temps. Voici les résultats trouvés jusqu’ici.
-browse.searchFirstOnly	Affichage des %lld premiers résultats.
+browse.searchFirstOnly#one	Affichage du premier résultat (%lld).
+browse.searchFirstOnly#other	Affichage des %lld premiers résultats.
 browse.searchShowMore	Afficher plus
 browse.searchMatchedByName	Nom
 browse.searchInFolder	Dans %@
@@ -805,7 +816,8 @@ openWith.failed	Impossible d’ouvrir ce fichier.
 browse.showInFinder	Afficher dans le Finder
 browse.actionCut	Couper
 browse.clipboardCutOne	%@ prêt à être déplacé
-browse.clipboardCutMany	%lld éléments prêts à être déplacés
+browse.clipboardCutMany#one	%lld élément prêt à être déplacé
+browse.clipboardCutMany#other	%lld éléments prêts à être déplacés
 menu.enclosingFolder	Dossier parent
 common.more	Plus
 openWith.print	Imprimer
@@ -828,16 +840,20 @@ downloadQueue.emptyHint	Les fichiers que vous téléchargez apparaissent ici ave
 downloadQueue.statusSaved	Enregistré
 downloadQueue.cancelAll	Annuler tous les téléchargements
 downloadQueue.barFailedOne	1 téléchargement a échoué
-downloadQueue.barFailedMany	%lld téléchargements ont échoué
+downloadQueue.barFailedMany#one	%lld téléchargement a échoué
+downloadQueue.barFailedMany#other	%lld téléchargements ont échoué
 downloadQueue.barTitleOne	Téléchargement de %@
-downloadQueue.barTitleMany	Téléchargement de %lld éléments
+downloadQueue.barTitleMany#one	Téléchargement de %lld élément
+downloadQueue.barTitleMany#other	Téléchargement de %lld éléments
 downloadQueue.savedOne	Enregistré dans Téléchargements
-downloadQueue.savedMany	%lld éléments enregistrés dans Téléchargements
+downloadQueue.savedMany#one	%lld élément enregistré dans Téléchargements
+downloadQueue.savedMany#other	%lld éléments enregistrés dans Téléchargements
 downloadQueue.bytesOf	%1$@ sur %2$@
 downloadQueue.timeLeft	%@ restantes
 browse.sectionPersonal	Personnel
 browse.downloadSavedTo	Enregistré dans %@
-browse.downloadSavedAllTo	%1$lld éléments enregistrés dans %2$@
+browse.downloadSavedAllTo#one	%1$lld élément enregistré dans %2$@
+browse.downloadSavedAllTo#other	%1$lld éléments enregistrés dans %2$@
 macSettings.addAccount	Ajouter un compte
 macSettings.accountSettings	Réglages du compte
 macSettings.switchAccountHeader	Changer de compte
@@ -1355,7 +1371,8 @@ search.fromAllFolders	Résultats de tous les dossiers
 search.onlyFolder	Seulement %@
 offline.tabEmpty	Rien n’est encore disponible hors ligne. Choisissez « Garder hors ligne » sur un fichier ou un dossier.
 offline.removeItemTitle	Retirer « %@ » de cet appareil ?
-offline.removeItemsTitle	Retirer %lld éléments de cet appareil ?
+offline.removeItemsTitle#one	Retirer %lld élément de cet appareil ?
+offline.removeItemsTitle#other	Retirer %lld éléments de cet appareil ?
 offline.removeItemMessage	La copie sur cet appareil est supprimée. Vos fichiers sur le serveur ne sont pas affectés.
 offline.shareNotKept	Ces fichiers ne sont pas encore sur cet appareil.
 browse.actionRemoveFromOffline	Retirer du mode hors ligne
@@ -1783,8 +1800,10 @@ transfers.retryAllFailed	Réessayer tous les échecs
 transfers.cancelUploadsQuestion	Annuler toutes les importations ?
 transfers.cancelDownloadsQuestion	Annuler tous les téléchargements ?
 transfers.cancelAllMessage	Les fichiers terminés sont conservés.
-transfers.uploadProblems	%lld problèmes bloquent vos importations
-transfers.downloadProblems	%lld problèmes bloquent vos téléchargements
+transfers.uploadProblems#one	%lld problème bloque vos importations
+transfers.uploadProblems#other	%lld problèmes bloquent vos importations
+transfers.downloadProblems#one	%lld problème bloque vos téléchargements
+transfers.downloadProblems#other	%lld problèmes bloquent vos téléchargements
 transfers.reviewCertificate	Vérifier le certificat
 textPreview.saveFailedMessage	Vos modifications sont toujours là.
 textPreview.conflictMessageNoVersions	Si vous gardez votre version, les modifications du serveur sont perdues. Ou abandonnez les vôtres et chargez le fichier du serveur.

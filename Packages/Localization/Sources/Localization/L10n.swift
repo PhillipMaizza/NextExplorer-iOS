@@ -1416,6 +1416,7 @@ public enum L10n {
         public static func moreRecipients(_ a0: CVarArg) -> String { tr("shared.moreRecipients", a0) }
         public static var navigationTitle: String { tr("shared.navigationTitle") }  // "Shared"
         public static var neverExpires: String { tr("shared.neverExpires") }  // "never expires"
+        public static var neverOpened: String { tr("shared.neverOpened") }  // "Not yet"
         public static var noAccountNeeded: String { tr("shared.noAccountNeeded") }  // "No account needed to open it"
         public static func noSearchMatches(_ a0: CVarArg) -> String { tr("shared.noSearchMatches", a0) }
         public static func noSearchMatchesFiltered(_ a0: CVarArg) -> String { tr("shared.noSearchMatchesFiltered", a0) }

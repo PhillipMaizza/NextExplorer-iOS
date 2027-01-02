@@ -69,7 +69,8 @@ browse.actionExtract	Extrahera
 browse.actionExtractHere	Extrahera här
 browse.actionVersions	Versioner
 browse.actionShowAllVersions	Visa alla versioner
-browse.downloadAsTitle	Ladda ner %lld objekt som
+browse.downloadAsTitle#one	Ladda ner %lld objekt som
+browse.downloadAsTitle#other	Ladda ner %lld objekt som
 browse.downloadOneArchive	Ett arkiv
 browse.downloadSeparateFiles	Separata filer
 browse.downloadSeparateFilesHint	Varje mapp kommer som en egen ZIP.
@@ -90,10 +91,12 @@ browse.newFolderPlaceholder	Mappnamn
 browse.newFolderConfirm	Skapa
 browse.deleteConfirmTitle	Radera?
 browse.deleteConfirmOne	Radera ”%@”?
-browse.deleteConfirmMany	Radera %lld objekt?
+browse.deleteConfirmMany#one	Radera %lld objekt?
+browse.deleteConfirmMany#other	Radera %lld objekt?
 browse.deleteMessage	Det här kan inte ångras.
 browse.deleteLinkedSharesOne	Detta tar även bort 1 delningslänk som pekar hit.
-browse.deleteLinkedSharesMany	Detta tar även bort %lld delningslänkar som pekar hit.
+browse.deleteLinkedSharesMany#one	Detta tar även bort %lld delningslänk som pekar hit.
+browse.deleteLinkedSharesMany#other	Detta tar även bort %lld delningslänkar som pekar hit.
 browse.searchNoMatchesInFolder	Inga träffar för ”%@”
 browse.searchEverywhere	Sök i alla mappar
 browse.searchFailed	Sökningen misslyckades. Kontrollera anslutningen och försök igen.
@@ -129,7 +132,8 @@ browse.destinationPickerNoRights	Du kan inte lägga till de här objekten här
 browse.destinationPickerChooseFolder	Välj en mapp
 browse.actionMove	Flytta
 browse.actionPaste	Klistra in
-browse.actionPasteCount	Klistra in %lld objekt
+browse.actionPasteCount#one	Klistra in %lld objekt
+browse.actionPasteCount#other	Klistra in %lld objekt
 browse.actionPasteHere	Klistra in här
 browse.readyToPaste	Redo att klistra in
 browse.readyToMove	Redo att flytta
@@ -146,7 +150,8 @@ browse.transferConflictTitle	Ersätt objekt?
 browse.transferConflictTitleOne	Ersätt ”%@”?
 browse.transferConflictMessageOne	”%@” finns redan i den här mappen.
 browse.transferConflictMessageNamed	Det finns redan i den här mappen.
-browse.transferConflictMessageMany	%lld objekt finns redan i den här mappen.
+browse.transferConflictMessageMany#one	%lld objekt finns redan i den här mappen.
+browse.transferConflictMessageMany#other	%lld objekt finns redan i den här mappen.
 browse.transferConflictReplace	Ersätt
 browse.transferConflictKeepBoth	Behåll båda
 browse.actionOpenInBrowser	Öppna i webbläsare
@@ -192,7 +197,8 @@ uploads.destinationConfirm	Ladda upp här
 uploads.reviewPickFolderHint	Välj en mapp att ladda upp filerna till.
 uploads.destinationRootNotice	Filer kan inte laddas upp till rotmappen. Öppna en mapp att ladda upp till.
 uploads.reviewTitleOne	Ladda upp 1 fil
-uploads.reviewTitleMany	Ladda upp %lld filer
+uploads.reviewTitleMany#one	Ladda upp %lld fil
+uploads.reviewTitleMany#other	Ladda upp %lld filer
 uploads.reviewSameName	Samma namn
 uploads.reviewSameNameNote	Vissa filer har samma namn. Byt namn på en av dem eller ta bort den.
 uploads.reviewSectionPath	Mapp
@@ -211,11 +217,14 @@ uploads.discardMessage	Filerna du lade till laddas inte upp.
 uploads.discardConfirm	Kassera
 uploads.statusWaiting	Väntar
 uploads.barTitleOne	Laddar upp %@
-uploads.barTitleMany	Laddar upp %lld filer
+uploads.barTitleMany#one	Laddar upp %lld fil
+uploads.barTitleMany#other	Laddar upp %lld filer
 uploads.barFailedOne	1 uppladdning misslyckades
-uploads.barFailedMany	%lld uppladdningar misslyckades
+uploads.barFailedMany#one	%lld uppladdning misslyckades
+uploads.barFailedMany#other	%lld uppladdningar misslyckades
 uploads.complete	Uppladdning klar
-uploads.completeMany	%lld filer uppladdade
+uploads.completeMany#one	%lld fil uppladdad
+uploads.completeMany#other	%lld filer uppladdade
 uploads.failedGeneric	Det gick inte att ladda upp den här filen.
 uploads.clear	Rensa
 uploads.emptyList	Inga uppladdningar än.
@@ -258,6 +267,7 @@ shared.canEdit	kan redigera
 shared.viewOnly	endast visa
 shared.statusPassword	lösenord
 shared.neverExpires	upphör aldrig
+shared.neverOpened	Aldrig
 shared.expiresUntil	till %@
 shared.fromSharer	Från %@
 shared.statusStep	%1$@ · %2$@
@@ -681,7 +691,8 @@ browse.nameErrorReserved	Servern använder det namnet. Välj ett annat.
 browse.nameErrorSeparators	Ett namn får inte innehålla / eller \.
 browse.searchTooShort	Skriv minst %lld tecken för att söka i undermappar.
 browse.searchStoppedEarly	Sökningen stoppades vid tidsgränsen. Det här är resultaten som hittats hittills.
-browse.searchFirstOnly	Visar de första %lld resultaten.
+browse.searchFirstOnly#one	Visar det första %lld resultatet.
+browse.searchFirstOnly#other	Visar de första %lld resultaten.
 browse.searchShowMore	Visa fler
 browse.searchMatchedByName	Namn
 browse.searchInFolder	I %@
@@ -805,7 +816,8 @@ openWith.failed	Det gick inte att öppna filen.
 browse.showInFinder	Visa i Finder
 browse.actionCut	Klipp ut
 browse.clipboardCutOne	%@ redo att flyttas
-browse.clipboardCutMany	%lld objekt redo att flyttas
+browse.clipboardCutMany#one	%lld objekt redo att flyttas
+browse.clipboardCutMany#other	%lld objekt redo att flyttas
 menu.enclosingFolder	Överordnad mapp
 common.more	Mer
 openWith.print	Skriv ut
@@ -828,16 +840,20 @@ downloadQueue.emptyHint	Filer du laddar ner visas här med förlopp.
 downloadQueue.statusSaved	Sparad
 downloadQueue.cancelAll	Avbryt alla nedladdningar
 downloadQueue.barFailedOne	1 nedladdning misslyckades
-downloadQueue.barFailedMany	%lld nedladdningar misslyckades
+downloadQueue.barFailedMany#one	%lld nedladdning misslyckades
+downloadQueue.barFailedMany#other	%lld nedladdningar misslyckades
 downloadQueue.barTitleOne	Laddar ner %@
-downloadQueue.barTitleMany	Laddar ner %lld objekt
+downloadQueue.barTitleMany#one	Laddar ner %lld objekt
+downloadQueue.barTitleMany#other	Laddar ner %lld objekt
 downloadQueue.savedOne	Sparad i Nedladdningar
-downloadQueue.savedMany	%lld objekt sparade i Nedladdningar
+downloadQueue.savedMany#one	%lld objekt sparat i Nedladdningar
+downloadQueue.savedMany#other	%lld objekt sparade i Nedladdningar
 downloadQueue.bytesOf	%1$@ av %2$@
 downloadQueue.timeLeft	%@ kvar
 browse.sectionPersonal	Personligt
 browse.downloadSavedTo	Sparad i %@
-browse.downloadSavedAllTo	Sparade %1$lld objekt i %2$@
+browse.downloadSavedAllTo#one	Sparade %1$lld objekt i %2$@
+browse.downloadSavedAllTo#other	Sparade %1$lld objekt i %2$@
 macSettings.addAccount	Lägg till konto
 macSettings.accountSettings	Kontoinställningar
 macSettings.switchAccountHeader	Byt konto
@@ -1355,7 +1371,8 @@ search.fromAllFolders	Resultat från alla mappar
 search.onlyFolder	Bara %@
 offline.tabEmpty	Inget är tillgängligt offline än. Välj ”Behåll offline” för en fil eller mapp.
 offline.removeItemTitle	Ta bort ”%@” från den här enheten?
-offline.removeItemsTitle	Ta bort %lld objekt från den här enheten?
+offline.removeItemsTitle#one	Ta bort %lld objekt från den här enheten?
+offline.removeItemsTitle#other	Ta bort %lld objekt från den här enheten?
 offline.removeItemMessage	Kopian på den här enheten tas bort. Dina filer på servern påverkas inte.
 offline.shareNotKept	De här filerna finns inte på den här enheten än.
 browse.actionRemoveFromOffline	Ta bort från offline
@@ -1783,8 +1800,10 @@ transfers.retryAllFailed	Försök igen med alla misslyckade
 transfers.cancelUploadsQuestion	Avbryt alla uppladdningar?
 transfers.cancelDownloadsQuestion	Avbryt alla nedladdningar?
 transfers.cancelAllMessage	Färdiga filer finns kvar.
-transfers.uploadProblems	%lld problem stoppar dina uppladdningar
-transfers.downloadProblems	%lld problem stoppar dina nedladdningar
+transfers.uploadProblems#one	%lld problem stoppar dina uppladdningar
+transfers.uploadProblems#other	%lld problem stoppar dina uppladdningar
+transfers.downloadProblems#one	%lld problem stoppar dina nedladdningar
+transfers.downloadProblems#other	%lld problem stoppar dina nedladdningar
 transfers.reviewCertificate	Granska certifikat
 textPreview.saveFailedMessage	Dina ändringar finns kvar.
 textPreview.conflictMessageNoVersions	Behåller du din version går ändringarna på servern förlorade. Eller kasta dina ändringar och läs in serverns fil.

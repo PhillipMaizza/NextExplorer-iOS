@@ -17,7 +17,7 @@ common.sort	فرز
 common.select	تحديد
 common.search	بحث
 common.password	كلمة المرور
-common.never	أبدًا
+common.never	بلا انتهاء
 common.selectedCount	%lld محدد
 tab.browse	تصفح
 tab.favorites	المفضلة
@@ -69,7 +69,12 @@ browse.actionExtract	استخراج
 browse.actionExtractHere	استخراج هنا
 browse.actionVersions	الإصدارات
 browse.actionShowAllVersions	عرض كل الإصدارات
-browse.downloadAsTitle	تنزيل %lld عناصر بصيغة
+browse.downloadAsTitle#zero	تنزيل %lld عنصر بصيغة
+browse.downloadAsTitle#one	تنزيل %lld عنصر بصيغة
+browse.downloadAsTitle#two	تنزيل %lld عنصر بصيغة
+browse.downloadAsTitle#few	تنزيل %lld عناصر بصيغة
+browse.downloadAsTitle#many	تنزيل %lld عنصرًا بصيغة
+browse.downloadAsTitle#other	تنزيل %lld عنصر بصيغة
 browse.downloadOneArchive	أرشيف واحد
 browse.downloadSeparateFiles	ملفات منفصلة
 browse.downloadSeparateFilesHint	يصل كل مجلد كملف ZIP خاص به.
@@ -90,10 +95,20 @@ browse.newFolderPlaceholder	اسم المجلد
 browse.newFolderConfirm	إنشاء
 browse.deleteConfirmTitle	حذف؟
 browse.deleteConfirmOne	حذف ‏«%@»؟
-browse.deleteConfirmMany	حذف %lld عنصر؟
+browse.deleteConfirmMany#zero	حذف %lld عنصر؟
+browse.deleteConfirmMany#one	حذف %lld عنصر؟
+browse.deleteConfirmMany#two	حذف %lld عنصر؟
+browse.deleteConfirmMany#few	حذف %lld عناصر؟
+browse.deleteConfirmMany#many	حذف %lld عنصرًا؟
+browse.deleteConfirmMany#other	حذف %lld عنصر؟
 browse.deleteMessage	لا يمكن التراجع عن هذا الإجراء.
 browse.deleteLinkedSharesOne	يؤدي هذا أيضًا إلى إزالة رابط مشاركة واحد يشير إلى هنا.
-browse.deleteLinkedSharesMany	يؤدي هذا أيضًا إلى إزالة %lld رابط مشاركة تشير إلى هنا.
+browse.deleteLinkedSharesMany#zero	يؤدي هذا أيضًا إلى إزالة %lld رابط مشاركة تشير إلى هنا.
+browse.deleteLinkedSharesMany#one	يؤدي هذا أيضًا إلى إزالة %lld رابط مشاركة يشير إلى هنا.
+browse.deleteLinkedSharesMany#two	يؤدي هذا أيضًا إلى إزالة %lld رابط مشاركة تشير إلى هنا.
+browse.deleteLinkedSharesMany#few	يؤدي هذا أيضًا إلى إزالة %lld روابط مشاركة تشير إلى هنا.
+browse.deleteLinkedSharesMany#many	يؤدي هذا أيضًا إلى إزالة %lld رابط مشاركة تشير إلى هنا.
+browse.deleteLinkedSharesMany#other	يؤدي هذا أيضًا إلى إزالة %lld رابط مشاركة تشير إلى هنا.
 browse.searchNoMatchesInFolder	لا نتائج لـ ‏«%@»
 browse.searchEverywhere	البحث في كل المجلدات
 browse.searchFailed	تعذّر البحث. تحقق من اتصالك وأعد المحاولة.
@@ -137,7 +152,12 @@ browse.destinationPickerNoRights	لا يمكنك إضافة هذه العناص�
 browse.destinationPickerChooseFolder	اختر مجلدًا
 browse.actionMove	نقل
 browse.actionPaste	لصق
-browse.actionPasteCount	لصق %lld عنصر
+browse.actionPasteCount#zero	لصق %lld عنصر
+browse.actionPasteCount#one	لصق %lld عنصر
+browse.actionPasteCount#two	لصق %lld عنصر
+browse.actionPasteCount#few	لصق %lld عناصر
+browse.actionPasteCount#many	لصق %lld عنصرًا
+browse.actionPasteCount#other	لصق %lld عنصر
 browse.actionPasteHere	اللصق هنا
 browse.readyToPaste	جاهز للصق
 browse.readyToMove	جاهز للنقل
@@ -162,7 +182,12 @@ browse.transferConflictTitle	استبدال العناصر؟
 browse.transferConflictTitleOne	هل تريد استبدال «%@»؟
 browse.transferConflictMessageOne	‏«%@» موجود بالفعل في هذا المجلد.
 browse.transferConflictMessageNamed	إنه موجود بالفعل في هذا المجلد.
-browse.transferConflictMessageMany	%lld عنصر موجود بالفعل في هذا المجلد.
+browse.transferConflictMessageMany#zero	يوجد بالفعل %lld عنصر في هذا المجلد.
+browse.transferConflictMessageMany#one	يوجد بالفعل %lld عنصر في هذا المجلد.
+browse.transferConflictMessageMany#two	يوجد بالفعل %lld عنصر في هذا المجلد.
+browse.transferConflictMessageMany#few	توجد بالفعل %lld عناصر في هذا المجلد.
+browse.transferConflictMessageMany#many	يوجد بالفعل %lld عنصرًا في هذا المجلد.
+browse.transferConflictMessageMany#other	يوجد بالفعل %lld عنصر في هذا المجلد.
 browse.transferConflictReplace	استبدال
 browse.transferConflictKeepBoth	الاحتفاظ بكليهما
 browse.actionOpenInBrowser	فتح في المتصفح
@@ -210,7 +235,12 @@ uploads.cameraDeniedMessage	اسمح بالوصول إلى الكاميرا في
 uploads.destinationTitle	الرفع إلى
 uploads.destinationConfirm	الرفع إلى هنا
 uploads.reviewTitleOne	رفع ملف واحد
-uploads.reviewTitleMany	رفع %lld ملف
+uploads.reviewTitleMany#zero	رفع %lld ملف
+uploads.reviewTitleMany#one	رفع %lld ملف
+uploads.reviewTitleMany#two	رفع %lld ملف
+uploads.reviewTitleMany#few	رفع %lld ملفات
+uploads.reviewTitleMany#many	رفع %lld ملفًا
+uploads.reviewTitleMany#other	رفع %lld ملف
 uploads.reviewSameName	الاسم نفسه
 uploads.reviewSameNameNote	بعض الملفات تحمل الاسم نفسه. أعد تسمية أحدها أو أزله.
 uploads.reviewSectionPath	المجلد
@@ -233,11 +263,26 @@ uploads.discardMessage	لن يتم رفع الملفات التي أضفتها.
 uploads.discardConfirm	تجاهل
 uploads.statusWaiting	في الانتظار
 uploads.barTitleOne	جارٍ رفع %@
-uploads.barTitleMany	جارٍ رفع %lld ملف
+uploads.barTitleMany#zero	جارٍ رفع %lld ملف
+uploads.barTitleMany#one	جارٍ رفع %lld ملف
+uploads.barTitleMany#two	جارٍ رفع %lld ملف
+uploads.barTitleMany#few	جارٍ رفع %lld ملفات
+uploads.barTitleMany#many	جارٍ رفع %lld ملفًا
+uploads.barTitleMany#other	جارٍ رفع %lld ملف
 uploads.barFailedOne	فشل رفع واحد
-uploads.barFailedMany	فشل %lld رفع
+uploads.barFailedMany#zero	فشلت عمليات الرفع: %lld
+uploads.barFailedMany#one	فشلت عمليات الرفع: %lld
+uploads.barFailedMany#two	فشلت عمليات الرفع: %lld
+uploads.barFailedMany#few	فشلت عمليات الرفع: %lld
+uploads.barFailedMany#many	فشلت عمليات الرفع: %lld
+uploads.barFailedMany#other	فشلت عمليات الرفع: %lld
 uploads.complete	اكتمل الرفع
-uploads.completeMany	تم رفع %lld ملف
+uploads.completeMany#zero	تم رفع %lld ملف
+uploads.completeMany#one	تم رفع %lld ملف
+uploads.completeMany#two	تم رفع %lld ملف
+uploads.completeMany#few	تم رفع %lld ملفات
+uploads.completeMany#many	تم رفع %lld ملفًا
+uploads.completeMany#other	تم رفع %lld ملف
 uploads.failedGeneric	تعذّر رفع هذا الملف.
 uploads.clear	مسح
 uploads.emptyList	لا عمليات رفع بعد.
@@ -320,6 +365,7 @@ shared.canEdit	يمكنه التعديل
 shared.viewOnly	عرض فقط
 shared.statusPassword	كلمة مرور
 shared.neverExpires	لا تنتهي صلاحيته
+shared.neverOpened	لم يحدث بعد
 shared.expiresUntil	حتى %@
 shared.fromSharer	من %@
 shared.statusStep	%1$@ · %2$@
@@ -725,7 +771,12 @@ browse.nameErrorReserved	يستخدم الخادم هذا الاسم. اختر �
 browse.nameErrorSeparators	لا يمكن أن يحتوي الاسم على / أو \.
 browse.searchTooShort	اكتب %lld أحرف على الأقل للبحث في المجلدات الفرعية.
 browse.searchStoppedEarly	توقف البحث عند حده الزمني. هذه هي النتائج التي عُثر عليها حتى الآن.
-browse.searchFirstOnly	تُعرض أول %lld نتيجة.
+browse.searchFirstOnly#zero	تُعرض أول %lld نتيجة.
+browse.searchFirstOnly#one	تُعرض أول %lld نتيجة.
+browse.searchFirstOnly#two	تُعرض أول %lld نتيجة.
+browse.searchFirstOnly#few	تُعرض أول %lld نتائج.
+browse.searchFirstOnly#many	تُعرض أول %lld نتيجة.
+browse.searchFirstOnly#other	تُعرض أول %lld نتيجة.
 browse.searchShowMore	عرض المزيد
 browse.searchMatchedByName	الاسم
 browse.searchInFolder	في %@
@@ -853,7 +904,12 @@ openWith.failed	تعذّر فتح هذا الملف.
 browse.showInFinder	إظهار في Finder
 browse.actionCut	قص
 browse.clipboardCutOne	‏%@ جاهز للنقل
-browse.clipboardCutMany	‏%lld عنصرًا جاهزًا للنقل
+browse.clipboardCutMany#zero	‏%lld عنصر جاهز للنقل
+browse.clipboardCutMany#one	‏%lld عنصر جاهز للنقل
+browse.clipboardCutMany#two	‏%lld عنصر جاهز للنقل
+browse.clipboardCutMany#few	‏%lld عناصر جاهزة للنقل
+browse.clipboardCutMany#many	‏%lld عنصرًا جاهزًا للنقل
+browse.clipboardCutMany#other	‏%lld عنصر جاهز للنقل
 menu.enclosingFolder	المجلد الحاوي
 common.more	المزيد
 openWith.print	طباعة
@@ -876,16 +932,36 @@ downloadQueue.emptyHint	تظهر هنا الملفات التي تنزّلها �
 downloadQueue.statusSaved	تم الحفظ
 downloadQueue.cancelAll	إلغاء جميع التنزيلات
 downloadQueue.barFailedOne	فشل تنزيل واحد
-downloadQueue.barFailedMany	فشل %lld تنزيل
+downloadQueue.barFailedMany#zero	فشلت التنزيلات: %lld
+downloadQueue.barFailedMany#one	فشلت التنزيلات: %lld
+downloadQueue.barFailedMany#two	فشلت التنزيلات: %lld
+downloadQueue.barFailedMany#few	فشلت التنزيلات: %lld
+downloadQueue.barFailedMany#many	فشلت التنزيلات: %lld
+downloadQueue.barFailedMany#other	فشلت التنزيلات: %lld
 downloadQueue.barTitleOne	جارٍ تنزيل %@
-downloadQueue.barTitleMany	جارٍ تنزيل %lld عنصر
+downloadQueue.barTitleMany#zero	جارٍ تنزيل %lld عنصر
+downloadQueue.barTitleMany#one	جارٍ تنزيل %lld عنصر
+downloadQueue.barTitleMany#two	جارٍ تنزيل %lld عنصر
+downloadQueue.barTitleMany#few	جارٍ تنزيل %lld عناصر
+downloadQueue.barTitleMany#many	جارٍ تنزيل %lld عنصرًا
+downloadQueue.barTitleMany#other	جارٍ تنزيل %lld عنصر
 downloadQueue.savedOne	تم الحفظ في التنزيلات
-downloadQueue.savedMany	تم حفظ %lld عنصر في التنزيلات
+downloadQueue.savedMany#zero	تم حفظ %lld عنصر في التنزيلات
+downloadQueue.savedMany#one	تم حفظ %lld عنصر في التنزيلات
+downloadQueue.savedMany#two	تم حفظ %lld عنصر في التنزيلات
+downloadQueue.savedMany#few	تم حفظ %lld عناصر في التنزيلات
+downloadQueue.savedMany#many	تم حفظ %lld عنصرًا في التنزيلات
+downloadQueue.savedMany#other	تم حفظ %lld عنصر في التنزيلات
 downloadQueue.bytesOf	%1$@ من %2$@
 downloadQueue.timeLeft	متبقٍ %@
 browse.sectionPersonal	شخصي
 browse.downloadSavedTo	تم الحفظ في %@
-browse.downloadSavedAllTo	تم حفظ %1$lld عنصر في %2$@
+browse.downloadSavedAllTo#zero	تم حفظ %1$lld عنصر في %2$@
+browse.downloadSavedAllTo#one	تم حفظ %1$lld عنصر في %2$@
+browse.downloadSavedAllTo#two	تم حفظ %1$lld عنصر في %2$@
+browse.downloadSavedAllTo#few	تم حفظ %1$lld عناصر في %2$@
+browse.downloadSavedAllTo#many	تم حفظ %1$lld عنصرًا في %2$@
+browse.downloadSavedAllTo#other	تم حفظ %1$lld عنصر في %2$@
 macSettings.addAccount	إضافة حساب
 macSettings.accountSettings	إعدادات الحساب
 macSettings.switchAccountHeader	تبديل الحساب
@@ -1317,7 +1393,7 @@ apiTokens.expired	انتهت صلاحيته %@
 apiTokens.expires	تنتهي صلاحيته %@
 apiTokens.expiry30	بعد 30 يومًا
 apiTokens.expiry90	بعد 90 يومًا
-apiTokens.expiryNever	أبدًا
+apiTokens.expiryNever	بلا انتهاء
 apiTokens.expiryYear	بعد سنة واحدة
 apiTokens.lengthYear	سنة واحدة
 apiTokens.fieldAccess	الوصول
@@ -1439,7 +1515,12 @@ search.fromAllFolders	نتائج من كل المجلدات
 search.onlyFolder	%@ فقط
 offline.tabEmpty	لا شيء متاح دون اتصال بعد. اختر «الاحتفاظ دون اتصال» لملف أو مجلد.
 offline.removeItemTitle	إزالة «%@» من هذا الجهاز؟
-offline.removeItemsTitle	إزالة %lld عناصر من هذا الجهاز؟
+offline.removeItemsTitle#zero	إزالة %lld عنصر من هذا الجهاز؟
+offline.removeItemsTitle#one	إزالة %lld عنصر من هذا الجهاز؟
+offline.removeItemsTitle#two	إزالة %lld عنصر من هذا الجهاز؟
+offline.removeItemsTitle#few	إزالة %lld عناصر من هذا الجهاز؟
+offline.removeItemsTitle#many	إزالة %lld عنصرًا من هذا الجهاز؟
+offline.removeItemsTitle#other	إزالة %lld عنصر من هذا الجهاز؟
 offline.removeItemMessage	تُحذف النسخة الموجودة على هذا الجهاز. لن تتأثر ملفاتك على الخادم.
 offline.shareNotKept	هذه الملفات ليست على هذا الجهاز بعد.
 browse.actionRemoveFromOffline	إزالة من المتاح دون اتصال
@@ -1963,8 +2044,18 @@ transfers.retryAllFailed	إعادة محاولة كل ما فشل
 transfers.cancelUploadsQuestion	هل تريد إلغاء جميع عمليات الرفع؟
 transfers.cancelDownloadsQuestion	هل تريد إلغاء جميع التنزيلات؟
 transfers.cancelAllMessage	تبقى الملفات المكتملة.
-transfers.uploadProblems	مشكلات توقف الرفع: %lld
-transfers.downloadProblems	مشكلات توقف التنزيل: %lld
+transfers.uploadProblems#zero	مشكلات توقف الرفع: %lld
+transfers.uploadProblems#one	مشكلات توقف الرفع: %lld
+transfers.uploadProblems#two	مشكلات توقف الرفع: %lld
+transfers.uploadProblems#few	مشكلات توقف الرفع: %lld
+transfers.uploadProblems#many	مشكلات توقف الرفع: %lld
+transfers.uploadProblems#other	مشكلات توقف الرفع: %lld
+transfers.downloadProblems#zero	مشكلات توقف التنزيل: %lld
+transfers.downloadProblems#one	مشكلات توقف التنزيل: %lld
+transfers.downloadProblems#two	مشكلات توقف التنزيل: %lld
+transfers.downloadProblems#few	مشكلات توقف التنزيل: %lld
+transfers.downloadProblems#many	مشكلات توقف التنزيل: %lld
+transfers.downloadProblems#other	مشكلات توقف التنزيل: %lld
 transfers.reviewCertificate	مراجعة الشهادة
 textPreview.saveFailedMessage	تغييراتك ما زالت هنا.
 textPreview.conflictMessageNoVersions	إذا احتفظت بنسختك، فستُفقد التغييرات على الخادم. أو تجاهل تعديلاتك وحمّل ملف الخادم.

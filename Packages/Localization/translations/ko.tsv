@@ -17,7 +17,7 @@ common.sort	정렬
 common.select	선택
 common.search	검색
 common.password	비밀번호
-common.never	안 함
+common.never	만료 안 됨
 common.selectedCount	%lld개 선택됨
 tab.browse	탐색
 tab.favorites	즐겨찾기
@@ -69,7 +69,7 @@ browse.actionExtract	압축 풀기
 browse.actionExtractHere	여기에 압축 풀기
 browse.actionVersions	버전
 browse.actionShowAllVersions	모든 버전 보기
-browse.downloadAsTitle	항목 %lld개 다운로드 방식
+browse.downloadAsTitle#other	항목 %lld개 다운로드 방식
 browse.downloadOneArchive	하나의 압축 파일
 browse.downloadSeparateFiles	개별 파일
 browse.downloadSeparateFilesHint	각 폴더는 개별 ZIP으로 받아집니다.
@@ -90,10 +90,10 @@ browse.newFolderPlaceholder	폴더 이름
 browse.newFolderConfirm	만들기
 browse.deleteConfirmTitle	삭제할까요?
 browse.deleteConfirmOne	“%@”을(를) 삭제할까요?
-browse.deleteConfirmMany	항목 %lld개를 삭제할까요?
+browse.deleteConfirmMany#other	항목 %lld개를 삭제할까요?
 browse.deleteMessage	이 작업은 되돌릴 수 없습니다.
 browse.deleteLinkedSharesOne	여기를 가리키는 공유 링크 1개도 함께 삭제됩니다.
-browse.deleteLinkedSharesMany	여기를 가리키는 공유 링크 %lld개도 함께 삭제됩니다.
+browse.deleteLinkedSharesMany#other	여기를 가리키는 공유 링크 %lld개도 함께 삭제됩니다.
 browse.searchNoMatchesInFolder	“%@”에 대한 결과가 없습니다
 browse.searchEverywhere	모든 폴더에서 검색
 browse.searchFailed	검색할 수 없습니다. 연결을 확인하고 다시 시도하세요.
@@ -127,7 +127,7 @@ browse.destinationPickerNoRights	여기에 이 항목을 추가할 수 없습니
 browse.destinationPickerChooseFolder	폴더 선택
 browse.actionMove	이동
 browse.actionPaste	붙여넣기
-browse.actionPasteCount	항목 %lld개 붙여넣기
+browse.actionPasteCount#other	항목 %lld개 붙여넣기
 browse.actionPasteHere	여기에 붙여넣기
 browse.readyToPaste	붙여넣기 준비됨
 browse.readyToMove	이동 준비됨
@@ -142,7 +142,7 @@ browse.transferConflictTitle	항목을 교체할까요?
 browse.transferConflictTitleOne	“%@”을(를) 교체할까요?
 browse.transferConflictMessageOne	“%@”이(가) 이 폴더에 이미 있습니다.
 browse.transferConflictMessageNamed	이 폴더에 이미 있습니다.
-browse.transferConflictMessageMany	항목 %lld개가 이 폴더에 이미 있습니다.
+browse.transferConflictMessageMany#other	항목 %lld개가 이 폴더에 이미 있습니다.
 browse.transferConflictReplace	교체
 browse.transferConflictKeepBoth	둘 다 유지
 browse.actionOpenInBrowser	브라우저에서 열기
@@ -187,7 +187,7 @@ uploads.destinationConfirm	여기에 업로드
 uploads.reviewPickFolderHint	이 파일을 업로드할 폴더를 선택하세요.
 uploads.destinationRootNotice	루트 폴더에는 파일을 업로드할 수 없습니다. 업로드할 폴더를 여세요.
 uploads.reviewTitleOne	파일 1개 업로드
-uploads.reviewTitleMany	파일 %lld개 업로드
+uploads.reviewTitleMany#other	파일 %lld개 업로드
 uploads.reviewSameName	이름 중복
 uploads.reviewSameNameNote	이름이 같은 파일이 있습니다. 하나의 이름을 바꾸거나 제거하세요.
 uploads.reviewSectionPath	폴더
@@ -205,11 +205,11 @@ uploads.discardMessage	추가한 파일은 업로드되지 않습니다.
 uploads.discardConfirm	버리기
 uploads.statusWaiting	대기 중
 uploads.barTitleOne	%@ 업로드 중
-uploads.barTitleMany	파일 %lld개 업로드 중
+uploads.barTitleMany#other	파일 %lld개 업로드 중
 uploads.barFailedOne	업로드 1개 실패
-uploads.barFailedMany	업로드 %lld개 실패
+uploads.barFailedMany#other	업로드 %lld개 실패
 uploads.complete	업로드 완료
-uploads.completeMany	파일 %lld개 업로드됨
+uploads.completeMany#other	파일 %lld개 업로드됨
 uploads.failedGeneric	이 파일을 업로드할 수 없습니다.
 uploads.clear	지우기
 uploads.emptyList	아직 업로드가 없습니다.
@@ -250,6 +250,7 @@ shared.canEdit	편집 가능
 shared.viewOnly	보기 전용
 shared.statusPassword	비밀번호
 shared.neverExpires	만료 없음
+shared.neverOpened	없음
 shared.expiresUntil	%@까지
 shared.fromSharer	%@ 님이 보냄
 shared.statusStep	%1$@ · %2$@
@@ -669,7 +670,7 @@ browse.nameErrorReserved	서버에서 사용하는 이름입니다. 다른 이�
 browse.nameErrorSeparators	이름에는 / 또는 \를 포함할 수 없습니다.
 browse.searchTooShort	하위 폴더를 검색하려면 %lld자 이상 입력하세요.
 browse.searchStoppedEarly	검색이 시간 제한에 도달해 중단되었습니다. 지금까지 찾은 결과입니다.
-browse.searchFirstOnly	처음 %lld개 결과를 표시합니다.
+browse.searchFirstOnly#other	처음 %lld개 결과를 표시합니다.
 browse.searchShowMore	더 보기
 browse.searchMatchedByName	이름
 browse.searchInFolder	%@ 폴더
@@ -792,7 +793,7 @@ openWith.failed	이 파일을 열 수 없습니다.
 browse.showInFinder	Finder에서 보기
 browse.actionCut	잘라내기
 browse.clipboardCutOne	%@ 이동 준비됨
-browse.clipboardCutMany	항목 %lld개 이동 준비됨
+browse.clipboardCutMany#other	항목 %lld개 이동 준비됨
 menu.enclosingFolder	상위 폴더
 common.more	더 보기
 openWith.print	프린트
@@ -815,16 +816,16 @@ downloadQueue.emptyHint	다운로드하는 파일이 진행 상황과 함께 여
 downloadQueue.statusSaved	저장됨
 downloadQueue.cancelAll	모든 다운로드 취소
 downloadQueue.barFailedOne	다운로드 1개 실패
-downloadQueue.barFailedMany	다운로드 %lld개 실패
+downloadQueue.barFailedMany#other	다운로드 %lld개 실패
 downloadQueue.barTitleOne	%@ 다운로드 중
-downloadQueue.barTitleMany	항목 %lld개 다운로드 중
+downloadQueue.barTitleMany#other	항목 %lld개 다운로드 중
 downloadQueue.savedOne	다운로드에 저장됨
-downloadQueue.savedMany	항목 %lld개가 다운로드에 저장됨
+downloadQueue.savedMany#other	항목 %lld개가 다운로드에 저장됨
 downloadQueue.bytesOf	%1$@ / %2$@
 downloadQueue.timeLeft	%@ 남음
 browse.sectionPersonal	개인
 browse.downloadSavedTo	%@에 저장됨
-browse.downloadSavedAllTo	항목 %1$lld개를 %2$@에 저장함
+browse.downloadSavedAllTo#other	항목 %1$lld개를 %2$@에 저장함
 macSettings.addAccount	계정 추가
 macSettings.accountSettings	계정 설정
 macSettings.switchAccountHeader	계정 전환
@@ -1217,7 +1218,7 @@ apiTokens.expired	만료됨: %@
 apiTokens.expires	만료: %@
 apiTokens.expiry30	30일 후
 apiTokens.expiry90	90일 후
-apiTokens.expiryNever	안 함
+apiTokens.expiryNever	만료 안 됨
 apiTokens.expiryYear	1년 후
 apiTokens.lengthYear	1년
 apiTokens.fieldAccess	접근
@@ -1334,7 +1335,7 @@ search.fromAllFolders	모든 폴더의 결과
 search.onlyFolder	%@만
 offline.tabEmpty	오프라인으로 사용할 수 있는 항목이 아직 없습니다. 파일이나 폴더에서 “오프라인으로 유지”을(를) 선택하세요.
 offline.removeItemTitle	이 기기에서 “%@”을(를) 제거할까요?
-offline.removeItemsTitle	이 기기에서 항목 %lld개를 제거할까요?
+offline.removeItemsTitle#other	이 기기에서 항목 %lld개를 제거할까요?
 offline.removeItemMessage	이 기기의 사본이 삭제됩니다. 서버의 파일은 영향을 받지 않습니다.
 offline.shareNotKept	이 파일은 아직 이 기기에 없습니다.
 browse.actionRemoveFromOffline	오프라인에서 제거
@@ -1738,8 +1739,8 @@ transfers.retryAllFailed	실패한 항목 모두 다시 시도
 transfers.cancelUploadsQuestion	모든 업로드를 취소할까요?
 transfers.cancelDownloadsQuestion	모든 다운로드를 취소할까요?
 transfers.cancelAllMessage	완료된 파일은 유지됩니다.
-transfers.uploadProblems	문제 %lld개로 업로드가 중단됨
-transfers.downloadProblems	문제 %lld개로 다운로드가 중단됨
+transfers.uploadProblems#other	문제 %lld개로 업로드가 중단됨
+transfers.downloadProblems#other	문제 %lld개로 다운로드가 중단됨
 transfers.reviewCertificate	인증서 검토
 textPreview.saveFailedMessage	변경 사항이 아직 여기에 있습니다.
 textPreview.conflictMessageNoVersions	내 버전을 유지하면 서버의 변경 사항이 사라집니다. 또는 편집 내용을 버리고 서버의 파일을 불러오세요.

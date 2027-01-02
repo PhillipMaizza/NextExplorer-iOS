@@ -71,7 +71,10 @@ browse.actionExtract	Rozbalit
 browse.actionExtractHere	Rozbalit sem
 browse.actionVersions	Verze
 browse.actionShowAllVersions	Zobrazit všechny verze
-browse.downloadAsTitle	Stáhnout položky (%lld) jako
+browse.downloadAsTitle#one	Stáhnout %lld položku jako
+browse.downloadAsTitle#few	Stáhnout %lld položky jako
+browse.downloadAsTitle#many	Stáhnout %lld položky jako
+browse.downloadAsTitle#other	Stáhnout %lld položek jako
 browse.downloadOneArchive	Jeden archiv
 browse.downloadSeparateFiles	Samostatné soubory
 browse.downloadSeparateFilesHint	Každá složka přijde jako vlastní ZIP.
@@ -95,10 +98,16 @@ browse.actionNewFile	Vytvořit soubor
 browse.newFileTypeHint	Použijte typ souboru, který editor otevře, například .txt, .md nebo .js.
 browse.deleteConfirmTitle	Smazat?
 browse.deleteConfirmOne	Smazat „%@“?
-browse.deleteConfirmMany	Smazat položky (%lld)?
+browse.deleteConfirmMany#one	Smazat %lld položku?
+browse.deleteConfirmMany#few	Smazat %lld položky?
+browse.deleteConfirmMany#many	Smazat %lld položky?
+browse.deleteConfirmMany#other	Smazat %lld položek?
 browse.deleteMessage	Tuto akci nelze vrátit zpět.
 browse.deleteLinkedSharesOne	Tím se odebere také 1 odkaz ke sdílení, který sem vede.
-browse.deleteLinkedSharesMany	Tím se odeberou také odkazy ke sdílení, které sem vedou (%lld).
+browse.deleteLinkedSharesMany#one	Tím se odebere také %lld odkaz ke sdílení, který sem vede.
+browse.deleteLinkedSharesMany#few	Tím se odeberou také %lld odkazy ke sdílení, které sem vedou.
+browse.deleteLinkedSharesMany#many	Tím se odebere také %lld odkazu ke sdílení, které sem vedou.
+browse.deleteLinkedSharesMany#other	Tím se odebere také %lld odkazů ke sdílení, které sem vedou.
 browse.searchNoMatchesInFolder	Žádné shody pro „%@“
 browse.searchEverywhere	Hledat ve všech složkách
 browse.searchFailed	Hledání se nezdařilo. Zkontrolujte připojení a zkuste to znovu.
@@ -136,7 +145,10 @@ browse.destinationPickerNoRights	Sem tyto položky přidat nemůžete
 browse.destinationPickerChooseFolder	Vyberte složku
 browse.actionMove	Přesunout
 browse.actionPaste	Vložit
-browse.actionPasteCount	Vložit položky (%lld)
+browse.actionPasteCount#one	Vložit %lld položku
+browse.actionPasteCount#few	Vložit %lld položky
+browse.actionPasteCount#many	Vložit %lld položky
+browse.actionPasteCount#other	Vložit %lld položek
 browse.actionPasteHere	Vložit sem
 browse.readyToPaste	Připraveno ke vložení
 browse.readyToMove	Připraveno k přesunu
@@ -156,7 +168,10 @@ browse.transferConflictTitle	Nahradit položky?
 browse.transferConflictTitleOne	Nahradit „%@“?
 browse.transferConflictMessageOne	„%@“ v této složce již existuje.
 browse.transferConflictMessageNamed	V této složce už existuje.
-browse.transferConflictMessageMany	Položky, které již v této složce existují: %lld.
+browse.transferConflictMessageMany#one	V této složce už je %lld položka se stejným názvem.
+browse.transferConflictMessageMany#few	V této složce už jsou %lld položky se stejným názvem.
+browse.transferConflictMessageMany#many	V této složce už je %lld položky se stejným názvem.
+browse.transferConflictMessageMany#other	V této složce už je %lld položek se stejným názvem.
 browse.transferConflictReplace	Nahradit
 browse.transferConflictKeepBoth	Ponechat obě
 browse.actionOpenInBrowser	Otevřít v prohlížeči
@@ -211,7 +226,10 @@ uploads.cameraDeniedMessage	Povolte v Nastavení přístup k fotoaparátu, abyst
 uploads.destinationTitle	Nahrát do
 uploads.destinationConfirm	Nahrát sem
 uploads.reviewTitleOne	Nahrát 1 soubor
-uploads.reviewTitleMany	Nahrát soubory (%lld)
+uploads.reviewTitleMany#one	Nahrát %lld soubor
+uploads.reviewTitleMany#few	Nahrát %lld soubory
+uploads.reviewTitleMany#many	Nahrát %lld souboru
+uploads.reviewTitleMany#other	Nahrát %lld souborů
 uploads.reviewSameName	Stejný název
 uploads.reviewSameNameNote	Některé soubory mají stejný název. Přejmenujte jeden nebo ho odeberte.
 uploads.reviewSectionPath	Složka
@@ -232,11 +250,20 @@ uploads.discardMessage	Přidané soubory nebudou nahrány.
 uploads.discardConfirm	Zahodit
 uploads.statusWaiting	Čeká
 uploads.barTitleOne	Nahrávání: %@
-uploads.barTitleMany	Nahrávání souborů: %lld
+uploads.barTitleMany#one	Nahrává se %lld soubor
+uploads.barTitleMany#few	Nahrávají se %lld soubory
+uploads.barTitleMany#many	Nahrává se %lld souboru
+uploads.barTitleMany#other	Nahrává se %lld souborů
 uploads.barFailedOne	1 nahrávání se nezdařilo
-uploads.barFailedMany	Nezdařená nahrávání: %lld
+uploads.barFailedMany#one	%lld nahrávání se nezdařilo
+uploads.barFailedMany#few	%lld nahrávání se nezdařila
+uploads.barFailedMany#many	%lld nahrávání se nezdařilo
+uploads.barFailedMany#other	%lld nahrávání se nezdařilo
 uploads.complete	Nahrávání dokončeno
-uploads.completeMany	Nahráno souborů: %lld
+uploads.completeMany#one	Nahrán %lld soubor
+uploads.completeMany#few	Nahrány %lld soubory
+uploads.completeMany#many	Nahráno %lld souboru
+uploads.completeMany#other	Nahráno %lld souborů
 uploads.failedGeneric	Tento soubor se nepodařilo nahrát.
 uploads.clear	Vymazat
 uploads.emptyList	Zatím žádná nahrávání.
@@ -281,6 +308,7 @@ shared.canEdit	může upravovat
 shared.viewOnly	jen zobrazení
 shared.statusPassword	heslo
 shared.neverExpires	nikdy nevyprší
+shared.neverOpened	Nikdy
 shared.expiresUntil	do %@
 shared.fromSharer	Od %@
 shared.statusStep	%1$@ · %2$@
@@ -1041,7 +1069,10 @@ browse.nameErrorReserved	Tento název používá server. Zvolte jiný.
 browse.nameErrorSeparators	Název nesmí obsahovat / ani \.
 browse.searchTooShort	Pro hledání v podsložkách zadejte alespoň znaků: %lld.
 browse.searchStoppedEarly	Hledání se zastavilo na časovém limitu. Toto jsou dosud nalezené výsledky.
-browse.searchFirstOnly	Zobrazují se první výsledky: %lld.
+browse.searchFirstOnly#one	Zobrazuje se první %lld výsledek.
+browse.searchFirstOnly#few	Zobrazují se první %lld výsledky.
+browse.searchFirstOnly#many	Zobrazuje se prvních %lld výsledku.
+browse.searchFirstOnly#other	Zobrazuje se prvních %lld výsledků.
 browse.searchShowMore	Zobrazit další
 browse.searchMatchedByName	Název
 browse.searchInFolder	Ve složce %@
@@ -1112,7 +1143,10 @@ settings.rowRateApp	Ohodnotit NextExplorer
 settings.rowSupport	Nápověda a podpora
 menu.refresh	Obnovit
 browse.downloadSavedTo	Uloženo do: %@
-browse.downloadSavedAllTo	Uloženo položek: %1$lld do: %2$@
+browse.downloadSavedAllTo#one	%1$lld položka uložena do: %2$@
+browse.downloadSavedAllTo#few	%1$lld položky uloženy do: %2$@
+browse.downloadSavedAllTo#many	%1$lld položky uloženo do: %2$@
+browse.downloadSavedAllTo#other	%1$lld položek uloženo do: %2$@
 openWith.openIn	Otevřít v %@
 openWith.openWith	Otevřít v aplikaci
 openWith.viewAsText	Zobrazit jako text
@@ -1121,7 +1155,10 @@ browse.showInFinder	Zobrazit ve Finderu
 browse.showInEnclosingFolder	Zobrazit v nadřazené složce
 browse.actionCut	Vyjmout
 browse.clipboardCutOne	Připraveno k přesunu: %@
-browse.clipboardCutMany	Položky připravené k přesunu: %lld
+browse.clipboardCutMany#one	%lld položka připravená k přesunu
+browse.clipboardCutMany#few	%lld položky připravené k přesunu
+browse.clipboardCutMany#many	%lld položky připraveno k přesunu
+browse.clipboardCutMany#other	%lld položek připravených k přesunu
 menu.enclosingFolder	Nadřazená složka
 common.more	Více
 openWith.print	Tisk
@@ -1144,11 +1181,20 @@ downloadQueue.emptyHint	Soubory, které stahujete, se zde zobrazují s průběhe
 downloadQueue.statusSaved	Uloženo
 downloadQueue.cancelAll	Zrušit všechna stahování
 downloadQueue.barFailedOne	1 stahování se nezdařilo
-downloadQueue.barFailedMany	Nezdařená stahování: %lld
+downloadQueue.barFailedMany#one	%lld stahování se nezdařilo
+downloadQueue.barFailedMany#few	%lld stahování se nezdařila
+downloadQueue.barFailedMany#many	%lld stahování se nezdařilo
+downloadQueue.barFailedMany#other	%lld stahování se nezdařilo
 downloadQueue.barTitleOne	Stahování: %@
-downloadQueue.barTitleMany	Stahování položek: %lld
+downloadQueue.barTitleMany#one	Stahuje se %lld položka
+downloadQueue.barTitleMany#few	Stahují se %lld položky
+downloadQueue.barTitleMany#many	Stahuje se %lld položky
+downloadQueue.barTitleMany#other	Stahuje se %lld položek
 downloadQueue.savedOne	Uloženo do Stažených
-downloadQueue.savedMany	Položky uložené do Stažených: %lld
+downloadQueue.savedMany#one	%lld položka uložena do Stažených
+downloadQueue.savedMany#few	%lld položky uloženy do Stažených
+downloadQueue.savedMany#many	%lld položky uloženo do Stažených
+downloadQueue.savedMany#other	%lld položek uloženo do Stažených
 downloadQueue.bytesOf	%1$@ z %2$@
 downloadQueue.timeLeft	Zbývá: %@
 browse.sectionPersonal	Osobní
@@ -1391,7 +1437,10 @@ search.fromAllFolders	Výsledky ze všech složek
 search.onlyFolder	Jen %@
 offline.tabEmpty	Zatím není nic dostupné offline. U souboru nebo složky zvolte „Ponechat offline“.
 offline.removeItemTitle	Odebrat „%@“ z tohoto zařízení?
-offline.removeItemsTitle	Odebrat z tohoto zařízení %lld položek?
+offline.removeItemsTitle#one	Odebrat z tohoto zařízení %lld položku?
+offline.removeItemsTitle#few	Odebrat z tohoto zařízení %lld položky?
+offline.removeItemsTitle#many	Odebrat z tohoto zařízení %lld položky?
+offline.removeItemsTitle#other	Odebrat z tohoto zařízení %lld položek?
 offline.removeItemMessage	Kopie v tomto zařízení se smaže. Vaše soubory na serveru se nezmění.
 offline.shareNotKept	Tyto soubory zatím nejsou v tomto zařízení.
 browse.actionRemoveFromOffline	Odebrat z offline
@@ -1858,8 +1907,14 @@ transfers.retryAllFailed	Zkusit všechny neúspěšné znovu
 transfers.cancelUploadsQuestion	Zrušit všechna nahrávání?
 transfers.cancelDownloadsQuestion	Zrušit všechna stahování?
 transfers.cancelAllMessage	Dokončené soubory zůstanou.
-transfers.uploadProblems	Problémy s nahráváním: %lld
-transfers.downloadProblems	Problémy se stahováním: %lld
+transfers.uploadProblems#one	%lld problém s nahráváním
+transfers.uploadProblems#few	%lld problémy s nahráváním
+transfers.uploadProblems#many	%lld problému s nahráváním
+transfers.uploadProblems#other	%lld problémů s nahráváním
+transfers.downloadProblems#one	%lld problém se stahováním
+transfers.downloadProblems#few	%lld problémy se stahováním
+transfers.downloadProblems#many	%lld problému se stahováním
+transfers.downloadProblems#other	%lld problémů se stahováním
 transfers.reviewCertificate	Zkontrolovat certifikát
 textPreview.saveFailedMessage	Vaše změny tu stále jsou.
 textPreview.conflictMessageNoVersions	Pokud si ponecháte svou verzi, změny na serveru se ztratí. Nebo zahoďte své úpravy a načtěte soubor ze serveru.

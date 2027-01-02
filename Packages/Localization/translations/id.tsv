@@ -71,7 +71,7 @@ browse.actionExtract	Ekstrak
 browse.actionExtractHere	Ekstrak di sini
 browse.actionVersions	Versi
 browse.actionShowAllVersions	Tampilkan semua versi
-browse.downloadAsTitle	Unduh %lld item sebagai
+browse.downloadAsTitle#other	Unduh %lld item sebagai
 browse.downloadOneArchive	Satu arsip
 browse.downloadSeparateFiles	File terpisah
 browse.downloadSeparateFilesHint	Setiap folder datang sebagai ZIP tersendiri.
@@ -95,10 +95,10 @@ browse.actionNewFile	Buat file
 browse.newFileTypeHint	Gunakan jenis file yang dapat dibuka editor, seperti .txt, .md, atau .js.
 browse.deleteConfirmTitle	Hapus?
 browse.deleteConfirmOne	Hapus “%@”?
-browse.deleteConfirmMany	Hapus %lld item?
+browse.deleteConfirmMany#other	Hapus %lld item?
 browse.deleteMessage	Tindakan ini tidak dapat dibatalkan.
 browse.deleteLinkedSharesOne	Ini juga menghapus 1 tautan berbagi yang mengarah ke sini.
-browse.deleteLinkedSharesMany	Ini juga menghapus %lld tautan berbagi yang mengarah ke sini.
+browse.deleteLinkedSharesMany#other	Ini juga menghapus %lld tautan berbagi yang mengarah ke sini.
 browse.searchNoMatchesInFolder	Tidak ada hasil untuk “%@”
 browse.searchEverywhere	Cari di semua folder
 browse.searchFailed	Tidak dapat mencari. Periksa koneksi Anda dan coba lagi.
@@ -130,7 +130,7 @@ browse.destinationPickerNoRights	Anda tidak dapat menambahkan item ini di sini
 browse.destinationPickerChooseFolder	Pilih folder
 browse.actionMove	Pindahkan
 browse.actionPaste	Tempel
-browse.actionPasteCount	Tempel %lld item
+browse.actionPasteCount#other	Tempel %lld item
 browse.actionPasteHere	Tempel di sini
 browse.readyToPaste	Siap ditempel
 browse.readyToMove	Siap dipindahkan
@@ -144,7 +144,7 @@ browse.transferConflictTitle	Ganti item?
 browse.transferConflictTitleOne	Ganti “%@”?
 browse.transferConflictMessageOne	“%@” sudah ada di folder ini.
 browse.transferConflictMessageNamed	Item ini sudah ada di folder ini.
-browse.transferConflictMessageMany	%lld item sudah ada di folder ini.
+browse.transferConflictMessageMany#other	%lld item sudah ada di folder ini.
 browse.transferConflictReplace	Ganti
 browse.transferConflictKeepBoth	Simpan keduanya
 browse.actionOpenInBrowser	Buka di browser
@@ -195,7 +195,7 @@ uploads.destinationConfirm	Unggah di sini
 uploads.reviewPickFolderHint	Pilih folder untuk mengunggah file ini.
 uploads.destinationRootNotice	File tidak dapat diunggah ke folder root. Buka folder untuk mengunggah.
 uploads.reviewTitleOne	Unggah 1 file
-uploads.reviewTitleMany	Unggah %lld file
+uploads.reviewTitleMany#other	Unggah %lld file
 uploads.reviewSameName	Nama sama
 uploads.reviewSameNameNote	Beberapa file memiliki nama yang sama. Ganti nama salah satunya atau hapus.
 uploads.reviewSectionPath	Folder
@@ -213,11 +213,11 @@ uploads.discardMessage	File yang Anda tambahkan tidak akan diunggah.
 uploads.discardConfirm	Buang
 uploads.statusWaiting	Menunggu
 uploads.barTitleOne	Mengunggah %@
-uploads.barTitleMany	Mengunggah %lld file
+uploads.barTitleMany#other	Mengunggah %lld file
 uploads.barFailedOne	1 unggahan gagal
-uploads.barFailedMany	%lld unggahan gagal
+uploads.barFailedMany#other	%lld unggahan gagal
 uploads.complete	Unggahan selesai
-uploads.completeMany	%lld file diunggah
+uploads.completeMany#other	%lld file diunggah
 uploads.failedGeneric	Tidak dapat mengunggah file ini.
 uploads.clear	Bersihkan
 uploads.emptyList	Belum ada unggahan.
@@ -258,6 +258,7 @@ shared.canEdit	dapat mengedit
 shared.viewOnly	hanya lihat
 shared.statusPassword	kata sandi
 shared.neverExpires	tidak pernah kedaluwarsa
+shared.neverOpened	Belum pernah
 shared.expiresUntil	hingga %@
 shared.fromSharer	Dari %@
 shared.statusStep	%1$@ · %2$@
@@ -1003,7 +1004,7 @@ browse.nameErrorReserved	Server menggunakan nama itu. Pilih yang lain.
 browse.nameErrorSeparators	Nama tidak boleh berisi / atau \.
 browse.searchTooShort	Ketik minimal %lld karakter untuk mencari di subfolder.
 browse.searchStoppedEarly	Pencarian berhenti pada batas waktunya. Ini hasil yang ditemukan sejauh ini.
-browse.searchFirstOnly	Menampilkan %lld hasil pertama.
+browse.searchFirstOnly#other	Menampilkan %lld hasil pertama.
 browse.searchShowMore	Tampilkan lebih banyak
 browse.searchMatchedByName	Nama
 browse.searchInFolder	Di %@
@@ -1074,7 +1075,7 @@ settings.rowRateApp	Beri peringkat NextExplorer
 settings.rowSupport	Bantuan dan dukungan
 menu.refresh	Segarkan
 browse.downloadSavedTo	Disimpan ke %@
-browse.downloadSavedAllTo	%1$lld item disimpan ke %2$@
+browse.downloadSavedAllTo#other	%1$lld item disimpan ke %2$@
 openWith.openIn	Buka di %@
 openWith.openWith	Buka dengan
 openWith.viewAsText	Lihat sebagai teks
@@ -1083,7 +1084,7 @@ browse.showInFinder	Tampilkan di Finder
 browse.showInEnclosingFolder	Tampilkan di folder induk
 browse.actionCut	Potong
 browse.clipboardCutOne	%@ siap dipindahkan
-browse.clipboardCutMany	%lld item siap dipindahkan
+browse.clipboardCutMany#other	%lld item siap dipindahkan
 menu.enclosingFolder	Folder induk
 common.more	Lainnya
 openWith.print	Cetak
@@ -1106,11 +1107,11 @@ downloadQueue.emptyHint	File yang Anda unduh muncul di sini beserta progresnya.
 downloadQueue.statusSaved	Tersimpan
 downloadQueue.cancelAll	Batalkan semua unduhan
 downloadQueue.barFailedOne	1 unduhan gagal
-downloadQueue.barFailedMany	%lld unduhan gagal
+downloadQueue.barFailedMany#other	%lld unduhan gagal
 downloadQueue.barTitleOne	Mengunduh %@
-downloadQueue.barTitleMany	Mengunduh %lld item
+downloadQueue.barTitleMany#other	Mengunduh %lld item
 downloadQueue.savedOne	Disimpan ke Unduhan
-downloadQueue.savedMany	%lld item disimpan ke Unduhan
+downloadQueue.savedMany#other	%lld item disimpan ke Unduhan
 downloadQueue.bytesOf	%1$@ dari %2$@
 downloadQueue.timeLeft	%@ lagi
 browse.sectionPersonal	Pribadi
@@ -1329,7 +1330,7 @@ search.fromAllFolders	Hasil dari semua folder
 search.onlyFolder	Hanya %@
 offline.tabEmpty	Belum ada yang tersedia secara offline. Pilih “Simpan offline” pada file atau folder.
 offline.removeItemTitle	Hapus “%@” dari perangkat ini?
-offline.removeItemsTitle	Hapus %lld item dari perangkat ini?
+offline.removeItemsTitle#other	Hapus %lld item dari perangkat ini?
 offline.removeItemMessage	Salinan di perangkat ini dihapus. File Anda di server tidak terpengaruh.
 offline.shareNotKept	File ini belum ada di perangkat ini.
 browse.actionRemoveFromOffline	Hapus dari offline
@@ -1723,8 +1724,8 @@ transfers.retryAllFailed	Coba lagi semua yang gagal
 transfers.cancelUploadsQuestion	Batalkan semua unggahan?
 transfers.cancelDownloadsQuestion	Batalkan semua unduhan?
 transfers.cancelAllMessage	File yang selesai tetap ada.
-transfers.uploadProblems	%lld masalah menghentikan unggahan Anda
-transfers.downloadProblems	%lld masalah menghentikan unduhan Anda
+transfers.uploadProblems#other	%lld masalah menghentikan unggahan Anda
+transfers.downloadProblems#other	%lld masalah menghentikan unduhan Anda
 transfers.reviewCertificate	Tinjau sertifikat
 textPreview.saveFailedMessage	Perubahan Anda masih ada di sini.
 textPreview.conflictMessageNoVersions	Jika versi Anda dipertahankan, perubahan di server hilang. Atau buang perubahan Anda dan muat file dari server.

@@ -69,7 +69,8 @@ browse.actionExtract	Extrair
 browse.actionExtractHere	Extrair aqui
 browse.actionVersions	Versões
 browse.actionShowAllVersions	Mostrar todas as versões
-browse.downloadAsTitle	Transferir %lld itens como
+browse.downloadAsTitle#one	Transferir %lld item como
+browse.downloadAsTitle#other	Transferir %lld itens como
 browse.downloadOneArchive	Um arquivo
 browse.downloadSeparateFiles	Ficheiros separados
 browse.downloadSeparateFilesHint	Cada pasta vem como um ZIP próprio.
@@ -90,10 +91,12 @@ browse.newFolderPlaceholder	Nome da pasta
 browse.newFolderConfirm	Criar
 browse.deleteConfirmTitle	Eliminar?
 browse.deleteConfirmOne	Eliminar “%@”?
-browse.deleteConfirmMany	Eliminar %lld itens?
+browse.deleteConfirmMany#one	Eliminar %lld item?
+browse.deleteConfirmMany#other	Eliminar %lld itens?
 browse.deleteMessage	Esta ação não pode ser anulada.
 browse.deleteLinkedSharesOne	Isto também remove 1 link de partilha que aponta para aqui.
-browse.deleteLinkedSharesMany	Isto também remove %lld links de partilha que apontam para aqui.
+browse.deleteLinkedSharesMany#one	Isto também remove %lld link de partilha que aponta para aqui.
+browse.deleteLinkedSharesMany#other	Isto também remove %lld links de partilha que apontam para aqui.
 browse.searchNoMatchesInFolder	Sem resultados para “%@”
 browse.searchEverywhere	Pesquisar em todas as pastas
 browse.searchFailed	Não foi possível pesquisar. Verifique a ligação e tente novamente.
@@ -129,7 +132,8 @@ browse.destinationPickerNoRights	Não pode adicionar estes itens aqui
 browse.destinationPickerChooseFolder	Escolha uma pasta
 browse.actionMove	Mover
 browse.actionPaste	Colar
-browse.actionPasteCount	Colar %lld itens
+browse.actionPasteCount#one	Colar %lld item
+browse.actionPasteCount#other	Colar %lld itens
 browse.actionPasteHere	Colar aqui
 browse.readyToPaste	Pronto a colar
 browse.readyToMove	Pronto a mover
@@ -146,7 +150,8 @@ browse.transferConflictTitle	Substituir itens?
 browse.transferConflictTitleOne	Substituir “%@”?
 browse.transferConflictMessageOne	“%@” já existe nesta pasta.
 browse.transferConflictMessageNamed	Já existe nesta pasta.
-browse.transferConflictMessageMany	%lld itens já existem nesta pasta.
+browse.transferConflictMessageMany#one	%lld item já existe nesta pasta.
+browse.transferConflictMessageMany#other	%lld itens já existem nesta pasta.
 browse.transferConflictReplace	Substituir
 browse.transferConflictKeepBoth	Manter ambos
 browse.actionOpenInBrowser	Abrir no navegador
@@ -192,7 +197,8 @@ uploads.destinationConfirm	Enviar para aqui
 uploads.reviewPickFolderHint	Escolha uma pasta para enviar estes ficheiros.
 uploads.destinationRootNotice	Não é possível enviar ficheiros para a pasta raiz. Abra uma pasta para os enviar.
 uploads.reviewTitleOne	Enviar 1 ficheiro
-uploads.reviewTitleMany	Enviar %lld ficheiros
+uploads.reviewTitleMany#one	Enviar %lld ficheiro
+uploads.reviewTitleMany#other	Enviar %lld ficheiros
 uploads.reviewSameName	Mesmo nome
 uploads.reviewSameNameNote	Alguns ficheiros têm o mesmo nome. Mude o nome de um ou remova-o.
 uploads.reviewSectionPath	Pasta
@@ -211,11 +217,14 @@ uploads.discardMessage	Os ficheiros que adicionou não serão enviados.
 uploads.discardConfirm	Descartar
 uploads.statusWaiting	Em espera
 uploads.barTitleOne	A enviar %@
-uploads.barTitleMany	A enviar %lld ficheiros
+uploads.barTitleMany#one	A enviar %lld ficheiro
+uploads.barTitleMany#other	A enviar %lld ficheiros
 uploads.barFailedOne	1 envio falhou
-uploads.barFailedMany	%lld envios falharam
+uploads.barFailedMany#one	%lld envio falhou
+uploads.barFailedMany#other	%lld envios falharam
 uploads.complete	Envio concluído
-uploads.completeMany	%lld ficheiros enviados
+uploads.completeMany#one	%lld ficheiro enviado
+uploads.completeMany#other	%lld ficheiros enviados
 uploads.failedGeneric	Não foi possível enviar este ficheiro.
 uploads.clear	Limpar
 uploads.emptyList	Ainda não há envios.
@@ -258,6 +267,7 @@ shared.canEdit	pode editar
 shared.viewOnly	só leitura
 shared.statusPassword	palavra-passe
 shared.neverExpires	nunca expira
+shared.neverOpened	Nunca
 shared.expiresUntil	até %@
 shared.fromSharer	De %@
 shared.statusStep	%1$@ · %2$@
@@ -680,7 +690,8 @@ browse.nameErrorReserved	O servidor usa esse nome. Escolha outro.
 browse.nameErrorSeparators	Um nome não pode conter / ou \.
 browse.searchTooShort	Escreva pelo menos %lld caracteres para pesquisar subpastas.
 browse.searchStoppedEarly	A pesquisa parou no limite de tempo. Estes são os resultados encontrados até agora.
-browse.searchFirstOnly	A mostrar os primeiros %lld resultados.
+browse.searchFirstOnly#one	A mostrar o primeiro %lld resultado.
+browse.searchFirstOnly#other	A mostrar os primeiros %lld resultados.
 browse.searchShowMore	Mostrar mais
 browse.searchMatchedByName	Nome
 browse.searchInFolder	Em %@
@@ -805,7 +816,8 @@ openWith.failed	Não foi possível abrir este ficheiro.
 browse.showInFinder	Mostrar no Finder
 browse.actionCut	Recortar
 browse.clipboardCutOne	%@ pronto para mover
-browse.clipboardCutMany	%lld itens prontos para mover
+browse.clipboardCutMany#one	%lld item pronto para mover
+browse.clipboardCutMany#other	%lld itens prontos para mover
 menu.enclosingFolder	Pasta superior
 common.more	Mais
 openWith.print	Imprimir
@@ -828,16 +840,20 @@ downloadQueue.emptyHint	Os ficheiros que transferir aparecem aqui com o progress
 downloadQueue.statusSaved	Guardado
 downloadQueue.cancelAll	Cancelar todas as transferências recebidas
 downloadQueue.barFailedOne	1 transferência falhou
-downloadQueue.barFailedMany	%lld transferências falharam
+downloadQueue.barFailedMany#one	%lld transferência falhou
+downloadQueue.barFailedMany#other	%lld transferências falharam
 downloadQueue.barTitleOne	A transferir %@
-downloadQueue.barTitleMany	A transferir %lld itens
+downloadQueue.barTitleMany#one	A transferir %lld item
+downloadQueue.barTitleMany#other	A transferir %lld itens
 downloadQueue.savedOne	Guardado em Transferências
-downloadQueue.savedMany	%lld itens guardados em Transferências
+downloadQueue.savedMany#one	%lld item guardado em Transferências
+downloadQueue.savedMany#other	%lld itens guardados em Transferências
 downloadQueue.bytesOf	%1$@ de %2$@
 downloadQueue.timeLeft	faltam %@
 browse.sectionPersonal	Pessoal
 browse.downloadSavedTo	Guardado em %@
-browse.downloadSavedAllTo	Guardados %1$lld itens em %2$@
+browse.downloadSavedAllTo#one	Guardado %1$lld item em %2$@
+browse.downloadSavedAllTo#other	Guardados %1$lld itens em %2$@
 macSettings.addAccount	Adicionar conta
 macSettings.accountSettings	Definições da conta
 macSettings.switchAccountHeader	Mudar de conta
@@ -1355,7 +1371,8 @@ search.fromAllFolders	Resultados de todas as pastas
 search.onlyFolder	Apenas %@
 offline.tabEmpty	Ainda não há nada disponível offline. Escolha “Manter offline” num ficheiro ou pasta.
 offline.removeItemTitle	Remover “%@” deste dispositivo?
-offline.removeItemsTitle	Remover %lld itens deste dispositivo?
+offline.removeItemsTitle#one	Remover %lld item deste dispositivo?
+offline.removeItemsTitle#other	Remover %lld itens deste dispositivo?
 offline.removeItemMessage	A cópia neste dispositivo é eliminada. Os seus ficheiros no servidor não são afetados.
 offline.shareNotKept	Estes ficheiros ainda não estão neste dispositivo.
 browse.actionRemoveFromOffline	Remover do Offline
@@ -1783,8 +1800,10 @@ transfers.retryAllFailed	Tentar novamente tudo o que falhou
 transfers.cancelUploadsQuestion	Cancelar todos os envios?
 transfers.cancelDownloadsQuestion	Cancelar todas as transferências recebidas?
 transfers.cancelAllMessage	Os ficheiros concluídos mantêm-se.
-transfers.uploadProblems	%lld problemas impedem os seus envios
-transfers.downloadProblems	%lld problemas impedem as suas transferências
+transfers.uploadProblems#one	%lld problema impede os seus envios
+transfers.uploadProblems#other	%lld problemas impedem os seus envios
+transfers.downloadProblems#one	%lld problema impede as suas transferências
+transfers.downloadProblems#other	%lld problemas impedem as suas transferências
 transfers.reviewCertificate	Rever certificado
 textPreview.saveFailedMessage	As suas alterações continuam aqui.
 textPreview.conflictMessageNoVersions	Se mantiver a sua versão, as alterações no servidor perdem-se. Ou descarte as suas alterações e carregue o ficheiro do servidor.

@@ -69,7 +69,8 @@ browse.actionExtract	Estrai
 browse.actionExtractHere	Estrai qui
 browse.actionVersions	Versioni
 browse.actionShowAllVersions	Mostra tutte le versioni
-browse.downloadAsTitle	Scarica %lld elementi come
+browse.downloadAsTitle#one	Scarica %lld elemento come
+browse.downloadAsTitle#other	Scarica %lld elementi come
 browse.downloadOneArchive	Un archivio
 browse.downloadSeparateFiles	File separati
 browse.downloadSeparateFilesHint	Ogni cartella arriva come ZIP a sé.
@@ -90,10 +91,12 @@ browse.newFolderPlaceholder	Nome della cartella
 browse.newFolderConfirm	Crea
 browse.deleteConfirmTitle	Eliminare?
 browse.deleteConfirmOne	Eliminare “%@”?
-browse.deleteConfirmMany	Eliminare %lld elementi?
+browse.deleteConfirmMany#one	Eliminare %lld elemento?
+browse.deleteConfirmMany#other	Eliminare %lld elementi?
 browse.deleteMessage	Questa azione non può essere annullata.
 browse.deleteLinkedSharesOne	Questo rimuove anche 1 link di condivisione che punta qui.
-browse.deleteLinkedSharesMany	Questo rimuove anche %lld link di condivisione che puntano qui.
+browse.deleteLinkedSharesMany#one	Questo rimuove anche %lld link di condivisione che punta qui.
+browse.deleteLinkedSharesMany#other	Questo rimuove anche %lld link di condivisione che puntano qui.
 browse.searchNoMatchesInFolder	Nessun risultato per “%@”
 browse.searchEverywhere	Cerca in tutte le cartelle
 browse.searchFailed	Ricerca non riuscita. Controlla la connessione e riprova.
@@ -129,7 +132,8 @@ browse.destinationPickerNoRights	Non puoi aggiungere questi elementi qui
 browse.destinationPickerChooseFolder	Scegli una cartella
 browse.actionMove	Sposta
 browse.actionPaste	Incolla
-browse.actionPasteCount	Incolla %lld elementi
+browse.actionPasteCount#one	Incolla %lld elemento
+browse.actionPasteCount#other	Incolla %lld elementi
 browse.actionPasteHere	Incolla qui
 browse.readyToPaste	Pronto da incollare
 browse.readyToMove	Pronto da spostare
@@ -146,7 +150,8 @@ browse.transferConflictTitle	Sostituire gli elementi?
 browse.transferConflictTitleOne	Sostituire “%@”?
 browse.transferConflictMessageOne	“%@” esiste già in questa cartella.
 browse.transferConflictMessageNamed	Esiste già in questa cartella.
-browse.transferConflictMessageMany	%lld elementi esistono già in questa cartella.
+browse.transferConflictMessageMany#one	%lld elemento esiste già in questa cartella.
+browse.transferConflictMessageMany#other	%lld elementi esistono già in questa cartella.
 browse.transferConflictReplace	Sostituisci
 browse.transferConflictKeepBoth	Mantieni entrambi
 browse.actionOpenInBrowser	Apri nel browser
@@ -192,7 +197,8 @@ uploads.destinationConfirm	Carica qui
 uploads.reviewPickFolderHint	Scegli una cartella in cui caricare questi file.
 uploads.destinationRootNotice	Non è possibile caricare file nella cartella principale. Apri una cartella in cui caricarli.
 uploads.reviewTitleOne	Carica 1 file
-uploads.reviewTitleMany	Carica %lld file
+uploads.reviewTitleMany#one	Carica %lld file
+uploads.reviewTitleMany#other	Carica %lld file
 uploads.reviewSameName	Stesso nome
 uploads.reviewSameNameNote	Alcuni file hanno lo stesso nome. Rinominane uno o rimuovilo.
 uploads.reviewSectionPath	Cartella
@@ -211,11 +217,14 @@ uploads.discardMessage	I file che hai aggiunto non verranno caricati.
 uploads.discardConfirm	Scarta
 uploads.statusWaiting	In attesa
 uploads.barTitleOne	Caricamento di %@
-uploads.barTitleMany	Caricamento di %lld file
+uploads.barTitleMany#one	Caricamento di %lld file
+uploads.barTitleMany#other	Caricamento di %lld file
 uploads.barFailedOne	1 caricamento non riuscito
-uploads.barFailedMany	%lld caricamenti non riusciti
+uploads.barFailedMany#one	%lld caricamento non riuscito
+uploads.barFailedMany#other	%lld caricamenti non riusciti
 uploads.complete	Caricamento completato
-uploads.completeMany	%lld file caricati
+uploads.completeMany#one	%lld file caricato
+uploads.completeMany#other	%lld file caricati
 uploads.failedGeneric	Impossibile caricare questo file.
 uploads.clear	Svuota
 uploads.emptyList	Ancora nessun caricamento.
@@ -258,6 +267,7 @@ shared.canEdit	può modificare
 shared.viewOnly	solo lettura
 shared.statusPassword	password
 shared.neverExpires	non scade mai
+shared.neverOpened	Mai
 shared.expiresUntil	fino al %@
 shared.fromSharer	Da %@
 shared.statusStep	%1$@ · %2$@
@@ -680,7 +690,8 @@ browse.nameErrorReserved	Il server usa questo nome. Scegline un altro.
 browse.nameErrorSeparators	Un nome non può contenere / o \.
 browse.searchTooShort	Digita almeno %lld caratteri per cercare nelle sottocartelle.
 browse.searchStoppedEarly	La ricerca si è fermata al limite di tempo. Questi sono i risultati trovati finora.
-browse.searchFirstOnly	Sono mostrati i primi %lld risultati.
+browse.searchFirstOnly#one	È mostrato il primo %lld risultato.
+browse.searchFirstOnly#other	Sono mostrati i primi %lld risultati.
 browse.searchShowMore	Mostra altri
 browse.searchMatchedByName	Nome
 browse.searchInFolder	In %@
@@ -805,7 +816,8 @@ openWith.failed	Impossibile aprire questo file.
 browse.showInFinder	Mostra nel Finder
 browse.actionCut	Taglia
 browse.clipboardCutOne	%@ pronto da spostare
-browse.clipboardCutMany	%lld elementi pronti da spostare
+browse.clipboardCutMany#one	%lld elemento pronto da spostare
+browse.clipboardCutMany#other	%lld elementi pronti da spostare
 menu.enclosingFolder	Cartella superiore
 common.more	Altro
 openWith.print	Stampa
@@ -828,16 +840,20 @@ downloadQueue.emptyHint	I file che scarichi appaiono qui con l’avanzamento.
 downloadQueue.statusSaved	Salvato
 downloadQueue.cancelAll	Annulla tutti i download
 downloadQueue.barFailedOne	1 download non riuscito
-downloadQueue.barFailedMany	%lld download non riusciti
+downloadQueue.barFailedMany#one	%lld download non riuscito
+downloadQueue.barFailedMany#other	%lld download non riusciti
 downloadQueue.barTitleOne	Download di %@
-downloadQueue.barTitleMany	Download di %lld elementi
+downloadQueue.barTitleMany#one	Download di %lld elemento
+downloadQueue.barTitleMany#other	Download di %lld elementi
 downloadQueue.savedOne	Salvato in Download
-downloadQueue.savedMany	%lld elementi salvati in Download
+downloadQueue.savedMany#one	%lld elemento salvato in Download
+downloadQueue.savedMany#other	%lld elementi salvati in Download
 downloadQueue.bytesOf	%1$@ di %2$@
 downloadQueue.timeLeft	%@ rimanenti
 browse.sectionPersonal	Personale
 browse.downloadSavedTo	Salvato in %@
-browse.downloadSavedAllTo	Salvati %1$lld elementi in %2$@
+browse.downloadSavedAllTo#one	Salvato %1$lld elemento in %2$@
+browse.downloadSavedAllTo#other	Salvati %1$lld elementi in %2$@
 macSettings.addAccount	Aggiungi account
 macSettings.accountSettings	Impostazioni account
 macSettings.switchAccountHeader	Cambia account
@@ -1355,7 +1371,8 @@ search.fromAllFolders	Risultati da tutte le cartelle
 search.onlyFolder	Solo %@
 offline.tabEmpty	Ancora nulla è disponibile offline. Scegli “Mantieni offline” su un file o una cartella.
 offline.removeItemTitle	Rimuovere “%@” da questo dispositivo?
-offline.removeItemsTitle	Rimuovere %lld elementi da questo dispositivo?
+offline.removeItemsTitle#one	Rimuovere %lld elemento da questo dispositivo?
+offline.removeItemsTitle#other	Rimuovere %lld elementi da questo dispositivo?
 offline.removeItemMessage	La copia su questo dispositivo viene eliminata. I tuoi file sul server non vengono modificati.
 offline.shareNotKept	Questi file non sono ancora su questo dispositivo.
 browse.actionRemoveFromOffline	Rimuovi da offline
@@ -1783,8 +1800,10 @@ transfers.retryAllFailed	Riprova tutti quelli non riusciti
 transfers.cancelUploadsQuestion	Annullare tutti i caricamenti?
 transfers.cancelDownloadsQuestion	Annullare tutti i download?
 transfers.cancelAllMessage	I file completati restano.
-transfers.uploadProblems	%lld problemi bloccano i caricamenti
-transfers.downloadProblems	%lld problemi bloccano i download
+transfers.uploadProblems#one	%lld problema blocca i caricamenti
+transfers.uploadProblems#other	%lld problemi bloccano i caricamenti
+transfers.downloadProblems#one	%lld problema blocca i download
+transfers.downloadProblems#other	%lld problemi bloccano i download
 transfers.reviewCertificate	Controlla certificato
 textPreview.saveFailedMessage	Le tue modifiche sono ancora qui.
 textPreview.conflictMessageNoVersions	Se mantieni la tua versione, le modifiche sul server vanno perse. Oppure scarta le tue modifiche e carica il file del server.
