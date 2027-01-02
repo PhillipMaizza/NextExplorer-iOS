@@ -1,4 +1,5 @@
 @testable import DesignSystem
+import Localization
 import Testing
 import TestUtils
 
@@ -18,5 +19,17 @@ struct DSToastNoticeTests {
     ])
     func theReasonIsAnnounced(reason: String?, spoken: String) {
         #expect(DSToastMessage.notice(TestToast.saved, reason: reason, style: .failure).announcement == spoken)
+    }
+}
+
+@Suite("SortIndicator")
+struct SortIndicatorTests {
+    @Test("A sorted table header says its direction, an unsorted one says nothing", arguments: [
+        (SortIndicator.ascending, L10n.Sort.ascending),
+        (.descending, L10n.Sort.descending),
+        (.none, ""),
+    ])
+    func theDirectionIsSpoken(indicator: SortIndicator, spoken: String) {
+        #expect(indicator.accessibilityValue == spoken)
     }
 }

@@ -57,8 +57,9 @@ public struct MonthCalendar: View {
     }
 
     private func navigationButton(_ icon: Image, by months: Int) -> some View {
-        Button {
-            month = calendar.date(byAdding: .month, value: months, to: shownMonth)
+        let target = calendar.date(byAdding: .month, value: months, to: shownMonth) ?? shownMonth
+        return Button {
+            month = target
         } label: {
             icon
                 .foregroundStyle(Color.secondaryDS)
@@ -67,6 +68,7 @@ public struct MonthCalendar: View {
                 .dsMinimumHitTarget()
         }
         .buttonStyle(DSPressableButtonStyle())
+        .accessibilityLabel(target.formatted(.dateTime.month(.wide).year()))
     }
 
     private func cell(_ day: Date) -> some View {

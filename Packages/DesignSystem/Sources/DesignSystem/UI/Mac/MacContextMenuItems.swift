@@ -25,6 +25,8 @@
                     }
                     .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame = $0 }
                     .onTapGesture { open(depth: depth) }
+                    .accessibilityAddTraits(.isButton)
+                    .accessibilityAction { open(depth: depth) }
             } else {
                 Menu(content: content, label: label)
             }

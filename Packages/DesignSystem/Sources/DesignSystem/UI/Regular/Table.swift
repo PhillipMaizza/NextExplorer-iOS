@@ -90,45 +90,28 @@ public extension View {
 
     func regularSelectable(
         isSelected: Bool,
-        onSelect: @escaping () -> Void,
-        open: (label: String, action: () -> Void)? = nil
+        onSelect: @escaping () -> Void
     ) -> some View {
-        modifier(SelectableRow(isSelected: isSelected, onSelect: onSelect, open: open))
+        modifier(SelectableRow(isSelected: isSelected, onSelect: onSelect))
     }
 }
 
 private struct SelectableRow: ViewModifier {
     let isSelected: Bool
     let onSelect: () -> Void
-    let open: (label: String, action: () -> Void)?
 
     func body(content: Content) -> some View {
-        gestures(content.contentShape(Rectangle()))
+        content
+            .contentShape(Rectangle())
+            .onTapGesture(perform: onSelect)
             .focusable(interactions: .activate)
             .onKeyPress(.space) {
                 onSelect()
                 return .handled
             }
-            .onKeyPress(.return) {
-                guard let open else { return .ignored }
-                open.action()
-                return .handled
-            }
             .accessibilityElement(children: .combine)
             .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
             .accessibilityAction(.default, onSelect)
-    }
-
-    @ViewBuilder
-    private func gestures(_ view: some View) -> some View {
-        if let open {
-            view
-                .onTapGesture(count: 2, perform: open.action)
-                .onTapGesture(perform: onSelect)
-                .accessibilityAction(named: open.label, open.action)
-        } else {
-            view.onTapGesture(perform: onSelect)
-        }
     }
 }
 
@@ -201,7 +184,7 @@ public struct DSTableRowButton<Label: View>: View {
             }
             .foregroundStyle(Color.regularChromeText)
             .regularListRow(isSelected: name == "projects")
-            .regularSelectable(isSelected: name == "projects", onSelect: {}, open: (name, {}))
+            .regularSelectable(isSelected: name == "projects", onSelect: {})
         }
     }
     .background(Color.regularField)

@@ -14,6 +14,10 @@ struct ValueRange {
         Int(typed).map(clamped) ?? value
     }
 
+    func accepted(_ typed: String) -> Int? {
+        Int(typed).flatMap { bounds.contains($0) ? $0 : nil }
+    }
+
     func fraction(of value: Int) -> Double {
         let span = bounds.upperBound - bounds.lowerBound
         guard span > 0 else { return 0 }

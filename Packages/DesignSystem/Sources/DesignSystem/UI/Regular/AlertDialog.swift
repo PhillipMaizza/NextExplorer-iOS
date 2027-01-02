@@ -145,10 +145,6 @@ public struct AlertDialog<Accessory: View>: View {
         .modifier(DialogCard())
     }
 
-    private var role: DSAlertSheet.Role {
-        isDestructive ? .destructive : .standard
-    }
-
     private func button(
         _ title: String,
         style: DSButtonStyle,

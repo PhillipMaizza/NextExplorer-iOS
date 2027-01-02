@@ -55,6 +55,9 @@ public struct RegularSlider: View {
             })
         }
         .frame(width: Constants.sliderWidth, height: .size18)
+        .focusable()
+        .onKeyPress(.leftArrow) { step(by: -1) }
+        .onKeyPress(.rightArrow) { step(by: 1) }
         .environment(\.layoutDirection, .leftToRight)
         .capsuleWhenRedacted()
         .regularDisabledDim()
@@ -75,6 +78,14 @@ public struct RegularSlider: View {
 
     private var fraction: CGFloat {
         CGFloat(valueRange.fraction(of: value))
+    }
+
+    private func step(by direction: Int) -> KeyPress.Result {
+        let next = valueRange.stepped(from: value, direction: direction)
+        if next != value {
+            onChange(next)
+        }
+        return .handled
     }
 
     private func commit(fraction: CGFloat) {
@@ -130,6 +141,9 @@ public struct RegularStepper: View {
                     let digits = ValueRange.typedDigits(typed)
                     if digits != typed {
                         text = digits
+                    }
+                    if isValueFocused, let number = valueRange.accepted(digits), number != value {
+                        onChange(number)
                     }
                 }
                 .onSubmit(commit)
