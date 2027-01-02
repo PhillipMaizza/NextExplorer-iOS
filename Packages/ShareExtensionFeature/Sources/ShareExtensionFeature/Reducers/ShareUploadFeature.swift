@@ -177,9 +177,9 @@ public struct ShareUploadFeature {
                 state.connection = check == .unreachable ? check : nil
                 switch check {
                 case .usable, .unreachable:
-                    guard state.entry == .direct, let credentials = state.credentials else {
+                    guard state.entry == .direct, check == .usable, let credentials = state.credentials else {
                         state.phase = .ready
-                        return .none
+                        return state.entry == .direct ? .send(.uploadButtonTapped) : .none
                     }
                     // Still checking: the folder has to be there before anything goes out.
                     return checkDefaultFolder(credentials, path: state.destination)

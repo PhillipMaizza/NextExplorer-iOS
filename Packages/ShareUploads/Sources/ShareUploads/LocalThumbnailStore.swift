@@ -41,6 +41,7 @@ extension LocalThumbnailStore {
         /// Larger originals are not seeded: decoding them would cost the share extension time and
         /// memory it does not have.
         static let maxSourceBytes: Int64 = .init(64 * ByteSize.mebibyte)
+        static let maxDocumentBytes: Int64 = .init(16 * ByteSize.mebibyte)
         static let maxAge: TimeInterval = 7 * TimeInterval.day
         /// The phone's and the server's clocks can disagree: a file modified up to this long
         /// before the upload started still counts as the uploaded one.
@@ -76,7 +77,8 @@ extension LocalThumbnailStore {
     /// The JPEG to seed for a local file, or `nil` when it is not an image or PDF, too large, or
     /// fails to decode.
     static func jpeg(for fileURL: URL, type: UTType?, size: Int64) -> Data? {
-        guard size <= Constants.maxSourceBytes, let image = ThumbnailRendering.thumbnail(
+        let limit = type?.conforms(to: .pdf) == true ? Constants.maxDocumentBytes : Constants.maxSourceBytes
+        guard size <= limit, let image = ThumbnailRendering.thumbnail(
             of: fileURL,
             type: type,
             maxPixel: Constants.maxPixel

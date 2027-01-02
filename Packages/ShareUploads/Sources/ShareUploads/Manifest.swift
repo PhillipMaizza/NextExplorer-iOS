@@ -146,10 +146,12 @@ struct Manifest: Codable, Equatable {
         // Never recreates the batch folder: a batch that was removed stays removed.
         guard FileManager.default.fileExists(atPath: directory.path) else { return [:] }
         return resultsLock.withLock { _ in
-            guard results(in: directory)[index] != .success else { return results(in: directory) }
+            var all = results(in: directory)
+            guard all[index] != .success else { return all }
             try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: false)
             try? Data(result.token.utf8).write(to: folder.appendingPathComponent(String(index)), options: .atomic)
-            return results(in: directory)
+            all[index] = result
+            return all
         }
     }
 

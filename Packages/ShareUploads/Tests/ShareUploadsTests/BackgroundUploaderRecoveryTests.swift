@@ -88,7 +88,7 @@ struct BackgroundUploaderRecoveryTests {
         #expect(harness.starter.started.count == started)
     }
 
-    @Test("The retention deleting a failed batch takes its notification with it")
+    @Test("The retention deleting a failed batch replaces its notification with one naming the lost files")
     func retentionRemovesTheNotification() throws {
         let harness = try Harness()
         defer { harness.tearDown() }
@@ -106,6 +106,7 @@ struct BackgroundUploaderRecoveryTests {
         harness.uploader.reconnectPending()
 
         #expect(harness.center.removedIdentifiers == [[batch.id]])
+        #expect(harness.center.requests.map(\.content.body) == [TestFile.aPhoto])
     }
 
     // MARK: Tombstones

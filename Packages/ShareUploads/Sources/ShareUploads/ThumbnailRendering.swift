@@ -47,10 +47,21 @@ public enum ThumbnailRendering {
         if type.conforms(to: .pdf) {
             return firstPDFPage(at: url, maxPixel: maxPixel)
         }
-        if type.conforms(to: .image) {
+        if type.conforms(to: .image), !isTooLarge(url) {
             return image(at: url, maxPixel: maxPixel)
         }
         return nil
+    }
+
+    private static let maxSourcePixels = 100_000_000
+
+    private static func isTooLarge(_ url: URL) -> Bool {
+        guard let source = CGImageSourceCreateWithURL(url as CFURL, sourceOptions),
+              let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, sourceOptions) as? [CFString: Any],
+              let width = properties[kCGImagePropertyPixelWidth] as? Int,
+              let height = properties[kCGImagePropertyPixelHeight] as? Int
+        else { return false }
+        return width * height > maxSourcePixels
     }
 
     public static func jpegData(_ image: CGImage, quality: CGFloat) -> Data? {

@@ -153,7 +153,10 @@ extension ShareUploadHarness {
         }
         await store.receive(
             \.connectionChecked,
-            assert: connection.map { connection in { $0.connection = connection } }
+            assert: connection.map { connection in {
+                $0.connection = connection
+                $0.phase = .ready
+            } }
         )
     }
 
