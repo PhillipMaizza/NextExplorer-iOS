@@ -66,5 +66,32 @@ enum Action {
                 self.assertFalse(check.names_failure("loaded", test))
 
 
+class LawTests(unittest.TestCase):
+    def test_a_rule_counts_for_its_own_feature_or_for_a_child_it_reaches(self):
+        for test in (
+            r"ChangeLaw<Foo>(\.saved, state: foo(), path: [.save])",
+            "ReloadLaw<Foo>(\n            \\.saved,\n            state: foo())",
+            r"StaleAnswerLaw<Foo<Section>>(\.saved, state: foo())",
+            r"ChangeLaw<Parent>(\.foo.saved, state: parent())",
+        ):
+            with self.subTest(test):
+                self.assertTrue(check.has_law("Foo", "saved", test))
+
+    def test_another_feature_another_answer_or_a_plain_test_does_not_count(self):
+        for test in (
+            r"ChangeLaw<Bar>(\.saved, state: bar())",
+            r"ChangeLaw<Foo>(\.loaded, state: foo())",
+            r"await store.receive(\.saved.failure)",
+        ):
+            with self.subTest(test):
+                self.assertFalse(check.has_law("Foo", "saved", test))
+
+    def test_the_list_needs_reasons_and_loses_what_is_covered(self):
+        self.assertEqual(check.law_findings({"Foo.saved"}, {"Foo.saved": "why"}), [])
+        self.assertEqual(len(check.law_findings({"Foo.saved"}, {})), 1)
+        self.assertEqual(len(check.law_findings(set(), {"Foo.saved": "why"})), 1)
+        self.assertEqual(len(check.law_findings({"Foo.saved"}, {"Foo.saved": " "})), 1)
+
+
 if __name__ == "__main__":
     unittest.main()
