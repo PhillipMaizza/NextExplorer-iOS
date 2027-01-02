@@ -49,6 +49,11 @@ extension ShareUploadFeature.State {
         return min(1, (Double(progress.completed) + progress.fraction) / Double(preparingTotal))
     }
 
+    var preparationProgress: Double? {
+        let fraction = preparationFraction
+        return fraction > 0 && fraction < 1 ? fraction : nil
+    }
+
     var shouldShowDetails: Bool {
         phase.showsDetails
     }

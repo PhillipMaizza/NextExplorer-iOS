@@ -68,7 +68,7 @@ struct ShareUploadStatus: View {
                 }
             case .preparing, .handingOff:
                 VStack(alignment: .leading, spacing: Constants.progressSpacing) {
-                    DSProgressBar(value: store.preparationFraction)
+                    DSProgressBar(value: store.preparationProgress)
                     HStack {
                         Text(L10n.Offline.preparing)
                         Spacer()

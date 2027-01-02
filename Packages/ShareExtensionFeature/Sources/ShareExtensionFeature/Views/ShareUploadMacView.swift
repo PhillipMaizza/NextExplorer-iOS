@@ -113,8 +113,8 @@
 
         private var preparingProgress: some View {
             VStack(alignment: .leading, spacing: .space4) {
-                DSProgressBar(value: store.preparationFraction)
-                    .animation(DSMotion.stateFade, value: store.preparationFraction)
+                DSProgressBar(value: store.preparationProgress)
+                    .animation(DSMotion.stateFade, value: store.preparationProgress)
                 Text(L10n.ShareUpload.keepOpen).font(.callout).foregroundStyle(.secondary)
             }
             .accessibilityElement(children: .combine)
