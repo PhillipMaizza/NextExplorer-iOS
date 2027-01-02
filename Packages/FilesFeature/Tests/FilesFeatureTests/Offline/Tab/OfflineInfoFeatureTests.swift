@@ -12,7 +12,7 @@ import TestUtils
 struct OfflineInfoFeatureTests {
     private let root = OfflinePinnedRoot(path: TestFolder.docs, isDirectory: true)
     private var item: FileItem {
-        OfflineDownloadsFeature.fileItem(from: root, dateModified: .distantPast)
+        OfflineDownloadsFeature.fileItem(from: root)
     }
 
     private nonisolated static let metadata = FileMetadata(

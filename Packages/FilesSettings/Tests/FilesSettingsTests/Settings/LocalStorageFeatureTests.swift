@@ -143,12 +143,12 @@ struct LocalStorageFeatureTests {
             $0.removeAllDownloadsPhase = .idle
             $0.downloadsSize = 10
         }
-        await store.receive(\.delegate, .allDownloadsRemoved)
+        await store.receive(\.delegate, .downloadsRemovalFailed)
 
         #expect(attempted.value.count == 2)
     }
 
-    @Test
+    @Test("Removing from a folder that cannot be read finishes without saying the downloads are gone")
     func removingWithAnUnreadableFolderStillFinishes() async {
         let store = makeStore(removeAllDownloadsPhase: .confirming) {
             $0.localDownloadStore.list = { _ in throw FilesClientError.offline }
@@ -158,11 +158,8 @@ struct LocalStorageFeatureTests {
             $0.removeAllDownloadsPhase = .running
             $0.downloadsEpoch = 1
         }
-        await store.receive(\.removeAllDownloadsResponse) {
-            $0.removeAllDownloadsPhase = .idle
-            $0.hasDownloads = false
-        }
-        await store.receive(\.delegate, .allDownloadsRemoved)
+        await store.receive(\.removeAllDownloadsResponse) { $0.removeAllDownloadsPhase = .idle }
+        await store.receive(\.delegate, .downloadsRemovalFailed)
     }
 
     @Test

@@ -26,7 +26,7 @@ extension OfflineDownloadsFeature {
         }
         let walkedRoots = rootPaths.map { paths in roots.filter { paths.contains($0.path) } } ?? roots
         let isFullSync = rootPaths == nil
-        let rootItems = walkedRoots.map { Self.fileItem(from: $0) }
+        let rootItems = walkedRoots.map { Self.fileItem(from: $0.isDirectory ? $0 : $0.parentFolder) }
         let serverURL = state.serverURL
         let scope = state.scope
         let filesClient = filesClient
@@ -73,7 +73,7 @@ extension OfflineDownloadsFeature {
                 serverURL: serverURL,
                 filesClient: filesClient,
                 keeps: { roots.keeps($0) },
-                onListing: OfflineDownloadsFeature.listingSink(offlineFileStore, fetchedAt: now)
+                onListing: saveKeptListing
             )
             if isFullSync, !walk.hasIncompleteWalk {
                 offlineFileStore.setLastAutoSyncAt(now)
@@ -107,6 +107,12 @@ extension OfflineDownloadsFeature {
                     ? .failed(OfflineDownloadsFeature.forbiddenMessage)
                     : .completed
             )
+        }
+
+        @Sendable
+        private func saveKeptListing(path: String, listing: BrowseResult) {
+            guard roots.keeps(path) else { return }
+            OfflineDownloadsFeature.listingSink(offlineFileStore, fetchedAt: now)(path, listing)
         }
 
         private func download(_ pending: [FileItem], send: Send<Action>) async -> Bool {
@@ -146,11 +152,11 @@ extension OfflineDownloadsFeature {
         FilesClientError.forbidden(message: nil).userMessage
     }
 
-    public static func fileItem(from root: OfflinePinnedRoot, dateModified: Date = Date()) -> FileItem {
+    public static func fileItem(from root: OfflinePinnedRoot) -> FileItem {
         FileItem(
             name: (root.path as NSString).lastPathComponent,
             path: (root.path as NSString).deletingLastPathComponent,
-            dateModified: dateModified,
+            dateModified: FileItem.unknownDate,
             size: 0,
             kind: root.isDirectory ? FileItem.directoryKind : (root.path as NSString).pathExtension
         )
@@ -264,7 +270,8 @@ extension OfflineDownloadsFeature {
         var seen: Set<String>
 
         mutating func absorb(_ items: [FileItem], under folder: String, keeps: (String) -> Bool) {
-            for item in items where item.id.hasPrefix(folder + "/") && keeps(item.id) && seen.insert(item.id).inserted {
+            let isInFolder = { (path: String) in folder.isEmpty || path.hasPrefix(folder + "/") }
+            for item in items where isInFolder(item.id) && keeps(item.id) && seen.insert(item.id).inserted {
                 if item.isDirectory {
                     queue.append(item)
                 } else {
@@ -372,5 +379,11 @@ extension OfflineDownloadsFeature {
                 self = .failed
             }
         }
+    }
+}
+
+private extension OfflinePinnedRoot {
+    var parentFolder: OfflinePinnedRoot {
+        OfflinePinnedRoot(path: (path as NSString).deletingLastPathComponent, isDirectory: true)
     }
 }

@@ -104,7 +104,9 @@ public struct DestinationPickerFeature {
                 state.phase = .loaded
                 state.currentAccess = result.access
                 state.shareName = result.shareInfo?.name
-                state.folders = IdentifiedArray(uniqueElements: Self.choices(from: result.items, for: state))
+                state.folders = IdentifiedArray(
+                    Self.choices(from: result.items, for: state), uniquingIDsWith: { first, _ in first }
+                )
                 state.files = state.purpose.isPickingFile || state.purpose.isForFoldersOnly || state.directoryPath
                     .isEmpty
                     ? []
@@ -164,9 +166,10 @@ public struct DestinationPickerFeature {
                 state.searchPhase = .loaded
                 let source = state.purpose.isPickingFile ? state.items.first?.id : nil
                 state.searchResults = IdentifiedArray(
-                    uniqueElements: results
+                    results
                         .filter { ($0.isDirectory || state.purpose.isPickingFile) && $0.id != source }
-                        .sorted(by: Self.byName)
+                        .sorted(by: Self.byName),
+                    uniquingIDsWith: { first, _ in first }
                 )
                 return .none
 

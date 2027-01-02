@@ -89,7 +89,7 @@ extension AppFeature {
         if state.returnAccountID == nil {
             state.returnAccountID = leavingAccountID
         }
-        if credentials.isLocked || state.unsavedLocks.contains(credentials.accountID) {
+        if credentials.isLocked || state.isLockUnsaved(credentials) {
             return .concatenate(
                 stopOfflineWork(leaving: leavingAccountID),
                 .send(.lockShown(AccountSummary(credentials.locked, isActive: true))),

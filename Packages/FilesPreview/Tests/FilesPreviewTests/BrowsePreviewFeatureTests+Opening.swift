@@ -170,7 +170,7 @@ extension BrowsePreviewFeatureTests {
             $0.previewItem = notes
             $0.textPhase = .loading
         }
-        await store.receive(\.textContentResponse) {
+        await store.receive(\.textContentResponse.failure) {
             $0.textPhase = .failed(FilesClientError.offline.userMessage)
         }
     }

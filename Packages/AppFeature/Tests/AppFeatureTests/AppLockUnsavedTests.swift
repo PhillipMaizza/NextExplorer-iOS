@@ -121,6 +121,41 @@ extension AppSuites {
             await store.finish()
         }
 
+        @Test(
+            "A launch that can neither lock nor read the accounts asks for a sign in before opening one that requires it"
+        )
+        func anUnreadableLaunchLocksEveryAccountThatRequiresIt() async {
+            let other = {
+                var credentials = AppFixtures.credentials(AppFixtures.serverB, TestUser.bob)
+                credentials.requireSignIn = RequireSignIn()
+                return credentials
+            }()
+            let store = makeStore(AppFeature.State(), sessions: [policyA, other]) { [policyA] in
+                $0.authClient.lockSessions = { _ in throw AuthClientError.network(TestSession.cookieValue) }
+                $0.authClient.restoreSession = { policyA }
+                $0.authClient.listSessionsOrThrow = { throw AuthClientError.network(TestSession.cookieValue) }
+            }
+
+            await store.send(.onAppear)
+            await store.receive(\.sessionRestoreResponse) {
+                $0.destination = .locked(LockFeature.State(account: lockedSummaryA))
+            }
+            await store.receive(\.lockFailed) { $0.unsavedLocks = nil }
+            await store.send(.activateAccount(other))
+            await store.receive(\.lockShown) {
+                $0.destination = .locked(LockFeature.State(account: AccountSummary(other.locked, isActive: true)))
+            }
+            accountList.open()
+            await store.receive(\.accountsRefreshed) { [policyA] in
+                $0.$accounts.withLock {
+                    $0 = [AccountSummary(policyA, isActive: true), AccountSummary(other, isActive: false)]
+                }
+                $0.unsavedLocks = [AppFixtures.accountA, AppFixtures.accountB]
+            }
+            await store.receive(\.accountsRefreshed)
+            await store.finish()
+        }
+
         @Test("A sign in after a launch that could not read the accounts locks the others that require it")
         func signInLocksTheAccountsTheLaunchMissed() async {
             let store = makeStore(AppFeature.State(destination: .unauthenticated(.init())), sessions: [policyA]) {

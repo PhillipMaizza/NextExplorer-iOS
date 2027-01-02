@@ -3,6 +3,7 @@ import CoreModels
 import FilesClient
 @testable import FolderPickerFeature
 import Foundation
+import Localization
 import Testing
 import TestUtils
 
@@ -220,6 +221,22 @@ struct DestinationPickerRowOpenedTests: DestinationPickerTestHelpers {
         state.recents = []
         #expect(state.phoneListDisplay == .noFolders)
         #expect(state.listDisplay == .folders)
+    }
+
+    @Test("A server folder that cannot be listed says so")
+    func serverFoldersFail() async {
+        let store = TestStore(
+            initialState: DestinationPickerFeature.State(serverURL: serverURL, serverFolderStartingAt: "")
+        ) {
+            DestinationPickerFeature()
+        } withDependencies: {
+            $0.filesClient.browseAdminDirectories = { _, _ in throw FilesClientError.offline }
+        }
+
+        await store.send(.onAppear) { $0.phase = .loading }
+        await store.receive(\.serverFoldersResponse.failure) {
+            $0.phase = .failed(L10n.Browse.destinationPickerLoadFailed)
+        }
     }
 
     @Test("A server folder picker lists the server's own folders and confirms the open one")

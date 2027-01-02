@@ -46,6 +46,18 @@ struct ServerDetailsFeatureTests {
         }
     }
 
+    @Test("A refresh that fails keeps the name and logo already shown")
+    func aFailedRefreshKeepsTheBranding() async {
+        let store = TestStore(initialState: makeState()) {
+            ServerDetailsFeature()
+        } withDependencies: {
+            $0.filesClient.fetchBranding = { _ in throw FilesClientError.offline }
+        }
+
+        await store.send(.onAppear)
+        await store.receive(\.brandingResponse.failure)
+    }
+
     @Test
     func onAppearKeepsAnEditedNameDraftEvenWhenBrandingRefreshes() async {
         var state = makeState()

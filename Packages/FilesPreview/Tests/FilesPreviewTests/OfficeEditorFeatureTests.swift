@@ -132,7 +132,7 @@ struct OfficeEditorFeatureTests {
         await store.send(.editor(.documentStateChanged(isModified: true))) { $0.saveState = .saving }
         await store.send(.editor(.documentStateChanged(isModified: false)))
         await clock.advance(by: OfficeEditorFeature.Timing.autoSave)
-        await store.receive(\.autoSaveResponse) { $0.saveState = .failed }
+        await store.receive(\.autoSaveResponse.failure) { $0.saveState = .failed }
     }
 
     @Test("Editing a new document takes its creation off the undo list")

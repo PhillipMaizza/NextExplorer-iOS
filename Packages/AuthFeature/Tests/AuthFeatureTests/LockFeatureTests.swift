@@ -70,7 +70,7 @@ struct LockFeatureTests {
 
         store.dependencies.authClient.loginOIDC = { _, _ in throw AuthClientError.oidcFailed(TestSession.cookieValue) }
         await store.send(.ssoButtonTapped) { $0.ssoPhase = .signingIn }
-        await store.receive(\.ssoResponse) {
+        await store.receive(\.ssoResponse.failure) {
             $0.ssoPhase = .idle
             $0.problem = .signInFailed(.oidcFailed(TestSession.cookieValue))
         }

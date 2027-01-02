@@ -24,6 +24,19 @@ struct OfflineManageFeatureTests {
         return offline
     }
 
+    @Test("A folder kept twice is listed once")
+    func aRepeatedFolderIsListedOnce() async {
+        let kept = OfflinePinnedRootUsage(root: docs, sizeBytes: 100)
+        let store = TestStore(initialState: OfflineManageFeature.State()) {
+            OfflineManageFeature()
+        }
+
+        await store.send(.usagesLoaded([kept, kept])) {
+            $0.phase = .loaded
+            $0.usages = [kept]
+        }
+    }
+
     @Test
     func onAppearListsWhatIsKeptAtOnceAndMeasuresTheFoldersAfter() async {
         let copy = OfflineCopyMetadata(dateModified: MockDate.date, size: 50)

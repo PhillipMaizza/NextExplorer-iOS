@@ -147,6 +147,10 @@ extension MainTabFeature {
         case .settings(.delegate(.allDownloadsRemoved)):
             return .send(.downloads(.allDownloadsRemoved))
 
+        case .settings(.delegate(.downloadsRemovalFailed)):
+            state.saveFailedNotice = L10n.Error.deleteFailed
+            return .send(.downloads(.refreshButtonTapped))
+
         case let .settings(.delegate(.offline(.startOfflineDownload(items)))):
             return .send(.offline(.startDownload(items)))
 

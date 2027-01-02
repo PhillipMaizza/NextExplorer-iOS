@@ -54,6 +54,24 @@ struct MainTabNavigationTests: MainTabTestSupport {
         await store.receive(\.downloads.allDownloadsRemoved) { $0.downloads.downloads = [] }
     }
 
+    @Test("A removal that leaves downloads behind says so and lists what is still there")
+    func aFailedRemovalKeepsWhatIsLeft() async {
+        let kept = LocalDownload(
+            url: URL(fileURLWithPath: TestPath.tmpAText), fileName: TestFile.aText, size: 1, modifiedDate: MockDate.date
+        )
+        let store = makeStore(makeState { $0.downloads.downloads = [kept] })
+        store.dependencies.localDownloadStore.list = { _ in [kept] }
+
+        await store.send(.settings(.delegate(.downloadsRemovalFailed))) {
+            $0.saveFailedNotice = L10n.Error.deleteFailed
+        }
+        await store.receive(\.downloads.refreshButtonTapped)
+        await store.receive(\.downloads.downloadsResponse.success) { $0.downloads.phase = .loaded }
+        await store.receive(\.downloads.delegate)
+        await store.receive(\.offlineManage.onAppear) { $0.offlineManage.phase = .loaded }
+        await store.receive(\.offlineManage.usagesLoaded)
+    }
+
     @Test("Show All on the Settings offline progress opens the Downloads panel")
     func settingsShowAllOpensTheDownloadsPanel() async {
         let store = makeStore()

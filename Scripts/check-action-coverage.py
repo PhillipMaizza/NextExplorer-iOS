@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
-"""Fails when a reducer Action case is never named in its package's tests.
+"""Fails when a reducer Action case is never named in its package's tests, or when a case that carries a
+Result has no test for its failure: an answer that went wrong and nobody handled is the most common bug
+this app has had.
 
 A case counts as covered when a test file in the same package mentions it as `.name` or `\\.name`.
+A failure counts as covered when a test names it: `\\.name.failure`, or `.name(.failure(...))` with any
+label or id before the failure. Listed there as `Feature.name.failure` are labelled cases whose tests assert
+the failed state but receive the answer by its name alone, which a key path cannot tell apart.
 Cases listed in Scripts/action-coverage-baseline.json are tolerated; the list only shrinks:
 pass --update-baseline after covering cases to drop them.
 """
@@ -37,6 +42,18 @@ def action_cases(text: str) -> list[str]:
     return cases
 
 
+def fallible_cases(text: str) -> list[str]:
+    """The action cases whose payload is or holds a Result."""
+    return [
+        case for case in action_cases(text)
+        if re.search(r"^\s*case " + case + r"\((?:[^()]|\([^()]*\))*\bResult<", text, re.M)
+    ]
+
+
+def names_failure(case: str, tests: str) -> bool:
+    return re.search(r"\b" + case + r"\b(?:\.failure\b|\([^{};]*?\.failure\b)", tests) is not None
+
+
 def tracked(pattern: str) -> list[Path]:
     out = subprocess.check_output(["git", "ls-files", pattern], cwd=ROOT, text=True)
     return [ROOT / p for p in out.split("\n") if p and (ROOT / p).exists()]
@@ -48,6 +65,7 @@ def main() -> int:
         tests.setdefault(path.relative_to(ROOT).parts[1], "")
         tests[path.relative_to(ROOT).parts[1]] += path.read_text(errors="ignore") + "\n"
 
+    everywhere = list(tests.values())
     missing = []
     for path in tracked("Packages/*/Sources/*/Reducers/*.swift"):
         text = path.read_text(errors="ignore")
@@ -59,6 +77,9 @@ def main() -> int:
         for case in action_cases(text):
             if not re.search(r"[.\\]" + case + r"\b", body):
                 missing.append(f"{feature.group(1)}.{case}")
+        for case in fallible_cases(text):
+            if not names_failure(case, body or "\n".join(everywhere)):
+                missing.append(f"{feature.group(1)}.{case}.failure")
     missing = sorted(set(missing))
 
     known = set(json.loads(BASELINE.read_text())) if BASELINE.exists() else set()
@@ -70,7 +91,7 @@ def main() -> int:
 
     new = [m for m in missing if m not in known]
     for m in new:
-        print(f"{m}: no test names this action")
+        print(f"{m}: no test names this {'failure' if m.endswith('.failure') else 'action'}")
     if new:
         print(f"Action coverage: {len(new)} untested action(s)")
         return 1
