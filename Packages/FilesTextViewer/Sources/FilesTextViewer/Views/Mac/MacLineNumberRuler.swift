@@ -32,7 +32,10 @@
 
         nonisolated static func lineStarts(in text: String) -> [Int] {
             var starts = [0]
-            for (offset, unit) in text.utf16.enumerated() where unit == 0x0A {
+            let source = text as NSString
+            var units = [unichar](repeating: 0, count: source.length)
+            source.getCharacters(&units, range: NSRange(location: 0, length: source.length))
+            for offset in units.indices where units[offset] == 0x0A {
                 starts.append(offset + 1)
             }
             return starts
