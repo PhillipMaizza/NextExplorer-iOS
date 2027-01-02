@@ -21,7 +21,7 @@ struct FFmpegSettingsFeatureTests {
         state: FFmpegSettingsFeature.State? = nil,
         settings: @escaping @Sendable () throws -> SystemSettings = { SystemSettings(ffmpeg: FFmpegSettings()) },
         update: @escaping @Sendable (SystemSettingsPatch) throws -> SystemSettings = { _ in SystemSettings() },
-        tools: [ServerCapability] = []
+        tools: @escaping @Sendable () throws -> [ServerCapability] = { [] }
     ) -> Store {
         let fetchedURLs = fetchedURLs
         let patches = patches
@@ -32,7 +32,7 @@ struct FFmpegSettingsFeatureTests {
                 fetchedURLs.withValue { $0.append(url) }
                 return try settings()
             }
-            $0.filesClient.fetchCapabilities = { _ in tools }
+            $0.filesClient.fetchCapabilities = { _ in try tools() }
             $0.filesClient.updateSystemSettings = { _, patch in
                 patches.withValue { $0.append(patch) }
                 return try update(patch)
@@ -67,13 +67,25 @@ struct FFmpegSettingsFeatureTests {
         #expect(fetchedURLs.value == [serverURL])
     }
 
+    @Test("The settings load even when the installed versions cannot be read")
+    func unreadableVersionsLeaveTheSettings() async {
+        let store = store(tools: { throw FilesClientError.offline })
+
+        await store.send(.onAppear) { $0.form.phase = .loading }
+        await store.receive(\.loadResponse.success) { $0.form.phase = .loaded
+            $0.form.loaded = FFmpegSettings()
+            $0.form.draft = FFmpegSettings()
+        }
+        await store.receive(\.capabilitiesResponse.failure)
+    }
+
     @Test
     func theDetectedVersionComesFromTheServerCapabilities() async {
         let tools = [
             ServerCapability(name: "ffmpeg", isAvailable: true, version: "7.1"),
             ServerCapability(name: "ffprobe", isAvailable: false, version: "6.0"),
         ]
-        let store = store(tools: tools)
+        let store = store(tools: { tools })
 
         await store.send(.onAppear) { $0.form.phase = .loading }
         await store.receive(\.loadResponse.success) {

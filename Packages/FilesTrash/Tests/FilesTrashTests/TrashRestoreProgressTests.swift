@@ -57,6 +57,25 @@ struct TrashRestoreProgressTests {
         await store.receive(.delegate(.finished))
     }
 
+    @Test("A restore the server refuses says why and ends")
+    func refusedRestoreReportsTheReason() async {
+        let store = store {
+            $0.filesClient.restoreTrash = { _, _, _, _, _ in throw FilesClientError.offline }
+        }
+
+        await pickDestination(store)
+        await store.receive(\.response.failure) {
+            $0.phase = .idle
+            $0.notice = TrashNotice(
+                title: L10n.Error.restoreFailed,
+                reason: FilesClientError.offline.userMessage,
+                kind: .failure,
+                sequence: 1
+            )
+        }
+        await store.receive(.delegate(.finished))
+    }
+
     @Test("Closing the folder picker without an answer drops the request it was asked for")
     func closingThePickerDropsTheRequest() async {
         let store = store { _ in }

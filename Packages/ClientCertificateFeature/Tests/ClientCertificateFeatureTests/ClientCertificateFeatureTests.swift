@@ -102,7 +102,7 @@ struct ClientCertificateFeatureTests {
         await store.send(.installButtonTapped) {
             $0.importPhase = .importing
         }
-        await store.receive(\.installResponse) {
+        await store.receive(\.installResponse.failure) {
             $0.importPhase = .failed(.wrongPassword)
         }
         #expect(store.state.pendingFile == file)
@@ -126,7 +126,7 @@ struct ClientCertificateFeatureTests {
         await store.send(.installButtonTapped) {
             $0.importPhase = .importing
         }
-        await store.receive(\.installResponse) {
+        await store.receive(\.installResponse.failure) {
             $0.importPhase = .failed(.noIdentity)
         }
     }
@@ -303,7 +303,7 @@ struct ClientCertificateFeatureTests {
         await store.send(.installButtonTapped) {
             $0.importPhase = .importing
         }
-        await store.receive(\.installResponse) {
+        await store.receive(\.installResponse.failure) {
             $0.importPhase = .failed(.storage)
         }
         #expect(store.state.pendingFile == file)

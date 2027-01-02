@@ -1,1 +1,16 @@
-[]
+[
+  "ArchiveBrowserFeature.entryResponse.failure",
+  "ArchiveBrowserFeature.levelResponse.failure",
+  "BrowseFolderSizesFeature.folderSizeRefreshResponse.failure",
+  "BrowseSearchFeature.searchElsewhereResponse.failure",
+  "GalleryFetchFeature.fetched.failure",
+  "LoginFormFeature.oidcResponse.failure",
+  "OfflineSelectionFeature.folderSizeResponse.failure",
+  "ReportedFeature.serverUsageResponse.failure",
+  "SharedFeature.deleteResponse.failure",
+  "SpotlightFeature.searchResponse.failure",
+  "UploadsFeature.uploadResponse.failure",
+  "UserDetailFeature.deleteUserResponse.failure",
+  "UserDetailFeature.securityResetResponse.failure",
+  "VersionedFilesFeature.deleteResponse.failure"
+]
