@@ -47,6 +47,27 @@ struct BrowseViewValuesTests {
         #expect(state.pasteActionTitle == title)
     }
 
+    @Test("Only an item staged by Cut is drawn dimmed", arguments: [
+        (TransferOperation.move, true),
+        (.copy, false),
+    ])
+    func onlyACutItemIsDimmed(operation: TransferOperation, isCut: Bool) {
+        let state = BrowseFixtures.state(TestFolder.docs, items: [first, second])
+        state.$clipboard.withLock { $0 = FileClipboard(items: [first], operation: operation) }
+
+        #expect(state.isCut(first) == isCut)
+        #expect(!state.isCut(second))
+    }
+
+    @Test("My Files is its own row at the root only", arguments: [("", true), (TestFolder.docs, false)])
+    func myFilesIsItsOwnRowAtTheRootOnly(path: String, isShown: Bool) {
+        var state = BrowseFixtures.state(path, items: [first])
+        state.isPersonalSpaceEnabled = true
+
+        #expect(state.isPersonalSpaceRow(.personalSpaceRow) == isShown)
+        #expect(!state.isPersonalSpaceRow(first))
+    }
+
     @Test("Paste is enabled only where the folder takes the staged items", arguments: [
         (BrowseTestSupport.fullAccess, true),
         (BrowseTestSupport.readOnlyAccess, false),

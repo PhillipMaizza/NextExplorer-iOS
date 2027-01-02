@@ -38,11 +38,12 @@ struct BrowseGridCells<Menu: View>: View {
                     onTap(item)
                 }
             } label: {
-                cell(for: item)
-                    .cutTile(store.clipboard?.cutItemPaths.contains(item.id) == true)
+                let state = store.state
+                cell(for: item, in: state)
+                    .cutTile(state.isCut(item))
                     .dsGridTile(
-                        isSelecting: store.isSelecting,
-                        isSelected: store.selectedItemIDs.contains(item.id)
+                        isSelecting: state.isSelecting,
+                        isSelected: state.selectedItemIDs.contains(item.id)
                     )
                     .dragSelectable(id: item.id)
                 #if os(macOS)
@@ -77,17 +78,17 @@ struct BrowseGridCells<Menu: View>: View {
         }
     }
 
-    private func cell(for item: FileItem) -> some View {
+    private func cell(for item: FileItem, in state: BrowseFeature.State) -> some View {
         GridCellView(
             item: item,
-            isFavorite: store.favoritePaths.contains(item.id),
-            serverURL: store.serverURL,
-            shouldShowThumbnails: store.preferences.shouldShowThumbnails,
-            folderSize: store.folderSizes[item.id],
+            isFavorite: state.favoritePaths.contains(item.id),
+            serverURL: state.serverURL,
+            shouldShowThumbnails: state.preferences.shouldShowThumbnails,
+            folderSize: state.folderSizes[item.id],
             matchedSource: source.source(for: item.id),
-            isOpening: store.state.isOpening(item.id),
-            isAvailableOffline: !store.shouldShowDeviceContent && store.offlineItemIDs.contains(item.id),
-            isLaunchFolder: store.launchFolder == item.id
+            isOpening: state.isOpening(item.id),
+            isAvailableOffline: !state.shouldShowDeviceContent && state.offlineItemIDs.contains(item.id),
+            isLaunchFolder: state.launchFolder == item.id
         )
     }
 }
@@ -113,10 +114,11 @@ struct BrowseFolderRows<Menu: View>: View {
                         onTap(item)
                     }
                 } label: {
-                    cell(for: item)
+                    let state = store.state
+                    cell(for: item, in: state)
                         .dsListSelection(
-                            isSelecting: store.isSelecting,
-                            isSelected: store.selectedItemIDs.contains(item.id)
+                            isSelecting: state.isSelecting,
+                            isSelected: state.selectedItemIDs.contains(item.id)
                         )
                         .dragSelectable(id: item.id)
                     #if os(macOS)
@@ -152,18 +154,18 @@ struct BrowseFolderRows<Menu: View>: View {
         }
     }
 
-    private func cell(for item: FileItem) -> some View {
+    private func cell(for item: FileItem, in state: BrowseFeature.State) -> some View {
         FileRowView(
             item: item,
-            isFavorite: store.favoritePaths.contains(item.id),
-            serverURL: store.serverURL,
-            shouldShowThumbnails: store.preferences.shouldShowThumbnails,
+            isFavorite: state.favoritePaths.contains(item.id),
+            serverURL: state.serverURL,
+            shouldShowThumbnails: state.preferences.shouldShowThumbnails,
             matchedSource: source.source(for: item.id),
-            isOpening: store.state.isOpening(item.id),
-            isAvailableOffline: !store.shouldShowDeviceContent && store.offlineItemIDs.contains(item.id),
-            isLaunchFolder: store.launchFolder == item.id,
-            isCut: store.clipboard?.cutItemPaths.contains(item.id) == true,
-            folderSize: store.folderSizes[item.id]
+            isOpening: state.isOpening(item.id),
+            isAvailableOffline: !state.shouldShowDeviceContent && state.offlineItemIDs.contains(item.id),
+            isLaunchFolder: state.launchFolder == item.id,
+            isCut: state.isCut(item),
+            folderSize: state.folderSizes[item.id]
         )
     }
 }
