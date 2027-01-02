@@ -67,9 +67,10 @@ jobs:
       - name: Self check the platform filter
         run: python3 Scripts/test_ci_platforms.py
 
-      - name: Self check the file times, dependency pin, package scheme and UI test scripts
+      - name: Self check the file times, dependency pin, package scheme, simulator and UI test scripts
         run: |
           python3 Scripts/test_package_scheme.py
+          python3 Scripts/test_ci_simulator_id.py
           python3 Scripts/test_ci_restore_mtimes.py
           python3 Scripts/test_sync_package_pins.py
           python3 Scripts/test_ci_ui_tests.py
@@ -124,6 +125,21 @@ jobs:
           # Full history, for the commit times below.
           fetch-depth: 0
 
+      - name: Select Xcode
+        id: xcode
+        uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
+        with:
+          xcode-version: latest-stable
+
+      # A new runner's first boot takes three to six minutes. It happens beside the restores and the
+      # build, and the tests wait for it only if it is still going.
+      - name: Start booting the simulator
+        run: |
+          set -euo pipefail
+          SIM_UDID=$(xcrun simctl list devices available -j | python3 Scripts/ci-simulator-id.py "${SIM_DEVICE}")
+          echo "SIM_UDID=${SIM_UDID}" >> "${GITHUB_ENV}"
+          xcrun simctl boot "${SIM_UDID}"
+
       # Xcode decides what to recompile from modification times; a fresh checkout stamps every
       # file with the clone time, which made the cached DerivedData recompile every package.
       - name: Restore file times
@@ -158,12 +174,6 @@ jobs:
           path: ${{ env.SPM_CHECKOUTS }}
           key: spm-${{ runner.os }}-${{ hashFiles('**/Package.resolved') }}
           restore-keys: spm-${{ runner.os }}-
-
-      - name: Select Xcode
-        id: xcode
-        uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
-        with:
-          xcode-version: latest-stable
 
       # Build output from the latest main run: only what changed recompiles. Keyed on the Xcode
       # build and the resolved dependencies; restore keys fall back to the closest older entry.
@@ -208,12 +218,26 @@ jobs:
       #   pins, recompiling everything built on it, and building against a version the app does
       #   not ship;
       # * no coverage instrumentation (the app scheme turns it on by default).
-      - name: Test packages
+      - name: Build package tests
         run: |
-          xcodebuild test \
+          xcodebuild build-for-testing \
             -workspace PackageTests.xcworkspace \
             -scheme PackageTests \
-            -destination "platform=iOS Simulator,name=${SIM_DEVICE},OS=latest" \
+            -destination "id=${SIM_UDID}" \
+            -derivedDataPath "${DERIVED_DATA}" \
+            -clonedSourcePackagesDirPath "${SPM_CHECKOUTS}" \
+            -onlyUsePackageVersionsFromResolvedFile \
+            -enableCodeCoverage NO
+
+      - name: Wait for the simulator
+        run: xcrun simctl bootstatus "${SIM_UDID}" -b
+
+      - name: Test packages
+        run: |
+          xcodebuild test-without-building \
+            -workspace PackageTests.xcworkspace \
+            -scheme PackageTests \
+            -destination "id=${SIM_UDID}" \
             -derivedDataPath "${DERIVED_DATA}" \
             -clonedSourcePackagesDirPath "${SPM_CHECKOUTS}" \
             -onlyUsePackageVersionsFromResolvedFile \
@@ -226,7 +250,7 @@ jobs:
           xcodebuild build \
             -workspace PackageTests.xcworkspace \
             -scheme NextExplorer \
-            -destination "platform=iOS Simulator,name=${SIM_DEVICE},OS=latest" \
+            -destination "id=${SIM_UDID}" \
             -derivedDataPath "${DERIVED_DATA}" \
             -clonedSourcePackagesDirPath "${SPM_CHECKOUTS}" \
             -onlyUsePackageVersionsFromResolvedFile \
