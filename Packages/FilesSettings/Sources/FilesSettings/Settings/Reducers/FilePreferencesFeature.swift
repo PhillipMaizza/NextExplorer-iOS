@@ -69,7 +69,7 @@ public struct FilePreferencesFeature {
 
         case let .preferencesResponse(.success(preferences)):
             state.preferencesPhase = .loaded
-            state.$preferences.withLock { $0.adopt(preferences) }
+            state.$preferences.adoptSaved(preferences)
             return .none
 
         case let .preferencesResponse(.failure(error)):
