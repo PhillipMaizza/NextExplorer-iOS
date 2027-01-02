@@ -52,6 +52,8 @@
             textView.insertionPointColor = NSColor(Color.accent)
             textView.isRichText = false
             textView.allowsUndo = true
+            textView.usesFindBar = true
+            textView.isIncrementalSearchingEnabled = true
             textView.isAutomaticQuoteSubstitutionEnabled = false
             textView.isAutomaticDashSubstitutionEnabled = false
             textView.isAutomaticSpellingCorrectionEnabled = false
@@ -76,6 +78,7 @@
                 textView.focusSoon()
             }
             context.coordinator.onEscape = onEscape
+            context.environment.textFinder?.attach { [weak textView] in textView?.showFindBar() }
             guard context.coordinator.lastReportedText != text else { return }
             context.coordinator.lastReportedText = text
             textView.string = text
@@ -135,8 +138,13 @@
                 highlight(after: nil)
             }
 
-            public func textView(_: NSTextView, doCommandBy selector: Selector) -> Bool {
-                guard selector == #selector(NSResponder.cancelOperation(_:)), let onEscape else { return false }
+            public func textView(_ textView: NSTextView, doCommandBy selector: Selector) -> Bool {
+                guard selector == #selector(NSResponder.cancelOperation(_:)) else { return false }
+                if let scrollView = textView.enclosingScrollView, scrollView.isFindBarVisible {
+                    scrollView.isFindBarVisible = false
+                    return true
+                }
+                guard let onEscape else { return false }
                 onEscape()
                 return true
             }
@@ -176,17 +184,17 @@
             /// Colors only: text, selection and undo history are left alone.
             private func apply(_ spans: [MacSyntaxSpan], expectedText: String) {
                 guard let textView, let storage = textView.textStorage, textView.string == expectedText else { return }
-                let fullRange = NSRange(location: 0, length: storage.length)
-                storage.beginEditing()
-                storage.addAttribute(.foregroundColor, value: NSColor.labelColor, range: fullRange)
-                for span in spans {
-                    guard NSMaxRange(span.range) <= storage.length,
-                          let color = MacSyntaxHighlighter.color(forCapture: span.capture)
-                    else { continue }
-                    storage.addAttribute(.foregroundColor, value: color, range: span.range)
-                }
-                storage.endEditing()
+                MacSyntaxHighlighter.paint(spans, on: storage)
             }
+        }
+    }
+
+    private extension NSTextView {
+        func showFindBar() {
+            window?.makeFirstResponder(self)
+            let request = NSMenuItem()
+            request.tag = NSTextFinder.Action.showFindInterface.rawValue
+            performTextFinderAction(request)
         }
     }
 

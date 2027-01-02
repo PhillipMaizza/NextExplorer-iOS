@@ -91,6 +91,7 @@
             view.autocorrectionType = .no
             view.autocapitalizationType = .none
             view.spellCheckingType = .no
+            view.isFindInteractionEnabled = true
             return view
         }
 
@@ -118,6 +119,9 @@
 
         public func updateUIView(_ uiView: TextView, context: Context) {
             context.coordinator.onTap = onTap
+            context.environment.textFinder?.attach { [weak uiView] in
+                uiView?.findInteraction?.presentFindNavigator(showingReplace: false)
+            }
             uiView.isEditable = isEditable
             if uiView.contentInset != contentInsets {
                 Self.apply(contentInsets, to: uiView)

@@ -176,6 +176,10 @@ struct OfflineTabScreen {
 
 @MainActor
 struct TextPreviewScreen {
+    nonisolated static let galleryFolder = "Gallery"
+    nonisolated static let notesFile = "notes.txt"
+    nonisolated static let notesText = "Gallery notes"
+
     let app: XCUIApplication
     var editButton: XCUIElement {
         app.buttons[L10n.Common.edit].firstMatch
@@ -183,6 +187,22 @@ struct TextPreviewScreen {
 
     var saveButton: XCUIElement {
         app.buttons[L10n.Common.save].firstMatch
+    }
+
+    var searchButton: XCUIElement {
+        app.navigationBars.buttons[L10n.Common.search].firstMatch
+    }
+
+    var closeButton: XCUIElement {
+        app.navigationBars.buttons[L10n.PreviewToolbar.close].firstMatch
+    }
+
+    var findField: XCUIElement {
+        app.searchFields.firstMatch
+    }
+
+    var findResult: XCUIElement {
+        app.staticTexts["find.resultLabel"].firstMatch
     }
 }
 

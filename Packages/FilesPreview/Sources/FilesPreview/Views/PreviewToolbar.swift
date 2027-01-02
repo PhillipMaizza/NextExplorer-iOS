@@ -98,6 +98,7 @@ private struct PreviewChrome: ViewModifier {
     #if os(iOS)
         @Environment(\.screen) private var screen
         @State private var pageWidth: CGFloat = .zero
+        @State private var finder: TextFinder?
     #endif
 
     private var offlineAction: PreviewOfflineAction? {
@@ -144,6 +145,7 @@ private struct PreviewChrome: ViewModifier {
         #else
             content
                 .onGeometryChange(for: CGFloat.self, of: \.size.width) { pageWidth = $0 }
+                .onTextFinderChange($finder)
                 .navigationTitle(title ?? "")
                 .navigationBarTitleDisplayMode(.inline)
                 .modifier(PreviewSubtitle(text: screen.usesPadDesign ? subtitle : nil))
@@ -171,7 +173,8 @@ private struct PreviewChrome: ViewModifier {
 
     #if os(iOS)
         private var titleWidth: CGFloat {
-            let buttons = [true, onEdit != nil, playbackSpeed != nil, shareModel.isPreparing].count(where: \.self)
+            let buttons = [true, onEdit != nil, finder != nil, playbackSpeed != nil, shareModel.isPreparing]
+                .count(where: \.self)
             return max(pageWidth - CGFloat(buttons) * TitleMetrics.buttonRoom - TitleMetrics.edgeRoom, .zero)
         }
 
@@ -194,6 +197,7 @@ private struct PreviewChrome: ViewModifier {
                         .accessibilityLabelWithTooltip(L10n.Common.edit)
                 }
             }
+            FindToolbarItem(finder: finder)
             if let playbackSpeed {
                 ToolbarItem(placement: .topBarTrailing) {
                     PlaybackSpeedMenu(speed: playbackSpeed)

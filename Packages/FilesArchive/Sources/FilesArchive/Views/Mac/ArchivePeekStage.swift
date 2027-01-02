@@ -123,6 +123,7 @@
                     switch text {
                     case let .loaded(text, _):
                         CodeEditorView(kind: item.kind, text: .constant(text), isEditable: false)
+                            .findsInText()
                             .background(
                                 Color.regularCard,
                                 in: RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)

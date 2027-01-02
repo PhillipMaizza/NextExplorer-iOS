@@ -99,6 +99,7 @@
         let fileURL: URL
         let onDismiss: () -> Void
         @Environment(\.screen) private var screen
+        @State private var finder: TextFinder?
 
         func body(content: Content) -> some View {
             if screen.usesPadDesign {
@@ -108,7 +109,9 @@
                     .navigationTitle(title)
                     .navigationBarTitleDisplayMode(.inline)
                     .navigationBarBackgroundHidden()
+                    .onTextFinderChange($finder)
                     .toolbar { ArchiveEntryShare(fileURL: fileURL) }
+                    .toolbar { FindToolbarItem(finder: finder) }
                     .toolbar { DismissToolbarItem(L10n.Common.close, action: onDismiss) }
             }
         }
@@ -219,6 +222,7 @@
                 } else {
                     CodeEditorView(kind: item.kind, text: .constant(content), isEditable: false)
                         .padding(.top, .space16)
+                        .findsInText()
                 }
             case .loading:
                 DSSpinner().frame(maxWidth: .infinity, maxHeight: .infinity)

@@ -140,6 +140,7 @@ public struct FileGalleryView: View {
                             )
                             .modifier(PagePreviewFallback(item: item, serverURL: serverURL))
                             .modifier(PreviewZoomKeys(isEnabled: item.id == selection))
+                            .environment(\.canFindInText, item.id == selection)
                             .containerRelativeFrame([.horizontal, .vertical])
                             .clipped()
                         }

@@ -45,11 +45,18 @@ public struct HTMLWebView {
     let fileURL: URL
     let readAccessURL: URL
     let contentRules: WKContentRuleList
+    let onLink: (URL) -> Void
 
-    public init(fileURL: URL, readAccessURL: URL, contentRules: WKContentRuleList) {
+    public init(
+        fileURL: URL,
+        readAccessURL: URL,
+        contentRules: WKContentRuleList,
+        onLink: @escaping (URL) -> Void
+    ) {
         self.fileURL = fileURL
         self.readAccessURL = readAccessURL
         self.contentRules = contentRules
+        self.onLink = onLink
     }
 
     private func makeWebView(coordinator: Coordinator) -> WKWebView {
@@ -67,13 +74,16 @@ public struct HTMLWebView {
     }
 
     public func makeCoordinator() -> Coordinator {
-        Coordinator(lastLoadedURL: fileURL)
+        Coordinator(lastLoadedURL: fileURL, onLink: onLink)
     }
 
     public final class Coordinator: NSObject, WKNavigationDelegate {
         var lastLoadedURL: URL
 
-        init(lastLoadedURL: URL) {
+        private let onLink: (URL) -> Void
+
+        init(lastLoadedURL: URL, onLink: @escaping (URL) -> Void) {
+            self.onLink = onLink
             self.lastLoadedURL = lastLoadedURL
         }
 
@@ -81,7 +91,11 @@ public struct HTMLWebView {
             _: WKWebView,
             decidePolicyFor navigationAction: WKNavigationAction
         ) async -> WKNavigationActionPolicy {
-            navigationAction.request.url?.isFileURL == true ? .allow : .cancel
+            guard let url = navigationAction.request.url else { return .cancel }
+            if !url.isFileURL, navigationAction.navigationType == .linkActivated {
+                onLink(url)
+            }
+            return url.isFileURL ? .allow : .cancel
         }
     }
 }

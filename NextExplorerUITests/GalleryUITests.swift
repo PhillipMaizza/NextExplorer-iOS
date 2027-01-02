@@ -12,15 +12,15 @@
             static let archive = "archive.zip"
             static let video = "clip.mp4"
             static let unsupported = "installer.dmg"
-            static let text = "notes.txt"
+            static let text = TextPreviewScreen.notesFile
             static let document = "report.pdf"
             static let sunset = "sunset.jpg"
             static let image = "vacation.jpg"
             /// The one subfolder: the gallery skips it, a move can land there.
             static let folder = "Projects"
-            static let galleryFolder = "Gallery"
+            static let galleryFolder = TextPreviewScreen.galleryFolder
             /// The first line of what a text file reads back (mirrors `UITestSupport.galleryNotesText`).
-            static let notesText = "Gallery notes"
+            static let notesText = TextPreviewScreen.notesText
             static let renamedDocument = "summary.pdf"
             static let typedText = "Changed "
             static let everyFile = [archive, video, unsupported, text, document, image]

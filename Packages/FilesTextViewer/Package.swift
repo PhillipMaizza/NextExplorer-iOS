@@ -304,6 +304,7 @@ let package = Package(
         .testTarget(
             name: "FilesTextViewerTests",
             dependencies: [
+                "DesignSystem",
                 "FilesTextViewer",
                 "TestUtils",
                 .product(name: "Dependencies", package: "swift-dependencies"),
