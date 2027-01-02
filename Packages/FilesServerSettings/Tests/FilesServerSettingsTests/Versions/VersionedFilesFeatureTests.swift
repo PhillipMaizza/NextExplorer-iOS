@@ -202,6 +202,43 @@ struct VersionedFilesFeatureTests: VersionedFilesTestSupport {
         #expect(pageCalls.value.map(\.offset) == [25, 50, 25])
     }
 
+    @Test("Owner names are asked for again only when a page has an owner not seen yet", arguments: [
+        ([TestUser.jane], 0),
+        ([TestUser.jane, TestUser.bob], 1),
+    ])
+    func ownerNamesAreReused(owners: [String], requests: Int) async {
+        let files = (0 ..< 25).map { file("f\($0)") }
+        let zones = owners.map { VersionedZone(id: $0, kind: .personal, name: $0) }
+        var state = loadedState(files: files, total: 60)
+        state.page?.zones = [named(TestUser.jane, TestUser.janeName)]
+        let store = makeStore(state, page: { _, offset in
+            VersionedFilesPage(files: files, total: 60, offset: offset, zones: zones)
+        })
+        let asked = LockIsolated(0)
+        store.dependencies.filesClient.listUsers = { _ in
+            asked.withValue { $0 += 1 }
+            return [
+                User(id: TestUser.jane, username: TestUser.jane, email: nil, displayName: TestUser.janeName),
+                User(id: TestUser.bob, username: TestUser.bob, email: nil, displayName: TestUser.annaName),
+            ]
+        }
+
+        await store.send(.nextPageButtonTapped) { $0.running.insert(.reloading) }
+        await receivePage(store, VersionedFilesPage(
+            files: files, total: 60, offset: 25,
+            zones: [named(TestUser.jane, TestUser.janeName), named(TestUser.bob, TestUser.annaName)]
+                .filter { owners.contains($0.name) }
+        ))
+
+        #expect(asked.value == requests)
+    }
+
+    private func named(_ id: String, _ ownerName: String) -> VersionedZone {
+        var zone = VersionedZone(id: id, kind: .personal, name: id)
+        zone.ownerName = ownerName
+        return zone
+    }
+
     @Test
     func nextDoesNothingOnTheLastPageAndPreviousDoesNothingOnTheFirst() async {
         let store = makeStore(loadedState(files: [file("f1")], total: 1))
