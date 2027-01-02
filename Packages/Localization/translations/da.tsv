@@ -1721,7 +1721,7 @@ dialog.leaveAsIs	Lad det være
 dialog.dontDownload	Download ikke
 dialog.keepCurrent	Behold nuværende version
 dialog.keepCertificate	Behold certifikat
-error.serverCertificateNotTrusted	Serverens certifikat er ikke godkendt. Gennemse det i indstillingerne for NextExplorer under Server.
+error.serverCertificateNotTrusted	Serverens certifikat er ikke godkendt. Gennemse det i indstillingerne for NextExplorer under Server. Hvis du driver serveren, så tjek, at den også sender sit mellemliggende certifikat.
 error.serverCertificateChanged	Serverens certifikat er ændret, siden du godkendte det. Fortsæt ikke, hvis du ikke forventede det. Gennemse det i indstillingerne for NextExplorer under Server.
 error.accountsSignedOutHint	Din session på %@ er afsluttet
 error.refreshFailed	Kunne ikke opdatere

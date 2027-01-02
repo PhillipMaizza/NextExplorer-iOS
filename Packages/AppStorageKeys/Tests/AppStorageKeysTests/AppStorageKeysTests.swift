@@ -35,10 +35,8 @@ struct AppStorageKeysTests {
     }
 
     @Test("Signing out puts every account level preference back to its default for the next account")
-    func signOutResetsAccountPreferences() throws {
-        let suite = TestID.defaultsSuite()
-        let defaults = try #require(UserDefaults(suiteName: suite))
-        defer { defaults.removePersistentDomain(forName: suite) }
+    func signOutResetsAccountPreferences() {
+        let defaults = InMemoryDefaults()
         for key in Self.accountLevelKeys {
             defaults.set(true, forKey: key)
         }
@@ -49,10 +47,8 @@ struct AppStorageKeysTests {
     }
 
     @Test("Signing out leaves the device level choices alone")
-    func signOutKeepsDeviceChoices() throws {
-        let suite = TestID.defaultsSuite()
-        let defaults = try #require(UserDefaults(suiteName: suite))
-        defer { defaults.removePersistentDomain(forName: suite) }
+    func signOutKeepsDeviceChoices() {
+        let defaults = InMemoryDefaults()
         for key in Self.deviceLevelKeys {
             defaults.set(true, forKey: key)
         }

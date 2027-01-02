@@ -24,10 +24,6 @@ public enum TestID {
         "test-\(processID)-\(next())"
     }
 
-    public static func defaultsSuite() -> String {
-        FileManager.default.temporaryDirectory.appendingPathComponent(name()).path
-    }
-
     /// A UUID no other call in any test process shares: the whole pid, not its low 16 bits.
     public static func uuid() -> UUID {
         UUID(uuidString: String(format: "%08x-0000-0000-0000-", processID) + String(

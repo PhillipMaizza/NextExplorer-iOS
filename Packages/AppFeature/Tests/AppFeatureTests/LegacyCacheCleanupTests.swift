@@ -18,7 +18,6 @@ struct LegacyCacheCleanupTests {
         let applicationSupport: URL
         let caches: URL
         let defaults: UserDefaults
-        let suite: String
 
         func entries() -> [(directory: URL, isFolder: Bool)] {
             let directories = [CacheLayout.directoryCacheName, CacheLayout.listCacheName].map {
@@ -49,20 +48,17 @@ struct LegacyCacheCleanupTests {
 
         func cleanUp() {
             try? FileManager.default.removeItem(at: root)
-            defaults.removePersistentDomain(forName: suite)
         }
     }
 
     private func makeSandbox() throws -> Sandbox {
         let root = FileManager.default.temporaryDirectory
             .appendingPathComponent("\(Fixture.rootPrefix)\(TestID.name())")
-        let suite = TestID.defaultsSuite()
-        return try Sandbox(
+        return Sandbox(
             root: root,
             applicationSupport: root.appendingPathComponent("support"),
             caches: root.appendingPathComponent("caches"),
-            defaults: #require(UserDefaults(suiteName: suite)),
-            suite: suite
+            defaults: InMemoryDefaults()
         )
     }
 

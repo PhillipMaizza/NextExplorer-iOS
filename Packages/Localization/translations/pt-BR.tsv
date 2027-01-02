@@ -1734,7 +1734,7 @@ dialog.leaveAsIs	Deixar como está
 dialog.dontDownload	Não baixar
 dialog.keepCurrent	Manter a versão atual
 dialog.keepCertificate	Manter certificado
-error.serverCertificateNotTrusted	O certificado deste servidor não é confiável. Revise-o nas configurações do NextExplorer, em Servidor.
+error.serverCertificateNotTrusted	O certificado deste servidor não é confiável. Revise-o nas configurações do NextExplorer, em Servidor. Se você administra o servidor, verifique se ele também envia o certificado intermediário.
 error.serverCertificateChanged	O certificado deste servidor mudou desde que você confiou nele. Se você não esperava isso, não continue. Revise-o nas configurações do NextExplorer, em Servidor.
 error.accountsSignedOutHint	Sua sessão terminou em %@
 error.refreshFailed	Não foi possível atualizar

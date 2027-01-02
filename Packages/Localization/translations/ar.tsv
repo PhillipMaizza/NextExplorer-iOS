@@ -1917,7 +1917,7 @@ dialog.leaveAsIs	تركه كما هو
 dialog.dontDownload	عدم التنزيل
 dialog.keepCurrent	إبقاء الإصدار الحالي
 dialog.keepCertificate	إبقاء الشهادة
-error.serverCertificateNotTrusted	شهادة هذا الخادم غير موثوق بها. راجعها في إعدادات NextExplorer ضمن “الخادم”.
+error.serverCertificateNotTrusted	شهادة هذا الخادم غير موثوق بها. راجعها في إعدادات NextExplorer ضمن “الخادم”. إذا كنت تدير الخادم، فتأكد من أنه يرسل شهادته الوسيطة أيضًا.
 error.serverCertificateChanged	تغيّرت شهادة هذا الخادم منذ أن وثقت بها. إذا لم تكن تتوقع ذلك، فلا تتابع. راجعها في إعدادات NextExplorer ضمن “الخادم”.
 error.accountsSignedOutHint	انتهت جلستك على %@
 error.refreshFailed	تعذّر التحديث

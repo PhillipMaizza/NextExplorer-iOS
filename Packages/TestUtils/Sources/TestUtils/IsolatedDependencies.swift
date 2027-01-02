@@ -22,12 +22,9 @@ public struct IsolatedDependenciesTrait: SuiteTrait, TestTrait, TestScoping {
             try await function()
             return
         }
-        let suiteName = TestID.defaultsSuite()
-        let defaults = try #require(UserDefaults(suiteName: suiteName))
-        defer { defaults.removePersistentDomain(forName: suiteName) }
         try await withDependencies {
             $0 = DependencyValues()
-            $0.defaultAppStorage = defaults
+            $0.defaultAppStorage = InMemoryDefaults()
         } operation: {
             try await function()
         }

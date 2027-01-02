@@ -1721,7 +1721,7 @@ dialog.leaveAsIs	Να μείνει ως έχει
 dialog.dontDownload	Χωρίς λήψη
 dialog.keepCurrent	Διατήρηση τρέχουσας έκδοσης
 dialog.keepCertificate	Διατήρηση πιστοποιητικού
-error.serverCertificateNotTrusted	Το πιστοποιητικό αυτού του διακομιστή δεν είναι αξιόπιστο. Ελέγξτε το στις ρυθμίσεις του NextExplorer, στην ενότητα Διακομιστής.
+error.serverCertificateNotTrusted	Το πιστοποιητικό αυτού του διακομιστή δεν είναι αξιόπιστο. Ελέγξτε το στις ρυθμίσεις του NextExplorer, στην ενότητα Διακομιστής. Αν διαχειρίζεστε τον διακομιστή, ελέγξτε ότι στέλνει και το ενδιάμεσο πιστοποιητικό του.
 error.serverCertificateChanged	Το πιστοποιητικό αυτού του διακομιστή άλλαξε από τότε που το εμπιστευτήκατε. Αν δεν το περιμένατε, μη συνεχίσετε. Ελέγξτε το στις ρυθμίσεις του NextExplorer, στην ενότητα Διακομιστής.
 error.accountsSignedOutHint	Η συνεδρία σας στο %@ έληξε
 error.refreshFailed	Η ανανέωση απέτυχε

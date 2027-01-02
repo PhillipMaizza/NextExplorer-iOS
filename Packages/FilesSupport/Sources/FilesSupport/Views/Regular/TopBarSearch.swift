@@ -105,9 +105,9 @@ public struct TopBarSearch: View {
         }
         .contentShape(Capsule())
         .onTapGesture { isFocused = true }
-        .onChange(of: text.wrappedValue) { _, newText in
-            guard newText != typedText else { return }
-            typedText = newText
+        .onChange(of: text.wrappedValue) {
+            guard text.wrappedValue != typedText else { return }
+            typedText = text.wrappedValue
             isFocused = false
         }
         .searchFocusLine(isFocused: isFocused)

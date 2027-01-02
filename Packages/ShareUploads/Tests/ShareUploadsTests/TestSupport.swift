@@ -150,7 +150,6 @@ final class Counter: Sendable {
 struct Harness {
     let root: URL
     let defaults: UserDefaults
-    let suite: String
     let recorder = RecordingNotifier()
     let starter = RecordingStarter()
     let clock = Clock()
@@ -168,15 +167,14 @@ struct Harness {
         root = FileManager.default.temporaryDirectory
             .appendingPathComponent("ShareUploadsHarness-\(TestID.uuid().uuidString)")
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
-        suite = TestID.defaultsSuite()
-        guard let suiteDefaults = UserDefaults(suiteName: suite) else { throw CocoaError(.fileReadUnknown) }
-        defaults = suiteDefaults
+        let defaults = InMemoryDefaults()
+        self.defaults = defaults
         let clock = clock
         uploader = BackgroundUploader(
             root: root,
             notifier: recorder.notifier,
             notifications: center.center,
-            defaults: suiteDefaults,
+            defaults: defaults,
             now: { clock.now },
             availableCapacity: availableCapacity,
             deferredUploads: deferredUploads,
@@ -190,7 +188,6 @@ struct Harness {
 
     func tearDown() {
         try? FileManager.default.removeItem(at: root)
-        defaults.removePersistentDomain(forName: suite)
     }
 
     static let credentials = SessionCredentials(

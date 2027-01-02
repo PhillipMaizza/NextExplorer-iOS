@@ -1737,7 +1737,7 @@ dialog.leaveAsIs	Zo laten
 dialog.dontDownload	Niet downloaden
 dialog.keepCurrent	Huidige versie behouden
 dialog.keepCertificate	Certificaat behouden
-error.serverCertificateNotTrusted	Het certificaat van deze server wordt niet vertrouwd. Controleer het in de instellingen van NextExplorer, onder Server.
+error.serverCertificateNotTrusted	Het certificaat van deze server wordt niet vertrouwd. Controleer het in de instellingen van NextExplorer, onder Server. Als je de server beheert, controleer dan of die ook het tussenliggende certificaat meestuurt.
 error.serverCertificateChanged	Het certificaat van deze server is gewijzigd sinds je het vertrouwde. Ga niet verder als je dit niet verwachtte. Controleer het in de instellingen van NextExplorer, onder Server.
 error.accountsSignedOutHint	Je sessie op %@ is beëindigd
 error.refreshFailed	Vernieuwen mislukt

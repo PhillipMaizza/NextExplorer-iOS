@@ -134,10 +134,8 @@ struct AccountCacheWipeTests {
     }
 
     @Test("an account left pending by a killed run is wiped by the next launch's pass")
-    func pendingAccountSurvivesARestart() throws {
-        let suite = TestID.defaultsSuite()
-        let defaults = try #require(UserDefaults(suiteName: suite))
-        defer { defaults.removePersistentDomain(forName: suite) }
+    func pendingAccountSurvivesARestart() {
+        let defaults = InMemoryDefaults()
         let directory = DirectoryCacheStore.inMemory()
         makeWipe(directory: directory, pending: .persisted(in: defaults))(TestAccountID.alice)
         directory.bound(to: TestAccountID.alice).write(
@@ -157,10 +155,8 @@ struct AccountCacheWipeTests {
     }
 
     @Test("listing the same account twice keeps one entry")
-    func pendingListHasNoDuplicates() throws {
-        let suite = TestID.defaultsSuite()
-        let defaults = try #require(UserDefaults(suiteName: suite))
-        defer { defaults.removePersistentDomain(forName: suite) }
+    func pendingListHasNoDuplicates() {
+        let defaults = InMemoryDefaults()
         let pending = PendingAccountWipes.persisted(in: defaults)
         pending.add(TestAccountID.alice)
         pending.add(TestAccountID.alice)

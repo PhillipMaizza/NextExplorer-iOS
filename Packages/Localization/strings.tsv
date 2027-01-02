@@ -1041,7 +1041,7 @@ error.server	The server ran into a problem (%lld).
 error.forbidden	You don’t have permission to do that.
 error.clientCertificateRequired	This server needs a client certificate. Add one in Settings.
 error.clientCertificateRejected	The server refused your client certificate.
-error.serverCertificateNotTrusted	This server’s certificate is not trusted. Review it in NextExplorer’s settings, under Server.
+error.serverCertificateNotTrusted	This server’s certificate is not trusted. Review it in NextExplorer’s settings, under Server. If you run the server, check that it also sends its intermediate certificate.
 error.serverCertificateChanged	This server’s certificate changed since you trusted it. If you didn’t expect that, don’t continue. Review it in NextExplorer’s settings, under Server.
 
 # ---- lock ----

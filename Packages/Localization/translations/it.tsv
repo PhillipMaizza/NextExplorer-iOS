@@ -1737,7 +1737,7 @@ dialog.leaveAsIs	Lascia così
 dialog.dontDownload	Non scaricare
 dialog.keepCurrent	Mantieni la versione attuale
 dialog.keepCertificate	Mantieni certificato
-error.serverCertificateNotTrusted	Il certificato di questo server non è attendibile. Controllalo nelle impostazioni di NextExplorer, in Server.
+error.serverCertificateNotTrusted	Il certificato di questo server non è attendibile. Controllalo nelle impostazioni di NextExplorer, in Server. Se gestisci il server, controlla che invii anche il certificato intermedio.
 error.serverCertificateChanged	Il certificato di questo server è cambiato da quando lo hai autorizzato. Se non te lo aspettavi, non continuare. Controllalo nelle impostazioni di NextExplorer, in Server.
 error.accountsSignedOutHint	La tua sessione è terminata su %@
 error.refreshFailed	Impossibile aggiornare

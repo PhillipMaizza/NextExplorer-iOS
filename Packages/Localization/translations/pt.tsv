@@ -1737,7 +1737,7 @@ dialog.leaveAsIs	Deixar como está
 dialog.dontDownload	Não transferir
 dialog.keepCurrent	Manter a versão atual
 dialog.keepCertificate	Manter certificado
-error.serverCertificateNotTrusted	O certificado deste servidor não é fidedigno. Reveja-o nas definições do NextExplorer, em Servidor.
+error.serverCertificateNotTrusted	O certificado deste servidor não é fidedigno. Reveja-o nas definições do NextExplorer, em Servidor. Se gere o servidor, verifique se este também envia o certificado intermédio.
 error.serverCertificateChanged	O certificado deste servidor mudou desde que confiou nele. Se não esperava isto, não continue. Reveja-o nas definições do NextExplorer, em Servidor.
 error.accountsSignedOutHint	A sua sessão terminou em %@
 error.refreshFailed	Não foi possível atualizar

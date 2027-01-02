@@ -81,9 +81,10 @@ CACHE_PATH="$HOME/Library/Caches/nextplorer-compilation"
 CACHE_LIMIT_KB=$((15 * 1024 * 1024))
 CACHE=(COMPILATION_CACHE_ENABLE_CACHING=YES COMPILATION_CACHE_CAS_PATH="$CACHE_PATH")
 
-# Xcode never shrinks a cache at a custom path.
+# Xcode never shrinks a cache at a custom path. Left alone while a build, of any checkout, may be using it.
 trim_cache() {
   [ -d "$CACHE_PATH" ] || return 0
+  if pgrep -xq xcodebuild; then return 0; fi
   if [ "$(du -sk "$CACHE_PATH" | cut -f1)" -gt "$CACHE_LIMIT_KB" ]; then rm -rf "$CACHE_PATH"; fi
 }
 

@@ -161,9 +161,9 @@ extension AppSuites {
 
         @Test("Signing the last locked account out wipes it and returns to the login screen")
         func signOutFromLock() async {
-            @Dependency(\.defaultAppStorage) var defaults
+            let defaults = InMemoryDefaults()
             defaults.set(true, forKey: AppStorageKeys.preferOfflineMedia)
-            let store = makeStore(lockedState(), sessions: [])
+            let store = makeStore(lockedState(), sessions: []) { $0.defaultAppStorage = defaults }
 
             await store.send(.destination(.locked(.delegate(.signOutRequested))))
             await store.receive(\.lockedAccountSignedOut) {

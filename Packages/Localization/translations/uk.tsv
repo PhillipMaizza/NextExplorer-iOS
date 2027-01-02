@@ -1810,7 +1810,7 @@ dialog.leaveAsIs	Залишити як є
 dialog.dontDownload	Не завантажувати
 dialog.keepCurrent	Залишити поточну версію
 dialog.keepCertificate	Залишити сертифікат
-error.serverCertificateNotTrusted	Сертифікат цього сервера не є довіреним. Перевірте його в налаштуваннях NextExplorer, у розділі «Сервер».
+error.serverCertificateNotTrusted	Сертифікат цього сервера не є довіреним. Перевірте його в налаштуваннях NextExplorer, у розділі «Сервер». Якщо ви керуєте сервером, перевірте, чи надсилає він також проміжний сертифікат.
 error.serverCertificateChanged	Сертифікат цього сервера змінився, відколи ви йому довірилися. Якщо ви цього не очікували, не продовжуйте. Перевірте його в налаштуваннях NextExplorer, у розділі «Сервер».
 error.accountsSignedOutHint	Ваш сеанс на %@ завершено
 error.refreshFailed	Не вдалося оновити

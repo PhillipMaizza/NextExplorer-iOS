@@ -207,18 +207,13 @@ struct DeferredUploadsTests {
     private static let overlappingRounds = 2000
 
     @Test("Two refusals learned together keep the lower limit")
-    func refusalsLearnedTogetherKeepTheLowerLimit() throws {
-        let suite = TestID.defaultsSuite()
-        let defaults = try #require(UserDefaults(suiteName: suite))
-        defer { defaults.removePersistentDomain(forName: suite) }
+    func refusalsLearnedTogetherKeepTheLowerLimit() {
         let server = Harness.credentials.serverBaseURL
         let sizes = [60, 40].map { Int64($0 * UploadSettings.bytesPerMiB) }
         let wrongRounds = (0 ..< Self.overlappingRounds).filter { _ in
-            defaults.removePersistentDomain(forName: suite)
+            let defaults = InMemoryDefaults()
             DispatchQueue.concurrentPerform(iterations: sizes.count) { index in
-                UserDefaults(suiteName: suite).map {
-                    DeferredUploads.learnRefusal(ofBytes: sizes[index], serverURL: server, defaults: $0)
-                }
+                DeferredUploads.learnRefusal(ofBytes: sizes[index], serverURL: server, defaults: defaults)
             }
             return DeferredUploads.directLimitBytes(for: server, defaults: defaults) != sizes[1] / 2
         }
@@ -228,9 +223,7 @@ struct DeferredUploadsTests {
 
     @Test("A refused size lowers the limit for that server only, never below the proxy floor")
     func learnedLimit() throws {
-        let suite = TestID.defaultsSuite()
-        let defaults = try #require(UserDefaults(suiteName: suite))
-        defer { defaults.removePersistentDomain(forName: suite) }
+        let defaults = InMemoryDefaults()
         let server = Harness.credentials.serverBaseURL
         let other = try #require(URL(string: TestHost.otherServerURLString))
         let mebibyte = Int64(UploadSettings.bytesPerMiB)

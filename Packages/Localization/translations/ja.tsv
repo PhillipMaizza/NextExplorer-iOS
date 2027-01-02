@@ -1692,7 +1692,7 @@ dialog.leaveAsIs	そのままにする
 dialog.dontDownload	ダウンロードしない
 dialog.keepCurrent	現在のバージョンを残す
 dialog.keepCertificate	証明書を残す
-error.serverCertificateNotTrusted	このサーバの証明書は信頼されていません。NextExplorerの設定の“サーバ”で確認してください。
+error.serverCertificateNotTrusted	このサーバの証明書は信頼されていません。NextExplorerの設定の“サーバ”で確認してください。サーバを管理している場合は、中間証明書も送信されているか確認してください。
 error.serverCertificateChanged	このサーバの証明書は、信頼した後に変更されています。心当たりがない場合は続けないでください。NextExplorerの設定の“サーバ”で確認してください。
 error.accountsSignedOutHint	%@でのセッションが終了しました
 error.refreshFailed	更新できませんでした

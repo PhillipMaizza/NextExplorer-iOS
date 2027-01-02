@@ -1721,7 +1721,7 @@ dialog.leaveAsIs	Jätä ennalleen
 dialog.dontDownload	Älä lataa
 dialog.keepCurrent	Säilytä nykyinen versio
 dialog.keepCertificate	Säilytä varmenne
-error.serverCertificateNotTrusted	Tämän palvelimen varmenteeseen ei luoteta. Tarkista se NextExplorerin asetusten Palvelin-kohdasta.
+error.serverCertificateNotTrusted	Tämän palvelimen varmenteeseen ei luoteta. Tarkista se NextExplorerin asetusten Palvelin-kohdasta. Jos ylläpidät palvelinta, tarkista, että se lähettää myös välivarmenteensa.
 error.serverCertificateChanged	Tämän palvelimen varmenne on muuttunut sen jälkeen, kun luotit siihen. Jos et odottanut sitä, älä jatka. Tarkista se NextExplorerin asetusten Palvelin-kohdasta.
 error.accountsSignedOutHint	Istuntosi palvelimella %@ päättyi
 error.refreshFailed	Päivittäminen epäonnistui
