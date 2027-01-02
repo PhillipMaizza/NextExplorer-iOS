@@ -302,7 +302,6 @@ jobs:
           {
             echo "DERIVED_DATA=${RUNNER_TEMP}/DerivedData"
             echo "SPM_CHECKOUTS=${RUNNER_TEMP}/SourcePackages"
-            echo "RELEASE_CACHE=${RUNNER_TEMP}/ReleaseCompilationCache"
           } >> "${GITHUB_ENV}"
 
       - name: Restore SwiftPM checkouts
@@ -346,6 +345,52 @@ jobs:
             -clonedSourcePackagesDirPath "${SPM_CHECKOUTS}" \
             -onlyUsePackageVersionsFromResolvedFile \
             -enableCodeCoverage NO
+
+      - name: Save DerivedData
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            ${{ env.DERIVED_DATA }}
+            !${{ env.DERIVED_DATA }}/Logs
+            !${{ env.DERIVED_DATA }}/Index.noindex
+          key: deriveddata-mac-xcode${{ steps.xcode.outputs.version }}-${{ hashFiles('**/Package.resolved') }}-${{ github.sha }}
+
+  # Beside the Mac tests, not after them: the two share no build output. No file times or full history
+  # here, since the compilation cache compares contents.
+  mac-release-build:
+    name: Mac Release build
+    needs: changes
+    if: needs.changes.outputs.mac == 'true'
+    runs-on: xcode-27
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set build folders
+        run: |
+          {
+            echo "SPM_CHECKOUTS=${RUNNER_TEMP}/SourcePackages"
+            echo "RELEASE_CACHE=${RUNNER_TEMP}/ReleaseCompilationCache"
+          } >> "${GITHUB_ENV}"
+
+      - name: Restore SwiftPM checkouts
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ env.SPM_CHECKOUTS }}
+          key: spm-${{ runner.os }}-${{ hashFiles('**/Package.resolved') }}
+          restore-keys: spm-${{ runner.os }}-
+
+      - name: Select Xcode
+        id: xcode
+        uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
+        with:
+          xcode-version: latest-stable
+
+      - name: Trust Swift package macros
+        run: defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
 
       # The Release build starts from an empty DerivedData, so this cache is all it can reuse. It has
       # its own folder: shared with the Debug builds it outgrew its limit and was deleted on every run.
@@ -394,21 +439,11 @@ jobs:
           path: ${{ env.RELEASE_CACHE }}
           key: release-cache-xcode${{ steps.xcode.outputs.version }}-${{ github.sha }}
 
-      - name: Save DerivedData
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        uses: actions/cache/save@v6
-        with:
-          path: |
-            ${{ env.DERIVED_DATA }}
-            !${{ env.DERIVED_DATA }}/Logs
-            !${{ env.DERIVED_DATA }}/Index.noindex
-          key: deriveddata-mac-xcode${{ steps.xcode.outputs.version }}-${{ hashFiles('**/Package.resolved') }}-${{ github.sha }}
-
   # After the saves, so a newer copy exists before an older one goes. Its own job, because only this
   # one may delete caches.
   delete-superseded-caches:
     name: Delete superseded caches
-    needs: [build-and-test, mac-build-and-test]
+    needs: [build-and-test, mac-build-and-test, mac-release-build]
     if: always() && github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
