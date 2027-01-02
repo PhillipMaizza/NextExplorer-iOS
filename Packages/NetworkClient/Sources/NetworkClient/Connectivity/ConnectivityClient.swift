@@ -60,14 +60,14 @@ extension ConnectivityClient: DependencyKey {
             monitor.pathUpdateHandler = { [weak self] path in
                 guard let self else { return }
                 let online = path.status == .satisfied
-                let sinks = state.withLock { state in
+                state.withLock { state in
                     let changed = online != state.isOnline
                     state.isOnline = online
                     state.isMetered = path.isExpensive || path.isConstrained
-                    return changed ? Array(state.continuations.values) : []
-                }
-                for sink in sinks {
-                    sink.yield(online)
+                    guard changed else { return }
+                    for continuation in state.continuations.values {
+                        continuation.yield(online)
+                    }
                 }
             }
             monitor.start(queue: queue)
@@ -84,11 +84,10 @@ extension ConnectivityClient: DependencyKey {
         func stream() -> AsyncStream<Bool> {
             AsyncStream { continuation in
                 let id = UUID()
-                let current = state.withLock { state in
+                state.withLock { state in
                     state.continuations[id] = continuation
-                    return state.isOnline
+                    continuation.yield(state.isOnline)
                 }
-                continuation.yield(current)
                 continuation.onTermination = { [weak self] _ in
                     self?.state.withLock { $0.continuations[id] = nil }
                 }

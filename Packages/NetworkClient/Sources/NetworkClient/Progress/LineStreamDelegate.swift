@@ -12,13 +12,13 @@ final class LineStreamDelegate: NSObject, URLSessionDataDelegate, Sendable {
     }
 
     private let received = Mutex(Received())
-    private let onLine: @Sendable (Data) -> Void
+    private let onLine: (@Sendable (Data) -> Void)?
     private let maxBytes: Int
     private let finish: @Sendable (Result<(Data, URLResponse?), any Error>) -> Void
 
     init(
         maxBytes: Int,
-        onLine: @escaping @Sendable (Data) -> Void,
+        onLine: (@Sendable (Data) -> Void)? = nil,
         finish: @escaping @Sendable (Result<(Data, URLResponse?), any Error>) -> Void
     ) {
         self.maxBytes = maxBytes
@@ -35,6 +35,7 @@ final class LineStreamDelegate: NSObject, URLSessionDataDelegate, Sendable {
                 dataTask.cancel()
                 return
             }
+            guard let onLine else { return }
             while let newline = state.body[state.lineStart...].firstIndex(of: UInt8(ascii: "\n")) {
                 onLine(Data(state.body[state.lineStart ..< newline]))
                 state.lineStart = newline + 1

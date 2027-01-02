@@ -99,82 +99,58 @@ struct LiveNetwork: Sendable {
         return (stableURL, httpResponse)
     }
 
-    func streamToFile(
-        _ request: URLRequest, using downloadSession: ReplaceableSession
-    ) async throws -> (URL, HTTPURLResponse) {
-        let temporaryURL: URL
-        let response: URLResponse
-        do {
-            (temporaryURL, response) = try await downloadSession.current.download(for: request)
-        } catch {
-            throw NetworkError.from(error, url: request.url, certificates: certificates, trustedServers: trustedServers)
-        }
-        return try finishDownload(request, temporaryURL: temporaryURL, response: response)
-    }
-
     func sendInMemory(
-        _ request: URLRequest, using inMemorySession: ReplaceableSession
+        _ request: URLRequest, using session: ReplaceableSession, onLine: (@Sendable (Data) -> Void)? = nil
     ) async throws -> (Data, HTTPURLResponse) {
-        let temporaryURL: URL
-        let response: URLResponse
+        let body: Data
+        let response: URLResponse?
         do {
-            (temporaryURL, response) = try await inMemorySession.current.download(for: request)
+            (body, response) = try await run(on: session) { session, finish in
+                let task = session.dataTask(with: request)
+                task.delegate = LineStreamDelegate(maxBytes: maxInMemoryResponseBytes, onLine: onLine, finish: finish)
+                return task
+            }
         } catch {
-            throw NetworkError.from(
-                error,
-                url: request.url,
-                isMutation: NetworkClient.isMutation(request),
-                certificates: certificates,
-                trustedServers: trustedServers
-            )
+            throw networkError(error, for: request, isMutation: NetworkClient.isMutation(request))
         }
-        defer { try? FileManager.default.removeItem(at: temporaryURL) }
-        let httpResponse = try accepted(response, body: NetworkClient.prefix(of: temporaryURL), for: request)
-        let byteCount = (try? temporaryURL.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0
-        guard byteCount <= maxInMemoryResponseBytes else {
-            throw NetworkError.responseTooLarge
-        }
-        do {
-            return try (Data(contentsOf: temporaryURL), httpResponse)
-        } catch {
-            throw NetworkError.transport(error.localizedDescription)
-        }
+        return try (body, accepted(response, body: body, for: request))
     }
 
     func sendLines(
         _ request: URLRequest, onLine: @escaping @Sendable (Data) -> Void
     ) async throws -> (Data, HTTPURLResponse) {
+        try await sendInMemory(request, using: session, onLine: onLine)
+    }
+
+    private func run<Value: Sendable>(
+        on session: ReplaceableSession,
+        _ makeTask: (URLSession, @escaping @Sendable (Result<Value, any Error>) -> Void) -> URLSessionTask
+    ) async throws -> Value {
         let holder = DownloadTaskHolder()
-        let body: Data
-        let response: URLResponse?
-        do {
-            (body, response) = try await withTaskCancellationHandler {
-                try await withCheckedThrowingContinuation { continuation in
-                    let task = session.current.dataTask(with: request)
-                    task.delegate = LineStreamDelegate(maxBytes: maxInMemoryResponseBytes, onLine: onLine) {
-                        continuation.resume(with: $0)
-                    }
-                    if holder.store(task) {
-                        task.resume()
-                    } else {
-                        task.cancel()
-                    }
+        return try await withTaskCancellationHandler {
+            try await withCheckedThrowingContinuation { continuation in
+                let task = session.makeTask { makeTask($0) { continuation.resume(with: $0) } }
+                if holder.store(task) {
+                    task.resume()
+                } else {
+                    task.cancel()
                 }
-            } onCancel: {
-                holder.cancel()
             }
-        } catch let error as NetworkError {
-            throw error
-        } catch {
-            throw NetworkError.from(
+        } onCancel: {
+            holder.cancel()
+        }
+    }
+
+    private func networkError(_ error: any Error, for request: URLRequest, isMutation: Bool = false) -> any Error {
+        error is NetworkError
+            ? error
+            : NetworkError.from(
                 error,
                 url: request.url,
-                isMutation: NetworkClient.isMutation(request),
+                isMutation: isMutation,
                 certificates: certificates,
                 trustedServers: trustedServers
             )
-        }
-        return try (body, accepted(response, body: body, for: request))
     }
 
     func send(_ request: URLRequest) async throws -> (Data, HTTPURLResponse) {
@@ -200,92 +176,64 @@ struct LiveNetwork: Sendable {
     ) async throws -> (Data, HTTPURLResponse) {
         let request = NetworkClient.markingAsMutation(originalRequest)
         let data: Data
-        let response: URLResponse
+        let response: URLResponse?
         do {
-            (data, response) = try await session.current.upload(
-                for: request,
-                fromFile: bodyFileURL,
-                delegate: UploadProgressDelegate(onProgress: onProgress)
-            )
+            (data, response) = try await run(on: session) { session, finish in
+                let task = session.uploadTask(with: request, fromFile: bodyFileURL) { data, response, error in
+                    finish(error.map(Result.failure) ?? .success((data ?? Data(), response)))
+                }
+                task.delegate = UploadProgressDelegate(onProgress: onProgress)
+                return task
+            }
         } catch {
-            throw NetworkError.from(
-                error,
-                url: request.url,
-                isMutation: true,
-                certificates: certificates,
-                trustedServers: trustedServers
-            )
+            throw networkError(error, for: request, isMutation: true)
         }
         return try (data, accepted(response, body: data, for: request))
+    }
+
+    func streamToFile(
+        _ request: URLRequest,
+        using session: ReplaceableSession,
+        onProgress: (@Sendable (TransferProgress) -> Void)? = nil
+    ) async throws -> (URL, HTTPURLResponse) {
+        let observationBox = ProgressObservationBox()
+        let throttle = onProgress.map { ProgressThrottle(onProgress: $0) }
+        defer { observationBox.invalidate() }
+        do {
+            return try await run(on: session) { session, finish in
+                let task = session.downloadTask(with: request) { temporaryURL, response, error in
+                    finish(Result {
+                        if let error {
+                            throw error
+                        }
+                        guard let temporaryURL else { throw NetworkError.invalidResponse }
+                        return try finishDownload(request, temporaryURL: temporaryURL, response: response)
+                    })
+                }
+                if let throttle {
+                    observationBox.set(task.observe(\.countOfBytesReceived, options: [.new]) { task, _ in
+                        let expected = task.countOfBytesExpectedToReceive
+                        throttle.report(TransferProgress(
+                            receivedBytes: task.countOfBytesReceived,
+                            expectedBytes: expected > 0 ? expected : nil
+                        ))
+                    })
+                }
+                return task
+            }
+        } catch {
+            throw networkError(error, for: request)
+        }
     }
 
     func downloadWithProgress(
         _ request: URLRequest,
         _ onProgress: @escaping @Sendable (TransferProgress) -> Void
     ) async throws -> (URL, HTTPURLResponse) {
-        let holder = DownloadTaskHolder()
-        let observationBox = ProgressObservationBox()
-        let throttle = ProgressThrottle(onProgress: onProgress)
-        return try await withTaskCancellationHandler {
-            try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<
-                (URL, HTTPURLResponse),
-                any Error
-            >) in
-                startProgressDownload(request, holder: holder, observationBox: observationBox, throttle: throttle) {
-                    continuation.resume(with: $0)
-                }
-            }
-        } onCancel: {
-            holder.cancel()
-        }
-    }
-
-    private func startProgressDownload(
-        _ request: URLRequest,
-        holder: DownloadTaskHolder,
-        observationBox: ProgressObservationBox,
-        throttle: ProgressThrottle,
-        completion: @escaping @Sendable (Result<(URL, HTTPURLResponse), any Error>) -> Void
-    ) {
-        let task = downloadSession.current
-            .downloadTask(with: request) { temporaryURL, response, error in
-                observationBox.invalidate()
-                if let error {
-                    completion(.failure(NetworkError.from(
-                        error,
-                        url: request.url,
-                        certificates: certificates,
-                        trustedServers: trustedServers
-                    )))
-                    return
-                }
-                guard let temporaryURL else {
-                    completion(.failure(NetworkError.invalidResponse))
-                    return
-                }
-                completion(Result {
-                    try finishDownload(request, temporaryURL: temporaryURL, response: response)
-                })
-            }
-        let observation = task.observe(\.countOfBytesReceived, options: [.new]) { task, _ in
-            let expected = task.countOfBytesExpectedToReceive
-            throttle.report(TransferProgress(
-                receivedBytes: task.countOfBytesReceived,
-                expectedBytes: expected > 0 ? expected : nil
-            ))
-        }
-        observationBox.set(observation)
-        if holder.store(task) {
-            task.resume()
-        } else {
-            observationBox.invalidate()
-            task.cancel()
-        }
+        try await streamToFile(request, using: downloadSession, onProgress: onProgress)
     }
 
     func flushDownloadConnections() async {
-        await withCheckedContinuation { continuation in
-            downloadSession.current.flush { continuation.resume() }
-        }
+        await downloadSession.flush()
     }
 }

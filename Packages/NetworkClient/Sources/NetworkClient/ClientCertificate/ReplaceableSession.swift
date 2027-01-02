@@ -16,8 +16,14 @@ final class ReplaceableSession: Sendable {
         session = Mutex(URLSession(configuration: configuration, delegate: delegate, delegateQueue: nil))
     }
 
-    var current: URLSession {
-        session.withLock { $0 }
+    func makeTask<Task: URLSessionTask>(_ make: (URLSession) -> Task) -> Task {
+        session.withLock { make($0) }
+    }
+
+    func flush() async {
+        await withCheckedContinuation { continuation in
+            session.withLock { $0.flush { continuation.resume() } }
+        }
     }
 
     /// Requests already running finish on the old session; signing out (`cancelsRunningTasks`)
