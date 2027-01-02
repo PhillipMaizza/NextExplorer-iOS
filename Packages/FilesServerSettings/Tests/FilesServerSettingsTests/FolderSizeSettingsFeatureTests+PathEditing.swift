@@ -170,7 +170,7 @@ extension FolderSizeSettingsFeatureTests {
         await store.send(.saveButtonTapped) { $0.phase = .saving }
         await store.receive(.saveResponse(.failure(.server(statusCode: 500)), replacesPaths: true)) {
             $0.phase = .loaded
-            $0.errorMessage = L10n.Error.server(500)
+            $0.failure = .save(L10n.Error.server(500))
         }
 
         #expect(store.state.isDirty)
@@ -186,7 +186,7 @@ extension FolderSizeSettingsFeatureTests {
             replacesPaths: false
         )) {
             $0.phase = .loaded
-            $0.errorMessage = L10n.Error.decoding
+            $0.failure = .save(L10n.Error.decoding)
         }
     }
 }

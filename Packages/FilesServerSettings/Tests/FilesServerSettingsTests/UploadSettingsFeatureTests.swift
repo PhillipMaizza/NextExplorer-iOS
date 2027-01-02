@@ -125,7 +125,7 @@ struct UploadSettingsFeatureTests {
         let store = store(state: loadedState(), settings: { throw FilesClientError.timedOut })
 
         await store.send(.onAppear)
-        await store.receive(\.loadResponse.failure) { $0.form.errorMessage = L10n.Error.timedOut }
+        await store.receive(\.loadResponse.failure) { $0.form.failure = .load(L10n.Error.timedOut) }
     }
 
     @Test
@@ -210,12 +210,12 @@ struct UploadSettingsFeatureTests {
     @Test
     func editingClearsAPreviousSaveError() async {
         var state = loadedState()
-        state.form.errorMessage = "Nope"
+        state.form.failure = .save("Nope")
         let store = store(state: state)
 
         await store.send(.autoFallbackChanged(true)) {
             $0.form.draft.isChunkedAutoFallback = true
-            $0.form.errorMessage = nil
+            $0.form.failure = nil
         }
     }
 
@@ -297,7 +297,7 @@ struct UploadSettingsFeatureTests {
         await store.send(.saveButtonTapped) { $0.form.phase = .saving }
         await store.receive(\.saveResponse.failure) {
             $0.form.phase = .loaded
-            $0.form.errorMessage = TestFailure.adminRequired
+            $0.form.failure = .save(TestFailure.adminRequired)
         }
 
         #expect(store.state.isDirty)
@@ -311,7 +311,7 @@ struct UploadSettingsFeatureTests {
         await store.send(.saveButtonTapped) { $0.form.phase = .saving }
         await store.receive(\.saveResponse.failure) {
             $0.form.phase = .loaded
-            $0.form.errorMessage = L10n.Error.decoding
+            $0.form.failure = .save(L10n.Error.decoding)
         }
     }
 

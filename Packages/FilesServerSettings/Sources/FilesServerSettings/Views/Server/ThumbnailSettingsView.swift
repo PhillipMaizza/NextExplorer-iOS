@@ -29,7 +29,7 @@ public struct ThumbnailSettingsView: View {
             isSaving: store.form.isSaving,
             isSaveEnabled: store.isSaveEnabled,
             isDirty: store.isDirty,
-            errorMessage: store.form.errorMessage,
+            failure: store.form.failure,
             onSave: { store.send(.saveButtonTapped) },
             onDiscard: { store.send(.discardButtonTapped) }
         ))
@@ -92,7 +92,7 @@ private extension ThumbnailSettingsFeature.State {
         state.form.loaded = loaded
         state.form.draft = loaded ?? ThumbnailSettings()
         state.form.phase = isLoading ? .loading : (unavailable ? .unavailable : (loaded != nil ? .loaded : .idle))
-        state.form.errorMessage = error
+        state.form.failure = error.map(SettingsFailure.save)
         return state
     }
 }

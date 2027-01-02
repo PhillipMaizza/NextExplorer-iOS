@@ -127,7 +127,7 @@ struct FFmpegSettingsFeatureTests {
         )
 
         await store.send(.onAppear)
-        await store.receive(\.loadResponse.failure) { $0.form.errorMessage = L10n.Error.timedOut }
+        await store.receive(\.loadResponse.failure) { $0.form.failure = .load(L10n.Error.timedOut) }
         await store.receive(\.capabilitiesResponse.success)
     }
 
@@ -176,12 +176,12 @@ struct FFmpegSettingsFeatureTests {
     @Test
     func typingClearsAShownError() async {
         var state = loadedState()
-        state.form.errorMessage = "Both paths must be absolute."
+        state.form.failure = .save("Both paths must be absolute.")
         let store = store(state: state)
 
         await store.send(.ffprobePathChanged("/p")) {
             $0.form.draft.ffprobePath = "/p"
-            $0.form.errorMessage = nil
+            $0.form.failure = nil
         }
     }
 
@@ -248,7 +248,7 @@ struct FFmpegSettingsFeatureTests {
         await store.send(.saveButtonTapped) { $0.form.phase = .saving }
         await store.receive(\.saveResponse.failure) {
             $0.form.phase = .loaded
-            $0.form.errorMessage = "Both paths must be absolute."
+            $0.form.failure = .save("Both paths must be absolute.")
         }
 
         #expect(store.state.isDirty)
@@ -262,7 +262,7 @@ struct FFmpegSettingsFeatureTests {
         await store.send(.saveButtonTapped) { $0.form.phase = .saving }
         await store.receive(\.saveResponse.failure) {
             $0.form.phase = .loaded
-            $0.form.errorMessage = L10n.Error.decoding
+            $0.form.failure = .save(L10n.Error.decoding)
         }
     }
 

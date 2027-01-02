@@ -19,7 +19,7 @@ public struct AccessRulesFeature {
         var drafts: IdentifiedArrayOf<AccessRule> = []
         public var phase: SettingsFormPhase = .idle
         /// Save failures only; a load failure lives in `phase`.
-        public var errorMessage: String?
+        public var failure: SettingsFailure?
         @Presents var editor: AccessRuleEditorFeature.State?
 
         init(serverURL: URL) {
@@ -35,7 +35,7 @@ public struct AccessRulesFeature {
             get { drafts[id: id]?.path ?? "" }
             set {
                 drafts[id: id]?.path = newValue
-                errorMessage = nil
+                failure = nil
             }
         }
 
@@ -102,7 +102,7 @@ public struct AccessRulesFeature {
             case .onAppear:
                 guard !state.isSaving else { return .none }
                 state.phase.beginReload()
-                state.errorMessage = nil
+                state.failure = nil
                 return .loadSettings(
                     filesClient,
                     serverURL: state.serverURL,
@@ -133,7 +133,7 @@ public struct AccessRulesFeature {
                 if state.loaded == nil {
                     state.phase.loadFailed(error.userMessage)
                 } else {
-                    state.errorMessage = error.userMessage
+                    state.failure = .load(error.userMessage)
                 }
                 return .none
 
@@ -145,17 +145,17 @@ public struct AccessRulesFeature {
                     isRecursive: true,
                     permission: .readOnly
                 ))
-                state.errorMessage = nil
+                state.failure = nil
                 return .none
 
             case let .removeRule(id):
                 state.drafts.remove(id: id)
-                state.errorMessage = nil
+                state.failure = nil
                 return .none
 
             case .discardButtonTapped:
                 state.drafts = state.loaded ?? []
-                state.errorMessage = nil
+                state.failure = nil
                 return .none
 
             case .saveButtonTapped:
@@ -198,7 +198,7 @@ public struct AccessRulesFeature {
                 if state.editor != nil {
                     return .send(.editor(.presented(.saveFailed(error.userMessage))))
                 }
-                state.errorMessage = error.userMessage
+                state.failure = .save(error.userMessage)
                 return .none
 
             case .delegate:
@@ -244,7 +244,7 @@ public struct AccessRulesFeature {
 
     private func save(_ rules: IdentifiedArrayOf<AccessRule>, in state: inout State) -> Effect<Action> {
         state.phase = .saving
-        state.errorMessage = nil
+        state.failure = nil
         let serverURL = state.serverURL
         let filledRules = rules.elements.filter { !$0.isBlank }
         let loaded = state.loaded?.elements ?? []

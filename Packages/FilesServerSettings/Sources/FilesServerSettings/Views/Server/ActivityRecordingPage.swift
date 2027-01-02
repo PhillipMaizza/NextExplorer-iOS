@@ -27,7 +27,7 @@ struct ActivityRecordingPage: View {
             isSaving: store.isSavingSettings,
             isSaveEnabled: store.isSaveSettingsEnabled,
             isDirty: store.isSettingsDirty,
-            errorMessage: store.settingsError,
+            failure: store.settingsError.map(SettingsFailure.save),
             onSave: { store.send(.saveSettingsButtonTapped) },
             onDiscard: { store.send(.discardSettingsButtonTapped) }
         ))

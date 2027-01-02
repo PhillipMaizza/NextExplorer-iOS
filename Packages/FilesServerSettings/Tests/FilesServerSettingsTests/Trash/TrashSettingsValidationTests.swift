@@ -73,12 +73,12 @@ struct TrashSettingsValidationTests: TrashSettingsTestSupport {
     @Test
     func editingAVersionFieldKeepsOnlyDigitsAndClearsTheError() async {
         var state = loadedState()
-        state.errorMessage = "Failed"
+        state.failure = .save("Failed")
         let store = store(state: state)
 
         await store.send(.versionFieldChanged(.dailyDays, "1x2")) {
             $0.versionsDraft.dailyDaysText = "12"
-            $0.errorMessage = nil
+            $0.failure = nil
         }
     }
 

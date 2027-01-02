@@ -15,7 +15,7 @@ struct SettingsDiscardTests {
         var form = SettingsForm(draft: loaded)
         form.saved(loaded)
         form.draft = draft
-        form.errorMessage = TestFailure.adminRequiredForSystemSettings
+        form.failure = .save(TestFailure.adminRequiredForSystemSettings)
         return form
     }
 
@@ -28,7 +28,7 @@ struct SettingsDiscardTests {
 
         await store.send(.discardButtonTapped) {
             $0.form.draft = loaded
-            $0.form.errorMessage = nil
+            $0.form.failure = nil
         }
         #expect(!store.state.isDirty)
     }
@@ -42,7 +42,7 @@ struct SettingsDiscardTests {
 
         await store.send(.discardButtonTapped) {
             $0.form.draft = loaded
-            $0.form.errorMessage = nil
+            $0.form.failure = nil
         }
         #expect(!store.state.isDirty)
     }
@@ -56,7 +56,7 @@ struct SettingsDiscardTests {
 
         await store.send(.discardButtonTapped) {
             $0.form.draft = loaded
-            $0.form.errorMessage = nil
+            $0.form.failure = nil
         }
         #expect(!store.state.isDirty)
     }
@@ -71,12 +71,12 @@ struct SettingsDiscardTests {
             AccessRule(id: "1", path: TestFolder.docs, isRecursive: true, permission: .hidden),
             AccessRule(id: "2", path: "", isRecursive: true, permission: .readOnly),
         ]
-        state.errorMessage = TestFailure.adminRequiredForSystemSettings
+        state.failure = .save(TestFailure.adminRequiredForSystemSettings)
         let store = TestStore(initialState: state) { AccessRulesFeature() }
 
         await store.send(.discardButtonTapped) {
             $0.drafts = [kept]
-            $0.errorMessage = nil
+            $0.failure = nil
         }
         #expect(!store.state.isDirty)
     }

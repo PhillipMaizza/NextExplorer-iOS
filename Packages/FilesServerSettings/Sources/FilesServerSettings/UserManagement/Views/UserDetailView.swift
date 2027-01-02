@@ -54,7 +54,7 @@ struct UserDetailView: View {
             isSaving: store.isSavingProfile,
             isSaveEnabled: store.isProfileSaveEnabled,
             isDirty: store.isProfileDirty,
-            errorMessage: store.state.failure(of: .savingProfile)?.message,
+            failure: (store.state.failure(of: .savingProfile)?.message).map(SettingsFailure.save),
             onSave: { store.send(.saveProfileButtonTapped) },
             onDiscard: { store.send(.discardProfileButtonTapped) }
         ), isShown: store.tab == .profile)

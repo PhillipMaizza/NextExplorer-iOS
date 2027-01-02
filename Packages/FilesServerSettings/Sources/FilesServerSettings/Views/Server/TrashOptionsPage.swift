@@ -83,7 +83,7 @@ extension View {
             isSaving: store.isSaving,
             isSaveEnabled: store.isSaveEnabled,
             isDirty: store.isDirty,
-            errorMessage: store.errorMessage,
+            failure: store.failure,
             onSave: { store.send(.saveButtonTapped) },
             onDiscard: { store.send(.discardButtonTapped) }
         ))

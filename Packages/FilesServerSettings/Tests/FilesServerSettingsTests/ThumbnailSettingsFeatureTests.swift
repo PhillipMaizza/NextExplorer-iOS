@@ -125,12 +125,12 @@ struct ThumbnailSettingsFeatureTests {
     @Test
     func theSwitchEditsTheDraftAndClearsAShownError() async {
         var state = loadedState()
-        state.form.errorMessage = "Nope"
+        state.form.failure = .save("Nope")
         let store = store(state: state)
 
         await store.send(.enabledChanged(false)) {
             $0.form.draft.isEnabled = false
-            $0.form.errorMessage = nil
+            $0.form.failure = nil
         }
         #expect(store.state.isDirty)
     }
@@ -164,7 +164,7 @@ struct ThumbnailSettingsFeatureTests {
         await store.send(.saveButtonTapped) { $0.form.phase = .saving }
         await store.receive(\.saveResponse.failure) {
             $0.form.phase = .loaded
-            $0.form.errorMessage = TestFailure.adminRequiredForSystemSettings
+            $0.form.failure = .save(TestFailure.adminRequiredForSystemSettings)
         }
 
         #expect(store.state.form.draft == ThumbnailSettings(quality: 30))
@@ -209,7 +209,7 @@ struct ThumbnailSettingsFeatureTests {
         let store = store(state: loadedState(draft: ThumbnailSettings(size: 123)))
 
         await store.send(.settingsResponse(.failure(.offline))) {
-            $0.form.errorMessage = L10n.Error.offline
+            $0.form.failure = .load(L10n.Error.offline)
         }
     }
 

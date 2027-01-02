@@ -217,6 +217,19 @@ struct AdminSettingsFeatureTests {
         #expect(store.state.saveFailure == nil)
     }
 
+    @Test("A page with edits that could not reload says so and never offers to save")
+    func aFailedReloadIsNotAFailedSave() {
+        var state = AdminSettingsFeature.State(serverURL: serverURL, isAdmin: true, userID: "1")
+        var thumbnails = ThumbnailSettingsFeature.State(serverURL: serverURL)
+        thumbnails.form.saved(ThumbnailSettings(isEnabled: true, size: 200, quality: 70, concurrency: 10))
+        thumbnails.form.edit { $0.size = 256 }
+        thumbnails.form.loadFailed(TestFailure.serverDown)
+        state.thumbnailSettings = thumbnails
+
+        #expect(thumbnails.form.failure?.title == L10n.Common.loadFailedTitle)
+        #expect(state.saveFailure == AdminSaveFailure(message: TestFailure.serverDown, retry: nil))
+    }
+
     @Test("The Activity log's settings error is a card only while the page itself could load", arguments: [
         (DataPhase.loaded, TestFailure.serverDown as String?),
         (.loading, nil),

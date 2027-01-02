@@ -4,7 +4,7 @@ public struct SettingsForm<Value: Equatable>: Equatable, ServerSettingsFormState
     var loaded: Value?
     var draft: Value
     public var phase: SettingsFormPhase = .idle
-    public var errorMessage: String?
+    public var failure: SettingsFailure?
 
     public var hasLoaded: Bool {
         loaded != nil
@@ -12,7 +12,7 @@ public struct SettingsForm<Value: Equatable>: Equatable, ServerSettingsFormState
 
     mutating func begin() {
         phase.beginReload()
-        errorMessage = nil
+        failure = nil
     }
 
     mutating func received(_ value: Value?, isDirty: Bool) {
@@ -31,24 +31,24 @@ public struct SettingsForm<Value: Equatable>: Equatable, ServerSettingsFormState
         if loaded == nil {
             phase.loadFailed(message)
         } else {
-            errorMessage = message
+            failure = .load(message)
         }
     }
 
     mutating func edit(_ change: (inout Value) -> Void) {
         change(&draft)
-        errorMessage = nil
+        failure = nil
     }
 
     mutating func discard() {
         guard let loaded else { return }
         draft = loaded
-        errorMessage = nil
+        failure = nil
     }
 
     mutating func saving() {
         phase = .saving
-        errorMessage = nil
+        failure = nil
     }
 
     mutating func saved(_ value: Value) {
@@ -59,6 +59,6 @@ public struct SettingsForm<Value: Equatable>: Equatable, ServerSettingsFormState
 
     mutating func saveFailed(_ message: String) {
         phase = .loaded
-        errorMessage = message
+        failure = .save(message)
     }
 }
