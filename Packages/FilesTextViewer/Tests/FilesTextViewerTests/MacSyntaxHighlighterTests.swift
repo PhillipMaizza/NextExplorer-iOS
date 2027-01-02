@@ -24,6 +24,25 @@
             #expect(!MacSyntaxHighlighter.spans(for: "const n: number = 1", language: language).isEmpty)
         }
 
+        @Test("An ordinary variable keeps the text colour; a constant and a class do not", arguments: [
+            ("js", "total = MAX_SIZE + new Foo()", "total", false),
+            ("js", "total = MAX_SIZE + new Foo()", "MAX_SIZE", true),
+            ("js", "total = MAX_SIZE + new Foo()", "Foo", true),
+            ("ts", "const total: number = 1", "total", false),
+            ("py", "total = MAX_SIZE", "total", false),
+            ("py", "total = MAX_SIZE", "MAX_SIZE", true),
+        ])
+        func identifiersAreColouredByTheirShape(
+            kind: String, source: String, word: String, isColoured: Bool
+        ) throws {
+            let language = try #require(MacSyntaxLanguage.forKind(kind))
+            let range = (source as NSString).range(of: word)
+            let colours = MacSyntaxHighlighter.spans(for: source, language: language)
+                .filter { $0.range == range }
+                .compactMap { MacSyntaxHighlighter.color(forCapture: $0.capture) }
+            #expect(!colours.isEmpty == isColoured)
+        }
+
         @Test
         func oversizedDocumentsAreNotParsed() throws {
             let language = try #require(MacSyntaxLanguage.forKind(TestKind.json))

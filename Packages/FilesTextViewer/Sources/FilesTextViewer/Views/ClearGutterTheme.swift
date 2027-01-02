@@ -7,8 +7,12 @@
     final class ClearGutterTheme: Runestone.Theme {
         private let base = DefaultTheme()
 
-        var font: UIFont {
-            base.font
+        let font: UIFont
+        let lineNumberFont: UIFont
+
+        init() {
+            font = UIFontMetrics.default.scaledFont(for: base.font)
+            lineNumberFont = UIFontMetrics.default.scaledFont(for: base.lineNumberFont)
         }
 
         var textColor: UIColor {
@@ -25,10 +29,6 @@
 
         var lineNumberColor: UIColor {
             UIColor(Color.tertiaryText)
-        }
-
-        var lineNumberFont: UIFont {
-            base.lineNumberFont
         }
 
         var selectedLineBackgroundColor: UIColor {
