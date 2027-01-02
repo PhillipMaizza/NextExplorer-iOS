@@ -103,7 +103,7 @@ extension FavoritesFeature {
             return .none
 
         case .bulkRemoveConfirmed:
-            guard !state.bulkRemovePhase.isRunning else { return .none }
+            guard state.bulkRemovePhase.isConfirming else { return .none }
             state.actionErrorMessage = nil
             return confirmBulkRemove(&state)
 

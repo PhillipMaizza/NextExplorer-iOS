@@ -121,11 +121,13 @@ struct BrowseDeleteToTrashTests {
         }
 
         await store.send(.delete(.deleteConfirmed(permanent: false))) {
+            $0.delete.deletingIDs = [photo.id]
             $0.isPerformingFileAction = true
             $0.delete.phase = .idle
             $0.delete.inFlight.insert(.fileAction)
         }
-        await store.receive(\.delete.deleteResponse.success) {
+        await store.receive(\.delete.deleteResponse) {
+            $0.delete.deletingIDs = []
             $0.isPerformingFileAction = false
             $0.delete.inFlight.remove(.fileAction)
         }
@@ -216,7 +218,7 @@ struct BrowseDeleteToTrashTests {
             $0.delete.keptDeletes = []
             $0.delete.inFlight.insert(.fileAction)
         }
-        await store.receive(\.delete.deleteResponse.success) {
+        await store.receive(\.delete.deleteResponse) {
             $0.isPerformingFileAction = false
             $0.delete.inFlight.remove(.fileAction)
         }
@@ -275,11 +277,13 @@ struct BrowseDeleteToTrashTests {
         }
 
         await store.send(.delete(.deleteConfirmed(permanent: false))) {
+            $0.delete.deletingIDs = [notes.id]
             $0.isPerformingFileAction = true
             $0.delete.phase = .idle
             $0.delete.inFlight.insert(.fileAction)
         }
-        await store.receive(\.delete.deleteResponse.success) {
+        await store.receive(\.delete.deleteResponse) {
+            $0.delete.deletingIDs = []
             $0.isPerformingFileAction = false
             $0.delete.inFlight.remove(.fileAction)
         }

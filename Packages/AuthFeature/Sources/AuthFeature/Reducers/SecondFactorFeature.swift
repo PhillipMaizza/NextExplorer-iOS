@@ -49,6 +49,7 @@ public struct SecondFactorFeature {
         case failureDisplayElapsed
         case delegate(Delegate)
 
+        @CasePathable
         public enum Delegate: Equatable, Sendable {
             case signedIn(User, URL)
             case failed(AuthClientError)

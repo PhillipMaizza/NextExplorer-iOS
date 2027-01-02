@@ -2,14 +2,11 @@ import ComposableArchitecture
 import CoreModels
 import FilesClient
 @testable import FilesServerSettings
+import FilesSupportTestSupport
 import Foundation
 import ReducerLaws
 import Testing
 import TestUtils
-
-enum LawError {
-    static let refused = FilesClientError.serverMessage(statusCode: 409, message: LawFailure.text)
-}
 
 @Suite(.isolatedDependencies)
 @MainActor

@@ -99,12 +99,14 @@ struct BrowseDeleteRequestTests {
         }
 
         await store.send(.deleteConfirmedAfterPreview(permanent: true)) {
+            $0.deletingIDs = [Constants.photo.id]
             $0.phase = .idle
             $0.inFlight = .fileAction
         }
         #expect(permanent.value.isEmpty)
         await clock.advance(by: .milliseconds(350))
-        await store.receive(\.deleteResponse.success) {
+        await store.receive(\.deleteResponse) {
+            $0.deletingIDs = []
             $0.inFlight = []
         }
         await store.receive(.delegate(.deleted(BrowseFeature.DeleteResult(removedIDs: [Constants.photo.id]))))
@@ -118,10 +120,12 @@ struct BrowseDeleteRequestTests {
         }
 
         await store.send(.deleteConfirmed(permanent: false)) {
+            $0.deletingIDs = [Constants.photo.id]
             $0.phase = .idle
             $0.inFlight = .fileAction
         }
-        await store.receive(\.deleteResponse.failure) {
+        await store.receive(\.deleteResponse) {
+            $0.deletingIDs = []
             $0.inFlight = []
         }
         await store.receive(.delegate(.failed(.offline)))

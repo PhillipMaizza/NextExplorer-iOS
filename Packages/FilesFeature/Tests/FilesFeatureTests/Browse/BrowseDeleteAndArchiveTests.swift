@@ -49,11 +49,13 @@ struct BrowseDeleteAndArchiveTests {
         }
 
         await store.send(.delete(.deleteConfirmed(permanent: false))) {
+            $0.delete.deletingIDs = [photo.id]
             $0.isPerformingFileAction = true
             $0.delete.phase = .idle
             $0.delete.inFlight.insert(.fileAction)
         }
-        await store.receive(\.delete.deleteResponse.success) {
+        await store.receive(\.delete.deleteResponse) {
+            $0.delete.deletingIDs = []
             $0.isPerformingFileAction = false
             $0.delete.inFlight.remove(.fileAction)
         }
@@ -76,11 +78,13 @@ struct BrowseDeleteAndArchiveTests {
         }
 
         await store.send(.delete(.deleteConfirmed(permanent: false))) {
+            $0.delete.deletingIDs = [photo.id]
             $0.isPerformingFileAction = true
             $0.delete.phase = .idle
             $0.delete.inFlight.insert(.fileAction)
         }
-        await store.receive(\.delete.deleteResponse.success) {
+        await store.receive(\.delete.deleteResponse) {
+            $0.delete.deletingIDs = []
             $0.isPerformingFileAction = false
             $0.delete.inFlight.remove(.fileAction)
         }
@@ -100,11 +104,13 @@ struct BrowseDeleteAndArchiveTests {
         }
 
         await store.send(.delete(.deleteConfirmed(permanent: false))) {
+            $0.delete.deletingIDs = [photo.id]
             $0.isPerformingFileAction = true
             $0.delete.phase = .idle
             $0.delete.inFlight.insert(.fileAction)
         }
-        await store.receive(\.delete.deleteResponse.failure) {
+        await store.receive(\.delete.deleteResponse) {
+            $0.delete.deletingIDs = []
             $0.isPerformingFileAction = false
             $0.delete.inFlight.remove(.fileAction)
         }
@@ -138,6 +144,7 @@ struct BrowseDeleteAndArchiveTests {
         // the list, not in the middle of the transition.
         await store.receive(.previewDismissed)
         await store.receive(\.delete.deleteConfirmedAfterPreview) {
+            $0.delete.deletingIDs = [photo.id]
             $0.isPerformingFileAction = true
             $0.delete.phase = .idle
             $0.delete.inFlight.insert(.fileAction)
@@ -149,7 +156,8 @@ struct BrowseDeleteAndArchiveTests {
         await store.receive(.delegate(.previewClosed))
         #expect(sent.value.isEmpty)
         await clock.advance(by: .milliseconds(350))
-        await store.receive(\.delete.deleteResponse.success) {
+        await store.receive(\.delete.deleteResponse) {
+            $0.delete.deletingIDs = []
             $0.isPerformingFileAction = false
             $0.delete.inFlight.remove(.fileAction)
         }

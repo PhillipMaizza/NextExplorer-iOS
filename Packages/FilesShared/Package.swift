@@ -51,6 +51,7 @@ let package = Package(
                 .product(name: "FilesSupportTestSupport", package: "FilesSupport"),
                 "Localization",
                 "TestUtils",
+                .product(name: "ReducerLaws", package: "TestUtils"),
                 .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
                 .product(name: "DependenciesTestSupport", package: "swift-dependencies"),
             ],

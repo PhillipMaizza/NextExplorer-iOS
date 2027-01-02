@@ -42,6 +42,7 @@ let package = Package(
                 "SampleData",
                 .product(name: "NXTSwiftUI", package: "NXTUtils"),
                 "TestUtils",
+                .product(name: "ReducerLaws", package: "TestUtils"),
                 "AuthFeature",
                 "ClientCertificateFeature",
                 "NetworkClient",

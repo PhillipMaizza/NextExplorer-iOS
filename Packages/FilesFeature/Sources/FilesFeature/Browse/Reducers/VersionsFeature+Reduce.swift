@@ -65,25 +65,41 @@ extension VersionsFeature {
             }
             return .none
 
+        case let .changeEnded(change):
+            state.runningChanges.remove(change)
+            return .none
+
         case let .changeSucceeded(message, fileID, isFromMenu):
             if isFromMenu || state.item?.id == fileID {
                 state.notice = state.notice.next(.success, message)
             }
             return .none
 
+        default:
+            return reduceVersionActions(&state, action)
+        }
+    }
+
+    func reduceVersionActions(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
         case let .downloadDestinationChosen(version, target, destination):
             return perform(&state, on: target) { client, serverURL, path, _ in
                 try await client.downloadVersion(serverURL, path, version.id, destination)
             }
 
         case let .pinToggled(version):
-            return perform(&state) { client, serverURL, path, _ in
+            return perform(&state, .pin(version.id)) { client, serverURL, path, _ in
                 _ = try await client.updateVersion(serverURL, path, version.id, nil, !version.isPinned)
             }
 
         case let .saveCopyButtonTapped(version, target):
             guard let folder = (target ?? state.item)?.path else { return .none }
-            return perform(&state, on: target, changesFiles: true) { client, serverURL, path, _ in
+            return perform(
+                &state,
+                .saveCopy(version.id),
+                on: target,
+                changesFiles: true
+            ) { client, serverURL, path, _ in
                 _ = try await client.copyVersion(serverURL, path, version.id, folder)
             }
 
@@ -158,6 +174,7 @@ extension VersionsFeature {
 
     func perform(
         _ state: inout State,
+        _ kind: VersionChange.Kind? = nil,
         on target: FileItem? = nil,
         changesFiles: Bool = false,
         success: String? = nil,
@@ -165,6 +182,10 @@ extension VersionsFeature {
         operation: @escaping Operation
     ) -> Effect<Action> {
         guard let serverURL = state.serverURL, let account = state.account, let file = target ?? state.item else {
+            return .none
+        }
+        let change = kind.map { VersionChange(kind: $0, fileID: file.id) }
+        if let change, !state.runningChanges.insert(change).inserted {
             return .none
         }
         let isFromMenu = target != nil
@@ -194,6 +215,9 @@ extension VersionsFeature {
                     fileID: file.id,
                     isFromMenu: isFromMenu
                 ))
+            }
+            if let change {
+                await send(.changeEnded(change))
             }
         }
     }

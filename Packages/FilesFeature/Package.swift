@@ -90,6 +90,7 @@ let package = Package(
                 .product(name: "NXTAppKit", package: "NXTUtils", condition: .when(platforms: [.macOS])),
                 "FilesPermissions",
                 "TestUtils",
+                .product(name: "ReducerLaws", package: "TestUtils"),
                 "FilesFeature",
                 .product(name: "FilesArchiveReader", package: "FilesArchiveReader"),
                 .product(name: "FilesPreview", package: "FilesPreview"),

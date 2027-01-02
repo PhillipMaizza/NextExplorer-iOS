@@ -23,7 +23,12 @@ struct ReducerLawsTests {
     }
 
     private var stale: StaleAnswerLaw<Sample> {
-        StaleAnswerLaw<Sample>(state: Sample.State(), start: [.opened(1)], then: [.opened(2)]) { values, held in
+        StaleAnswerLaw<Sample>(
+            \.loaded,
+            state: Sample.State(),
+            start: [.opened(1)],
+            then: [.opened(2)]
+        ) { values, held in
             values[SampleCall.self] = SampleCall { _ in try await held() }
         }
     }

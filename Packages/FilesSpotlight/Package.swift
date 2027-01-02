@@ -45,6 +45,7 @@ let package = Package(
                 "FolderPickerFeature",
                 "Localization",
                 "TestUtils",
+                .product(name: "ReducerLaws", package: "TestUtils"),
                 .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
             ],
             swiftSettings: [.swiftLanguageMode(.v6)]

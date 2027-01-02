@@ -4,6 +4,7 @@ import Testing
 public struct StaleAnswerLaw<Feature: Reducer>: Sendable, CustomTestStringConvertible
     where Feature.State: Equatable, Feature.Action: CasePathable & Sendable
 {
+    private let answer: @Sendable () -> PartialCaseKeyPath<Feature.Action>
     private let state: @Sendable () -> Feature.State
     private let start: [Feature.Action]
     private let moveOn: [Feature.Action]
@@ -14,11 +15,13 @@ public struct StaleAnswerLaw<Feature: Reducer>: Sendable, CustomTestStringConver
     }
 
     public init(
+        _ answer: @autoclosure @escaping @Sendable () -> PartialCaseKeyPath<Feature.Action>,
         state: @autoclosure @escaping @Sendable () -> Feature.State,
         start: [Feature.Action],
         then moveOn: [Feature.Action],
         call: @escaping @Sendable (inout DependencyValues, HeldCall) -> Void
     ) {
+        self.answer = answer
         self.state = state
         self.start = start
         self.moveOn = moveOn
@@ -31,6 +34,13 @@ public struct StaleAnswerLaw<Feature: Reducer>: Sendable, CustomTestStringConver
     ) async {
         let unused = HeldCall()
         unused.answer()
+        let waited = RecordedStore(state(), feature()) { call(&$0, unused) }
+        await waited.send(start).value
+        #expect(
+            waited.received(answer()),
+            "the answer to \(actionName(start.last)) never comes back",
+            sourceLocation: sourceLocation
+        )
         let expected = RecordedStore(state(), feature()) { call(&$0, unused) }
         await expected.send(moveOn).value
 

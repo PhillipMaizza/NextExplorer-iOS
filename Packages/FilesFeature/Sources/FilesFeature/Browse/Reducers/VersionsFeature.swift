@@ -13,6 +13,7 @@ public struct VersionsFeature {
         var histories: [FileItem.ID: FileVersionHistory] = [:]
         var isServerEnabled = false
         var failedLoads: Set<FileItem.ID> = []
+        var runningChanges: Set<VersionChange> = []
         var revealRequest: FileItem.ID?
         var dialog: VersionsDialog?
         @Presents var replacePicker: DestinationPickerFeature.State?
@@ -159,6 +160,7 @@ public struct VersionsFeature {
             serverURL: URL,
             account: String
         )
+        case changeEnded(VersionChange)
         case changeSucceeded(String, fileID: FileItem.ID, isFromMenu: Bool)
         case changeFailed(String, fileID: FileItem.ID, isFromMenu: Bool)
         case delegate(Delegate)

@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import FilesClient
 @testable import FilesServerSettings
+import FilesSupportTestSupport
 import Foundation
 import ReducerLaws
 import Testing
@@ -65,6 +66,7 @@ struct UserLawTests {
 
     @Test("What was asked for the last user says nothing about the one now open", arguments: [
         StaleAnswerLaw<UserDetailFeature>(
+            \.profileResponse,
             state: detail { $0.editDisplayName = TestUser.janeName },
             start: [.saveProfileButtonTapped],
             then: [.switchedTo(bob, otherUsers: [alice], isOwnAccount: false)]
@@ -75,6 +77,7 @@ struct UserLawTests {
             }
         },
         StaleAnswerLaw<UserDetailFeature>(
+            \.volumes.volumesResponse,
             state: detail(),
             start: [.volumes(.load)],
             then: [.switchedTo(bob, otherUsers: [alice], isOwnAccount: false)]

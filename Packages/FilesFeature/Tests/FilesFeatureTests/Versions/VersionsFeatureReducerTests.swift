@@ -108,11 +108,14 @@ struct VersionsFeatureReducerTests {
             $0.filesClient.fetchVersions = { _, _ in history }
         }
 
-        await store.send(.saveCopyButtonTapped(VersionsFeatureTests.sampleVersion, of: target))
+        await store.send(.saveCopyButtonTapped(VersionsFeatureTests.sampleVersion, of: target)) {
+            $0.runningChanges = [.init(kind: .saveCopy(VersionsFeatureTests.sampleVersion.id), fileID: target.id)]
+        }
         await store.receive(\.delegate.filesChanged)
         await store.receive(\.changeRefreshed) {
             $0.histories[target.id] = history
         }
+        await store.receive(\.changeEnded) { $0.runningChanges = [] }
     }
 
     @Test

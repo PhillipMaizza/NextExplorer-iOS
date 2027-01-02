@@ -163,6 +163,7 @@ extension SharedFeature {
             return .none
 
         case let .deleteButtonTapped(share):
+            guard !state.deletingIDs.contains(share.id) else { return .none }
             state.deleteConfirmationShare = share
             return .none
 

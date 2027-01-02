@@ -35,6 +35,7 @@ let package = Package(
             name: "FolderPickerFeatureTests",
             dependencies: [
                 "TestUtils",
+                .product(name: "ReducerLaws", package: "TestUtils"),
                 "FolderPickerFeature",
                 .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
             ],
