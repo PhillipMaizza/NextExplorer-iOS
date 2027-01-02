@@ -50,18 +50,30 @@ extension TrashItem {
 extension [TrashItem] {
     /// Ordered by `option` in `direction`; items that tie keep a stable order by name.
     func sorted(by option: TrashSortOption, _ direction: SortDirection) -> [TrashItem] {
-        sorted { lhs, rhs in
-            let order: ComparisonResult = switch option {
-            case .name: .orderedSame
-            case .size: Self.compare(lhs.sortSize, rhs.sortSize)
-            case .deletedOn: Self.compare(lhs.sortDeletedAt, rhs.sortDeletedAt)
-            case .removed: Self.compare(lhs.sortExpiresAt, rhs.sortExpiresAt)
-            case .location: lhs.sortLocation.localizedStandardCompare(rhs.sortLocation)
-            case .deletedBy: lhs.sortDeletedBy.localizedStandardCompare(rhs.sortDeletedBy)
-            }
-            let resolved = order == .orderedSame ? lhs.name.localizedStandardCompare(rhs.name) : order
-            return direction == .ascending ? resolved == .orderedAscending : resolved == .orderedDescending
+        switch option {
+        case .name: sorted(direction, key: { _ in 0 }, compare: Self.compare)
+        case .size: sorted(direction, key: \.sortSize, compare: Self.compare)
+        case .deletedOn: sorted(direction, key: \.sortDeletedAt, compare: Self.compare)
+        case .removed: sorted(direction, key: \.sortExpiresAt, compare: Self.compare)
+        case .location: sorted(direction, key: \.sortLocation) { $0.localizedStandardCompare($1) }
+        case .deletedBy: sorted(direction, key: \.sortDeletedBy) { $0.localizedStandardCompare($1) }
         }
+    }
+
+    private func sorted<Key>(
+        _ direction: SortDirection,
+        key: (TrashItem) -> Key,
+        compare: (Key, Key) -> ComparisonResult
+    ) -> [TrashItem] {
+        let keys = map(key)
+        let wanted = direction == .ascending ? ComparisonResult.orderedAscending : .orderedDescending
+        return indices
+            .sorted { lhs, rhs in
+                let order = compare(keys[lhs], keys[rhs])
+                guard order == .orderedSame else { return order == wanted }
+                return self[lhs].name.localizedStandardCompare(self[rhs].name) == wanted
+            }
+            .map { self[$0] }
     }
 
     private static func compare<Value: Comparable>(_ lhs: Value, _ rhs: Value) -> ComparisonResult {

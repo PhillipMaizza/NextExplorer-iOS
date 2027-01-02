@@ -81,6 +81,16 @@ struct TrashSortAndSelectionTests {
         #expect(store.state.displayedItems.map(\.id) == ["d", "p"])
     }
 
+    @Test("Items with the same value go by name, in the chosen direction", arguments: [
+        TrashSortOption.size, .deletedOn, .location, .deletedBy, .removed,
+    ])
+    func equalValuesGoByName(option: TrashSortOption) {
+        let items = [TestFile.bText, TestFile.dText, TestFile.aText].map { TrashItem(id: $0, name: $0) }
+
+        #expect(items.sorted(by: option, .ascending).map(\.name) == [TestFile.aText, TestFile.bText, TestFile.dText])
+        #expect(items.sorted(by: option, .descending).map(\.name) == [TestFile.dText, TestFile.bText, TestFile.aText])
+    }
+
     @Test("Searching keeps the items whose name holds the term, in the list's order")
     func searchFiltersByName() async {
         let store = store()
