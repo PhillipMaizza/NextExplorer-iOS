@@ -26,6 +26,13 @@ public struct ChangePasswordView: View {
         case current
         case new
         case confirmation
+
+        static func first(in mode: ChangePasswordFeature.Mode) -> Self {
+            switch mode {
+            case .change: .current
+            case .add: .new
+            }
+        }
     }
 
     public init(store: StoreOf<ChangePasswordFeature>) {
@@ -97,7 +104,7 @@ public struct ChangePasswordView: View {
             }
         }
         .scrollDismissesKeyboard(.interactively)
-        .onAppear { field = store.mode == .change ? .current : .new }
+        .onAppear { field = .first(in: store.mode) }
     }
 
     private var newPasswordErrorText: String? {

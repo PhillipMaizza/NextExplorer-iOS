@@ -255,6 +255,7 @@ extension BrowseFeature {
         let serverURL = state.serverURL
         let cacheScope = state.cacheScope
         return .merge(
+            .send(.delegate(.serverFeaturesLoaded(features))),
             .run { _ in
                 func save(_ namespace: String, _ value: some Encodable) {
                     ListCache.save(jsonCacheStore, namespace, serverURL: serverURL, scope: cacheScope, value: value)

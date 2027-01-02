@@ -8,6 +8,44 @@ import Testing
 import TestUtils
 
 extension TwoFactorFeatureTests {
+    @Test("A slow status check from a dropped confirmation never replaces the recovery codes a retry brought")
+    func aLateStatusKeepsTheRecoveryCodes() async {
+        let statusGate = AsyncGate()
+        let attempts = LockIsolated(0)
+        let store = makeStore(
+            phase: .enrolling(setup),
+            status: {
+                try await statusGate.wait()
+                return TwoFactorStatus(isEnabled: true, recoveryCodesLeft: 2)
+            },
+            confirm: { [codes] in
+                if attempts.withValue({ $0 += 1; return $0 }) == 1 {
+                    throw FilesClientError.offline
+                }
+                return codes
+            },
+            initial: { $0.code = TestAccount.totpCode }
+        )
+
+        await store.send(.confirmButtonTapped) { $0.isWorking = true }
+        await store.receive(\.confirmResponse.failure) {
+            $0.isWorking = false
+            $0.errorMessage = L10n.Error.offline
+        }
+        await store.send(.confirmButtonTapped) {
+            $0.isWorking = true
+            $0.errorMessage = nil
+        }
+        await store.receive(\.confirmResponse.success) {
+            $0.isWorking = false
+            $0.code = ""
+            $0.phase = .showingRecoveryCodes(codes)
+        }
+        statusGate.open()
+        await store.finish()
+        #expect(store.state.phase == .showingRecoveryCodes(codes))
+    }
+
     @Test
     func aPasswordTypedWithNoPromptOpenIsDropped() async {
         let store = makeStore(phase: .on(recoveryCodesLeft: 1), replace: { [codes] in codes })

@@ -114,6 +114,13 @@ public struct ClientCertificateFeature {
             case chooseFile
             case replace
             case install
+
+            var action: Action {
+                switch self {
+                case .install: .installButtonTapped
+                case .chooseFile, .replace: .chooseFileButtonTapped
+                }
+            }
         }
 
         var confirmButton: ConfirmButton {

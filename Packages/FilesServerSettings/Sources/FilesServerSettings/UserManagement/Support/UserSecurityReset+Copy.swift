@@ -24,6 +24,20 @@ extension UserSecurityReset {
         }
     }
 
+    var buttonRole: ButtonRole? {
+        switch self {
+        case .passkeys: .destructive
+        case .lock, .twoFactor: nil
+        }
+    }
+
+    var alertIcon: DSAlertIcon {
+        switch self {
+        case .passkeys: .delete
+        case .lock, .twoFactor: .lock
+        }
+    }
+
     /// Confirmation title; a lock release never asks, so it has none.
     var confirmTitle: String? {
         switch self {
@@ -111,7 +125,7 @@ func removeUserAlert(store: StoreOf<UserDetailFeature>) -> DSAlertSheet {
     DSAlertSheet(
         icon: .delete,
         title: L10n.UserDetail.removeUserTitle,
-        message: store.userToDelete.map { L10n.UserDetail.removeUserMessage($0.displayLabel) },
+        message: store.confirmation?.delete.map { L10n.UserDetail.removeUserMessage($0.displayLabel) },
         confirmTitle: L10n.Common.remove,
         dismissTitle: L10n.Dialog.keepUser,
         role: .destructive,
@@ -122,9 +136,9 @@ func removeUserAlert(store: StoreOf<UserDetailFeature>) -> DSAlertSheet {
 
 @MainActor
 func securityResetAlert(store: StoreOf<UserDetailFeature>) -> DSAlertSheet {
-    let reset = store.securityResetToConfirm
+    let reset = store.confirmation?.securityReset
     return DSAlertSheet(
-        icon: reset == .passkeys ? .delete : .lock,
+        icon: reset?.alertIcon ?? .lock,
         title: reset?.confirmTitle ?? "",
         message: reset.flatMap { $0.confirmMessage(for: store.user.displayLabel) },
         confirmTitle: reset?.actionTitle ?? "",

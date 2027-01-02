@@ -247,7 +247,7 @@
                 set: { newValue in
                     guard let first = newValue.first else { return }
                     let option = SortOption(tableComparator: first)
-                    let direction: SortDirection = first.order == .forward ? .ascending : .descending
+                    let direction = SortDirection(first.order)
                     Task { @MainActor in onSortChanged(option, direction) }
                 }
             )

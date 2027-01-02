@@ -27,11 +27,11 @@
                 ZStack {
                     logo
                     controls
-                        .opacity(content == .shown || (page != .server && logoPage != .server) ? 1 : 0)
+                        .opacity(page != .server && logoPage != .server ? 1 : content.opacity)
                 }
                 .frame(height: Constants.rowHeight)
                 LoginBandTitle(title: title, message: message)
-                    .opacity(content == .shown ? 1 : 0)
+                    .opacity(content.opacity)
             }
             .animation(DSMotion.appear, value: codeMode)
             .accessibilityElement(children: .contain)

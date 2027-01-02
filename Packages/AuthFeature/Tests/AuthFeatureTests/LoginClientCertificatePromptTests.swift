@@ -31,9 +31,12 @@ struct LoginClientCertificatePromptTests: LoginClientCertificateSupport {
         await store.receive(\.certificate.inUseLoaded) { $0.certificate.inUse = summary }
         await store.send(.changeClientCertificateButtonTapped)
         await store.receive(\.certificate.changeButtonTapped) {
-            $0.certificate.sheet = ClientCertificateFeature.State(origin: origin, status: .installed(summary))
+            $0.certificate.destination = .sheet(ClientCertificateFeature.State(
+                origin: origin,
+                status: .installed(summary)
+            ))
         }
-        await store.send(.certificate(.sheet(.presented(.delegate(.removed))))) {
+        await store.send(.certificate(.destination(.presented(.sheet(.delegate(.removed)))))) {
             $0.certificate.inUse = nil
         }
         await finishSuccessBeat(store, clock: clock)

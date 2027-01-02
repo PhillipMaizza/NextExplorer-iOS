@@ -3,6 +3,9 @@ import SwiftUI
 
 extension AppearanceMode {
     var swatchScheme: ColorScheme {
-        self == .dark ? .dark : .light
+        switch self {
+        case .dark: .dark
+        case .system, .light: .light
+        }
     }
 }

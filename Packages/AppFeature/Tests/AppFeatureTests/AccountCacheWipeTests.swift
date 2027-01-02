@@ -137,7 +137,7 @@ struct AccountCacheWipeTests {
     func pendingAccountSurvivesARestart() {
         let defaults = InMemoryDefaults()
         let directory = DirectoryCacheStore.inMemory()
-        makeWipe(directory: directory, pending: .persisted(in: defaults))(TestAccountID.alice)
+        makeWipe(directory: directory, pending: .persisted(in: { defaults }))(TestAccountID.alice)
         directory.bound(to: TestAccountID.alice).write(
             serverURL: Fixture.server,
             path: TestFolder.docs,
@@ -146,18 +146,18 @@ struct AccountCacheWipeTests {
             fetchedAt: Fixture.fetchedAt
         )
 
-        let relaunched = PendingAccountWipes.persisted(in: defaults)
+        let relaunched = PendingAccountWipes.persisted(in: { defaults })
         #expect(relaunched.accounts() == [TestAccountID.alice])
         makeWipe(directory: directory, pending: relaunched).finishPending(liveAccountIDs: [])
 
         #expect(directory.bound(to: TestAccountID.alice).read(serverURL: Fixture.server, path: TestFolder.docs) == nil)
-        #expect(PendingAccountWipes.persisted(in: defaults).accounts().isEmpty)
+        #expect(PendingAccountWipes.persisted(in: { defaults }).accounts().isEmpty)
     }
 
     @Test("listing the same account twice keeps one entry")
     func pendingListHasNoDuplicates() {
         let defaults = InMemoryDefaults()
-        let pending = PendingAccountWipes.persisted(in: defaults)
+        let pending = PendingAccountWipes.persisted(in: { defaults })
         pending.add(TestAccountID.alice)
         pending.add(TestAccountID.alice)
         pending.add(TestAccountID.bob)

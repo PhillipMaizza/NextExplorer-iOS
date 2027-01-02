@@ -29,7 +29,10 @@ public struct DSIconButton: View {
         }
 
         var weight: Font.Weight {
-            self == .tiny ? .bold : .regular
+            switch self {
+            case .tiny: .bold
+            case .regular, .compact: .regular
+            }
         }
     }
 

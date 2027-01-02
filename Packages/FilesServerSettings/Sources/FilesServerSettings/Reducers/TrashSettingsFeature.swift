@@ -106,6 +106,11 @@ public struct TrashSettingsFeature {
         case verifyResponse(Result<[TrashVerification], FilesClientError>)
         case maintenanceButtonTapped
         case maintenanceResponse(Result<Bool, FilesClientError>)
+        case delegate(Delegate)
+
+        public enum Delegate: Equatable, Sendable {
+            case saved
+        }
     }
 
     @Dependency(\.filesClient) var filesClient
@@ -279,7 +284,7 @@ public struct TrashSettingsFeature {
                     state.loadedVersions = versions
                     state.versionsDraft = VersionsDraft(versions)
                 }
-                return loadZones(&state)
+                return .merge(.send(.delegate(.saved)), loadZones(&state))
 
             case let .saveResponse(.failure(error)):
                 state.phase = .loaded
@@ -331,6 +336,9 @@ public struct TrashSettingsFeature {
             case let .maintenanceResponse(.failure(error)):
                 state.running.remove(.maintaining)
                 state.zonesError = error.userMessage
+                return .none
+
+            case .delegate:
                 return .none
             }
         }

@@ -25,6 +25,13 @@ public struct DestinationPickerFeature {
             }
         }
 
+        public var transferOperation: TransferOperation {
+            switch self {
+            case .copy: .copy
+            case .move, .upload, .restore, .replaceFile, .launchFolder, .accessRule, .serverFolder: .move
+            }
+        }
+
         var isPickingFile: Bool {
             self == .replaceFile
         }

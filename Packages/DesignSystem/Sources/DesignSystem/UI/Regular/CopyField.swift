@@ -13,6 +13,20 @@ public struct CopyField: View {
     public enum Lines {
         case wrapped
         case single
+
+        var limit: Int? {
+            switch self {
+            case .wrapped: nil
+            case .single: 1
+            }
+        }
+
+        var minimumScale: CGFloat {
+            switch self {
+            case .wrapped: 1
+            case .single: Metrics.singleLineScale
+            }
+        }
     }
 
     private let text: AttributedString
@@ -65,8 +79,8 @@ public struct CopyField: View {
                 .type(.body3(.regular))
                 .monospaced()
                 .textSelection(.enabled)
-                .lineLimit(lines == .single ? 1 : nil)
-                .minimumScaleFactor(lines == .single ? Metrics.singleLineScale : 1)
+                .lineLimit(lines.limit)
+                .minimumScaleFactor(lines.minimumScale)
                 .truncationMode(.middle)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)

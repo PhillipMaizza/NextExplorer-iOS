@@ -86,7 +86,13 @@ public enum SettingsCategory: String, CaseIterable, Identifiable, Sendable {
     }
 
     var headerTitle: String? {
-        self == .about ? nil : title
+        switch self {
+        case .about: nil
+        case .accounts, .appearance, .files, .folders, .storage, .apiTokens, .serverInfo, .branding, .users,
+             .thumbnails,
+             .accessRules, .uploads, .searchIndex, .folderSize, .ffmpeg, .activity, .serverTools, .trash,
+             .versions: title
+        }
     }
 
     var subtitle: String? {

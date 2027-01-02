@@ -280,8 +280,7 @@ extension FilesService {
         serverURL: URL, items: [FileItem], destination: String, operation: TransferOperation,
         onProgress: (@Sendable (Double) -> Void)? = nil
     ) async throws -> TransferResult {
-        let endpoint = operation == .copy ? APIPath.filesCopy : APIPath.filesMove
-        let url = serverURL.appendingPathComponent(endpoint)
+        let url = serverURL.appendingPathComponent(operation.endpoint)
         let body = TransferItemsBody(
             items: items.map { TransferItemsBody.Item(path: $0.path, name: $0.name) },
             destination: destination
@@ -296,5 +295,14 @@ extension FilesService {
         let url = serverURL.appendingPathComponent(APIPath.filesRecentDestinations)
         let request = Self.makeRequest(url: url, method: .get)
         return try await send(request, decoding: RecentDestinationsEnvelope.self).items
+    }
+}
+
+private extension TransferOperation {
+    var endpoint: String {
+        switch self {
+        case .copy: APIPath.filesCopy
+        case .move: APIPath.filesMove
+        }
     }
 }

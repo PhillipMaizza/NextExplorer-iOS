@@ -85,7 +85,7 @@ struct UserDetailView: View {
             DSAlertSheet(
                 icon: .shield,
                 title: L10n.UserDetail.grantAdminTitle,
-                message: store.userToGrantAdmin.map { L10n.UserDetail.grantAdminMessage($0.displayLabel) },
+                message: store.confirmation?.grantAdmin.map { L10n.UserDetail.grantAdminMessage($0.displayLabel) },
                 confirmTitle: L10n.UserDetail.roleGrantAdmin,
                 dismissTitle: L10n.Dialog.keepAsMember,
                 role: .standard,
@@ -138,14 +138,14 @@ struct UserDetailView: View {
     }
 
     private var grantAdminAlertPresented: Binding<Bool> {
-        .shown(store.userToGrantAdmin != nil)
+        .shown(store.confirmation?.grantAdmin != nil)
     }
 
     /// Lives here, not on the list view: the "Remove User" button is in this screen's Danger
     /// Zone, so the confirmation must present over the detail page. Attached to the list it
     /// surfaced one navigation level below, behind the pushed detail.
     private var deleteAlertPresented: Binding<Bool> {
-        .shown(store.userToDelete != nil)
+        .shown(store.confirmation?.delete != nil)
     }
 }
 
@@ -213,7 +213,7 @@ func previewDetailState(
 #Preview("Detail: grant admin confirmation") {
     NavigationStack {
         UserDetailView(hasVolumesTab: true, store: Store(initialState: previewDetailState(userID: "u2") {
-            $0.userToGrantAdmin = $0.user
+            $0.confirmation = .grantAdmin($0.user)
         }) { UserDetailFeature() } withDependencies: { $0.filesClient = .previewValue })
     }
 }

@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
+import FilesServerSettings
 import Localization
 import SwiftUI
 
@@ -11,9 +12,7 @@ struct SettingsSecuritySection: View {
         Section {
             if store.security.shouldShowPasswordRow || store.security.isPasswordRowLoading {
                 DSNavigationRow(
-                    title: store.security.passwordStatus == .absent
-                        ? L10n.Settings.rowAddPassword
-                        : L10n.Settings.rowChangePassword,
+                    title: store.security.passwordStatus.rowTitle,
                     icon: IconKit.lock,
                     isLoading: store.security.isPasswordRowLoading
                 ) {
@@ -82,6 +81,15 @@ extension RequireSignIn.LockAfter {
         case .thirtySeconds: L10n.RequireSignIn.thirtySeconds
         case .oneMinute: L10n.RequireSignIn.oneMinute
         case .fiveMinutes: L10n.RequireSignIn.fiveMinutes
+        }
+    }
+}
+
+private extension AccountSecurityFeature.PasswordStatus {
+    var rowTitle: String {
+        switch self {
+        case .absent: L10n.Settings.rowAddPassword
+        case .unknown, .present, .unconfirmed: L10n.Settings.rowChangePassword
         }
     }
 }

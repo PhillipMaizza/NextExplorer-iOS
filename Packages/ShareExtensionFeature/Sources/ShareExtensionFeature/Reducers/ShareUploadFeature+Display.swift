@@ -4,7 +4,12 @@ import NXTFoundation
 
 extension ShareUploadFeature.Phase {
     var cancelTitle: String {
-        self == .started ? L10n.Common.close : L10n.Common.cancel
+        switch self {
+        case .started: L10n.Common.close
+        case .loading, .checking, .signedOut, .locked, .sessionUnreadable, .nothingToUpload, .ready, .preparing,
+             .handingOff, .partiallyPrepared, .failed, .certificateRequired, .certificateRejected, .serverRefused:
+            L10n.Common.cancel
+        }
     }
 
     var problemMessage: String? {

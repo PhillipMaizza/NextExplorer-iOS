@@ -33,6 +33,7 @@ struct TrashSettingsSavingTests: TrashSettingsTestSupport {
             $0.loadedTrash = echoed
             $0.zonesPhase = .loading
         }
+        await store.receive(.delegate(.saved))
         await store.receive(\.zonesResponse.success) { $0.zonesPhase = .loaded }
 
         #expect(patches.value.map(\.trash) == [echoed])
@@ -57,6 +58,7 @@ struct TrashSettingsSavingTests: TrashSettingsTestSupport {
             $0.loadedVersions = echoed
             $0.zonesPhase = .loading
         }
+        await store.receive(.delegate(.saved))
         await store.receive(\.zonesResponse.success) { $0.zonesPhase = .loaded }
 
         #expect(patches.value.map(\.trash) == [nil])
@@ -82,6 +84,7 @@ struct TrashSettingsSavingTests: TrashSettingsTestSupport {
             $0.loadedVersions = versions
             $0.zonesPhase = .loading
         }
+        await store.receive(.delegate(.saved))
         await store.receive(\.zonesResponse.success) { $0.zonesPhase = .loaded }
 
         #expect(patches.value.map(\.trash) == [trash])
@@ -112,6 +115,7 @@ struct TrashSettingsSavingTests: TrashSettingsTestSupport {
             $0.trashDraft = TrashSettingsFeature.TrashDraft(echoed)
             $0.zonesPhase = .loading
         }
+        await store.receive(.delegate(.saved))
         await store.receive(\.zonesResponse.success) { $0.zonesPhase = .loaded }
 
         #expect(patches.value.map(\.trash) == [echoed])
@@ -149,6 +153,7 @@ struct TrashSettingsSavingTests: TrashSettingsTestSupport {
             $0.phase = .loaded
             $0.loadedTrash = echoed
         }
+        await store.receive(.delegate(.saved))
         await store.receive(\.zonesResponse.success)
         await store.finish()
 

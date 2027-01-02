@@ -88,7 +88,7 @@ struct ClientCertificateMacForm: View {
     }
 
     private func confirmAction() {
-        store.send(store.confirmButton == .install ? .installButtonTapped : .chooseFileButtonTapped)
+        store.send(store.confirmButton.action)
     }
 }
 

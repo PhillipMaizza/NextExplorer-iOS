@@ -170,7 +170,7 @@ struct SecurityTabView: View {
                                     }
                                     Spacer(minLength: .space8)
                                 }
-                                Button(row.reset.actionTitle, role: row.reset == .lock ? nil : .destructive) {
+                                Button(row.reset.actionTitle, role: row.reset.buttonRole) {
                                     store.send(.securityResetButtonTapped(row.reset))
                                 }
                                 .buttonStyle(.ds(.secondary, width: .full))

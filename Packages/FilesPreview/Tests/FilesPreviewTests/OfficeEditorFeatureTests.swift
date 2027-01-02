@@ -65,8 +65,7 @@ struct OfficeEditorFeatureTests {
 
     private func loaded(sessionID: String?) -> State {
         var state = State(item: item, serverURL: serverURL)
-        state.launch = Self.launch(sessionID: sessionID)
-        state.phase = .loaded
+        state.session = .open(Self.launch(sessionID: sessionID))
         return state
     }
 
@@ -77,11 +76,10 @@ struct OfficeEditorFeatureTests {
 
         await store.send(.task(.dark)) {
             $0.theme = .dark
-            $0.phase = .loading
+            $0.session = .opening
         }
         await store.receive(\.launchResponse.success) {
-            $0.launch = launch
-            $0.phase = .loaded
+            $0.session = .open(launch)
         }
         #expect(calls.value == [.open(.edit, .dark)])
     }
@@ -91,7 +89,7 @@ struct OfficeEditorFeatureTests {
         let store = makeStore { throw FilesClientError.offline }
 
         await store.send(.task(.light)) {
-            $0.phase = .loading
+            $0.session = .opening
         }
         await store.receive(\.launchResponse.failure)
         await store.receive(.delegate(.unavailableOffline))
@@ -106,7 +104,7 @@ struct OfficeEditorFeatureTests {
         #expect(calls.value == [.heartbeat(Constants.session), .heartbeat(Constants.session)])
 
         await store.send(.closeButtonTapped) {
-            $0.isClosing = true
+            $0.session = .closing($0.launch)
         }
         await clock.advance(by: OfficeEditorFeature.Timing.closeFlush)
         await store.receive(.delegate(.closed))
@@ -142,8 +140,7 @@ struct OfficeEditorFeatureTests {
         @Shared(.inMemory(FileUndoEntry.sharedKey)) var undoStack: [FileUndoEntry] = []
         $undoStack.withLock { $0 = [FileUndoEntry(.madeNew(item))] }
         var initial = State(item: item, serverURL: serverURL)
-        initial.launch = Self.launch(sessionID: Constants.session)
-        initial.phase = .loaded
+        initial.session = .open(Self.launch(sessionID: Constants.session))
         let store = makeStore(initial) { Self.launch(sessionID: Constants.session) }
 
         await store.send(.editor(.documentStateChanged(isModified: true))) { $0.saveState = .saving }
@@ -157,7 +154,7 @@ struct OfficeEditorFeatureTests {
 
         await store.send(.editor(.documentStateChanged(isModified: false)))
         await store.send(.closeButtonTapped) {
-            $0.isClosing = true
+            $0.session = .closing($0.launch)
         }
         await clock.advance(by: OfficeEditorFeature.Timing.autoSave)
         await store.receive(.delegate(.closed))
@@ -171,7 +168,7 @@ struct OfficeEditorFeatureTests {
         await store.send(.editor(.ready))
         await store.send(.editor(.documentStateChanged(isModified: false)))
         await store.send(.closeButtonTapped) {
-            $0.isClosing = true
+            $0.session = .closing($0.launch)
         }
         await store.receive(.delegate(.closed))
         #expect(calls.value.isEmpty)
@@ -184,12 +181,10 @@ struct OfficeEditorFeatureTests {
         let store = makeStore(loaded(sessionID: Constants.session)) { fresh }
 
         await store.send(.editor(.outdatedVersion)) {
-            $0.launch = nil
-            $0.phase = .loading
+            $0.session = .opening
         }
         await store.receive(\.launchResponse.success) {
-            $0.launch = fresh
-            $0.phase = .loaded
+            $0.session = .open(fresh)
         }
         #expect(Set(calls.value) == [.end(Constants.session), .open(.edit, .light)])
     }
@@ -200,13 +195,11 @@ struct OfficeEditorFeatureTests {
         let store = makeStore(loaded(sessionID: Constants.session)) { fresh }
 
         await store.send(.editor(.failed)) {
-            $0.launch = nil
-            $0.phase = .failed(L10n.Error.network)
+            $0.session = .failed(L10n.Error.network)
         }
-        await store.send(.retryButtonTapped) { $0.phase = .loading }
+        await store.send(.retryButtonTapped) { $0.session = .opening }
         await store.receive(\.launchResponse.success) {
-            $0.launch = fresh
-            $0.phase = .loaded
+            $0.session = .open(fresh)
         }
         #expect(Set(calls.value) == [.end(Constants.session), .open(.edit, .light)])
     }
@@ -214,7 +207,7 @@ struct OfficeEditorFeatureTests {
     @Test("A failure while the editor closes changes nothing")
     func aFailureWhileClosingIsIgnored() async {
         var state = loaded(sessionID: Constants.session)
-        state.isClosing = true
+        state.session = .closing(state.launch)
         let store = makeStore(state) { throw FilesClientError.offline }
 
         await store.send(.editor(.failed))
@@ -235,7 +228,7 @@ struct OfficeEditorFeatureTests {
         expected: String?
     ) {
         var state = State(item: item, serverURL: serverURL)
-        state.launch = isLaunched ? Self.launch(sessionID: sessionID) : nil
+        state.session = isLaunched ? .open(Self.launch(sessionID: sessionID)) : .opening
         state.saveState = saveState
         #expect(state.statusSubtitle == expected)
     }
@@ -273,10 +266,10 @@ extension OfficeEditorFeatureTests {
     func aFailedLaunchShowsTheMessage() async {
         let error = FilesClientError.server(statusCode: 500)
         var state = State(item: item, serverURL: serverURL)
-        state.phase = .loading
+        state.session = .opening
         let store = makeStore(state) { throw error }
 
-        await store.send(.launchResponse(.failure(error))) { $0.phase = .failed(error.userMessage) }
+        await store.send(.launchResponse(.failure(error))) { $0.session = .failed(error.userMessage) }
         #expect(calls.value.isEmpty)
     }
 }

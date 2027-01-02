@@ -114,7 +114,10 @@ struct SharedSegmentList: View {
 
     private var skeletonRows: some View {
         Section {
-            let items = segment == .byMe ? Self.placeholderItems : Self.receivedPlaceholderItems
+            let items = switch segment {
+            case .byMe: Self.placeholderItems
+            case .withMe: Self.receivedPlaceholderItems
+            }
             ForEach(items) { item in
                 SharedItemRow(
                     item: item,

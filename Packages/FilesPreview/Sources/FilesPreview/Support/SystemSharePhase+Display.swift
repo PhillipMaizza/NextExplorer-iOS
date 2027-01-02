@@ -4,10 +4,16 @@ import SwiftUI
 
 extension SystemSharePhase {
     var glyphTint: Color {
-        self == .failed ? Color.negativeText : Color.primaryDS
+        switch self {
+        case .failed: Color.negativeText
+        case .idle, .preparing: Color.primaryDS
+        }
     }
 
     var accessibilityValue: String {
-        self == .failed ? L10n.OpenWith.failed : ""
+        switch self {
+        case .failed: L10n.OpenWith.failed
+        case .idle, .preparing: ""
+        }
     }
 }

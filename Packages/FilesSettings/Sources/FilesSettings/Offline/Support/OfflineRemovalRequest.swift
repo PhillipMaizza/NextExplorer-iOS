@@ -74,7 +74,10 @@ public enum OfflineBulkAction: Equatable, Sendable {
     }
 
     public var title: String {
-        self == .remove ? L10n.Browse.actionRemoveFromOffline : L10n.Browse.actionKeepOffline
+        switch self {
+        case .remove: L10n.Browse.actionRemoveFromOffline
+        case .add: L10n.Browse.actionKeepOffline
+        }
     }
 
     public var icon: Image {

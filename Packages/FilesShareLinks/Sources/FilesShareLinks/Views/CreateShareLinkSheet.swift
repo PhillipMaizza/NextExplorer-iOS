@@ -86,12 +86,19 @@ public struct CreateShareLinkSheet: View {
     private enum Page {
         case form
         case people
+
+        var title: String {
+            switch self {
+            case .form: L10n.CreateShare.title
+            case .people: L10n.Shared.people
+            }
+        }
     }
 
     private var formHeader: some View {
         DSSheetHeader(
             icon: IconKit.link,
-            title: page == .people ? L10n.Shared.people : L10n.CreateShare.title,
+            title: page.title,
             closeAccessibilityLabel: L10n.Common.close,
             back: page == .people
                 ? .init(accessibilityLabel: L10n.Common.back) { page = .form }

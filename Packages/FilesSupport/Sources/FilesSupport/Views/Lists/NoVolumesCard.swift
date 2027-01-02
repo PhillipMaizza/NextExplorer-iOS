@@ -34,7 +34,7 @@
                             .buttonStyle(.ds(.primary, width: .full))
                     }
                     Button(L10n.Menu.refresh, action: onRefresh)
-                        .buttonStyle(.ds(guide == .browseRootUnassigned ? .secondary : .primary, width: .full))
+                        .buttonStyle(.ds(guide.refreshStyle, width: .full))
                 }
             }
         }

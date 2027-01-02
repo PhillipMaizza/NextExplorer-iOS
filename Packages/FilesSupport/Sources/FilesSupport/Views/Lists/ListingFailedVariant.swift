@@ -6,6 +6,21 @@ import SwiftUI
 enum ListingFailedVariant {
     case offline, unreachable, serverProblem, noAccess, clientCertificate, sessionExpired, folderMissing, other
 
+    var noteKind: DSNote.Kind {
+        switch self {
+        case .offline: .warning
+        case .unreachable, .serverProblem, .noAccess, .clientCertificate, .sessionExpired, .folderMissing,
+             .other: .error
+        }
+    }
+
+    var retryStyle: DSButtonStyle {
+        switch self {
+        case .sessionExpired: .secondary
+        case .offline, .unreachable, .serverProblem, .noAccess, .clientCertificate, .folderMissing, .other: .primary
+        }
+    }
+
     init(_ reason: LoadFailure, network: DeviceNetwork, canSignInAgain: Bool = false) {
         switch reason {
         case .unreachable: self = network == .disconnected ? .offline : .unreachable

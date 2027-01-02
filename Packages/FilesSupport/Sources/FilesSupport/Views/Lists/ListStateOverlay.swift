@@ -10,6 +10,15 @@ public enum ListGuide: Equatable, Sendable {
     case trash(retentionDays: Int?)
     case folderMissing
     case serverProblem(statusCode: Int)
+
+    var refreshStyle: DSButtonStyle {
+        switch self {
+        case .browseRootUnassigned: .secondary
+        case .favorites, .sharedByMe, .sharedWithMe, .offline, .browseRootNoVolumes, .readOnlyFolder, .trash,
+             .folderMissing,
+             .serverProblem: .primary
+        }
+    }
 }
 
 public enum ListPhase: Equatable, Sendable {
@@ -18,6 +27,20 @@ public enum ListPhase: Equatable, Sendable {
     /// The non content, non loading states that show a placeholder instead of rows.
     var isPlaceholder: Bool {
         self == .error || self == .empty || self == .noResults
+    }
+
+    public var rowAnimation: Animation? {
+        switch self {
+        case .content: DSMotion.listDiff
+        case .loading, .error, .empty, .noResults: nil
+        }
+    }
+
+    public var subtitleRedaction: RedactionReasons {
+        switch self {
+        case .loading: .placeholder
+        case .error, .empty, .noResults, .content: []
+        }
     }
 
     public var showsChrome: Bool {

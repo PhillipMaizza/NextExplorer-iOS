@@ -127,6 +127,11 @@ public struct ActivityLogFeature {
         case clearCancelled
         case clearConfirmed
         case clearResponse(Result<Bool, FilesClientError>)
+        case delegate(Delegate)
+
+        public enum Delegate: Equatable, Sendable {
+            case saved
+        }
     }
 
     @Dependency(\.filesClient) var filesClient
@@ -262,8 +267,9 @@ public struct ActivityLogFeature {
             case let .saveSettingsResponse(.success(activity)):
                 state.settingsStatus = .ready
                 state.loadedSettings = activity
+                state.isLogEnabled = activity.isEnabled
                 state.resetDraft()
-                return loadPage(&state, more: false)
+                return .merge(.send(.delegate(.saved)), loadPage(&state, more: false))
 
             case let .saveSettingsResponse(.failure(error)):
                 state.settingsStatus = .ready
@@ -336,6 +342,9 @@ public struct ActivityLogFeature {
             case let .clearResponse(.failure(error)):
                 state.clearPhase = .idle
                 state.listError = error.userMessage
+                return .none
+
+            case .delegate:
                 return .none
             }
         }

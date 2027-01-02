@@ -58,7 +58,7 @@ struct RegularAPITokenCreateSheet: View {
                     DSSecureField(
                         L10n.Common.password,
                         text: $store.createPassword,
-                        error: store.createForm?.passwordError
+                        error: store.dialog?.create?.passwordError
                     )
                 }
             }
@@ -116,16 +116,16 @@ struct RegularAPITokenIssuedSheet: View {
 
 extension View {
     func macAPITokenSheets(_ store: StoreOf<APITokensFeature>) -> some View {
-        sheet(isPresented: .shown(store.createForm != nil, onDismiss: { store.send(.createCancelled) })) {
+        sheet(isPresented: .shown(store.dialog?.create != nil, onDismiss: { store.send(.createCancelled) })) {
             RegularAPITokenCreateSheet(store: store)
         }
-        .sheet(isPresented: .shown(store.rename != nil, onDismiss: { store.send(.renameCancelled) })) {
+        .sheet(isPresented: .shown(store.dialog?.rename != nil, onDismiss: { store.send(.renameCancelled) })) {
             RegularAPITokenRenameSheet(store: store)
         }
-        .sheet(item: .constant(store.issued)) { issued in
+        .sheet(item: .constant(store.dialog?.issued)) { issued in
             RegularAPITokenIssuedSheet(issued: issued) { store.send(.issuedDismissed) }
         }
-        .sheet(item: .constant(store.tokenPendingRevoke)) { token in
+        .sheet(item: .constant(store.dialog?.revoke)) { token in
             AlertDialog(
                 icon: .delete,
                 title: L10n.ApiTokens.revokeTitle,
@@ -165,27 +165,27 @@ private enum PreviewFixtures {
 }
 
 #Preview("New token") {
-    RegularAPITokenCreateSheet(store: PreviewFixtures.store { $0.createForm = .init(name: "home automation") })
+    RegularAPITokenCreateSheet(store: PreviewFixtures.store { $0.dialog = .create(.init(name: "home automation")) })
 }
 
 #Preview("New token, no password") {
     RegularAPITokenCreateSheet(store: PreviewFixtures.store(isPasswordRequired: false) {
-        $0.createForm = .init(name: "home automation")
+        $0.dialog = .create(.init(name: "home automation"))
     })
 }
 
 #Preview("New token, wrong password") {
     RegularAPITokenCreateSheet(store: PreviewFixtures.store {
-        $0.createForm = .init(name: "home automation")
+        $0.dialog = .create(.init(name: "home automation"))
         $0.errorMessage = SampleName.wrongPassword
     })
 }
 
 #Preview("Rename") {
-    RegularAPITokenRenameSheet(store: PreviewFixtures.store { $0.rename = .init(
+    RegularAPITokenRenameSheet(store: PreviewFixtures.store { $0.dialog = .rename(.init(
         id: PreviewFixtures.token.id,
         name: PreviewFixtures.token.name
-    ) })
+    )) })
 }
 
 #Preview("Secret") {

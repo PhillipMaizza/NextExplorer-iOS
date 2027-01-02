@@ -204,8 +204,8 @@ public struct ListingFailedGuide: View {
             VStack(spacing: .space8) {
                 Button(action: onDetailsTapped) {
                     HStack(spacing: .space4) {
-                        Text(details == .shown ? L10n.EmptyGuide.hideDetails : L10n.EmptyGuide.showDetails)
-                        (details == .shown ? IconKit.chevronUp : IconKit.chevronDown)
+                        Text(details.toggleTitle)
+                        details.toggleIcon
                             .imageScale(.small)
                             .accessibilityHidden(true)
                     }
@@ -249,7 +249,7 @@ public struct ListingFailedGuide: View {
             .frame(maxWidth: Metrics.detailsMaxWidth, alignment: .leading)
             .accessibilityElement(children: .combine)
         } else {
-            DSNote(message, kind: variant == .offline ? .warning : .error)
+            DSNote(message, kind: variant.noteKind)
                 .frame(maxWidth: Metrics.detailsMaxWidth, alignment: .leading)
         }
     }
@@ -293,7 +293,7 @@ public struct ListingFailedGuide: View {
                     .buttonStyle(.ds(.primary, size: Metrics.buttonSize))
             }
             Button(L10n.Common.retry, action: onRetry)
-                .buttonStyle(.ds(variant == .sessionExpired ? .secondary : .primary, size: Metrics.buttonSize))
+                .buttonStyle(.ds(variant.retryStyle, size: Metrics.buttonSize))
             if variant == .clientCertificate, let addCertificate {
                 Button(L10n.Login.addClientCertificate) { addCertificate() }
                     .buttonStyle(.ds(.secondary, size: Metrics.buttonSize))

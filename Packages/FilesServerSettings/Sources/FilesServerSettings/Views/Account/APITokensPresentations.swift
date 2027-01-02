@@ -13,10 +13,10 @@ struct APITokensPresentations: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .dsSheet(isPresented: .shown(store.createForm != nil, onDismiss: { store.send(.createCancelled) })) {
+            .dsSheet(isPresented: .shown(store.dialog?.create != nil, onDismiss: { store.send(.createCancelled) })) {
                 APITokenCreateSheet(store: store)
             }
-            .dsSheet(item: .forwarding(store.issued, to: {
+            .dsSheet(item: .forwarding(store.dialog?.issued, to: {
                 if $0 == nil {
                     store.send(.issuedDismissed)
                 }
@@ -40,7 +40,7 @@ struct APITokensPresentations: ViewModifier {
                     onRevoke: { store.send(.revokeButtonTapped(token)) },
                     onClose: { store.send(.tokenClosed) }
                 )
-                .dsAlert(isPresented: .shown(store.tokenPendingRevoke != nil)) {
+                .dsAlert(isPresented: .shown(store.dialog?.revoke != nil)) {
                     revokeSheet
                 }
             }
@@ -50,7 +50,7 @@ struct APITokensPresentations: ViewModifier {
         DSAlertSheet(
             icon: .delete,
             title: L10n.ApiTokens.revokeTitle,
-            message: L10n.ApiTokens.revokeMessage(store.tokenPendingRevoke?.name ?? ""),
+            message: L10n.ApiTokens.revokeMessage(store.dialog?.revoke?.name ?? ""),
             confirmTitle: L10n.ApiTokens.revokeConfirm,
             dismissTitle: L10n.Dialog.keepToken,
             role: .destructive,

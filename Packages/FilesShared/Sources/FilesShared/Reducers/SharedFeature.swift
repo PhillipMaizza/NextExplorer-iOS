@@ -119,7 +119,17 @@ public struct SharedFeature {
         }
 
         func shares(for segment: Segment) -> IdentifiedArrayOf<Share> {
-            segment == .byMe ? byMe : withMe
+            switch segment {
+            case .byMe: byMe
+            case .withMe: withMe
+            }
+        }
+
+        mutating func setShares(_ shares: [Share], for segment: Segment) {
+            switch segment {
+            case .byMe: byMe = .firstWins(shares)
+            case .withMe: withMe = .firstWins(shares)
+            }
         }
 
         private func peopleNames(of share: Share) -> [String] {
@@ -154,7 +164,7 @@ public struct SharedFeature {
                     (lhs.expiresAt ?? .distantFuture) < (rhs.expiresAt ?? .distantFuture)
                 }
             }
-            return IdentifiedArrayOf.firstWins(sortDirection == .ascending ? sorted : sorted.reversed())
+            return IdentifiedArrayOf.firstWins(sortDirection.ordered(sorted))
         }
 
         /// No shares in the current segment at all (before search): drives the empty state.

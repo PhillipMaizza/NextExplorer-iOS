@@ -58,7 +58,7 @@ extension NetworkError {
         if certificateDropCodes.contains(urlError.code),
            let outcome = certificates?.recentOutcome(for: url ?? urlError.failingURL)
         {
-            return outcome == .missing ? .clientCertificateRequired : .clientCertificateRejected
+            return outcome.error
         }
         if urlError.code == .timedOut, isMutation {
             return .timedOut

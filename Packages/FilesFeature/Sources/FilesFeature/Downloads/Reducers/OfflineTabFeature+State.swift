@@ -23,7 +23,7 @@ extension OfflineTabFeature.State {
                 lhs.modifiedDate < rhs.modifiedDate
             }
         }
-        return sortDirection == .ascending ? sorted : sorted.reversed()
+        return sortDirection.ordered(sorted)
     }
 
     func displayedPinned(
@@ -43,7 +43,7 @@ extension OfflineTabFeature.State {
                 lhs.offset < rhs.offset
             }
         }
-        let ordered = (sortDirection == .ascending ? sorted : sorted.reversed()).map(\.element)
+        let ordered = sortDirection.ordered(sorted).map(\.element)
         guard let isDirectory else { return ordered }
         return ordered.filter { $0.root.isDirectory == isDirectory }
     }

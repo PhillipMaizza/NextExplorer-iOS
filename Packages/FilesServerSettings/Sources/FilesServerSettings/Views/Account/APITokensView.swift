@@ -120,7 +120,7 @@ public struct APITokensView: View {
 
     @ViewBuilder
     private var loadedContent: some View {
-        if let message = store.errorMessage, store.createForm == nil, store.openToken == nil {
+        if let message = store.errorMessage, store.dialog?.create == nil, store.openToken == nil {
             DSNote(message, kind: .error)
         }
         if store.tokens.isEmpty {
@@ -189,11 +189,20 @@ private struct APITokenRow: View {
                 DSChevron()
             }
             .padding(.vertical, .space16)
-            .opacity(status == .expired ? .opacityMuted : 1)
+            .opacity(status.rowOpacity)
             .contentShape(Rectangle())
         }
         .buttonStyle(DSPressableButtonStyle())
         .accessibilityElement(children: .combine)
+    }
+}
+
+private extension APITokenDates.Status {
+    var rowOpacity: Double {
+        switch self {
+        case .expired: .opacityMuted
+        case .active, .expiresSoon: 1
+        }
     }
 }
 
@@ -274,7 +283,7 @@ struct APITokenIcon: View {
             phase: .loaded,
             tokens: PreviewFixtures.tokens
         )
-        state.createForm = .init(name: "ci runner", scope: .write)
+        state.dialog = .create(.init(name: "ci runner", scope: .write))
         return state
     }())
 }
@@ -286,7 +295,7 @@ struct APITokenIcon: View {
             phase: .loaded,
             tokens: PreviewFixtures.tokens
         )
-        state.createForm = .init(name: "ci runner")
+        state.dialog = .create(.init(name: "ci runner"))
         state.errorMessage = SampleName.wrongPassword
         return state
     }())
@@ -299,7 +308,7 @@ struct APITokenIcon: View {
             isPasswordRequired: false,
             phase: .loaded
         )
-        state.createForm = .init(name: "ci runner")
+        state.dialog = .create(.init(name: "ci runner"))
         return state
     }())
 }
@@ -311,10 +320,10 @@ struct APITokenIcon: View {
             phase: .loaded,
             tokens: PreviewFixtures.tokens
         )
-        state.issued = IssuedAPIToken(
+        state.dialog = .issued(IssuedAPIToken(
             token: PreviewFixtures.tokens[0],
             secret: "nxt_0123456789abcdef.0123456789abcdef0123456789abcdef"
-        )
+        ))
         return state
     }())
 }
@@ -326,7 +335,7 @@ struct APITokenIcon: View {
             phase: .loaded,
             tokens: PreviewFixtures.tokens
         )
-        state.tokenPendingRevoke = PreviewFixtures.tokens[0]
+        state.dialog = .revoke(PreviewFixtures.tokens[0])
         return state
     }())
 }

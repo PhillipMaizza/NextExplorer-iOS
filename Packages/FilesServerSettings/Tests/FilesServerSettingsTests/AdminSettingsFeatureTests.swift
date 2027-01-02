@@ -42,6 +42,18 @@ struct AdminSettingsFeatureTests {
         }
     }
 
+    @Test("A pane with unsaved edits stays open behind another, as when an iPad window narrows to the phone layout")
+    func openingAnotherPaneKeepsTheEdits() async {
+        let store = makeStore()
+
+        await store.send(.paneOpened(.branding)) { $0.open(.branding) }
+        await store.send(.serverDetails(.presented(.nameChanged(TestUser.boss)))) {
+            $0.serverDetails?.nameDraft = TestUser.boss
+        }
+        await store.send(.paneOpened(.users)) { $0.open(.users) }
+        #expect(store.state.serverDetails?.isDirty == true)
+    }
+
     @Test(arguments: Pane.allCases)
     func anAdminOpensEveryPaneAndLeavingReleasesIt(_ pane: Pane) async {
         let store = makeStore()
@@ -150,13 +162,19 @@ struct AdminSettingsFeatureTests {
         let saved = ActivitySettings(isEnabled: true, retentionDays: 30)
 
         await store.send(.activityLog(.presented(.saveSettingsResponse(.success(saved))))) {
-            $0.savedToast = DSToastNotice(L10n.Settings.changesSaved, serial: 1)
             $0.activityLog?.loadedSettings = saved
             $0.activityLog?.draft.isEnabled = true
             $0.activityLog?.draft.retentionText = "30"
+            $0.activityLog?.isLogEnabled = true
             $0.activityLog?.phase = .loading
         }
-        await store.receive(\.activityLog.presented.pageResponse) { $0.activityLog?.phase = .loaded }
+        await store.receive(\.activityLog.delegate) {
+            $0.savedToast = DSToastNotice(L10n.Settings.changesSaved, serial: 1)
+        }
+        await store.receive(\.activityLog.presented.pageResponse) {
+            $0.activityLog?.phase = .loaded
+            $0.activityLog?.isLogEnabled = false
+        }
     }
 
     @Test
@@ -169,9 +187,11 @@ struct AdminSettingsFeatureTests {
         await store.send(.trashSettings(.presented(.saveResponse(.success(
             TrashSettingsFeature.SavedSettings(trash: nil, versions: nil)
         ))))) {
-            $0.savedToast = DSToastNotice(L10n.Settings.changesSaved, serial: 1)
             $0.trashSettings?.phase = .loaded
             $0.trashSettings?.zonesPhase = .loading
+        }
+        await store.receive(\.trashSettings.delegate) {
+            $0.savedToast = DSToastNotice(L10n.Settings.changesSaved, serial: 1)
         }
         await store.receive(\.trashSettings.presented.zonesResponse.success) {
             $0.trashSettings?.zonesPhase = .loaded

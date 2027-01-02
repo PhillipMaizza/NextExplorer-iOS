@@ -142,6 +142,7 @@ public struct OfflineTabFeature {
 
         public enum Delegate: Equatable, Sendable {
             case tab(TabRequest)
+            case listed
             case openTrashButtonTapped
             case pinnedSelectionRemovalConfirmed(paths: [String])
             case showInEnclosingFolder(path: String)

@@ -6,6 +6,13 @@ public struct DSSaveButton: View {
         case saving
         case saved
 
+        var titleOpacity: Double {
+            switch self {
+            case .saved: 0
+            case .idle, .saving: 1
+            }
+        }
+
         static func after(isSaving: Bool, isDirty: Bool) -> Phase {
             isSaving ? .saving : isDirty ? .idle : .saved
         }
@@ -44,7 +51,7 @@ public struct DSSaveButton: View {
     private var button: some View {
         Button(action: action) {
             Text(title)
-                .opacity(phase == .saved ? 0 : 1)
+                .opacity(phase.titleOpacity)
                 .overlay {
                     if phase == .saved {
                         IconKit.checkmark

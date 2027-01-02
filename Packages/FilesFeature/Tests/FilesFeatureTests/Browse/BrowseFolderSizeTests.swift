@@ -270,6 +270,7 @@ extension BrowseFolderSizeTests {
         }
 
         await store.send(.serverFeaturesResponse(ServerFeatures(folderSizeMode: .shallow)))
+        await store.receive(\.delegate.serverFeaturesLoaded)
         await store.receive(\.folderSizes.modeAdopted) {
             $0.folderSizing.folderSizeMode = .shallow
         }

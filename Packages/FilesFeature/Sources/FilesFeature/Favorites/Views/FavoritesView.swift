@@ -177,7 +177,7 @@ struct FavoritesView: FileListModeView {
                 #endif
             }
         }
-        .environment(\.paneSubtitleRedaction, listPhase == .loading ? .placeholder : [])
+        .environment(\.paneSubtitleRedaction, listPhase.subtitleRedaction)
         .safeAreaInset(edge: .bottom, spacing: 0) {
             VStack(spacing: 0) {
                 if !SearchStatusFooter.isTooShortNoteInHeader(isRegular: isRegularLayout),

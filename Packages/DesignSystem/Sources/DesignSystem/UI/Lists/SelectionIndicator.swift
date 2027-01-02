@@ -16,6 +16,20 @@ public struct DSSelectionIndicator: View {
         case check
         case radio
         case square
+
+        var renderingMode: SymbolRenderingMode {
+            switch self {
+            case .radio: .monochrome
+            case .check, .square: .palette
+            }
+        }
+
+        var selectedColor: Color {
+            switch self {
+            case .radio: .accent
+            case .check, .square: .onAccent
+            }
+        }
     }
 
     private let isSelected: Bool
@@ -42,8 +56,8 @@ public struct DSSelectionIndicator: View {
         icon
             .resizable()
             .scaledToFit()
-            .symbolRenderingMode(mark == .radio ? .monochrome : .palette)
-            .foregroundStyle(isSelected ? mark == .radio ? .accent : Color.onAccent : Color.fieldBorder, Color.accent)
+            .symbolRenderingMode(mark.renderingMode)
+            .foregroundStyle(isSelected ? mark.selectedColor : Color.fieldBorder, Color.accent)
             .frame(width: size, height: size)
             .symbolEffect(.bounce, options: .speed(Constants.bounceSpeed), value: isSelected)
             .transition(.scale.combined(with: .opacity))

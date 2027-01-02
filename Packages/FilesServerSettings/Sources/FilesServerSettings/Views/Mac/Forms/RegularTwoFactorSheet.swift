@@ -69,7 +69,7 @@ public struct RegularTwoFactorSheet: View {
             } else {
                 passwordField
             }
-        case let .enrolling(setup):
+        case let .enrolling(setup, _):
             enrollment(setup)
         case let .showingRecoveryCodes(codes):
             recoveryCodes(codes)
@@ -206,7 +206,7 @@ public struct RegularTwoFactorSheet: View {
                 TwoFactorStepTitle(1, L10n.TwoFactor.stepAddKey)
                 HStack(spacing: .space16) {
                     QRCodeView(
-                        png: store.qrCodePNG,
+                        png: store.qrCode.png,
                         accessibilityLabel: L10n.TwoFactor.qrAccessibilityLabel,
                         size: Metrics.qrSize
                     )

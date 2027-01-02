@@ -54,6 +54,27 @@ public struct DSNote: View {
         case tinted
         case plain
         case text
+
+        var padding: CGFloat {
+            switch self {
+            case .tinted: .space12
+            case .plain, .text: .zero
+            }
+        }
+
+        var iconSize: CGFloat {
+            switch self {
+            case .plain: .size12
+            case .tinted, .text: .size14
+            }
+        }
+
+        func fill(for kind: Kind) -> Color {
+            switch self {
+            case .tinted: kind.fill
+            case .plain, .text: .clear
+            }
+        }
     }
 
     public enum ActionStyle: Sendable {
@@ -64,6 +85,27 @@ public struct DSNote: View {
     public enum Alignment: Sendable {
         case leading
         case center
+
+        var maxWidth: CGFloat? {
+            switch self {
+            case .leading: nil
+            case .center: Constants.centeredMaxWidth
+            }
+        }
+
+        var frame: SwiftUI.Alignment {
+            switch self {
+            case .leading: .leading
+            case .center: .center
+            }
+        }
+
+        var text: TextAlignment {
+            switch self {
+            case .leading: .leading
+            case .center: .center
+            }
+        }
     }
 
     private enum Constants {
@@ -124,11 +166,11 @@ public struct DSNote: View {
                 }
             }
         }
-        .frame(maxWidth: alignment == .center ? Constants.centeredMaxWidth : nil)
-        .padding(surface == .tinted ? .space12 : .zero)
+        .frame(maxWidth: alignment.maxWidth)
+        .padding(surface.padding)
         .background(
             RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                .fill(surface == .tinted ? kind.fill : .clear)
+                .fill(surface.fill(for: kind))
         )
         .accessibilityElement(children: action == nil ? .combine : .contain)
         .announcesError(kind == .error ? [title, text].compactMap(\.self).joined(separator: ". ") : nil)
@@ -142,7 +184,7 @@ public struct DSNote: View {
                 actionButton(action).fixedSize()
             }
         }
-        .frame(maxWidth: .infinity, alignment: alignment == .center ? .center : .leading)
+        .frame(maxWidth: .infinity, alignment: alignment.frame)
     }
 
     private func message(placement: ActionPlacement) -> some View {
@@ -150,7 +192,7 @@ public struct DSNote: View {
         return HStack(alignment: .noteIcon, spacing: .space8) {
             if alignment == .leading, surface != .text {
                 (icon ?? kind.icon)
-                    .iconFrame(surface == .plain ? .size12 : .size14)
+                    .iconFrame(surface.iconSize)
                     .foregroundStyle(kind.tint)
                     .alignmentGuide(.noteIcon) { $0[VerticalAlignment.center] }
                     .accessibilityHidden(true)
@@ -159,11 +201,11 @@ public struct DSNote: View {
                 if let title {
                     Text(title)
                         .type(.body2(.semibold))
-                        .multilineTextAlignment(alignment == .center ? .center : .leading)
+                        .multilineTextAlignment(alignment.text)
                 }
                 Text(text)
                     .type(.body3(.regular), style: messageStyle ?? textStyle)
-                    .multilineTextAlignment(alignment == .center ? .center : .leading)
+                    .multilineTextAlignment(alignment.text)
                     .fixedSize(horizontal: placement == .trailing, vertical: true)
                 if let action, placement == .below {
                     actionButton(action).fixedSize()

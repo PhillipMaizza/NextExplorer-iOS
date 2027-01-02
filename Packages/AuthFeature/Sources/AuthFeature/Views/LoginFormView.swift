@@ -67,11 +67,17 @@ public struct LoginFormView: View {
         }
         .preference(key: LoginFloodSeedKey.self, value: locked == nil ? nil : floodSeed)
         .modifier(LoginHapticsModifier(errorMessage: store.errorMessage, connectionPhase: store.connectionPhase))
-        .dsSheet(item: $store.scope(state: \.certificate.sheet, action: \.certificate.sheet)) { certificateStore in
+        .dsSheet(item: $store.scope(
+            state: \.certificate.destination?.sheet,
+            action: \.certificate.destination.sheet
+        )) { certificateStore in
             ClientCertificateSheet(store: certificateStore)
                 .resolvingScreen()
         }
-        .alert($store.scope(state: \.certificate.serverTrust, action: \.certificate.serverTrust))
+        .alert($store.scope(
+            state: \.certificate.destination?.serverTrust,
+            action: \.certificate.destination.serverTrust
+        ))
         .dsSheet(isPresented: $store.presented.isPresenting(.serverInfo)) {
             ServerInfoSheet(onClose: { store.presented = nil })
                 .resolvingScreen()

@@ -192,10 +192,10 @@ struct TrashFolderFeatureTests {
 
         await store.send(.restoreFolderButtonTapped) { $0.mode = .restoringWholeFolder }
         await store.receive(\.restore.restore) {
-            $0.restore.awaitingShareChoice = .init(target: .items(["t2"]), destination: nil, shareCount: 1)
+            $0.restore.awaiting = .shareChoice(.init(target: .items(["t2"]), destination: nil, shareCount: 1))
         }
         await store.send(.restore(.shareChoiceMade(.restore))) {
-            $0.restore.awaitingShareChoice = nil
+            $0.restore.awaiting = nil
             $0.restore.phase = .inPlace
         }
         await store.receive(\.restore.response.success) {

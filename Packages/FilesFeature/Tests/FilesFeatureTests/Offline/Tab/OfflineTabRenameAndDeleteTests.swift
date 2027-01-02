@@ -152,6 +152,7 @@ struct OfflineTabRenameAndDeleteTests {
 
         await store
             .send(.downloadsResponse(.failure(.offline))) { $0.phase = .failed(FilesClientError.offline.userMessage) }
+        await store.receive(.delegate(.listed))
     }
 
     @Test
@@ -163,8 +164,10 @@ struct OfflineTabRenameAndDeleteTests {
             $0.phase = .loaded
             $0.refreshFailure = $0.refreshFailure.next(.offline)
         }
+        await store.receive(.delegate(.listed))
         #expect(store.state.downloads == [item])
 
         await store.send(.downloadsResponse(.success([item]))) { $0.refreshFailure = nil }
+        await store.receive(.delegate(.listed))
     }
 }

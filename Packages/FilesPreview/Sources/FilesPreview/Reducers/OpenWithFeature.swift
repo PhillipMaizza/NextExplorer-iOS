@@ -10,6 +10,13 @@
             case idle
             case working
             case failed
+
+            var errorMessage: String? {
+                switch self {
+                case .failed: L10n.OpenWith.failed
+                case .idle, .working: nil
+                }
+            }
         }
 
         @ObservableState
@@ -24,7 +31,7 @@
             }
 
             var errorMessage: String? {
-                phase == .failed ? L10n.OpenWith.failed : nil
+                phase.errorMessage
             }
 
             var canViewAsText: Bool {

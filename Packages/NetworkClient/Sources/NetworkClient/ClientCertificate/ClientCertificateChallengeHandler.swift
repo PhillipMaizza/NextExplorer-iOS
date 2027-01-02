@@ -13,6 +13,13 @@ public final class ClientCertificateChallengeHandler: Sendable {
     enum Outcome: Equatable {
         case missing
         case presented
+
+        var error: NetworkError {
+            switch self {
+            case .missing: .clientCertificateRequired
+            case .presented: .clientCertificateRejected
+            }
+        }
     }
 
     /// A rejected handshake fails within milliseconds of the challenge, while a reused
@@ -108,7 +115,7 @@ public final class ClientCertificateChallengeHandler: Sendable {
             return .clientCertificateRequired
         }
         guard text.contains("ssl certificate error") else { return nil }
-        return recentOutcome(for: url) == .missing ? .clientCertificateRequired : .clientCertificateRejected
+        return recentOutcome(for: url)?.error ?? .clientCertificateRejected
     }
 
     private static let proxyPageScanBytes = 4096

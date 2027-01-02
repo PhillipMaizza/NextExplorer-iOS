@@ -27,6 +27,13 @@ public struct StreamingPlayerView<Poster: View, Chrome: View>: View {
         case preparing
         case started
         case failed
+
+        var playerOpacity: Double {
+            switch self {
+            case .started: 1
+            case .preparing, .failed: 0
+            }
+        }
     }
 
     @State private var stage = Stage.preparing
@@ -120,7 +127,7 @@ public struct StreamingPlayerView<Poster: View, Chrome: View>: View {
         ZStack {
             VideoPlayer(player: player)
                 .ignoresSafeArea()
-                .opacity(stage == .started ? 1 : 0)
+                .opacity(stage.playerOpacity)
                 .allowsHitTesting(stage == .started)
 
             // A poster frame before playback starts, matching the web client's `<video poster>`,

@@ -26,6 +26,20 @@ public extension LoginFormFeature {
         case server
         case credentials
         case secondFactor
+
+        var unreachableMessage: String {
+            switch self {
+            case .server: L10n.Login.errorUnreachable
+            case .credentials, .secondFactor: L10n.Error.offline
+            }
+        }
+
+        var unexpectedResponseMessage: String {
+            switch self {
+            case .server: L10n.Login.errorUnexpectedResponse
+            case .credentials, .secondFactor: L10n.Error.decoding
+            }
+        }
     }
 
     enum Address: Equatable, Sendable {
@@ -43,6 +57,13 @@ public extension LoginFormFeature {
     enum CodeMode: Equatable, Sendable {
         case authenticator
         case recovery
+
+        var toggled: Self {
+            switch self {
+            case .authenticator: .recovery
+            case .recovery: .authenticator
+            }
+        }
     }
 
     enum SubmitPhase: Equatable, Sendable {

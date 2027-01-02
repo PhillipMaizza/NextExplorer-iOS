@@ -109,7 +109,12 @@
                 selection: selected,
                 isFullWidth: true,
                 onSelect: onSelect
-            ) { $0 == .uploads ? L10n.Uploads.navigationTitle : L10n.Transfers.downloads }
+            ) {
+                switch $0 {
+                case .uploads: L10n.Uploads.navigationTitle
+                case .downloads: L10n.Transfers.downloads
+                }
+            }
         }
 
         private var stack: some View {

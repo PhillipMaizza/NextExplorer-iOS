@@ -10,16 +10,17 @@ extension UserDetailFeature {
         switch action {
         case .grantAdminButtonTapped:
             guard !state.user.isAdmin, !state.isUpdatingRoles else { return .none }
-            state.userToGrantAdmin = state.user
+            state.confirmation = .grantAdmin(state.user)
             return .none
 
         case .grantAdminCancelled:
-            state.userToGrantAdmin = nil
+            guard state.confirmation?.grantAdmin != nil else { return .none }
+            state.confirmation = nil
             return .none
 
         case .grantAdminConfirmed:
-            guard let user = state.userToGrantAdmin else { return .none }
-            state.userToGrantAdmin = nil
+            guard let user = state.confirmation?.grantAdmin else { return .none }
+            state.confirmation = nil
             guard !user.isAdmin, !state.isUpdatingRoles else { return .none }
             state.running.insert(.updatingRoles)
             state.failure = nil
@@ -55,17 +56,18 @@ extension UserDetailFeature {
     func reduceSecurity(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .securityResetButtonTapped(reset):
-            state.securityResetToConfirm = reset
+            state.confirmation = .securityReset(reset)
             return reset == .lock ? .send(.securityResetConfirmed) : .none
 
         case .securityResetCancelled:
-            state.securityResetToConfirm = nil
+            guard state.confirmation?.securityReset != nil else { return .none }
+            state.confirmation = nil
             return .none
 
         case .securityResetConfirmed:
-            let reset = state.securityResetToConfirm
-            state.securityResetToConfirm = nil
-            guard let reset, !state.isResettingSecurity else { return .none }
+            guard let reset = state.confirmation?.securityReset else { return .none }
+            state.confirmation = nil
+            guard !state.isResettingSecurity else { return .none }
             state.running.insert(.resettingSecurity)
             state.failure = nil
             let serverURL = state.serverURL
@@ -101,16 +103,17 @@ extension UserDetailFeature {
         switch action {
         case let .deleteUserButtonTapped(user):
             guard !state.isRemovingUser else { return .none }
-            state.userToDelete = user
+            state.confirmation = .delete(user)
             return .none
 
         case .deleteUserCancelled:
-            state.userToDelete = nil
+            guard state.confirmation?.delete != nil else { return .none }
+            state.confirmation = nil
             return .none
 
         case .deleteUserConfirmed:
-            guard let user = state.userToDelete else { return .none }
-            state.userToDelete = nil
+            guard let user = state.confirmation?.delete else { return .none }
+            state.confirmation = nil
             state.running.insert(.removingUser)
             let serverURL = state.serverURL
             let filesClient = filesClient

@@ -136,7 +136,7 @@ public extension DestinationPickerFeature {
         }
 
         private var transferRefusal: FileClipboard.Refusal? {
-            FileClipboard(items: items, operation: purpose == .copy ? .copy : .move)
+            FileClipboard(items: items, operation: purpose.transferOperation)
                 .refusal(into: transferDestination, canReceive: currentAccess?.canReceive(items) ?? false)
         }
 

@@ -71,7 +71,7 @@ public struct DSToastMessage: Equatable, Identifiable {
     }
 
     var cardTint: Color {
-        tint == .accentText || tint == .accentText ? .accent : tint
+        tint == .accentText ? .accent : tint
     }
 
     var phoneIcon: Image? {

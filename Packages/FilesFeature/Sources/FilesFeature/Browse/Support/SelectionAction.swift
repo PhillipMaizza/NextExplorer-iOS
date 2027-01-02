@@ -17,6 +17,13 @@ enum SelectionAction: CaseIterable, Identifiable {
     case favorite
     case delete
 
+    var role: ButtonRole? {
+        switch self {
+        case .delete: .destructive
+        case .getInfo, .rename, .shareLink, .shareKept, .move, .copy, .save, .offline, .favorite: nil
+        }
+    }
+
     var id: Self {
         self
     }
@@ -97,7 +104,7 @@ extension SelectionActionsMenu.Availability {
                     shortTitle(action),
                     accessibilityTitle: title(action),
                     icon: icon(action),
-                    role: action == .delete ? .destructive : nil,
+                    role: action.role,
                     isEnabled: isEnabled(action),
                     trigger: .run { onAction(action) }
                 )

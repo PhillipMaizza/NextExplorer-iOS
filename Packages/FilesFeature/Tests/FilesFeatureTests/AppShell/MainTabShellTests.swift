@@ -54,10 +54,15 @@ struct MainTabShellTests: MainTabTestSupport {
             $0.settings.filePreferences.preferencesPhase = .loaded
         }
         features.open()
-        await store.receive(\.browse.root.serverFeaturesResponse) { $0.browse.root.serverFeatures = .userVolumes }
-        await store.receive(\.browse.root.folderSizes.modeAdopted)
+        await receiveServerFeatures(store)
         listing.open()
         await receiveRootListing(store)
+    }
+
+    private func receiveServerFeatures(_ store: TestStoreOf<MainTabFeature>) async {
+        await store.receive(\.browse.root.serverFeaturesResponse) { $0.browse.root.serverFeatures = .userVolumes }
+        await store.receive(\.browse.root.delegate.serverFeaturesLoaded)
+        await store.receive(\.browse.root.folderSizes.modeAdopted)
     }
 
     private func receiveRootListing(_ store: TestStoreOf<MainTabFeature>) async {

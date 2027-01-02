@@ -105,7 +105,7 @@ public struct BrowseTransferFeature {
             return .send(.delegate(.destinationChosen(BrowseFeature.TransferRetry(
                 items: picker.items,
                 destination: destination,
-                operation: picker.purpose == .copy ? .copy : .move,
+                operation: picker.purpose.transferOperation,
                 shouldClearClipboard: false
             ))))
 

@@ -26,13 +26,13 @@ extension APITokensFeatureTests {
             $0.errorMessage = testCase.message
         }
 
-        #expect(store.state.createForm?.password == TestAccount.password)
+        #expect(store.state.dialog?.create?.password == TestAccount.password)
     }
 
     @Test
     func submittingWhileAnotherActionRunsSendsNothing() async {
         let store = makeStore(initial: {
-            $0.createForm = APITokensFeature.CreateForm(name: "ci", password: "x")
+            $0.dialog = .create(APITokensFeature.CreateForm(name: "ci", password: "x"))
             $0.isWorking = true
         })
 
@@ -61,19 +61,19 @@ extension APITokensFeatureTests {
     ])
     func nameLimitIsExplained(length: Int, message: String?) {
         var state = makeStore().state
-        state.createForm = APITokensFeature.CreateForm(name: String(repeating: "a", count: length), password: "")
+        state.dialog = .create(APITokensFeature.CreateForm(name: String(repeating: "a", count: length), password: ""))
         #expect(state.createNameError == message)
     }
 
     @Test
     func cancellingTheFormDropsItAndTheError() async {
         let store = makeStore(initial: {
-            $0.createForm = APITokensFeature.CreateForm(name: "ci", password: "x")
+            $0.dialog = .create(APITokensFeature.CreateForm(name: "ci", password: "x"))
             $0.errorMessage = "x"
         })
 
         await store.send(.createCancelled) {
-            $0.createForm = nil
+            $0.dialog = nil
             $0.errorMessage = nil
         }
     }
@@ -89,7 +89,7 @@ extension APITokensFeatureTests {
 
         await openedForm(store, password: TestAccount.password)
         await store.send(.createSubmitted) { $0.isWorking = true }
-        await store.send(.createCancelled) { $0.createForm = nil }
+        await store.send(.createCancelled) { $0.dialog = nil }
         await store.send(.newTokenButtonTapped)
         gate.open()
         await store.receive(\.createResponse.success) {
@@ -108,16 +108,16 @@ extension APITokensFeatureTests {
 
         await openedForm(store, password: TestAccount.password)
         await store.send(.createSubmitted) { $0.isWorking = true }
-        await store.send(.createCancelled) { $0.createForm = nil }
+        await store.send(.createCancelled) { $0.dialog = nil }
         gate.open()
         await store.receive(\.createResponse.failure) { $0.isWorking = false }
     }
 
     @Test
     func dismissingTheSecretForgetsIt() async {
-        let store = makeStore(initial: { $0.issued = IssuedAPIToken(token: nightly, secret: "s") })
+        let store = makeStore(initial: { $0.dialog = .issued(IssuedAPIToken(token: nightly, secret: "s")) })
 
-        await store.send(.issuedDismissed) { $0.issued = nil }
+        await store.send(.issuedDismissed) { $0.dialog = nil }
     }
 
     @Test
@@ -130,18 +130,21 @@ extension APITokensFeatureTests {
         )
         let store = makeStore(tokens: [backup, nightly], rename: { renamed })
 
-        await store.send(.renameButtonTapped(backup)) { $0.rename = .init(
+        await store.send(.renameButtonTapped(backup)) { $0.dialog = .rename(.init(
             id: TestAPIToken.id,
             name: "backup"
-        ) }
-        await store.send(.binding(.set(\.renameName, "  weekly "))) { $0.rename?.name = "  weekly " }
+        )) }
+        await store
+            .send(.binding(.set(\.renameName, "  weekly "))) {
+                $0.dialog.modify(\.some.rename) { $0.name = "  weekly " }
+            }
         await store.send(.renameSubmitted) {
             $0.isWorking = true
             $0.lastChange = .rename(.init(id: TestAPIToken.id, name: "  weekly "))
         }
         await store.receive(\.renameResponse.success) {
             $0.isWorking = false
-            $0.rename = nil
+            $0.dialog = nil
             $0.tokens = [renamed, nightly]
         }
 
@@ -227,11 +230,11 @@ extension APITokensFeatureTests {
     func renameIsRefusedForABlankName() async {
         let store = makeStore()
 
-        await store.send(.renameButtonTapped(backup)) { $0.rename = .init(
+        await store.send(.renameButtonTapped(backup)) { $0.dialog = .rename(.init(
             id: TestAPIToken.id,
             name: "backup"
-        ) }
-        await store.send(.binding(.set(\.renameName, "  "))) { $0.rename?.name = "  " }
+        )) }
+        await store.send(.binding(.set(\.renameName, "  "))) { $0.dialog.modify(\.some.rename) { $0.name = "  " } }
         await store.send(.renameSubmitted)
 
         #expect(renameCalls.value.isEmpty)
@@ -244,18 +247,18 @@ extension APITokensFeatureTests {
             message: "There is no such token on this account."
         ) })
 
-        await store.send(.renameButtonTapped(backup)) { $0.rename = .init(
+        await store.send(.renameButtonTapped(backup)) { $0.dialog = .rename(.init(
             id: TestAPIToken.id,
             name: "backup"
-        ) }
-        await store.send(.binding(.set(\.renameName, "x"))) { $0.rename?.name = "x" }
+        )) }
+        await store.send(.binding(.set(\.renameName, "x"))) { $0.dialog.modify(\.some.rename) { $0.name = "x" } }
         await store.send(.renameSubmitted) {
             $0.isWorking = true
             $0.lastChange = .rename(.init(id: TestAPIToken.id, name: "x"))
         }
         await store.receive(\.renameResponse.failure) {
             $0.isWorking = false
-            $0.rename = nil
+            $0.dialog = nil
             $0.errorMessage = "There is no such token on this account."
         }
 
@@ -265,12 +268,12 @@ extension APITokensFeatureTests {
     @Test
     func cancellingARenameClearsItAndTheError() async {
         let store = makeStore(initial: {
-            $0.rename = .init(id: TestAPIToken.id, name: "x")
+            $0.dialog = .rename(.init(id: TestAPIToken.id, name: "x"))
             $0.errorMessage = TestValue.outdated
         })
 
         await store.send(.renameCancelled) {
-            $0.rename = nil
+            $0.dialog = nil
             $0.errorMessage = nil
         }
     }
@@ -287,8 +290,8 @@ extension APITokensFeatureTests {
     func revokeAsksFirstAndCancellingChangesNothing() async {
         let store = makeStore()
 
-        await store.send(.revokeButtonTapped(backup)) { $0.tokenPendingRevoke = backup }
-        await store.send(.revokeCancelled) { $0.tokenPendingRevoke = nil }
+        await store.send(.revokeButtonTapped(backup)) { $0.dialog = .revoke(backup) }
+        await store.send(.revokeCancelled) { $0.dialog = nil }
 
         #expect(store.state.tokens == [backup])
         #expect(revokeCalls.value.isEmpty)
@@ -298,9 +301,9 @@ extension APITokensFeatureTests {
     func confirmingRevokeSendsTheIdAndRemovesOnlyThatToken() async {
         let store = makeStore(tokens: [backup, nightly], revoke: {})
 
-        await store.send(.revokeButtonTapped(backup)) { $0.tokenPendingRevoke = backup }
+        await store.send(.revokeButtonTapped(backup)) { $0.dialog = .revoke(backup) }
         await store.send(.revokeConfirmed) {
-            $0.tokenPendingRevoke = nil
+            $0.dialog = nil
             $0.isWorking = true
             $0.lastChange = .revoke(backup)
         }
@@ -316,9 +319,9 @@ extension APITokensFeatureTests {
     func aFailedRevokeKeepsTheTokenAndShowsTheMessage() async {
         let store = makeStore(revoke: { throw FilesClientError.rateLimited })
 
-        await store.send(.revokeButtonTapped(backup)) { $0.tokenPendingRevoke = backup }
+        await store.send(.revokeButtonTapped(backup)) { $0.dialog = .revoke(backup) }
         await store.send(.revokeConfirmed) {
-            $0.tokenPendingRevoke = nil
+            $0.dialog = nil
             $0.isWorking = true
             $0.lastChange = .revoke(backup)
         }

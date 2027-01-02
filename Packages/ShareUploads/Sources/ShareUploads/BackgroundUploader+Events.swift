@@ -66,9 +66,11 @@ struct EventsEnvironment: Sendable {
 
     static let live = EventsEnvironment(
         schedule: { delay, work in
-            nonisolated(unsafe) let item = DispatchWorkItem(block: work)
-            DispatchQueue.global().asyncAfter(deadline: .now() + delay, execute: item)
-            return { item.cancel() }
+            let timer = Task {
+                try await Task.sleep(for: .seconds(delay), clock: .suspending)
+                work()
+            }
+            return { timer.cancel() }
         },
         deliver: { work in DispatchQueue.main.async(execute: work) }
     )

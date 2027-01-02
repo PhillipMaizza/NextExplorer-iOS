@@ -29,12 +29,12 @@ struct TrashRestoreProgressTests {
 
     private func pickDestination(_ store: TestStoreOf<TrashRestoreFeature>) async {
         await store.send(.restoreTo(.items(["t3"]), items: [], shareCount: 0)) {
-            $0.awaitingDestination = .init(target: .items(["t3"]), destination: nil, shareCount: 0)
+            $0.awaiting = .destination(.init(target: .items(["t3"]), destination: nil, shareCount: 0))
             $0.destinationPicker = DestinationPickerFeature.State(serverURL: TestHost.serverURL, restoringFrom: "")
         }
         await store.send(.destinationPicker(.presented(.delegate(.confirmed(destination: TestPath.filesRestored))))) {
             $0.destinationPicker = nil
-            $0.awaitingDestination = nil
+            $0.awaiting = nil
             $0.phase = .toFolder(progress: nil)
         }
     }
@@ -55,6 +55,20 @@ struct TrashRestoreProgressTests {
             $0.notice = TrashNotice(title: L10n.Trash.restored(1), reason: nil, kind: .success, sequence: 1)
         }
         await store.receive(.delegate(.finished))
+    }
+
+    @Test("Closing the folder picker without an answer drops the request it was asked for")
+    func closingThePickerDropsTheRequest() async {
+        let store = store { _ in }
+
+        await store.send(.restoreTo(.items(["t3"]), items: [], shareCount: 0)) {
+            $0.awaiting = .destination(.init(target: .items(["t3"]), destination: nil, shareCount: 0))
+            $0.destinationPicker = DestinationPickerFeature.State(serverURL: TestHost.serverURL, restoringFrom: "")
+        }
+        await store.send(.destinationPicker(.dismiss)) {
+            $0.awaiting = nil
+            $0.destinationPicker = nil
+        }
     }
 
     @Test("A late progress report after the restore ended changes nothing")

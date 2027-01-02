@@ -1,7 +1,7 @@
 import CoreModels
 import DesignSystem
 import Foundation
-@preconcurrency import ImageIO
+import ImageIO
 import NetworkClient
 #if os(macOS)
     import NXTAppKit

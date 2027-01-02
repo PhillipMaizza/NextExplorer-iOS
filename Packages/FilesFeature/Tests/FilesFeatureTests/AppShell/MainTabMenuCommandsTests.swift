@@ -25,6 +25,7 @@ struct MainTabMenuCommandsTests: MainTabTestSupport {
         await store.receive(\.downloads.downloadsResponse.success) {
             $0.downloads.phase = .loaded
         }
+        await store.receive(\.downloads.delegate)
         await store.receive(\.offlineManage.onAppear) { $0.offlineManage.phase = .loaded }
         await store.receive(\.offlineManage.usagesLoaded)
     }

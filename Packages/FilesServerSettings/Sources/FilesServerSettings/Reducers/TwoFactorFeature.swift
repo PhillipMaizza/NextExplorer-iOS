@@ -10,19 +10,31 @@ import Foundation
 /// Afterwards new recovery codes and turning it off both ask for the account password.
 @Reducer
 public struct TwoFactorFeature {
-    /// Where the screen is. One phase rather than a handful of flags, so it can't be two things.
-    enum QRCodeDisplay: Equatable, Sendable {
-        case hidden
-        case shown
+    struct QRCode: Equatable, Sendable {
+        enum Display: Equatable, Sendable {
+            case hidden
+            case shown
+
+            var toggled: Self {
+                switch self {
+                case .hidden: .shown
+                case .shown: .hidden
+                }
+            }
+        }
+
+        var png: Data?
+        var display: Display = .hidden
     }
 
+    /// Where the screen is. One phase rather than a handful of flags, so it can't be two things.
     enum Phase: Equatable, Sendable {
         case loading
         case failed(String)
         case off
         case on(recoveryCodesLeft: Int)
         /// The secret is on screen and the next step is a code from the authenticator app.
-        case enrolling(TwoFactorSetup)
+        case enrolling(TwoFactorSetup, qrCode: QRCode = QRCode())
         /// Shown once, right after turning it on or drawing new codes.
         case showingRecoveryCodes([String])
     }
@@ -55,8 +67,6 @@ public struct TwoFactorFeature {
         var isWorking = false
         var errorMessage: String?
         var passwordPrompt: PasswordPrompt?
-        var qrCodePNG: Data?
-        var qrCodeDisplay: QRCodeDisplay = .hidden
         var leavingCodes: LeavingCodes = .notAsked
 
         init(serverURL: URL, phase: Phase = .loading) {
@@ -66,6 +76,16 @@ public struct TwoFactorFeature {
 
         var isEnrolling: Bool {
             if case .enrolling = phase { true } else { false }
+        }
+
+        var qrCode: QRCode {
+            get {
+                if case let .enrolling(_, qrCode) = phase { qrCode } else { QRCode() }
+            }
+            set {
+                guard case let .enrolling(setup, _) = phase else { return }
+                phase = .enrolling(setup, qrCode: newValue)
+            }
         }
 
         var isShowingRecoveryCodes: Bool {
@@ -159,13 +179,11 @@ public struct TwoFactorFeature {
                 state.isWorking = false
                 state.code = ""
                 state.phase = .enrolling(setup)
-                state.qrCodePNG = nil
-                state.qrCodeDisplay = .hidden
                 return .run { send in await send(.qrCodeRendered(Self.qrCodePNG(for: setup.uri))) }
                     .cancellable(id: CancelID.qrCode, cancelInFlight: true)
 
             case let .qrCodeRendered(png):
-                state.qrCodePNG = png
+                state.qrCode.png = png
                 return .none
 
             case let .setupResponse(.failure(error)):
@@ -206,7 +224,7 @@ public struct TwoFactorFeature {
                 state.isWorking = false
                 state.code = ""
                 state.phase = .showingRecoveryCodes(codes)
-                return .none
+                return .cancel(id: CancelID.load)
 
             case let .confirmResponse(.failure(error)):
                 state.isWorking = false
@@ -219,16 +237,15 @@ public struct TwoFactorFeature {
                 return settle(after: error, isEnabled: true, serverURL: state.serverURL)
 
             case .qrCodeToggled:
-                state.qrCodeDisplay = state.qrCodeDisplay == .shown ? .hidden : .shown
+                state.qrCode.display = state.qrCode.display.toggled
                 return .none
 
             case .cancelSetupButtonTapped:
                 guard !state.isWorking else { return .none }
                 state.phase = .off
-                state.qrCodePNG = nil
                 state.code = ""
                 state.errorMessage = nil
-                return .none
+                return .cancel(id: CancelID.qrCode)
 
             case .leaveCodesButtonTapped:
                 guard state.isShowingRecoveryCodes else { return .none }

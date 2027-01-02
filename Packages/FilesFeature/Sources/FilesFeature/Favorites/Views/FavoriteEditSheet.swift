@@ -223,7 +223,7 @@ extension FavoriteEditFeature.State {
     }
 
     var iconVariant: SymbolVariants {
-        iconStyleDraft == .solid ? .fill : .none
+        iconStyleDraft.symbolVariant
     }
 
     var nameErrorText: String? {
@@ -259,6 +259,15 @@ func favoriteEditPreview(
     mutate(&state)
     return Color.clear.sheet(isPresented: .constant(true)) {
         FavoriteEditSheet(store: Store(initialState: state) { FavoriteEditFeature() }, onClose: {})
+    }
+}
+
+private extension FavoriteEditFeature.IconStyle {
+    var symbolVariant: SymbolVariants {
+        switch self {
+        case .solid: .fill
+        case .outline: .none
+        }
     }
 }
 

@@ -73,7 +73,7 @@ struct PreviewCoverFeatureTests {
         await store.receive(\.host.previewDismissed)
         await store.receive(\.host.preview.chromeReset)
         await store.receive(.host(.presented(.officeEditor(.presented(.closeButtonTapped))))) {
-            $0.host?.officeEditor?.isClosing = true
+            $0.host?.officeEditor?.session = .closing(nil)
         }
         await store.receive(.host(.presented(.officeEditor(.presented(.delegate(.closed))))))
         await store.receive(\.host.previewDismissed) {

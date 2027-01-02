@@ -178,6 +178,7 @@ struct BrowseLoadingTests {
         await store.receive(\.serverFeaturesResponse) {
             $0.isPersonalSpaceEnabled = true
         }
+        await store.receive(\.delegate.serverFeaturesLoaded)
         await store.receive(\.folderSizes.modeAdopted)
         listing.open()
         await store.receive(\.itemsResponse.success) {
@@ -236,6 +237,7 @@ struct BrowseLoadingTests {
         await store.send(.serverFeaturesResponse(ServerFeatures(isPersonalEnabled: true))) {
             $0.isPersonalSpaceEnabled = true
         }
+        await store.receive(\.delegate.serverFeaturesLoaded)
         await store.receive(\.folderSizes.modeAdopted)
         await store.finish()
 

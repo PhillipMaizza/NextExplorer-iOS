@@ -138,7 +138,7 @@ public struct BrowseStackFeature {
         case .tab, .openTrashButtonTapped:
             return .send(.delegate(.browse(delegate)))
 
-        case .previewClosed, .renamed, .removed, .contentsChanged, .listingAnswered:
+        case .previewClosed, .renamed, .removed, .contentsChanged, .listingAnswered, .serverFeaturesLoaded:
             return .none
         }
     }

@@ -207,10 +207,10 @@ struct TrashFeatureTests {
 
         await store.send(.restoreButtonTapped([report]))
         await store.receive(\.restore.restore) {
-            $0.restore.awaitingShareChoice = .init(target: .items(["t1"]), destination: nil, shareCount: 2)
+            $0.restore.awaiting = .shareChoice(.init(target: .items(["t1"]), destination: nil, shareCount: 2))
         }
         await store.send(.restore(.shareChoiceMade(.restore))) {
-            $0.restore.awaitingShareChoice = nil
+            $0.restore.awaiting = nil
             $0.restore.phase = .inPlace
         }
         await store.receive(\.restore.response.success) {
@@ -234,10 +234,10 @@ struct TrashFeatureTests {
     @Test("Dismissing the share link question restores nothing")
     func shareChoiceDismissed() async {
         var state = loadedState([report])
-        state.restore.awaitingShareChoice = .init(target: .items(["t1"]), destination: nil, shareCount: 2)
+        state.restore.awaiting = .shareChoice(.init(target: .items(["t1"]), destination: nil, shareCount: 2))
         let store = store(state)
 
-        await store.send(.restore(.shareChoiceDismissed)) { $0.restore.awaitingShareChoice = nil }
+        await store.send(.restore(.shareChoiceDismissed)) { $0.restore.awaiting = nil }
     }
 
     @Test("Restore To picks a folder, then restores into it and reports a refusal")
@@ -256,7 +256,7 @@ struct TrashFeatureTests {
 
         await store.send(.restoreToButtonTapped([notes]))
         await store.receive(\.restore.restoreTo) {
-            $0.restore.awaitingDestination = .init(target: .items(["t3"]), destination: nil, shareCount: 0)
+            $0.restore.awaiting = .destination(.init(target: .items(["t3"]), destination: nil, shareCount: 0))
             $0.restore.destinationPicker = DestinationPickerFeature.State(
                 serverURL: TestHost.serverURL,
                 restoringFrom: "",
@@ -266,7 +266,7 @@ struct TrashFeatureTests {
         let confirmed = DestinationPickerFeature.Action.delegate(.confirmed(destination: TestPath.filesRestored))
         await store.send(.restore(.destinationPicker(.presented(confirmed)))) {
             $0.restore.destinationPicker = nil
-            $0.restore.awaitingDestination = nil
+            $0.restore.awaiting = nil
             $0.restore.phase = .toFolder(progress: nil)
         }
         await store.receive(\.restore.response.success) {
@@ -286,7 +286,7 @@ struct TrashFeatureTests {
     @Test("Cancelling a restore into a folder stops the request and reloads")
     func cancelRestoreTo() async {
         var state = loadedState([notes])
-        state.restore.awaitingDestination = .init(target: .items(["t3"]), destination: nil, shareCount: 0)
+        state.restore.awaiting = .destination(.init(target: .items(["t3"]), destination: nil, shareCount: 0))
         state.restore.destinationPicker = DestinationPickerFeature.State(
             serverURL: TestHost.serverURL,
             restoringFrom: ""
@@ -302,7 +302,7 @@ struct TrashFeatureTests {
         let confirmed = DestinationPickerFeature.Action.delegate(.confirmed(destination: TestPath.filesRestored))
         await store.send(.restore(.destinationPicker(.presented(confirmed)))) {
             $0.restore.destinationPicker = nil
-            $0.restore.awaitingDestination = nil
+            $0.restore.awaiting = nil
             $0.restore.phase = .toFolder(progress: nil)
         }
         await store.send(.restore(.cancelButtonTapped)) {

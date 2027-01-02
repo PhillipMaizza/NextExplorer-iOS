@@ -62,6 +62,13 @@ public struct DSCloseButton: View {
         case regular
         case small
 
+        var glyphWeight: Font.Weight {
+            switch self {
+            case .small: .bold
+            case .regular: .regular
+            }
+        }
+
         var side: CGFloat {
             switch self {
             case .regular: .size32
@@ -103,7 +110,7 @@ public struct DSCloseButton: View {
             icon
                 .resizable()
                 .scaledToFit()
-                .fontWeight(size == .small ? .bold : .regular)
+                .fontWeight(size.glyphWeight)
                 .regularSquare(size.glyph)
                 .foregroundStyle(Color.secondaryDS)
                 .regularSquare(size.side)
