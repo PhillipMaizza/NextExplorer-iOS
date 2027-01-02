@@ -22,7 +22,7 @@
             XCTAssertTrue(submit.waitToAppear(), "Create share link opens the share sheet")
             submit.click()
             XCTAssertTrue(
-                text(L10n.CreateShare.titleCreated, in: app).waitToAppear(),
+                heading(L10n.CreateShare.titleCreated, in: app).waitToAppear(),
                 "Creating the link turns the sheet into Share Created"
             )
 

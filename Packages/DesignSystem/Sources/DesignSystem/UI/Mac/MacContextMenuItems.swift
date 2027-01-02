@@ -25,6 +25,7 @@
                     }
                     .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame = $0 }
                     .onTapGesture { open(depth: depth) }
+                    .accessibilityElement(children: .combine)
                     .accessibilityAddTraits(.isButton)
                     .accessibilityAction { open(depth: depth) }
             } else {
@@ -247,6 +248,7 @@
                 IconKit.chevronRight
                     .iconFrame(Metrics.chevronSize)
                     .foregroundStyle(Color.secondaryDS)
+                    .accessibilityHidden(true)
             }
             .foregroundStyle(Color.primaryDS)
         }
