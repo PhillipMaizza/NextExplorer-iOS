@@ -588,7 +588,7 @@ trashSettings.maxPerFileSummary	Versions per file at most: %lld
 trashSettings.checkpointMinutes	Time between versions in Office
 trashSettings.tiersHelp	After these tiers, one version per week is kept. An office editing session leaves one version, plus a checkpoint at most this often. Kept versions escape the thinning and the per-file limit.
 trashSettings.tiersPlain	After that, one version per week stays. Editing an Office file saves one version when you finish, and more in between at the pace set above. Versions you chose to keep are never removed.
-trashSettings.versionsInvalid	Check the values: 1 to 720 hours, 1 to 365 days per hour, 1 to 3650 days per day, 1 to 1000 versions per file, a checkpoint from 1 to 1440 minutes.
+trashSettings.versionsInvalid	Check the values: 1 to 720 hours, hourly versions for 1 to 365 days, daily versions for 1 to 3650 days, 1 to 1000 versions per file, a checkpoint from 1 to 1440 minutes.
 trashSettings.sharedSpace	Versions and the trash share each volume’s reserved space. When it runs short, older versions go first, then trash items, then each file’s latest version, and kept versions last.
 trashSettings.saveButton	Save changes
 trashSettings.discardButton	Discard
@@ -618,7 +618,7 @@ trashSettings.eventAdopted	“%@” recovered after an interruption
 trashSettings.eventLost	“%@” was missing its content
 trashSettings.eventFailed	“%@” couldn’t be removed
 trashSettings.eventBreaker	Too many items missing at once: nothing was changed
-trashSettings.eventForgotten	“%@” forgotten by an administrator
+trashSettings.eventForgotten	An administrator dropped “%@” from the records
 trashSettings.eventVersionEvicted	A version of “%@” removed to free space
 trashSettings.eventVersionFailed	A version couldn’t be removed
 trashSettings.eventVersionLost	A version was missing its content
@@ -961,7 +961,7 @@ userDetail.removeUserTitle	Remove user?
 userDetail.removeUserMessage	%@ loses access immediately. Their files on the server are not deleted.
 userDetail.sectionAccountRecovery	Account recovery
 userDetail.lockTitle	Sign in lock
-userDetail.lockedUntil	Locked after too many failed sign in attempts until %@.
+userDetail.lockedUntil	Locked until %@ after too many failed sign in attempts.
 userDetail.lockRelease	Unlock
 userDetail.twoFactorTitle	Two-factor authentication
 userDetail.twoFactorOn	On. Reset it if the user lost their device and recovery codes.

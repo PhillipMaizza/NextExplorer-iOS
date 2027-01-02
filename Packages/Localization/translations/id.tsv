@@ -1,11 +1,11 @@
 # NextExplorer: Bahasa Indonesia (id). key<TAB>value.
 common.cancel	Batal
 common.save	Simpan
-common.edit	Ubah
+common.edit	Edit
 common.create	Buat
-common.retry	Coba Lagi
+common.retry	Coba lagi
 common.delete	Hapus
-common.remove	Buang
+common.remove	Hapus
 common.clear	Bersihkan
 common.done	Selesai
 common.openSettings	Buka Pengaturan
@@ -18,27 +18,27 @@ common.download	Unduh
 common.sort	Urutkan
 common.select	Pilih
 common.search	Cari
-common.password	Kata Sandi
+common.password	Kata sandi
 common.never	Tidak pernah
-common.selectedCount	%lld Dipilih
+common.selectedCount	%lld dipilih
 tab.browse	Jelajahi
 tab.favorites	Favorit
 tab.shared	Dibagikan
 tab.settings	Pengaturan
-sort.sheetTitle	Urutkan Menurut
+sort.sheetTitle	Urutkan menurut
 sort.name	Nama
 sort.size	Ukuran
 sort.kind	Jenis
-sort.dateModified	Tanggal Diubah
-sort.dateAdded	Tanggal Ditambahkan
-sort.dateShared	Tanggal Dibagikan
+sort.dateModified	Tanggal diubah
+sort.dateAdded	Tanggal ditambahkan
+sort.dateShared	Tanggal dibagikan
 sort.expiration	Kedaluwarsa
 sort.ascending	Naik
 sort.descending	Turun
-select.selectAll	Pilih Semua
-select.deselectAll	Batal Pilih Semua
-select.listView	Tampilan Daftar
-select.gridView	Tampilan Kisi
+select.selectAll	Pilih semua
+select.deselectAll	Batal pilih semua
+select.listView	Tampilan daftar
+select.gridView	Tampilan kisi
 emptyState.folderEmpty	Folder ini kosong
 emptyState.folderEmptyBody	Tambahkan foto, dokumen, video, atau apa pun yang ingin Anda simpan di sini.
 emptyState.loadFailed	Tidak dapat menjangkau server.
@@ -56,42 +56,42 @@ thumbnailSize.medium	Sedang
 thumbnailSize.large	Besar
 grid.sectionFolders	Folder
 grid.sectionFiles	File
-grid.settingsButton	Pengaturan Kisi
+grid.settingsButton	Pengaturan kisi
 dateFormat.automatic	Otomatis
 browse.navigationTitle	Jelajahi
-browse.scopeThisFolder	Folder Ini
-browse.scopeEverywhere	Di Mana Saja
+browse.scopeThisFolder	Folder ini
+browse.scopeEverywhere	Di mana saja
 browse.locations	Lokasi
 browse.breadcrumbHint	Membuka folder ini
 browse.open	Buka
 browse.actionGetInfo	Info
 browse.actionPermissions	Izin
-browse.actionRename	Ganti Nama
+browse.actionRename	Ganti nama
 browse.actionExtract	Ekstrak
 browse.actionExtractHere	Ekstrak di sini
 browse.actionVersions	Versi
-browse.actionShowAllVersions	Tampilkan Semua Versi
+browse.actionShowAllVersions	Tampilkan semua versi
 browse.downloadAsTitle	Unduh %lld item sebagai
-browse.downloadOneArchive	Satu Arsip
-browse.downloadSeparateFiles	File Terpisah
+browse.downloadOneArchive	Satu arsip
+browse.downloadSeparateFiles	File terpisah
 browse.downloadSeparateFilesHint	Setiap folder datang sebagai ZIP tersendiri.
 browse.downloadSaveTo	Kirim ke
 browse.downloadToFilesApp	File
 browse.actionCompress	Kompres
 browse.actionDownload	Unduh
-browse.actionAddToFavorites	Tambahkan ke Favorit
-browse.actionRemoveFromFavorites	Hapus dari Favorit
+browse.actionAddToFavorites	Tambahkan ke favorit
+browse.actionRemoveFromFavorites	Hapus dari favorit
 browse.actionShare	Buat tautan berbagi
 browse.actionDelete	Hapus
 browse.actionDuplicate	Duplikat
-browse.renameTitle	Ganti Nama
+browse.renameTitle	Ganti nama
 browse.renameNamePlaceholder	Nama
 browse.renameLabel	Nama baru
 browse.newFileLabel	Nama file
-browse.actionNewFolder	Buat Folder
+browse.actionNewFolder	Buat folder
 browse.newFolderPlaceholder	Nama folder
 browse.newFolderConfirm	Buat
-browse.actionNewFile	Buat File
+browse.actionNewFile	Buat file
 browse.newFileTypeHint	Gunakan jenis file yang dapat dibuka editor, seperti .txt, .md, atau .js.
 browse.deleteConfirmTitle	Hapus?
 browse.deleteConfirmOne	Hapus “%@”?
@@ -100,7 +100,7 @@ browse.deleteMessage	Tindakan ini tidak dapat dibatalkan.
 browse.deleteLinkedSharesOne	Ini juga menghapus 1 tautan berbagi yang mengarah ke sini.
 browse.deleteLinkedSharesMany	Ini juga menghapus %lld tautan berbagi yang mengarah ke sini.
 browse.searchNoMatchesInFolder	Tidak ada hasil untuk “%@”
-browse.searchEverywhere	Cari di mana saja
+browse.searchEverywhere	Cari di semua folder
 browse.searchFailed	Tidak dapat mencari. Periksa koneksi Anda dan coba lagi.
 browse.progressExtracting	Mengekstrak…
 browse.archivePasswordTitle	Kata sandi diperlukan
@@ -112,16 +112,16 @@ browse.offlineBannerDetail	Menampilkan salinan tersimpan dari %@
 browse.actionCopy	Salin
 browse.actionCopyPath	Salin jalur
 browse.destinationPickerMoveTitle	Pindahkan ke
-browse.destinationPickerConfirmMove	Pindahkan ke Sini
+browse.destinationPickerConfirmMove	Pindahkan ke sini
 browse.destinationPickerCopyTitle	Salin ke
-browse.destinationPickerConfirmCopy	Salin ke Sini
+browse.destinationPickerConfirmCopy	Salin ke sini
 browse.destinationPickerInside	Di %@
 browse.actionMoveTo	Pindahkan ke
 browse.actionCopyTo	Salin ke folder
 browse.destinationPickerNoFolders	Tidak ada folder di sini
 browse.destinationPickerLoadFailed	Tidak dapat memuat folder.
-browse.destinationPickerMoveItems#other	Pindahkan %lld Item
-browse.destinationPickerCopyItems#other	Salin %lld Item
+browse.destinationPickerMoveItems#other	Pindahkan %lld item
+browse.destinationPickerCopyItems#other	Salin %lld item
 browse.destinationPickerLocations	Lokasi
 browse.destinationPickerInto	Ke %@
 browse.destinationPickerAlreadyThere	Sudah di %@
@@ -146,18 +146,18 @@ browse.transferConflictMessageOne	“%@” sudah ada di folder ini.
 browse.transferConflictMessageNamed	Item ini sudah ada di folder ini.
 browse.transferConflictMessageMany	%lld item sudah ada di folder ini.
 browse.transferConflictReplace	Ganti
-browse.transferConflictKeepBoth	Simpan Keduanya
-browse.actionOpenInBrowser	Buka di Browser
+browse.transferConflictKeepBoth	Simpan keduanya
+browse.actionOpenInBrowser	Buka di browser
 favorites.navigationTitle	Favorit
 favorites.emptyList	Beri bintang pada folder di Jelajahi untuk melihatnya di sini.
-favorites.actionRemoveFromFavorites	Hapus dari Favorit
+favorites.actionRemoveFromFavorites	Hapus dari favorit
 favorites.accessibilityBadge	Favorit
-favorites.actionEdit	Ubah
-favorites.editTitle	Ubah Favorit
+favorites.actionEdit	Edit
+favorites.editTitle	Edit favorit
 favorites.editNameLabel	Nama
 favorites.editNameErrorEmpty	Nama tidak boleh kosong.
 favorites.editIconLabel	Ikon
-favorites.editIconOutline	Garis Tepi
+favorites.editIconOutline	Garis tepi
 favorites.editIconSolid	Solid
 favorites.editColorLabel	Warna
 favorites.editColorDefault	Default
@@ -169,7 +169,7 @@ favorites.editColorBlue	Biru
 favorites.editColorPurple	Ungu
 favorites.editSave	Simpan
 favorites.reorderFailed	Tidak dapat menyimpan urutan baru.
-favorites.removeConfirm#other	Hapus %lld Favorit?
+favorites.removeConfirm#other	Hapus %lld favorit?
 favorites.removeMessage	Ini hanya menghapusnya dari Favorit.
 favorites.removeFailedCount#other	Tidak dapat menghapus %lld favorit
 favorites.removeFailedNamed	Tidak dapat menghapus “%@” dari favorit
@@ -177,7 +177,7 @@ favorites.iconPosition	Ikon %lld dari %lld
 downloads.errorMissing	File itu tidak dapat ditemukan lagi.
 downloads.errorGeneric	Tidak dapat menyelesaikan tindakan itu.
 downloads.shareNamed	Bagikan %@
-downloads.removeNamed	Hapus %@ dari Offline
+downloads.removeNamed	Hapus %@ dari offline
 unsupportedPreview.genericType	File
 unsupportedPreview.cannotOpen	Aplikasi ini tidak dapat membuka jenis file ini.
 unsupportedPreview.downloadInstead	Unduh saja
@@ -187,7 +187,7 @@ uploads.navigationTitle	Unggahan
 uploads.menuTitle	Unggah
 uploads.actionUploadFromFiles	Unggah dari File
 uploads.actionUploadFromPhotos	Unggah dari Foto
-uploads.actionTakePhoto	Ambil Foto atau Video
+uploads.actionTakePhoto	Ambil foto atau video
 uploads.cameraDeniedTitle	Akses kamera diperlukan
 uploads.cameraDeniedMessage	Izinkan akses kamera di Pengaturan untuk mengambil foto atau video.
 uploads.destinationTitle	Unggah ke
@@ -197,7 +197,7 @@ uploads.destinationRootNotice	File tidak dapat diunggah ke folder root. Buka fol
 uploads.reviewTitleOne	Unggah 1 file
 uploads.reviewTitleMany	Unggah %lld file
 uploads.reviewSameName	Nama sama
-uploads.reviewSameNameNote	Beberapa berkas memiliki nama yang sama. Ganti nama salah satunya atau hapus.
+uploads.reviewSameNameNote	Beberapa file memiliki nama yang sama. Ganti nama salah satunya atau hapus.
 uploads.reviewSectionPath	Folder
 uploads.reviewTotal	Total %@
 uploads.reviewChooseFolder	Pilih folder
@@ -227,7 +227,7 @@ uploads.cancelAll	Batalkan semua unggahan
 shared.navigationTitle	Dibagikan
 shared.segmentByMe	Oleh saya
 shared.segmentWithMe	Dengan saya
-shared.sharedWithMe	Dibagikan dengan Saya
+shared.sharedWithMe	Dibagikan dengan saya
 shared.sectionExpired	Kedaluwarsa
 shared.filterAll	Semua
 shared.filterAnyone	Siapa saja
@@ -251,7 +251,7 @@ shared.metaLastOpened	Terakhir dibuka
 shared.metaDownloads	Unduhan
 shared.metaReceived	Diterima
 shared.expiredFooter	Tautan ini berhenti berfungsi pada %@. Atur tanggal baru untuk mengaktifkannya lagi.
-shared.controlsShare	%@ mengelola berbagi ini.
+shared.controlsShare	%@ mengelola tautan berbagi ini.
 shared.publicLink	Tautan publik
 shared.people	Orang
 shared.canEdit	dapat mengedit
@@ -264,8 +264,8 @@ shared.statusStep	%1$@ · %2$@
 shared.shareCount#other	%lld tautan
 shared.peopleCount#other	%lld orang
 shared.downloadCount#other	%lld unduhan
-shared.showMore	Tampilkan Lebih Banyak
-shared.showLess	Tampilkan Lebih Sedikit
+shared.showMore	Tampilkan lebih banyak
+shared.showLess	Tampilkan lebih sedikit
 shared.badgeExpired	kedaluwarsa
 shared.emptyByMe	Bagikan file atau folder untuk melihat tautannya di sini.
 shared.emptyWithMe	Tautan yang dibagikan orang lain kepada Anda muncul di sini.
@@ -286,7 +286,7 @@ shared.directDownloadDetail	Selalu menyimpan file
 shared.directRawDetail	Byte mentah, untuk skrip dan sematan
 shared.directZip	Unduhan ZIP
 shared.directZipDetail	Seluruh folder sebagai satu file ZIP
-shared.linkExpires	Tautan Kedaluwarsa
+shared.linkExpires	Tautan kedaluwarsa
 shared.tomorrow	Besok
 shared.inSevenDays	Dalam 7 hari
 shared.inThirtyDays	Dalam 30 hari
@@ -297,7 +297,7 @@ shared.sharedByUnknown	Seseorang
 shared.metaAccess	Akses
 shared.metaSharedBy	Dibagikan oleh
 shared.metaSharedWith	Dibagikan kepada
-shared.anyoneWithLink	Siapa saja dengan tautan
+shared.anyoneWithLink	Siapa pun yang memiliki tautan
 shared.actionShareLink	Tautan berbagi
 shared.moreRecipients	+%lld
 shared.copiedShareLink	Tautan berbagi disalin
@@ -307,18 +307,18 @@ shared.filteredByPeople#other	Difilter menurut %lld orang
 shared.deleteNamedTitle	Hapus “%@”?
 shared.linksExpired	Tautan kedaluwarsa: %lld
 shared.pathStep	%1$@ › %2$@
-createShare.title	Buat Tautan Berbagi
-createShare.titleCreated	Berbagi Dibuat
+createShare.title	Buat tautan berbagi
+createShare.titleCreated	Tautan berbagi dibuat
 createShare.sectionLabel	Label
 createShare.sectionWhoCanAccess	Siapa yang dapat mengakses
 createShare.addPeople	Tambahkan orang
-createShare.sectionShareLink	Tautan Berbagi
+createShare.sectionShareLink	Tautan berbagi
 createShare.togglePasswordProtect	Lindungi dengan kata sandi
 createShare.fieldExpires	Kedaluwarsa
-createShare.submit	Buat Tautan Berbagi
+createShare.submit	Buat tautan berbagi
 createShare.loadingUsers	Memuat pengguna…
 createShare.noOtherUsers	Tidak ada pengguna lain untuk diajak berbagi.
-createShare.createdBanner	Tautan berbagi berhasil dibuat!
+createShare.createdBanner	Tautan berbagi dibuat
 createShare.viewInShared	Lihat di Dibagikan
 createShare.directLinkMode	Dibuka sebagai
 createShare.directFolderLink	Tautan ZIP folder langsung
@@ -343,10 +343,10 @@ createShare.permissionCreateFolders	Membuat folder
 createShare.permissionCreateFiles	Membuat file
 createShare.permissionUpload	Mengunggah file dan folder
 createShare.versionsVisible	Tampilkan versi file
-createShare.versionsVisibleHint	Orang yang memakai berbagi ini melihat versi lama filenya, dan dapat memulihkannya jika boleh mengedit.
+createShare.versionsVisibleHint	Orang yang memakai tautan berbagi ini melihat versi lama filenya, dan dapat memulihkannya jika boleh mengedit.
 createShare.versionsDownload	Mengunduh versi
-editShare.title	Ubah Tautan Berbagi
-editShare.save	Simpan Perubahan
+editShare.title	Edit tautan berbagi
+editShare.save	Simpan perubahan
 editShare.passwordKeepHint	Biarkan kosong untuk mempertahankan kata sandi saat ini
 editShare.saved	Perubahan disimpan
 editShare.custom	Kustom
@@ -355,18 +355,18 @@ editShare.usersHint	Hanya orang yang Anda pilih, setelah mereka masuk.
 editShare.discardTitle	Buang perubahan?
 editShare.discard	Buang
 editShare.keepEditing	Lanjutkan mengedit
-thumbnailSettings.navigationTitle	Gambar Mini
+thumbnailSettings.navigationTitle	Gambar mini
 thumbnailSettings.subtitle	Atur cara server membuat gambar mini untuk setiap klien.
-thumbnailSettings.enable	Buat Gambar Mini
+thumbnailSettings.enable	Buat gambar mini
 thumbnailSettings.enableHelp	Matikan untuk menyajikan gambar penuh di mana saja.
 thumbnailSettings.quality	Kualitas
 thumbnailSettings.qualityHelp	Lebih tinggi terlihat lebih baik dan memakai lebih banyak ruang.
-thumbnailSettings.maxDimension	Dimensi Maks
+thumbnailSettings.maxDimension	Dimensi maks
 thumbnailSettings.maxDimensionHelp	Sisi terpanjang gambar mini yang dibuat, dalam piksel.
-thumbnailSettings.concurrency	Thumbnail sekaligus
+thumbnailSettings.concurrency	Gambar mini sekaligus
 thumbnailSettings.concurrencyHelp	Berapa banyak gambar mini yang dibuat server sekaligus.
 thumbnailSettings.unavailable	Pengaturan gambar mini hanya tersedia untuk administrator.
-thumbnailSettings.saveButton	Simpan Perubahan
+thumbnailSettings.saveButton	Simpan perubahan
 uploadSettings.navigationTitle	Unggahan
 uploadSettings.subtitle	Atur cara file dikirim ke server.
 uploadSettings.chunkedEnable	Kirim file besar dalam beberapa bagian
@@ -377,7 +377,7 @@ uploadSettings.chunkSizeValue	%lld MB
 uploadSettings.autoFallback	Beralih ke bagian bila perlu
 uploadSettings.autoFallbackHelp	Jika proxy di depan server menolak file karena ukurannya, aplikasi mengirimnya lagi dalam beberapa bagian.
 uploadSettings.unavailable	Pengaturan unggahan hanya tersedia untuk administrator.
-uploadSettings.saveButton	Simpan Perubahan
+uploadSettings.saveButton	Simpan perubahan
 ffmpegSettings.subtitle	Pilih file eksekusi FFmpeg dan FFprobe yang digunakan untuk pratinjau dan metadata media.
 ffmpegSettings.containerPathHelp	Masukkan jalur absolut yang terlihat di dalam kontainer aplikasi. Untuk menggunakan biner host, pasang (bind-mount) ke kontainer terlebih dahulu.
 ffmpegSettings.ffmpegPath	Jalur file eksekusi
@@ -385,10 +385,10 @@ ffmpegSettings.ffprobePath	Jalur file eksekusi
 ffmpegSettings.invalid	Kedua jalur harus berupa jalur absolut kontainer yang diawali dengan /.
 ffmpegSettings.defaultHelp	Biarkan jalur kosong untuk memakai FFMPEG_PATH atau FFPROBE_PATH dari lingkungan, lalu file eksekusi bawaan. Perubahan langsung berlaku.
 ffmpegSettings.unavailable	Pengaturan FFmpeg hanya tersedia untuk administrator.
-ffmpegSettings.saveButton	Simpan Perubahan
+ffmpegSettings.saveButton	Simpan perubahan
 ffmpegSettings.ffprobeTitle	FFprobe
 ffmpegSettings.detected	Terdeteksi %@
-searchIndexSettings.navigationTitle	Indeks Pencarian
+searchIndexSettings.navigationTitle	Indeks pencarian
 searchIndexSettings.subtitle	Kecualikan jalur dari pengindeksan konten.
 searchIndexSettings.running	Pertahankan indeks pencarian
 searchIndexSettings.runningHelp	Membaca dokumen di volume di latar belakang agar pencarian di dalamnya langsung menjawab.
@@ -399,9 +399,9 @@ searchIndexSettings.none	Tidak ada jalur yang dikonfigurasi
 searchIndexSettings.placeholder	Backups/2024
 searchIndexSettings.addButton	Tambah
 searchIndexSettings.unavailable	Pengaturan indeks pencarian hanya tersedia untuk administrator.
-searchIndexSettings.saveButton	Simpan Perubahan
+searchIndexSettings.saveButton	Simpan perubahan
 searchIndexSettings.discardButton	Buang
-folderSizeSettings.navigationTitle	Ukuran Folder
+folderSizeSettings.navigationTitle	Ukuran folder
 folderSizeSettings.subtitle	Kecualikan jalur dari penghitungan dan pengindeksan ukuran folder.
 folderSizeSettings.running	Ukur ukuran folder
 folderSizeSettings.runningHelp	Mengukur folder di latar belakang agar ukurannya muncul di daftar.
@@ -415,9 +415,9 @@ folderSizeSettings.none	Tidak ada jalur yang dikonfigurasi
 folderSizeSettings.placeholder	Stacks/docker/overlay2
 folderSizeSettings.addButton	Tambah
 folderSizeSettings.unavailable	Pengaturan ukuran folder hanya tersedia untuk administrator.
-folderSizeSettings.saveButton	Simpan Perubahan
+folderSizeSettings.saveButton	Simpan perubahan
 folderSizeSettings.discardButton	Buang
-activityLog.navigationTitle	Log Aktivitas
+activityLog.navigationTitle	Log aktivitas
 activityLog.subtitle	Siapa melakukan apa, kapan, dan dari mana. Mati kecuali Anda mengaktifkannya.
 activityLog.enabled	Catat aktivitas
 activityLog.enabledHelp	Login, unduhan, unggahan, penghapusan, pemulihan, tautan berbagi, dan perubahan akun dicatat selama ini aktif. Apa yang terjadi sebelum diaktifkan tidak ada di sini.
@@ -426,7 +426,7 @@ activityLog.recordingOff	Pencatatan nonaktif
 activityLog.keptFor	Disimpan selama %@
 activityLog.retention	Simpan selama
 activityLog.retentionInvalid	Antara 1 dan 3650 hari.
-activityLog.saveButton	Simpan Perubahan
+activityLog.saveButton	Simpan perubahan
 activityLog.off	Log mati, jadi tidak ada yang dicatat.
 activityLog.none	Belum ada yang dicatat
 activityLog.noMatches	Tidak ada yang cocok dengan filter ini.
@@ -438,11 +438,11 @@ activityLog.outcomeOk	Berhasil
 activityLog.outcomeRefused	Ditolak
 activityLog.searchPlaceholder	Cari aktivitas
 activityLog.refresh	Segarkan
-activityLog.clear	Kosongkan Log
+activityLog.clear	Kosongkan log
 activityLog.clearTitle	Kosongkan log?
 activityLog.clearMessage	Setiap baris yang tercatat dihapus. Tindakan ini tidak dapat dibatalkan.
-activityLog.clearConfirm	Kosongkan Log
-activityLog.more	Tampilkan Lebih Banyak
+activityLog.clearConfirm	Kosongkan log
+activityLog.more	Tampilkan lebih banyak
 activityLog.refusedSuffix	Ditolak
 activityLog.fromAddress	Dari %@
 activityLog.unavailable	Log aktivitas hanya tersedia untuk administrator.
@@ -450,7 +450,7 @@ activityLog.action.signIn	Masuk
 activityLog.action.signOut	Keluar
 activityLog.action.accountPassword	Kata sandi diubah
 activityLog.action.accountTwoFactor	Autentikasi dua faktor diubah
-activityLog.action.accountPasskey	Passkey diubah
+activityLog.action.accountPasskey	Kunci sandi diubah
 activityLog.action.accountToken	Token API diubah
 activityLog.action.adminUser	Akun diubah
 activityLog.action.adminSettings	Pengaturan diubah
@@ -461,7 +461,7 @@ activityLog.action.shareDownload	Diunduh lewat tautan
 activityLog.action.shareUpload	Diunggah lewat tautan
 activityLog.action.fileDownload	Diunduh
 activityLog.action.fileUpload	Diunggah
-activityLog.action.fileDelete	Pindahkan ke Sampah
+activityLog.action.fileDelete	Pindahkan ke sampah
 activityLog.action.fileRestore	Dipulihkan
 activityLog.action.filePurge	Dihapus permanen
 activityLog.action.versionsPurge	Versi dihapus
@@ -478,7 +478,7 @@ trashSettings.maxSize	Batas ukuran per volume
 trashSettings.maxSizeHelp	Opsional. Yang lebih kecil antara bagian dan batas yang berlaku.
 trashSettings.maxSizeNone	Tanpa batas
 trashSettings.trashInvalid	Periksa nilainya: masa simpan 1 sampai 3650 hari, bagian 1 sampai 90%, ukuran positif atau kosong.
-trashSettings.versionsHeader	Versi File
+trashSettings.versionsHeader	Versi file
 trashSettings.versionsSubtitle	Setiap penyimpanan mempertahankan apa yang digantikannya, tanpa menyalin, di ruang khusus yang sama dengan sampah. Versi lama dikurangi seiring waktu.
 trashSettings.versionsEnabled	Pertahankan versi file sebelumnya
 trashSettings.versionsEnabledHelp	Terpisah dari sampah. Jika mati, penyimpanan tidak mempertahankan yang baru; versi yang ada tetap sampai kedaluwarsa atau dihapus.
@@ -488,13 +488,13 @@ trashSettings.dailyDays	Lalu satu per hari
 trashSettings.maxPerFile	Versi per file paling banyak
 trashSettings.maxPerFileSummary	Versi per file paling banyak: %lld
 trashSettings.checkpointMinutes	Jeda antarversi di Office
-trashSettings.tiersHelp	Setelah tingkatan ini, satu versi per minggu dipertahankan. Satu sesi pengeditan Office meninggalkan satu versi, ditambah titik pemeriksaan paling sering sekian. Versi yang disematkan lolos dari pengurangan dan batas per file.
-trashSettings.versionsInvalid	Periksa nilainya: 1 sampai 720 jam, 1 sampai 365 hari per jam, 1 sampai 3650 hari per hari, 1 sampai 1000 versi per file, titik pemeriksaan 1 sampai 1440 menit.
-trashSettings.sharedSpace	Versi dan sampah berbagi ruang khusus setiap volume. Saat ruang menipis, versi lama dihapus lebih dulu, lalu item sampah, lalu versi terbaru tiap file, dan versi yang disematkan paling akhir.
-trashSettings.saveButton	Simpan Perubahan
+trashSettings.tiersHelp	Setelah tingkatan ini, satu versi per minggu dipertahankan. Satu sesi pengeditan Office meninggalkan satu versi, ditambah titik pemeriksaan paling sering sekian. Versi yang Anda pertahankan lolos dari pengurangan dan batas per file.
+trashSettings.versionsInvalid	Periksa nilainya: 1 sampai 720 jam, versi per jam selama 1 sampai 365 hari, versi harian selama 1 sampai 3650 hari, 1 sampai 1000 versi per file, titik pemeriksaan 1 sampai 1440 menit.
+trashSettings.sharedSpace	Versi dan sampah berbagi ruang khusus setiap volume. Saat ruang menipis, versi lama dihapus lebih dulu, lalu item sampah, lalu versi terbaru tiap file, dan versi yang Anda pertahankan paling akhir.
+trashSettings.saveButton	Simpan perubahan
 trashSettings.discardButton	Buang
 trashSettings.unavailable	Pengaturan sampah dan versi hanya tersedia untuk administrator.
-trashSettings.zonesHeader	Sampah per Volume
+trashSettings.zonesHeader	Sampah per volume
 trashSettings.zonesSubtitle	Setiap volume menyimpan sampahnya di folder tersembunyi .nextexplorer di root-nya, sehingga penghapusan tidak menyalin apa pun.
 trashSettings.zonesEmpty	Belum ada yang dihapus ke sampah.
 trashSettings.zoneKindPersonal	Folder pribadi %@
@@ -509,7 +509,7 @@ trashSettings.lastPass	Pemeliharaan terakhir: %@
 trashSettings.lastPassPurged	%1$@ · dihapus: %2$lld
 trashSettings.never	belum
 trashSettings.verify	Verifikasi
-trashSettings.runMaintenance	Jalankan Pemeliharaan Sekarang
+trashSettings.runMaintenance	Jalankan pemeliharaan sekarang
 trashSettings.verifyOk	Sampah setiap volume konsisten.
 trashSettings.verifyIssues	Masalah ditemukan: %lld
 trashSettings.zoneProblems	Masalah: %lld
@@ -519,7 +519,7 @@ trashSettings.eventAdopted	“%@” dipulihkan setelah gangguan
 trashSettings.eventLost	Konten “%@” hilang
 trashSettings.eventFailed	“%@” tidak dapat dihapus
 trashSettings.eventBreaker	Terlalu banyak item hilang sekaligus: tidak ada yang diubah
-trashSettings.eventForgotten	“%@” dilupakan oleh administrator
+trashSettings.eventForgotten	“%@” dikeluarkan dari catatan oleh administrator
 trashSettings.eventVersionEvicted	Satu versi “%@” dihapus untuk mengosongkan ruang
 trashSettings.eventVersionFailed	Satu versi tidak dapat dihapus
 trashSettings.eventVersionLost	Konten satu versi hilang
@@ -545,24 +545,24 @@ versionedFiles.unavailable	Versi file hanya tersedia untuk administrator.
 versionedFiles.zoneUnknown	Volume tidak dikenal
 versionedFiles.versionUnavailable	Tidak tersedia
 versionedFiles.versionBy	Oleh %@
-versionedFiles.deleteSelectedNone	Hapus yang Dipilih
-versionedFiles.deleteSelected	Hapus yang Dipilih (%lld)
-versionedFiles.deleteAll	Hapus Semua Versi
+versionedFiles.deleteSelectedNone	Hapus yang dipilih
+versionedFiles.deleteSelected	Hapus yang dipilih (%lld)
+versionedFiles.deleteAll	Hapus semua versi
 versionedFiles.confirmAllTitle	Hapus semua versi “%@”?
 versionedFiles.confirmMessage	Versi yang dihapus tidak dapat dipulihkan.
 versionedFiles.confirmDelete	Hapus
 versionedFiles.previous	Sebelumnya
 versionedFiles.next	Berikutnya
 versionedFiles.pageRange	%1$lld sampai %2$lld dari %3$lld
-accessRules.navigationTitle	Aturan Akses Folder
-accessRules.subtitle	Aturan mengubah apa yang dapat dilakukan orang di satu folder. Hanya baca mencegah perubahan. Tersembunyi menghapus folder dari daftar.
-accessRules.addRule	Tambah Aturan
+accessRules.navigationTitle	Aturan akses folder
+accessRules.subtitle	Aturan mengubah apa yang dapat dilakukan orang di satu folder. “Hanya baca” mencegah perubahan. “Tersembunyi” menghapus folder dari daftar.
+accessRules.addRule	Tambah aturan
 accessRules.errorPath	“%@” bukan jalur folder di dalam volume.
-accessRules.empty	Belum ada aturan akses yang dikonfigurasi
-accessRules.emptyHint	Tambahkan aturan untuk menimpa akses suatu jalur.
+accessRules.empty	Belum ada aturan akses
+accessRules.emptyHint	Tambahkan aturan untuk mengubah akses ke suatu jalur.
 accessRules.pathLabel	Jalur
 accessRules.pathPlaceholder	Documents/Reports
-accessRules.recursive	Terapkan ke Subfolder
+accessRules.recursive	Terapkan ke subfolder
 accessRules.permissionReadWrite	Baca dan tulis
 accessRules.permissionReadOnly	Hanya baca
 accessRules.permissionHidden	Tersembunyi
@@ -574,11 +574,11 @@ accessRules.withSubfolders	Dengan subfolder
 accessRules.removeRule	Hapus aturan
 accessRules.newRule	Aturan baru
 accessRules.unavailable	Aturan akses hanya tersedia untuk administrator.
-accessRules.saveButton	Simpan Perubahan
+accessRules.saveButton	Simpan perubahan
 accessRules.editRule	Edit aturan
 settings.changesSaved	Perubahan disimpan
-settings.rowThumbnails	Gambar Mini
-settings.rowAccessRules	Aturan Akses Folder
+settings.rowThumbnails	Gambar mini
+settings.rowAccessRules	Aturan akses folder
 settings.navigationTitle	Pengaturan
 settings.appVersion	v. %1$@ (b. %2$@)
 settings.sectionGeneral	Umum
@@ -588,49 +588,49 @@ settings.sectionServerStorage	Di server
 settings.serverStorageUsed	%1$@ dari %2$@ digunakan
 settings.sectionLegal	Hukum
 settings.sectionAdmin	Admin
-settings.adminGroupAccess	Akses dan Pemulihan
+settings.adminGroupAccess	Akses dan pemulihan
 settings.adminGroupMonitoring	Pemantauan
 settings.sectionInfo	Info
-settings.toggleShowHiddenFiles	Tampilkan File Tersembunyi
-settings.toggleRenderHTML	Render Halaman HTML
-settings.toggleRenderMarkdown	Render File Markdown
+settings.toggleShowHiddenFiles	Tampilkan file tersembunyi
+settings.toggleRenderHTML	Render halaman HTML
+settings.toggleRenderMarkdown	Render file Markdown
 settings.sectionOnlyOffice	ONLYOFFICE
-settings.toggleOpenInOnlyOffice	Edit File Office di ONLYOFFICE
+settings.toggleOpenInOnlyOffice	Edit file Office di ONLYOFFICE
 settings.toggleOpenInOnlyOfficeFooter	Jika nonaktif, dokumen, spreadsheet, dan presentasi dibuka di pratinjau.
 settings.toggleHaptics	Haptik
-settings.toggleShowThumbnails	Tampilkan Gambar Mini
-settings.toggleShowExtensions	Tampilkan Ekstensi Nama File
-settings.toggleShowTabLabels	Tampilkan Label Tab
-settings.toggleKeepClipboard	Pertahankan Item Setelah Ditempel
-settings.toggleKeepClipboardSubtitle	Item yang disalin tetap siap ditempel ke folder lain. Item yang dipindahkan selalu dikosongkan.
-settings.rowDateFormat	Format Tanggal
+settings.toggleShowThumbnails	Tampilkan gambar mini
+settings.toggleShowExtensions	Tampilkan ekstensi nama file
+settings.toggleShowTabLabels	Tampilkan label tab
+settings.toggleKeepClipboard	Pertahankan item setelah ditempel
+settings.toggleKeepClipboardSubtitle	Item yang disalin tetap siap ditempel ke folder lain. Item yang dipotong tidak disimpan setelah ditempel.
+settings.rowDateFormat	Format tanggal
 settings.rowLanguage	Bahasa
 settings.rowThumbnailSize	Ukuran kisi
-settings.rowRemoveAllDownloads	Hapus Semua Unduhan
-settings.rowClearCache	Hapus Cache
-settings.rowOpenSourceLicenses	Lisensi Sumber Terbuka
-settings.rowPrivacyPolicy	Kebijakan Privasi
-settings.rowTermsOfUse	Ketentuan Penggunaan
-settings.rowUserManagement	Manajemen Pengguna
-settings.rowChangePassword	Ubah Kata Sandi
-settings.rowAddPassword	Tambah Kata Sandi
+settings.rowRemoveAllDownloads	Hapus semua unduhan
+settings.rowClearCache	Hapus cache
+settings.rowOpenSourceLicenses	Lisensi sumber terbuka
+settings.rowPrivacyPolicy	Kebijakan privasi
+settings.rowTermsOfUse	Ketentuan penggunaan
+settings.rowUserManagement	Manajemen pengguna
+settings.rowChangePassword	Ubah kata sandi
+settings.rowAddPassword	Tambah kata sandi
 settings.rowServer	Server
-settings.rowBranding	Nama dan Logo
+settings.rowBranding	Nama dan logo
 settings.storageFootnote	Ini hanya memengaruhi perangkat ini. Tidak ada yang dihapus di server.
 settings.storageFootnoteMac	Menghapus cache hanya memengaruhi Mac ini; tidak ada yang berubah di server.
-settings.removeAllDownloadsTitle	Hapus Semua Unduhan?
-settings.removeAllDownloadsConfirm	Hapus Semua
+settings.removeAllDownloadsTitle	Hapus semua unduhan?
+settings.removeAllDownloadsConfirm	Hapus semua
 settings.removeAllDownloadsMessage	Ini menghapus unduhan yang disimpan di aplikasi pada perangkat ini. File offline tetap ada, dan semuanya tetap ada di server.
-settings.clearCacheTitle	Hapus Cache?
+settings.clearCacheTitle	Hapus cache?
 settings.clearCacheConfirm	Bersihkan
 settings.clearCacheMessage	Ini membersihkan pratinjau, gambar mini, dan daftar folder tersimpan milik akun ini yang dipakai secara offline. Akun lain dan server tidak terpengaruh.
 settings.signOutAlertTitle	Keluar?
 settings.signOutMessage	Anda perlu masuk lagi. File offline dan unduhan untuk akun ini dihapus dari perangkat ini. File di server tetap ada.
 settings.signOutButton	Keluar
 settings.switchAccountButton	Ganti
-settings.signingOut	Sedang Keluar…
+settings.signingOut	Sedang keluar…
 settings.sectionAccounts	Akun
-settings.addAccount	Tambah Akun
+settings.addAccount	Tambah akun
 settings.accountSignOut	Keluar
 settings.accountSignOutMessage	File offline dan unduhan untuk akun ini dihapus dari perangkat ini. File di server tetap ada.
 settings.accountChangeFailed	Akun Anda tidak dapat diubah saat ini. Coba lagi.
@@ -638,45 +638,45 @@ settings.signOutFailed	Tidak dapat keluar saat ini. Coba lagi.
 settings.switchFailed	Tidak dapat beralih akun saat ini. Coba lagi.
 settings.accountActiveLabel	%1$@, %2$@, akun aktif
 settings.badgeActive	Aktif
-settings.dateFormatNavigationTitle	Format Tanggal
-settings.dateFormatShowTime	Tampilkan Waktu
+settings.dateFormatNavigationTitle	Format tanggal
+settings.dateFormatShowTime	Tampilkan waktu
 language.navigationTitle	Bahasa
-language.systemDefault	Default Sistem
+language.systemDefault	Default sistem
 language.systemDefaultSubtitle	Ikuti bahasa perangkat
-serverDetails.changeLogo	Ganti Ikon
-serverDetails.takePhoto	Ambil Foto
+serverDetails.changeLogo	Ganti ikon
+serverDetails.takePhoto	Ambil foto
 serverDetails.chooseFromGallery	Pilih dari Foto
-serverDetails.nameLabel	Nama Server
+serverDetails.nameLabel	Nama server
 serverDetails.namePlaceholder	Explorer
 serverDetails.nameErrorEmpty	Nama server tidak boleh kosong.
 serverDetails.urlLabel	Alamat server
 serverDetails.urlFootnote	Untuk menggunakan alamat lain, tambahkan sebagai akun baru.
-serverDetails.updateButton	Simpan Perubahan
+serverDetails.updateButton	Simpan perubahan
 serverDetails.logoErrorTooLarge	Gambar itu terlalu besar. Pilih yang kurang dari 2 MB.
-serverDetails.cameraDeniedTitle	Akses Kamera Mati
+serverDetails.cameraDeniedTitle	Akses kamera mati
 serverDetails.cameraDeniedMessage	Aktifkan akses kamera di Pengaturan untuk mengambil foto.
 serverDetails.nameHelp	Tampil di bagian atas aplikasi web dan di halaman masuk. Semua orang melihat perubahannya.
-licenses.navigationTitle	Lisensi Sumber Terbuka
+licenses.navigationTitle	Lisensi sumber terbuka
 fileInfo.navigationTitleFolder	Folder
 fileInfo.rowKind	Jenis
 fileInfo.rowSize	Ukuran
 fileInfo.rowLocation	Lokasi
 fileInfo.rowCoordinates	Koordinat
-fileInfo.rowDateModified	Tanggal Diubah
-fileInfo.rowDateCreated	Tanggal Dibuat
+fileInfo.rowDateModified	Tanggal diubah
+fileInfo.rowDateCreated	Tanggal dibuat
 fileInfo.rowContains	Berisi
 fileInfo.rowWhere	Lokasi
 fileInfo.rowModified	Diubah
 fileInfo.rowCreated	Dibuat
 fileInfo.rowFiles	File
 fileInfo.rowFolders	Folder
-fileInfo.rowTotalSize	Ukuran Total
-fileInfo.sectionServerDisk	Disk Server
+fileInfo.rowTotalSize	Ukuran total
+fileInfo.sectionServerDisk	Disk server
 fileInfo.diskFreeOf	%1$@ kosong dari %2$@
 fileInfo.rowDimensions	Dimensi
 fileInfo.rowCamera	Kamera
 fileInfo.rowLens	Lensa
-fileInfo.rowDateTaken	Tanggal Pengambilan
+fileInfo.rowDateTaken	Tanggal pengambilan
 fileInfo.rowDuration	Durasi
 fileInfo.partialScan	Folder sangat besar, hanya sebagian yang dihitung.
 permissions.title	Izin
@@ -709,7 +709,7 @@ archive.tooManyEntries	Arsip ini berisi terlalu banyak item untuk dibuka.
 archive.entryEncrypted	File ini dienkripsi dan tidak dapat dipratinjau.
 archive.emptyArchiveHint	Tidak ada yang bisa dibuka atau diekstrak di dalamnya.
 gallery.loadFailed	Tidak dapat memuat gambar ini.
-gallery.passwordProtected	Dokumen ini dilindungi kata sandi
+gallery.passwordProtected	Dokumen ini dilindungi. Masukkan kata sandinya untuk membukanya.
 gallery.passwordInvalid	Kata sandi salah.
 gallery.loadFailedTitle	Tidak dapat memuat %@
 gallery.decodeFailed	File mungkin rusak atau dalam format yang tidak dapat dibaca Mac ini.
@@ -717,10 +717,10 @@ gallery.checkConnection	Periksa koneksi lalu coba lagi.
 textPreview.saved	Tersimpan
 textPreview.loadFailed	Tidak dapat memuat file ini. Periksa koneksi Anda dan coba lagi.
 textPreview.unsavedMessage	Perubahan Anda hilang jika tidak disimpan.
-textPreview.dontSave	Jangan Simpan
-userManagement.navigationTitle	Manajemen Pengguna
+textPreview.dontSave	Jangan simpan
+userManagement.navigationTitle	Manajemen pengguna
 userManagement.searchPrompt	Cari pengguna
-userManagement.createUser	Buat Pengguna
+userManagement.createUser	Buat pengguna
 userManagement.badgeAdmin	Admin
 userManagement.emptyList	Belum ada pengguna
 userManagement.clearSearch	Hapus pencarian
@@ -731,31 +731,31 @@ userManagement.sortEmail	Email
 userManagement.tabProfile	Profil
 userManagement.tabSecurity	Keamanan
 userManagement.tabVolumes	Volume
-userManagement.createNavigationTitle	Buat Pengguna
+userManagement.createNavigationTitle	Buat pengguna
 userManagement.createEmailField	Email
 userManagement.createUsernameField	Nama pengguna (opsional)
 userManagement.createUsernamePlaceholder	Diturunkan dari email
 userManagement.createPasswordPlaceholder	Minimal %lld karakter
 userManagement.createGrantAdminToggle	Jadikan administrator
-userManagement.createGrantAdminSubtitle	Kontrol penuh atas file, berbagi, dan pengguna. Administrator tidak dapat diturunkan dari aplikasi.
-userManagement.createSubmit	Buat Pengguna
-userManagement.setPasswordNavigationTitle	Atur Ulang Kata Sandi
-userManagement.setPasswordNewField	Kata Sandi Baru
+userManagement.createGrantAdminSubtitle	Kontrol penuh atas file, tautan berbagi, dan pengguna. Administrator tidak dapat diturunkan dari aplikasi.
+userManagement.createSubmit	Buat pengguna
+userManagement.setPasswordNavigationTitle	Atur ulang kata sandi
+userManagement.setPasswordNewField	Kata sandi baru
 userManagement.setPasswordPlaceholder	Minimal %lld karakter
-userManagement.setPasswordResetTitle	Atur Ulang Kata Sandi
-userManagement.setPasswordSetTitle	Setel Kata Sandi
+userManagement.setPasswordResetTitle	Atur ulang kata sandi
+userManagement.setPasswordSetTitle	Setel kata sandi
 userManagement.setPasswordResetIntro	Setel kata sandi lokal baru untuk %@. Kata sandi saat ini berhenti berfungsi.
 userManagement.setPasswordSetIntro	Berikan kata sandi lokal kepada %@ agar dapat masuk tanpa single sign-on.
 userManagement.toastProfileUpdated	Profil diperbarui
 userManagement.toastAdminGranted	Kini menjadi administrator
 userManagement.toastUserRemoved	Pengguna dihapus
 userManagement.toastUnlocked	Kunci akun dibuka
-userManagement.toastTwoFactorReset	Autentikasi dua faktor direset
+userManagement.toastTwoFactorReset	Autentikasi dua faktor diatur ulang
 userManagement.toastPasskeysRemoved	Kunci sandi dihapus
 userManagement.toastUserCreated	Pengguna dibuat
 userManagement.toastPasswordUpdated	Kata sandi diperbarui
 userManagement.toastVolumeSaved	Volume disimpan
-userManagement.toastVolumeRemoved	Volume dihapus
+userManagement.toastVolumeRemoved	Volume dilepaskan
 userManagement.errorEmailRequired	Email wajib diisi.
 userManagement.errorEmailInvalid	Masukkan alamat email yang valid.
 userManagement.errorUsernameRequired	Nama pengguna wajib diisi.
@@ -763,69 +763,69 @@ userManagement.errorUsernameTaken	Nama pengguna ini sudah digunakan.
 userManagement.errorEmailTaken	Email ini sudah digunakan.
 userManagement.errorPasswordTooShort	Gunakan setidaknya %lld karakter.
 userManagement.emptyListHint	Buat pengguna untuk memberi seseorang akses ke server ini.
-userDetail.sectionGeneralInfo	Info Umum
-userDetail.sectionRoles	Peran & Izin
-userDetail.sectionLocalPassword	Kata Sandi Lokal
-userDetail.sectionSSO	Single Sign-On
-userDetail.sectionAssignedVolumes	Volume yang Ditetapkan
-userDetail.profileDisplayNameField	Nama Tampilan
+userDetail.sectionGeneralInfo	Info umum
+userDetail.sectionRoles	Peran dan izin
+userDetail.sectionLocalPassword	Kata sandi lokal
+userDetail.sectionSSO	Single sign-on
+userDetail.sectionAssignedVolumes	Volume yang ditetapkan
+userDetail.profileDisplayNameField	Nama tampilan
 userDetail.profileDisplayNamePlaceholder	Nama tampilan
 userDetail.profileUsernameField	Nama pengguna
 userDetail.profileUsernamePlaceholder	Nama pengguna
 userDetail.profileEmailField	Email
-userDetail.profileSave	Simpan Perubahan
+userDetail.profileSave	Simpan perubahan
 userDetail.roleAdmin	Administrator
-userDetail.roleAdminSubtitle	Kendali penuh atas file, berbagi, dan pengguna.
+userDetail.roleAdminSubtitle	Kendali penuh atas file, tautan berbagi, dan pengguna.
 userDetail.roleAdminLocked	Administrator tidak dapat diturunkan dari aplikasi.
 userDetail.roleMember	Anggota
 userDetail.roleMemberSubtitle	Dapat memakai file yang bisa diaksesnya.
 userDetail.roleGrantAdmin	Jadikan administrator
 userDetail.passwordHasLocal	Pengguna ini masuk dengan email dan kata sandi.
 userDetail.passwordSSOOnly	Pengguna ini tidak memiliki kata sandi lokal dan hanya masuk dengan single sign-on.
-userDetail.passwordReset	Atur Ulang Kata Sandi
-userDetail.passwordSet	Setel Kata Sandi
+userDetail.passwordReset	Atur ulang kata sandi
+userDetail.passwordSet	Setel kata sandi
 userDetail.ssoNone	Tidak ada penyedia single sign-on yang tertaut.
 userDetail.ssoBadge	SSO
 userDetail.ssoLinked	Tertaut
-userDetail.dangerZoneTitle	Zona Bahaya
+userDetail.dangerZoneTitle	Zona bahaya
 userDetail.dangerZoneSubtitle	Menghapus pengguna langsung mencabut aksesnya. File miliknya di server tidak dihapus.
-userDetail.dangerZoneRemoveUser	Hapus Pengguna
+userDetail.dangerZoneRemoveUser	Hapus pengguna
 userDetail.volumesNone	Tidak ada volume yang ditetapkan
 userDetail.volumesNoneSubtitle	Tanpa volume, pengguna ini hanya melihat folder bersama di server.
-userDetail.volumesAssign	Tetapkan Volume
+userDetail.volumesAssign	Tetapkan volume
 userDetail.volumeErrorLabelTaken	Pengguna ini sudah memiliki volume dengan nama ini.
 userDetail.volumeErrorPathTaken	Folder ini sudah ditetapkan ke pengguna ini.
 userDetail.volumeErrorReservedLabel	Server menyimpan “%@” untuk dirinya sendiri. Pilih nama lain.
-userDetail.volumesFootnote	Volume memberi pengguna akses ke folder di luar ruang bersama default. Menghapus volume tidak pernah menghapus file.
-userDetail.volumeEditAccessibility	Ubah %@
-userDetail.volumeRemoveAccessibility	Hapus %@
-userDetail.removeVolumeTitle	Hapus Volume?
+userDetail.volumesFootnote	Volume memberi pengguna akses ke folder di luar ruang bersama default. Melepaskan volume tidak pernah menghapus file.
+userDetail.volumeEditAccessibility	Edit %@
+userDetail.volumeRemoveAccessibility	Lepaskan %@
+userDetail.removeVolumeTitle	Lepaskan volume ini?
 userDetail.removeVolumeMessage	%@ tidak lagi ditetapkan untuk pengguna ini. Foldernya sendiri tidak disentuh.
-userDetail.removeUserTitle	Hapus Pengguna?
+userDetail.removeUserTitle	Hapus pengguna?
 userDetail.removeUserMessage	%@ langsung kehilangan akses. File miliknya di server tidak dihapus.
-userDetail.sectionAccountRecovery	Pemulihan Akun
-userDetail.lockTitle	Kunci Masuk
-userDetail.lockedUntil	Dikunci karena terlalu banyak upaya masuk yang gagal hingga %@.
-userDetail.lockRelease	Buka Kunci
-userDetail.twoFactorTitle	Autentikasi Dua Faktor
-userDetail.twoFactorOn	Aktif. Reset jika pengguna kehilangan perangkat dan kode pemulihannya.
-userDetail.twoFactorReset	Reset dua faktor
-userDetail.passkeysTitle	Kunci Sandi
+userDetail.sectionAccountRecovery	Pemulihan akun
+userDetail.lockTitle	Kunci masuk
+userDetail.lockedUntil	Dikunci hingga %@ karena terlalu banyak upaya masuk yang gagal.
+userDetail.lockRelease	Buka kunci
+userDetail.twoFactorTitle	Autentikasi dua faktor
+userDetail.twoFactorOn	Aktif. Atur ulang jika pengguna kehilangan perangkat dan kode pemulihannya.
+userDetail.twoFactorReset	Atur ulang dua faktor
+userDetail.passkeysTitle	Kunci sandi
 userDetail.passkeysSubtitle	Menghapus semua kunci sandi. Pengguna dapat menambahkan yang baru setelah masuk dengan cara lain.
 userDetail.passkeysRemove	Hapus kunci sandi
-userDetail.resetTwoFactorTitle	Reset autentikasi dua faktor?
+userDetail.resetTwoFactorTitle	Atur ulang autentikasi dua faktor?
 userDetail.resetTwoFactorMessage	%@ dapat masuk tanpa langkah kedua hingga mengaturnya lagi.
 userDetail.resetPasskeysTitle	Hapus kunci sandi?
 userDetail.resetPasskeysMessage	Semua kunci sandi %@ dihapus. Masuk dilakukan dengan kata sandi atau single sign-on.
 userDetail.grantAdminTitle	Jadikan administrator?
-userDetail.grantAdminMessage	%@ menjadi administrator dengan kendali penuh atas file, berbagi, dan pengguna. Administrator tidak dapat diturunkan dari aplikasi.
+userDetail.grantAdminMessage	%@ menjadi administrator dengan kendali penuh atas file, tautan berbagi, dan pengguna. Administrator tidak dapat diturunkan dari aplikasi.
 userDetail.volumeSheetLabelField	Label
 userDetail.volumeSheetLabelPlaceholder	Label volume
-userDetail.volumeSheetAccessMode	Mode Akses
+userDetail.volumeSheetAccessMode	Mode akses
 userDetail.volumeSheetDirectory	Folder
-userDetail.volumeSheetSaveNew	Tetapkan Volume
-userDetail.volumeSheetTitleEdit	Ubah Volume
-userDetail.volumeSheetTitleNew	Tetapkan Volume
+userDetail.volumeSheetSaveNew	Tetapkan volume
+userDetail.volumeSheetTitleEdit	Edit volume
+userDetail.volumeSheetTitleNew	Tetapkan volume
 userDetail.directoryPickerGoUp	Naik satu folder
 userDetail.directoryPickerUseThis	Gunakan folder ini
 userDetail.directoryPickerOpen	Buka %@
@@ -833,13 +833,13 @@ userDetail.directoryPickerFailed	Tidak dapat memuat folder.
 userDetail.failedGrantAdmin	Tidak dapat menjadikan %@ administrator
 userDetail.failedRemoveUser	Tidak dapat menghapus %@
 userDetail.failedRecovery	Tidak dapat memperbarui pemulihan akun
-userDetail.failedVolume	Tidak dapat menghapus volume
+userDetail.failedVolume	Tidak dapat melepaskan volume
 previewToolbar.close	Tutup
 previewToolbar.createShareLink	Buat tautan berbagi
 previewToolbar.download	Unduh
 previewToolbar.delete	Hapus
 previewToolbar.share	Bagikan
-previewToolbar.rename	Ganti Nama
+previewToolbar.rename	Ganti nama
 login.serverQuestion	Apa alamat server Anda?
 login.otherServerQuestion	Di mana server lainnya?
 login.checkingServer	Memeriksa server
@@ -861,9 +861,9 @@ login.serverInfoAdminBody	Minta alamat web server dan akun Anda, lalu masukkan d
 login.serverInfoBack	Kembali ke halaman masuk
 login.testConnection	Uji koneksi
 login.identifierField	Nama atau email
-login.passwordField	Kata Sandi
-login.showPassword	Tampilkan Kata Sandi
-login.hidePassword	Sembunyikan Kata Sandi
+login.passwordField	Kata sandi
+login.showPassword	Tampilkan kata sandi
+login.hidePassword	Sembunyikan kata sandi
 login.submit	Masuk
 login.plaintextWarning	Koneksi ini tidak dienkripsi. Orang lain dapat membaca kata sandi Anda.
 error.sessionExpired	Sesi Anda berakhir. Masuk lagi.
@@ -876,46 +876,46 @@ error.server	Kesalahan server (%lld).
 error.forbidden	Anda tidak memiliki izin untuk melakukannya.
 error.clientCertificateRequired	Server ini memerlukan sertifikat klien. Tambahkan di Pengaturan.
 error.clientCertificateRejected	Server menolak sertifikat klien Anda.
-changePassword.navigationTitle	Ubah Kata Sandi
+changePassword.navigationTitle	Ubah kata sandi
 changePassword.intro	Ubah kata sandi yang Anda gunakan untuk masuk dengan alamat email. Anda tetap masuk di perangkat ini.
-changePassword.fieldCurrentPassword	Kata Sandi Saat Ini
-changePassword.fieldNewPasswordLabel	Kata Sandi Baru
-changePassword.fieldConfirmPasswordLabel	Konfirmasi Kata Sandi Baru
+changePassword.fieldCurrentPassword	Kata sandi saat ini
+changePassword.fieldNewPasswordLabel	Kata sandi baru
+changePassword.fieldConfirmPasswordLabel	Konfirmasi kata sandi baru
 changePassword.fieldConfirmPassword	Masukkan ulang kata sandi baru
 changePassword.fieldNewPasswordPrompt	Minimal %lld karakter
-changePassword.submitButton	Perbarui Kata Sandi
-changePassword.addNavigationTitle	Tambah Kata Sandi
+changePassword.submitButton	Perbarui kata sandi
+changePassword.addNavigationTitle	Tambah kata sandi
 changePassword.addIntro	Akun ini masuk dengan single sign-on dan belum punya kata sandi. Tambahkan satu agar juga bisa masuk dengan alamat email atau nama pengguna.
-changePassword.addSubmitButton	Tambah Kata Sandi
+changePassword.addSubmitButton	Tambah kata sandi
 changePassword.errorMinLength	Gunakan setidaknya %lld karakter.
 changePassword.errorMismatch	Kata sandi tidak cocok.
 changePassword.wrongCurrent	Kata sandi saat ini salah.
-twoFactor.navigationTitle	Autentikasi Dua Faktor
-twoFactor.offIntro	Tambahkan langkah kedua saat masuk. Setelah kata sandi, Anda akan memasukkan kode dari aplikasi autentikator.
+twoFactor.navigationTitle	Autentikasi dua faktor
+twoFactor.offIntro	Setelah kata sandi, Anda akan memasukkan kode dari aplikasi autentikator.
 twoFactor.turnOnButton	Aktifkan
-twoFactor.stepAddKey	Tambahkan kunci ke app Anda
-twoFactor.openAppButton	Buka di app autentikator
+twoFactor.stepAddKey	Tambahkan kunci ke aplikasi Anda
+twoFactor.openAppButton	Buka di aplikasi autentikator
 twoFactor.showQRCode	Tampilkan kode QR
 twoFactor.hideQRCode	Sembunyikan kode QR
-twoFactor.qrHint	Pindai dengan app di perangkat lain
+twoFactor.qrHint	Pindai dengan aplikasi di perangkat lain
 twoFactor.stepEnterCode	Masukkan kode yang ditampilkan
 twoFactor.qrAccessibilityLabel	Kode QR untuk aplikasi autentikator Anda
-twoFactor.keyLabel	Kunci Penyiapan
+twoFactor.keyLabel	Kunci penyiapan
 twoFactor.copyKeyAccessibilityLabel	Salin kunci penyiapan
 twoFactor.codeAccessibilityLabel	Kode autentikator
-twoFactor.confirmButton	Verifikasi dan Aktifkan
+twoFactor.confirmButton	Verifikasi dan aktifkan
 twoFactor.recoveryTitle	Simpan kode pemulihan Anda
 twoFactor.recoveryIntro	Setiap kode hanya berfungsi sekali jika Anda kehilangan aplikasi autentikator. Kode tidak akan ditampilkan lagi, jadi simpan di tempat aman.
-twoFactor.copyCodesButton	Salin Kode
-twoFactor.shareCodesButton	Bagikan Kode
-twoFactor.recoveryDoneButton	Sudah Saya Simpan
+twoFactor.copyCodesButton	Salin kode
+twoFactor.shareCodesButton	Bagikan kode
+twoFactor.recoveryDoneButton	Sudah saya simpan
 twoFactor.onTitle	Autentikasi dua faktor aktif
 twoFactor.recoveryCodesLeft	Kode pemulihan tersisa: %lld
-twoFactor.newCodesButton	Dapatkan Kode Pemulihan Baru
+twoFactor.newCodesButton	Dapatkan kode pemulihan baru
 twoFactor.turnOffButton	Matikan
 twoFactor.passwordNewCodesIntro	Masukkan kata sandi Anda untuk mengganti kode pemulihan. Kode lama berhenti berfungsi.
 twoFactor.passwordTurnOffIntro	Masukkan kata sandi Anda untuk mematikan autentikasi dua faktor.
-twoFactor.passwordField	Kata Sandi
+twoFactor.passwordField	Kata sandi
 twoFactor.passwordConfirmButton	Dapatkan kode baru
 twoFactor.manageButton	Kelola
 twoFactor.lowCodes#other	Tersisa hanya %lld kode pemulihan
@@ -928,7 +928,7 @@ apiTokens.navigationTitle	Token API
 apiTokens.intro	Token API memungkinkan skrip dan alat lain memakai akun Anda tanpa kata sandi. Token hanya melakukan apa yang diizinkan aksesnya, dan Anda dapat mencabutnya kapan saja.
 apiTokens.emptyTitle	Tidak ada token API
 apiTokens.emptyMessage	Buat satu agar skrip dapat memakai akun Anda.
-apiTokens.newButton	Token Baru
+apiTokens.newButton	Token baru
 apiTokens.limitReached	Anda telah mencapai batas %lld token. Cabut satu untuk membuat yang lain.
 apiTokens.scopeRead	Hanya baca
 apiTokens.scopeWrite	Baca dan tulis
@@ -937,13 +937,13 @@ apiTokens.created	Dibuat %@
 apiTokens.lastUsed	Terakhir dipakai %@
 apiTokens.lastUsedFrom	Terakhir dipakai %1$@ dari %2$@
 apiTokens.neverUsed	Belum pernah dipakai
-apiTokens.expires	Kedaluwarsa %@
+apiTokens.expires	Berlaku sampai %@
 apiTokens.expired	Kedaluwarsa pada %@
 apiTokens.neverExpires	Tidak pernah kedaluwarsa
-apiTokens.renameAction	Ganti Nama
+apiTokens.renameAction	Ganti nama
 apiTokens.revokeAction	Cabut
 apiTokens.menuAccessibilityLabel	Tindakan untuk %@
-apiTokens.formTitle	Token API Baru
+apiTokens.formTitle	Token API baru
 apiTokens.fieldName	Nama
 apiTokens.namePlaceholder	Misalnya, skrip pencadangan
 apiTokens.nameTooLong	Gunakan paling banyak %lld karakter.
@@ -960,15 +960,15 @@ apiTokens.expiryNever	Tidak pernah
 apiTokens.fieldPassword	Kata sandi Anda
 apiTokens.passwordHint	Masukkan kata sandi Anda untuk membuat token.
 apiTokens.noPasswordWarning	Akun Anda tidak memiliki kata sandi, jadi token dibuat tanpa memintanya. Tambahkan kata sandi ke akun Anda untuk melindungi pembuatan token.
-apiTokens.createSubmit	Buat Token
+apiTokens.createSubmit	Buat token
 apiTokens.issuedTitle	Salin token Anda
 apiTokens.issuedIntro	Ini hanya ditampilkan sekali. Simpan di tempat aman. Jika hilang, cabut lalu buat yang baru.
-apiTokens.copyToken	Salin Token
+apiTokens.copyToken	Salin token
 apiTokens.copiedToken	Disalin
-apiTokens.issuedDone	Sudah Saya Salin
-apiTokens.renameTitle	Ganti Nama Token
+apiTokens.issuedDone	Sudah saya salin
+apiTokens.renameTitle	Ganti nama token
 apiTokens.renameSave	Simpan
-apiTokens.revokeTitle	Cabut Token?
+apiTokens.revokeTitle	Cabut token?
 apiTokens.revokeMessage	Apa pun yang memakai “%@” akan langsung berhenti berfungsi. Tindakan ini tidak dapat dibatalkan.
 apiTokens.revokeConfirm	Cabut
 login.portHint	Tambahkan port, misalnya :3000. Banyak server rumahan tidak memakai port standar.
@@ -982,7 +982,7 @@ login.errorAccountNameInUse	Orang lain dengan nama pengguna yang sama sudah masu
 login.errorKeychain	Tidak dapat menyimpan sesi Anda di perangkat ini.
 login.errorRateLimited	Terlalu banyak percobaan. Harap tunggu beberapa menit dan coba lagi.
 login.ssoButton	Masuk dengan SSO
-login.ssoOnlyNote	Server ini menggunakan sistem masuk tunggal. Anda masuk dengan akun organisasi Anda di jendela aman.
+login.ssoOnlyNote	Server ini menggunakan single sign-on. Anda masuk dengan akun organisasi Anda di jendela aman.
 login.orDivider	atau
 login.errorSso	Single sign-on tidak selesai. Silakan coba lagi.
 login.errorNoAuthMethods	Server ini tidak memiliki metode masuk yang aktif. Minta administratornya mengaktifkan salah satu.
@@ -1004,7 +1004,7 @@ browse.nameErrorSeparators	Nama tidak boleh berisi / atau \.
 browse.searchTooShort	Ketik minimal %lld karakter untuk mencari di subfolder.
 browse.searchStoppedEarly	Pencarian berhenti pada batas waktunya. Ini hasil yang ditemukan sejauh ini.
 browse.searchFirstOnly	Menampilkan %lld hasil pertama.
-browse.searchShowMore	Tampilkan Lebih Banyak
+browse.searchShowMore	Tampilkan lebih banyak
 browse.searchMatchedByName	Nama
 browse.searchInFolder	Di %@
 browse.searchLineSnippet	baris %1$lld: “%2$@”
@@ -1012,7 +1012,7 @@ createShare.errorPasswordRequired	Masukkan kata sandi atau matikan perlindungan 
 createShare.accessCustom	Kustom
 createShare.fieldDate	Tanggal
 login.errorServer	Server mengalami masalah (kesalahan %lld). Silakan coba lagi nanti.
-filter.all	Semua Jenis
+filter.all	Semua jenis
 filter.folders	Folder
 filter.images	Gambar
 filter.videos	Video
@@ -1039,67 +1039,67 @@ tipJar.errorLoad	Tidak dapat memuat opsi tip. Silakan coba lagi.
 tipJar.errorPurchase	Pembelian tidak berhasil. Silakan coba lagi.
 tipJar.pending	Menunggu persetujuan. Anda akan ditagih setelah disetujui.
 offline.sectionTitle	Offline
-offline.settingsRow	Unduh File untuk Penggunaan Offline
+offline.settingsRow	Simpan file offline
 offline.footnote	File yang diunduh terbuka walau tanpa koneksi.
 offline.available	%@ tersedia offline
-offline.removeRow	Hapus File Offline
-offline.removeConfirmTitle	Hapus File Offline?
+offline.removeRow	Hapus file offline
+offline.removeConfirmTitle	Hapus file offline?
 offline.removeConfirmMessage	Ini menghapus file yang disimpan untuk penggunaan offline di perangkat ini. File Anda di server tidak terpengaruh.
 offline.preparing	Menyiapkan…
 offline.downloadingName	Mengunduh %@
 offline.progressCount	%lld dari %lld file
 offline.downloadFailed	Unduhan offline tidak dapat diselesaikan.
-offline.selectionTitle	Unduh untuk Offline
+offline.selectionTitle	Simpan offline
 offline.selectionEmpty	Folder ini kosong
 offline.selectionLoadFailed	Folder ini tidak dapat dimuat.
-offline.selectionEstimate	Perkiraan Unduhan
+offline.selectionEstimate	Perkiraan unduhan
 offline.selectionDownload	Unduh
 offline.selectionInsufficientSpace	Ruang kosong di perangkat ini tidak cukup
-offline.resyncRow	Perbarui File Offline
+offline.resyncRow	Perbarui file offline
 offline.badgeAvailable	Tersedia offline
-offline.manageRow	Kelola File Offline
-offline.manageTitle	File Offline
+offline.manageRow	Kelola file offline
+offline.manageTitle	File offline
 offline.manageEmpty	Tidak ada yang diunduh untuk penggunaan offline.
 offline.manageEmptyTitle	Belum ada yang diunduh
-offline.preferOfflineToggle	Putar Salinan yang Diunduh
+offline.preferOfflineToggle	Putar salinan yang diunduh
 offline.preferOfflineSubtitle	Gunakan video yang diunduh alih-alih streaming bila tersedia.
 offline.tunnelSpeedNote	Menjangkau server melalui terowongan jarak jauh dapat memperlambat unduhan. Untuk file besar, hubungkan ke jaringan yang sama dan gunakan alamat lokal server Anda.
 menu.about	Tentang NextExplorer
-menu.rateApp	Beri Peringkat NextExplorer
+menu.rateApp	Beri peringkat NextExplorer
 menu.support	Dukungan NextExplorer
 menu.redo	Ulangi
 menu.undo	Urungkan
 settings.sectionSupport	Dukungan
-settings.rowRateApp	Beri Peringkat NextExplorer
-settings.rowSupport	Bantuan & Dukungan
+settings.rowRateApp	Beri peringkat NextExplorer
+settings.rowSupport	Bantuan dan dukungan
 menu.refresh	Segarkan
 browse.downloadSavedTo	Disimpan ke %@
 browse.downloadSavedAllTo	%1$lld item disimpan ke %2$@
 openWith.openIn	Buka di %@
-openWith.openWith	Buka Dengan
-openWith.viewAsText	Lihat sebagai Teks
+openWith.openWith	Buka dengan
+openWith.viewAsText	Lihat sebagai teks
 openWith.failed	Tidak dapat membuka file ini.
 browse.showInFinder	Tampilkan di Finder
-browse.showInEnclosingFolder	Tampilkan di Folder Induk
+browse.showInEnclosingFolder	Tampilkan di folder induk
 browse.actionCut	Potong
 browse.clipboardCutOne	%@ siap dipindahkan
 browse.clipboardCutMany	%lld item siap dipindahkan
-menu.enclosingFolder	Folder Induk
+menu.enclosingFolder	Folder induk
 common.more	Lainnya
 openWith.print	Cetak
-select.slideTipTitle	Geser untuk Memilih
+select.slideTipTitle	Geser untuk memilih
 select.slideTipMessage	Geser jari ke samping melintasi item untuk memilih beberapa sekaligus.
 select.selectItems	Pilih item
 settings.rowAppearance	Tampilan
 appearance.system	Sistem
 appearance.light	Terang
 appearance.dark	Gelap
-browse.myFiles	File Saya
+browse.myFiles	File saya
 browse.myFilesSubtitle	Hanya terlihat oleh Anda
 browse.noValue	--
 browse.today	Hari ini
 browse.yesterday	Kemarin
-downloadQueue.navigationTitle	Antrean Unduhan
+downloadQueue.navigationTitle	Antrean unduhan
 downloadQueue.emptyList	Tidak ada unduhan yang sedang berlangsung.
 downloadQueue.emptyTitle	Belum ada unduhan
 downloadQueue.emptyHint	File yang Anda unduh muncul di sini beserta progresnya.
@@ -1114,33 +1114,33 @@ downloadQueue.savedMany	%lld item disimpan ke Unduhan
 downloadQueue.bytesOf	%1$@ dari %2$@
 downloadQueue.timeLeft	%@ lagi
 browse.sectionPersonal	Pribadi
-macSettings.addAccount	Tambah Akun
-macSettings.accountSettings	Pengaturan Akun
-macSettings.switchAccountHeader	Ganti Akun
-macSettings.changePassword	Ubah Kata Sandi
+macSettings.addAccount	Tambah akun
+macSettings.accountSettings	Pengaturan akun
+macSettings.switchAccountHeader	Ganti akun
+macSettings.changePassword	Ubah kata sandi
 macSettings.signOut	Keluar
-macSettings.switchAccount	Beralih ke Akun Ini
+macSettings.switchAccount	Beralih ke akun ini
 macSettings.username	Nama pengguna
 macSettings.email	Email
 macSettings.role	Peran
 macSettings.roleAdmin	Administrator
 macSettings.status	Status
-macSettings.statusSignedIn	Sudah Masuk
+macSettings.statusSignedIn	Sudah masuk
 macSettings.cache	Cache
 macSettings.cachedFiles	File dalam cache
-macSettings.support	Bantuan & Dukungan
+macSettings.support	Bantuan dan dukungan
 macSettings.permission	Izin
 menu.go	Pergi
-menu.showAll	Tampilkan Semua
+menu.showAll	Tampilkan semua
 uploads.notifyDone	Unggahan selesai
 uploads.notifyBody#other	%lld file diunggah
 uploads.summary	%1$lld dari %2$lld diunggah
-uploads.uploadMore	Unggah File Lainnya
+uploads.uploadMore	Unggah file lainnya
 uploads.reviewReady	%1$lld dari %2$lld siap
 uploads.uploadedTo	Diunggah ke %@
-uploads.reviewNothing	Tidak ada yang diunggah
+uploads.reviewNothing	Tidak ada yang bisa diunggah
 downloadQueue.notifyDone	Unduhan selesai
-fileInfo.rowSoftware	Perangkat Lunak
+fileInfo.rowSoftware	Perangkat lunak
 fileInfo.sectionVersions	Versi
 fileInfo.versionsNone	Tidak ada versi sebelumnya
 fileInfo.versionsLoadFailed	Tidak dapat memuat versi. Periksa koneksi lalu coba lagi.
@@ -1150,72 +1150,72 @@ fileInfo.restoreMessage	File kembali seperti pada %@. Isinya saat ini disimpan s
 fileInfo.restoreConfirm	Pulihkan
 fileInfo.sectionSharing	Berbagi
 fileInfo.notShared	Tidak ada tautan berbagi
-fileInfo.newLink	Tautan Baru
+fileInfo.newLink	Tautan baru
 fileInfo.versionCurrent	Saat ini
 fileInfo.quickFavorite	Favorit
 fileInfo.versionActions	Tindakan versi
 fileInfo.versionViewText	Lihat teks
 fileInfo.versionTextTruncated	Menampilkan bagian pertama versi ini.
 fileInfo.versionReplaced	%@ diganti.
-fileInfo.versionSaveCopy	Simpan sebagai Salinan
-fileInfo.versionRename	Ganti Nama
-fileInfo.renameTitle	Ganti Nama Versi
+fileInfo.versionSaveCopy	Simpan sebagai salinan
+fileInfo.versionRename	Ganti nama
+fileInfo.renameTitle	Ganti nama versi
 fileInfo.renamePlaceholder	Nama versi
-fileInfo.versionPin	Pertahankan Versi Ini
-fileInfo.versionUnpin	Berhenti Mempertahankan Versi Ini
+fileInfo.versionPin	Pertahankan versi ini
+fileInfo.versionUnpin	Berhenti mempertahankan versi ini
 fileInfo.versionKept	Dipertahankan
 fileInfo.versionRestored	Versi sebelumnya dari %@ dipulihkan.
 fileInfo.versionReplace	Ganti file lain
 fileInfo.replaceTitle	Ganti file ini?
 fileInfo.replaceMessage	%1$@ diganti dengan versi dari %2$@. Isi saat ini disimpan sebagai versi.
 fileInfo.deleteTitle	Hapus versi ini?
-fileInfo.deleteAll	Hapus Semua Versi
+fileInfo.deleteAll	Hapus semua versi
 fileInfo.deleteAllTitle	Hapus semua versi?
 fileInfo.deleteMessage	Versi yang dihapus hilang selamanya. File itu sendiri tetap seperti adanya.
 macSettings.choose	Pilih
 menu.forward	Maju
-menu.goToFolder	Pergi ke Folder
+menu.goToFolder	Pergi ke folder
 menu.goToFolderTitle	Pergi ke folder:
 menu.goToFolderPlaceholder	Documents/Reports
-menu.copyPath	Salin Jalur
-menu.recentFolders	Folder Terbaru
-menu.clearRecent	Hapus Menu
+menu.copyPath	Salin jalur
+menu.recentFolders	Folder terbaru
+menu.clearRecent	Bersihkan menu
 common.loading	Memuat…
 menu.zoomIn	Perbesar
 menu.zoomOut	Perkecil
-menu.zoomToFit	Sesuaikan Ukuran
+menu.zoomToFit	Sesuaikan ukuran
 menu.quitTransfersTitle	Keluar dari NextExplorer?
 menu.quitTransfersMessage	Unggahan atau unduhan masih berlangsung. Keluar sekarang akan menghentikannya.
 menu.quitTransfersConfirm	Keluar
 menu.toggleSidebar	Tampilkan atau sembunyikan bar samping
-menu.hideInspector	Sembunyikan Inspektur
-menu.newFolder	Buat Folder
-menu.newFile	Buat File
+menu.hideInspector	Sembunyikan inspektur
+menu.newFolder	Buat folder
+menu.newFile	Buat file
 menu.getInfo	Info
-menu.selectAll	Pilih Semua
+menu.selectAll	Pilih semua
 media.play	Putar
 media.pause	Jeda
-media.position	Posisi Pemutaran
+media.position	Posisi pemutaran
 media.positionValue	%1$@ dari %2$@
 media.clientCertificateUnsupported	Format ini tidak dapat di-streaming dari server yang meminta sertifikat klien.
-media.audioTrack	Trek Audio
+media.audioTrack	Trek audio
 media.subtitles	Subtitel
-media.tracks	Audio dan Subtitel
-clientCertificate.title	Sertifikat Klien
+media.tracks	Audio dan subtitel
+clientCertificate.title	Sertifikat klien
 clientCertificate.intro	Beberapa server hanya mengizinkan perangkat yang menunjukkan sertifikat klien. Pilih file .p12 atau .pfx yang diberikan untuk server ini.
 clientCertificate.serverLabel	Server
 clientCertificate.certificateLabel	Sertifikat
 clientCertificate.none	Belum ada sertifikat terpasang
 clientCertificate.issuedBy	Diterbitkan oleh %@
-clientCertificate.expires	Kedaluwarsa %@
-clientCertificate.chooseFile	Pilih File
-clientCertificate.replace	Ganti Sertifikat
-clientCertificate.remove	Hapus Sertifikat
+clientCertificate.expires	Berlaku sampai %@
+clientCertificate.chooseFile	Pilih file
+clientCertificate.replace	Ganti sertifikat
+clientCertificate.remove	Hapus sertifikat
 clientCertificate.install	Pasang
 clientCertificate.fileLabel	File
-clientCertificate.passwordLabel	Kata Sandi File
+clientCertificate.passwordLabel	Kata sandi file
 clientCertificate.passwordPrompt	Kata sandi yang digunakan saat file diekspor
-clientCertificate.chooseAnother	Pilih File Lain
+clientCertificate.chooseAnother	Pilih file lain
 clientCertificate.errorWrongPassword	Kata sandi itu tidak membuka file ini.
 clientCertificate.errorInvalidFile	Ini bukan file sertifikat .p12 atau .pfx yang valid.
 clientCertificate.errorNoIdentity	File ini tidak memiliki kunci privat. Ekspor sertifikat bersama kuncinya.
@@ -1226,9 +1226,9 @@ clientCertificate.removeTitle	Hapus sertifikat?
 clientCertificate.removeMessage	NextExplorer akan berhenti menyajikannya ke %@. Jika server itu memerlukannya, aplikasi tidak dapat terhubung sampai Anda menambahkan sertifikat lagi.
 clientCertificate.removeConfirm	Hapus
 clientCertificate.expiredWarning	Sertifikat ini telah kedaluwarsa. Server kemungkinan akan menolaknya.
-login.addClientCertificate	Tambah Sertifikat
-login.manageClientCertificate	Kelola Sertifikat
-settings.clientCertificate	Sertifikat Klien
+login.addClientCertificate	Tambah sertifikat
+login.manageClientCertificate	Kelola sertifikat
+settings.clientCertificate	Sertifikat klien
 settings.clientCertificateNone	Tidak ada
 login.clientCertificateAdded	Sertifikat ditambahkan
 login.usingClientCertificate	Menggunakan sertifikat klien %@
@@ -1241,7 +1241,7 @@ clientCertificate.installedIntro	Perangkat ini menunjukkan sertifikat ini ke ser
 shareUpload.title	Unggah ke NextExplorer
 shareUpload.accountLabel	Akun
 shareUpload.folderLabel	Folder
-shareUpload.folderChoose	Pilih Folder
+shareUpload.folderChoose	Pilih folder
 shareUpload.upload	Unggah
 shareUpload.preparing	Menyiapkan %lld dari %lld…
 shareUpload.preparingCount	%lld dari %lld
@@ -1263,11 +1263,11 @@ shareUpload.retryFailedTitle	Tidak dapat mencoba lagi
 shareUpload.retryFailedBody	Buka NextExplorer dan bagikan file lagi.
 shareUpload.insufficientSpace	Ruang kosong di perangkat ini tidak cukup untuk menyiapkan file ini agar bisa diunggah.
 settings.uploadDefaultsRow	Berbagi ke NextExplorer
-settings.uploadDefaultsFolder	Folder Default
-settings.uploadDefaultsFolderNone	Tanya Setiap Kali
-settings.uploadDefaultsWithoutAsking	Unggah Tanpa Bertanya
-settings.uploadDefaultsFooter	Foto dan file yang Anda bagikan ke NextExplorer dari aplikasi lain dimulai di folder ini. Dengan Unggah Tanpa Bertanya aktif, file langsung diunggah ke sana.
-settings.uploadDefaultsClear	Tanya Setiap Kali
+settings.uploadDefaultsFolder	Folder default
+settings.uploadDefaultsFolderNone	Tanya setiap kali
+settings.uploadDefaultsWithoutAsking	Unggah tanpa bertanya
+settings.uploadDefaultsFooter	Foto dan file yang Anda bagikan ke NextExplorer dari aplikasi lain dimulai di folder ini. Dengan Unggah tanpa bertanya aktif, file langsung diunggah ke sana.
+settings.uploadDefaultsClear	Tanya setiap kali
 common.change	Ubah
 common.add	Tambah
 shareUpload.sessionUnreadable	NextExplorer tidak dapat membaca info masuk Anda di perangkat ini. Buka NextExplorer sekali, lalu bagikan lagi.
@@ -1278,7 +1278,7 @@ shareUpload.certificateRequired	Server ini memerlukan sertifikat klien. Buka Nex
 shareUpload.certificateRejected	Server menolak sertifikat klien Anda. Buka NextExplorer dan gantilah di Pengaturan, lalu bagikan lagi.
 shareUpload.defaultFolderUnavailable	Folder default Anda tidak tersedia lagi. Pilih folder lain.
 shareUpload.failedItemsHeader	File ini tidak dapat disiapkan:
-shareUpload.uploadReady	Unggah File yang Siap
+shareUpload.uploadReady	Unggah file yang siap
 shareUpload.fallbackItemName	File %lld
 shareUpload.causeCannotRead	Tidak dapat dibaca.
 shareUpload.causeNotEnoughSpace	Ruang kosong di perangkat ini tidak cukup.
@@ -1288,13 +1288,13 @@ shareUpload.accountHint	Pilih akun yang menerima file.
 error.timedOut	Server terlalu lama merespons. Tindakan mungkin tetap selesai.
 error.changedOnServer	File ini diubah di server setelah Anda membukanya.
 textPreview.conflictTitle	“%@” berubah di server
-textPreview.conflictMessage	Pertahankan versi Anda, atau muat ulang file dan buang suntingan Anda. Versi yang diganti tetap ada di riwayat versi.
-textPreview.conflictOverwrite	Simpan versi saya
+textPreview.conflictMessage	Pertahankan versi Anda, atau muat ulang file dan buang perubahan Anda. Versi yang diganti tetap ada di riwayat versi.
+textPreview.conflictOverwrite	Pertahankan versi saya
 textPreview.conflictReload	Buang perubahan saya dan muat ulang
 offline.waitingForNetwork	Akan diunduh saat Anda kembali online
 browse.bulkFavoriteFailed	Tidak dapat memperbarui %1$lld dari %2$lld favorit
 shareUpload.livePhotoNote	Live Photos diunggah bersama video gerakannya.
-shareUpload.retrySignInBody	Masuk ke NextExplorer, lalu ketuk Coba Lagi.
+shareUpload.retrySignInBody	Masuk ke NextExplorer, lalu ketuk Coba lagi.
 shareUpload.causeFolder	Folder tidak dapat dibagikan. Bagikan file di dalamnya sebagai gantinya.
 shareUpload.notificationMoreNames	%lld lagi
 versionedFiles.deleteFailed	Beberapa versi tidak dapat dihapus. Periksa dan coba lagi.
@@ -1309,9 +1309,9 @@ trashSettings.lastCleanUp	Pembersihan terakhir
 trashSettings.zoneMismatch	Sampah volume ini tidak cocok dengan catatannya. Pembersihan berikutnya akan memperbaikinya.
 trashSettings.maxSizeInvalid	Masukkan ukuran di atas 0, atau biarkan kosong.
 versionedFiles.refresh	Segarkan
-browse.actionKeepOffline	Simpan Offline
+browse.actionKeepOffline	Simpan offline
 downloadQueue.savedToPhotos	Disimpan ke Foto
-downloadQueue.savedToDevice	Disimpan ke perangkat Anda
+downloadQueue.savedToDevice	Diunduh
 downloadQueue.photosAccessDenied	Izinkan akses ke Foto di Pengaturan untuk menyimpan gambar dan video.
 downloadQueue.photosSaveFailed	Tidak dapat menambahkan ini ke Foto.
 downloadQueue.failedGeneric	Tidak dapat mengunduh file ini.
@@ -1327,34 +1327,34 @@ search.nothingInThisFolder	Tidak ada yang bernama atau berisi “%@” di folder
 search.showAllEverywhere	Tampilkan semua hasil di mana saja
 search.fromAllFolders	Hasil dari semua folder
 search.onlyFolder	Hanya %@
-offline.tabEmpty	Belum ada yang tersedia secara offline. Pilih “Simpan Offline” pada file atau folder.
+offline.tabEmpty	Belum ada yang tersedia secara offline. Pilih “Simpan offline” pada file atau folder.
 offline.removeItemTitle	Hapus “%@” dari perangkat ini?
 offline.removeItemsTitle	Hapus %lld item dari perangkat ini?
-offline.removeItemMessage	Ini menghapus file yang disimpan untuk penggunaan offline di perangkat ini. File Anda di server tidak terpengaruh.
+offline.removeItemMessage	Salinan di perangkat ini dihapus. File Anda di server tidak terpengaruh.
 offline.shareNotKept	File ini belum ada di perangkat ini.
-browse.actionRemoveFromOffline	Hapus dari Offline
+browse.actionRemoveFromOffline	Hapus dari offline
 offline.rowUpdating	Memperbarui…
 offline.rowWaitingForNetwork	Menunggu jaringan
 offline.rowUpdateFailed	Gagal memperbarui
 pdfPreview.pageIndicator	%1$lld dari %2$lld
-previewToolbar.savePhoto	Simpan Foto
-previewToolbar.saveVideo	Simpan Video
+previewToolbar.savePhoto	Simpan foto
+previewToolbar.saveVideo	Simpan video
 previewToolbar.shareFailed	Tidak dapat membagikan file ini
 offline.removeEmptiesFolderMessage	Tidak ada lagi isi “%@” yang tersimpan di perangkat ini, jadi foldernya juga dihapus dari Offline. File Anda di server tidak terpengaruh.
 offline.renameOnServerHint	Ini juga mengganti nama file di server.
 offline.removeItemsMessage	Salinan di perangkat ini dihapus. File Anda di server tidak terpengaruh.
 offline.added	Ditambahkan %@
 offline.chooseFiles	Pilih file
-shareUpload.nameLabel	Nama File
-shareUpload.namesLabel	Nama File
+shareUpload.nameLabel	Nama file
+shareUpload.namesLabel	Nama file
 shareUpload.nameHint	Nama yang digunakan saat file diunggah. Ekstensinya tetap sama.
 spotlight.placeholder	Cari file dan folder
 spotlight.hintMove	Pindah
 spotlight.hintOpen	Buka
 trash.title	Sampah
 trash.searchPrompt	Cari di sampah
-trash.moveToTrash	Pindahkan ke Sampah
-trash.deletePermanently	Hapus Permanen
+trash.moveToTrash	Pindahkan ke sampah
+trash.deletePermanently	Hapus permanen
 trash.deleteMessage#other	Sampah menyimpan item yang dihapus hingga %lld hari agar dapat dipulihkan.
 trash.deleteMessageGeneric	Item terhapus dapat dipulihkan dari sampah.
 trash.reasonDisabled	Sampah dinonaktifkan.
@@ -1387,15 +1387,15 @@ trash.deletedThroughShareLink	Dihapus lewat tautan berbagi
 trash.restore	Pulihkan
 trash.restoreTo	Pulihkan ke folder
 trash.restoreToTitle	Pulihkan ke
-trash.restoreHere	Pulihkan di Sini
-trash.restoreFolder	Pulihkan Seluruh Folder
-trash.openLocation	Buka Lokasi Asli
-trash.emptyTrash	Kosongkan Sampah
+trash.restoreHere	Pulihkan di sini
+trash.restoreFolder	Pulihkan seluruh folder
+trash.openLocation	Buka lokasi asli
+trash.emptyTrash	Kosongkan sampah
 trash.confirmDeleteNamed	“%@” akan dihapus selamanya. Tindakan ini tidak dapat diurungkan.
 trash.confirmDeleteUnavailable	Volume “%@” tidak tersedia. Item keluar dari sampah, tetapi filenya tetap ada di volume itu dan muncul lagi di sini jika volumenya kembali.
-trash.confirmDeleteTitle	Hapus Permanen?
+trash.confirmDeleteTitle	Hapus permanen?
 trash.confirmDeleteMessage#other	%lld item akan dihapus permanen. Tindakan ini tidak dapat dibatalkan.
-trash.confirmEmptyTitle	Kosongkan Sampah?
+trash.confirmEmptyTitle	Kosongkan sampah?
 trash.restored#other	%lld item dipulihkan
 trash.renamed	“%1$@” dipulihkan sebagai “%2$@”: namanya sudah dipakai.
 trash.notRestored#other	%lld item tidak dapat dipulihkan
@@ -1425,10 +1425,10 @@ trash.loadFailed	Sampah tidak dapat dimuat.
 trash.folderLoadFailed	Folder ini tidak dapat dibuka.
 trash.folderEmpty	Folder ini kosong
 trash.restoring	Memulihkan…
-trash.columnOriginalLocation	Lokasi Asli
-trash.columnDeletedBy	Dihapus Oleh
-trash.columnDeletedOn	Tanggal Dihapus
-trash.columnRemoved	Dihapus Permanen
+trash.columnOriginalLocation	Lokasi asli
+trash.columnDeletedBy	Dihapus oleh
+trash.columnDeletedOn	Tanggal dihapus
+trash.columnRemoved	Dihapus permanen
 trash.stayedUnavailable#other	%lld item tetap ada: volumenya tidak tersedia.
 trash.confirmDeleteSomeUnavailable#other	%lld di antaranya berada di volume yang tidak tersedia, jadi filenya tetap di sana.
 trash.moveManyTitle#other	Pindahkan %lld item ke sampah?
@@ -1455,7 +1455,7 @@ login.stepServer	Server
 login.stepLogIn	Masuk
 login.stepCode	Kode
 login.serverAddressLabel	Alamat server
-login.serverSubtitle	Alamat yang kamu buka untuk NextExplorer di browser.
+login.serverSubtitle	Alamat yang Anda buka untuk NextExplorer di browser.
 login.codeTitle	Masukkan kode
 login.addClientCertificateHint	Hanya jika server memintanya
 login.troubleTitle	Kesulitan masuk?
@@ -1469,11 +1469,11 @@ apiTokens.badgeActive	Aktif
 common.decrease	Kurangi
 common.increase	Tambah
 common.valueRange	%1$@ sampai %2$@
-common.moreInfo	Info Lainnya
+common.moreInfo	Info lainnya
 common.retryFailed	Coba lagi file yang gagal
 common.filters	Filter
-common.resetFilters	Atur Ulang Filter
-common.clearFinished	Hapus yang Selesai
+common.resetFilters	Atur ulang filter
+common.clearFinished	Hapus yang selesai
 versionedFiles.pathHeader	Jalur
 versionedFiles.versionsHeader	Versi
 versionedFiles.versionCount#other	%lld versi
@@ -1486,20 +1486,20 @@ fileInfo.dateRange	%1$@ – %2$@
 browse.folderCount#other	%lld folder
 browse.fileCount#other	%lld file
 browse.contentSummary	%1$@, %2$@
-settings.rowDefaultSort	Urutan Default
+settings.rowDefaultSort	Urutan default
 settings.rowSortOrder	Urutan
 settings.defaultSortFooter	Folder baru memakai urutan ini.\nJika Anda mengurutkan folder sendiri, urutan Anda dipertahankan di setiap perangkat yang masuk ke server ini.
 settings.sectionSecurity	Keamanan
-settings.rowRequireSignIn	Wajibkan Masuk
+settings.rowRequireSignIn	Wajibkan masuk
 lock.title	NextExplorer terkunci
 lock.subtitle	Masuk lagi untuk membuka file Anda.
 lock.signIn	Masuk
 lock.otherAccount	Itu akun lain. Masuk sebagai %@ untuk membuka kunci, atau keluar.
 lock.status	Terkunci
-lock.selectOrAddAccount	Pilih atau Tambah Akun
+lock.selectOrAddAccount	Pilih atau tambah akun
 lock.errorUnreachable	Tidak dapat menjangkau %@. Periksa koneksi Anda dan coba lagi.
 lockedSettings.note	%@ terkunci. Pengaturan akun dan server kembali setelah Anda masuk lagi.
-lockedSettings.showLockScreen	Tampilkan Layar Kunci
+lockedSettings.showLockScreen	Tampilkan layar kunci
 lockedSettings.accountFooter	Akun ini terkunci dan sesinya telah berakhir. Masuk lagi dari layar kunci untuk melihat pengaturannya dan pengaturan server.
 requireSignIn.footer	Saat aplikasi terkunci, Anda masuk ke server Anda untuk membukanya lagi.
 requireSignIn.sectionLock	Kunci setelah keluar
@@ -1508,7 +1508,7 @@ requireSignIn.immediately	Segera
 requireSignIn.thirtySeconds	Setelah 30 detik
 requireSignIn.oneMinute	Setelah 1 menit
 requireSignIn.fiveMinutes	Setelah 5 menit
-requireSignIn.keepOfflineFiles	Simpan File Offline
+requireSignIn.keepOfflineFiles	Simpan file offline
 requireSignIn.keepOfflineFilesFooter	Jika nonaktif, penguncian juga menghapus file offline dan folder cache akun ini dari perangkat ini.
 shareUpload.locked	NextExplorer terkunci. Buka aplikasinya, masuk lagi, lalu bagikan lagi.
 shareUpload.deferredTitle	File besar sedang menunggu
@@ -1520,8 +1520,8 @@ shareUpload.accountSummary	%1$@ · %2$@
 shareUpload.readyCount	%1$lld dari %2$lld file siap
 shareUpload.unreachable	Tidak dapat menjangkau %@. Unggahan dimulai saat server menjawab.
 shareUpload.startedTitle	Unggahan Anda telah dimulai
-requireSignIn.navigationTitle	Wajibkan Masuk
-requireSignIn.toggle	Wajibkan Masuk
+requireSignIn.navigationTitle	Wajibkan masuk
+requireSignIn.toggle	Wajibkan masuk
 
 # Mac empty state guides.
 emptyGuide.goToBrowse	Buka Jelajahi
@@ -1540,8 +1540,8 @@ emptyGuide.offlineTitle	Simpan file di Mac ini
 emptyGuide.offlineTitleDevice	Simpan file di perangkat ini
 emptyGuide.offlineBody	Klik kanan file atau folder apa pun di Jelajahi lalu pilih “%@”.\nFolder mendapat file baru setiap kali aplikasi menyinkronkan.\n\nFile yang diunduh terbuka walau tanpa koneksi.
 emptyGuide.offlineBodyTouch	Sentuh lama file atau folder apa pun di Jelajahi lalu pilih “%@”.\nFolder mendapat file baru setiap kali aplikasi menyinkronkan.\n\nFile yang diunduh terbuka walau tanpa koneksi.
-emptyGuide.accessRulesReadOnly	%@ memungkinkan folder dibuka tanpa mengubah isinya.
-emptyGuide.accessRulesHidden	%@ mengeluarkan folder dari semua daftar dan pencarian.
+emptyGuide.accessRulesReadOnly	“%@” memungkinkan folder dibuka tanpa mengubah isinya.
+emptyGuide.accessRulesHidden	“%@” mengeluarkan folder dari semua daftar dan pencarian.
 emptyGuide.readOnlyTitle	Folder ini hanya baca
 emptyGuide.readOnlyOpen	File yang ditambahkan di sini akan muncul untuk Anda buka dan unduh.
 emptyGuide.readOnlyOpenOnly	File yang ditambahkan di sini akan muncul untuk Anda buka.
@@ -1549,13 +1549,13 @@ emptyGuide.readOnlyLocked	Unggah, folder baru, ganti nama, dan hapus dinonaktifk
 emptyGuide.openAccessRules	Buka %@
 settings.groupTheme	Tema
 settings.sectionFiles	File
-settings.groupFileLists	Daftar File
+settings.groupFileLists	Daftar file
 settings.groupPreviews	Pratinjau
 emptyGuide.trashTitle	Sampah kosong
 emptyGuide.trashRestore	Pulihkan mengembalikan item ke tempat asalnya, atau ke folder mana pun yang Anda pilih.
 emptyGuide.trashShareLinks	Tautan berbagi berhenti berfungsi selama filenya ada di sini.\nPemulihan dapat mengembalikannya.
 emptyGuide.browseDropTitle	Letakkan file di sini untuk mengunggah
-emptyGuide.browseRootUnassignedTitle	Tidak ada volume yang ditetapkan
+emptyGuide.browseRootUnassignedTitle	Belum ada volume
 emptyGuide.browseRootUnassignedBody	Administrator menetapkan volume untuk Anda.\nTautan yang dibagikan orang lain kepada Anda ada di Dibagikan.
 emptyGuide.goToShared	Buka Dibagikan
 emptyGuide.browseRootNoVolumesTitle	Server tidak memiliki volume
@@ -1572,31 +1572,31 @@ emptyGuide.searchNoMatchesTitle	Tidak ada hasil untuk “%@”
 emptyGuide.searchNoMatchesTip	Periksa ejaannya, atau cari di semua folder.
 emptyGuide.searchNoMatchesAnywhereTip	Periksa ejaannya, atau coba sebagian nama.
 emptyGuide.searchFailedTitle	Pencarian tidak selesai
-emptyGuide.clearSearch	Bersihkan Pencarian
+emptyGuide.clearSearch	Bersihkan pencarian
 emptyGuide.searchFailedBanner	Pencarian di server tidak selesai
 settings.sectionFolders	Folder
-browse.actionOpenAtLaunch	Buka saat Diluncurkan
-browse.actionStopOpeningAtLaunch	Berhenti Membuka saat Diluncurkan
+browse.actionOpenAtLaunch	Buka saat diluncurkan
+browse.actionStopOpeningAtLaunch	Berhenti membuka saat diluncurkan
 browse.launchFolderSet	%@ dibuka saat diluncurkan
 browse.launchFolderMissing	%@ sudah tidak ada, jadi folder terdekat di atasnya yang dibuka.
-settings.rowOpensAtLaunch	Dibuka saat Diluncurkan
-settings.launchFolderTopLevel	Tingkat Teratas
+settings.rowOpensAtLaunch	Dibuka saat diluncurkan
+settings.launchFolderTopLevel	Tingkat teratas
 settings.launchFolderClear	Hapus folder peluncuran
-settings.launchFolderFooter	Sentuh dan tahan folder mana pun, pilih Lainnya, lalu Buka saat Diluncurkan, atau ketuk folder di atas. Hanya untuk %@ di server ini.
-settings.launchFolderFooterMac	Klik kanan folder lalu pilih Buka saat Diluncurkan, atau klik Pilih, untuk mengubahnya.
-settings.launchFolderFooterTouch	Sentuh lama folder lalu pilih Buka saat Diluncurkan, atau ketuk Pilih, untuk mengubahnya.
+settings.launchFolderFooter	Sentuh dan tahan folder mana pun, pilih Lainnya, lalu Buka saat diluncurkan, atau ketuk folder di atas. Hanya untuk %@ di server ini.
+settings.launchFolderFooterMac	Klik kanan folder lalu pilih Buka saat diluncurkan, atau klik Pilih, untuk mengubahnya.
+settings.launchFolderFooterTouch	Sentuh lama folder lalu pilih Buka saat diluncurkan, atau ketuk Pilih, untuk mengubahnya.
 settings.launchFolderAccount	Untuk %@ di server ini
-media.playbackSpeed	Kecepatan Putar
+media.playbackSpeed	Kecepatan putar
 media.speedValue	%@×
-media.skipBack	Mundur 10 Detik
-media.skipForward	Maju 10 Detik
+media.skipBack	Mundur 10 detik
+media.skipForward	Maju 10 detik
 officeEditor.saving	Menyimpan…
 officeEditor.saved	Semua perubahan tersimpan
 officeEditor.viewOnly	Hanya lihat
 officeEditor.openFailedTitle	Tidak dapat membuka editor
-officeEditor.offlineCopy	Tidak dapat menyunting saat offline. Menampilkan salinan tersimpan.
+officeEditor.offlineCopy	Tidak dapat mengedit saat offline. Menampilkan salinan tersimpan.
 browse.actionPreview	Pratinjau
-browse.actionRefreshSize	Segarkan Ukuran
+browse.actionRefreshSize	Segarkan ukuran
 browse.newFilePlaceholder	notes.txt
 browse.destinationPickerRecent	Terbaru
 browse.destinationPickerReplaceTitle	Ganti file yang mana?
@@ -1605,7 +1605,7 @@ browse.searchInspectorTitle	Tidak ada hasil dipilih
 browse.searchInspectorTip	Pilih hasil untuk melihat lokasinya dan bagaimana hasil itu cocok.
 fileInfo.rowMatched	Cocok
 fileInfo.rowLine	Baris
-fileInfo.quickShowInFolder	Tampilkan di Folder
+fileInfo.quickShowInFolder	Tampilkan di folder
 fileInfo.versionDeleteFailed	Tidak dapat menghapus versi “%@”
 fileInfo.versionsNoneHint	Saat file ini disimpan lagi, versi yang digantikan muncul di sini.
 fileInfo.sectionPhoto	Detail foto
@@ -1620,36 +1620,36 @@ emptyGuide.listFailedNetwork	Wi-Fi atau jaringan lain aktif
 emptyGuide.listFailedVPN	VPN tersambung, jika server memerlukannya
 emptyGuide.listFailedServer	Server berjalan di %@
 emptyGuide.listFailedStep	%lld.
-emptyGuide.openOffline	Buka Offline
+emptyGuide.openOffline	Buka file offline
 emptyGuide.listFailedOfflineTitle	Anda sedang offline
 emptyGuide.listFailedServerBody	Server mungkin sedang sibuk atau memulai ulang, jadi mencoba lagi biasanya berhasil.
 emptyGuide.listFailedNoAccessTitle	Anda tidak punya akses
 emptyGuide.listFailedNoAccessBody	Minta administrator server memberi akses ke akun Anda.
 emptyGuide.listFailedOtherTitle	Tidak dapat memuat daftar ini
 emptyGuide.listFailedOtherBody	Coba lagi sebentar lagi. Jika terus terjadi, detail di bawah membantu administrator server.
-emptyGuide.showDetails	Tampilkan Detail
-emptyGuide.hideDetails	Sembunyikan Detail
+emptyGuide.showDetails	Tampilkan detail
+emptyGuide.hideDetails	Sembunyikan detail
 emptyGuide.noConnection	Tidak ada koneksi
 emptyGuide.noResponse	Tidak ada respons
 emptyGuide.status403	Dilarang
 emptyGuide.status404	Tidak ditemukan
 emptyGuide.status500	Kesalahan server internal
-emptyGuide.status502	Gateway buruk
+emptyGuide.status502	Gateway tidak valid
 emptyGuide.status503	Layanan tidak tersedia
 emptyGuide.status504	Waktu gateway habis
 emptyGuide.listFailedOfflineBody	Hubungkan ke internet, atau buka file offline Anda.
 emptyGuide.localNetworkBlocked	NextExplorer mungkin tidak diizinkan menggunakan jaringan lokal.
 emptyGuide.favoritesBodyCard	Sentuh dan tahan folder di Jelajahi, pilih Lainnya, lalu %@.
 emptyGuide.listFailedCertificateTitle	Periksa sertifikat klien Anda
-macSettings.addAccountOnHeader	Tambahkan Akun di
-macSettings.anotherServer	Server Lain
+macSettings.addAccountOnHeader	Tambahkan akun di
+macSettings.anotherServer	Server lain
 macSettings.anotherServerDetail	Masukkan alamat server
 login.errorAccountAlreadyAdded	Anda sudah masuk sebagai %@. Beralihlah ke akun itu.
 common.saveFailed	Tidak dapat menyimpan. Coba lagi.
 common.saveFailedTitle	Tidak dapat menyimpan
 common.loadFailedTitle	Tidak dapat memuat
 common.unavailableTitle	Khusus administrator
-dialog.keepFiles	Simpan berkas
+dialog.keepFiles	Pertahankan file
 dialog.staySignedIn	Tetap masuk
 dialog.saveChangesTitle	Simpan perubahan Anda?
 dialog.dontRestore	Jangan pulihkan
@@ -1690,30 +1690,30 @@ error.restoreFailed	Tidak dapat memulihkan
 error.emptyTrashFailed	Tidak dapat mengosongkan sampah
 login.errorServerCertificateNotTrusted	Sertifikat server ini tidak dipercaya.
 login.errorServerCertificateChanged	Sertifikat server ini berubah sejak Anda memercayainya. Jika Anda tidak menduganya, jangan lanjutkan.
-login.trustCertificateTitle	Percayai Server Ini?
+login.trustCertificateTitle	Percayai server ini?
 login.trustCertificateMessage	“%1$@” menunjukkan sertifikat yang tidak dapat diverifikasi oleh perangkat Anda. Lanjutkan hanya jika sidik jari ini cocok dengan server Anda:\n\n%2$@
-login.trustCertificateButton	Percayai dan Lanjutkan
+login.trustCertificateButton	Percayai dan lanjutkan
 login.sessionEndedNotice	Sesi Anda berakhir, jadi file offline di perangkat ini dihapus.\nFile Anda di server aman.
 login.forgotPasswordHint	Lupa? Administrator server Anda dapat menetapkan yang baru.
-login.lostCodesHint	Kode Anda hilang? Minta administrator server mereset autentikasi dua faktor.
+login.lostCodesHint	Kode Anda hilang? Minta administrator server mengatur ulang autentikasi dua faktor.
 login.recoveryTitle	Masukkan kode pemulihan
 login.diagnosticsEmpty	Belum ada percobaan masuk
-settings.serverNeeds	perlu %@
+settings.serverNeeds	Perlu %@
 settings.serverVersionRow	Versi server
 settings.serverAddressRow	Alamat
 settings.serverNotAvailableHeader	Tidak tersedia di server ini
 settings.serverNotAvailableFooter	Perbarui server untuk menggunakannya. Semua yang lain berfungsi seperti biasa.
 settings.serverFeatureTrash	Sampah
 settings.serverFeatureArchives	Ekstrak
-settings.serverFeatureVersions	Versi File
-settings.serverFeatureActivity	Log Aktivitas
-settings.serverFeatureFolderSizes	Ukuran Folder
+settings.serverFeatureVersions	Versi file
+settings.serverFeatureActivity	Log aktivitas
+settings.serverFeatureFolderSizes	Ukuran folder
 excludedPaths.newPath	Tambahkan jalur baru
-common.defaultValue	Bawaan: %@
+common.defaultValue	Default: %@
 common.pair	%1$@, %2$@
 common.expanded	Diperluas
 common.collapsed	Diciutkan
-common.emailPlaceholder	nama@contoh.com
+common.emailPlaceholder	nama@example.com
 browse.searchEverywhereTitle	Tidak ada di sini?
 browse.searchEverywhereSubtitle	Cari “%@” di semua folder
 transfers.title	Transfer
@@ -1725,15 +1725,15 @@ transfers.cancelDownloadsQuestion	Batalkan semua unduhan?
 transfers.cancelAllMessage	File yang selesai tetap ada.
 transfers.uploadProblems	%lld masalah menghentikan unggahan Anda
 transfers.downloadProblems	%lld masalah menghentikan unduhan Anda
-transfers.reviewCertificate	Tinjau Sertifikat
+transfers.reviewCertificate	Tinjau sertifikat
 textPreview.saveFailedMessage	Perubahan Anda masih ada di sini.
-textPreview.conflictMessageNoVersions	Jika versi Anda dipertahankan, perubahan di server hilang. Atau buang suntingan Anda dan muat file dari server.
+textPreview.conflictMessageNoVersions	Jika versi Anda dipertahankan, perubahan di server hilang. Atau buang perubahan Anda dan muat file dari server.
 browse.launchFolderChangeTitle	Ganti yang dibuka saat diluncurkan?
 browse.launchFolderChangeMessage	%2$@ akan dibuka saat diluncurkan, bukan %1$@.
 browse.launchFolderChangeConfirm	Ganti folder
-browse.launchFolderChangeKeep	Pertahankan yang Lama
+browse.launchFolderChangeKeep	Pertahankan yang lama
 browse.launchFolderInfoTitle	Dibuka saat diluncurkan
-browse.launchFolderInfoMessage	Folder ini terbuka saat Anda memulai aplikasi. Untuk mengubahnya, pilih Buka saat Diluncurkan di menu Lainnya pada folder lain.
+browse.launchFolderInfoMessage	Folder ini terbuka saat Anda memulai aplikasi. Untuk mengubahnya, pilih Buka saat diluncurkan di menu Lainnya pada folder lain.
 browse.actionMoveToFolder	Pindahkan ke folder
 browse.destinationPickerMoveNamed	Pindahkan “%@”
 browse.destinationPickerCopyNamed	Salin “%@”
@@ -1763,7 +1763,7 @@ settings.groupApp	Aplikasi
 settings.groupAdministration	Administrasi
 settings.signOutNamedTitle	Keluarkan %@?
 serverTools.unavailable	Alat server hanya tersedia untuk administrator.
-serverTools.navigationTitle	Alat Server
+serverTools.navigationTitle	Alat server
 serverTools.subtitle	Program opsional yang digunakan server untuk gambar mini, pencarian, dan arsip.
 serverTools.installed	Terinstal
 serverTools.missing	Tidak ada
@@ -1792,17 +1792,17 @@ browse.transferMovedTo#other	%1$lld item dipindahkan ke %2$@
 browse.transferCopiedTo#other	%1$lld item disalin ke %2$@
 shared.statOpened	Dibuka
 createShare.passwordNeedsLink	Hanya untuk tautan yang terbuka bagi siapa saja
-uploadSettings.chunkedEnablePlain	Berkas besar dikirim per bagian. Berguna di balik proxy yang membatasi ukuran berkas.
+uploadSettings.chunkedEnablePlain	File besar dikirim per bagian. Berguna di balik proxy yang membatasi ukuran file.
 ffmpegSettings.serverPathHelp	Masukkan jalur seperti yang dilihat server, mulai dari / pertama. Jika server berjalan di Docker, program juga harus ada di dalam kontainer.
 searchIndexSettings.purpose	Cari di dalam dokumen dan pilih folder yang dilewati.
 folderSizeSettings.purpose	Tampilkan ukuran folder dan pilih folder yang dilewati.
 activityLog.clearButton	Kosongkan
 trashSettings.keepDeletedFor	Simpan item terhapus selama
-trashSettings.tiersPlain	Setelah itu, satu versi per minggu tetap ada. Mengedit berkas Office menyimpan satu versi saat selesai, dan versi lain di antaranya sesuai jeda yang diatur di atas. Versi yang Anda pilih untuk disimpan tidak pernah dihapus.
+trashSettings.tiersPlain	Setelah itu, satu versi per minggu tetap ada. Mengedit file Office menyimpan satu versi saat selesai, dan versi lain di antaranya sesuai jeda yang diatur di atas. Versi yang Anda pilih untuk disimpan tidak pernah dihapus.
 settings.sectionSorting	Pengurutan
 login.helpShort	Bantuan
 login.logShort	Log
-lock.reason	Dikunci oleh “Wajibkan Masuk”. Masuk lagi untuk membuka berkas Anda.
+lock.reason	Dikunci oleh “Wajibkan masuk”. Masuk lagi untuk membuka file Anda.
 browse.searchHitInText	Di teks
 browse.searchHitInBoth	Di nama dan teks
 browse.searchHitLine	baris %lld
@@ -1812,14 +1812,14 @@ trash.columnDaysLeft	Sisa hari
 trash.deletedForGoodToday	Dihapus permanen hari ini
 trash.deletedForGoodIn#other	Dihapus permanen dalam %lld hari
 trash.restoreItems#other	Pulihkan %lld item
-serverTools.cannotOpenFormats	Tidak dapat membuka berkas %@
+serverTools.cannotOpenFormats	Tidak dapat membuka file %@
 serverTools.purposeFfmpeg	Membuat gambar mini dan pratinjau video.
 serverTools.purposeFfprobe	Membaca durasi, ukuran, dan format video serta musik.
-serverTools.purposeRipgrep	Mencari kata di dalam berkas.
+serverTools.purposeRipgrep	Mencari kata di dalam file.
 serverTools.purposeRsync	Menyalin dan memindahkan folder besar.
 serverTools.purposeSevenZip	Membuka dan membuat arsip.
 fileInfo.dateUnknown	Tanggal tidak diketahui
-dialog.keepFile	Simpan berkas ini
+dialog.keepFile	Pertahankan file ini
 emptyGuide.sessionExpiredTitle	Sesi Anda berakhir
 trash.deleteForbidden	Anda tidak lagi punya akses ke foldernya.
 versionedFiles.deleteVersions#other	Hapus %lld versi

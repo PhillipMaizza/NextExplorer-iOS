@@ -102,7 +102,7 @@ struct UploadNotificationTests {
         #expect(line("en", 3) == "f1.jpg, f2.jpg, and f3.jpg")
         #expect(line("en", 6) == "f1.jpg, f2.jpg, f3.jpg, and 3 more")
         #expect(line("ja", 3) == "f1.jpg、f2.jpg、f3.jpg")
-        #expect(line("ja", 6) == "f1.jpg、f2.jpg、f3.jpg、ほか 3 件")
+        #expect(line("ja", 6) == "f1.jpg、f2.jpg、f3.jpg、ほか3件")
         #expect(line("ru", 3) == "f1.jpg, f2.jpg и f3.jpg")
         #expect(line("ru", 6) == "f1.jpg, f2.jpg, f3.jpg и ещё 3")
         #expect(line("ar", 2) == "\u{2068}f1.jpg\u{2069} و\u{2068}f2.jpg\u{2069}")

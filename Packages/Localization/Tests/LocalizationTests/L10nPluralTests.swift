@@ -31,37 +31,37 @@ struct L10nPluralTests {
         PluralCase(language: "ru", rule: "four forms", count: 5, text: "5 файлов не удалось загрузить."),
         PluralCase(language: "ru", rule: "four forms", count: 21, text: "21 файл не удалось загрузить."),
         PluralCase(language: "ru", rule: "four forms", count: 11, text: "11 файлов не удалось загрузить."),
-        PluralCase(language: "ar", rule: "six forms, each with its own exact text", count: 0, text: "تعذّر رفع 0 ملف."),
-        PluralCase(language: "ar", rule: "six forms, each with its own exact text", count: 1, text: "تعذّر رفع 1 ملف."),
+        PluralCase(language: "ar", rule: "six forms, no dual after a number", count: 0, text: "تعذّر رفع 0 ملف."),
+        PluralCase(language: "ar", rule: "six forms, no dual after a number", count: 1, text: "تعذّر رفع 1 ملف."),
         PluralCase(
             language: "ar",
-            rule: "six forms, each with its own exact text",
+            rule: "six forms, no dual after a number",
             count: 2,
-            text: "تعذّر رفع 2 ملفين."
+            text: "تعذّر رفع 2 ملف."
         ),
         PluralCase(
             language: "ar",
-            rule: "six forms, each with its own exact text",
+            rule: "six forms, no dual after a number",
             count: 3,
             text: "تعذّر رفع 3 ملفات."
         ),
         PluralCase(
             language: "ar",
-            rule: "six forms, each with its own exact text",
+            rule: "six forms, no dual after a number",
             count: 11,
             text: "تعذّر رفع 11 ملفًا."
         ),
         PluralCase(
             language: "ar",
-            rule: "six forms, each with its own exact text",
+            rule: "six forms, no dual after a number",
             count: 100,
             text: "تعذّر رفع 100 ملف."
         ),
-        PluralCase(language: "ja", rule: "one form for every count", count: 0, text: "0 個のファイルをアップロードできませんでした。"),
-        PluralCase(language: "ja", rule: "one form for every count", count: 1, text: "1 個のファイルをアップロードできませんでした。"),
-        PluralCase(language: "ja", rule: "one form for every count", count: 2, text: "2 個のファイルをアップロードできませんでした。"),
-        PluralCase(language: "ja", rule: "one form for every count", count: 7, text: "7 個のファイルをアップロードできませんでした。"),
-        PluralCase(language: "ja", rule: "one form for every count", count: 100, text: "100 個のファイルをアップロードできませんでした。"),
+        PluralCase(language: "ja", rule: "one form for every count", count: 0, text: "0個のファイルをアップロードできませんでした。"),
+        PluralCase(language: "ja", rule: "one form for every count", count: 1, text: "1個のファイルをアップロードできませんでした。"),
+        PluralCase(language: "ja", rule: "one form for every count", count: 2, text: "2個のファイルをアップロードできませんでした。"),
+        PluralCase(language: "ja", rule: "one form for every count", count: 7, text: "7個のファイルをアップロードできませんでした。"),
+        PluralCase(language: "ja", rule: "one form for every count", count: 100, text: "100個のファイルをアップロードできませんでした。"),
         PluralCase(
             language: "pl",
             rule: "one, few and many; 12 to 14 are many, not few",
