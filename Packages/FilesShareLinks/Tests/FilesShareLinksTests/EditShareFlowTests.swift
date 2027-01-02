@@ -4,6 +4,7 @@ import FilesClient
 @testable import FilesShareLinks
 import FilesSupportTestSupport
 import Foundation
+import Localization
 import Testing
 import TestUtils
 
@@ -251,6 +252,19 @@ struct EditShareFlowTests {
             $0.fieldError = nil
             $0.usersPhase = .loading
         }
+        await store.receive(\.shareableUsersResponse.success) { $0.usersPhase = .loaded }
+    }
+
+    @Test("Retry after the people could not be loaded asks again")
+    func retryingThePeopleLoadsThemAgain() async {
+        var initial = state()
+        initial.target = .users
+        initial.usersPhase = .failed(L10n.Error.offline)
+        let store = TestStore(initialState: initial) { EditShareFeature() } withDependencies: {
+            $0.filesClient.shareableUsers = { _ in [] }
+        }
+
+        await store.send(.targetChanged(.users)) { $0.usersPhase = .loading }
         await store.receive(\.shareableUsersResponse.success) { $0.usersPhase = .loaded }
     }
 }

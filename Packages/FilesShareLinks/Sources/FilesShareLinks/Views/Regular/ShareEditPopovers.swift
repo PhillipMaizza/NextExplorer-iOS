@@ -46,7 +46,7 @@ struct ShareEditPopover<Content: View>: View {
     @ViewBuilder let content: () -> Content
 
     private var errorMessage: String? {
-        store.fieldError?.message ?? store.errorMessage ?? store.usersPhase.errorMessage
+        store.fieldError?.message ?? store.errorMessage
     }
 
     var body: some View {
@@ -153,6 +153,7 @@ public struct ShareAudiencePopover: View {
                     users: Array(store.shareableUsers),
                     selectedUserIDs: store.selectedUserIDs,
                     usersPhase: store.usersPhase,
+                    onRetry: { store.send(.targetChanged(.users)) },
                     onToggleUser: { store.send(.userToggled($0)) }
                 )
             } else {

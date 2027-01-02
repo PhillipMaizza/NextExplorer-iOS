@@ -13,6 +13,7 @@
         let users: [User]
         let selectedUserIDs: Set<User.ID>
         let usersPhase: DataPhase
+        let onRetry: () -> Void
         let onToggleUser: (User.ID) -> Void
 
         @State private var isCardShown = false
@@ -26,6 +27,7 @@
                     users: users,
                     selectedUserIDs: selectedUserIDs,
                     usersPhase: usersPhase,
+                    onRetry: onRetry,
                     onToggleUser: onToggleUser
                 )
             }
@@ -36,6 +38,7 @@
         let users: [User]
         let selectedUserIDs: Set<User.ID>
         let usersPhase: DataPhase
+        let onRetry: () -> Void
         let onToggleUser: (User.ID) -> Void
 
         var body: some View {
@@ -45,6 +48,7 @@
                 usersPhase: usersPhase,
                 visibleRows: Metrics.visibleRows,
                 shouldFocusSearch: true,
+                onRetry: onRetry,
                 onToggleUser: onToggleUser
             )
             .padding(.space12)
@@ -58,6 +62,7 @@
             users: users,
             selectedUserIDs: [Share.previewShareableUsers[0].id],
             usersPhase: phase,
+            onRetry: {},
             onToggleUser: { _ in }
         )
         .background(Color.regularCard)
@@ -76,6 +81,7 @@
             users: Share.previewShareableUsers,
             selectedUserIDs: [Share.previewShareableUsers[0].id],
             usersPhase: .loaded,
+            onRetry: {},
             onToggleUser: { _ in }
         )
         .padding(.space24)

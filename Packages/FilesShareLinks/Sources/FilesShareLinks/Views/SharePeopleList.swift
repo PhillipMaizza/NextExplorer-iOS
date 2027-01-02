@@ -15,6 +15,7 @@
         let users: [User]
         let selectedUserIDs: Set<User.ID>
         let usersPhase: DataPhase
+        let onRetry: () -> Void
         let onToggleUser: (User.ID) -> Void
         @State private var query = ""
 
@@ -46,7 +47,7 @@
                     Text(L10n.CreateShare.loadingUsers).type(.body3(.regular), style: .secondary)
                 }
             } else if let errorMessage = usersPhase.errorMessage {
-                DSNote(errorMessage, kind: .error)
+                DSNote(errorMessage, kind: .error, actionTitle: L10n.Common.retry, action: onRetry)
             } else if shownUsers.isEmpty {
                 Text(users.isEmpty ? L10n.CreateShare.noOtherUsers : L10n.EmptyState.noSearchMatches(query)).type(
                     .body3(.regular),
@@ -115,7 +116,7 @@
 
     @MainActor
     private func peoplePreview(_ phase: DataPhase, users: [User] = [], selected: Set<User.ID> = []) -> some View {
-        SharePeopleList(users: users, selectedUserIDs: selected, usersPhase: phase, onToggleUser: { _ in })
+        SharePeopleList(users: users, selectedUserIDs: selected, usersPhase: phase, onRetry: {}, onToggleUser: { _ in })
     }
 
     #Preview("Loaded, some picked") {

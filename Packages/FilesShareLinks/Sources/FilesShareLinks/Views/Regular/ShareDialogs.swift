@@ -26,10 +26,8 @@ struct CreateShareLinkDialog: View {
             confirmTitle: L10n.CreateShare.submit,
             isConfirmEnabled: store.isCreateEnabled,
             phase: FormSheetPhase(isWorking: store.isCreating),
-            errorMessage: store.fieldError?.message ?? store.errorMessage ?? store.usersPhase.errorMessage,
-            onRetry: store.fieldError == nil && store.errorMessage == nil && store.usersPhase.errorMessage != nil
-                ? { store.send(.targetChanged(.users)) }
-                : nil,
+            errorMessage: store.fieldError?.message ?? store.errorMessage,
+            isCancelEnabled: !store.isCreating,
             width: ShareFormMetrics.sheetWidth,
             layout: .stacked,
             onCancel: { dismiss() },
@@ -45,6 +43,7 @@ struct CreateShareLinkDialog: View {
                 users: Array(store.shareableUsers),
                 selectedUserIDs: store.selectedUserIDs,
                 usersPhase: store.usersPhase,
+                onRetryUsers: { store.send(.targetChanged(.users)) },
                 onToggleUser: { store.send(.userToggled($0)) },
                 isPasswordOn: $store.isPasswordEnabled.sending(\.passwordEnabledChanged),
                 password: $store.password.sending(\.passwordChanged),
@@ -53,6 +52,12 @@ struct CreateShareLinkDialog: View {
                 expiresAt: $store.expiresAt.sending(\.expiresAtChanged),
                 isWritable: store.isWritable
             )
+        }
+        .dsDiscardGuard(
+            isDirty: store.isDirty && !store.isCreating,
+            canSave: store.isCreateEnabled && !store.isPasswordMissing
+        ) {
+            store.send(.createButtonTapped)
         }
     }
 
@@ -121,10 +126,8 @@ public struct EditShareDialog: View {
             confirmTitle: L10n.EditShare.save,
             isConfirmEnabled: store.isSaveEnabled,
             phase: FormSheetPhase(isWorking: store.isSaving),
-            errorMessage: store.fieldError?.message ?? store.errorMessage ?? store.usersPhase.errorMessage,
-            onRetry: store.fieldError == nil && store.errorMessage == nil && store.usersPhase.errorMessage != nil
-                ? { store.send(.targetChanged(.users)) }
-                : nil,
+            errorMessage: store.fieldError?.message ?? store.errorMessage,
+            isCancelEnabled: !store.isSaving,
             width: ShareFormMetrics.sheetWidth,
             layout: .stacked,
             onCancel: { dismiss() },
@@ -141,6 +144,7 @@ public struct EditShareDialog: View {
                 users: Array(store.shareableUsers),
                 selectedUserIDs: store.selectedUserIDs,
                 usersPhase: store.usersPhase,
+                onRetryUsers: { store.send(.targetChanged(.users)) },
                 onToggleUser: { store.send(.userToggled($0)) },
                 isPasswordOn: $store.isPasswordEnabled.sending(\.wantsPasswordChanged),
                 password: $store.newPassword.sending(\.newPasswordChanged),
@@ -151,6 +155,12 @@ public struct EditShareDialog: View {
                 let link = store.share.shareLink(serverURL: store.serverURL)
                 CopyField(link) { PlatformPasteboard.copy(link) }
             }
+        }
+        .dsDiscardGuard(
+            isDirty: store.hasEdits && !store.isSaving,
+            canSave: store.isSaveEnabled && !store.isPasswordMissing
+        ) {
+            store.send(.saveButtonTapped)
         }
     }
 }

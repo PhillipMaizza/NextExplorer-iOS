@@ -22,6 +22,7 @@ struct ShareFormFields<Link: View>: View {
     let users: [User]
     let selectedUserIDs: Set<User.ID>
     let usersPhase: DataPhase
+    let onRetryUsers: () -> Void
     let onToggleUser: (User.ID) -> Void
     let isPasswordOn: Binding<Bool>
     let password: Binding<String>
@@ -62,6 +63,7 @@ struct ShareFormFields<Link: View>: View {
                                 users: users,
                                 selectedUserIDs: selectedUserIDs,
                                 usersPhase: usersPhase,
+                                onRetry: onRetryUsers,
                                 onToggleUser: onToggleUser
                             )
                         }
@@ -73,6 +75,7 @@ struct ShareFormFields<Link: View>: View {
                                     users: users,
                                     selectedUserIDs: selectedUserIDs,
                                     usersPhase: usersPhase,
+                                    onRetry: onRetryUsers,
                                     onToggleUser: onToggleUser
                                 )
                                 .padding(.horizontal, .space16)
@@ -124,6 +127,7 @@ extension ShareFormFields where Link == EmptyView {
         users: [User],
         selectedUserIDs: Set<User.ID>,
         usersPhase: DataPhase,
+        onRetryUsers: @escaping () -> Void,
         onToggleUser: @escaping (User.ID) -> Void,
         isPasswordOn: Binding<Bool>,
         password: Binding<String>,
@@ -143,6 +147,7 @@ extension ShareFormFields where Link == EmptyView {
             users: users,
             selectedUserIDs: selectedUserIDs,
             usersPhase: usersPhase,
+            onRetryUsers: onRetryUsers,
             onToggleUser: onToggleUser,
             isPasswordOn: isPasswordOn,
             password: password,
@@ -168,6 +173,7 @@ private func shareFieldsPreview(target: ShareTarget, usersPhase: DataPhase = .lo
             users: User.previewManagedUsers,
             selectedUserIDs: [],
             usersPhase: usersPhase,
+            onRetryUsers: {},
             onToggleUser: { _ in },
             isPasswordOn: .constant(true),
             password: .constant(""),
