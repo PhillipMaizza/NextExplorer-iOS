@@ -1,6 +1,7 @@
 import AuthClient
 import ComposableArchitecture
 import CoreModels
+import FilesTransfers
 import Foundation
 import ShareUploads
 import Synchronization
@@ -43,10 +44,13 @@ public enum BackgroundUploadEvents {
     static func reconnectPending(
         hasPending: @Sendable () -> Bool,
         sessions: @Sendable () async -> [SessionCredentials],
-        reconnect: @Sendable ([SessionCredentials]) -> Void
+        reconnect: @Sendable ([SessionCredentials]) async -> Int
     ) async {
         guard hasPending() else { return }
-        await reconnect(sessions())
+        let lostCount = await reconnect(sessions())
+        guard lostCount > 0 else { return }
+        @Shared(.lostShareUploads) var lostShareUploads
+        $lostShareUploads.withLock { $0 += lostCount }
     }
 
     /// On a Mac: keeps reconnecting while the app runs, so a batch that finishes in the background

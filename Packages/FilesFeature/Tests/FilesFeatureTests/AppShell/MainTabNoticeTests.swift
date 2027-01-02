@@ -47,6 +47,19 @@ struct MainTabNoticeTests: MainTabTestSupport {
         await store.send(.saveFailedNoticeDismissed) { $0.saveFailedNotice = nil }
     }
 
+    @Test("Shared files given up on while the app is open are said after any other notice, once")
+    func lostShareUploadsAreSaid() async {
+        let store = makeStore(makeState { $0.saveFailedNotice = L10n.Common.saveFailed })
+        @Shared(.lostShareUploads) var lost
+        $lost.withLock { $0 = 2 }
+
+        await store.send(.saveFailedNoticeDismissed) { $0.saveFailedNotice = nil }
+        #expect(store.state.failureNotice == L10n.Uploads.barFailedMany(2))
+
+        await store.send(.saveFailedNoticeDismissed) { $0.$lostShareUploads.withLock { $0 = 0 } }
+        #expect(store.state.failureNotice == nil)
+    }
+
     @Test("Add certificate from an error closes the queue and opens the certificate sheet in Settings")
     func addCertificateFromAnError() async {
         var state = makeState()

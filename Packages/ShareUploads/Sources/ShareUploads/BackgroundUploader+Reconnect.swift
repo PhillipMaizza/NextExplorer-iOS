@@ -59,8 +59,10 @@ extension BackgroundUploader {
         liveTaskCount == 0 && now.timeIntervalSince(startedAt) > staleAge
     }
 
-    func reconnectPending(sessions: [SessionCredentials] = []) {
+    @discardableResult
+    func reconnectPending(sessions: [SessionCredentials] = []) -> Int {
         sweepTombstones()
+        var lostCount = 0
         let sessionsByAccount = Dictionary(sessions.map { ($0.accountID, $0) }, uniquingKeysWith: { first, _ in first })
         for id in pendingBatchIDs() {
             let directory = directory(of: id)
@@ -83,12 +85,7 @@ extension BackgroundUploader {
             case .wait:
                 continue
             case .expire:
-                let results = Manifest.results(in: directory)
-                let lost = manifest.fileNames.indices.filter { results[$0]?.cause != nil }
-                    .map { manifest.fileNames[$0] }
-                directory.removeQuietly()
-                notifications.remove([id])
-                UploadNotifier.postExpired(names: lost, using: notifications)
+                lostCount += expire(id: id, manifest: manifest)
             case .finish:
                 finishBatch(id: id, manifest: manifest)
             case .report:
@@ -98,6 +95,17 @@ extension BackgroundUploader {
                 reconnect(batchID: id, manifest: manifest, credentials: sessionsByAccount[manifest.accountID])
             }
         }
+        return lostCount
+    }
+
+    private func expire(id: String, manifest: Manifest) -> Int {
+        let directory = directory(of: id)
+        let results = Manifest.results(in: directory)
+        let lost = manifest.fileNames.indices.filter { results[$0]?.cause != nil }.map { manifest.fileNames[$0] }
+        directory.removeQuietly()
+        notifications.remove([id])
+        UploadNotifier.postExpired(names: lost, using: notifications)
+        return lost.count
     }
 
     func reconnect(batchID: String, manifest: Manifest, credentials: SessionCredentials?) {

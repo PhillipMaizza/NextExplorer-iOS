@@ -40,7 +40,7 @@ enum DeviceSaveError: Error, Equatable, Sendable {
 /// name, adding it to Photos (add only permission), and removing a staged copy nobody exported.
 /// The app keeps nothing once the file has gone to Photos or Files.
 public struct DeviceSaver: Sendable {
-    let saveToPhotos: @Sendable (_ url: URL, _ isVideo: Bool) async throws -> Void
+    public var saveToPhotos: @Sendable (_ url: URL, _ isVideo: Bool) async throws -> Void
     var stage: @Sendable (_ temporaryURL: URL, _ fileName: String) throws -> URL
     var discard: @Sendable (_ urls: [URL]) -> Void
     /// Everything still staged, for a sign out, an account removal and the next launch after a kill.

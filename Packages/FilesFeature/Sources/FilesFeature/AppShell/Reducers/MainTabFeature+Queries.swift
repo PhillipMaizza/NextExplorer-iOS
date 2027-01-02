@@ -10,6 +10,10 @@ import NetworkClient
 import ShareUploads
 
 extension MainTabFeature.State {
+    var failureNotice: String? {
+        saveFailedNotice ?? (lostShareUploads > 0 ? TransferFailureText.uploads(lostShareUploads) : nil)
+    }
+
     var isOfflineFailureVisible: Bool {
         if case .failed = offlineProgress.phase { true } else { false }
     }

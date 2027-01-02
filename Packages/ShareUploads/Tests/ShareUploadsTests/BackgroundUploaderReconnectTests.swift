@@ -3,6 +3,7 @@ import Foundation
 @testable import ShareUploads
 import Testing
 import TestUtils
+import UserNotifications
 
 @Suite("Background uploader reconnecting")
 struct BackgroundUploaderReconnectTests {
@@ -94,13 +95,25 @@ struct BackgroundUploaderReconnectTests {
         try FileManager.default.setAttributes([.modificationDate: TestClock.reference], ofItemAtPath: marker.path)
 
         harness.clock.advance(by: BackgroundUploader.failedRetention - 60)
-        harness.uploader.reconnectPending()
+        #expect(harness.uploader.reconnectPending() == 0)
         #expect(harness.exists(batch.directory))
 
         harness.clock.advance(by: 120)
-        harness.uploader.reconnectPending()
+        #expect(harness.uploader.reconnectPending() == 1)
         #expect(!harness.exists(batch.directory))
         #expect(harness.recorder.outcomes.count == 1, "expiring never reports again")
+    }
+
+    @Test("Lost files count as unseen only while notifications are off", arguments: [
+        (UNAuthorizationStatus.denied, 2, 2),
+        (.denied, 0, 0),
+        (.authorized, 2, 0),
+        (.provisional, 2, 0),
+    ])
+    func unseenLostFiles(status: UNAuthorizationStatus, lost: Int, expected: Int) async {
+        let authorization = NotificationAuthorization(status: { status }, request: { _ in false })
+
+        #expect(await UploadNotifier.unseen(lost, using: authorization) == expected)
     }
 
     @Test("A batch no task runs for is abandoned only once it is older than the stale age")
