@@ -472,7 +472,7 @@ activityLog.unavailable	Etkinlik günlüğü yalnızca yöneticiler tarafından 
 activityLog.action.signIn	Oturum açma
 activityLog.action.signOut	Oturum kapatma
 activityLog.action.accountPassword	Parola değiştirildi
-activityLog.action.accountTwoFactor	İki faktörlü doğrulama değiştirildi
+activityLog.action.accountTwoFactor	İki faktörlü kimlik doğrulama değiştirildi
 activityLog.action.accountPasskey	Geçiş anahtarı değiştirildi
 activityLog.action.accountToken	API belirteci değiştirildi
 activityLog.action.adminUser	Hesap değiştirildi
@@ -773,7 +773,7 @@ userManagement.toastProfileUpdated	Profil güncellendi
 userManagement.toastAdminGranted	Artık yönetici
 userManagement.toastUserRemoved	Kullanıcı kaldırıldı
 userManagement.toastUnlocked	Hesabın kilidi açıldı
-userManagement.toastTwoFactorReset	İki faktörlü doğrulama sıfırlandı
+userManagement.toastTwoFactorReset	İki faktörlü kimlik doğrulama sıfırlandı
 userManagement.toastPasskeysRemoved	Geçiş anahtarları kaldırıldı
 userManagement.toastUserCreated	Kullanıcı oluşturuldu
 userManagement.toastPasswordUpdated	Parola güncellendi
@@ -830,13 +830,13 @@ userDetail.sectionAccountRecovery	Hesap kurtarma
 userDetail.lockTitle	Oturum açma kilidi
 userDetail.lockedUntil	Çok fazla başarısız oturum açma denemesi nedeniyle şu zamana kadar kilitli: %@.
 userDetail.lockRelease	Kilidi aç
-userDetail.twoFactorTitle	İki faktörlü doğrulama
+userDetail.twoFactorTitle	İki faktörlü kimlik doğrulama
 userDetail.twoFactorOn	Açık. Kullanıcı cihazını ve kurtarma kodlarını kaybettiyse sıfırlayın.
-userDetail.twoFactorReset	İki faktörlü doğrulamayı sıfırla
+userDetail.twoFactorReset	İki faktörlü kimlik doğrulamayı sıfırla
 userDetail.passkeysTitle	Geçiş anahtarları
 userDetail.passkeysSubtitle	Tüm geçiş anahtarlarını kaldırır. Kullanıcı başka bir yolla oturum açtıktan sonra yenisini ekleyebilir.
 userDetail.passkeysRemove	Geçiş anahtarlarını kaldır
-userDetail.resetTwoFactorTitle	İki faktörlü doğrulama sıfırlansın mı?
+userDetail.resetTwoFactorTitle	İki faktörlü kimlik doğrulama sıfırlansın mı?
 userDetail.resetTwoFactorMessage	%@ yeniden ayarlayana kadar ikinci adım olmadan oturum açabilir.
 userDetail.resetPasskeysTitle	Geçiş anahtarları kaldırılsın mı?
 userDetail.resetPasskeysMessage	%@ hesabının tüm geçiş anahtarları kaldırılır. Oturum, parola veya tek oturum açma ile açılır.
@@ -913,7 +913,7 @@ changePassword.addSubmitButton	Parola ekle
 changePassword.errorMinLength	En az %lld karakter kullanın.
 changePassword.errorMismatch	Parolalar eşleşmiyor.
 changePassword.wrongCurrent	Mevcut parola yanlış.
-twoFactor.navigationTitle	İki faktörlü doğrulama
+twoFactor.navigationTitle	İki faktörlü kimlik doğrulama
 twoFactor.offIntro	Parolanızdan sonra bir kimlik doğrulayıcı uygulamadan kod gireceksiniz.
 twoFactor.turnOnButton	Aç
 twoFactor.stepAddKey	Anahtarı uygulamanıza ekleyin
@@ -932,12 +932,12 @@ twoFactor.recoveryIntro	Kimlik doğrulayıcı uygulamanızı kaybederseniz her k
 twoFactor.copyCodesButton	Kodları kopyala
 twoFactor.shareCodesButton	Kodları paylaş
 twoFactor.recoveryDoneButton	Kaydettim
-twoFactor.onTitle	İki faktörlü doğrulama açık
+twoFactor.onTitle	İki faktörlü kimlik doğrulama açık
 twoFactor.recoveryCodesLeft	Kalan kurtarma kodları: %lld
 twoFactor.newCodesButton	Yeni kurtarma kodları al
 twoFactor.turnOffButton	Kapat
 twoFactor.passwordNewCodesIntro	Kurtarma kodlarınızı değiştirmek için parolanızı girin. Eskileri çalışmayı durdurur.
-twoFactor.passwordTurnOffIntro	İki faktörlü doğrulamayı kapatmak için parolanızı girin.
+twoFactor.passwordTurnOffIntro	İki faktörlü kimlik doğrulamayı kapatmak için parolanızı girin.
 twoFactor.passwordField	Parola
 twoFactor.passwordConfirmButton	Yeni kod al
 twoFactor.manageButton	Yönet
@@ -1757,7 +1757,7 @@ login.trustCertificateMessage	“%1$@”, cihazınızın doğrulayamadığı bir
 login.trustCertificateButton	Güven ve devam et
 login.sessionEndedNotice	Oturumunuz sona erdiği için bu cihazdaki çevrimdışı dosyalar kaldırıldı.\nSunucudaki dosyalarınız güvende.
 login.forgotPasswordHint	Unuttunuz mu? Sunucunuzun yöneticisi yeni bir parola belirleyebilir.
-login.lostCodesHint	Kodlarınızı mı kaybettiniz? Sunucunuzun yöneticisinden iki faktörlü doğrulamayı sıfırlamasını isteyin.
+login.lostCodesHint	Kodlarınızı mı kaybettiniz? Sunucunuzun yöneticisinden iki faktörlü kimlik doğrulamayı sıfırlamasını isteyin.
 login.recoveryTitle	Bir kurtarma kodu girin
 login.diagnosticsEmpty	Henüz oturum açma denemesi yok
 settings.serverNeeds	%@ gerekir

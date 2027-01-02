@@ -1555,7 +1555,7 @@ common.decrease	Verringern
 common.increase	Erhöhen
 common.valueRange	%1$@ bis %2$@
 common.moreInfo	Weitere Infos
-common.retryFailed	Fehlgeschlagene erneut versuchen
+common.retryFailed	Fehlgeschlagene Dateien erneut versuchen
 common.filters	Filter
 common.resetFilters	Filter zurücksetzen
 common.clearFinished	Abgeschlossene entfernen

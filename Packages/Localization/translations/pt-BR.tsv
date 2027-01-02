@@ -33,8 +33,8 @@ sort.dateModified	Data de modificação
 sort.dateAdded	Data de adição
 sort.dateShared	Data de compartilhamento
 sort.expiration	Validade
-sort.ascending	Ascendente
-sort.descending	Descendente
+sort.ascending	Crescente
+sort.descending	Decrescente
 select.selectAll	Selecionar tudo
 select.deselectAll	Desmarcar tudo
 select.listView	Exibição em lista
@@ -1060,7 +1060,7 @@ macSettings.username	Nome de usuário
 macSettings.email	E-mail
 macSettings.role	Função
 macSettings.roleAdmin	Administrador
-macSettings.status	Situação
+macSettings.status	Status
 macSettings.statusSignedIn	Conectado
 macSettings.cache	Cache
 macSettings.cachedFiles	Arquivos em cache
@@ -1257,7 +1257,7 @@ apiTokens.fieldAccess	Acesso
 apiTokens.fieldExpiry	Expira
 apiTokens.fieldLastUsed	Último uso
 apiTokens.fieldCreated	Criado
-apiTokens.fieldStatus	Situação
+apiTokens.fieldStatus	Status
 apiTokens.fieldName	Nome
 apiTokens.fieldPassword	Sua senha
 apiTokens.formTitle	Novo token de API

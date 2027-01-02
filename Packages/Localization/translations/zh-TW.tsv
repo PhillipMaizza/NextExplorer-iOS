@@ -61,7 +61,7 @@ browse.scopeThisFolder	此資料夾
 browse.scopeEverywhere	所有位置
 browse.locations	位置
 browse.open	開啟
-browse.actionGetInfo	詳細資訊
+browse.actionGetInfo	顯示簡介
 browse.actionPermissions	權限
 browse.actionRename	重新命名
 browse.actionRefreshSize	重新整理大小
@@ -1475,7 +1475,7 @@ menu.toggleSidebar	顯示或隱藏側邊欄
 menu.hideInspector	隱藏檢閱器
 menu.newFolder	建立資料夾
 menu.newFile	建立檔案
-menu.getInfo	詳細資訊
+menu.getInfo	顯示簡介
 menu.selectAll	全選
 emptyState.dropHintFiles	你也可以從「檔案」或「照片」將檔案拖移到這裡。
 emptyState.dropHintFinder	你也可以從「Finder」將檔案拖移到這裡。

@@ -452,7 +452,7 @@ activityLog.action.signOut	ออกจากระบบ
 activityLog.action.accountPassword	เปลี่ยนรหัสผ่านแล้ว
 activityLog.action.accountTwoFactor	เปลี่ยนการยืนยันตัวตนสองขั้นตอนแล้ว
 activityLog.action.accountPasskey	เปลี่ยนพาสคีย์แล้ว
-activityLog.action.accountToken	เปลี่ยนโทเคน API แล้ว
+activityLog.action.accountToken	เปลี่ยนโทเค็น API แล้ว
 activityLog.action.adminUser	เปลี่ยนบัญชีแล้ว
 activityLog.action.adminSettings	เปลี่ยนการตั้งค่าแล้ว
 activityLog.action.adminActivityClear	ล้างบันทึกแล้ว
@@ -925,15 +925,15 @@ twoFactor.leaveCodesMessage	รหัสจะไม่แสดงอีก ห
 twoFactor.leaveCodesConfirm	ออก
 twoFactor.addStepTitle	เพิ่มขั้นตอนที่สอง
 twoFactor.lowCodesHint	รับรหัสใหม่ก่อนที่จะหมด
-apiTokens.navigationTitle	โทเคน API
-apiTokens.intro	โทเคน API ช่วยให้สคริปต์และเครื่องมืออื่นใช้บัญชีของคุณได้โดยไม่ต้องใช้รหัสผ่าน โทเคนทำได้เฉพาะสิ่งที่สิทธิ์การเข้าถึงอนุญาต และคุณเพิกถอนได้ทุกเมื่อ
-apiTokens.emptyTitle	ไม่มีโทเคน API
-apiTokens.emptyMessage	สร้างหนึ่งโทเคนเพื่อให้สคริปต์ใช้บัญชีของคุณได้
-apiTokens.newButton	โทเคนใหม่
-apiTokens.limitReached	คุณถึงขีดจำกัด %lld โทเคนแล้ว เพิกถอนหนึ่งโทเคนเพื่อสร้างโทเคนอื่น
+apiTokens.navigationTitle	โทเค็น API
+apiTokens.intro	โทเค็น API ช่วยให้สคริปต์และเครื่องมืออื่นใช้บัญชีของคุณได้โดยไม่ต้องใช้รหัสผ่าน โทเค็นทำได้เฉพาะสิ่งที่สิทธิ์การเข้าถึงอนุญาต และคุณเพิกถอนได้ทุกเมื่อ
+apiTokens.emptyTitle	ไม่มีโทเค็น API
+apiTokens.emptyMessage	สร้างหนึ่งโทเค็นเพื่อให้สคริปต์ใช้บัญชีของคุณได้
+apiTokens.newButton	โทเค็นใหม่
+apiTokens.limitReached	คุณถึงขีดจำกัด %lld โทเค็นแล้ว เพิกถอนหนึ่งโทเค็นเพื่อสร้างโทเค็นอื่น
 apiTokens.scopeRead	อ่านอย่างเดียว
 apiTokens.scopeWrite	อ่านและเขียน
-apiTokens.scopeWriteWarning	โทเคนอ่านและเขียนสามารถสร้าง เปลี่ยนแปลง และลบไฟล์ด้วยสิทธิ์ของคุณ โปรดเก็บเป็นความลับ
+apiTokens.scopeWriteWarning	โทเค็นอ่านและเขียนสามารถสร้าง เปลี่ยนแปลง และลบไฟล์ด้วยสิทธิ์ของคุณ โปรดเก็บเป็นความลับ
 apiTokens.created	สร้างเมื่อ %@
 apiTokens.lastUsed	ใช้ล่าสุด %@
 apiTokens.lastUsedFrom	ใช้ล่าสุด %1$@ จาก %2$@
@@ -944,7 +944,7 @@ apiTokens.neverExpires	ไม่หมดอายุ
 apiTokens.renameAction	เปลี่ยนชื่อ
 apiTokens.revokeAction	เพิกถอน
 apiTokens.menuAccessibilityLabel	การดำเนินการสำหรับ %@
-apiTokens.formTitle	โทเคน API ใหม่
+apiTokens.formTitle	โทเค็น API ใหม่
 apiTokens.fieldName	ชื่อ
 apiTokens.namePlaceholder	เช่น สคริปต์สำรองข้อมูล
 apiTokens.nameTooLong	ใช้ได้ไม่เกิน %lld อักขระ
@@ -959,17 +959,17 @@ apiTokens.expiryYear	ใน 1 ปี
 apiTokens.lengthYear	1 ปี
 apiTokens.expiryNever	ไม่หมดอายุ
 apiTokens.fieldPassword	รหัสผ่านของคุณ
-apiTokens.passwordHint	ป้อนรหัสผ่านของคุณเพื่อสร้างโทเคน
-apiTokens.noPasswordWarning	บัญชีของคุณไม่มีรหัสผ่าน จึงสร้างโทเคนได้โดยไม่ต้องใส่รหัสผ่าน เพิ่มรหัสผ่านให้บัญชีเพื่อปกป้องการสร้างโทเคน
-apiTokens.createSubmit	สร้างโทเคน
-apiTokens.issuedTitle	คัดลอกโทเคนของคุณ
-apiTokens.issuedIntro	นี่เป็นครั้งเดียวที่โทเคนจะแสดง เก็บไว้ในที่ปลอดภัย หากทำหาย ให้เพิกถอนแล้วสร้างใหม่
-apiTokens.copyToken	คัดลอกโทเคน
+apiTokens.passwordHint	ป้อนรหัสผ่านของคุณเพื่อสร้างโทเค็น
+apiTokens.noPasswordWarning	บัญชีของคุณไม่มีรหัสผ่าน จึงสร้างโทเค็นได้โดยไม่ต้องใส่รหัสผ่าน เพิ่มรหัสผ่านให้บัญชีเพื่อปกป้องการสร้างโทเค็น
+apiTokens.createSubmit	สร้างโทเค็น
+apiTokens.issuedTitle	คัดลอกโทเค็นของคุณ
+apiTokens.issuedIntro	นี่เป็นครั้งเดียวที่โทเค็นจะแสดง เก็บไว้ในที่ปลอดภัย หากทำหาย ให้เพิกถอนแล้วสร้างใหม่
+apiTokens.copyToken	คัดลอกโทเค็น
 apiTokens.copiedToken	คัดลอกแล้ว
 apiTokens.issuedDone	ฉันคัดลอกแล้ว
-apiTokens.renameTitle	เปลี่ยนชื่อโทเคน
+apiTokens.renameTitle	เปลี่ยนชื่อโทเค็น
 apiTokens.renameSave	บันทึก
-apiTokens.revokeTitle	เพิกถอนโทเคนหรือไม่
+apiTokens.revokeTitle	เพิกถอนโทเค็นหรือไม่
 apiTokens.revokeMessage	ทุกสิ่งที่ใช้ “%@” จะหยุดทำงานทันที ไม่สามารถเลิกทำได้
 apiTokens.revokeConfirm	เพิกถอน
 login.portHint	เพิ่มพอร์ต เช่น :3000 เซิร์ฟเวอร์ที่บ้านจำนวนมากไม่ได้ใช้พอร์ตมาตรฐาน
@@ -1665,7 +1665,7 @@ dialog.keepVersions	เก็บเวอร์ชันไว้
 dialog.keepVersion	เก็บเวอร์ชันนี้ไว้
 dialog.keepRule	เก็บกฎไว้
 dialog.keepLog	เก็บบันทึกไว้
-dialog.keepToken	เก็บโทเคนไว้
+dialog.keepToken	เก็บโทเค็นไว้
 dialog.stayHere	อยู่ที่นี่
 dialog.keepDownloads	เก็บรายการดาวน์โหลดไว้
 dialog.keepCache	เก็บแคชไว้

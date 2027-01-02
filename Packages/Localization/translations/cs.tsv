@@ -1136,8 +1136,8 @@ offline.tunnelSpeedNote	Připojení k serveru přes vzdálený tunel může stah
 menu.about	O aplikaci NextExplorer
 menu.rateApp	Ohodnotit NextExplorer
 menu.support	Podpora NextExploreru
-menu.redo	Znovu
-menu.undo	Zpět
+menu.redo	Opakovat
+menu.undo	Vrátit zpět
 settings.sectionSupport	Podpora
 settings.rowRateApp	Ohodnotit NextExplorer
 settings.rowSupport	Nápověda a podpora

@@ -62,7 +62,7 @@ browse.scopeEverywhere	Ovunque
 browse.locations	Posizioni
 browse.open	Apri
 browse.actionGetInfo	Informazioni
-browse.actionPermissions	Autorizzazioni
+browse.actionPermissions	Permessi
 browse.actionRename	Rinomina
 browse.actionRefreshSize	Aggiorna dimensione
 browse.actionExtract	Estrai
@@ -351,14 +351,14 @@ createShare.accessCanDownloadHint	Aprire e scaricare.
 createShare.accessCanEdit	Modificare
 createShare.accessCanEditHint	Aprire, cambiare, aggiungere ed eliminare file.
 createShare.accessCanEditFileHint	Aprire, scaricare e cambiare il file.
-createShare.accessCustomHint	Scegli ogni autorizzazione.
+createShare.accessCustomHint	Scegli ogni permesso.
 createShare.permissionDelete	Eliminare file
 createShare.permissionCreateFolders	Creare cartelle
 createShare.permissionCreateFiles	Creare file
 createShare.permissionUpload	Caricare file e cartelle
 createShare.versionsVisible	Mostra le versioni dei file
 createShare.versionsVisibleHint	Chi usa questa condivisione vede le versioni precedenti dei suoi file e può ripristinarle se ha il permesso di modifica.
-createShare.versionsDownload	Scarica le versioni
+createShare.versionsDownload	Scaricare le versioni
 editShare.title	Modifica link di condivisione
 editShare.save	Salva modifiche
 editShare.passwordKeepHint	Lascia vuoto per mantenere la password attuale
@@ -491,9 +491,9 @@ fileInfo.rowLens	Obiettivo
 fileInfo.rowDateTaken	Data dello scatto
 fileInfo.rowDuration	Durata
 fileInfo.partialScan	Cartella molto grande: ne è stata conteggiata solo una parte.
-permissions.title	Autorizzazioni
+permissions.title	Permessi
 permissions.errorAccountName	Usa solo lettere, numeri, “.”, “-” e “_”, iniziando con una lettera, un numero o “_”.
-permissions.titleFor	Autorizzazioni per “%@”
+permissions.titleFor	Permessi per “%@”
 permissions.sectionMode	Modalità
 permissions.numericLabel	Numerico
 permissions.applyToEnclosed	Applica agli elementi contenuti
@@ -574,7 +574,7 @@ userManagement.errorEmailTaken	Questa email è già in uso.
 userManagement.errorPasswordTooShort	Usa almeno %lld caratteri.
 userManagement.emptyListHint	Crea un utente per dare a qualcuno l’accesso a questo server.
 userDetail.sectionGeneralInfo	Generali
-userDetail.sectionRoles	Ruoli e autorizzazioni
+userDetail.sectionRoles	Ruoli e permessi
 userDetail.sectionLocalPassword	Password locale
 userDetail.sectionSSO	Single Sign-On
 userDetail.sectionAssignedVolumes	Volumi assegnati
@@ -869,7 +869,7 @@ macSettings.statusSignedIn	Accesso eseguito
 macSettings.cache	Cache
 macSettings.cachedFiles	File nella cache
 macSettings.support	Aiuto e supporto
-macSettings.permission	Autorizzazione
+macSettings.permission	Permesso
 menu.go	Vai
 menu.showAll	Mostra tutto
 uploads.notifyDone	Caricamenti completati
@@ -1567,7 +1567,7 @@ versionedFiles.confirmDeleteCount#one	Eliminare %lld versione?
 versionedFiles.confirmDeleteCount#other	Eliminare %lld versioni?
 versionedFiles.filtersTitle	Ordina e filtra
 fileInfo.sectionSelected	Selezionati
-fileInfo.selectionFootnote	Condivisione, versioni e autorizzazioni vengono mostrate quando è selezionato un solo elemento.
+fileInfo.selectionFootnote	Condivisione, versioni e permessi vengono mostrati quando è selezionato un solo elemento.
 fileInfo.moreSelected	altri %lld
 fileInfo.dateRange	%1$@ – %2$@
 browse.folderCount#one	%lld cartella

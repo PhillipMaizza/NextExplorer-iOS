@@ -38,7 +38,7 @@ select.deselectAll	取消全选
 select.listView	列表视图
 select.gridView	网格视图
 emptyState.folderEmpty	此文件夹为空
-emptyState.folderEmptyBody	添加照片、文稿、视频或任何你想保存在这里的内容。
+emptyState.folderEmptyBody	添加照片、文档、视频或任何你想保存在这里的内容。
 emptyState.loadFailed	无法连接到服务器。
 emptyState.noSearchMatches	没有“%@”的结果
 accessMode.readonly	只读
@@ -61,7 +61,7 @@ browse.scopeThisFolder	此文件夹
 browse.scopeEverywhere	所有位置
 browse.locations	位置
 browse.open	打开
-browse.actionGetInfo	详细信息
+browse.actionGetInfo	显示简介
 browse.actionPermissions	权限
 browse.actionRename	重命名
 browse.actionRefreshSize	刷新大小
@@ -349,9 +349,9 @@ editShare.discardTitle	放弃更改？
 editShare.discard	放弃
 editShare.keepEditing	继续编辑
 thumbnailSettings.navigationTitle	缩略图
-thumbnailSettings.subtitle	控制服务器为每个客户端生成图像缩略图的方式。
+thumbnailSettings.subtitle	控制服务器为每个客户端生成图片缩略图的方式。
 thumbnailSettings.enable	生成缩略图
-thumbnailSettings.enableHelp	关闭后将改为在所有位置提供完整图像。
+thumbnailSettings.enableHelp	关闭后将改为在所有位置提供完整图片。
 thumbnailSettings.quality	质量
 thumbnailSettings.qualityHelp	越高看起来越好，占用空间也越多。
 thumbnailSettings.maxDimension	最大尺寸
@@ -367,7 +367,7 @@ accessRules.errorPath	“%@”不是卷内文件夹的路径。
 accessRules.empty	尚无访问规则
 accessRules.emptyHint	添加规则以更改某个路径的访问权限。
 accessRules.pathLabel	路径
-accessRules.pathPlaceholder	文稿/报告
+accessRules.pathPlaceholder	文档/报告
 accessRules.recursive	应用于子文件夹
 accessRules.permissionReadWrite	读取和写入
 accessRules.permissionReadOnly	只读
@@ -444,7 +444,7 @@ serverDetails.nameErrorEmpty	服务器名称不能为空。
 serverDetails.urlLabel	服务器地址
 serverDetails.urlFootnote	要使用其他地址，请将其添加为新账户。
 serverDetails.updateButton	保存更改
-serverDetails.logoErrorTooLarge	该图像过大。请选择小于 2 MB 的图像。
+serverDetails.logoErrorTooLarge	该图片过大。请选择小于 2 MB 的图片。
 serverDetails.cameraDeniedTitle	相机访问已关闭
 serverDetails.cameraDeniedMessage	请在“设置”中开启相机访问以便拍照。
 serverDetails.nameHelp	显示在网页版顶部和登录页面上。所有人都会看到更改。
@@ -500,7 +500,7 @@ archive.passwordProtected	此压缩包受密码保护。
 archive.tooManyEntries	此压缩包包含的项目过多，无法打开。
 archive.entryEncrypted	此文件已加密，无法预览。
 archive.emptyArchiveHint	其中没有可打开或解压的内容。
-gallery.loadFailed	无法加载此图像。
+gallery.loadFailed	无法加载此图片。
 gallery.passwordProtected	此文档受保护。请输入密码以打开。
 gallery.passwordInvalid	密码不正确。
 gallery.loadFailedTitle	无法加载“%@”
@@ -680,10 +680,10 @@ createShare.accessCustom	自定义
 createShare.fieldDate	日期
 filter.all	所有类型
 filter.folders	文件夹
-filter.images	图像
+filter.images	图片
 filter.videos	视频
 filter.audio	音频
-filter.documents	文稿
+filter.documents	文档
 filter.archives	压缩包
 filter.other	其他
 language.navigationTitle	语言
@@ -1470,12 +1470,12 @@ shareUpload.deferredTitle	大文件等待中
 shareUpload.deferredBody#other	打开 NextExplorer 以上传 %lld 个大文件。
 shareUpload.failureTooLarge#other	%lld 个文件未能上传。服务器连接拒绝这么大的文件。请再次共享，NextExplorer 会分段发送。
 shareUpload.startedDeferred	已为 NextExplorer 保存。请打开 App 上传大文件。
-menu.goToFolderPlaceholder	文稿/报告
+menu.goToFolderPlaceholder	文档/报告
 menu.toggleSidebar	显示或隐藏边栏
 menu.hideInspector	隐藏检查器
 menu.newFolder	新建文件夹
 menu.newFile	创建文件
-menu.getInfo	详细信息
+menu.getInfo	显示简介
 menu.selectAll	全选
 emptyState.dropHintFiles	你也可以从“文件”或“照片”将文件拖到这里。
 emptyState.dropHintFinder	你也可以从“访达”将文件拖到这里。
@@ -1798,7 +1798,7 @@ shared.statOpened	上次打开
 createShare.passwordNeedsLink	仅适用于任何人都能打开的链接
 uploadSettings.chunkedEnablePlain	大文件会分段发送。如果代理限制了文件大小，此选项很有用。
 ffmpegSettings.serverPathHelp	请按服务器看到的样子输入路径，从第一个 / 开始。如果服务器在 Docker 中运行，该程序也必须位于容器内。
-searchIndexSettings.purpose	在文稿内容中搜索，并选择要略过的文件夹。
+searchIndexSettings.purpose	在文档内容中搜索，并选择要略过的文件夹。
 folderSizeSettings.purpose	显示文件夹的大小，并选择要略过的文件夹。
 activityLog.clearButton	清空
 trashSettings.keepDeletedFor	已删除项目的保留时间

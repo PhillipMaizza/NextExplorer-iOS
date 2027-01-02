@@ -472,7 +472,7 @@ activityLog.unavailable	A tevékenységnapló csak rendszergazdák számára ér
 activityLog.action.signIn	Bejelentkezés
 activityLog.action.signOut	Kijelentkezés
 activityLog.action.accountPassword	Jelszó módosítva
-activityLog.action.accountTwoFactor	A kétlépcsős hitelesítés módosult
+activityLog.action.accountTwoFactor	A kétlépcsős azonosítás módosult
 activityLog.action.accountPasskey	Azonosítókulcs módosítva
 activityLog.action.accountToken	API-token módosítva
 activityLog.action.adminUser	Fiók módosítva
@@ -773,7 +773,7 @@ userManagement.toastProfileUpdated	Profil frissítve
 userManagement.toastAdminGranted	Mostantól rendszergazda
 userManagement.toastUserRemoved	Felhasználó eltávolítva
 userManagement.toastUnlocked	Fiók feloldva
-userManagement.toastTwoFactorReset	A kétlépcsős hitelesítés visszaállítva
+userManagement.toastTwoFactorReset	A kétlépcsős azonosítás visszaállítva
 userManagement.toastPasskeysRemoved	Azonosítókulcsok eltávolítva
 userManagement.toastUserCreated	Felhasználó létrehozva
 userManagement.toastPasswordUpdated	Jelszó frissítve
@@ -830,13 +830,13 @@ userDetail.sectionAccountRecovery	Fiók helyreállítása
 userDetail.lockTitle	Bejelentkezési zárolás
 userDetail.lockedUntil	Túl sok sikertelen bejelentkezési kísérlet miatt zárolva eddig: %@.
 userDetail.lockRelease	Feloldás
-userDetail.twoFactorTitle	Kétlépcsős hitelesítés
+userDetail.twoFactorTitle	Kétlépcsős azonosítás
 userDetail.twoFactorOn	Bekapcsolva. Állítsa vissza, ha a felhasználó elveszítette az eszközét és a helyreállítási kódjait.
-userDetail.twoFactorReset	Kétlépcsős hitelesítés visszaállítása
+userDetail.twoFactorReset	Kétlépcsős azonosítás visszaállítása
 userDetail.passkeysTitle	Azonosítókulcsok
 userDetail.passkeysSubtitle	Eltávolítja az összes azonosítókulcsot. A felhasználó újat adhat hozzá, miután más módon bejelentkezett.
 userDetail.passkeysRemove	Azonosítókulcsok eltávolítása
-userDetail.resetTwoFactorTitle	Visszaállítja a kétlépcsős hitelesítést?
+userDetail.resetTwoFactorTitle	Visszaállítja a kétlépcsős azonosítást?
 userDetail.resetTwoFactorMessage	%@ második lépés nélkül jelentkezhet be, amíg újra be nem állítja.
 userDetail.resetPasskeysTitle	Eltávolítja az azonosítókulcsokat?
 userDetail.resetPasskeysMessage	%@ összes azonosítókulcsa törlődik. A bejelentkezés jelszóval vagy egyszeri bejelentkezéssel történik.
@@ -913,7 +913,7 @@ changePassword.addSubmitButton	Jelszó hozzáadása
 changePassword.errorMinLength	Használjon legalább %lld karaktert.
 changePassword.errorMismatch	A jelszavak nem egyeznek.
 changePassword.wrongCurrent	A jelenlegi jelszó helytelen.
-twoFactor.navigationTitle	Kétlépcsős hitelesítés
+twoFactor.navigationTitle	Kétlépcsős azonosítás
 twoFactor.offIntro	A jelszó után egy hitelesítő alkalmazásból kapott kódot kell megadnia.
 twoFactor.turnOnButton	Bekapcsolás
 twoFactor.stepAddKey	Adja hozzá a kulcsot az alkalmazásához
@@ -932,12 +932,12 @@ twoFactor.recoveryIntro	Minden kód egyszer használható, ha elveszíti a hitel
 twoFactor.copyCodesButton	Kódok másolása
 twoFactor.shareCodesButton	Kódok megosztása
 twoFactor.recoveryDoneButton	Elmentettem őket
-twoFactor.onTitle	A kétlépcsős hitelesítés be van kapcsolva
+twoFactor.onTitle	A kétlépcsős azonosítás be van kapcsolva
 twoFactor.recoveryCodesLeft	Fennmaradó helyreállítási kódok: %lld
 twoFactor.newCodesButton	Új helyreállítási kódok kérése
 twoFactor.turnOffButton	Kikapcsolás
 twoFactor.passwordNewCodesIntro	Adja meg a jelszavát a helyreállítási kódok cseréjéhez. A régiek megszűnnek működni.
-twoFactor.passwordTurnOffIntro	Adja meg a jelszavát a kétlépcsős hitelesítés kikapcsolásához.
+twoFactor.passwordTurnOffIntro	Adja meg a jelszavát a kétlépcsős azonosítás kikapcsolásához.
 twoFactor.passwordField	Jelszó
 twoFactor.passwordConfirmButton	Új kódok kérése
 twoFactor.manageButton	Kezelés
@@ -1121,7 +1121,7 @@ settings.rowAppearance	Megjelenés
 appearance.system	Rendszer
 appearance.light	Világos
 appearance.dark	Sötét
-browse.myFiles	Fájljaim
+browse.myFiles	Saját fájlok
 browse.myFilesSubtitle	Csak Ön látja
 browse.noValue	--
 browse.today	Ma
@@ -1757,7 +1757,7 @@ login.trustCertificateMessage	A(z) „%1$@” olyan tanúsítványt mutat, amely
 login.trustCertificateButton	Megbízom és folytatom
 login.sessionEndedNotice	A munkamenete véget ért, ezért az eszközön lévő offline fájlok törlődtek.\nA szerveren lévő fájljai biztonságban vannak.
 login.forgotPasswordHint	Elfelejtette? A szerver rendszergazdája beállíthat egy újat.
-login.lostCodesHint	Elveszítette a kódjait? Kérje meg a szerver rendszergazdáját, hogy állítsa vissza a kétlépcsős hitelesítést.
+login.lostCodesHint	Elveszítette a kódjait? Kérje meg a szerver rendszergazdáját, hogy állítsa vissza a kétlépcsős azonosítást.
 login.recoveryTitle	Adjon meg egy helyreállítási kódot
 login.diagnosticsEmpty	Még nem volt bejelentkezési kísérlet
 settings.serverNeeds	%@ vagy újabb kell hozzá

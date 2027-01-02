@@ -814,7 +814,7 @@ openWith.openWith	Abrir com
 openWith.viewAsText	Ver como texto
 openWith.failed	Não foi possível abrir este ficheiro.
 browse.showInFinder	Mostrar no Finder
-browse.actionCut	Recortar
+browse.actionCut	Cortar
 browse.clipboardCutOne	%@ pronto para mover
 browse.clipboardCutMany#one	%lld item pronto para mover
 browse.clipboardCutMany#other	%lld itens prontos para mover

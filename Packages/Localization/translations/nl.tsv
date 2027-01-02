@@ -1485,7 +1485,7 @@ trash.restoring	Terugzetten…
 trash.columnOriginalLocation	Oorspronkelijke locatie
 trash.columnDeletedBy	Verwijderd door
 trash.columnDeletedOn	Verwijderd op
-trash.columnRemoved	Gewist
+trash.columnRemoved	Wordt verwijderd
 trash.stayedUnavailable#one	%lld item is gebleven: het volume is niet beschikbaar.
 trash.stayedUnavailable#other	%lld items zijn gebleven: het volume is niet beschikbaar.
 trash.confirmDeleteSomeUnavailable#one	%lld daarvan staat op een volume dat niet beschikbaar is, dus het bestand blijft daar.
@@ -1555,7 +1555,7 @@ common.decrease	Verlagen
 common.increase	Verhogen
 common.valueRange	%1$@ tot %2$@
 common.moreInfo	Meer info
-common.retryFailed	Mislukte opnieuw proberen
+common.retryFailed	Mislukte bestanden opnieuw proberen
 common.filters	Filters
 common.resetFilters	Herstel filters
 common.clearFinished	Voltooide wissen

@@ -103,12 +103,12 @@ browse.deleteConfirmMany#many	حذف %lld عنصرًا؟
 browse.deleteConfirmMany#other	حذف %lld عنصر؟
 browse.deleteMessage	لا يمكن التراجع عن هذا الإجراء.
 browse.deleteLinkedSharesOne	يؤدي هذا أيضًا إلى إزالة رابط مشاركة واحد يشير إلى هنا.
-browse.deleteLinkedSharesMany#zero	يؤدي هذا أيضًا إلى إزالة %lld رابط مشاركة تشير إلى هنا.
+browse.deleteLinkedSharesMany#zero	يؤدي هذا أيضًا إلى إزالة %lld رابط مشاركة يشير إلى هنا.
 browse.deleteLinkedSharesMany#one	يؤدي هذا أيضًا إلى إزالة %lld رابط مشاركة يشير إلى هنا.
 browse.deleteLinkedSharesMany#two	يؤدي هذا أيضًا إلى إزالة رابطَي مشاركة (%lld) يشيران إلى هنا.
 browse.deleteLinkedSharesMany#few	يؤدي هذا أيضًا إلى إزالة %lld روابط مشاركة تشير إلى هنا.
-browse.deleteLinkedSharesMany#many	يؤدي هذا أيضًا إلى إزالة %lld رابط مشاركة تشير إلى هنا.
-browse.deleteLinkedSharesMany#other	يؤدي هذا أيضًا إلى إزالة %lld رابط مشاركة تشير إلى هنا.
+browse.deleteLinkedSharesMany#many	يؤدي هذا أيضًا إلى إزالة %lld رابط مشاركة يشير إلى هنا.
+browse.deleteLinkedSharesMany#other	يؤدي هذا أيضًا إلى إزالة %lld رابط مشاركة يشير إلى هنا.
 browse.searchNoMatchesInFolder	لا نتائج لـ ‏«%@»
 browse.searchEverywhere	البحث في كل المجلدات
 browse.searchFailed	تعذّر البحث. تحقق من اتصالك وأعد المحاولة.
@@ -462,7 +462,7 @@ thumbnailSettings.concurrencyHelp	عدد الصور المصغّرة التي ي
 thumbnailSettings.unavailable	إعدادات الصور المصغّرة متاحة للمسؤولين فقط.
 thumbnailSettings.saveButton	حفظ التغييرات
 accessRules.navigationTitle	قواعد الوصول إلى المجلدات
-accessRules.subtitle	تغيّر القاعدة ما يمكن فعله في مجلد واحد. القراءة فقط تمنع التغييرات. الإخفاء يزيل المجلد من القوائم.
+accessRules.subtitle	تغيّر القاعدة ما يمكن فعله في مجلد واحد. «قراءة فقط» يمنع التغييرات. «مخفي» يزيل المجلد من القوائم.
 accessRules.addRule	إضافة قاعدة
 accessRules.errorPath	«%@» ليس مسار مجلد داخل وحدة تخزين.
 accessRules.empty	لا توجد قواعد وصول بعد
@@ -1556,9 +1556,9 @@ trash.deleteMessageGeneric	يمكن استعادة العناصر المحذوف
 trash.reasonDisabled	سلة المهملات متوقفة.
 trash.reasonOtherDevice	العنصر على قرص مختلف عن قرص سلة المهملات.
 trash.reasonTooLarge	حجمه أكبر من سلة المهملات كاملةً في وحدة التخزين.
-trash.reasonZoneRoot	لا يمكن نقل وحدة تخزين كاملة إلى سلة محذوفاتها.
-trash.reasonZoneUnwritable	لا يمكن الكتابة في سلة محذوفات وحدة التخزين الخاصة به.
-trash.reasonNoZone	العنصر ليس في مكان به سلة محذوفات.
+trash.reasonZoneRoot	لا يمكن نقل وحدة تخزين كاملة إلى سلة مهملاتها.
+trash.reasonZoneUnwritable	لا يمكن الكتابة في سلة مهملات وحدة التخزين الخاصة به.
+trash.reasonNoZone	العنصر ليس في مكان به سلة مهملات.
 trash.reasonUnknown	لم يوضّح الخادم السبب.
 trash.deleteLinkedShares#zero	روابط المشاركة لهذا المحتوى: %lld. لا تعمل ما دام المحتوى في سلة المهملات، ويمكن إعادتها عند الاستعادة.
 trash.deleteLinkedShares#one	روابط المشاركة لهذا المحتوى: %lld. لا تعمل ما دام المحتوى في سلة المهملات، ويمكن إعادتها عند الاستعادة.
@@ -2073,7 +2073,7 @@ browse.pasteAlreadyHere	موجود بالفعل في هذا المجلد
 browse.openFolderAtLaunch	فتح هذا المجلد عند التشغيل
 browse.archivePasswordMessageNamed	أدخل كلمة مرور «%@» لاستخراجه.
 browse.deleteChecking	جارٍ التحقق مما إذا كان يمكن نقل هذا إلى سلة المهملات.
-browse.deleteUnchecked	تعذّر التحقق من سلة المهملات أو روابط المشاركة. إذا كانت لهذا الخادم سلة محذوفات، فسينتقل إليها ما تحذفه. وإلا، فلا يمكن التراجع عن ذلك.
+browse.deleteUnchecked	تعذّر التحقق من سلة المهملات أو روابط المشاركة. إذا كانت لهذا الخادم سلة مهملات، فسينتقل إليها ما تحذفه. وإلا، فلا يمكن التراجع عن ذلك.
 browse.progressMovingNamed	جارٍ نقل %@
 browse.progressCopyingNamed	جارٍ نسخ %@
 browse.showDownloads	إظهار التنزيلات

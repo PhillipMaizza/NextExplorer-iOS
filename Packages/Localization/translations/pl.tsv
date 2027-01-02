@@ -1189,10 +1189,10 @@ activityLog.outcomeOk	Udane
 activityLog.outcomeRefused	Odrzucone
 activityLog.searchPlaceholder	Szukaj aktywności
 activityLog.refresh	Odśwież
-activityLog.clear	Opróżnij dziennik
-activityLog.clearTitle	Opróżnić dziennik?
+activityLog.clear	Wyczyść dziennik
+activityLog.clearTitle	Wyczyścić dziennik?
 activityLog.clearMessage	Każdy zarejestrowany wiersz zostanie usunięty. Tej operacji nie można cofnąć.
-activityLog.clearConfirm	Opróżnij dziennik
+activityLog.clearConfirm	Wyczyść dziennik
 activityLog.more	Pokaż więcej
 activityLog.refusedSuffix	Odrzucone
 activityLog.fromAddress	Z %@

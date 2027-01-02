@@ -551,9 +551,9 @@ trashSettings.dailyDays	Потім по одній на день
 trashSettings.maxPerFile	Найбільше версій на файл
 trashSettings.maxPerFileSummary	Найбільше версій на файл: %lld
 trashSettings.checkpointMinutes	Час між версіями в Office
-trashSettings.tiersHelp	Після цих ступенів зберігається одна версія на тиждень. Сеанс редагування в Office залишає одну версію, плюс контрольну точку не частіше ніж зазначено. Збережені вами версії не проріджуються й не враховуються в обмеженні на файл.
+trashSettings.tiersHelp	Після цих ступенів зберігається одна версія на тиждень. Сеанс редагування в Office залишає одну версію, плюс контрольну точку не частіше ніж зазначено. Версії з позначкою «Збережена» не проріджуються й не враховуються в обмеженні на файл.
 trashSettings.versionsInvalid	Перевірте значення: від 1 до 720 годин, погодинні версії від 1 до 365 днів, щоденні від 1 до 3650 днів, від 1 до 1000 версій на файл, контрольна точка від 1 до 1440 хвилин.
-trashSettings.sharedSpace	Версії й кошик ділять зарезервоване місце кожного тому. Коли його не вистачає, першими йдуть старіші версії, потім елементи кошика, потім остання версія кожного файлу, а наостанок збережені вами версії.
+trashSettings.sharedSpace	Версії й кошик ділять зарезервоване місце кожного тому. Коли його не вистачає, першими йдуть старіші версії, потім елементи кошика, потім остання версія кожного файлу, а наостанок версії з позначкою «Збережена».
 trashSettings.saveButton	Зберегти зміни
 trashSettings.discardButton	Скасувати зміни
 trashSettings.unavailable	Налаштування кошика й версій доступні лише адміністраторам.
@@ -618,7 +618,7 @@ versionedFiles.previous	Назад
 versionedFiles.next	Далі
 versionedFiles.pageRange	З %1$lld по %2$lld із %3$lld
 accessRules.navigationTitle	Правила доступу до папок
-accessRules.subtitle	Правило змінює, що можна робити в одній папці. «Лише читання» забороняє зміни. «Прихована» прибирає папку зі списків.
+accessRules.subtitle	Правило змінює, що можна робити в одній папці. «Лише читання» забороняє зміни. «Приховано» прибирає папку зі списків.
 accessRules.addRule	Додати правило
 accessRules.errorPath	«%@» не є шляхом до папки всередині тому.
 accessRules.empty	Правил доступу ще немає
@@ -628,7 +628,7 @@ accessRules.pathPlaceholder	Documents/Reports
 accessRules.recursive	Застосувати до вкладених папок
 accessRules.permissionReadWrite	Читання й запис
 accessRules.permissionReadOnly	Лише читання
-accessRules.permissionHidden	Прихована
+accessRules.permissionHidden	Приховано
 accessRules.remove	Вилучити
 accessRules.removeMessage	До «%@» знову застосовується звичайний доступ.
 accessRules.removeTitle	Вилучити це правило?

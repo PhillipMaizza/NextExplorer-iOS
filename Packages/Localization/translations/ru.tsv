@@ -108,7 +108,7 @@ browse.searchEverywhere	Искать во всех папках
 browse.searchFailed	Не удалось выполнить поиск. Проверьте соединение и повторите попытку.
 browse.progressExtracting	Извлечение…
 browse.archivePasswordTitle	Требуется пароль
-browse.archivePasswordMessage	Этот архив защищён. Введите пароль, чтобы его извлечь.
+browse.archivePasswordMessage	Этот архив защищён. Введите пароль, чтобы извлечь файлы.
 browse.archivePasswordPlaceholder	Пароль архива
 browse.archivePasswordInvalid	Неверный пароль или архив повреждён.
 browse.progressCompressing	Сжатие…
@@ -420,7 +420,7 @@ thumbnailSettings.concurrencyHelp	Сколько миниатюр сервер �
 thumbnailSettings.unavailable	Настройки миниатюр доступны только администраторам.
 thumbnailSettings.saveButton	Сохранить изменения
 accessRules.navigationTitle	Правила доступа к папкам
-accessRules.subtitle	Правило меняет, что можно делать в одной папке. «Только чтение» запрещает изменения. «Скрыта» убирает папку из списков.
+accessRules.subtitle	Правило меняет, что можно делать в одной папке. «Только чтение» запрещает изменения. «Скрыто» убирает папку из списков.
 accessRules.addRule	Добавить правило
 accessRules.errorPath	«%@» не является путём к папке внутри тома.
 accessRules.empty	Правил доступа пока нет
@@ -430,7 +430,7 @@ accessRules.pathPlaceholder	Документы/Отчёты
 accessRules.recursive	Применить к подпапкам
 accessRules.permissionReadWrite	Чтение и запись
 accessRules.permissionReadOnly	Только чтение
-accessRules.permissionHidden	Скрыта
+accessRules.permissionHidden	Скрыто
 accessRules.remove	Убрать
 accessRules.removeMessage	К «%@» снова применяется обычный доступ.
 accessRules.removeTitle	Удалить это правило?
@@ -1239,9 +1239,9 @@ trashSettings.dailyDays	Затем одну в день
 trashSettings.maxPerFile	Не больше версий на файл
 trashSettings.maxPerFileSummary	Не больше версий на файл: %lld
 trashSettings.checkpointMinutes	Время между версиями в Office
-trashSettings.tiersHelp	После этих ступеней хранится одна версия в неделю. Сеанс редактирования в офисном редакторе оставляет одну версию и не чаще этого интервала контрольную точку. Сохранённые вами версии не прореживаются и не учитываются в лимите на файл.
+trashSettings.tiersHelp	После этих ступеней хранится одна версия в неделю. Сеанс редактирования в офисном редакторе оставляет одну версию и не чаще этого интервала контрольную точку. Версии с пометкой «Хранится» не прореживаются и не учитываются в лимите на файл.
 trashSettings.versionsInvalid	Проверьте значения: от 1 до 720 часов, почасовые версии от 1 до 365 дней, ежедневные от 1 до 3650 дней, от 1 до 1000 версий на файл, контрольная точка от 1 до 1440 минут.
-trashSettings.sharedSpace	Версии и корзина делят зарезервированное место каждого тома. Когда его не хватает, сначала удаляются старые версии, затем объекты корзины, затем последняя версия каждого файла и в последнюю очередь сохранённые вами версии.
+trashSettings.sharedSpace	Версии и корзина делят зарезервированное место каждого тома. Когда его не хватает, сначала удаляются старые версии, затем объекты корзины, затем последняя версия каждого файла и в последнюю очередь версии с пометкой «Хранится».
 trashSettings.saveButton	Сохранить изменения
 trashSettings.discardButton	Отменить изменения
 trashSettings.unavailable	Настройки корзины и версий доступны только администраторам.
@@ -1904,7 +1904,7 @@ settings.serverAddressRow	Адрес
 settings.serverNotAvailableHeader	Недоступно на этом сервере
 settings.serverNotAvailableFooter	Обновите сервер, чтобы пользоваться ими. Всё остальное работает как раньше.
 settings.serverFeatureTrash	Корзина
-settings.serverFeatureArchives	Извлечь
+settings.serverFeatureArchives	Извлечение
 settings.serverFeatureVersions	Версии файлов
 settings.serverFeatureActivity	Журнал действий
 settings.serverFeatureFolderSizes	Размеры папок
@@ -1945,7 +1945,7 @@ browse.destinationPickerCopyNamed	Копировать «%@»
 browse.pasteOpenFolder	Откройте папку для вставки
 browse.pasteAlreadyHere	Уже в этой папке
 browse.openFolderAtLaunch	Открывать эту папку при запуске
-browse.archivePasswordMessageNamed	Введите пароль для «%@», чтобы извлечь содержимое.
+browse.archivePasswordMessageNamed	Введите пароль для «%@», чтобы извлечь файлы.
 browse.deleteChecking	Проверяем, можно ли переместить это в корзину.
 browse.deleteUnchecked	Не удалось проверить корзину или ссылки для доступа. Если на этом сервере есть корзина, удалённое попадёт туда. Если нет, отменить это будет нельзя.
 browse.progressMovingNamed	Перемещение: %@

@@ -756,7 +756,7 @@ userManagement.tabSecurity	Suojaus
 userManagement.tabVolumes	Taltiot
 userManagement.createNavigationTitle	Luo käyttäjä
 userManagement.createEmailField	Sähköposti
-userManagement.createUsernameField	Käyttäjänimi (valinnainen)
+userManagement.createUsernameField	Käyttäjätunnus (valinnainen)
 userManagement.createUsernamePlaceholder	Johdettu sähköpostista
 userManagement.createPasswordPlaceholder	Vähintään %lld merkkiä
 userManagement.createGrantAdminToggle	Tee ylläpitäjäksi
@@ -781,8 +781,8 @@ userManagement.toastVolumeSaved	Taltio tallennettu
 userManagement.toastVolumeRemoved	Taltio poistettu
 userManagement.errorEmailRequired	Sähköposti vaaditaan.
 userManagement.errorEmailInvalid	Anna kelvollinen sähköpostiosoite.
-userManagement.errorUsernameRequired	Käyttäjänimi vaaditaan.
-userManagement.errorUsernameTaken	Tämä käyttäjänimi on jo käytössä.
+userManagement.errorUsernameRequired	Käyttäjätunnus vaaditaan.
+userManagement.errorUsernameTaken	Tämä käyttäjätunnus on jo käytössä.
 userManagement.errorEmailTaken	Tämä sähköpostiosoite on jo käytössä.
 userManagement.errorPasswordTooShort	Käytä vähintään %lld merkkiä.
 userManagement.emptyListHint	Luo käyttäjä antaaksesi jollekulle pääsyn tälle palvelimelle.
@@ -793,8 +793,8 @@ userDetail.sectionSSO	Kertakirjautuminen
 userDetail.sectionAssignedVolumes	Määritetyt taltiot
 userDetail.profileDisplayNameField	Näyttönimi
 userDetail.profileDisplayNamePlaceholder	Näyttönimi
-userDetail.profileUsernameField	Käyttäjänimi
-userDetail.profileUsernamePlaceholder	Käyttäjänimi
+userDetail.profileUsernameField	Käyttäjätunnus
+userDetail.profileUsernamePlaceholder	Käyttäjätunnus
 userDetail.profileEmailField	Sähköposti
 userDetail.profileSave	Tallenna muutokset
 userDetail.roleAdmin	Ylläpitäjä
@@ -872,7 +872,7 @@ login.serverInfoIntro	NextExplorer yhdistää omaan palvelimeesi, jota ylläpid�
 login.serverInfoNeedAddress	Verkko-osoite
 login.serverInfoNeedAddressDetail	Esimerkiksi files.example.com
 login.serverInfoNeedAccount	Tilisi
-login.serverInfoNeedAccountDetail	Käyttäjänimi tai sähköposti ja salasana, tai SSO
+login.serverInfoNeedAccountDetail	Käyttäjätunnus tai sähköposti ja salasana, tai SSO
 login.serverInfoNeedCertificate	Varmennetiedosto
 login.serverInfoNeedCertificateDetail	Vain jos sinulle sanotaan, että palvelin vaatii sen
 login.serverInfoTitle	Mikä palvelin on?
@@ -908,7 +908,7 @@ changePassword.fieldConfirmPassword	Kirjoita uusi salasana uudelleen
 changePassword.fieldNewPasswordPrompt	Vähintään %lld merkkiä
 changePassword.submitButton	Päivitä salasana
 changePassword.addNavigationTitle	Lisää salasana
-changePassword.addIntro	Tämä tili kirjautuu kertakirjautumisella eikä sillä ole vielä salasanaa. Lisää sellainen, jotta voit kirjautua myös sähköpostiosoitteellasi tai käyttäjänimelläsi.
+changePassword.addIntro	Tämä tili kirjautuu kertakirjautumisella eikä sillä ole vielä salasanaa. Lisää sellainen, jotta voit kirjautua myös sähköpostiosoitteellasi tai käyttäjätunnuksellasi.
 changePassword.addSubmitButton	Lisää salasana
 changePassword.errorMinLength	Käytä vähintään %lld merkkiä.
 changePassword.errorMismatch	Salasanat eivät täsmää.
@@ -997,12 +997,12 @@ apiTokens.revokeMessage	Kaikki, mikä käyttää tunnusta ”%@”, lakkaa toimi
 apiTokens.revokeConfirm	Peru
 login.portHint	Lisää portti, esimerkiksi :3000. Monet kotipalvelimet eivät käytä vakioporttia.
 login.errorInvalidServer	Anna kelvollinen palvelimen osoite.
-login.errorInvalidCredentials	Virheellinen käyttäjänimi tai salasana.
+login.errorInvalidCredentials	Virheellinen käyttäjätunnus tai salasana.
 login.errorSessionExpired	Istuntosi on vanhentunut. Kirjaudu uudelleen sisään.
 login.errorIncomplete	Kirjautumista ei suoritettu loppuun. Yritä uudelleen.
 login.errorUnreachable	Tähän palvelimeen ei saatu yhteyttä. Tarkista osoite ja yritä uudelleen.
 login.errorUnexpectedResponse	Tämä ei ole NextExplorer-palvelin. Tarkista osoite.
-login.errorAccountNameInUse	Toinen henkilö samalla käyttäjänimellä on jo kirjautunut tälle palvelimelle. Kirjaa se tili ensin ulos.
+login.errorAccountNameInUse	Toinen henkilö samalla käyttäjätunnuksella on jo kirjautunut tälle palvelimelle. Kirjaa se tili ensin ulos.
 login.errorKeychain	Istuntoasi ei voitu tallentaa tälle laitteelle.
 login.errorRateLimited	Liian monta yritystä. Odota muutama minuutti ja yritä uudelleen.
 login.ssoButton	Kirjaudu sisään SSO:lla
@@ -1022,7 +1022,7 @@ login.errorInvalidCode	Koodi ei ole oikein. Odota uutta.
 login.errorSecondFactorExpired	Tuo kirjautuminen vanheni. Syötä salasanasi uudelleen.
 login.diagnosticsButton	Jaa kirjautumisloki
 login.diagnosticsTitle	Kirjautumisloki
-login.diagnosticsIntro	Tämä loki näyttää, mitä palvelin vastasi kussakin vaiheessa, jotta kirjautumisen epäonnistumisen syy löytyy. Se ei koskaan sisällä salasanaasi, kirjoittamaasi osoitetta tai käyttäjänimeäsi. Lähetä se palvelimen ylläpitäjälle tai kehittäjälle.
+login.diagnosticsIntro	Tämä loki näyttää, mitä palvelin vastasi kussakin vaiheessa, jotta kirjautumisen epäonnistumisen syy löytyy. Se ei koskaan sisällä salasanaasi, kirjoittamaasi osoitetta tai käyttäjätunnustasi. Lähetä se palvelimen ylläpitäjälle tai kehittäjälle.
 browse.nameErrorReserved	Palvelin käyttää tätä nimeä. Valitse toinen.
 browse.nameErrorSeparators	Nimi ei voi sisältää merkkiä / tai \.
 browse.searchTooShort	Kirjoita vähintään %lld merkkiä hakeaksesi alikansioista.
@@ -1150,7 +1150,7 @@ macSettings.switchAccountHeader	Vaihda tiliä
 macSettings.changePassword	Vaihda salasana
 macSettings.signOut	Kirjaudu ulos
 macSettings.switchAccount	Vaihda tähän tiliin
-macSettings.username	Käyttäjänimi
+macSettings.username	Käyttäjätunnus
 macSettings.email	Sähköposti
 macSettings.role	Rooli
 macSettings.roleAdmin	Ylläpitäjä

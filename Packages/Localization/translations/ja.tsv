@@ -904,7 +904,7 @@ menu.quitTransfersMessage	アップロードまたはダウンロードが進行
 menu.quitTransfersConfirm	終了
 textPreview.unsavedMessage	保存しないと変更内容は失われます。
 textPreview.dontSave	保存しない
-browse.showInEnclosingFolder	内包しているフォルダに表示
+browse.showInEnclosingFolder	親フォルダに表示
 error.clientCertificateRequired	このサーバーにはクライアント証明書が必要です。設定で追加してください。
 error.clientCertificateRejected	サーバーがクライアント証明書を拒否しました。
 login.errorClientCertificateRequired	このサーバーはクライアント証明書を要求しています。

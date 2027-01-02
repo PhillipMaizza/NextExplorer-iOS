@@ -511,9 +511,9 @@ trashSettings.dailyDays	Derefter én om dagen
 trashSettings.maxPerFile	Maks. versioner pr. fil
 trashSettings.maxPerFileSummary	Maks. versioner pr. fil: %lld
 trashSettings.checkpointMinutes	Tid mellem versioner i Office
-trashSettings.tiersHelp	Efter disse trin beholdes én version om ugen. En redigeringssession i Office efterlader én version plus et kontrolpunkt højst så ofte. Fastgjorte versioner undgår udtyndingen og grænsen pr. fil.
+trashSettings.tiersHelp	Efter disse trin beholdes én version om ugen. En redigeringssession i Office efterlader én version plus et kontrolpunkt højst så ofte. Beholdte versioner undgår udtyndingen og grænsen pr. fil.
 trashSettings.versionsInvalid	Tjek værdierne: 1 til 720 timer, timeversioner i 1 til 365 dage, dagsversioner i 1 til 3650 dage, 1 til 1000 versioner pr. fil, et kontrolpunkt fra 1 til 1440 minutter.
-trashSettings.sharedSpace	Versioner og papirkurven deler hvert drevs reserverede plads. Når den bliver knap, går ældre versioner først, derefter elementer i papirkurven, derefter hver fils seneste version, og fastgjorte versioner til sidst.
+trashSettings.sharedSpace	Versioner og papirkurven deler hvert drevs reserverede plads. Når den bliver knap, går ældre versioner først, derefter elementer i papirkurven, derefter hver fils seneste version, og beholdte versioner til sidst.
 trashSettings.saveButton	Gem ændringer
 trashSettings.discardButton	Kassér
 trashSettings.unavailable	Indstillinger for papirkurv og versioner er kun tilgængelige for administratorer.

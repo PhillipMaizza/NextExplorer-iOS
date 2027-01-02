@@ -178,7 +178,7 @@ favorites.reorderFailed	No se ha podido guardar el nuevo orden.
 favorites.removeConfirm#one	¿Quitar %lld favorito?
 favorites.removeConfirm#other	¿Quitar %lld favoritos?
 favorites.removeMessage	Esto solo los quita de Favoritos.
-downloads.errorMissing	Ya no se pudo encontrar ese archivo.
+downloads.errorMissing	Ya no se ha podido encontrar ese archivo.
 downloads.errorGeneric	No se ha podido completar esa acción.
 downloads.shareNamed	Compartir %@
 downloads.removeNamed	Quitar %@ de Sin conexión
@@ -210,8 +210,8 @@ uploads.reviewAddMore	Añadir más archivos
 uploads.reviewPreviewFile	Vista previa de %@
 uploads.reviewInsecureNetworkNotice	Conectado por http. Si este servidor solo está en tu red doméstica, las subidas no funcionarán cuando estés fuera de ella.
 uploads.stagingFailed	No se han podido leer esos archivos.
-uploads.stagingSkipped#one	No se ha podido preparar %lld elemento y quedó excluido.
-uploads.stagingSkipped#other	No se han podido preparar %lld elementos y quedaron excluidos.
+uploads.stagingSkipped#one	No se ha podido preparar %lld elemento y se ha excluido.
+uploads.stagingSkipped#other	No se han podido preparar %lld elementos y se han excluido.
 uploads.discardTitle	¿Descartar la subida?
 uploads.discardMessage	Los archivos que añadiste no se subirán.
 uploads.discardConfirm	Descartar
@@ -992,20 +992,20 @@ shareUpload.signedOut	Primero inicia sesión en NextExplorer y vuelve a comparti
 shareUpload.nothingToUpload	Aquí no hay nada que NextExplorer pueda subir.
 shareUpload.failed	No se han podido preparar los archivos para subirlos.
 shareUpload.notificationDoneTitle	Subida completada
-shareUpload.notificationFailedTitle	Algunos archivos no se subieron
+shareUpload.notificationFailedTitle	Algunos archivos no se han subido
 shareUpload.notificationDoneBody#one	%lld archivo subido a “%@”.
 shareUpload.notificationDoneBody#other	%lld archivos subidos a “%@”.
 shareUpload.notificationAllFailedTitle	Error al subir
 shareUpload.failureUnauthorized#one	No se subió %lld archivo. Inicia sesión e inténtalo de nuevo.
 shareUpload.failureUnauthorized#other	No se subieron %lld archivos. Inicia sesión e inténtalo de nuevo.
-shareUpload.failureForbidden#one	%lld archivo no se subió. No tienes permiso para añadir archivos a esa carpeta.
-shareUpload.failureForbidden#other	%lld archivos no se subieron. No tienes permiso para añadir archivos a esa carpeta.
-shareUpload.failureServerFull#one	%lld archivo no se subió. El servidor se ha quedado sin espacio.
-shareUpload.failureServerFull#other	%lld archivos no se subieron. El servidor se ha quedado sin espacio.
+shareUpload.failureForbidden#one	%lld archivo no se ha subido. No tienes permiso para añadir archivos a esa carpeta.
+shareUpload.failureForbidden#other	%lld archivos no se han subido. No tienes permiso para añadir archivos a esa carpeta.
+shareUpload.failureServerFull#one	%lld archivo no se ha subido. El servidor se ha quedado sin espacio.
+shareUpload.failureServerFull#other	%lld archivos no se han subido. El servidor se ha quedado sin espacio.
 shareUpload.failureNetwork#one	No se subió %lld archivo. Falló la conexión. Inténtalo de nuevo cuando vuelvas a tener conexión.
 shareUpload.failureNetwork#other	No se subieron %lld archivos. Falló la conexión. Inténtalo de nuevo cuando vuelvas a tener conexión.
-shareUpload.failureOther#one	%lld archivo no se pudo subir.
-shareUpload.failureOther#other	%lld archivos no se pudieron subir.
+shareUpload.failureOther#one	%lld archivo no se ha podido subir.
+shareUpload.failureOther#other	%lld archivos no se han podido subir.
 shareUpload.notificationHiddenPreview	Abre NextExplorer para ver cómo fue la subida.
 shareUpload.retryFailedTitle	No se ha podido reintentar
 shareUpload.retryFailedBody	Abre NextExplorer y vuelve a compartir los archivos.
@@ -1198,7 +1198,7 @@ trashSettings.journalHeader	Historial
 trashSettings.eventEvicted	“%@” eliminado antes de su retención para liberar espacio
 trashSettings.eventAdopted	“%@” recuperado tras una interrupción
 trashSettings.eventLost	Faltaba el contenido de “%@”
-trashSettings.eventFailed	“%@” no se pudo eliminar
+trashSettings.eventFailed	“%@” no se ha podido eliminar
 trashSettings.eventBreaker	Faltaban demasiados elementos a la vez: no se cambió nada
 trashSettings.eventForgotten	Un administrador quitó “%@” de los registros
 trashSettings.eventVersionEvicted	Una versión de “%@” eliminada para liberar espacio
@@ -1415,7 +1415,7 @@ trash.keptTooLarge	“%1$@” ocupa %2$@, más que los %3$@ que admite la papele
 trash.keptReason	“%1$@” sigue en su carpeta. %2$@
 trash.movedToTrash#one	%lld elemento movido a la papelera
 trash.movedToTrash#other	%lld elementos movidos a la papelera
-trash.replaceKept	No se reemplazó nada porque “%@” no se pudo mover a la papelera.
+trash.replaceKept	No se ha reemplazado nada porque “%@” no se ha podido mover a la papelera.
 trash.subtitle#one	Los elementos se conservan hasta %lld día después de eliminarlos, o menos si la papelera se queda sin espacio.
 trash.subtitle#other	Los elementos se conservan hasta %lld días después de eliminarlos, o menos si la papelera se queda sin espacio.
 trash.emptyState	La papelera está vacía.
@@ -1447,16 +1447,16 @@ trash.confirmEmptyTitle	¿Vaciar la papelera?
 trash.restored#one	%lld elemento restaurado
 trash.restored#other	%lld elementos restaurados
 trash.renamed	“%1$@” se restauró como “%2$@”: su nombre estaba ocupado.
-trash.notRestored#one	%lld elemento no se pudo restaurar
-trash.notRestored#other	%lld elementos no se pudieron restaurar
+trash.notRestored#one	%lld elemento no se ha podido restaurar
+trash.notRestored#other	%lld elementos no se han podido restaurar
 trash.deletedPermanently#one	%lld elemento eliminado definitivamente
 trash.deletedPermanently#other	%lld elementos eliminados definitivamente
-trash.notDeleted#one	%lld elemento no se pudo eliminar
-trash.notDeleted#other	%lld elementos no se pudieron eliminar
+trash.notDeleted#one	%lld elemento no se ha podido eliminar
+trash.notDeleted#other	%lld elementos no se han podido eliminar
 trash.emptied#one	Papelera vaciada: %lld elemento eliminado
 trash.emptied#other	Papelera vaciada: %lld elementos eliminados
-trash.leftBehind#one	%lld elemento no se pudo eliminar y sigue ahí.
-trash.leftBehind#other	%lld elementos no se pudieron eliminar y siguen ahí.
+trash.leftBehind#one	%lld elemento no se ha podido eliminar y sigue ahí.
+trash.leftBehind#other	%lld elementos no se han podido eliminar y siguen ahí.
 trash.failureForbidden	Ya no tienes acceso a su carpeta. Restáuralo en otra.
 trash.failureBlocked	Un archivo tiene ahora el nombre de su carpeta. Restáuralo en otro lugar.
 trash.failureUnavailable	Su volumen no está disponible.
@@ -1524,8 +1524,8 @@ serverTools.missingFormats	No puede abrir: %@
 shareUpload.deferredTitle	Archivos grandes en espera
 shareUpload.deferredBody#one	Abre NextExplorer para subir %lld archivo grande.
 shareUpload.deferredBody#other	Abre NextExplorer para subir %lld archivos grandes.
-shareUpload.failureTooLarge#one	%lld archivo no se subió. La conexión con tu servidor rechaza archivos tan grandes. Compártelo de nuevo y NextExplorer lo enviará por partes.
-shareUpload.failureTooLarge#other	%lld archivos no se subieron. La conexión con tu servidor rechaza archivos tan grandes. Compártelos de nuevo y NextExplorer los enviará por partes.
+shareUpload.failureTooLarge#one	%lld archivo no se ha subido. La conexión con tu servidor rechaza archivos tan grandes. Compártelo de nuevo y NextExplorer lo enviará por partes.
+shareUpload.failureTooLarge#other	%lld archivos no se han subido. La conexión con tu servidor rechaza archivos tan grandes. Compártelos de nuevo y NextExplorer los enviará por partes.
 shareUpload.startedDeferred	Guardado para NextExplorer. Abre la app para subir tus archivos grandes.
 menu.goToFolderPlaceholder	Documentos/Informes
 menu.toggleSidebar	Mostrar u ocultar barra lateral

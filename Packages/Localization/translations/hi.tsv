@@ -46,7 +46,7 @@ accessMode.readwrite	पढ़ें और लिखें
 shareTarget.anyone	लिंक वाला कोई भी व्यक्ति
 shareTarget.users	विशिष्ट लोग
 directLinkMode.auto	स्वचालित
-directLinkMode.inline	पूर्वावलोकन
+directLinkMode.inline	प्रीव्यू
 directLinkMode.raw	सादी फ़ाइल
 directLinkMode.download	डाउनलोड
 thumbnailSize.small	छोटा
@@ -71,7 +71,7 @@ browse.actionVersions	संस्करण
 browse.actionShowAllVersions	सभी संस्करण दिखाएँ
 browse.downloadAsTitle#one	%lld आइटम इस रूप में डाउनलोड करें
 browse.downloadAsTitle#other	%lld आइटम इस रूप में डाउनलोड करें
-browse.downloadOneArchive	एक संग्रह
+browse.downloadOneArchive	एक आर्काइव
 browse.downloadSeparateFiles	अलग फ़ाइलें
 browse.downloadSeparateFilesHint	हर फ़ोल्डर अपनी अलग ZIP के रूप में आता है।
 browse.downloadSaveTo	यहाँ भेजें
@@ -102,9 +102,9 @@ browse.searchEverywhere	सभी फ़ोल्डर में खोजे�
 browse.searchFailed	खोज नहीं सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।
 browse.progressExtracting	एक्सट्रैक्ट हो रहा है…
 browse.archivePasswordTitle	पासवर्ड आवश्यक है
-browse.archivePasswordMessage	यह संग्रह सुरक्षित है। इसे एक्सट्रैक्ट करने के लिए इसका पासवर्ड दर्ज करें।
-browse.archivePasswordPlaceholder	संग्रह का पासवर्ड
-browse.archivePasswordInvalid	पासवर्ड गलत है, या संग्रह क्षतिग्रस्त है।
+browse.archivePasswordMessage	यह आर्काइव सुरक्षित है। इसे एक्सट्रैक्ट करने के लिए इसका पासवर्ड दर्ज करें।
+browse.archivePasswordPlaceholder	आर्काइव का पासवर्ड
+browse.archivePasswordInvalid	पासवर्ड गलत है, या आर्काइव क्षतिग्रस्त है।
 browse.progressCompressing	कंप्रेस किया जा रहा है…
 browse.offlineBannerDetail	%@ से सहेजी गई प्रति दिखाई जा रही है
 browse.actionCopy	कॉपी करें
@@ -207,7 +207,7 @@ uploads.reviewChooseFolder	एक फ़ोल्डर चुनें
 uploads.reviewUploadButton	अपलोड करें
 uploads.reviewPreparing	%lld तैयार हो रहा है…
 uploads.reviewAddMore	और फ़ाइलें जोड़ें
-uploads.reviewPreviewFile	%@ का पूर्वावलोकन
+uploads.reviewPreviewFile	%@ का प्रीव्यू
 uploads.reviewInsecureNetworkNotice	http के माध्यम से कनेक्ट किया गया। यदि यह सर्वर केवल आपके होम नेटवर्क पर है, तो उससे दूर रहने पर अपलोड काम नहीं करेंगे।
 uploads.stagingFailed	वे फ़ाइलें पढ़ी नहीं जा सकीं।
 uploads.stagingSkipped#one	%lld आइटम तैयार नहीं हो सका और छोड़ दिया गया।
@@ -410,7 +410,7 @@ settings.navigationTitle	सेटिंग्स
 settings.appVersion	v. %1$@ (b. %2$@)
 settings.sectionGeneral	सामान्य
 settings.sectionDisplay	डिस्प्ले
-settings.sectionStorage	संग्रहण
+settings.sectionStorage	स्टोरेज
 settings.sectionServerStorage	सर्वर पर
 settings.serverStorageUsed	%2$@ में से %1$@ उपयोग किया गया
 settings.sectionLegal	कानूनी
@@ -423,7 +423,7 @@ settings.toggleRenderHTML	HTML पृष्ठ रेंडर करें
 settings.toggleRenderMarkdown	Markdown फ़ाइलें रेंडर करें
 settings.sectionOnlyOffice	ONLYOFFICE
 settings.toggleOpenInOnlyOffice	ONLYOFFICE में Office फ़ाइलें संपादित करें
-settings.toggleOpenInOnlyOfficeFooter	बंद होने पर दस्तावेज़, स्प्रेडशीट और प्रस्तुतियाँ पूर्वावलोकन में खुलती हैं।
+settings.toggleOpenInOnlyOfficeFooter	बंद होने पर दस्तावेज़, स्प्रेडशीट और प्रस्तुतियाँ प्रीव्यू में खुलती हैं।
 settings.toggleHaptics	हैप्टिक्स
 settings.toggleShowThumbnails	थंबनेल दिखाएँ
 settings.toggleShowExtensions	फ़ाइल एक्सटेंशन दिखाएँ
@@ -448,7 +448,7 @@ settings.removeAllDownloadsConfirm	सभी हटाएँ
 settings.removeAllDownloadsMessage	इससे इस डिवाइस पर ऐप में रखे डाउनलोड हट जाते हैं। ऑफ़लाइन फ़ाइलें बनी रहती हैं और सर्वर पर सब कुछ बना रहता है।
 settings.clearCacheTitle	कैश साफ़ करें?
 settings.clearCacheConfirm	साफ़ करें
-settings.clearCacheMessage	यह इस खाते के ऑफ़लाइन उपयोग किए गए कैश किए गए पूर्वावलोकन, थंबनेल और सहेजी गई फ़ोल्डर सूचियां साफ़ करता है। अन्य खाते और सर्वर प्रभावित नहीं होते।
+settings.clearCacheMessage	यह इस खाते के ऑफ़लाइन उपयोग किए गए कैश किए गए प्रीव्यू, थंबनेल और सहेजी गई फ़ोल्डर सूचियां साफ़ करता है। अन्य खाते और सर्वर प्रभावित नहीं होते।
 settings.signOutAlertTitle	साइन आउट करें?
 settings.signOutMessage	आपको फिर से साइन इन करना होगा। इस खाते की ऑफ़लाइन फ़ाइलें और डाउनलोड इस डिवाइस से हटा दिए जाते हैं। सर्वर की फ़ाइलें बनी रहती हैं।
 settings.signOutButton	साइन आउट करें
@@ -512,14 +512,14 @@ permissions.rightOpen	खोलें
 permissions.rightRun	चलाएँ
 permissions.scopeEveryone	सभी
 archive.emptyFolder	यह फ़ोल्डर खाली है
-archive.emptyArchive	यह संग्रह खाली है
-archive.unreadable	यह संग्रह खाली है या पढ़ा नहीं जा सकता।
+archive.emptyArchive	यह आर्काइव खाली है
+archive.unreadable	यह आर्काइव खाली है या पढ़ा नहीं जा सकता।
 archive.openFailed	यह फ़ाइल नहीं खोल सके।
-archive.openArchiveFailed	यह संग्रह नहीं खोल सके।
+archive.openArchiveFailed	यह आर्काइव नहीं खोल सके।
 archive.entryTooLarge	यह आइटम खोलने के लिए बहुत बड़ा है।
-archive.passwordProtected	यह संग्रह पासवर्ड से सुरक्षित है।
-archive.tooManyEntries	इस संग्रह में खोलने के लिए बहुत अधिक आइटम हैं।
-archive.entryEncrypted	यह फ़ाइल एन्क्रिप्टेड है और इसका पूर्वावलोकन नहीं किया जा सकता।
+archive.passwordProtected	यह आर्काइव पासवर्ड से सुरक्षित है।
+archive.tooManyEntries	इस आर्काइव में खोलने के लिए बहुत अधिक आइटम हैं।
+archive.entryEncrypted	यह फ़ाइल एन्क्रिप्टेड है और इसका प्रीव्यू नहीं किया जा सकता।
 archive.emptyArchiveHint	इसमें खोलने या एक्सट्रैक्ट करने के लिए कुछ नहीं है।
 gallery.loadFailed	यह छवि लोड नहीं कर सके।
 gallery.passwordProtected	यह दस्तावेज़ सुरक्षित है। इसे खोलने के लिए पासवर्ड दर्ज करें।
@@ -579,8 +579,8 @@ userDetail.sectionRoles	भूमिकाएँ और अनुमतिया
 userDetail.sectionLocalPassword	स्थानीय पासवर्ड
 userDetail.sectionSSO	सिंगल साइन-ऑन
 userDetail.sectionAssignedVolumes	निर्दिष्ट वॉल्यूम
-userDetail.profileDisplayNameField	प्रदर्शन नाम
-userDetail.profileDisplayNamePlaceholder	प्रदर्शन नाम
+userDetail.profileDisplayNameField	डिस्प्ले नाम
+userDetail.profileDisplayNamePlaceholder	डिस्प्ले नाम
 userDetail.profileUsernameField	उपयोगकर्ता नाम
 userDetail.profileUsernamePlaceholder	उपयोगकर्ता नाम
 userDetail.profileEmailField	ईमेल
@@ -706,7 +706,7 @@ filter.images	छवियां
 filter.videos	वीडियो
 filter.audio	ऑडियो
 filter.documents	दस्तावेज़
-filter.archives	संग्रह
+filter.archives	आर्काइव
 filter.other	अन्य
 language.navigationTitle	भाषा
 language.systemDefault	सिस्टम डिफ़ॉल्ट
@@ -1047,8 +1047,8 @@ shareUpload.retrySignInBody	NextExplorer में साइन इन करे
 shareUpload.causeFolder	फ़ोल्डर शेयर नहीं किए जा सकते। इसके बजाय उनके अंदर की फ़ाइलें शेयर करें।
 shareUpload.accountSummary	%1$@ · %2$@
 shareUpload.notificationMoreNames	%lld अन्य
-unsupportedPreview.noPreview	%@ फ़ाइलों के लिए कोई पूर्वावलोकन नहीं
-unsupportedPreview.noPreviewForType	इस प्रकार के लिए कोई पूर्वावलोकन नहीं
+unsupportedPreview.noPreview	%@ फ़ाइलों के लिए कोई प्रीव्यू नहीं
+unsupportedPreview.noPreviewForType	इस प्रकार के लिए कोई प्रीव्यू नहीं
 uploadSettings.navigationTitle	अपलोड
 uploadSettings.subtitle	कॉन्फ़िगर करें कि फ़ाइलें सर्वर पर कैसे भेजी जाती हैं।
 uploadSettings.chunkedEnable	बड़ी फ़ाइलें हिस्सों में भेजें
@@ -1061,7 +1061,7 @@ uploadSettings.autoFallbackHelp	अगर सर्वर के आगे क�
 uploadSettings.unavailable	अपलोड सेटिंग्स केवल एडमिन के लिए उपलब्ध हैं।
 uploadSettings.saveButton	बदलाव सहेजें
 ffmpegSettings.navigationTitle	FFmpeg
-ffmpegSettings.subtitle	मीडिया पूर्वावलोकन और मेटाडेटा के लिए उपयोग होने वाले FFmpeg और FFprobe निष्पादनीय चुनें।
+ffmpegSettings.subtitle	मीडिया प्रीव्यू और मेटाडेटा के लिए उपयोग होने वाले FFmpeg और FFprobe निष्पादनीय चुनें।
 ffmpegSettings.containerPathHelp	एप्लिकेशन कंटेनर के भीतर दिखने वाले पूर्ण पथ दर्ज करें। होस्ट के बाइनरी उपयोग करने के लिए उन्हें पहले कंटेनर में माउंट करें।
 ffmpegSettings.ffmpegPath	एक्ज़ीक्यूटेबल का पथ
 ffmpegSettings.ffprobePath	एक्ज़ीक्यूटेबल का पथ
@@ -1514,7 +1514,7 @@ media.audioTrack	ऑडियो ट्रैक
 media.subtitles	उपशीर्षक
 media.tracks	ऑडियो और उपशीर्षक
 serverTools.navigationTitle	सर्वर टूल
-serverTools.subtitle	वैकल्पिक प्रोग्राम जिन्हें सर्वर थंबनेल, खोज और संग्रह के लिए इस्तेमाल करता है।
+serverTools.subtitle	वैकल्पिक प्रोग्राम जिन्हें सर्वर थंबनेल, खोज और आर्काइव के लिए इस्तेमाल करता है।
 serverTools.unavailable	सर्वर टूल केवल एडमिन के लिए उपलब्ध हैं।
 serverTools.installed	इंस्टॉल है
 serverTools.missing	अनुपस्थित
@@ -1633,7 +1633,7 @@ emptyGuide.openAccessRules	%@ खोलें
 settings.groupTheme	थीम
 settings.sectionFiles	फ़ाइलें
 settings.groupFileLists	फ़ाइल सूचियाँ
-settings.groupPreviews	पूर्वावलोकन
+settings.groupPreviews	प्रीव्यू
 emptyGuide.trashTitle	ट्रैश खाली है
 emptyGuide.trashRestore	“रीस्टोर करें” किसी आइटम को उसकी पुरानी जगह पर, या आपके चुने किसी भी फ़ोल्डर में वापस रखता है।
 emptyGuide.trashShareLinks	फ़ाइल यहाँ रहने तक शेयर लिंक काम नहीं करते।\nरीस्टोर करने पर वे वापस आ सकते हैं।
@@ -1678,7 +1678,7 @@ officeEditor.saved	सभी बदलाव सहेजे गए
 officeEditor.viewOnly	केवल देखने के लिए
 officeEditor.openFailedTitle	संपादक खोला नहीं जा सका
 officeEditor.offlineCopy	ऑफ़लाइन संपादन नहीं हो सकता। सहेजी गई प्रति दिखाई जा रही है।
-browse.actionPreview	पूर्वावलोकन
+browse.actionPreview	प्रीव्यू
 browse.searchInspectorTitle	कोई परिणाम नहीं चुना गया
 browse.searchInspectorTip	कोई परिणाम चुनें ताकि देख सकें कि वह कहाँ है और कैसे मेल खाया।
 fileInfo.rowMatched	मिलान
@@ -1869,7 +1869,7 @@ folderSizeSettings.purpose	फ़ोल्डर का आकार दिख�
 activityLog.clearButton	खाली करें
 trashSettings.keepDeletedFor	हटाए गए आइटम रखने की अवधि
 trashSettings.tiersPlain	उसके बाद हर हफ़्ते का एक संस्करण रहता है। Office फ़ाइल संपादित करने पर अंत में एक संस्करण सहेजा जाता है, और बीच में ऊपर तय की गई गति से और भी। जिन संस्करणों को आपने रखना चुना है, वे कभी नहीं हटाए जाते।
-settings.sectionSorting	क्रमबद्ध करना
+settings.sectionSorting	क्रम
 login.helpShort	सहायता
 login.logShort	लॉग
 lock.reason	“साइन इन ज़रूरी करें” ने लॉक किया है। अपनी फ़ाइलें खोलने के लिए फिर से साइन इन करें।
@@ -1885,11 +1885,11 @@ trash.deletedForGoodIn#other	%lld दिनों में हमेशा क�
 trash.restoreItems#one	%lld आइटम रीस्टोर करें
 trash.restoreItems#other	%lld आइटम रीस्टोर करें
 serverTools.cannotOpenFormats	%@ फ़ाइलें नहीं खोली जा सकतीं
-serverTools.purposeFfmpeg	वीडियो के थंबनेल और पूर्वावलोकन बनाता है।
+serverTools.purposeFfmpeg	वीडियो के थंबनेल और प्रीव्यू बनाता है।
 serverTools.purposeFfprobe	वीडियो और संगीत की अवधि, आकार और फ़ॉर्मेट पढ़ता है।
 serverTools.purposeRipgrep	फ़ाइलों के अंदर शब्द खोजता है।
 serverTools.purposeRsync	बड़े फ़ोल्डर कॉपी करता और ले जाता है।
-serverTools.purposeSevenZip	संग्रह खोलता और बनाता है।
+serverTools.purposeSevenZip	आर्काइव खोलता और बनाता है।
 fileInfo.dateUnknown	तारीख अज्ञात
 dialog.keepFile	फ़ाइल रखें
 emptyGuide.sessionExpiredTitle	आपका सत्र समाप्त हो गया

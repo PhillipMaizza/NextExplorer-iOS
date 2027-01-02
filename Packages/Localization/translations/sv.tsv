@@ -1353,7 +1353,7 @@ twoFactor.addStepTitle	Lägg till ett andra steg
 twoFactor.lowCodesHint	Hämta nya koder innan de tar slut.
 browse.actionKeepOffline	Behåll offline
 downloadQueue.savedToPhotos	Sparad i Bilder
-downloadQueue.savedToDevice	Hämtad
+downloadQueue.savedToDevice	Nedladdad
 downloadQueue.photosAccessDenied	Tillåt åtkomst till Bilder i Inställningar för att spara bilder och videor.
 downloadQueue.photosSaveFailed	Det gick inte att lägga till i Bilder.
 downloadQueue.failedGeneric	Det gick inte att ladda ner den här filen.
