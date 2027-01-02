@@ -42,7 +42,7 @@ public struct OfflineInfoFeature {
         Reduce { state, action in
             switch action {
             case let .infoButtonTapped(root):
-                return load(OfflineDownloadsFeature.fileItem(from: root, dateModified: .distantPast), &state)
+                return load(OfflineDownloadsFeature.fileItem(from: root), &state)
 
             case .retryButtonTapped:
                 return state.item.map { load($0, &state) } ?? .none
