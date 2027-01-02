@@ -5,7 +5,7 @@ public enum DSProgressState: Sendable {
 
     var tint: Color {
         switch self {
-        case .running: .accent
+        case .running: .accentText
         case .done: .positive
         case .failed: .negative
         }

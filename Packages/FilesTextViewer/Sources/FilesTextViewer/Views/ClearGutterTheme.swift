@@ -60,7 +60,7 @@
         }
 
         func textColor(for highlightName: String) -> UIColor? {
-            base.textColor(for: highlightName)
+            highlightName.hasPrefix("comment") ? UIColor(Color.syntaxComment) : base.textColor(for: highlightName)
         }
 
         func fontTraits(for highlightName: String) -> FontTraits {

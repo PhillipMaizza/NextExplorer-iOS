@@ -1,7 +1,9 @@
 #if os(macOS)
     import AppKit
     import Dependencies
+    import DesignSystem
     import Foundation
+    import SwiftUI
     import TreeSitter
     import TreeSitterBash
     import TreeSitterBashQueries
@@ -201,7 +203,6 @@
             return spans
         }
 
-        /// Xcode like palette from system colors, so it adapts to light and dark mode.
         /// The query files ship in the bundle and never change, so each set is read from disk
         /// once rather than on every rehighlight while typing.
         private static let querySources = LockIsolated<[[URL]: String]>([:])
@@ -215,20 +216,77 @@
             return source
         }
 
+        static func paint(_ spans: [MacSyntaxSpan], on storage: NSTextStorage) {
+            let (palette, wanted) = colorIndexes(of: spans, length: storage.length)
+            var changes: [(range: NSRange, color: NSColor)] = []
+            storage.enumerateAttribute(
+                .foregroundColor, in: NSRange(location: 0, length: storage.length),
+                options: .longestEffectiveRangeNotRequired
+            ) { current, range, _ in
+                var start = range.location
+                while start < NSMaxRange(range) {
+                    let index = wanted[start]
+                    var end = start + 1
+                    while end < NSMaxRange(range), wanted[end] == index {
+                        end += 1
+                    }
+                    if current as? NSColor != palette[index] {
+                        changes.append((NSRange(location: start, length: end - start), palette[index]))
+                    }
+                    start = end
+                }
+            }
+            guard !changes.isEmpty else { return }
+            storage.beginEditing()
+            for change in changes {
+                storage.addAttribute(.foregroundColor, value: change.color, range: change.range)
+            }
+            storage.endEditing()
+        }
+
+        private static func colorIndexes(
+            of spans: [MacSyntaxSpan], length: Int
+        ) -> (palette: [NSColor], indexes: [Int]) {
+            var palette = [NSColor.labelColor]
+            var known: [String: Int] = [:]
+            var indexes = [Int](repeating: 0, count: length)
+            for span in spans where NSMaxRange(span.range) <= length {
+                if known[span.capture] == nil {
+                    let color = color(forCapture: span.capture)
+                    known[span.capture] = color == nil ? 0 : palette.count
+                    palette += [color].compactMap(\.self)
+                }
+                guard let index = known[span.capture], index > 0 else { continue }
+                for position in span.range.location ..< NSMaxRange(span.range) {
+                    indexes[position] = index
+                }
+            }
+            return (palette, indexes)
+        }
+
+        private static let keyword = NSColor(Color.syntaxKeyword)
+        private static let string = NSColor(Color.syntaxString)
+        private static let number = NSColor(Color.syntaxNumber)
+        private static let comment = NSColor(Color.syntaxComment)
+        private static let function = NSColor(Color.syntaxFunction)
+        private static let type = NSColor(Color.syntaxType)
+        private static let property = NSColor(Color.syntaxProperty)
+        private static let link = NSColor(Color.syntaxLink)
+
         static func color(forCapture capture: String) -> NSColor? {
             let root = capture.split(separator: ".").first.map(String.init) ?? capture
             switch root {
-            case "keyword", "conditional", "repeat", "include", "exception": return .systemPink
-            case "string", "character": return .systemRed
-            case "number", "float", "boolean", "constant": return .systemYellow
-            case "comment": return .secondaryLabelColor
-            case "function", "method", "constructor": return .systemTeal
-            case "type", "namespace", "module": return .systemCyan
-            case "property", "attribute", "tag", "label", "field": return .systemPurple
+            case "keyword", "conditional", "repeat", "include", "exception": return keyword
+            case "string", "character": return string
+            case "number", "float", "boolean", "constant": return number
+            case "comment": return comment
+            case "function", "method", "constructor": return function
+            case "type", "namespace", "module": return type
+            case "property", "attribute", "tag", "label", "field": return property
             case "escape", "punctuation.special", "operator": return nil
-            case "variable" where capture.hasPrefix("variable.builtin"): return .systemPurple
-            case "text" where capture.hasPrefix("text.title"): return .systemPink
-            case "text" where capture.hasPrefix("text.uri") || capture.hasPrefix("text.reference"): return .systemBlue
+            case "variable" where capture.hasPrefix("variable.builtin"): return property
+            case "text" where capture.hasPrefix("text.title"): return keyword
+            case "text" where capture.hasPrefix("text.uri") || capture.hasPrefix("text.reference"): return link
             default: return nil
             }
         }
