@@ -135,6 +135,7 @@ public struct VersionedFilesFeature {
         let filter = state.submittedFilter
         let offset = requestedOffset ?? state.offset
         let filesClient = filesClient
+        let knownNames = ZoneOwners.known(in: state.page?.zones ?? [])
         return .api(
             cancelID: CancelID.page,
             operation: {
@@ -144,8 +145,11 @@ public struct VersionedFilesFeature {
                     offset,
                     VersionedFilesPage.defaultPageSize
                 )
-                let names = await ZoneOwners.names(filesClient, serverURL)
+                var names = knownNames.isEmpty ? await ZoneOwners.names(filesClient, serverURL) : knownNames
                 var page = try await fetched
+                if !knownNames.isEmpty, page.zones.contains(where: { $0.kind == .personal && names[$0.name] == nil }) {
+                    names = await ZoneOwners.names(filesClient, serverURL)
+                }
                 page.zones = page.zones.compactMap { ZoneOwners.named($0, names) }
                 page.files = page.files.map { file in
                     var file = file

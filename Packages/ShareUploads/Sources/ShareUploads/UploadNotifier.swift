@@ -186,7 +186,7 @@ struct UploadNotifier: Sendable {
     }
 
     static func unseen(_ count: Int, using authorization: NotificationAuthorization = .live) async -> Int {
-        guard count > 0, await authorization.status() == .denied else { return 0 }
+        guard count > 0, await [.denied, .notDetermined].contains(authorization.status()) else { return 0 }
         return count
     }
 

@@ -57,14 +57,7 @@ public final class ArchiveSource: @unchecked Sendable {
         try lock.withLock {
             switch kind {
             case let .zip(archive):
-                archive.map { entry in
-                    ArchiveEntry(
-                        path: entry.path,
-                        isDirectory: entry.type == .directory,
-                        size: entry.uncompressedSize,
-                        dateModified: entry.fileAttributes[.modificationDate] as? Date
-                    )
-                }
+                zipEntries(archive)
             case .rar:
                 try rarEntries().map { entry in
                     ArchiveEntry(
@@ -92,6 +85,20 @@ public final class ArchiveSource: @unchecked Sendable {
             case let .rar(archive):
                 try extractRar(archive, entryPath, to: destinationURL)
             }
+        }
+    }
+
+    private func zipEntries(_ archive: ZIPFoundation.Archive) -> [ArchiveEntry] {
+        if let listed = try? ZipDirectory.entries(of: archive.url), listed.contains(where: \.isEncrypted) {
+            return listed
+        }
+        return archive.map { entry in
+            ArchiveEntry(
+                path: entry.path,
+                isDirectory: entry.type == .directory,
+                size: entry.uncompressedSize,
+                dateModified: entry.fileAttributes[.modificationDate] as? Date
+            )
         }
     }
 

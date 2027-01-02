@@ -30,16 +30,19 @@ extension ShareUploadFeatureTests {
                 "a late older update never rewinds"
             )
             #expect(store.state.preparationFraction == 0.625)
+            #expect(store.state.preparationProgress == 0.625)
             await store.send(.progressed(PreparationProgress(completed: 4, fraction: 0))) {
                 $0.progress = PreparationProgress(completed: 4, fraction: 0)
             }
             #expect(store.state.preparationFraction == 1)
+            #expect(store.state.preparationProgress == nil, "a file still being copied has no known progress")
         }
 
         @Test
         func theFractionHandlesAnEmptyPass() {
             var state = ShareUploadFeature.State()
             #expect(state.preparationFraction == 0)
+            #expect(state.preparationProgress == nil)
             state.preparingTotal = 2
             state.progress = PreparationProgress(completed: 5, fraction: 1)
             #expect(state.preparationFraction == 1, "never above full")

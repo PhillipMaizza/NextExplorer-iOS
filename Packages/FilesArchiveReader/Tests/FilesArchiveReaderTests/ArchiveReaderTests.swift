@@ -17,6 +17,9 @@ struct ArchiveReaderTests {
         static let nameLengthOffset = 26
         static let extraLengthOffset = 28
         static let corruptByteCount = 4
+        static let listedHeaderSize = 46
+        static let flagsOffset = 8
+        static let encryptedFlag: UInt8 = 1
         static let corruptBytes = Data(repeating: 0xFF, count: corruptByteCount)
     }
 
@@ -59,6 +62,30 @@ struct ArchiveReaderTests {
         #expect(entries.map(\.path) == [Constants.folderEntry, Constants.nestedEntry, Constants.rootEntry])
         #expect(entries.map(\.isDirectory) == [true, false, false])
         #expect(entries.map(\.size) == [0, UInt64(Constants.nestedBytes.count), UInt64(Constants.rootBytes.count)])
+    }
+
+    @Test("A password protected file is listed with its lock, and the files after it stay in the list")
+    func aLockedZipEntryKeepsItsPlaceInTheList() throws {
+        let directory = try makeDirectory()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let url = try makeZip(in: directory)
+        let unlocked = try ArchiveReader.entries(from: ArchiveReader.open(fileURL: url, kind: TestKind.archive))
+        try lock(Constants.nestedEntry, in: url)
+
+        let entries = try ArchiveReader.entries(from: ArchiveReader.open(fileURL: url, kind: TestKind.archive))
+
+        #expect(entries.map(\.path) == [Constants.folderEntry, Constants.nestedEntry, Constants.rootEntry])
+        #expect(entries.map(\.isEncrypted) == [false, true, false])
+        #expect(entries.map(\.isDirectory) == [true, false, false])
+        #expect(entries.map(\.size) == [0, UInt64(Constants.nestedBytes.count), UInt64(Constants.rootBytes.count)])
+        #expect(entries.map(\.dateModified) == unlocked.map(\.dateModified))
+    }
+
+    private func lock(_ entryPath: String, in url: URL) throws {
+        var bytes = try Data(contentsOf: url)
+        let name = try #require(bytes.range(of: Data(entryPath.utf8), options: .backwards))
+        bytes[name.lowerBound - Constants.listedHeaderSize + Constants.flagsOffset] |= Constants.encryptedFlag
+        try bytes.write(to: url)
     }
 
     @Test(arguments: [TestKind.archive, "ZIP", "Zip"])
