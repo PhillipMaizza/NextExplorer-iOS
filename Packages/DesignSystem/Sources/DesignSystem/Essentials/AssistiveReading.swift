@@ -18,7 +18,15 @@ enum AssistiveReading {
 
 public extension View {
     func announcesError(_ error: String?) -> some View {
-        task(id: error) {
+        modifier(ErrorAnnouncement(error: error))
+    }
+}
+
+private struct ErrorAnnouncement: ViewModifier {
+    let error: String?
+
+    func body(content: Content) -> some View {
+        content.task(id: error) {
             guard let error else { return }
             AccessibilityNotification.Announcement(error).post()
         }
