@@ -37,12 +37,22 @@
             }
         }
 
-        private var accountTiles: some View {
+        private var accountButtons: some View {
             VStack(spacing: .space12) {
                 ForEach(accounts) { account in
                     LockRailAccount(account: account, isCurrent: account.id == currentAccountID) {
                         onAccountTapped(account.id)
                     }
+                }
+            }
+        }
+
+        private var accountTiles: some View {
+            VStack(spacing: .space12) {
+                ViewThatFits(in: .vertical) {
+                    accountButtons
+                    ScrollView { accountButtons }
+                        .scrollIndicators(.hidden)
                 }
                 AddAccountChooser(servers: accounts.servers, arrowEdge: .leading, add: onAddAccountTapped) {
                     IconKit.plus

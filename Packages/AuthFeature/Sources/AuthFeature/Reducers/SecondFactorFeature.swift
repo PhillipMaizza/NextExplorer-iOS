@@ -85,6 +85,7 @@ public struct SecondFactorFeature {
                 return .merge(CancelID.allCases.map { .cancel(id: $0) })
 
             case .toggleCodeModeButtonTapped:
+                guard state.phase != .submitting else { return .none }
                 state.codeMode = state.codeMode.toggled
                 state.code = ""
                 return .none

@@ -186,6 +186,7 @@ struct LoginSecondFactorPage: View {
         #if os(macOS)
             Button(secondFactor.codeMode.switchTitle) { store.send(.secondFactor(.toggleCodeModeButtonTapped)) }
                 .buttonStyle(.ds(.tertiary, size: .small))
+                .disabled(secondFactor.phase != .idle)
                 .frame(maxWidth: .infinity)
                 .accessibilityIdentifier(AccessibilityIdentifiers.Login.codeModeButton)
         #else

@@ -77,6 +77,32 @@ extension AppSuites {
             #expect(recorder.events.value == [.thumbnailMemoryCleared])
         }
 
+        @Test("A server that does not answer never holds back another account's sign out", .timeLimit(.minutes(1)))
+        func everyLockedSessionEndsAtOnce() async {
+            let other = AppFixtures.credentials(AppFixtures.serverB, TestUser.bob)
+            let secondAsked = AsyncGate()
+            await withDependencies { [ended, policyA] in
+                recorder.install(into: &$0)
+                $0.authClient.endSession = { credentials in
+                    if credentials.accountID == policyA.accountID {
+                        try? await secondAsked.wait()
+                    } else {
+                        secondAsked.open()
+                    }
+                    ended.withValue { $0.append(credentials.accountID) }
+                }
+            } operation: {
+                let feature = AppFeature()
+                await AppFeature.endLockedSessions(
+                    [policyA, other],
+                    authClient: feature.authClient,
+                    accountCacheWipe: feature.accountCacheWipe
+                )
+            }
+
+            #expect(Set(ended.value) == [AppFixtures.accountA, AppFixtures.accountB])
+        }
+
         @Test("Leaving from the lock screen still locks another account set to lock immediately")
         func leavingTheLockScreenLocksTheOtherAccount() async {
             let other = {

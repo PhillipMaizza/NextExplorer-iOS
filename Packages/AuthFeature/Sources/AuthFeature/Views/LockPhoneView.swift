@@ -19,6 +19,8 @@
         @ViewBuilder let unlock: () -> Unlock
         @ViewBuilder let signOut: () -> SignOut
 
+        @State private var contentHeight: CGFloat = .zero
+
         var body: some View {
             LoginBandPage {
                 header
@@ -34,8 +36,9 @@
                         signOut()
                     }
                     .padding(.space24)
-                    .containerRelativeFrame(.vertical, alignment: .center)
+                    .frame(maxWidth: .infinity, minHeight: contentHeight)
                 }
+                .onGeometryChange(for: CGFloat.self, of: \.size.height) { contentHeight = $0 }
                 .scrollBounceBehavior(.basedOnSize)
                 .safeAreaInset(edge: .bottom, spacing: .zero) {
                     accountsCard

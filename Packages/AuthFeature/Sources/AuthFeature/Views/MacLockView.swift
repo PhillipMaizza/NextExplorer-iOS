@@ -145,6 +145,21 @@ struct MacLockView<UnlockButton: View>: View {
         }
     }
 
+    private func accountRows(_ accounts: [AccountSummary]) -> some View {
+        VStack(alignment: .leading, spacing: .space4) {
+            ForEach(accounts) { account in
+                MacLockAccountRow(
+                    account: account,
+                    isCurrent: account.id == store.account.id,
+                    isHovered: store.hovered == .account(account.id),
+                    onHover: { store.send(.hoverChanged($0 ? .account(account.id) : nil)) }
+                ) {
+                    store.send(.accountButtonTapped(account.id))
+                }
+            }
+        }
+    }
+
     @ViewBuilder
     private var accountList: some View {
         let accounts = store.listedAccounts
@@ -155,15 +170,9 @@ struct MacLockView<UnlockButton: View>: View {
                 .padding(.horizontal, .space12)
                 .padding(.bottom, .space4)
                 .accessibilityAddTraits(.isHeader)
-            ForEach(accounts) { account in
-                MacLockAccountRow(
-                    account: account,
-                    isCurrent: account.id == store.account.id,
-                    isHovered: store.hovered == .account(account.id),
-                    onHover: { store.send(.hoverChanged($0 ? .account(account.id) : nil)) }
-                ) {
-                    store.send(.accountButtonTapped(account.id))
-                }
+            ViewThatFits(in: .vertical) {
+                accountRows(accounts)
+                ScrollView { accountRows(accounts) }
             }
             AddAccountChooser(servers: accounts.servers, arrowEdge: .leading) {
                 store.send(.addAccountButtonTapped(on: $0))

@@ -16,6 +16,14 @@ private enum Metrics {
 
 struct ClientCertificateMacForm: View {
     @Bindable var store: StoreOf<ClientCertificateFeature>
+    @FocusState private var isPasswordFocused: Bool
+
+    private var generalFailure: String? {
+        switch store.failure {
+        case .removal, .wrongPassword, nil: nil
+        case let failure?: failure.message
+        }
+    }
 
     var body: some View {
         FormSheet(
@@ -24,8 +32,9 @@ struct ClientCertificateMacForm: View {
             confirmTitle: store.confirmButton.title,
             isConfirmEnabled: store.isConfirmButtonEnabled,
             phase: FormSheetPhase(isWorking: store.isImporting),
-            errorMessage: store.failure == .removal ? nil : store.failure.map(\.message),
+            errorMessage: generalFailure,
             cancelTitle: L10n.Common.close,
+            isCancelEnabled: !store.isImporting,
             destructiveTitle: store.pendingFile == nil && store.installedSummary != nil
                 ? L10n.ClientCertificate.remove
                 : nil,
@@ -63,18 +72,25 @@ struct ClientCertificateMacForm: View {
                                 Spacer(minLength: .zero)
                                 Button(L10n.ClientCertificate.chooseAnother) { store.send(.chooseFileButtonTapped) }
                                     .buttonStyle(.ds(.secondary, size: .small))
+                                    .disabled(store.isImporting)
                             }
                         }
                     }
                     .regularGroupedRows()
-                    VStack(alignment: .leading, spacing: .space8) {
-                        Text(L10n.ClientCertificate.passwordLabel)
-                            .type(.body3(.semibold), style: .secondary)
-                        DSSecureField(
-                            L10n.ClientCertificate.passwordLabel,
-                            text: $store.passphrase.sending(\.passphraseChanged),
-                            prompt: Text(L10n.ClientCertificate.passwordPrompt)
-                        )
+                    if !store.isFileDead {
+                        VStack(alignment: .leading, spacing: .space8) {
+                            Text(L10n.ClientCertificate.passwordLabel)
+                                .type(.body3(.semibold), style: .secondary)
+                            DSSecureField(
+                                L10n.ClientCertificate.passwordLabel,
+                                text: $store.passphrase.sending(\.passphraseChanged),
+                                prompt: Text(L10n.ClientCertificate.passwordPrompt),
+                                error: store.failure == .wrongPassword ? store.failure?.message : nil
+                            )
+                            .focused($isPasswordFocused)
+                            .onSubmit { store.send(.installButtonTapped) }
+                        }
+                        .onAppear { isPasswordFocused = true }
                     }
                 }
                 .regularDialogReveal()
@@ -83,6 +99,11 @@ struct ClientCertificateMacForm: View {
             if store.failure == .removal {
                 DSNote(ClientCertificateFeature.Failure.removal.message, kind: .error)
                     .regularDialogReveal()
+            }
+        }
+        .onChange(of: store.failure) { _, failure in
+            if failure == .wrongPassword {
+                isPasswordFocused = true
             }
         }
     }
@@ -104,6 +125,7 @@ private struct CertificateFact<Content: View>: View {
                 .scaledToFit()
                 .frame(width: Metrics.factIconSize, height: Metrics.factIconSize)
                 .foregroundStyle(Color.primaryDS)
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: .space4) {
                 Text(label).type(.body3(.semibold), style: .secondary)
                 content()

@@ -10,6 +10,8 @@ struct LocalAuthService: Sendable {
         let sessionCookies: [HTTPCookie]
     }
 
+    private static let logoutTimeout: TimeInterval = 5
+
     let networkClient: NetworkClient
     private let secondFactorCookies = OSAllocatedUnfairLock<[HTTPCookie]>(initialState: [])
 
@@ -171,6 +173,7 @@ struct LocalAuthService: Sendable {
         var request = try Self.makeRequest(serverURL: serverURL, path: AuthPath.logout, method: .post)
         if let credentials {
             request.httpShouldHandleCookies = false
+            request.timeoutInterval = Self.logoutTimeout
             request.setValue(credentials.cookieHeader, forHTTPHeaderField: HTTPHeaderField.cookie)
         }
         _ = try await sendIgnoringBody(request)

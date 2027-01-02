@@ -106,8 +106,13 @@ public struct ClientCertificateFeature {
             return failure
         }
 
+        var isFileDead: Bool {
+            guard let failure, failure.isDeadFile else { return false }
+            return failure != .unreadable || pendingFile == nil
+        }
+
         var canInstall: Bool {
-            pendingFile != nil && !isImporting
+            pendingFile != nil && !isImporting && !isFileDead
         }
 
         enum ConfirmButton: Equatable, Sendable {

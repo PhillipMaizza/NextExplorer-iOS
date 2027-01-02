@@ -137,6 +137,7 @@ struct AuthClientAccountsTests: AuthClientLiveHarness {
         #expect(logout.url?.host() == serverURL.host())
         #expect(logout.value(forHTTPHeaderField: TestHTTP.cookie) == TestSession.cookieHeader)
         #expect(logout.httpShouldHandleCookies == false)
+        #expect(logout.timeoutInterval == 5, "signing out never waits long for a silent server")
     }
 
     @Test("a second account on the same server leaves the first one's cookie in place until it is switched to")
