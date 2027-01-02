@@ -50,6 +50,7 @@ let package = Package(
                 .product(name: "FilesSupportTestSupport", package: "FilesSupport"),
                 "Localization",
                 "TestUtils",
+                .product(name: "ReducerLaws", package: "TestUtils"),
                 .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
             ],
             swiftSettings: [.swiftLanguageMode(.v6)]

@@ -66,5 +66,47 @@ enum Action {
                 self.assertFalse(check.names_failure("loaded", test))
 
 
+class LawTests(unittest.TestCase):
+    def test_a_rule_counts_for_its_own_feature_or_for_a_child_it_reaches(self):
+        for test in (
+            r"ChangeLaw<Foo>(\.saved, state: foo(), path: [.save])",
+            "ReloadLaw<Foo>(\n            \\.saved,\n            state: foo())",
+            r"StaleAnswerLaw<Foo<Section>>(\.saved, state: foo())",
+            r"ChangeLaw<Parent>(\.foo.saved, state: parent())",
+        ):
+            with self.subTest(test):
+                self.assertTrue(check.has_law("Foo", "saved", test, {"foo": {"Foo"}}))
+
+    def test_another_feature_another_answer_or_a_plain_test_does_not_count(self):
+        for test in (
+            r"ChangeLaw<Bar>(\.saved, state: bar())",
+            r"ChangeLaw<Foo>(\.loaded, state: foo())",
+            r"ChangeLaw<Parent>(\.bar.saved, state: parent())",
+            r"await store.receive(\.saved.failure)",
+        ):
+            with self.subTest(test):
+                self.assertFalse(check.has_law("Foo", "saved", test, {"foo": {"Foo"}, "bar": {"Bar"}}))
+
+    def test_an_answer_named_after_its_failure_needs_a_rule_too(self):
+        source = """
+enum Action {
+    case loaded(Result<[Int], Failure>)
+    case saveFailed(String)
+    case stagingFailed
+}
+"""
+        self.assertEqual(check.answering_cases(source), ["loaded", "saveFailed"])
+
+    def test_a_child_action_leads_to_its_feature(self):
+        source = "case foo(Foo.Action)\ncase sheet(PresentationAction<Bar.Action>)\ncase plain(Int)"
+        self.assertEqual(check.children(source), {"foo": {"Foo"}, "sheet": {"Bar"}})
+
+    def test_the_list_needs_reasons_and_loses_what_is_covered(self):
+        self.assertEqual(check.law_findings({"Foo.saved"}, {"Foo.saved": "why"}), [])
+        self.assertEqual(len(check.law_findings({"Foo.saved"}, {})), 1)
+        self.assertEqual(len(check.law_findings(set(), {"Foo.saved": "why"})), 1)
+        self.assertEqual(len(check.law_findings({"Foo.saved"}, {"Foo.saved": " "})), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

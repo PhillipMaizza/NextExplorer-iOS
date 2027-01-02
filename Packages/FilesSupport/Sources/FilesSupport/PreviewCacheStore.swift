@@ -26,26 +26,24 @@ public struct PreviewCacheStore: Sendable {
 }
 
 extension PreviewCacheStore: DependencyKey {
-    private static var cacheDirectory: URL? {
-        guard let cachesDirectory = try? FileManager.default.url(
-            for: .cachesDirectory,
-            in: .userDomainMask,
-            appropriateFor: nil,
-            create: false
-        ) else {
-            return nil
-        }
-        return cachesDirectory.appendingPathComponent(CacheLayout.previewCacheName, isDirectory: true)
+    private static var systemCachesDirectory: URL? {
+        try? FileManager.default.url(for: .cachesDirectory, in: .userDomainMask, appropriateFor: nil, create: false)
     }
 
-    public static let liveValue = PreviewCacheStore(
-        size: { CacheAccountScope.previewCacheSizeBytes(scope: $0) },
-        clear: {
-            guard let cacheDirectory, FileManager.default.fileExists(atPath: cacheDirectory.path) else { return }
-            try FileManager.default.removeItem(at: cacheDirectory)
-        },
-        clearAccount: { CacheAccountScope.clearPreviewCache(scope: $0) }
-    )
+    public static let liveValue = live()
+
+    static func live(in cachesDirectory: URL? = nil) -> PreviewCacheStore {
+        PreviewCacheStore(
+            size: { CacheAccountScope.previewCacheSizeBytes(scope: $0, in: cachesDirectory) },
+            clear: {
+                guard let cacheDirectory = (cachesDirectory ?? systemCachesDirectory)?
+                    .appendingPathComponent(CacheLayout.previewCacheName, isDirectory: true),
+                    FileManager.default.fileExists(atPath: cacheDirectory.path) else { return }
+                try FileManager.default.removeItem(at: cacheDirectory)
+            },
+            clearAccount: { CacheAccountScope.clearPreviewCache(scope: $0, in: cachesDirectory) }
+        )
+    }
 
     public static let testValue = PreviewCacheStore(
         size: { _ in 0 },

@@ -63,6 +63,7 @@ struct VersionsFeatureTests {
 
         await load(store, first)
         let version = try #require(store.state.history?.versions.first)
+        store.send(.restoreButtonTapped(version))
         let restore = store.send(.restoreConfirmed(version))
         await load(store, second)
         release.yield()
@@ -188,10 +189,7 @@ struct VersionsFeatureTests {
         await load(store, Self.file(TestFile.aText))
         let version = try #require(store.state.history?.versions.first)
 
-        await store.send(.replaceConfirmed(VersionReplacement(
-            version: version,
-            targetPath: TestPath.docsNotes
-        ))).finish()
+        await replace(store, version)
 
         #expect(store.state.notice?.message == "The file to replace must be an existing file.")
     }
@@ -226,18 +224,24 @@ struct VersionsFeatureTests {
         }
         await load(store, Self.file(TestFile.aText))
         let version = try #require(store.state.history?.versions.first)
-        let replacement = VersionReplacement(version: version, targetPath: TestPath.docsNotes)
-        await store.send(.replaceConfirmed(replacement)).finish()
+        await replace(store, version)
         #expect(store.state.notice != nil)
 
         let pinning = store.send(.pinToggled(version))
         #expect(store.state.notice == nil)
         await pinning.finish()
 
-        await store.send(.replaceConfirmed(replacement)).finish()
+        await replace(store, version)
         #expect(store.state.notice != nil)
         store.send(.viewTextButtonTapped(version))
         #expect(store.state.notice == nil)
+    }
+
+    private func replace(_ store: StoreOf<VersionsFeature>, _ version: FileVersion) async {
+        store.send(.replaceButtonTapped(version))
+        store.send(.replacePicker(.presented(.delegate(.confirmed(destination: TestPath.docsNotes)))))
+        await store.send(.replaceConfirmed(VersionReplacement(version: version, targetPath: TestPath.docsNotes)))
+            .finish()
     }
 
     enum Constants {

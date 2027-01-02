@@ -18,6 +18,7 @@ extension FavoritesSelectionAndRemovalTests {
         state.syncSearchPaths()
         state.isSelecting = true
         state.selectedFavoriteIDs = ["1", "2"]
+        state.bulkRemovePhase = .confirming
         let gate = AsyncGate()
 
         let store = TestStore(initialState: state) {

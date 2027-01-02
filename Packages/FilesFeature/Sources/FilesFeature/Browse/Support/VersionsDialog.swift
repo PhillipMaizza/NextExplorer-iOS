@@ -35,6 +35,20 @@ public enum VersionsDialog: Equatable, Sendable {
     }
 }
 
+public struct VersionChange: Hashable, Sendable {
+    enum Kind: Hashable {
+        case restore(FileVersion.ID)
+        case rename(FileVersion.ID, label: String)
+        case pin(FileVersion.ID)
+        case delete([FileVersion.ID])
+        case saveCopy(FileVersion.ID)
+        case replace(FileVersion.ID, target: String)
+    }
+
+    let kind: Kind
+    let fileID: FileItem.ID
+}
+
 public struct VersionReplacement: Equatable, Sendable {
     let version: FileVersion
     let targetPath: String

@@ -54,12 +54,12 @@ public enum CacheAccountScope {
     }
 
     /// Removes one account's preview and raw download slots from `Library/Caches/PreviewCache`.
-    public static func clearPreviewCache(scope: String) {
-        FilesService.clearPreviewCache(scope: scope)
+    public static func clearPreviewCache(scope: String, in cachesDirectory: URL? = nil) {
+        FilesService.clearPreviewCache(scope: scope, in: cachesDirectory)
     }
 
-    public static func previewCacheSizeBytes(scope: String) -> Int64 {
-        FilesService.previewCacheSizeBytes(scope: scope)
+    public static func previewCacheSizeBytes(scope: String, in cachesDirectory: URL? = nil) -> Int64 {
+        FilesService.previewCacheSizeBytes(scope: scope, in: cachesDirectory)
     }
 
     /// Brings `Library/Caches/PreviewCache` back under its byte cap, oldest entries first, for

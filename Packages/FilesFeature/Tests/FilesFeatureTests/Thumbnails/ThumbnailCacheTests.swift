@@ -13,22 +13,15 @@ import TestUtils
 /// (`URLSession.shared`) isn't mockable without a protocol seam. These tests exercise the
 /// disk half: a pre-seeded byte cache entry is returned without a fetch, and `resolvedURL`
 /// remembers a thumbnail-URL resolution across calls.
-@Suite(.serialized, SerializedPreviewCacheAccess())
 struct ThumbnailCacheTests {
     /// A `NetworkClient` with no endpoints: any network call these cache tests make is an issue.
-    private let store = ThumbnailCache.live(networkClient: NetworkClient())
+    private let store: ThumbnailCache
+    private let directory: URL
 
-    private func cacheDirectory() throws -> URL {
-        let cachesDirectory = try FileManager.default.url(
-            for: .cachesDirectory,
-            in: .userDomainMask,
-            appropriateFor: nil,
-            create: true
-        )
-        return cachesDirectory.appendingPathComponent("PreviewCache", isDirectory: true).appendingPathComponent(
-            "thumbnails",
-            isDirectory: true
-        )
+    init() throws {
+        let directory = try temporaryFolder()
+        self.directory = directory
+        store = .live(networkClient: NetworkClient(), directory: { directory })
     }
 
     // MARK: Happy path
@@ -36,7 +29,7 @@ struct ThumbnailCacheTests {
     @Test
     func dataReturnsThePreCachedBytesWithoutHittingTheNetwork() async throws {
         let url = URL(string: "\(TestHost.exampleURLString)/static/thumbnails/\(TestID.name()).webp")!
-        let directory = try cacheDirectory()
+        let directory = directory.appendingPathComponent(CacheLayout.thumbnailsDirectoryName, isDirectory: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
 
         // Same digest scheme `ThumbnailCache.liveValue` uses internally, so this pre-seeds
@@ -66,7 +59,8 @@ struct ThumbnailCacheTests {
         }
         let url = URL(string: "\(TestHost.exampleURLString)/static/thumbnails/\(TestID.name()).webp")!
 
-        let data = try await ThumbnailCache.live(networkClient: network).data(url)
+        let data = try await ThumbnailCache.live(networkClient: network, directory: { [directory] in directory })
+            .data(url)
 
         #expect(data == Data("thumb".utf8))
         #expect(requested.value == url)
@@ -89,7 +83,8 @@ struct ThumbnailCacheTests {
         }
         let cache = ThumbnailCache.live(
             networkClient: network,
-            downloads: PreviewDownloadCoordinator(whenAbandoned: .cancels, onJoin: { joined.open() })
+            downloads: PreviewDownloadCoordinator(whenAbandoned: .cancels, onJoin: { joined.open() }),
+            directory: { [directory] in directory }
         )
         let url = URL(string: "\(TestHost.exampleURLString)/static/thumbnails/\(TestID.name()).webp")!
 
@@ -106,23 +101,16 @@ struct ThumbnailCacheTests {
 
     // MARK: resolvedURL (remembers the `GET /api/thumbnails` resolution across app launches)
 
-    private func recordURL(forPath path: String) throws -> URL {
-        let cachesDirectory = try FileManager.default.url(
-            for: .cachesDirectory,
-            in: .userDomainMask,
-            appropriateFor: nil,
-            create: true
-        )
-        return cachesDirectory
-            .appendingPathComponent("PreviewCache", isDirectory: true)
-            .appendingPathComponent("thumbnail-urls", isDirectory: true)
+    private func recordURL(forPath path: String) -> URL {
+        directory
+            .appendingPathComponent(CacheLayout.thumbnailURLsDirectoryName, isDirectory: true)
             .appendingPathComponent(CacheAccountScope.scopedFileName(path.sha256Hex()))
     }
 
     @Test
     func resolvedURLCallsTheResolverOnAMissAndRemembersTheResultForNextTime() async throws {
         let path = "Photos/\(TestID.name()).jpg"
-        defer { try? FileManager.default.removeItem(at: try recordURL(forPath: path)) }
+        defer { try? FileManager.default.removeItem(at: recordURL(forPath: path)) }
         let resolved = URL(string: "\(TestHost.exampleURLString)/static/thumbnails/abc.webp")!
         let callCount = LockIsolated(0)
 
@@ -145,7 +133,7 @@ struct ThumbnailCacheTests {
     @Test
     func resolvedURLReResolvesWhenTheFileSignatureChanges() async throws {
         let path = "Photos/\(TestID.name()).jpg"
-        defer { try? FileManager.default.removeItem(at: try recordURL(forPath: path)) }
+        defer { try? FileManager.default.removeItem(at: recordURL(forPath: path)) }
         let old = URL(string: "\(TestHost.exampleURLString)/static/thumbnails/v1.webp")!
         let new = URL(string: "\(TestHost.exampleURLString)/static/thumbnails/v2.webp")!
 
@@ -158,7 +146,7 @@ struct ThumbnailCacheTests {
     @Test
     func resolvedURLRemembersANilResultSoAnUnthumbnailableFileIsNotReAsked() async throws {
         let path = "Docs/\(TestID.name()).pdf"
-        defer { try? FileManager.default.removeItem(at: try recordURL(forPath: path)) }
+        defer { try? FileManager.default.removeItem(at: recordURL(forPath: path)) }
         let callCount = LockIsolated(0)
 
         let first = try await store.resolvedURL(path, "5.0|1") {
@@ -178,7 +166,7 @@ struct ThumbnailCacheTests {
     @Test
     func resolvedURLRemembersNothingWhenTheResolverThrowsSoAPendingThumbnailIsAskedAgain() async throws {
         let path = "Videos/\(TestID.name()).mp4"
-        defer { try? FileManager.default.removeItem(at: try recordURL(forPath: path)) }
+        defer { try? FileManager.default.removeItem(at: recordURL(forPath: path)) }
         let resolved = URL(string: "\(TestHost.exampleURLString)/static/thumbnails/frame.webp")!
 
         await #expect(throws: ThumbnailPendingError.self) {
@@ -192,7 +180,7 @@ struct ThumbnailCacheTests {
     @Test
     func resolvedURLAsksAgainOnceAnEmptyRecordIsOlderThanItsLifetime() async throws {
         let path = "Videos/\(TestID.name()).mp4"
-        defer { try? FileManager.default.removeItem(at: try recordURL(forPath: path)) }
+        defer { try? FileManager.default.removeItem(at: recordURL(forPath: path)) }
         let resolved = URL(string: "\(TestHost.exampleURLString)/static/thumbnails/frame.webp")!
 
         _ = try await store.resolvedURL(path, "8.0|3") { nil }

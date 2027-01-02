@@ -93,7 +93,7 @@ public struct LockFeature {
         let serverURL: URL
     }
 
-    public enum Action: BindableAction {
+    public enum Action: BindableAction, Sendable {
         case binding(BindingAction<State>)
         case ssoButtonTapped
         case ssoResponse(Result<User, AuthClientError>)

@@ -56,8 +56,12 @@ struct VersionsTextAndDeleteAllTests {
             $0.filesClient.fetchVersions = { _, path in VersionsFeatureTests.history(for: path) }
         }
 
-        await store.send(.deleteAllConfirmed) { $0.dialog = nil }
+        await store.send(.deleteAllConfirmed) {
+            $0.dialog = nil
+            $0.runningChanges = [.init(kind: .delete(versionIDs), fileID: item.id)]
+        }
         await store.receive(\.changeRefreshed) { $0.histories[item.id] = VersionsFeatureTests.history(for: item.id) }
+        await store.receive(\.changeEnded) { $0.runningChanges = [] }
 
         #expect(calls.value == [item.id] + versionIDs)
     }
@@ -81,8 +85,12 @@ extension VersionsTextAndDeleteAllTests {
 
         await store.send(.deleteAllButtonTapped) { $0.dialog = .deleteAll(shown.versions.map(\.id)) }
         server.withValue { $0.append(VersionsFeatureTests.sampleVersion.id) }
-        await store.send(.deleteAllConfirmed) { $0.dialog = nil }
+        await store.send(.deleteAllConfirmed) {
+            $0.dialog = nil
+            $0.runningChanges = [.init(kind: .delete(shown.versions.map(\.id)), fileID: item.id)]
+        }
         await store.receive(\.changeRefreshed)
+        await store.receive(\.changeEnded) { $0.runningChanges = [] }
 
         #expect(server.value == [VersionsFeatureTests.sampleVersion.id])
     }

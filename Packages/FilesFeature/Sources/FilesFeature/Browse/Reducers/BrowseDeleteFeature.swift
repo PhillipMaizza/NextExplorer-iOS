@@ -12,6 +12,7 @@ public struct BrowseDeleteFeature {
         var bulkDeleteProgress: Double?
         var keptDeletes: [BrowseFeature.KeptDelete] = []
         var inFlight: BrowseFeature.State.InFlightWork = []
+        var deletingIDs: Set<FileItem.ID> = []
         var serverURL: URL
         var directoryPath: String
     }
@@ -35,7 +36,7 @@ public struct BrowseDeleteFeature {
         case keptDeletePermanentlyConfirmed(screenWork: BrowseFeature.State.InFlightWork)
         case keptDeleteDismissed
         case deleteImpactResponse(Result<DeleteImpact, FilesClientError>)
-        case deleteResponse(Result<BrowseFeature.DeleteResult, FilesClientError>)
+        case deleteResponse(Result<BrowseFeature.DeleteResult, FilesClientError>, of: FileItem.ID? = nil)
         case bulkDeleteConfirmed(permanent: Bool, screenWork: BrowseFeature.State.InFlightWork)
         case bulkDeleteStopped
         case bulkDeleteProgressed(Double)
@@ -77,6 +78,7 @@ public struct BrowseDeleteFeature {
     func confirm(_ state: inout State, deferred: Bool = false, permanent: Bool = false) -> Effect<Action> {
         guard let item = state.confirmingItem else { return .none }
         state.phase = .idle
+        guard state.deletingIDs.insert(item.id).inserted else { return .none }
         state.inFlight.insert(.fileAction)
         let serverURL = state.serverURL
         let filesClient = filesClient
@@ -91,7 +93,7 @@ public struct BrowseDeleteFeature {
             // since removal happens on the server round trip, not the confirm tap itself.
             try await send(.deleteResponse(apiResult {
                 try await filesClient.deleteResult(serverURL, [item], permanent: permanent)
-            }), animation: DSMotion.listDiff)
+            }, of: item.id), animation: DSMotion.listDiff)
         }
     }
 
@@ -181,12 +183,12 @@ public struct BrowseDeleteFeature {
 
     func reduceResponses(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .deleteResponse(.success(result)):
-            state.inFlight.remove(.fileAction)
+        case let .deleteResponse(.success(result), id):
+            state.finishDelete(of: id)
             return .run { send in await send(.delegate(.deleted(result)), animation: DSMotion.listDiff) }
 
-        case let .deleteResponse(.failure(error)):
-            state.inFlight.remove(.fileAction)
+        case let .deleteResponse(.failure(error), id):
+            state.finishDelete(of: id)
             return .send(.delegate(.failed(error)))
 
         case let .bulkDeleteConfirmed(permanent, _):
@@ -234,10 +236,17 @@ extension BrowseDeleteFeature.State {
         return items
     }
 
+    mutating func finishDelete(of id: FileItem.ID?) {
+        inFlight.remove(.fileAction)
+        if let id {
+            deletingIDs.remove(id)
+        }
+    }
+
     func claim(for action: BrowseDeleteFeature.Action) -> BrowseFeature.State.InFlightWork {
         switch action {
         case .deleteConfirmed, .deleteConfirmedAfterPreview:
-            confirmingItem == nil ? [] : .fileAction
+            confirmingItem.map { deletingIDs.contains($0.id) } == false ? .fileAction : []
         case let .keptDeletePermanentlyConfirmed(screenWork):
             keptDeletes.isEmpty || screenWork.contains(.fileAction) ? [] : .fileAction
         case let .bulkDeleteConfirmed(_, screenWork):

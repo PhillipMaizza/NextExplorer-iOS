@@ -34,6 +34,7 @@ let package = Package(
             dependencies: [
                 "CoreModels",
                 "TestUtils",
+                .product(name: "ReducerLaws", package: "TestUtils"),
                 "ClientCertificateFeature",
                 "FilesClient",
                 .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),

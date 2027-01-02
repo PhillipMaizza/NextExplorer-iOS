@@ -1,23 +1,22 @@
 import FilesClient
 @testable import FilesFeature
-import FilesSupport
+@testable import FilesSupport
 import Foundation
 import Testing
 import TestUtils
 
-/// Exercises `PreviewCacheStore.liveValue` against the real filesystem, same spirit as
-/// `LegacyDownloadStoreTests`: the whole point is verifying actual on disk behavior.
-/// `.serialized`: every test here shares one real directory (`clear` removes the whole cache
-/// root), so running them concurrently races.
-/// `SerializedPreviewCacheAccess`: also keeps it from overlapping other suites that touch
-/// the same directory (`ThumbnailCacheTests`).
-@Suite(.serialized, SerializedPreviewCacheAccess())
+/// Exercises the live `PreviewCacheStore` on real files: the whole point is verifying actual on disk behavior.
 struct PreviewCacheStoreTests {
-    private let store = PreviewCacheStore.liveValue
+    private let caches: URL
+    private let store: PreviewCacheStore
+
+    init() throws {
+        caches = try temporaryFolder()
+        store = .live(in: caches)
+    }
 
     private var cacheDirectory: URL {
-        let cachesDirectory = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
-        return cachesDirectory.appendingPathComponent("PreviewCache", isDirectory: true)
+        caches.appendingPathComponent(CacheLayout.previewCacheName, isDirectory: true)
     }
 
     private func writeFile(named name: String, contents: String, in subdirectory: String) throws -> URL {
@@ -32,8 +31,7 @@ struct PreviewCacheStoreTests {
 
     @Test
     func sizeCountsOnlyTheAccountsOwnSlots() throws {
-        try? FileManager.default.removeItem(at: cacheDirectory)
-        defer { try? FileManager.default.removeItem(at: cacheDirectory) }
+        defer { try? FileManager.default.removeItem(at: caches) }
         func slot(_ namespace: String, _ scope: String) -> String {
             "\(namespace)/\(CacheAccountScope.scopedFileName("slot", scope: scope))"
         }
@@ -60,6 +58,7 @@ struct PreviewCacheStoreTests {
 
     @Test
     func clearRemovesTheWholeCacheDirectory() throws {
+        defer { try? FileManager.default.removeItem(at: caches) }
         _ = try writeFile(named: TestFile.aText, contents: TestValue.hello, in: "preview/one")
 
         try store.clear()
@@ -72,7 +71,7 @@ struct PreviewCacheStoreTests {
 
     @Test
     func clearIsANoOpWhenTheCacheDirectoryDoesNotExist() throws {
-        try? FileManager.default.removeItem(at: cacheDirectory)
+        defer { try? FileManager.default.removeItem(at: caches) }
 
         try store.clear()
         try store.clear()

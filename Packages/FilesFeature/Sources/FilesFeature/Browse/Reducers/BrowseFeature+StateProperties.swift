@@ -26,6 +26,7 @@ public extension BrowseFeature {
         var scrollTargetID: FileItem.ID?
         var highlightedItemID: FileItem.ID?
         var favoritePaths: Set<String> = []
+        var togglingFavoritePaths: Set<String> = []
         var listingFacts: ListingFacts = []
         var offline: BrowseOfflineFeature.State
         var keptShare: KeptFilesShare?

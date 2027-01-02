@@ -15,11 +15,13 @@ extension VersionsFeature {
             return .none
 
         case let .restoreConfirmed(version):
+            guard state.versionToRestore?.id == version.id else { return .none }
             let target = state.restoreTarget
             dismiss(.restore, &state)
             let name = (target ?? state.item)?.name ?? ""
             return perform(
                 &state,
+                .restore(version.id),
                 on: target,
                 changesFiles: true,
                 success: L10n.FileInfo.versionRestored(name)
@@ -45,9 +47,10 @@ extension VersionsFeature {
             return .none
 
         case let .renameConfirmed(version, label):
+            guard state.versionToRename?.id == version.id else { return .none }
             let label = label.trimmed
             dismiss(.rename, &state)
-            return perform(&state) { client, serverURL, path, _ in
+            return perform(&state, .rename(version.id, label: label)) { client, serverURL, path, _ in
                 _ = try await client.updateVersion(serverURL, path, version.id, label, nil)
             }
 
@@ -63,9 +66,11 @@ extension VersionsFeature {
             return .none
 
         case let .deleteConfirmed(version):
+            guard state.versionToDelete?.id == version.id else { return .none }
             dismiss(.delete, &state)
             return perform(
                 &state,
+                .delete([version.id]),
                 failure: L10n.FileInfo.versionDeleteFailed(version.label ?? VersionFormat.date(version.modifiedAt))
             ) { client, serverURL, path, _ in
                 try await client.deleteVersions(serverURL, path, [version.id])
@@ -86,7 +91,7 @@ extension VersionsFeature {
         case .deleteAllConfirmed:
             guard case let .deleteAll(ids) = state.dialog else { return .none }
             dismiss(.deleteAll, &state)
-            return perform(&state) { client, serverURL, path, _ in
+            return perform(&state, .delete(ids)) { client, serverURL, path, _ in
                 try await client.deleteVersions(serverURL, path, ids)
             }
 
@@ -136,10 +141,12 @@ extension VersionsFeature {
             return .none
 
         case let .replaceConfirmed(replacement):
+            guard state.replacement == replacement else { return .none }
             dismiss(.replace, &state)
             let name = (replacement.targetPath as NSString).lastPathComponent
             return perform(
                 &state,
+                .replace(replacement.version.id, target: replacement.targetPath),
                 changesFiles: true,
                 success: L10n.FileInfo.versionReplaced(name)
             ) { client, serverURL, path, _ in

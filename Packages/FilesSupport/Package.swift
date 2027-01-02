@@ -46,7 +46,12 @@ let package = Package(
         ),
         .target(
             name: "FilesSupportTestSupport",
-            dependencies: ["CoreModels", "FilesClient", "TestUtils"],
+            dependencies: [
+                "CoreModels",
+                "FilesClient",
+                "TestUtils",
+                .product(name: "ReducerLaws", package: "TestUtils"),
+            ],
             swiftSettings: [.swiftLanguageMode(.v6)]
         ),
         .testTarget(

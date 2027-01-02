@@ -81,25 +81,27 @@ struct BrowseFavoritesTests {
     @Test("Two quick taps on the same star send a single request")
     func rapidFavoriteDoubleTapFiresASingleRequest() async {
         let gate = AsyncGate()
-        let completions = LockIsolated(0)
+        let requests = LockIsolated(0)
         let store = BrowseFixtures.store(favoritesLoadedState()) {
             $0.filesClient.addFavorite = { _, path in
+                requests.withValue { $0 += 1 }
                 try await gate.wait()
-                completions.withValue { $0 += 1 }
                 return BrowseFixtures.favorite(path)
             }
         }
 
-        // Two taps on the same star before the first resolves: the second supersedes the first.
-        await store.send(.favoriteToggleButtonTapped(vacation))
+        await store.send(.favoriteToggleButtonTapped(vacation)) {
+            $0.togglingFavoritePaths = [TestFolder.vacation]
+        }
         await store.send(.favoriteToggleButtonTapped(vacation))
         gate.open()
-        await store.receive(\.favoriteToggleResponse.success) {
+        await store.receive(\.favoriteToggleResponse) {
+            $0.togglingFavoritePaths = []
             $0.favoritePaths = [TestFolder.vacation]
         }
         await store.receive(.delegate(.tab(.favoritesChanged)))
         await store.finish()
-        #expect(completions.value == 1)
+        #expect(requests.value == 1)
     }
 
     @Test("A file cannot be favorited, so the tap does nothing")
@@ -128,8 +130,11 @@ struct BrowseFavoritesTests {
             }
         }
 
-        await store.send(.favoriteToggleButtonTapped(vacation))
-        await store.receive(\.favoriteToggleResponse.success) {
+        await store.send(.favoriteToggleButtonTapped(vacation)) {
+            $0.togglingFavoritePaths = [TestFolder.vacation]
+        }
+        await store.receive(\.favoriteToggleResponse) {
+            $0.togglingFavoritePaths = []
             $0.favoritePaths = [TestFolder.vacation]
         }
         await store.receive(.delegate(.tab(.favoritesChanged)))
@@ -143,8 +148,11 @@ struct BrowseFavoritesTests {
             $0.filesClient.removeFavorite = { _, path in removed.withValue { $0.append(path) } }
         }
 
-        await store.send(.favoriteToggleButtonTapped(vacation))
-        await store.receive(\.favoriteToggleResponse.success) {
+        await store.send(.favoriteToggleButtonTapped(vacation)) {
+            $0.togglingFavoritePaths = [TestFolder.vacation]
+        }
+        await store.receive(\.favoriteToggleResponse) {
+            $0.togglingFavoritePaths = []
             $0.favoritePaths = []
         }
         await store.receive(.delegate(.tab(.favoritesChanged)))
@@ -157,8 +165,11 @@ struct BrowseFavoritesTests {
             $0.filesClient.addFavorite = { _, _ in throw FilesClientError.server(statusCode: 500) }
         }
 
-        await store.send(.favoriteToggleButtonTapped(vacation))
-        await store.receive(\.favoriteToggleResponse.failure) {
+        await store.send(.favoriteToggleButtonTapped(vacation)) {
+            $0.togglingFavoritePaths = [TestFolder.vacation]
+        }
+        await store.receive(.favoriteToggleResponse(.failure(.server(statusCode: 500)), of: TestFolder.vacation)) {
+            $0.togglingFavoritePaths = []
             $0.fileActionErrorMessage = FilesClientError.server(statusCode: 500)
                 .message(titled: L10n.Error.favoriteFailed)
             $0.toast

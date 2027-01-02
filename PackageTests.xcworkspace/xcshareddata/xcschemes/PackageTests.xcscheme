@@ -350,6 +350,20 @@
             buildForAnalyzing = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
+               BlueprintIdentifier = "ReducerLawsTests"
+               BuildableName = "ReducerLawsTests"
+               BlueprintName = "ReducerLawsTests"
+               ReferencedContainer = "container:Packages/TestUtils">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
                BlueprintIdentifier = "FilesTransfersTests"
                BuildableName = "FilesTransfersTests"
                BlueprintName = "FilesTransfersTests"
@@ -660,6 +674,16 @@
                BuildableName = "FilesTrashTests"
                BlueprintName = "FilesTrashTests"
                ReferencedContainer = "container:Packages/FilesTrash">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "ReducerLawsTests"
+               BuildableName = "ReducerLawsTests"
+               BlueprintName = "ReducerLawsTests"
+               ReferencedContainer = "container:Packages/TestUtils">
             </BuildableReference>
          </TestableReference>
          <TestableReference

@@ -7,6 +7,9 @@ A case counts as covered when a test file in the same package mentions it as `.n
 A failure counts as covered when a test names it: `\\.name.failure`, or `.name(.failure(...))` with any
 label or id before the failure. Listed there as `Feature.name.failure` are labelled cases whose tests assert
 the failed state but receive the answer by its name alone, which a key path cannot tell apart.
+An answer from the server also needs a shared rule (ChangeLaw, ReloadLaw or StaleAnswerLaw): `SomeLaw<Feature>(\\.name`,
+or `SomeLaw<Parent>(\\.child.name` when the parent drives it. One that no rule fits is listed in
+Scripts/law-exempt.json with the reason; an entry that is covered or gone fails until it is removed.
 Cases listed in Scripts/action-coverage-baseline.json are tolerated; the list only shrinks:
 pass --update-baseline after covering cases to drop them.
 """
@@ -18,6 +21,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BASELINE = ROOT / "Scripts" / "action-coverage-baseline.json"
+LAW_EXEMPT = ROOT / "Scripts" / "law-exempt.json"
+CHILD = r"\bcase (\w+)\((?:PresentationAction<)?(\w+)\.Action\b"
+LAW = r"\b(?:Change|Reload|StaleAnswer)Law<(\w+)(?:<\w+>)?>\(\s*\\\.(?:\w+\.)*?(?:(\w+)\.)?(\w+)\b(?!\.)"
 
 
 def action_cases(text: str) -> list[str]:
@@ -54,6 +60,38 @@ def names_failure(case: str, tests: str) -> bool:
     return re.search(r"\b" + case + r"\b(?:\.failure\b|\([^{};]*?\.failure\b)", tests) is not None
 
 
+def answering_cases(text: str) -> list[str]:
+    """The fallible cases, and those named after a failure that carry its message."""
+    failed = [
+        case for case in action_cases(text)
+        if case.endswith("Failed") and re.search(r"^\s*case " + case + r"\(", text, re.M)
+    ]
+    return fallible_cases(text) + failed
+
+
+def children(text: str) -> dict[str, set[str]]:
+    """The features each child action name leads to."""
+    found: dict[str, set[str]] = {}
+    for name, feature in re.findall(CHILD, text):
+        found.setdefault(name, set()).add(feature)
+    return found
+
+
+def has_law(feature: str, case: str, tests: str, parts: dict[str, set[str]]) -> bool:
+    return any(
+        answer == case and (feature in parts.get(child, ()) if child else owner == feature)
+        for owner, child, answer in re.findall(LAW, tests)
+    )
+
+
+def law_findings(lawless: set[str], exempt: dict[str, str]) -> list[str]:
+    return (
+        [f"{name}: no shared rule covers this answer, add a ChangeLaw, ReloadLaw or StaleAnswerLaw case" for name in sorted(lawless - set(exempt))]
+        + [f"{name}: covered or gone, remove it from law-exempt.json" for name in sorted(set(exempt) - lawless)]
+        + [f"{name}: law-exempt.json gives no reason" for name, reason in sorted(exempt.items()) if not reason.strip()]
+    )
+
+
 def tracked(pattern: str) -> list[Path]:
     out = subprocess.check_output(["git", "ls-files", pattern], cwd=ROOT, text=True)
     return [ROOT / p for p in out.split("\n") if p and (ROOT / p).exists()]
@@ -66,7 +104,11 @@ def main() -> int:
         tests[path.relative_to(ROOT).parts[1]] += path.read_text(errors="ignore") + "\n"
 
     everywhere = list(tests.values())
+    parts = children("\n".join(
+        path.read_text(errors="ignore") for path in tracked("Packages/*/Sources/*/Reducers/*.swift")
+    ))
     missing = []
+    lawless = set()
     for path in tracked("Packages/*/Sources/*/Reducers/*.swift"):
         text = path.read_text(errors="ignore")
         feature = re.search(r"struct (\w+Feature)\b", text)
@@ -77,6 +119,9 @@ def main() -> int:
         for case in action_cases(text):
             if not re.search(r"[.\\]" + case + r"\b", body):
                 missing.append(f"{feature.group(1)}.{case}")
+        for case in answering_cases(text):
+            if not has_law(feature.group(1), case, body, parts):
+                lawless.add(f"{feature.group(1)}.{case}")
         for case in fallible_cases(text):
             if not names_failure(case, body or "\n".join(everywhere)):
                 missing.append(f"{feature.group(1)}.{case}.failure")
@@ -89,11 +134,15 @@ def main() -> int:
         print(f"baseline now {len(kept)} cases")
         return 0
 
+    laws = law_findings(lawless, json.loads(LAW_EXEMPT.read_text()))
+    for finding in laws:
+        print(finding)
     new = [m for m in missing if m not in known]
     for m in new:
         print(f"{m}: no test names this {'failure' if m.endswith('.failure') else 'action'}")
     if new:
         print(f"Action coverage: {len(new)} untested action(s)")
+    if new or laws:
         return 1
     print(f"Action coverage: clean ({len(known & set(missing))} baselined)")
     return 0

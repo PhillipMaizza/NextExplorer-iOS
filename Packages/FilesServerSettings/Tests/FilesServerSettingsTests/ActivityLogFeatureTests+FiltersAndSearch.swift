@@ -244,6 +244,7 @@ extension ActivityLogFeatureTests {
     func aFailedClearKeepsTheListAndShowsTheError() async {
         var state = loadedState()
         state.events = [event("1")]
+        state.clearPhase = .confirming
         let store = makeStore(state, clear: { throw FilesClientError.server(statusCode: 500) })
 
         await store.send(.clearConfirmed) { $0.clearPhase = .running }

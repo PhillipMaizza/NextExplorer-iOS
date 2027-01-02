@@ -74,6 +74,7 @@ extension BrowseClipboardTests {
             }
         case .delete:
             await store.send(.delete(.deleteConfirmed(permanent: false))) {
+                $0.delete.deletingIDs = [landed.id]
                 $0.delete.phase = .idle
                 $0.isPerformingFileAction = true
             }
@@ -114,7 +115,8 @@ extension BrowseClipboardTests {
                 clearsClipboard: false
             )
         case .delete, .keptDelete:
-            await store.receive(\.delete.deleteResponse.failure) {
+            await store.receive(\.delete.deleteResponse) {
+                $0.delete.deletingIDs = []
                 $0.delete.inFlight = []
                 $0.isPerformingFileAction = false
             }
