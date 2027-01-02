@@ -214,7 +214,7 @@ extension ShareUploadFeatureTests {
             let announcements = LockIsolated<[String]>([])
             let store = store(
                 defaults: UploadDefaults(folderPath: SampleName.photos),
-                clock: ImmediateClock(),
+                clock: RecordingClock(),
                 deferredCount: 2,
                 announcements: announcements
             )

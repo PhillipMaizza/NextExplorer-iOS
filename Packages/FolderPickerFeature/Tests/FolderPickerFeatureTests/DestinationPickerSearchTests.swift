@@ -266,7 +266,7 @@ struct DestinationPickerSearchTests: DestinationPickerTestHelpers {
         )
         state.phase = .loaded
         let store = TestStore(initialState: state) { DestinationPickerFeature() } withDependencies: {
-            $0.continuousClock = ImmediateClock()
+            $0.continuousClock = RecordingClock()
             $0.filesClient.search = { _, _, _, limit in
                 limits.withValue { $0.append(limit) }
                 return []
