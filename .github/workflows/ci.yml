@@ -67,8 +67,9 @@ jobs:
       - name: Self check the platform filter
         run: python3 Scripts/test_ci_platforms.py
 
-      - name: Self check the file times, dependency pin and UI test scripts
+      - name: Self check the file times, dependency pin, package scheme and UI test scripts
         run: |
+          python3 Scripts/test_package_scheme.py
           python3 Scripts/test_ci_restore_mtimes.py
           python3 Scripts/test_sync_package_pins.py
           python3 Scripts/test_ci_ui_tests.py
