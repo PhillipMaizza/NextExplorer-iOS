@@ -260,29 +260,26 @@ extension FilesClientLiveTests {
 
         @Test
         func evictionNeverDeletesTheSlotItWasAskedToProtect() throws {
-            let item = FileItem(
-                name: "huge-\(TestID.name()).mkv",
-                path: "Evict",
-                dateModified: MockDate.date,
-                size: 600_000_000,
-                kind: TestKind.mkv
-            )
-            let slot = FilesService.previewCacheDirectory(for: item, namespace: FilesService.rawDownloadCacheNamespace)
+            let cachesRoot = FileManager.default.temporaryDirectory
+                .appendingPathComponent("preview-protect-\(TestID.name())", isDirectory: true)
+            let slot = cachesRoot.appendingPathComponent(CacheLayout.previewCacheName, isDirectory: true)
+                .appendingPathComponent(FilesService.rawDownloadCacheNamespace, isDirectory: true)
+                .appendingPathComponent(TestID.name(), isDirectory: true)
             try FileManager.default.createDirectory(at: slot, withIntermediateDirectories: true)
-            let fileURL = slot.appendingPathComponent(item.name)
+            let fileURL = slot.appendingPathComponent(TestFile.photo)
             FileManager.default.createFile(atPath: fileURL.path, contents: nil)
             let handle = try FileHandle(forWritingTo: fileURL)
             try handle.truncate(atOffset: UInt64(FilesService.previewCacheMaxBytes) + 1)
             try handle.close()
-            defer { try? FileManager.default.removeItem(at: slot) }
+            defer { try? FileManager.default.removeItem(at: cachesRoot) }
 
-            FilesService.evictPreviewCacheIfNeeded(protecting: slot)
+            FilesService.evictPreviewCacheIfNeeded(protecting: slot, in: cachesRoot)
             #expect(
                 FileManager.default.fileExists(atPath: fileURL.path),
                 "the file just downloaded must survive even when it alone exceeds the budget"
             )
 
-            FilesService.evictPreviewCacheIfNeeded()
+            FilesService.evictPreviewCacheIfNeeded(in: cachesRoot)
             #expect(!FileManager.default.fileExists(atPath: fileURL.path))
         }
 
