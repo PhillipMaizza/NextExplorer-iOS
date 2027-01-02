@@ -33,7 +33,7 @@ let package = Package(
         ),
         .testTarget(
             name: "FilesMediaPlayerTests",
-            dependencies: ["FilesMediaPlayer"],
+            dependencies: ["FilesMediaPlayer", "Localization"],
             swiftSettings: [.swiftLanguageMode(.v6)]
         ),
     ]

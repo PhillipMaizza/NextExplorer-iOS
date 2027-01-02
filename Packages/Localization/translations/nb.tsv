@@ -1078,6 +1078,7 @@ offline.selectionTitle	Ha tilgjengelig frakoblet
 offline.selectionEmpty	Denne mappen er tom
 offline.selectionLoadFailed	Kunne ikke laste denne mappen.
 offline.selectionEstimate	Beregnet nedlasting
+offline.selectionAtLeast	Minst %@
 offline.selectionDownload	Last ned
 offline.selectionInsufficientSpace	Ikke nok ledig plass på denne enheten
 offline.resyncRow	Oppdater frakoblede filer
@@ -1252,6 +1253,7 @@ clientCertificate.errorInvalidFile	Dette er ikke en gyldig .p12- eller .pfx-sert
 clientCertificate.errorNoIdentity	Denne filen har ingen privatnøkkel. Eksporter sertifikatet sammen med nøkkelen.
 clientCertificate.errorStorage	Kunne ikke lagre sertifikatet på denne enheten.
 clientCertificate.errorUnreadable	Kunne ikke lese den filen.
+clientCertificate.errorTooLarge	Filen er for stor til å være et sertifikat.
 clientCertificate.errorRemove	Kunne ikke fjerne sertifikatet fra denne enheten.
 clientCertificate.removeTitle	Fjerne sertifikatet?
 clientCertificate.removeMessage	NextExplorer slutter å vise det frem for %@. Hvis serveren krever ett, kan ikke appen koble til før du legger til et sertifikat igjen.

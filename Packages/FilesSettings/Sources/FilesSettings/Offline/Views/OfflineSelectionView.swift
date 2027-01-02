@@ -141,7 +141,7 @@ struct OfflineSelectionView: View {
                 Text(L10n.Offline.selectionEstimate)
                     .type(.body3(.regular), style: .secondary)
                 Spacer()
-                Text(estimateText)
+                Text(store.state.estimateText)
                     .type(.body2(.semibold), style: .primaryOnSurface)
                     .monospacedDigit()
                     .multilineTextAlignment(.trailing)
@@ -156,11 +156,6 @@ struct OfflineSelectionView: View {
         }
         .padding(.horizontal, .space16)
         .padding(.vertical, .space8)
-    }
-
-    private var estimateText: String {
-        let size = FileSizeFormat.string(store.estimatedBytes)
-        return store.isEstimating ? L10n.ellipsized(size) : size
     }
 }
 

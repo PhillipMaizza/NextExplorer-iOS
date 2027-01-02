@@ -27,6 +27,7 @@ public struct ClientCertificateFeature {
         case noIdentity
         case storage
         case unreadable
+        case tooLarge
         case removal
 
         init(_ error: ClientCertificateImportError) {
@@ -108,7 +109,7 @@ public struct ClientCertificateFeature {
 
         var isFileDead: Bool {
             guard let failure, failure.isDeadFile else { return false }
-            return failure != .unreadable || pendingFile == nil
+            return ![.unreadable, .tooLarge].contains(failure) || pendingFile == nil
         }
 
         var canInstall: Bool {
@@ -152,9 +153,8 @@ public struct ClientCertificateFeature {
         case chooseFileButtonTapped
         case fileImporterPresentationChanged(Bool)
         case filePicked(URL)
-        case fileLoaded(PendingFile?)
+        case fileLoaded(Result<PendingFile, PickedFileError>)
         case passphraseChanged(String)
-        case discardFileButtonTapped
         case installButtonTapped
         case installResponse(Result<ClientCertificateSummary, ClientCertificateImportError>)
         case removeButtonTapped
@@ -172,7 +172,6 @@ public struct ClientCertificateFeature {
 
     private enum CancelID {
         case readFile
-        case install
     }
 
     @Dependency(\.clientCertificateClient) var clientCertificateClient
@@ -211,17 +210,23 @@ public struct ClientCertificateFeature {
                 state.presentation = nil
                 let pickedFile = pickedFile
                 return .run { send in
-                    let data = await pickedFile.read(url, Constants.maxFileBytes)
-                    await send(.fileLoaded(data.map { PendingFile(name: url.lastPathComponent, data: $0) }))
+                    do {
+                        let data = try await pickedFile.read(url, Constants.maxFileBytes)
+                        await send(.fileLoaded(.success(PendingFile(name: url.lastPathComponent, data: data))))
+                    } catch {
+                        await send(.fileLoaded(.failure(error as? PickedFileError ?? .unreadable)))
+                    }
                 }
                 .cancellable(id: CancelID.readFile, cancelInFlight: true)
 
-            case let .fileLoaded(file):
-                guard !state.isImporting else { return .none }
-                guard let file else {
-                    state.importPhase = .failed(.unreadable)
-                    return .none
-                }
+            case .fileLoaded where state.isImporting:
+                return .none
+
+            case let .fileLoaded(.failure(error)):
+                state.importPhase = .failed(error == .tooLarge ? .tooLarge : .unreadable)
+                return .none
+
+            case let .fileLoaded(.success(file)):
                 state.clearPending()
                 state.pendingFile = file
                 return .none
@@ -232,13 +237,6 @@ public struct ClientCertificateFeature {
                     state.importPhase = .idle
                 }
                 return .none
-
-            case .discardFileButtonTapped:
-                // An import in flight finishes in the keychain whatever happens here, so the sheet
-                // waits for it rather than pretending it was abandoned.
-                guard !state.isImporting else { return .none }
-                state.clearPending()
-                return .cancel(id: CancelID.install)
 
             case .installButtonTapped:
                 guard let file = state.pendingFile, !state.isImporting else { return .none }
@@ -255,7 +253,6 @@ public struct ClientCertificateFeature {
                         await send(.installResponse(.failure(.storage)))
                     }
                 }
-                .cancellable(id: CancelID.install, cancelInFlight: true)
 
             case let .installResponse(.success(summary)):
                 state.status = .installed(summary)

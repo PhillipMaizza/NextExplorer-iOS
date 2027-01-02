@@ -766,6 +766,7 @@ offline.selectionTitle	오프라인으로 유지
 offline.selectionEmpty	이 폴더는 비어 있습니다
 offline.selectionLoadFailed	이 폴더를 불러오지 못했습니다.
 offline.selectionEstimate	예상 다운로드 크기
+offline.selectionAtLeast	최소 %@
 offline.selectionDownload	다운로드
 offline.selectionInsufficientSpace	이 기기에 여유 공간이 부족합니다
 offline.resyncRow	오프라인 파일 업데이트
@@ -934,6 +935,7 @@ clientCertificate.errorInvalidFile	유효한 .p12 또는 .pfx 인증서 파일�
 clientCertificate.errorNoIdentity	이 파일에는 개인 키가 없습니다. 인증서를 키와 함께 내보내세요.
 clientCertificate.errorStorage	이 기기에 인증서를 저장할 수 없습니다.
 clientCertificate.errorUnreadable	파일을 읽을 수 없습니다.
+clientCertificate.errorTooLarge	인증서로 사용하기에는 파일이 너무 큽니다.
 clientCertificate.removeTitle	인증서를 제거할까요?
 clientCertificate.removeMessage	NextExplorer가 더 이상 %@에 이 인증서를 제시하지 않습니다. 서버에서 인증서를 요구하면 인증서를 다시 추가할 때까지 앱이 연결할 수 없습니다.
 clientCertificate.removeConfirm	제거

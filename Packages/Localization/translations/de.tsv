@@ -789,6 +789,7 @@ offline.selectionTitle	Offline behalten
 offline.selectionEmpty	Dieser Ordner ist leer
 offline.selectionLoadFailed	Dieser Ordner konnte nicht geladen werden.
 offline.selectionEstimate	Geschätzter Download
+offline.selectionAtLeast	Mindestens %@
 offline.selectionDownload	Herunterladen
 offline.selectionInsufficientSpace	Nicht genügend freier Speicher auf diesem Gerät
 offline.resyncRow	Offline-Dateien aktualisieren
@@ -963,6 +964,7 @@ clientCertificate.errorInvalidFile	Das ist keine gültige .p12- oder .pfx-Zertif
 clientCertificate.errorNoIdentity	Diese Datei enthält keinen privaten Schlüssel. Exportiere das Zertifikat zusammen mit seinem Schlüssel.
 clientCertificate.errorStorage	Das Zertifikat konnte auf diesem Gerät nicht gespeichert werden.
 clientCertificate.errorUnreadable	Die Datei konnte nicht gelesen werden.
+clientCertificate.errorTooLarge	Diese Datei ist zu groß für ein Zertifikat.
 clientCertificate.removeTitle	Zertifikat entfernen?
 clientCertificate.removeMessage	NextExplorer legt es %@ nicht mehr vor. Verlangt dieser Server eines, kann die App keine Verbindung herstellen, bis du wieder ein Zertifikat hinzufügst.
 clientCertificate.removeConfirm	Entfernen

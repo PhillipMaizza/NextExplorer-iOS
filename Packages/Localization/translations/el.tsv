@@ -1078,6 +1078,7 @@ offline.selectionTitle	Διατήρηση εκτός σύνδεσης
 offline.selectionEmpty	Αυτός ο φάκελος είναι κενός
 offline.selectionLoadFailed	Δεν ήταν δυνατή η φόρτωση αυτού του φακέλου.
 offline.selectionEstimate	Εκτιμώμενη λήψη
+offline.selectionAtLeast	Τουλάχιστον %@
 offline.selectionDownload	Λήψη
 offline.selectionInsufficientSpace	Δεν υπάρχει αρκετός ελεύθερος χώρος σε αυτήν τη συσκευή
 offline.resyncRow	Ενημέρωση αρχείων εκτός σύνδεσης
@@ -1252,6 +1253,7 @@ clientCertificate.errorInvalidFile	Αυτό δεν είναι έγκυρο αρ�
 clientCertificate.errorNoIdentity	Αυτό το αρχείο δεν έχει ιδιωτικό κλειδί. Εξαγάγετε το πιστοποιητικό μαζί με το κλειδί του.
 clientCertificate.errorStorage	Δεν ήταν δυνατή η αποθήκευση του πιστοποιητικού σε αυτήν τη συσκευή.
 clientCertificate.errorUnreadable	Δεν ήταν δυνατή η ανάγνωση αυτού του αρχείου.
+clientCertificate.errorTooLarge	Αυτό το αρχείο είναι πολύ μεγάλο για πιστοποιητικό.
 clientCertificate.errorRemove	Δεν ήταν δυνατή η αφαίρεση του πιστοποιητικού από αυτήν τη συσκευή.
 clientCertificate.removeTitle	Αφαίρεση πιστοποιητικού;
 clientCertificate.removeMessage	Το NextExplorer θα σταματήσει να το παρουσιάζει στο %@. Αν αυτός ο διακομιστής απαιτεί πιστοποιητικό, η εφαρμογή δεν μπορεί να συνδεθεί μέχρι να προσθέσετε ξανά πιστοποιητικό.

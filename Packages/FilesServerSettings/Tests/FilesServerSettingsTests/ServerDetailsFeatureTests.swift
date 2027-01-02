@@ -254,9 +254,11 @@ struct ServerDetailsFeatureTests {
         let store = TestStore(initialState: makeState()) {
             ServerDetailsFeature()
         } withDependencies: {
-            $0.pickedFile.read = { url, maxBytes in url == file && maxBytes == ServerDetailsFeature.maxLogoSourceBytes
-                ? encoded
-                : nil
+            $0.pickedFile.read = { url, maxBytes in
+                guard url == file, maxBytes == ServerDetailsFeature.maxLogoSourceBytes else {
+                    throw PickedFileError.unreadable
+                }
+                return encoded
             }
         }
 
@@ -271,7 +273,7 @@ struct ServerDetailsFeatureTests {
         let store = TestStore(initialState: makeState()) {
             ServerDetailsFeature()
         } withDependencies: {
-            $0.pickedFile.read = { _, _ in nil }
+            $0.pickedFile.read = { _, _ in throw PickedFileError.unreadable }
         }
         let missing = URL(fileURLWithPath: "/picked/" + TestID.name())
 

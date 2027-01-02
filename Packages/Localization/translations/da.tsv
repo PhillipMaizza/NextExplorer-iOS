@@ -1078,6 +1078,7 @@ offline.selectionTitle	Behold offline
 offline.selectionEmpty	Denne mappe er tom
 offline.selectionLoadFailed	Denne mappe kunne ikke indlæses.
 offline.selectionEstimate	Anslået download
+offline.selectionAtLeast	Mindst %@
 offline.selectionDownload	Download
 offline.selectionInsufficientSpace	Ikke nok ledig plads på denne enhed
 offline.resyncRow	Opdater offlinefiler
@@ -1252,6 +1253,7 @@ clientCertificate.errorInvalidFile	Dette er ikke en gyldig .p12- eller .pfx-cert
 clientCertificate.errorNoIdentity	Denne fil har ingen privat nøgle. Eksportér certifikatet sammen med dets nøgle.
 clientCertificate.errorStorage	Certifikatet kunne ikke gemmes på denne enhed.
 clientCertificate.errorUnreadable	Filen kunne ikke læses.
+clientCertificate.errorTooLarge	Filen er for stor til at være et certifikat.
 clientCertificate.errorRemove	Certifikatet kunne ikke fjernes fra denne enhed.
 clientCertificate.removeTitle	Fjern certifikat?
 clientCertificate.removeMessage	NextExplorer holder op med at fremvise det for %@. Hvis serveren kræver et, kan appen ikke oprette forbindelse, før du tilføjer et certifikat igen.

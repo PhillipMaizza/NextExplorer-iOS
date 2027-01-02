@@ -877,6 +877,7 @@ offline.selectionTitle	الاحتفاظ دون اتصال
 offline.selectionEmpty	هذا المجلد فارغ
 offline.selectionLoadFailed	تعذّر تحميل هذا المجلد.
 offline.selectionEstimate	التنزيل المقدّر
+offline.selectionAtLeast	%@ على الأقل
 offline.selectionDownload	تنزيل
 offline.selectionInsufficientSpace	لا توجد مساحة خالية كافية على هذا الجهاز
 offline.resyncRow	تحديث الملفات دون اتصال
@@ -1079,6 +1080,7 @@ clientCertificate.errorInvalidFile	هذا ليس ملف شهادة .p12 أو .pf
 clientCertificate.errorNoIdentity	لا يحتوي هذا الملف على مفتاح خاص. صدّر الشهادة مع مفتاحها.
 clientCertificate.errorStorage	تعذّر حفظ الشهادة على هذا الجهاز.
 clientCertificate.errorUnreadable	تعذّرت قراءة هذا الملف.
+clientCertificate.errorTooLarge	هذا الملف كبير جدًا على أن يكون شهادة.
 clientCertificate.removeTitle	إزالة الشهادة؟
 clientCertificate.removeMessage	سيتوقف NextExplorer عن تقديمها إلى %@. إذا كان هذا الخادم يتطلب شهادة، فلن يتمكن التطبيق من الاتصال حتى تضيف شهادة مرة أخرى.
 clientCertificate.removeConfirm	إزالة

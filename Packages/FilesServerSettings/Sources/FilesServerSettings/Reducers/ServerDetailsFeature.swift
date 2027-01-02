@@ -162,7 +162,7 @@ public struct ServerDetailsFeature {
             case let .logoFileChosen(url):
                 let pickedFile = pickedFile
                 return .run(priority: .userInitiated) { send in
-                    let data = await pickedFile.read(url, ServerDetailsFeature.maxLogoSourceBytes)
+                    let data = try? await pickedFile.read(url, ServerDetailsFeature.maxLogoSourceBytes)
                     await send(Self.logoResult(data.flatMap(PlatformImage.init(data:))))
                 }
 

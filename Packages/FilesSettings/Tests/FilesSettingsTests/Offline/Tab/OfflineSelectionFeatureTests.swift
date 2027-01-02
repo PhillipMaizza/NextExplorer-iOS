@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import FilesClient
 @testable import FilesSettings
+import FilesSupport
 import Foundation
 import Localization
 import Testing
@@ -196,10 +197,14 @@ struct OfflineSelectionFeatureTests {
         #expect(metadataPaths.value == [TestFolder.docs])
     }
 
-    @Test
-    func aFolderWhoseSizeCannotBeFetchedStopsCalculatingAndCountsAsZero() async {
-        let store = makeStore { $0.filesClient.fetchMetadata = { _, _ in
-            throw FilesClientError.server(statusCode: 500)
+    @Test("A folder whose size is not known makes the estimate a minimum", arguments: [true, false])
+    func aFolderWhoseSizeIsUnknownStopsCalculating(isAnswered: Bool) async {
+        let store = makeStore { $0.filesClient.fetchMetadata = { _, path in
+            guard isAnswered else { throw FilesClientError.server(statusCode: 500) }
+            return FileMetadata(
+                path: path, name: path, kind: FileItem.directoryKind, size: 0,
+                dateModified: MockDate.date, dateCreated: MockDate.date
+            )
         } }
         let docs = folder(TestFolder.docs)
 
@@ -210,6 +215,7 @@ struct OfflineSelectionFeatureTests {
         await store.receive(\.folderSizeResponse) { $0.estimatingPaths = [] }
         #expect(!store.state.isEstimating)
         #expect(store.state.estimatedBytes == 0)
+        #expect(store.state.estimateText == L10n.Offline.selectionAtLeast(FileSizeFormat.string(0)))
         #expect(store.state.canConfirm)
     }
 

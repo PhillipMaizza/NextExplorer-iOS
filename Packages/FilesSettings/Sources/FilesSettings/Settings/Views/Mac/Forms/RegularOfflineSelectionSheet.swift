@@ -165,7 +165,7 @@ struct RegularOfflineSelectionSheet: View {
             Text(L10n.Offline.selectionEstimate)
                 .type(.body3(.regular))
                 .foregroundStyle(Color.secondaryDS)
-            Text(estimateText)
+            Text(store.state.estimateText)
                 .type(.body3(.semibold))
                 .foregroundStyle(Color.regularChromeText)
                 .monospacedDigit()
@@ -178,11 +178,6 @@ struct RegularOfflineSelectionSheet: View {
             return L10n.Common.loading
         }
         return store.folderSizes[item.id].map(FileSizeFormat.string)
-    }
-
-    private var estimateText: String {
-        let size = FileSizeFormat.string(store.estimatedBytes)
-        return store.isEstimating ? L10n.ellipsized(size) : size
     }
 }
 

@@ -207,12 +207,12 @@ private struct VLCTrackMenu: View {
             Menu {
                 if audioTracks.count > 1 {
                     Picker(L10n.Media.audioTrack, selection: audioBinding) {
-                        ForEach(audioTracks) { Text($0.name).tag($0.id) }
+                        ForEach(audioTracks) { Text($0.title).tag($0.id) }
                     }
                 }
                 if subtitleTracks.contains(where: { $0.id >= 0 }) {
                     Picker(L10n.Media.subtitles, selection: subtitleBinding) {
-                        ForEach(subtitleTracks) { Text($0.name).tag($0.id) }
+                        ForEach(subtitleTracks) { Text($0.title).tag($0.id) }
                     }
                 }
             } label: {

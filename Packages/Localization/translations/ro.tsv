@@ -808,6 +808,7 @@ offline.selectionTitle	Păstrează offline
 offline.selectionEmpty	Acest dosar este gol
 offline.selectionLoadFailed	Acest dosar nu a putut fi încărcat.
 offline.selectionEstimate	Descărcare estimată
+offline.selectionAtLeast	Cel puțin %@
 offline.selectionDownload	Descarcă
 offline.selectionInsufficientSpace	Spațiu liber insuficient pe acest dispozitiv
 offline.resyncRow	Actualizează fișierele offline
@@ -992,6 +993,7 @@ clientCertificate.errorInvalidFile	Acesta nu este un fișier de certificat .p12 
 clientCertificate.errorNoIdentity	Acest fișier nu conține o cheie privată. Exportă certificatul împreună cu cheia sa.
 clientCertificate.errorStorage	Certificatul nu a putut fi salvat pe acest dispozitiv.
 clientCertificate.errorUnreadable	Fișierul nu a putut fi citit.
+clientCertificate.errorTooLarge	Fișierul este prea mare pentru un certificat.
 clientCertificate.removeTitle	Elimini certificatul?
 clientCertificate.removeMessage	NextExplorer nu îl va mai prezenta serverului %@. Dacă serverul cere unul, aplicația nu se poate conecta până nu adaugi din nou un certificat.
 clientCertificate.removeConfirm	Elimină

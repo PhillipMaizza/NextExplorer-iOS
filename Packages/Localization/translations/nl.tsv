@@ -789,6 +789,7 @@ offline.selectionTitle	Offline bewaren
 offline.selectionEmpty	Deze map is leeg
 offline.selectionLoadFailed	Deze map kon niet worden geladen.
 offline.selectionEstimate	Geschatte download
+offline.selectionAtLeast	Minstens %@
 offline.selectionDownload	Downloaden
 offline.selectionInsufficientSpace	Onvoldoende vrije ruimte op dit apparaat
 offline.resyncRow	Offlinebestanden bijwerken
@@ -963,6 +964,7 @@ clientCertificate.errorInvalidFile	Dit is geen geldig .p12- of .pfx-certificaatb
 clientCertificate.errorNoIdentity	Dit bestand bevat geen privésleutel. Exporteer het certificaat samen met de sleutel.
 clientCertificate.errorStorage	Kan het certificaat niet opslaan op dit apparaat.
 clientCertificate.errorUnreadable	Kan dat bestand niet lezen.
+clientCertificate.errorTooLarge	Dat bestand is te groot voor een certificaat.
 clientCertificate.removeTitle	Certificaat verwijderen?
 clientCertificate.removeMessage	NextExplorer toont het niet meer aan %@. Als die server er een vereist, kan de app geen verbinding maken totdat je opnieuw een certificaat toevoegt.
 clientCertificate.removeConfirm	Verwijderen

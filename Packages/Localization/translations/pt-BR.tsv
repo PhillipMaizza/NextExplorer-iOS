@@ -984,6 +984,7 @@ offline.selectionTitle	Manter offline
 offline.selectionEmpty	Esta pasta está vazia
 offline.selectionLoadFailed	Não foi possível carregar esta pasta.
 offline.selectionEstimate	Download estimado
+offline.selectionAtLeast	Pelo menos %@
 offline.selectionDownload	Baixar
 offline.selectionInsufficientSpace	Espaço livre insuficiente neste dispositivo
 offline.resyncRow	Atualizar arquivos offline
@@ -1148,6 +1149,7 @@ clientCertificate.errorInvalidFile	Este não é um arquivo de certificado .p12 o
 clientCertificate.errorNoIdentity	Este arquivo não tem chave privada. Exporte o certificado junto com a chave correspondente.
 clientCertificate.errorStorage	Não foi possível salvar o certificado neste dispositivo.
 clientCertificate.errorUnreadable	Não foi possível ler esse arquivo.
+clientCertificate.errorTooLarge	Esse arquivo é grande demais para ser um certificado.
 clientCertificate.errorRemove	Não foi possível remover o certificado deste dispositivo.
 clientCertificate.removeTitle	Remover o certificado?
 clientCertificate.removeMessage	O NextExplorer deixará de apresentá-lo a %@. Se esse servidor exigir um, o app não conseguirá se conectar até você adicionar um certificado novamente.

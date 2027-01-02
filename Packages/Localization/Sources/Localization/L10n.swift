@@ -335,6 +335,7 @@ public enum L10n {
         public static var errorNoIdentity: String { tr("clientCertificate.errorNoIdentity") }
         public static var errorRemove: String { tr("clientCertificate.errorRemove") }  // "Couldn’t remove the certificate from this device."
         public static var errorStorage: String { tr("clientCertificate.errorStorage") }  // "Couldn’t save the certificate on this device."
+        public static var errorTooLarge: String { tr("clientCertificate.errorTooLarge") }  // "That file is too large to be a certificate."
         public static var errorUnreadable: String { tr("clientCertificate.errorUnreadable") }  // "Couldn’t read that file."
         public static var errorWrongPassword: String { tr("clientCertificate.errorWrongPassword") }  // "That password doesn’t unlock this file."
         public static var expiredWarning: String { tr("clientCertificate.expiredWarning") }
@@ -1015,6 +1016,7 @@ public enum L10n {
         public static var rowWaitingForNetwork: String { tr("offline.rowWaitingForNetwork") }  // "Waiting for network"
         public static var sectionSavedEarlier: String { tr("offline.sectionSavedEarlier") }  // "Saved earlier"
         public static var sectionTitle: String { tr("offline.sectionTitle") }  // "Offline"
+        public static func selectionAtLeast(_ a0: CVarArg) -> String { tr("offline.selectionAtLeast", a0) }
         public static var selectionDownload: String { tr("offline.selectionDownload") }  // "Download"
         public static var selectionEmpty: String { tr("offline.selectionEmpty") }  // "This folder is empty"
         public static var selectionEstimate: String { tr("offline.selectionEstimate") }  // "Estimated download"

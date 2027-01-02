@@ -1054,6 +1054,7 @@ offline.selectionTitle	Simpan offline
 offline.selectionEmpty	Folder ini kosong
 offline.selectionLoadFailed	Folder ini tidak dapat dimuat.
 offline.selectionEstimate	Perkiraan unduhan
+offline.selectionAtLeast	Setidaknya %@
 offline.selectionDownload	Unduh
 offline.selectionInsufficientSpace	Ruang kosong di perangkat ini tidak cukup
 offline.resyncRow	Perbarui file offline
@@ -1222,6 +1223,7 @@ clientCertificate.errorInvalidFile	Ini bukan file sertifikat .p12 atau .pfx yang
 clientCertificate.errorNoIdentity	File ini tidak memiliki kunci privat. Ekspor sertifikat bersama kuncinya.
 clientCertificate.errorStorage	Tidak dapat menyimpan sertifikat di perangkat ini.
 clientCertificate.errorUnreadable	Tidak dapat membaca file itu.
+clientCertificate.errorTooLarge	File itu terlalu besar untuk sebuah sertifikat.
 clientCertificate.errorRemove	Tidak dapat menghapus sertifikat dari perangkat ini.
 clientCertificate.removeTitle	Hapus sertifikat?
 clientCertificate.removeMessage	NextExplorer akan berhenti menyajikannya ke %@. Jika server itu memerlukannya, aplikasi tidak dapat terhubung sampai Anda menambahkan sertifikat lagi.

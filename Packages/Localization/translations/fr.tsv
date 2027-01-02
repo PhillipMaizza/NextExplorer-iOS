@@ -789,6 +789,7 @@ offline.selectionTitle	Garder hors ligne
 offline.selectionEmpty	Ce dossier est vide
 offline.selectionLoadFailed	Ce dossier n’a pas pu être chargé.
 offline.selectionEstimate	Téléchargement estimé
+offline.selectionAtLeast	Au moins %@
 offline.selectionDownload	Télécharger
 offline.selectionInsufficientSpace	Espace libre insuffisant sur cet appareil
 offline.resyncRow	Mettre à jour les fichiers hors ligne
@@ -963,6 +964,7 @@ clientCertificate.errorInvalidFile	Ce n’est pas un fichier de certificat .p12 
 clientCertificate.errorNoIdentity	Ce fichier ne contient pas de clé privée. Exportez le certificat avec sa clé.
 clientCertificate.errorStorage	Impossible d’enregistrer le certificat sur cet appareil.
 clientCertificate.errorUnreadable	Impossible de lire ce fichier.
+clientCertificate.errorTooLarge	Ce fichier est trop volumineux pour être un certificat.
 clientCertificate.removeTitle	Supprimer le certificat ?
 clientCertificate.removeMessage	NextExplorer ne le présentera plus à %@. Si ce serveur en exige un, l’app ne pourra pas se connecter tant que vous n’aurez pas ajouté un nouveau certificat.
 clientCertificate.removeConfirm	Supprimer

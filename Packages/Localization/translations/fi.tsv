@@ -1078,6 +1078,7 @@ offline.selectionTitle	Säilytä offline-käyttöön
 offline.selectionEmpty	Tämä kansio on tyhjä
 offline.selectionLoadFailed	Tätä kansiota ei voitu ladata.
 offline.selectionEstimate	Arvioitu lataus
+offline.selectionAtLeast	Vähintään %@
 offline.selectionDownload	Lataa
 offline.selectionInsufficientSpace	Tässä laitteessa ei ole tarpeeksi vapaata tilaa
 offline.resyncRow	Päivitä offline-tiedostot
@@ -1252,6 +1253,7 @@ clientCertificate.errorInvalidFile	Tämä ei ole kelvollinen .p12- tai .pfx-varm
 clientCertificate.errorNoIdentity	Tässä tiedostossa ei ole yksityistä avainta. Vie varmenne yhdessä sen avaimen kanssa.
 clientCertificate.errorStorage	Varmennetta ei voitu tallentaa tälle laitteelle.
 clientCertificate.errorUnreadable	Tuota tiedostoa ei voitu lukea.
+clientCertificate.errorTooLarge	Tiedosto on liian suuri varmenteeksi.
 clientCertificate.errorRemove	Varmennetta ei voitu poistaa tältä laitteelta.
 clientCertificate.removeTitle	Poistetaanko varmenne?
 clientCertificate.removeMessage	NextExplorer lakkaa esittämästä sitä palvelimelle %@. Jos kyseinen palvelin vaatii varmenteen, sovellus ei voi yhdistää, ennen kuin lisäät varmenteen uudelleen.

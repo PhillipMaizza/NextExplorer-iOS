@@ -766,6 +766,7 @@ offline.selectionTitle	オフラインで保持
 offline.selectionEmpty	このフォルダは空です
 offline.selectionLoadFailed	このフォルダを読み込めませんでした。
 offline.selectionEstimate	推定ダウンロード量
+offline.selectionAtLeast	%@以上
 offline.selectionDownload	ダウンロード
 offline.selectionInsufficientSpace	このデバイスの空き容量が足りません
 offline.resyncRow	オフラインファイルを更新
@@ -934,6 +935,7 @@ clientCertificate.errorInvalidFile	有効な .p12または .pfx 証明書ファ�
 clientCertificate.errorNoIdentity	このファイルには秘密鍵が含まれていません。証明書を鍵と一緒に書き出してください。
 clientCertificate.errorStorage	このデバイスに証明書を保存できませんでした。
 clientCertificate.errorUnreadable	ファイルを読み込めませんでした。
+clientCertificate.errorTooLarge	このファイルは証明書としては大きすぎます。
 clientCertificate.removeTitle	証明書を削除しますか？
 clientCertificate.removeMessage	NextExplorer は%@にこの証明書を提示しなくなります。サーバーが証明書を必要とする場合、証明書を再度追加するまでアプリは接続できません。
 clientCertificate.removeConfirm	削除

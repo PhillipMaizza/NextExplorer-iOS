@@ -1078,6 +1078,7 @@ offline.selectionTitle	Megtartás offline
 offline.selectionEmpty	Ez a mappa üres
 offline.selectionLoadFailed	Ezt a mappát nem sikerült betölteni.
 offline.selectionEstimate	Becsült letöltés
+offline.selectionAtLeast	Legalább %@
 offline.selectionDownload	Letöltés
 offline.selectionInsufficientSpace	Nincs elég szabad hely ezen az eszközön
 offline.resyncRow	Offline fájlok frissítése
@@ -1252,6 +1253,7 @@ clientCertificate.errorInvalidFile	Ez nem érvényes .p12 vagy .pfx tanúsítvá
 clientCertificate.errorNoIdentity	Ebben a fájlban nincs privát kulcs. Exportálja a tanúsítványt a kulcsával együtt.
 clientCertificate.errorStorage	A tanúsítványt nem sikerült elmenteni ezen az eszközön.
 clientCertificate.errorUnreadable	Ezt a fájlt nem sikerült beolvasni.
+clientCertificate.errorTooLarge	Ez a fájl túl nagy ahhoz, hogy tanúsítvány legyen.
 clientCertificate.errorRemove	A tanúsítványt nem sikerült eltávolítani erről az eszközről.
 clientCertificate.removeTitle	Eltávolítja a tanúsítványt?
 clientCertificate.removeMessage	A NextExplorer nem mutatja be többé a(z) %@ szervernek. Ha az a szerver megköveteli, az alkalmazás nem tud csatlakozni, amíg újra hozzá nem ad egy tanúsítványt.

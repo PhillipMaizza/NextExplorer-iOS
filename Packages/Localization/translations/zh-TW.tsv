@@ -766,6 +766,7 @@ offline.selectionTitle	保留離線副本
 offline.selectionEmpty	此資料夾是空的
 offline.selectionLoadFailed	無法載入此資料夾。
 offline.selectionEstimate	預估下載量
+offline.selectionAtLeast	至少 %@
 offline.selectionDownload	下載
 offline.selectionInsufficientSpace	此裝置的可用空間不足
 offline.resyncRow	更新離線檔案
@@ -934,6 +935,7 @@ clientCertificate.errorInvalidFile	這不是有效的 .p12 或 .pfx 憑證檔案
 clientCertificate.errorNoIdentity	此檔案沒有私密金鑰。請將憑證連同金鑰一起匯出。
 clientCertificate.errorStorage	無法在此裝置上儲存憑證。
 clientCertificate.errorUnreadable	無法讀取該檔案。
+clientCertificate.errorTooLarge	該檔案過大，不可能是憑證。
 clientCertificate.removeTitle	要移除憑證嗎？
 clientCertificate.removeMessage	NextExplorer 將不再向 %@ 出示此憑證。若該伺服器要求憑證，在你重新加入憑證之前，App 將無法連線。
 clientCertificate.removeConfirm	移除

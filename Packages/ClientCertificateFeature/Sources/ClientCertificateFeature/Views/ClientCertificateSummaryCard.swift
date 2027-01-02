@@ -73,7 +73,7 @@ public struct ClientCertificateExpiryWarning: View {
 extension ClientCertificateFeature.Failure {
     var isDeadFile: Bool {
         switch self {
-        case .invalidFile, .noIdentity, .unreadable: true
+        case .invalidFile, .noIdentity, .unreadable, .tooLarge: true
         case .wrongPassword, .storage, .removal: false
         }
     }
@@ -85,6 +85,7 @@ extension ClientCertificateFeature.Failure {
         case .noIdentity: L10n.ClientCertificate.errorNoIdentity
         case .storage: L10n.ClientCertificate.errorStorage
         case .unreadable: L10n.ClientCertificate.errorUnreadable
+        case .tooLarge: L10n.ClientCertificate.errorTooLarge
         case .removal: L10n.ClientCertificate.errorRemove
         }
     }

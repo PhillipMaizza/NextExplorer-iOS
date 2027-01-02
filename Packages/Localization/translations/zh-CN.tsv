@@ -766,6 +766,7 @@ offline.selectionTitle	保留离线副本
 offline.selectionEmpty	此文件夹为空
 offline.selectionLoadFailed	无法加载此文件夹。
 offline.selectionEstimate	预计下载量
+offline.selectionAtLeast	至少 %@
 offline.selectionDownload	下载
 offline.selectionInsufficientSpace	此设备的可用空间不足
 offline.resyncRow	更新离线文件
@@ -934,6 +935,7 @@ clientCertificate.errorInvalidFile	这不是有效的 .p12 或 .pfx 证书文件
 clientCertificate.errorNoIdentity	此文件没有私钥。请将证书连同私钥一起导出。
 clientCertificate.errorStorage	无法在此设备上保存证书。
 clientCertificate.errorUnreadable	无法读取该文件。
+clientCertificate.errorTooLarge	该文件过大，不可能是证书。
 clientCertificate.removeTitle	要移除证书吗？
 clientCertificate.removeMessage	NextExplorer 将不再向 %@ 出示此证书。如果该服务器要求证书，在你重新添加证书之前，App 将无法连接。
 clientCertificate.removeConfirm	移除

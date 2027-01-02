@@ -1054,6 +1054,7 @@ offline.selectionTitle	เก็บไว้ใช้ออฟไลน์
 offline.selectionEmpty	โฟลเดอร์นี้ว่างเปล่า
 offline.selectionLoadFailed	ไม่สามารถโหลดโฟลเดอร์นี้ได้
 offline.selectionEstimate	ขนาดดาวน์โหลดโดยประมาณ
+offline.selectionAtLeast	อย่างน้อย %@
 offline.selectionDownload	ดาวน์โหลด
 offline.selectionInsufficientSpace	พื้นที่ว่างบนอุปกรณ์เครื่องนี้ไม่เพียงพอ
 offline.resyncRow	อัปเดตไฟล์ออฟไลน์
@@ -1222,6 +1223,7 @@ clientCertificate.errorInvalidFile	นี่ไม่ใช่ไฟล์ใบ
 clientCertificate.errorNoIdentity	ไฟล์นี้ไม่มีคีย์ส่วนตัว ส่งออกใบรับรองพร้อมกับคีย์ของใบรับรอง
 clientCertificate.errorStorage	ไม่สามารถบันทึกใบรับรองบนอุปกรณ์เครื่องนี้ได้
 clientCertificate.errorUnreadable	ไม่สามารถอ่านไฟล์นั้นได้
+clientCertificate.errorTooLarge	ไฟล์นี้ใหญ่เกินไปสำหรับใบรับรอง
 clientCertificate.errorRemove	ไม่สามารถนำใบรับรองออกจากอุปกรณ์เครื่องนี้ได้
 clientCertificate.removeTitle	นำใบรับรองออกหรือไม่
 clientCertificate.removeMessage	NextExplorer จะหยุดแสดงใบรับรองนี้ให้ %@ หากเซิร์ฟเวอร์นั้นต้องการ แอปจะเชื่อมต่อไม่ได้จนกว่าคุณจะเพิ่มใบรับรองอีกครั้ง

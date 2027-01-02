@@ -3,9 +3,14 @@ import DependenciesMacros
 import Foundation
 import NXTFoundation
 
+public enum PickedFileError: Error, Equatable, Sendable {
+    case tooLarge
+    case unreadable
+}
+
 @DependencyClient
 public struct PickedFileClient: Sendable {
-    public var read: @Sendable (_ url: URL, _ maxBytes: Int?) async -> Data?
+    public var read: @Sendable (_ url: URL, _ maxBytes: Int?) async throws -> Data
 }
 
 extension PickedFileClient: DependencyKey {
@@ -17,11 +22,11 @@ extension PickedFileClient: DependencyKey {
             }
         }
         if let maxBytes {
-            guard let size = url.fileByteCount, size <= Int64(maxBytes) else {
-                return nil
-            }
+            guard let size = url.fileByteCount else { throw PickedFileError.unreadable }
+            guard size <= Int64(maxBytes) else { throw PickedFileError.tooLarge }
         }
-        return try? Data(contentsOf: url)
+        guard let data = try? Data(contentsOf: url) else { throw PickedFileError.unreadable }
+        return data
     })
     public static let testValue = PickedFileClient()
 }
