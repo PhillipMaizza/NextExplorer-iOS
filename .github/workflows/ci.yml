@@ -46,41 +46,37 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Check the tests are deterministic
+      # Every self test there is, found by name: a list by hand once left one out.
+      - name: Self check the scripts
         run: |
-          python3 Scripts/test_check_test_determinism.py
-          python3 Scripts/check-test-determinism.py
+          set -euo pipefail
+          for TEST in Scripts/test_*.py; do
+            echo "${TEST}"
+            python3 "${TEST}"
+          done
+
+      - name: Check the tests are deterministic
+        run: python3 Scripts/check-test-determinism.py
 
       - name: Check the house rules on the branch
-        run: |
-          python3 Scripts/test_check_house_rules.py
-          python3 Scripts/test_written_rules.py
-          python3 Scripts/check-house-rules.py --base origin/main
+        run: python3 Scripts/check-house-rules.py --base origin/main
 
-      - name: Check the action coverage and the critical translations
+      - name: Check the action coverage, the critical translations and the app configuration
         run: |
-          python3 Scripts/test_check_action_coverage.py
+          python3 Scripts/check-app-config.py
           python3 Scripts/check-action-coverage.py
-          python3 Scripts/test_check_critical_translations.py
           python3 Scripts/check-critical-translations.py
 
-      - name: Self check the platform filter
-        run: python3 Scripts/test_ci_platforms.py
-
-      - name: Self check the file times, pin, scheme, simulator, cache and UI test scripts
+      - name: Check the workflows
+        env:
+          ACTIONLINT_VERSION: "1.7.12"
+          ACTIONLINT_SHA256: "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8"
         run: |
-          python3 Scripts/test_package_scheme.py
-          python3 Scripts/test_ci_simulator_id.py
-          python3 Scripts/test_ci_superseded_caches.py
-          python3 Scripts/test_ci_restore_mtimes.py
-          python3 Scripts/test_sync_package_pins.py
-          python3 Scripts/test_ci_ui_tests.py
-
-      # Their scripts never build, so a change to them alone skips the macOS jobs: check them here.
-      - name: Self check the changelog and localization scripts
-        run: |
-          python3 Scripts/test_gen_changelog.py
-          python3 Scripts/test_gen_l10n.py
+          set -euo pipefail
+          curl -sSfL "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz" -o "${RUNNER_TEMP}/actionlint.tar.gz"
+          echo "${ACTIONLINT_SHA256}  ${RUNNER_TEMP}/actionlint.tar.gz" | sha256sum -c -
+          tar -xzf "${RUNNER_TEMP}/actionlint.tar.gz" -C "${RUNNER_TEMP}" actionlint
+          "${RUNNER_TEMP}/actionlint"
 
       - name: Compare
         id: diff
@@ -221,7 +217,7 @@ jobs:
       # * no coverage instrumentation (the app scheme turns it on by default).
       - name: Build package tests
         run: |
-          xcodebuild build-for-testing \
+          Scripts/build-without-warnings.sh build-for-testing \
             -workspace PackageTests.xcworkspace \
             -scheme PackageTests \
             -destination "id=${SIM_UDID}" \
@@ -245,16 +241,18 @@ jobs:
             -enableCodeCoverage NO
 
       # Runs after the package tests, on the same DerivedData, destination and workspace, so it
-      # reuses every module they compiled and only builds the app target.
-      - name: Build app
+      # reuses every module they compiled and only builds the app and its UI tests. Those run
+      # elsewhere (ui-tests.yml); compiling them here catches one that no longer fits the app.
+      - name: Build app and UI tests
         run: |
-          xcodebuild build \
+          Scripts/build-without-warnings.sh build-for-testing \
             -workspace PackageTests.xcworkspace \
             -scheme NextExplorer \
             -destination "id=${SIM_UDID}" \
             -derivedDataPath "${DERIVED_DATA}" \
             -clonedSourcePackagesDirPath "${SPM_CHECKOUTS}" \
             -onlyUsePackageVersionsFromResolvedFile \
+            -enableCodeCoverage NO \
             CLANG_COVERAGE_MAPPING=NO \
             CODE_SIGNING_ALLOWED=NO
 
@@ -305,6 +303,17 @@ jobs:
             echo "RELEASE_CACHE=${RUNNER_TEMP}/ReleaseCompilationCache"
           } >> "${GITHUB_ENV}"
 
+      # The iPhone job lints too, but a change to Mac only files skips that job.
+      - name: Install SwiftFormat and SwiftLint
+        if: needs.changes.outputs.ios != 'true'
+        uses: ./.github/actions/install-lint-tools
+
+      - name: Lint a Mac only change
+        if: needs.changes.outputs.ios != 'true'
+        run: |
+          swiftformat . --lint
+          swiftlint lint --strict --quiet --baseline .swiftlint-baseline.json
+
       - name: Restore SwiftPM checkouts
         uses: actions/cache/restore@v6
         with:
@@ -338,7 +347,7 @@ jobs:
       # downloads, AppKit views). Packages first, for the same reason as in Build and test.
       - name: Test packages on macOS
         run: |
-          xcodebuild test \
+          Scripts/build-without-warnings.sh test \
             -workspace PackageTests.xcworkspace \
             -scheme PackageTests \
             -destination 'platform=macOS' \
@@ -372,7 +381,7 @@ jobs:
       # keep it on the shipped dependency versions.
       - name: Build macOS app (Release)
         run: |
-          xcodebuild build \
+          Scripts/build-without-warnings.sh build \
             -project NextExplorer.xcodeproj \
             -scheme NextExplorer \
             -configuration Release \
