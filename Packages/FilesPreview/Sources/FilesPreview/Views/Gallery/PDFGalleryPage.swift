@@ -122,6 +122,7 @@
             .overlay(alignment: .topLeading) { pageLabel }
             .background(Color.backgroundPrimary)
             .task(id: ParseRequest(fileURL: fileURL, count: parseCount)) {
+                guard case .loading = phase else { return }
                 let url = fileURL
                 let parsed = await Task.detached(priority: .userInitiated) {
                     PDFDocument(url: url).map(PDFDocumentBox.init)

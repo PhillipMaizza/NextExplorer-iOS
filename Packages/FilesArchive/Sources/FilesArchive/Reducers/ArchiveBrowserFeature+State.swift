@@ -1,8 +1,33 @@
 import CoreModels
 import FilesArchiveReader
 import FilesSupport
+import Foundation
 
 extension ArchiveBrowserFeature.State {
+    var crumbs: [String] {
+        [archive.name] + path + (entry.map { [($0.path as NSString).lastPathComponent] } ?? [])
+    }
+
+    var isAtRoot: Bool {
+        path.isEmpty && entry == nil
+    }
+
+    var canExtract: Bool {
+        source == .server && openedIndex.map { !files[$0].isEncrypted } ?? true
+    }
+
+    var extractPaths: [String]? {
+        entry.map { [$0.path] } ?? (path.isEmpty ? nil : [inside])
+    }
+
+    var highlightedEntry: ArchiveListingEntry? {
+        entries.first { $0.path == highlightedPath }
+    }
+
+    func highlight(movedBy step: Int) -> String? {
+        TableCursor.moved(from: highlightedPath, by: step, in: entries.map(\.path))
+    }
+
     var tableItems: [FileItem] {
         FileItem.sorted(entries.map(\.fileItem), by: sortOption, direction: sortDirection)
     }

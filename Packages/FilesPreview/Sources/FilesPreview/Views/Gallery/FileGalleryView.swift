@@ -139,7 +139,7 @@ public struct FileGalleryView: View {
                                 onToggleBars: toggleControls
                             )
                             .modifier(PagePreviewFallback(item: item, serverURL: serverURL))
-                            .modifier(PreviewZoomKeys(isEnabled: screen.usesPadDesign && item.id == selection))
+                            .modifier(PreviewZoomKeys(isEnabled: item.id == selection))
                             .containerRelativeFrame([.horizontal, .vertical])
                             .clipped()
                         }
@@ -258,6 +258,10 @@ public struct FileGalleryView: View {
                 .hidesNavigationBar(areControlsHidden)
                 .hidesBottomBar(areControlsHidden)
                 .statusBarHidden(areControlsHidden)
+                .accessibilityAction(.escape, onDismiss)
+            #if os(iOS)
+                .background { GalleryKeys(page: pageIndex, onClose: onDismiss) }
+            #endif
         }
         #if os(iOS)
         .preferredColorScheme(isOnBlack ? .dark : nil)

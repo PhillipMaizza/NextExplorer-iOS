@@ -3,6 +3,7 @@
     import CoreModels
     import DesignSystem
     import FilesArchive
+    import FilesSupport
     import FilesTextViewer
     import Localization
     import SwiftUI
@@ -148,16 +149,22 @@
         private var imageContent: some View {
             if isGIF {
                 ZoomableScrollView { AnimatedImageView(fileURL: fileURL) }
+                    .accessibilityLabel(fileName)
             } else {
-                AsyncImage(url: fileURL) { phase in
-                    switch phase {
-                    case let .success(image):
-                        ZoomableScrollView { image.resizable().scaledToFit() }
-                    case .failure:
-                        PreviewErrorView(message: L10n.Gallery.loadFailed)
-                    default:
-                        DSSpinner()
-                    }
+                let fileURL = fileURL
+                let maxPixelDimension = ImageGalleryPage.maxDecodePixelDimension
+                GalleryFetchedPage(isNear: true, failureMessage: L10n.Gallery.loadFailed) {
+                    let image = await Task.detached {
+                        ImageDownsampling.image(
+                            from: fileURL,
+                            maxPixelDimension: maxPixelDimension
+                        )
+                    }.value
+                    guard let image else { throw CocoaError(.fileReadCorruptFile) }
+                    return image
+                } content: { image in
+                    ZoomableScrollView { Image(platformImage: image).resizable().scaledToFit() }
+                        .accessibilityLabel(fileName)
                 }
             }
         }

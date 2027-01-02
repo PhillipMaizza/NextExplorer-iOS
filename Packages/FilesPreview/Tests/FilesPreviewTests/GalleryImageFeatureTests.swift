@@ -67,7 +67,7 @@ struct GalleryImageFeatureTests {
             $0.connectivity = ConnectivityClient(isOnline: { true }, events: { AsyncStream { $0.finish() } })
             $0.imageStream.frames = { _, target in
                 asked.withValue { $0.append(target) }
-                return AsyncStream { continuation in
+                return AsyncThrowingStream { continuation in
                     continuation.yield(rough)
                     continuation.yield(sharp)
                     continuation.finish()
@@ -120,5 +120,42 @@ struct GalleryImageFeatureTests {
             $0.phase = .loading
             $0.attempt = 1
         }
+    }
+
+    @Test("Swiping back to a photo that was still sharpening starts its download again")
+    func anInterruptedStreamResumes() async throws {
+        let rough = try #require(PlatformImageRenderer.image(size: .init(width: 2, height: 2), opaque: true) { _ in })
+        let sharp = try #require(PlatformImageRenderer.image(size: .init(width: 4, height: 4), opaque: true) { _ in })
+        let state = GalleryImageFeature.State(phase: .streaming(rough), loadedSignature: photo.cacheSignature)
+        let store = makeStore(state) {
+            $0.connectivity = ConnectivityClient(isOnline: { true }, events: { AsyncStream { $0.finish() } })
+            $0.imageStream.frames = { _, _ in
+                AsyncThrowingStream { continuation in
+                    continuation.yield(sharp)
+                    continuation.finish()
+                }
+            }
+        }
+        await store.send(load())
+        await store.receive(\.phaseChanged) { $0.phase = .streaming(sharp) }
+        await store.receive(\.phaseChanged) { $0.phase = .loaded(sharp) }
+    }
+
+    @Test("A download that breaks off is fetched whole instead of showing half a photo as final")
+    func aTruncatedStreamFallsBackToTheFile() async throws {
+        let rough = try #require(PlatformImageRenderer.image(size: .init(width: 2, height: 2), opaque: true) { _ in })
+        let store = makeStore {
+            $0.connectivity = ConnectivityClient(isOnline: { true }, events: { AsyncStream { $0.finish() } })
+            $0.imageStream.frames = { _, _ in
+                AsyncThrowingStream { continuation in
+                    continuation.yield(rough)
+                    continuation.finish(throwing: URLError(.networkConnectionLost))
+                }
+            }
+            $0.filesClient.previewFile = { _, _ in throw FilesClientError.offline }
+        }
+        await store.send(load()) { $0.loadedSignature = photo.cacheSignature }
+        await store.receive(\.phaseChanged) { $0.phase = .streaming(rough) }
+        await store.receive(\.phaseChanged) { $0.phase = .loadFailure(FilesClientError.offline) }
     }
 }

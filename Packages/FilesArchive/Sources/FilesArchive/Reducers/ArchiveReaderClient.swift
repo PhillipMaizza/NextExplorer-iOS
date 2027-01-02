@@ -45,6 +45,7 @@ extension ArchiveReaderClient: DependencyKey {
                     name: first,
                     isDirectory: false,
                     size: Int64(entry.size),
+                    isEncrypted: entry.isEncrypted,
                     dateModified: entry.dateModified
                 ))
             } else if folders[first] == nil {

@@ -5,9 +5,10 @@ import Foundation
 
 @DependencyClient
 struct ImageStreamClient: Sendable {
-    var frames: @Sendable (_ url: URL, _ maxPixelDimension: CGFloat) -> AsyncStream<PlatformImage> = { _, _ in
-        AsyncStream { $0.finish() }
-    }
+    var frames: @Sendable (_ url: URL, _ maxPixelDimension: CGFloat)
+        -> AsyncThrowingStream<PlatformImage, any Error> = { _, _ in
+            AsyncThrowingStream { $0.finish() }
+        }
 }
 
 extension ImageStreamClient: DependencyKey {

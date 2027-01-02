@@ -13,6 +13,7 @@
         var text = ArchiveEntryText.loading
         var loadText: () async -> Void = {}
         @ViewBuilder let openWith: (ArchiveBrowserFeature.Source) -> OpenWith
+        var onRetry: (() -> Void)?
         let onStep: (Int) -> Void
         let onPick: (ArchiveListingEntry) -> Void
 
@@ -44,7 +45,12 @@
             case .loading:
                 DSSpinner()
             case let .failed(message):
-                FileSummaryView(item: file.fileItem, message: message)
+                FileSummaryView(item: file.fileItem, message: message) {
+                    if let onRetry {
+                        Button(L10n.Common.retry, action: onRetry)
+                            .buttonStyle(.ds(.primary))
+                    }
+                }
             case let .loaded(url):
                 ArchiveEntryBody(
                     item: file.fileItem,

@@ -19,6 +19,7 @@ public struct ArchiveBrowserFeature {
         var levels: [String: [ArchiveListingEntry]] = [:]
         var phase: DataPhase = .idle
         var entry: OpenedEntry?
+        var highlightedPath: String?
         var thumbnails: [String: ArchiveThumbnail] = [:]
         var thumbnailOrder: [String] = []
         var sortOption = SortOption.name
@@ -36,22 +37,6 @@ public struct ArchiveBrowserFeature {
 
         var entries: [ArchiveListingEntry] {
             levels[inside] ?? []
-        }
-
-        var crumbs: [String] {
-            [archive.name] + path + (entry.map { [($0.path as NSString).lastPathComponent] } ?? [])
-        }
-
-        var isAtRoot: Bool {
-            path.isEmpty && entry == nil
-        }
-
-        var canExtract: Bool {
-            source == .server && openedIndex.map { !files[$0].isEncrypted } ?? true
-        }
-
-        var extractPaths: [String]? {
-            entry.map { [$0.path] } ?? (path.isEmpty ? nil : [inside])
         }
     }
 
@@ -87,6 +72,8 @@ public struct ArchiveBrowserFeature {
         case backButtonTapped
         case sortColumnTapped(SortOption)
         case fileOpened(ArchiveListingEntry)
+        case highlightMoved(by: Int)
+        case highlightOpened
         case stepped(Int)
         case entryResponse(path: String, Result<URL, Failure>)
         case thumbnailRequested(ArchiveListingEntry)
@@ -141,8 +128,16 @@ public struct ArchiveBrowserFeature {
                 state.phase = .failed(failure.message)
                 return .none
 
+            case let .highlightMoved(step):
+                state.highlightedPath = state.highlight(movedBy: step)
+                return .none
+
+            case .highlightOpened:
+                return state.highlightedEntry.map { .send(.fileOpened($0)) } ?? .none
+
             case let .folderOpened(name):
                 state.entry = nil
+                state.highlightedPath = nil
                 state.path.append(name)
                 return .merge(.cancel(id: CancelID.entry), loadLevel(&state))
 

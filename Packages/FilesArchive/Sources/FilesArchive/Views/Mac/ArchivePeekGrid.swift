@@ -7,33 +7,51 @@
     struct ArchivePeekGrid: View {
         let entries: [ArchiveListingEntry]
         var thumbnails: [String: ArchiveThumbnail] = [:]
+        var highlightedPath: String?
         var loadThumbnail: (ArchiveListingEntry) async -> Void = { _ in }
         let onOpen: (ArchiveListingEntry) -> Void
 
         var body: some View {
-            ScrollView {
-                LazyVGrid(
-                    columns: Array(
-                        repeating: GridItem(.flexible(), spacing: .space16),
-                        count: MacPeekMetrics.columns
-                    ),
-                    spacing: .space16
-                ) {
-                    ForEach(entries) { entry in
-                        Button {
-                            onOpen(entry)
-                        } label: {
-                            ArchivePeekTile(
-                                entry: entry,
-                                thumbnail: thumbnails[entry.path]?.image,
-                                loadThumbnail: { await loadThumbnail(entry) }
-                            )
+            ScrollViewReader { proxy in
+                ScrollView { grid }
+                    .onChange(of: highlightedPath) { _, path in
+                        if let path {
+                            proxy.scrollTo(path)
                         }
-                        .buttonStyle(.plain)
                     }
-                }
-                .padding(.space24)
             }
+        }
+
+        private var grid: some View {
+            LazyVGrid(
+                columns: Array(
+                    repeating: GridItem(.flexible(), spacing: .space16),
+                    count: MacPeekMetrics.columns
+                ),
+                spacing: .space16
+            ) {
+                ForEach(entries) { entry in
+                    Button {
+                        onOpen(entry)
+                    } label: {
+                        ArchivePeekTile(
+                            entry: entry,
+                            thumbnail: thumbnails[entry.path]?.image,
+                            loadThumbnail: { await loadThumbnail(entry) }
+                        )
+                    }
+                    .buttonStyle(.plain)
+                    .overlay {
+                        RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
+                            .strokeBorder(Color.accent, lineWidth: .borderWidthFocused)
+                            .padding(-.space4)
+                            .opacity(entry.path == highlightedPath ? 1 : 0)
+                    }
+                    .accessibilityAddTraits(entry.path == highlightedPath ? .isSelected : [])
+                    .id(entry.path)
+                }
+            }
+            .padding(.space24)
         }
     }
 
