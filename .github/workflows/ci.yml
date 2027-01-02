@@ -67,10 +67,11 @@ jobs:
       - name: Self check the platform filter
         run: python3 Scripts/test_ci_platforms.py
 
-      - name: Self check the file times, dependency pin, package scheme, simulator and UI test scripts
+      - name: Self check the file times, pin, scheme, simulator, cache and UI test scripts
         run: |
           python3 Scripts/test_package_scheme.py
           python3 Scripts/test_ci_simulator_id.py
+          python3 Scripts/test_ci_superseded_caches.py
           python3 Scripts/test_ci_restore_mtimes.py
           python3 Scripts/test_sync_package_pins.py
           python3 Scripts/test_ci_ui_tests.py
@@ -402,3 +403,30 @@ jobs:
             !${{ env.DERIVED_DATA }}/Logs
             !${{ env.DERIVED_DATA }}/Index.noindex
           key: deriveddata-mac-xcode${{ steps.xcode.outputs.version }}-${{ hashFiles('**/Package.resolved') }}-${{ github.sha }}
+
+  # After the saves, so a newer copy exists before an older one goes. Its own job, because only this
+  # one may delete caches.
+  delete-superseded-caches:
+    name: Delete superseded caches
+    needs: [build-and-test, mac-build-and-test]
+    if: always() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout scripts
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: Scripts
+
+      - name: Delete all but the newest of each
+        run: |
+          set -euo pipefail
+          gh cache list --ref refs/heads/main --limit 100 --json id,key,createdAt > caches.json
+          python3 Scripts/ci-superseded-caches.py < caches.json | while read -r ID; do
+            gh cache delete "${ID}"
+          done
