@@ -23,8 +23,9 @@ class TreeRuleTests(unittest.TestCase):
 
     def test_every_allowance_says_why(self):
         for rule in RULES:
-            for file, reason in rule.allowed.items():
+            for file, (count, reason) in rule.allowed.items():
                 with self.subTest(f"{rule.name} {file}"):
+                    self.assertGreater(count, 0)
                     self.assertGreater(len(reason), 5)
 
     def test_previews_mocks_tests_and_comments_are_not_read(self):
@@ -40,7 +41,7 @@ class TreeRuleTests(unittest.TestCase):
                 self.assertEqual(names(bad, path), [])
 
     def test_a_shipped_view_whose_name_ends_in_preview_is_read(self):
-        path = "Packages/FilesSupport/Sources/FilesSupport/Views/Mac/MacQuickLookPreview.swift"
+        path = "Packages/FilesSupport/Sources/FilesSupport/Views/Mac/SampleQuickLookPreview.swift"
         self.assertEqual(names(".sensoryFeedback(.success, trigger: a)", path), ["sensory feedback"])
 
     def test_code_after_a_link_in_a_string_is_read(self):
@@ -53,10 +54,11 @@ class TreeRuleTests(unittest.TestCase):
         line = "methods = (try? container.decodeIfPresent([Method].self, forKey: .methods)) ?? []"
         self.assertEqual(names(line), [])
 
-    def test_an_unused_allowance_fails(self):
-        rule = Rule("sample", "bad", "message", hit="bad", fine="good", allowed={"Gone.swift": "a reason"})
-        found = findings({SOURCE: "good"}, rules=(rule,))
-        self.assertEqual(found, ["Gone.swift: no longer needs its allowance for 'sample'"])
+    def test_an_allowance_covers_exactly_the_hits_it_names(self):
+        rule = Rule("sample", "bad", "message", hit="bad", fine="good", allowed={"SampleFeature.swift": (1, "a reason")})
+        self.assertEqual(findings({SOURCE: "bad"}, rules=(rule,)), [])
+        self.assertEqual(len(findings({SOURCE: "bad\nbad"}, rules=(rule,))), 3)
+        self.assertEqual(findings({SOURCE: "good"}, rules=(rule,)), ["SampleFeature.swift: 'sample' allows 1 here, only 0 left; lower it"])
 
     def test_reading_nothing_fails(self):
         self.assertIn("tree rules: no source file was read", findings({"README.md": ""}))

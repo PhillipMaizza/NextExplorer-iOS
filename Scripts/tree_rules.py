@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Rules over the whole tree, each one the cheapest check that would have caught a bug this app had.
 
-Every rule is a line pattern with the files it reads, the message a hit prints, and the files that may
-break it with the reason. A rule whose files are gone, or an allowance nothing needs any more, fails too,
-so neither can rot. Previews, mocks and generated code are not read. check-house-rules.py --base runs
+Every rule is a line pattern with the files it reads, the message a hit prints, and how often a file may
+break it, with the reason. One hit more in such a file fails, and so does an allowance that is higher than
+needed, so neither can rot. Previews, mocks and generated code are not read. check-house-rules.py --base runs
 them on a commit and --files on the working tree; python3 Scripts/tree_rules.py runs them here.
 """
 import pathlib
@@ -55,9 +55,9 @@ RULES = (
         fine="state.items = IdentifiedArrayOf.firstWins(page.items)",
         skips=r"/Views/",
         allowed={
-            "FilePermissions.swift": "the scopes are an enum's cases",
-            "LocalizationOverride.swift": "the app's own list of languages",
-            "ShareUploadFeature+State.swift": "keyed by position",
+            "FilePermissions.swift": (1, "the scopes are an enum's cases"),
+            "LocalizationOverride.swift": (2, "the app's own list of languages"),
+            "ShareUploadFeature+State.swift": (1, "keyed by position"),
         },
     ),
     Rule(
@@ -67,20 +67,19 @@ RULES = (
         hit="let pins = (try? store.pins()) ?? []",
         fine="let pins = try store.pins()",
         allowed={
-            "AppFeature+Lock.swift": "the next sign in locks what an unreadable launch missed",
-            "PendingLogouts.swift": "an unreadable keychain returned before; only a damaged value starts over",
-            "ClientIdentityStore.swift": "origins seen by this process are added; a damaged index starts over",
-            "AccountDefaultsStore.swift": "a damaged preference starts over",
-            "SavedEarlierDisk.swift": "an unreadable file returned nil before; only a damaged one starts over",
-            "LegacyCacheCleanup.swift": "deletes only what it lists",
-            "FilesService+PreviewCacheEviction.swift": "deletes only what it lists",
-            "ProtectedCacheDirectory.swift": "deletes only what it lists",
-            "FileSystemHelpers.swift": "callers delete only what it lists",
-            "OfflineCache.swift": "readers only; every write goes through storedRoots, which throws",
-            "LocalStorageFeature.swift": "a size on a settings page",
-            "ZoneOwners.swift": "names beside the rows, which show without them",
-            "SpotlightFeature.swift": "the wider search still answers",
-            "DestinationPickerFeature+Navigation.swift": "shortcuts beside the folder list, which reports its own failure",
+            "PendingLogouts.swift": (1, "an unreadable keychain returned before; only a damaged value starts over"),
+            "ClientIdentityStore.swift": (2, "origins seen by this process are added; a damaged index starts over"),
+            "AccountDefaultsStore.swift": (1, "a damaged preference starts over"),
+            "SavedEarlierDisk.swift": (1, "an unreadable file returned nil before; only a damaged one starts over"),
+            "LegacyCacheCleanup.swift": (1, "deletes only what it lists"),
+            "FilesService+PreviewCacheEviction.swift": (1, "deletes only what it lists"),
+            "ProtectedCacheDirectory.swift": (1, "deletes only what it lists"),
+            "FileSystemHelpers.swift": (1, "callers delete only what it lists"),
+            "OfflineCache.swift": (1, "readers only; every write goes through storedRoots, which throws"),
+            "LocalStorageFeature.swift": (2, "a size on a settings page"),
+            "ZoneOwners.swift": (1, "names beside the rows, which show without them"),
+            "SpotlightFeature.swift": (1, "the wider search still answers"),
+            "DestinationPickerFeature+Navigation.swift": (2, "shortcuts beside the folder list, which reports its own failure"),
         },
     ),
     Rule(
@@ -90,7 +89,7 @@ RULES = (
         hit="state.loadedAt = Date()",
         fine="state.loadedAt = date.now",
         reducers_only=True,
-        allowed={"BrowseOperationRevealFeature.swift": "tells two open folders' timers apart, never shown or compared"},
+        allowed={"BrowseOperationRevealFeature.swift": (1, "tells two open folders' timers apart, never shown or compared")},
     ),
     Rule(
         "test value from the preview",
@@ -106,14 +105,14 @@ RULES = (
         hit="let session = URLSession(configuration: .default)",
         fine="let (data, response) = try await networkClient.send(request)",
         allowed={
-            "ReplaceableSession.swift": "the home",
-            "LiveNetwork.swift": "the home",
-            "CookieStorageDependency.swift": "the cookie home",
-            "SessionCookieStore.swift": "the cookie home",
-            "LaunchMigrations.swift": "empties the jar older versions used",
-            "BackgroundUploader.swift": "the background session, which needs its own identifier",
-            "ProgressiveImageLoader.swift": "a delegate per picture, fed by the shared trust handler",
-            "ClientCertificateAssetLoader.swift": "video ranges through the client certificate",
+            "ReplaceableSession.swift": (4, "the home"),
+            "LiveNetwork.swift": (2, "the home"),
+            "CookieStorageDependency.swift": (2, "the cookie home"),
+            "SessionCookieStore.swift": (1, "the cookie home"),
+            "LaunchMigrations.swift": (1, "empties the jar older versions used"),
+            "BackgroundUploader.swift": (2, "the background session, which needs its own identifier"),
+            "ProgressiveImageLoader.swift": (2, "a delegate per picture, fed by the shared trust handler"),
+            "ClientCertificateAssetLoader.swift": (2, "video ranges through the client certificate"),
         },
     ),
     Rule(
@@ -123,10 +122,10 @@ RULES = (
         hit="willPerformHTTPRedirection response: HTTPURLResponse,",
         fine="didReceive challenge: URLAuthenticationChallenge,",
         allowed={
-            "URLSessionAuthDelegate.swift": "the home",
-            "BackgroundUploader.swift": "refuses every redirect of an upload",
-            "ProgressiveImageLoader.swift": "asks the home",
-            "ClientCertificateAssetLoader.swift": "asks the home",
+            "URLSessionAuthDelegate.swift": (1, "the home"),
+            "BackgroundUploader.swift": (1, "refuses every redirect of an upload"),
+            "ProgressiveImageLoader.swift": (1, "asks the home"),
+            "ClientCertificateAssetLoader.swift": (1, "asks the home"),
         },
     ),
     Rule(
@@ -136,9 +135,9 @@ RULES = (
         hit="components.queryItems = [URLQueryItem(name: path, value: item.path)]",
         fine="let url = try FilesService.url(base, items: [(path, item.path)])",
         allowed={
-            "LiveAuth.swift": "base64url values, which hold no +",
-            "SupportSettingsSection.swift": "a mail address, not a request",
-            "ThumbnailContentLoader.swift": "a date and a size, which hold no +",
+            "LiveAuth.swift": (1, "base64url values, which hold no +"),
+            "SupportSettingsSection.swift": (1, "a mail address, not a request"),
+            "ThumbnailContentLoader.swift": (1, "a date and a size, which hold no +"),
         },
     ),
     Rule(
@@ -154,7 +153,7 @@ RULES = (
         "copy through PlatformPasteboard, which keeps secrets off other devices and out of clipboard history",
         hit="UIPasteboard.general.string = token",
         fine="PlatformPasteboard.copy(token)",
-        allowed={"PlatformPasteboard.swift": "the home", "MacLocalFileClient.swift": "copies files for Finder"},
+        allowed={"PlatformPasteboard.swift": (3, "the home"), "MacLocalFileClient.swift": (2, "copies files for Finder")},
     ),
     Rule(
         "keychain sync",
@@ -184,8 +183,8 @@ RULES = (
         hit="let image = UIImage(data: data)",
         fine="let image = ImageDownsampling.image(from: data, maxPixelDimension: side)",
         allowed={
-            "MacOpenWithModel.swift": "printing needs every pixel",
-            "MacQuickLookPreview.swift": "a fallback for files Quick Look refused",
+            "MacOpenWithModel.swift": (1, "printing needs every pixel"),
+            "MacQuickLookPreview.swift": (1, "a fallback for files Quick Look refused"),
         },
     ),
     Rule(
@@ -195,10 +194,10 @@ RULES = (
         hit=".font(.system(size: 13))",
         fine=".font(.ds.body)",
         allowed={
-            "MacContextMenuItems.swift": "a symbol, sized with the row",
-            "ArchivePeekCard.swift": "a symbol",
-            "VLCPlaybackControls.swift": "symbols",
-            "TextThumbnailView.swift": "text drawn as a picture",
+            "MacContextMenuItems.swift": (1, "a symbol, sized with the row"),
+            "ArchivePeekCard.swift": (1, "a symbol"),
+            "VLCPlaybackControls.swift": (2, "symbols"),
+            "TextThumbnailView.swift": (1, "text drawn as a picture"),
         },
     ),
     Rule(
@@ -208,9 +207,9 @@ RULES = (
         hit=".foregroundStyle(.red)",
         fine=".foregroundStyle(Color.negativeText)",
         allowed={
-            "OfflinePadTable.swift": "a system swipe button",
-            "UserDetailTabs.swift": "a system swipe button",
-            "RemovableMenuButton.swift": "a system context menu",
+            "OfflinePadTable.swift": (1, "a system swipe button"),
+            "UserDetailTabs.swift": (1, "a system swipe button"),
+            "RemovableMenuButton.swift": (1, "a system context menu"),
         },
     ),
     Rule(
@@ -219,7 +218,7 @@ RULES = (
         "ignores Reduce Motion and the UI tests' speed; use a DS motion token",
         hit="withAnimation(.easeOut(duration: 0.2)) {",
         fine="withAnimation(.ds.standard) {",
-        allowed={"LoginFlood.swift": "checks Reduce Motion itself"},
+        allowed={"LoginFlood.swift": (1, "checks Reduce Motion itself")},
     ),
     Rule(
         "page dots",
@@ -267,18 +266,21 @@ def findings(sources, is_whole_tree=True, rules=RULES):
     shipped = {path: content for path, content in sources.items() if is_shipped(path)}
     found = ["tree rules: no source file was read"] if is_whole_tree and not shipped else []
     for rule in rules:
-        used = set()
+        hits = {}
         for path, content in sorted(shipped.items()):
-            if not rule.reads(path, content):
-                continue
-            name = path.rsplit("/", 1)[-1]
-            for number, line in rule.hits(content):
-                if name in rule.allowed:
-                    used.add(name)
-                else:
-                    found.append(f"{path}:{number}: {rule.name}: {rule.message}: {line}")
-        if is_whole_tree:
-            found += [f"{name}: no longer needs its allowance for '{rule.name}'" for name in sorted(set(rule.allowed) - used)]
+            if rule.reads(path, content):
+                name = path.rsplit("/", 1)[-1]
+                hits.setdefault(name, []).extend(f"{path}:{number}: {rule.name}: {rule.message}: {line}" for number, line in rule.hits(content))
+        for name, lines in hits.items():
+            count, _ = rule.allowed.get(name, (0, ""))
+            if len(lines) > count:
+                found += lines
+                if count:
+                    found.append(f"{name}: '{rule.name}' allows {count} here, there are {len(lines)}")
+        for name, (count, _) in sorted(rule.allowed.items()):
+            left = len(hits.get(name, []))
+            if left < count and (is_whole_tree or name in hits):
+                found.append(f"{name}: '{rule.name}' allows {count} here, only {left} left; lower it")
     return found
 
 
