@@ -96,6 +96,19 @@ struct OfflineSelectionFeatureTests {
         }
     }
 
+    @Test("A listing that names one item twice shows it once")
+    func aRepeatedItemIsListedOnce() async {
+        let note = file(TestFile.aText)
+        let result = listing([note, note])
+        let store = makeStore { $0.filesClient.browse = { _, _ in result } }
+
+        await store.send(.onAppear) { $0.phase = .loading }
+        await store.receive(\.itemsResponse.success) {
+            $0.phase = .loaded
+            $0.items = [note]
+        }
+    }
+
     @Test
     func retryAfterAFailedListingLoadsItAgain() async {
         let attempts = LockIsolated(0)

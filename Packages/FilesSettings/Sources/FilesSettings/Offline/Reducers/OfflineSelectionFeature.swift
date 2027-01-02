@@ -150,9 +150,7 @@ public struct OfflineSelectionFeature {
 
             case let .itemsResponse(.success(listing)):
                 state.phase = .loaded
-                state.items = IdentifiedArray(
-                    uniqueElements: FileItem.sortedAlphabetically(listing.items)
-                )
+                state.items = IdentifiedArrayOf.firstWins(FileItem.sortedAlphabetically(listing.items))
                 state.alreadyOfflineIDs = listing.alreadyOfflineIDs
                 if state.directoryPath.isEmpty {
                     state.locations = state.items.filter(\.isDirectory)
