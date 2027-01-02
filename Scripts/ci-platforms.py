@@ -47,6 +47,8 @@ CHECKED_FILES = {
     "Scripts/test_ci_ui_tests.py",
     "Scripts/test_package_scheme.py",
     "Scripts/test_ci_simulator_id.py",
+    "Scripts/ci-superseded-caches.py",
+    "Scripts/test_ci_superseded_caches.py",
     "Scripts/gen-changelog.py",
     "Scripts/test_gen_changelog.py",
     "Scripts/gen-l10n.py",
