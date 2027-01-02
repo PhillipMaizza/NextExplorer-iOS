@@ -285,7 +285,7 @@ uploads.completeMany#many	تم رفع %lld ملفًا
 uploads.completeMany#other	تم رفع %lld ملف
 uploads.failedGeneric	تعذّر رفع هذا الملف.
 uploads.clear	مسح
-uploads.emptyList	لا عمليات رفع بعد.
+uploads.emptyList	لا توجد عمليات رفع بعد.
 uploads.cancelAll	إلغاء جميع عمليات الرفع
 shared.navigationTitle	المشتركة
 shared.segmentByMe	بواسطتي

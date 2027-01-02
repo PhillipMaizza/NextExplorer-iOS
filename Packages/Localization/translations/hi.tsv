@@ -62,7 +62,7 @@ browse.scopeEverywhere	हर जगह
 browse.locations	स्थान
 browse.open	खोलें
 browse.actionGetInfo	जानकारी
-browse.actionPermissions	अनुमतियां
+browse.actionPermissions	अनुमतियाँ
 browse.actionRename	नाम बदलें
 browse.actionRefreshSize	आकार रीफ़्रेश करें
 browse.actionExtract	एक्सट्रैक्ट करें
@@ -203,7 +203,7 @@ uploads.reviewSameName	वही नाम
 uploads.reviewSameNameNote	कुछ फ़ाइलों का नाम एक जैसा है। एक का नाम बदलें या उसे हटाएँ।
 uploads.reviewSectionPath	फ़ोल्डर
 uploads.reviewTotal	कुल %@
-uploads.reviewChooseFolder	एक फ़ोल्डर चुनें
+uploads.reviewChooseFolder	फ़ोल्डर चुनें
 uploads.reviewUploadButton	अपलोड करें
 uploads.reviewPreparing	%lld तैयार हो रहा है…
 uploads.reviewAddMore	और फ़ाइलें जोड़ें
@@ -301,8 +301,8 @@ shared.directZip	ZIP डाउनलोड
 shared.directZipDetail	पूरा फ़ोल्डर एक ZIP फ़ाइल में
 shared.linkExpires	लिंक की समाप्ति
 shared.tomorrow	कल
-shared.inSevenDays	7 दिनों में
-shared.inThirtyDays	30 दिनों में
+shared.inSevenDays	7 दिन में
+shared.inThirtyDays	30 दिन में
 shared.inSixtyDays	60 दिनों में
 shared.endsOn	%@ को समाप्त
 shared.deleteMessage	लिंक तुरंत काम करना बंद कर देता है। फ़ाइल या फ़ोल्डर स्वयं प्रभावित नहीं होता।
@@ -372,7 +372,7 @@ editShare.keepEditing	संपादन जारी रखें
 thumbnailSettings.navigationTitle	थंबनेल
 thumbnailSettings.subtitle	नियंत्रित करें कि सर्वर हर क्लाइंट के लिए छवि थंबनेल कैसे बनाता है।
 thumbnailSettings.enable	थंबनेल बनाएँ
-thumbnailSettings.enableHelp	इसके बजाय हर जगह पूरी छवियां देने के लिए बंद करें।
+thumbnailSettings.enableHelp	इसके बजाय हर जगह पूरी छवियाँ देने के लिए बंद करें।
 thumbnailSettings.quality	गुणवत्ता
 thumbnailSettings.qualityHelp	उच्चतर बेहतर दिखता है और अधिक स्थान लेता है।
 thumbnailSettings.maxDimension	अधिकतम आयाम
@@ -448,7 +448,7 @@ settings.removeAllDownloadsConfirm	सभी हटाएँ
 settings.removeAllDownloadsMessage	इससे इस डिवाइस पर ऐप में रखे डाउनलोड हट जाते हैं। ऑफ़लाइन फ़ाइलें बनी रहती हैं और सर्वर पर सब कुछ बना रहता है।
 settings.clearCacheTitle	कैश साफ़ करें?
 settings.clearCacheConfirm	साफ़ करें
-settings.clearCacheMessage	यह इस खाते के ऑफ़लाइन उपयोग किए गए कैश किए गए प्रीव्यू, थंबनेल और सहेजी गई फ़ोल्डर सूचियां साफ़ करता है। अन्य खाते और सर्वर प्रभावित नहीं होते।
+settings.clearCacheMessage	यह इस खाते के ऑफ़लाइन उपयोग किए गए कैश किए गए प्रीव्यू, थंबनेल और सहेजी गई फ़ोल्डर सूचियाँ साफ़ करता है। अन्य खाते और सर्वर प्रभावित नहीं होते।
 settings.signOutAlertTitle	साइन आउट करें?
 settings.signOutMessage	आपको फिर से साइन इन करना होगा। इस खाते की ऑफ़लाइन फ़ाइलें और डाउनलोड इस डिवाइस से हटा दिए जाते हैं। सर्वर की फ़ाइलें बनी रहती हैं।
 settings.signOutButton	साइन आउट करें
@@ -492,9 +492,9 @@ fileInfo.rowLens	लेंस
 fileInfo.rowDateTaken	लिए जाने की तिथि
 fileInfo.rowDuration	अवधि
 fileInfo.partialScan	बहुत बड़ा फ़ोल्डर, इसका केवल एक भाग गिना गया।
-permissions.title	अनुमतियां
+permissions.title	अनुमतियाँ
 permissions.errorAccountName	केवल अक्षर, अंक, “.”, “-” और “_” का उपयोग करें, और किसी अक्षर, अंक या “_” से शुरू करें।
-permissions.titleFor	“%@” की अनुमतियां
+permissions.titleFor	“%@” की अनुमतियाँ
 permissions.sectionMode	मोड
 permissions.numericLabel	संख्यात्मक
 permissions.applyToEnclosed	संलग्न आइटम पर लागू करें
@@ -575,7 +575,7 @@ userManagement.errorEmailTaken	यह ईमेल पहले से उपय
 userManagement.errorPasswordTooShort	कम से कम %lld अक्षर उपयोग करें।
 userManagement.emptyListHint	किसी को इस सर्वर का एक्सेस देने के लिए उपयोगकर्ता बनाएँ।
 userDetail.sectionGeneralInfo	सामान्य जानकारी
-userDetail.sectionRoles	भूमिकाएँ और अनुमतियां
+userDetail.sectionRoles	भूमिकाएँ और अनुमतियाँ
 userDetail.sectionLocalPassword	स्थानीय पासवर्ड
 userDetail.sectionSSO	सिंगल साइन-ऑन
 userDetail.sectionAssignedVolumes	निर्दिष्ट वॉल्यूम
@@ -702,7 +702,7 @@ createShare.accessCustom	कस्टम
 createShare.fieldDate	तारीख
 filter.all	सभी प्रकार
 filter.folders	फ़ोल्डर
-filter.images	छवियां
+filter.images	छवियाँ
 filter.videos	वीडियो
 filter.audio	ऑडियो
 filter.documents	दस्तावेज़
@@ -764,7 +764,7 @@ tipJar.errorPurchase	खरीदारी पूरी नहीं हो स�
 tipJar.pending	अनुमोदन की प्रतीक्षा है। स्वीकृत होते ही शुल्क लिया जाएगा।
 settings.sectionAccounts	खाते
 settings.addAccount	खाता जोड़ें
-settings.accountSignOut	साइन आउट
+settings.accountSignOut	साइन आउट करें
 settings.accountSignOutMessage	इस खाते की ऑफ़लाइन फ़ाइलें और डाउनलोड इस डिवाइस से हटा दिए जाते हैं। सर्वर की फ़ाइलें बनी रहती हैं।
 settings.accountChangeFailed	अभी आपके खाते नहीं बदले जा सके। कृपया फिर से कोशिश करें।
 settings.signOutFailed	अभी साइन आउट नहीं हो सका। कृपया फिर से कोशिश करें।
@@ -1188,7 +1188,7 @@ trashSettings.usage	%2$@ में से %1$@
 trashSettings.noBudget	कोई सीमा नहीं
 trashSettings.lastPass	पिछला रखरखाव: %@
 trashSettings.lastPassPurged	%1$@ · हटाए गए: %2$lld
-trashSettings.never	अभी नहीं
+trashSettings.never	अभी तक नहीं
 trashSettings.verify	जाँचें
 trashSettings.runMaintenance	अभी रखरखाव चलाएँ
 trashSettings.verifyOk	हर वॉल्यूम का ट्रैश सुसंगत है।
@@ -1243,7 +1243,7 @@ serverSettings.featureOffHowTo	इसे चालू करने के लि
 trashSettings.environmentNote	डिफ़ॉल्ट मान TRASH_ENABLED, TRASH_RETENTION_DAYS, TRASH_MAX_PERCENT और TRASH_MAX_SIZE से आते हैं।
 trashSettings.versionsEnvironmentNote	डिफ़ॉल्ट मान VERSIONS_ENABLED, VERSIONS_KEEP_ALL_HOURS, VERSIONS_HOURLY_DAYS, VERSIONS_DAILY_DAYS, VERSIONS_MAX_PER_FILE और VERSIONS_SESSION_CHECKPOINT_MINUTES से आते हैं।
 versionedFiles.refresh	रीफ़्रेश करें
-apiTokens.copiedToken	कॉपी हो गया
+apiTokens.copiedToken	कॉपी किया गया
 apiTokens.copyToken	टोकन कॉपी करें
 apiTokens.createSubmit	टोकन बनाएँ
 apiTokens.created	%@ को बनाया गया
@@ -1256,9 +1256,9 @@ apiTokens.expiry90	90 दिन में
 apiTokens.expiryNever	कभी नहीं
 apiTokens.expiryYear	1 साल में
 apiTokens.lengthYear	1 साल
-apiTokens.fieldAccess	पहुँच
+apiTokens.fieldAccess	एक्सेस
 apiTokens.fieldExpiry	समाप्ति
-apiTokens.fieldLastUsed	आखिरी बार उपयोग किया
+apiTokens.fieldLastUsed	आख़िरी बार उपयोग किया
 apiTokens.fieldCreated	बनाया गया
 apiTokens.fieldStatus	स्थिति
 apiTokens.fieldName	नाम
@@ -1271,7 +1271,7 @@ apiTokens.issuedTitle	अपना टोकन कॉपी करें
 apiTokens.lastUsed	अंतिम उपयोग %@
 apiTokens.lastUsedFrom	अंतिम उपयोग %1$@, %2$@ से
 apiTokens.limitReached	आप %lld टोकन की सीमा तक पहुँच गए हैं। दूसरा बनाने के लिए एक को रद्द करें।
-apiTokens.menuAccessibilityLabel	%@ के लिए कार्रवाइयां
+apiTokens.menuAccessibilityLabel	%@ के लिए कार्रवाइयाँ
 apiTokens.namePlaceholder	उदाहरण के लिए, बैकअप स्क्रिप्ट
 apiTokens.nameTooLong	ज़्यादा से ज़्यादा %lld अक्षर इस्तेमाल करें।
 apiTokens.navigationTitle	API टोकन

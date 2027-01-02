@@ -1074,7 +1074,7 @@ offline.preparing	Klargjør…
 offline.downloadingName	Laster ned %@
 offline.progressCount	%lld av %lld filer
 offline.downloadFailed	Kunne ikke fullføre nedlastingen for frakoblet bruk.
-offline.selectionTitle	Behold frakoblet
+offline.selectionTitle	Ha tilgjengelig frakoblet
 offline.selectionEmpty	Denne mappen er tom
 offline.selectionLoadFailed	Kunne ikke laste denne mappen.
 offline.selectionEstimate	Beregnet nedlasting
@@ -1475,7 +1475,7 @@ trash.sharesDropped#one	%lld delingslenke slettet
 trash.sharesDropped#other	%lld delingslenker slettet
 trash.loadFailed	Papirkurven kunne ikke lastes inn.
 trash.folderLoadFailed	Mappen kunne ikke åpnes.
-trash.folderEmpty	Mappen er tom
+trash.folderEmpty	Denne mappen er tom
 trash.restoring	Gjenoppretter…
 trash.columnOriginalLocation	Opprinnelig plassering
 trash.columnDeletedBy	Slettet av

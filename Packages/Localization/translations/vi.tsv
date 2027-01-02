@@ -200,7 +200,7 @@ uploads.reviewSameName	Trùng tên
 uploads.reviewSameNameNote	Một số tệp trùng tên. Hãy đổi tên một tệp hoặc xóa đi.
 uploads.reviewSectionPath	Thư mục
 uploads.reviewTotal	Tổng %@
-uploads.reviewChooseFolder	Chọn một thư mục
+uploads.reviewChooseFolder	Chọn thư mục
 uploads.reviewUploadButton	Tải lên
 uploads.reviewPreparing	Đang chuẩn bị %lld…
 uploads.reviewAddMore	Thêm tệp

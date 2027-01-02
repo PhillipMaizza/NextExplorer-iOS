@@ -61,7 +61,7 @@ dateFormat.automatic	Автоматично
 browse.navigationTitle	Огляд
 browse.scopeThisFolder	Ця папка
 browse.scopeEverywhere	Усюди
-browse.locations	Розташування
+browse.locations	Місця
 browse.breadcrumbHint	Відкриває цю папку
 browse.open	Відкрити
 browse.actionGetInfo	Інформація
@@ -266,7 +266,7 @@ uploads.completeMany#many	Вивантажено %lld файлів
 uploads.completeMany#other	Вивантажено %lld файлу
 uploads.failedGeneric	Не вдалося вивантажити цей файл.
 uploads.clear	Очистити
-uploads.emptyList	Вивантажень ще немає.
+uploads.emptyList	Поки немає вивантажень.
 uploads.cancelAll	Скасувати всі вивантаження
 shared.navigationTitle	Спільні
 shared.segmentByMe	Мої
@@ -357,7 +357,7 @@ shared.sharedByUnknown	Хтось
 shared.metaAccess	Доступ
 shared.metaSharedBy	Від кого
 shared.metaSharedWith	Кому
-shared.anyoneWithLink	Будь-хто з посиланням
+shared.anyoneWithLink	Усі, хто має посилання
 shared.actionShareLink	Посилання для доступу
 shared.moreRecipients	+%lld
 shared.copiedShareLink	Посилання для доступу скопійовано
@@ -1325,7 +1325,7 @@ login.usingClientCertificate	Використовується клієнтськ
 login.changeClientCertificate	Змінити
 login.ssoClientCertificateNote	Єдиний вхід відкриває Safari. Щоб користуватися ним, установіть сертифікат також у Параметрах цього пристрою.
 settings.clientCertificateExpired	Термін дії минув
-settings.clientCertificateExpiresSoon	Невдовзі спливає
+settings.clientCertificateExpiresSoon	Незабаром спливає
 clientCertificate.expiringSoonWarning	Термін дії цього сертифіката спливає %@. Попросіть новий до цього часу.
 clientCertificate.installedIntro	Під час під’єднання цей пристрій показує серверу цей сертифікат.
 shareUpload.title	Вивантажити до NextExplorer

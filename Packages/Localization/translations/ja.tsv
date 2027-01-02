@@ -73,7 +73,7 @@ browse.downloadAsTitle#other	%lld項目のダウンロード方法
 browse.downloadOneArchive	1つのアーカイブ
 browse.downloadSeparateFiles	個別のファイル
 browse.downloadSeparateFilesHint	フォルダはそれぞれ個別のZIPになります。
-browse.downloadSaveTo	保存先
+browse.downloadSaveTo	送信先
 browse.downloadToFilesApp	ファイル
 browse.actionCompress	圧縮
 browse.actionDownload	ダウンロード
@@ -212,7 +212,7 @@ uploads.complete	アップロード完了
 uploads.completeMany#other	%lld個のファイルをアップロードしました
 uploads.failedGeneric	このファイルをアップロードできませんでした。
 uploads.clear	消去
-uploads.emptyList	まだアップロードはありません。
+uploads.emptyList	アップロードはまだありません。
 uploads.emptyTitle	アップロードはまだありません
 uploads.emptyHint	アップロードしたファイルは、進行状況とともにここに表示されます。
 uploads.cancelAll	すべてのアップロードをキャンセル

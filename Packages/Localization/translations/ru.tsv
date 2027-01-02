@@ -59,7 +59,7 @@ dateFormat.automatic	Автоматически
 browse.navigationTitle	Обзор
 browse.scopeThisFolder	Эта папка
 browse.scopeEverywhere	Везде
-browse.locations	Расположения
+browse.locations	Места
 browse.open	Открыть
 browse.actionGetInfo	Свойства
 browse.actionPermissions	Права доступа
@@ -346,7 +346,7 @@ shared.sharedByUnknown	Кто-то
 shared.metaAccess	Доступ
 shared.metaSharedBy	Кто поделился
 shared.metaSharedWith	Кому доступно
-shared.anyoneWithLink	Любой, у кого есть ссылка
+shared.anyoneWithLink	Все, у кого есть ссылка
 shared.actionShareLink	Ссылка для доступа
 shared.moreRecipients	+%lld
 shared.copiedShareLink	Ссылка для доступа скопирована

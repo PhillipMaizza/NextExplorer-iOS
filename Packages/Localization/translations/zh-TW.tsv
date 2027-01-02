@@ -192,7 +192,7 @@ uploads.reviewSameName	名稱相同
 uploads.reviewSameNameNote	有些檔案名稱相同。請重新命名其中一個，或將其移除。
 uploads.reviewSectionPath	資料夾
 uploads.reviewTotal	總計 %@
-uploads.reviewChooseFolder	選擇一個資料夾
+uploads.reviewChooseFolder	選擇資料夾
 uploads.reviewUploadButton	上傳
 uploads.reviewPreparing	正在準備 %lld 個…
 uploads.reviewAddMore	加入更多檔案
@@ -212,7 +212,7 @@ uploads.complete	上傳完成
 uploads.completeMany#other	已上傳 %lld 個檔案
 uploads.failedGeneric	無法上傳此檔案。
 uploads.clear	清除
-uploads.emptyList	尚無上傳。
+uploads.emptyList	尚無上傳項目。
 uploads.emptyTitle	尚無上傳項目
 uploads.emptyHint	你上傳的檔案會顯示在這裡，並附上即時進度。
 uploads.cancelAll	取消所有上傳
@@ -944,7 +944,7 @@ login.usingClientCertificate	正在使用用戶端憑證 %@
 login.changeClientCertificate	變更
 login.ssoClientCertificateNote	單一登入會開啟 Safari。若要使用，也請在此裝置的「設定」中安裝憑證。
 settings.clientCertificateExpired	已過期
-settings.clientCertificateExpiresSoon	即將過期
+settings.clientCertificateExpiresSoon	即將到期
 clientCertificate.expiringSoonWarning	此憑證將於 %@ 過期。請在此之前申請新的憑證。
 clientCertificate.installedIntro	此裝置連線時會向伺服器出示此憑證。
 browse.actionNewFile	建立檔案
@@ -1631,7 +1631,7 @@ fileInfo.kindDocument	Word 文件
 fileInfo.kindSpreadsheet	Excel 試算表
 fileInfo.kindPresentation	PowerPoint 簡報
 fileInfo.kindText	文字
-emptyGuide.listFailedTitle	無法連線伺服器
+emptyGuide.listFailedTitle	無法連線到伺服器
 emptyGuide.listFailedChecks	請檢查以下項目，然後再試一次：
 emptyGuide.listFailedNetwork	Wi-Fi 或其他網路已開啟
 emptyGuide.listFailedVPN	VPN 已連線（若伺服器需要）
@@ -1775,7 +1775,7 @@ serverCertificate.header	連線
 serverCertificate.title	伺服器憑證
 serverCertificate.check	檢查
 serverCertificate.trusted	受信任
-serverCertificate.unreachable	無法連線伺服器
+serverCertificate.unreachable	無法連線到伺服器
 serverCertificate.notSaved	無法在此裝置上儲存你的選擇
 serverCertificate.changedTitle	此伺服器的憑證已變更
 serverCertificate.changedMessage	「%1$@」出示的憑證與你信任的憑證不同。可能有人正在竊聽。只有在你知道憑證已更換，且此指紋與你的伺服器相符時才信任：\n\n%2$@

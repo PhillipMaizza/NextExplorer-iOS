@@ -250,7 +250,7 @@ uploads.completeMany#two	%lld קבצים הועלו
 uploads.completeMany#other	%lld קבצים הועלו
 uploads.failedGeneric	לא ניתן היה להעלות את הקובץ הזה.
 uploads.clear	ניקוי
-uploads.emptyList	עדיין אין העלאות.
+uploads.emptyList	אין העלאות עדיין.
 uploads.cancelAll	ביטול כל ההעלאות
 shared.navigationTitle	משותפים
 shared.segmentByMe	ששיתפתי
@@ -328,7 +328,7 @@ shared.directZipDetail	כל התיקייה כקובץ ZIP אחד
 shared.linkExpires	תפוגת הקישור
 shared.tomorrow	מחר
 shared.inSevenDays	בעוד 7 ימים
-shared.inThirtyDays	בעוד 30 ימים
+shared.inThirtyDays	בעוד 30 יום
 shared.inSixtyDays	בעוד 60 ימים
 shared.endsOn	מסתיים ב־%@
 shared.deleteMessage	הקישור מפסיק לעבוד מיד. הקובץ או התיקייה עצמם לא ייפגעו.
@@ -1295,7 +1295,7 @@ login.usingClientCertificate	משתמש באישור הלקוח %@
 login.changeClientCertificate	שינוי
 login.ssoClientCertificateNote	כניסה יחידה פותחת את Safari. כדי להשתמש בה, התקינו את האישור גם בהגדרות המכשיר הזה.
 settings.clientCertificateExpired	פג תוקף
-settings.clientCertificateExpiresSoon	עומד לפוג
+settings.clientCertificateExpiresSoon	יפוג בקרוב
 clientCertificate.expiringSoonWarning	תוקף האישור הזה יפוג ב־%@. בקשו חדש לפני כן.
 clientCertificate.installedIntro	המכשיר הזה מציג לשרת את האישור הזה כשהוא מתחבר.
 shareUpload.title	העלאה ל־NextExplorer
@@ -1525,7 +1525,7 @@ trash.sharesDropped#two	קישורי שיתוף שנמחקו: %lld
 trash.sharesDropped#other	קישורי שיתוף שנמחקו: %lld
 trash.loadFailed	לא ניתן היה לטעון את הפח.
 trash.folderLoadFailed	לא ניתן היה לפתוח את התיקייה.
-trash.folderEmpty	התיקייה ריקה
+trash.folderEmpty	התיקייה הזו ריקה
 trash.restoring	משחזר…
 trash.columnOriginalLocation	מיקום מקורי
 trash.columnDeletedBy	נמחק על ידי
@@ -1736,7 +1736,7 @@ fileInfo.kindDocument	מסמך Word
 fileInfo.kindSpreadsheet	גיליון Excel
 fileInfo.kindPresentation	מצגת PowerPoint
 fileInfo.kindText	טקסט
-emptyGuide.listFailedTitle	לא ניתן להתחבר לשרת
+emptyGuide.listFailedTitle	לא ניתן להגיע לשרת
 emptyGuide.listFailedChecks	יש לבדוק את הדברים הבאים ולנסות שוב:
 emptyGuide.listFailedNetwork	Wi-Fi או רשת אחרת פועלים
 emptyGuide.listFailedVPN	VPN מחובר, אם השרת דורש זאת
@@ -1904,7 +1904,7 @@ serverCertificate.header	חיבור
 serverCertificate.title	אישור השרת
 serverCertificate.check	בדיקה
 serverCertificate.trusted	מהימן
-serverCertificate.unreachable	לא ניתן להתחבר לשרת
+serverCertificate.unreachable	לא ניתן להגיע לשרת
 serverCertificate.notSaved	לא ניתן היה לשמור את הבחירה שלכם במכשיר הזה
 serverCertificate.changedTitle	האישור של השרת הזה השתנה
 serverCertificate.changedMessage	״%1$@״ מציג אישור שונה מזה שנתתם בו אמון. ייתכן שמישהו מצותת לחיבור. תנו בו אמון רק אם ידוע לכם שהוא הוחלף וטביעת האצבע הזאת תואמת לשרת שלכם:\n\n%2$@

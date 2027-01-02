@@ -1576,7 +1576,7 @@ trash.sharesDropped#many	Smazané odkazy ke sdílení: %lld
 trash.sharesDropped#other	Smazané odkazy ke sdílení: %lld
 trash.loadFailed	Koš se nepodařilo načíst.
 trash.folderLoadFailed	Složku se nepodařilo otevřít.
-trash.folderEmpty	Složka je prázdná
+trash.folderEmpty	Tato složka je prázdná
 trash.restoring	Obnovování…
 trash.columnOriginalLocation	Původní umístění
 trash.columnDeletedBy	Smazal(a)
@@ -1788,7 +1788,7 @@ browse.searchInspectorTitle	Není vybrán žádný výsledek
 browse.searchInspectorTip	Vyberte výsledek a uvidíte, kde je a v čem se shoduje.
 fileInfo.rowMatched	Shoda
 fileInfo.rowLine	Řádek
-fileInfo.quickShowInFolder	Ukázat ve složce
+fileInfo.quickShowInFolder	Zobrazit ve složce
 fileInfo.versionDeleteFailed	Verzi „%@“ se nepodařilo smazat
 fileInfo.versionsNoneHint	Až se tento soubor znovu uloží, objeví se zde nahrazená verze.
 fileInfo.sectionPhoto	Podrobnosti o fotce
@@ -1797,7 +1797,7 @@ fileInfo.kindDocument	Dokument Word
 fileInfo.kindSpreadsheet	Tabulka Excel
 fileInfo.kindPresentation	Prezentace PowerPoint
 fileInfo.kindText	Text
-emptyGuide.listFailedTitle	K serveru se nepodařilo připojit
+emptyGuide.listFailedTitle	Server není dostupný
 emptyGuide.listFailedChecks	Zkontrolujte tyto body a zkuste to znovu:
 emptyGuide.listFailedNetwork	Wi-Fi nebo jiná síť je zapnutá
 emptyGuide.listFailedVPN	VPN je připojená, pokud ji server vyžaduje
@@ -1967,7 +1967,7 @@ serverCertificate.header	Připojení
 serverCertificate.title	Certifikát serveru
 serverCertificate.check	Zkontrolovat
 serverCertificate.trusted	Důvěryhodný
-serverCertificate.unreachable	K serveru se nepodařilo připojit
+serverCertificate.unreachable	Server není dostupný
 serverCertificate.notSaved	Vaši volbu se na tomto zařízení nepodařilo uložit
 serverCertificate.changedTitle	Certifikát tohoto serveru se změnil
 serverCertificate.changedMessage	„%1$@“ předkládá jiný certifikát než ten, kterému důvěřujete. Někdo může spojení odposlouchávat. Důvěřujte mu, jen pokud víte, že byl vyměněn, a tento otisk odpovídá vašemu serveru:\n\n%2$@

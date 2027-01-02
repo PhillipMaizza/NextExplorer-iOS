@@ -30,7 +30,7 @@ sort.kind	Sort
 sort.dateModified	Ändringsdatum
 sort.dateAdded	Datum tillagt
 sort.dateShared	Delningsdatum
-sort.expiration	Upphör
+sort.expiration	Går ut
 sort.ascending	Stigande
 sort.descending	Fallande
 select.selectAll	Markera alla
@@ -227,7 +227,7 @@ uploads.completeMany#one	%lld fil uppladdad
 uploads.completeMany#other	%lld filer uppladdade
 uploads.failedGeneric	Det gick inte att ladda upp den här filen.
 uploads.clear	Rensa
-uploads.emptyList	Inga uppladdningar än.
+uploads.emptyList	Inga uppladdningar ännu.
 uploads.emptyTitle	Inga uppladdningar ännu
 uploads.emptyHint	Filer du laddar upp visas här med förlopp.
 uploads.cancelAll	Avbryt alla uppladdningar
@@ -252,8 +252,8 @@ shared.copyFileLink	Kopiera fillänk
 shared.moreLinks	Fler länkar
 shared.setNewDate	Ange nytt datum
 shared.noAccountNeeded	Inget konto behövs för att öppna den
-shared.metaExpires	Upphör
-shared.metaExpired	Har upphört
+shared.metaExpires	Går ut
+shared.metaExpired	Har gått ut
 shared.metaLabel	Etikett
 shared.metaShared	Delad
 shared.metaLastOpened	Senast öppnad
@@ -266,7 +266,7 @@ shared.people	Personer
 shared.canEdit	kan redigera
 shared.viewOnly	endast visa
 shared.statusPassword	lösenord
-shared.neverExpires	upphör aldrig
+shared.neverExpires	går aldrig ut
 shared.neverOpened	Inte än
 shared.expiresUntil	till %@
 shared.fromSharer	Från %@
@@ -299,12 +299,12 @@ shared.directDownloadDetail	Sparar alltid filen
 shared.directRawDetail	Råa byte, för skript och inbäddning
 shared.directZip	ZIP-nedladdning
 shared.directZipDetail	Hela mappen som en ZIP-fil
-shared.linkExpires	Länken upphör
+shared.linkExpires	Länken går ut
 shared.tomorrow	I morgon
 shared.inSevenDays	Om 7 dagar
 shared.inThirtyDays	Om 30 dagar
 shared.inSixtyDays	Om 60 dagar
-shared.endsOn	Upphör %@
+shared.endsOn	Går ut %@
 shared.deleteMessage	Länken slutar fungera omedelbart. Själva filen eller mappen påverkas inte.
 shared.sharedByUnknown	Någon
 shared.metaAccess	Åtkomst
@@ -328,7 +328,7 @@ createShare.sectionWhoCanAccess	Vem kan komma åt
 createShare.addPeople	Lägg till personer
 createShare.sectionShareLink	Delningslänk
 createShare.togglePasswordProtect	Lösenordsskydda
-createShare.fieldExpires	Upphör
+createShare.fieldExpires	Går ut
 createShare.submit	Skapa delningslänk
 createShare.loadingUsers	Läser in användare…
 createShare.noOtherUsers	Inga andra användare att dela med.
@@ -340,7 +340,7 @@ createShare.directFileLink	Direkt fillänk
 createShare.summaryAccess	Åtkomst
 createShare.summarySharedWith	Delad med
 createShare.summaryPasswordProtected	Skyddad
-createShare.summaryExpires	Upphör
+createShare.summaryExpires	Går ut
 createShare.summarySpecificPeople	Specifika personer
 createShare.errorPastExpiration	Välj ett utgångsdatum i framtiden.
 createShare.peopleCan	Personer kan
@@ -366,8 +366,8 @@ editShare.saved	Ändringar sparade
 editShare.custom	Anpassad
 editShare.neverFooter	Länken fungerar tills du raderar den.
 editShare.usersHint	Endast personerna du väljer, efter inloggning.
-editShare.discardTitle	Ignorera ändringar?
-editShare.discard	Ignorera
+editShare.discardTitle	Kassera ändringar?
+editShare.discard	Kassera
 editShare.keepEditing	Fortsätt redigera
 thumbnailSettings.navigationTitle	Miniatyrer
 thumbnailSettings.subtitle	Styr hur servern genererar bildminiatyrer för alla klienter.
@@ -857,7 +857,7 @@ browse.downloadSavedAllTo#other	%1$lld objekt sparade i %2$@
 macSettings.addAccount	Lägg till konto
 macSettings.accountSettings	Kontoinställningar
 macSettings.switchAccountHeader	Byt konto
-macSettings.changePassword	Ändra lösenord
+macSettings.changePassword	Byt lösenord
 macSettings.signOut	Logga ut
 macSettings.switchAccount	Byt till det här kontot
 macSettings.username	Användarnamn
@@ -949,7 +949,7 @@ clientCertificate.serverLabel	Server
 clientCertificate.certificateLabel	Certifikat
 clientCertificate.none	Inget certifikat installerat
 clientCertificate.issuedBy	Utfärdat av %@
-clientCertificate.expires	Upphör %@
+clientCertificate.expires	Går ut %@
 clientCertificate.chooseFile	Välj fil
 clientCertificate.replace	Ersätt certifikat
 clientCertificate.remove	Ta bort certifikat
@@ -1081,7 +1081,7 @@ searchIndexSettings.none	Ingen sökväg konfigurerad
 searchIndexSettings.addButton	Lägg till
 searchIndexSettings.unavailable	Inställningar för sökindexet är bara tillgängliga för administratörer.
 searchIndexSettings.saveButton	Spara ändringar
-searchIndexSettings.discardButton	Ignorera
+searchIndexSettings.discardButton	Kassera
 folderSizeSettings.navigationTitle	Mappstorlekar
 folderSizeSettings.subtitle	Undanta sökvägar från beräkning och indexering av mappstorlekar.
 folderSizeSettings.running	Mät mappstorlekar
@@ -1097,7 +1097,7 @@ folderSizeSettings.placeholder	Stacks/docker/overlay2
 folderSizeSettings.addButton	Lägg till
 folderSizeSettings.unavailable	Inställningar för mappstorlekar är bara tillgängliga för administratörer.
 folderSizeSettings.saveButton	Spara ändringar
-folderSizeSettings.discardButton	Ignorera
+folderSizeSettings.discardButton	Kassera
 activityLog.navigationTitle	Aktivitetslogg
 activityLog.subtitle	Vem som gjorde vad, när och varifrån. Av tills du ber om den.
 activityLog.enabled	Registrera aktivitet
@@ -1173,7 +1173,7 @@ trashSettings.tiersHelp	Efter dessa nivåer behålls en version per vecka. En re
 trashSettings.versionsInvalid	Kontrollera värdena: 1 till 720 timmar, timversioner i 1 till 365 dagar, dagsversioner i 1 till 3650 dagar, 1 till 1000 versioner per fil, en kontrollpunkt på 1 till 1440 minuter.
 trashSettings.sharedSpace	Versioner och papperskorgen delar varje volyms reserverade utrymme. När det inte räcker försvinner först äldre versioner, sedan objekt i papperskorgen, sedan varje fils senaste version och sist fästa versioner.
 trashSettings.saveButton	Spara ändringar
-trashSettings.discardButton	Ignorera
+trashSettings.discardButton	Kassera
 trashSettings.unavailable	Inställningar för papperskorg och versioner är bara tillgängliga för administratörer.
 trashSettings.zonesHeader	Papperskorg per volym
 trashSettings.zonesSubtitle	Varje volym har sin papperskorg i en dold mapp .nextexplorer i roten, så radering kopierar aldrig något.
@@ -1548,7 +1548,7 @@ login.schemeHttpsDetail	Krypterad, rekommenderas
 login.schemeHttpDetail	Okrypterad, bara lokala nätverk
 login.schemeAccessibility	Anslutningstyp
 login.continueButton	Fortsätt
-apiTokens.badgeExpired	Har upphört
+apiTokens.badgeExpired	Har gått ut
 apiTokens.badgeExpiresSoon	Går snart ut
 apiTokens.badgeActive	Aktiv
 common.decrease	Minska
@@ -1692,7 +1692,7 @@ fileInfo.kindDocument	Word-dokument
 fileInfo.kindSpreadsheet	Excel-kalkylblad
 fileInfo.kindPresentation	PowerPoint-presentation
 fileInfo.kindText	Text
-emptyGuide.listFailedTitle	Kunde inte nå servern
+emptyGuide.listFailedTitle	Det gick inte att nå servern
 emptyGuide.listFailedChecks	Kontrollera detta och försök igen:
 emptyGuide.listFailedNetwork	Wi-Fi eller ett annat nätverk är på
 emptyGuide.listFailedVPN	VPN är anslutet, om servern kräver det
@@ -1838,7 +1838,7 @@ serverCertificate.header	Anslutning
 serverCertificate.title	Servercertifikat
 serverCertificate.check	Kontrollera
 serverCertificate.trusted	Betrott
-serverCertificate.unreachable	Kunde inte nå servern
+serverCertificate.unreachable	Det gick inte att nå servern
 serverCertificate.notSaved	Det gick inte att spara ditt val på den här enheten
 serverCertificate.changedTitle	Serverns certifikat har ändrats
 serverCertificate.changedMessage	”%1$@” visar ett annat certifikat än det du litade på. Någon kan avlyssna anslutningen. Lita bara på det om du vet att det har bytts ut och fingeravtrycket stämmer med din server:\n\n%2$@

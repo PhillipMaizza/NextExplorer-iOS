@@ -1573,7 +1573,7 @@ emptyGuide.searchNoMatchesTitle	Tidak ada hasil untuk “%@”
 emptyGuide.searchNoMatchesTip	Periksa ejaannya, atau cari di semua folder.
 emptyGuide.searchNoMatchesAnywhereTip	Periksa ejaannya, atau coba sebagian nama.
 emptyGuide.searchFailedTitle	Pencarian tidak selesai
-emptyGuide.clearSearch	Bersihkan pencarian
+emptyGuide.clearSearch	Hapus pencarian
 emptyGuide.searchFailedBanner	Pencarian di server tidak selesai
 settings.sectionFolders	Folder
 browse.actionOpenAtLaunch	Buka saat diluncurkan

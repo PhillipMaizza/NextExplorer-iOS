@@ -192,7 +192,7 @@ uploads.reviewSameName	名称相同
 uploads.reviewSameNameNote	有些文件名称相同。请重命名其中一个，或将其移除。
 uploads.reviewSectionPath	文件夹
 uploads.reviewTotal	总计 %@
-uploads.reviewChooseFolder	选择一个文件夹
+uploads.reviewChooseFolder	选择文件夹
 uploads.reviewUploadButton	上传
 uploads.reviewPreparing	正在准备 %lld 项…
 uploads.reviewAddMore	添加更多文件
@@ -212,7 +212,7 @@ uploads.complete	上传完成
 uploads.completeMany#other	已上传 %lld 个文件
 uploads.failedGeneric	无法上传此文件。
 uploads.clear	清除
-uploads.emptyList	暂无上传。
+uploads.emptyList	尚无上传。
 uploads.emptyTitle	尚无上传
 uploads.emptyHint	你上传的文件会显示在这里，并附带实时进度。
 uploads.cancelAll	取消所有上传
@@ -1631,7 +1631,7 @@ fileInfo.kindDocument	Word 文档
 fileInfo.kindSpreadsheet	Excel 电子表格
 fileInfo.kindPresentation	PowerPoint 演示文稿
 fileInfo.kindText	文本
-emptyGuide.listFailedTitle	无法连接服务器
+emptyGuide.listFailedTitle	无法连接到服务器
 emptyGuide.listFailedChecks	请检查以下几项，然后重试：
 emptyGuide.listFailedNetwork	Wi-Fi 或其他网络已打开
 emptyGuide.listFailedVPN	VPN 已连接（如服务器需要）
@@ -1775,7 +1775,7 @@ serverCertificate.header	连接
 serverCertificate.title	服务器证书
 serverCertificate.check	检查
 serverCertificate.trusted	受信任
-serverCertificate.unreachable	无法连接服务器
+serverCertificate.unreachable	无法连接到服务器
 serverCertificate.notSaved	无法在此设备上保存你的选择
 serverCertificate.changedTitle	此服务器的证书已更改
 serverCertificate.changedMessage	“%1$@”出示的证书与你信任的证书不同。可能有人在窃听。仅当你知道证书已更换，且此指纹与你的服务器一致时才信任它：\n\n%2$@

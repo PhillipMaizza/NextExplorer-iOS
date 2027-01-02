@@ -88,7 +88,7 @@ browse.actionDuplicate	Kahdenna
 browse.renameTitle	Nimeä uudelleen
 browse.renameNamePlaceholder	Nimi
 browse.renameLabel	Uusi nimi
-browse.newFileLabel	Tiedoston nimi
+browse.newFileLabel	Tiedostonimi
 browse.actionNewFolder	Luo kansio
 browse.newFolderPlaceholder	Kansion nimi
 browse.newFolderConfirm	Luo
@@ -310,8 +310,8 @@ shared.directZip	ZIP-lataus
 shared.directZipDetail	Koko kansio yhtenä ZIP-tiedostona
 shared.linkExpires	Linkki vanhenee
 shared.tomorrow	Huomenna
-shared.inSevenDays	7 päivän päästä
-shared.inThirtyDays	30 päivän päästä
+shared.inSevenDays	7 päivän kuluttua
+shared.inThirtyDays	30 päivän kuluttua
 shared.inSixtyDays	60 päivän päästä
 shared.endsOn	Päättyy %@
 shared.deleteMessage	Linkki lakkaa toimimasta heti. Itse tiedostoon tai kansioon ei kosketa.
@@ -319,7 +319,7 @@ shared.sharedByUnknown	Joku
 shared.metaAccess	Käyttöoikeus
 shared.metaSharedBy	Jakaja
 shared.metaSharedWith	Jaettu käyttäjille
-shared.anyoneWithLink	Kuka tahansa, jolla on linkki
+shared.anyoneWithLink	Kaikki, joilla on linkki
 shared.actionShareLink	Jakolinkki
 shared.moreRecipients	+%lld
 shared.copiedShareLink	Jakolinkki kopioitu
@@ -1475,7 +1475,7 @@ trash.sharesDropped#one	%lld jakolinkki poistettu
 trash.sharesDropped#other	%lld jakolinkkiä poistettu
 trash.loadFailed	Roskakoria ei voitu ladata.
 trash.folderLoadFailed	Kansiota ei voitu avata.
-trash.folderEmpty	Kansio on tyhjä
+trash.folderEmpty	Tämä kansio on tyhjä
 trash.restoring	Palautetaan…
 trash.columnOriginalLocation	Alkuperäinen sijainti
 trash.columnDeletedBy	Poistaja
@@ -1553,7 +1553,7 @@ settings.sectionSecurity	Suojaus
 settings.rowRequireSignIn	Vaadi kirjautuminen
 lock.title	NextExplorer on lukittu
 lock.subtitle	Kirjaudu uudelleen avataksesi tiedostosi.
-lock.signIn	Kirjaudu
+lock.signIn	Kirjaudu sisään
 lock.otherAccount	Tämä on eri tili. Kirjaudu tilillä %@ avataksesi lukituksen tai kirjaudu ulos.
 lock.status	Lukittu
 lock.selectOrAddAccount	Valitse tai lisää tili

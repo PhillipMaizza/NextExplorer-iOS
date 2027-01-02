@@ -319,7 +319,7 @@ shared.sharedByUnknown	Valaki
 shared.metaAccess	Hozzáférés
 shared.metaSharedBy	Megosztotta
 shared.metaSharedWith	Megosztva velük
-shared.anyoneWithLink	Bárki, aki rendelkezik a linkkel
+shared.anyoneWithLink	Bárki, akinél megvan a link
 shared.actionShareLink	Megosztási link
 shared.moreRecipients	+%lld
 shared.copiedShareLink	A megosztási link másolva
@@ -1475,7 +1475,7 @@ trash.sharesDropped#one	%lld megosztási link törölve
 trash.sharesDropped#other	%lld megosztási link törölve
 trash.loadFailed	A kukát nem sikerült betölteni.
 trash.folderLoadFailed	A mappát nem sikerült megnyitni.
-trash.folderEmpty	A mappa üres
+trash.folderEmpty	Ez a mappa üres
 trash.restoring	Visszaállítás…
 trash.columnOriginalLocation	Eredeti hely
 trash.columnDeletedBy	Törölte
@@ -1676,7 +1676,7 @@ fileInfo.kindDocument	Word-dokumentum
 fileInfo.kindSpreadsheet	Excel-táblázat
 fileInfo.kindPresentation	PowerPoint-bemutató
 fileInfo.kindText	Szöveg
-emptyGuide.listFailedTitle	Nem sikerült elérni a szervert
+emptyGuide.listFailedTitle	A szerver nem érhető el
 emptyGuide.listFailedChecks	Ellenőrizze ezeket, majd próbálja újra:
 emptyGuide.listFailedNetwork	A Wi-Fi vagy más hálózat be van kapcsolva
 emptyGuide.listFailedVPN	A VPN csatlakoztatva van, ha a szervernek kell
@@ -1841,7 +1841,7 @@ serverCertificate.header	Kapcsolat
 serverCertificate.title	Szervertanúsítvány
 serverCertificate.check	Ellenőrzés
 serverCertificate.trusted	Megbízható
-serverCertificate.unreachable	Nem sikerült elérni a szervert
+serverCertificate.unreachable	A szerver nem érhető el
 serverCertificate.notSaved	Nem sikerült menteni a választását ezen az eszközön
 serverCertificate.changedTitle	A szerver tanúsítványa megváltozott
 serverCertificate.changedMessage	A(z) „%1$@” más tanúsítványt mutat, mint amelyet megbízhatónak jelölt. Lehet, hogy valaki lehallgatja a kapcsolatot. Csak akkor bízzon meg benne, ha tudja, hogy lecserélték, és ez az ujjlenyomat megegyezik a szerverével:\n\n%2$@

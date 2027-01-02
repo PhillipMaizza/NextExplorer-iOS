@@ -227,7 +227,7 @@ uploads.completeMany#one	%lld ficheiro enviado
 uploads.completeMany#other	%lld ficheiros enviados
 uploads.failedGeneric	Não foi possível enviar este ficheiro.
 uploads.clear	Limpar
-uploads.emptyList	Ainda não há envios.
+uploads.emptyList	Ainda sem envios.
 uploads.emptyTitle	Ainda sem envios
 uploads.emptyHint	Os ficheiros que enviar aparecem aqui com o progresso.
 uploads.cancelAll	Cancelar todos os envios

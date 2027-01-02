@@ -1475,7 +1475,7 @@ trash.sharesDropped#one	%lld delingslink slettet
 trash.sharesDropped#other	%lld delingslinks slettet
 trash.loadFailed	Papirkurven kunne ikke indlæses.
 trash.folderLoadFailed	Mappen kunne ikke åbnes.
-trash.folderEmpty	Mappen er tom
+trash.folderEmpty	Denne mappe er tom
 trash.restoring	Gendanner…
 trash.columnOriginalLocation	Oprindelig placering
 trash.columnDeletedBy	Slettet af
@@ -1676,7 +1676,7 @@ fileInfo.kindDocument	Word-dokument
 fileInfo.kindSpreadsheet	Excel-regneark
 fileInfo.kindPresentation	PowerPoint-præsentation
 fileInfo.kindText	Tekst
-emptyGuide.listFailedTitle	Kunne ikke få forbindelse til serveren
+emptyGuide.listFailedTitle	Serveren kunne ikke nås
 emptyGuide.listFailedChecks	Tjek dette, og prøv igen:
 emptyGuide.listFailedNetwork	Wi-Fi eller et andet netværk er slået til
 emptyGuide.listFailedVPN	VPN er tilsluttet, hvis serveren kræver det
@@ -1841,7 +1841,7 @@ serverCertificate.header	Forbindelse
 serverCertificate.title	Servercertifikat
 serverCertificate.check	Kontrollér
 serverCertificate.trusted	Godkendt
-serverCertificate.unreachable	Kunne ikke få forbindelse til serveren
+serverCertificate.unreachable	Serveren kunne ikke nås
 serverCertificate.notSaved	Kunne ikke gemme dit valg på denne enhed
 serverCertificate.changedTitle	Serverens certifikat er ændret
 serverCertificate.changedMessage	“%1$@” viser et andet certifikat end det, du godkendte. Nogen kan lytte med. Godkend det kun, hvis du ved, at det er udskiftet, og dette fingeraftryk passer til din server:\n\n%2$@

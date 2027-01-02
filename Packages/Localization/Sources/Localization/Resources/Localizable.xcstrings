@@ -10493,7 +10493,7 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Arată mai multe"
+            "value": "Afișează mai multe"
           }
         },
         "ru": {
@@ -13059,7 +13059,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zoek activiteit"
+            "value": "Activiteit zoeken"
           }
         },
         "pl": {
@@ -13835,7 +13835,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Har upphört"
+            "value": "Har gått ut"
           }
         },
         "th": {
@@ -14127,7 +14127,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "कॉपी हो गया"
+            "value": "कॉपी किया गया"
           }
         },
         "hu": {
@@ -16347,7 +16347,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "पहुँच"
+            "value": "एक्सेस"
           }
         },
         "hu": {
@@ -16902,7 +16902,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "आखिरी बार उपयोग किया"
+            "value": "आख़िरी बार उपयोग किया"
           }
         },
         "hu": {
@@ -19307,7 +19307,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ के लिए कार्रवाइयां"
+            "value": "%@ के लिए कार्रवाइयाँ"
           }
         },
         "hu": {
@@ -27489,7 +27489,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toon info"
+            "value": "Info tonen"
           }
         },
         "pl": {
@@ -30254,7 +30254,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "अनुमतियां"
+            "value": "अनुमतियाँ"
           }
         },
         "hu": {
@@ -42527,7 +42527,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "保存先"
+            "value": "送信先"
           }
         },
         "ko": {
@@ -47041,7 +47041,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Расположения"
+            "value": "Места"
           }
         },
         "sv": {
@@ -47065,7 +47065,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Розташування"
+            "value": "Місця"
           }
         },
         "vi": {
@@ -48061,7 +48061,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tiedoston nimi"
+            "value": "Tiedostonimi"
           }
         },
         "fr": {
@@ -56848,7 +56848,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toon in bovenliggende map"
+            "value": "Tonen in bovenliggende map"
           }
         },
         "pl": {
@@ -56872,7 +56872,7 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Arată în dosarul părinte"
+            "value": "Afișează în dosarul părinte"
           }
         },
         "ru": {
@@ -57033,7 +57033,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toon in Finder"
+            "value": "Tonen in Finder"
           }
         },
         "pl": {
@@ -65608,7 +65608,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kies een ander bestand"
+            "value": "Ander bestand kiezen"
           }
         },
         "pl": {
@@ -65793,7 +65793,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kies bestand"
+            "value": "Bestand kiezen"
           }
         },
         "pl": {
@@ -67309,7 +67309,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Upphör %@"
+            "value": "Går ut %@"
           }
         },
         "th": {
@@ -67828,7 +67828,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Installeer"
+            "value": "Installeren"
           }
         },
         "pl": {
@@ -69308,7 +69308,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verwijder"
+            "value": "Verwijderen"
           }
         },
         "pl": {
@@ -70973,7 +70973,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wijzig"
+            "value": "Wijzigen"
           }
         },
         "pl": {
@@ -75968,7 +75968,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Instellingen"
+            "value": "Instellingen openen"
           }
         },
         "pl": {
@@ -76708,7 +76708,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Herstel filters"
+            "value": "Filters herstellen"
           }
         },
         "pl": {
@@ -80963,7 +80963,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deellink aangemaakt"
+            "value": "Deellink gemaakt"
           }
         },
         "pl": {
@@ -82294,7 +82294,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Upphör"
+            "value": "Går ut"
           }
         },
         "th": {
@@ -84884,7 +84884,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Upphör"
+            "value": "Går ut"
           }
         },
         "th": {
@@ -86698,7 +86698,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bekijk in Gedeeld"
+            "value": "Bekijken in Gedeeld"
           }
         },
         "pl": {
@@ -99040,7 +99040,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ignorera"
+            "value": "Kassera"
           }
         },
         "th": {
@@ -99225,7 +99225,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ignorera ändringar?"
+            "value": "Kassera ändringar?"
           }
         },
         "th": {
@@ -102119,7 +102119,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bersihkan pencarian"
+            "value": "Hapus pencarian"
           }
         },
         "it": {
@@ -103999,7 +103999,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ga terug"
+            "value": "Terug"
           }
         },
         "pl": {
@@ -104554,7 +104554,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verberg details"
+            "value": "Details verbergen"
           }
         },
         "pl": {
@@ -106869,13 +106869,13 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "K serveru se nepodařilo připojit"
+            "value": "Server není dostupný"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kunne ikke få forbindelse til serveren"
+            "value": "Serveren kunne ikke nås"
           }
         },
         "de": {
@@ -106887,7 +106887,7 @@
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Δεν ήταν δυνατή η σύνδεση με τον διακομιστή"
+            "value": "Δεν ήταν δυνατή η επικοινωνία με τον διακομιστή"
           }
         },
         "es": {
@@ -106911,7 +106911,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "לא ניתן להתחבר לשרת"
+            "value": "לא ניתן להגיע לשרת"
           }
         },
         "hi": {
@@ -106923,7 +106923,7 @@
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nem sikerült elérni a szervert"
+            "value": "A szerver nem érhető el"
           }
         },
         "id": {
@@ -106977,13 +106977,13 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Não foi possível acessar o servidor"
+            "value": "Não foi possível conectar ao servidor"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Serverul nu a putut fi contactat"
+            "value": "Nu s-a putut contacta serverul"
           }
         },
         "ru": {
@@ -106995,13 +106995,13 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kunde inte nå servern"
+            "value": "Det gick inte att nå servern"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้"
+            "value": "ไม่สามารถติดต่อเซิร์ฟเวอร์ได้"
           }
         },
         "tr": {
@@ -107025,13 +107025,13 @@
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "无法连接服务器"
+            "value": "无法连接到服务器"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "無法連線伺服器"
+            "value": "無法連線到伺服器"
           }
         }
       }
@@ -112324,7 +112324,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toon details"
+            "value": "Details tonen"
           }
         },
         "pl": {
@@ -128483,7 +128483,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verwijder alle versies"
+            "value": "Alle versies verwijderen"
           }
         },
         "pl": {
@@ -131168,7 +131168,7 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ukázat ve složce"
+            "value": "Zobrazit ve složce"
           }
         },
         "da": {
@@ -131258,7 +131258,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toon in map"
+            "value": "Tonen in map"
           }
         },
         "pl": {
@@ -131628,7 +131628,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wijzig versienaam"
+            "value": "Versienaam wijzigen"
           }
         },
         "pl": {
@@ -132183,7 +132183,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zet terug"
+            "value": "Terugzetten"
           }
         },
         "pl": {
@@ -138658,7 +138658,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bewaar deze versie"
+            "value": "Deze versie bewaren"
           }
         },
         "pl": {
@@ -138843,7 +138843,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wijzig naam"
+            "value": "Naam wijzigen"
           }
         },
         "pl": {
@@ -139398,7 +139398,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zet terug"
+            "value": "Terugzetten"
           }
         },
         "pl": {
@@ -140138,7 +140138,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bewaar deze versie niet meer"
+            "value": "Deze versie niet meer bewaren"
           }
         },
         "pl": {
@@ -141946,7 +141946,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "छवियां"
+            "value": "छवियाँ"
           }
         },
         "hu": {
@@ -142949,7 +142949,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ignorera"
+            "value": "Kassera"
           }
         },
         "th": {
@@ -148773,7 +148773,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kirjaudu"
+            "value": "Kirjaudu sisään"
           }
         },
         "fr": {
@@ -149943,7 +149943,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toon vergrendelscherm"
+            "value": "Vergrendelscherm tonen"
           }
         },
         "pl": {
@@ -149967,7 +149967,7 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Arată ecranul de blocare"
+            "value": "Afișează ecranul de blocare"
           }
         },
         "ru": {
@@ -150498,7 +150498,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wijzig"
+            "value": "Wijzigen"
           }
         },
         "pl": {
@@ -152163,7 +152163,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gebruik in plaats daarvan een herstelcode"
+            "value": "Herstelcode gebruiken"
           }
         },
         "pl": {
@@ -152348,7 +152348,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ga door"
+            "value": "Doorgaan"
           }
         },
         "pl": {
@@ -167369,7 +167369,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ändra lösenord"
+            "value": "Byt lösenord"
           }
         },
         "th": {
@@ -167518,7 +167518,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kies"
+            "value": "Kiezen"
           }
         },
         "pl": {
@@ -168449,7 +168449,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wyloguj"
+            "value": "Wyloguj się"
           }
         },
         "pt": {
@@ -168467,7 +168467,7 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deconectare"
+            "value": "Deconectează-te"
           }
         },
         "ru": {
@@ -169368,7 +169368,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wissel van account"
+            "value": "Wisselen van account"
           }
         },
         "pl": {
@@ -170108,7 +170108,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pauzeer"
+            "value": "Pauzeren"
           }
         },
         "pl": {
@@ -170293,7 +170293,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Speel af"
+            "value": "Afspelen"
           }
         },
         "pl": {
@@ -172328,7 +172328,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopieer pad"
+            "value": "Pad kopiëren"
           }
         },
         "pl": {
@@ -172883,7 +172883,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toon info"
+            "value": "Info tonen"
           }
         },
         "pl": {
@@ -173808,7 +173808,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verberg inspector"
+            "value": "Inspector verbergen"
           }
         },
         "pl": {
@@ -174363,7 +174363,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stop"
+            "value": "Stoppen"
           }
         },
         "pl": {
@@ -176213,7 +176213,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toon of verberg navigatiekolom"
+            "value": "Navigatiekolom tonen of verbergen"
           }
         },
         "pl": {
@@ -178618,7 +178618,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kies bestanden"
+            "value": "Bestanden kiezen"
           }
         },
         "pl": {
@@ -185119,7 +185119,7 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Behold frakoblet"
+            "value": "Ha tilgjengelig frakoblet"
           }
         },
         "nl": {
@@ -186975,7 +186975,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open met"
+            "value": "Openen met"
           }
         },
         "pl": {
@@ -187160,7 +187160,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Druk af"
+            "value": "Afdrukken"
           }
         },
         "pl": {
@@ -190818,7 +190818,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "अनुमतियां"
+            "value": "अनुमतियाँ"
           }
         },
         "hu": {
@@ -191003,7 +191003,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "“%@” की अनुमतियां"
+            "value": "“%@” की अनुमतियाँ"
           }
         },
         "hu": {
@@ -196816,7 +196816,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ignorera"
+            "value": "Kassera"
           }
         },
         "th": {
@@ -199740,7 +199740,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Selecteer items"
+            "value": "Items selecteren"
           }
         },
         "pl": {
@@ -201685,13 +201685,13 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "K serveru se nepodařilo připojit"
+            "value": "Server není dostupný"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kunne ikke få forbindelse til serveren"
+            "value": "Serveren kunne ikke nås"
           }
         },
         "de": {
@@ -201703,7 +201703,7 @@
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Δεν ήταν δυνατή η σύνδεση με τον διακομιστή"
+            "value": "Δεν ήταν δυνατή η επικοινωνία με τον διακομιστή"
           }
         },
         "es": {
@@ -201727,7 +201727,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "לא ניתן להתחבר לשרת"
+            "value": "לא ניתן להגיע לשרת"
           }
         },
         "hi": {
@@ -201739,7 +201739,7 @@
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nem sikerült elérni a szervert"
+            "value": "A szerver nem érhető el"
           }
         },
         "id": {
@@ -201793,13 +201793,13 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Não foi possível acessar o servidor"
+            "value": "Não foi possível conectar ao servidor"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Serverul nu a putut fi contactat"
+            "value": "Nu s-a putut contacta serverul"
           }
         },
         "ru": {
@@ -201811,13 +201811,13 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kunde inte nå servern"
+            "value": "Det gick inte att nå servern"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้"
+            "value": "ไม่สามารถติดต่อเซิร์ฟเวอร์ได้"
           }
         },
         "tr": {
@@ -201841,13 +201841,13 @@
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "无法连接服务器"
+            "value": "无法连接到服务器"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "無法連線伺服器"
+            "value": "無法連線到伺服器"
           }
         }
       }
@@ -202515,7 +202515,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kies uit Foto’s"
+            "value": "Kiezen uit Foto’s"
           }
         },
         "pl": {
@@ -208208,7 +208208,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "साइन आउट"
+            "value": "साइन आउट करें"
           }
         },
         "hu": {
@@ -208256,7 +208256,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wyloguj"
+            "value": "Wyloguj się"
           }
         },
         "pt": {
@@ -208274,7 +208274,7 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deconectare"
+            "value": "Deconectează-te"
           }
         },
         "ru": {
@@ -209873,7 +209873,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "यह इस खाते के ऑफ़लाइन उपयोग किए गए कैश किए गए प्रीव्यू, थंबनेल और सहेजी गई फ़ोल्डर सूचियां साफ़ करता है। अन्य खाते और सर्वर प्रभावित नहीं होते।"
+            "value": "यह इस खाते के ऑफ़लाइन उपयोग किए गए कैश किए गए प्रीव्यू, थंबनेल और सहेजी गई फ़ोल्डर सूचियाँ साफ़ करता है। अन्य खाते और सर्वर प्रभावित नहीं होते।"
           }
         },
         "hu": {
@@ -210607,7 +210607,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "עומד לפוג"
+            "value": "יפוג בקרוב"
           }
         },
         "hi": {
@@ -210631,7 +210631,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Scade presto"
+            "value": "In scadenza"
           }
         },
         "ja": {
@@ -210709,7 +210709,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Невдовзі спливає"
+            "value": "Незабаром спливає"
           }
         },
         "vi": {
@@ -210727,7 +210727,7 @@
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "即將過期"
+            "value": "即將到期"
           }
         }
       }
@@ -213430,7 +213430,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Klik met de rechtermuisknop op een map en kies Openen bij starten, of klik op Kies, om dit te wijzigen."
+            "value": "Klik met de rechtermuisknop op een map en kies Openen bij starten, of klik op Kiezen, om dit te wijzigen."
           }
         },
         "pl": {
@@ -213615,7 +213615,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Houd een map ingedrukt en kies Openen bij starten, of tik op Kies, om dit te wijzigen."
+            "value": "Houd een map ingedrukt en kies Openen bij starten, of tik op Kiezen, om dit te wijzigen."
           }
         },
         "pl": {
@@ -222793,7 +222793,7 @@
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Κάδος απορριμμάτων"
+            "value": "Κάδος"
           }
         },
         "es": {
@@ -226195,7 +226195,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wissel van account"
+            "value": "Wisselen van account"
           }
         },
         "pl": {
@@ -238444,7 +238444,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kies een map"
+            "value": "Map kiezen"
           }
         },
         "pl": {
@@ -239900,7 +239900,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nome del file"
+            "value": "Nome file"
           }
         },
         "ja": {
@@ -239948,7 +239948,7 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Numele fișierului"
+            "value": "Nume fișier"
           }
         },
         "ru": {
@@ -241991,7 +241991,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open NextExplorer"
+            "value": "NextExplorer openen"
           }
         },
         "pl": {
@@ -244581,7 +244581,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Upload"
+            "value": "Uploaden"
           }
         },
         "pl": {
@@ -245064,7 +245064,7 @@
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Όποιος έχει τον σύνδεσμο"
+            "value": "Οποιοσδήποτε έχει τον σύνδεσμο"
           }
         },
         "es": {
@@ -245076,13 +245076,13 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kuka tahansa, jolla on linkki"
+            "value": "Kaikki, joilla on linkki"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toute personne disposant du lien"
+            "value": "Toute personne ayant le lien"
           }
         },
         "he": {
@@ -245100,7 +245100,7 @@
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bárki, aki rendelkezik a linkkel"
+            "value": "Bárki, akinél megvan a link"
           }
         },
         "id": {
@@ -245142,7 +245142,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Każdy z linkiem"
+            "value": "Każda osoba z linkiem"
           }
         },
         "pt": {
@@ -245166,7 +245166,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Любой, у кого есть ссылка"
+            "value": "Все, у кого есть ссылка"
           }
         },
         "sv": {
@@ -245190,7 +245190,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Будь-хто з посиланням"
+            "value": "Усі, хто має посилання"
           }
         },
         "vi": {
@@ -250971,7 +250971,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Upphör %@"
+            "value": "Går ut %@"
           }
         },
         "th": {
@@ -252572,7 +252572,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "7 päivän päästä"
+            "value": "7 päivän kuluttua"
           }
         },
         "fr": {
@@ -252590,7 +252590,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "7 दिनों में"
+            "value": "7 दिन में"
           }
         },
         "hu": {
@@ -252942,7 +252942,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "30 päivän päästä"
+            "value": "30 päivän kuluttua"
           }
         },
         "fr": {
@@ -252954,13 +252954,13 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "בעוד 30 ימים"
+            "value": "בעוד 30 יום"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "30 दिनों में"
+            "value": "30 दिन में"
           }
         },
         "hu": {
@@ -254180,7 +254180,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Länken upphör"
+            "value": "Länken går ut"
           }
         },
         "th": {
@@ -255105,7 +255105,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Har upphört"
+            "value": "Har gått ut"
           }
         },
         "th": {
@@ -255290,7 +255290,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Upphör"
+            "value": "Går ut"
           }
         },
         "th": {
@@ -257140,7 +257140,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "upphör aldrig"
+            "value": "går aldrig ut"
           }
         },
         "th": {
@@ -259356,7 +259356,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zoek deellinks"
+            "value": "Deellinks zoeken"
           }
         },
         "pl": {
@@ -263494,7 +263494,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Upphör"
+            "value": "Går ut"
           }
         },
         "th": {
@@ -268226,7 +268226,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "इसके बजाय हर जगह पूरी छवियां देने के लिए बंद करें।"
+            "value": "इसके बजाय हर जगह पूरी छवियाँ देने के लिए बंद करें।"
           }
         },
         "hu": {
@@ -272153,7 +272153,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Meld een probleem of idee"
+            "value": "Probleem of idee melden"
           }
         },
         "pl": {
@@ -286813,13 +286813,13 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Složka je prázdná"
+            "value": "Tato složka je prázdná"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mappen er tom"
+            "value": "Denne mappe er tom"
           }
         },
         "de": {
@@ -286831,7 +286831,7 @@
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ο φάκελος είναι άδειος"
+            "value": "Αυτός ο φάκελος είναι κενός"
           }
         },
         "es": {
@@ -286843,7 +286843,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kansio on tyhjä"
+            "value": "Tämä kansio on tyhjä"
           }
         },
         "fr": {
@@ -286855,7 +286855,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "התיקייה ריקה"
+            "value": "התיקייה הזו ריקה"
           }
         },
         "hi": {
@@ -286867,7 +286867,7 @@
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "A mappa üres"
+            "value": "Ez a mappa üres"
           }
         },
         "id": {
@@ -286897,7 +286897,7 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mappen er tom"
+            "value": "Denne mappen er tom"
           }
         },
         "nl": {
@@ -303788,7 +303788,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ignorera"
+            "value": "Kassera"
           }
         },
         "th": {
@@ -303865,7 +303865,7 @@
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Αποστολή διαγραμμένων στοιχείων στον κάδο απορριμμάτων"
+            "value": "Αποστολή διαγραμμένων στοιχείων στον κάδο"
           }
         },
         "es": {
@@ -309630,7 +309630,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "अभी नहीं"
+            "value": "अभी तक नहीं"
           }
         },
         "hu": {
@@ -311450,7 +311450,7 @@
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Κάδος απορριμμάτων"
+            "value": "Κάδος"
           }
         },
         "es": {
@@ -316702,7 +316702,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verberg QR-code"
+            "value": "QR-code verbergen"
           }
         },
         "pl": {
@@ -321544,7 +321544,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toon QR-code"
+            "value": "QR-code tonen"
           }
         },
         "pl": {
@@ -321568,7 +321568,7 @@
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Arată codul QR"
+            "value": "Afișează codul QR"
           }
         },
         "ru": {
@@ -322654,7 +322654,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Download in plaats daarvan"
+            "value": "In plaats daarvan downloaden"
           }
         },
         "pl": {
@@ -330424,7 +330424,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "لا عمليات رفع بعد."
+            "value": "لا توجد عمليات رفع بعد."
           }
         },
         "cs": {
@@ -330448,7 +330448,7 @@
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Δεν υπάρχουν ακόμη μεταφορτώσεις."
+            "value": "Καμία μεταφόρτωση ακόμα."
           }
         },
         "es": {
@@ -330472,7 +330472,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "עדיין אין העלאות."
+            "value": "אין העלאות עדיין."
           }
         },
         "hi": {
@@ -330502,7 +330502,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "まだアップロードはありません。"
+            "value": "アップロードはまだありません。"
           }
         },
         "ko": {
@@ -330526,19 +330526,19 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Brak przesyłań."
+            "value": "Brak przesłanych plików."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ainda não há envios."
+            "value": "Ainda sem envios."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ainda não há envios."
+            "value": "Nenhum envio ainda."
           }
         },
         "ro": {
@@ -330556,7 +330556,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inga uppladdningar än."
+            "value": "Inga uppladdningar ännu."
           }
         },
         "th": {
@@ -330574,7 +330574,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Вивантажень ще немає."
+            "value": "Поки немає вивантажень."
           }
         },
         "vi": {
@@ -330586,13 +330586,13 @@
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "暂无上传。"
+            "value": "尚无上传。"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "尚無上傳。"
+            "value": "尚無上傳項目。"
           }
         }
       }
@@ -332545,7 +332545,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "एक फ़ोल्डर चुनें"
+            "value": "फ़ोल्डर चुनें"
           }
         },
         "hu": {
@@ -332587,7 +332587,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kies een map"
+            "value": "Map kiezen"
           }
         },
         "pl": {
@@ -332647,19 +332647,19 @@
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chọn một thư mục"
+            "value": "Chọn thư mục"
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "选择一个文件夹"
+            "value": "选择文件夹"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "選擇一個資料夾"
+            "value": "選擇資料夾"
           }
         }
       }
@@ -345744,7 +345744,7 @@
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "भूमिकाएँ और अनुमतियां"
+            "value": "भूमिकाएँ और अनुमतियाँ"
           }
         },
         "hu": {
@@ -350339,7 +350339,7 @@
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Απαλοιφή αναζήτησης"
+            "value": "Εκκαθάριση αναζήτησης"
           }
         },
         "es": {
@@ -362870,7 +362870,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zoek versies"
+            "value": "Versies zoeken"
           }
         },
         "pl": {

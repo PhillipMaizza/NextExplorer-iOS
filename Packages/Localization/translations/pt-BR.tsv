@@ -241,7 +241,7 @@ uploads.completeMany#one	%lld arquivo enviado
 uploads.completeMany#other	%lld arquivos enviados
 uploads.failedGeneric	Não foi possível enviar este arquivo.
 uploads.clear	Limpar
-uploads.emptyList	Ainda não há envios.
+uploads.emptyList	Nenhum envio ainda.
 uploads.emptyTitle	Nenhum envio ainda
 uploads.emptyHint	Os arquivos que você envia aparecem aqui com o progresso.
 uploads.cancelAll	Cancelar todos os envios
@@ -1689,7 +1689,7 @@ fileInfo.kindDocument	Documento do Word
 fileInfo.kindSpreadsheet	Planilha do Excel
 fileInfo.kindPresentation	Apresentação do PowerPoint
 fileInfo.kindText	Texto
-emptyGuide.listFailedTitle	Não foi possível acessar o servidor
+emptyGuide.listFailedTitle	Não foi possível conectar ao servidor
 emptyGuide.listFailedChecks	Verifique estes itens e tente novamente:
 emptyGuide.listFailedNetwork	O Wi-Fi ou outra rede está ativado
 emptyGuide.listFailedVPN	A VPN está conectada, se o servidor precisar
@@ -1836,7 +1836,7 @@ serverCertificate.header	Conexão
 serverCertificate.title	Certificado do servidor
 serverCertificate.check	Verificar
 serverCertificate.trusted	Confiável
-serverCertificate.unreachable	Não foi possível acessar o servidor
+serverCertificate.unreachable	Não foi possível conectar ao servidor
 serverCertificate.notSaved	Não foi possível salvar sua escolha neste dispositivo
 serverCertificate.changedTitle	O certificado deste servidor mudou
 serverCertificate.changedMessage	“%1$@” apresenta um certificado diferente daquele em que você confiou. Alguém pode estar interceptando a conexão. Confie nele somente se souber que ele foi substituído e se esta impressão digital corresponder ao seu servidor:\n\n%2$@

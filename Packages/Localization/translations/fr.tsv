@@ -310,7 +310,7 @@ shared.sharedByUnknown	Quelqu’un
 shared.metaAccess	Accès
 shared.metaSharedBy	Partagé par
 shared.metaSharedWith	Partagé avec
-shared.anyoneWithLink	Toute personne disposant du lien
+shared.anyoneWithLink	Toute personne ayant le lien
 shared.actionShareLink	Lien de partage
 shared.moreRecipients	+%lld
 shared.copiedShareLink	Lien de partage copié

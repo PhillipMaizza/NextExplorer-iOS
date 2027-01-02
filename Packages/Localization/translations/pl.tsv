@@ -255,7 +255,7 @@ uploads.completeMany#many	Przesłano %lld plików
 uploads.completeMany#other	Przesłano %lld pliku
 uploads.failedGeneric	Nie można przesłać tego pliku.
 uploads.clear	Wyczyść
-uploads.emptyList	Brak przesyłań.
+uploads.emptyList	Brak przesłanych plików.
 uploads.cancelAll	Anuluj wszystkie przesyłania
 shared.navigationTitle	Udostępnione
 shared.segmentByMe	Przeze mnie
@@ -346,7 +346,7 @@ shared.sharedByUnknown	Ktoś
 shared.metaAccess	Dostęp
 shared.metaSharedBy	Udostępnione przez
 shared.metaSharedWith	Udostępnione dla
-shared.anyoneWithLink	Każdy z linkiem
+shared.anyoneWithLink	Każda osoba z linkiem
 shared.actionShareLink	Link do udostępniania
 shared.moreRecipients	+%lld
 shared.copiedShareLink	Skopiowano link do udostępniania
@@ -806,7 +806,7 @@ tipJar.errorPurchase	Zakup nie powiódł się. Spróbuj ponownie.
 tipJar.pending	Oczekiwanie na zatwierdzenie. Opłata zostanie pobrana po zatwierdzeniu.
 settings.sectionAccounts	Konta
 settings.addAccount	Dodaj konto
-settings.accountSignOut	Wyloguj
+settings.accountSignOut	Wyloguj się
 settings.accountSignOutMessage	Pliki offline i pobrane pliki tego konta zostaną usunięte z tego urządzenia. Pliki na serwerze zostaną.
 settings.accountChangeFailed	Nie udało się teraz zmienić kont. Spróbuj ponownie.
 settings.signOutFailed	Nie udało się teraz wylogować. Spróbuj ponownie.
@@ -910,7 +910,7 @@ macSettings.addAccount	Dodaj konto
 macSettings.accountSettings	Ustawienia konta
 macSettings.switchAccountHeader	Przełącz konto
 macSettings.changePassword	Zmień hasło
-macSettings.signOut	Wyloguj
+macSettings.signOut	Wyloguj się
 macSettings.switchAccount	Przełącz na to konto
 macSettings.username	Nazwa użytkownika
 macSettings.email	E-mail

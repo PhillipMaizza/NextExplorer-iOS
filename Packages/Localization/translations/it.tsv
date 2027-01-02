@@ -973,7 +973,7 @@ login.usingClientCertificate	Certificato client in uso: %@
 login.changeClientCertificate	Cambia
 login.ssoClientCertificateNote	Single Sign-On apre Safari. Per usarlo, installa il certificato anche in Impostazioni su questo dispositivo.
 settings.clientCertificateExpired	Scaduto
-settings.clientCertificateExpiresSoon	Scade presto
+settings.clientCertificateExpiresSoon	In scadenza
 clientCertificate.expiringSoonWarning	Questo certificato scade il %@. Richiedine uno nuovo prima di allora.
 clientCertificate.installedIntro	Questo dispositivo mostra questo certificato al server quando si connette.
 browse.actionNewFile	Crea file
@@ -1388,7 +1388,7 @@ offline.renameOnServerHint	Il file viene rinominato anche sul server.
 offline.removeItemsMessage	Le copie su questo dispositivo vengono eliminate. I tuoi file sul server non vengono toccati.
 offline.added	Aggiunto %@
 offline.chooseFiles	Scegli file
-shareUpload.nameLabel	Nome del file
+shareUpload.nameLabel	Nome file
 shareUpload.namesLabel	Nomi dei file
 shareUpload.nameHint	Il nome con cui il file viene caricato. L’estensione resta la stessa.
 spotlight.placeholder	Cerca file e cartelle

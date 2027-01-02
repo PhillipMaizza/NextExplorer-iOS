@@ -236,7 +236,7 @@ uploads.completeMany#one	Μεταφορτώθηκε %lld αρχείο
 uploads.completeMany#other	Μεταφορτώθηκαν %lld αρχεία
 uploads.failedGeneric	Δεν ήταν δυνατή η μεταφόρτωση αυτού του αρχείου.
 uploads.clear	Εκκαθάριση
-uploads.emptyList	Δεν υπάρχουν ακόμη μεταφορτώσεις.
+uploads.emptyList	Καμία μεταφόρτωση ακόμα.
 uploads.emptyTitle	Καμία μεταφόρτωση ακόμα
 uploads.emptyHint	Τα αρχεία που μεταφορτώνετε εμφανίζονται εδώ με την πρόοδό τους.
 uploads.cancelAll	Ακύρωση όλων των μεταφορτώσεων
@@ -319,7 +319,7 @@ shared.sharedByUnknown	Κάποιος
 shared.metaAccess	Πρόσβαση
 shared.metaSharedBy	Κοινοποιήθηκε από
 shared.metaSharedWith	Κοινοποιήθηκε σε
-shared.anyoneWithLink	Όποιος έχει τον σύνδεσμο
+shared.anyoneWithLink	Οποιοσδήποτε έχει τον σύνδεσμο
 shared.actionShareLink	Σύνδεσμος κοινής χρήσης
 shared.moreRecipients	+%lld
 shared.copiedShareLink	Ο σύνδεσμος κοινής χρήσης αντιγράφηκε
@@ -490,8 +490,8 @@ activityLog.action.filePurge	Αφαιρέθηκε οριστικά
 activityLog.action.versionsPurge	Οι εκδόσεις διαγράφηκαν
 trashSettings.navigationTitle	Κανόνες κάδου και εκδόσεων
 trashSettings.subtitle	Τα διαγραμμένα στοιχεία και οι προηγούμενες εκδόσεις αρχείων φυλάσσονται σε δεσμευμένο χώρο στον δικό τους τόμο και αφαιρούνται μετά την περίοδο διατήρησής τους ή όταν χρειάζεται ο χώρος.
-trashSettings.trashHeader	Κάδος απορριμμάτων
-trashSettings.enabled	Αποστολή διαγραμμένων στοιχείων στον κάδο απορριμμάτων
+trashSettings.trashHeader	Κάδος
+trashSettings.enabled	Αποστολή διαγραμμένων στοιχείων στον κάδο
 trashSettings.enabledHelp	Όταν είναι απενεργοποιημένο, η διαγραφή αφαιρεί τα στοιχεία οριστικά. Τα στοιχεία που βρίσκονται ήδη στον κάδο εξακολουθούν να λήγουν.
 trashSettings.retention	Περίοδος διατήρησης
 trashSettings.retentionHelp	Από 1 έως 3650 ημέρες.
@@ -746,7 +746,7 @@ userManagement.searchPrompt	Αναζήτηση χρηστών
 userManagement.createUser	Δημιουργία χρήστη
 userManagement.badgeAdmin	Διαχειριστής
 userManagement.emptyList	Δεν υπάρχουν ακόμη χρήστες
-userManagement.clearSearch	Απαλοιφή αναζήτησης
+userManagement.clearSearch	Εκκαθάριση αναζήτησης
 userManagement.noSearchMatches	Κανένας χρήστης δεν ταιριάζει με «%@»
 userManagement.sortType	Ρόλος
 userManagement.sortName	Όνομα
@@ -1475,7 +1475,7 @@ trash.sharesDropped#one	%lld σύνδεσμος διαγράφηκε
 trash.sharesDropped#other	%lld σύνδεσμοι διαγράφηκαν
 trash.loadFailed	Δεν ήταν δυνατή η φόρτωση του κάδου.
 trash.folderLoadFailed	Δεν ήταν δυνατό το άνοιγμα του φακέλου.
-trash.folderEmpty	Ο φάκελος είναι άδειος
+trash.folderEmpty	Αυτός ο φάκελος είναι κενός
 trash.restoring	Επαναφορά…
 trash.columnOriginalLocation	Αρχική θέση
 trash.columnDeletedBy	Διαγράφηκε από
@@ -1676,7 +1676,7 @@ fileInfo.kindDocument	Έγγραφο Word
 fileInfo.kindSpreadsheet	Υπολογιστικό φύλλο Excel
 fileInfo.kindPresentation	Παρουσίαση PowerPoint
 fileInfo.kindText	Κείμενο
-emptyGuide.listFailedTitle	Δεν ήταν δυνατή η σύνδεση με τον διακομιστή
+emptyGuide.listFailedTitle	Δεν ήταν δυνατή η επικοινωνία με τον διακομιστή
 emptyGuide.listFailedChecks	Ελέγξτε τα παρακάτω και δοκιμάστε ξανά:
 emptyGuide.listFailedNetwork	Το Wi-Fi ή άλλο δίκτυο είναι ενεργό
 emptyGuide.listFailedVPN	Το VPN είναι συνδεδεμένο, αν το χρειάζεται ο διακομιστής
@@ -1765,7 +1765,7 @@ settings.serverVersionRow	Έκδοση διακομιστή
 settings.serverAddressRow	Διεύθυνση
 settings.serverNotAvailableHeader	Μη διαθέσιμο σε αυτόν τον διακομιστή
 settings.serverNotAvailableFooter	Ενημερώστε τον διακομιστή για να τα χρησιμοποιήσετε. Όλα τα άλλα λειτουργούν όπως πριν.
-settings.serverFeatureTrash	Κάδος απορριμμάτων
+settings.serverFeatureTrash	Κάδος
 settings.serverFeatureArchives	Αποσυμπίεση
 settings.serverFeatureVersions	Εκδόσεις αρχείων
 settings.serverFeatureActivity	Αρχείο καταγραφής δραστηριότητας
@@ -1841,7 +1841,7 @@ serverCertificate.header	Σύνδεση
 serverCertificate.title	Πιστοποιητικό διακομιστή
 serverCertificate.check	Έλεγχος
 serverCertificate.trusted	Αξιόπιστο
-serverCertificate.unreachable	Δεν ήταν δυνατή η σύνδεση με τον διακομιστή
+serverCertificate.unreachable	Δεν ήταν δυνατή η επικοινωνία με τον διακομιστή
 serverCertificate.notSaved	Δεν ήταν δυνατή η αποθήκευση της επιλογής σας σε αυτήν τη συσκευή
 serverCertificate.changedTitle	Το πιστοποιητικό αυτού του διακομιστή άλλαξε
 serverCertificate.changedMessage	Το «%1$@» παρουσιάζει διαφορετικό πιστοποιητικό από αυτό που εμπιστευτήκατε. Κάποιος μπορεί να υποκλέπτει τη σύνδεση. Εμπιστευτείτε το μόνο αν γνωρίζετε ότι αντικαταστάθηκε και αυτό το αποτύπωμα ταιριάζει με τον διακομιστή σας:\n\n%2$@

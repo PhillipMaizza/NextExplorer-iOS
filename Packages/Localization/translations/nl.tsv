@@ -8,7 +8,7 @@ common.delete	Verwijderen
 common.remove	Verwijderen
 common.clear	Wissen
 common.done	Gereed
-common.openSettings	Open Instellingen
+common.openSettings	Instellingen openen
 common.close	Sluiten
 common.back	Terug
 common.share	Delen
@@ -61,7 +61,7 @@ browse.scopeThisFolder	Deze map
 browse.scopeEverywhere	Overal
 browse.locations	Locaties
 browse.open	Openen
-browse.actionGetInfo	Toon info
+browse.actionGetInfo	Info tonen
 browse.actionPermissions	Rechten
 browse.actionRename	Naam wijzigen
 browse.actionRefreshSize	Grootte vernieuwen
@@ -184,7 +184,7 @@ downloads.shareNamed	%@ delen
 downloads.removeNamed	%@ uit Offline verwijderen
 unsupportedPreview.genericType	Bestand
 unsupportedPreview.cannotOpen	Deze app kan dit bestandstype niet openen.
-unsupportedPreview.downloadInstead	Download in plaats daarvan
+unsupportedPreview.downloadInstead	In plaats daarvan downloaden
 uploads.navigationTitle	Uploads
 uploads.menuTitle	Uploaden
 uploads.actionUploadFromFiles	Uploaden vanuit Bestanden
@@ -203,7 +203,7 @@ uploads.reviewSameName	Zelfde naam
 uploads.reviewSameNameNote	Sommige bestanden hebben dezelfde naam. Hernoem er een of verwijder het.
 uploads.reviewSectionPath	Map
 uploads.reviewTotal	Totaal %@
-uploads.reviewChooseFolder	Kies een map
+uploads.reviewChooseFolder	Map kiezen
 uploads.reviewUploadButton	Uploaden
 uploads.reviewPreparing	%lld voorbereiden…
 uploads.reviewAddMore	Meer bestanden toevoegen
@@ -284,7 +284,7 @@ shared.emptyByMe	Deel een bestand of map om de link hier te zien.
 shared.emptyWithMe	Links die anderen met je delen verschijnen hier.
 shared.noSearchMatches	Geen deellinks gevonden voor ‘%@’.
 shared.noSearchMatchesFiltered	Niets hier komt overeen met ‘%@’. Kies Alles om in alle links te zoeken.
-shared.searchPrompt	Zoek deellinks
+shared.searchPrompt	Deellinks zoeken
 shared.deleteLink	Link verwijderen
 shared.links	Links
 shared.quotedLabel	‘%@’
@@ -332,8 +332,8 @@ createShare.fieldExpires	Verloopt
 createShare.submit	Deellink maken
 createShare.loadingUsers	Gebruikers laden…
 createShare.noOtherUsers	Geen andere gebruikers om mee te delen.
-createShare.createdBanner	Deellink aangemaakt
-createShare.viewInShared	Bekijk in Gedeeld
+createShare.createdBanner	Deellink gemaakt
+createShare.viewInShared	Bekijken in Gedeeld
 createShare.directLinkMode	Opent als
 createShare.directFolderLink	Directe ZIP-link van map
 createShare.directFileLink	Directe bestandslink
@@ -458,7 +458,7 @@ settings.dateFormatNavigationTitle	Datumnotatie
 settings.dateFormatShowTime	Tijd tonen
 serverDetails.changeLogo	Symbool wijzigen
 serverDetails.takePhoto	Foto maken
-serverDetails.chooseFromGallery	Kies uit Foto’s
+serverDetails.chooseFromGallery	Kiezen uit Foto’s
 serverDetails.nameLabel	Servernaam
 serverDetails.namePlaceholder	Explorer
 serverDetails.nameErrorEmpty	De servernaam mag niet leeg zijn.
@@ -753,7 +753,7 @@ tipJar.amountMedium	Middel
 tipJar.amountLarge	Groot
 tipJar.freeWays	Gratis manieren om te helpen
 tipJar.starOnGitHub	Geef een ster op GitHub
-tipJar.reportProblem	Meld een probleem of idee
+tipJar.reportProblem	Probleem of idee melden
 tipJar.thanksTitle	Bedankt!
 tipJar.thanksMessage	Je helpt NextExplorer gratis te houden voor iedereen.
 tipJar.supporter	Supporter
@@ -810,20 +810,20 @@ settings.rowRateApp	NextExplorer beoordelen
 settings.rowSupport	Hulp en ondersteuning
 menu.refresh	Vernieuwen
 openWith.openIn	Openen in %@
-openWith.openWith	Open met
+openWith.openWith	Openen met
 openWith.viewAsText	Als tekst weergeven
 openWith.failed	Kan dit bestand niet openen.
-browse.showInFinder	Toon in Finder
+browse.showInFinder	Tonen in Finder
 browse.actionCut	Knippen
 browse.clipboardCutOne	%@ klaar om te verplaatsen
 browse.clipboardCutMany#one	%lld item klaar om te verplaatsen
 browse.clipboardCutMany#other	%lld items klaar om te verplaatsen
 menu.enclosingFolder	Bovenliggende map
 common.more	Meer
-openWith.print	Druk af
+openWith.print	Afdrukken
 select.slideTipTitle	Veeg om te selecteren
 select.slideTipMessage	Veeg met een vinger zijwaarts over items om er meerdere tegelijk te selecteren.
-select.selectItems	Selecteer items
+select.selectItems	Items selecteren
 settings.rowAppearance	Weergave
 appearance.system	Systeem
 appearance.light	Licht
@@ -856,7 +856,7 @@ browse.downloadSavedAllTo#one	%1$lld item opgeslagen in %2$@
 browse.downloadSavedAllTo#other	%1$lld items opgeslagen in %2$@
 macSettings.addAccount	Account toevoegen
 macSettings.accountSettings	Accountinstellingen
-macSettings.switchAccountHeader	Wissel van account
+macSettings.switchAccountHeader	Wisselen van account
 macSettings.changePassword	Wachtwoord wijzigen
 macSettings.signOut	Uitloggen
 macSettings.switchAccount	Naar dit account overschakelen
@@ -885,10 +885,10 @@ fileInfo.rowSoftware	Software
 fileInfo.sectionVersions	Versies
 fileInfo.versionsNone	Geen eerdere versies
 fileInfo.versionsLoadFailed	Kan versies niet laden. Controleer de verbinding en probeer het opnieuw.
-fileInfo.versionRestore	Zet terug
+fileInfo.versionRestore	Terugzetten
 fileInfo.restoreTitle	Deze versie terugzetten?
 fileInfo.restoreMessage	Het bestand gaat terug naar hoe het was op %@. De huidige inhoud blijft bewaard als versie.
-fileInfo.restoreConfirm	Zet terug
+fileInfo.restoreConfirm	Terugzetten
 fileInfo.sectionSharing	Delen
 fileInfo.notShared	Geen deellinks
 fileInfo.newLink	Nieuwe link
@@ -900,40 +900,40 @@ fileInfo.versionTextTruncated	Alleen het eerste deel van deze versie wordt getoo
 fileInfo.versionReplaced	%@ vervangen.
 fileInfo.versionRestored	Een eerdere versie van %@ is hersteld.
 fileInfo.versionSaveCopy	Opslaan als kopie
-fileInfo.versionRename	Wijzig naam
+fileInfo.versionRename	Naam wijzigen
 fileInfo.versionReplace	Ander bestand vervangen
 fileInfo.replaceTitle	Dit bestand vervangen?
 fileInfo.replaceMessage	%1$@ wordt vervangen door de versie van %2$@. De huidige inhoud blijft bewaard als versie.
-fileInfo.renameTitle	Wijzig versienaam
+fileInfo.renameTitle	Versienaam wijzigen
 fileInfo.renamePlaceholder	Versienaam
-fileInfo.versionPin	Bewaar deze versie
-fileInfo.versionUnpin	Bewaar deze versie niet meer
+fileInfo.versionPin	Deze versie bewaren
+fileInfo.versionUnpin	Deze versie niet meer bewaren
 fileInfo.versionKept	Bewaard
 fileInfo.deleteTitle	Deze versie verwijderen?
-fileInfo.deleteAll	Verwijder alle versies
+fileInfo.deleteAll	Alle versies verwijderen
 fileInfo.deleteAllTitle	Alle versies verwijderen?
 fileInfo.deleteMessage	Verwijderde versies zijn voorgoed weg. Het bestand zelf blijft zoals het is.
-macSettings.choose	Kies
+macSettings.choose	Kiezen
 menu.forward	Vooruit
 menu.goToFolder	Ga naar map
 menu.goToFolderTitle	Ga naar de map:
-menu.copyPath	Kopieer pad
+menu.copyPath	Pad kopiëren
 menu.recentFolders	Recente mappen
 menu.clearRecent	Wis menu
 common.loading	Laden…
 menu.zoomIn	Zoom in
 menu.zoomOut	Zoom uit
 menu.zoomToFit	Passend in venster
-media.play	Speel af
-media.pause	Pauzeer
+media.play	Afspelen
+media.pause	Pauzeren
 media.position	Afspeelpositie
 media.positionValue	%1$@ van %2$@
 menu.quitTransfersTitle	NextExplorer stoppen?
 menu.quitTransfersMessage	Er lopen nog uploads of downloads. Als je nu stopt, worden ze afgebroken.
-menu.quitTransfersConfirm	Stop
+menu.quitTransfersConfirm	Stoppen
 textPreview.unsavedMessage	Je wijzigingen gaan verloren als je ze niet opslaat.
 textPreview.dontSave	Niet opslaan
-browse.showInEnclosingFolder	Toon in bovenliggende map
+browse.showInEnclosingFolder	Tonen in bovenliggende map
 error.clientCertificateRequired	Deze server heeft een clientcertificaat nodig. Voeg er een toe in Instellingen.
 error.clientCertificateRejected	De server heeft je clientcertificaat geweigerd.
 login.errorClientCertificateRequired	Deze server vraagt om een clientcertificaat.
@@ -950,14 +950,14 @@ clientCertificate.certificateLabel	Certificaat
 clientCertificate.none	Geen certificaat geïnstalleerd
 clientCertificate.issuedBy	Uitgegeven door %@
 clientCertificate.expires	Verloopt op %@
-clientCertificate.chooseFile	Kies bestand
+clientCertificate.chooseFile	Bestand kiezen
 clientCertificate.replace	Certificaat vervangen
 clientCertificate.remove	Certificaat verwijderen
-clientCertificate.install	Installeer
+clientCertificate.install	Installeren
 clientCertificate.fileLabel	Bestand
 clientCertificate.passwordLabel	Bestandswachtwoord
 clientCertificate.passwordPrompt	Het wachtwoord waarmee het bestand is geëxporteerd
-clientCertificate.chooseAnother	Kies een ander bestand
+clientCertificate.chooseAnother	Ander bestand kiezen
 clientCertificate.errorWrongPassword	Met dat wachtwoord gaat dit bestand niet open.
 clientCertificate.errorInvalidFile	Dit is geen geldig .p12- of .pfx-certificaatbestand.
 clientCertificate.errorNoIdentity	Dit bestand bevat geen privésleutel. Exporteer het certificaat samen met de sleutel.
@@ -965,12 +965,12 @@ clientCertificate.errorStorage	Kan het certificaat niet opslaan op dit apparaat.
 clientCertificate.errorUnreadable	Kan dat bestand niet lezen.
 clientCertificate.removeTitle	Certificaat verwijderen?
 clientCertificate.removeMessage	NextExplorer toont het niet meer aan %@. Als die server er een vereist, kan de app geen verbinding maken totdat je opnieuw een certificaat toevoegt.
-clientCertificate.removeConfirm	Verwijder
+clientCertificate.removeConfirm	Verwijderen
 clientCertificate.expiredWarning	Dit certificaat is verlopen. De server zal het waarschijnlijk weigeren.
 clientCertificate.errorRemove	Kan het certificaat niet van dit apparaat verwijderen.
 login.clientCertificateAdded	Certificaat toegevoegd
 login.usingClientCertificate	Clientcertificaat %@ in gebruik
-login.changeClientCertificate	Wijzig
+login.changeClientCertificate	Wijzigen
 login.ssoClientCertificateNote	Single sign-on opent Safari. Installeer het certificaat ook in Instellingen op dit apparaat om het te gebruiken.
 settings.clientCertificateExpired	Verlopen
 settings.clientCertificateExpiresSoon	Verloopt binnenkort
@@ -983,8 +983,8 @@ browse.newFileLabel	Bestandsnaam
 shareUpload.title	Uploaden naar NextExplorer
 shareUpload.accountLabel	Account
 shareUpload.folderLabel	Map
-shareUpload.folderChoose	Kies een map
-shareUpload.upload	Upload
+shareUpload.folderChoose	Map kiezen
+shareUpload.upload	Uploaden
 shareUpload.preparing	%lld van %lld voorbereiden…
 shareUpload.preparingCount	%lld van %lld
 shareUpload.started	Uploaden op de achtergrond. Je krijgt een melding als het klaar is.
@@ -1016,12 +1016,12 @@ settings.uploadDefaultsFolderNone	Elke keer vragen
 settings.uploadDefaultsWithoutAsking	Uploaden zonder te vragen
 settings.uploadDefaultsFooter	Foto’s en bestanden die je vanuit andere apps met NextExplorer deelt, beginnen in deze map. Met Uploaden zonder te vragen aan gaan ze er direct naartoe.
 settings.uploadDefaultsClear	Elke keer vragen
-common.change	Wijzig
+common.change	Wijzigen
 common.add	Toevoegen
 shareUpload.sessionUnreadable	NextExplorer kon je aanmelding op dit apparaat niet lezen. Open NextExplorer één keer en deel daarna opnieuw.
 shareUpload.keepOpen	Houd dit open tot het voorbereiden klaar is.
 shareUpload.checking	Verbinding met %@ controleren…
-shareUpload.openApp	Open NextExplorer
+shareUpload.openApp	NextExplorer openen
 shareUpload.certificateRequired	Deze server heeft een clientcertificaat nodig. Open NextExplorer, voeg er een toe in Instellingen en deel daarna opnieuw.
 shareUpload.certificateRejected	De server heeft je clientcertificaat geweigerd. Open NextExplorer, vervang het in Instellingen en deel daarna opnieuw.
 shareUpload.defaultFolderUnavailable	Je standaardmap is niet meer beschikbaar. Kies een andere map.
@@ -1117,7 +1117,7 @@ activityLog.filterOutcome	Resultaat
 activityLog.anyOutcome	Elk resultaat
 activityLog.outcomeOk	Geslaagd
 activityLog.outcomeRefused	Geweigerd
-activityLog.searchPlaceholder	Zoek activiteit
+activityLog.searchPlaceholder	Activiteit zoeken
 activityLog.refresh	Vernieuwen
 activityLog.clear	Logboek legen
 activityLog.clearTitle	Logboek legen?
@@ -1209,7 +1209,7 @@ trashSettings.eventVersionsBreaker	Te veel versies tegelijk verdwenen: er is nie
 versionedFiles.navigationTitle	Bewaarde versies
 versionedFiles.subtitle	Elk bestand met een geschiedenis, waar het ook staat. De lijst toont paden uit alle ruimtes, inclusief persoonlijke mappen, en is dus alleen voor beheerders.
 versionedFiles.summary	Bestanden: %1$lld · Versies: %2$lld · %3$@
-versionedFiles.searchPlaceholder	Zoek versies
+versionedFiles.searchPlaceholder	Versies zoeken
 versionedFiles.zone	Volume
 versionedFiles.anyZone	Elk volume
 versionedFiles.stateHeader	Status
@@ -1302,7 +1302,7 @@ login.codeIntroAuthenticator	Voor dit account is een tweede stap nodig. Voer de 
 login.codeIntroRecovery	Voer een van je herstelcodes in. Elke code werkt maar één keer.
 login.codeSubmit	Verifiëren
 login.codeUseAuthenticator	Gebruik in plaats daarvan de code van de authenticatie-app
-login.codeUseRecovery	Gebruik in plaats daarvan een herstelcode
+login.codeUseRecovery	Herstelcode gebruiken
 login.diagnosticsButton	Inloglogboek delen
 login.diagnosticsIntro	Dit logboek toont wat de server bij elke stap antwoordde, om te achterhalen waarom aanmelden mislukt. Het bevat nooit je wachtwoord, het ingevoerde adres of je gebruikersnaam. Stuur het naar de beheerder van je server of naar de ontwikkelaar.
 login.diagnosticsTitle	Inloglogboek
@@ -1322,8 +1322,8 @@ twoFactor.copyCodesButton	Codes kopiëren
 twoFactor.copyKeyAccessibilityLabel	Installatiesleutel kopiëren
 twoFactor.stepAddKey	Voeg de sleutel toe aan je app
 twoFactor.openAppButton	Openen in authenticatie-app
-twoFactor.showQRCode	Toon QR-code
-twoFactor.hideQRCode	Verberg QR-code
+twoFactor.showQRCode	QR-code tonen
+twoFactor.hideQRCode	QR-code verbergen
 twoFactor.qrHint	Scan hem met een app op een ander apparaat
 twoFactor.stepEnterCode	Voer de getoonde code in
 twoFactor.keyLabel	Installatiesleutel
@@ -1387,7 +1387,7 @@ offline.removeEmptiesFolderMessage	Er blijft niets anders uit ‘%@’ op dit ap
 offline.renameOnServerHint	Het bestand krijgt ook op de server een nieuwe naam.
 offline.removeItemsMessage	De kopieën op dit apparaat worden verwijderd. Je bestanden op de server blijven ongewijzigd.
 offline.added	Toegevoegd %@
-offline.chooseFiles	Kies bestanden
+offline.chooseFiles	Bestanden kiezen
 shareUpload.nameLabel	Bestandsnaam
 shareUpload.namesLabel	Bestandsnamen
 shareUpload.nameHint	De naam waaronder het bestand wordt geüpload. De extensie blijft hetzelfde.
@@ -1528,11 +1528,11 @@ shareUpload.failureTooLarge#one	%lld bestand is niet geüpload. De verbinding me
 shareUpload.failureTooLarge#other	%lld bestanden zijn niet geüpload. De verbinding met je server weigert zulke grote bestanden. Deel ze opnieuw en NextExplorer verstuurt ze in delen.
 shareUpload.startedDeferred	Opgeslagen voor NextExplorer. Open de app om je grote bestanden te uploaden.
 menu.goToFolderPlaceholder	Documenten/Rapporten
-menu.toggleSidebar	Toon of verberg navigatiekolom
-menu.hideInspector	Verberg inspector
+menu.toggleSidebar	Navigatiekolom tonen of verbergen
+menu.hideInspector	Inspector verbergen
 menu.newFolder	Map maken
 menu.newFile	Bestand maken
-menu.getInfo	Toon info
+menu.getInfo	Info tonen
 menu.selectAll	Alles selecteren
 emptyState.dropHintFiles	Je kunt ook bestanden hierheen slepen vanuit Bestanden of Foto’s.
 emptyState.dropHintFinder	Je kunt ook bestanden hierheen slepen vanuit de Finder.
@@ -1547,7 +1547,7 @@ login.troubleTitle	Problemen met inloggen?
 login.schemeHttpsDetail	Versleuteld, aanbevolen
 login.schemeHttpDetail	Niet versleuteld, alleen lokale netwerken
 login.schemeAccessibility	Verbindingstype
-login.continueButton	Ga door
+login.continueButton	Doorgaan
 apiTokens.badgeExpired	Verlopen
 apiTokens.badgeExpiresSoon	Verloopt binnenkort
 apiTokens.badgeActive	Actief
@@ -1557,7 +1557,7 @@ common.valueRange	%1$@ tot %2$@
 common.moreInfo	Meer info
 common.retryFailed	Mislukte bestanden opnieuw proberen
 common.filters	Filters
-common.resetFilters	Herstel filters
+common.resetFilters	Filters herstellen
 common.clearFinished	Voltooide wissen
 versionedFiles.pathHeader	Pad
 versionedFiles.versionsHeader	Versies
@@ -1588,7 +1588,7 @@ lock.status	Vergrendeld
 lock.selectOrAddAccount	Account kiezen of toevoegen
 lock.errorUnreachable	Kan %@ niet bereiken. Controleer je verbinding en probeer het opnieuw.
 lockedSettings.note	%@ is vergrendeld. Account- en serverinstellingen komen terug nadat je opnieuw inlogt.
-lockedSettings.showLockScreen	Toon vergrendelscherm
+lockedSettings.showLockScreen	Vergrendelscherm tonen
 lockedSettings.accountFooter	Dit account is vergrendeld en de sessie is beëindigd. Log opnieuw in via het vergrendelscherm om de instellingen en die van de server te zien.
 requireSignIn.footer	Als de app is vergrendeld, log je in op je server om hem weer te openen.
 requireSignIn.sectionLock	Vergrendelen na verlaten
@@ -1649,7 +1649,7 @@ emptyGuide.folderMissingTitle	Deze map is hier niet
 emptyGuide.folderMissingBody	Hij is misschien verplaatst, hernoemd of verwijderd, of je hebt er geen toegang toe.
 emptyGuide.serverProblemTitle	De server liep tegen een probleem aan
 emptyGuide.serverProblemBody	Deze map kon nu niet worden geopend. De server is misschien druk of start opnieuw op, dus opnieuw proberen werkt meestal.
-emptyGuide.goBack	Ga terug
+emptyGuide.goBack	Terug
 emptyGuide.errorCode	Fout %lld
 emptyGuide.searchNoMatchesTitle	Geen resultaten voor ‘%@’
 emptyGuide.searchNoMatchesTip	Controleer de spelling of zoek in alle mappen.
@@ -1666,8 +1666,8 @@ settings.rowOpensAtLaunch	Opent bij starten
 settings.launchFolderTopLevel	Hoogste niveau
 settings.launchFolderClear	Startmap verwijderen
 settings.launchFolderFooter	Houd een map ingedrukt, kies Meer en dan Openen bij starten, of tik op de map hierboven. Alleen voor %@ op deze server.
-settings.launchFolderFooterMac	Klik met de rechtermuisknop op een map en kies Openen bij starten, of klik op Kies, om dit te wijzigen.
-settings.launchFolderFooterTouch	Houd een map ingedrukt en kies Openen bij starten, of tik op Kies, om dit te wijzigen.
+settings.launchFolderFooterMac	Klik met de rechtermuisknop op een map en kies Openen bij starten, of klik op Kiezen, om dit te wijzigen.
+settings.launchFolderFooterTouch	Houd een map ingedrukt en kies Openen bij starten, of tik op Kiezen, om dit te wijzigen.
 settings.launchFolderAccount	Voor %@ op deze server
 media.playbackSpeed	Afspeelsnelheid
 media.speedValue	%@×
@@ -1683,7 +1683,7 @@ browse.searchInspectorTitle	Geen resultaat geselecteerd
 browse.searchInspectorTip	Selecteer een resultaat om te zien waar het staat en wat overeenkwam.
 fileInfo.rowMatched	Overeenkomst
 fileInfo.rowLine	Regel
-fileInfo.quickShowInFolder	Toon in map
+fileInfo.quickShowInFolder	Tonen in map
 fileInfo.versionDeleteFailed	Kan de versie ‘%@’ niet verwijderen
 fileInfo.versionsNoneHint	Als dit bestand opnieuw wordt opgeslagen, verschijnt de vervangen versie hier.
 fileInfo.sectionPhoto	Fotodetails
@@ -1705,8 +1705,8 @@ emptyGuide.listFailedNoAccessTitle	Je hebt geen toegang
 emptyGuide.listFailedNoAccessBody	Vraag de beheerder van de server om je account toegang te geven.
 emptyGuide.listFailedOtherTitle	Kan deze lijst niet laden
 emptyGuide.listFailedOtherBody	Probeer het zo opnieuw. Blijft dit gebeuren, dan helpen de details hieronder de beheerder van de server.
-emptyGuide.showDetails	Toon details
-emptyGuide.hideDetails	Verberg details
+emptyGuide.showDetails	Details tonen
+emptyGuide.hideDetails	Details verbergen
 emptyGuide.noConnection	Geen verbinding
 emptyGuide.noResponse	Geen reactie
 emptyGuide.status403	Verboden
@@ -1845,7 +1845,7 @@ serverCertificate.changedMessage	‘%1$@’ toont een ander certificaat dan het 
 serverCertificate.trustNew	Het nieuwe vertrouwen
 settings.switchAccountMessage	Overschakelen naar %1$@ op %2$@?
 settings.serverOlderNote	Werk de server bij naar %@ of nieuwer om alle functies te gebruiken.
-settings.switchAccount	Wissel van account
+settings.switchAccount	Wisselen van account
 settings.uploadDefaultsNeedsFolder	Kies eerst een standaardmap.
 settings.groupApp	App
 settings.groupAdministration	Beheer

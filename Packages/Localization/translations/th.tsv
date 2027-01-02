@@ -1615,7 +1615,7 @@ fileInfo.kindDocument	เอกสาร Word
 fileInfo.kindSpreadsheet	สเปรดชีต Excel
 fileInfo.kindPresentation	งานนำเสนอ PowerPoint
 fileInfo.kindText	ข้อความ
-emptyGuide.listFailedTitle	ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้
+emptyGuide.listFailedTitle	ไม่สามารถติดต่อเซิร์ฟเวอร์ได้
 emptyGuide.listFailedChecks	ตรวจสอบสิ่งเหล่านี้ แล้วลองอีกครั้ง:
 emptyGuide.listFailedNetwork	Wi-Fi หรือเครือข่ายอื่นเปิดอยู่
 emptyGuide.listFailedVPN	VPN เชื่อมต่ออยู่ หากเซิร์ฟเวอร์ต้องใช้
@@ -1778,7 +1778,7 @@ serverCertificate.header	การเชื่อมต่อ
 serverCertificate.title	ใบรับรองเซิร์ฟเวอร์
 serverCertificate.check	ตรวจสอบ
 serverCertificate.trusted	เชื่อถือแล้ว
-serverCertificate.unreachable	ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้
+serverCertificate.unreachable	ไม่สามารถติดต่อเซิร์ฟเวอร์ได้
 serverCertificate.notSaved	บันทึกตัวเลือกของคุณบนอุปกรณ์นี้ไม่ได้
 serverCertificate.changedTitle	ใบรับรองของเซิร์ฟเวอร์นี้เปลี่ยนไป
 serverCertificate.changedMessage	“%1$@” แสดงใบรับรองที่ต่างจากใบที่คุณเชื่อถือ อาจมีผู้ดักฟังอยู่ เชื่อถือเฉพาะเมื่อคุณทราบว่ามีการเปลี่ยนใบรับรองและลายนิ้วมือนี้ตรงกับเซิร์ฟเวอร์ของคุณ:\n\n%2$@
