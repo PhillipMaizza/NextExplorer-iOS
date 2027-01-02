@@ -143,7 +143,7 @@ struct LocalStorageFeatureTests {
             $0.removeAllDownloadsPhase = .idle
             $0.downloadsSize = 10
         }
-        await store.receive(\.delegate, .allDownloadsRemoved)
+        await store.receive(\.delegate, .downloadsRemovalFailed)
 
         #expect(attempted.value.count == 2)
     }
@@ -159,6 +159,7 @@ struct LocalStorageFeatureTests {
             $0.downloadsEpoch = 1
         }
         await store.receive(\.removeAllDownloadsResponse) { $0.removeAllDownloadsPhase = .idle }
+        await store.receive(\.delegate, .downloadsRemovalFailed)
     }
 
     @Test

@@ -36,6 +36,7 @@ public struct LocalStorageFeature {
 
         public enum Delegate: Equatable, Sendable {
             case allDownloadsRemoved
+            case downloadsRemovalFailed
         }
     }
 
@@ -147,10 +148,10 @@ public struct LocalStorageFeature {
 
         case let .removeAllDownloadsResponse(remaining):
             state.removeAllDownloadsPhase = .idle
-            guard let remaining else { return .none }
+            guard let remaining else { return .send(.delegate(.downloadsRemovalFailed)) }
             state.hasDownloads = !remaining.isEmpty
             state.downloadsSize = remaining.reduce(0) { $0 + $1.size }
-            return .send(.delegate(.allDownloadsRemoved))
+            return .send(.delegate(remaining.isEmpty ? .allDownloadsRemoved : .downloadsRemovalFailed))
 
         case .clearCacheButtonTapped:
             state.clearCachePhase.ask()
