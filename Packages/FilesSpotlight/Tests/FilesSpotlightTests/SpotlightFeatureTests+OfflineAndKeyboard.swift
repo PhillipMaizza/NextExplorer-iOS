@@ -80,12 +80,16 @@ extension SpotlightFeatureTests {
             page: SearchPage(items: [])
         )
 
-        await store.send(.selectionMoved(.down)) { $0.activeIndex = 1 }
-        await store.send(.selectionMoved(.up)) { $0.activeIndex = 0 }
-        await store.send(.selectionMoved(.up)) { $0.activeIndex = 2 }
-        await store.send(.selectionMoved(.down)) { $0.activeIndex = 0 }
-        await store.send(.highlighted(nil)) { $0.activeIndex = nil }
-        await store.send(.selectionMoved(.up)) { $0.activeIndex = 2 }
+        await store.send(.selectionMoved(.down)) { $0.highlight = .keyboard(1) }
+        #expect(store.state.keyboardTarget?.id == store.state.displayed[1].id)
+        await store.send(.selectionMoved(.up)) { $0.highlight = .keyboard(0) }
+        await store.send(.selectionMoved(.up)) { $0.highlight = .keyboard(2) }
+        await store.send(.selectionMoved(.down)) { $0.highlight = .keyboard(0) }
+        await store.send(.highlighted(2)) { $0.highlight = .pointer(2) }
+        #expect(store.state.keyboardTarget == nil, "the list never scrolls under a resting pointer")
+        #expect(store.state.returnTarget?.id == store.state.displayed[2].id)
+        await store.send(.highlighted(nil)) { $0.highlight = nil }
+        await store.send(.selectionMoved(.up)) { $0.highlight = .keyboard(2) }
     }
 
     @Test("Arrow keys with no hits do nothing")

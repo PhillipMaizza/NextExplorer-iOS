@@ -28,6 +28,7 @@
         @State private var keyboardMouseLocation: CGPoint?
         @State private var resultsHeight: CGFloat = .zero
         @Environment(\.colorScheme) private var colorScheme
+        @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
         public init(store: StoreOf<SpotlightFeature>) {
             self.store = store
@@ -44,9 +45,15 @@
                 // like the system Spotlight.
                 panel
                     .padding(.top, Constants.topOffset)
-                    .transition(.scale(scale: Constants.zoomScale, anchor: .top).combined(with: .opacity))
+                    .transition(
+                        reduceMotion
+                            ? .opacity
+                            : .scale(scale: Constants.zoomScale, anchor: .top).combined(with: .opacity)
+                    )
             }
             .onExitCommand { store.send(.closeRequested) }
+            .announcesError(store.statusText)
+            .announcesError(store.keyboardTarget?.name)
         }
 
         private var panelShape: RoundedRectangle {
@@ -171,7 +178,6 @@
                     },
                     onOpen: { store.send(.resultButtonTapped(result)) }
                 )
-                .id(index)
             }
         }
 
@@ -196,10 +202,10 @@
                             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { resultsHeight = $0 }
                         }
                         .frame(height: min(resultsHeight, Constants.resultsMaxHeight))
-                        .onChange(of: store.activeIndex) { _, index in
-                            guard let index else { return }
+                        .onChange(of: store.keyboardTarget?.id) { _, id in
+                            guard let id else { return }
                             withAnimation(DSMotion.stateFade) {
-                                proxy.scrollTo(index)
+                                proxy.scrollTo(id)
                             }
                         }
                     }

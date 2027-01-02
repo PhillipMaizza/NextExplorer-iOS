@@ -71,7 +71,7 @@ struct SpotlightFeatureTests {
         state.query = TestSearch.term
         state.phase = .loaded
         state.results = IdentifiedArray(hits, uniquingIDsWith: { first, _ in first })
-        state.activeIndex = activeIndex
+        state.highlight = activeIndex.map { .keyboard($0) }
         state.shortfall = shortfall
         state.limit = limit
         return state
@@ -281,7 +281,7 @@ struct SpotlightFeatureTests {
         let store = TestStore(initialState: state) { SpotlightFeature() }
 
         #expect(store.state.displayed == [otherHit, folderHit, fileHit])
-        await store.send(.selectionMoved(.down)) { $0.activeIndex = 1 }
+        await store.send(.selectionMoved(.down)) { $0.highlight = .keyboard(1) }
         await store.send(.submitted)
         await store.receive(.delegate(.openResult(folderHit)))
     }
@@ -328,5 +328,16 @@ struct SpotlightFeatureTests {
         await store.send(.queryChanged(TestSearch.term + " ")) { $0.query = TestSearch.term + " " }
         await clock.advance(by: FilesClient.searchDebounce)
         #expect(asked.value.isEmpty)
+    }
+
+    @Test("Return after a failed search asks again at once")
+    func returnRetriesAFailedSearch() async {
+        var failed = state(basePath: "")
+        failed.query = TestSearch.term
+        failed.phase = .failed(searchFailureMessage(.offline))
+        let store = store(failed, clock: TestClock(), page: SearchPage(items: []))
+
+        await store.send(.submitted) { $0.phase = .loading }
+        await store.receive(\.searchResponse) { $0.phase = .loaded }
     }
 }
